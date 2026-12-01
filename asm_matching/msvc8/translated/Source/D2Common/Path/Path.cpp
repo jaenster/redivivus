@@ -1509,9 +1509,8 @@ uint32_t __stdcall PATH_HasRemainingDistance(D2DynamicPathStrc * pDynamicPath) {
 static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     int32_t sTargetY;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
-    D2PathPointStrc tCurPos;
-    tCurPos.nY = pDynamicPath->Coords.tSubtile.nPosY;
-    tCurPos.nX = pDynamicPath->Coords.tSubtile.nPosX;
+    uint16_t wCurY = pDynamicPath->Coords.tSubtile.nPosY;
+    uint16_t wCurX = pDynamicPath->Coords.tSubtile.nPosX;
     pDynamicPath->nPathPointIndex = 0;
     if (pTargetUnit) {
       int32_t sTargetCoord;
@@ -1522,7 +1521,7 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
       pDynamicPath->nTargetY = sTargetY;
     }
 
-    int32_t nDelta = (int)tCurPos.nX - (int)(uint16_t)pDynamicPath->nTargetX;
+    int32_t nDelta = (uint32_t)wCurX - (uint32_t)(uint16_t)pDynamicPath->nTargetX;
     if (nDelta < 0) {
       nDelta = -nDelta;
     }
@@ -1530,7 +1529,7 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
       return 0;
     }
 
-    int nTargetYPos = (int)tCurPos.nY - (int)(uint16_t)pDynamicPath->nTargetY;
+    int nTargetYPos = (uint32_t)wCurY - (uint32_t)(uint16_t)pDynamicPath->nTargetY;
     if (nTargetYPos < 0) {
       nTargetYPos = -nTargetYPos;
     }
@@ -1541,16 +1540,18 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
       return 0;
     }
 
-    memcpy(&pDynamicPath->PathPoints[0], &pDynamicPath->nTargetX, sizeof(pDynamicPath->PathPoints[0]));
+    sTargetY = pDynamicPath->nTargetY;
+    pDynamicPath->PathPoints[0].nX = pDynamicPath->nTargetX;
+    pDynamicPath->PathPoints[0].nY = sTargetY;
     pDynamicPath->dwPathPoints = 1;
     pDynamicPath->nSavedPathPoints = 0;
     Path::DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);
     D2RoomStrc* pRoom = pDynamicPath->pRoom;
     if (pRoom) {
-      int nTargetX = (uint16_t)pDynamicPath->nTargetX;
-      if (nTargetX >= pRoom->sCoords.dwXStart && nTargetX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize) {
-        int nTargetY = (uint16_t)pDynamicPath->nTargetY;
-        if (nTargetY >= pRoom->sCoords.dwYStart && nTargetY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize) {
+      nTargetYPos = pRoom->sCoords.dwXStart;
+      if ((int)(uint32_t)(uint16_t)pDynamicPath->nTargetX >= nTargetYPos && (int)(uint32_t)(uint16_t)pDynamicPath->nTargetX < pRoom->sCoords.dwXSize + nTargetYPos) {
+        nTargetYPos = pRoom->sCoords.dwYStart;
+        if ((int)(uint32_t)(uint16_t)pDynamicPath->nTargetY >= nTargetYPos && (int)(uint32_t)(uint16_t)pDynamicPath->nTargetY < pRoom->sCoords.dwYSize + nTargetYPos) {
           return pDynamicPath->dwPathPoints;
         }
       }

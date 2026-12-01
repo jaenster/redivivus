@@ -1904,31 +1904,31 @@ BOOL __stdcall CELCMP_SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDe
     exit(-1);
 #elif D2_ARCH_X86
     uint32_t nFrameCount = pDCCSrc->nFrames * pDCCSrc->nDirections;
-    size_t nTotalSize = nFrameCount * 4 + 0x18;
+    size_t nTotalSize = nFrameCount * sizeof(DC6Block*) + sizeof(DC6);
     for (uint32_t iFrame = 0; iFrame < nFrameCount; iFrame++) {
       nTotalSize += 0x23 + pDCCSrc->pBlocks[iFrame]->nLength + pDCCSrc->pBlocks[iFrame]->nAllocSize;
     }
 
-    int* pWriteCursor = (int*)D2_ALLOC_AT(nTotalSize, ".\\SRC\\CelCmp.cpp", 0x345);
-    memcpy(pWriteCursor, pDCCSrc, sizeof(DC6) + sizeof(DC6Block*));
+    DC6* pDst = (DC6*)D2_ALLOC_AT(nTotalSize, ".\\SRC\\CelCmp.cpp", 0x345);
+    memcpy(pDst, pDCCSrc, sizeof(DC6) + sizeof(pDCCSrc->pBlocks[0]));
 
-    uint8_t* pDstCursor = (uint8_t*)(pWriteCursor + nFrameCount + 6);
-    pWriteCursor[1] = (pWriteCursor[1] & 0xfffffffdU) | 1;
+    uint8_t* pDstCursor = (uint8_t*)&pDst->pBlocks[nFrameCount];
+    pDst->nFlags = (pDst->nFlags & ~2) | 1;
     void* pColorShiftFreeSrc = nullptr;
     for (uint32_t iFrame = 0; iFrame < nFrameCount; iFrame++) {
-      int* pDstBlock = (int*)pDstCursor;
+      DC6Block* pDstBlock = (DC6Block*)pDstCursor;
       size_t nBlockSize = pDCCSrc->pBlocks[iFrame]->nLength + 0x23;
-      pWriteCursor[iFrame + 6] = (int)(pDstCursor - (uint8_t*)pWriteCursor);
+      pDst->pBlocks[iFrame] = (DC6Block*)(pDstCursor - (uint8_t*)pDst);
       memcpy(pDstCursor, pDCCSrc->pBlocks[iFrame], nBlockSize);
       pDstCursor += nBlockSize;
-      if (((D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame])->pRightRingItem && ((D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame])->pRightRingItem->nInitSeed) {
-        memcpy(pDstCursor, (void*)((D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame])->pRightRingItem->nInitSeed, (size_t)pDCCSrc->pBlocks[iFrame]->nAllocSize);
+      if (pDCCSrc->pBlocks[iFrame]->nNextBlock && ((D2GfxCellNodeStrc*)pDCCSrc->pBlocks[iFrame]->nNextBlock)->field_0x28) {
+        memcpy(pDstCursor, (void*)((D2GfxCellNodeStrc*)pDCCSrc->pBlocks[iFrame]->nNextBlock)->field_0x28, (size_t)pDCCSrc->pBlocks[iFrame]->nAllocSize);
         if (!iFrame) {
           pColorShiftFreeSrc = (void*)pDCCSrc->pBlocks[0]->nNextBlock;
         }
       }
 
-      pDstBlock[6] = (int)(pDstCursor - (uint8_t*)pWriteCursor);
+      pDstBlock->nNextBlock = pDstCursor - (uint8_t*)pDst;
       pDstCursor += pDCCSrc->pBlocks[iFrame]->nAllocSize;
     }
 
@@ -1936,7 +1936,7 @@ BOOL __stdcall CELCMP_SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDe
       D2_FREE_AT(pColorShiftFreeSrc, ".\\SRC\\CelCmp.cpp", 0x375);
     }
 
-    *ppDCCDest = (uint32_t)(uintptr_t)pWriteCursor;
+    *ppDCCDest = (uint32_t)(uintptr_t)pDst;
     *pSizeOut = nTotalSize;
     return 1;
 #endif

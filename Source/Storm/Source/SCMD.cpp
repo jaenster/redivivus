@@ -379,27 +379,13 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
     }
 
     int32_t nTextLen = SSTR::SStrLen(szText);
-    int bValid = (nTextLen < 0x10) ? -1 : 0;
-    int nCheck;
-    if (!dwVariableBytes || pVariable) {
-      nCheck = -1;
-    } else {
-      nCheck = 0;
-    }
-    bValid &= nCheck;
-    bValid &= ((dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand) ? -1 : 0;
-    bValid &= ((dwFlags & 0x3000000) != 0 || nTextLen > 0) ? -1 : 0;
-    if (!(dwFlags & 0x30000) && pVariable && dwVariableBytes != 4) {
-      nCheck = 0;
-    } else {
-      nCheck = -1;
-    }
-    bValid &= nCheck;
-    if (!bValid) {
-      SErr::SErrSetLastError(0x57);
-      return 0;
-    }
-    D2_CHECKS_ASSUME_(bValid);
+    D2_CHECKS_BEGIN;
+    D2_CHECK(nTextLen < 0x10);
+    D2_CHECK(!dwVariableBytes || pVariable);
+    D2_CHECK((dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand);
+    D2_CHECK((dwFlags & 0x3000000) || nTextLen > 0);
+    D2_CHECK((dwFlags & 0x30000) || !pVariable || dwVariableBytes == 4);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     if (!(dwFlags & 0x3000000)) {
       CMDDEF* pNewNode;

@@ -1122,6 +1122,10 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
 // @rename-basis Behaviour plus a cross-architecture body match. .SBmpLoadImage @10004ae0 reads r3..r9, i.e. exactly seven arguments, and this is the only SBmp entry point that takes a filename and writes into a caller-supplied bounded buffer. Discriminated from SBmpAllocLoadImage 006c6e70 (allocates the destination) and from SBmpDecodeImage 006c6a80 (takes a memory buffer plus length and an explicit format selector).
 // @former-name SBMP_LoadImageFromFile
 BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nPixelBufferSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
+    int nDetectedFormat;
+    uint32_t uValidMask;
+    int nFormat;
+    int iReadResult = nPixelBufferSize;
     if (pnWidth) {
       *pnWidth = 0;
     }
@@ -1131,45 +1135,51 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
     if (pnBpp) {
       *pnBpp = 0;
     }
-
-    int d2Checks_ = -1;
-    D2_CHECK(pszPath);
-    D2_CHECKS_ASSUME_(pszPath);
-    D2_CHECK(*pszPath != '\0');
-    D2_CHECKS_ASSUME_(*pszPath != '\0');
-    D2_CHECK(nPixelBufferSize || !pPixels);
-    if (!d2Checks_) {
+    if (!nPixelBufferSize && pPixels) {
+      uValidMask = 0;
+    } else {
+      uValidMask = -1;
+    }
+    if (!((*pszPath != '\0' ? (int)-1 : 0) & (pszPath != 0 ? (int)-1 : 0) & uValidMask)) {
       SErr::SErrSetLastError(0x57);
-      return 0;
+    } else {
+      int32_t iOpenResult;
+      iOpenResult = SFile::SFileOpenFile(pszPath, (D2MPQFileStrc**)&pszPath);
+      if (iOpenResult) {
+        nFormat = 0;
+        nDetectedFormat = SFile::SFileReadFile((D2MPQFileStrc*)pszPath, &nPixelBufferSize, 2, nullptr, (LPOVERLAPPED)0x0);
+        if (nDetectedFormat) {
+          SFile::SFileSetFilePointer((D2MPQFileStrc*)pszPath, -2, nullptr, 1);
+          nFormat = SBMP_DetermineImageType((uint16_t)nPixelBufferSize);
+        }
+
+        nDetectedFormat = 0;
+        switch (nFormat) {
+          case 1:
+            {
+              nDetectedFormat = SBMP_DecodeBmpFile((D2MPQFileStrc*)pszPath, pPalette, pPixels, iReadResult, (int*)pnWidth, (int*)pnHeight, pnBpp);
+              break;
+            }
+          case 2:
+            {
+              iReadResult = SBMP_DecodePcxFile((D2MPQFileStrc*)pszPath, (uint8_t*)pPalette, (uint8_t*)pPixels, iReadResult, pnWidth, (int*)pnHeight, (int*)pnBpp);
+              SFile::SFileCloseFile((D2MPQFileStrc*)pszPath);
+              return iReadResult;
+            }
+          case 3:
+            {
+              iReadResult = SBMP_DecodeTgaFile((D2MPQFileStrc*)pszPath, pPalette, (uint8_t*)pPixels, pnWidth, iReadResult, pnHeight, pnBpp);
+              SFile::SFileCloseFile((D2MPQFileStrc*)pszPath);
+              return iReadResult;
+            }
+        }
+
+        SFile::SFileCloseFile((D2MPQFileStrc*)pszPath);
+        return nDetectedFormat;
+      }
     }
 
-    D2MPQFileStrc* pFile;
-    if (!SFile::SFileOpenFile(pszPath, &pFile)) {
-      return 0;
-    }
-
-    int nFormat = 0;
-    uint16_t wMagic;
-    if (SFile::SFileReadFile(pFile, &wMagic, 2, nullptr, nullptr)) {
-      SFile::SFileSetFilePointer(pFile, -2, nullptr, 1);
-      nFormat = SBMP_DetermineImageType(wMagic);
-    }
-
-    BOOL bResult = 0;
-    switch (nFormat) {
-      case 1:
-        bResult = SBMP_DecodeBmpFile(pFile, pPalette, pPixels, nPixelBufferSize, (int*)pnWidth, (int*)pnHeight, pnBpp);
-        break;
-      case 2:
-        bResult = SBMP_DecodePcxFile(pFile, (uint8_t*)pPalette, (uint8_t*)pPixels, nPixelBufferSize, pnWidth, (int*)pnHeight, (int*)pnBpp);
-        break;
-      case 3:
-        bResult = SBMP_DecodeTgaFile(pFile, pPalette, (uint8_t*)pPixels, pnWidth, nPixelBufferSize, pnHeight, pnBpp);
-        break;
-    }
-
-    SFile::SFileCloseFile(pFile);
-    return bResult;
+    return 0;
 }
 
 // Writes an image to a file, choosing the encoder from the filename extension (.pcx, .gif, .tga, else BMP). Validates the arguments, derives dwStride from width and bpp when it is 0, CreateFileA, dispatches to SBMP_WritePCX / SBMP_WriteGIF / SBMP_WriteTGA / SBMP_WriteBMP, closes.
