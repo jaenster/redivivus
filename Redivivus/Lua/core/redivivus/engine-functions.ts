@@ -9844,7 +9844,7 @@ export interface NS_D2Game_Objects<T extends Tier> {
     readonly "OBJECT_FreeObjectData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "OBJECT_GetDefaultSize": EngineFunction<(this: void) => number>;
     readonly "OBJECT_GetDoubledTxtSize": EngineFunction<(this: void, pObjectsTxt: P<T, "D2ObjectsTxt"> | undefined) => number>;
-    readonly "OBJECT_InitializeObject": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nAnimModeOrGUID: number, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => void>;
+    readonly "OBJECT_InitializeObject": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nUnitGUID: number, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => void>;
     readonly "OBJECT_PlaceAtBiasedPosition": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nClassId: number, nSizeX: number, nSizeY: number, pRoom: P<T, "D2RoomStrc"> | undefined, nBiasMode: number, dwCallbackArg: number, pfnProc: P<T, "pfnObjectPlaceTestCallback"> | undefined) => U<T> | undefined>;
     readonly "OBJECT_PlaceAtRandomPosition": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nObjClassId: number, nXMargin: number, nYMargin: number, pRoom: P<T, "D2RoomStrc"> | undefined) => U<T> | undefined>;
     readonly "OBJECT_PlaceWithCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nObjClassId: number, nSizeX: number, nSizeY: number, pRoom: P<T, "D2RoomStrc"> | undefined, nUnused: number, pfnProc: P<T, "pfnObjectPlaceTestCallback"> | undefined) => U<T> | undefined>;
@@ -12255,7 +12255,7 @@ export interface NS_D2Game_UNIT_SUNITNPC<T extends Tier> {
     readonly "HireMercFromNpc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, nNpcClassId: number) => void>;
     readonly "NPC_ProcessMercHire": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pNPC: U<T> | undefined, nMarcNameId: number) => void>;
     readonly "NPC_ValidateAndProcessMercHire": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nNpcGUID: number, nMercNameId: number) => void>;
-    readonly "ResetNpcHireListIfEmpty": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nNpcClassId: number, nFilledSlots: P<T, "D2GameNpcStrc"> | undefined) => void>;
+    readonly "ResetNpcHireListIfEmpty": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nNpcClassId: number, pNpcData: P<T, "D2GameNpcStrc"> | undefined) => void>;
     readonly "SUNITNPC_ApplyScrollSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nQuantityUsed: number) => void>;
     readonly "SUNITNPC_BuyItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pNpc: U<T> | undefined, nItemGUID: number, nClientGUID: number, nBuyMode: number, nCursorItemGUID: number, bStackBuy: number) => number>;
     readonly "SUNITNPC_CheckCanIdentify": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number) => void>;

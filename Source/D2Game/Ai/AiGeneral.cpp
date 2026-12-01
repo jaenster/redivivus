@@ -10,6 +10,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Ai/AiGeneral.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -676,90 +677,39 @@ void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
 
 // Wires a newly joined monster into an existing AI minion group. Scans pTargetAi's minionList for the first live monster, promotes it to group leader (sets AI flags 1+2, eOwnerTypeEx/nOwnerGUIDEx), updates pOwner's AI back-link to point at the leader, calls AddMinionToList for the leader+owner pair, then iterates all remaining minion-list entries and chains each live non-leader monster to the leader via AddMinionToList.
 static void __stdcall AddMinionToAi(D2UnitStrc * pOwner, D2AiGeneralStrc * pTargetAi) {
-    D2UnitStrc* pNewOwnerUnit;
-    D2UnitStrc* pMinion;
-    D2AiGeneralStrc* pMinionAi;
-    D2AiGeneralStrc* pMinionAi2;
-    D2MonsterDataMinionList* pMinionListHead = pTargetAi->pMinionList;
-    if (!pMinionListHead) {
+    D2MonsterDataMinionList* pMinionList = pTargetAi->pMinionList;
+    if (!pMinionList) {
       return;
     }
 
     ::SGAMEDATA* pGame = pTargetAi->pGame;
-    D2MonsterDataMinionList* pMinionListNode = pMinionListHead;
-    while (true) {
-      pNewOwnerUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionListNode->nMinionGUID);
-      if (pNewOwnerUnit) {
-        break;
-      }
+    for (D2MonsterDataMinionList* pLeaderNode = pMinionList; pLeaderNode; pLeaderNode = pLeaderNode->pNext) {
+      D2UnitStrc* pLeader = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pLeaderNode->nMinionGUID);
+      if (pLeader) {
+        AssignMinionOwnerInline(pGame, pLeader, pLeaderNode->nMinionGUID, UNIT_MONSTER, 1, 1);
+        AssignMinionOwnerInline(pGame, pOwner, pLeaderNode->nMinionGUID, UNIT_MONSTER, 0, 0);
+        AddMinionToList(pGame, pLeader, pOwner);
+        do {
+          D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionList->nMinionGUID);
+          if (pMinion && pMinion != pLeader) {
+            AssignMinionOwnerInline(pGame, pMinion, pLeaderNode->nMinionGUID, UNIT_MONSTER, 0, 0);
+            AddMinionToList(pGame, pLeader, pMinion);
+          }
 
-      pMinionListNode = pMinionListNode->pNext;
-      if (!pMinionListNode) {
+          pMinionList = pMinionList->pNext;
+        } while (pMinionList);
         return;
       }
     }
-
-    int nOwnerId = pMinionListNode->nMinionGUID;
-    if (pNewOwnerUnit->eUnitType == UNIT_MONSTER) {
-      if (pNewOwnerUnit->pUnitData.pUnitDataMonster) {
-        pMinionAi2 = pNewOwnerUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-      } else {
-        pMinionAi2 = 0;
-      }
-
-      Monster::AI::SetUnsetAiFlag(pMinionAi2, 2, 1);
-      Monster::AI::SetUnsetAiFlag(pMinionAi2, 1, 1);
-      pMinionAi2->nOwnerGUIDEx = nOwnerId;
-      pMinionAi2->eOwnerTypeEx = UNIT_MONSTER;
-      pMinionAi2->pGame = pGame;
-    }
-    if ((pOwner ? pOwner->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
-      D2AiGeneralStrc* pOwnerAi = !pOwner->pUnitData.pUnitDataMonster ? 0 : pOwner->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-      pOwnerAi->nOwnerGUIDEx = pMinionListNode->nMinionGUID;
-      pOwnerAi->eOwnerTypeEx = UNIT_MONSTER;
-      pOwnerAi->pGame = pGame;
-    }
-
-    AddMinionToList(pGame, pNewOwnerUnit, pOwner);
-    do {
-      pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionListHead->nMinionGUID);
-      if (pMinion && pMinion != pNewOwnerUnit) {
-        if (pMinion->eUnitType == UNIT_MONSTER) {
-          if (pMinion->pUnitData.pUnitDataMonster) {
-            pMinionAi = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-          } else {
-            pMinionAi = 0;
-          }
-
-          pMinionAi->nOwnerGUIDEx = pMinionListNode->nMinionGUID;
-          pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
-          pMinionAi->pGame = pGame;
-        }
-
-        AddMinionToList(pGame, pNewOwnerUnit, pMinion);
-      }
-
-      pMinionListHead = pMinionListHead->pNext;
-    } while (pMinionListHead);
 }
 
 // Detaches every minion of pAiGeneral's list: resets each live monster minion's owner link.
 static void __stdcall DetachMinionsFromAi(D2AiGeneralStrc * pAiGeneral) {
+    D2MonsterDataMinionList* pMinionList = pAiGeneral->pMinionList;
     ::SGAMEDATA* pGame = pAiGeneral->pGame;
-    for (D2MonsterDataMinionList* pMinionNode = pAiGeneral->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
-      D2UnitStrc* pMinionUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
-      if (D2Common::Units::GetTypeInline(pMinionUnit) == UNIT_MONSTER) {
-        D2AiGeneralStrc* pMinionAi;
-        if (pMinionUnit->pUnitData.pUnitDataMonster) {
-          pMinionAi = pMinionUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-        } else {
-          pMinionAi = 0;
-        }
-
-        pMinionAi->nOwnerGUIDEx = -1;
-        pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
-        pMinionAi->pGame = pGame;
-      }
+    while (pMinionList) {
+      AssignMinionOwnerInline(pGame, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionList->nMinionGUID), -1, UNIT_MONSTER, 0, 0);
+      pMinionList = pMinionList->pNext;
     }
 }
 

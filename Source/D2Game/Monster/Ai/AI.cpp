@@ -5774,109 +5774,72 @@ D2UnitStrc * __fastcall AI_OblivionKnight_ScanCallback(::SGAMEDATA * pGame, D2Un
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 // 1.14d mac: 0029b1f4
 void __fastcall AI_Fn1_OblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    BOOL eAuraState;
-    int32_t bWalkedToTarget;
-    uint32_t uRandResult;
-    D2AiBloodLordScanStrc sBloodLordScan;
-    int32_t nFoundDistance;
-    uint8_t bySkillMode;
-    short int nSkillId;
-    uint32_t sNewSeed;
-    int nDistanceToTarget = pAiParam->nDistanceToTarget;
+    const int nDistanceToTarget = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStatsTxt = pAiParam->pMonStats;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
-    sBloodLordScan.pNearestBloodLord = 0;
-    sBloodLordScan.pWoundedBloodLord = 0;
-    sBloodLordScan.nMaxDistance = 0x9c4;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2AiBloodLordScanStrc sBloodLordScan;
+    int nFoundDistance;
+    sBloodLordScan.pNearestBloodLord = nullptr;
+    sBloodLordScan.pWoundedBloodLord = nullptr;
+    sBloodLordScan.nMaxDistance = 2500;
     sBloodLordScan.nNearestDist = 0x7fffffff;
     sBloodLordScan.nWoundedDist = 0x7fffffff;
     ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sBloodLordScan, (fpMonsterAiForEach)AI_OblivionKnight_ScanCallback, 1);
-    D2UnitStrc* pFoundTarget = sBloodLordScan.pNearestBloodLord;
+    D2UnitStrc* pBloodLord = sBloodLordScan.pNearestBloodLord;
     if (nDistanceToTarget < pMonStatsTxt->aip[0][pGame->nDifficulty]) {
-      int nAuraSkillId;
       if (pMonStatsTxt->aSkill[3] > 0) {
-        nAuraSkillId = (int)pMonStatsTxt->aSkill[3];
-        D2SkillsTxt* pSkillsTxt = nAuraSkillId >= 0 && nAuraSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nAuraSkillId : nullptr;
-        if (pSkillsTxt) {
-          nSkillId = pSkillsTxt->auratargetstate;
-          if (nSkillId > 0) {
-            eAuraState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, (int)nSkillId);
-            if (!eAuraState) {
-              nSkillId = pMonStatsTxt->aSkill[3];
-              bySkillMode = pMonStatsTxt->aSkMode[3];
-              SERVER_UNIT_CastSkill(pGame, pUnit, bySkillMode, (int)nSkillId, pTarget, 0, 0);
-              pAiGeneral->dwArg0 = (int)pMonStatsTxt->aip[2][pGame->nDifficulty] + pGame->dwGameFrame;
-              return;
-            }
-          }
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(pMonStatsTxt->aSkill[3]);
+        if (pSkillsTxt && pSkillsTxt->auratargetstate > 0 && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, pSkillsTxt->auratargetstate)) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[3], pMonStatsTxt->aSkill[3], pTarget, 0, 0);
+          pAiGeneral->dwArg0 = pGame->dwGameFrame + pMonStatsTxt->aip[2][pGame->nDifficulty];
+          return;
         }
       }
-      if (pFoundTarget) {
-        bWalkedToTarget = GetDistanceBetween(pFoundTarget, pTarget);
-        if (bWalkedToTarget > nDistanceToTarget * nDistanceToTarget) {
-          bWalkedToTarget = MONSTERAI_CommandWalkToUnit(pGame, pUnit, pFoundTarget, 4);
-          if (bWalkedToTarget) {
-            return;
-          }
-        }
+      if (pBloodLord && GetDistanceBetween(pBloodLord, pTarget) > nDistanceToTarget * nDistanceToTarget && MONSTERAI_CommandWalkToUnit(pGame, pUnit, pBloodLord, 4)) {
+        return;
       }
 
-      AITACTICS_SetPathOverrides(pUnit, 2, 0x32, '\0');
-      bWalkedToTarget = WalkTowardsUnitOffset(pGame, pUnit, pTarget, '\n', 1);
-      if (bWalkedToTarget) {
+      AITACTICS_SetPathOverrides(pUnit, 2, 50, 0);
+      if (WalkTowardsUnitOffset(pGame, pUnit, pTarget, 10, 1)) {
         return;
       }
       if (pMonStatsTxt->aSkill[2] >= 0) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[2], (int)pMonStatsTxt->aSkill[2], pTarget, 0, 0);
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[2], pMonStatsTxt->aSkill[2], pTarget, 0, 0);
         return;
       }
     }
 
-    pFoundTarget = FindTargetAndDistance(pGame, pUnit, &nFoundDistance, nullptr);
-    if (pFoundTarget && (int)nFoundDistance < (int)pMonStatsTxt->aip[1][pGame->nDifficulty]) {
-      if (pMonStatsTxt->aSkill[5] > 0 && pGame->dwGameFrame > pAiGeneral->dwArg0) {
-        uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)uRandResult < (int)pMonStatsTxt->aip[3][pGame->nDifficulty]) {
-          nSkillId = pMonStatsTxt->aSkill[5];
-          bySkillMode = pMonStatsTxt->aSkMode[5];
-          SERVER_UNIT_CastSkill(pGame, pUnit, bySkillMode, (int)nSkillId, pTarget, 0, 0);
-          pAiGeneral->dwArg0 = (int)pMonStatsTxt->aip[2][pGame->nDifficulty] + pGame->dwGameFrame;
-          return;
-        }
+    D2UnitStrc* pFoundTarget = FindTargetAndDistance(pGame, pUnit, &nFoundDistance, nullptr);
+    if (pFoundTarget && nFoundDistance < pMonStatsTxt->aip[1][pGame->nDifficulty]) {
+      if (pMonStatsTxt->aSkill[5] > 0 && pGame->dwGameFrame > pAiGeneral->dwArg0 && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStatsTxt->aip[3][pGame->nDifficulty]) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[5], pMonStatsTxt->aSkill[5], pTarget, 0, 0);
+        pAiGeneral->dwArg0 = pGame->dwGameFrame + pMonStatsTxt->aip[2][pGame->nDifficulty];
+        return;
       }
-
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStatsTxt->aip[4][pGame->nDifficulty]) {
-        if (pMonStatsTxt->aSkill[2] >= 0) {
-          uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-          if ((int)uRandResult < (int)pMonStatsTxt->aip[5][pGame->nDifficulty]) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[2], (int)pMonStatsTxt->aSkill[2], pFoundTarget, 0, 0);
-            return;
-          }
+      if ((int)(D2_SeedRoll(pSeed) % 100) < pMonStatsTxt->aip[4][pGame->nDifficulty]) {
+        if (pMonStatsTxt->aSkill[2] >= 0 && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStatsTxt->aip[5][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[2], pMonStatsTxt->aSkill[2], pFoundTarget, 0, 0);
+          return;
         }
         if (pMonStatsTxt->aSkill[0] >= 0 && (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[0], (int)pMonStatsTxt->aSkill[0], pFoundTarget, 0, 0);
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[0], pMonStatsTxt->aSkill[0], pFoundTarget, 0, 0);
           return;
         }
       }
     }
-    if (nDistanceToTarget > pMonStatsTxt->aip[7][pGame->nDifficulty]) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStatsTxt->aip[6][pGame->nDifficulty]) {
-        WalkRandomOffsetAroundUnit(pGame, pUnit, pTarget, 6);
-        return;
-      }
-    }
 
-    sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(sNewSeed % 100) < 0x46) {
-      SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
+    if (nDistanceToTarget > pMonStatsTxt->aip[7][pGame->nDifficulty] && (int)(D2_SeedRoll(pSeed) % 100) < pMonStatsTxt->aip[6][pGame->nDifficulty]) {
+      WalkRandomOffsetAroundUnit(pGame, pUnit, pTarget, 6);
       return;
     }
 
-    PlanNextAiMove(pGame, pUnit, 10);
-    return;
+    if ((int)(D2_SeedRoll(pSeed) % 100) < 70) {
+      SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
+    } else {
+      PlanNextAiMove(pGame, pUnit, 10);
+    }
 }
 
 // Quill Mother AI tick. If currently in an attack animation, issues a CreateMinion command targeting the current target, then either walks to target (out-of-combat) or calls CalledOnEndAiFunction1 with mode 4 (in-combat). If idle, rolls the unit RNG against difficulty-scaled MonStats thresholds: out-of-combat may walk to target or schedule a delay; in-combat may attack or schedule a delay.

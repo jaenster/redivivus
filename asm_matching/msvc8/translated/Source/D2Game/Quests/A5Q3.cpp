@@ -199,62 +199,44 @@ bool __fastcall Q33_SequenceFilter(D2QuestDataStrc * pQuestData) {
 // Records GUIDs in pA5Q3. Re-runs Q33_SequenceFilter afterward. Drives the post-rescue Anya escort/portal sequence.
 // 1.14d mac: 0023ee27
 static void __stdcall Q33_SpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestDataA5Q3Strc * pA5Q3) {
-    int nPosX;
-    int nPosY;
-    POINT sAnyaCoords;
     if (pA5Q3->bObjectPresetLoaded != 1) {
       return;
     }
 
-    D2UnitStrc* pAnyaMonster = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA5Q3->nPresetObjectGUID);
-    if (!pAnyaMonster) {
+    D2UnitStrc* pPresetObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA5Q3->nPresetObjectGUID);
+    if (!pPresetObject) {
       return;
     }
 
-    D2RoomStrc* pAnyaRoom = D2Common::Units::UNITS_GetRoom(pAnyaMonster);
-    eD2UnitType eUnitType = pAnyaMonster->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pAnyaMonster->pPath.pStaticPath->nPosX;
-    } else if (pAnyaMonster->pPath.pDynamicPath) {
-      nPosX = D2Common::PATH::DynamicPath::GetXPos(pAnyaMonster->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
-    }
-
-    eUnitType = pAnyaMonster->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pAnyaMonster->pPath.pStaticPath->nPosY;
-    } else if (pAnyaMonster->pPath.pDynamicPath) {
-      nPosY = D2Common::PATH::DynamicPath::GetYPos(pAnyaMonster->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
+    D2ObjectInitFnArg sInitArg;
+    sInitArg.pRoom = D2Common::Units::UNITS_GetRoom(pPresetObject);
+    sInitArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPresetObject);
+    sInitArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPresetObject);
     if (pA5Q3->bFrozenAnyaSpawned) {
       return;
     }
 
-    pAnyaMonster = QUEST_SpawnMonsterNearCoords(pQuestData->pGame, nPosX, nPosY, pAnyaRoom, 1, 0x200);
-    if (!pAnyaMonster) {
+    D2UnitStrc* pAnya = QUEST_SpawnMonsterNearCoords(pQuestData->pGame, sInitArg.nX, sInitArg.nY, sInitArg.pRoom, 1, 0x200);
+    if (!pAnya) {
       return;
     }
 
-    pA5Q3->nFrozenAnyaGUID = pAnyaMonster->nUnitGUID;
+    pA5Q3->nFrozenAnyaGUID = D2Common::Units::GetGUIDInline(pAnya);
     pA5Q3->bFrozenAnyaSpawned = 1;
-    D2MapAIStrc** ppDrlgMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnyaMonster);
-    D2DrlgFileStrc* pQuestDrlgFile = (D2DrlgFileStrc*)pA5Q3->pDrlgMap;
-    if (pQuestDrlgFile && pQuestDrlgFile->pDS1File && !pA5Q3->bDrlgMapTaken) {
+    D2MapAIStrc** ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnya);
+    if (pA5Q3->pDrlgMap && ((D2DrlgFileStrc*)pA5Q3->pDrlgMap)->pDS1File && !pA5Q3->bDrlgMapTaken) {
       pA5Q3->bDrlgMapTaken = 1;
-      D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pA5Q3->pDrlgMap, ppDrlgMapAi);
+      D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pA5Q3->pDrlgMap, ppMapAi);
     }
 
-    D2Common::Units::GetCoords(pAnyaMonster, &sAnyaCoords);
-    LONG nAnyaY = sAnyaCoords.y;
-    pAnyaRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pAnyaMonster), sAnyaCoords.x, nAnyaY);
-    if (pAnyaRoom) {
-      pAnyaMonster = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sAnyaCoords.x, sAnyaCoords.y, pQuestData->pGame, pAnyaRoom, 1, 1, 0);
-      if (pAnyaMonster) {
+    POINT sCoords;
+    D2Common::Units::GetCoords(pAnya, &sCoords);
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pAnya), sCoords.x, sCoords.y);
+    if (pRoom) {
+      D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+      if (pPortal) {
         pA5Q3->bPortalSpawned = 1;
-        pA5Q3->nPortalGUID = pAnyaMonster->nUnitGUID;
+        pA5Q3->nPortalGUID = D2Common::Units::GetGUIDInline(pPortal);
       }
     }
 
