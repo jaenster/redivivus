@@ -157,6 +157,27 @@
       ]
     },
     {
+      "name": "D3DTEXCACHE_PopFreeHead",
+      "address": "006ba630",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ba630"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dTextureCache",
+      "calledFunctions": [
+        "D3DTEXCACHE_PopFreeHead"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "D3DTEXCACHE_RemoveNodeByIndex",
       "address": "006ba660",
       "lines": [

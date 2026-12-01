@@ -146,6 +146,30 @@ static void D3DFLOOR_AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCa
     pCache->pFreeTail = pNode;
 }
 
+static inline D3DFloorCacheNodeStrc* D3DFLOOR_PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
+    D3DFloorCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return 0;
+    }
+
+    D3DFloorCacheNodeStrc* pNewFreeHead = pNode->pNext;
+    pCache->pFreeHead = pNewFreeHead;
+    if (pNewFreeHead) {
+      pNewFreeHead->pPrev = 0;
+    } else {
+      pCache->pFreeTail = 0;
+    }
+
+    pNode->pNext = 0;
+    pNode->pPrev = 0;
+    return pNode;
+}
+
+// Out-of-line copy of D3DFLOOR_PopFreeHeadInline. Unreferenced in 1.14d.
+static D3DFloorCacheNodeStrc * D3DFLOOR_PopFreeHead(D3DFloorCacheStrc * pCache) {
+    return D3DFLOOR_PopFreeHeadInline(pCache);
+}
+
 D3DFloorCacheNodeStrc * __fastcall D3DFLOOR_RemoveNodeByIndex(D3DFloorCacheStrc * pCache, int nIndex) {
     D3DFloorCacheNodeStrc* pNextNode;
     D3DFloorCacheNodeStrc* pUsedHead = pCache->pUsedHead;
@@ -345,25 +369,6 @@ void __fastcall D3DFLOOR_Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
     }
 }
 
-static inline D3DFloorCacheNodeStrc* D3DFLOOR_PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
-    D3DFloorCacheNodeStrc* pNode = pCache->pFreeHead;
-    if (!pNode) {
-      return 0;
-    }
-
-    D3DFloorCacheNodeStrc* pNewFreeHead = pNode->pNext;
-    pCache->pFreeHead = pNewFreeHead;
-    if (pNewFreeHead) {
-      pNewFreeHead->pPrev = 0;
-    } else {
-      pCache->pFreeTail = 0;
-    }
-
-    pNode->pNext = 0;
-    pNode->pPrev = 0;
-    return pNode;
-}
-
 static inline int D3DFLOOR_AllocateNodeInline(D3DFloorCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxNodes) {
       return 0;
@@ -549,5 +554,6 @@ void __fastcall D3D_PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFram
     gpBinkVideoD3D = 0;
 }
 
+static void * keep_006bb1c0 = (0 ? (D3DFLOOR_PopFreeHead(*(D3DFloorCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006bb170 = (0 ? (D3DFLOOR_AppendNodeToFreeTail(*(D3DFloorCacheStrc * *)0, *(D3DFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dFloorCache

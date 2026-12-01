@@ -107,6 +107,30 @@ static void D3DSUBTILE_AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSub
     pCache->pFreeTail = pNode;
 }
 
+static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
+    D3DSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return 0;
+    }
+
+    D3DSubtileCacheNodeStrc* pNewFreeHead = pNode->pNext;
+    pCache->pFreeHead = pNewFreeHead;
+    if (pNewFreeHead) {
+      pNewFreeHead->pPrev = 0;
+    } else {
+      pCache->pFreeTail = 0;
+    }
+
+    pNode->pNext = 0;
+    pNode->pPrev = 0;
+    return pNode;
+}
+
+// Out-of-line copy of D3DSUBTILE_PopFreeHeadInline. Unreferenced in 1.14d.
+static D3DSubtileCacheNodeStrc * D3DSUBTILE_PopFreeHead(D3DSubtileCacheStrc * pCache) {
+    return D3DSUBTILE_PopFreeHeadInline(pCache);
+}
+
 D3DSubtileCacheNodeStrc * __fastcall D3DSUBTILE_RemoveNodeByIndex(D3DSubtileCacheStrc * pCache, int nIndex) {
     D3DSubtileCacheNodeStrc* pNextNode;
     D3DSubtileCacheNodeStrc* pUsedHead = pCache->pUsedHead;
@@ -322,25 +346,6 @@ void __fastcall D3DSUBTILE_Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAl
     }
 }
 
-static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
-    D3DSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
-    if (!pNode) {
-      return 0;
-    }
-
-    D3DSubtileCacheNodeStrc* pNewFreeHead = pNode->pNext;
-    pCache->pFreeHead = pNewFreeHead;
-    if (pNewFreeHead) {
-      pNewFreeHead->pPrev = 0;
-    } else {
-      pCache->pFreeTail = 0;
-    }
-
-    pNode->pNext = 0;
-    pNode->pPrev = 0;
-    return pNode;
-}
-
 static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxNodes) {
       return 0;
@@ -369,5 +374,6 @@ int32_t __fastcall D3DSUBTILE_EnsureAvailableNode(D3DSubtileCacheStrc * pCache) 
     return nAllocResult;
 }
 
+static void * keep_006baba0 = (0 ? (D3DSUBTILE_PopFreeHead(*(D3DSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006bab50 = (0 ? (D3DSUBTILE_AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dSubtileCache

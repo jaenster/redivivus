@@ -154,6 +154,27 @@
       ]
     },
     {
+      "name": "D3DFLOOR_PopFreeHead",
+      "address": "006bb1c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bb1c0"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "D3DFLOOR_PopFreeHead"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "D3DFLOOR_RemoveNodeByIndex",
       "address": "006bb1f0",
       "lines": [
