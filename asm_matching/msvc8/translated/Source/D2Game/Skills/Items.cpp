@@ -50,108 +50,73 @@ static int32_t __stdcall SKILLITEMS_ApplyPercentWithMinimum(int32_t nValue, int3
     return iVar1;
 }
 
-// Rolls 1-3 staff mod skills. Classic: tier-based (5 skills per tier). Expansion: type-restricted (skill.itypea1 must match item). Skill level: [1, 3]. Applies via STATLIST_AddStatValue(UNITSTAT_item_singleskill).
-eD2Skills __stdcall ITEMMOD_RollStaffModSkills(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillBaseId) {
-    int32_t dwUnitGUID;
-    uint32_t nPickedSkillId;
-    uint32_t anSkillIds[4];
-    eD2UnitType eUnitType;
-    anSkillIds[0] = -1;
-    anSkillIds[1] = -1;
-    anSkillIds[2] = -1;
-    D2SeedStrc* pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-    uint32_t sSeed = D2_SeedRoll(pItemSeed);
-    int nSeedMod100 = sSeed % 100;
-    if (nSeedMod100 > 0x5a) {
-      anSkillIds[3] = 3;
+// Rolls 1-3 staff mod skills for classic (version 0) items: base tier from the item level, 5 skills per tier, never Poison Dagger or a repeat. Skill level: [1, 3]. Applies via STATLIST_AddStatValue(UNITSTAT_item_singleskill).
+void __stdcall ITEMMOD_RollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill) {
+    int anSkillIds[3] = { -1, -1, -1 };
+    int nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
+    int nSkillCount;
+    if (nRoll > 90) {
+      nSkillCount = 3;
+    } else if (nRoll > 70) {
+      nSkillCount = 2;
+    } else if (nRoll > 30) {
+      nSkillCount = 1;
     } else {
-      if (nSeedMod100 > 0x46) {
-        anSkillIds[3] = 2;
-      } else {
-        if (nSeedMod100 <= 0x1e) {
-          return (eD2Skills)(sSeed * 0x51eb851f);
-        }
-
-        anSkillIds[3] = 1;
-      }
+      return;
     }
 
-    eD2Skills eSkillTierCount = SKILL_Kick;
-    if ((int)eSkill > 0x18) {
-      eSkillTierCount = SKILL_LeftHandThrow;
-    } else {
-      if ((int)eSkill > 0x12) {
-        eSkillTierCount = SKILL_Unsummon;
-      } else {
-        if ((int)eSkill > 0xb) {
-          eSkillTierCount = SKILL_Throw;
-        }
-      }
+    int nBaseTier = 1;
+    if (nItemLevel > 24) {
+      nBaseTier = 4;
+    } else if (nItemLevel > 18) {
+      nBaseTier = 3;
+    } else if (nItemLevel > 11) {
+      nBaseTier = 2;
     }
 
-    eD2Skills iSkillRollSlot = SKILL_Attack;
-    if (anSkillIds[3]) {
-      D2StatListExStrc* pStatsEx;
+    for (int nSlot = 0; nSlot < nSkillCount; ++nSlot) {
+      nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
+      int nTier = nBaseTier;
+      if (nRoll > 80) {
+        nTier = nBaseTier + 1;
+      } else if (nRoll <= 30) {
+        if (nRoll > 10) {
+          nTier = nBaseTier - 1;
+        } else {
+          nTier = nBaseTier - 2;
+        }
+      }
+
+      int nSkillTier = nTier;
+      if (nSkillTier < 1) {
+        nSkillTier = 1;
+      }
+
+      int nPickedSkill;
       do {
-        pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-        sSeed = D2_SeedRoll(pItemSeed);
-        nSeedMod100 = sSeed % 100;
-        if (nSeedMod100 > 0x50) {
-          eSkill = eSkillTierCount + SKILL_Kick;
-        } else {
-          eSkill = eSkillTierCount;
-          if (nSeedMod100 <= 0x1e) {
-            if (nSeedMod100 > 0xa) {
-              eSkill = eSkillTierCount - SKILL_Kick;
-            } else {
-              eSkill = eSkillTierCount - SKILL_Throw;
-            }
-          }
-        }
-        if ((int)eSkill < 1) {
-          eSkill = SKILL_Kick;
-        }
+        const int nSkillRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 5;
+        nPickedSkill = nClassFirstSkill + 5 * (nSkillTier - 1) + nSkillRoll;
+      } while (nPickedSkill == SKILL_PoisonDagger || nPickedSkill == anSkillIds[0] || nPickedSkill == anSkillIds[1] || nPickedSkill == anSkillIds[2]);
+      anSkillIds[nSlot] = nPickedSkill;
 
-        do {
-          do {
-            pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-            sSeed = D2_SeedRoll(pItemSeed);
-            nPickedSkillId = sSeed + (eSkill - (int)(sSeed / 5) - 1) * 5 + nSkillBaseId;
-          } while (nPickedSkillId == 0x49);
-        } while (nPickedSkillId == anSkillIds[0] || nPickedSkillId == anSkillIds[1] || nPickedSkillId == anSkillIds[2]);
+      int nSkillLevel = 1;
+      nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
+      if (nRoll >= 90) {
+        nSkillLevel = 3;
+      } else if (nRoll >= 60) {
+        nSkillLevel = 2;
+      }
 
-        anSkillIds[iSkillRollSlot] = nPickedSkillId;
-        eSkill = SKILL_Kick;
-        pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-        sSeed = D2_SeedRoll(pItemSeed);
-        nSeedMod100 = sSeed % 100;
-        if (nSeedMod100 >= 0x5a) {
-          eSkill = SKILL_Unsummon;
-        } else {
-          if (nSeedMod100 >= 0x3c) {
-            eSkill = SKILL_Throw;
-          }
-        }
+      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+      if (!pStatsEx) {
+        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pUnit), 0x40, 0, UNIT_ITEM, D2Common::Units::GetGUID(pUnit));
+        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
+      }
 
-        pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
-        if (!pStatsEx) {
-          dwUnitGUID = D2Common::Units::GetGUID(pUnit);
-          eUnitType = UNIT_ITEM;
-          pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pUnit), 0x40, 0, eUnitType, dwUnitGUID); // 1.14d passes the null pStatsEx register here
-          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
-          if (pStatsEx) {
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, eSkill, nPickedSkillId);
-          }
-        } else {
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, eSkill, nPickedSkillId);
-        }
-
-        eSkill = iSkillRollSlot + SKILL_Kick;
-        iSkillRollSlot = eSkill;
-      } while ((int)eSkill < (int)anSkillIds[3]);
+      if (pStatsEx) {
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nPickedSkill);
+      }
     }
-
-    return eSkill;
 }
 
 // Expansion staff mod skill roller. Filters skills by itypea1/itypeb1/itypec1 matching item type. Counts valid, rolls RNG % count, walks to nth skill. Returns skill ID + level [1, 3].
