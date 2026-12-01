@@ -1256,29 +1256,18 @@ static int __stdcall DRLGOUTDOOR_GetSecondaryFloorGridFlags(D2LvlSubTxt * pLvlSu
 
 // Paste preset units from a LvlSub definition into the active outdoor room. Converts bounds to world coordinates, then for each preset check if it falls inside the sub-rect and spawn a new preset unit offset into the room’s local space.
 static void __stdcall DRLGOUTDOOR_CopyPresetUnitsFromSubTxt(int32_t roomX, int32_t roomY, D2DrlgWallLayerGridsStrc * pRoomCtx, D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSub, int * pRect) {
-    D2PresetUnitStrc* pCurrentPreset;
-    int presetY1;
-    int rectX0 = *pRect;
-    int rectY0 = pRect[1];
-    int rectX1 = pRect[2];
-    int rectY1 = pRect[3];
-    int worldYBase = roomX;
-    int worldXBase = roomY;
-    Transform::CoordsRoomToWorld(&worldYBase, &worldXBase);
-    Transform::CoordsRoomToWorld(&rectX0, &rectY0);
-    Transform::CoordsRoomToWorld(&rectX1, &rectY1);
-    int presetY0 = rectY0;
-    int presetX0 = rectX0;
-    for (pCurrentPreset = pLvlSub->pDrlgFile->pPresetUnit; pCurrentPreset; pCurrentPreset = pCurrentPreset->pPresetUnitNext) {
-      int presetX1;
-      presetX1 = pCurrentPreset->nPosX;
-      if (presetX1 > presetX0) {
-        presetY1 = pCurrentPreset->nPosY;
-        if (presetY1 > presetY0 && presetX1 < rectX1 + presetX0 && presetY1 < rectY1 + presetY0) {
-          DrlgRoom::AllocPresetUnit(pRoomCtx->pRoomEx, pMemory, pCurrentPreset->eType, pCurrentPreset->nClassId, pCurrentPreset->nMode, presetX1 - presetX0 + worldYBase, presetY1 - presetY0 + worldXBase);
-          presetX0 = rectX0;
-          presetY0 = rectY0;
-        }
+    int nSubX = roomX;
+    int nSubY = roomY;
+    int nMinX = pRect[0];
+    int nMinY = pRect[1];
+    int nSizeX = pRect[2];
+    int nSizeY = pRect[3];
+    Transform::CoordsRoomToWorld(&nSubX, &nSubY);
+    Transform::CoordsRoomToWorld(&nMinX, &nMinY);
+    Transform::CoordsRoomToWorld(&nSizeX, &nSizeY);
+    for (D2PresetUnitStrc* pPresetUnit = pLvlSub->pDrlgFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
+      if (pPresetUnit->nPosX > nMinX && pPresetUnit->nPosY > nMinY && pPresetUnit->nPosX < nMinX + nSizeX && pPresetUnit->nPosY < nMinY + nSizeY) {
+        DrlgRoom::AllocPresetUnit(pRoomCtx->pRoomEx, pMemory, pPresetUnit->eType, pPresetUnit->nClassId, pPresetUnit->nMode, nSubX + pPresetUnit->nPosX - nMinX, nSubY + pPresetUnit->nPosY - nMinY);
       }
     }
 }
