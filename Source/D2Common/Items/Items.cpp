@@ -2056,10 +2056,13 @@ uint32_t __stdcall ITEMS_GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc 
     D2UnitStrc* pCarriedItem;
     BOOL bItemNotDisabledOrBroken;
     D2SetItemsTxt* pCurSetItemsTxt;
-    D2InventoryStrc* pUnitInventory = nullptr;
-    if (!(!pUnit || (pItem ? pItem->eUnitType : UNIT_COUNT) != UNIT_ITEM || !pItem->pUnitData.pUnitDataItem || pItem->pUnitData.pUnitDataItem->eQuality != QUALITY_SET)) {
-      pUnitInventory = pUnit->pInventory;
+    if (!pUnit || !pItem) {
+      return 0;
     }
+    if ((GetTypeInline(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem ? pItem->pUnitData.pUnitDataItem->eQuality : 0) != QUALITY_SET) {
+      return 0;
+    }
+    D2InventoryStrc* pUnitInventory = pUnit->pInventory;
     if (!pUnitInventory) {
       return 0;
     }
