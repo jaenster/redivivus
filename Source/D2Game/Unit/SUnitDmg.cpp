@@ -1511,117 +1511,101 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
 // Core server-side damage-application routine. Validates the attacker can hit the victim (UNITS_CheckIfCanAttackTarget, town/killable rules) then optionally applies defensive reduction, dispatches hit/got-hit unit events, clamps physical damage to current HP, runs life/mana leech, healing, then subtracts total damage from the victim's hitpoints (clamping the sub-256 remainder to 0). Also applies drain (mana/stamina) and status effects: stun, cold, freeze, poison, burning. Sets wResultFlags death bit (2) when HP reaches 0, otherwise schedules HP-regen events for monsters and clears Assassin charge-up states; dispatches death events on kill. Mutates pDamage and victim stats in place.
 // 1.14d mac: 0027d0d5
 void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t bApplyDefenseReduction, D2DamageStrc * pDamage) {
-    bool bIsInTown;
-    D2RoomStrc* pRoom;
-    D2MonStatsTxt* pMonStats;
-    int nDamageOrHp;
-    uint32_t eEventType;
-    eD2UnitType eVictimType;
-    eD2UnitType eAttackerType; // was kept in the pVictim parameter slot
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = pVictim;
-    uint32_t bCanAttack;
-    bCanAttack = SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pVictim);
-    if (!bCanAttack && !(pDamage->dwHitFlags & 0x1000U) || (pRoom = D2Common::Units::UNITS_GetRoom(pVictim) , !pRoom)) {
+    if (!SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pVictim) && !(pDamage->dwHitFlags & 0x1000U)) {
       pDamage->wResultFlags &= 0xfffc;
       return;
     }
-
-    pRoom = D2Common::Units::UNITS_GetRoom(pVictim);
-    BOOL bIsInTownOrKillable;
-    bIsInTownOrKillable = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bIsInTownOrKillable && (!pUnit || pUnit->eUnitType != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId) , !pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])))) {
-      pDamage->wResultFlags &= 0xfffd;
+    if (!D2Common::Units::UNITS_GetRoom(pVictim)) {
+      pDamage->wResultFlags &= 0xfffc;
       return;
     }
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pVictim))) {
+      if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+        pDamage->wResultFlags &= 0xfffd;
+        return;
+      }
+
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      if (!pMonStatsTxt || !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+        pDamage->wResultFlags &= 0xfffd;
+        return;
+      }
+    }
+
+    eD2UnitType eAttackerType;
     if (!pUnit) {
       eAttackerType = UNIT_COUNT;
     } else {
       eAttackerType = pUnit->eUnitType;
     }
-    if (!pUnit_00) {
+
+    eD2UnitType eVictimType;
+    if (!pVictim) {
       eVictimType = UNIT_COUNT;
     } else {
-      eVictimType = pUnit_00->eUnitType;
-      if (eVictimType == UNIT_MONSTER) {
-        bIsInTownOrKillable = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit_00->nClassId, killable);
-        if (!bIsInTownOrKillable) {
-          return;
-        }
+      eVictimType = pVictim->eUnitType;
+      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pVictim->nClassId, killable)) {
+        return;
       }
     }
 
-    bIsInTownOrKillable = SUnit::CheckForModeZeroDeath(pUnit_00);
-    if (bIsInTownOrKillable) {
+    if (SUnit::CheckForModeZeroDeath(pVictim)) {
       return;
     }
 
-    D2Common::Units::StoreLastAttacker(pUnit_00, pUnit);
+    D2Common::Units::StoreLastAttacker(pVictim, pUnit);
     if (bApplyDefenseReduction) {
-      DAMAGE_ApplyDefensiveReduction(pGame, pUnit, pUnit_00, pDamage);
+      DAMAGE_ApplyDefensiveReduction(pGame, pUnit, pVictim, pDamage);
     }
     if (!(pDamage->wResultFlags & 0x20U) && pDamage->wResultFlags & 1U) {
       if (bApplyDefenseReduction) {
-        if (!(pDamage->dwHitFlags & 0x20U)) {
-          goto clamp_and_apply_damage;
-        }
-        if (!(pDamage->dwHitFlags & 0x80)) {
-          SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 6, pUnit, pUnit_00, pDamage);
-        }
+        if (pDamage->dwHitFlags & 0x20U) {
+          if (!(pDamage->dwHitFlags & 0x80)) {
+            SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 6, pUnit, pVictim, pDamage);
+          }
 
-        eEventType = 2;
+          SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 2, pVictim, pUnit, pDamage);
+        }
       } else {
-        SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 5, pUnit, pUnit_00, pDamage);
-        eEventType = 1;
+        SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 5, pUnit, pVictim, pDamage);
+        SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 1, pVictim, pUnit, pDamage);
       }
-
-      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, eEventType, pUnit_00, pUnit, pDamage);
     }
 
-    clamp_and_apply_damage:
-    nDamageOrHp = pDamage->dwPhysDamage;
-    int32_t nCurrentHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-    if (nDamageOrHp >= nCurrentHp) {
-      nDamageOrHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-    }
-
-    pDamage->dwPhysDamage = nDamageOrHp;
-    DAMAGE_ApplyLifeAndManaLeech(pGame, pUnit_00, pUnit, pDamage);
+    const int nPhysDamage = pDamage->dwPhysDamage;
+    pDamage->dwPhysDamage = nPhysDamage < D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) ? nPhysDamage : D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
+    DAMAGE_ApplyLifeAndManaLeech(pGame, pVictim, pUnit, pDamage);
     if (eAttackerType == UNIT_MONSTER && pDamage->wResultFlags & 1) {
       Monsters::MONSTER_DispatchUModOnAttack(pGame, pUnit);
     }
 
-    DAMAGE_ApplyHealingToUnit(pDamage->dwAbsLife, pUnit_00);
-    DAMAGE_ApplyLifeDamage(pUnit_00, pDamage->dwDmgTotal);
-
-    DAMAGE_DrainManaFromUnit(pDamage->dwManaLeech, pUnit_00);
-    DAMAGE_DrainStaminaFromUnit(pDamage->dwStamLeech, pUnit_00);
-    DAMAGE_ApplyStun(pUnit, pDamage->dwStunLen, pUnit_00);
-    DAMAGE_ApplyCold(pUnit, pDamage->dwColdLength, pUnit_00);
-    DAMAGE_ApplyFreeze(pUnit, pDamage->dwFrzLength, pUnit_00);
-    DAMAGE_ApplyPoison(pUnit, pUnit_00, pDamage->dwPoisDamage, pDamage->dwPoisLength);
-    DAMAGE_ApplyBurning(pUnit, pUnit_00, pDamage->dwBurnDmg, pDamage->dwBurnLen);
-    int32_t nNewHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-    if (nNewHp > 0) {
+    DAMAGE_ApplyHealingToUnit(pDamage->dwAbsLife, pVictim);
+    DAMAGE_ApplyLifeDamage(pVictim, pDamage->dwDmgTotal);
+    DAMAGE_DrainManaFromUnit(pDamage->dwManaLeech, pVictim);
+    DAMAGE_DrainStaminaFromUnit(pDamage->dwStamLeech, pVictim);
+    DAMAGE_ApplyStun(pUnit, pDamage->dwStunLen, pVictim);
+    DAMAGE_ApplyCold(pUnit, pDamage->dwColdLength, pVictim);
+    DAMAGE_ApplyFreeze(pUnit, pDamage->dwFrzLength, pVictim);
+    DAMAGE_ApplyPoison(pUnit, pVictim, pDamage->dwPoisDamage, pDamage->dwPoisLength);
+    DAMAGE_ApplyBurning(pUnit, pVictim, pDamage->dwBurnDmg, pDamage->dwBurnLen);
+    if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) > 0) {
       pDamage->wResultFlags &= 0xfffd;
       if (pDamage->dwDmgTotal && eVictimType == UNIT_MONSTER) {
-        nDamageOrHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hpregen, 0);
-        if (nDamageOrHp) {
-          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit_00, UNITEVENTCALLBACK_STATREGEN, 0);
-          GAME::Event::SetEvent(pGame, pUnit_00, 3, pGame->dwGameFrame + 1, 0, 0);
+        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hpregen, 0)) {
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pVictim, UNITEVENTCALLBACK_STATREGEN, 0);
+          GAME::Event::SetEvent(pGame, pVictim, UNITEVENTCALLBACK_STATREGEN, pGame->dwGameFrame + 1, 0, 0);
         }
 
-        SKILLS::SkillAss::SKILLASS_ClearAllChargeUpStates(pUnit_00);
+        SKILLS::SkillAss::SKILLASS_ClearAllChargeUpStates(pVictim);
       }
     } else {
       pDamage->wResultFlags |= 2;
     }
-    if (!(!(pDamage->wResultFlags & 0x20U) && pDamage->wResultFlags & 2U)) {
-      return;
-    }
 
-    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 10, pUnit_00, pUnit, pDamage);
-    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 9, pUnit, pUnit_00, pDamage);
+    if (!(pDamage->wResultFlags & 0x20U) && pDamage->wResultFlags & 2U) {
+      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 10, pVictim, pUnit, pDamage);
+      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 9, pUnit, pVictim, pDamage);
+    }
 }
 
 // @sourcefile .\UNIT\SUnitDmg.cpp
