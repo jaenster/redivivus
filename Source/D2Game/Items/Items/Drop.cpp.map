@@ -1575,6 +1575,30 @@
       ]
     },
     {
+      "name": "ITEM_FindUniqueItemByFileIndex",
+      "address": "00558070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00558070"
+        }
+      ],
+      "namespace": "D2Game::ITEMS::Items::Drop",
+      "calledFunctions": [
+        "ITEM_FindUniqueItemByFileIndex"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "nFileIndex",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "HasQuestItem",
       "address": "00558110",
       "lines": [
@@ -2100,6 +2124,30 @@
         [
           "y",
           "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ITEM_FreeGroundItem",
+      "address": "00558b40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00558b40"
+        }
+      ],
+      "namespace": "D2Game::ITEMS::Items::Drop",
+      "calledFunctions": [
+        "ITEM_FreeGroundItem"
+      ],
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pItem",
+          "EDX:4"
         ]
       ]
     },

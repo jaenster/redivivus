@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10456 = &SKILLITEMS_SetDispatchTableEntry; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10457 = &SKILLITEMS_GetDispatchTableRange; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10458 = &SKILLITEMS_ApplyPercentWithMinimum; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10459 = &ITEMMOD_RollStaffModSkills; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10460 = &STAFFMOD_RollStaffModSkills; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10461 = &StaffMod; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10462 = &ITEMMOD_RollMagicAffixLegacy; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10463 = &HasSufixOrPrefix; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10464 = &ITEMMOD_RollMagicAffix; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10465 = &ITEMMOD_RollMagicAffixVersioned; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10466 = &ITEMMOD_RollMagicAffixVersionedEx; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10467 = &ITEMMOD_GetMaxAffixGroupClassic; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10468 = &GetMaxToRoll; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10469 = &ITEMMOD_SelectMagicAffixVersioned; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10470 = &ITEMMOD_GenerateRareAffixes; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10471 = &RollPrefixes; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10472 = &RollingItem; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10473 = &ITEMMOD_RollRareAffixes; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10474 = &ITEMMOD_GetScrollBookIndex; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10475 = &ITEMMOD_GenerateSetItem; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10476 = &ITEMMOD_GenerateLegacySetItem; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10477 = &ITEMMOD_GenerateSetOrUniqueVersioned; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10478 = &ITEMMOD_GenerateQualityItem; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10479 = &ITEMMOD_RollSuperiorQualityMods; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10480 = &ITEMMOD_ApplyCrudeQuality; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10481 = &ITEMMOD_ApplyCrudeQualityClassic; }
-namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10482 = &ITEMMOD_ApplyCrudeQualityVersioned; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10467 = &SKILLITEMS_SetDispatchTableEntry; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10468 = &SKILLITEMS_GetDispatchTableRange; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10469 = &SKILLITEMS_ApplyPercentWithMinimum; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10470 = &ITEMMOD_RollStaffModSkills; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10471 = &STAFFMOD_RollStaffModSkills; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10472 = &StaffMod; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10473 = &ITEMMOD_RollMagicAffixLegacy; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10474 = &HasSufixOrPrefix; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10475 = &ITEMMOD_RollMagicAffix; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10476 = &ITEMMOD_RollMagicAffixVersioned; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10477 = &ITEMMOD_RollMagicAffixVersionedEx; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10478 = &ITEMMOD_GetMaxAffixGroupClassic; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10479 = &GetMaxToRoll; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10480 = &ITEMMOD_SelectMagicAffixVersioned; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10481 = &ITEMMOD_GenerateRareAffixes; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10482 = &RollPrefixes; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10483 = &RollingItem; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10484 = &ITEMMOD_RollRareAffixes; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10485 = &ITEMMOD_GetScrollBookIndex; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10486 = &ITEMMOD_GenerateSetItem; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10487 = &ITEMMOD_GenerateLegacySetItem; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10488 = &ITEMMOD_GenerateSetOrUniqueVersioned; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10489 = &ITEMMOD_GenerateQualityItem; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10490 = &ITEMMOD_RollSuperiorQualityMods; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10491 = &ITEMMOD_ApplyCrudeQuality; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10492 = &ITEMMOD_ApplyCrudeQualityClassic; }
+namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10493 = &ITEMMOD_ApplyCrudeQualityVersioned; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_SetDispatchTableEntry", ::D2Game::SKILLS::Items::d2lua_ov_10456, "nppnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_GetDispatchTableRange", ::D2Game::SKILLS::Items::d2lua_ov_10457, "nnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_ApplyPercentWithMinimum", ::D2Game::SKILLS::Items::d2lua_ov_10458, "nnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10459, "nwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10460, "vwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_10461, "vwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_10462, "nwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_10463, "nnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffix", ::D2Game::SKILLS::Items::d2lua_ov_10464, "nwnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10465, "nwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersionedEx", ::D2Game::SKILLS::Items::d2lua_ov_10466, "nwnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GetMaxAffixGroupClassic", ::D2Game::SKILLS::Items::d2lua_ov_10467, "nnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.GetMaxToRoll", ::D2Game::SKILLS::Items::d2lua_ov_10468, "nnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_SelectMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10469, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10470, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.RollPrefixes", ::D2Game::SKILLS::Items::d2lua_ov_10471, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.RollingItem", ::D2Game::SKILLS::Items::d2lua_ov_10472, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10473, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GetScrollBookIndex", ::D2Game::SKILLS::Items::d2lua_ov_10474, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateSetItem", ::D2Game::SKILLS::Items::d2lua_ov_10475, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateLegacySetItem", ::D2Game::SKILLS::Items::d2lua_ov_10476, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateSetOrUniqueVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10477, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateQualityItem", ::D2Game::SKILLS::Items::d2lua_ov_10478, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollSuperiorQualityMods", ::D2Game::SKILLS::Items::d2lua_ov_10479, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQuality", ::D2Game::SKILLS::Items::d2lua_ov_10480, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityClassic", ::D2Game::SKILLS::Items::d2lua_ov_10481, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10482, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_SetDispatchTableEntry", ::D2Game::SKILLS::Items::d2lua_ov_10467, "nppnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_GetDispatchTableRange", ::D2Game::SKILLS::Items::d2lua_ov_10468, "nnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_ApplyPercentWithMinimum", ::D2Game::SKILLS::Items::d2lua_ov_10469, "nnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10470, "nwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10471, "vwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_10472, "vwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_10473, "nwnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_10474, "nnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffix", ::D2Game::SKILLS::Items::d2lua_ov_10475, "nwnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10476, "nwnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersionedEx", ::D2Game::SKILLS::Items::d2lua_ov_10477, "nwnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GetMaxAffixGroupClassic", ::D2Game::SKILLS::Items::d2lua_ov_10478, "nnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.GetMaxToRoll", ::D2Game::SKILLS::Items::d2lua_ov_10479, "nnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_SelectMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10480, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10481, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.RollPrefixes", ::D2Game::SKILLS::Items::d2lua_ov_10482, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.RollingItem", ::D2Game::SKILLS::Items::d2lua_ov_10483, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10484, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GetScrollBookIndex", ::D2Game::SKILLS::Items::d2lua_ov_10485, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateSetItem", ::D2Game::SKILLS::Items::d2lua_ov_10486, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateLegacySetItem", ::D2Game::SKILLS::Items::d2lua_ov_10487, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateSetOrUniqueVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10488, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_GenerateQualityItem", ::D2Game::SKILLS::Items::d2lua_ov_10489, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollSuperiorQualityMods", ::D2Game::SKILLS::Items::d2lua_ov_10490, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQuality", ::D2Game::SKILLS::Items::d2lua_ov_10491, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityClassic", ::D2Game::SKILLS::Items::d2lua_ov_10492, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10493, "nwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10456, "D2Game.SKILLS.Items.SKILLITEMS_SetDispatchTableEntry", ::D2Game::SKILLS::Items::d2lua_ov_10456, 2, "nppnn", "D2MagicAffixCandidateStrc|D2MagicAffixTxt"),
-    D2LUA_OV(10457, "D2Game.SKILLS.Items.SKILLITEMS_GetDispatchTableRange", ::D2Game::SKILLS::Items::d2lua_ov_10457, 2, "nnnn", ""),
-    D2LUA_OV(10458, "D2Game.SKILLS.Items.SKILLITEMS_ApplyPercentWithMinimum", ::D2Game::SKILLS::Items::d2lua_ov_10458, 2, "nnnn", ""),
-    D2LUA_OV(10459, "D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10459, 2, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(10460, "D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10460, 2, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(10461, "D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_10461, 2, "vwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10462, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_10462, 2, "nwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(10463, "D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_10463, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(10464, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffix", ::D2Game::SKILLS::Items::d2lua_ov_10464, 2, "nwnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(10465, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10465, 2, "nwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(10466, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersionedEx", ::D2Game::SKILLS::Items::d2lua_ov_10466, 2, "nwnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(10467, "D2Game.SKILLS.Items.ITEMMOD_GetMaxAffixGroupClassic", ::D2Game::SKILLS::Items::d2lua_ov_10467, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(10468, "D2Game.SKILLS.Items.GetMaxToRoll", ::D2Game::SKILLS::Items::d2lua_ov_10468, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(10469, "D2Game.SKILLS.Items.ITEMMOD_SelectMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10469, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10470, "D2Game.SKILLS.Items.ITEMMOD_GenerateRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10470, 2, "npw", "D2ItemGenContextStrc|D2UnitStrc"),
-    D2LUA_OV(10471, "D2Game.SKILLS.Items.RollPrefixes", ::D2Game::SKILLS::Items::d2lua_ov_10471, 2, "npw", "D2ItemGenContextStrc|D2UnitStrc"),
-    D2LUA_OV(10472, "D2Game.SKILLS.Items.RollingItem", ::D2Game::SKILLS::Items::d2lua_ov_10472, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10473, "D2Game.SKILLS.Items.ITEMMOD_RollRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10473, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10474, "D2Game.SKILLS.Items.ITEMMOD_GetScrollBookIndex", ::D2Game::SKILLS::Items::d2lua_ov_10474, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10475, "D2Game.SKILLS.Items.ITEMMOD_GenerateSetItem", ::D2Game::SKILLS::Items::d2lua_ov_10475, 2, "npw", "D2ItemGenContextStrc|D2UnitStrc"),
-    D2LUA_OV(10476, "D2Game.SKILLS.Items.ITEMMOD_GenerateLegacySetItem", ::D2Game::SKILLS::Items::d2lua_ov_10476, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(10477, "D2Game.SKILLS.Items.ITEMMOD_GenerateSetOrUniqueVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10477, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10478, "D2Game.SKILLS.Items.ITEMMOD_GenerateQualityItem", ::D2Game::SKILLS::Items::d2lua_ov_10478, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10479, "D2Game.SKILLS.Items.ITEMMOD_RollSuperiorQualityMods", ::D2Game::SKILLS::Items::d2lua_ov_10479, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10480, "D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQuality", ::D2Game::SKILLS::Items::d2lua_ov_10480, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10481, "D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityClassic", ::D2Game::SKILLS::Items::d2lua_ov_10481, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
-    D2LUA_OV(10482, "D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10482, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10467, "D2Game.SKILLS.Items.SKILLITEMS_SetDispatchTableEntry", ::D2Game::SKILLS::Items::d2lua_ov_10467, 2, "nppnn", "D2MagicAffixCandidateStrc|D2MagicAffixTxt"),
+    D2LUA_OV(10468, "D2Game.SKILLS.Items.SKILLITEMS_GetDispatchTableRange", ::D2Game::SKILLS::Items::d2lua_ov_10468, 2, "nnnn", ""),
+    D2LUA_OV(10469, "D2Game.SKILLS.Items.SKILLITEMS_ApplyPercentWithMinimum", ::D2Game::SKILLS::Items::d2lua_ov_10469, 2, "nnnn", ""),
+    D2LUA_OV(10470, "D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10470, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(10471, "D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10471, 2, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(10472, "D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_10472, 2, "vwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10473, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_10473, 2, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(10474, "D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_10474, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(10475, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffix", ::D2Game::SKILLS::Items::d2lua_ov_10475, 2, "nwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(10476, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10476, 2, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(10477, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersionedEx", ::D2Game::SKILLS::Items::d2lua_ov_10477, 2, "nwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(10478, "D2Game.SKILLS.Items.ITEMMOD_GetMaxAffixGroupClassic", ::D2Game::SKILLS::Items::d2lua_ov_10478, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(10479, "D2Game.SKILLS.Items.GetMaxToRoll", ::D2Game::SKILLS::Items::d2lua_ov_10479, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(10480, "D2Game.SKILLS.Items.ITEMMOD_SelectMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10480, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(10481, "D2Game.SKILLS.Items.ITEMMOD_GenerateRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10481, 2, "npw", "D2ItemGenContextStrc|D2UnitStrc"),
+    D2LUA_OV(10482, "D2Game.SKILLS.Items.RollPrefixes", ::D2Game::SKILLS::Items::d2lua_ov_10482, 2, "npw", "D2ItemGenContextStrc|D2UnitStrc"),
+    D2LUA_OV(10483, "D2Game.SKILLS.Items.RollingItem", ::D2Game::SKILLS::Items::d2lua_ov_10483, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10484, "D2Game.SKILLS.Items.ITEMMOD_RollRareAffixes", ::D2Game::SKILLS::Items::d2lua_ov_10484, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10485, "D2Game.SKILLS.Items.ITEMMOD_GetScrollBookIndex", ::D2Game::SKILLS::Items::d2lua_ov_10485, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(10486, "D2Game.SKILLS.Items.ITEMMOD_GenerateSetItem", ::D2Game::SKILLS::Items::d2lua_ov_10486, 2, "npw", "D2ItemGenContextStrc|D2UnitStrc"),
+    D2LUA_OV(10487, "D2Game.SKILLS.Items.ITEMMOD_GenerateLegacySetItem", ::D2Game::SKILLS::Items::d2lua_ov_10487, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(10488, "D2Game.SKILLS.Items.ITEMMOD_GenerateSetOrUniqueVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10488, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10489, "D2Game.SKILLS.Items.ITEMMOD_GenerateQualityItem", ::D2Game::SKILLS::Items::d2lua_ov_10489, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10490, "D2Game.SKILLS.Items.ITEMMOD_RollSuperiorQualityMods", ::D2Game::SKILLS::Items::d2lua_ov_10490, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10491, "D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQuality", ::D2Game::SKILLS::Items::d2lua_ov_10491, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10492, "D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityClassic", ::D2Game::SKILLS::Items::d2lua_ov_10492, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
+    D2LUA_OV(10493, "D2Game.SKILLS.Items.ITEMMOD_ApplyCrudeQualityVersioned", ::D2Game::SKILLS::Items::d2lua_ov_10493, 2, "nwp", "D2UnitStrc|D2ItemGenContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_Items = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

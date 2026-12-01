@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13249 = &D2QSQUEUE_Initialize; }
-namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13250 = static_cast<void (__fastcall *)(D2QSQueueStrc *)>(&Free); }
-namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13251 = &GetAddress; }
-namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13252 = &FOG_EnqueueMessage; }
-namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13253 = &D2QSQUEUE_Dequeue; }
+namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13260 = &D2QSQUEUE_Initialize; }
+namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13261 = static_cast<void (__fastcall *)(D2QSQueueStrc *)>(&Free); }
+namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13262 = &GetAddress; }
+namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13263 = &FOG_EnqueueMessage; }
+namespace Fog::Src::D2QSQueue { constexpr auto d2lua_ov_13264 = &D2QSQUEUE_Dequeue; }
 
-D2LUA_OV_CHECK("Fog.Src.D2QSQueue.D2QSQUEUE_Initialize", ::Fog::Src::D2QSQueue::d2lua_ov_13249, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSQueue.Free", ::Fog::Src::D2QSQueue::d2lua_ov_13250, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSQueue.GetAddress", ::Fog::Src::D2QSQueue::d2lua_ov_13251, "np");
-D2LUA_OV_CHECK("Fog.Src.D2QSQueue.FOG_EnqueueMessage", ::Fog::Src::D2QSQueue::d2lua_ov_13252, "vppn");
-D2LUA_OV_CHECK("Fog.Src.D2QSQueue.D2QSQUEUE_Dequeue", ::Fog::Src::D2QSQueue::d2lua_ov_13253, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSQueue.D2QSQUEUE_Initialize", ::Fog::Src::D2QSQueue::d2lua_ov_13260, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSQueue.Free", ::Fog::Src::D2QSQueue::d2lua_ov_13261, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSQueue.GetAddress", ::Fog::Src::D2QSQueue::d2lua_ov_13262, "np");
+D2LUA_OV_CHECK("Fog.Src.D2QSQueue.FOG_EnqueueMessage", ::Fog::Src::D2QSQueue::d2lua_ov_13263, "vppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSQueue.D2QSQUEUE_Dequeue", ::Fog::Src::D2QSQueue::d2lua_ov_13264, "nppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13249, "Fog.Src.D2QSQueue.D2QSQUEUE_Initialize", ::Fog::Src::D2QSQueue::d2lua_ov_13249, 6, "vp", "D2QSQueueStrc"),
-    D2LUA_OV(13250, "Fog.Src.D2QSQueue.Free", ::Fog::Src::D2QSQueue::d2lua_ov_13250, 6, "vp", "D2QSQueueStrc"),
-    D2LUA_OV(13251, "Fog.Src.D2QSQueue.GetAddress", ::Fog::Src::D2QSQueue::d2lua_ov_13251, 6, "np", "uint32_t"),
-    D2LUA_OV(13252, "Fog.Src.D2QSQueue.FOG_EnqueueMessage", ::Fog::Src::D2QSQueue::d2lua_ov_13252, 6, "vppn", "D2QSQueueStrc|void"),
-    D2LUA_OV(13253, "Fog.Src.D2QSQueue.D2QSQUEUE_Dequeue", ::Fog::Src::D2QSQueue::d2lua_ov_13253, 6, "nppn", "D2QSQueueStrc|void"),
+    D2LUA_OV(13260, "Fog.Src.D2QSQueue.D2QSQUEUE_Initialize", ::Fog::Src::D2QSQueue::d2lua_ov_13260, 6, "vp", "D2QSQueueStrc"),
+    D2LUA_OV(13261, "Fog.Src.D2QSQueue.Free", ::Fog::Src::D2QSQueue::d2lua_ov_13261, 6, "vp", "D2QSQueueStrc"),
+    D2LUA_OV(13262, "Fog.Src.D2QSQueue.GetAddress", ::Fog::Src::D2QSQueue::d2lua_ov_13262, 6, "np", "uint32_t"),
+    D2LUA_OV(13263, "Fog.Src.D2QSQueue.FOG_EnqueueMessage", ::Fog::Src::D2QSQueue::d2lua_ov_13263, 6, "vppn", "D2QSQueueStrc|void"),
+    D2LUA_OV(13264, "Fog.Src.D2QSQueue.D2QSQUEUE_Dequeue", ::Fog::Src::D2QSQueue::d2lua_ov_13264, 6, "nppn", "D2QSQueueStrc|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_D2QSQueue = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

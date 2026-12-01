@@ -307,6 +307,50 @@
       ]
     },
     {
+      "name": "MONSTER_GetDurielUnk",
+      "address": "005a0220",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a0220"
+        }
+      ],
+      "namespace": "D2Game::Monsters::Monsters",
+      "calledFunctions": [
+        "MONSTER_GetDurielUnk"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTER_SetDurielUnk",
+      "address": "005a0240",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a0240"
+        }
+      ],
+      "namespace": "D2Game::Monsters::Monsters",
+      "calledFunctions": [
+        "MONSTER_SetDurielUnk"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ],
+        [
+          "nValue",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "CountActiveUMods",
       "address": "005a0260",
       "lines": [
@@ -327,6 +371,26 @@
       "paramStorage": [
         [
           "pUModList",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTER_GetChampionUMod",
+      "address": "005a0280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a0280"
+        }
+      ],
+      "namespace": "D2Game::Monsters::Monsters",
+      "calledFunctions": [
+        "MONSTER_GetChampionUMod"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
           "ECX:4"
         ]
       ]

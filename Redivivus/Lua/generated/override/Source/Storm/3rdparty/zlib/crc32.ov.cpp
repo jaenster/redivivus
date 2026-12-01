@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13586 = &get_crc_table; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13587 = &crc32_little; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13588 = &crc32_big; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13589 = &gf2_matrix_times; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13590 = &gf2_matrix_square; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13591 = &crc32_combine_; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13592 = &crc32_combine; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13593 = &crc32_combine64; }
-namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13594 = &crc32; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13597 = &get_crc_table; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13598 = &crc32_little; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13599 = &crc32_big; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13600 = &gf2_matrix_times; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13601 = &gf2_matrix_square; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13602 = &crc32_combine_; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13603 = &crc32_combine; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13604 = &crc32_combine64; }
+namespace Storm::_3rdparty::zlib::crc32 { constexpr auto d2lua_ov_13605 = &crc32; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.get_crc_table", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13586, "p");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_little", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13587, "npnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_big", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13588, "nnpn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.gf2_matrix_times", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13589, "nnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.gf2_matrix_square", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13590, "vpp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_combine_", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13591, "nnnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_combine", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13592, "nnnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_combine64", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13593, "nnnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13594, "nnpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.get_crc_table", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13597, "p");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_little", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13598, "npnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_big", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13599, "nnpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.gf2_matrix_times", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13600, "nnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.gf2_matrix_square", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13601, "vpp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_combine_", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13602, "nnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_combine", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13603, "nnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32_combine64", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13604, "nnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.crc32.crc32", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13605, "nnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13586, "Storm._3rdparty.zlib.crc32.get_crc_table", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13586, 6, "p", "uint32_t"),
-    D2LUA_OV(13587, "Storm._3rdparty.zlib.crc32.crc32_little", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13587, 6, "npnn", "uint8_t"),
-    D2LUA_OV(13588, "Storm._3rdparty.zlib.crc32.crc32_big", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13588, 6, "nnpn", "uint8_t"),
-    D2LUA_OV(13589, "Storm._3rdparty.zlib.crc32.gf2_matrix_times", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13589, 6, "nnp", "uint32_t"),
-    D2LUA_OV(13590, "Storm._3rdparty.zlib.crc32.gf2_matrix_square", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13590, 6, "vpp", "uint32_t|uint32_t"),
-    D2LUA_OV(13591, "Storm._3rdparty.zlib.crc32.crc32_combine_", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13591, 6, "nnnn", ""),
-    D2LUA_OV(13592, "Storm._3rdparty.zlib.crc32.crc32_combine", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13592, 6, "nnnn", ""),
-    D2LUA_OV(13593, "Storm._3rdparty.zlib.crc32.crc32_combine64", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13593, 6, "nnnn", ""),
-    D2LUA_OV(13594, "Storm._3rdparty.zlib.crc32.crc32", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13594, 6, "nnpn", "uint8_t"),
+    D2LUA_OV(13597, "Storm._3rdparty.zlib.crc32.get_crc_table", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13597, 6, "p", "uint32_t"),
+    D2LUA_OV(13598, "Storm._3rdparty.zlib.crc32.crc32_little", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13598, 6, "npnn", "uint8_t"),
+    D2LUA_OV(13599, "Storm._3rdparty.zlib.crc32.crc32_big", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13599, 6, "nnpn", "uint8_t"),
+    D2LUA_OV(13600, "Storm._3rdparty.zlib.crc32.gf2_matrix_times", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13600, 6, "nnp", "uint32_t"),
+    D2LUA_OV(13601, "Storm._3rdparty.zlib.crc32.gf2_matrix_square", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13601, 6, "vpp", "uint32_t|uint32_t"),
+    D2LUA_OV(13602, "Storm._3rdparty.zlib.crc32.crc32_combine_", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13602, 6, "nnnn", ""),
+    D2LUA_OV(13603, "Storm._3rdparty.zlib.crc32.crc32_combine", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13603, 6, "nnnn", ""),
+    D2LUA_OV(13604, "Storm._3rdparty.zlib.crc32.crc32_combine64", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13604, 6, "nnnn", ""),
+    D2LUA_OV(13605, "Storm._3rdparty.zlib.crc32.crc32", ::Storm::_3rdparty::zlib::crc32::d2lua_ov_13605, 6, "nnpn", "uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_crc32 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

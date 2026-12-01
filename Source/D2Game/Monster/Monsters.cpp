@@ -653,8 +653,8 @@ uint32_t __fastcall CheckMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType) 
     return (uint32_t)((pUnit->pUnitData.pUnitDataMonster->eMonsterType & eMonsterType) != 0);
 }
 
-// 1.14d mac: 001e3436
-void __fastcall MONSTER_SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
+// MONSTER_SetMonsterDataFlags as SERVER_SpawnMonster expands it.
+static inline void MONSTER_SetMonsterDataFlagsInline(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
     if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
       return;
     }
@@ -671,6 +671,23 @@ void __fastcall MONSTER_SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMa
     pMonDataPtr->eMonsterType &= ~nFlagMask;
 }
 
+// MONSTER_SetMonsterDataField0x26 as SERVER_SpawnMonster expands it.
+static inline void MONSTER_SetBossNoInline(D2UnitStrc * pUnit, int16_t nBossNo) {
+    if (::D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+      return;
+    }
+
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    if (pMonsterData) {
+      pMonsterData->nBossNo = nBossNo;
+    }
+}
+
+// 1.14d mac: 001e3436
+void __fastcall MONSTER_SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
+    MONSTER_SetMonsterDataFlagsInline(pUnit, nFlagMask, nFlagValue);
+}
+
 // 2022.01.09 - dzik
 // 1.14d mac: 001e3465
 int16_t __fastcall GetBossNo(D2UnitStrc * pUnit) {
@@ -682,11 +699,23 @@ int16_t __fastcall GetBossNo(D2UnitStrc * pUnit) {
 }
 
 void __fastcall MONSTER_SetMonsterDataField0x26(D2UnitStrc * pUnit, int16_t nBossNo) {
+    MONSTER_SetBossNoInline(pUnit, nBossNo);
+}
+
+static int __fastcall MONSTER_GetDurielUnk(D2UnitStrc * pUnit) {
+    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+      return 0;
+    }
+
+    return pUnit->pUnitData.pUnitDataMonster->nDurielUnk;
+}
+
+static void __fastcall MONSTER_SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
     if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->nBossNo = nBossNo;
+    pUnit->pUnitData.pUnitDataMonster->nDurielUnk = nValue;
 }
 
 int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
@@ -701,6 +730,34 @@ int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
     } while (nCount < 9);
 
     return 9;
+}
+
+int32_t __fastcall MONSTER_GetChampionUMod(D2UnitStrc * pUnit) {
+    if (!(::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr)) {
+      return 0;
+    }
+
+    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    if (!(pMonData->eMonsterType & MONTYPE_CHAMPION)) {
+      return 0;
+    }
+
+    for (int nSlot = 0; nSlot < (int)_countof(pMonData->MonUModList); nSlot++) {
+      if (!pMonData->MonUModList[nSlot]) {
+        return 0;
+      }
+
+      D2MonUModTxt* pMonUModTxt = pMonData->MonUModList[nSlot] < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[pMonData->MonUModList[nSlot]] : nullptr;
+      if (!pMonUModTxt) {
+        return 0;
+      }
+
+      if (pMonUModTxt->champion) {
+        return pMonData->MonUModList[nSlot];
+      }
+    }
+
+    return 0;
 }
 
 static void __stdcall MONSTER_AddEnchantmentToList(uint8_t byEnchantId, D2UnitStrc * pUnit) {
@@ -1221,6 +1278,9 @@ static void __stdcall MONSTER_SpawnMinionsForBoss(D2RoomCoordListStrc * pCoordLi
       }
     }
 }
+
+static void * keep_005a0220 = (0 ? (MONSTER_GetDurielUnk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005a0240 = (0 ? (MONSTER_SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters
 
@@ -3429,106 +3489,73 @@ D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
 }
 
 // Server-side monster spawn with modifiers. Creates the unit via SERVER_SpawnMonsterInternal, then sets champion/super-unique type flags, copies the 9-byte MonUMod enchantment list from mods into the monster data, applies enchantments (UMOD_ApplyEnchantmentsToMonster), seeds the name (nNameSeed), and applies AuraEnchanted if any mod is 0x1e (aura-enchanted). For super uniques, stores nBossNo and attaches the appropriate quest to the unit by SuperUnique id (Countess->ForgottenTower, Council->BlackenedTemple, Chaos bosses->TerrorsEnd, Cow King, Siege boss, Ancients, Nihlathak, etc.). Returns the spawned unit or NULL.
-D2UnitStrc * __fastcall SERVER_SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, eD2SuperUniqueId nSuperUniqueId, char * mods) {
+D2UnitStrc * __fastcall SERVER_SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods) {
     D2UnitStrc* pUnit = SERVER_SpawnMonsterInternal(nClassId, pGame, pRoom, nullptr, nX, nY, nGUID, 1);
     if (!pUnit) {
       return nullptr;
     }
-    if (pUnit->eUnitType != UNIT_MONSTER) {
-      return pUnit;
-    }
+    if (::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      uint8_t* pUModList = pMonsterData ? pMonsterData->MonUModList : nullptr;
+      if (pUModList) {
+        MONSTER_SetMonsterDataFlagsInline(pUnit, MONTYPE_CHAMPION, bIsChampion);
+        BOOL bAuraEnchanted = FALSE;
+        for (int nSlot = 0; nSlot < (int)_countof(pMonsterData->MonUModList); nSlot++) {
+          pUModList[nSlot] = mods[nSlot];
+          if (mods[nSlot] == 0x1e) {
+            bAuraEnchanted = TRUE;
+          }
+        }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
-    if (!(pMonsterData && pMonsterData->MonUModList)) {
-      return pUnit;
-    }
-    if (true && pMonsterData) {
-      if (bIsChampion) {
-        pMonsterData->eMonsterType |= 4;
-      } else {
-        pMonsterData->eMonsterType &= 0xfffb;
+        UMOD_ApplyEnchantmentsToMonster(pGame, nullptr, pUnit, 0, 0, 0);
+        if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+          pUnit->pUnitData.pUnitDataMonster->nNameSeed = nSeed;
+        }
+        if (bAuraEnchanted) {
+          Umod::AuraEnchanted(pUnit, 0x1e, 1);
+        }
+        if (bIsSuperUnique) {
+          MONSTER_SetMonsterDataFlagsInline(pUnit, MONTYPE_SUPERUNIQUE, 1);
+          MONSTER_SetBossNoInline(pUnit, nSuperUniqueId);
+          switch (nSuperUniqueId) {
+            case SUPERUNIQUE_THE_COUNTESS:
+              D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+            Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_ForgottenTower);
+            break;
+            case SUPERUNIQUE_NIHLATHAK_BOSS:
+              Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);
+            break;
+            case SUPERUNIQUE_SIEGE_BOSS:
+              D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+            Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
+            break;
+            case SUPERUNIQUE_ANCIENT_BARBARIAN_1:
+
+            case SUPERUNIQUE_ANCIENT_BARBARIAN_2:
+
+            case SUPERUNIQUE_ANCIENT_BARBARIAN_3:
+              Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_RiteOfPassage);
+            break;
+            case SUPERUNIQUE_ISMAIL_VILEHAND:
+
+            case SUPERUNIQUE_GELEB_FLAMEFINGER:
+
+            case SUPERUNIQUE_TOORC_ICEFIST:
+              Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TheBlackenedTemple);
+            break;
+            case SUPERUNIQUE_THE_COW_KING:
+              Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TheSearchForCain);
+            break;
+            case SUPERUNIQUE_INFECTOR_OF_SOULS:
+
+            case SUPERUNIQUE_LORD_DE_SEIS:
+
+            case SUPERUNIQUE_GRAND_VIZIER_OF_CHAOS:
+              Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TerrorsEnd);
+            break;
+          }
+        }
       }
-    }
-
-    pMonsterData->MonUModList[0] = *mods;
-    char byUMod1 = *mods;
-    pMonsterData->MonUModList[1] = mods[1];
-    char byUMod2 = mods[1];
-    pMonsterData->MonUModList[2] = mods[2];
-    char byUMod3 = mods[2];
-    pMonsterData->MonUModList[3] = mods[3];
-    char byUMod4 = mods[3];
-    pMonsterData->MonUModList[4] = mods[4];
-    char byUMod5 = mods[4];
-    pMonsterData->MonUModList[5] = mods[5];
-    char byUMod6 = mods[5];
-    pMonsterData->MonUModList[6] = mods[6];
-    char byUMod7 = mods[6];
-    pMonsterData->MonUModList[7] = mods[7];
-    char byUMod8 = mods[7];
-    pMonsterData->MonUModList[8] = mods[8];
-    char byUMod9 = mods[8];
-    UMOD_ApplyEnchantmentsToMonster(pGame, nullptr, pUnit, 0, 0, 0);
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pUnit->pUnitData.pUnitDataMonster->nNameSeed = nSeed;
-    }
-    if (byUMod9 == '\x1e' || byUMod8 == '\x1e' || byUMod7 == '\x1e' || byUMod6 == '\x1e' || byUMod5 == '\x1e' || byUMod4 == '\x1e' || byUMod3 == '\x1e' || byUMod2 == '\x1e' || byUMod1 == '\x1e') {
-      Umod::AuraEnchanted(pUnit, 0x1e, 1);
-    }
-    if (!bIsSuperUnique) {
-      return pUnit;
-    }
-
-    bool bIsMonsterType = false;
-    if (pUnit->eUnitType == UNIT_MONSTER) {
-      uint16_t* pMonsterTypeFlags;
-      if (pUnit->pUnitData.pUnitDataMonster) {
-        pMonsterTypeFlags = &pUnit->pUnitData.pUnitDataMonster->eMonsterType;
-        *pMonsterTypeFlags |= 2;
-      }
-
-      bIsMonsterType = pUnit->eUnitType == UNIT_MONSTER;
-    }
-    if (bIsMonsterType && pUnit->pUnitData.pUnitDataMonster) {
-      pUnit->pUnitData.pUnitDataMonster->nBossNo = nSuperUniqueId;
-    }
-
-    switch (nSuperUniqueId) {
-      case SUPERUNIQUE_THE_COUNTESS:
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_ForgottenTower);
-      return pUnit;
-      case SUPERUNIQUE_NIHLATHAK_BOSS:
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);
-      return pUnit;
-      case SUPERUNIQUE_SIEGE_BOSS:
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
-      return pUnit;
-      case SUPERUNIQUE_ANCIENT_BARBARIAN_1:
-
-      case SUPERUNIQUE_ANCIENT_BARBARIAN_2:
-
-      case SUPERUNIQUE_ANCIENT_BARBARIAN_3:
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_RiteOfPassage);
-      return pUnit;
-      case SUPERUNIQUE_ISMAIL_VILEHAND:
-
-      case SUPERUNIQUE_GELEB_FLAMEFINGER:
-
-      case SUPERUNIQUE_TOORC_ICEFIST:
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TheBlackenedTemple);
-      return pUnit;
-      case SUPERUNIQUE_THE_COW_KING:
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TheSearchForCain);
-      return pUnit;
-      case SUPERUNIQUE_INFECTOR_OF_SOULS:
-
-      case SUPERUNIQUE_LORD_DE_SEIS:
-
-      case SUPERUNIQUE_GRAND_VIZIER_OF_CHAOS:
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TerrorsEnd);
-      break;
     }
 
     return pUnit;

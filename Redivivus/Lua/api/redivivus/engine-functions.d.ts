@@ -8444,9 +8444,11 @@ export interface NS_D2Game_GAME_Event<T extends Tier> {
     readonly "EVENT_GetDispatchBucketForFrame": EngineFunction<(this: void, eUnitType: number, nUnitGUID: number, pGame: P<T, "SGAMEDATA"> | undefined) => P<T, "D2TimerStrc"> | undefined>;
     readonly "EVENT_GetTimerFrame": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number) => number>;
     readonly "EVENT_GetTimerOrAllocNew": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pTimerQueue: P<T, "D2TimerQueueStrc"> | undefined) => P<T, "D2TimerStrc"> | undefined>;
+    readonly "EVENT_LinkTimerAtHead": EngineFunction<(this: void, ppList: P<T, "D2TimerStrc"> | undefined, pTimer: P<T, "D2TimerStrc"> | undefined) => void>;
     readonly "EVENT_RemoveAndRecycleTimer": EngineFunction<(this: void, pTimer: P<T, "D2TimerStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "EVENT_RemoveCustomTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nfpTimerFunction: P<T, "fpTimerFunctionUnit"> | undefined) => void>;
     readonly "EVENT_RemoveUnitTimersByType": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTimerType: number, nArg1: number) => void>;
+    readonly "EVENT_ReturnTimerToPool": EngineFunction<(this: void, pTimerQueue: P<T, "D2TimerQueueStrc"> | undefined, pTimer: P<T, "D2TimerStrc"> | undefined) => void>;
     readonly "EVENT_TriggerImmediate": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTimerType: number, nArg1: number, nArg2: number) => void>;
     readonly "EVENT_TriggerTimerInternal": EngineFunction<(this: void, nfpTimerFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number, pUnit: U<T> | undefined, nTimerType: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "EVENT_TriggerWithCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTimerType: number, pfnTimer: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
@@ -8659,15 +8661,19 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "ForEachClient": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, fpFunction: P<T, "fpForEachClientFn"> | undefined, pUnit: P<T, "void"> | undefined) => void>;
     readonly "FreeServer": EngineFunction<(this: void) => number>;
     readonly "GAME_CheckIfGameNameExistsSafely": EngineFunction<(this: void, szGameName: P<T, "char"> | undefined) => number>;
+    readonly "GAME_ClearGameToken": EngineFunction<(this: void, nGameToken: number) => void>;
     readonly "GAME_CreateBattleNetGame": EngineFunction<(this: void, szGameName: P<T, "char"> | undefined, szGamePassword: P<T, "char"> | undefined, szGameDescription: P<T, "char"> | undefined, flags: number, bTemplate: number, bReserved: number, bLadder: number, pServerTokenOut: P<T, "uint16_t"> | undefined) => number>;
     readonly "GAME_CreatePlayerMessageThread": EngineFunction<(this: void, nGameToken: number, nClientId: number, szMessageBuffer: P<T, "char"> | undefined) => void>;
     readonly "GAME_CreateSingleplayerGame": EngineFunction<(this: void, nClientId: number, szGameName: P<T, "char"> | undefined, neD2HostGameType: number, ePlayerClass: number, szCharName: P<T, "char"> | undefined, nArena: number, eArenaFlags: number, nTemplate: number, Unknown6: number, Unknown7: number, nDifficulty: number, nLanguageCode: number, arg11: number, arg12: number) => void>;
     readonly "GAME_DestroyGame": EngineFunction<(this: void, nGameToken: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "GAME_FreeActDungeons": RefusedFunction;
     readonly "GAME_FreeUnusedItemsPeriodic": EngineFunction<(this: void, pGamee: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "GAME_GetCycleLastSecond": EngineFunction<(this: void) => number>;
     readonly "GAME_GetQServerListenSocket": EngineFunction<(this: void) => number>;
     readonly "GAME_GetUnusedServerConstant": EngineFunction<(this: void) => number>;
     readonly "GAME_SendNearbyUnitPositions": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
+    readonly "GAME_SendPendingSaveFile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "GAME_SendPlayerVitalStats": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "GAME_SetForcedGameSeed": EngineFunction<(this: void, dwForcedSeed: number) => void>;
     readonly "GAME_SetFrameRate": EngineFunction<(this: void, nFrameRate: number) => void>;
@@ -9039,6 +9045,8 @@ export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "ITEM_FallbackToNormalQuality": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, nModSeedVal: number) => void>;
     readonly "ITEM_FallbackToRareQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pnSeed: P<T, "int"> | undefined) => number>;
     readonly "ITEM_FallbackToSuperiorQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pnSeed: P<T, "int"> | undefined) => number>;
+    readonly "ITEM_FindUniqueItemByFileIndex": EngineFunction<(this: void, pUnit: U<T> | undefined, nFileIndex: number) => U<T> | undefined>;
+    readonly "ITEM_FreeGroundItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEM_FreeItemInventoryAndTimers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_GetTotalMagicFind": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GiveGoldOrDrop": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nGoldAmount: number) => void>;
@@ -9746,6 +9754,7 @@ export interface NS_D2Game_Monster_MonsterMode<T extends Tier> {
     readonly "MONSTERMODE_ApplyDeathAreaDamage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "MONSTERMODE_ConsumeStoredPosition": EngineFunction<(this: void, pX: P<T, "int"> | undefined, pY: P<T, "int"> | undefined, szText: P<T, "char"> | undefined, pMonData: P<T, "D2MonsterPathParamStrc"> | undefined) => void>;
     readonly "MONSTERMODE_GetStoredPosition": EngineFunction<(this: void, pMonData: P<T, "D2MonsterPathParamStrc"> | undefined, pOutStoredX: P<T, "int32_t"> | undefined, pOutStoredY: P<T, "int32_t"> | undefined, pOutStoredFlags: P<T, "uint8_t"> | undefined) => void>;
+    readonly "MONSTERMODE_IsActionFrame": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "MONSTERMODE_Mode10_OnEndFrame_NoOp": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "MONSTERMODE_OnDeath": EngineFunction<(this: void, nDirection: number, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "MONSTERMODE_SetPathOverrides": EngineFunction<(this: void, pPathParam: P<T, "D2MonsterPathParamStrc"> | undefined, nPathType: number, nVelocity: number, nSteps: number) => void>;
@@ -9816,6 +9825,8 @@ export interface NS_D2Game_Monsters<T extends Tier> {
     readonly "MONSTER_DispatchUModOnAttack": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "MONSTER_DispatchUniqueModifiers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pMissile: U<T> | undefined, nEvent: number, pUnit: U<T> | undefined) => void>;
     readonly "MONSTER_GetBossNo": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
+    readonly "MONSTER_GetChampionUMod": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
+    readonly "MONSTER_GetDurielUnk": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "MONSTER_GetHpPercent128": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "MONSTER_GetMinion1MonstatId": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "MONSTER_HandleMinionDeath": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused1: number, dwUnused2: number) => void>;
@@ -9835,6 +9846,7 @@ export interface NS_D2Game_Monsters<T extends Tier> {
     readonly "MONSTER_ScheduleDeathEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nEventId: number, bShouldTrigger: number) => void>;
     readonly "MONSTER_SelectChampionMod": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "MONSTER_SelfResurrect": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused1: number, dwUnused2: number) => void>;
+    readonly "MONSTER_SetDurielUnk": EngineFunction<(this: void, pUnit: U<T> | undefined, nValue: number) => void>;
     readonly "MONSTER_SetElementalDamageFromLevel": EngineFunction<(this: void, pUnit: U<T> | undefined, eUnitStat: number, eStat1: number, eStat2: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "MONSTER_SetMonsterDataField0x26": EngineFunction<(this: void, pUnit: U<T> | undefined, nBossNo: number) => void>;
     readonly "MONSTER_SetMonsterDataFlags": EngineFunction<(this: void, pUnit: U<T> | undefined, nFlagMask: number, nFlagValue: number) => void>;

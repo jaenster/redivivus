@@ -75,6 +75,18 @@ static D2TimerListStrc * EVENT_AllocTimerPool(::SGAMEDATA * pGame) {
     return pPool;
 }
 
+// Links pTimer in front of the timer list *ppList.
+static inline void EVENT_LinkTimerAtHead(D2TimerStrc * * ppList, D2TimerStrc * pTimer) {
+    D2TimerStrc* pHead = *ppList;
+    pTimer->pNextTimerList = pHead;
+    pTimer->pPrevTimerList = nullptr;
+    if (pHead) {
+      pHead->pPrevTimerList = pTimer;
+    }
+
+    *ppList = pTimer;
+}
+
 // Walks timer pools to find a free timer from pFirstList. If all pools are exhausted, allocates a new 600-timer pool via EVENT_AllocTimerPool and chains it to pNextList. Returns a zeroed timer ready for initialization. Pools are never freed until game end.
 static D2TimerStrc * __stdcall EVENT_GetTimerOrAllocNew(::SGAMEDATA * pGame, D2TimerQueueStrc * pTimerQueue) {
     D2TimerListStrc* pNewPool;
@@ -95,6 +107,15 @@ static D2TimerStrc * __stdcall EVENT_GetTimerOrAllocNew(::SGAMEDATA * pGame, D2T
     pPool->pFirstList = pFreeTimer->pNextTimerList;
     memset(pFreeTimer, 0, sizeof(*pFreeTimer));
     return pFreeTimer;
+}
+
+// Returns pTimer to the free list of the queue's first timer pool.
+static inline void EVENT_ReturnTimerToPool(D2TimerQueueStrc * pTimerQueue, D2TimerStrc * pTimer) {
+    D2TimerListStrc* pPool = pTimerQueue->pTimerList;
+    pTimer->pNextTimerList = pPool->pFirstList;
+    pTimer->pPrevTimerList = nullptr;
+    pPool->pFirstList = pTimer;
+    pTimer->nFlags = 2;
 }
 
 // Recycles a timer back to the free pool. Unlinks the timer from three data structures: unit timer list (pNextTimerOnUnit chain), dispatch bucket (pActiveTimersByType[nFrame & 0x3F]), and immediate list (pTimerListByType). Sets flag 0x8 if timer is currently executing (defer removal), otherwise immediately returns to pFirstList free pool.
@@ -145,11 +166,7 @@ static void EVENT_RemoveAndRecycleTimer(D2TimerStrc * pTimer, ::SGAMEDATA * pGam
       }
     }
 
-    D2TimerListStrc* pDVar1 = pGame->pTimerQueue->pTimerList;
-    pTimer->pNextTimerList = pDVar1->pFirstList;
-    pTimer->pPrevTimerList = 0;
-    pDVar1->pFirstList = pTimer;
-    pTimer->nFlags = 2;
+    EVENT_ReturnTimerToPool(pGame->pTimerQueue, pTimer);
 }
 
 // Allocates a timer and attaches it to a unit's timer linked list. Calls EVENT_GetTimerOrAllocNew to obtain a recycled timer, links it via pNextTimerOnUnit (head insertion), and copies the unit's GUID and type to the timer structure. Returns the allocated D2TimerStrc ready for configuration.
@@ -676,5 +693,7 @@ void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ti
 }
 
 static void * keep_00540b70 = (0 ? (EVENT_GetDispatchBucketForFrame(*(eD2UnitType *)0, *(uint32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_00540c10 = (0 ? (EVENT_LinkTimerAtHead(*(D2TimerStrc * * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00540ca0 = (0 ? (EVENT_ReturnTimerToPool(*(D2TimerQueueStrc * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Event

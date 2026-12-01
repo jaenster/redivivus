@@ -381,6 +381,26 @@
       ]
     },
     {
+      "name": "MONSTERMODE_IsActionFrame",
+      "address": "005a64f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a64f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::MonsterMode",
+      "calledFunctions": [
+        "MONSTERMODE_IsActionFrame"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "MONSTERMODE_OnDeath",
       "address": "005a6520",
       "lines": [

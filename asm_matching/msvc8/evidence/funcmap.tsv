@@ -7152,6 +7152,7 @@ start	end	name	tu	symbol	method	detail
 0052c570	0052c5a5	D2Game::GAME::Server::LeaveHackPlayer	Source/D2Game/Game/Server	?LeaveHackPlayer@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@IPADH@Z	sourcemap	sourcemap Server.cpp.map
 0052c5b0	0052c68b	D2Game::GAME::Server::STRING_CheckIfPlayerNameDoNotContainForbidenChars	Source/D2Game/Game/Server	?STRING_CheckIfPlayerNameDoNotContainForbidenChars@Server@GAME@D2Game@@YAIPADH@Z	sourcemap	sourcemap Server.cpp.map
 0052c690	0052c7b7	D2Game::GAME::Server::NET_D2GS_SERVER_IsValidChecks	Source/D2Game/Game/Server	?NET_D2GS_SERVER_IsValidChecks@Server@GAME@D2Game@@YIHHGEPADI0PAIE1111I@Z	sourcemap	sourcemap Server.cpp.map
+0052c7c0	0052c7f0	D2Game::GAME::Server::GAME_ClearGameToken	Source/D2Game/Game/Server	?GAME_ClearGameToken@Server@GAME@D2Game@@YAXI@Z	sourcemap	sourcemap Server.cpp.map
 0052c7f0	0052c8db	D2Game::GAME::Server::GAME_DestroyGame	Source/D2Game/Game/Server	?GAME_DestroyGame@Server@GAME@D2Game@@YIXIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052c8e0	0052c8f1	D2Game::GAME::Server::NET_IsClientAllowedToLeave	Source/D2Game/Game/Server	?NET_IsClientAllowedToLeave@Server@GAME@D2Game@@YIII@Z	sourcemap	sourcemap Server.cpp.map
 0052c900	0052ca0c	D2Game::GAME::Server::SavePlayerOnCleanUp	Source/D2Game/Game/Server	?SavePlayerOnCleanUp@Server@GAME@D2Game@@YIXPAUD2ClientStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
@@ -7168,6 +7169,7 @@ start	end	name	tu	symbol	method	detail
 0052d0f0	0052d152	D2Game::GAME::Server::SetSomeRoomFlags	Source/D2Game/Game/Server	?SetSomeRoomFlags@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2RoomStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d160	0052d237	D2Game::GAME::Server::InitNewRooms	Source/D2Game/Game/Server	?InitNewRooms@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d240	0052d2db	D2Game::GAME::Server::CleanupIdleRooms	Source/D2Game/Game/Server	?CleanupIdleRooms@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
+0052d2e0	0052d307	D2Game::GAME::Server::GAME_FreeActDungeons	Source/D2Game/Game/Server	?GAME_FreeActDungeons@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d310	0052d341	D2Game::GAME::Server::GAME_FreeUnusedItemsPeriodic	Source/D2Game/Game/Server	?GAME_FreeUnusedItemsPeriodic@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d350	0052d434	D2Game::GAME::Server::CheckClientTimeouts	Source/D2Game/Game/Server	?CheckClientTimeouts@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@PAH@Z	sourcemap	sourcemap Server.cpp.map
 0052d440	0052d717	D2Game::GAME::Server::UpdateClients	Source/D2Game/Game/Server	?UpdateClients@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
@@ -7208,6 +7210,7 @@ start	end	name	tu	symbol	method	detail
 0052e0f0	0052e0f9	D2Game::GAME::Server::QSERVER_HasActiveTaskQueue	Source/D2Game/Game/Server	?QSERVER_HasActiveTaskQueue@Server@GAME@D2Game@@YIHPAE@Z	sourcemap	sourcemap Server.cpp.map
 0052e100	0052e104	D2Game::GAME::Server::QSERVER_GetTaskQueuePointer	Source/D2Game/Game/Server	?QSERVER_GetTaskQueuePointer@Server@GAME@D2Game@@YIPAXPAE@Z	sourcemap	sourcemap Server.cpp.map
 0052e110	0052e257	D2Game::GAME::Server::NET_D2GS_SERVER_Send_0xB3_SendSaveFile	Source/D2Game/Game/Server	?NET_D2GS_SERVER_Send_0xB3_SendSaveFile@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
+0052e260	0052e293	D2Game::GAME::Server::GAME_SendPendingSaveFile	Source/D2Game/Game/Server	?GAME_SendPendingSaveFile@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e2a0	0052e31f	D2Game::GAME::Server::SendSaveFileToClient	Source/D2Game/Game/Server	?SendSaveFileToClient@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e320	0052e43e	D2Game::GAME::Server::FlushClientPackets	Source/D2Game/Game/Server	?FlushClientPackets@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@HPAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e440	0052e467	D2Game::GAME::Server::FlushAllClientPackets	Source/D2Game/Game/Server	?FlushAllClientPackets@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
@@ -7745,7 +7748,9 @@ start	end	name	tu	symbol	method	detail
 00540900	00540b11	D2Game::UNIT::Party::PARTY_SplitGoldToPartyMembers	Source/D2Game/Unit/Party	?PARTY_SplitGoldToPartyMembers@Party@UNIT@D2Game@@YIKPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
 00540b70	00540baa	D2Game::GAME::Event::EVENT_GetDispatchBucketForFrame	Source/D2Game/Game/Event	?EVENT_GetDispatchBucketForFrame@Event@GAME@D2Game@@YGPAPAUD2TimerStrc@@IIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540bb0	00540c04	D2Game::GAME::Event::EVENT_AllocTimerPool	Source/D2Game/Game/Event	?EVENT_AllocTimerPool@Event@GAME@D2Game@@YAPAUD2TimerListStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
+00540c10	00540c26	D2Game::GAME::Event::EVENT_LinkTimerAtHead	Source/D2Game/Game/Event	?EVENT_LinkTimerAtHead@Event@GAME@D2Game@@YAXPAPAUD2TimerStrc@@PAU4@@Z	sourcemap	sourcemap Event.cpp.map
 00540c30	00540c9c	D2Game::GAME::Event::EVENT_GetTimerOrAllocNew	Source/D2Game/Game/Event	?EVENT_GetTimerOrAllocNew@Event@GAME@D2Game@@YGPAUD2TimerStrc@@PAUSGAMEDATA@@PAUD2TimerQueueStrc@@@Z	sourcemap	sourcemap Event.cpp.map
+00540ca0	00540cc3	D2Game::GAME::Event::EVENT_ReturnTimerToPool	Source/D2Game/Game/Event	?EVENT_ReturnTimerToPool@Event@GAME@D2Game@@YAXPAUD2TimerQueueStrc@@PAUD2TimerStrc@@@Z	sourcemap	sourcemap Event.cpp.map
 00540cd0	00540de1	D2Game::GAME::Event::EVENT_RemoveAndRecycleTimer	Source/D2Game/Game/Event	?EVENT_RemoveAndRecycleTimer@Event@GAME@D2Game@@YAXPAUD2TimerStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540df0	00540e5a	D2Game::GAME::Event::EVENT_AllocTimerToUnit	Source/D2Game/Game/Event	?EVENT_AllocTimerToUnit@Event@GAME@D2Game@@YAPAUD2TimerStrc@@PAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Event.cpp.map
 00540e60	00540e9e	D2Game::GAME::Event::EVENT_RemoveUnitTimersByType	Source/D2Game/Game/Event	?EVENT_RemoveUnitTimersByType@Event@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@IH@Z	sourcemap	sourcemap Event.cpp.map
@@ -8262,6 +8267,7 @@ start	end	name	tu	symbol	method	detail
 00557fc0	00557fcc	D2Game::ITEMS::Items::Drop::thunk_IterateAllUnits	Source/D2Game/Items/Items/Drop	?thunk_IterateAllUnits@Drop@Items@ITEMS@D2Game@@YAXPAUSGAMEDATA@@PAI@Z	sourcemap	sourcemap Drop.cpp.map
 00557fd0	00557fec	D2Game::ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit	Source/D2Game/Items/Items/Drop	?ITEM_DeleteItemAndFreeUnit@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00557ff0	00558065	D2Game::ITEMS::Items::Drop::AlreadyHoldingItem	Source/D2Game/Items/Items/Drop	?AlreadyHoldingItem@Drop@Items@ITEMS@D2Game@@YIHPAUD2UnitStrc@@0PAUD2InventoryStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
+00558070	00558108	D2Game::ITEMS::Items::Drop::ITEM_FindUniqueItemByFileIndex	Source/D2Game/Items/Items/Drop	?ITEM_FindUniqueItemByFileIndex@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAU5@H@Z	sourcemap	sourcemap Drop.cpp.map
 00558110	005581f8	D2Game::ITEMS::Items::Drop::HasQuestItem	Source/D2Game/Items/Items/Drop	?HasQuestItem@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU5@I@Z	sourcemap	sourcemap Drop.cpp.map
 00558200	00558263	D2Game::ITEMS::Items::Drop::GetLevel	Source/D2Game/Items/Items/Drop	?GetLevel@Drop@Items@ITEMS@D2Game@@YIHPAUD2UnitStrc@@I@Z	sourcemap	sourcemap Drop.cpp.map
 00558270	00558446	D2Game::ITEMS::Items::Drop::ITEMS_FillItemGenerationData	Source/D2Game/Items/Items/Drop	?ITEMS_FillItemGenerationData@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2ItemGenContextStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
@@ -8276,6 +8282,7 @@ start	end	name	tu	symbol	method	detail
 005589a0	00558a09	D2Game::ITEMS::Items::Drop::ITEM_ApplyGoldBonus	Source/D2Game/Items/Items/Drop	?ITEM_ApplyGoldBonus@Drop@Items@ITEMS@D2Game@@YAXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Drop.cpp.map
 00558a10	00558a96	D2Game::ITEMS::Items::Drop::ITEM_CalculateDespawnTimer	Source/D2Game/Items/Items/Drop	?ITEM_CalculateDespawnTimer@Drop@Items@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558aa0	00558b34	D2Game::ITEMS::Items::Drop::DropItem	Source/D2Game/Items/Items/Drop	?DropItem@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1PAUD2RoomStrc@@HH@Z	sourcemap	sourcemap Drop.cpp.map
+00558b40	00558b8f	D2Game::ITEMS::Items::Drop::ITEM_FreeGroundItem	Source/D2Game/Items/Items/Drop	?ITEM_FreeGroundItem@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558b90	00558c44	D2Game::ITEMS::Items::Drop::FreeUnusedItems	Source/D2Game/Items/Items/Drop	?FreeUnusedItems@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@H@Z	sourcemap	sourcemap Drop.cpp.map
 00558c50	00558ca4	D2Game::ITEMS::Items::Drop::ITEM_RemoveRuneword	Source/D2Game/Items/Items/Drop	?ITEM_RemoveRuneword@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558cb0	00558d90	D2Game::ITEMS::Items::Drop::ITEM_CreateFromSaveData	Source/D2Game/Items/Items/Drop	?ITEM_CreateFromSaveData@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@PAEIIPAUD2UnitDataItemDetailsStrc@@PAHI@Z	sourcemap	sourcemap Drop.cpp.map
@@ -9698,7 +9705,10 @@ start	end	name	tu	symbol	method	detail
 005a01b0	005a01db	D2Game::Monsters::MONSTER_SetMonsterDataFlags	Source/D2Game/Monster/Monsters	?MONSTER_SetMonsterDataFlags@Monsters@D2Game@@YIXPAUD2UnitStrc@@GH@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a01e0	005a01fa	D2Game::Monsters::GetBossNo	Source/D2Game/Monster/Monsters	?GetBossNo@Monsters@D2Game@@YIFPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a0200	005a0215	D2Game::Monsters::MONSTER_SetMonsterDataField0x26	Source/D2Game/Monster/Monsters	?MONSTER_SetMonsterDataField0x26@Monsters@D2Game@@YIXPAUD2UnitStrc@@F@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
+005a0220	005a0237	D2Game::Monsters::MONSTER_GetDurielUnk	Source/D2Game/Monster/Monsters	?MONSTER_GetDurielUnk@Monsters@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
+005a0240	005a0254	D2Game::Monsters::MONSTER_SetDurielUnk	Source/D2Game/Monster/Monsters	?MONSTER_SetDurielUnk@Monsters@D2Game@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a0260	005a0278	D2Game::Monsters::CountActiveUMods	Source/D2Game/Monster/Monsters	?CountActiveUMods@Monsters@D2Game@@YIHPAE@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
+005a0280	005a02db	D2Game::Monsters::MONSTER_GetChampionUMod	Source/D2Game/Monster/Monsters	?MONSTER_GetChampionUMod@Monsters@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a02e0	005a031a	D2Game::Monsters::MONSTER_AddEnchantmentToList	Source/D2Game/Monster/Monsters	?MONSTER_AddEnchantmentToList@Monsters@D2Game@@YGXEPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a0320	005a037e	D2Game::Monsters::SetUniqueMonsterType	Source/D2Game/Monster/Monsters	?SetUniqueMonsterType@Monsters@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a0380	005a039c	D2Game::Monsters::CheckMonUModList	Source/D2Game/Monster/Monsters	?CheckMonUModList@Monsters@D2Game@@YIIPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
@@ -9824,6 +9834,7 @@ start	end	name	tu	symbol	method	detail
 005a63f0	005a6490	D2Game::Monster::MonsterMode::AddGamePathCount	Source/D2Game/Monster/MonsterMode	?AddGamePathCount@MonsterMode@Monster@D2Game@@YGXHEPAUSGAMEDATA@@PAUD2UnitStrc@@HPAUD2MonsterPathParamStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6490	005a64c6	D2Game::Monster::MonsterMode::AllocAiParam	Source/D2Game/Monster/MonsterMode	?AllocAiParam@MonsterMode@Monster@D2Game@@YIPAUD2MonsterPathParamStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a64d0	005a64e5	D2Game::Monster::MonsterMode::MONSTERDATA_FreeMonsterMode	Source/D2Game/Monster/MonsterMode	?MONSTERDATA_FreeMonsterMode@MonsterMode@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2MonsterPathParamStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
+005a64f0	005a6513	D2Game::Monster::MonsterMode::MONSTERMODE_IsActionFrame	Source/D2Game/Monster/MonsterMode	?MONSTERMODE_IsActionFrame@MonsterMode@Monster@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6520	005a65f6	D2Game::Monster::MonsterMode::MONSTERMODE_OnDeath	Source/D2Game/Monster/MonsterMode	?MONSTERMODE_OnDeath@MonsterMode@Monster@D2Game@@YGXEPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6600	005a6825	D2Game::Monster::MonsterMode::SERVER_ITEM_DecideDrops	Source/D2Game/Monster/MonsterMode	?SERVER_ITEM_DecideDrops@MonsterMode@Monster@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@HPAUD2ModeChangeStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6830	005a68df	D2Game::Monster::MonsterMode::MONSTERMODE_TryDropTreasure	Source/D2Game/Monster/MonsterMode	?MONSTERMODE_TryDropTreasure@MonsterMode@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2ModeChangeStrc@@I@Z	sourcemap	sourcemap MonsterMode.cpp.map

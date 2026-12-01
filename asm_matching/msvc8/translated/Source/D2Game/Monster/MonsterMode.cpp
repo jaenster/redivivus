@@ -346,6 +346,14 @@ void __fastcall MONSTERDATA_FreeMonsterMode(::SGAMEDATA * pGame, D2MonsterPathPa
     D2_FREE_POOL_AT(pGame->pMemoryPool, pPathParam, ".\\MONSTER\\MonsterMode.cpp", 0x147);
 }
 
+static BOOL __fastcall MONSTERMODE_IsActionFrame(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Sequence) {
+      return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
+    }
+
+    return pUnit->nActionFrame == 1;
+}
+
 // Death transition handler for a monster unit. Frees hover-text, calls RemoveMinionsFromAiIfFlag1Set2Not, clears targeting flags (ISVALIDTARGET, CANBEATTACKED), recalculates stats, filters states by boss context, removes light state targetability, optionally enables corpse collision (if deadCol flag not set in MonStats2), sets final facing direction, and starts regen timers via MONSTER_StartAiAndRegenTimers.
 // 1.14d mac: 001dd266
 static void __stdcall MONSTERMODE_OnDeath(uint8_t nDirection, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -1800,6 +1808,7 @@ void __stdcall MONMODE_InitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUn
 }
 
 static void * keep_005a61b0 = (0 ? (MONSTERMODE_ConsumeStoredPosition(*(int * *)0, *(int * *)0, *(char * *)0, *(D2MonsterPathParamStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005a64f0 = (0 ? (MONSTERMODE_IsActionFrame(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Puts the monster into its first skill mode against its current target, runs the lifecycle

@@ -658,21 +658,23 @@ BOOL __fastcall NET_D2GS_SERVER_IsValidChecks(int32_t nClientID, uint16_t nGameT
     return 1;
 }
 
+// Clears every slot of the game token table that holds nGameToken, under the game list lock.
+static inline void GAME_ClearGameToken(uint32_t nGameToken) {
+    EnterCriticalSection(&gQServerGameListCs);
+    for (int nToken = 0; nToken < (int)_countof(gaQServerGameTokens); nToken++) {
+      if (gaQServerGameTokens[nToken] == nGameToken) {
+        gaQServerGameTokens[nToken] = 0;
+      }
+    }
+
+    LeaveCriticalSection(&gQServerGameListCs);
+}
+
 // Tears down game completely. First clears token from global 1024-slot table (0x882d18-0x883d38) under csGameHash lock. Then frees subsystems in order: MonsterRegion, ObjectControl, QuestControl, NpcControl, all clients, all units (5 types), inactive unit lists, timer queue, party, arena. Frees all 5 acts via FreeDungeons. Finally destroys memory pool, leaves and deletes critical section. Called after 5 min idle timeout or when game empties (frames 1500-7500 with zero clients).
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001acf33
 void __fastcall GAME_DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
-    uint32_t* pnTokenEntry = gaQServerGameTokens;
-    do {
-      if (*pnTokenEntry == nGameToken) {
-        *pnTokenEntry = 0;
-      }
-
-      pnTokenEntry++;
-    } while ((intptr_t)pnTokenEntry < (intptr_t)(gaQServerGameTokens + 1024));
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
+    GAME_ClearGameToken(nGameToken);
     D2LUA_GAME_END(pGame);
     Monster::MonsterRegion::FreeMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion);
     Objects::ObjectsRgn::FreeObjectControl(pGame);
@@ -1081,6 +1083,15 @@ void __stdcall CleanupIdleRooms(::SGAMEDATA * pGame) {
     } while (nActRemaining);
 }
 
+// Frees the dungeon data of each of the game's acts that exists.
+static D2_FORCEINLINE void GAME_FreeActDungeons(::SGAMEDATA * pGame) {
+    for (int nAct = 0; nAct < (int)_countof(pGame->pAct); nAct++) {
+      if (pGame->pAct[nAct]) {
+        D2Common::DUNGEON::Dungeon::FreeDungeons(pGame->pAct[nAct]);
+      }
+    }
+}
+
 // Frees unused dropped items every 1500 frames (60 seconds at 25 FPS). When dwGameFrame is exact multiple of 0x5dc (1500), iterates all 5 acts and calls FreeUnusedItems + SUNITINACTIVE_FreeUnusedItems for each. Removes items that have been on ground too long or in inactive state. Prevents memory leaks from abandoned loot in long-running games. Returns frame counter / 1500.
 static void GAME_FreeUnusedItemsPeriodic(::SGAMEDATA * pGamee) {
     if (pGamee->dwGameFrame % 0x5dc) {
@@ -1330,17 +1341,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGa
       CleanupIdleRooms(pGame);
     }
     /* Every 11 frames */ if (!(pGame->dwGameFrame % 0xb)) {
-      D2DrlgActStrc** ppActLoop;
-      ppActLoop = pGame->pAct;
-      nUpdateTickMode = 5;
-      do {
-        if (*ppActLoop) {
-          D2Common::DUNGEON::Dungeon::FreeDungeons(*ppActLoop);
-        }
-
-        ppActLoop++;
-        nUpdateTickMode--;
-      } while (nUpdateTickMode);
+      GAME_FreeActDungeons(pGame);
     }
 
     /* Every 1500 frames (60 seconds) */ GAME_FreeUnusedItemsPeriodic(pGame); D2LUA_GAME_SCOPE_END();
@@ -1774,10 +1775,18 @@ static void __stdcall NET_D2GS_SERVER_Send_0xB3_SendSaveFile(::SGAMEDATA * pGame
     SERVER_DisconnectClient(pGame, pClient, '\0');
 }
 
+// Sends the client's pending save file chunk by chunk, on the host game types that keep one.
+static inline void GAME_SendPendingSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+    if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
+      while (Clients::CLIENT_HasSaveData(pClient)) {
+        NET_D2GS_SERVER_Send_0xB3_SendSaveFile(pGame, pClient);
+      }
+    }
+}
+
 // 1.14d mac: 001ad484
 void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
     D2ClientStrc* pClient;
-    int bHasSaveData;
     if (!(pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST)) {
       return;
     }
@@ -1789,13 +1798,7 @@ void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
       pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
       if (pUnit) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pUnit, Clients::GetCharName(pClient), 0);
-        if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
-          bHasSaveData = Clients::CLIENT_HasSaveData(pClient);
-          while (bHasSaveData) {
-            NET_D2GS_SERVER_Send_0xB3_SendSaveFile(pGame, pClient);
-            bHasSaveData = Clients::CLIENT_HasSaveData(pClient);
-          }
-        }
+        GAME_SendPendingSaveFile(pGame, pClient);
       }
     }
 }
@@ -1971,7 +1974,6 @@ void __stdcall QSERVER_ShutdownAllGames() {
     D2ClientStrc* pClient;
     ::SGAMEDATA* pGame;
     D2UnitStrc* pUnit;
-    int bHasSaveData;
     D2ClientStrc* pNextClient;
     Task::TASK_FreeAllSlots();
     uint32_t* pTokenCursor = gaQServerGameTokens;
@@ -1991,13 +1993,7 @@ void __stdcall QSERVER_ShutdownAllGames() {
           ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(pClient->nClientNo);
           pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
           PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pUnit, Clients::GetCharName(pClient), 1);
-          if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
-            bHasSaveData = Clients::CLIENT_HasSaveData(pClient);
-            while (bHasSaveData) {
-              NET_D2GS_SERVER_Send_0xB3_SendSaveFile(pGame, pClient);
-              bHasSaveData = Clients::CLIENT_HasSaveData(pClient);
-            }
-          }
+          GAME_SendPendingSaveFile(pGame, pClient);
 
           ServerCmd::SERVERCMD_SendSingleBytePacket(pClient->nClientNo);
           Clients::CleanUpClient(pGame, pClient->nClientNo, 0);
@@ -3095,7 +3091,6 @@ void __stdcall QSERVER_DisconnectClientFromGame(uint32_t nClientId) {
 // 1.14d mac: 001ad52f
 void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadcastLeave) {
     D2ClientStrc* pClient;
-    int bHasSaveData;
     D2Packet0x5aEventStructure sEvent;
     int32_t nAddress;
     uint32_t nGameToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
@@ -3116,13 +3111,7 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
       if (pClient) {
         while (true) {
           SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 5);
-          if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
-            bHasSaveData = Clients::CLIENT_HasSaveData(pClient);
-            while (bHasSaveData) {
-              NET_D2GS_SERVER_Send_0xB3_SendSaveFile(pGame, pClient);
-              bHasSaveData = Clients::CLIENT_HasSaveData(pClient);
-            }
-          }
+          GAME_SendPendingSaveFile(pGame, pClient);
 
           SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 6);
           ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
@@ -3523,6 +3512,9 @@ void StaticInit_Frames_TimeBetweenFrames() {
     Frames_TimeBetweenFrames = (int)(1000 / Frames_PerSecond);
 }
 
+static void * keep_0052c7c0 = (0 ? (GAME_ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0052e260 = (0 ? (GAME_SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0052d2e0 = (0 ? (GAME_FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d090 = (0 ? (QSERVER_CleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d0c0 = (0 ? (SERVER_PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (Unused_GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(int32_t *)0, *(int * *)0, *(int32_t *)0), (void *)0) : (void *)0);
