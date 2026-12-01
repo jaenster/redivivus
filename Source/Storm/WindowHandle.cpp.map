@@ -528,6 +528,17 @@
       ]
     },
     {
+      "name": "TSLink_Construct_00420700",
+      "address": "00420700",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00420700"
+        }
+      ],
+      "namespace": "Storm::WindowHandle"
+    },
+    {
       "name": "LINKEDLIST_UnlinkSelf_Unref_00420710",
       "address": "00420710",
       "lines": [

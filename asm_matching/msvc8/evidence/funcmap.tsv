@@ -851,6 +851,7 @@ start	end	name	tu	symbol	method	detail
 0041e570	0041e717	Storm::Source::SComp::SCompCompress	Source/Storm/Source/SComp	?SCompCompress@SComp@Source@Storm@@YGHPAEPAI1IIII@Z	sourcemap	sourcemap SComp.cpp.map
 0041e720	0041e8c0	Storm::Source::SComp::SCompDecompress	Source/Storm/Source/SComp	?SCompDecompress@SComp@Source@Storm@@YGHPAI00IPAX@Z	sourcemap	sourcemap SComp.cpp.map
 0041e8c0	0041e8eb	Storm::Source::SComp::SCOMP_CleanupTempBuffer	Source/Storm/Source/SComp	?SCOMP_CleanupTempBuffer@SComp@Source@Storm@@YGHXZ	sourcemap	sourcemap SComp.cpp.map
+0041e8f0	0041e8fe	Storm::Source::SComp::Unreferenced_0041e8f0	Source/Storm/Source/SComp	?Unreferenced_0041e8f0@SComp@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041e900	0041e924	Storm::Source::SComp::HUFFMAN_GetDecodedOffset	Source/Storm/Source/SComp	?HUFFMAN_GetDecodedOffset@SComp@Source@Storm@@YIPAUStormLinkStrc@@PAU4@HH@Z	sourcemap	sourcemap SComp.cpp.map
 0041e930	0041e940	Storm::Source::SComp::Unreferenced_0041e930	Source/Storm/Source/SComp	?Unreferenced_0041e930@SComp@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041e940	0041e954	Storm::Source::SComp::Unreferenced_0041e940	Source/Storm/Source/SComp	?Unreferenced_0041e940@SComp@Source@Storm@@YIHPAX@Z	sourcemap	sourcemap SComp.cpp.map
@@ -940,6 +941,7 @@ start	end	name	tu	symbol	method	detail
 004206a0	004206c0	Storm::WindowHandle::Unreferenced_004206a0	Source/Storm/WindowHandle	?Unreferenced_004206a0@WindowHandle@Storm@@YIPAUStormLinkedListStrc@@PAU3@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 004206c0	004206d9	Storm::WindowHandle::Unreferenced_004206c0	Source/Storm/WindowHandle	?Unreferenced_004206c0@WindowHandle@Storm@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 004206e0	004206f8	Storm::WindowHandle::WND_GetNodeData	Source/Storm/WindowHandle	?WND_GetNodeData@WindowHandle@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
+00420700	00420710	Storm::WindowHandle::TSLink_Construct_00420700	Source/Storm/WindowHandle	?TSLink_Construct_00420700@WindowHandle@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 00420710	00420742	Storm::WindowHandle::LINKEDLIST_UnlinkSelf_Unref_00420710	Source/Storm/WindowHandle	?LINKEDLIST_UnlinkSelf_Unref_00420710@WindowHandle@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 00420750	0042078d	TSList<>::UnlinkAll	Source/Storm/WindowHandle	?UnlinkAll@?$TSList@UWNDREC@@V?$TSGetLink@UWNDREC@@@@@@QAEXXZ	sourcemap	sourcemap WindowHandle.cpp.map (bare name)
 00420790	004207cc	Storm::WindowHandle::WND_DetachAndClearChildren	Source/Storm/WindowHandle	?WND_DetachAndClearChildren@WindowHandle@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
@@ -1163,6 +1165,7 @@ start	end	name	tu	symbol	method	detail
 00426810	00426900	Storm::Source::SEVT::SEvtUnregisterType	Source/Storm/Source/SEVT	?SEvtUnregisterType@SEVT@Source@Storm@@YGHII@Z	sourcemap	sourcemap SEVT.cpp.map
 00426900	00426910	Storm::Source::SEVT::Unreferenced_00426900	Source/Storm/Source/SEVT	?Unreferenced_00426900@SEVT@Source@Storm@@YIPAXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426910	00426914	Storm::Source::SEVT::LINKEDLIST_GetNextOffset	Source/Storm/Source/SEVT	?LINKEDLIST_GetNextOffset@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
+00426920	0042692e	Storm::Source::SEVT::Unreferenced_00426920	Source/Storm/Source/SEVT	?Unreferenced_00426920@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426930	00426954	Storm::Source::SEVT::LINKEDLIST_GetNodeOffset	Source/Storm/Source/SEVT	?LINKEDLIST_GetNodeOffset@SEVT@Source@Storm@@YIIPAUStormLinkStrc@@HH@Z	sourcemap	sourcemap SEVT.cpp.map
 00426960	00426992	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 004269a0	004269ab	Storm::Source::SEVT::Unreferenced_004269a0	Source/Storm/Source/SEVT	?Unreferenced_004269a0@SEVT@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
@@ -1179,6 +1182,7 @@ start	end	name	tu	symbol	method	detail
 00426c10	00426c52	Storm::Source::SEVT::LINKEDLIST_GetHead	Source/Storm/Source/SEVT	?LINKEDLIST_GetHead@SEVT@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426c60	00426c80	Storm::Source::SEVT::Unreferenced_00426c60	Source/Storm/Source/SEVT	?Unreferenced_00426c60@SEVT@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426c80	00426c98	Storm::Source::SEVT::LINKEDLIST_GetValueAtIndex	Source/Storm/Source/SEVT	?LINKEDLIST_GetValueAtIndex@SEVT@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
+00426ca0	00426cb0	Storm::Source::SEVT::TSLink_Construct_00426ca0	Source/Storm/Source/SEVT	?TSLink_Construct_00426ca0@SEVT@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426cb0	00426ce2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_00426cb0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_00426cb0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426cf0	00426d2d	TSList<>::UnlinkAll	Source/Storm/Source/SEVT	?UnlinkAll@?$TSList@UBREAKCMD@@V?$TSGetLink@UBREAKCMD@@@@@@QAEXXZ	sourcemap	sourcemap SEVT.cpp.map (bare name)
 00426d30	00426d6c	Storm::Source::SEVT::LINKEDLIST_InsertHead	Source/Storm/Source/SEVT	?LINKEDLIST_InsertHead@SEVT@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
@@ -11549,6 +11553,7 @@ start	end	name	tu	symbol	method	detail
 0060e370	0060e388	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_StringEntryNode	?Assign@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e390	0060e3a8	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_MappingEntryNode	?Assign@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e3b0	0060e3e2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e3b0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e3b0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
+0060e3f0	0060e400	Storm::Source::SEVT::TSLink_Construct_0060e3f0	Source/Storm/Source/SEVT	?TSLink_Construct_0060e3f0@SEVT@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e400	0060e432	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e400	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e400@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e440	0060e450	Storm::Source::SEVT::LINKEDLIST_GetCount_Unref_0060e440	Source/Storm/Source/SEVT	?LINKEDLIST_GetCount_Unref_0060e440@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e450	0060e469	TSExplicitList<>::Link	Source/D2Common/Drlg/stpl_StringEntryNode	?Link@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEPAV?$TSLink@UStringEntryNode@@@@PAUStringEntryNode@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)

@@ -1053,6 +1053,11 @@ BOOL __stdcall SCOMP_CleanupTempBuffer() {
     return 1;
 }
 
+void __fastcall Unreferenced_0041e8f0(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+}
+
 StormLinkStrc * __thiscall HUFFMAN_GetDecodedOffset(StormLinkStrc * pNode, intptr_t pBase) {
     intptr_t nOffset = pNode->pNext;
     if (nOffset < 0) {

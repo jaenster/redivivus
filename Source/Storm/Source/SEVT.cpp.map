@@ -729,6 +729,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00426920",
+      "address": "00426920",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00426920"
+        }
+      ],
+      "namespace": "Storm::Source::SEVT"
+    },
+    {
       "name": "LINKEDLIST_GetNodeOffset",
       "address": "00426930",
       "lines": [
@@ -1119,6 +1130,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "TSLink_Construct_00426ca0",
+      "address": "00426ca0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00426ca0"
+        }
+      ],
+      "namespace": "Storm::Source::SEVT"
     },
     {
       "name": "LINKEDLIST_UnlinkSelf_Unref_00426cb0",
@@ -1833,6 +1855,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "TSLink_Construct_0060e3f0",
+      "address": "0060e3f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060e3f0"
+        }
+      ],
+      "namespace": "Storm::Source::SEVT"
     },
     {
       "name": "LINKEDLIST_UnlinkSelf_Unref_0060e400",
