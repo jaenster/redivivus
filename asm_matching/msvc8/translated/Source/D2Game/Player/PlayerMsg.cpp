@@ -939,124 +939,97 @@ static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 001ff012
 BOOL __fastcall NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bForceUpdate) {
-    uint32_t dwGold;
-    int lifeShort;
     if (!pUnit2 || !pUnit) {
       return 0;
     }
 
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrMsg.cpp", 0x1b0);
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrMsg.cpp", 0x1b0);
     if (!pClient) {
       return 0;
     }
 
-    D2PlayerBasicsData* pBasics;
-    pBasics = GAME::Clients::CLIENT_GetPlayerBasicsData(pClient);
+    D2PlayerBasicsData* pBasics = GAME::Clients::CLIENT_GetPlayerBasicsData(pClient);
     if (!pBasics) {
       return 0;
     }
 
-    int nHpDiff;
-    nHpDiff = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    int32_t nMaxHp;
-    nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+    int32_t nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
+    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
     if (nMaxHp <= 0) {
       return 0;
     }
 
-    int nMana;
-    nMana = (uint32_t)pBasics->health - (nHpDiff >> 8);
-    if (nMana < 0) {
-      nMana = -nMana;
+    int32_t nHpDiff = (uint16_t)pBasics->health - nCurHp;
+    if (nHpDiff < 0) {
+      nHpDiff = -nHpDiff;
     }
     if (!bForceUpdate) {
-      if (nMana * 100 / nMaxHp < 10) {
+      if (nHpDiff * 100 / nMaxHp < 10) {
         return 0;
       }
-      if (!(nHpDiff >> 8) && pBasics->health) {
+      if (!nCurHp && pBasics->health) {
         return 0;
       }
     }
 
-    uint32_t nUnitPosX;
-    nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    uint32_t nUnitPosY;
-    nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    D2DynamicPathStrc* pDynamicPath;
-    pDynamicPath = pUnit->pPath.pDynamicPath;
-    uint8_t byVelX;
-    byVelX = 0;
-    uint8_t byVelY;
-    byVelY = 0;
+    uint32_t nUnitPosX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    uint32_t nUnitPosY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+    uint8_t byVelX = 0;
+    uint8_t byVelY = 0;
     if (pDynamicPath) {
-      char byPosY;
-      dwGold = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-      *(uint8_t*)(char*)&bForceUpdate = (char)(uint16_t)nUnitPosX;
-      byVelX = (char)bForceUpdate - (char)dwGold;
-      dwGold = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-      byPosY = (char)(uint16_t)nUnitPosY;
-      byVelY = byPosY - (char)dwGold;
+      byVelX = (uint8_t)nUnitPosX - (uint8_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
+      byVelY = (uint8_t)nUnitPosY - (uint8_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     }
 
-    nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    int nStamina;
-    nStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
-    dwGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    uint32_t dwExperience;
-    dwExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    uint8_t hpregen;
-    hpregen = GetHPRegen(pUnit);
-    uint8_t mpregen;
-    mpregen = GetMPRegen(pUnit);
-    uint16_t wCurrentStamina;
-    wCurrentStamina = (uint16_t)(nStamina >> 8);
-    uint16_t wCurrentHp;
-    wCurrentHp = (uint16_t)(nHpDiff >> 8);
-    uint16_t wPosY;
-    wPosY = (uint16_t)(nMana >> 8);
-    uint16_t wMana;
-    wMana = (uint16_t)nUnitPosY;
-    uint16_t wPosX;
-    wPosX = (uint16_t)nUnitPosX;
+    int32_t nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0) >> 8;
+    int32_t nCurStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0) >> 8;
+    uint32_t dwGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    uint32_t dwExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
+    uint8_t hpregen = GetHPRegen(pUnit);
+    uint8_t mpregen = GetMPRegen(pUnit);
+    BOOL bUpdated = 1;
     if (pBasics->hpRegen == hpregen && pBasics->mpRegen == mpregen) {
-      if (pBasics->health == wCurrentHp && pBasics->mana == wPosY) {
-        if (pBasics->stamina == wCurrentStamina) {
+      if (pBasics->health == (uint16_t)nCurHp && pBasics->mana == (uint16_t)nCurMana) {
+        if (pBasics->stamina == (uint16_t)nCurStamina) {
           if (pBasics->SkipTick <= 3) {
-            skip_vitals_update:
-            pBasics->SkipTick++;
-            goto send_gold_exp_and_cache_vitals;
-          }
-
-          nHpDiff = (uint32_t)pBasics->x - (uint16_t)nUnitPosX;
-          if (nHpDiff < 0) {
-            nHpDiff = -nHpDiff;
-          }
-          if (nHpDiff < 2) {
-            nHpDiff = (uint32_t)pBasics->y - (uint16_t)nUnitPosY;
-            if (nHpDiff < 0) {
-              nHpDiff = -nHpDiff;
+            bUpdated = 0;
+          } else {
+            int32_t nDiffX = (uint32_t)pBasics->x - (uint16_t)nUnitPosX;
+            if (nDiffX < 0) {
+              nDiffX = -nDiffX;
             }
-            if (nHpDiff < 2) {
-              goto skip_vitals_update;
+            if (nDiffX < 2) {
+              int32_t nDiffY = (uint32_t)pBasics->y - (uint16_t)nUnitPosY;
+              if (nDiffY < 0) {
+                nDiffY = -nDiffY;
+              }
+              if (nDiffY < 2) {
+                bUpdated = 0;
+              }
             }
           }
         }
 
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL(pClient, wCurrentStamina, wPosX, wMana, byVelX, byVelY);
+        if (bUpdated) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL(pClient, (uint16_t)nCurStamina, (uint16_t)nUnitPosX, (uint16_t)nUnitPosY, byVelX, byVelY);
+        }
       } else {
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x95_PLAYERCOMMONSTATCHANGE_MEDIUM(pClient, wCurrentHp, wPosY, wCurrentStamina, wPosX, wMana, byVelX, byVelY);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x95_PLAYERCOMMONSTATCHANGE_MEDIUM(pClient, (uint16_t)nCurHp, (uint16_t)nCurMana, (uint16_t)nCurStamina, (uint16_t)nUnitPosX, (uint16_t)nUnitPosY, byVelX, byVelY);
       }
     } else {
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x18_PLAYERCOMMONSTATCHANGE_BIG(pClient, wCurrentHp, wPosY, wCurrentStamina, hpregen, mpregen, wPosX, wMana, byVelX, byVelY);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x18_PLAYERCOMMONSTATCHANGE_BIG(pClient, (uint16_t)nCurHp, (uint16_t)nCurMana, (uint16_t)nCurStamina, hpregen, mpregen, (uint16_t)nUnitPosX, (uint16_t)nUnitPosY, byVelX, byVelY);
     }
 
-    pBasics->x = wPosX;
-    pBasics->y = wMana;
-    pBasics->vX = (uint16_t)byVelX;
-    pBasics->vY = (uint16_t)byVelY;
-    pBasics->SkipTick = 0;
-    send_gold_exp_and_cache_vitals:
+    if (bUpdated) {
+      pBasics->x = (uint16_t)nUnitPosX;
+      pBasics->y = (uint16_t)nUnitPosY;
+      pBasics->vX = (uint16_t)byVelX;
+      pBasics->vY = (uint16_t)byVelY;
+      pBasics->SkipTick = 0;
+    } else {
+      pBasics->SkipTick++;
+    }
     if (dwGold != pBasics->gold) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA(pClient, dwGold, pBasics->gold);
       pBasics->gold = dwGold;
@@ -1066,10 +1039,10 @@ BOOL __fastcall NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(D2UnitStrc * 
       pBasics->experience = dwExperience;
     }
 
-    pBasics->health = wCurrentHp;
-    pBasics->stamina = wCurrentStamina;
+    pBasics->health = (uint16_t)nCurHp;
+    pBasics->mana = (uint16_t)nCurMana;
+    pBasics->stamina = (uint16_t)nCurStamina;
     pBasics->hpRegen = hpregen;
-    pBasics->mana = wPosY;
     pBasics->mpRegen = mpregen;
     return 1;
 }
@@ -1143,7 +1116,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
-        if (pObject->eAnimMode.eObjectMode > eD2ObjectAnimMode_ns::Special5) {
+        if ((int32_t)pObject->eAnimMode.eObjectMode >= 8) {
           return SERVERSTATUS_BAD_PARAMS;
         }
         if (D2Common::Collision::GetDistanceBetweenUnits(pUnit, pObject) > 0x32) {
@@ -2470,52 +2443,53 @@ void __fastcall NET_D2GS_SERVER_Send_0x26_Chat(D2ClientStrc * pClient, D2GSPacke
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00200df5
 eD2ServerIncomingStatus __fastcall SCMD_0x15_ChatMessage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x15_ChatMessage * pPacket, uint32_t nSize) {
-    fpForEachClientFn pfnChatCallback;
-    uint32_t* pMsgBufDst;
-    char* szFilteredMsg;
     D2ChatBroadcastCtx replyPacket;
     D2GSPacketSrv0x26 sWhisperEchoPacket;
     D2GSPacketSrv0x26 sPacket;
-    D2ChatMessage pBuffer;
+    D2ChatMessage sChatMsg;
     D2Packet0x5aEventStructure sEventPacket;
-    memset(&pBuffer, 0, sizeof(pBuffer));
-    pBuffer.nMessageId = pPacket->nCmd;
-    pBuffer.nMessageType = pPacket->nMsgId;
-    pBuffer.nLocale = pPacket->nMsgType;
-    Storm::Source::SSTR::SStrCopy(pBuffer.szMessage, (char*)&pPacket->nLocale, 0x100);
-    uint32_t szFiltered = Storm::Source::SSTR::SStrLen((char*)&pPacket->nLocale);
-    if ((int)szFiltered >= 0x100 || (int)(szFiltered + 4) >= (int)nSize) {
+    memset(&sChatMsg, 0, sizeof(sChatMsg));
+    sChatMsg.nMessageId = pPacket->nCmd;
+    sChatMsg.nMessageType = pPacket->nMsgId;
+    sChatMsg.nLocale = pPacket->nMsgType;
+    char* pCursor = (char*)&pPacket->nLocale;
+    Storm::Source::SSTR::SStrCopy(sChatMsg.szMessage, pCursor, 0x100);
+    int nMsgLen = Storm::Source::SSTR::SStrLen(pCursor);
+    if (nMsgLen >= 0x100 || nMsgLen + 4 >= (int)nSize) {
       return SERVERSTATUS_BAD_DATA;
     }
 
-    Storm::Source::SSTR::SStrCopy(pBuffer.szTarget, pPacket->szMsg + szFiltered, 0x10);
-    Storm::Source::SSTR::SStrLen(pPacket->szMsg + szFiltered);
+    pCursor += nMsgLen + 1;
+    Storm::Source::SSTR::SStrCopy(sChatMsg.szTarget, pCursor, 0x10);
+    Storm::Source::SSTR::SStrLen(pCursor);
     D2ClientStrc* pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x9e7);
-    char* nMsgLen = GAME::Clients::GetCharName(pSenderClient);
-    szFiltered = Storm::Source::SSTR::SStrLen(nMsgLen);
-    if (szFiltered > 0) {
-      Storm::Source::SSTR::SStrCopy(sPacket.szName, nMsgLen, 0x7fffffff);
+    char* szSenderName = GAME::Clients::GetCharName(pSenderClient);
+    if (Storm::Source::SSTR::SStrLen(szSenderName) > 0) {
+      Storm::Source::SSTR::SStrCopy(sPacket.szName, szSenderName, 0x7fffffff);
     } else {
       sPacket.szName[0] = '\0';
     }
 
-    szFiltered = Storm::Source::SSTR::SStrLen(pBuffer.szTarget);
-    int nResult = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    sPacket.nColor = (uint8_t)nResult;
-    pBuffer.szTarget[0xf] = '\0';
-    if (PLRMSG_CheckChatText(pBuffer.szMessage)) {
+    uint32_t nTargetLen = Storm::Source::SSTR::SStrLen(sChatMsg.szTarget);
+    BOOL bIsWhisper = nTargetLen >= 1 && nTargetLen <= 0xf;
+    sPacket.nColor = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    sChatMsg.szTarget[0xf] = '\0';
+    if (sChatMsg.szMessage[0xff] == '\0') {
+      if (Storm::Source::SSTR::SStrChr(sChatMsg.szMessage, -1)) {
+        return SERVERSTATUS_OK;
+      }
+    } else {
       return SERVERSTATUS_OK;
     }
 
-    sPacket.nLanguage = pBuffer.nLocale;
-    nMsgLen = pBuffer.szMessage;
-    pMsgBufDst = (uint32_t*)sPacket.szMessage;
-    memcpy(pMsgBufDst, nMsgLen, sizeof(sPacket.szMessage));
+    memcpy(sPacket.szMessage, sChatMsg.szMessage, sizeof(sPacket.szMessage));
+    sPacket.nLanguage = sChatMsg.nLocale;
     sPacket.nMessageColor = '\0';
     sPacket.nPacketId = '&';
     sPacket.nUnitGUID = 0;
     sPacket.nMsgSubType = '\x02';
-    if (szFiltered >= 0x1 && szFiltered <= 0xf) {
+    fpForEachClientFn pfnChatCallback;
+    if (bIsWhisper) {
       sPacket.nMessageType = '\x02';
       pfnChatCallback = (fpForEachClientFn)CHAT_DeliverWhisper;
     } else {
@@ -2526,62 +2500,40 @@ eD2ServerIncomingStatus __fastcall SCMD_0x15_ChatMessage(::SGAMEDATA * pGame, D2
     g_bWhisperDelivered = 0;
     g_bWhisperSquelched = 0;
     replyPacket.pPacketData = &sPacket;
-    replyPacket.pChatMessage = &pBuffer;
-    uint32_t nSenderGUIDValue;
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-      nSenderGUIDValue = -1;
-    } else {
-      nSenderGUIDValue = pUnit->nUnitGUID;
-    }
-
-    replyPacket.nSenderGUID = nSenderGUIDValue;
+    replyPacket.pChatMessage = &sChatMsg;
+    replyPacket.nSenderGUID = !pUnit || pUnit->eUnitType != UNIT_PLAYER ? -1 : pUnit->nUnitGUID;
     GAME::Server::ForEachClient(pGame, pfnChatCallback, &replyPacket);
     if (sPacket.nMessageType == '\x02') {
       if (g_bWhisperSquelched) {
-        sEventPacket.nMessageType = '\0';
-        sEventPacket.nArgTypes = '\0';
-        memset(sEventPacket.szName1, 0, sizeof(sEventPacket.szName1));
-        memset(sEventPacket.szName2, 0, sizeof(sEventPacket.szName2));
+        memset(&sEventPacket, 0, sizeof(sEventPacket));
         sEventPacket.nPacketId = 'Z';
         sEventPacket.nColor = '\0';
         sEventPacket.nArg = 0;
-        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, pBuffer.szTarget, 0x7fffffff);
+        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\r';
-        *(uint32_t*)((char*)&sEventPacket.szName1 + 12) &= 0xffffff;
-        pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c);
-      } else {
-        if (g_bWhisperDelivered) {
-          sWhisperEchoPacket.nPacketId = '&';
-          sWhisperEchoPacket.nMessageType = '\x06';
-          sWhisperEchoPacket.nUnitGUID = 0;
-          sWhisperEchoPacket.nMsgSubType = '\x02';
-          sWhisperEchoPacket.nMessageColor = '\0';
-          Storm::Source::SSTR::SStrCopy(sWhisperEchoPacket.szName, pBuffer.szTarget, 0x7fffffff);
-          sWhisperEchoPacket.szName[0xf] = '\0';
-          sWhisperEchoPacket.nLanguage = '\0';
-          nMsgLen = pBuffer.szMessage;
-          szFilteredMsg = sWhisperEchoPacket.szMessage;
-          memcpy(szFilteredMsg, nMsgLen, sizeof(sWhisperEchoPacket.szMessage));
-          pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pSenderClient, &sWhisperEchoPacket);
-          return SERVERSTATUS_OK;
-        }
-
-        sEventPacket.nMessageType = '\0';
-        sEventPacket.nArgTypes = '\0';
-        memset(sEventPacket.szName1, 0, sizeof(sEventPacket.szName1));
-        memset(sEventPacket.szName2, 0, sizeof(sEventPacket.szName2));
-        sEventPacket.nColor = '\0';
+        sEventPacket.szName1[15] = '\0';
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c), &sEventPacket);
+      } else if (!g_bWhisperDelivered) {
+        memset(&sEventPacket, 0, sizeof(sEventPacket));
         sEventPacket.nPacketId = 'Z';
+        sEventPacket.nColor = '\0';
         sEventPacket.nArg = 0;
-        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, pBuffer.szTarget, 0x7fffffff);
+        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\x04';
-        *(uint32_t*)((char*)&sEventPacket.szName1 + 12) &= 0xffffff;
-        pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38);
+        sEventPacket.szName1[15] = '\0';
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38), &sEventPacket);
+      } else {
+        sWhisperEchoPacket.nPacketId = '&';
+        sWhisperEchoPacket.nMessageType = '\x06';
+        sWhisperEchoPacket.nUnitGUID = 0;
+        sWhisperEchoPacket.nMsgSubType = '\x02';
+        sWhisperEchoPacket.nMessageColor = '\0';
+        Storm::Source::SSTR::SStrCopy(sWhisperEchoPacket.szName, sChatMsg.szTarget, 0x7fffffff);
+        sWhisperEchoPacket.szName[0xf] = '\0';
+        sWhisperEchoPacket.nLanguage = '\0';
+        memcpy(sWhisperEchoPacket.szMessage, sChatMsg.szMessage, sizeof(sWhisperEchoPacket.szMessage));
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46), &sWhisperEchoPacket);
       }
-
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG(pSenderClient, &sEventPacket);
-      return SERVERSTATUS_OK;
     }
 
     return SERVERSTATUS_OK;

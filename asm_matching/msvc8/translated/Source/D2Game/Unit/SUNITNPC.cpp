@@ -686,46 +686,40 @@ void __fastcall SUNITNPC_RepairAllItems(D2UnitStrc * pPlayer, D2InventoryStrc * 
 // Plain __fastcall: ECX/EDX pass straight through to GetGameNpcByUnit, RET 0x10 pops four stack args, and EDI is only saved (00576caf PUSH EDI) then overwritten (00576cb0), never read, so it is not a parameter. Storage fix prompted by Nugwa628 (redivivus issue #99).
 // Provenance: 1.14d asm 00576c90..00576d85.
 int __fastcall SUNITNPC_RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SeedStrc * pSeed, uint32_t dwReserved, uint32_t * pdwOutItemCode, uint32_t * pdwReservedOut) {
-    uint32_t nModulo;
-    uint32_t nRollIdx;
     int nNpcIndex;
-    uint8_t bHasStore;
-    uint32_t nSeed;
     uint32_t dwReservedSave = *pdwReservedOut;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pUnit, &nNpcIndex);
-    D2SeedStrc* pSeedSave = pSeed;
     if (pGameNpc) {
-      if (pGameNpc == (D2GameNpcStrc*)-32) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x383);
-        exit(-1);
-      }
-      if (!(bHasStore = pGameNpc->sTrade.bHasStore , bHasStore != 0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
-        exit(-1);
-      }
-
-      nModulo = pGameNpc->sTrade.nTradeList1;
-      if (nModulo && pGameNpc->sTrade.pTradeList1) {
-        nRollIdx = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nModulo);
-        D2_SeedRoll(pSeedSave);
-        nSeed = nRollIdx;
-        D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pGameNpc->sTrade.pTradeList1[nRollIdx].dwItemCode, (int*)&nSeed);
-        D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x01(nSeed);
-        *pdwOutItemCode = pGameNpc->sTrade.pTradeList1[nRollIdx].dwItemCode;
+      D2NpcTradeStateStrc* pTradeState = &pGameNpc->sTrade;
+      if (pTradeState && pTradeState->bHasStore && pTradeState->nTradeList1 && pTradeState->pTradeList1) {
+        int nRollIdx = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, pTradeState->nTradeList1);
+        D2_SeedRoll(pSeed);
+        int nItemClassId;
+        D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nRollIdx].dwItemCode, &nItemClassId);
+        D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x01(nItemClassId);
+        *pdwOutItemCode = pTradeState->pTradeList1[nRollIdx].dwItemCode;
         *pdwReservedOut = dwReservedSave;
         return 1;
       }
-      if (!bHasStore) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
+
+      if (!pTradeState) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x383);
         exit(-1);
       }
 
-      *pdwOutItemCode = 0;
-      return 0;
-    } else {
+      if (!pTradeState->bHasStore) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
+        exit(-1);
+      }
+    }
+
+    if (!pGameNpc) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
       exit(-1);
     }
+
+    *pdwOutItemCode = 0;
+    return 0;
 }
 
 // 1.14d mac: 0028660d
@@ -1677,32 +1671,17 @@ void __fastcall GAMBLE_GenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc *
     static int gnMonsterSpawnCurrentCount; D2_STATIC_GUARD_BSS(gnMonsterSpawnCurrentCount, "D2Game::UNIT::SUNITNPC::GAMBLE_GenerateGambleInventory::gnMonsterSpawnCurrentCount");
     static int gnMonsterSpawnMaxCount; D2_STATIC_GUARD_BSS(gnMonsterSpawnMaxCount, "D2Game::UNIT::SUNITNPC::GAMBLE_GenerateGambleInventory::gnMonsterSpawnMaxCount");
 
-    int pNpcSeed;
-    D2ItemsTxt* pItemsTxt;
-    uint32_t uRandLow;
-    eD2ItemQuality eQuality;
-    D2UnitStrc* pCreatedItem;
-    int32_t nRarityRoll;
-    uint32_t nItemTableIdx;
-    eD2UnitType eItemUnitType;
-    eD2UnitType eUnitTypeTmp;
-    D2SeedStrc nSeedState;
-    int32_t nPlayerUnit;
-    int nPlayerUnit2;
-    D2GambleTableStrc* pGambleTable;
-    pGambleTable = D2Common::DATATBLS::ItemTbls::GetGambleTableSize();
+    D2GambleTableStrc* pGambleTable = D2Common::DATATBLS::ItemTbls::GetGambleTableSize();
     if (!pGambleTable) {
       return;
     }
 
-    D2DifficultyLevelsTxt* pDifficultyTxt;
-    pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
     if (!pDifficultyTxt) {
       return;
     }
 
-    int32_t nGambleRarityTotal;
-    nGambleRarityTotal = pDifficultyTxt->GambleRare + pDifficultyTxt->GambleSet + pDifficultyTxt->GambleUnique;
+    int32_t nGambleRarityTotal = pDifficultyTxt->GambleRare + pDifficultyTxt->GambleSet + pDifficultyTxt->GambleUnique;
     if (!gnMonsterSpawnMaxCount) {
       D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x206e6972, &gnMonsterSpawnMaxCount);
     }
@@ -1710,125 +1689,73 @@ void __fastcall GAMBLE_GenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc *
       D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x20756d61, &gnMonsterSpawnCurrentCount);
     }
 
-    D2NpcProxyInventoryStrc* pGambleEntry;
-    pGambleEntry = (D2NpcProxyInventoryStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2NpcProxyInventoryStrc), ".\\UNIT\\SUNITNPC.CPP", 0xd94);
+    D2NpcProxyInventoryStrc* pGambleEntry = (D2NpcProxyInventoryStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2NpcProxyInventoryStrc), ".\\UNIT\\SUNITNPC.CPP", 0xd94);
     if (!pGambleEntry) {
       return;
     }
 
-    D2InventoryStrc* pNewInventory;
-    pNewInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
-    pGambleEntry->pInventory = pNewInventory;
-    if (!pPlayerUnit) {
-      pNpcSeed = -1;
-    } else {
-      pNpcSeed = pPlayerUnit->nUnitGUID;
-    }
-
-    pGambleEntry->nPlayerGUID = pNpcSeed;
+    pGambleEntry->pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
+    pGambleEntry->nPlayerGUID = !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID;
     pGambleEntry->pNext = nNpcGameData->pProxyInventories;
     nNpcGameData->pProxyInventories = pGambleEntry;
-    int32_t nPlayerLevel;
-    nPlayerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit, UNITSTAT_level, 0);
-    D2SeedStrc* pSeed;
-    pSeed = sunitproxy::SUNITPROXY_GetNpcControl(pGame);
-    int nNpcGameData2;
-    nNpcGameData2 = 0x0;
-    do {
-      nSeedState = D2_SEED_NEXT(*pSeed);
-      nPlayerUnit2 = nSeedState.nSeedLow % 10 - 5 + nPlayerLevel;
-      pSeed->nSeedHigh = nSeedState.nSeedHigh;
-      pSeed->nSeedLow = nSeedState.nSeedLow;
-      if (nPlayerUnit2 > 5) {
-        if (nPlayerUnit2 >= 0x63) {
-          nPlayerUnit2 = 0x63;
-        }
-      } else {
-        nPlayerUnit2 = 0x5;
-      }
 
-      nItemTableIdx = pGambleTable->anLevelLimit[nPlayerUnit2];
-      if ((int)nItemTableIdx <= 0) {
-        nItemTableIdx = 0;
-      } else if (nItemTableIdx & nItemTableIdx - 1) {
-        nSeedState = D2_SEED_NEXT_VAL(nSeedState);
-        pSeed->nSeedHigh = nSeedState.nSeedHigh;
-        pSeed->nSeedLow = nSeedState.nSeedLow;
-        nItemTableIdx = (uint32_t)(nSeedState.nSeedLow % nItemTableIdx);
-      } else {
-        nSeedState = D2_SEED_NEXT_VAL(nSeedState);
-        pSeed->nSeedHigh = nSeedState.nSeedHigh;
-        pSeed->nSeedLow = nSeedState.nSeedLow;
-        nItemTableIdx = nItemTableIdx - 1 & nSeedState.nSeedLow;
-      }
+    int32_t nPlayerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit, UNITSTAT_level, 0);
+    D2SeedStrc* pSeed = sunitproxy::SUNITPROXY_GetNpcControl(pGame);
 
-      uRandLow = pGambleTable->pTable[nItemTableIdx];
+    int nItemCount = 0;
+    while (nItemCount < 0xe) {
+      int32_t nItemLevel = (int32_t)(D2_SeedRoll(pSeed) % 10) - 5 + nPlayerLevel;
+      nItemLevel = D2_MIN(D2_MAX(nItemLevel, 5), 0x63);
+
+      uint32_t nTableIdx = D2_SeedRollLimited(pSeed, pGambleTable->anLevelLimit[nItemLevel]);
+      uint32_t nItemClassId = pGambleTable->pTable[nTableIdx];
       if (!pGame->bExpansion) {
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(uRandLow);
+        D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
         if (!pItemsTxt) {
           return;
         }
-        if ((uint16_t)pItemsTxt->wVersion < 100) {
-          goto create_gamble_item;
+        if ((uint16_t)pItemsTxt->wVersion >= 100) {
+          continue;
         }
-      } else {
-        create_gamble_item:
-        if (nNpcGameData2 < 2 && (uRandLow = gnMonsterSpawnMaxCount , nNpcGameData2 != 0x0)) {
-          uRandLow = gnMonsterSpawnCurrentCount;
+      }
+
+      if (nItemCount < 2) {
+        if (nItemCount == 0) {
+          nItemClassId = gnMonsterSpawnMaxCount;
+        } else {
+          nItemClassId = gnMonsterSpawnCurrentCount;
         }
-        uRandLow = SUNITNPC_RepairAndRecharge(pGame, uRandLow, pDifficultyTxt->GambleUber, pDifficultyTxt->GambleUltra, nPlayerUnit2);
-        eQuality = QUALITY_MAGIC;
-        if (nGambleRarityTotal > 0) {
-          nSeedState = D2_SEED_NEXT(*pSeed);
-          pNpcSeed = (int)((uint64_t)nSeedState.nSeedLow * 0x4f8b588f >> 0x20);
-          *pSeed = nSeedState;
-          pNpcSeed = nSeedState.nSeedLow + ((nSeedState.nSeedLow - pNpcSeed >> 1) + pNpcSeed >> 0x10) * -100000;
-          if (pNpcSeed < nGambleRarityTotal) {
-            if (pNpcSeed < pDifficultyTxt->GambleUnique) {
-              eQuality = QUALITY_UNIQUE;
-            } else {
-              eQuality = pNpcSeed >= pDifficultyTxt->GambleSet + pDifficultyTxt->GambleUnique ? QUALITY_RARE : QUALITY_SET;
-            }
-          } else {
-            eQuality = QUALITY_MAGIC;
-          }
-        }
+      }
 
-        nNpcGameData2++;
-        pCreatedItem = ITEMS::Items::Drop::ITEM_CreateFromTemplate(pUnit, uRandLow, pGame, 4, eQuality, 0, 1, nPlayerUnit2, 0, 0, 0);
-        if (pCreatedItem) {
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCreatedItem, INVPAGE_INVENTORY);
-          SUNITNPC_RepairItem(pGame, pCreatedItem, nullptr);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 0);
-          eItemUnitType = pCreatedItem->eUnitType;
-          if (eItemUnitType == UNIT_OBJECT || (int)eItemUnitType > 3 && (int)eItemUnitType <= 5) {
-            nPlayerUnit = pCreatedItem->pPath.pStaticPath->nPosY;
-          } else if (pCreatedItem->pPath.pDynamicPath) {
-            nPlayerUnit = D2Common::PATH::DynamicPath::GetYPos(pCreatedItem->pPath.pDynamicPath);
+      nItemClassId = SUNITNPC_RepairAndRecharge(pGame, nItemClassId, pDifficultyTxt->GambleUber, pDifficultyTxt->GambleUltra, nItemLevel);
+      eD2ItemQuality eQuality = QUALITY_MAGIC;
+      if (nGambleRarityTotal > 0) {
+        int32_t nRarityRoll = (int32_t)(D2_SeedRoll(pSeed) % 100000);
+        if (nRarityRoll < nGambleRarityTotal) {
+          if (nRarityRoll < pDifficultyTxt->GambleUnique) {
+            eQuality = QUALITY_UNIQUE;
+          } else if (nRarityRoll < pDifficultyTxt->GambleSet + pDifficultyTxt->GambleUnique) {
+            eQuality = QUALITY_SET;
           } else {
-            nPlayerUnit = 0x0;
-          }
-
-          eUnitTypeTmp = pCreatedItem->eUnitType;
-          if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-            nRarityRoll = pCreatedItem->pPath.pStaticPath->nPosX;
-          } else if (pCreatedItem->pPath.pDynamicPath) {
-            nRarityRoll = D2Common::PATH::DynamicPath::GetXPos(pCreatedItem->pPath.pDynamicPath);
-          } else {
-            nRarityRoll = 0;
-          }
-
-          pNpcSeed = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xde4, pGame, pUnit, pCreatedItem->nUnitGUID, nRarityRoll, nPlayerUnit, 1, 0, pGambleEntry->pInventory);
-          if (!pNpcSeed) {
-            ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pCreatedItem);
-            return;
+            eQuality = QUALITY_RARE;
           }
         }
       }
-      if (nNpcGameData2 >= 0xe) {
-        return;
+
+      nItemCount++;
+      D2UnitStrc* pCreatedItem = ITEMS::Items::Drop::ITEM_CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
+      if (pCreatedItem) {
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCreatedItem, INVPAGE_INVENTORY);
+        SUNITNPC_RepairItem(pGame, pCreatedItem, nullptr);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 0);
+        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCreatedItem);
+        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCreatedItem);
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xde4, pGame, pUnit, D2Common::Units::GetGUIDInline(pCreatedItem), nPosX, nPosY, 1, 0, pGambleEntry->pInventory)) {
+          ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pCreatedItem);
+          return;
+        }
       }
-    } while (true);
+    }
 }
 
 void __fastcall SUNITNPC_ValidateNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerUnit, D2GameNpcStrc * nNpcGameData) {
