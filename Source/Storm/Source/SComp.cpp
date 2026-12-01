@@ -1194,84 +1194,69 @@ uint32_t * __fastcall Unreferenced_0041ebb0(uint32_t * pData) {
 }
 
 int32_t __thiscall HUFFMAN_DecodeSymbol(D2HuffmanContextStrc * pThis, D2BitStreamReaderStrc * pBitBuf) {
-    uint32_t uVar2;
-    D2CompressHuffNodeStrc* pTreeNode;
-    uint32_t* pnBitsLeft;
-    uint32_t wBits;
-    uint16_t wRefill;
-    D2BitStreamReaderStrc* pDVar3 = pBitBuf;
-    uint32_t wWord = pBitBuf->nBitCount;
-    if (wWord <= 7) {
-      wRefill = *pBitBuf->pCur;
-      pBitBuf->nBitCount = wWord + 0x10;
-      pBitBuf->dwBitBuffer |= (uint32_t)wRefill << (uint8_t)wWord;
+    if (pBitBuf->nBitCount <= 7) {
+      pBitBuf->dwBitBuffer |= (uint32_t)*pBitBuf->pCur << pBitBuf->nBitCount;
+      pBitBuf->nBitCount += 0x10;
       pBitBuf->pCur++;
     }
 
-    uint32_t nQuickIdx = pBitBuf->dwBitBuffer;
-    D2HuffQuickEntryStrc* pQuickFill = &pThis->aQuickTable[nQuickIdx & 0x7f];
-    bool bNeedRebuild = pQuickFill->nEpoch != pThis->nEpoch;
-    if (!bNeedRebuild) {
-      wBits = pQuickFill->nBitCount;
-      if (wBits <= 7) {
-        pBitBuf->nBitCount -= wBits;
-        pBitBuf->dwBitBuffer = nQuickIdx >> (uint8_t)wBits;
-        return pQuickFill->nSymbol;
+    const uint32_t nPrefix = pBitBuf->dwBitBuffer & 0x7f;
+    D2HuffQuickEntryStrc* pQuickEntry = &pThis->aQuickTable[nPrefix];
+    const int bCached = pQuickEntry->nEpoch == pThis->nEpoch;
+    D2CompressHuffNodeStrc* pTreeNode;
+    if (bCached) {
+      if (pQuickEntry->nBitCount > 7) {
+        pBitBuf->dwBitBuffer >>= 7;
+        pBitBuf->nBitCount -= 7;
+        pTreeNode = pQuickEntry->pNode;
+      } else {
+        const uint32_t nBits = pQuickEntry->nBitCount;
+        pBitBuf->dwBitBuffer >>= nBits;
+        pBitBuf->nBitCount -= nBits;
+        return pQuickEntry->nSymbol;
       }
-
-      pBitBuf->nBitCount -= 7;
-      pBitBuf->dwBitBuffer = nQuickIdx >> 7;
-      pTreeNode = pQuickFill->pNode;
     } else {
-      D2CompressHuffNodeStrc* pDVar1;
-      pDVar1 = pThis->pActiveListSelf->pNext->nPrevOffset;
-      pTreeNode = (intptr_t)pDVar1 <= 0 ? nullptr : pDVar1;
+      D2CompressHuffNodeStrc* pFirst = pThis->pActiveListSelf->pNext->nPrevOffset;
+      pTreeNode = (intptr_t)pFirst <= 0 ? nullptr : pFirst;
     }
 
-    uint32_t nBitCount = 0;
+    uint32_t nDepth = 0;
     D2CompressHuffNodeStrc* pNodeAt7 = nullptr;
     do {
-      wBits = pDVar3->dwBitBuffer;
       pTreeNode = pTreeNode->pSibling;
-      pnBitsLeft = &pDVar3->nBitCount;
-      (*pnBitsLeft)--;
-      pDVar3->dwBitBuffer = wBits >> 1;
-      if (!*pnBitsLeft) {
-        pDVar3->dwBitBuffer = *(uint32_t*)pDVar3->pCur;
-        pDVar3->pCur = (uint16_t*)((uint32_t*)pDVar3->pCur + 1);
-        pDVar3->nBitCount = 0x20;
+      const uint32_t nBit = pBitBuf->dwBitBuffer & 1;
+      pBitBuf->dwBitBuffer >>= 1;
+      if (!--pBitBuf->nBitCount) {
+        pBitBuf->dwBitBuffer = *(uint32_t*)pBitBuf->pCur;
+        pBitBuf->pCur += 2;
+        pBitBuf->nBitCount = 0x20;
       }
-      if (wBits & 1) {
+      if (nBit) {
         pTreeNode = pTreeNode->nPrevOffset;
       }
-
-      nBitCount++;
-      if (nBitCount == 7) {
+      ++nDepth;
+      if (nDepth == 7) {
         pNodeAt7 = pTreeNode;
       }
     } while (pTreeNode->pSibling);
 
-    if (!bNeedRebuild) {
-      return pTreeNode->nSymbol;
+    if (!bCached) {
+      if (nDepth > 7) {
+        pQuickEntry->nEpoch = pThis->nEpoch;
+        pQuickEntry->nBitCount = nDepth;
+        pQuickEntry->pNode = pNodeAt7;
+      } else {
+        uint32_t nIndex = nPrefix & (0xffffffffU >> (0x20 - nDepth));
+        const uint32_t nStep = 1 << nDepth;
+        do {
+          D2HuffQuickEntryStrc* pFill = &pThis->aQuickTable[nIndex];
+          pFill->nEpoch = pThis->nEpoch;
+          pFill->nBitCount = nDepth;
+          pFill->nSymbol = pTreeNode->nSymbol;
+          nIndex += nStep;
+        } while (nIndex <= 0x7f);
+      }
     }
-    if (nBitCount > (uintptr_t)0x7) {
-      uVar2 = pThis->nEpoch;
-      pQuickFill->nBitCount = nBitCount;
-      pQuickFill->nEpoch = uVar2;
-      pQuickFill->pNode = pNodeAt7;
-      return pTreeNode->nSymbol;
-    }
-
-    nQuickIdx = 0xffffffffU >> D2_SHIFT_COUNT(0x20 - nBitCount) & nQuickIdx & 0x7f;
-    int nQuickStep = 1 << D2_SHIFT_COUNT(nBitCount);
-    pQuickFill = &pThis->aQuickTable[nQuickIdx];
-    do {
-      pQuickFill->nEpoch = (uint32_t)pThis->nEpoch;
-      pQuickFill->nBitCount = nBitCount;
-      pQuickFill->nSymbol = pTreeNode->nSymbol;
-      nQuickIdx += nQuickStep;
-      pQuickFill += nQuickStep;
-    } while (nQuickIdx <= 0x7f);
 
     return pTreeNode->nSymbol;
 }
