@@ -813,41 +813,25 @@ D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_AllocWarpsInfo(D2DrlgStrc * pDrlg, e
 
 // Sets a warp connection in the warps info structure. First searches for existing entry matching eLevel, then finds an empty slot if nWarpInfoIndex is -1. Empty slot = nTargetArea[i]==0 && nWarpId[i]==-1.
 // 1.14d mac: 0014d5ce
-void __fastcall DRLGACT_SetWarpConnection(D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex) {
-    int* pWarpIdPtr;
-    int nOffset;
-    int i = 0;
-    eD2LevelId* pLevelIdPtr = &pDrlgActWarpsInfo->nLevelId;
-    do {
-      pLevelIdPtr = ((D2DrlgActWarpsInfoStrc*)pLevelIdPtr)->nTargetArea;
-      if (*pLevelIdPtr == eLevel) {
+D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_SetWarpConnection(D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex) {
+    for (int i = 0; i < 8; ++i) {
+      if (pDrlgActWarpsInfo->nTargetArea[i] == eLevel) {
         pDrlgActWarpsInfo->nWarpId[i] = nWarpId;
-        return;
+        return pDrlgActWarpsInfo;
       }
-
-      i++;
-    } while (i < 8);
+    }
 
     if (nWarpInfoIndex == -1) {
-      int nLoopStep;
-      pWarpIdPtr = pDrlgActWarpsInfo->nWarpId;
-      nLoopStep = 2;
-      do {
-        if (nWarpInfoIndex != -1 || !pWarpIdPtr[-8] && *pWarpIdPtr == -1 && (nWarpInfoIndex = nLoopStep - 2 , nWarpInfoIndex != -1) || !pWarpIdPtr[-7] && pWarpIdPtr[1] == -1 && (nWarpInfoIndex = nLoopStep - 1 , nWarpInfoIndex != -1) || !pWarpIdPtr[-6] && pWarpIdPtr[2] == -1 && (nWarpInfoIndex = nLoopStep , nLoopStep != -1)) {
-          break;
+      for (int i = 0; i < 8 && nWarpInfoIndex == -1; ++i) {
+        if (!pDrlgActWarpsInfo->nTargetArea[i] && pDrlgActWarpsInfo->nWarpId[i] == -1) {
+          nWarpInfoIndex = i;
         }
-        if (!pWarpIdPtr[-5] && pWarpIdPtr[3] == -1) {
-          nWarpInfoIndex = nLoopStep + 1;
-        }
-
-        nOffset = nLoopStep + 2;
-        pWarpIdPtr += 4;
-        nLoopStep += 4;
-      } while (nOffset < 8);
+      }
     }
 
     pDrlgActWarpsInfo->nTargetArea[nWarpInfoIndex] = eLevel;
     pDrlgActWarpsInfo->nWarpId[nWarpInfoIndex] = nWarpId;
+    return pDrlgActWarpsInfo;
 }
 
 eAct __stdcall TXT_LvlTypes_GetActFromLvlTypeId(int32_t nLvlTypeId) {
@@ -3111,26 +3095,19 @@ static D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_AdvancePathDirection(D2
       pNode->pDirDelta++;
       pNode->nDirection = *pNode->pDirDelta + pNode->nDirection & 3;
     }
+    pNode->nDirStepCount++;
 
-    int nDirStepCount = pNode->nDirStepCount + 1;
-    pNode->nDirStepCount = nDirStepCount;
-    if (nDirStepCount != 3) {
-      return pNode;
-    }
+    while (pNode->nDirStepCount == 3) {
+      if (pNode == pnNodeListHead->pHead) {
+        return 0;
+      }
 
-    while (pNode != pnNodeListHead->pHead) {
-      char cNextDirDelta;
       pNode = pNode->pParent;
       pNode->pDirDelta++;
-      cNextDirDelta = *pNode->pDirDelta;
+      pNode->nDirection = *pNode->pDirDelta + pNode->nDirection & 3;
       pNode->nDirStepCount++;
-      pNode->nDirection = cNextDirDelta + pNode->nDirection & 3;
-      if (pNode->nDirStepCount != 3) {
-        return pNode;
-      }
     }
 
-    pNode = 0;
     return pNode;
 }
 
@@ -3258,124 +3235,97 @@ D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_PathSearchStep(D2DrlgOutRoomPa
 // DRLG level-generation: builds the room-graph path connecting wilderness level exit pair nExitIndex (aExitPoints2 start -> aExitPoints3 target, both converted from world to 8-unit grid coords). If the two exits are adjacent (Manhattan <=1) it just allocates two vertices directly. Otherwise runs an iterative A*-style search (DRLGOUTROOM_PathSearchStep over a ~9000-int node pool, growing the cost bound each pass) and, on success, walks the result node chain allocating a D2DrlgVertexStrc list into pWildData->pAdjacentVertices[nExitIndex] (positions from node[3]/[4]). Returns TRUE if a path was built, FALSE if no path within the cost budget. Vertices come from the level's DRLG memory pool.
 // 1.14d mac: 00157e77
 BOOL __fastcall DRLGOUTROOM_FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32_t nExitIndex) {
-    D2DrlgVertexStrc* pAllocVertex;
-    D2DrlgVertexStrc* pPathVertex;
-    D2DrlgOutRoomPathNodeStrc* pNodeIter;
+    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
+    D2DrlgVertexStrc tGoal;
+    memset(&tGoal, 0, sizeof(tGoal));
+    D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    D2DrlgVertexStrc tStart;
+    tStart.nPosX = (pWildData->aExitPoints2[nExitIndex].nWorldX - pLevel->sCoordinatesAndSize.WorldPosition.x) / 8;
+    tStart.nPosY = (pWildData->aExitPoints2[nExitIndex].nWorldY - pLevel->sCoordinatesAndSize.WorldPosition.y) / 8;
+    tGoal.nPosX = (pWildData->aExitPoints3[nExitIndex].nWorldX - pLevel->sCoordinatesAndSize.WorldPosition.x) / 8;
+    tGoal.nPosY = (pWildData->aExitPoints3[nExitIndex].nWorldY - pLevel->sCoordinatesAndSize.WorldPosition.y) / 8;
+
+    int nDiffX = tStart.nPosX - tGoal.nPosX;
+    if (nDiffX < 0) {
+      nDiffX = -nDiffX;
+    }
+    int nDiffY = tStart.nPosY - tGoal.nPosY;
+    if (nDiffY < 0) {
+      nDiffY = -nDiffY;
+    }
+    if (nDiffX + nDiffY < 2) {
+      pWildData->pAdjacentVertices[nExitIndex] = DrlgVer::DRLGVER_AllocVertex(pMemory, 0);
+      pWildData->pAdjacentVertices[nExitIndex]->nPosX = tStart.nPosX;
+      pWildData->pAdjacentVertices[nExitIndex]->nPosY = tStart.nPosY;
+      D2DrlgVertexStrc* pGoalVertex = DrlgVer::DRLGVER_AllocVertex(pMemory, 0);
+      pWildData->pAdjacentVertices[nExitIndex]->pNext = pGoalVertex;
+      pWildData->pAdjacentVertices[nExitIndex]->pNext->nPosX = tGoal.nPosX;
+      pWildData->pAdjacentVertices[nExitIndex]->pNext->nPosY = tGoal.nPosY;
+      return TRUE;
+    }
+
     D2DrlgOutRoomPathPoolStrc sPathPool;
     D2DrlgOutRoomPathNodeStrc sInitNode;
-    int32_t aTargetPos[2];
-    int32_t nInitGCost;
-    int32_t nInitHCost;
-    int32_t nInitFCost;
-    D2DrlgLevelDataWildernessLevel* pWildData;
-    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
-    D2DrlgLevelDataWildernessLevel* pDVar1 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int nExitWorldX = pLevel->sCoordinatesAndSize.WorldPosition.x;
-    int nStartGridX = pDVar1->aExitPoints2[nExitIndex].nWorldX - nExitWorldX;
-    int nTargetGridYRaw = pLevel->sCoordinatesAndSize.WorldPosition.y;
-    int nStartGridY = pDVar1->aExitPoints2[nExitIndex].nWorldY - nTargetGridYRaw;
-    nStartGridY = nStartGridY / 8;
-    nExitWorldX = pDVar1->aExitPoints3[nExitIndex].nWorldX - nExitWorldX;
-    nTargetGridYRaw = pDVar1->aExitPoints3[nExitIndex].nWorldY - nTargetGridYRaw;
-    nStartGridX = nStartGridX / 8;
-    aTargetPos[0] = nExitWorldX / 8;
-    int iVar5 = nTargetGridYRaw / 8;
-    nTargetGridYRaw = nStartGridX - aTargetPos[0];
-    nExitWorldX = nTargetGridYRaw;
-    if (nTargetGridYRaw < 0) {
-      nExitWorldX = -nTargetGridYRaw;
-    }
-
-    int iVar2 = nStartGridY - iVar5;
-    int iVar3 = iVar2;
-    if (iVar2 < 0) {
-      iVar3 = -iVar2;
-    }
-
-    aTargetPos[1] = iVar5;
-    if (iVar3 + nExitWorldX < 2) {
-      pAllocVertex = DrlgVer::DRLGVER_AllocVertex(pMemory, '\0');
-      pDVar1->pAdjacentVertices[nExitIndex] = pAllocVertex;
-      pAllocVertex->nPosX = nStartGridX;
-      pDVar1->pAdjacentVertices[nExitIndex]->nPosY = nStartGridY;
-      pAllocVertex = DrlgVer::DRLGVER_AllocVertex(pMemory, '\0');
-      pDVar1->pAdjacentVertices[nExitIndex]->pNext = pAllocVertex;
-      pDVar1->pAdjacentVertices[nExitIndex]->pNext->nPosX = aTargetPos[0];
-      pDVar1->pAdjacentVertices[nExitIndex]->pNext->nPosY = iVar5;
-      return 1;
-    }
-
-    D2DrlgOutRoomPathNodeStrc* pFoundNode;
-    nExitWorldX = Path::DRLGPATH_GetPathDirection(nStartGridX, nStartGridY, aTargetPos[0], iVar5);
+    int nHalfDir = Path::DRLGPATH_GetPathDirection(tStart.nPosX, tStart.nPosY, tGoal.nPosX, tGoal.nPosY) / 2;
     sInitNode.nGCost = 0;
-    if (nTargetGridYRaw < 0) {
-      nTargetGridYRaw = -nTargetGridYRaw;
+    int nDeltaX = tStart.nPosX - tGoal.nPosX;
+    if (nDeltaX < 0) {
+      nDeltaX = -nDeltaX;
     }
-    if (iVar2 < 0) {
-      iVar2 = -iVar2;
+    int nRawDeltaY = tStart.nPosY - tGoal.nPosY;
+    int nDeltaY = nRawDeltaY < 0 ? -nRawDeltaY : nRawDeltaY;
+    int nMin = nDeltaX;
+    int nMax = nDeltaX;
+    if (nDeltaX >= nDeltaY) {
+      nMin = nDeltaY;
     }
-
-    iVar5 = nTargetGridYRaw;
-    if (nTargetGridYRaw < iVar2 || (iVar5 = iVar2 , nTargetGridYRaw <= iVar2)) {
-      nTargetGridYRaw = iVar2;
+    if (nDeltaX <= nDeltaY) {
+      nMax = nDeltaY;
     }
-
-    sInitNode.nDirection = (uint8_t)(nExitWorldX / 2) & 3;
-    sInitNode.nHCost = iVar5 + nTargetGridYRaw * 2;
-    sPathPool.aNodes[0].nFCost = 0;
-    sPathPool.aNodes[0].nHCost = 0;
-    sPathPool.aNodes[0].nGCost = 0;
-    sPathPool.aNodes[0].nX = 0;
-    sPathPool.aNodes[0].nY = 0;
-    sPathPool.aNodes[0].nDirStepCount = 0;
-    sPathPool.aNodes[0].pDirDelta = 0;
-    sPathPool.aNodes[0].nDirection = '\0';
-    d2_store24(&sPathPool.aNodes[0].field_0x1d, 0);
-    sPathPool.aNodes[0].pParent = 0;
-    sPathPool.aNodes[0].pChild = 0;
+    int nHCost = nMin + 2 * nMax;
+    sInitNode.nY = tStart.nPosY;
+    sInitNode.nDirection = nHalfDir & 3;
+    memset(sPathPool.aNodes, 0, sizeof(D2DrlgOutRoomPathNodeStrc));
     sPathPool.pHead = sPathPool.aNodes;
-    sInitNode.nY = nStartGridY;
-    sInitNode.nX = nStartGridX;
-    nTargetGridYRaw = sInitNode.nHCost / 2 + sInitNode.nHCost;
-    sInitNode.nFCost = sInitNode.nHCost;
-    nExitWorldX = nTargetGridYRaw + 0x23;
+    sInitNode.nX = tStart.nPosX;
+    int nMaxFCost = nHCost + nHCost / 2;
+    sInitNode.nHCost = nHCost;
+    sInitNode.nFCost = nHCost;
     sInitNode.nDirStepCount = -1;
     sInitNode.pDirDelta = (char*)gaOutRoomPathDirectionDelta;
-    sInitNode.pChild = 0;
-    sInitNode.pParent = 0;
+    sInitNode.pChild = nullptr;
+    sInitNode.pParent = nullptr;
+    sPathPool.nNodeCount = 1;
+    int nCostLimit = nMaxFCost + 35;
+
     do {
-      sPathPool.nNodeCount = 1;
-      pNodeIter = sPathPool.pHead;
-      memcpy(pNodeIter, &sInitNode, sizeof sInitNode);
-      pFoundNode = DRLGOUTROOM_PathSearchStep(&sPathPool, nTargetGridYRaw, pLevel, aTargetPos);
-      nTargetGridYRaw += 5;
+      *sPathPool.pHead = sInitNode;
+      D2DrlgOutRoomPathNodeStrc* pNode = DRLGOUTROOM_PathSearchStep(&sPathPool, nMaxFCost, pLevel, &tGoal.nPosX);
+      nMaxFCost += 5;
       if (sPathPool.nNodeCount >= 900) {
-        return 0;
+        return FALSE;
       }
 
       sPathPool.nNodeCount = 1;
-      if (pFoundNode) {
-        pAllocVertex = 0;
+      if (pNode) {
+        D2DrlgVertexStrc* pVertex = nullptr;
         do {
-          if (pDVar1->pAdjacentVertices[nExitIndex]) {
-            pPathVertex = DrlgVer::DRLGVER_AllocVertex(pMemory, '\0');
-            pAllocVertex->pNext = pPathVertex;
+          if (pWildData->pAdjacentVertices[nExitIndex]) {
+            pVertex = pVertex->pNext = DrlgVer::DRLGVER_AllocVertex(pMemory, 0);
           } else {
-            pPathVertex = DrlgVer::DRLGVER_AllocVertex(pMemory, '\0');
-            pDVar1->pAdjacentVertices[nExitIndex] = pPathVertex;
+            pVertex = pWildData->pAdjacentVertices[nExitIndex] = DrlgVer::DRLGVER_AllocVertex(pMemory, 0);
           }
 
-          pPathVertex->nPosX = pFoundNode->nX;
-          pPathVertex->nPosY = pFoundNode->nY;
-          pFoundNode = pFoundNode->pParent;
-          pAllocVertex = pPathVertex;
-        } while (pFoundNode);
+          pVertex->nPosX = pNode->nX;
+          pVertex->nPosY = pNode->nY;
+          pNode = pNode->pParent;
+        } while (pNode);
 
-        return 1;
+        return TRUE;
       }
-    } while (nTargetGridYRaw < nExitWorldX);
+    } while (nMaxFCost < nCostLimit);
 
-    return 0;
+    return FALSE;
 }
 static void * keep_00675de0 = (0 ? (DRLGOUTPLACE_CalcEdgeBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00675eb0 = (0 ? (DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);

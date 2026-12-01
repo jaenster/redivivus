@@ -62,6 +62,19 @@ void __stdcall NullSub_Unref_00611640(D2InventoryStrc * pInventory) {
 
 }
 
+// The item data of an item unit, NULL for anything else.
+static inline D2UnitDataItemStrc * GetItemDataOrNullInline(D2UnitStrc * pUnit) {
+    return (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) ? pUnit->pUnitData.pUnitDataItem : nullptr;
+}
+
+// The inventory node inside an item's data, NULL when pUnit is not an item.
+static inline D2ItemInventoryNodeStrc * GetItemInvNodeInline(D2UnitStrc * pUnit) {
+    if (D2UnitDataItemStrc* pItemData = GetItemDataOrNullInline(pUnit)) {
+        return &pItemData->sInvNode;
+    }
+    return nullptr;
+}
+
 // Returns the item's inventory node (&pItemData->pInventory, D2UnitDataItemStrc +0x5c), not a D2InventoryStrc; NULL when pUnit is not an item or has no item data. Provenance: 1.14d asm 0063a7f0 ADD EAX,0x5c.
 static D2ItemInventoryNodeStrc * INVENTORY_GetItemInventoryNode(D2UnitStrc * pUnit) {
     /* Please note that an item can have an inventory, its called sockets (or a
@@ -237,52 +250,47 @@ int __fastcall Unreferenced_0063aad0(D2UnitStrc * pUnit) {
 // Removes an item unit from its owning D2InventoryStrc. Validates inventory signature (0x1020304), removes the item from its grid slot, clears the cursor-item pointer or unlinks it from the item list, zeroes the item's inventory/grid references, clears the owner's stat bonuses via STATLIST_RemoveFromOwnerAndRecalc, and clears dwPrimaryWeaponGUID if it matched. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 001670b9
 BOOL __fastcall INVENTORY_RemoveItemFromInventory(D2UnitStrc * pItem) {
-    if ((pItem ? pItem->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
-      return 0;
-    }
-
-    D2UnitDataItemStrc* pUnitDataItem = pItem->pUnitData.pUnitDataItem;
-    if (!pUnitDataItem) {
-      return 0;
-    }
-
-    D2ItemInventoryNodeStrc* ppInventory = &pUnitDataItem->sInvNode;
-    if (!ppInventory) {
-      return 0;
-    }
-
-    D2InventoryStrc* pInventory = ppInventory->pInventory;
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
-      return 0;
-    }
-
-    eD2InventoryGrid eInventoryGrid = pUnitDataItem->sInvNode.eInventoryGrid;
-    if ((char)eInventoryGrid > '\0') {
-      int nGridSlotIdx;
-      nGridSlotIdx = (char)eInventoryGrid - 1;
-      if (pInventory->nGridCount > nGridSlotIdx) {
-        INVENTORY_RemoveItemFromGrid(pItem, pInventory->pGrids + nGridSlotIdx, (uint32_t)(nGridSlotIdx >= 1));
+    if (Units::GetTypeInline(pItem) == UNIT_ITEM) {
+      D2ItemInventoryNodeStrc* pItemNode = GetItemInvNodeInline(pItem);
+      if (!pItemNode) {
+        return 0;
       }
-    }
-    if (pInventory->pCursorItem == pItem) {
-      pInventory->pCursorItem = 0;
-    } else {
-      INVENTORY_UnlinkItemFromList(&pInventory->pFirstItem, pItem);
-      pInventory->nItemCount--;
+
+      D2InventoryStrc* pInventory = pItemNode->pInventory;
+      if (!pInventory) {
+        return 0;
+      }
+      if (pInventory->nSignatureMagic != 0x1020304) {
+        return 0;
+      }
+      if ((char)pItemNode->eInventoryGrid > 0) {
+        int nGrid = (char)pItemNode->eInventoryGrid - 1;
+        if (pInventory->nGridCount > nGrid) {
+          INVENTORY_RemoveItemFromGrid(pItem, &pInventory->pGrids[nGrid], nGrid >= 1);
+        }
+      }
+      if (pInventory->pCursorItem == pItem) {
+        pInventory->pCursorItem = nullptr;
+      } else {
+        INVENTORY_UnlinkItemFromList(&pInventory->pFirstItem, pItem);
+        pInventory->nItemCount--;
+      }
+
+      pItemNode->pInventory = nullptr;
+      pItemNode->eInventoryGrid = INVENTORY_GRID_BODYLOC;
+      pItemNode->eInventoryGridType = INVENTORY_GRID_TYPE_NONE;
+      ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pItem, -1);
+      if (pInventory->pOwner) {
+        Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pInventory->pOwner, pItem);
+      }
+      if (pInventory->dwPrimaryWeaponGUID == Units::GetGUIDInline(pItem)) {
+        pInventory->dwPrimaryWeaponGUID = -1;
+      }
+
+      return 1;
     }
 
-    ppInventory->pInventory = 0;
-    pUnitDataItem->sInvNode.eInventoryGrid = INVENTORY_GRID_BODYLOC;
-    pUnitDataItem->sInvNode.eInventoryGridType = INVENTORY_GRID_TYPE_NONE;
-    ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pItem, -1);
-    if (pInventory->pOwner) {
-      Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pInventory->pOwner, pItem);
-    }
-    if (pInventory->dwPrimaryWeaponGUID == pItem->nUnitGUID) {
-      pInventory->dwPrimaryWeaponGUID = -1;
-    }
-
-    return 1;
+    return 0;
 }
 
 using ::D2Common::Units::GetGUIDInline;
@@ -1140,24 +1148,17 @@ int __stdcall INVENTORY_FindItemGridPosition(D2InventoryStrc * pInventory, D2Uni
 // the found x/y. The explicit-position placement is 0063afd0.
 // 1.14d mac: 00167c2d
 BOOL __stdcall INVENTORY_AutoPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eInvPage, int32_t nGridX, uint8_t nPage, char * szFile, int32_t nLine) {
-    BOOL pResult;
-    uint32_t nPageByte = nPage;
-    int32_t nPageParam = eInvPage;
-    D2UnitStrc* pUnitSaved = pUnit;
+    int nFoundX;
+    int nFoundY;
     if (!pInventory) {
       return 0;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
-      int bFound;
-      int nFoundX;
-      int nFoundY;
-      bFound = INVENTORY_FindItemGridPosition(pInventory, pUnit, eInvPage, &nFoundX, &nFoundY, nPage);
-      if (!bFound) {
+    if (Units::GetTypeInline(pUnit) == UNIT_ITEM) {
+      if (!INVENTORY_FindItemGridPosition(pInventory, pUnit, eInvPage, &nFoundX, &nFoundY, nPage)) {
         return 0;
       }
 
-      pResult = INVENTORY_PlaceItemInGrid(nFoundX, nFoundY, (uint32_t)(uint8_t)nPageByte + 2, nPageParam, pUnitSaved, pInventory);
-      return pResult;
+      return INVENTORY_PlaceItemInGrid(nFoundX, nFoundY, nPage + INVENTORY_GRID_INVENTORY, eInvPage, pUnit, pInventory);
     }
 
     return 0;
@@ -1357,6 +1358,18 @@ BOOL __stdcall INVENTORY_GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitSt
     return 0;
 }
 
+// INVENTORY_GetItemByGridOffset as the game inlines it at its call sites.
+static inline D2UnitStrc * INVENTORY_GetItemByGridOffsetInline(D2InventoryStrc * pInventory, int32_t nGridOffset) {
+    if (pInventory && pInventory->nSignatureMagic == 0x1020304 && (uint32_t)nGridOffset <= 12) {
+      D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      if (pGridInfo) {
+        return pGridInfo->pGridCells[nGridOffset];
+      }
+    }
+
+    return nullptr;
+}
+
 // 1.14d mac: 00168455
 D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
     D2InventoryGridStrc* pInventoryGrid;
@@ -1464,9 +1477,6 @@ D2UnitStrc * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
 
 // 1.14d mac: 001686a0
 D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
-    uint32_t bIsWeaponType;
-    D2UnitStrc* pItem;
-    D2UnitStrc* pUnit_00;
     if (!pInventory) {
       return nullptr;
     }
@@ -1477,18 +1487,26 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
-    if (!pGridInfo || (pItem = pGridInfo->pGridCells[5] , !pItem) || (bIsWeaponType = ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon) , !bIsWeaponType)) {
-      pItem = 0;
+    D2UnitStrc* pItem = INVENTORY_GetItemByGridOffsetInline(pInventory, BODYLOC_L_ARM);
+    D2UnitStrc* pLeftItem;
+    if (pItem) {
+      pLeftItem = pItem;
+      if (!ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
+        pLeftItem = nullptr;
+      }
+    } else {
+      pLeftItem = nullptr;
     }
-    if (pInventory->nSignatureMagic != 0x1020304 || (pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory) , !pGridInfo) || (pUnit_00 = pGridInfo->pGridCells[4] , !pUnit_00 || (bIsWeaponType = ITEMS::Items::ITEMS_IsA(pUnit_00, ITEMTYPE_Weapon) , !bIsWeaponType))) {
-      pUnit_00 = 0;
+
+    D2UnitStrc* pRightItem = INVENTORY_GetItemByGridOffsetInline(pInventory, BODYLOC_R_ARM);
+    if (!pRightItem || !ITEMS::Items::ITEMS_IsA(pRightItem, ITEMTYPE_Weapon)) {
+      pRightItem = nullptr;
     }
-    if (pItem && pItem->nUnitGUID == pInventory->dwPrimaryWeaponGUID) {
-      return pUnit_00;
+    if (pLeftItem && Units::GetGUIDInline(pLeftItem) == pInventory->dwPrimaryWeaponGUID) {
+      return pRightItem;
     }
-    if (pUnit_00 && pUnit_00->nUnitGUID == pInventory->dwPrimaryWeaponGUID) {
-      return pItem;
+    if (pRightItem && Units::GetGUIDInline(pRightItem) == pInventory->dwPrimaryWeaponGUID) {
+      return pLeftItem;
     }
 
     return nullptr;
@@ -4533,19 +4551,6 @@ int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2Bod
 }
 
 using ::D2Common::Units::GetTypeInline;
-
-// The item data of an item unit, NULL for anything else.
-static inline D2UnitDataItemStrc * GetItemDataOrNullInline(D2UnitStrc * pUnit) {
-    return (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) ? pUnit->pUnitData.pUnitDataItem : nullptr;
-}
-
-// The inventory node inside an item's data, NULL when pUnit is not an item.
-static inline D2ItemInventoryNodeStrc * GetItemInvNodeInline(D2UnitStrc * pUnit) {
-    if (D2UnitDataItemStrc* pItemData = GetItemDataOrNullInline(pUnit)) {
-        return &pItemData->sInvNode;
-    }
-    return nullptr;
-}
 
 // INVENTORY_GetNextItem as the game inlines it at its call sites.
 static inline D2UnitStrc * INVENTORY_GetNextItemInline(D2UnitStrc * pUnit) {

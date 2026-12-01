@@ -244,76 +244,43 @@ namespace D2Common { namespace Drlg { namespace OutJung {
 // @sourcefile .\DRLG\OutJung.cpp
 // 1.14d mac: 001576d1
 void __fastcall SpawnRandomPreset(D2DrlgLevelStrc * pLevel, int32_t nLevelPrestId1, int32_t nLevelPrestId2, int32_t a4) {
-    int32_t nY;
-    BOOL bCanSpawn;
-    uint32_t nRandIdxA;
-    uint32_t nGridWidthCells;
-    uint32_t nShuffleCountdown;
-    int32_t nSwapTmpX;
-    int32_t nSwapTmpY;
-    int32_t nFreeSrcLine;
-    D2PoolManagerStrc* pMemory;
-    pMemory = pLevel->pDrlg->pMemoryPool;
-    uint32_t nSwapIdxA;
-    nSwapIdxA = nLevelPrestId2 - nLevelPrestId1;
-    uint32_t nSwapIdxB;
-    nSwapIdxB = nSwapIdxA + 1;
-    int nGridWidth;
-    nGridWidth = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth;
-    uint32_t nTotalCells;
-    nTotalCells = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsHeight * nGridWidth;
-    int nPlacedCount;
-    nPlacedCount = 0;
-    if (!nTotalCells) {
-      return;
-    }
-
-    D2CoordStrc* pMemoryToFree;
-    pMemoryToFree = (D2CoordStrc*)D2_ALLOC_POOL_AT(pMemory, nTotalCells * sizeof(D2CoordStrc), ".\\DRLG\\OutJung.cpp", 0xcb);
-    nLevelPrestId2 = 0;
-    if ((int)nTotalCells > 0) {
-      int iVar1;
-      do {
-        iVar1 = nLevelPrestId2 + 1;
-        pMemoryToFree[nLevelPrestId2].nX = nLevelPrestId2 % nGridWidth;
-        pMemoryToFree[nLevelPrestId2].nY = nLevelPrestId2 / nGridWidth;
-        nLevelPrestId2 = iVar1;
-      } while (iVar1 < (int)nTotalCells);
-
-      nShuffleCountdown = nTotalCells;
-      if ((int)nTotalCells > 0) {
-        do {
-          nRandIdxA = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nGridWidthCells = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nShuffleCountdown--;
-          nSwapTmpX = pMemoryToFree[nRandIdxA].nX;
-          nSwapTmpY = pMemoryToFree[nRandIdxA].nY;
-          pMemoryToFree[nRandIdxA].nX = pMemoryToFree[nGridWidthCells].nX;
-          pMemoryToFree[nRandIdxA].nY = pMemoryToFree[nGridWidthCells].nY;
-          pMemoryToFree[nGridWidthCells].nX = nSwapTmpX;
-          pMemoryToFree[nGridWidthCells].nY = nSwapTmpY;
-        } while (nShuffleCountdown);
+    D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    int nVariants = nLevelPrestId2 - nLevelPrestId1 + 1;
+    int nSpawned = 0;
+    int nWidth = pOutdoors->nGridCoordsWidth;
+    int nCount = pOutdoors->nGridCoordsHeight * nWidth;
+    if (nCount) {
+      D2CoordStrc* pCells = (D2CoordStrc*)D2_ALLOC_POOL_AT(pMemory, nCount * sizeof(D2CoordStrc), ".\\DRLG\\OutJung.cpp", 0xcb);
+      for (int i = 0; i < nCount; ++i) {
+        pCells[i].nX = i % nWidth;
+        pCells[i].nY = i / nWidth;
       }
-    }
 
-    for (nLevelPrestId2 = 0; nLevelPrestId2 < (int)nTotalCells; nLevelPrestId2++) {
-      nFreeSrcLine = pMemoryToFree[nLevelPrestId2].nX;
-      nY = pMemoryToFree[nLevelPrestId2].nY;
-      nRandIdxA = D2_SeedRollLimited(&pLevel->sSeed, nSwapIdxB);
-      bCanSpawn = Outdoors::TestOutdoorLevelPreset(pLevel, nFreeSrcLine, nY, nLevelPrestId1 + nRandIdxA, 0, '\x0f');
-      if (bCanSpawn) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nFreeSrcLine, nY, nLevelPrestId1 + nRandIdxA, -1, 0);
-        nPlacedCount++;
-        if (a4 > 0 && nPlacedCount >= a4) {
-          nFreeSrcLine = 0xeb;
-          goto cleanup;
+      for (int i = 0; i < nCount; ++i) {
+        uint32_t nRandA = D2_SeedRollLimited(&pLevel->sSeed, nCount);
+        uint32_t nRandB = D2_SeedRollLimited(&pLevel->sSeed, nCount);
+        D2CoordStrc tCell = pCells[nRandA];
+        pCells[nRandA] = pCells[nRandB];
+        pCells[nRandB] = tCell;
+      }
+
+      for (int i = 0; i < nCount; ++i) {
+        int nX = pCells[i].nX;
+        int nY = pCells[i].nY;
+        int nPresetId = nLevelPrestId1 + D2_SeedRollLimited(&pLevel->sSeed, nVariants);
+        if (Outdoors::TestOutdoorLevelPreset(pLevel, nX, nY, nPresetId, 0, 0xf)) {
+          Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nPresetId, -1, 0);
+          ++nSpawned;
+          if (a4 > 0 && nSpawned >= a4) {
+            Fog::Memory::FreeServerMemory(pMemory, pCells, ".\\DRLG\\OutJung.cpp", 0xeb, 0);
+            return;
+          }
         }
       }
-    }
 
-    nFreeSrcLine = 0xf2;
-    cleanup:
-    Fog::Memory::FreeServerMemory(pMemory, pMemoryToFree, ".\\DRLG\\OutJung.cpp", nFreeSrcLine, 0);
+      Fog::Memory::FreeServerMemory(pMemory, pCells, ".\\DRLG\\OutJung.cpp", 0xf2, 0);
+    }
 }
 
 }}} // namespace D2Common::Drlg::OutJung

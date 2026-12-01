@@ -36,12 +36,9 @@ union D2DynamicPathCoordsUnion {
 struct D2DynamicPathStrc {
     /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
-    /* 0x010 */ short nTargetX; // Target tile X
-    /* 0x012 */ short nTargetY; // Target tile Y
-    /* 0x014 */ short nPrevTargetX; // Previous target tile X
-    /* 0x016 */ short nPrevTargetY; // Previous target tile Y
-    /* 0x018 */ short nSavedTargetX; // Saved/final target tile X
-    /* 0x01A */ short nSavedTargetY; // Saved/final target tile Y
+    /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile
+    /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target subtile
+    /* 0x018 */ D2PathPointStrc tSavedTargetCoord; // Saved/final target subtile
     /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
     /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array

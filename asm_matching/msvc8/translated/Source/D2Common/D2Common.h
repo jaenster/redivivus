@@ -1339,10 +1339,10 @@ struct D2DrlgWallLayerGridsStrc {
 struct D2DynamicPathCoordsStrc {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
-    /* 0x00 */ short nOffsetX;
-    /* 0x02 */ short nPosX;
-    /* 0x04 */ short nOffsetY;
-    /* 0x06 */ short nPosY;
+    /* 0x00 */ uint16_t nOffsetX;
+    /* 0x02 */ uint16_t nPosX;
+    /* 0x04 */ uint16_t nOffsetY;
+    /* 0x06 */ uint16_t nPosY;
 };
 #endif // D2_DEFINED_D2DynamicPathCoordsStrc
 #ifndef D2_DEFINED_D2DynamicPathCoordsUnion
@@ -1370,12 +1370,9 @@ struct D2PathPointStrc {
 struct D2DynamicPathStrc {
     /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
-    /* 0x010 */ short nTargetX; // Target tile X
-    /* 0x012 */ short nTargetY; // Target tile Y
-    /* 0x014 */ short nPrevTargetX; // Previous target tile X
-    /* 0x016 */ short nPrevTargetY; // Previous target tile Y
-    /* 0x018 */ short nSavedTargetX; // Saved/final target tile X
-    /* 0x01A */ short nSavedTargetY; // Saved/final target tile Y
+    /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile
+    /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target subtile
+    /* 0x018 */ D2PathPointStrc tSavedTargetCoord; // Saved/final target subtile
     /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
     /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
@@ -8093,7 +8090,7 @@ struct D2UnkOutdoorStrc {
     /* 0x14 */ int nPrevBorderPresetId; // Previous border preset index to avoid repeats; init -1, max 0x3E
     /* 0x18 */ int nLvlSubId;
     /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (DRLGOUTDOOR_IsGridCellPresetFree)
-    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, char); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
+    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
     /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: DRLGOUTDOOR_ValidateSecondaryBorderCell @0067e080.
     /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in DRLGOUTDOOR_ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub @0067e000.
     /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
