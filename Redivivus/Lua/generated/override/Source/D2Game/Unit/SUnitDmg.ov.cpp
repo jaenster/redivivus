@@ -127,7 +127,7 @@ D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.XP_ApplyLevelExpRatio", ::D2Game::UNIT::SUn
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.CALC_Experience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11199, "npnwn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_CalculateExperienceForUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11200, "npnwnn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11201, "vpnnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11202, "npwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11202, "vpwp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11203, "vpwwnnn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11204, "wpww");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11205, "vpwwnn");
@@ -194,7 +194,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11199, "D2Game.UNIT.SUnitDmg.CALC_Experience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11199, 2, "npnwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(11200, "D2Game.UNIT.SUnitDmg.SERVER_CalculateExperienceForUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11200, 2, "npnwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(11201, "D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11201, 2, "vpnnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11202, "D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11202, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2PartyExperienceStrc"),
+    D2LUA_OV(11202, "D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11202, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PartyExperienceStrc"),
     D2LUA_OV(11203, "D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11203, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(11204, "D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11204, 2, "wpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(11205, "D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11205, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),

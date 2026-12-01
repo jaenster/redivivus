@@ -3102,52 +3102,30 @@ static void __stdcall SERVER_PlayerUpdateExperience(::SGAMEDATA * pGame, int32_t
 }
 
 // Iterator callback used when distributing kill experience to nearby party members. For each candidate player unit (pUnit), checks if dead (early-return), then tests whether the unit is within range of the victim (squared-distance threshold 0x1900). If in range, appends the unit and its level into the pPartyExp accumulator struct (max 8 players); halts fatally if the party array is full.
-BOOL __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PartyExperienceStrc * pPartyExp) {
-    int nPlayerCount;
-    int32_t nUnitPosX;
-    int32_t nUnitPosY;
-    int nUpdatedCount;
-    int32_t nVictimPosY;
-    eD2UnitType eOwnerUnitType;
-    BOOL bIsDead = SUnit::CheckForModeZeroDeath(pUnit);
-    if (bIsDead) {
-      return bIsDead;
+void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PartyExperienceStrc * pPartyExp) {
+    if (SUnit::CheckForModeZeroDeath(pUnit)) {
+      return;
     }
 
     D2UnitStrc* pVictim = pPartyExp->pVictim;
     if (pVictim) {
-      eD2UnitType eVictimUnitType;
-      eOwnerUnitType = pVictim->eUnitType;
-      if (eOwnerUnitType == UNIT_OBJECT || (int)eOwnerUnitType > 3 && (int)eOwnerUnitType <= 5) {
-        nPlayerCount = pVictim->pPath.pStaticPath->nPosX;
-      } else if (pVictim->pPath.pDynamicPath) {
-        nPlayerCount = D2Common::PATH::DynamicPath::GetXPos(pVictim->pPath.pDynamicPath);
-      } else {
-        nPlayerCount = 0;
+      int32_t nVictimX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pVictim);
+      int32_t nVictimY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pVictim);
+      if (!nVictimX) {
+        return;
       }
 
-      eVictimUnitType = pVictim->eUnitType;
-      if (eVictimUnitType == UNIT_OBJECT || (int)eVictimUnitType > 3 && (int)eVictimUnitType <= 5) {
-        nVictimPosY = pVictim->pPath.pStaticPath->nPosY;
-      } else if (pVictim->pPath.pDynamicPath) {
-        eVictimUnitType = D2Common::PATH::DynamicPath::GetYPos(pVictim->pPath.pDynamicPath);
-        nVictimPosY = eVictimUnitType;
-      } else {
-        nVictimPosY = 0;
-      }
-      if (!nPlayerCount) {
-        return eVictimUnitType;
+      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      if (!nUnitX) {
+        return;
       }
 
-      nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      if (!nUnitPosX) {
-        return nUnitPosY;
-      }
-
-      nPlayerCount = (nPlayerCount - nUnitPosX) * (nPlayerCount - nUnitPosX);
-      if ((uint32_t)((nVictimPosY - nUnitPosY) * (nVictimPosY - nUnitPosY) + nPlayerCount) > 0x1900) {
-        return nPlayerCount;
+      int32_t nDeltaX = nVictimX - nUnitX;
+      int32_t nDeltaY = nVictimY - nUnitY;
+      uint32_t nDistanceSquared = nDeltaX * nDeltaX + nDeltaY * nDeltaY;
+      if (nDistanceSquared > 0x1900) {
+        return;
       }
     }
     if (pPartyExp->nPlayers >= 8) {
@@ -3156,12 +3134,9 @@ BOOL __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     pPartyExp->pPlayers[pPartyExp->nPlayers] = pUnit;
-    nPlayerCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    pPartyExp->nPlayerLevels[pPartyExp->nPlayers] = nPlayerCount;
+    pPartyExp->nPlayerLevels[pPartyExp->nPlayers] = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     pPartyExp->nPlayerLevelSum += pPartyExp->nPlayerLevels[pPartyExp->nPlayers];
-    nUpdatedCount = pPartyExp->nPlayers + 1;
-    pPartyExp->nPlayers = nUpdatedCount;
-    return nUpdatedCount;
+    pPartyExp->nPlayers++;
 }
 
 // Distributes kill XP among all party members near the victim. Calls ExperienceLoopOverPlayers to collect eligible players into D2PartyExperienceStrc. For a solo kill, computes and grants XP directly. For parties, computes each member's share proportionally by level and calls SERVER_PlayerUpdateExperience per member.

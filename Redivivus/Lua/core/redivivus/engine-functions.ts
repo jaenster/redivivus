@@ -12428,7 +12428,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_SetUnitToLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTargetLevel: number) => void>;
     readonly "DAMAGE_ShouldSkipHitRecovery": EngineFunction<(this: void, pUnit: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, nHitClass: number) => number>;
     readonly "EXPERIENCE_ApplyLevelDiffPenaulty": EngineFunction<(this: void, nDefenderLevel: number, nExperience: number, nAttackerLevel: number) => number>;
-    readonly "ExperienceLoopOverPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPartyExp: P<T, "D2PartyExperienceStrc"> | undefined) => number>;
+    readonly "ExperienceLoopOverPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPartyExp: P<T, "D2PartyExperienceStrc"> | undefined) => void>;
     readonly "FreeCombat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SERVER_CalculateExperienceForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPlayerLevel: number, pUnit: U<T> | undefined, nKillerLevel: number, baseExperience: number) => number>;
     readonly "SERVER_GetHitCalculation": EngineFunction<(this: void, pGameIn: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
