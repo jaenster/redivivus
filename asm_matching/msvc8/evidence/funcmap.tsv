@@ -2854,6 +2854,7 @@ start	end	name	tu	symbol	method	detail
 00467df0	00467e35	D2Client::Cursor::CURSOR_IsAnimated	Source/D2Client/Engine/Cursor	?CURSOR_IsAnimated@Cursor@D2Client@@YGHH@Z	sourcemap	sourcemap Cursor.cpp.map
 00467e40	00467e85	D2Client::Cursor::UI_GetCursorFrameOffset	Source/D2Client/Engine/Cursor	?UI_GetCursorFrameOffset@Cursor@D2Client@@YAHH@Z	sourcemap	sourcemap Cursor.cpp.map
 00467e90	00467ed8	D2Client::Cursor::UI_GetCursorMaxFrames	Source/D2Client/Engine/Cursor	?UI_GetCursorMaxFrames@Cursor@D2Client@@YAHH@Z	sourcemap	sourcemap Cursor.cpp.map
+00467ee0	00467ef0	D2Client::Cursor::CURSOR_SetCursorDataIndex	Source/D2Client/Engine/Cursor	?	sourcemap	sourcemap Cursor.cpp.map
 00467ef0	00467f18	D2Client::Cursor::UI_HandleCursorMouseDown	Source/D2Client/Engine/Cursor	?UI_HandleCursorMouseDown@Cursor@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Cursor.cpp.map
 00467f20	00467f94	D2Client::Cursor::UI_HandleCursorMouseMove	Source/D2Client/Engine/Cursor	?UI_HandleCursorMouseMove@Cursor@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Cursor.cpp.map
 00467fa0	00467ffc	D2Client::Cursor::UI_HandleCursorMouseUp	Source/D2Client/Engine/Cursor	?UI_HandleCursorMouseUp@Cursor@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Cursor.cpp.map
@@ -2951,6 +2952,7 @@ start	end	name	tu	symbol	method	detail
 00469650	00469778	D2Client::UI::CmdTbl::GetKeyFileHandle	Source/D2Client/UI/CmdTbl	?GetKeyFileHandle@CmdTbl@UI@D2Client@@YAPAXKK@Z	sourcemap	sourcemap CmdTbl.cpp.map
 00469780	004698c8	D2Client::UI::CmdTbl::CMD_WriteKeyFile	Source/D2Client/UI/CmdTbl	?CMD_WriteKeyFile@CmdTbl@UI@D2Client@@YGXXZ	sourcemap	sourcemap CmdTbl.cpp.map
 004698d0	00469a45	D2Client::UI::CmdTbl::CMD_LoadDefaultKeyBindings	Source/D2Client/UI/CmdTbl	?CMD_LoadDefaultKeyBindings@CmdTbl@UI@D2Client@@YGXK@Z	sourcemap	sourcemap CmdTbl.cpp.map
+00469a50	00469a57	D2Client::UI::CmdTbl::CMD_LoadDefaultKeyBindingsOnly	Source/D2Client/UI/CmdTbl	?	sourcemap	sourcemap CmdTbl.cpp.map
 00469a60	00469a99	D2Client::UI::CmdTbl::CMD_ResetKeyBindingsToDefaults	Source/D2Client/UI/CmdTbl	?CMD_ResetKeyBindingsToDefaults@CmdTbl@UI@D2Client@@YIXK@Z	sourcemap	sourcemap CmdTbl.cpp.map
 00469aa0	00469ad1	D2Client::UI::CmdTbl::CMD_GetKeyForCommand	Source/D2Client/UI/CmdTbl	?CMD_GetKeyForCommand@CmdTbl@UI@D2Client@@YIGHH@Z	sourcemap	sourcemap CmdTbl.cpp.map
 00469ae0	00469c1e	D2Client::UI::CmdTbl::CMD_IsBindableKey	Source/D2Client/UI/CmdTbl	?CMD_IsBindableKey@CmdTbl@UI@D2Client@@YIHG@Z	sourcemap	sourcemap CmdTbl.cpp.map
@@ -2997,6 +2999,7 @@ start	end	name	tu	symbol	method	detail
 0046bc10	0046bc63	D2Client::Source::ClientEngine::CLIENT_BossDeath_Izual	Source/D2Client/Source/ClientEngine	?CLIENT_BossDeath_Izual@ClientEngine@Source@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046bc70	0046bc86	D2Client::Source::ClientEngine::CLIENT_StoreUnitGuidForQuestTracking	Source/D2Client/Source/ClientEngine	?CLIENT_StoreUnitGuidForQuestTracking@ClientEngine@Source@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046bc90	0046bd1f	D2Client::Source::ClientEngine::CLIENT_BossDeath_Baal	Source/D2Client/Source/ClientEngine	?CLIENT_BossDeath_Baal@ClientEngine@Source@D2Client@@YGXXZ	sourcemap	sourcemap ClientEngine.cpp.map
+0046bd20	0046bd44	D2Client::Source::ClientEngine::CLIENT_GetDiabloSpawnLightIntensity	Source/D2Client/Source/ClientEngine	?	sourcemap	sourcemap ClientEngine.cpp.map
 0046bd50	0046bdc1	D2Client::Source::ClientEngine::CLIENT_GetDenOfEvilLightIntensity	Source/D2Client/Source/ClientEngine	?CLIENT_GetDenOfEvilLightIntensity@ClientEngine@Source@D2Client@@YGHPAE00@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046bdd0	0046be55	D2Client::Source::ClientEngine::ROOM_GetLevelLightColor	Source/D2Client/Source/ClientEngine	?ROOM_GetLevelLightColor@ClientEngine@Source@D2Client@@YIHPAUD2RoomStrc@@PAD11@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046be60	0046bea2	D2Client::Source::ClientEngine::DenOfEvilLight	Source/D2Client/Source/ClientEngine	?DenOfEvilLight@ClientEngine@Source@D2Client@@YIXPAUD2RoomStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
@@ -3061,7 +3064,10 @@ start	end	name	tu	symbol	method	detail
 0046e8d0	0046e97d	D2Client::Engine::Gfx::GFX_LoadMonsterModeCof	Source/D2Client/Engine/Gfx	?GFX_LoadMonsterModeCof@Gfx@Engine@D2Client@@YAIPAUD2UnitStrc@@I@Z	sourcemap	sourcemap Gfx.cpp.map
 0046e980	0046ea43	D2Client::Engine::Gfx::GFX_LoadObjectModeCof	Source/D2Client/Engine/Gfx	?GFX_LoadObjectModeCof@Gfx@Engine@D2Client@@YAIPAUD2UnitStrc@@I@Z	sourcemap	sourcemap Gfx.cpp.map
 0046ea50	0046ea7c	D2Client::Engine::Gfx::GFX_LoadGenericModeCof	Source/D2Client/Engine/Gfx	?GFX_LoadGenericModeCof@Gfx@Engine@D2Client@@YAIPAUD2UnitStrc@@I@Z	sourcemap	sourcemap Gfx.cpp.map
+0046ea80	0046ea98	D2Client::Engine::Gfx::GFX_ClearPlayerGfxComponents	Source/D2Client/Engine/Gfx	?	sourcemap	sourcemap Gfx.cpp.map
+0046eaa0	0046eab8	D2Client::Engine::Gfx::GFX_ClearMonsterGfxComponents	Source/D2Client/Engine/Gfx	?	sourcemap	sourcemap Gfx.cpp.map
 0046eac0	0046eb47	D2Client::Engine::Gfx::GFX_FreeAllGfxInfoEntries	Source/D2Client/Engine/Gfx	?GFX_FreeAllGfxInfoEntries@Gfx@Engine@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
+0046eb50	0046eb68	D2Client::Engine::Gfx::GFX_ClearObjectGfxComponents	Source/D2Client/Engine/Gfx	?	sourcemap	sourcemap Gfx.cpp.map
 0046eb70	0046ebae	D2Client::Engine::Gfx::GFX_FreeOverlayList	Source/D2Client/Engine/Gfx	?GFX_FreeOverlayList@Gfx@Engine@D2Client@@YAXPAUD2GfxInfoStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
 0046ebb0	0046ec08	D2Client::Engine::Gfx::AllocGfxInfo	Source/D2Client/Engine/Gfx	?AllocGfxInfo@Gfx@Engine@D2Client@@YGPAUD2GfxInfoStrc@@XZ	sourcemap	sourcemap Gfx.cpp.map
 0046ec10	0046ec7a	D2Client::Engine::Gfx::FreeGfxInfo	Source/D2Client/Engine/Gfx	?FreeGfxInfo@Gfx@Engine@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
@@ -3074,6 +3080,7 @@ start	end	name	tu	symbol	method	detail
 0046f020	0046f05d	D2Client::Engine::Gfx::GFX_SetAllGfxInfoFlags	Source/D2Client/Engine/Gfx	?GFX_SetAllGfxInfoFlags@Gfx@Engine@D2Client@@YIXPAUD2UnitStrc@@E@Z	sourcemap	sourcemap Gfx.cpp.map
 0046f060	0046f070	D2Client::Engine::Gfx::GetParticleFromUnit	Source/D2Client/Engine/Gfx	?GetParticleFromUnit@Gfx@Engine@D2Client@@YIPAUD2ParticleStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
 0046f070	0046f081	D2Client::Engine::Gfx::SetParticle	Source/D2Client/Engine/Gfx	?SetParticle@Gfx@Engine@D2Client@@YIXPAUD2UnitStrc@@PAUD2ParticleStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
+0046f090	0046f0b6	D2Client::Engine::Gfx::GFX_CanUnitShowOverlays	Source/D2Client/Engine/Gfx	?	sourcemap	sourcemap Gfx.cpp.map
 0046f0c0	0046f16a	D2Client::Engine::Gfx::GFX_RemoveOverlayById	Source/D2Client/Engine/Gfx	?GFX_RemoveOverlayById@Gfx@Engine@D2Client@@YIXPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap Gfx.cpp.map
 0046f170	0046f1b9	D2Client::Engine::Gfx::GFX_RemoveAllOverlays	Source/D2Client/Engine/Gfx	?GFX_RemoveAllOverlays@Gfx@Engine@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
 0046f1c0	0046f1e7	D2Client::Engine::Gfx::GFX_SetCofDataFlags	Source/D2Client/Engine/Gfx	?GFX_SetCofDataFlags@Gfx@Engine@D2Client@@YIXPAUD2GfxInfoStrc@@K@Z	sourcemap	sourcemap Gfx.cpp.map

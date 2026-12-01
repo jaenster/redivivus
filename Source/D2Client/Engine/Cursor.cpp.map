@@ -82,6 +82,20 @@
       ]
     },
     {
+      "name": "CURSOR_SetCursorDataIndex",
+      "address": "00467ee0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00467ee0"
+        }
+      ],
+      "namespace": "D2Client::Cursor",
+      "calledFunctions": [
+        "CURSOR_SetCursorDataIndex"
+      ]
+    },
+    {
       "name": "UI_HandleCursorMouseDown",
       "address": "00467ef0",
       "lines": [

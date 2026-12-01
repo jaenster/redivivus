@@ -1124,6 +1124,11 @@ void __stdcall CMD_LoadDefaultKeyBindings(DWORD bUseInstallDir) {
     }
 }
 
+// Loads the default key bindings and nothing else.
+static void CMD_LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
+    CMD_LoadDefaultKeyBindings(bUseInstallDir);
+}
+
 // 1.14d mac: 000a14f7
 void __fastcall CMD_ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int nCount;
@@ -2180,6 +2185,8 @@ namespace D2Client::UI::CmdTbl {
 void CMD_DisableKeyConfigMode() {
     CMD_ToggleKeyConfigMode(0, 0);
 }
+
+static void * keep_00469a50 = (0 ? (CMD_LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::CmdTbl
 #endif

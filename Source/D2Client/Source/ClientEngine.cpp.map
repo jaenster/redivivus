@@ -725,6 +725,20 @@
       "dh": "7e03214e"
     },
     {
+      "name": "CLIENT_GetDiabloSpawnLightIntensity",
+      "address": "0046bd20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0046bd20"
+        }
+      ],
+      "namespace": "D2Client::Source::ClientEngine",
+      "calledFunctions": [
+        "CLIENT_GetDiabloSpawnLightIntensity"
+      ]
+    },
+    {
       "name": "CLIENT_GetDenOfEvilLightIntensity",
       "address": "0046bd50",
       "lines": [

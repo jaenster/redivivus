@@ -496,6 +496,20 @@
       ]
     },
     {
+      "name": "CMD_LoadDefaultKeyBindingsOnly",
+      "address": "00469a50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00469a50"
+        }
+      ],
+      "namespace": "D2Client::UI::CmdTbl",
+      "calledFunctions": [
+        "CMD_LoadDefaultKeyBindingsOnly"
+      ]
+    },
+    {
       "name": "CMD_ResetKeyBindingsToDefaults",
       "address": "00469a60",
       "lines": [
