@@ -6161,7 +6161,7 @@ export interface NS_D2Common_Drlg_Maze<T extends Tier> {
     readonly "Caves": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "Crypt": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_AddSpecialPreset": EngineFunction<(this: void, nDirection: number, nPresetIndex: number, nVariant: number, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => P<T, "D2RoomExStrc"> | undefined>;
-    readonly "DRLGMAZE_AllocRoomAndPickPreset": EngineFunction<(this: void, eDirection: number, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, bPickPresets: number) => P<T, "D2RoomExStrc"> | undefined>;
+    readonly "DRLGMAZE_AllocRoomAndPickPreset": EngineFunction<(this: void, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, bPickPresets: number, eDirection: number) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_AllocRoomExAndPickPreset": EngineFunction<(this: void, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, eDir: number, argPresetIndex: number, argVariant: number, argPickSource: number) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_BuildRoomGrid": EngineFunction<(this: void, nGridSize: number, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_CanPlaceRoomInDirection": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, eDirection: number) => number>;
@@ -9447,7 +9447,7 @@ export interface NS_D2Game_Monster_AI<T extends Tier> {
     readonly "AI_GetMonsterRegionBehaviorType": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "AI_GetRandomMonsterClassForLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiGeneral: P<T, "D2AiGeneralStrc"> | undefined) => number>;
     readonly "AI_GetWeightedDistanceToPoint": EngineFunction<(this: void, pUnit: U<T> | undefined, nTargetX: number, nTargetY: number) => number>;
-    readonly "AI_Hireling_SelectAndCastSkill": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nMonStatIdx: number, nHirelingType: number, pUnit2: U<T> | undefined, pSeed: P<T, "uint32_t"> | undefined) => void>;
+    readonly "AI_Hireling_SelectAndCastSkill": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nMonStatIdx: number, nHirelingType: number, pUnit2: U<T> | undefined, pSeed: P<T, "D2SeedStrc"> | undefined) => void>;
     readonly "AI_IsTargetWithinBossRange": EngineFunction<(this: void, pSource: U<T> | undefined, pTarget: U<T> | undefined) => number>;
     readonly "AI_Mephisto_SpawnDeathMissile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "AI_MinionSpawner_CountMinionsCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pMonsterCandidate: U<T> | undefined, pCounter: P<T, "int"> | undefined) => U<T> | undefined>;
@@ -9509,7 +9509,7 @@ export interface NS_D2Game_Monster_AI<T extends Tier> {
     readonly "GetDistance": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "GetDistanceBetween": EngineFunction<(this: void, pUnit: U<T> | undefined, pOther: U<T> | undefined) => number>;
     readonly "GetFlagBit": EngineFunction<(this: void, pAiGeneral: P<T, "D2AiGeneralStrc"> | undefined, nFlags: number) => number>;
-    readonly "HirelingCombatThink": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pMerc: U<T> | undefined, nClassId: number, pOwner: U<T> | undefined, pTarget: U<T> | undefined, pSeed: P<T, "uint32_t"> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
+    readonly "HirelingCombatThink": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pMerc: U<T> | undefined, nClassId: number, pOwner: U<T> | undefined, pTarget: U<T> | undefined, pSeed: P<T, "D2SeedStrc"> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
     readonly "HirelingFarWander": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
     readonly "HirelingFollowOwnerAction": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pOwner: U<T> | undefined, pMerc: U<T> | undefined, nAction: number, bRun: number, nVelocity: number, nWalkRadius: number) => number>;
     readonly "HirelingRandomMoveCheck": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;

@@ -4432,115 +4432,71 @@ void __fastcall AITHINK_Fn1_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Server-side per-tick AI mode-1 routine for the Summoner (A2Q6 boss). On first run invokes Q13_AICallback_Summoner (quest hook). Picks between cold/fire attack skills based on the target's cold vs fire resist, advances the monster RNG seed, resolves the target's X/Y (static or dynamic path), and via per-difficulty MonStats AI columns rolls to cast Skill1..Skill5 (SERVER_UNIT_CastSkill) with cooldown bookkeeping in pMonsterAiGeneral->dwArg1/dwArg2, optionally retargeting via FindTargetAndDistance; falls back to WalkRandomOffset. Side-effecting, no return.
 // 1.14d mac: 00297d81
 void __fastcall AI_Fn1_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int nDifficulty;
-    uint32_t nRandRollAndSeedHigh[2];
-    int32_t nSeedHigh;
-    int32_t nTargetPosX;
-    D2SeedStrc sNewSeed;
-    int32_t nAiParam;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    int nDistance = pAiParam->nDistanceToTarget;
-    D2UnitStrc* pSecondaryTarget = pAiParam->pTarget;
+    int32_t nDistToTarget = pAiParam->nDistanceToTarget;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
-    ::SGAMEDATA* pSecondaryGame = pGame;
-    D2UnitStrc* pTarget = pSecondaryTarget;
     if (!pAiGeneral->dwArg0) {
       Quests::QUESTS::A2Q6::Q13_AICallback_Summoner(pGame);
       pAiGeneral->dwArg0 = 1;
     }
-    if (nDistance < 5) {
-      sNewSeed = D2_SEED_NEXT(pUnit->sSeed);
-      pUnit->sSeed = sNewSeed;
-      pSecondaryTarget = pTarget;
-      if ((int)(sNewSeed.nSeedLow % 100) < (int)pMonStats->aip[5][pSecondaryGame->nDifficulty]) {
-        WalkTowardsUnitOffset(pSecondaryGame, pUnit, pTarget, '\x06', 0);
+
+    if (nDistToTarget < 5 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
+      WalkTowardsUnitOffset(pGame, pUnit, pTarget, 6, 0);
+    }
+
+    BOOL bUseColdSkill = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_fireresist, 0) >= D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+    int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
+    int32_t nTargetY = GetYPosFromDynamicPathUnitInline(pTarget);
+    if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], pTarget, nTargetX, nTargetY);
+        return;
       }
-    }
 
-    int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pSecondaryTarget, UNITSTAT_coldresist, 0);
-    int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pSecondaryTarget, UNITSTAT_fireresist, 0);
-    pSecondaryTarget = pTarget;
-    eD2UnitType eUnitType = pTarget->eUnitType;
-    uint32_t bPreferCold = (uint32_t)(nFireRes >= nColdRes);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetPosX = pTarget->pPath.pStaticPath->nPosX;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTargetPosX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nTargetPosX = 0;
-    }
+      int32_t nMissileTargetDistance;
+      D2UnitStrc* pMissileTarget = FindTargetAndDistance(pGame, pUnit, &nMissileTargetDistance, nullptr);
+      if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) > pMonStats->aip[2][pGame->nDifficulty]) {
+        bUseColdSkill = !bUseColdSkill;
+      }
 
-    eUnitType = pSecondaryTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAiParam = pSecondaryTarget->pPath.pStaticPath->nPosY;
-    } else if (pSecondaryTarget->pPath.pDynamicPath) {
-      nAiParam = D2Common::PATH::DynamicPath::GetYPos(pSecondaryTarget->pPath.pDynamicPath);
-    } else {
-      nAiParam = 0x0;
-    }
+      if (bUseColdSkill) {
+        if (pMonStats->aSkill[1] >= 0 && pGame->dwGameFrame > pAiGeneral->dwArg1 && nDistToTarget < pMonStats->aip[6][pGame->nDifficulty]) {
+          pAiGeneral->dwArg1 = pGame->dwGameFrame + pMonStats->aip[3][pGame->nDifficulty];
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], pTarget, nTargetX, nTargetY);
+          return;
+        }
 
-    ::SGAMEDATA* pGameCopy = pSecondaryGame;
-    sNewSeed = D2_SEED_NEXT(pUnit->sSeed);
-    nRandRollAndSeedHigh[0] = sNewSeed.nSeedHigh;
-    pUnit->sSeed = sNewSeed;
-    if ((int)(sNewSeed.nSeedLow % 100) < (int)pMonStats->aip[0][pSecondaryGame->nDifficulty]) {
-      int64_t lSeedProduct;
+        if (pMonStats->aSkill[0] >= 0 && pMissileTarget && nDistToTarget < pMonStats->aip[7][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pMissileTarget, nTargetX, nTargetY);
+          return;
+        }
+      }
+
+      if (pMonStats->aSkill[3] >= 0 && pGame->dwGameFrame > pAiGeneral->dwArg2) {
+        pAiGeneral->dwArg2 = pGame->dwGameFrame + pMonStats->aip[4][pGame->nDifficulty];
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], pMonStats->aSkill[3], pTarget, nTargetX, nTargetY);
+        return;
+      }
+
+      if (pMonStats->aSkill[2] >= 0 && pMissileTarget && nDistToTarget < pMonStats->aip[7][pGame->nDifficulty]) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], pMonStats->aSkill[2], pMissileTarget, nTargetX, nTargetY);
+        return;
+      }
+
+      if (!bUseColdSkill && pMonStats->aSkill[1] >= 0 && pGame->dwGameFrame > pAiGeneral->dwArg1 && nDistToTarget < pMonStats->aip[6][pGame->nDifficulty]) {
+        pAiGeneral->dwArg1 = pGame->dwGameFrame + pMonStats->aip[3][pGame->nDifficulty];
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], pTarget, nTargetX, nTargetY);
+        return;
+      }
+
       if (pMonStats->aSkill[4] >= 0) {
-        lSeedProduct = (uint64_t)sNewSeed.nSeedLow * 0x6ac690c5;
-        nSeedHigh = (int32_t)((uint64_t)lSeedProduct >> 0x20);
-        sNewSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)nRandRollAndSeedHigh[0]);
-        pUnit->sSeed = sNewSeed;
-        if ((int)(sNewSeed.nSeedLow % 100) < (int)pMonStats->aip[1][pSecondaryGame->nDifficulty]) {
-          SERVER_UNIT_CastSkill(pSecondaryGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], pTarget, nTargetPosX, nAiParam);
-          return;
-        }
-      }
-
-      pSecondaryGame = (::SGAMEDATA*)FindTargetAndDistance(pSecondaryGame, pUnit, (int32_t*)nRandRollAndSeedHigh, nullptr);
-      sNewSeed = D2_SEED_NEXT(pUnit->sSeed);
-      pUnit->sSeed = sNewSeed;
-      nDifficulty = (int)pGameCopy->nDifficulty;
-      if ((int)(sNewSeed.nSeedLow % 100) > (int)pMonStats->aip[2][nDifficulty]) {
-        bPreferCold = (uint32_t)!bPreferCold;
-      }
-      if (bPreferCold) {
-        if (pMonStats->aSkill[1] >= 0) {
-          nColdRes = pGameCopy->dwGameFrame;
-          if (nColdRes > pAiGeneral->dwArg1 && nDistance < pMonStats->aip[6][nDifficulty]) {
-            pAiGeneral->dwArg1 = pMonStats->aip[3][nDifficulty] + nColdRes;
-            SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pTarget, nTargetPosX, nAiParam);
-            return;
-          }
-        }
-        if (pMonStats->aSkill[0] >= 0 && pSecondaryGame && nDistance < pMonStats->aip[7][nDifficulty]) {
-          SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], (D2UnitStrc*)pSecondaryGame, nTargetPosX, nAiParam);
-          return;
-        }
-      }
-      if (pMonStats->aSkill[3] >= 0 && pGameCopy->dwGameFrame > pAiGeneral->dwArg2) {
-        pAiGeneral->dwArg2 = (int)pMonStats->aip[4][nDifficulty] + pGameCopy->dwGameFrame;
-        SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStats->aSkMode[3], (int)pMonStats->aSkill[3], pTarget, nTargetPosX, nAiParam);
-        return;
-      }
-      if (pMonStats->aSkill[2] >= 0 && pSecondaryGame && nDistance < pMonStats->aip[7][nDifficulty]) {
-        SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStats->aSkMode[2], (int)pMonStats->aSkill[2], (D2UnitStrc*)pSecondaryGame, nTargetPosX, nAiParam);
-        return;
-      }
-      if (!bPreferCold && pMonStats->aSkill[1] >= 0) {
-        nColdRes = pGameCopy->dwGameFrame;
-        if (nColdRes > pAiGeneral->dwArg1 && nDistance < pMonStats->aip[6][nDifficulty]) {
-          pAiGeneral->dwArg1 = pMonStats->aip[3][nDifficulty] + nColdRes;
-          SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pTarget, nTargetPosX, nAiParam);
-          return;
-        }
-      }
-      if (pMonStats->aSkill[4] >= 0) {
-        SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], pTarget, nTargetPosX, nAiParam);
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], pTarget, nTargetX, nTargetY);
         return;
       }
     }
 
-    WalkRandomOffset(pGameCopy, pUnit, 4);
+    WalkRandomOffset(pGame, pUnit, 4);
 }
 
 // AI combat tick (Function1) for Izual (Act 4 unique). On first call sets dwArg0=1 and broadcasts the Q26 Izual-killed notification to all players. Respects a queued next-move in dwArg1. In melee range: rolls RNG vs MonStats to cast Skill1 (SERVER_UNIT_CastSkill) with cooldown tracked in dwArg2, or falls back to melee attack (CalledOnEndAiFunction1 mode 4). Out of melee: rolls for a charge/walk-close move or random walk. dwArg2 throttles skill reuse.

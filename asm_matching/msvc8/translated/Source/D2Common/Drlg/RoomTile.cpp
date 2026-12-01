@@ -1415,114 +1415,59 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
 
 // DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
 void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
-    uint32_t nMaxX;
-    int bOverlapOk;
-    BOOL BVar1;
-    int nPosY;
-    uint32_t nRandIdxB;
-    int nPosX;
-    uint32_t nTotalPositions;
-    int nShuffleGridY;
-    uint32_t nMaxXSaved;
-    int nTrialCount;
-    D2DrlgSubstGroupStrc* pSubstGroup;
-    uint32_t nTrialIter;
-    uint32_t nMaxY;
-    uint32_t nShuffleRem;
-    D2RoomExStrc* pRoomEx;
-    pRoomEx = pRoomCtx->pRoomEx;
-    D2PoolManagerStrc* pMemory;
-    pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
-    D2DrlgFileStrc* pDsOneFile;
-    pDsOneFile = pSubTxt->pDrlgFile;
-    if (!pSubTxt->pDrlgFile->nSubstGroups || pSubTxt->Max[pRoomCtx->nSubTypeIndex] <= 0) {
+    D2RoomExStrc* pRoomEx = pRoomCtx->pRoomEx;
+    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+    D2DrlgFileStrc* pDsOneFile = pSubTxt->pDrlgFile;
+    const int nMax = pSubTxt->Max[pRoomCtx->nSubTypeIndex];
+    if (!pDsOneFile->nSubstGroups) {
       return;
     }
 
-    int nMaxRemaining;
-    nMaxRemaining = pSubTxt->Max[pRoomCtx->nSubTypeIndex];
-    while (true) {
-      int aShuffledCoordinates[513];
-      nMaxX = pDsOneFile->nSubstGroups;
-      nMaxX = D2_SeedRollLimited(&pRoomEx->sSeed, nMaxX);
-      nMaxY = pRoomEx->sCoords.WorldSize.y - pDsOneFile->pSubstGroups[nMaxX].tBox.nHeight;
-      pSubstGroup = pDsOneFile->pSubstGroups + nMaxX;
-      nMaxX = pRoomEx->sCoords.WorldSize.x - pSubstGroup->tBox.nWidth;
-      if ((int)(nMaxX + 1) > 1 && (int)(nMaxY + 1) > 1) {
-        nTrialCount = pSubTxt->Trials[pRoomCtx->nSubTypeIndex];
-        if (nTrialCount == -1) {
-          nTotalPositions = nMaxY * nMaxX;
-          nTrialIter = nMaxX;
-          if (nTotalPositions) {
-            nPosX = 0;
-            if ((int)nTotalPositions > 0) {
-              do {
-                bOverlapOk = nPosX / (int)nTrialIter;
-                nPosY = nPosX % (int)nTrialIter;
-                nPosX++;
-                aShuffledCoordinates[nPosX * 2 - 2] = nPosY;
-                aShuffledCoordinates[nPosX * 2 - 1] = bOverlapOk;
-                nMaxY = nTotalPositions;
-              } while (nPosX < (int)nTotalPositions);
+    for (int nCount = 0; nCount < nMax; ++nCount) {
+      D2DrlgSubstGroupStrc* pSubstGroup = &pDsOneFile->pSubstGroups[D2_SeedRollLimited(&pRoomEx->sSeed, pDsOneFile->nSubstGroups)];
+      int nHeight = pRoomEx->sCoords.WorldSize.y - pSubstGroup->tBox.nHeight + 1;
+      int nWidth = pRoomEx->sCoords.WorldSize.x - pSubstGroup->tBox.nWidth + 1;
+      if (nWidth > 1 && nHeight > 1) {
+        const int nTrials = pSubTxt->Trials[pRoomCtx->nSubTypeIndex];
+        if (nTrials == -1) {
+          const int nAvailableWidth = nWidth - 1;
+          const int nArea = nAvailableWidth * (nHeight - 1);
+          if (!nArea) {
+            continue;
+          }
 
-              do {
-                nMaxX = D2_SeedRollLimited(&pRoomEx->sSeed, nTotalPositions);
-                nRandIdxB = D2_SeedRollLimited(&pRoomEx->sSeed, nTotalPositions);
-                nShuffleRem = nMaxY - 1;
-                nMaxY = nShuffleRem;
-                nPosX = aShuffledCoordinates[nMaxX * 2];
-                nShuffleGridY = aShuffledCoordinates[nMaxX * 2 + 1];
-                aShuffledCoordinates[nMaxX * 2] = aShuffledCoordinates[nRandIdxB * 2];
-                aShuffledCoordinates[nMaxX * 2 + 1] = aShuffledCoordinates[nRandIdxB * 2 + 1];
-                bOverlapOk = nShuffleGridY;
-                aShuffledCoordinates[nRandIdxB * 2] = nPosX;
-                aShuffledCoordinates[nRandIdxB * 2 + 1] = bOverlapOk;
-              } while (nShuffleRem);
-            }
+          D2CoordStrc aCoords[256];
+          for (int i = 0; i < nArea; ++i) {
+            aCoords[i].nX = i % nAvailableWidth;
+            aCoords[i].nY = i / nAvailableWidth;
+          }
 
-            nMaxY = 0;
-            if ((int)nTotalPositions > 0) {
-              do {
-                nTrialIter = aShuffledCoordinates[nMaxY * 2 + 1] + 1;
-                nPosX = aShuffledCoordinates[nMaxY * 2] + 1;
-                BVar1 = Outdoors::DRLGOUTDOOR_CheckSubTileOverlap(nPosX, nTrialIter, pRoomCtx, (int*)pSubstGroup, pSubTxt);
-                nMaxX = nTrialIter;
-                if (BVar1) {
-                  goto apply_subst_tiles;
-                }
+          for (int i = 0; i < nArea; ++i) {
+            uint32_t nRand1 = D2_SeedRollLimited(&pRoomEx->sSeed, nArea);
+            uint32_t nRand2 = D2_SeedRollLimited(&pRoomEx->sSeed, nArea);
+            D2CoordStrc tTemp = aCoords[nRand1];
+            aCoords[nRand1] = aCoords[nRand2];
+            aCoords[nRand2] = tTemp;
+          }
 
-                nMaxY++;
-              } while ((int)nMaxY < (int)nTotalPositions);
+          for (int i = 0; i < nArea; ++i) {
+            int nX = aCoords[i].nX + 1;
+            int nY = aCoords[i].nY + 1;
+            if (Outdoors::DRLGOUTDOOR_CheckSubTileOverlap(nX, nY, pRoomCtx, (int*)pSubstGroup, pSubTxt)) {
+              DRLGOUTDOOR_ApplyLvlSubTileData(pMemory, nX, nY, pRoomCtx, (int*)pSubstGroup, pSubTxt, 0);
+              break;
             }
           }
         } else {
-          nTrialIter = 0;
-          if (nTrialCount > 0) {
-            do {
-              nMaxXSaved = nMaxX;
-              nMaxX = D2_SeedRollLimited(&pRoomEx->sSeed, nMaxXSaved);
-              nPosX = nMaxX + 1;
-              nMaxX = D2_SeedRollLimited(&pRoomEx->sSeed, nMaxY);
-              BVar1 = Outdoors::DRLGOUTDOOR_CheckSubTileOverlap(nPosX, nMaxX + 1, pRoomCtx, (int*)pSubstGroup, pSubTxt);
-              nMaxX++;
-              if (BVar1) {
-                goto apply_subst_tiles;
-              }
-
-              nTrialIter++;
-              nMaxX = nMaxXSaved;
-            } while ((int)nTrialIter < nTrialCount);
+          for (int i = 0; i < nTrials; ++i) {
+            int nX = D2_SeedRollLimited(&pRoomEx->sSeed, nWidth - 1) + 1;
+            int nY = D2_SeedRollLimited(&pRoomEx->sSeed, nHeight - 1) + 1;
+            if (Outdoors::DRLGOUTDOOR_CheckSubTileOverlap(nX, nY, pRoomCtx, (int*)pSubstGroup, pSubTxt)) {
+              DRLGOUTDOOR_ApplyLvlSubTileData(pMemory, nX, nY, pRoomCtx, (int*)pSubstGroup, pSubTxt, 0);
+              break;
+            }
           }
         }
-      }
-
-      goto next_placement;
-      apply_subst_tiles:
-      DRLGOUTDOOR_ApplyLvlSubTileData(pMemory, nPosX, nMaxX, pRoomCtx, (int*)pSubstGroup, pSubTxt, 0);
-      next_placement:
-      nMaxRemaining--;
-      if (!nMaxRemaining) {
-        return;
       }
     }
 }

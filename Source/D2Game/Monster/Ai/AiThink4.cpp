@@ -1363,109 +1363,79 @@ D2UnitStrc * __fastcall AI_Overseer_FindMinionCallback(::SGAMEDATA * pGame, D2Un
 // Per-tick AI #1 for the Overseer/whip demon (server-side; also drives Baal-minion-style healers). First calls Q31_OnOverseerDeath (Act5 quest hook). If currently attacking and off cooldown (pMonsterAiGeneral->dwArg0 < game frame) and an alive attacker exists that has Skill1 slotted, casts Skill1 (whip/morph) at the attacker and arms a per-difficulty cooldown. While engaged it may seed-roll into ending the attack (modes 4/5). Otherwise it scans nearby minions via ForEach + AI_Baal_FindMinionToHeal collecting a heal target (nMaxScanRadius), a buff target (nGridIndex), and a resurrect target (pBestSwitchUnit), then probabilistically casts Skill2 (heal) on the heal target, Skill3 (buff, skipped if alignment==2) on the buff target, or resurrects/walks. Falls back to approach/walk-to-target or PlanNextAiMove. All decisions seed- and TreasureClass-AI-word driven. No return.
 // 1.14d mac: 0029f09e
 void __fastcall AI_Fn1_Overseer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2SeedStrc DVar4;
-    BOOL bIsAttacking;
-    int nDifficulty;
-    uint32_t nPercentRoll;
-    D2AiMinionHealScanStrc sHealScan;
-    uint32_t nCountOrSeedHigh;
-    int iVar1 = pAiParam->nDistanceToTarget;
-    int iVar2 = pAiParam->bEngagedInCombat;
+    int32_t nDistToTarget = pAiParam->nDistanceToTarget;
+    int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    D2AiGeneralStrc* pDVar3 = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     Quests::QUESTS::A5Q1::Q31_OnOverseerDeath(pGame, pUnit);
-    D2UnitStrc* pDVar6 = MONSTERAI_GetAliveKillerUnit(pGame, pUnit);
-    if (pMonStats->aSkill[0] >= 0) {
-      bIsAttacking = MONSTERAI_IsMonsterAttacking(pUnit);
-      if (bIsAttacking && pGame->dwGameFrame > pDVar3->dwArg0 && pDVar6) {
-        bIsAttacking = MONSTERAI_HasSkillInSlots(pUnit, (int)pMonStats->aSkill[0]);
-        if (bIsAttacking) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pDVar6, 0, 0);
-          pDVar3->dwArg0 = (int)pMonStats->aip[0][pGame->nDifficulty] + pGame->dwGameFrame;
-          return;
-        }
-      }
-    }
-    if (iVar2) {
-      DVar4 = D2_SEED_NEXT(*pSeed);
-      *pSeed = DVar4;
-      if ((int)(DVar4.nSeedLow % 100) < (int)pMonStats->aip[5][pGame->nDifficulty]) {
-        DVar4 = D2_SEED_NEXT_VAL(DVar4);
-        *pSeed = DVar4;
-        if (!((int)(DVar4.nSeedLow % 100) >= (int)pMonStats->aip[6][pGame->nDifficulty])) {
-          AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
-          return;
-        }
-
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
-        return;
-      }
+    D2UnitStrc* pMinion = MONSTERAI_GetAliveKillerUnit(pGame, pUnit);
+    if (pMonStats->aSkill[0] >= 0 && MONSTERAI_IsMonsterAttacking(pUnit) && pGame->dwGameFrame > pAiGeneral->dwArg0
+        && pMinion && MONSTERAI_HasSkillInSlots(pUnit, pMonStats->aSkill[0])) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pMinion, 0, 0);
+      pAiGeneral->dwArg0 = pGame->dwGameFrame + pMonStats->aip[0][pGame->nDifficulty];
+      return;
     }
 
-    sHealScan.nHealRange = 0x240;
+    if (bEngagedInCombat && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
+      if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[6][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+      } else {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+      }
+      return;
+    }
+
+    D2AiMinionHealScanStrc sHealScan;
+    sHealScan.nHealRange = 576;
     sHealScan.nBuffRange = 400;
-    sHealScan.nLifePctThreshold = 0x32;
-    sHealScan.pHealTarget = 0;
-    sHealScan.pBuffTarget = 0;
+    sHealScan.nLifePctThreshold = 50;
+    sHealScan.pHealTarget = nullptr;
+    sHealScan.pBuffTarget = nullptr;
     sHealScan.nCandidateCount = 0;
     ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sHealScan, (fpMonsterAiForEach)AI_Overseer_FindMinionCallback, 1);
-    int32_t iVar5 = sHealScan.nCandidateCount;
-    D2UnitStrc* pTarget_00 = sHealScan.pBuffTarget;
-    pDVar6 = sHealScan.pHealTarget;
-    if (pMonStats->aSkill[1] >= 0 && sHealScan.pHealTarget) {
-      DVar4 = D2_SEED_NEXT(*pSeed);
-      *pSeed = DVar4;
-      if ((int)(DVar4.nSeedLow % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        bIsAttacking = MONSTERAI_HasSkillInSlots(pUnit, (int)pMonStats->aSkill[1]);
-        if (bIsAttacking) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pDVar6, 0, 0);
-          return;
-        }
-      }
-    }
-    if (pMonStats->aSkill[2] && pTarget_00) {
-      int32_t nAlignment;
-      DVar4 = D2_SEED_NEXT(*pSeed);
-      *pSeed = DVar4;
-      if ((int)(DVar4.nSeedLow % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-        if (nAlignment != 2) {
-          bIsAttacking = MONSTERAI_HasSkillInSlots(pUnit, (int)pMonStats->aSkill[2]);
-          if (bIsAttacking) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (int)pMonStats->aSkill[2], pTarget_00, 0, 0);
-            return;
-          }
-        }
-      }
-    }
-    if (iVar5) {
-      nDifficulty = (int)pGame->nDifficulty;
-      if (iVar1 < (int)pMonStats->aip[3][pGame->nDifficulty] - (int)pMonStats->aip[4][pGame->nDifficulty]) {
-        WalkTowardsUnitOffset(pGame, pUnit, pTarget, (char)pMonStats->aip[3][nDifficulty] - (char)iVar1, 0);
-        return;
-      }
-      if (iVar1 <= (int)pMonStats->aip[4][nDifficulty] + (int)pMonStats->aip[3][nDifficulty]) {
-        nPercentRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-        if ((int)nPercentRoll < 0x32) {
-          SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 5, 0);
-          return;
-        }
-
-        PlanNextAiMove(pGame, pUnit, 10);
-        return;
-      }
-    } else {
-      DVar4 = D2_SEED_NEXT(*pSeed);
-      *pSeed = DVar4;
-      if ((int)(DVar4.nSeedLow % 100) >= 0x3c) {
-        PlanNextAiMove(pGame, pUnit, 10);
-        return;
-      }
+    D2UnitStrc* pHealTarget = sHealScan.pHealTarget;
+    D2UnitStrc* pBuffTarget = sHealScan.pBuffTarget;
+    int32_t nCandidateCount = sHealScan.nCandidateCount;
+    if (pMonStats->aSkill[1] >= 0 && pHealTarget && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]
+        && MONSTERAI_HasSkillInSlots(pUnit, pMonStats->aSkill[1])) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], pHealTarget, 0, 0);
+      return;
     }
 
-    MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
+    if (pMonStats->aSkill[2] && pBuffTarget && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[2][pGame->nDifficulty]
+        && D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) != 2 && MONSTERAI_HasSkillInSlots(pUnit, pMonStats->aSkill[2])) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], pMonStats->aSkill[2], pBuffTarget, 0, 0);
+      return;
+    }
+
+    if (nCandidateCount) {
+      if (nDistToTarget < pMonStats->aip[3][pGame->nDifficulty] - pMonStats->aip[4][pGame->nDifficulty]) {
+        WalkTowardsUnitOffset(pGame, pUnit, pTarget, (uint8_t)pMonStats->aip[3][pGame->nDifficulty] - nDistToTarget, 0);
+        return;
+      }
+
+      if (nDistToTarget > pMonStats->aip[4][pGame->nDifficulty] + pMonStats->aip[3][pGame->nDifficulty]) {
+        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
+        return;
+      }
+
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 5, 0);
+        return;
+      }
+
+      PlanNextAiMove(pGame, pUnit, 10);
+      return;
+    }
+
+    if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 60) {
+      MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, 10);
 }
 
 // 1.14d mac: 0029f51b
@@ -2568,7 +2538,7 @@ void __fastcall AITHINK_Fn1_NecroPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
 // Hireling (merc) AI: chooses and casts a skill from the hireling's level-appropriate Hireling.txt row. Validates nMonStatIdx against MonStats table. Looks up the row via GetHirelingText (expansion, type, merc level), then for each of up to 6 listed skills computes a weighted chance (defaultchance + per-level-diff scaling), skipping skills the unit lacks, aura skills whose state is already active, and Inferno when the target is out of range. Rolls the merc seed (*pnParam) modulo the cumulative chance and selects the matching skill; casts it via SERVER_UNIT_CastSkill (or Server_SelectSkill for flagged skills). If no weighted skill fires, falls back by MonStat id to a default skill cast, melee approach (CalledOnEndAiFunction1) when in range, or PlanNextAiMove otherwise.
 // 1.14d mac: 002a244d
-void __fastcall AI_Hireling_SelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatIdx, int nHirelingType, D2UnitStrc * pUnit2, uint32_t * pSeed) {
+void __fastcall AI_Hireling_SelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatIdx, int nHirelingType, D2UnitStrc * pUnit2, D2SeedStrc * pSeed) {
     D2SkillStrc* pSkill;
     int32_t nCollisionDist;
     BOOL bIsInMeleeRange;
@@ -2577,7 +2547,6 @@ void __fastcall AI_Hireling_SelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc *
     int nSkillIdx;
     eD2Skills eSkillId;
     short int nAuraStateTmp;
-    uint64_t uNewMercSeed;
     D2MonStatsTxt* pMonStats;
     pMonStats = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr;
     if (!pMonStats) {
@@ -2644,16 +2613,11 @@ void __fastcall AI_Hireling_SelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc *
     if ((int)nSeedHighTmp <= 0) {
       nSeedHighTmp = 0;
     } else {
-      int64_t lNewMercSeed;
       pUnit = pUnitLocal;
       if (nSeedHighTmp & nCumulChance) {
-        uNewMercSeed = (uint64_t)*pSeed * 0x6ac690c5 + (uint64_t)pSeed[1];
-        *(uint64_t*)pSeed = uNewMercSeed;
-        nSeedHighTmp = (uint32_t)((uint32_t)uNewMercSeed % nSeedHighTmp);
+        nSeedHighTmp = D2_SeedRoll(pSeed) % nSeedHighTmp;
       } else {
-        lNewMercSeed = (uint64_t)*pSeed * 0x6ac690c5 + (uint64_t)pSeed[1];
-        *(int64_t*)pSeed = lNewMercSeed;
-        nSeedHighTmp = nCumulChance & (uint32_t)lNewMercSeed;
+        nSeedHighTmp = nCumulChance & D2_SeedRoll(pSeed);
       }
     }
     if ((int)nSeedHighTmp >= pHirelingTxt->defaultchance) {
@@ -2723,89 +2687,67 @@ void __fastcall AI_Hireling_SelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Per-tick combat logic for mercenary/hireling units. Computes a skill-use chance from the merc's level and MonStats2 base value (capped at 94%). Uses a seeded RNG to decide skill vs. normal attack. For ranged hirelings (no ranged skill): at close range may walk away, otherwise casts via AI_Hireling_SelectAndCastSkill. For melee hirelings: charges via MONSTERAI_CommandRunToUnit until in range, then attacks. Falls back to PlanNextAiMove if pet data is missing.
 // 1.14d mac: 002a2826
-void __fastcall HirelingCombatThink(::SGAMEDATA * pGame, D2UnitStrc * pMerc, int32_t nClassId, D2UnitStrc * pOwner, D2UnitStrc * pTarget, uint32_t * pSeed, D2AiParamStrc * pAiParam) {
-    BOOL bIsInMeleeRange;
-    int nMercGuid;
-    int nSkillChance;
-    bool bUseSkill;
-    uint64_t nSkillRollSeed;
-    int64_t nWalkRollSeed;
-    D2MonStatsTxt* nAiParamSk = pAiParam->pMonStats;
-    D2AiGeneralStrc* nMonStats2Base = pAiParam->pMonsterAiGeneral;
-    if (nClassId == 0x152 || nClassId > 0x22f && nClassId <= 0x231) {
-      nSkillChance = 0x62;
+void __fastcall HirelingCombatThink(::SGAMEDATA * pGame, D2UnitStrc * pMerc, int32_t nClassId, D2UnitStrc * pOwner, D2UnitStrc * pTarget, D2SeedStrc * pSeed, D2AiParamStrc * pAiParam) {
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    int32_t nChance;
+    if (nClassId == MonsterUnitGuard || nClassId > MonsterUnitStairs && nClassId <= MonsterUnitH2) {
+      nChance = 98;
     } else {
-      int32_t nMercLevel;
-      nMercGuid = nMonStats2Base->dwArg0;
-      nMercLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMerc, UNITSTAT_level, 0);
-      nSkillChance = nMercGuid + 0x28 + nMercLevel * 2;
-      if (nSkillChance >= 0x5f) {
-        nSkillChance = 0x5f;
+      int32_t nBaseChance = pAiGeneral->dwArg0 + 40;
+      nChance = nBaseChance + 2 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMerc, UNITSTAT_level, 0);
+      if (nChance >= 95) {
+        nChance = 95;
       }
     }
 
-    int32_t bWalked = AI::GetDistance(pMerc, pTarget);
-    if (!pMerc) {
-      nMercGuid = -1;
-    } else {
-      nMercGuid = pMerc->nUnitGUID;
-    }
-
-    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwner, nMercGuid);
+    int32_t nDistance = AI::GetDistance(pMerc, pTarget);
+    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwner, !pMerc ? -1 : pMerc->nUnitGUID);
     if (!pPetData) {
       PlanNextAiMove(pGame, pMerc, 10);
       return;
     }
 
-    nMercGuid = pPetData->nType;
-    nSkillRollSeed = (uint64_t)*pSeed * 0x6ac690c5 + (uint64_t)pSeed[1];
-    *(uint64_t*)pSeed = nSkillRollSeed;
-    bUseSkill = (int)((uint32_t)nSkillRollSeed % 100) >= nSkillChance;
-    if (!bUseSkill) {
-      nMonStats2Base->dwArg0 = 0;
+    int32_t nHirelingType = pPetData->nType;
+    BOOL bUseSkill = FALSE;
+    if ((int32_t)(D2_SeedRoll(pSeed) % 100) < nChance) {
+      bUseSkill = TRUE;
+      pAiGeneral->dwArg0 = 0;
     } else {
-      nMonStats2Base->dwArg0 += 10;
+      pAiGeneral->dwArg0 += 10;
     }
 
-    bUseSkill = !bUseSkill;
-    if (!nAiParamSk->aip[0][pGame->nDifficulty]) {
-      if (bWalked < 4) {
-        nWalkRollSeed = (uint64_t)*pSeed * 0x6ac690c5 + (uint64_t)pSeed[1];
-        *(int64_t*)pSeed = nWalkRollSeed;
-        if ((int32_t)((uint32_t)nWalkRollSeed % 100) < 0x32) {
-          bWalked = WalkRandomOffsetAroundUnit(pGame, pMerc, pOwner, 4);
-          if (bWalked) {
-            return;
-          }
-
-          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pMerc, UNITEVENTCALLBACK_AITHINK, 0);
-          bWalked = WalkTowardsUnitOffset(pGame, pMerc, pTarget, '\x04', 1);
-          if (bWalked) {
-            return;
-          }
-
-          AI_Hireling_SelectAndCastSkill(pGame, pMerc, nClassId, nMercGuid, pTarget, pSeed);
+    if (!pMonStats->aip[0][pGame->nDifficulty]) {
+      if (nDistance < 4 && (int32_t)(D2_SeedRoll(pSeed) % 100) < 50) {
+        if (WalkRandomOffsetAroundUnit(pGame, pMerc, pOwner, 4)) {
           return;
         }
-      }
-      if (bUseSkill) {
-        AI_Hireling_SelectAndCastSkill(pGame, pMerc, nClassId, nMercGuid, pTarget, pSeed);
+
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pMerc, UNITEVENTCALLBACK_AITHINK, 0);
+        if (WalkTowardsUnitOffset(pGame, pMerc, pTarget, 4, 1)) {
+          return;
+        }
+      } else if (!bUseSkill) {
+        PlanNextAiMove(pGame, pMerc, 10);
         return;
       }
-    } else {
-      if (bWalked >= 3 || (bIsInMeleeRange = D2Common::Units::IsInMeleeRange(pMerc, pTarget, 0) , !bIsInMeleeRange)) {
-        D2Common::PATH::DynamicPath::SetStepNum(pMerc->pPath.pDynamicPath, pAiParam->pMonStats2->MeleeRng);
-        MONSTERAI_CommandRunToUnit(pGame, pMerc, pTarget, 1);
-        return;
-      }
-      if (bUseSkill) {
-        AI_Hireling_SelectAndCastSkill(pGame, pMerc, nClassId, nMercGuid, pTarget, pSeed);
-        return;
-      }
+
+      AI_Hireling_SelectAndCastSkill(pGame, pMerc, nClassId, nHirelingType, pTarget, pSeed);
+      return;
     }
 
-    PlanNextAiMove(pGame, pMerc, 10);
-    return;
+    if (nDistance < 3 && D2Common::Units::IsInMeleeRange(pMerc, pTarget, 0)) {
+      if (!bUseSkill) {
+        PlanNextAiMove(pGame, pMerc, 10);
+        return;
+      }
+
+      AI_Hireling_SelectAndCastSkill(pGame, pMerc, nClassId, nHirelingType, pTarget, pSeed);
+      return;
+    }
+
+    D2Common::PATH::DynamicPath::SetStepNum(pMerc->pPath.pDynamicPath, pAiParam->pMonStats2->MeleeRng);
+    MONSTERAI_CommandRunToUnit(pGame, pMerc, pTarget, 1);
 }
 
 // 1.14d mac: 002a2ab6
@@ -2946,7 +2888,7 @@ void __fastcall AITHINK_Fn1_Hireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       if (!bIsInTown) {
         pTarget = FindTargetAndDistance(pGame, pUnit, &nDistToOwner, (BOOL*)&eAnimMode);
         if (pTarget && nDistToOwner < 0x19) {
-          HirelingCombatThink(pGame, pUnit, nClassId, pUnit_00, pTarget, &pUnit->sSeed.nSeedLow, pAiParam);
+          HirelingCombatThink(pGame, pUnit, nClassId, pUnit_00, pTarget, &pUnit->sSeed, pAiParam);
           return;
         }
       }
@@ -3066,141 +3008,92 @@ void __fastcall AI_Function0_AttachedCasterInit(::SGAMEDATA * pGame, D2UnitStrc 
 // Monster AI tick for a summoner/master archetype. Reads its current AI command (GetAiCmd); if a command of type 8 is pending it skips the active logic. Otherwise flags whether any minion is dead/missing (CallForEachMinion + MONSTERAI_FlagIfDeadOrNull) and checks if it is currently attacking. If neither attacking nor needing minions: when the master is owned by another unit it walks toward the saved command offset (or PlanNextAiMove), else it performs a circular patrol around itself — phase counter dwArg2 (0..99) drives offset direction/sign via RNG, then MONSTERAI_CommandWalkToCoords; on success advances the phase, on failure creates a walk minion command and resets. If attacking/minions-needed it issues a CreateMinion cmd-8, frees minion AIs and reattaches the correct AI. Always ends scheduling the next move.
 // 1.14d mac: 002a3215
 void __fastcall AI_Function1_SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    // Frame slots -20..-4 are ONE object: &bMinionDeadOrNull is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int bMinionDeadOrNull;
-      D2AiGeneralStrc* pMonsterAiGeneral;
-      uint8_t __pad8;
-      uint8_t __pad9;
-      uint8_t __pad10;
-      uint8_t __pad11;
-      int nCirclePhase;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2UnitStrc* pOwnerUnit;
-    int32_t nX;
-    uint32_t nCircleRandOffset;
-    uint32_t bFlipSign;
-    int32_t nWalkResult;
-    D2AiCmdArgumentsStrc aiCmdArgs;
-    int nCmdArg1;
-    int nCmdArg2;
-    int nCmdArgX;
-    int nCmdArgY;
-    ::SGAMEDATA* pGameLocal;
-    uint32_t sNewSeed;
-    int nAiParam;
-    __frame0.pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    ::SGAMEDATA* pGameCopy;
-    pGameCopy = pGame;
-    D2MonsterAiCmdStrc* nAiCmdPtr;
-    nAiCmdPtr = Ai::AiGeneral::GetAiCmd(pUnit);
-    if (!nAiCmdPtr || nAiCmdPtr->nCmdArg[0] != 8) {
-      BOOL bMonsterAttacking;
-      __frame0.bMinionDeadOrNull = 0;
-      Ai::AiGeneral::CallForEachMinion(pUnit, &__frame0.bMinionDeadOrNull, nullptr, (pfnMinionForEachCallback)MONSTERAI_FlagIfDeadOrNull);
-      bMonsterAttacking = MONSTERAI_IsMonsterAttacking(pUnit);
-      if (!bMonsterAttacking && !__frame0.bMinionDeadOrNull) {
-        pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-        if (pOwnerUnit != pUnit) {
-          if (!nAiCmdPtr) {
-            PlanNextAiMove(pGame, pUnit, 0xf);
-            return;
-          }
+    D2AiCmdArgumentsStrc sCmdArgs;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
+    if (pAiCmd && pAiCmd->nCmdArg[0] == 8) {
+      Ai::AiGeneral::FreeAiOfMinions(pUnit);
+      AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
+      PlanNextAiMove(pGame, pUnit, 10);
+      return;
+    }
 
-          nCmdArg1 = nAiCmdPtr->nCmdArg[1];
-          nCmdArgX = __frame0.pMonsterAiGeneral->dwArg0;
-          nCmdArg2 = nAiCmdPtr->nCmdArg[2];
-          nCmdArgY = __frame0.pMonsterAiGeneral->dwArg1;
-          Ai::AiGeneral::FreeAi(pGame, pUnit);
-          WalkToCoords(pGame, pUnit, nCmdArg1 + nCmdArgX, nCmdArg2 + nCmdArgY);
-          return;
-        }
-
-        sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-        if ((int32_t)(sNewSeed % 100) < 0x1e) {
+    BOOL bMinionDead = FALSE;
+    Ai::AiGeneral::CallForEachMinion(pUnit, &bMinionDead, nullptr, (pfnMinionForEachCallback)MONSTERAI_FlagIfDeadOrNull);
+    if (!MONSTERAI_IsMonsterAttacking(pUnit) && !bMinionDead) {
+      if (Ai::AiGeneral::GetOwnerUnit(pUnit) == pUnit) {
+        if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < 30) {
           PlanNextAiMove(pGame, pUnit, 10);
           return;
         }
 
-        __frame0.nCirclePhase = __frame0.pMonsterAiGeneral->dwArg2 + 1;
-        if (__frame0.nCirclePhase >= 100) {
-          __frame0.nCirclePhase = 0;
+        int32_t nPhase = pAiGeneral->dwArg2 + 1;
+        if (nPhase >= 100) {
+          nPhase = 0;
         }
 
-        nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        nAiParam = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        nCircleRandOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 10);
-        if (__frame0.nCirclePhase < 0x19) {
-          bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-          if (bFlipSign) {
-            nCircleRandOffset = -nCircleRandOffset;
+        int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        int32_t nOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 10);
+        if (nPhase < 25) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
           }
+          nX += nOffset;
+          nY -= 5;
+        }
 
-          nX += nCircleRandOffset;
-          nAiParam = nAiParam - 8 + 3;
-          check_segment_3:
-          if (__frame0.nCirclePhase >= 0x32) {
-            goto apply_segment_3;
+        if (nPhase >= 25 && nPhase < 50) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
           }
-          check_segment_4:
-          if (__frame0.nCirclePhase < 0x4b) {
-            goto walk_to_circle_point;
+          nX += 5;
+          nY += nOffset;
+        }
+
+        if (nPhase >= 50 && nPhase < 75) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
           }
+          nX += nOffset;
+          nY += 5;
+        }
+
+        if (nPhase >= 75) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
+          }
+          nX -= 5;
+          nY += nOffset;
+        }
+
+        if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nX, nY)) {
+          sCmdArgs.nCmdId = 2;
+          sCmdArgs.nCmdArg1 = nX;
+          sCmdArgs.nCmdArg2 = nY;
+          Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
         } else {
-          if (__frame0.nCirclePhase < 0x32) {
-            bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-            if (bFlipSign) {
-              nCircleRandOffset = -nCircleRandOffset;
-            }
-
-            nX += 5;
-            nAiParam += nCircleRandOffset;
-            goto check_segment_3;
-          }
-
-          apply_segment_3:
-          if (__frame0.nCirclePhase < 0x4b) {
-            bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-            if (bFlipSign) {
-              nCircleRandOffset = -nCircleRandOffset;
-            }
-
-            nX += nCircleRandOffset;
-            nAiParam = nAiParam + 4 + 1;
-            goto check_segment_4;
-          }
+          nPhase += 25;
         }
 
-        bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-        if (bFlipSign) {
-          nCircleRandOffset = -nCircleRandOffset;
-        }
-
-        nX += -5;
-        nAiParam += nCircleRandOffset;
-        walk_to_circle_point:
-        pGameLocal = pGameCopy;
-        nWalkResult = MONSTERAI_CommandWalkToCoords(pGameCopy, pUnit, nX, nAiParam);
-        if (nWalkResult) {
-          aiCmdArgs.nCmdArg2 = nAiParam;
-          aiCmdArgs.nCmdId = 2;
-          aiCmdArgs.nCmdArg1 = nX;
-          Ai::AiGeneral::CreateMinion(pGameLocal, pUnit, &aiCmdArgs);
-          __frame0.pMonsterAiGeneral->dwArg2 = __frame0.nCirclePhase;
-          return;
-        }
-
-        __frame0.pMonsterAiGeneral->dwArg2 = __frame0.nCirclePhase + 0x19;
+        pAiGeneral->dwArg2 = nPhase;
         return;
       }
 
-      aiCmdArgs.nCmdId = 8;
-      Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
+      if (!pAiCmd) {
+        PlanNextAiMove(pGame, pUnit, 15);
+        return;
+      }
+
+      int32_t nX = pAiCmd->nCmdArg[1] + pAiGeneral->dwArg0;
+      int32_t nY = pAiCmd->nCmdArg[2] + pAiGeneral->dwArg1;
+      Ai::AiGeneral::FreeAi(pGame, pUnit);
+      WalkToCoords(pGame, pUnit, nX, nY);
+      return;
     }
 
+    sCmdArgs.nCmdId = 8;
+    Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
     PlanNextAiMove(pGame, pUnit, 10);
@@ -6535,170 +6428,105 @@ void __fastcall AITHINK_Fn0_ShadowWarrior(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Per-tick monster AI for the Shadow Warrior / Shadow Master assassin minion. Fires the AITHINK timer event, finds its owner (the summoning player), then mirrors the owner's currently equipped left/right skills onto itself (copies skill ids/levels via AddSkill), randomly picks one to cast, gates casting on a per-difficulty cast-chance and combat state, and either casts the chosen skill at the target (SERVER_UNIT_CastSkill, rescheduling dwArg0 cooldown by skill delay) or runs toward the target. Idles via PlanNextAiMove if no owner or skills unavailable. No return.
 // 1.14d mac: 002a9cfe
 void __fastcall AITHINK_Fn1_ShadowWarrior(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2SkillStrc* pLeftSkill;
-    eD2Skills eRightSkillId;
-    eD2Skills eLeftSkillId;
-    int32_t fRightSkillRange;
-    int32_t fLeftSkillRange;
-    uint32_t nRandRoll;
-    D2SkillStrc* pSkill;
-    BOOL BVar1;
-    D2SkillsTxt* pSkillTxt;
-    BOOL bUseAltSkill;
-    int nCastChance;
-    eD2Skills nAiParam;
-    int nAiParam2;
-    D2AiParamStrc* pAiParamOrig;
-    pAiParamOrig = pAiParam;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    D2UnitStrc* pOrigTarget;
-    pOrigTarget = pAiParam->pTarget;
-    int nDistToTarget;
-    nDistToTarget = pAiParam->nDistanceToTarget;
-    uint32_t bEngagedInCombat;
-    bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
+    int32_t nDistToTarget = pAiParam->nDistanceToTarget;
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-    D2UnitStrc* pTarget;
-    pTarget = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pTarget) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwner) {
       PlanNextAiMove(pGame, pUnit, 100);
       return;
     }
 
-    short int nMaxSkillUseCount;
-    nMaxSkillUseCount = pAiParam->pMonStats->aip[7][2];
-    if (nMaxSkillUseCount > 1) {
-      if (nMaxSkillUseCount < 0x100) {
-        if (nMaxSkillUseCount <= 1) {
-          goto floor_limit_at_1;
-        }
-
-        nAiParam2 = (int)nMaxSkillUseCount;
-      } else {
-        nAiParam2 = 0x100;
-      }
-    } else {
-      floor_limit_at_1:
-      nAiParam2 = 0x1;
+    int32_t nLimit = D2_MIN(D2_MAX(pAiParam->pMonStats->aip[7][2], 1), 256);
+    pAiParam->pMonsterAiGeneral->dwArg1 -= pMonStats->aip[3][pGame->nDifficulty] + 1;
+    if (pAiParam->pMonsterAiGeneral->dwArg1 < 0 || pAiParam->pMonsterAiGeneral->dwArg1 > 64 * nLimit) {
+      pAiParam->pMonsterAiGeneral->dwArg1 = 0;
     }
 
-    D2AiGeneralStrc* pMonsterAiGeneral;
-    pMonsterAiGeneral = pAiParamOrig->pMonsterAiGeneral;
-    pMonsterAiGeneral->dwArg1 += -1 - pMonStats->aip[3][pGame->nDifficulty];
-    if (pMonsterAiGeneral->dwArg1 < 0 || pAiParamOrig->pMonsterAiGeneral->dwArg1 > nAiParam2 * 0x40) {
-      pAiParamOrig->pMonsterAiGeneral->dwArg1 = 0;
+    int32_t nOwnerDistance = D2Common::Collision::GetCollisionDistance(pUnit, pOwner);
+    if (nDistToTarget > pMonStats->aip[0][pGame->nDifficulty] || nOwnerDistance > pMonStats->aip[1][pGame->nDifficulty]) {
+      pTarget = nullptr;
     }
 
-    fRightSkillRange = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-    if (nDistToTarget > pMonStats->aip[0][pGame->nDifficulty] || fRightSkillRange > pMonStats->aip[1][pGame->nDifficulty]) {
-      pOrigTarget = 0;
-    }
-
-    nDistToTarget = AI_Pet_EvaluateMovementPriority(pGame, pUnit, pOrigTarget, pTarget, bEngagedInCombat, pAiParamOrig, 0, 6);
-    if (nDistToTarget) {
+    if (AI_Pet_EvaluateMovementPriority(pGame, pUnit, pTarget, pOwner, bEngagedInCombat, pAiParam, 0, 6)) {
       return;
     }
-    if (pOrigTarget) {
-      D2SkillStrc* pRightSkill;
-      pRightSkill = D2Common::Units::GetRightSkill(pTarget);
-      pLeftSkill = D2Common::Units::GetLeftSkill(pTarget);
-      if (pRightSkill && pLeftSkill) {
-        eRightSkillId = D2Common::Skills::GetSkillId(pRightSkill, ".\\Ai\\AiThink4.cpp", 0xb53);
-        eLeftSkillId = D2Common::Skills::GetSkillId(pLeftSkill, ".\\Ai\\AiThink4.cpp", 0xb54);
-        fRightSkillRange = MONSTERAI_CalculateSkillAuraRange(pUnit, pTarget, pRightSkill, pAiParamOrig);
-        fLeftSkillRange = MONSTERAI_CalculateSkillAuraRange(pUnit, pTarget, pLeftSkill, pAiParamOrig);
-        D2Common::Skills::AddSkill(pUnit, eRightSkillId, fRightSkillRange, 0, ".\\Ai\\AiThink4.cpp", 0xb59);
-        D2Common::Skills::AddSkill(pUnit, eLeftSkillId, fLeftSkillRange, 0, ".\\Ai\\AiThink4.cpp", 0xb5a);
-        pRightSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eRightSkillId, -1);
-        pLeftSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eLeftSkillId, -1);
+
+    if (pTarget) {
+      D2SkillStrc* pOwnerRightSkill = D2Common::Units::GetRightSkill(pOwner);
+      D2SkillStrc* pOwnerLeftSkill = D2Common::Units::GetLeftSkill(pOwner);
+      if (pOwnerRightSkill && pOwnerLeftSkill) {
+        eD2Skills eRightSkillId = D2Common::Skills::GetSkillId(pOwnerRightSkill, ".\\Ai\\AiThink4.cpp", 0xb53);
+        eD2Skills eLeftSkillId = D2Common::Skills::GetSkillId(pOwnerLeftSkill, ".\\Ai\\AiThink4.cpp", 0xb54);
+        int32_t nRightSkillLevel = MONSTERAI_CalculateSkillAuraRange(pUnit, pOwner, pOwnerRightSkill, pAiParam);
+        int32_t nLeftSkillLevel = MONSTERAI_CalculateSkillAuraRange(pUnit, pOwner, pOwnerLeftSkill, pAiParam);
+        D2Common::Skills::AddSkill(pUnit, eRightSkillId, nRightSkillLevel, 0, ".\\Ai\\AiThink4.cpp", 0xb59);
+        D2Common::Skills::AddSkill(pUnit, eLeftSkillId, nLeftSkillLevel, 0, ".\\Ai\\AiThink4.cpp", 0xb5a);
+        D2SkillStrc* pRightSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eRightSkillId, -1);
+        D2SkillStrc* pLeftSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eLeftSkillId, -1);
         if (pRightSkill && pLeftSkill) {
-          nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
-          pSkill = pRightSkill;
-          if (nRandRoll) {
+          D2SkillStrc* pSkill = pRightSkill;
+          if (D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2)) {
             pSkill = pLeftSkill;
           }
 
-          nAiParam = (eD2Skills)D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb66);
-          nDistToTarget = pAiParamOrig->pMonsterAiGeneral->dwArg2;
-          if (nDistToTarget <= 1) {
-            nDistToTarget = 1;
+          eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb66);
+          int32_t nUseCount = D2_MAX(pAiParam->pMonsterAiGeneral->dwArg2, 1);
+          int32_t nAttackChance = pMonStats->aip[2][pGame->nDifficulty] - 2 * nUseCount;
+          nAttackChance = D2_MIN(D2_MAX(nAttackChance, 5), 100);
+          if (bEngagedInCombat && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < nAttackChance) {
+            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
+            eSkillId = SKILL_Attack;
           }
 
-          nCastChance = (int)pMonStats->aip[2][pGame->nDifficulty] + nDistToTarget * -2;
-          if (nCastChance > 5) {
-            if (99 < nCastChance) {
-              nCastChance = 100;
-            }
-          } else {
-            nCastChance = 5;
-          }
-          if (bEngagedInCombat) {
-            nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            if ((int)nRandRoll < nCastChance) {
+          if (!MONSTERAI_ShouldCastSkill(pGame, pUnit, pOwner, pSkill, eSkillId, bEngagedInCombat, pAiParam)) {
+            pSkill = pSkill == pLeftSkill ? pRightSkill : pLeftSkill;
+            eD2Skills eOtherSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb79);
+            if (!MONSTERAI_ShouldCastSkill(pGame, pUnit, pOwner, pSkill, eOtherSkillId, bEngagedInCombat, pAiParam)) {
               pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
-              nAiParam = 0x0;
-            }
-          }
-
-          BVar1 = MONSTERAI_ShouldCastSkill(pGame, pUnit, pTarget, pSkill, (int32_t)nAiParam, bEngagedInCombat, pAiParamOrig);
-          if (!BVar1) {
-            bUseAltSkill = pSkill != pLeftSkill;
-            pSkill = pRightSkill;
-            if (bUseAltSkill) {
-              pSkill = pLeftSkill;
-            }
-
-            eRightSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb79);
-            BVar1 = MONSTERAI_ShouldCastSkill(pGame, pUnit, pTarget, pSkill, eRightSkillId, bEngagedInCombat, pAiParamOrig);
-            if (!BVar1) {
-              pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
-              if (pSkill) {
-                goto use_chosen_skill;
+              if (!pSkill) {
+                D2Common::Skills::AddSkill(pUnit, SKILL_Attack, 1, 0, ".\\Ai\\AiThink4.cpp", 0xb81);
+                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
               }
-
-              D2Common::Skills::AddSkill(pUnit, SKILL_Attack, 1, 0, ".\\Ai\\AiThink4.cpp", 0xb81);
-              pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Attack, -1);
             }
           }
+
           if (pSkill) {
-            use_chosen_skill:
-            eRightSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb8f);
-            fRightSkillRange = D2Common::Skills::SKILLS_GetSkillWeaponClass(pUnit, pSkill);
-            if (fRightSkillRange == 1) {
+            eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb8f);
+            if (D2Common::Skills::SKILLS_GetSkillWeaponClass(pUnit, pSkill) == 1) {
               if (bEngagedInCombat) {
-                SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)D2Common::Skills::SKILL_GetMode(pSkill), D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb96), pOrigTarget, 0, 0);
-                pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eRightSkillId);
-                fRightSkillRange = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-                if (fRightSkillRange <= 1) {
-                  fRightSkillRange = 1;
+                SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)D2Common::Skills::SKILL_GetMode(pSkill), D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xb96), pTarget, 0, 0);
+                D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkillId);
+                int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+                if (nSkillLevel <= 1) {
+                  nSkillLevel = 1;
                 }
 
-                fRightSkillRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->delay, eRightSkillId, fRightSkillRange);
-                pAiParamOrig->pMonsterAiGeneral->dwArg0 = fRightSkillRange / 3 + 0x12 + pGame->dwGameFrame;
+                pAiParam->pMonsterAiGeneral->dwArg0 = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->delay, eSkillId, nSkillLevel) / 3 + pGame->dwGameFrame + 18;
                 return;
               }
 
-              MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pOrigTarget);
+              MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pTarget);
               return;
             }
 
-            SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)D2Common::Skills::SKILL_GetMode(pSkill), D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xba8), pOrigTarget, 0, 0);
-            pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eRightSkillId);
-            fRightSkillRange = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-            if (fRightSkillRange <= 1) {
-              fRightSkillRange = 1;
+            SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)D2Common::Skills::SKILL_GetMode(pSkill), D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xba8), pTarget, 0, 0);
+            D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkillId);
+            int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+            if (nSkillLevel <= 1) {
+              nSkillLevel = 1;
             }
 
-            fRightSkillRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->delay, eRightSkillId, fRightSkillRange);
-            pAiParamOrig->pMonsterAiGeneral->dwArg0 = fRightSkillRange / 3 + 0x12 + pGame->dwGameFrame;
+            pAiParam->pMonsterAiGeneral->dwArg0 = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->delay, eSkillId, nSkillLevel) / 3 + pGame->dwGameFrame + 18;
             return;
           }
         }
       }
     }
 
-    PlanNextAiMove(pGame, pUnit, 0x19);
+    PlanNextAiMove(pGame, pUnit, 25);
 }
 
 // 1.14d mac: 002aa334
@@ -7882,26 +7710,14 @@ void __fastcall AITHINK_Fn1_DruidWolf_SpiritWolf(::SGAMEDATA * pGame, D2UnitStrc
 // Per-think server AI for a melee hireling/pet (__fastcall: pGame, pUnit, ppAiGeneralTable). Resolves the owner unit (re-finding the player from a cached GUID if needed). If the owner is in town, defers to AI_Pet_EvaluateMovementPriority/PlanNextAiMove (follow behavior). Otherwise finds a target in range (MONSTERAI_FindTargetInRange) and the best reachable target (MONSTERAI_FindBestTarget), discarding ones that cannot be hit or are beyond range. Computes a run-speed-derived combat-speed pct. If the owner is too far (>distance threshold) casts the owner-recall/teleport skill or runs/walks back via AI_Pet_ExecuteMovementBehavior matching the owner's anim mode (Run/Walk/TownWalk). May seek and revive a nearby corpse (SKILLEMONST_FindNearbyCorpse) by casting its corpse skill in melee range. Otherwise engages the chosen target (CalledOnEndAiFunction1), runs toward it, or wanders, then schedules the next think. Reads difficulty-indexed ranges/chances from the AiGeneral table.
 // 1.14d mac: 002ad348
 void __fastcall AITHINK_Fn1_DruidWolf_Fenris(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nTargetPosY;
-    int nMoveResult;
-    uint32_t nRandRoll;
-    BOOL bEngaged;
-    int pRangeTargetAiGeneral;
-    int pMonStats;
-    int nBestTargetDist;
-    int32_t bTargetInMeleeRange;
-    AI_Hireling_ThinkMeleeCombat_Slotm14 uSlot14;
-    uSlot14.pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2MonStatsTxt* pAiGeneral;
-    pAiGeneral = pAiParam->pMonStats;
-    D2UnitStrc* pOwner;
-    pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
-      if (uSlot14.pAiGeneral->dwArg2) {
-        pOwner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, uSlot14.pAiGeneral->dwArg2);
-        if (pAiGeneral->aSkill[1] >= 0 && pOwner) {
-          nTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
-          SERVER_UNIT_CastSkill(pGame, pUnit, pAiGeneral->aSkMode[1], (int)pAiGeneral->aSkill[1], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), nTargetPosY);
+      if (pAiGeneral->dwArg2) {
+        D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pAiGeneral->dwArg2);
+        if (pMonStats->aSkill[1] >= 0 && pPlayer) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer));
           GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 6, 0, 0);
           RestartAiThink(pGame, pUnit, 8);
           return;
@@ -7912,135 +7728,109 @@ void __fastcall AITHINK_Fn1_DruidWolf_Fenris(::SGAMEDATA * pGame, D2UnitStrc * p
       return;
     }
 
-    uSlot14.pAiGeneral->dwArg2 = pOwner->nUnitGUID;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bInTown;
-    bInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bInTown) {
-      nMoveResult = AI_Pet_EvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6);
-      if (nMoveResult) {
-        return;
+    pAiGeneral->dwArg2 = GetGUIDInline(pOwner);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+      if (!AI_Pet_EvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6)) {
+        PlanNextAiMove(pGame, pUnit, 33);
       }
-
-      PlanNextAiMove(pGame, pUnit, 0x21);
       return;
     }
 
-    int nRange;
-    nRange = (int)pAiGeneral->aip[3][pGame->nDifficulty];
-    D2UnitStrc* pRangeTarget;
-    pRangeTarget = MONSTERAI_FindTargetInRange(pGame, pUnit, uSlot14.pAiGeneral, &pRangeTargetAiGeneral, &bTargetInMeleeRange, nRange);
-    uSlot14.pBestTarget = MONSTERAI_FindBestTarget(pGame, pOwner, uSlot14.pAiGeneral, &nBestTargetDist, &bEngaged);
-    if (!pRangeTarget) {
-      if (uSlot14.pBestTarget) {
-        if (nBestTargetDist < nRange) {
-          bInTown = TestIfMonsterCanHitTarget(pUnit, uSlot14.pBestTarget);
-          if (bInTown) {
-            pRangeTarget = uSlot14.pBestTarget;
-            pRangeTargetAiGeneral = nBestTargetDist;
-          }
-        }
-      }
-    } else {
-      bInTown = TestIfMonsterCanHitTarget(pUnit, pRangeTarget);
-      if (!bInTown) {
-        pRangeTarget = 0;
-        if (uSlot14.pBestTarget) {
-          if (nBestTargetDist < nRange) {
-            bInTown = TestIfMonsterCanHitTarget(pUnit, uSlot14.pBestTarget);
-            if (bInTown) {
-              pRangeTarget = uSlot14.pBestTarget;
-              pRangeTargetAiGeneral = nBestTargetDist;
-            }
-          }
-        }
-      }
+    int nDistance;
+    BOOL bInMeleeRange;
+    int32_t nOwnerTargetDistance;
+    BOOL bOwnerTargetEngaged;
+    int32_t nMaxDistance = pMonStats->aip[3][pGame->nDifficulty];
+    D2UnitStrc* pTarget = MONSTERAI_FindTargetInRange(pGame, pUnit, pAiGeneral, &nDistance, &bInMeleeRange, nMaxDistance);
+    D2UnitStrc* pOwnerTarget = MONSTERAI_FindBestTarget(pGame, pOwner, pAiGeneral, &nOwnerTargetDistance, &bOwnerTargetEngaged);
+    if (pTarget && !TestIfMonsterCanHitTarget(pUnit, pTarget)) {
+      pTarget = nullptr;
     }
 
-    uSlot14.nOwnerDist = D2Common::Collision::GetCollisionDistance(pOwner, pUnit);
-    if (pRangeTarget && uSlot14.nOwnerDist > nRange) {
-      nTargetPosY = D2Common::Collision::GetCollisionDistance(pOwner, pRangeTarget);
-      if (nTargetPosY > nRange) {
-        pRangeTarget = 0;
-      }
+    if (!pTarget && pOwnerTarget && nOwnerTargetDistance < nMaxDistance && TestIfMonsterCanHitTarget(pUnit, pOwnerTarget)) {
+      pTarget = pOwnerTarget;
+      nDistance = nOwnerTargetDistance;
     }
-    if (pAiGeneral->Velocity <= 0 || (pMonStats = pAiGeneral->Run * 100 / (int)pAiGeneral->Velocity - 100 , pMonStats >= 100)) {
-      pMonStats = 100;
+
+    int32_t nOwnerDistance = D2Common::Collision::GetCollisionDistance(pOwner, pUnit);
+    if (pTarget && nOwnerDistance > nMaxDistance && D2Common::Collision::GetCollisionDistance(pOwner, pTarget) > nMaxDistance) {
+      pTarget = nullptr;
     }
-    if (pAiGeneral->aSkill[1] >= 0 && uSlot14.nOwnerDist > 0x32) {
-      nTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
-      SERVER_UNIT_CastSkill(pGame, pUnit, pAiGeneral->aSkMode[1], (int)pAiGeneral->aSkill[1], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), nTargetPosY);
+
+    int32_t nVelocityBonus;
+    if (pMonStats->Velocity <= 0 || (nVelocityBonus = 100 * pMonStats->Run / pMonStats->Velocity - 100) >= 100) {
+      nVelocityBonus = 100;
+    }
+
+    if (pMonStats->aSkill[1] >= 0 && nOwnerDistance > 50) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
       GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 2, 0, 0);
       RestartAiThink(pGame, pUnit, 10);
       return;
     }
-    if (uSlot14.nOwnerDist > pAiGeneral->aip[4][pGame->nDifficulty]) {
+
+    if (nOwnerDistance > pMonStats->aip[4][pGame->nDifficulty]) {
       AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0);
       return;
     }
-    if (uSlot14.nOwnerDist > nRange) {
-      eD2PlayerAnimMode eOwnerAnimMode = pOwner->eAnimMode.ePlayerMode;
-      if (eOwnerAnimMode == eD2PlayerAnimMode_ns::Run) {
+
+    eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    if (nOwnerDistance > nMaxDistance) {
+      if (eOwnerMode == eD2PlayerAnimMode_ns::Run) {
         AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0);
         return;
       }
-      if (eOwnerAnimMode == Walk || eOwnerAnimMode == TownWalk) {
+
+      if (eOwnerMode == eD2PlayerAnimMode_ns::Walk || eOwnerMode == eD2PlayerAnimMode_ns::TownWalk) {
         AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0);
         return;
       }
     }
 
-    nMoveResult = AI_Pet_EvaluateMovementPriority(pGame, pUnit, pRangeTarget, pOwner, bTargetInMeleeRange, pAiParam, 1, 6);
-    if (nMoveResult) {
+    if (AI_Pet_EvaluateMovementPriority(pGame, pUnit, pTarget, pOwner, bInMeleeRange, pAiParam, 1, 6)) {
       return;
     }
 
-    bInTown = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_fenris_rage);
-    if (pAiGeneral->aSkill[0] < 0 || bInTown || (nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)nRandRoll >= (int)pAiGeneral->aip[2][pGame->nDifficulty] && pRangeTarget && !pAiParam->pMonsterAiGeneral->dwArg0)) {
-      pAiParam->pMonsterAiGeneral->dwArg0 = 0;
-    } else {
-      pOwner = SKILLS::SkillEMonst::SKILLEMONST_FindNearbyCorpse(pGame, pUnit, pOwner, 10);
-      if (pOwner) {
-        nTargetPosY = D2Common::Collision::GetCollisionDistance(pOwner, pUnit);
-        if (nTargetPosY < nRange / 2) {
-          bInTown = D2Common::Units::IsInMeleeRange(pUnit, pOwner, 0);
-          if (bInTown) {
-            pAiParam->pMonsterAiGeneral->dwArg0 = 0;
-            SERVER_UNIT_CastSkill(pGame, pUnit, pAiGeneral->aSkMode[0], (int)pAiGeneral->aSkill[0], pOwner, 0, 0);
-            return;
-          }
-          if (!bTargetInMeleeRange) {
-            MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pOwner);
-            pAiParam->pMonsterAiGeneral->dwArg0 = 1;
-            pAiParam->pMonsterAiGeneral->dwArg1 = pOwner->nUnitGUID;
-            return;
-          }
+    BOOL bRaging = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_fenris_rage);
+    if (pMonStats->aSkill[0] >= 0 && !bRaging
+        && ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[2][pGame->nDifficulty] || !pTarget || pAiParam->pMonsterAiGeneral->dwArg0)) {
+      D2UnitStrc* pCorpse = SKILLS::SkillEMonst::SKILLEMONST_FindNearbyCorpse(pGame, pUnit, pOwner, 10);
+      if (pCorpse && D2Common::Collision::GetCollisionDistance(pCorpse, pUnit) < nMaxDistance / 2) {
+        if (D2Common::Units::IsInMeleeRange(pUnit, pCorpse, 0)) {
+          pAiParam->pMonsterAiGeneral->dwArg0 = 0;
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pCorpse, 0, 0);
+          return;
+        }
 
-          goto melee_attack;
+        if (!bInMeleeRange) {
+          MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pCorpse);
+          pAiParam->pMonsterAiGeneral->dwArg0 = 1;
+          pAiParam->pMonsterAiGeneral->dwArg1 = GetGUIDInline(pCorpse);
+          return;
         }
       }
+    } else {
+      pAiParam->pMonsterAiGeneral->dwArg0 = 0;
     }
-    if (!bTargetInMeleeRange) {
-      if (pRangeTarget) {
-        AITACTICS_SetPathOverrides(pUnit, 0, pMonStats, '\0');
-        MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pRangeTarget);
-        return;
-      }
 
-      nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if (!((int)nRandRoll >= (int)pAiGeneral->aip[1][pGame->nDifficulty])) {
-        WalkRandomOffset(pGame, pUnit, 10);
-        return;
-      }
-
-      PlanNextAiMove(pGame, pUnit, 0xf);
+    if (bInMeleeRange) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+      RestartAiThink(pGame, pUnit, pMonStats->aip[0][pGame->nDifficulty]);
       return;
     }
 
-    melee_attack:
-    AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pRangeTarget);
-    RestartAiThink(pGame, pUnit, (int)pAiGeneral->aip[0][pGame->nDifficulty]);
+    if (pTarget) {
+      AITACTICS_SetPathOverrides(pUnit, 0, nVelocityBonus, 0);
+      MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pTarget);
+      return;
+    }
+
+    if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+      WalkRandomOffset(pGame, pUnit, 10);
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, 15);
 }
 
 // 1.14d mac: 002ada4c
