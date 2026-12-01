@@ -541,6 +541,8 @@ void __fastcall UNITS_ClearUpdateData(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
         pUnit->eUnitFlagsEx &= ~UNITFLAGEX_TELEPORTED;
         return;
+        case UNIT_MISSILE:
+          return;
         case UNIT_ITEM:
           pUnit->eUnitFlags &= ~UNITFLAG_SENDREFRESHMSG;
         break;

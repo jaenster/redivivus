@@ -1734,6 +1734,7 @@ void __stdcall RemoveCollision_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY,
 
     switch (nWidth) {
       case COLLISION_UNIT_SIZE_NONE:
+        return;
       case COLLISION_UNIT_SIZE_POINT:
         COLLISN_ClearCellMask(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
         return;
