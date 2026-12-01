@@ -90,7 +90,7 @@ jobs:
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
           ninja -C build-linux d2_modern d2host d2_lua_host_test \
-            d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test \
+            d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_scomp_test d2_mpqdir_test \
             redivivus_server redivivus_server_static redivivus_server_test redivivus_server_test_shared
 
       - name: The Lua host's test
@@ -101,7 +101,7 @@ jobs:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
         run: |
-          for t in d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test; do
+          for t in d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_scomp_test d2_mpqdir_test; do
             echo "== $t"; "build-linux/$t"
           done
 
