@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12777 = &D2COMP_GetTitleFromProgress; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12778 = &D2WINSMACK_LoadAndDecodeSmacker; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12779 = &D2WINSMACK_CloseAndDeleteFile; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12780 = &D2WINSMACK_SetPosition; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12781 = &FORMS_DestroyD2WinSmack; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12782 = &D2WINSMACK_SetKeepTempFile; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12783 = static_cast<BOOL (__fastcall *)(::D2WinSmack *)>(&Draw); }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12784 = &Push; }
-namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12785 = &D2WinSmack; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12788 = &D2COMP_GetTitleFromProgress; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12789 = &D2WINSMACK_LoadAndDecodeSmacker; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12790 = &D2WINSMACK_CloseAndDeleteFile; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12791 = &D2WINSMACK_SetPosition; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12792 = &FORMS_DestroyD2WinSmack; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12793 = &D2WINSMACK_SetKeepTempFile; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12794 = static_cast<BOOL (__fastcall *)(::D2WinSmack *)>(&Draw); }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12795 = &Push; }
+namespace D2Win::Src::D2WinSmack { constexpr auto d2lua_ov_12796 = &D2WinSmack; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2COMP_GetTitleFromProgress", ::D2Win::Src::D2WinSmack::d2lua_ov_12777, "pnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_LoadAndDecodeSmacker", ::D2Win::Src::D2WinSmack::d2lua_ov_12778, "nppn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_CloseAndDeleteFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12779, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_SetPosition", ::D2Win::Src::D2WinSmack::d2lua_ov_12780, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.FORMS_DestroyD2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12781, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_SetKeepTempFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12782, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.Draw", ::D2Win::Src::D2WinSmack::d2lua_ov_12783, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.Push", ::D2Win::Src::D2WinSmack::d2lua_ov_12784, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12785, "pnnnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2COMP_GetTitleFromProgress", ::D2Win::Src::D2WinSmack::d2lua_ov_12788, "pnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_LoadAndDecodeSmacker", ::D2Win::Src::D2WinSmack::d2lua_ov_12789, "nppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_CloseAndDeleteFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12790, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_SetPosition", ::D2Win::Src::D2WinSmack::d2lua_ov_12791, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.FORMS_DestroyD2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12792, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WINSMACK_SetKeepTempFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12793, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.Draw", ::D2Win::Src::D2WinSmack::d2lua_ov_12794, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.Push", ::D2Win::Src::D2WinSmack::d2lua_ov_12795, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinSmack.D2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12796, "pnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12777, "D2Win.Src.D2WinSmack.D2COMP_GetTitleFromProgress", ::D2Win::Src::D2WinSmack::d2lua_ov_12777, 4, "pnnnn", "char"),
-    D2LUA_OV(12778, "D2Win.Src.D2WinSmack.D2WINSMACK_LoadAndDecodeSmacker", ::D2Win::Src::D2WinSmack::d2lua_ov_12778, 4, "nppn", "D2WinSmack|char"),
-    D2LUA_OV(12779, "D2Win.Src.D2WinSmack.D2WINSMACK_CloseAndDeleteFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12779, 4, "np", "D2WinSmack"),
-    D2LUA_OV(12780, "D2Win.Src.D2WinSmack.D2WINSMACK_SetPosition", ::D2Win::Src::D2WinSmack::d2lua_ov_12780, 4, "npnn", "D2WinSmack"),
-    D2LUA_OV(12781, "D2Win.Src.D2WinSmack.FORMS_DestroyD2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12781, 4, "np", "D2WinSmack"),
-    D2LUA_OV(12782, "D2Win.Src.D2WinSmack.D2WINSMACK_SetKeepTempFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12782, 4, "v", ""),
-    D2LUA_OV(12783, "D2Win.Src.D2WinSmack.Draw", ::D2Win::Src::D2WinSmack::d2lua_ov_12783, 4, "np", "D2WinSmack"),
-    D2LUA_OV(12784, "D2Win.Src.D2WinSmack.Push", ::D2Win::Src::D2WinSmack::d2lua_ov_12784, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12785, "D2Win.Src.D2WinSmack.D2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12785, 4, "pnnnnp", "D2WinSmack|OnPress"),
+    D2LUA_OV(12788, "D2Win.Src.D2WinSmack.D2COMP_GetTitleFromProgress", ::D2Win::Src::D2WinSmack::d2lua_ov_12788, 4, "pnnnn", "char"),
+    D2LUA_OV(12789, "D2Win.Src.D2WinSmack.D2WINSMACK_LoadAndDecodeSmacker", ::D2Win::Src::D2WinSmack::d2lua_ov_12789, 4, "nppn", "D2WinSmack|char"),
+    D2LUA_OV(12790, "D2Win.Src.D2WinSmack.D2WINSMACK_CloseAndDeleteFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12790, 4, "np", "D2WinSmack"),
+    D2LUA_OV(12791, "D2Win.Src.D2WinSmack.D2WINSMACK_SetPosition", ::D2Win::Src::D2WinSmack::d2lua_ov_12791, 4, "npnn", "D2WinSmack"),
+    D2LUA_OV(12792, "D2Win.Src.D2WinSmack.FORMS_DestroyD2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12792, 4, "np", "D2WinSmack"),
+    D2LUA_OV(12793, "D2Win.Src.D2WinSmack.D2WINSMACK_SetKeepTempFile", ::D2Win::Src::D2WinSmack::d2lua_ov_12793, 4, "v", ""),
+    D2LUA_OV(12794, "D2Win.Src.D2WinSmack.Draw", ::D2Win::Src::D2WinSmack::d2lua_ov_12794, 4, "np", "D2WinSmack"),
+    D2LUA_OV(12795, "D2Win.Src.D2WinSmack.Push", ::D2Win::Src::D2WinSmack::d2lua_ov_12795, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12796, "D2Win.Src.D2WinSmack.D2WinSmack", ::D2Win::Src::D2WinSmack::d2lua_ov_12796, 4, "pnnnnp", "D2WinSmack|OnPress"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinSmack = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

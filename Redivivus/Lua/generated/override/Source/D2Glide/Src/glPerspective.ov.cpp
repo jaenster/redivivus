@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11453 = &RENDERER_GLIDE_AllocPerspectiveLUT; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11454 = &RENDERER_GLIDE_FreePerspectiveLUT; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11455 = &RENDERER_GLIDE_BuildPerspectiveLUT; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11456 = &RENDERER_GLIDE_IsPerspectiveEnabled; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11457 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&SetPerspectiveScale); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11458 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *)>(&AdjustPerspectivePosition); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11459 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *, BOOL)>(&PerspectiveScalePosition); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11460 = &SetDefaultPerspectiveFactor; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11464 = &RENDERER_GLIDE_AllocPerspectiveLUT; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11465 = &RENDERER_GLIDE_FreePerspectiveLUT; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11466 = &RENDERER_GLIDE_BuildPerspectiveLUT; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11467 = &RENDERER_GLIDE_IsPerspectiveEnabled; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11468 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&SetPerspectiveScale); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11469 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *)>(&AdjustPerspectivePosition); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11470 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *, BOOL)>(&PerspectiveScalePosition); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11471 = &SetDefaultPerspectiveFactor; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11453, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11454, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11455, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11456, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetPerspectiveScale", ::D2Glide::Renderer::Glide::d2lua_ov_11457, "vnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.AdjustPerspectivePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11458, "vnnnpp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.PerspectiveScalePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11459, "vnnnppn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetDefaultPerspectiveFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11460, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11464, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11465, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11466, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11467, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetPerspectiveScale", ::D2Glide::Renderer::Glide::d2lua_ov_11468, "vnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.AdjustPerspectivePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11469, "vnnnpp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.PerspectiveScalePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11470, "vnnnppn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetDefaultPerspectiveFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11471, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11453, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11453, 4, "v", ""),
-    D2LUA_OV(11454, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11454, 4, "v", ""),
-    D2LUA_OV(11455, "D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11455, 4, "v", ""),
-    D2LUA_OV(11456, "D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11456, 4, "n", ""),
-    D2LUA_OV(11457, "D2Glide.Renderer.Glide.SetPerspectiveScale", ::D2Glide::Renderer::Glide::d2lua_ov_11457, 4, "vnn", ""),
-    D2LUA_OV(11458, "D2Glide.Renderer.Glide.AdjustPerspectivePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11458, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(11459, "D2Glide.Renderer.Glide.PerspectiveScalePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11459, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(11460, "D2Glide.Renderer.Glide.SetDefaultPerspectiveFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11460, 4, "v", ""),
+    D2LUA_OV(11464, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11464, 4, "v", ""),
+    D2LUA_OV(11465, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11465, 4, "v", ""),
+    D2LUA_OV(11466, "D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11466, 4, "v", ""),
+    D2LUA_OV(11467, "D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11467, 4, "n", ""),
+    D2LUA_OV(11468, "D2Glide.Renderer.Glide.SetPerspectiveScale", ::D2Glide::Renderer::Glide::d2lua_ov_11468, 4, "vnn", ""),
+    D2LUA_OV(11469, "D2Glide.Renderer.Glide.AdjustPerspectivePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11469, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(11470, "D2Glide.Renderer.Glide.PerspectiveScalePosition", ::D2Glide::Renderer::Glide::d2lua_ov_11470, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(11471, "D2Glide.Renderer.Glide.SetDefaultPerspectiveFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11471, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glPerspective = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
