@@ -78,38 +78,30 @@ void __fastcall SOUND_SetEaxEnvironment(int32_t nEnvId) {
     // Static local variables (originally global data)
     static uint32_t gnCurrentEaxEnvironmentId = -0x1; D2_STATIC_GUARD(gnCurrentEaxEnvironmentId, "D2Client::GAME::Sound::SOUND_SetEaxEnvironment::gnCurrentEaxEnvironmentId");
 
-    int32_t nNewEnvId;
-    DWORD bHas3D;
-    D2SoundEaxEnvironStrc sEnviron;
-    int iVar1 = gnCurrentEaxEnvironmentId;
-    if (nEnvId != gnCurrentEaxEnvironmentId) {
-      D2SoundEnvironTxt* pEnvTxt;
-      pEnvTxt = D2Client::Sound::SoundHdr::GetSoundEnvironLine(nEnvId);
-      nNewEnvId = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-      if (nNewEnvId == 2 || (iVar1 = nEnvId , !nEnvId)) {
-        bHas3D = D2Sound::SOUND_GetSound3DFlag();
-        iVar1 = nEnvId;
-        if (bHas3D) {
-          sEnviron.nRoom = pEnvTxt->EAX_Room_Vol;
-          sEnviron.nEnvironment = pEnvTxt->EAX_Environ;
-          sEnviron.nRoomHF = pEnvTxt->EAX_Room_HF;
-          sEnviron.fEnvSize = (float)pEnvTxt->EAX_Env_Size / 1000.0;
-          sEnviron.nReverb = pEnvTxt->EAX_Reverb;
-          sEnviron.nReflections = pEnvTxt->EAX_Reflect;
-          sEnviron.fEnvDiffusion = (float)pEnvTxt->EAX_Env_Diff / 1000.0;
-          sEnviron.fDecayTime = (float)pEnvTxt->EAX_Decay_Time / 1000.0;
-          sEnviron.fDecayHFRatio = (float)pEnvTxt->EAX_Decay_HF / 1000.0;
-          sEnviron.fReflectionsDelay = (float)pEnvTxt->EAX_Reflect_Delay / 1000.0;
-          sEnviron.fReverbDelay = (float)pEnvTxt->EAX_Rev_Delay / 1000.0;
-          sEnviron.fRoomRolloff = (float)pEnvTxt->EAX_Room_Roll / 1000.0;
-          sEnviron.fAirAbsorptionHF = (float)pEnvTxt->EAX_Air_Absorb / 1000.0;
-          D2Sound::Sound::SOUND_ApplyEAXEnvironment(&sEnviron);
-          iVar1 = nEnvId;
-        }
-      }
+    if (nEnvId == gnCurrentEaxEnvironmentId) {
+      return;
     }
 
-    gnCurrentEaxEnvironmentId = iVar1;
+    D2SoundEnvironTxt* pEnvTxt = D2Client::Sound::SoundHdr::GetSoundEnvironLine(nEnvId);
+    if ((D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer() == 2 || !nEnvId) && D2Sound::SOUND_GetSound3DFlag()) {
+      D2SoundEaxEnvironStrc sEnviron;
+      sEnviron.nEnvironment = pEnvTxt->EAX_Environ;
+      sEnviron.fEnvSize = pEnvTxt->EAX_Env_Size / 1000.0;
+      sEnviron.fEnvDiffusion = pEnvTxt->EAX_Env_Diff / 1000.0;
+      sEnviron.nRoom = pEnvTxt->EAX_Room_Vol;
+      sEnviron.nRoomHF = pEnvTxt->EAX_Room_HF;
+      sEnviron.fDecayTime = pEnvTxt->EAX_Decay_Time / 1000.0;
+      sEnviron.fDecayHFRatio = pEnvTxt->EAX_Decay_HF / 1000.0;
+      sEnviron.nReflections = pEnvTxt->EAX_Reflect;
+      sEnviron.fReflectionsDelay = pEnvTxt->EAX_Reflect_Delay / 1000.0;
+      sEnviron.nReverb = pEnvTxt->EAX_Reverb;
+      sEnviron.fReverbDelay = pEnvTxt->EAX_Rev_Delay / 1000.0;
+      sEnviron.fRoomRolloff = pEnvTxt->EAX_Room_Roll / 1000.0;
+      sEnviron.fAirAbsorptionHF = pEnvTxt->EAX_Air_Absorb / 1000.0;
+      D2Sound::Sound::SOUND_ApplyEAXEnvironment(&sEnviron);
+    }
+
+    gnCurrentEaxEnvironmentId = nEnvId;
 }
 
 uint32_t __thiscall SOUND_MatchesSoundId(intptr_t pSoundEntry, int32_t nSoundId) {
