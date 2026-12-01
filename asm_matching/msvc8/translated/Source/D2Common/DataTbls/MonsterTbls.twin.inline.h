@@ -7,6 +7,7 @@
 #endif
 
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // MonStats lookups as their callers expand them. They live here, in a header only those callers
 // include, because unused statics in MonsterTbls.inline.h shift VC8's symbol phase in every TU
@@ -38,7 +39,7 @@ static D2_FORCEINLINE int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
 
 // A monster unit's base class id, -1 for other units and for a base outside the MonStats table.
 static D2_FORCEINLINE int32_t TXT_MonStats_GetUnitBaseIdInline(D2UnitStrc * pUnit) {
-    if (pUnit->eUnitType == UNIT_MONSTER) {
+    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
       const int32_t nBaseId = TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
       if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         return nBaseId;
