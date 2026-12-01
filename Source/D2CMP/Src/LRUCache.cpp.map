@@ -51,6 +51,56 @@
       ]
     },
     {
+      "name": "LRUCACHE_AppendToLRUTail",
+      "address": "006090e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006090e0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::LRUCache",
+      "calledFunctions": [
+        "LRUCACHE_AppendToLRUTail"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "ECX:4"
+        ],
+        [
+          "pNode",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "LRUCACHE_AppendToFreeTail",
+      "address": "00609100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00609100"
+        }
+      ],
+      "namespace": "D2CMP::SRC::LRUCache",
+      "calledFunctions": [
+        "LRUCACHE_AppendToFreeTail"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "ECX:4"
+        ],
+        [
+          "pNode",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "LRUCACHE_PopOldest",
       "address": "00609120",
       "lines": [
@@ -68,6 +118,27 @@
         "D2LRUCacheStrc"
       ],
       "dh": "91514006",
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "LRUCACHE_PopFreeHead",
+      "address": "00609150",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00609150"
+        }
+      ],
+      "namespace": "D2CMP::SRC::LRUCache",
+      "calledFunctions": [
+        "LRUCACHE_PopFreeHead"
+      ],
+      "usedTypes": [],
       "paramStorage": [
         [
           "pCache",
