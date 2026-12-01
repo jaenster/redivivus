@@ -1496,74 +1496,50 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
 }
 
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs) {
-    uint32_t nTextLen;
-    uint32_t nTotalLen;
-    D2LogRecordStrc* pNode;
-    int** pPrevLink;
-    char szFormatted[4096];
-    void* pSavedEsp;
-#if defined(_WIN32)
-    EH4_EXCEPTION_REGISTRATION tSehFrame;
-#endif
-    int* pNext;
-#if defined(_WIN32)
-    tSehFrame.TryLevel = -2;
-    tSehFrame.ExceptionHandler = _except_handler4;
-    tSehFrame.Next = (EH4_EXCEPTION_REGISTRATION*)ExceptionList;
-    tSehFrame.EncodedScopeTable = DEFAULT_SECURITY_COOKIE ^ 0x700c98;
-#endif
-#if defined(_WIN32)
-    ExceptionList = &tSehFrame;
-#endif
-    if (!gLogWriterThreadStopFlag && gLogManagerInitialized) {
-      int nPayloadSize;
-#if defined(_WIN32)
-      tSehFrame.TryLevel = 0;
-#endif
-      vsnprintf(szFormatted, 0x1000, szFormat, vaArgs);
-      szFormatted[0xfff] = '\0';
-#if defined(_WIN32)
-      tSehFrame.TryLevel = -2;
-#endif
-      if (bAppendNewline == 1) {
-        Storm::Source::SSTR::SStrPack(szFormatted, "\n", 0x1000);
-      }
-
-      nTextLen = Storm::Source::SSTR::SStrLen(szText);
-      nTotalLen = Storm::Source::SSTR::SStrLen(szFormatted);
-      nPayloadSize = nTextLen + 2 + nTotalLen;
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      pNode = (D2LogRecordStrc*)((LogList<LogMessage>*)&gLogMessageQueueHead)->NewNode(0, nPayloadSize, 0);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
-      pNode->nSize = nPayloadSize + (int32_t)sizeof(D2LogRecordStrc);
-      pNode->nType = 1;
-      pNode->bTimestamp = (uint32_t)(nPriority == 1);
-      /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&pNode->tTime);
-      Storm::Source::SSTR::SStrCopy((char*)(pNode + 1), szText, nPayloadSize);
-      nTextLen = Storm::Source::SSTR::SStrLen((char*)(pNode + 1));
-      Storm::Source::SSTR::SStrCopy((char*)((intptr_t)&pNode[1].tLink.pPrevLink + (nTextLen + 1)), szFormatted, nPayloadSize);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      pNext = (int*)pNode->tLink.pPrevLink;
-      if (pNext) {
-        pPrevLink = (int**)D2_StormNextLink(pNode, -1);
-        *pPrevLink = pNext;
-        pNode->tLink.pPrevLink->pNext = pNode->tLink.pNext;
-        pNode->tLink.pPrevLink = 0;
-        pNode->tLink.pNext = 0;
-      }
-
-      pNode->tLink.pPrevLink = gLogMessageQueueHead.head.pPrevLink;
-      pNode->tLink.pNext = gLogMessageQueueHead.head.pPrevLink->pNext;
-      gLogMessageQueueHead.head.pPrevLink->pNext = (intptr_t)pNode;
-      gLogMessageQueueCount++;
-      gLogMessageQueueTotalBytes += pNode->nSize;
-      gLogMessageQueueHead.head.pPrevLink = &pNode->tLink;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
+    if (gLogWriterThreadStopFlag || !gLogManagerInitialized) {
+      return;
     }
 
-#if defined(_WIN32)
-    ExceptionList = tSehFrame.Next;
-#endif
+    char szFormatted[4096];
+    D2_SEH_TRY
+      vsnprintf(szFormatted, sizeof(szFormatted), szFormat, vaArgs);
+      szFormatted[sizeof(szFormatted) - 1] = '\0';
+    D2_SEH_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+      snprintf(szFormatted, sizeof(szFormatted), "Bad message: format string is '%s'", szFormat);
+    D2_SEH_END
+
+    if (bAppendNewline == 1) {
+      Storm::Source::SSTR::SStrPack(szFormatted, "\n", sizeof(szFormatted));
+    }
+
+    uint32_t nPayloadSize = Storm::Source::SSTR::SStrLen(szText) + 1;
+    nPayloadSize += Storm::Source::SSTR::SStrLen(szFormatted) + 1;
+
+    EnterCriticalSection(&gLogMessageQueueCS);
+    LogMessage* pMessage = ((LogList<LogMessage>*)&gLogMessageQueueHead)->NewNode(0, nPayloadSize, 0);
+    LeaveCriticalSection(&gLogMessageQueueCS);
+
+    pMessage->nSize = nPayloadSize + sizeof(D2LogRecordStrc);
+    pMessage->nType = 1;
+    pMessage->bTimestamp = nPriority == 1;
+    GetLocalTime(&pMessage->tTime);
+
+    char* pText = (char*)(pMessage + 1);
+    Storm::Source::SSTR::SStrCopy(pText, szText, nPayloadSize);
+    pText += Storm::Source::SSTR::SStrLen(pText) + 1;
+    Storm::Source::SSTR::SStrCopy(pText, szFormatted, nPayloadSize);
+
+    EnterCriticalSection(&gLogMessageQueueCS);
+    LogLink* pLink = &pMessage->m_link;
+    pLink->Unlink();
+    LogLink* pTail = ((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.m_prevlink;
+    pLink->m_prevlink = pTail;
+    pLink->m_next = pTail->m_next;
+    pTail->m_next = (intptr_t)pMessage;
+    ((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.m_prevlink = pLink;
+    gLogMessageQueueCount++;
+    gLogMessageQueueTotalBytes += pMessage->nSize;
+    LeaveCriticalSection(&gLogMessageQueueCS);
 }
 
 // 1.14d mac: 002efad4
