@@ -1113,17 +1113,14 @@ static void PATH_UpdateVelocityWithAcceleration(int32_t nStepScale, D2DynamicPat
 // Re-runs A* pathfinding for a unit whose current path has become stale or blocked. If the path is not frozen (flag 0x10), marks the unit for update and resets the path point index. For walk/run/follow path types (2, 0xD, 0xF), selects ePathType 2 (restore saved target) or 0xD based on nParam, attempts PATH_CalculatePath, and falls back to type 0xF on failure. Returns the result of PATH_CalculatePath.
 // 1.14d mac: 00183892
 uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUnit) {
-    uint32_t bPathCalcOk;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return 0;
     }
+
     if (!(pDynamicPath->nFlags & 0x10)) {
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        bPathCalcOk = DynamicPath::GetDistanceCastedToInt(pDynamicPath);
-        if (!bPathCalcOk) {
-          return 0;
-        }
+      if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && !DynamicPath::GetDistanceCastedToInt(pUnit->pPath.pDynamicPath)) {
+        return 0;
       }
 
       Unit::ROOM_LinkUnitToUpdateList(pUnit);
@@ -1131,31 +1128,29 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
       DynamicPath::AddToDistance(pDynamicPath, -pDynamicPath->nPathPointIndex);
     }
 
-    int nPathType = pDynamicPath->ePathType;
-    switch (nPathType) {
-      case 2:
-        case 0xd:
-          case 0xf:
-            {
-              if (bHasTargetUnit) {
-                pDynamicPath->ePathType = 0xd;
-              } else {
-                pDynamicPath->ePathType = 2;
-                pDynamicPath->tTargetCoord.nX = pDynamicPath->tSavedTargetCoord.nX;
-                pDynamicPath->tTargetCoord.nY = pDynamicPath->tSavedTargetCoord.nY;
-              }
+    switch (pDynamicPath->ePathType) {
+      case PATHTYPE_TOWARD:
+      case PATHTYPE_TOWARD_FINISH:
+      case PATHTYPE_FOLLOW_WALL:
+        break;
 
-              bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-              if (bPathCalcOk) {
-                return bPathCalcOk;
-              }
-
-              pDynamicPath->ePathType = 0xf;
-              break;
-            }
+      default:
+        return DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
     }
 
-    bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    if (bHasTargetUnit) {
+      pDynamicPath->ePathType = PATHTYPE_TOWARD_FINISH;
+    } else {
+      pDynamicPath->ePathType = PATHTYPE_TOWARD;
+      pDynamicPath->tTargetCoord = pDynamicPath->tSavedTargetCoord;
+    }
+
+    uint32_t bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    if (!bPathCalcOk) {
+      pDynamicPath->ePathType = PATHTYPE_FOLLOW_WALL;
+      bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    }
+
     return bPathCalcOk;
 }
 

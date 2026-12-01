@@ -377,98 +377,69 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(uint32_t nPack
 
 // Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollision_BlockPlayer_Type with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger ERROR_UnrecoverableInternalError_Halt.
 // Stack-slot reuse: the nParam slot holds the packed current cell (Y << 16 | X) passed to CheckCollision_BlockPlayer_Type.
-static BOOL __stdcall DRLGPATH_RaycastCollisionLine(int * pVelocity, uint32_t nPackedStart, uint32_t * pnPackedDst, D2DynamicPathStrc * pPathArg) {
-    short int nCurX;
-    int32_t iVar1;
-    short int nIterCoord;
-    eCollisionFlags eCollisionFlag;
-    uint32_t nPackedPrevPos;
+static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
     D2RoomStrc* pRoom = pPathArg->pRoom;
-    eD2CollisionShapeType nUnitType = pPathArg->nCollisionPattern;
-    int32_t nLine = pPathArg->nMoveTestCollisionMask;
-    uint32_t nPackedSrc = nPackedStart;
-    int nFpIterX = (nPackedStart << 0x10) + 0x8000;
-    uint32_t nPackedDst = *pnPackedDst;
-    int nAbsDX = (uint16_t)nPackedDst - (nFpIterX >> 0x10 & 0xffffU);
-    int nFpIterY = (nPackedStart & -65536) + 0x8000;
-    int nVelX = *pVelocity;
-    int nVelY = pVelocity[1];
-    int nAbsDY = (nPackedDst >> 0x10) - (nFpIterY >> 0x10 & 0xffffU);
-    int nFpSrcX = nVelX;
-    if (nVelX < 0) {
-      nFpSrcX = -nVelX;
-    }
-    if (nFpSrcX <= 0) {
-      nFpSrcX = nVelY;
-      if (nVelY < 0) {
-        nFpSrcX = -nVelY;
-      }
-      if (nFpSrcX <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
-        exit(-1);
-      }
-    }
-
-    DRLGPATH_NormalizeFixedPointPair(&nVelX, &nVelY);
-    if (nAbsDX < 0) {
-      nAbsDX = -nAbsDX;
-    }
-    if (nAbsDY < 0) {
-      nAbsDY = -nAbsDY;
-    }
-    if (nAbsDX > nAbsDY) {
-      if ((short int)nPackedStart != (short int)nPackedDst) {
-        do {
-          nFpIterX += nVelX;
-          nFpIterY += nVelY;
-          nIterCoord = (short int)((uint32_t)nFpIterX >> 0x10);
-          nCurX = (short int)((uint32_t)nFpIterY >> 0x10);
-          nPackedStart = (uint32_t)((uint32_t)(uint16_t)nCurX << 16 | (uint32_t)(uint16_t)nIterCoord);
-          if ((short int)nPackedSrc != nIterCoord || (short int)(nPackedSrc >> 0x10) != nCurX) {
-            iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, nFpIterX >> 0x10 & 0xffff, nFpIterY >> 0x10 & 0xffff, nUnitType, nLine);
-            if (iVar1) {
-              *pnPackedDst = nPackedSrc;
-              return 0;
-            }
-          }
-
-          nPackedSrc = nPackedStart;
-        } while (nIterCoord != (short int)nPackedDst);
-      }
-    } else {
-      short int nCurY;
-      nCurY = (short int)(nPackedStart >> 0x10);
-      if ((uint16_t)nCurY != (uint16_t)((uint32_t)nPackedDst >> 16)) {
-        do {
-          nPackedPrevPos = nPackedSrc;
-          nFpIterX += nVelX;
-          nFpIterY += nVelY;
-          nCurX = (short int)((uint32_t)nFpIterX >> 0x10);
-          nIterCoord = (short int)((uint32_t)nFpIterY >> 0x10);
-          nPackedStart = (uint32_t)((uint32_t)(uint16_t)nIterCoord << 16 | (uint32_t)(uint16_t)nCurX);
-          if ((short int)nPackedSrc != nCurX || (short int)(nPackedSrc >> 0x10) != nIterCoord) {
-            iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, nFpIterX >> 0x10 & 0xffff, nFpIterY >> 0x10 & 0xffff, nUnitType, nLine);
-            if (iVar1) {
-              *pnPackedDst = nPackedPrevPos;
-              return 0;
-            }
-          }
-
-          nPackedSrc = nPackedStart;
-        } while ((uint16_t)nIterCoord != (uint16_t)((uint32_t)nPackedDst >> 16));
-      }
-    }
-    if (!(short int)nPackedDst) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
+    eD2CollisionShapeType nCollisionPattern = pPathArg->nCollisionPattern;
+    int32_t nCollisionMask = pPathArg->nMoveTestCollisionMask;
+    D2PathPointStrc tPrevPoint = tStartCoord;
+    int nX = (tPrevPoint.nX << 16) + 0x8000;
+    int nY = (tPrevPoint.nY << 16) + 0x8000;
+    D2PathPointStrc tTargetPoint = *pDestination;
+    int nDeltaX = tTargetPoint.nX - (uint16_t)(nX >> 16);
+    int nDeltaY = tTargetPoint.nY - (uint16_t)(nY >> 16);
+    int nVelocityX = pVelocity->x;
+    int nVelocityY = pVelocity->y;
+    if (!((nVelocityX < 0 ? -nVelocityX : nVelocityX) > 0 || (nVelocityY < 0 ? -nVelocityY : nVelocityY) > 0)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
-    } else {
-      if (!(uint16_t)((uint32_t)nPackedDst >> 16)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
-        exit(-1);
-      }
-
-      return 1;
     }
+
+    DRLGPATH_NormalizeFixedPointPair(&nVelocityX, &nVelocityY);
+    if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {
+      while (tPrevPoint.nX != tTargetPoint.nX) {
+        int nNewX = nVelocityX + nX;
+        int nNewY = nVelocityY + nY;
+        D2PathPointStrc tNewPoint;
+        tNewPoint.nX = (uint16_t)(nNewX >> 16);
+        tNewPoint.nY = (uint16_t)(nNewY >> 16);
+        if (tPrevPoint.nX != tNewPoint.nX || tPrevPoint.nY != tNewPoint.nY) {
+          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tNewPoint.nX, tNewPoint.nY, nCollisionPattern, nCollisionMask)) {
+            *pDestination = tPrevPoint;
+            return 0;
+          }
+        }
+        nX = nNewX;
+        nY = nNewY;
+        tPrevPoint = tNewPoint;
+      }
+    } else {
+      while (tPrevPoint.nY != tTargetPoint.nY) {
+        int nNewX = nVelocityX + nX;
+        int nNewY = nVelocityY + nY;
+        D2PathPointStrc tNewPoint;
+        tNewPoint.nX = (uint16_t)(nNewX >> 16);
+        tNewPoint.nY = (uint16_t)(nNewY >> 16);
+        if (tPrevPoint.nX != tNewPoint.nX || tPrevPoint.nY != tNewPoint.nY) {
+          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tNewPoint.nX, tNewPoint.nY, nCollisionPattern, nCollisionMask)) {
+            *pDestination = tPrevPoint;
+            return 0;
+          }
+        }
+        nX = nNewX;
+        nY = nNewY;
+        tPrevPoint = tNewPoint;
+      }
+    }
+
+    if (!tTargetPoint.nX) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
+      exit(-1);
+    }
+    if (!tTargetPoint.nY) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
+      exit(-1);
+    }
+    return 1;
 }
 
 // Performs a Bresenham line raycast between two packed positions, checking collision at each step. Handles all octant cases (X-major, Y-major, diagonal). Returns 0 if blocked, 1 if path is clear.
@@ -1155,29 +1126,21 @@ void __fastcall DRLGPATH_ScaleVelocityVector(int32_t nVelocityScale, POINT * pPo
 }
 
 // Checks if a ray from source to target position is collision-free. Normalizes the direction vector and delegates to DRLGPATH_RaycastCollisionLine. Used when waypoints are more than 1 tile apart.
-static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(uint32_t nPackedSrc, uint32_t nPackedDst, D2DynamicPathStrc * pDynamicPath) {
-    POINT ptVelocity;
+static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(D2PathPointStrc tStartCoord, D2PathPointStrc tTargetCoord, D2DynamicPathStrc * pDynamicPath)
+{
     if (!pDynamicPath->dwVelocity) {
       return 0;
     }
 
-    DRLGPATH_ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, nPackedSrc, nPackedDst);
-    if (ptVelocity.x < 0) {
-      ptVelocity.x = -ptVelocity.x;
-    }
-    if (ptVelocity.x <= 0) {
-      if (ptVelocity.y < 0) {
-        ptVelocity.y = -ptVelocity.y;
-      }
-      if (ptVelocity.y <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
-        exit(-1);
-      }
+    POINT ptVelocity;
+    DRLGPATH_ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, tStartCoord, tTargetCoord);
+    if (!((ptVelocity.x < 0 ? -ptVelocity.x : ptVelocity.x) > 0 || (ptVelocity.y < 0 ? -ptVelocity.y : ptVelocity.y) > 0)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
+      exit(-1);
     }
 
     DRLGPATH_NormalizeFixedPointPair((int*)&ptVelocity.x, (int*)&ptVelocity.y);
-    int32_t nRayResult = DRLGPATH_RaycastCollisionLine((int*)&ptVelocity.x, nPackedSrc, &nPackedDst, pDynamicPath);
-    return nRayResult;
+    return DRLGPATH_RaycastCollisionLine(pDynamicPath, &ptVelocity, tStartCoord, &tTargetCoord);
 }
 
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.
