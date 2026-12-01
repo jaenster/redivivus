@@ -21885,7 +21885,7 @@ export interface D2MemoryManagerStrc {
     bInit: number;
     pSync: CData;
     pManagers: CArray<D2PoolManagerStrc>;
-    nManagers: number | CInt64;
+    nManagers: number;
     nManagerIndex: CArray<number | CInt64>;
     nFreeManagerIndex: number | CInt64;
 }

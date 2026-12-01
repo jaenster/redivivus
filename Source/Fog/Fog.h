@@ -268,7 +268,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MemoryManagerStrc {
     /* 0x0000 */ BOOL bInit;
     /* 0x0004 */ CRITICAL_SECTION pSync;
     /* 0x001C */ D2PoolManagerStrc pManagers[8];
-    /* 0xBE7C */ size_t nManagers;
+    /* 0xBE7C */ int nManagers;
     /* 0xBE80 */ size_t nManagerIndex[8];
     /* 0xBEA0 */ size_t nFreeManagerIndex;
 }; D2_PACKED_END
@@ -697,7 +697,7 @@ bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
 namespace Fog::Memory {
 void InitializeMemoryManagers(struct D2PoolManagerStrc * pMemory);
 void FreeMemoryPool(struct D2PoolManagerStrc * pMemory);
-void InitializePoolSystem(struct D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused);
+int InitializePoolSystem(struct D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused);
 void SetPoolIdForMemoryManager(struct D2PoolManagerStrc * pMemory, int32_t nPoolId);
 DWORD getDwMemory(struct D2PoolManagerStrc * pMemory);
 void * __fastcall AllocClientMemory(size_t nAllocSize, char * szFile, int32_t nLine, int32_t nNull);

@@ -221,7 +221,7 @@ start	end	name	tu	symbol	method	detail
 00409b80	00409c62	Fog::Memory::InitializeMemoryManagers	Source/Fog/Memory	?InitializeMemoryManagers@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
 00409c70	00409c71	Fog::Return_Unref_00409c70	Source/Fog/FogRoot	?Return_Unref_00409c70@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
 00409c80	00409dcd	Fog::Memory::FreeMemoryPool	Source/Fog/Memory	?FreeMemoryPool@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409dd0	00409fea	Fog::Memory::InitializePoolSystem	Source/Fog/Memory	?InitializePoolSystem@Memory@Fog@@YAXPAPAUD2PoolManagerStrc@@PADHH@Z	sourcemap	sourcemap Memory.cpp.map
+00409dd0	00409fea	Fog::Memory::InitializePoolSystem	Source/Fog/Memory	?InitializePoolSystem@Memory@Fog@@YAHPAPAUD2PoolManagerStrc@@PADHH@Z	sourcemap	sourcemap Memory.cpp.map
 00409ff0	0040a021	Fog::Memory::SetPoolIdForMemoryManager	Source/Fog/Memory	?SetPoolIdForMemoryManager@Memory@Fog@@YAXPAUD2PoolManagerStrc@@H@Z	sourcemap	sourcemap Memory.cpp.map
 0040a030	0040a031	Fog::Return_Unref_0040a030	Source/Fog/FogRoot	?Return_Unref_0040a030@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
 0040a040	0040a06e	Fog::Memory::getDwMemory	Source/Fog/Memory	?getDwMemory@Memory@Fog@@YAKPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
@@ -423,13 +423,13 @@ start	end	name	tu	symbol	method	detail
 00411910	00411994	Storm::Source::SMem::SMEM_CheckValidBlock	Source/Storm/Source/SMem	?SMEM_CheckValidBlock@SMem@Source@Storm@@YAHPAXHPADH@Z	sourcemap	sourcemap SMem.cpp.map
 004119b0	00411a15	Storm::Source::SMem::SMemCalculateAllocationLayout	Source/Storm/Source/SMem	?SMemCalculateAllocationLayout@SMem@Source@Storm@@YGXIPAH000@Z	sourcemap	sourcemap SMem.cpp.map
 00411a20	00411a50	Storm::Source::SMem::SMEM_ComputePageSize	Source/Storm/Source/SMem	?SMEM_ComputePageSize@SMem@Source@Storm@@YGXXZ	sourcemap	sourcemap SMem.cpp.map
-00411a50	00411a79	Storm::Source::SMem::SMEM_FillBlockHeaderAndSignatures	Source/Storm/Source/SMem	?SMEM_FillBlockHeaderAndSignatures@SMem@Source@Storm@@YGXEHPAUD2FogHeapDescStrc@@PAUD2FogHeapBlockHdrStrc@@H@Z	sourcemap	sourcemap SMem.cpp.map
+00411a50	00411a79	Storm::Source::SMem::SMEM_FillBlockHeaderAndSignatures	Source/Storm/Source/SMem	?SMEM_FillBlockHeaderAndSignatures@SMem@Source@Storm@@YGXPAUD2FogHeapDescStrc@@PAUD2FogHeapBlockHdrStrc@@HHE@Z	sourcemap	sourcemap SMem.cpp.map
 00411a80	00411a95	Storm::Source::SMem::SMEM_FreeHeap	Source/Storm/Source/SMem	?SMEM_FreeHeap@SMem@Source@Storm@@YIXPAPAUD2FogHeapDescStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411aa0	00411b8f	Storm::Source::SMem::SMEM_FreeHeapBlock	Source/Storm/Source/SMem	?SMEM_FreeHeapBlock@SMem@Source@Storm@@YAXPAUD2FogHeapBlockHdrStrc@@PAUD2FogHeapDescStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411b90	00411bc1	Storm::Source::SMem::SMemGetBlockDataAndSize	Source/Storm/Source/SMem	?SMemGetBlockDataAndSize@SMem@Source@Storm@@YAXPAEPAH1PAUD2FogHeapBlockHdrStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411bd0	00411c15	Storm::Source::SMem::SMEM_GrowCommitSize	Source/Storm/Source/SMem	?SMEM_GrowCommitSize@SMem@Source@Storm@@YAHHPAUD2FogHeapDescStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411c20	00411c63	Storm::Source::SMem::SMEM_SatisfyFreeRequest	Source/Storm/Source/SMem	?SMEM_SatisfyFreeRequest@SMem@Source@Storm@@YGXPAXPAUD2FogHeapDescStrc@@PAUD2FogHeapBlockHdrStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
-00411c70	00411ccf	Storm::Source::SMem::SMemCoalesceFreeBlocks	Source/Storm/Source/SMem	?SMemCoalesceFreeBlocks@SMem@Source@Storm@@YGXPAHPAUD2FogHeapBlockHdrStrc@@PAUD2FogHeapDescStrc@@0@Z	sourcemap	sourcemap SMem.cpp.map
+00411c70	00411ccf	Storm::Source::SMem::SMemCoalesceFreeBlocks	Source/Storm/Source/SMem	?SMemCoalesceFreeBlocks@SMem@Source@Storm@@YGXPAHPAUD2FogHeapDescStrc@@PAUD2FogHeapBlockHdrStrc@@0@Z	sourcemap	sourcemap SMem.cpp.map
 00411cd0	00411d31	Storm::Source::SMem::SMemInitialize	Source/Storm/Source/SMem	?SMemInitialize@SMem@Source@Storm@@YGXXZ	sourcemap	sourcemap SMem.cpp.map
 00411d40	00411d92	Storm::Source::SMem::SMemSetDebugFlags	Source/Storm/Source/SMem	?SMemSetDebugFlags@SMem@Source@Storm@@YGXIE@Z	sourcemap	sourcemap SMem.cpp.map
 00411da0	00411db4	Storm::Source::SMem::Unreferenced_00411da0	Source/Storm/Source/SMem	?Unreferenced_00411da0@SMem@Source@Storm@@YAHXZ	sourcemap	sourcemap SMem.cpp.map

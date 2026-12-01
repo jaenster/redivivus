@@ -133,122 +133,98 @@ static D2QServerClientPacketStrc * __stdcall NET_QServerClientPacket_CreateStruc
 }
 
 static SOCKET __stdcall AcceptConnection(D2QServerStrc * pQServer, sockaddr * pSockAddr, int nWorkerIndex, int * pSockAddrLen) {
-    char* szClientIpStr;
-    BOOL bBeginReadOk2;
     memset(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampStart, 0, offsetof(D2QServerWorkerTelemetryStrc, qpcStampAfterAcceptHook) + sizeof(LARGE_INTEGER) - offsetof(D2QServerWorkerTelemetryStrc, qpcStampStart));
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampStart);
-    *pSockAddrLen = 0x10;
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampStart);
+    *pSockAddrLen = sizeof(sockaddr_in);
     memset(pSockAddr, 0, sizeof(*pSockAddr));
+
     LPCRITICAL_SECTION pCsTelemetry = &pQServer->csWorkerTelemetry;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pCsTelemetry);
-    int* pnTelemetryCounter = &pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptAttempts;
-    (*pnTelemetryCounter)++;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pCsTelemetry);
-    HANDLE FileHandle = (HANDLE)_Wrappers::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept);
-    LPCRITICAL_SECTION pCsTelemetryLocal = pCsTelemetry;
-    if (FileHandle == (HANDLE)-1) {
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pCsTelemetry);
-      pnTelemetryCounter = &pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptSocketErrors;
-      (*pnTelemetryCounter)++;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pCsTelemetryLocal);
+    EnterCriticalSection(pCsTelemetry);
+    ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptAttempts;
+    LeaveCriticalSection(pCsTelemetry);
+
+#if defined(_WIN32)
+    SOCKET hSocket = ::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
+#else
+    SOCKET hSocket = _Wrappers::accept(pQServer->aListenSockets[nWorkerIndex], pSockAddr, pSockAddrLen);
+#endif
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept);
+    if (hSocket == INVALID_SOCKET) {
+      EnterCriticalSection(pCsTelemetry);
+      ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptSocketErrors;
+      LeaveCriticalSection(pCsTelemetry);
       WSAGetLastError();
-      return -1;
+      return INVALID_SOCKET;
     }
 
-    _union_1226* pClientIp = (_union_1226*)(pSockAddr->sa_data + 2);
+    in_addr* pClientIp = (in_addr*)&((sockaddr_in*)pSockAddr)->sin_addr;
     int nRejectReason = 0;
-    int nCheckResult = vc8_thiscall(HACKL_CheckAndResetHacklistEntry)(pQServer, *(uint32_t*)(pSockAddr->sa_data + 2));
-    if (nCheckResult) {
+    if (vc8_thiscall(HACKL_CheckAndResetHacklistEntry)(pQServer, pClientIp->s_addr)) {
       nRejectReason = 1;
     }
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist);
 
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist);
-    if (!nRejectReason) {
-      bBeginReadOk2 = IsPerIpLimitReached(pQServer, (in_addr*)&pClientIp->S_un_b);
-      if (bBeginReadOk2) {
-        CheckIfPlayerIsBannedByAddress(pQServer, (in_addr*)&pClientIp->S_un_b, ".\\Src\\QServer\\QServerNT.cpp", 0x4a9);
-        nRejectReason = 2;
-      }
+    if (!nRejectReason && IsPerIpLimitReached(pQServer, pClientIp)) {
+      CheckIfPlayerIsBannedByAddress(pQServer, pClientIp, ".\\Src\\QServer\\QServerNT.cpp", 0x4a9);
+      nRejectReason = 2;
     }
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit);
 
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit);
-    if (!nRejectReason) {
-      nCheckResult = CheckIpConnectionRate(pQServer, (in_addr*)&pClientIp->S_un_b);
-      if (!nCheckResult) {
-        nCheckResult = vc8_thiscall(MatchesGameTokenFilter)(pQServer, pClientIp->S_addr);
-        if (!nCheckResult) {
-          BanIpAddress(pQServer, ".\\Src\\QServer\\QServerNT.cpp", pClientIp->S_addr, 0x4b2);
-          nRejectReason = 3;
-        }
-      }
+    if (!nRejectReason && !CheckIpConnectionRate(pQServer, pClientIp) && !vc8_thiscall(MatchesGameTokenFilter)(pQServer, pClientIp->s_addr)) {
+      BanIpAddress(pQServer, ".\\Src\\QServer\\QServerNT.cpp", pClientIp->s_addr, 0x4b2);
+      nRejectReason = 3;
     }
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate);
 
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate);
-    pCsTelemetryLocal = pCsTelemetry;
     if (nRejectReason) {
-      char* dwRejectLogMsg;
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pCsTelemetry);
-      pnTelemetryCounter = &pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptPolicyRejects;
-      (*pnTelemetryCounter)++;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pCsTelemetryLocal);
-      if (nRejectReason == 1) {
-        dwRejectLogMsg = "user on hack list";
-      } else {
-        dwRejectLogMsg = "user logged on twice";
-        if (nRejectReason != 2) {
-          dwRejectLogMsg = "user spamming with reconnects";
-        }
-      }
-
-      /* in_addr in for inet_ntoa */ szClientIpStr = inet_ntoa((in_addr)pClientIp->S_un_b);
-      LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", FileHandle, szClientIpStr, dwRejectLogMsg);
-      Safesock::closeSocket((SOCKET)FileHandle);
-      return -1;
+      EnterCriticalSection(pCsTelemetry);
+      ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptPolicyRejects;
+      LeaveCriticalSection(pCsTelemetry);
+      const char* szReason = nRejectReason == 1 ? "user on hack list" : (nRejectReason == 2 ? "user logged on twice" : "user spamming with reconnects");
+      LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
+      Safesock::closeSocket(hSocket);
+      return INVALID_SOCKET;
     }
 
-    D2QServerClientConnectionStrc* pClient = &AddClient(pQServer, (SOCKET)FileHandle, pClientIp->S_addr)->client;
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ pClient->nWorkerIndex = nWorkerIndex;
+    D2QServerClientConnectionStrc* pClient = &AddClient(pQServer, hSocket, pClientIp->s_addr)->client;
+    pClient->nWorkerIndex = nWorkerIndex;
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient);
+
     u_long ulNonBlocking = 1;
-    ioctlsocket((SOCKET)FileHandle, -0x7ffb9982, &ulNonBlocking);
-    /* int * namelen for getpeername */ /* sockaddr * name for getpeername */ /* SOCKET s for getpeername */ nRejectReason = 0x10;
-    getpeername((SOCKET)FileHandle, (sockaddr*)&pClient->peerSockaddr, &nRejectReason);
+    ioctlsocket(hSocket, -0x7ffb9982, &ulNonBlocking); // FIONBIO
+    nRejectReason = sizeof(sockaddr_in);
+    getpeername(hSocket, (sockaddr*)&pClient->peerSockaddr, &nRejectReason);
     Storm::Source::SMem::SMemZero(pClient->peerSockaddr.sin_zero, sizeof(pClient->peerSockaddr.sin_zero));
-    /* int * namelen for getsockname */ /* sockaddr * name for getsockname */ /* SOCKET s for getsockname */ nRejectReason = 0x10;
-    getsockname((SOCKET)FileHandle, (sockaddr*)&pClient->localSockaddr, &nRejectReason);
+    nRejectReason = sizeof(sockaddr_in);
+    getsockname(hSocket, (sockaddr*)&pClient->localSockaddr, &nRejectReason);
     Storm::Source::SMem::SMemZero(pClient->localSockaddr.sin_zero, sizeof(pClient->localSockaddr.sin_zero));
-    if ((HANDLE)pClient->socket != FileHandle) {
+    if (pClient->socket != hSocket) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4e4);
       exit(-1);
     }
 
-    #if !D2_MAC_CARBON
-    /* DWORD NumberOfConcurrentThreads for CreateIoCompletionPort */ /* ULONG_PTR CompletionKey for CreateIoCompletionPort */ /* HANDLE ExistingCompletionPort for CreateIoCompletionPort */ /* HANDLE FileHandle for CreateIoCompletionPort */ CreateIoCompletionPort(FileHandle, pQServer->aIoCompletionPorts[nWorkerIndex], pClient->nClientToken, 0);
+#if !D2_MAC_CARBON
+    CreateIoCompletionPort((HANDLE)hSocket, pQServer->aIoCompletionPorts[nWorkerIndex], pClient->nClientToken, 0);
 #endif
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp);
-    bBeginReadOk2 = BeginAsyncReadForClient(pQServer, pClient);
-    pCsTelemetryLocal = pCsTelemetry;
-    if (!bBeginReadOk2) {
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pCsTelemetry);
-      pnTelemetryCounter = &pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptBeginReadFailures;
-      (*pnTelemetryCounter)++;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pCsTelemetryLocal);
-      return -1;
-    }
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp);
 
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead);
+    if (!BeginAsyncReadForClient(pQServer, pClient)) {
+      EnterCriticalSection(pCsTelemetry);
+      ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptBeginReadFailures;
+      LeaveCriticalSection(pCsTelemetry);
+      return INVALID_SOCKET;
+    }
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead);
+
     if (pQServer->pfnOnClientAcceptedHook) {
       pQServer->pfnOnClientAcceptedHook(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x4f9);
     }
+    QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAcceptHook);
 
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAcceptHook);
-    pCsTelemetryLocal = pCsTelemetry;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pCsTelemetry);
-    pnTelemetryCounter = &pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptedClients;
-    (*pnTelemetryCounter)++;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pCsTelemetryLocal);
-    return (SOCKET)FileHandle;
+    EnterCriticalSection(pCsTelemetry);
+    ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptedClients;
+    LeaveCriticalSection(pCsTelemetry);
+    return hSocket;
 }
 
 static int __stdcall BeginAsyncWriteForClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pClient) {
@@ -299,116 +275,84 @@ static int __stdcall PopAndFreeCompletedSendPacket(D2QServerClientConnectionStrc
 // Accept thread entry point for QServer network listener. Polls listening socket with select(), accepts incoming client connections via AcceptConnection(), and periodically sweeps expired hacklist entries to enforce IP-based rate limiting. Telemetry tracks performance of each accept operation substage (hacklist check, connection limit, IP rate, IOCP attachment, initial recv).
 // 1.14d mac: 002f62f5
 DWORD __stdcall AcceptThreadMain(D2QServerWorkerThreadContextStrc * lpThreadParam) {
-    DWORD dwNextSweepTick;
-    uint32_t dwQpcDelta;
-    bool bRngCarry;
-    fd_set fdsetReadable;
-    int nAddrLen;
-    timeval tvTimeout;
-    LARGE_INTEGER qpcStart;
-    LARGE_INTEGER qpcEnd;
-    uint32_t dwRngState;
-    sockaddr addrClient;
-    uint32_t dwStackCookie;
-    D2QServerStrc* pQServer;
-    pQServer = lpThreadParam->pQServer;
-    int nWorkerIndex;
-    nWorkerIndex = lpThreadParam->nWorkerIndex;
+    D2QServerStrc* pQServer = lpThreadParam->pQServer;
+    int nWorkerIndex = lpThreadParam->nWorkerIndex;
     D2_FREE_AT(lpThreadParam, ".\\Src\\QServer\\QServerNT.cpp", 0x10d);
-    DWORD dwSleepMs;
-    dwSleepMs = GetTickCount();
-    int nStopFlag;
-    nStopFlag = pQServer->aAcceptThreadStopFlags[nWorkerIndex];
-    uint32_t dwLastSweepTick;
-    dwLastSweepTick = dwSleepMs;
-    while (!nStopFlag) {
-      dwNextSweepTick = GetTickCount();
-      dwQpcDelta = (int)(dwSleepMs - dwNextSweepTick) >> 0x1f;
-      if ((int)((dwSleepMs - dwNextSweepTick ^ dwQpcDelta) - dwQpcDelta) > 2000) {
-        dwSleepMs = dwNextSweepTick;
-        dwLastSweepTick = dwNextSweepTick;
-      }
-      if (dwSleepMs == dwNextSweepTick || (int)(dwSleepMs - dwNextSweepTick) < 0) {
-        SweepExpiredHackEntries(pQServer);
-        if (!nWorkerIndex) {
-          Src::_NullSub();
-        }
 
-        fdsetReadable.fd_array[0] = pQServer->aListenSockets[nWorkerIndex];
-        /* timeval * timeout for select */ /* fd_set * exceptfds for select */ /* fd_set * writefds for select */ tvTimeout.tv_sec = 0;
-        tvTimeout.tv_usec = 0;
-        /* fd_set * readfds for select */ /* int nfds for select */ fdsetReadable.fd_count = 1;
-        nStopFlag = select(0x40, &fdsetReadable, nullptr, nullptr, &tvTimeout);
-        if (nStopFlag == -1) {
-          goto exit_thread;
+    // The next tick lives in the high dword. Each accept adds 0x8b21642c8 to the whole quad:
+    // 8 ms plus the carry of a low dword that is never initialised.
+    LARGE_INTEGER liNextTick;
+    liNextTick.HighPart = GetTickCount();
+    while (!pQServer->aAcceptThreadStopFlags[nWorkerIndex]) {
+      DWORD dwNow = GetTickCount();
+      if (abs((int)(liNextTick.HighPart - dwNow)) > 2000) {
+        liNextTick.HighPart = dwNow;
+      }
+
+      if ((int)(liNextTick.HighPart - dwNow) > 0) {
+        Sleep(10);
+        continue;
+      }
+
+      SweepExpiredHackEntries(pQServer);
+      if (!nWorkerIndex) {
+        Src::_NullSub();
+      }
+
+      fd_set fdsetReadable;
+      fdsetReadable.fd_array[0] = pQServer->aListenSockets[nWorkerIndex];
+      fdsetReadable.fd_count = 1;
+      timeval tvTimeout;
+      tvTimeout.tv_sec = 0;
+      tvTimeout.tv_usec = 0;
+      int nResult = select(0x40, &fdsetReadable, nullptr, nullptr, &tvTimeout);
+      if (nResult == -1) {
+        ErrorManager::StubHook2(0);
+        return 1;
+      }
+
+      if (nResult) {
+        LARGE_INTEGER qpcStart;
+        QueryPerformanceCounter(&qpcStart);
+#if !D2_MAC_CARBON
+        int nPriority = GetThreadPriority(pQServer->aAcceptThreadHandles[nWorkerIndex]);
+        if (nPriority != 0x7fffffff) { // THREAD_PRIORITY_ERROR_RETURN
+          SetThreadPriority(pQServer->aAcceptThreadHandles[nWorkerIndex], nPriority);
         }
-        if (nStopFlag) {
-          /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&qpcStart);
-          #if !D2_MAC_CARBON
-          /* HANDLE hThread for GetThreadPriority */ nStopFlag = GetThreadPriority(pQServer->aAcceptThreadHandles[nWorkerIndex]);
-          if (nStopFlag != 0x7fffffff) {
-            /* int nPriority for SetThreadPriority */ /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(pQServer->aAcceptThreadHandles[nWorkerIndex], nStopFlag);
-          }
 #endif
 
-          AcceptConnection(pQServer, &addrClient, nWorkerIndex, &nAddrLen);
-          /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&qpcEnd);
-          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csWorkerTelemetry);
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcAcceptLoopAccum.QuadPart += qpcEnd.QuadPart - qpcStart.QuadPart;
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampStart.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp.QuadPart;
-          }
-          if (!pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAcceptHook.QuadPart) {
-            pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAcceptHook.QuadPart = pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead.QuadPart;
-          }
+        sockaddr addrClient;
+        int nAddrLen;
+        AcceptConnection(pQServer, &addrClient, nWorkerIndex, &nAddrLen);
 
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStagePostAcceptHookAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAcceptHook.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageBeginReadAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterBeginRead.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageAttachIocpAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAttachIocp.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageAddClientAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageIpRateAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageConnLimitAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageHacklistAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept.QuadPart;
-          pQServer->aWorkerTelemetry[nWorkerIndex].qpcStageAcceptCallAccum.QuadPart += pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAccept.QuadPart - pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampStart.QuadPart;
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csWorkerTelemetry);
-          bRngCarry = 0x4de9bd37 < dwRngState;
-          dwRngState += 0xb21642c8;
-          dwNextSweepTick = 0;
-          dwSleepMs = dwLastSweepTick + 8 + (uint32_t)bRngCarry;
-          dwLastSweepTick = dwSleepMs;
-        } else {
-          /* DWORD dwMilliseconds for Sleep */ dwNextSweepTick = 0x14;
+        LARGE_INTEGER qpcEnd;
+        QueryPerformanceCounter(&qpcEnd);
+        EnterCriticalSection(&pQServer->csWorkerTelemetry);
+        pQServer->aWorkerTelemetry[nWorkerIndex].qpcAcceptLoopAccum.QuadPart += qpcEnd.QuadPart - qpcStart.QuadPart;
+        // qpcStampStart..qpcStampAfterAcceptHook are nine consecutive stamps, the stage sums before
+        // them eight; stage i accumulates stamp i - stamp i-1.
+        LARGE_INTEGER* pStamps = &pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampStart;
+        LARGE_INTEGER* pStages = &pQServer->aWorkerTelemetry[nWorkerIndex].qpcReserved08;
+        for (int i = 1; i < 9; ++i) {
+          if (!pStamps[i].QuadPart) {
+            pStamps[i].QuadPart = pStamps[i - 1].QuadPart;
+          }
         }
-      } else {
-        dwNextSweepTick = 10;
-      }
+        for (int i = 8; i > 0; --i) {
+          pStages[i].QuadPart += pStamps[i].QuadPart - pStamps[i - 1].QuadPart;
+        }
+        LeaveCriticalSection(&pQServer->csWorkerTelemetry);
 
-      Sleep(dwNextSweepTick);
-      nStopFlag = pQServer->aAcceptThreadStopFlags[nWorkerIndex];
+        liNextTick.QuadPart += 0x8b21642c8;
+        Sleep(0);
+      } else {
+        Sleep(20);
+      }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pQServer->aAcceptThreadStopFlags[nWorkerIndex] = 0;
+    EnterCriticalSection(&pQServer->csClientLifecycle);
+    pQServer->aAcceptThreadStopFlags[nWorkerIndex] = 0;
     LeaveCriticalSection(&pQServer->csClientLifecycle);
-    exit_thread:
     ErrorManager::StubHook2(0);
     return 1;
 }

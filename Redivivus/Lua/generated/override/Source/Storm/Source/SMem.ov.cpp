@@ -91,7 +91,7 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2l
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14282, "npnpn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14283, "vnpppp");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14284, "v");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14285, "vnnppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14285, "vppnnn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14286, "vp");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14287, "vpp");
@@ -162,7 +162,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14282, "Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14282, 6, "npnpn", "void|char"),
     D2LUA_OV(14283, "Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14283, 6, "vnpppp", "int|int|int|int"),
     D2LUA_OV(14284, "Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14284, 6, "v", ""),
-    D2LUA_OV(14285, "Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14285, 6, "vnnppn", "D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14285, "Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14285, 6, "vppnnn", "D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
     D2LUA_OV(14286, "Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14286, 6, "vp", "D2FogHeapDescStrc"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(14287, "Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14287, 6, "vpp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
@@ -173,7 +173,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14290, "Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14290, 6, "vppp", "void|D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14291, "Storm.Source.SMem.SMemCoalesceFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14291, 6, "vpppp", "int|D2FogHeapBlockHdrStrc|D2FogHeapDescStrc|int"),
+    D2LUA_OV(14291, "Storm.Source.SMem.SMemCoalesceFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14291, 6, "vpppp", "int|D2FogHeapDescStrc|D2FogHeapBlockHdrStrc|int"),
 #endif
     D2LUA_OV(14292, "Storm.Source.SMem.SMemInitialize", ::Storm::Source::SMem::d2lua_ov_14292, 6, "v", ""),
     D2LUA_OV(14293, "Storm.Source.SMem.SMemSetDebugFlags", ::Storm::Source::SMem::d2lua_ov_14293, 6, "vnn", ""),
