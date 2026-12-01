@@ -5,202 +5,202 @@
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13090 = &Unreferenced_004046d0; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13118 = &Unreferenced_004046d0; }
 #endif
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13091 = &DEBUG_GetFileNamePart; }
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13092 = &DEBUG_GetPEImageType; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13119 = &DEBUG_GetFileNamePart; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13120 = &DEBUG_GetPEImageType; }
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13093 = &DEBUG_IsValidDosHeader; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13094 = &DEBUG_IsValidNtHeaders; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13121 = &DEBUG_IsValidDosHeader; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13095 = &DEBUG_ParsePEDebugDirectory; }
-#endif
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13096 = &DEBUG_IsValidDebugDirectorySize; }
-#if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13097 = &DEBUG_SetNB10Signature; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13122 = &DEBUG_IsValidNtHeaders; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13098 = &DEBUG_SetRSDSSignature; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13123 = &DEBUG_ParsePEDebugDirectory; }
+#endif
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13124 = &DEBUG_IsValidDebugDirectorySize; }
+#if defined(_WIN32)
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13125 = &DEBUG_SetNB10Signature; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13099 = &DEBUG_ParseDebugInfoFromMemory; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13126 = &DEBUG_SetRSDSSignature; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13100 = &DEBUG_ParseDebugDataDirectory; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13127 = &DEBUG_ParseDebugInfoFromMemory; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13101 = &DEBUG_ParseModuleHeaders; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13128 = &DEBUG_ParseDebugDataDirectory; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13102 = &DEBUG_AddModuleToList; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13129 = &DEBUG_ParseModuleHeaders; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13103 = &DEBUG_EnumerateModulesViaPsapi; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13130 = &DEBUG_AddModuleToList; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13104 = &DEBUG_EnumerateModulesViaToolhelp32; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13131 = &DEBUG_EnumerateModulesViaPsapi; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13105 = &DEBUG_EnumerateModulesViaPEB; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13132 = &DEBUG_EnumerateModulesViaToolhelp32; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13106 = &DEBUG_EnumerateModules; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13133 = &DEBUG_EnumerateModulesViaPEB; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13107 = &DEBUG_ExtractDebugDirectory64; }
-#endif
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13108 = &DEBUG_ExtractDebugDirectory32; }
-#if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13109 = &DEBUG_ParseNB01DebugInfo; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13134 = &DEBUG_EnumerateModules; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13110 = &DEBUG_ParseRSDSDebugInfo; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13135 = &DEBUG_ExtractDebugDirectory64; }
+#endif
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13136 = &DEBUG_ExtractDebugDirectory32; }
+#if defined(_WIN32)
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13137 = &DEBUG_ParseNB01DebugInfo; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13111 = &DEBUG_UnwindStackFrames; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13138 = &DEBUG_ParseRSDSDebugInfo; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13112 = &DEBUG_FormatAddressInfo; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13139 = &DEBUG_UnwindStackFrames; }
 #endif
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13113 = &Unreferenced_004067c0; }
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13114 = &PATH_GetKnownFolderPath; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13140 = &DEBUG_FormatAddressInfo; }
+#endif
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13141 = &Unreferenced_004067c0; }
+#if defined(_WIN32)
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13142 = &PATH_GetKnownFolderPath; }
 #endif
 
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.Unreferenced_004046d0", ::Fog::Engine::Application::d2lua_ov_13090, "p");
+D2LUA_OV_CHECK("Fog.Engine.Application.Unreferenced_004046d0", ::Fog::Engine::Application::d2lua_ov_13118, "p");
 #endif
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_GetFileNamePart", ::Fog::Engine::Application::d2lua_ov_13091, "pp");
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_GetPEImageType", ::Fog::Engine::Application::d2lua_ov_13092, "np");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_GetFileNamePart", ::Fog::Engine::Application::d2lua_ov_13119, "pp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_GetPEImageType", ::Fog::Engine::Application::d2lua_ov_13120, "np");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidDosHeader", ::Fog::Engine::Application::d2lua_ov_13093, "bp");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidNtHeaders", ::Fog::Engine::Application::d2lua_ov_13094, "bp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidDosHeader", ::Fog::Engine::Application::d2lua_ov_13121, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_13095, "bppp");
-#endif
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_13096, "bn");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_SetNB10Signature", ::Fog::Engine::Application::d2lua_ov_13097, "vpp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidNtHeaders", ::Fog::Engine::Application::d2lua_ov_13122, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_SetRSDSSignature", ::Fog::Engine::Application::d2lua_ov_13098, "vpp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_13123, "bppp");
+#endif
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_13124, "bn");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_SetNB10Signature", ::Fog::Engine::Application::d2lua_ov_13125, "vpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugInfoFromMemory", ::Fog::Engine::Application::d2lua_ov_13099, "nnpp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_SetRSDSSignature", ::Fog::Engine::Application::d2lua_ov_13126, "vpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::Engine::Application::d2lua_ov_13100, "nnppp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugInfoFromMemory", ::Fog::Engine::Application::d2lua_ov_13127, "nnpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_13101, "npp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::Engine::Application::d2lua_ov_13128, "nnppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_AddModuleToList", ::Fog::Engine::Application::d2lua_ov_13102, "bppnp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_13129, "npp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPsapi", ::Fog::Engine::Application::d2lua_ov_13103, "bp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_AddModuleToList", ::Fog::Engine::Application::d2lua_ov_13130, "bppnp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::Fog::Engine::Application::d2lua_ov_13104, "bp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPsapi", ::Fog::Engine::Application::d2lua_ov_13131, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_13105, "bp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::Fog::Engine::Application::d2lua_ov_13132, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_13106, "bp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_13133, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_13107, "vnppp");
-#endif
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ExtractDebugDirectory32", ::Fog::Engine::Application::d2lua_ov_13108, "vnppp");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseNB01DebugInfo", ::Fog::Engine::Application::d2lua_ov_13109, "npp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_13134, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseRSDSDebugInfo", ::Fog::Engine::Application::d2lua_ov_13110, "npp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_13135, "vnppp");
+#endif
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ExtractDebugDirectory32", ::Fog::Engine::Application::d2lua_ov_13136, "vnppp");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseNB01DebugInfo", ::Fog::Engine::Application::d2lua_ov_13137, "npp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_UnwindStackFrames", ::Fog::Engine::Application::d2lua_ov_13111, "npnpn");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseRSDSDebugInfo", ::Fog::Engine::Application::d2lua_ov_13138, "npp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_FormatAddressInfo", ::Fog::Engine::Application::d2lua_ov_13112, "bnp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_UnwindStackFrames", ::Fog::Engine::Application::d2lua_ov_13139, "npnpn");
 #endif
-D2LUA_OV_CHECK("Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13113, "n");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13114, "bpn");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_FormatAddressInfo", ::Fog::Engine::Application::d2lua_ov_13140, "bnp");
+#endif
+D2LUA_OV_CHECK("Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13141, "n");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13142, "bpn");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
-    D2LUA_OV(13090, "Fog.Engine.Application.Unreferenced_004046d0", ::Fog::Engine::Application::d2lua_ov_13090, 6, "p", "_TEB"),
+    D2LUA_OV(13118, "Fog.Engine.Application.Unreferenced_004046d0", ::Fog::Engine::Application::d2lua_ov_13118, 6, "p", "_TEB"),
 #endif
-    D2LUA_OV(13091, "Fog.Engine.Application.DEBUG_GetFileNamePart", ::Fog::Engine::Application::d2lua_ov_13091, 6, "pp", "char|char"),
-    D2LUA_OV(13092, "Fog.Engine.Application.DEBUG_GetPEImageType", ::Fog::Engine::Application::d2lua_ov_13092, 6, "np", "short"),
+    D2LUA_OV(13119, "Fog.Engine.Application.DEBUG_GetFileNamePart", ::Fog::Engine::Application::d2lua_ov_13119, 6, "pp", "char|char"),
+    D2LUA_OV(13120, "Fog.Engine.Application.DEBUG_GetPEImageType", ::Fog::Engine::Application::d2lua_ov_13120, 6, "np", "short"),
 #if defined(_WIN32)
-    D2LUA_OV(13093, "Fog.Engine.Application.DEBUG_IsValidDosHeader", ::Fog::Engine::Application::d2lua_ov_13093, 6, "bp", "IMAGE_DOS_HEADER"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(13094, "Fog.Engine.Application.DEBUG_IsValidNtHeaders", ::Fog::Engine::Application::d2lua_ov_13094, 6, "bp", "IMAGE_NT_HEADERS32"),
+    D2LUA_OV(13121, "Fog.Engine.Application.DEBUG_IsValidDosHeader", ::Fog::Engine::Application::d2lua_ov_13121, 6, "bp", "IMAGE_DOS_HEADER"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13095, "Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_13095, 6, "bppp", "uint32_t|int|short"),
-#endif
-    D2LUA_OV(13096, "Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_13096, 6, "bn", ""),
-#if defined(_WIN32)
-    D2LUA_OV(13097, "Fog.Engine.Application.DEBUG_SetNB10Signature", ::Fog::Engine::Application::d2lua_ov_13097, 6, "vpp", "D2FogDebugModuleEntryStrc|CV_INFO_PDB20"),
+    D2LUA_OV(13122, "Fog.Engine.Application.DEBUG_IsValidNtHeaders", ::Fog::Engine::Application::d2lua_ov_13122, 6, "bp", "IMAGE_NT_HEADERS32"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13098, "Fog.Engine.Application.DEBUG_SetRSDSSignature", ::Fog::Engine::Application::d2lua_ov_13098, 6, "vpp", "D2FogDebugModuleEntryStrc|CV_INFO_PDB70"),
+    D2LUA_OV(13123, "Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_13123, 6, "bppp", "uint32_t|int|short"),
+#endif
+    D2LUA_OV(13124, "Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_13124, 6, "bn", ""),
+#if defined(_WIN32)
+    D2LUA_OV(13125, "Fog.Engine.Application.DEBUG_SetNB10Signature", ::Fog::Engine::Application::d2lua_ov_13125, 6, "vpp", "D2FogDebugModuleEntryStrc|CV_INFO_PDB20"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13099, "Fog.Engine.Application.DEBUG_ParseDebugInfoFromMemory", ::Fog::Engine::Application::d2lua_ov_13099, 6, "nnpp", "uint32_t|D2FogDebugModuleEntryStrc"),
+    D2LUA_OV(13126, "Fog.Engine.Application.DEBUG_SetRSDSSignature", ::Fog::Engine::Application::d2lua_ov_13126, 6, "vpp", "D2FogDebugModuleEntryStrc|CV_INFO_PDB70"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13100, "Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::Engine::Application::d2lua_ov_13100, 6, "nnppp", "uint8_t|uint8_t|D2FogDebugModuleEntryStrc"),
+    D2LUA_OV(13127, "Fog.Engine.Application.DEBUG_ParseDebugInfoFromMemory", ::Fog::Engine::Application::d2lua_ov_13127, 6, "nnpp", "uint32_t|D2FogDebugModuleEntryStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13101, "Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_13101, 6, "npp", "D2FogDebugModuleEntryStrc|short"),
+    D2LUA_OV(13128, "Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::Engine::Application::d2lua_ov_13128, 6, "nnppp", "uint8_t|uint8_t|D2FogDebugModuleEntryStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13102, "Fog.Engine.Application.DEBUG_AddModuleToList", ::Fog::Engine::Application::d2lua_ov_13102, 6, "bppnp", "int|LPCWSTR|short"),
+    D2LUA_OV(13129, "Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_13129, 6, "npp", "D2FogDebugModuleEntryStrc|short"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13103, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPsapi", ::Fog::Engine::Application::d2lua_ov_13103, 6, "bp", "int"),
+    D2LUA_OV(13130, "Fog.Engine.Application.DEBUG_AddModuleToList", ::Fog::Engine::Application::d2lua_ov_13130, 6, "bppnp", "int|LPCWSTR|short"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13104, "Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::Fog::Engine::Application::d2lua_ov_13104, 6, "bp", "int"),
+    D2LUA_OV(13131, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPsapi", ::Fog::Engine::Application::d2lua_ov_13131, 6, "bp", "int"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13105, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_13105, 6, "bp", "int"),
+    D2LUA_OV(13132, "Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::Fog::Engine::Application::d2lua_ov_13132, 6, "bp", "int"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13106, "Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_13106, 6, "bp", "int"),
+    D2LUA_OV(13133, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_13133, 6, "bp", "int"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13107, "Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_13107, 6, "vnppp", "uint32_t|uint32_t|uint8_t"),
-#endif
-    D2LUA_OV(13108, "Fog.Engine.Application.DEBUG_ExtractDebugDirectory32", ::Fog::Engine::Application::d2lua_ov_13108, 6, "vnppp", "uint32_t|uint32_t|IMAGE_OPTIONAL_HEADER32"),
-#if defined(_WIN32)
-    D2LUA_OV(13109, "Fog.Engine.Application.DEBUG_ParseNB01DebugInfo", ::Fog::Engine::Application::d2lua_ov_13109, 6, "npp", "CV_INFO_PDB20|D2FogDebugModuleEntryStrc"),
+    D2LUA_OV(13134, "Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_13134, 6, "bp", "int"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13110, "Fog.Engine.Application.DEBUG_ParseRSDSDebugInfo", ::Fog::Engine::Application::d2lua_ov_13110, 6, "npp", "CV_INFO_PDB70|D2FogDebugModuleEntryStrc"),
+    D2LUA_OV(13135, "Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_13135, 6, "vnppp", "uint32_t|uint32_t|uint8_t"),
+#endif
+    D2LUA_OV(13136, "Fog.Engine.Application.DEBUG_ExtractDebugDirectory32", ::Fog::Engine::Application::d2lua_ov_13136, 6, "vnppp", "uint32_t|uint32_t|IMAGE_OPTIONAL_HEADER32"),
+#if defined(_WIN32)
+    D2LUA_OV(13137, "Fog.Engine.Application.DEBUG_ParseNB01DebugInfo", ::Fog::Engine::Application::d2lua_ov_13137, 6, "npp", "CV_INFO_PDB20|D2FogDebugModuleEntryStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13111, "Fog.Engine.Application.DEBUG_UnwindStackFrames", ::Fog::Engine::Application::d2lua_ov_13111, 6, "npnpn", "CONTEXT|D2CrashFrameStrc"),
+    D2LUA_OV(13138, "Fog.Engine.Application.DEBUG_ParseRSDSDebugInfo", ::Fog::Engine::Application::d2lua_ov_13138, 6, "npp", "CV_INFO_PDB70|D2FogDebugModuleEntryStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13112, "Fog.Engine.Application.DEBUG_FormatAddressInfo", ::Fog::Engine::Application::d2lua_ov_13112, 6, "bnp", "D2FogAddressInfoStrc"),
+    D2LUA_OV(13139, "Fog.Engine.Application.DEBUG_UnwindStackFrames", ::Fog::Engine::Application::d2lua_ov_13139, 6, "npnpn", "CONTEXT|D2CrashFrameStrc"),
 #endif
-    D2LUA_OV(13113, "Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13113, 6, "n", ""),
 #if defined(_WIN32)
-    D2LUA_OV(13114, "Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13114, 6, "bpn", "LPSTR"),
+    D2LUA_OV(13140, "Fog.Engine.Application.DEBUG_FormatAddressInfo", ::Fog::Engine::Application::d2lua_ov_13140, 6, "bnp", "D2FogAddressInfoStrc"),
+#endif
+    D2LUA_OV(13141, "Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13141, 6, "n", ""),
+#if defined(_WIN32)
+    D2LUA_OV(13142, "Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13142, 6, "bpn", "LPSTR"),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

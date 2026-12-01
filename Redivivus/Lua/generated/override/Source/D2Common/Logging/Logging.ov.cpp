@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Logging { constexpr auto d2lua_ov_6231 = &D2COMMON_Set_gpItemTypeTableContext; }
-namespace D2Common::Logging { constexpr auto d2lua_ov_6232 = &MISC_SafeStrncpy; }
-namespace D2Common::Logging { constexpr auto d2lua_ov_6233 = &StoreLogging; }
-namespace D2Common::Logging { constexpr auto d2lua_ov_6237 = &LOGGING_OpenLogFile; }
-namespace D2Common::Logging { constexpr auto d2lua_ov_6238 = &CloseLogging; }
+namespace D2Common::Logging { constexpr auto d2lua_ov_6259 = &D2COMMON_Set_gpItemTypeTableContext; }
+namespace D2Common::Logging { constexpr auto d2lua_ov_6260 = &MISC_SafeStrncpy; }
+namespace D2Common::Logging { constexpr auto d2lua_ov_6261 = &StoreLogging; }
+namespace D2Common::Logging { constexpr auto d2lua_ov_6265 = &LOGGING_OpenLogFile; }
+namespace D2Common::Logging { constexpr auto d2lua_ov_6266 = &CloseLogging; }
 
-D2LUA_OV_CHECK("D2Common.Logging.D2COMMON_Set_gpItemTypeTableContext", ::D2Common::Logging::d2lua_ov_6231, "vn");
-D2LUA_OV_CHECK("D2Common.Logging.MISC_SafeStrncpy", ::D2Common::Logging::d2lua_ov_6232, "vpn");
-D2LUA_OV_CHECK("D2Common.Logging.StoreLogging", ::D2Common::Logging::d2lua_ov_6233, "vpnnnnpnpp");
-D2LUA_OV_CHECK("D2Common.Logging.LOGGING_OpenLogFile", ::D2Common::Logging::d2lua_ov_6237, "np");
-D2LUA_OV_CHECK("D2Common.Logging.CloseLogging", ::D2Common::Logging::d2lua_ov_6238, "v");
+D2LUA_OV_CHECK("D2Common.Logging.D2COMMON_Set_gpItemTypeTableContext", ::D2Common::Logging::d2lua_ov_6259, "vn");
+D2LUA_OV_CHECK("D2Common.Logging.MISC_SafeStrncpy", ::D2Common::Logging::d2lua_ov_6260, "vpn");
+D2LUA_OV_CHECK("D2Common.Logging.StoreLogging", ::D2Common::Logging::d2lua_ov_6261, "vpnnnnpnpp");
+D2LUA_OV_CHECK("D2Common.Logging.LOGGING_OpenLogFile", ::D2Common::Logging::d2lua_ov_6265, "np");
+D2LUA_OV_CHECK("D2Common.Logging.CloseLogging", ::D2Common::Logging::d2lua_ov_6266, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6231, "D2Common.Logging.D2COMMON_Set_gpItemTypeTableContext", ::D2Common::Logging::d2lua_ov_6231, 6, "vn", ""),
-    D2LUA_OV(6232, "D2Common.Logging.MISC_SafeStrncpy", ::D2Common::Logging::d2lua_ov_6232, 6, "vpn", "char"),
-    D2LUA_OV(6233, "D2Common.Logging.StoreLogging", ::D2Common::Logging::d2lua_ov_6233, 6, "vpnnnnpnpp", "FILE|char|char|va_list"),
-    D2LUA_OV_REFUSED(6234, "D2Common.Logging.LOGGING_FilePrintf", nullptr, 6, "vpnnnnpnp", 1),
-    D2LUA_OV_REFUSED(6235, "D2Common.Logging.LOGGING_LogLine", nullptr, 6, "vnnnnpnp", 1),
-    D2LUA_OV_REFUSED(6236, "D2Common.Logging.StoreGameLogging", nullptr, 6, "vnnnnnp", 1),
-    D2LUA_OV(6237, "D2Common.Logging.LOGGING_OpenLogFile", ::D2Common::Logging::d2lua_ov_6237, 6, "np", "char"),
-    D2LUA_OV(6238, "D2Common.Logging.CloseLogging", ::D2Common::Logging::d2lua_ov_6238, 6, "v", ""),
+    D2LUA_OV(6259, "D2Common.Logging.D2COMMON_Set_gpItemTypeTableContext", ::D2Common::Logging::d2lua_ov_6259, 6, "vn", ""),
+    D2LUA_OV(6260, "D2Common.Logging.MISC_SafeStrncpy", ::D2Common::Logging::d2lua_ov_6260, 6, "vpn", "char"),
+    D2LUA_OV(6261, "D2Common.Logging.StoreLogging", ::D2Common::Logging::d2lua_ov_6261, 6, "vpnnnnpnpp", "FILE|char|char|va_list"),
+    D2LUA_OV_REFUSED(6262, "D2Common.Logging.LOGGING_FilePrintf", nullptr, 6, "vpnnnnpnp", 1),
+    D2LUA_OV_REFUSED(6263, "D2Common.Logging.LOGGING_LogLine", nullptr, 6, "vnnnnpnp", 1),
+    D2LUA_OV_REFUSED(6264, "D2Common.Logging.StoreGameLogging", nullptr, 6, "vnnnnnp", 1),
+    D2LUA_OV(6265, "D2Common.Logging.LOGGING_OpenLogFile", ::D2Common::Logging::d2lua_ov_6265, 6, "np", "char"),
+    D2LUA_OV(6266, "D2Common.Logging.CloseLogging", ::D2Common::Logging::d2lua_ov_6266, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Logging_Logging = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

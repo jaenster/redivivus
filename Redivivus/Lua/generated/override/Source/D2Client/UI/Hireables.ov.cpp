@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2668 = &HIREABLE_IsNotInMercPurchaseMode; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2669 = &LoadClassIcons; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2670 = &FreeHireablesList; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2671 = &InitializeHealthBarColors; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2672 = &UnsetHealthBarInitialize; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2673 = &DrawHirelingName; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2674 = &GetAndDrawHirelingName; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2675 = &UI_DrawHirelingNameFromString; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2676 = &UI_DrawSummonCount; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2677 = &GetRosterIcon; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2678 = &DRAW_Overlay_PetsAndPartyMembers; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2679 = &INPUT_HireableInteract; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2680 = &Unreferenced_004934b0; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2681 = &UI_CheckItemCanEquipToHireling; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2682 = &INPUT_HireableHireClick; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2683 = &UI_HandleHirelingTooltipHoverTimer; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2684 = &UI_ToggleHirelingIconsVisibility; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2685 = &INPUT_HireableLongPress; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2686 = &UI_InitializeHirelingIconsUI; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2687 = &DrawHealthBar; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2688 = &UI_DrawHirelingNameFromUnit; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2689 = &UI_DrawPartyMembersHirelingIcons; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2690 = &HIRELING_DrawPortraitIcon; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2691 = &HIRELING_DrawPetIcon; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2692 = &HIRELING_DrawSummonIcon; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2693 = &HIRELING_DrawGenericPetIcon; }
-namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2694 = &UI_DrawHireableIcons; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2683 = &HIREABLE_IsNotInMercPurchaseMode; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2684 = &LoadClassIcons; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2685 = &FreeHireablesList; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2686 = &InitializeHealthBarColors; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2687 = &UnsetHealthBarInitialize; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2688 = &DrawHirelingName; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2689 = &GetAndDrawHirelingName; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2690 = &UI_DrawHirelingNameFromString; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2691 = &UI_DrawSummonCount; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2692 = &GetRosterIcon; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2693 = &DRAW_Overlay_PetsAndPartyMembers; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2694 = &INPUT_HireableInteract; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2695 = &Unreferenced_004934b0; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2696 = &UI_CheckItemCanEquipToHireling; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2697 = &INPUT_HireableHireClick; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2698 = &UI_HandleHirelingTooltipHoverTimer; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2699 = &UI_ToggleHirelingIconsVisibility; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2700 = &INPUT_HireableLongPress; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2701 = &UI_InitializeHirelingIconsUI; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2702 = &DrawHealthBar; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2703 = &UI_DrawHirelingNameFromUnit; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2704 = &UI_DrawPartyMembersHirelingIcons; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2705 = &HIRELING_DrawPortraitIcon; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2706 = &HIRELING_DrawPetIcon; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2707 = &HIRELING_DrawSummonIcon; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2708 = &HIRELING_DrawGenericPetIcon; }
+namespace D2Client::UI::Hireables { constexpr auto d2lua_ov_2709 = &UI_DrawHireableIcons; }
 
-D2LUA_OV_CHECK("D2Client.UI.Hireables.HIREABLE_IsNotInMercPurchaseMode", ::D2Client::UI::Hireables::d2lua_ov_2668, "n");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.LoadClassIcons", ::D2Client::UI::Hireables::d2lua_ov_2669, "v");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.FreeHireablesList", ::D2Client::UI::Hireables::d2lua_ov_2670, "v");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.InitializeHealthBarColors", ::D2Client::UI::Hireables::d2lua_ov_2671, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UnsetHealthBarInitialize", ::D2Client::UI::Hireables::d2lua_ov_2672, "v");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.DrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2673, "vnnnp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.GetAndDrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2674, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHirelingNameFromString", ::D2Client::UI::Hireables::d2lua_ov_2675, "vpnn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawSummonCount", ::D2Client::UI::Hireables::d2lua_ov_2676, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.GetRosterIcon", ::D2Client::UI::Hireables::d2lua_ov_2677, "pwnpp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.DRAW_Overlay_PetsAndPartyMembers", ::D2Client::UI::Hireables::d2lua_ov_2678, "v");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableInteract", ::D2Client::UI::Hireables::d2lua_ov_2679, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.Unreferenced_004934b0", ::D2Client::UI::Hireables::d2lua_ov_2680, "w");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_CheckItemCanEquipToHireling", ::D2Client::UI::Hireables::d2lua_ov_2681, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableHireClick", ::D2Client::UI::Hireables::d2lua_ov_2682, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_HandleHirelingTooltipHoverTimer", ::D2Client::UI::Hireables::d2lua_ov_2683, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_ToggleHirelingIconsVisibility", ::D2Client::UI::Hireables::d2lua_ov_2684, "v");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableLongPress", ::D2Client::UI::Hireables::d2lua_ov_2685, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_InitializeHirelingIconsUI", ::D2Client::UI::Hireables::d2lua_ov_2686, "v");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.DrawHealthBar", ::D2Client::UI::Hireables::d2lua_ov_2687, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHirelingNameFromUnit", ::D2Client::UI::Hireables::d2lua_ov_2688, "vwnn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2689, "nppwp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawPortraitIcon", ::D2Client::UI::Hireables::d2lua_ov_2690, "nwppp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2691, "nwppnp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawSummonIcon", ::D2Client::UI::Hireables::d2lua_ov_2692, "nwppnp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawGenericPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2693, "nwppnp");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHireableIcons", ::D2Client::UI::Hireables::d2lua_ov_2694, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.HIREABLE_IsNotInMercPurchaseMode", ::D2Client::UI::Hireables::d2lua_ov_2683, "n");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.LoadClassIcons", ::D2Client::UI::Hireables::d2lua_ov_2684, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.FreeHireablesList", ::D2Client::UI::Hireables::d2lua_ov_2685, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.InitializeHealthBarColors", ::D2Client::UI::Hireables::d2lua_ov_2686, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UnsetHealthBarInitialize", ::D2Client::UI::Hireables::d2lua_ov_2687, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.DrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2688, "vnnnp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.GetAndDrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2689, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHirelingNameFromString", ::D2Client::UI::Hireables::d2lua_ov_2690, "vpnn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawSummonCount", ::D2Client::UI::Hireables::d2lua_ov_2691, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.GetRosterIcon", ::D2Client::UI::Hireables::d2lua_ov_2692, "pwnpp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.DRAW_Overlay_PetsAndPartyMembers", ::D2Client::UI::Hireables::d2lua_ov_2693, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableInteract", ::D2Client::UI::Hireables::d2lua_ov_2694, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.Unreferenced_004934b0", ::D2Client::UI::Hireables::d2lua_ov_2695, "w");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_CheckItemCanEquipToHireling", ::D2Client::UI::Hireables::d2lua_ov_2696, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableHireClick", ::D2Client::UI::Hireables::d2lua_ov_2697, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_HandleHirelingTooltipHoverTimer", ::D2Client::UI::Hireables::d2lua_ov_2698, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_ToggleHirelingIconsVisibility", ::D2Client::UI::Hireables::d2lua_ov_2699, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableLongPress", ::D2Client::UI::Hireables::d2lua_ov_2700, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_InitializeHirelingIconsUI", ::D2Client::UI::Hireables::d2lua_ov_2701, "v");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.DrawHealthBar", ::D2Client::UI::Hireables::d2lua_ov_2702, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHirelingNameFromUnit", ::D2Client::UI::Hireables::d2lua_ov_2703, "vwnn");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2704, "nppwp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawPortraitIcon", ::D2Client::UI::Hireables::d2lua_ov_2705, "nwppp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2706, "nwppnp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawSummonIcon", ::D2Client::UI::Hireables::d2lua_ov_2707, "nwppnp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawGenericPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2708, "nwppnp");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHireableIcons", ::D2Client::UI::Hireables::d2lua_ov_2709, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2668, "D2Client.UI.Hireables.HIREABLE_IsNotInMercPurchaseMode", ::D2Client::UI::Hireables::d2lua_ov_2668, 4, "n", ""),
-    D2LUA_OV(2669, "D2Client.UI.Hireables.LoadClassIcons", ::D2Client::UI::Hireables::d2lua_ov_2669, 4, "v", ""),
-    D2LUA_OV(2670, "D2Client.UI.Hireables.FreeHireablesList", ::D2Client::UI::Hireables::d2lua_ov_2670, 4, "v", ""),
-    D2LUA_OV(2671, "D2Client.UI.Hireables.InitializeHealthBarColors", ::D2Client::UI::Hireables::d2lua_ov_2671, 4, "vn", ""),
-    D2LUA_OV(2672, "D2Client.UI.Hireables.UnsetHealthBarInitialize", ::D2Client::UI::Hireables::d2lua_ov_2672, 4, "v", ""),
-    D2LUA_OV(2673, "D2Client.UI.Hireables.DrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2673, 4, "vnnnp", "uint16_t"),
-    D2LUA_OV(2674, "D2Client.UI.Hireables.GetAndDrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2674, 4, "vnnn", ""),
-    D2LUA_OV(2675, "D2Client.UI.Hireables.UI_DrawHirelingNameFromString", ::D2Client::UI::Hireables::d2lua_ov_2675, 4, "vpnn", "char"),
-    D2LUA_OV(2676, "D2Client.UI.Hireables.UI_DrawSummonCount", ::D2Client::UI::Hireables::d2lua_ov_2676, 4, "vnn", ""),
-    D2LUA_OV(2677, "D2Client.UI.Hireables.GetRosterIcon", ::D2Client::UI::Hireables::d2lua_ov_2677, 4, "pwnpp", "DC6|D2UnitStrc|int32_t|uint32_t"),
-    D2LUA_OV(2678, "D2Client.UI.Hireables.DRAW_Overlay_PetsAndPartyMembers", ::D2Client::UI::Hireables::d2lua_ov_2678, 4, "v", ""),
-    D2LUA_OV(2679, "D2Client.UI.Hireables.INPUT_HireableInteract", ::D2Client::UI::Hireables::d2lua_ov_2679, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2680, "D2Client.UI.Hireables.Unreferenced_004934b0", ::D2Client::UI::Hireables::d2lua_ov_2680, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(2681, "D2Client.UI.Hireables.UI_CheckItemCanEquipToHireling", ::D2Client::UI::Hireables::d2lua_ov_2681, 4, "nn", ""),
-    D2LUA_OV(2682, "D2Client.UI.Hireables.INPUT_HireableHireClick", ::D2Client::UI::Hireables::d2lua_ov_2682, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2683, "D2Client.UI.Hireables.UI_HandleHirelingTooltipHoverTimer", ::D2Client::UI::Hireables::d2lua_ov_2683, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2684, "D2Client.UI.Hireables.UI_ToggleHirelingIconsVisibility", ::D2Client::UI::Hireables::d2lua_ov_2684, 4, "v", ""),
-    D2LUA_OV(2685, "D2Client.UI.Hireables.INPUT_HireableLongPress", ::D2Client::UI::Hireables::d2lua_ov_2685, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2686, "D2Client.UI.Hireables.UI_InitializeHirelingIconsUI", ::D2Client::UI::Hireables::d2lua_ov_2686, 4, "v", ""),
-    D2LUA_OV(2687, "D2Client.UI.Hireables.DrawHealthBar", ::D2Client::UI::Hireables::d2lua_ov_2687, 4, "vnnn", ""),
-    D2LUA_OV(2688, "D2Client.UI.Hireables.UI_DrawHirelingNameFromUnit", ::D2Client::UI::Hireables::d2lua_ov_2688, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(2689, "D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2689, 4, "nppwp", "int|int|D2UnitStrc|int"),
-    D2LUA_OV(2690, "D2Client.UI.Hireables.HIRELING_DrawPortraitIcon", ::D2Client::UI::Hireables::d2lua_ov_2690, 4, "nwppp", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(2691, "D2Client.UI.Hireables.HIRELING_DrawPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2691, 4, "nwppnp", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(2692, "D2Client.UI.Hireables.HIRELING_DrawSummonIcon", ::D2Client::UI::Hireables::d2lua_ov_2692, 4, "nwppnp", "D2UnitStrc|int32_t|int|int32_t"),
-    D2LUA_OV(2693, "D2Client.UI.Hireables.HIRELING_DrawGenericPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2693, 4, "nwppnp", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(2694, "D2Client.UI.Hireables.UI_DrawHireableIcons", ::D2Client::UI::Hireables::d2lua_ov_2694, 4, "v", ""),
+    D2LUA_OV(2683, "D2Client.UI.Hireables.HIREABLE_IsNotInMercPurchaseMode", ::D2Client::UI::Hireables::d2lua_ov_2683, 4, "n", ""),
+    D2LUA_OV(2684, "D2Client.UI.Hireables.LoadClassIcons", ::D2Client::UI::Hireables::d2lua_ov_2684, 4, "v", ""),
+    D2LUA_OV(2685, "D2Client.UI.Hireables.FreeHireablesList", ::D2Client::UI::Hireables::d2lua_ov_2685, 4, "v", ""),
+    D2LUA_OV(2686, "D2Client.UI.Hireables.InitializeHealthBarColors", ::D2Client::UI::Hireables::d2lua_ov_2686, 4, "vn", ""),
+    D2LUA_OV(2687, "D2Client.UI.Hireables.UnsetHealthBarInitialize", ::D2Client::UI::Hireables::d2lua_ov_2687, 4, "v", ""),
+    D2LUA_OV(2688, "D2Client.UI.Hireables.DrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2688, 4, "vnnnp", "uint16_t"),
+    D2LUA_OV(2689, "D2Client.UI.Hireables.GetAndDrawHirelingName", ::D2Client::UI::Hireables::d2lua_ov_2689, 4, "vnnn", ""),
+    D2LUA_OV(2690, "D2Client.UI.Hireables.UI_DrawHirelingNameFromString", ::D2Client::UI::Hireables::d2lua_ov_2690, 4, "vpnn", "char"),
+    D2LUA_OV(2691, "D2Client.UI.Hireables.UI_DrawSummonCount", ::D2Client::UI::Hireables::d2lua_ov_2691, 4, "vnn", ""),
+    D2LUA_OV(2692, "D2Client.UI.Hireables.GetRosterIcon", ::D2Client::UI::Hireables::d2lua_ov_2692, 4, "pwnpp", "DC6|D2UnitStrc|int32_t|uint32_t"),
+    D2LUA_OV(2693, "D2Client.UI.Hireables.DRAW_Overlay_PetsAndPartyMembers", ::D2Client::UI::Hireables::d2lua_ov_2693, 4, "v", ""),
+    D2LUA_OV(2694, "D2Client.UI.Hireables.INPUT_HireableInteract", ::D2Client::UI::Hireables::d2lua_ov_2694, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2695, "D2Client.UI.Hireables.Unreferenced_004934b0", ::D2Client::UI::Hireables::d2lua_ov_2695, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(2696, "D2Client.UI.Hireables.UI_CheckItemCanEquipToHireling", ::D2Client::UI::Hireables::d2lua_ov_2696, 4, "nn", ""),
+    D2LUA_OV(2697, "D2Client.UI.Hireables.INPUT_HireableHireClick", ::D2Client::UI::Hireables::d2lua_ov_2697, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2698, "D2Client.UI.Hireables.UI_HandleHirelingTooltipHoverTimer", ::D2Client::UI::Hireables::d2lua_ov_2698, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2699, "D2Client.UI.Hireables.UI_ToggleHirelingIconsVisibility", ::D2Client::UI::Hireables::d2lua_ov_2699, 4, "v", ""),
+    D2LUA_OV(2700, "D2Client.UI.Hireables.INPUT_HireableLongPress", ::D2Client::UI::Hireables::d2lua_ov_2700, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2701, "D2Client.UI.Hireables.UI_InitializeHirelingIconsUI", ::D2Client::UI::Hireables::d2lua_ov_2701, 4, "v", ""),
+    D2LUA_OV(2702, "D2Client.UI.Hireables.DrawHealthBar", ::D2Client::UI::Hireables::d2lua_ov_2702, 4, "vnnn", ""),
+    D2LUA_OV(2703, "D2Client.UI.Hireables.UI_DrawHirelingNameFromUnit", ::D2Client::UI::Hireables::d2lua_ov_2703, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(2704, "D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2704, 4, "nppwp", "int|int|D2UnitStrc|int"),
+    D2LUA_OV(2705, "D2Client.UI.Hireables.HIRELING_DrawPortraitIcon", ::D2Client::UI::Hireables::d2lua_ov_2705, 4, "nwppp", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(2706, "D2Client.UI.Hireables.HIRELING_DrawPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2706, 4, "nwppnp", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(2707, "D2Client.UI.Hireables.HIRELING_DrawSummonIcon", ::D2Client::UI::Hireables::d2lua_ov_2707, 4, "nwppnp", "D2UnitStrc|int32_t|int|int32_t"),
+    D2LUA_OV(2708, "D2Client.UI.Hireables.HIRELING_DrawGenericPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2708, 4, "nwppnp", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(2709, "D2Client.UI.Hireables.UI_DrawHireableIcons", ::D2Client::UI::Hireables::d2lua_ov_2709, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Hireables = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

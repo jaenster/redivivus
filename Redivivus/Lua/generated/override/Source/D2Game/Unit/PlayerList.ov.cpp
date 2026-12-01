@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11034 = &PLAYERLIST_FindEntry; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11035 = &PLAYERLIST_AddPlayerEntry; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11036 = &PLAYERLIST_RemoveFromList; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11037 = &SendRelationshipStatus; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11038 = &PLAYERLIST_GetFlagsMasked; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11039 = &PLAYERLIST_GetFlags; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11040 = &SetPlayerRelationship; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11041 = &PLAYERLIST_IsPartied; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11042 = &Send0x8bRelationshipStatus; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11043 = &PARTY_SendRelationshipForPlayer; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11044 = &PLAYERLIST_AddBothWays; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11045 = &PARTY_BroadcastPlayerToAllUnits; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11046 = &PARTY_RefreshPlayerListRelationships; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11047 = &GetHostileDelay; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11048 = &PLAYERLIST_SetHostileDelay; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11049 = &PLAYERLIST_RemoveFromListCallback; }
-namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11050 = &PLAYERDATA_FreePlayerList; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11062 = &PLAYERLIST_FindEntry; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11063 = &PLAYERLIST_AddPlayerEntry; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11064 = &PLAYERLIST_RemoveFromList; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11065 = &SendRelationshipStatus; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11066 = &PLAYERLIST_GetFlagsMasked; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11067 = &PLAYERLIST_GetFlags; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11068 = &SetPlayerRelationship; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11069 = &PLAYERLIST_IsPartied; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11070 = &Send0x8bRelationshipStatus; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11071 = &PARTY_SendRelationshipForPlayer; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11072 = &PLAYERLIST_AddBothWays; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11073 = &PARTY_BroadcastPlayerToAllUnits; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11074 = &PARTY_RefreshPlayerListRelationships; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11075 = &GetHostileDelay; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11076 = &PLAYERLIST_SetHostileDelay; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11077 = &PLAYERLIST_RemoveFromListCallback; }
+namespace D2Game::UNIT::PlayerList { constexpr auto d2lua_ov_11078 = &PLAYERDATA_FreePlayerList; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_FindEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11034, "pww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_AddPlayerEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11035, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromList", ::D2Game::UNIT::PlayerList::d2lua_ov_11036, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.SendRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11037, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_GetFlagsMasked", ::D2Game::UNIT::PlayerList::d2lua_ov_11038, "nwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_GetFlags", ::D2Game::UNIT::PlayerList::d2lua_ov_11039, "nww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.SetPlayerRelationship", ::D2Game::UNIT::PlayerList::d2lua_ov_11040, "vwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_IsPartied", ::D2Game::UNIT::PlayerList::d2lua_ov_11041, "nww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.Send0x8bRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11042, "vww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PARTY_SendRelationshipForPlayer", ::D2Game::UNIT::PlayerList::d2lua_ov_11043, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_AddBothWays", ::D2Game::UNIT::PlayerList::d2lua_ov_11044, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PARTY_BroadcastPlayerToAllUnits", ::D2Game::UNIT::PlayerList::d2lua_ov_11045, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PARTY_RefreshPlayerListRelationships", ::D2Game::UNIT::PlayerList::d2lua_ov_11046, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.GetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11047, "nww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_SetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11048, "vwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromListCallback", ::D2Game::UNIT::PlayerList::d2lua_ov_11049, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERDATA_FreePlayerList", ::D2Game::UNIT::PlayerList::d2lua_ov_11050, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_FindEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11062, "pww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_AddPlayerEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11063, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromList", ::D2Game::UNIT::PlayerList::d2lua_ov_11064, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.SendRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11065, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_GetFlagsMasked", ::D2Game::UNIT::PlayerList::d2lua_ov_11066, "nwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_GetFlags", ::D2Game::UNIT::PlayerList::d2lua_ov_11067, "nww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.SetPlayerRelationship", ::D2Game::UNIT::PlayerList::d2lua_ov_11068, "vwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_IsPartied", ::D2Game::UNIT::PlayerList::d2lua_ov_11069, "nww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.Send0x8bRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11070, "vww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PARTY_SendRelationshipForPlayer", ::D2Game::UNIT::PlayerList::d2lua_ov_11071, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_AddBothWays", ::D2Game::UNIT::PlayerList::d2lua_ov_11072, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PARTY_BroadcastPlayerToAllUnits", ::D2Game::UNIT::PlayerList::d2lua_ov_11073, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PARTY_RefreshPlayerListRelationships", ::D2Game::UNIT::PlayerList::d2lua_ov_11074, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.GetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11075, "nww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_SetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11076, "vwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromListCallback", ::D2Game::UNIT::PlayerList::d2lua_ov_11077, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.PlayerList.PLAYERDATA_FreePlayerList", ::D2Game::UNIT::PlayerList::d2lua_ov_11078, "vpw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11034, "D2Game.UNIT.PlayerList.PLAYERLIST_FindEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11034, 2, "pww", "DWORD|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11035, "D2Game.UNIT.PlayerList.PLAYERLIST_AddPlayerEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11035, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11036, "D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromList", ::D2Game::UNIT::PlayerList::d2lua_ov_11036, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11037, "D2Game.UNIT.PlayerList.SendRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11037, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11038, "D2Game.UNIT.PlayerList.PLAYERLIST_GetFlagsMasked", ::D2Game::UNIT::PlayerList::d2lua_ov_11038, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11039, "D2Game.UNIT.PlayerList.PLAYERLIST_GetFlags", ::D2Game::UNIT::PlayerList::d2lua_ov_11039, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11040, "D2Game.UNIT.PlayerList.SetPlayerRelationship", ::D2Game::UNIT::PlayerList::d2lua_ov_11040, 2, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11041, "D2Game.UNIT.PlayerList.PLAYERLIST_IsPartied", ::D2Game::UNIT::PlayerList::d2lua_ov_11041, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11042, "D2Game.UNIT.PlayerList.Send0x8bRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11042, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11043, "D2Game.UNIT.PlayerList.PARTY_SendRelationshipForPlayer", ::D2Game::UNIT::PlayerList::d2lua_ov_11043, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11044, "D2Game.UNIT.PlayerList.PLAYERLIST_AddBothWays", ::D2Game::UNIT::PlayerList::d2lua_ov_11044, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11045, "D2Game.UNIT.PlayerList.PARTY_BroadcastPlayerToAllUnits", ::D2Game::UNIT::PlayerList::d2lua_ov_11045, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11046, "D2Game.UNIT.PlayerList.PARTY_RefreshPlayerListRelationships", ::D2Game::UNIT::PlayerList::d2lua_ov_11046, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11047, "D2Game.UNIT.PlayerList.GetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11047, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11048, "D2Game.UNIT.PlayerList.PLAYERLIST_SetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11048, 2, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11049, "D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromListCallback", ::D2Game::UNIT::PlayerList::d2lua_ov_11049, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11050, "D2Game.UNIT.PlayerList.PLAYERDATA_FreePlayerList", ::D2Game::UNIT::PlayerList::d2lua_ov_11050, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11062, "D2Game.UNIT.PlayerList.PLAYERLIST_FindEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11062, 2, "pww", "DWORD|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11063, "D2Game.UNIT.PlayerList.PLAYERLIST_AddPlayerEntry", ::D2Game::UNIT::PlayerList::d2lua_ov_11063, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11064, "D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromList", ::D2Game::UNIT::PlayerList::d2lua_ov_11064, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11065, "D2Game.UNIT.PlayerList.SendRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11065, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11066, "D2Game.UNIT.PlayerList.PLAYERLIST_GetFlagsMasked", ::D2Game::UNIT::PlayerList::d2lua_ov_11066, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11067, "D2Game.UNIT.PlayerList.PLAYERLIST_GetFlags", ::D2Game::UNIT::PlayerList::d2lua_ov_11067, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11068, "D2Game.UNIT.PlayerList.SetPlayerRelationship", ::D2Game::UNIT::PlayerList::d2lua_ov_11068, 2, "vwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11069, "D2Game.UNIT.PlayerList.PLAYERLIST_IsPartied", ::D2Game::UNIT::PlayerList::d2lua_ov_11069, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11070, "D2Game.UNIT.PlayerList.Send0x8bRelationshipStatus", ::D2Game::UNIT::PlayerList::d2lua_ov_11070, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11071, "D2Game.UNIT.PlayerList.PARTY_SendRelationshipForPlayer", ::D2Game::UNIT::PlayerList::d2lua_ov_11071, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11072, "D2Game.UNIT.PlayerList.PLAYERLIST_AddBothWays", ::D2Game::UNIT::PlayerList::d2lua_ov_11072, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11073, "D2Game.UNIT.PlayerList.PARTY_BroadcastPlayerToAllUnits", ::D2Game::UNIT::PlayerList::d2lua_ov_11073, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11074, "D2Game.UNIT.PlayerList.PARTY_RefreshPlayerListRelationships", ::D2Game::UNIT::PlayerList::d2lua_ov_11074, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11075, "D2Game.UNIT.PlayerList.GetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11075, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11076, "D2Game.UNIT.PlayerList.PLAYERLIST_SetHostileDelay", ::D2Game::UNIT::PlayerList::d2lua_ov_11076, 2, "vwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11077, "D2Game.UNIT.PlayerList.PLAYERLIST_RemoveFromListCallback", ::D2Game::UNIT::PlayerList::d2lua_ov_11077, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11078, "D2Game.UNIT.PlayerList.PLAYERDATA_FreePlayerList", ::D2Game::UNIT::PlayerList::d2lua_ov_11078, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_PlayerList = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

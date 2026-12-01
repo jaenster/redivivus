@@ -4,231 +4,231 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3942 = &ITEM_ApplySocketableAndEquipStats; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3943 = &ITEM_RemoveItemStatsFromOwner; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3944 = &ITEM_CreateItemFromGroundPacket; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3945 = &ITEM_CreateItemFromBodyPacket; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3946 = &Unreferenced_004c10c0; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3947 = &ITEM_CheckItemEquipRequirements; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3948 = &ITEM_SaveSkillSelections; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3949 = &ITEM_RestoreSkillSelections; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3950 = &ITEM_RemoveItemFromBodyAndRecalc; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3951 = &ITEM_ReequipItemOnBody; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3952 = &ITEM_RecalcAllEquippedItems_EBX; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3953 = &thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3954 = &ITEM_GetItemDropSound; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3955 = &ITEM_GetItemUseSound; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3956 = &ITEM_PlayItemDropSound; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3957 = &ITEM_SetAnimModeAndPlace; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3958 = &ITEM_FreeItemUnit; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3959 = &ITEM_UpdateItemAnimation; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3960 = &ItemMessage; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3961 = &ITEM_CltRecalcAllEquippedItems; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3962 = &thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3963 = &ITEM_CltRecalcAllEquippedItems2; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3964 = &ITEM_RecalcAllEquippedItems_ECX; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3965 = &ITEM_SaveWeaponHandClassId; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3966 = &ITEM_SetItemInBodyLocation; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3967 = &ITEM_RemoveEquippedItemForSwap; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3968 = &SOUND_GetIdFromUnit; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3969 = &ITEM_PlayItemUseSound; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3970 = &ITEM_ResetWeaponHandClassIds; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3971 = &ITEM_UpdateChargedSkillStat; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3972 = &ITEM_HandleStatUpdatePacket; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3973 = &ITEM_HandleItemFlagEditPacket; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3974 = &ITEM_HandleCursorItemRemoval; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3975 = &HandleItemToCursor; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3976 = &Unreferenced_004c2150; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3977 = &ITEM_RemoveUninterruptableState; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3978 = &ITEM_ClearUnitState; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3979 = &ITEM_RemoveClientSide; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3980 = &PlayerIsUnInterruptable; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3981 = &ITEM_HandleItemRepairBreak; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3982 = &ITEM_HandleItemCopyToCursor; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3983 = &ITEM_HandleUnsocketItems; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3984 = &ITEM_DropItemToGroundWithMode; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3985 = &HandleItemAddToGround; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3986 = &HandleItemPickedFromGround; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3987 = &HandleItemDroppedToGround; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3988 = &HandleItemOnGround; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3989 = &ITEM_PlaceItemInContainer; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3990 = &HandleItemPutInContainer; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3991 = &HandleItemRemoveFromContainer; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3992 = &HandleItemEquip; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3993 = &HandleItemIndirectSwapBodyItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3994 = &HandleItemUnequip; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3995 = &ITEM_HandleSwapBodyEquipItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3996 = &ITEM_HandleSwapBodyUnequipItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3997 = &HandleItemSwapBodyItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3998 = &ITEM_HandleWeaponSwitchItems; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_3999 = &HandleItemWeaponSwitch; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4000 = &NET_D2GS_CLIENT_HandleItemAddQuantity; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4001 = &HandleItemInShop; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4002 = &ITEM_HandleSwapContainerNewItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4003 = &ITEM_HandleSwapContainerOldItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4004 = &HandleItemSwapInContainer; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4005 = &HandleItemPutInBelt; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4006 = &HandleItemRemoveFromBelt; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4007 = &ITEM_HandleSwapBeltNewItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4008 = &ITEM_HandleSwapBeltOldItem; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4009 = &HandleItemSwapInBelt; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4010 = &ITEM_HandleItemCursorAssign; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4011 = &HandleItemAutoUnequip; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4012 = &HandleItemInSocket; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4013 = &ITEM_HandleItemMoveToBodyLoc; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4014 = &HandleItemUpdateStats; }
-namespace D2Client::UNIT { constexpr auto d2lua_ov_4015 = &ITEM_HandleServerItemAction; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3969 = &ITEM_ApplySocketableAndEquipStats; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3970 = &ITEM_RemoveItemStatsFromOwner; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3971 = &ITEM_CreateItemFromGroundPacket; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3972 = &ITEM_CreateItemFromBodyPacket; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3973 = &Unreferenced_004c10c0; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3974 = &ITEM_CheckItemEquipRequirements; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3975 = &ITEM_SaveSkillSelections; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3976 = &ITEM_RestoreSkillSelections; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3977 = &ITEM_RemoveItemFromBodyAndRecalc; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3978 = &ITEM_ReequipItemOnBody; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3979 = &ITEM_RecalcAllEquippedItems_EBX; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3980 = &thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3981 = &ITEM_GetItemDropSound; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3982 = &ITEM_GetItemUseSound; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3983 = &ITEM_PlayItemDropSound; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3984 = &ITEM_SetAnimModeAndPlace; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3985 = &ITEM_FreeItemUnit; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3986 = &ITEM_UpdateItemAnimation; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3987 = &ItemMessage; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3988 = &ITEM_CltRecalcAllEquippedItems; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3989 = &thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3990 = &ITEM_CltRecalcAllEquippedItems2; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3991 = &ITEM_RecalcAllEquippedItems_ECX; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3992 = &ITEM_SaveWeaponHandClassId; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3993 = &ITEM_SetItemInBodyLocation; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3994 = &ITEM_RemoveEquippedItemForSwap; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3995 = &SOUND_GetIdFromUnit; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3996 = &ITEM_PlayItemUseSound; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3997 = &ITEM_ResetWeaponHandClassIds; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3998 = &ITEM_UpdateChargedSkillStat; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_3999 = &ITEM_HandleStatUpdatePacket; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4000 = &ITEM_HandleItemFlagEditPacket; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4001 = &ITEM_HandleCursorItemRemoval; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4002 = &HandleItemToCursor; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4003 = &Unreferenced_004c2150; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4004 = &ITEM_RemoveUninterruptableState; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4005 = &ITEM_ClearUnitState; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4006 = &ITEM_RemoveClientSide; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4007 = &PlayerIsUnInterruptable; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4008 = &ITEM_HandleItemRepairBreak; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4009 = &ITEM_HandleItemCopyToCursor; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4010 = &ITEM_HandleUnsocketItems; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4011 = &ITEM_DropItemToGroundWithMode; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4012 = &HandleItemAddToGround; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4013 = &HandleItemPickedFromGround; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4014 = &HandleItemDroppedToGround; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4015 = &HandleItemOnGround; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4016 = &ITEM_PlaceItemInContainer; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4017 = &HandleItemPutInContainer; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4018 = &HandleItemRemoveFromContainer; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4019 = &HandleItemEquip; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4020 = &HandleItemIndirectSwapBodyItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4021 = &HandleItemUnequip; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4022 = &ITEM_HandleSwapBodyEquipItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4023 = &ITEM_HandleSwapBodyUnequipItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4024 = &HandleItemSwapBodyItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4025 = &ITEM_HandleWeaponSwitchItems; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4026 = &HandleItemWeaponSwitch; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4027 = &NET_D2GS_CLIENT_HandleItemAddQuantity; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4028 = &HandleItemInShop; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4029 = &ITEM_HandleSwapContainerNewItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4030 = &ITEM_HandleSwapContainerOldItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4031 = &HandleItemSwapInContainer; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4032 = &HandleItemPutInBelt; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4033 = &HandleItemRemoveFromBelt; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4034 = &ITEM_HandleSwapBeltNewItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4035 = &ITEM_HandleSwapBeltOldItem; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4036 = &HandleItemSwapInBelt; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4037 = &ITEM_HandleItemCursorAssign; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4038 = &HandleItemAutoUnequip; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4039 = &HandleItemInSocket; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4040 = &ITEM_HandleItemMoveToBodyLoc; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4041 = &HandleItemUpdateStats; }
+namespace D2Client::UNIT { constexpr auto d2lua_ov_4042 = &ITEM_HandleServerItemAction; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3942, "vnww");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemStatsFromOwner", ::D2Client::UNIT::d2lua_ov_3943, "vwwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT::d2lua_ov_3944, "wnnnpp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_3945, "wnnnpp");
-D2LUA_OV_CHECK("D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov_3946, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_3947, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_3948, "vpw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_3949, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3950, "vnww");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_3951, "vwnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RecalcAllEquippedItems_EBX", ::D2Client::UNIT::d2lua_ov_3952, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0", ::D2Client::UNIT::d2lua_ov_3953, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_GetItemDropSound", ::D2Client::UNIT::d2lua_ov_3954, "npw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_GetItemUseSound", ::D2Client::UNIT::d2lua_ov_3955, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlayItemDropSound", ::D2Client::UNIT::d2lua_ov_3956, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SetAnimModeAndPlace", ::D2Client::UNIT::d2lua_ov_3957, "vwpnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_FreeItemUnit", ::D2Client::UNIT::d2lua_ov_3958, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_UpdateItemAnimation", ::D2Client::UNIT::d2lua_ov_3959, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ItemMessage", ::D2Client::UNIT::d2lua_ov_3960, "vnwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CltRecalcAllEquippedItems", ::D2Client::UNIT::d2lua_ov_3961, "vpn");
-D2LUA_OV_CHECK("D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0", ::D2Client::UNIT::d2lua_ov_3962, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CltRecalcAllEquippedItems2", ::D2Client::UNIT::d2lua_ov_3963, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RecalcAllEquippedItems_ECX", ::D2Client::UNIT::d2lua_ov_3964, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveWeaponHandClassId", ::D2Client::UNIT::d2lua_ov_3965, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SetItemInBodyLocation", ::D2Client::UNIT::d2lua_ov_3966, "npwn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveEquippedItemForSwap", ::D2Client::UNIT::d2lua_ov_3967, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.SOUND_GetIdFromUnit", ::D2Client::UNIT::d2lua_ov_3968, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlayItemUseSound", ::D2Client::UNIT::d2lua_ov_3969, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ResetWeaponHandClassIds", ::D2Client::UNIT::d2lua_ov_3970, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_UpdateChargedSkillStat", ::D2Client::UNIT::d2lua_ov_3971, "nwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleStatUpdatePacket", ::D2Client::UNIT::d2lua_ov_3972, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemFlagEditPacket", ::D2Client::UNIT::d2lua_ov_3973, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleCursorItemRemoval", ::D2Client::UNIT::d2lua_ov_3974, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemToCursor", ::D2Client::UNIT::d2lua_ov_3975, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Unreferenced_004c2150", ::D2Client::UNIT::d2lua_ov_3976, "nn");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveUninterruptableState", ::D2Client::UNIT::d2lua_ov_3977, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ClearUnitState", ::D2Client::UNIT::d2lua_ov_3978, "vwnp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveClientSide", ::D2Client::UNIT::d2lua_ov_3979, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerIsUnInterruptable", ::D2Client::UNIT::d2lua_ov_3980, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemRepairBreak", ::D2Client::UNIT::d2lua_ov_3981, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemCopyToCursor", ::D2Client::UNIT::d2lua_ov_3982, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleUnsocketItems", ::D2Client::UNIT::d2lua_ov_3983, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_3984, "vwnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov_3985, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_3986, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_3987, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemOnGround", ::D2Client::UNIT::d2lua_ov_3988, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_3989, "vwnnwn");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPutInContainer", ::D2Client::UNIT::d2lua_ov_3990, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemRemoveFromContainer", ::D2Client::UNIT::d2lua_ov_3991, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemEquip", ::D2Client::UNIT::d2lua_ov_3992, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemIndirectSwapBodyItem", ::D2Client::UNIT::d2lua_ov_3993, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemUnequip", ::D2Client::UNIT::d2lua_ov_3994, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBodyEquipItem", ::D2Client::UNIT::d2lua_ov_3995, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBodyUnequipItem", ::D2Client::UNIT::d2lua_ov_3996, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemSwapBodyItem", ::D2Client::UNIT::d2lua_ov_3997, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleWeaponSwitchItems", ::D2Client::UNIT::d2lua_ov_3998, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemWeaponSwitch", ::D2Client::UNIT::d2lua_ov_3999, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.NET_D2GS_CLIENT_HandleItemAddQuantity", ::D2Client::UNIT::d2lua_ov_4000, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemInShop", ::D2Client::UNIT::d2lua_ov_4001, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapContainerNewItem", ::D2Client::UNIT::d2lua_ov_4002, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapContainerOldItem", ::D2Client::UNIT::d2lua_ov_4003, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemSwapInContainer", ::D2Client::UNIT::d2lua_ov_4004, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPutInBelt", ::D2Client::UNIT::d2lua_ov_4005, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemRemoveFromBelt", ::D2Client::UNIT::d2lua_ov_4006, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBeltNewItem", ::D2Client::UNIT::d2lua_ov_4007, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBeltOldItem", ::D2Client::UNIT::d2lua_ov_4008, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemSwapInBelt", ::D2Client::UNIT::d2lua_ov_4009, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemCursorAssign", ::D2Client::UNIT::d2lua_ov_4010, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemAutoUnequip", ::D2Client::UNIT::d2lua_ov_4011, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemInSocket", ::D2Client::UNIT::d2lua_ov_4012, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemMoveToBodyLoc", ::D2Client::UNIT::d2lua_ov_4013, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.HandleItemUpdateStats", ::D2Client::UNIT::d2lua_ov_4014, "wp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleServerItemAction", ::D2Client::UNIT::d2lua_ov_4015, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3969, "vnww");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemStatsFromOwner", ::D2Client::UNIT::d2lua_ov_3970, "vwwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT::d2lua_ov_3971, "wnnnpp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_3972, "wnnnpp");
+D2LUA_OV_CHECK("D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov_3973, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_3974, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_3975, "vpw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_3976, "vwp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3977, "vnww");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_3978, "vwnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RecalcAllEquippedItems_EBX", ::D2Client::UNIT::d2lua_ov_3979, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0", ::D2Client::UNIT::d2lua_ov_3980, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_GetItemDropSound", ::D2Client::UNIT::d2lua_ov_3981, "npw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_GetItemUseSound", ::D2Client::UNIT::d2lua_ov_3982, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlayItemDropSound", ::D2Client::UNIT::d2lua_ov_3983, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SetAnimModeAndPlace", ::D2Client::UNIT::d2lua_ov_3984, "vwpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_FreeItemUnit", ::D2Client::UNIT::d2lua_ov_3985, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_UpdateItemAnimation", ::D2Client::UNIT::d2lua_ov_3986, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ItemMessage", ::D2Client::UNIT::d2lua_ov_3987, "vnwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CltRecalcAllEquippedItems", ::D2Client::UNIT::d2lua_ov_3988, "vpn");
+D2LUA_OV_CHECK("D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0", ::D2Client::UNIT::d2lua_ov_3989, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CltRecalcAllEquippedItems2", ::D2Client::UNIT::d2lua_ov_3990, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RecalcAllEquippedItems_ECX", ::D2Client::UNIT::d2lua_ov_3991, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveWeaponHandClassId", ::D2Client::UNIT::d2lua_ov_3992, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SetItemInBodyLocation", ::D2Client::UNIT::d2lua_ov_3993, "npwn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveEquippedItemForSwap", ::D2Client::UNIT::d2lua_ov_3994, "vww");
+D2LUA_OV_CHECK("D2Client.UNIT.SOUND_GetIdFromUnit", ::D2Client::UNIT::d2lua_ov_3995, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlayItemUseSound", ::D2Client::UNIT::d2lua_ov_3996, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ResetWeaponHandClassIds", ::D2Client::UNIT::d2lua_ov_3997, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_UpdateChargedSkillStat", ::D2Client::UNIT::d2lua_ov_3998, "nwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleStatUpdatePacket", ::D2Client::UNIT::d2lua_ov_3999, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemFlagEditPacket", ::D2Client::UNIT::d2lua_ov_4000, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleCursorItemRemoval", ::D2Client::UNIT::d2lua_ov_4001, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemToCursor", ::D2Client::UNIT::d2lua_ov_4002, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Unreferenced_004c2150", ::D2Client::UNIT::d2lua_ov_4003, "nn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveUninterruptableState", ::D2Client::UNIT::d2lua_ov_4004, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ClearUnitState", ::D2Client::UNIT::d2lua_ov_4005, "vwnp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveClientSide", ::D2Client::UNIT::d2lua_ov_4006, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerIsUnInterruptable", ::D2Client::UNIT::d2lua_ov_4007, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemRepairBreak", ::D2Client::UNIT::d2lua_ov_4008, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemCopyToCursor", ::D2Client::UNIT::d2lua_ov_4009, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleUnsocketItems", ::D2Client::UNIT::d2lua_ov_4010, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_4011, "vwnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov_4012, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_4013, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_4014, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemOnGround", ::D2Client::UNIT::d2lua_ov_4015, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_4016, "vwnnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPutInContainer", ::D2Client::UNIT::d2lua_ov_4017, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemRemoveFromContainer", ::D2Client::UNIT::d2lua_ov_4018, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemEquip", ::D2Client::UNIT::d2lua_ov_4019, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemIndirectSwapBodyItem", ::D2Client::UNIT::d2lua_ov_4020, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemUnequip", ::D2Client::UNIT::d2lua_ov_4021, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBodyEquipItem", ::D2Client::UNIT::d2lua_ov_4022, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBodyUnequipItem", ::D2Client::UNIT::d2lua_ov_4023, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemSwapBodyItem", ::D2Client::UNIT::d2lua_ov_4024, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleWeaponSwitchItems", ::D2Client::UNIT::d2lua_ov_4025, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemWeaponSwitch", ::D2Client::UNIT::d2lua_ov_4026, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.NET_D2GS_CLIENT_HandleItemAddQuantity", ::D2Client::UNIT::d2lua_ov_4027, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemInShop", ::D2Client::UNIT::d2lua_ov_4028, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapContainerNewItem", ::D2Client::UNIT::d2lua_ov_4029, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapContainerOldItem", ::D2Client::UNIT::d2lua_ov_4030, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemSwapInContainer", ::D2Client::UNIT::d2lua_ov_4031, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPutInBelt", ::D2Client::UNIT::d2lua_ov_4032, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemRemoveFromBelt", ::D2Client::UNIT::d2lua_ov_4033, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBeltNewItem", ::D2Client::UNIT::d2lua_ov_4034, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleSwapBeltOldItem", ::D2Client::UNIT::d2lua_ov_4035, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemSwapInBelt", ::D2Client::UNIT::d2lua_ov_4036, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemCursorAssign", ::D2Client::UNIT::d2lua_ov_4037, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemAutoUnequip", ::D2Client::UNIT::d2lua_ov_4038, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemInSocket", ::D2Client::UNIT::d2lua_ov_4039, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemMoveToBodyLoc", ::D2Client::UNIT::d2lua_ov_4040, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.HandleItemUpdateStats", ::D2Client::UNIT::d2lua_ov_4041, "wp");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleServerItemAction", ::D2Client::UNIT::d2lua_ov_4042, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3942, "D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3942, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3943, "D2Client.UNIT.ITEM_RemoveItemStatsFromOwner", ::D2Client::UNIT::d2lua_ov_3943, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3944, "D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT::d2lua_ov_3944, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(3945, "D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_3945, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(3946, "D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov_3946, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(3947, "D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_3947, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3948, "D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_3948, 4, "vpw", "int|D2UnitStrc"),
-    D2LUA_OV(3949, "D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_3949, 4, "vwp", "D2UnitStrc|int"),
-    D2LUA_OV(3950, "D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3950, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3951, "D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_3951, 4, "vwnnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3952, "D2Client.UNIT.ITEM_RecalcAllEquippedItems_EBX", ::D2Client::UNIT::d2lua_ov_3952, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3953, "D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0", ::D2Client::UNIT::d2lua_ov_3953, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3954, "D2Client.UNIT.ITEM_GetItemDropSound", ::D2Client::UNIT::d2lua_ov_3954, 4, "npw", "uint32_t|D2UnitStrc"),
-    D2LUA_OV(3955, "D2Client.UNIT.ITEM_GetItemUseSound", ::D2Client::UNIT::d2lua_ov_3955, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3956, "D2Client.UNIT.ITEM_PlayItemDropSound", ::D2Client::UNIT::d2lua_ov_3956, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3957, "D2Client.UNIT.ITEM_SetAnimModeAndPlace", ::D2Client::UNIT::d2lua_ov_3957, 4, "vwpnnnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(3958, "D2Client.UNIT.ITEM_FreeItemUnit", ::D2Client::UNIT::d2lua_ov_3958, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3959, "D2Client.UNIT.ITEM_UpdateItemAnimation", ::D2Client::UNIT::d2lua_ov_3959, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3960, "D2Client.UNIT.ItemMessage", ::D2Client::UNIT::d2lua_ov_3960, 4, "vnwnn", "D2UnitStrc"),
-    D2LUA_OV(3961, "D2Client.UNIT.ITEM_CltRecalcAllEquippedItems", ::D2Client::UNIT::d2lua_ov_3961, 4, "vpn", "D2GSPacketSrv0x47"),
-    D2LUA_OV(3962, "D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0", ::D2Client::UNIT::d2lua_ov_3962, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3963, "D2Client.UNIT.ITEM_CltRecalcAllEquippedItems2", ::D2Client::UNIT::d2lua_ov_3963, 4, "vp", "D2GSPacketSrv0x48"),
-    D2LUA_OV(3964, "D2Client.UNIT.ITEM_RecalcAllEquippedItems_ECX", ::D2Client::UNIT::d2lua_ov_3964, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3965, "D2Client.UNIT.ITEM_SaveWeaponHandClassId", ::D2Client::UNIT::d2lua_ov_3965, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3966, "D2Client.UNIT.ITEM_SetItemInBodyLocation", ::D2Client::UNIT::d2lua_ov_3966, 4, "npwn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(3967, "D2Client.UNIT.ITEM_RemoveEquippedItemForSwap", ::D2Client::UNIT::d2lua_ov_3967, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3968, "D2Client.UNIT.SOUND_GetIdFromUnit", ::D2Client::UNIT::d2lua_ov_3968, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3969, "D2Client.UNIT.ITEM_PlayItemUseSound", ::D2Client::UNIT::d2lua_ov_3969, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3970, "D2Client.UNIT.ITEM_ResetWeaponHandClassIds", ::D2Client::UNIT::d2lua_ov_3970, 4, "v", ""),
-    D2LUA_OV(3971, "D2Client.UNIT.ITEM_UpdateChargedSkillStat", ::D2Client::UNIT::d2lua_ov_3971, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(3972, "D2Client.UNIT.ITEM_HandleStatUpdatePacket", ::D2Client::UNIT::d2lua_ov_3972, 4, "vnnnnn", ""),
-    D2LUA_OV(3973, "D2Client.UNIT.ITEM_HandleItemFlagEditPacket", ::D2Client::UNIT::d2lua_ov_3973, 4, "vp", "D2GSPacketSrv0x40"),
-    D2LUA_OV(3974, "D2Client.UNIT.ITEM_HandleCursorItemRemoval", ::D2Client::UNIT::d2lua_ov_3974, 4, "vp", "D2GSPacketSrv0x42"),
-    D2LUA_OV(3975, "D2Client.UNIT.HandleItemToCursor", ::D2Client::UNIT::d2lua_ov_3975, 4, "vp", "uint8_t"),
-    D2LUA_OV(3976, "D2Client.UNIT.Unreferenced_004c2150", ::D2Client::UNIT::d2lua_ov_3976, 4, "nn", ""),
-    D2LUA_OV(3977, "D2Client.UNIT.ITEM_RemoveUninterruptableState", ::D2Client::UNIT::d2lua_ov_3977, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3978, "D2Client.UNIT.ITEM_ClearUnitState", ::D2Client::UNIT::d2lua_ov_3978, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(3979, "D2Client.UNIT.ITEM_RemoveClientSide", ::D2Client::UNIT::d2lua_ov_3979, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3980, "D2Client.UNIT.PlayerIsUnInterruptable", ::D2Client::UNIT::d2lua_ov_3980, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3981, "D2Client.UNIT.ITEM_HandleItemRepairBreak", ::D2Client::UNIT::d2lua_ov_3981, 4, "vp", "D2GSPacketSrv0x7D"),
-    D2LUA_OV(3982, "D2Client.UNIT.ITEM_HandleItemCopyToCursor", ::D2Client::UNIT::d2lua_ov_3982, 4, "vp", "uint8_t"),
-    D2LUA_OV(3983, "D2Client.UNIT.ITEM_HandleUnsocketItems", ::D2Client::UNIT::d2lua_ov_3983, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3984, "D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_3984, 4, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(3985, "D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov_3985, 4, "vp", "uint8_t"),
-    D2LUA_OV(3986, "D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_3986, 4, "vp", "uint8_t"),
-    D2LUA_OV(3987, "D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_3987, 4, "vp", "uint8_t"),
-    D2LUA_OV(3988, "D2Client.UNIT.HandleItemOnGround", ::D2Client::UNIT::d2lua_ov_3988, 4, "vp", "uint8_t"),
-    D2LUA_OV(3989, "D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_3989, 4, "vwnnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3990, "D2Client.UNIT.HandleItemPutInContainer", ::D2Client::UNIT::d2lua_ov_3990, 4, "vp", "uint8_t"),
-    D2LUA_OV(3991, "D2Client.UNIT.HandleItemRemoveFromContainer", ::D2Client::UNIT::d2lua_ov_3991, 4, "vp", "uint8_t"),
-    D2LUA_OV(3992, "D2Client.UNIT.HandleItemEquip", ::D2Client::UNIT::d2lua_ov_3992, 4, "vp", "uint8_t"),
-    D2LUA_OV(3993, "D2Client.UNIT.HandleItemIndirectSwapBodyItem", ::D2Client::UNIT::d2lua_ov_3993, 4, "vp", "uint8_t"),
-    D2LUA_OV(3994, "D2Client.UNIT.HandleItemUnequip", ::D2Client::UNIT::d2lua_ov_3994, 4, "vp", "uint8_t"),
-    D2LUA_OV(3995, "D2Client.UNIT.ITEM_HandleSwapBodyEquipItem", ::D2Client::UNIT::d2lua_ov_3995, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(3996, "D2Client.UNIT.ITEM_HandleSwapBodyUnequipItem", ::D2Client::UNIT::d2lua_ov_3996, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(3997, "D2Client.UNIT.HandleItemSwapBodyItem", ::D2Client::UNIT::d2lua_ov_3997, 4, "vp", "uint8_t"),
-    D2LUA_OV(3998, "D2Client.UNIT.ITEM_HandleWeaponSwitchItems", ::D2Client::UNIT::d2lua_ov_3998, 4, "vpp", "D2UnitDataItemDetailsStrc|uint8_t"),
-    D2LUA_OV(3999, "D2Client.UNIT.HandleItemWeaponSwitch", ::D2Client::UNIT::d2lua_ov_3999, 4, "vp", "uint8_t"),
-    D2LUA_OV(4000, "D2Client.UNIT.NET_D2GS_CLIENT_HandleItemAddQuantity", ::D2Client::UNIT::d2lua_ov_4000, 4, "vp", "uint8_t"),
-    D2LUA_OV(4001, "D2Client.UNIT.HandleItemInShop", ::D2Client::UNIT::d2lua_ov_4001, 4, "vp", "uint8_t"),
-    D2LUA_OV(4002, "D2Client.UNIT.ITEM_HandleSwapContainerNewItem", ::D2Client::UNIT::d2lua_ov_4002, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(4003, "D2Client.UNIT.ITEM_HandleSwapContainerOldItem", ::D2Client::UNIT::d2lua_ov_4003, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(4004, "D2Client.UNIT.HandleItemSwapInContainer", ::D2Client::UNIT::d2lua_ov_4004, 4, "vp", "uint8_t"),
-    D2LUA_OV(4005, "D2Client.UNIT.HandleItemPutInBelt", ::D2Client::UNIT::d2lua_ov_4005, 4, "vp", "uint8_t"),
-    D2LUA_OV(4006, "D2Client.UNIT.HandleItemRemoveFromBelt", ::D2Client::UNIT::d2lua_ov_4006, 4, "vp", "uint8_t"),
-    D2LUA_OV(4007, "D2Client.UNIT.ITEM_HandleSwapBeltNewItem", ::D2Client::UNIT::d2lua_ov_4007, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(4008, "D2Client.UNIT.ITEM_HandleSwapBeltOldItem", ::D2Client::UNIT::d2lua_ov_4008, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(4009, "D2Client.UNIT.HandleItemSwapInBelt", ::D2Client::UNIT::d2lua_ov_4009, 4, "vp", "uint8_t"),
-    D2LUA_OV(4010, "D2Client.UNIT.ITEM_HandleItemCursorAssign", ::D2Client::UNIT::d2lua_ov_4010, 4, "vp", "D2GSPacketSrv0x3F"),
-    D2LUA_OV(4011, "D2Client.UNIT.HandleItemAutoUnequip", ::D2Client::UNIT::d2lua_ov_4011, 4, "vp", "uint8_t"),
-    D2LUA_OV(4012, "D2Client.UNIT.HandleItemInSocket", ::D2Client::UNIT::d2lua_ov_4012, 4, "vp", "uint8_t"),
-    D2LUA_OV(4013, "D2Client.UNIT.ITEM_HandleItemMoveToBodyLoc", ::D2Client::UNIT::d2lua_ov_4013, 4, "vp", "uint8_t"),
-    D2LUA_OV(4014, "D2Client.UNIT.HandleItemUpdateStats", ::D2Client::UNIT::d2lua_ov_4014, 4, "wp", "D2UnitStrc|uint8_t"),
-    D2LUA_OV(4015, "D2Client.UNIT.ITEM_HandleServerItemAction", ::D2Client::UNIT::d2lua_ov_4015, 4, "vp", "D2GSPacketSrv0x7C"),
+    D2LUA_OV(3969, "D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3969, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3970, "D2Client.UNIT.ITEM_RemoveItemStatsFromOwner", ::D2Client::UNIT::d2lua_ov_3970, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3971, "D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT::d2lua_ov_3971, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(3972, "D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_3972, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(3973, "D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov_3973, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(3974, "D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_3974, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3975, "D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_3975, 4, "vpw", "int|D2UnitStrc"),
+    D2LUA_OV(3976, "D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_3976, 4, "vwp", "D2UnitStrc|int"),
+    D2LUA_OV(3977, "D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3977, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3978, "D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_3978, 4, "vwnnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3979, "D2Client.UNIT.ITEM_RecalcAllEquippedItems_EBX", ::D2Client::UNIT::d2lua_ov_3979, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3980, "D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0", ::D2Client::UNIT::d2lua_ov_3980, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3981, "D2Client.UNIT.ITEM_GetItemDropSound", ::D2Client::UNIT::d2lua_ov_3981, 4, "npw", "uint32_t|D2UnitStrc"),
+    D2LUA_OV(3982, "D2Client.UNIT.ITEM_GetItemUseSound", ::D2Client::UNIT::d2lua_ov_3982, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3983, "D2Client.UNIT.ITEM_PlayItemDropSound", ::D2Client::UNIT::d2lua_ov_3983, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3984, "D2Client.UNIT.ITEM_SetAnimModeAndPlace", ::D2Client::UNIT::d2lua_ov_3984, 4, "vwpnnnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(3985, "D2Client.UNIT.ITEM_FreeItemUnit", ::D2Client::UNIT::d2lua_ov_3985, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3986, "D2Client.UNIT.ITEM_UpdateItemAnimation", ::D2Client::UNIT::d2lua_ov_3986, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3987, "D2Client.UNIT.ItemMessage", ::D2Client::UNIT::d2lua_ov_3987, 4, "vnwnn", "D2UnitStrc"),
+    D2LUA_OV(3988, "D2Client.UNIT.ITEM_CltRecalcAllEquippedItems", ::D2Client::UNIT::d2lua_ov_3988, 4, "vpn", "D2GSPacketSrv0x47"),
+    D2LUA_OV(3989, "D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0", ::D2Client::UNIT::d2lua_ov_3989, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3990, "D2Client.UNIT.ITEM_CltRecalcAllEquippedItems2", ::D2Client::UNIT::d2lua_ov_3990, 4, "vp", "D2GSPacketSrv0x48"),
+    D2LUA_OV(3991, "D2Client.UNIT.ITEM_RecalcAllEquippedItems_ECX", ::D2Client::UNIT::d2lua_ov_3991, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3992, "D2Client.UNIT.ITEM_SaveWeaponHandClassId", ::D2Client::UNIT::d2lua_ov_3992, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3993, "D2Client.UNIT.ITEM_SetItemInBodyLocation", ::D2Client::UNIT::d2lua_ov_3993, 4, "npwn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(3994, "D2Client.UNIT.ITEM_RemoveEquippedItemForSwap", ::D2Client::UNIT::d2lua_ov_3994, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3995, "D2Client.UNIT.SOUND_GetIdFromUnit", ::D2Client::UNIT::d2lua_ov_3995, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3996, "D2Client.UNIT.ITEM_PlayItemUseSound", ::D2Client::UNIT::d2lua_ov_3996, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3997, "D2Client.UNIT.ITEM_ResetWeaponHandClassIds", ::D2Client::UNIT::d2lua_ov_3997, 4, "v", ""),
+    D2LUA_OV(3998, "D2Client.UNIT.ITEM_UpdateChargedSkillStat", ::D2Client::UNIT::d2lua_ov_3998, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(3999, "D2Client.UNIT.ITEM_HandleStatUpdatePacket", ::D2Client::UNIT::d2lua_ov_3999, 4, "vnnnnn", ""),
+    D2LUA_OV(4000, "D2Client.UNIT.ITEM_HandleItemFlagEditPacket", ::D2Client::UNIT::d2lua_ov_4000, 4, "vp", "D2GSPacketSrv0x40"),
+    D2LUA_OV(4001, "D2Client.UNIT.ITEM_HandleCursorItemRemoval", ::D2Client::UNIT::d2lua_ov_4001, 4, "vp", "D2GSPacketSrv0x42"),
+    D2LUA_OV(4002, "D2Client.UNIT.HandleItemToCursor", ::D2Client::UNIT::d2lua_ov_4002, 4, "vp", "uint8_t"),
+    D2LUA_OV(4003, "D2Client.UNIT.Unreferenced_004c2150", ::D2Client::UNIT::d2lua_ov_4003, 4, "nn", ""),
+    D2LUA_OV(4004, "D2Client.UNIT.ITEM_RemoveUninterruptableState", ::D2Client::UNIT::d2lua_ov_4004, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4005, "D2Client.UNIT.ITEM_ClearUnitState", ::D2Client::UNIT::d2lua_ov_4005, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(4006, "D2Client.UNIT.ITEM_RemoveClientSide", ::D2Client::UNIT::d2lua_ov_4006, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4007, "D2Client.UNIT.PlayerIsUnInterruptable", ::D2Client::UNIT::d2lua_ov_4007, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4008, "D2Client.UNIT.ITEM_HandleItemRepairBreak", ::D2Client::UNIT::d2lua_ov_4008, 4, "vp", "D2GSPacketSrv0x7D"),
+    D2LUA_OV(4009, "D2Client.UNIT.ITEM_HandleItemCopyToCursor", ::D2Client::UNIT::d2lua_ov_4009, 4, "vp", "uint8_t"),
+    D2LUA_OV(4010, "D2Client.UNIT.ITEM_HandleUnsocketItems", ::D2Client::UNIT::d2lua_ov_4010, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4011, "D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_4011, 4, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(4012, "D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov_4012, 4, "vp", "uint8_t"),
+    D2LUA_OV(4013, "D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_4013, 4, "vp", "uint8_t"),
+    D2LUA_OV(4014, "D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_4014, 4, "vp", "uint8_t"),
+    D2LUA_OV(4015, "D2Client.UNIT.HandleItemOnGround", ::D2Client::UNIT::d2lua_ov_4015, 4, "vp", "uint8_t"),
+    D2LUA_OV(4016, "D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_4016, 4, "vwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4017, "D2Client.UNIT.HandleItemPutInContainer", ::D2Client::UNIT::d2lua_ov_4017, 4, "vp", "uint8_t"),
+    D2LUA_OV(4018, "D2Client.UNIT.HandleItemRemoveFromContainer", ::D2Client::UNIT::d2lua_ov_4018, 4, "vp", "uint8_t"),
+    D2LUA_OV(4019, "D2Client.UNIT.HandleItemEquip", ::D2Client::UNIT::d2lua_ov_4019, 4, "vp", "uint8_t"),
+    D2LUA_OV(4020, "D2Client.UNIT.HandleItemIndirectSwapBodyItem", ::D2Client::UNIT::d2lua_ov_4020, 4, "vp", "uint8_t"),
+    D2LUA_OV(4021, "D2Client.UNIT.HandleItemUnequip", ::D2Client::UNIT::d2lua_ov_4021, 4, "vp", "uint8_t"),
+    D2LUA_OV(4022, "D2Client.UNIT.ITEM_HandleSwapBodyEquipItem", ::D2Client::UNIT::d2lua_ov_4022, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(4023, "D2Client.UNIT.ITEM_HandleSwapBodyUnequipItem", ::D2Client::UNIT::d2lua_ov_4023, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(4024, "D2Client.UNIT.HandleItemSwapBodyItem", ::D2Client::UNIT::d2lua_ov_4024, 4, "vp", "uint8_t"),
+    D2LUA_OV(4025, "D2Client.UNIT.ITEM_HandleWeaponSwitchItems", ::D2Client::UNIT::d2lua_ov_4025, 4, "vpp", "D2UnitDataItemDetailsStrc|uint8_t"),
+    D2LUA_OV(4026, "D2Client.UNIT.HandleItemWeaponSwitch", ::D2Client::UNIT::d2lua_ov_4026, 4, "vp", "uint8_t"),
+    D2LUA_OV(4027, "D2Client.UNIT.NET_D2GS_CLIENT_HandleItemAddQuantity", ::D2Client::UNIT::d2lua_ov_4027, 4, "vp", "uint8_t"),
+    D2LUA_OV(4028, "D2Client.UNIT.HandleItemInShop", ::D2Client::UNIT::d2lua_ov_4028, 4, "vp", "uint8_t"),
+    D2LUA_OV(4029, "D2Client.UNIT.ITEM_HandleSwapContainerNewItem", ::D2Client::UNIT::d2lua_ov_4029, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(4030, "D2Client.UNIT.ITEM_HandleSwapContainerOldItem", ::D2Client::UNIT::d2lua_ov_4030, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(4031, "D2Client.UNIT.HandleItemSwapInContainer", ::D2Client::UNIT::d2lua_ov_4031, 4, "vp", "uint8_t"),
+    D2LUA_OV(4032, "D2Client.UNIT.HandleItemPutInBelt", ::D2Client::UNIT::d2lua_ov_4032, 4, "vp", "uint8_t"),
+    D2LUA_OV(4033, "D2Client.UNIT.HandleItemRemoveFromBelt", ::D2Client::UNIT::d2lua_ov_4033, 4, "vp", "uint8_t"),
+    D2LUA_OV(4034, "D2Client.UNIT.ITEM_HandleSwapBeltNewItem", ::D2Client::UNIT::d2lua_ov_4034, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(4035, "D2Client.UNIT.ITEM_HandleSwapBeltOldItem", ::D2Client::UNIT::d2lua_ov_4035, 4, "vpp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(4036, "D2Client.UNIT.HandleItemSwapInBelt", ::D2Client::UNIT::d2lua_ov_4036, 4, "vp", "uint8_t"),
+    D2LUA_OV(4037, "D2Client.UNIT.ITEM_HandleItemCursorAssign", ::D2Client::UNIT::d2lua_ov_4037, 4, "vp", "D2GSPacketSrv0x3F"),
+    D2LUA_OV(4038, "D2Client.UNIT.HandleItemAutoUnequip", ::D2Client::UNIT::d2lua_ov_4038, 4, "vp", "uint8_t"),
+    D2LUA_OV(4039, "D2Client.UNIT.HandleItemInSocket", ::D2Client::UNIT::d2lua_ov_4039, 4, "vp", "uint8_t"),
+    D2LUA_OV(4040, "D2Client.UNIT.ITEM_HandleItemMoveToBodyLoc", ::D2Client::UNIT::d2lua_ov_4040, 4, "vp", "uint8_t"),
+    D2LUA_OV(4041, "D2Client.UNIT.HandleItemUpdateStats", ::D2Client::UNIT::d2lua_ov_4041, 4, "wp", "D2UnitStrc|uint8_t"),
+    D2LUA_OV(4042, "D2Client.UNIT.ITEM_HandleServerItemAction", ::D2Client::UNIT::d2lua_ov_4042, 4, "vp", "D2GSPacketSrv0x7C"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_Item = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

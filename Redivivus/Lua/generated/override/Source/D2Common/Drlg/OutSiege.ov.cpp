@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5473 = &DRLGOUTROOM_PlaceAct5SpecialPresets; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5474 = &DRLGOUTROOM_SpawnPresetIfGridFlagged; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5475 = &DRLGOUTROOM_PlaceAct5BorderPresets; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5476 = &DRLGOUTROOM_GetGridDivisionSize; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5477 = &DRLGOUTROOM_PlaceAct5RoadPath; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5478 = &DRLGOUTROOM_PlaceAct5OuterWalls; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5479 = &DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5480 = &DRLGOUTDOOR_ValidateSecondaryBorderCell; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5481 = &DRLGOUTROOM_PlaceAct5SecondaryBorder; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5482 = &DRLGOUTROOM_PlaceAct5SceneryPresets; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5483 = &DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5484 = &DRLGOUTPLACE_PlaceAct5SiegePresets; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5485 = &DRLGOUTPLACE_PlaceAct5WallPresets; }
-namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5486 = &InitAct5OutdoorLevel; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5501 = &DRLGOUTROOM_PlaceAct5SpecialPresets; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5502 = &DRLGOUTROOM_SpawnPresetIfGridFlagged; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5503 = &DRLGOUTROOM_PlaceAct5BorderPresets; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5504 = &DRLGOUTROOM_GetGridDivisionSize; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5505 = &DRLGOUTROOM_PlaceAct5RoadPath; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5506 = &DRLGOUTROOM_PlaceAct5OuterWalls; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5507 = &DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5508 = &DRLGOUTDOOR_ValidateSecondaryBorderCell; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5509 = &DRLGOUTROOM_PlaceAct5SecondaryBorder; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5510 = &DRLGOUTROOM_PlaceAct5SceneryPresets; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5511 = &DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5512 = &DRLGOUTPLACE_PlaceAct5SiegePresets; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5513 = &DRLGOUTPLACE_PlaceAct5WallPresets; }
+namespace D2Common::Drlg::OutSiege { constexpr auto d2lua_ov_5514 = &InitAct5OutdoorLevel; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SpecialPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5473, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_SpawnPresetIfGridFlagged", ::D2Common::Drlg::OutSiege::d2lua_ov_5474, "nppnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5BorderPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5475, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_GetGridDivisionSize", ::D2Common::Drlg::OutSiege::d2lua_ov_5476, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5RoadPath", ::D2Common::Drlg::OutSiege::d2lua_ov_5477, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5OuterWalls", ::D2Common::Drlg::OutSiege::d2lua_ov_5478, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub", ::D2Common::Drlg::OutSiege::d2lua_ov_5479, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTDOOR_ValidateSecondaryBorderCell", ::D2Common::Drlg::OutSiege::d2lua_ov_5480, "npnnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SecondaryBorder", ::D2Common::Drlg::OutSiege::d2lua_ov_5481, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SceneryPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5482, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5483, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5SiegePresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5484, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5WallPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5485, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.InitAct5OutdoorLevel", ::D2Common::Drlg::OutSiege::d2lua_ov_5486, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SpecialPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5501, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_SpawnPresetIfGridFlagged", ::D2Common::Drlg::OutSiege::d2lua_ov_5502, "nppnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5BorderPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5503, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_GetGridDivisionSize", ::D2Common::Drlg::OutSiege::d2lua_ov_5504, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5RoadPath", ::D2Common::Drlg::OutSiege::d2lua_ov_5505, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5OuterWalls", ::D2Common::Drlg::OutSiege::d2lua_ov_5506, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub", ::D2Common::Drlg::OutSiege::d2lua_ov_5507, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTDOOR_ValidateSecondaryBorderCell", ::D2Common::Drlg::OutSiege::d2lua_ov_5508, "npnnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SecondaryBorder", ::D2Common::Drlg::OutSiege::d2lua_ov_5509, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SceneryPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5510, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5511, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5SiegePresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5512, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5WallPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5513, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutSiege.InitAct5OutdoorLevel", ::D2Common::Drlg::OutSiege::d2lua_ov_5514, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5473, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SpecialPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5473, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5474, "D2Common.Drlg.OutSiege.DRLGOUTROOM_SpawnPresetIfGridFlagged", ::D2Common::Drlg::OutSiege::d2lua_ov_5474, 6, "nppnnn", "D2DrlgLevelStrc|D2DrlgLevelDataWildernessLevel"),
-    D2LUA_OV(5475, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5BorderPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5475, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5476, "D2Common.Drlg.OutSiege.DRLGOUTROOM_GetGridDivisionSize", ::D2Common::Drlg::OutSiege::d2lua_ov_5476, 6, "np", "D2DrlgLevelStrc"),
-    D2LUA_OV(5477, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5RoadPath", ::D2Common::Drlg::OutSiege::d2lua_ov_5477, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5478, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5OuterWalls", ::D2Common::Drlg::OutSiege::d2lua_ov_5478, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5479, "D2Common.Drlg.OutSiege.DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub", ::D2Common::Drlg::OutSiege::d2lua_ov_5479, 6, "npnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5480, "D2Common.Drlg.OutSiege.DRLGOUTDOOR_ValidateSecondaryBorderCell", ::D2Common::Drlg::OutSiege::d2lua_ov_5480, 6, "npnnnnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5481, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SecondaryBorder", ::D2Common::Drlg::OutSiege::d2lua_ov_5481, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5482, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SceneryPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5482, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5483, "D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5483, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5484, "D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5SiegePresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5484, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5485, "D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5WallPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5485, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5486, "D2Common.Drlg.OutSiege.InitAct5OutdoorLevel", ::D2Common::Drlg::OutSiege::d2lua_ov_5486, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5501, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SpecialPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5501, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5502, "D2Common.Drlg.OutSiege.DRLGOUTROOM_SpawnPresetIfGridFlagged", ::D2Common::Drlg::OutSiege::d2lua_ov_5502, 6, "nppnnn", "D2DrlgLevelStrc|D2DrlgLevelDataWildernessLevel"),
+    D2LUA_OV(5503, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5BorderPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5503, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5504, "D2Common.Drlg.OutSiege.DRLGOUTROOM_GetGridDivisionSize", ::D2Common::Drlg::OutSiege::d2lua_ov_5504, 6, "np", "D2DrlgLevelStrc"),
+    D2LUA_OV(5505, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5RoadPath", ::D2Common::Drlg::OutSiege::d2lua_ov_5505, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5506, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5OuterWalls", ::D2Common::Drlg::OutSiege::d2lua_ov_5506, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5507, "D2Common.Drlg.OutSiege.DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub", ::D2Common::Drlg::OutSiege::d2lua_ov_5507, 6, "npnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5508, "D2Common.Drlg.OutSiege.DRLGOUTDOOR_ValidateSecondaryBorderCell", ::D2Common::Drlg::OutSiege::d2lua_ov_5508, 6, "npnnnnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5509, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SecondaryBorder", ::D2Common::Drlg::OutSiege::d2lua_ov_5509, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5510, "D2Common.Drlg.OutSiege.DRLGOUTROOM_PlaceAct5SceneryPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5510, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5511, "D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5511, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5512, "D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5SiegePresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5512, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5513, "D2Common.Drlg.OutSiege.DRLGOUTPLACE_PlaceAct5WallPresets", ::D2Common::Drlg::OutSiege::d2lua_ov_5513, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5514, "D2Common.Drlg.OutSiege.InitAct5OutdoorLevel", ::D2Common::Drlg::OutSiege::d2lua_ov_5514, 6, "vp", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_OutSiege = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

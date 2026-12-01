@@ -4,132 +4,132 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12668 = &D2WINFONT_BuildFontPath; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12669 = &GetFontTablePath; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12670 = &InitFontCache; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12671 = &D2WINFONT_FreeFontCache; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12672 = &FONT_GetCharWidthCallback; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12673 = &D2WINFONT_LookupGlyphEntry; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12674 = &D2WINFONT_GetStringPixelWidthN; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12675 = &D2WINFONT_GetStringPixelWidth; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12676 = &DRAW_text0; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12677 = &TEXT_CalculateTextWidth; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12678 = &D2WINFONT_GetFirstLinePixelWidth; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12679 = &TEXT_CalculateTextHeight; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12680 = &D2WINFONT_GetCurrentFontHeight; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12681 = &D2WINFONT_DrawSolidRectFromBottomLeft; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12682 = &D2WINFONT_DrawWideString; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12683 = &D2WINFONT_DrawWideStringWithDrawMode; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12684 = &D2WINFONT_DrawVerticalCroppedText; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12685 = &D2WINFONT_DrawTickerText; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12686 = &D2WINFONT_DrawWideStringSimple; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12687 = &TEXT_TooltipSetAttributes; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12688 = &D2WINFONT_SetTooltipAttributesWithCustomField; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12689 = &DRAW_text; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12690 = &D2WINFONT_DrawTextWithOptionalBackground; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12691 = &D2WINFONT_DrawWideStringSimpleThunk; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12692 = &D2WINFONT_DrawTextWithBackgroundRect; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12693 = &D2WINFONT_DrawTextWithSimpleBackground; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12694 = &TEXT_CalcTextDimensions; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12695 = &D2WINFONT_IsFontCharacterValid; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12696 = &D2WINFONT_DrawTextWithOffsetBackground; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12697 = &IMAGE_DrawDC6ImageOnScreen; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12698 = &D2WINFONT_DrawTextWithProgressBar; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12699 = &D2WINFONT_FreeWordWrapList; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12700 = &D2WINFONT_AllocWordWrapNode; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12701 = &D2WINFONT_WordWrapString; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12702 = &Unreferenced_00502c40; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12703 = &D2WINFONT_InitFontSystem; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12704 = &SetAndReturnLastFont; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12705 = &Draw_UnitNameUnderCursor; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12706 = &StaticInit_DisplayedTooltip; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12707 = &StaticInit_gwFontHeightDefault; }
-namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12708 = &StaticInit_gnFontTableCharWidthCache; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12696 = &D2WINFONT_BuildFontPath; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12697 = &GetFontTablePath; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12698 = &InitFontCache; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12699 = &D2WINFONT_FreeFontCache; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12700 = &FONT_GetCharWidthCallback; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12701 = &D2WINFONT_LookupGlyphEntry; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12702 = &D2WINFONT_GetStringPixelWidthN; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12703 = &D2WINFONT_GetStringPixelWidth; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12704 = &DRAW_text0; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12705 = &TEXT_CalculateTextWidth; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12706 = &D2WINFONT_GetFirstLinePixelWidth; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12707 = &TEXT_CalculateTextHeight; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12708 = &D2WINFONT_GetCurrentFontHeight; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12709 = &D2WINFONT_DrawSolidRectFromBottomLeft; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12710 = &D2WINFONT_DrawWideString; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12711 = &D2WINFONT_DrawWideStringWithDrawMode; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12712 = &D2WINFONT_DrawVerticalCroppedText; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12713 = &D2WINFONT_DrawTickerText; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12714 = &D2WINFONT_DrawWideStringSimple; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12715 = &TEXT_TooltipSetAttributes; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12716 = &D2WINFONT_SetTooltipAttributesWithCustomField; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12717 = &DRAW_text; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12718 = &D2WINFONT_DrawTextWithOptionalBackground; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12719 = &D2WINFONT_DrawWideStringSimpleThunk; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12720 = &D2WINFONT_DrawTextWithBackgroundRect; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12721 = &D2WINFONT_DrawTextWithSimpleBackground; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12722 = &TEXT_CalcTextDimensions; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12723 = &D2WINFONT_IsFontCharacterValid; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12724 = &D2WINFONT_DrawTextWithOffsetBackground; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12725 = &IMAGE_DrawDC6ImageOnScreen; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12726 = &D2WINFONT_DrawTextWithProgressBar; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12727 = &D2WINFONT_FreeWordWrapList; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12728 = &D2WINFONT_AllocWordWrapNode; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12729 = &D2WINFONT_WordWrapString; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12730 = &Unreferenced_00502c40; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12731 = &D2WINFONT_InitFontSystem; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12732 = &SetAndReturnLastFont; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12733 = &Draw_UnitNameUnderCursor; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12734 = &StaticInit_DisplayedTooltip; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12735 = &StaticInit_gwFontHeightDefault; }
+namespace D2Win::Src::D2WinFont { constexpr auto d2lua_ov_12736 = &StaticInit_gnFontTableCharWidthCache; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_BuildFontPath", ::D2Win::Src::D2WinFont::d2lua_ov_12668, "vpnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.GetFontTablePath", ::D2Win::Src::D2WinFont::d2lua_ov_12669, "vnnp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.InitFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12670, "vn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_FreeFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12671, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.FONT_GetCharWidthCallback", ::D2Win::Src::D2WinFont::d2lua_ov_12672, "pn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_LookupGlyphEntry", ::D2Win::Src::D2WinFont::d2lua_ov_12673, "pn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidthN", ::D2Win::Src::D2WinFont::d2lua_ov_12674, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12675, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.DRAW_text0", ::D2Win::Src::D2WinFont::d2lua_ov_12676, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_CalculateTextWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12677, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetFirstLinePixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12678, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_CalculateTextHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12679, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetCurrentFontHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12680, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawSolidRectFromBottomLeft", ::D2Win::Src::D2WinFont::d2lua_ov_12681, "vnnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideString", ::D2Win::Src::D2WinFont::d2lua_ov_12682, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringWithDrawMode", ::D2Win::Src::D2WinFont::d2lua_ov_12683, "vnpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawVerticalCroppedText", ::D2Win::Src::D2WinFont::d2lua_ov_12684, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTickerText", ::D2Win::Src::D2WinFont::d2lua_ov_12685, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimple", ::D2Win::Src::D2WinFont::d2lua_ov_12686, "vnpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_TooltipSetAttributes", ::D2Win::Src::D2WinFont::d2lua_ov_12687, "vpnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_SetTooltipAttributesWithCustomField", ::D2Win::Src::D2WinFont::d2lua_ov_12688, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.DRAW_text", ::D2Win::Src::D2WinFont::d2lua_ov_12689, "vpnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOptionalBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12690, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimpleThunk", ::D2Win::Src::D2WinFont::d2lua_ov_12691, "vpnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithBackgroundRect", ::D2Win::Src::D2WinFont::d2lua_ov_12692, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithSimpleBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12693, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_CalcTextDimensions", ::D2Win::Src::D2WinFont::d2lua_ov_12694, "vppp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_IsFontCharacterValid", ::D2Win::Src::D2WinFont::d2lua_ov_12695, "nn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOffsetBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12696, "vpnnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.IMAGE_DrawDC6ImageOnScreen", ::D2Win::Src::D2WinFont::d2lua_ov_12697, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithProgressBar", ::D2Win::Src::D2WinFont::d2lua_ov_12698, "vpnnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_FreeWordWrapList", ::D2Win::Src::D2WinFont::d2lua_ov_12699, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_AllocWordWrapNode", ::D2Win::Src::D2WinFont::d2lua_ov_12700, "ppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_WordWrapString", ::D2Win::Src::D2WinFont::d2lua_ov_12701, "pppn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.Unreferenced_00502c40", ::D2Win::Src::D2WinFont::d2lua_ov_12702, "nn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_InitFontSystem", ::D2Win::Src::D2WinFont::d2lua_ov_12703, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.SetAndReturnLastFont", ::D2Win::Src::D2WinFont::d2lua_ov_12704, "nn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.Draw_UnitNameUnderCursor", ::D2Win::Src::D2WinFont::d2lua_ov_12705, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.StaticInit_DisplayedTooltip", ::D2Win::Src::D2WinFont::d2lua_ov_12706, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.StaticInit_gwFontHeightDefault", ::D2Win::Src::D2WinFont::d2lua_ov_12707, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinFont.StaticInit_gnFontTableCharWidthCache", ::D2Win::Src::D2WinFont::d2lua_ov_12708, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_BuildFontPath", ::D2Win::Src::D2WinFont::d2lua_ov_12696, "vpnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.GetFontTablePath", ::D2Win::Src::D2WinFont::d2lua_ov_12697, "vnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.InitFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12698, "vn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_FreeFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12699, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.FONT_GetCharWidthCallback", ::D2Win::Src::D2WinFont::d2lua_ov_12700, "pn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_LookupGlyphEntry", ::D2Win::Src::D2WinFont::d2lua_ov_12701, "pn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidthN", ::D2Win::Src::D2WinFont::d2lua_ov_12702, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12703, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.DRAW_text0", ::D2Win::Src::D2WinFont::d2lua_ov_12704, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_CalculateTextWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12705, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetFirstLinePixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12706, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_CalculateTextHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12707, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_GetCurrentFontHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12708, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawSolidRectFromBottomLeft", ::D2Win::Src::D2WinFont::d2lua_ov_12709, "vnnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideString", ::D2Win::Src::D2WinFont::d2lua_ov_12710, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringWithDrawMode", ::D2Win::Src::D2WinFont::d2lua_ov_12711, "vnpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawVerticalCroppedText", ::D2Win::Src::D2WinFont::d2lua_ov_12712, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTickerText", ::D2Win::Src::D2WinFont::d2lua_ov_12713, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimple", ::D2Win::Src::D2WinFont::d2lua_ov_12714, "vnpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_TooltipSetAttributes", ::D2Win::Src::D2WinFont::d2lua_ov_12715, "vpnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_SetTooltipAttributesWithCustomField", ::D2Win::Src::D2WinFont::d2lua_ov_12716, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.DRAW_text", ::D2Win::Src::D2WinFont::d2lua_ov_12717, "vpnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOptionalBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12718, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimpleThunk", ::D2Win::Src::D2WinFont::d2lua_ov_12719, "vpnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithBackgroundRect", ::D2Win::Src::D2WinFont::d2lua_ov_12720, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithSimpleBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12721, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.TEXT_CalcTextDimensions", ::D2Win::Src::D2WinFont::d2lua_ov_12722, "vppp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_IsFontCharacterValid", ::D2Win::Src::D2WinFont::d2lua_ov_12723, "nn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOffsetBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12724, "vpnnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.IMAGE_DrawDC6ImageOnScreen", ::D2Win::Src::D2WinFont::d2lua_ov_12725, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithProgressBar", ::D2Win::Src::D2WinFont::d2lua_ov_12726, "vpnnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_FreeWordWrapList", ::D2Win::Src::D2WinFont::d2lua_ov_12727, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_AllocWordWrapNode", ::D2Win::Src::D2WinFont::d2lua_ov_12728, "ppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_WordWrapString", ::D2Win::Src::D2WinFont::d2lua_ov_12729, "pppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.Unreferenced_00502c40", ::D2Win::Src::D2WinFont::d2lua_ov_12730, "nn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.D2WINFONT_InitFontSystem", ::D2Win::Src::D2WinFont::d2lua_ov_12731, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.SetAndReturnLastFont", ::D2Win::Src::D2WinFont::d2lua_ov_12732, "nn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.Draw_UnitNameUnderCursor", ::D2Win::Src::D2WinFont::d2lua_ov_12733, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.StaticInit_DisplayedTooltip", ::D2Win::Src::D2WinFont::d2lua_ov_12734, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.StaticInit_gwFontHeightDefault", ::D2Win::Src::D2WinFont::d2lua_ov_12735, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinFont.StaticInit_gnFontTableCharWidthCache", ::D2Win::Src::D2WinFont::d2lua_ov_12736, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12668, "D2Win.Src.D2WinFont.D2WINFONT_BuildFontPath", ::D2Win::Src::D2WinFont::d2lua_ov_12668, 4, "vpnn", "char"),
-    D2LUA_OV(12669, "D2Win.Src.D2WinFont.GetFontTablePath", ::D2Win::Src::D2WinFont::d2lua_ov_12669, 4, "vnnp", "LPSTR"),
-    D2LUA_OV(12670, "D2Win.Src.D2WinFont.InitFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12670, 4, "vn", ""),
-    D2LUA_OV(12671, "D2Win.Src.D2WinFont.D2WINFONT_FreeFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12671, 4, "v", ""),
-    D2LUA_OV(12672, "D2Win.Src.D2WinFont.FONT_GetCharWidthCallback", ::D2Win::Src::D2WinFont::d2lua_ov_12672, 4, "pn", "D2FontGlyphStrc"),
-    D2LUA_OV(12673, "D2Win.Src.D2WinFont.D2WINFONT_LookupGlyphEntry", ::D2Win::Src::D2WinFont::d2lua_ov_12673, 4, "pn", "D2FontGlyphStrc"),
-    D2LUA_OV(12674, "D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidthN", ::D2Win::Src::D2WinFont::d2lua_ov_12674, 4, "npn", "uint16_t"),
-    D2LUA_OV(12675, "D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12675, 4, "npn", "uint16_t"),
-    D2LUA_OV(12676, "D2Win.Src.D2WinFont.DRAW_text0", ::D2Win::Src::D2WinFont::d2lua_ov_12676, 4, "np", "uint16_t"),
-    D2LUA_OV(12677, "D2Win.Src.D2WinFont.TEXT_CalculateTextWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12677, 4, "np", "uint16_t"),
-    D2LUA_OV(12678, "D2Win.Src.D2WinFont.D2WINFONT_GetFirstLinePixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12678, 4, "np", "uint16_t"),
-    D2LUA_OV(12679, "D2Win.Src.D2WinFont.TEXT_CalculateTextHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12679, 4, "np", "uint16_t"),
-    D2LUA_OV(12680, "D2Win.Src.D2WinFont.D2WINFONT_GetCurrentFontHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12680, 4, "n", ""),
-    D2LUA_OV(12681, "D2Win.Src.D2WinFont.D2WINFONT_DrawSolidRectFromBottomLeft", ::D2Win::Src::D2WinFont::d2lua_ov_12681, 4, "vnnnnnn", ""),
-    D2LUA_OV(12682, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideString", ::D2Win::Src::D2WinFont::d2lua_ov_12682, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12683, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringWithDrawMode", ::D2Win::Src::D2WinFont::d2lua_ov_12683, 4, "vnpnnnnn", "uint16_t"),
-    D2LUA_OV(12684, "D2Win.Src.D2WinFont.D2WINFONT_DrawVerticalCroppedText", ::D2Win::Src::D2WinFont::d2lua_ov_12684, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12685, "D2Win.Src.D2WinFont.D2WINFONT_DrawTickerText", ::D2Win::Src::D2WinFont::d2lua_ov_12685, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12686, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimple", ::D2Win::Src::D2WinFont::d2lua_ov_12686, 4, "vnpn", "uint16_t"),
-    D2LUA_OV(12687, "D2Win.Src.D2WinFont.TEXT_TooltipSetAttributes", ::D2Win::Src::D2WinFont::d2lua_ov_12687, 4, "vpnnnn", "uint16_t"),
-    D2LUA_OV(12688, "D2Win.Src.D2WinFont.D2WINFONT_SetTooltipAttributesWithCustomField", ::D2Win::Src::D2WinFont::d2lua_ov_12688, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12689, "D2Win.Src.D2WinFont.DRAW_text", ::D2Win::Src::D2WinFont::d2lua_ov_12689, 4, "vpnnnn", "uint16_t"),
-    D2LUA_OV(12690, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOptionalBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12690, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12691, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimpleThunk", ::D2Win::Src::D2WinFont::d2lua_ov_12691, 4, "vpnn", "uint16_t"),
-    D2LUA_OV(12692, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithBackgroundRect", ::D2Win::Src::D2WinFont::d2lua_ov_12692, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12693, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithSimpleBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12693, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12694, "D2Win.Src.D2WinFont.TEXT_CalcTextDimensions", ::D2Win::Src::D2WinFont::d2lua_ov_12694, 4, "vppp", "uint16_t|int|int"),
-    D2LUA_OV(12695, "D2Win.Src.D2WinFont.D2WINFONT_IsFontCharacterValid", ::D2Win::Src::D2WinFont::d2lua_ov_12695, 4, "nn", ""),
-    D2LUA_OV(12696, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOffsetBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12696, 4, "vpnnnnnn", "uint16_t"),
-    D2LUA_OV(12697, "D2Win.Src.D2WinFont.IMAGE_DrawDC6ImageOnScreen", ::D2Win::Src::D2WinFont::d2lua_ov_12697, 4, "vpnnnnn", "DC6"),
-    D2LUA_OV(12698, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithProgressBar", ::D2Win::Src::D2WinFont::d2lua_ov_12698, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(12699, "D2Win.Src.D2WinFont.D2WINFONT_FreeWordWrapList", ::D2Win::Src::D2WinFont::d2lua_ov_12699, 4, "vp", "void"),
-    D2LUA_OV(12700, "D2Win.Src.D2WinFont.D2WINFONT_AllocWordWrapNode", ::D2Win::Src::D2WinFont::d2lua_ov_12700, 4, "ppnn", "D2TextLineStrc|uint16_t"),
-    D2LUA_OV(12701, "D2Win.Src.D2WinFont.D2WINFONT_WordWrapString", ::D2Win::Src::D2WinFont::d2lua_ov_12701, 4, "pppn", "D2TextLineStrc|uint16_t|int"),
-    D2LUA_OV(12702, "D2Win.Src.D2WinFont.Unreferenced_00502c40", ::D2Win::Src::D2WinFont::d2lua_ov_12702, 4, "nn", ""),
-    D2LUA_OV(12703, "D2Win.Src.D2WinFont.D2WINFONT_InitFontSystem", ::D2Win::Src::D2WinFont::d2lua_ov_12703, 4, "v", ""),
-    D2LUA_OV(12704, "D2Win.Src.D2WinFont.SetAndReturnLastFont", ::D2Win::Src::D2WinFont::d2lua_ov_12704, 4, "nn", ""),
-    D2LUA_OV(12705, "D2Win.Src.D2WinFont.Draw_UnitNameUnderCursor", ::D2Win::Src::D2WinFont::d2lua_ov_12705, 4, "v", ""),
-    D2LUA_OV(12706, "D2Win.Src.D2WinFont.StaticInit_DisplayedTooltip", ::D2Win::Src::D2WinFont::d2lua_ov_12706, 4, "v", ""),
-    D2LUA_OV(12707, "D2Win.Src.D2WinFont.StaticInit_gwFontHeightDefault", ::D2Win::Src::D2WinFont::d2lua_ov_12707, 4, "v", ""),
-    D2LUA_OV(12708, "D2Win.Src.D2WinFont.StaticInit_gnFontTableCharWidthCache", ::D2Win::Src::D2WinFont::d2lua_ov_12708, 4, "v", ""),
+    D2LUA_OV(12696, "D2Win.Src.D2WinFont.D2WINFONT_BuildFontPath", ::D2Win::Src::D2WinFont::d2lua_ov_12696, 4, "vpnn", "char"),
+    D2LUA_OV(12697, "D2Win.Src.D2WinFont.GetFontTablePath", ::D2Win::Src::D2WinFont::d2lua_ov_12697, 4, "vnnp", "LPSTR"),
+    D2LUA_OV(12698, "D2Win.Src.D2WinFont.InitFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12698, 4, "vn", ""),
+    D2LUA_OV(12699, "D2Win.Src.D2WinFont.D2WINFONT_FreeFontCache", ::D2Win::Src::D2WinFont::d2lua_ov_12699, 4, "v", ""),
+    D2LUA_OV(12700, "D2Win.Src.D2WinFont.FONT_GetCharWidthCallback", ::D2Win::Src::D2WinFont::d2lua_ov_12700, 4, "pn", "D2FontGlyphStrc"),
+    D2LUA_OV(12701, "D2Win.Src.D2WinFont.D2WINFONT_LookupGlyphEntry", ::D2Win::Src::D2WinFont::d2lua_ov_12701, 4, "pn", "D2FontGlyphStrc"),
+    D2LUA_OV(12702, "D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidthN", ::D2Win::Src::D2WinFont::d2lua_ov_12702, 4, "npn", "uint16_t"),
+    D2LUA_OV(12703, "D2Win.Src.D2WinFont.D2WINFONT_GetStringPixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12703, 4, "npn", "uint16_t"),
+    D2LUA_OV(12704, "D2Win.Src.D2WinFont.DRAW_text0", ::D2Win::Src::D2WinFont::d2lua_ov_12704, 4, "np", "uint16_t"),
+    D2LUA_OV(12705, "D2Win.Src.D2WinFont.TEXT_CalculateTextWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12705, 4, "np", "uint16_t"),
+    D2LUA_OV(12706, "D2Win.Src.D2WinFont.D2WINFONT_GetFirstLinePixelWidth", ::D2Win::Src::D2WinFont::d2lua_ov_12706, 4, "np", "uint16_t"),
+    D2LUA_OV(12707, "D2Win.Src.D2WinFont.TEXT_CalculateTextHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12707, 4, "np", "uint16_t"),
+    D2LUA_OV(12708, "D2Win.Src.D2WinFont.D2WINFONT_GetCurrentFontHeight", ::D2Win::Src::D2WinFont::d2lua_ov_12708, 4, "n", ""),
+    D2LUA_OV(12709, "D2Win.Src.D2WinFont.D2WINFONT_DrawSolidRectFromBottomLeft", ::D2Win::Src::D2WinFont::d2lua_ov_12709, 4, "vnnnnnn", ""),
+    D2LUA_OV(12710, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideString", ::D2Win::Src::D2WinFont::d2lua_ov_12710, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12711, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringWithDrawMode", ::D2Win::Src::D2WinFont::d2lua_ov_12711, 4, "vnpnnnnn", "uint16_t"),
+    D2LUA_OV(12712, "D2Win.Src.D2WinFont.D2WINFONT_DrawVerticalCroppedText", ::D2Win::Src::D2WinFont::d2lua_ov_12712, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12713, "D2Win.Src.D2WinFont.D2WINFONT_DrawTickerText", ::D2Win::Src::D2WinFont::d2lua_ov_12713, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12714, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimple", ::D2Win::Src::D2WinFont::d2lua_ov_12714, 4, "vnpn", "uint16_t"),
+    D2LUA_OV(12715, "D2Win.Src.D2WinFont.TEXT_TooltipSetAttributes", ::D2Win::Src::D2WinFont::d2lua_ov_12715, 4, "vpnnnn", "uint16_t"),
+    D2LUA_OV(12716, "D2Win.Src.D2WinFont.D2WINFONT_SetTooltipAttributesWithCustomField", ::D2Win::Src::D2WinFont::d2lua_ov_12716, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12717, "D2Win.Src.D2WinFont.DRAW_text", ::D2Win::Src::D2WinFont::d2lua_ov_12717, 4, "vpnnnn", "uint16_t"),
+    D2LUA_OV(12718, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOptionalBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12718, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12719, "D2Win.Src.D2WinFont.D2WINFONT_DrawWideStringSimpleThunk", ::D2Win::Src::D2WinFont::d2lua_ov_12719, 4, "vpnn", "uint16_t"),
+    D2LUA_OV(12720, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithBackgroundRect", ::D2Win::Src::D2WinFont::d2lua_ov_12720, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12721, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithSimpleBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12721, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12722, "D2Win.Src.D2WinFont.TEXT_CalcTextDimensions", ::D2Win::Src::D2WinFont::d2lua_ov_12722, 4, "vppp", "uint16_t|int|int"),
+    D2LUA_OV(12723, "D2Win.Src.D2WinFont.D2WINFONT_IsFontCharacterValid", ::D2Win::Src::D2WinFont::d2lua_ov_12723, 4, "nn", ""),
+    D2LUA_OV(12724, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithOffsetBackground", ::D2Win::Src::D2WinFont::d2lua_ov_12724, 4, "vpnnnnnn", "uint16_t"),
+    D2LUA_OV(12725, "D2Win.Src.D2WinFont.IMAGE_DrawDC6ImageOnScreen", ::D2Win::Src::D2WinFont::d2lua_ov_12725, 4, "vpnnnnn", "DC6"),
+    D2LUA_OV(12726, "D2Win.Src.D2WinFont.D2WINFONT_DrawTextWithProgressBar", ::D2Win::Src::D2WinFont::d2lua_ov_12726, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(12727, "D2Win.Src.D2WinFont.D2WINFONT_FreeWordWrapList", ::D2Win::Src::D2WinFont::d2lua_ov_12727, 4, "vp", "void"),
+    D2LUA_OV(12728, "D2Win.Src.D2WinFont.D2WINFONT_AllocWordWrapNode", ::D2Win::Src::D2WinFont::d2lua_ov_12728, 4, "ppnn", "D2TextLineStrc|uint16_t"),
+    D2LUA_OV(12729, "D2Win.Src.D2WinFont.D2WINFONT_WordWrapString", ::D2Win::Src::D2WinFont::d2lua_ov_12729, 4, "pppn", "D2TextLineStrc|uint16_t|int"),
+    D2LUA_OV(12730, "D2Win.Src.D2WinFont.Unreferenced_00502c40", ::D2Win::Src::D2WinFont::d2lua_ov_12730, 4, "nn", ""),
+    D2LUA_OV(12731, "D2Win.Src.D2WinFont.D2WINFONT_InitFontSystem", ::D2Win::Src::D2WinFont::d2lua_ov_12731, 4, "v", ""),
+    D2LUA_OV(12732, "D2Win.Src.D2WinFont.SetAndReturnLastFont", ::D2Win::Src::D2WinFont::d2lua_ov_12732, 4, "nn", ""),
+    D2LUA_OV(12733, "D2Win.Src.D2WinFont.Draw_UnitNameUnderCursor", ::D2Win::Src::D2WinFont::d2lua_ov_12733, 4, "v", ""),
+    D2LUA_OV(12734, "D2Win.Src.D2WinFont.StaticInit_DisplayedTooltip", ::D2Win::Src::D2WinFont::d2lua_ov_12734, 4, "v", ""),
+    D2LUA_OV(12735, "D2Win.Src.D2WinFont.StaticInit_gwFontHeightDefault", ::D2Win::Src::D2WinFont::d2lua_ov_12735, 4, "v", ""),
+    D2LUA_OV(12736, "D2Win.Src.D2WinFont.StaticInit_gnFontTableCharWidthCache", ::D2Win::Src::D2WinFont::d2lua_ov_12736, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinFont = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

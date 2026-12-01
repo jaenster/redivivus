@@ -169,6 +169,36 @@ uint16_t __fastcall SKILLDESC_GetStatNameString(int32_t nSkillId, int32_t nStatO
     return 0x1506;
 }
 
+static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
+    D2SkillDescTxt* pSkillDescTxt = nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (pSkillsTxt) {
+      int nSkillDescId = (int)pSkillsTxt->skilldesc;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    }
+
+    if (!pSkillDescTxt) {
+      return 0x1506;
+    }
+
+    return pSkillDescTxt->strName;
+}
+
+static int16_t GetSkillShortDescription(eD2Skills eSkill) {
+    D2SkillDescTxt* pSkillDescTxt = nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (pSkillsTxt) {
+      int nSkillDescId = (int)pSkillsTxt->skilldesc;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    }
+
+    if (!pSkillDescTxt) {
+      return 0x1506;
+    }
+
+    return pSkillDescTxt->strShort;
+}
+
 static int16_t GetSkillLongDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -197,6 +227,13 @@ static int16_t GetAltSkillDescription(eD2Skills eSkillId) {
     }
 
     return pSkillDescTxt->strAlt;
+}
+
+// The value divided by the current difficulty's AiCurseDivisor, when that is positive.
+static int SKILLDESC_ApplyAiCurseDivisor(int nValue) {
+    D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
+    int nDivisor = pDifficultyTxt->AiCurseDivisor;
+    return nDivisor > 0 ? nValue / nDivisor : nValue;
 }
 
 static void __stdcall ApplyPassiveFireMasteryDamage(D2SkillsTxt * pSkillsTxt, int32_t * nMinElemDamage, int32_t * nMaxElemDamage) {
@@ -583,6 +620,13 @@ static int __stdcall SKILLDESC_FormatRangeDivided(uint16_t * wszText, uint16_t n
     return 1;
 }
 
+// Appends the string and a line break.
+static int SKILLDESC_AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    return 1;
+}
+
 static int __stdcall SKILLDESC_FormatStringWithCalc(uint32_t dwSkillCalcCtx, uint16_t nFormatStringId, int pStatValues, uint16_t * wszText) {
     int nClearCount;
     uint16_t wszResultBuf[256];
@@ -958,6 +1002,13 @@ static int __stdcall SKILLDESC_FormatDecimalSigned(int32_t nValue, uint16_t nLab
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
+    return 1;
+}
+
+// Appends the skill's long description and a line break.
+static int SKILLDESC_AppendLongDescription(eD2Skills eSkill, uint16_t * wszText) {
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(GetSkillLongDescription(eSkill)));
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
 }
 
@@ -3722,6 +3773,16 @@ int __stdcall SKILLDESC_HasAnyClassSkill(D2UnitStrc * pUnit) {
     return 0;
 }
 
+// The unit has the skill only through bonuses: a level with them and none of its own.
+static BOOL SKILLDESC_IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
 // Draws skill tooltip info panel with 3 sections: skill name, damage description (via gSkillDamageDescFuncTable dispatch), and attack rating text (via gpSkillDescAttackFuncTable dispatch). Layout positions from int32_t_ARRAY_ARRAY_0072d840. Validates descdam/descatt indices (<144/<72) and checks CanUseSkill result (0/1/6/8) to enable/disable sections.
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e6927
@@ -3972,6 +4033,10 @@ static uint32_t __stdcall SKILLDESC_FormatValueWithSign(int32_t pThis, uint16_t 
     pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);
     return 1;
+}
+
+static uint32_t SKILLDESC_FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_t * wszText) {
+    return SKILLDESC_FormatValueWithSign(nValue, wStrId, 1, wszText);
 }
 
 // Register params: nSkillLevel (EAX), nSkillId (ECX), pUnitStrc (EDX). Writes the signed synergy bonus line for cold/poison skills.
@@ -4995,8 +5060,15 @@ void __fastcall SKILLDESC_BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills e
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
 }
 
+static void * keep_004e6d40 = (0 ? (GetSkillNameDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
+static void * keep_004e6d90 = (0 ? (GetSkillShortDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6de0 = (0 ? (GetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
+static void * keep_004e6e80 = (0 ? (SKILLDESC_ApplyAiCurseDivisor(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004e75b0 = (0 ? (SKILLDESC_FormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
+static void * keep_004e7900 = (0 ? (SKILLDESC_AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
+static void * keep_004e83b0 = (0 ? (SKILLDESC_AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e94e0 = (0 ? (SKILLDESC_CalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004ed530 = (0 ? (SKILLDESC_IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
+static void * keep_004edc30 = (0 ? (SKILLDESC_FormatValueWithPlusSign(*(int32_t *)0, *(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::SkillDesc

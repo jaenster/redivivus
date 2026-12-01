@@ -175,6 +175,34 @@
       "dh": "86fb3be3"
     },
     {
+      "name": "NPCMENU_SetUiState",
+      "address": "004b17d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b17d0"
+        }
+      ],
+      "namespace": "D2Client::UI::npcmenu",
+      "calledFunctions": [
+        "NPCMENU_SetUiState"
+      ]
+    },
+    {
+      "name": "NPCMENU_IsMessageUnhandled",
+      "address": "004b1800",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b1800"
+        }
+      ],
+      "namespace": "D2Client::UI::npcmenu",
+      "calledFunctions": [
+        "NPCMENU_IsMessageUnhandled"
+      ]
+    },
+    {
       "name": "NPCMENU_FindNextUnhandledMessage",
       "address": "004b1830",
       "lines": [
@@ -3261,6 +3289,17 @@
       ]
     },
     {
+      "name": "_ehhandler$?NPCMENU_BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ",
+      "address": "006ca09b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca09b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "StaticInit_gNpcMenuConfirmDialogStrings",
       "address": "006cad10",
       "lines": [
@@ -3274,17 +3313,6 @@
         "StaticInit_gNpcMenuConfirmDialogStrings"
       ],
       "dh": "afb2c077"
-    },
-    {
-      "name": "_ehhandler$?NPCMENU_BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ",
-      "address": "006ca09b",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca09b"
-        }
-      ],
-      "namespace": ""
     }
   ]
 }

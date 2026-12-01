@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Unit { constexpr auto d2lua_ov_6823 = &DRLGROOM_ValidateUnitPosition; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6824 = &ROOM_LinkUnitToUpdateList; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6825 = &SortUnitListByTargetY; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6826 = &ROOM_ClearUnitUpdateList; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6827 = &DRLGROOM_RemoveUnitFromUpdateList; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6828 = &DRLGROOM_IsUnitInRoom; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6829 = &DRLGROOM_AddUnitToRoomList; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6830 = &DRLGROOM_AddUnitToRoom; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6831 = &RemoveUnitFromRoom; }
-namespace D2Common::Unit { constexpr auto d2lua_ov_6832 = &DRLGROOM_ClearUnitRoomLink; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6851 = &DRLGROOM_ValidateUnitPosition; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6852 = &ROOM_LinkUnitToUpdateList; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6853 = &SortUnitListByTargetY; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6854 = &ROOM_ClearUnitUpdateList; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6855 = &DRLGROOM_RemoveUnitFromUpdateList; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6856 = &DRLGROOM_IsUnitInRoom; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6857 = &DRLGROOM_AddUnitToRoomList; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6858 = &DRLGROOM_AddUnitToRoom; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6859 = &RemoveUnitFromRoom; }
+namespace D2Common::Unit { constexpr auto d2lua_ov_6860 = &DRLGROOM_ClearUnitRoomLink; }
 
-D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_ValidateUnitPosition", ::D2Common::Unit::d2lua_ov_6823, "nnpw");
-D2LUA_OV_CHECK("D2Common.Unit.ROOM_LinkUnitToUpdateList", ::D2Common::Unit::d2lua_ov_6824, "vw");
-D2LUA_OV_CHECK("D2Common.Unit.SortUnitListByTargetY", ::D2Common::Unit::d2lua_ov_6825, "vp");
-D2LUA_OV_CHECK("D2Common.Unit.ROOM_ClearUnitUpdateList", ::D2Common::Unit::d2lua_ov_6826, "vp");
-D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_RemoveUnitFromUpdateList", ::D2Common::Unit::d2lua_ov_6827, "vw");
-D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_IsUnitInRoom", ::D2Common::Unit::d2lua_ov_6828, "npw");
-D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_AddUnitToRoomList", ::D2Common::Unit::d2lua_ov_6829, "nwpn");
-D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_AddUnitToRoom", ::D2Common::Unit::d2lua_ov_6830, "vwp");
-D2LUA_OV_CHECK("D2Common.Unit.RemoveUnitFromRoom", ::D2Common::Unit::d2lua_ov_6831, "vw");
-D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_ClearUnitRoomLink", ::D2Common::Unit::d2lua_ov_6832, "vw");
+D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_ValidateUnitPosition", ::D2Common::Unit::d2lua_ov_6851, "nnpw");
+D2LUA_OV_CHECK("D2Common.Unit.ROOM_LinkUnitToUpdateList", ::D2Common::Unit::d2lua_ov_6852, "vw");
+D2LUA_OV_CHECK("D2Common.Unit.SortUnitListByTargetY", ::D2Common::Unit::d2lua_ov_6853, "vp");
+D2LUA_OV_CHECK("D2Common.Unit.ROOM_ClearUnitUpdateList", ::D2Common::Unit::d2lua_ov_6854, "vp");
+D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_RemoveUnitFromUpdateList", ::D2Common::Unit::d2lua_ov_6855, "vw");
+D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_IsUnitInRoom", ::D2Common::Unit::d2lua_ov_6856, "npw");
+D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_AddUnitToRoomList", ::D2Common::Unit::d2lua_ov_6857, "nwpn");
+D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_AddUnitToRoom", ::D2Common::Unit::d2lua_ov_6858, "vwp");
+D2LUA_OV_CHECK("D2Common.Unit.RemoveUnitFromRoom", ::D2Common::Unit::d2lua_ov_6859, "vw");
+D2LUA_OV_CHECK("D2Common.Unit.DRLGROOM_ClearUnitRoomLink", ::D2Common::Unit::d2lua_ov_6860, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6823, "D2Common.Unit.DRLGROOM_ValidateUnitPosition", ::D2Common::Unit::d2lua_ov_6823, 6, "nnpw", "D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(6824, "D2Common.Unit.ROOM_LinkUnitToUpdateList", ::D2Common::Unit::d2lua_ov_6824, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6825, "D2Common.Unit.SortUnitListByTargetY", ::D2Common::Unit::d2lua_ov_6825, 6, "vp", "D2RoomStrc"),
-    D2LUA_OV(6826, "D2Common.Unit.ROOM_ClearUnitUpdateList", ::D2Common::Unit::d2lua_ov_6826, 6, "vp", "D2RoomStrc"),
-    D2LUA_OV(6827, "D2Common.Unit.DRLGROOM_RemoveUnitFromUpdateList", ::D2Common::Unit::d2lua_ov_6827, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6828, "D2Common.Unit.DRLGROOM_IsUnitInRoom", ::D2Common::Unit::d2lua_ov_6828, 6, "npw", "D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(6829, "D2Common.Unit.DRLGROOM_AddUnitToRoomList", ::D2Common::Unit::d2lua_ov_6829, 6, "nwpn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6830, "D2Common.Unit.DRLGROOM_AddUnitToRoom", ::D2Common::Unit::d2lua_ov_6830, 6, "vwp", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6831, "D2Common.Unit.RemoveUnitFromRoom", ::D2Common::Unit::d2lua_ov_6831, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6832, "D2Common.Unit.DRLGROOM_ClearUnitRoomLink", ::D2Common::Unit::d2lua_ov_6832, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6851, "D2Common.Unit.DRLGROOM_ValidateUnitPosition", ::D2Common::Unit::d2lua_ov_6851, 6, "nnpw", "D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(6852, "D2Common.Unit.ROOM_LinkUnitToUpdateList", ::D2Common::Unit::d2lua_ov_6852, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6853, "D2Common.Unit.SortUnitListByTargetY", ::D2Common::Unit::d2lua_ov_6853, 6, "vp", "D2RoomStrc"),
+    D2LUA_OV(6854, "D2Common.Unit.ROOM_ClearUnitUpdateList", ::D2Common::Unit::d2lua_ov_6854, 6, "vp", "D2RoomStrc"),
+    D2LUA_OV(6855, "D2Common.Unit.DRLGROOM_RemoveUnitFromUpdateList", ::D2Common::Unit::d2lua_ov_6855, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6856, "D2Common.Unit.DRLGROOM_IsUnitInRoom", ::D2Common::Unit::d2lua_ov_6856, 6, "npw", "D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(6857, "D2Common.Unit.DRLGROOM_AddUnitToRoomList", ::D2Common::Unit::d2lua_ov_6857, 6, "nwpn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6858, "D2Common.Unit.DRLGROOM_AddUnitToRoom", ::D2Common::Unit::d2lua_ov_6858, 6, "vwp", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6859, "D2Common.Unit.RemoveUnitFromRoom", ::D2Common::Unit::d2lua_ov_6859, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6860, "D2Common.Unit.DRLGROOM_ClearUnitRoomLink", ::D2Common::Unit::d2lua_ov_6860, 6, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Units_UnitRoom = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

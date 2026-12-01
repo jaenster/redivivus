@@ -191,6 +191,20 @@
       ]
     },
     {
+      "name": "CLIENT_HandleConnectionRefusedPacket",
+      "address": "0045c6d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0045c6d0"
+        }
+      ],
+      "namespace": "D2Client::GAME::SCmd",
+      "calledFunctions": [
+        "CLIENT_HandleConnectionRefusedPacket"
+      ]
+    },
+    {
       "name": "NET_D2GS_CLIENT_PacketHandle_from0xAF",
       "address": "0045c850",
       "lines": [

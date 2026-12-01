@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7123 = &D3D_CreateSystemMemoryTexturesForTiles; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7124 = &D3D_FreeSystemMemoryTexturesForTiles; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7125 = &D3D_DecompressRLESubtileToBuffer; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7126 = &D3D_RenderTileComponentsToPixelBuffer; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7127 = &D3D_RenderFloorTileToTexture; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7128 = &D3D_RenderSubtileToTexture; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7151 = &D3D_CreateSystemMemoryTexturesForTiles; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7152 = &D3D_FreeSystemMemoryTexturesForTiles; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7153 = &D3D_DecompressRLESubtileToBuffer; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7154 = &D3D_RenderTileComponentsToPixelBuffer; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7155 = &D3D_RenderFloorTileToTexture; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7156 = &D3D_RenderSubtileToTexture; }
 
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_CreateSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7123, "v");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_FreeSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7124, "v");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_DecompressRLESubtileToBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7125, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderTileComponentsToPixelBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7126, "vppn");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderFloorTileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7127, "np");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderSubtileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7128, "vp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_CreateSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7151, "v");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_FreeSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7152, "v");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_DecompressRLESubtileToBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7153, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderTileComponentsToPixelBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7154, "vppn");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderFloorTileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7155, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderSubtileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7156, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7123, "D2Direct3D.d3dFloorCache.D3D_CreateSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7123, 4, "v", ""),
-    D2LUA_OV(7124, "D2Direct3D.d3dFloorCache.D3D_FreeSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7124, 4, "v", ""),
-    D2LUA_OV(7125, "D2Direct3D.d3dFloorCache.D3D_DecompressRLESubtileToBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7125, 4, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(7126, "D2Direct3D.d3dFloorCache.D3D_RenderTileComponentsToPixelBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7126, 4, "vppn", "D2TileLibraryEntryStrc|uint16_t"),
-    D2LUA_OV(7127, "D2Direct3D.d3dFloorCache.D3D_RenderFloorTileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7127, 4, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(7128, "D2Direct3D.d3dFloorCache.D3D_RenderSubtileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7128, 4, "vp", "D2GroundSubTileStrc"),
+    D2LUA_OV(7151, "D2Direct3D.d3dFloorCache.D3D_CreateSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7151, 4, "v", ""),
+    D2LUA_OV(7152, "D2Direct3D.d3dFloorCache.D3D_FreeSystemMemoryTexturesForTiles", ::D2Direct3D::d3dFloorCache::d2lua_ov_7152, 4, "v", ""),
+    D2LUA_OV(7153, "D2Direct3D.d3dFloorCache.D3D_DecompressRLESubtileToBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7153, 4, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(7154, "D2Direct3D.d3dFloorCache.D3D_RenderTileComponentsToPixelBuffer", ::D2Direct3D::d3dFloorCache::d2lua_ov_7154, 4, "vppn", "D2TileLibraryEntryStrc|uint16_t"),
+    D2LUA_OV(7155, "D2Direct3D.d3dFloorCache.D3D_RenderFloorTileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7155, 4, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(7156, "D2Direct3D.d3dFloorCache.D3D_RenderSubtileToTexture", ::D2Direct3D::d3dFloorCache::d2lua_ov_7156, 4, "vp", "D2GroundSubTileStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dBlocks = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

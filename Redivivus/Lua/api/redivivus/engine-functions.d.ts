@@ -1227,6 +1227,7 @@ export interface NS_D2Client_Core_Archive<T extends Tier> {
 export interface NS_D2Client_Cursor<T extends Tier> {
     readonly "CURSOR_GetAnimationFrame": EngineFunction<(this: void) => number>;
     readonly "CURSOR_IsAnimated": EngineFunction<(this: void, nCursor: number) => number>;
+    readonly "CURSOR_SetCursorDataIndex": EngineFunction<(this: void, nIndex: number) => void>;
     readonly "CURSOR_SetCursorItem": EngineFunction<(this: void, pUnit: U<T> | undefined, nAnimFrame: number) => void>;
     readonly "DrawCursor": EngineFunction<(this: void) => void>;
     readonly "GetCursorItem": EngineFunction<(this: void) => U<T> | undefined>;
@@ -1279,6 +1280,8 @@ export interface NS_D2Client_Draw_LightMap<T extends Tier> {
     readonly "LIGHTMAP_ComputeInterpolationDir": EngineFunction<(this: void, nSrcX: number, nSrcY: number, pLightMap: P<T, "D2LightMapStrc"> | undefined) => void>;
     readonly "LIGHTMAP_FillGridRect": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nColorARGB: number, nYEnd: number) => void>;
     readonly "LIGHTMAP_FreeAll": EngineFunction<(this: void) => void>;
+    readonly "LIGHTMAP_GetCellCollision": EngineFunction<(this: void, nX: number, nY: number) => number>;
+    readonly "LIGHTMAP_GetLightUnit": EngineFunction<(this: void, pLightMap: P<T, "D2LightMapStrc"> | undefined) => U<T> | undefined>;
     readonly "LIGHTMAP_GetQualityLevel": EngineFunction<(this: void) => number>;
     readonly "LIGHTMAP_InitFromPlayerAndRooms": EngineFunction<(this: void, bForceBlack: number) => void>;
     readonly "LIGHTMAP_InterpolateCell": EngineFunction<(this: void, nBufferX: number, nBufferY: number) => void>;
@@ -1312,6 +1315,7 @@ export interface NS_D2Client_Draw_Weather<T extends Tier> {
     readonly "WEATHER_ApproximateDistance": EngineFunction<(this: void, nDeltaX: number, nDeltaY: number) => number>;
     readonly "WEATHER_CanHaveRain": EngineFunction<(this: void) => number>;
     readonly "WEATHER_ClearParticleArrays": EngineFunction<(this: void, bUpdateAct5: number) => void>;
+    readonly "WEATHER_DrawBlizzardWhiteout": EngineFunction<(this: void) => void>;
     readonly "WEATHER_DrawBubbles": EngineFunction<(this: void, pBubbleArray: P<T, "D2DataArrayStrc"> | undefined, pDC6Table: P<T, "DC6"> | undefined) => void>;
     readonly "WEATHER_DrawParticles": EngineFunction<(this: void) => void>;
     readonly "WEATHER_FloatPassthrough": EngineFunction<(this: void) => number>;
@@ -1322,6 +1326,7 @@ export interface NS_D2Client_Draw_Weather<T extends Tier> {
     readonly "WEATHER_InitBlizzardState": EngineFunction<(this: void, nSpellId: number) => void>;
     readonly "WEATHER_InitializeRngParams": EngineFunction<(this: void) => void>;
     readonly "WEATHER_ResetEnvironmentParticles": EngineFunction<(this: void) => void>;
+    readonly "WEATHER_SetBlizzardState": EngineFunction<(this: void, bBlizzard: number) => void>;
     readonly "WEATHER_SetEnabledState": EngineFunction<(this: void, bForceReset: number, bNewState: number) => void>;
     readonly "WEATHER_SetGlobalFlag": EngineFunction<(this: void, nValue: number) => void>;
     readonly "WEATHER_SpawnBubble": EngineFunction<(this: void, nScreenX: number, nScreenY: number, nWorldX: number, nWorldY: number) => void>;
@@ -1403,7 +1408,14 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_AsyncLoadPlayerSprites": EngineFunction<(this: void, nAsyncBlockId: number, nModeIndex: number, pUnit: U<T> | undefined) => void>;
     readonly "GFX_AsyncLoadUnitSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined, nAnimMode: number) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
     readonly "GFX_BuildMonsterCofPath": EngineFunction<(this: void, nModeId: number, szOutputPath: P<T, "LPSTR"> | undefined, pnComponentCode: P<T, "int"> | undefined, nMonsterClassId: number) => void>;
+    readonly "GFX_CanUnitShowOverlays": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_ClearAllModeFlags": EngineFunction<(this: void, pUnit: U<T> | undefined, nMaxMode: number) => void>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "GFX_ClearMonsterGfxComponents": RefusedFunction;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "GFX_ClearObjectGfxComponents": RefusedFunction;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "GFX_ClearPlayerGfxComponents": RefusedFunction;
     readonly "GFX_DrawOverlayOnUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, nOverlayId: number, nScreenX: number, nScreenY: number) => void>;
     readonly "GFX_DrawUnitColoredShape": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_DrawUnitComponents": EngineFunction<(this: void, nWorldX: number, nLightColor: number, bTransparent: number, bDrawStates: number, nWorldY: number, pUnit: U<T> | undefined) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
@@ -1711,6 +1723,8 @@ export interface NS_D2Client_GAME_Game<T extends Tier> {
     readonly "INPUT_HandleScrollUp": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_HandleSecondaryClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_HandleSysCommand": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
+    readonly "INPUT_IsPointInLeftPanel": EngineFunction<(this: void, nX: number, nY: number) => number>;
+    readonly "INPUT_IsPointInRightPanel": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "InGameDraw": EngineFunction<(this: void, bSkipCursor: number) => void>;
     readonly "LoadDataForGame": EngineFunction<(this: void, pIni: P<T, "D2IniConfigStrc"> | undefined) => number>;
     readonly "LoadingScreen_TickOrCleanup": EngineFunction<(this: void, dwArg1: number) => number>;
@@ -1942,6 +1956,7 @@ export interface NS_D2Client_GAME_RosterPets<T extends Tier> {
 export interface NS_D2Client_GAME_SCmd<T extends Tier> {
     readonly "CLIENT_GetCurrentRoomAct": EngineFunction<(this: void) => number>;
     readonly "CLIENT_GetUnitAct": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
+    readonly "CLIENT_HandleConnectionRefusedPacket": EngineFunction<(this: void, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "DecodeIncoming0x18": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x18Decoded"> | undefined) => void>;
     readonly "DecodeIncoming0x95": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x95Decoded"> | undefined) => void>;
     readonly "DecodeIncoming0x96": EngineFunction<(this: void, pDest: P<T, "D2GSPacket0x96Decoded"> | undefined, pBytes: P<T, "char"> | undefined) => void>;
@@ -2637,6 +2652,7 @@ export interface NS_D2Client_Source_ClientEngine<T extends Tier> {
     readonly "CLIENT_FindNearbyCorpseCallback": EngineFunction<(this: void, pSourceUnit: U<T> | undefined, pCandidate: U<T> | undefined, ppBestUnit: P<T, "D2UnitStrc"> | undefined, pnBestDistance: P<T, "int"> | undefined) => number>;
     readonly "CLIENT_ForEachUnitInAdjacentRooms": EngineFunction<(this: void, pUnit: U<T> | undefined, ppBestUnit: P<T, "D2UnitStrc"> | undefined, pnBestValue: P<T, "int32_t"> | undefined, pfnCallback: P<T, "fnRoomUnitScanCallback"> | undefined) => number>;
     readonly "CLIENT_GetDenOfEvilLightIntensity": EngineFunction<(this: void, pRed: P<T, "uint8_t"> | undefined, pGreen: P<T, "uint8_t"> | undefined, pBlue: P<T, "uint8_t"> | undefined) => number>;
+    readonly "CLIENT_GetDiabloSpawnLightIntensity": EngineFunction<(this: void, pRed: P<T, "char"> | undefined, pGreen: P<T, "char"> | undefined, pBlue: P<T, "char"> | undefined) => number>;
     readonly "CLIENT_GetEffectiveAnimMode": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "CLIENT_GetEffectiveClassId": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "CLIENT_GetEffectiveUnitType": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
@@ -2863,6 +2879,7 @@ export interface NS_D2Client_UI_Automap<T extends Tier> {
     readonly "AUTOMAP_SetPartyNames": EngineFunction<(this: void, nAutoMapPartyNames: number) => number>;
     readonly "AUTOMAP_SetRefreshDelay": EngineFunction<(this: void) => void>;
     readonly "AUTOMAP_SetupPosition": EngineFunction<(this: void) => void>;
+    readonly "AUTOMAP_SubtractScroll": EngineFunction<(this: void, pX: P<T, "int"> | undefined, pY: P<T, "int"> | undefined) => void>;
     readonly "AUTOMAP_SwitchLayer": EngineFunction<(this: void, pAutomapLayer: P<T, "D2AutomapLayerStrc"> | undefined) => void>;
     readonly "AUTOMAP_Update": EngineFunction<(this: void) => void>;
     readonly "MoveX16Minus": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -2966,6 +2983,7 @@ export interface NS_D2Client_UI_CmdTbl<T extends Tier> {
     readonly "CMD_IsBindableKey": EngineFunction<(this: void, wKeyCode: number) => number>;
     readonly "CMD_IsCommandBound": EngineFunction<(this: void, nCmdIndex: number, nSlot: number) => number>;
     readonly "CMD_LoadDefaultKeyBindings": EngineFunction<(this: void, bUseInstallDir: number) => void>;
+    readonly "CMD_LoadDefaultKeyBindingsOnly": EngineFunction<(this: void, bUseInstallDir: number) => void>;
     readonly "CMD_LoadUserKeyBindings": EngineFunction<(this: void) => void>;
     readonly "CMD_RebuildDerivedBindings": EngineFunction<(this: void) => void>;
     readonly "CMD_ResetKeyBindingsToDefaults": EngineFunction<(this: void, bUseInstallDir: number) => void>;
@@ -3614,9 +3632,11 @@ export interface NS_D2Client_UI_QuestLog<T extends Tier> {
     readonly "QUESTLOG_CloseAndFreeImages": EngineFunction<(this: void) => void>;
     readonly "QUESTLOG_DrawQuestLogButton": EngineFunction<(this: void) => void>;
     readonly "QUESTLOG_FindQuestIndexById": EngineFunction<(this: void, nQuestId: number) => number>;
+    readonly "QUESTLOG_FindQuestIndexByQuestId": EngineFunction<(this: void, nQuestId: number) => number>;
     readonly "QUESTLOG_FindZooDummyMonster": EngineFunction<(this: void) => boolean>;
     readonly "QUESTLOG_FreeQuestImages_Thunk": EngineFunction<(this: void) => void>;
     readonly "QUESTLOG_GetDrawPosition": EngineFunction<(this: void, nBorderType: number) => number>;
+    readonly "QUESTLOG_GetQuestIdByIcon": EngineFunction<(this: void, nQuestIconIndex: number) => number>;
     readonly "QUESTLOG_GetZooSpawnFlag": EngineFunction<(this: void) => number>;
     readonly "QUESTLOG_HandleQuestStatePacket": EngineFunction<(this: void, dwUnused: number, pPacket: P<T, "D2GSPacketClt0x5D"> | undefined) => void>;
     readonly "QUESTLOG_HandleSpecialPacket": EngineFunction<(this: void, pPacket: P<T, "D2GSPacketSrv0x50"> | undefined) => void>;
@@ -3672,11 +3692,16 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "GetDamageTypeLocale": EngineFunction<(this: void, nElemType: number) => number>;
     readonly "GetMonTypeLine": EngineFunction<(this: void, nMonType: number) => P<T, "D2MonTypeTxt"> | undefined>;
     readonly "GetSkillLongDescription": EngineFunction<(this: void, eSkill: number) => number>;
+    readonly "GetSkillNameDescription": EngineFunction<(this: void, eSkill: number) => number>;
+    readonly "GetSkillShortDescription": EngineFunction<(this: void, eSkill: number) => number>;
     readonly "ItemStatCost_DescFunc_DGrpFunc": EngineFunction<(this: void, pUnit: U<T> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, nStatId: number, nStatParam: number, nStatValue: number, wszOutputBuffer: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_AccumulateAuraBonusDmg": EngineFunction<(this: void, pUnit: U<T> | undefined, pnMinDmgAcc: P<T, "int"> | undefined, pnMaxDmgAcc: P<T, "int"> | undefined, pdwElemColorOut: P<T, "uint32_t"> | undefined) => number>;
     readonly "SKILLDESC_AppendItemBuffText": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, wszOutputBuffer: P<T, "uint16_t"> | undefined, nMaxBufferSize: number) => void>;
+    readonly "SKILLDESC_AppendLongDescription": EngineFunction<(this: void, eSkill: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_AppendSetBonusTextByStateValue": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, wszOutputBuffer: P<T, "uint16_t"> | undefined, nMaxBufferSize: number) => void>;
     readonly "SKILLDESC_AppendStatBuffText": EngineFunction<(this: void, pUnit: U<T> | undefined, wszOutputBuffer: P<T, "uint16_t"> | undefined, nMaxBufferSize: number, bAppendNewline: number, wszPrefixText: P<T, "uint16_t"> | undefined) => void>;
+    readonly "SKILLDESC_AppendStringLine": EngineFunction<(this: void, nStringId: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_ApplyAiCurseDivisor": EngineFunction<(this: void, nValue: number) => number>;
     readonly "SKILLDESC_BuildChargeSkillDesc": EngineFunction<(this: void, pUnit: U<T> | undefined, wszOutputBuffer: P<T, "uint16_t"> | undefined, pnStatData: P<T, "D2SkillChargeDescStrc"> | undefined) => void>;
     readonly "SKILLDESC_BuildMagicAffixDesc": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nMaxBufferSize: number) => void>;
     readonly "SKILLDESC_BuildSkillShortTooltip": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number, nCalcIndex: number, nParam1: number, nScreenX: number, nScreenY: number) => void>;
@@ -3781,6 +3806,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_FormatTwoValuesSigned": EngineFunction<(this: void, nSingularLabelId: number, nPluralLabelId: number, bPrefixSign: number, nValue: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatValuePercentage": EngineFunction<(this: void, nValue: number, nSuffixLabelId: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatValueTwoStrings": EngineFunction<(this: void, nValue: number, nLabel1Id: number, nLabel2Id: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatValueWithPlusSign": EngineFunction<(this: void, nValue: number, wStrId: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatValueWithSign": EngineFunction<(this: void, pThis: number, wStrId: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_GetAuraBonusDamage": EngineFunction<(this: void) => number>;
     readonly "SKILLDESC_GetPrimaryWeapon": EngineFunction<(this: void, pUnit: U<T> | undefined) => U<T> | undefined>;
@@ -3789,6 +3815,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_GetStatNameString": EngineFunction<(this: void, nSkillId: number, nStatOffset: number) => number>;
     readonly "SKILLDESC_HasAnyClassSkill": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "SKILLDESC_InitMissileBuffers": EngineFunction<(this: void, pQuestLog: P<T, "D2QuestLogStrc"> | undefined) => P<T, "D2QuestLogStrc"> | undefined>;
+    readonly "SKILLDESC_IsSkillGrantedOnly": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILLDESC_ProcessDescLine": EngineFunction<(this: void, pUnit: U<T> | undefined, pwszOutput: P<T, "uint16_t"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, eSkill: number, nSkillLevel: number, nCalcIndex: number, nDescLineIndex: number, cCharClass: number) => number>;
     readonly "Unreferenced_004e5a10": EngineFunction<(this: void, nIndex: number) => number>;
 }
@@ -4090,6 +4117,7 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "NPCMENU_InitializeMenuOptions": EngineFunction<(this: void) => void>;
     readonly "NPCMENU_IsAnyNpcDialogOpen": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_IsItemIdentified": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
+    readonly "NPCMENU_IsMessageUnhandled": EngineFunction<(this: void, nMsgType: number) => boolean>;
     readonly "NPCMENU_IsNpcMenuStateActive": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_IsShopActive": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_ItemServiceOptionCallback": EngineFunction<(this: void) => number>;
@@ -4123,6 +4151,7 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "NPCMENU_SelectRandomDialogOption": EngineFunction<(this: void, pSpeech: P<T, "D2NPCSpeechStrc"> | undefined) => void>;
     readonly "NPCMENU_SendCainIdentifyItems": EngineFunction<(this: void, bUseGossip: number, nSpeechIndex: number) => void>;
     readonly "NPCMENU_SetTransactionMode": EngineFunction<(this: void, pMsg: P<T, "D2GSPacketSrv0x50"> | undefined) => void>;
+    readonly "NPCMENU_SetUiState": EngineFunction<(this: void, eState: number) => void>;
     readonly "NPCMENU_ShowAkaraRespecConfirm_Unused": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_ShowCurrentGossipCallback": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_ShowGossipDialog": EngineFunction<(this: void) => number>;
@@ -4489,6 +4518,7 @@ export interface NS_D2Client_UNIT_CUnit<T extends Tier> {
     readonly "CUNIT_IterateMissilesWithCallback": EngineFunction<(this: void, pfnCallback: P<T, "fnUnitIterCallback"> | undefined) => void>;
     readonly "CUNIT_IterateServerUnitsWithCallback": EngineFunction<(this: void, pfnCallback: P<T, "fnUnitIterCallback"> | undefined) => void>;
     readonly "CUNIT_IterateUntilWarp": EngineFunction<(this: void, pUnit: P<T, "int"> | undefined) => U<T> | undefined>;
+    readonly "CUNIT_PlayOverlaySound": EngineFunction<(this: void, pUnit: U<T> | undefined, eOverlay: number) => void>;
     readonly "CUNIT_SetUnitFlag3": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CanInteractWith": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "CleanupInventory": EngineFunction<(this: void, pUnit: U<T> | undefined, bCheckInventory: number) => void>;
@@ -4896,6 +4926,7 @@ export interface NS_D2Client_UNIT_Player<T extends Tier> {
     readonly "PLAYER_ExecuteModeBasedAction": EngineFunction<(this: void, nActionContext: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;
     readonly "PLAYER_ExecuteSkillAtUnit": EngineFunction<(this: void, eTargetUnitType: number, nTargetGUID: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;
     readonly "PLAYER_ExecuteSkillWithAura": EngineFunction<(this: void, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined, eTargetUnitType: number, nTargetGUID: number) => number>;
+    readonly "PLAYER_FreeUnitLightMap": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "PLAYER_GetAppearanceBytes": EngineFunction<(this: void, pAppearanceOut: P<T, "uint32_t"> | undefined, nBufSize: number) => number>;
     readonly "PLAYER_GetMercAppearanceBytes": EngineFunction<(this: void, pAppearanceOut: P<T, "uint32_t"> | undefined, nBufSize: number) => number>;
     readonly "PLAYER_GetMonsterOwnerId": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "uint16_t"> | undefined>;

@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4487 = &UTILS_OnUnitModeChange_NoOp; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4488 = &UTILS_OnUnitModeChange_NoOp_Unref_004e4030; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4489 = &ANIM_OnSkillCastStub; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4490 = &UTILS_SqrtFloat; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4491 = &thunk___CIsqrt; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4492 = &RollRandomNumerUpToArgument; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4493 = &RollRandomNumber; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4494 = &RollRandomNumberTimesTwo; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4495 = &CalculateHypotenuse; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4496 = &CalculateHypotenusePowered; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4497 = &ANIM_OnSkillCastStub_Unref_004f52c0; }
-namespace D2Client::_Utils { constexpr auto d2lua_ov_4498 = &ANIM_OnSkillCastStub_Unref_004f52d0; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4515 = &UTILS_OnUnitModeChange_NoOp; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4516 = &UTILS_OnUnitModeChange_NoOp_Unref_004e4030; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4517 = &ANIM_OnSkillCastStub; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4518 = &UTILS_SqrtFloat; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4519 = &thunk___CIsqrt; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4520 = &RollRandomNumerUpToArgument; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4521 = &RollRandomNumber; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4522 = &RollRandomNumberTimesTwo; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4523 = &CalculateHypotenuse; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4524 = &CalculateHypotenusePowered; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4525 = &ANIM_OnSkillCastStub_Unref_004f52c0; }
+namespace D2Client::_Utils { constexpr auto d2lua_ov_4526 = &ANIM_OnSkillCastStub_Unref_004f52d0; }
 
-D2LUA_OV_CHECK("D2Client._Utils.UTILS_OnUnitModeChange_NoOp", ::D2Client::_Utils::d2lua_ov_4487, "vw");
-D2LUA_OV_CHECK("D2Client._Utils.UTILS_OnUnitModeChange_NoOp_Unref_004e4030", ::D2Client::_Utils::d2lua_ov_4488, "v");
-D2LUA_OV_CHECK("D2Client._Utils.ANIM_OnSkillCastStub", ::D2Client::_Utils::d2lua_ov_4489, "vww");
-D2LUA_OV_CHECK("D2Client._Utils.UTILS_SqrtFloat", ::D2Client::_Utils::d2lua_ov_4490, "nn");
-D2LUA_OV_CHECK("D2Client._Utils.thunk___CIsqrt", ::D2Client::_Utils::d2lua_ov_4491, "nn");
-D2LUA_OV_CHECK("D2Client._Utils.RollRandomNumerUpToArgument", ::D2Client::_Utils::d2lua_ov_4492, "nn");
-D2LUA_OV_CHECK("D2Client._Utils.RollRandomNumber", ::D2Client::_Utils::d2lua_ov_4493, "nnn");
-D2LUA_OV_CHECK("D2Client._Utils.RollRandomNumberTimesTwo", ::D2Client::_Utils::d2lua_ov_4494, "nn");
-D2LUA_OV_CHECK("D2Client._Utils.CalculateHypotenuse", ::D2Client::_Utils::d2lua_ov_4495, "nnn");
-D2LUA_OV_CHECK("D2Client._Utils.CalculateHypotenusePowered", ::D2Client::_Utils::d2lua_ov_4496, "nnn");
-D2LUA_OV_CHECK("D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52c0", ::D2Client::_Utils::d2lua_ov_4497, "v");
-D2LUA_OV_CHECK("D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52d0", ::D2Client::_Utils::d2lua_ov_4498, "v");
+D2LUA_OV_CHECK("D2Client._Utils.UTILS_OnUnitModeChange_NoOp", ::D2Client::_Utils::d2lua_ov_4515, "vw");
+D2LUA_OV_CHECK("D2Client._Utils.UTILS_OnUnitModeChange_NoOp_Unref_004e4030", ::D2Client::_Utils::d2lua_ov_4516, "v");
+D2LUA_OV_CHECK("D2Client._Utils.ANIM_OnSkillCastStub", ::D2Client::_Utils::d2lua_ov_4517, "vww");
+D2LUA_OV_CHECK("D2Client._Utils.UTILS_SqrtFloat", ::D2Client::_Utils::d2lua_ov_4518, "nn");
+D2LUA_OV_CHECK("D2Client._Utils.thunk___CIsqrt", ::D2Client::_Utils::d2lua_ov_4519, "nn");
+D2LUA_OV_CHECK("D2Client._Utils.RollRandomNumerUpToArgument", ::D2Client::_Utils::d2lua_ov_4520, "nn");
+D2LUA_OV_CHECK("D2Client._Utils.RollRandomNumber", ::D2Client::_Utils::d2lua_ov_4521, "nnn");
+D2LUA_OV_CHECK("D2Client._Utils.RollRandomNumberTimesTwo", ::D2Client::_Utils::d2lua_ov_4522, "nn");
+D2LUA_OV_CHECK("D2Client._Utils.CalculateHypotenuse", ::D2Client::_Utils::d2lua_ov_4523, "nnn");
+D2LUA_OV_CHECK("D2Client._Utils.CalculateHypotenusePowered", ::D2Client::_Utils::d2lua_ov_4524, "nnn");
+D2LUA_OV_CHECK("D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52c0", ::D2Client::_Utils::d2lua_ov_4525, "v");
+D2LUA_OV_CHECK("D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52d0", ::D2Client::_Utils::d2lua_ov_4526, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4487, "D2Client._Utils.UTILS_OnUnitModeChange_NoOp", ::D2Client::_Utils::d2lua_ov_4487, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4488, "D2Client._Utils.UTILS_OnUnitModeChange_NoOp_Unref_004e4030", ::D2Client::_Utils::d2lua_ov_4488, 4, "v", ""),
-    D2LUA_OV(4489, "D2Client._Utils.ANIM_OnSkillCastStub", ::D2Client::_Utils::d2lua_ov_4489, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4490, "D2Client._Utils.UTILS_SqrtFloat", ::D2Client::_Utils::d2lua_ov_4490, 4, "nn", ""),
-    D2LUA_OV(4491, "D2Client._Utils.thunk___CIsqrt", ::D2Client::_Utils::d2lua_ov_4491, 4, "nn", ""),
-    D2LUA_OV(4492, "D2Client._Utils.RollRandomNumerUpToArgument", ::D2Client::_Utils::d2lua_ov_4492, 4, "nn", ""),
-    D2LUA_OV(4493, "D2Client._Utils.RollRandomNumber", ::D2Client::_Utils::d2lua_ov_4493, 4, "nnn", ""),
-    D2LUA_OV(4494, "D2Client._Utils.RollRandomNumberTimesTwo", ::D2Client::_Utils::d2lua_ov_4494, 4, "nn", ""),
-    D2LUA_OV(4495, "D2Client._Utils.CalculateHypotenuse", ::D2Client::_Utils::d2lua_ov_4495, 4, "nnn", ""),
-    D2LUA_OV(4496, "D2Client._Utils.CalculateHypotenusePowered", ::D2Client::_Utils::d2lua_ov_4496, 4, "nnn", ""),
-    D2LUA_OV(4497, "D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52c0", ::D2Client::_Utils::d2lua_ov_4497, 4, "v", ""),
-    D2LUA_OV(4498, "D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52d0", ::D2Client::_Utils::d2lua_ov_4498, 4, "v", ""),
+    D2LUA_OV(4515, "D2Client._Utils.UTILS_OnUnitModeChange_NoOp", ::D2Client::_Utils::d2lua_ov_4515, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4516, "D2Client._Utils.UTILS_OnUnitModeChange_NoOp_Unref_004e4030", ::D2Client::_Utils::d2lua_ov_4516, 4, "v", ""),
+    D2LUA_OV(4517, "D2Client._Utils.ANIM_OnSkillCastStub", ::D2Client::_Utils::d2lua_ov_4517, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4518, "D2Client._Utils.UTILS_SqrtFloat", ::D2Client::_Utils::d2lua_ov_4518, 4, "nn", ""),
+    D2LUA_OV(4519, "D2Client._Utils.thunk___CIsqrt", ::D2Client::_Utils::d2lua_ov_4519, 4, "nn", ""),
+    D2LUA_OV(4520, "D2Client._Utils.RollRandomNumerUpToArgument", ::D2Client::_Utils::d2lua_ov_4520, 4, "nn", ""),
+    D2LUA_OV(4521, "D2Client._Utils.RollRandomNumber", ::D2Client::_Utils::d2lua_ov_4521, 4, "nnn", ""),
+    D2LUA_OV(4522, "D2Client._Utils.RollRandomNumberTimesTwo", ::D2Client::_Utils::d2lua_ov_4522, 4, "nn", ""),
+    D2LUA_OV(4523, "D2Client._Utils.CalculateHypotenuse", ::D2Client::_Utils::d2lua_ov_4523, 4, "nnn", ""),
+    D2LUA_OV(4524, "D2Client._Utils.CalculateHypotenusePowered", ::D2Client::_Utils::d2lua_ov_4524, 4, "nnn", ""),
+    D2LUA_OV(4525, "D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52c0", ::D2Client::_Utils::d2lua_ov_4525, 4, "v", ""),
+    D2LUA_OV(4526, "D2Client._Utils.ANIM_OnSkillCastStub_Unref_004f52d0", ::D2Client::_Utils::d2lua_ov_4526, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Utils = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

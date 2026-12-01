@@ -4,48 +4,48 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7470 = &RemoveStatListFromUnit; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7471 = &MONMODE_UpdateHoverTextExpiry; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7472 = &AI_ClearSwitchAiTargetParamsCallback; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7473 = &MONSTEREVENT_DefaultCallback; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7474 = &BarbFindItemSkill; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7475 = &MONSTER_EndOfFrameAiDispatch; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7476 = &MONMODE_EndTrappedSoulAttack; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7477 = &MONMODE_EndTrappedSoulSkill; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7478 = &MONMODE_ProcessWalkWithTrails; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7479 = &MONMODE_ProcessRunMovement; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7480 = &MONMODE_EndKnockback; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7481 = &MONMODE_UpdateKnockback; }
-namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7482 = &MONSTER_UpdateSkillCastAnimation; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7498 = &RemoveStatListFromUnit; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7499 = &MONMODE_UpdateHoverTextExpiry; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7500 = &AI_ClearSwitchAiTargetParamsCallback; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7501 = &MONSTEREVENT_DefaultCallback; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7502 = &BarbFindItemSkill; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7503 = &MONSTER_EndOfFrameAiDispatch; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7504 = &MONMODE_EndTrappedSoulAttack; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7505 = &MONMODE_EndTrappedSoulSkill; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7506 = &MONMODE_ProcessWalkWithTrails; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7507 = &MONMODE_ProcessRunMovement; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7508 = &MONMODE_EndKnockback; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7509 = &MONMODE_UpdateKnockback; }
+namespace D2Game::GAME::Event::Dispatch::Monster { constexpr auto d2lua_ov_7510 = &MONSTER_UpdateSkillCastAnimation; }
 
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.RemoveStatListFromUnit", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7470, "vpwnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateHoverTextExpiry", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7471, "vpwnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.AI_ClearSwitchAiTargetParamsCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7472, "vpwnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONSTEREVENT_DefaultCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7473, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.BarbFindItemSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7474, "vpwwn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONSTER_EndOfFrameAiDispatch", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7475, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulAttack", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7476, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7477, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessWalkWithTrails", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7478, "npw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessRunMovement", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7479, "npw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7480, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7481, "npw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONSTER_UpdateSkillCastAnimation", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7482, "npw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.RemoveStatListFromUnit", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7498, "vpwnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateHoverTextExpiry", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7499, "vpwnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.AI_ClearSwitchAiTargetParamsCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7500, "vpwnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONSTEREVENT_DefaultCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7501, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.BarbFindItemSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7502, "vpwwn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONSTER_EndOfFrameAiDispatch", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7503, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulAttack", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7504, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7505, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessWalkWithTrails", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7506, "npw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessRunMovement", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7507, "npw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7508, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7509, "npw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.Dispatch.Monster.MONSTER_UpdateSkillCastAnimation", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7510, "npw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7470, "D2Game.GAME.Event.Dispatch.Monster.RemoveStatListFromUnit", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7470, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7471, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateHoverTextExpiry", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7471, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7472, "D2Game.GAME.Event.Dispatch.Monster.AI_ClearSwitchAiTargetParamsCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7472, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7473, "D2Game.GAME.Event.Dispatch.Monster.MONSTEREVENT_DefaultCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7473, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7474, "D2Game.GAME.Event.Dispatch.Monster.BarbFindItemSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7474, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7475, "D2Game.GAME.Event.Dispatch.Monster.MONSTER_EndOfFrameAiDispatch", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7475, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7476, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulAttack", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7476, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7477, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7477, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7478, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessWalkWithTrails", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7478, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7479, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessRunMovement", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7479, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7480, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7480, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7481, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7481, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7482, "D2Game.GAME.Event.Dispatch.Monster.MONSTER_UpdateSkillCastAnimation", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7482, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7498, "D2Game.GAME.Event.Dispatch.Monster.RemoveStatListFromUnit", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7498, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7499, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateHoverTextExpiry", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7499, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7500, "D2Game.GAME.Event.Dispatch.Monster.AI_ClearSwitchAiTargetParamsCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7500, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7501, "D2Game.GAME.Event.Dispatch.Monster.MONSTEREVENT_DefaultCallback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7501, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7502, "D2Game.GAME.Event.Dispatch.Monster.BarbFindItemSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7502, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7503, "D2Game.GAME.Event.Dispatch.Monster.MONSTER_EndOfFrameAiDispatch", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7503, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7504, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulAttack", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7504, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7505, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndTrappedSoulSkill", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7505, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7506, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessWalkWithTrails", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7506, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7507, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_ProcessRunMovement", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7507, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7508, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_EndKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7508, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7509, "D2Game.GAME.Event.Dispatch.Monster.MONMODE_UpdateKnockback", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7509, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7510, "D2Game.GAME.Event.Dispatch.Monster.MONSTER_UpdateSkillCastAnimation", ::D2Game::GAME::Event::Dispatch::Monster::d2lua_ov_7510, 2, "npw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Event_Dispatch_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

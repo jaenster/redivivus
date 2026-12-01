@@ -4,89 +4,89 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7841 = &LINKLIST_InsertBefore; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7842 = &TASK_LinkTaskToList; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7843 = &LINKLIST_AppendToList; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7844 = &TASK_UnlinkTaskFromList; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7845 = &TASK_GetTimestamp; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7846 = &TASK_EnterQueueCriticalSection; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7847 = &TASK_LeaveQueueCriticalSection; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7848 = &TASK_InsertTaskAtTimestamp; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7849 = &TASK_MoveTasksToSlotAndLinkSlot; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7850 = &TASK_GameTickCallback; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7851 = &thunk_QueryPerformanceFrequency_B; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7852 = &TASK_FreeAllSlots; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7853 = &TASK_Nop_Unref_00564940; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7854 = &TASK_AllocateTaskQueue; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7855 = &TASK_EnqueueGameTask; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7856 = &TASK_DequeueReadyTask; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7857 = &TASK_Dispatch; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7858 = &TASK_ReturnTrue; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7859 = &TASK_Nop; }
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7860 = &StaticInit_CriticalSection_0088caa8; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7869 = &LINKLIST_InsertBefore; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7870 = &TASK_LinkTaskToList; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7871 = &LINKLIST_AppendToList; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7872 = &TASK_UnlinkTaskFromList; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7873 = &TASK_GetTimestamp; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7874 = &TASK_EnterQueueCriticalSection; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7875 = &TASK_LeaveQueueCriticalSection; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7876 = &TASK_InsertTaskAtTimestamp; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7877 = &TASK_MoveTasksToSlotAndLinkSlot; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7878 = &TASK_GameTickCallback; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7879 = &thunk_QueryPerformanceFrequency_B; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7880 = &TASK_FreeAllSlots; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7881 = &TASK_Nop_Unref_00564940; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7882 = &TASK_AllocateTaskQueue; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7883 = &TASK_EnqueueGameTask; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7884 = &TASK_DequeueReadyTask; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7885 = &TASK_Dispatch; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7886 = &TASK_ReturnTrue; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7887 = &TASK_Nop; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7888 = &StaticInit_CriticalSection_0088caa8; }
 #if !D2_MAC_CARBON
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7861 = &StaticInit_aTaskQueueCriticalSections; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7889 = &StaticInit_aTaskQueueCriticalSections; }
 #endif
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7862 = &StaticFini_CriticalSection_0088caa8; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7890 = &StaticFini_CriticalSection_0088caa8; }
 #if !D2_MAC_CARBON
-namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7863 = &StaticFini_aTaskQueueCriticalSections; }
+namespace D2Game::GAME::Task { constexpr auto d2lua_ov_7891 = &StaticFini_aTaskQueueCriticalSections; }
 #endif
 
-D2LUA_OV_CHECK("D2Game.GAME.Task.LINKLIST_InsertBefore", ::D2Game::GAME::Task::d2lua_ov_7841, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_LinkTaskToList", ::D2Game::GAME::Task::d2lua_ov_7842, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.LINKLIST_AppendToList", ::D2Game::GAME::Task::d2lua_ov_7843, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_UnlinkTaskFromList", ::D2Game::GAME::Task::d2lua_ov_7844, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_GetTimestamp", ::D2Game::GAME::Task::d2lua_ov_7845, "n");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_EnterQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7846, "pn");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_LeaveQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7847, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_InsertTaskAtTimestamp", ::D2Game::GAME::Task::d2lua_ov_7848, "vppn");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_MoveTasksToSlotAndLinkSlot", ::D2Game::GAME::Task::d2lua_ov_7849, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_GameTickCallback", ::D2Game::GAME::Task::d2lua_ov_7850, "vnp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.thunk_QueryPerformanceFrequency_B", ::D2Game::GAME::Task::d2lua_ov_7851, "v");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_FreeAllSlots", ::D2Game::GAME::Task::d2lua_ov_7852, "v");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_Nop_Unref_00564940", ::D2Game::GAME::Task::d2lua_ov_7853, "vw");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_AllocateTaskQueue", ::D2Game::GAME::Task::d2lua_ov_7854, "n");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_EnqueueGameTask", ::D2Game::GAME::Task::d2lua_ov_7855, "npnn");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_DequeueReadyTask", ::D2Game::GAME::Task::d2lua_ov_7856, "nnp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_Dispatch", ::D2Game::GAME::Task::d2lua_ov_7857, "vnp");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_ReturnTrue", ::D2Game::GAME::Task::d2lua_ov_7858, "nw");
-D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_Nop", ::D2Game::GAME::Task::d2lua_ov_7859, "vw");
-D2LUA_OV_CHECK("D2Game.GAME.Task.StaticInit_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7860, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Task.LINKLIST_InsertBefore", ::D2Game::GAME::Task::d2lua_ov_7869, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_LinkTaskToList", ::D2Game::GAME::Task::d2lua_ov_7870, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.LINKLIST_AppendToList", ::D2Game::GAME::Task::d2lua_ov_7871, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_UnlinkTaskFromList", ::D2Game::GAME::Task::d2lua_ov_7872, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_GetTimestamp", ::D2Game::GAME::Task::d2lua_ov_7873, "n");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_EnterQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7874, "pn");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_LeaveQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7875, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_InsertTaskAtTimestamp", ::D2Game::GAME::Task::d2lua_ov_7876, "vppn");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_MoveTasksToSlotAndLinkSlot", ::D2Game::GAME::Task::d2lua_ov_7877, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_GameTickCallback", ::D2Game::GAME::Task::d2lua_ov_7878, "vnp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.thunk_QueryPerformanceFrequency_B", ::D2Game::GAME::Task::d2lua_ov_7879, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_FreeAllSlots", ::D2Game::GAME::Task::d2lua_ov_7880, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_Nop_Unref_00564940", ::D2Game::GAME::Task::d2lua_ov_7881, "vw");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_AllocateTaskQueue", ::D2Game::GAME::Task::d2lua_ov_7882, "n");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_EnqueueGameTask", ::D2Game::GAME::Task::d2lua_ov_7883, "npnn");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_DequeueReadyTask", ::D2Game::GAME::Task::d2lua_ov_7884, "nnp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_Dispatch", ::D2Game::GAME::Task::d2lua_ov_7885, "vnp");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_ReturnTrue", ::D2Game::GAME::Task::d2lua_ov_7886, "nw");
+D2LUA_OV_CHECK("D2Game.GAME.Task.TASK_Nop", ::D2Game::GAME::Task::d2lua_ov_7887, "vw");
+D2LUA_OV_CHECK("D2Game.GAME.Task.StaticInit_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7888, "v");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Game.GAME.Task.StaticInit_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7861, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Task.StaticInit_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7889, "v");
 #endif
-D2LUA_OV_CHECK("D2Game.GAME.Task.StaticFini_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7862, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Task.StaticFini_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7890, "v");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Game.GAME.Task.StaticFini_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7863, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Task.StaticFini_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7891, "v");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7841, "D2Game.GAME.Task.LINKLIST_InsertBefore", ::D2Game::GAME::Task::d2lua_ov_7841, 2, "vpp", "D2LinkNodeStrc|D2LinkNodeStrc"),
-    D2LUA_OV(7842, "D2Game.GAME.Task.TASK_LinkTaskToList", ::D2Game::GAME::Task::d2lua_ov_7842, 2, "vpp", "D2LinkNodeStrc|D2LinkNodeStrc"),
-    D2LUA_OV(7843, "D2Game.GAME.Task.LINKLIST_AppendToList", ::D2Game::GAME::Task::d2lua_ov_7843, 2, "vpp", "D2LinkNodeStrc|D2LinkNodeStrc"),
-    D2LUA_OV(7844, "D2Game.GAME.Task.TASK_UnlinkTaskFromList", ::D2Game::GAME::Task::d2lua_ov_7844, 2, "pp", "D2LinkNodeStrc|D2LinkNodeStrc"),
-    D2LUA_OV(7845, "D2Game.GAME.Task.TASK_GetTimestamp", ::D2Game::GAME::Task::d2lua_ov_7845, 2, "n", ""),
-    D2LUA_OV(7846, "D2Game.GAME.Task.TASK_EnterQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7846, 2, "pn", "D2TaskQueueSlotStrc"),
-    D2LUA_OV(7847, "D2Game.GAME.Task.TASK_LeaveQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7847, 2, "vp", "D2TaskQueueSlotStrc"),
-    D2LUA_OV(7848, "D2Game.GAME.Task.TASK_InsertTaskAtTimestamp", ::D2Game::GAME::Task::d2lua_ov_7848, 2, "vppn", "D2TaskQueueSlotStrc|D2TaskNodeStrc"),
-    D2LUA_OV(7849, "D2Game.GAME.Task.TASK_MoveTasksToSlotAndLinkSlot", ::D2Game::GAME::Task::d2lua_ov_7849, 2, "vp", "D2TaskQueueSlotStrc"),
-    D2LUA_OV(7850, "D2Game.GAME.Task.TASK_GameTickCallback", ::D2Game::GAME::Task::d2lua_ov_7850, 2, "vnp", "D2TaskNodeStrc"),
-    D2LUA_OV(7851, "D2Game.GAME.Task.thunk_QueryPerformanceFrequency_B", ::D2Game::GAME::Task::d2lua_ov_7851, 2, "v", ""),
-    D2LUA_OV(7852, "D2Game.GAME.Task.TASK_FreeAllSlots", ::D2Game::GAME::Task::d2lua_ov_7852, 2, "v", ""),
-    D2LUA_OV(7853, "D2Game.GAME.Task.TASK_Nop_Unref_00564940", ::D2Game::GAME::Task::d2lua_ov_7853, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7854, "D2Game.GAME.Task.TASK_AllocateTaskQueue", ::D2Game::GAME::Task::d2lua_ov_7854, 2, "n", ""),
-    D2LUA_OV(7855, "D2Game.GAME.Task.TASK_EnqueueGameTask", ::D2Game::GAME::Task::d2lua_ov_7855, 2, "npnn", "D2TaskNodeStrc"),
-    D2LUA_OV(7856, "D2Game.GAME.Task.TASK_DequeueReadyTask", ::D2Game::GAME::Task::d2lua_ov_7856, 2, "nnp", "D2TaskNodeStrc"),
-    D2LUA_OV(7857, "D2Game.GAME.Task.TASK_Dispatch", ::D2Game::GAME::Task::d2lua_ov_7857, 2, "vnp", "D2TaskNodeStrc"),
-    D2LUA_OV(7858, "D2Game.GAME.Task.TASK_ReturnTrue", ::D2Game::GAME::Task::d2lua_ov_7858, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(7859, "D2Game.GAME.Task.TASK_Nop", ::D2Game::GAME::Task::d2lua_ov_7859, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7860, "D2Game.GAME.Task.StaticInit_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7860, 2, "v", ""),
+    D2LUA_OV(7869, "D2Game.GAME.Task.LINKLIST_InsertBefore", ::D2Game::GAME::Task::d2lua_ov_7869, 2, "vpp", "D2LinkNodeStrc|D2LinkNodeStrc"),
+    D2LUA_OV(7870, "D2Game.GAME.Task.TASK_LinkTaskToList", ::D2Game::GAME::Task::d2lua_ov_7870, 2, "vpp", "D2LinkNodeStrc|D2LinkNodeStrc"),
+    D2LUA_OV(7871, "D2Game.GAME.Task.LINKLIST_AppendToList", ::D2Game::GAME::Task::d2lua_ov_7871, 2, "vpp", "D2LinkNodeStrc|D2LinkNodeStrc"),
+    D2LUA_OV(7872, "D2Game.GAME.Task.TASK_UnlinkTaskFromList", ::D2Game::GAME::Task::d2lua_ov_7872, 2, "pp", "D2LinkNodeStrc|D2LinkNodeStrc"),
+    D2LUA_OV(7873, "D2Game.GAME.Task.TASK_GetTimestamp", ::D2Game::GAME::Task::d2lua_ov_7873, 2, "n", ""),
+    D2LUA_OV(7874, "D2Game.GAME.Task.TASK_EnterQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7874, 2, "pn", "D2TaskQueueSlotStrc"),
+    D2LUA_OV(7875, "D2Game.GAME.Task.TASK_LeaveQueueCriticalSection", ::D2Game::GAME::Task::d2lua_ov_7875, 2, "vp", "D2TaskQueueSlotStrc"),
+    D2LUA_OV(7876, "D2Game.GAME.Task.TASK_InsertTaskAtTimestamp", ::D2Game::GAME::Task::d2lua_ov_7876, 2, "vppn", "D2TaskQueueSlotStrc|D2TaskNodeStrc"),
+    D2LUA_OV(7877, "D2Game.GAME.Task.TASK_MoveTasksToSlotAndLinkSlot", ::D2Game::GAME::Task::d2lua_ov_7877, 2, "vp", "D2TaskQueueSlotStrc"),
+    D2LUA_OV(7878, "D2Game.GAME.Task.TASK_GameTickCallback", ::D2Game::GAME::Task::d2lua_ov_7878, 2, "vnp", "D2TaskNodeStrc"),
+    D2LUA_OV(7879, "D2Game.GAME.Task.thunk_QueryPerformanceFrequency_B", ::D2Game::GAME::Task::d2lua_ov_7879, 2, "v", ""),
+    D2LUA_OV(7880, "D2Game.GAME.Task.TASK_FreeAllSlots", ::D2Game::GAME::Task::d2lua_ov_7880, 2, "v", ""),
+    D2LUA_OV(7881, "D2Game.GAME.Task.TASK_Nop_Unref_00564940", ::D2Game::GAME::Task::d2lua_ov_7881, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7882, "D2Game.GAME.Task.TASK_AllocateTaskQueue", ::D2Game::GAME::Task::d2lua_ov_7882, 2, "n", ""),
+    D2LUA_OV(7883, "D2Game.GAME.Task.TASK_EnqueueGameTask", ::D2Game::GAME::Task::d2lua_ov_7883, 2, "npnn", "D2TaskNodeStrc"),
+    D2LUA_OV(7884, "D2Game.GAME.Task.TASK_DequeueReadyTask", ::D2Game::GAME::Task::d2lua_ov_7884, 2, "nnp", "D2TaskNodeStrc"),
+    D2LUA_OV(7885, "D2Game.GAME.Task.TASK_Dispatch", ::D2Game::GAME::Task::d2lua_ov_7885, 2, "vnp", "D2TaskNodeStrc"),
+    D2LUA_OV(7886, "D2Game.GAME.Task.TASK_ReturnTrue", ::D2Game::GAME::Task::d2lua_ov_7886, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(7887, "D2Game.GAME.Task.TASK_Nop", ::D2Game::GAME::Task::d2lua_ov_7887, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7888, "D2Game.GAME.Task.StaticInit_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7888, 2, "v", ""),
 #if !D2_MAC_CARBON
-    D2LUA_OV(7861, "D2Game.GAME.Task.StaticInit_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7861, 2, "v", ""),
+    D2LUA_OV(7889, "D2Game.GAME.Task.StaticInit_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7889, 2, "v", ""),
 #endif
-    D2LUA_OV(7862, "D2Game.GAME.Task.StaticFini_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7862, 2, "v", ""),
+    D2LUA_OV(7890, "D2Game.GAME.Task.StaticFini_CriticalSection_0088caa8", ::D2Game::GAME::Task::d2lua_ov_7890, 2, "v", ""),
 #if !D2_MAC_CARBON
-    D2LUA_OV(7863, "D2Game.GAME.Task.StaticFini_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7863, 2, "v", ""),
+    D2LUA_OV(7891, "D2Game.GAME.Task.StaticFini_aTaskQueueCriticalSections", ::D2Game::GAME::Task::d2lua_ov_7891, 2, "v", ""),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

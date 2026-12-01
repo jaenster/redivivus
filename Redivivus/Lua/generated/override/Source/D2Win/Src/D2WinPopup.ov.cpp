@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12800 = &D2WINPOPUP_Destroy; }
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12801 = &D2WINPOPUP_IsActiveAndVisible; }
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12802 = &D2WINPOPUP_AddMessage; }
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12803 = &D2WINPOPUP_HandleClick; }
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12804 = static_cast<BOOL (__fastcall *)(::D2WinPopup *)>(&DrawEx); }
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12805 = static_cast<BOOL (__fastcall *)(::D2WinPopup *)>(&Draw); }
-namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12806 = &D2WinPopup; }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12828 = &D2WINPOPUP_Destroy; }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12829 = &D2WINPOPUP_IsActiveAndVisible; }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12830 = &D2WINPOPUP_AddMessage; }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12831 = &D2WINPOPUP_HandleClick; }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12832 = static_cast<BOOL (__fastcall *)(::D2WinPopup *)>(&DrawEx); }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12833 = static_cast<BOOL (__fastcall *)(::D2WinPopup *)>(&Draw); }
+namespace D2Win::Src::D2WinPopup { constexpr auto d2lua_ov_12834 = &D2WinPopup; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_Destroy", ::D2Win::Src::D2WinPopup::d2lua_ov_12800, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_IsActiveAndVisible", ::D2Win::Src::D2WinPopup::d2lua_ov_12801, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_AddMessage", ::D2Win::Src::D2WinPopup::d2lua_ov_12802, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_HandleClick", ::D2Win::Src::D2WinPopup::d2lua_ov_12803, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.DrawEx", ::D2Win::Src::D2WinPopup::d2lua_ov_12804, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.Draw", ::D2Win::Src::D2WinPopup::d2lua_ov_12805, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WinPopup", ::D2Win::Src::D2WinPopup::d2lua_ov_12806, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_Destroy", ::D2Win::Src::D2WinPopup::d2lua_ov_12828, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_IsActiveAndVisible", ::D2Win::Src::D2WinPopup::d2lua_ov_12829, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_AddMessage", ::D2Win::Src::D2WinPopup::d2lua_ov_12830, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WINPOPUP_HandleClick", ::D2Win::Src::D2WinPopup::d2lua_ov_12831, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.DrawEx", ::D2Win::Src::D2WinPopup::d2lua_ov_12832, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.Draw", ::D2Win::Src::D2WinPopup::d2lua_ov_12833, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPopup.D2WinPopup", ::D2Win::Src::D2WinPopup::d2lua_ov_12834, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12800, "D2Win.Src.D2WinPopup.D2WINPOPUP_Destroy", ::D2Win::Src::D2WinPopup::d2lua_ov_12800, 4, "n", ""),
-    D2LUA_OV(12801, "D2Win.Src.D2WinPopup.D2WINPOPUP_IsActiveAndVisible", ::D2Win::Src::D2WinPopup::d2lua_ov_12801, 4, "n", ""),
-    D2LUA_OV(12802, "D2Win.Src.D2WinPopup.D2WINPOPUP_AddMessage", ::D2Win::Src::D2WinPopup::d2lua_ov_12802, 4, "np", "D2WinPopupEntry"),
-    D2LUA_OV(12803, "D2Win.Src.D2WinPopup.D2WINPOPUP_HandleClick", ::D2Win::Src::D2WinPopup::d2lua_ov_12803, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12804, "D2Win.Src.D2WinPopup.DrawEx", ::D2Win::Src::D2WinPopup::d2lua_ov_12804, 4, "np", "D2WinPopup"),
-    D2LUA_OV(12805, "D2Win.Src.D2WinPopup.Draw", ::D2Win::Src::D2WinPopup::d2lua_ov_12805, 4, "np", "D2WinPopup"),
-    D2LUA_OV(12806, "D2Win.Src.D2WinPopup.D2WinPopup", ::D2Win::Src::D2WinPopup::d2lua_ov_12806, 4, "v", ""),
+    D2LUA_OV(12828, "D2Win.Src.D2WinPopup.D2WINPOPUP_Destroy", ::D2Win::Src::D2WinPopup::d2lua_ov_12828, 4, "n", ""),
+    D2LUA_OV(12829, "D2Win.Src.D2WinPopup.D2WINPOPUP_IsActiveAndVisible", ::D2Win::Src::D2WinPopup::d2lua_ov_12829, 4, "n", ""),
+    D2LUA_OV(12830, "D2Win.Src.D2WinPopup.D2WINPOPUP_AddMessage", ::D2Win::Src::D2WinPopup::d2lua_ov_12830, 4, "np", "D2WinPopupEntry"),
+    D2LUA_OV(12831, "D2Win.Src.D2WinPopup.D2WINPOPUP_HandleClick", ::D2Win::Src::D2WinPopup::d2lua_ov_12831, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12832, "D2Win.Src.D2WinPopup.DrawEx", ::D2Win::Src::D2WinPopup::d2lua_ov_12832, 4, "np", "D2WinPopup"),
+    D2LUA_OV(12833, "D2Win.Src.D2WinPopup.Draw", ::D2Win::Src::D2WinPopup::d2lua_ov_12833, 4, "np", "D2WinPopup"),
+    D2LUA_OV(12834, "D2Win.Src.D2WinPopup.D2WinPopup", ::D2Win::Src::D2WinPopup::d2lua_ov_12834, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinPopup = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

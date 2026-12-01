@@ -44,6 +44,20 @@
       ]
     },
     {
+      "name": "QUESTLOG_FindQuestIndexByQuestId",
+      "address": "004a1930",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a1930"
+        }
+      ],
+      "namespace": "D2Client::UI::QuestLog",
+      "calledFunctions": [
+        "QUESTLOG_FindQuestIndexByQuestId"
+      ]
+    },
+    {
       "name": "QUESTLOG_PopulateQuestEntry",
       "address": "004a1950",
       "lines": [
@@ -796,6 +810,20 @@
         "QUESTLOG_ResetQuestSelections"
       ],
       "dh": "ad161e99"
+    },
+    {
+      "name": "QUESTLOG_GetQuestIdByIcon",
+      "address": "004a3070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a3070"
+        }
+      ],
+      "namespace": "D2Client::UI::QuestLog",
+      "calledFunctions": [
+        "QUESTLOG_GetQuestIdByIcon"
+      ]
     },
     {
       "name": "QUESTLOG_PlayLevelUpCinematic",

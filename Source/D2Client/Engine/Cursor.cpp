@@ -172,6 +172,12 @@ static int32_t UI_GetCursorMaxFrames(int32_t nCursorIndex) {
     return CursorData[nCursorIndex].nMaxFrames << 8;
 }
 
+// Switches the cursor to another entry of the cursor table, from its first frame.
+static void CURSOR_SetCursorDataIndex(int32_t nIndex) {
+    nCursorDataIndex = nIndex;
+    gCursorAnimationFrame = 0;
+}
+
 void __stdcall UI_HandleCursorMouseDown(D2UIMouseMsgStrc * pMsg)
 {
     if (pMsg->nWParam == 2) {
@@ -600,6 +606,8 @@ void __stdcall UI_HandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 0;
     pMsg->dwResult = 0;
 }
+
+static void * keep_00467ee0 = (0 ? (CURSOR_SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Cursor
 

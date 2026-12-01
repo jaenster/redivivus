@@ -868,6 +868,34 @@
       ]
     },
     {
+      "name": "GFX_ClearPlayerGfxComponents",
+      "address": "0046ea80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0046ea80"
+        }
+      ],
+      "namespace": "D2Client::Engine::Gfx",
+      "calledFunctions": [
+        "GFX_ClearPlayerGfxComponents"
+      ]
+    },
+    {
+      "name": "GFX_ClearMonsterGfxComponents",
+      "address": "0046eaa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0046eaa0"
+        }
+      ],
+      "namespace": "D2Client::Engine::Gfx",
+      "calledFunctions": [
+        "GFX_ClearMonsterGfxComponents"
+      ]
+    },
+    {
       "name": "GFX_FreeAllGfxInfoEntries",
       "address": "0046eac0",
       "lines": [
@@ -902,6 +930,20 @@
           "pUnit",
           "EAX:4"
         ]
+      ]
+    },
+    {
+      "name": "GFX_ClearObjectGfxComponents",
+      "address": "0046eb50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0046eb50"
+        }
+      ],
+      "namespace": "D2Client::Engine::Gfx",
+      "calledFunctions": [
+        "GFX_ClearObjectGfxComponents"
       ]
     },
     {
@@ -1297,6 +1339,20 @@
           "pParticle",
           "EDX:4"
         ]
+      ]
+    },
+    {
+      "name": "GFX_CanUnitShowOverlays",
+      "address": "0046f090",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0046f090"
+        }
+      ],
+      "namespace": "D2Client::Engine::Gfx",
+      "calledFunctions": [
+        "GFX_CanUnitShowOverlays"
       ]
     },
     {

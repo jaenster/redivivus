@@ -1218,6 +1218,18 @@ static uint32_t __stdcall CUNIT_IsItemInAnyInventory(D2UnitStrc * pExcludeUnit, 
     return 0;
 }
 
+// The life and mana steal overlays come with their own sound.
+static inline void CUNIT_PlayOverlaySound(D2UnitStrc * pUnit, eOverlayId eOverlay) {
+    switch (eOverlay) {
+      case OVERLAY_steallife:
+        Sound::SOUND_PlaySound(SOUND_EXPLOSION_MEDIUM_3, pUnit, 0, 0, 0);
+        break;
+      case OVERLAY_stealmana:
+        Sound::SOUND_PlaySound(SOUND_EXPLOSION_LARGE_1, pUnit, 0, 0, 0);
+        break;
+    }
+}
+
 // @wasnamed MonsterDiedTrigger
 // @basis behaviour-confirmed and caller-corroborated. The old name was wrong in both halves and was flagged by the preceding pass. Body: null-check, then GFX_AddOverlayToUnit(pUnit, eOverlay, type, 0, nDuration, 0,0,0) with type 1 when nDuration > 0 and type 2 (engine default duration) otherwise, plus a fixed sound for OVERLAY_steallife and OVERLAY_stealmana. Nothing counts, reports or reacts to a death, and the subject is a plain D2UnitStrc, not a monster - MonsterMessage passes non-monster units through five of the six call sites' shared path.
 // "UnitDoOverlay" is a descriptive name taken from the Blizzard packet verb SCMD_UNIT_DOOVERLAY, which names opcode 0x11, whose handler NET_D2GS_CLIENT_Incoming0x11_UnitDoOverlay (0045d11c) is one of this function's six callers.
@@ -1233,18 +1245,7 @@ void __fastcall UnitDoOverlay(D2UnitStrc * pUnit, eOverlayId eOverlay, uint32_t 
       Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 2, 0, nDuration, 0, 0, 0);
     }
 
-    switch (eOverlay) {
-      case OVERLAY_steallife:
-        {
-          Sound::SOUND_PlaySound(SOUND_EXPLOSION_MEDIUM_3, pUnit, 0, 0, 0);
-          break;
-        }
-      case OVERLAY_stealmana:
-        {
-          Sound::SOUND_PlaySound(SOUND_EXPLOSION_LARGE_1, pUnit, 0, 0, 0);
-          return;
-        }
-    }
+    CUNIT_PlayOverlaySound(pUnit, eOverlay);
 }
 
 using ::D2Common::Units::GetGUIDInline;
@@ -2817,6 +2818,7 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     } while (true);
 }
 
+static void * keep_00464e20 = (0 ? (CUNIT_PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
 static void * keep_004667f0 = (0 ? (ROOM_SpawnPresetUnitAtCoords(*(D2RoomStrc * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::CUnit

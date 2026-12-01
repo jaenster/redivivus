@@ -58,6 +58,34 @@
       ]
     },
     {
+      "name": "GetSkillNameDescription",
+      "address": "004e6d40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004e6d40"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "GetSkillNameDescription"
+      ]
+    },
+    {
+      "name": "GetSkillShortDescription",
+      "address": "004e6d90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004e6d90"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "GetSkillShortDescription"
+      ]
+    },
+    {
       "name": "GetSkillLongDescription",
       "address": "004e6de0",
       "lines": [
@@ -105,6 +133,20 @@
           "eSkillId",
           "EAX:4"
         ]
+      ]
+    },
+    {
+      "name": "SKILLDESC_ApplyAiCurseDivisor",
+      "address": "004e6e80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004e6e80"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "SKILLDESC_ApplyAiCurseDivisor"
       ]
     },
     {
@@ -631,6 +673,20 @@
           "nDivisor",
           "EBX:4"
         ]
+      ]
+    },
+    {
+      "name": "SKILLDESC_AppendStringLine",
+      "address": "004e7900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004e7900"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "SKILLDESC_AppendStringLine"
       ]
     },
     {
@@ -1222,6 +1278,20 @@
           "wszText",
           "EDI:4"
         ]
+      ]
+    },
+    {
+      "name": "SKILLDESC_AppendLongDescription",
+      "address": "004e83b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004e83b0"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "SKILLDESC_AppendLongDescription"
       ]
     },
     {
@@ -5040,6 +5110,20 @@
       ]
     },
     {
+      "name": "SKILLDESC_IsSkillGrantedOnly",
+      "address": "004ed530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ed530"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "SKILLDESC_IsSkillGrantedOnly"
+      ]
+    },
+    {
       "name": "SKILLDESC_DrawSkillInfo",
       "address": "004ed570",
       "lines": [
@@ -5202,6 +5286,20 @@
           "wszText",
           "EBX:4"
         ]
+      ]
+    },
+    {
+      "name": "SKILLDESC_FormatValueWithPlusSign",
+      "address": "004edc30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004edc30"
+        }
+      ],
+      "namespace": "D2Client::UI::SkillDesc",
+      "calledFunctions": [
+        "SKILLDESC_FormatValueWithPlusSign"
       ]
     },
     {

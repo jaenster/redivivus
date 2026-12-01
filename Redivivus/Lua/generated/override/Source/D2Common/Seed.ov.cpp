@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Seed { constexpr auto d2lua_ov_6431 = &RNG_GetRandomInRange; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6432 = &GetSeed_nSeedLow_Unref_0060dcf0; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6433 = &UNIT_GetModuloFromSeed; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6434 = &SEED_GetTime32; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6435 = &SEED_GenerateRandomSeed; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6436 = &SEED_InitDefault; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6437 = &InitSeed_Param_666; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6438 = &RANDOM_RandomNumberSelector; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6439 = &GetSeed_nSeedLow; }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6440 = static_cast<void (__fastcall *)(D2SeedStrc *, uint32_t, uint32_t)>(&SetSeed); }
-namespace D2Common::Seed { constexpr auto d2lua_ov_6441 = static_cast<void (__fastcall *)(D2SeedStrc *, uint32_t *, uint32_t *)>(&GetSeed); }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6459 = &RNG_GetRandomInRange; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6460 = &GetSeed_nSeedLow_Unref_0060dcf0; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6461 = &UNIT_GetModuloFromSeed; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6462 = &SEED_GetTime32; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6463 = &SEED_GenerateRandomSeed; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6464 = &SEED_InitDefault; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6465 = &InitSeed_Param_666; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6466 = &RANDOM_RandomNumberSelector; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6467 = &GetSeed_nSeedLow; }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6468 = static_cast<void (__fastcall *)(D2SeedStrc *, uint32_t, uint32_t)>(&SetSeed); }
+namespace D2Common::Seed { constexpr auto d2lua_ov_6469 = static_cast<void (__fastcall *)(D2SeedStrc *, uint32_t *, uint32_t *)>(&GetSeed); }
 
-D2LUA_OV_CHECK("D2Common.Seed.RNG_GetRandomInRange", ::D2Common::Seed::d2lua_ov_6431, "npn");
-D2LUA_OV_CHECK("D2Common.Seed.GetSeed_nSeedLow_Unref_0060dcf0", ::D2Common::Seed::d2lua_ov_6432, "np");
-D2LUA_OV_CHECK("D2Common.Seed.UNIT_GetModuloFromSeed", ::D2Common::Seed::d2lua_ov_6433, "npn");
-D2LUA_OV_CHECK("D2Common.Seed.SEED_GetTime32", ::D2Common::Seed::d2lua_ov_6434, "np");
-D2LUA_OV_CHECK("D2Common.Seed.SEED_GenerateRandomSeed", ::D2Common::Seed::d2lua_ov_6435, "nn");
-D2LUA_OV_CHECK("D2Common.Seed.SEED_InitDefault", ::D2Common::Seed::d2lua_ov_6436, "vp");
-D2LUA_OV_CHECK("D2Common.Seed.InitSeed_Param_666", ::D2Common::Seed::d2lua_ov_6437, "vpn");
-D2LUA_OV_CHECK("D2Common.Seed.RANDOM_RandomNumberSelector", ::D2Common::Seed::d2lua_ov_6438, "npn");
-D2LUA_OV_CHECK("D2Common.Seed.GetSeed_nSeedLow", ::D2Common::Seed::d2lua_ov_6439, "np");
-D2LUA_OV_CHECK("D2Common.Seed.SetSeed", ::D2Common::Seed::d2lua_ov_6440, "vpnn");
-D2LUA_OV_CHECK("D2Common.Seed.GetSeed", ::D2Common::Seed::d2lua_ov_6441, "vppp");
+D2LUA_OV_CHECK("D2Common.Seed.RNG_GetRandomInRange", ::D2Common::Seed::d2lua_ov_6459, "npn");
+D2LUA_OV_CHECK("D2Common.Seed.GetSeed_nSeedLow_Unref_0060dcf0", ::D2Common::Seed::d2lua_ov_6460, "np");
+D2LUA_OV_CHECK("D2Common.Seed.UNIT_GetModuloFromSeed", ::D2Common::Seed::d2lua_ov_6461, "npn");
+D2LUA_OV_CHECK("D2Common.Seed.SEED_GetTime32", ::D2Common::Seed::d2lua_ov_6462, "np");
+D2LUA_OV_CHECK("D2Common.Seed.SEED_GenerateRandomSeed", ::D2Common::Seed::d2lua_ov_6463, "nn");
+D2LUA_OV_CHECK("D2Common.Seed.SEED_InitDefault", ::D2Common::Seed::d2lua_ov_6464, "vp");
+D2LUA_OV_CHECK("D2Common.Seed.InitSeed_Param_666", ::D2Common::Seed::d2lua_ov_6465, "vpn");
+D2LUA_OV_CHECK("D2Common.Seed.RANDOM_RandomNumberSelector", ::D2Common::Seed::d2lua_ov_6466, "npn");
+D2LUA_OV_CHECK("D2Common.Seed.GetSeed_nSeedLow", ::D2Common::Seed::d2lua_ov_6467, "np");
+D2LUA_OV_CHECK("D2Common.Seed.SetSeed", ::D2Common::Seed::d2lua_ov_6468, "vpnn");
+D2LUA_OV_CHECK("D2Common.Seed.GetSeed", ::D2Common::Seed::d2lua_ov_6469, "vppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6431, "D2Common.Seed.RNG_GetRandomInRange", ::D2Common::Seed::d2lua_ov_6431, 6, "npn", "D2SeedStrc"),
-    D2LUA_OV(6432, "D2Common.Seed.GetSeed_nSeedLow_Unref_0060dcf0", ::D2Common::Seed::d2lua_ov_6432, 6, "np", "D2SeedStrc"),
-    D2LUA_OV(6433, "D2Common.Seed.UNIT_GetModuloFromSeed", ::D2Common::Seed::d2lua_ov_6433, 6, "npn", "D2SeedStrc"),
-    D2LUA_OV(6434, "D2Common.Seed.SEED_GetTime32", ::D2Common::Seed::d2lua_ov_6434, 6, "np", "__time32_t"),
-    D2LUA_OV(6435, "D2Common.Seed.SEED_GenerateRandomSeed", ::D2Common::Seed::d2lua_ov_6435, 6, "nn", ""),
-    D2LUA_OV(6436, "D2Common.Seed.SEED_InitDefault", ::D2Common::Seed::d2lua_ov_6436, 6, "vp", "D2SeedStrc"),
-    D2LUA_OV(6437, "D2Common.Seed.InitSeed_Param_666", ::D2Common::Seed::d2lua_ov_6437, 6, "vpn", "D2SeedStrc"),
-    D2LUA_OV(6438, "D2Common.Seed.RANDOM_RandomNumberSelector", ::D2Common::Seed::d2lua_ov_6438, 6, "npn", "D2SeedStrc"),
-    D2LUA_OV(6439, "D2Common.Seed.GetSeed_nSeedLow", ::D2Common::Seed::d2lua_ov_6439, 6, "np", "D2SeedStrc"),
-    D2LUA_OV(6440, "D2Common.Seed.SetSeed", ::D2Common::Seed::d2lua_ov_6440, 6, "vpnn", "D2SeedStrc"),
-    D2LUA_OV(6441, "D2Common.Seed.GetSeed", ::D2Common::Seed::d2lua_ov_6441, 6, "vppp", "D2SeedStrc|uint32_t|uint32_t"),
+    D2LUA_OV(6459, "D2Common.Seed.RNG_GetRandomInRange", ::D2Common::Seed::d2lua_ov_6459, 6, "npn", "D2SeedStrc"),
+    D2LUA_OV(6460, "D2Common.Seed.GetSeed_nSeedLow_Unref_0060dcf0", ::D2Common::Seed::d2lua_ov_6460, 6, "np", "D2SeedStrc"),
+    D2LUA_OV(6461, "D2Common.Seed.UNIT_GetModuloFromSeed", ::D2Common::Seed::d2lua_ov_6461, 6, "npn", "D2SeedStrc"),
+    D2LUA_OV(6462, "D2Common.Seed.SEED_GetTime32", ::D2Common::Seed::d2lua_ov_6462, 6, "np", "__time32_t"),
+    D2LUA_OV(6463, "D2Common.Seed.SEED_GenerateRandomSeed", ::D2Common::Seed::d2lua_ov_6463, 6, "nn", ""),
+    D2LUA_OV(6464, "D2Common.Seed.SEED_InitDefault", ::D2Common::Seed::d2lua_ov_6464, 6, "vp", "D2SeedStrc"),
+    D2LUA_OV(6465, "D2Common.Seed.InitSeed_Param_666", ::D2Common::Seed::d2lua_ov_6465, 6, "vpn", "D2SeedStrc"),
+    D2LUA_OV(6466, "D2Common.Seed.RANDOM_RandomNumberSelector", ::D2Common::Seed::d2lua_ov_6466, 6, "npn", "D2SeedStrc"),
+    D2LUA_OV(6467, "D2Common.Seed.GetSeed_nSeedLow", ::D2Common::Seed::d2lua_ov_6467, 6, "np", "D2SeedStrc"),
+    D2LUA_OV(6468, "D2Common.Seed.SetSeed", ::D2Common::Seed::d2lua_ov_6468, 6, "vpnn", "D2SeedStrc"),
+    D2LUA_OV(6469, "D2Common.Seed.GetSeed", ::D2Common::Seed::d2lua_ov_6469, 6, "vppp", "D2SeedStrc|uint32_t|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Seed = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

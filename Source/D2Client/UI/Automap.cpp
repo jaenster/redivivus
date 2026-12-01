@@ -495,6 +495,12 @@ int32_t __fastcall AUTOMAP_SetPartyNames(int32_t nAutoMapPartyNames) {
     return nAutoMapPartyNames;
 }
 
+// Takes the automap scroll off a point.
+static void AUTOMAP_SubtractScroll(int * pX, int * pY) {
+    *pX -= nAutoMapScrollX;
+    *pY -= nAutoMapScrollY;
+}
+
 inline void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pNode = *ppRootNode;
     if (!pNode) {
@@ -3014,6 +3020,8 @@ void __stdcall AUTOMAP_Draw() {
 BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
     return ::D2Client::UI::Automap::AUTOMAP_GetParty();
 }
+
+static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Automap
 

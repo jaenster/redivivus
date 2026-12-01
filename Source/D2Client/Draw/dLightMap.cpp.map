@@ -32,6 +32,20 @@
       ]
     },
     {
+      "name": "LIGHTMAP_GetLightUnit",
+      "address": "00474120",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00474120"
+        }
+      ],
+      "namespace": "D2Client::Draw::LightMap",
+      "calledFunctions": [
+        "LIGHTMAP_GetLightUnit"
+      ]
+    },
+    {
       "name": "LIGHTMAP_ToggleColorEnabled",
       "address": "00474140",
       "lines": [
@@ -533,6 +547,20 @@
           "pLightMap",
           "ESI:4"
         ]
+      ]
+    },
+    {
+      "name": "LIGHTMAP_GetCellCollision",
+      "address": "00474a30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00474a30"
+        }
+      ],
+      "namespace": "D2Client::Draw::LightMap",
+      "calledFunctions": [
+        "LIGHTMAP_GetCellCollision"
       ]
     },
     {

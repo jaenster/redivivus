@@ -950,6 +950,18 @@ void __stdcall CLIENT_BossDeath_Baal() {
     UNIT::Missile::CastAttack(pPlayerUnit_lcl, MISSILE_BaalfxControl, nX, nY, SKILL_Attack, 1);
 }
 
+// The red light of Diablo's spawn in the River of Flame, while it is lit.
+static inline int CLIENT_GetDiabloSpawnLightIntensity(char * pRed, char * pGreen, char * pBlue) {
+    if (gnDiabloSpawnLightActive && gnDiabloSpawnLightTimer == -1) {
+      *pRed = -1;
+      *pGreen = 64;
+      *pBlue = 48;
+      return 160;
+    }
+
+    return 0;
+}
+
 int __stdcall CLIENT_GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8_t * pBlue) {
     float fVar1;
     int nTimerTick;
@@ -981,14 +993,7 @@ int __fastcall ROOM_GetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * p
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_DenOfEvil) {
       if (eLevelId >= LEVEL_RiverOfFlame && eLevelId <= LEVEL_RiverOfFlame + 0x1) {
-        if (gnDiabloSpawnLightActive && gnDiabloSpawnLightTimer == -1) {
-          *pRed = -1;
-          *pGreen = 64;
-          *pBlue = 48;
-          return 160;
-        }
-
-        return 0;
+        return CLIENT_GetDiabloSpawnLightIntensity(pRed, pGreen, pBlue);
       }
 
       *pRed = gRoomLightPulse.nLightRoomRed;
@@ -2399,5 +2404,7 @@ void __fastcall WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0(D2WardenModuleSt
     Warden::WARDEN_FreeModuleLibraries(pWardenModule);
 }
 #endif
+
+static void * keep_0046bd20 = (0 ? (CLIENT_GetDiabloSpawnLightIntensity(*(char * *)0, *(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Source::ClientEngine
