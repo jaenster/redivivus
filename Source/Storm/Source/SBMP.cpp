@@ -220,78 +220,69 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
 // @sourcefile .\SOURCE\SBMP.CPP
 // Decodes a Targa file into a palette and pixel buffer.
 // Name from the PowerPC 1.13c Storm traceback table (static DecodeTgaFile @100078d0).
-static int __fastcall SBMP_DecodeTgaFile(D2MPQFileStrc * hFile, uint32_t * pWidth, void * palette, uint8_t * pixels, int nMaxPixelBytes, uint32_t * pHeight, uint32_t * pBpp) {
-    DWORD dwFileSize;
-    uint8_t* pSrcData;
-    uint32_t nIdFieldLen;
-    uint32_t nPaletteDataSize;
-    uint32_t nBytesRead;
-    uint32_t nBpp;
-    uint32_t nWidth;
-    uint32_t nHeight;
+static int __fastcall SBMP_DecodeTgaFile(D2MPQFileStrc * hFile, void * palette, uint8_t * pixels, uint32_t * pWidth, int nMaxPixelBytes, uint32_t * pHeight, uint32_t * pBpp) {
     D2TgaHeaderStrc sTgaHeader;
-    uint8_t abPalette[1024];
-    uint8_t* pPixelsOut = (uint8_t*)palette;
-    int nResult = SFile::SFileReadFile(hFile, &sTgaHeader, 0x12, &nBytesRead, (LPOVERLAPPED)0x0);
-    BOOL BVar1;
-    BVar1 = nResult && nBytesRead == 0x12 ? SBMP_ValidateTGAHeader((TGAHeaderStrc*)&sTgaHeader) : 0;
-    if (!BVar1) {
+    uint32_t nBytesRead;
+    if (!SFile::SFileReadFile(hFile, &sTgaHeader, sizeof(sTgaHeader), &nBytesRead, nullptr) || nBytesRead != sizeof(sTgaHeader)) {
+      return 0;
+    }
+    if (!SBMP_ValidateTGAHeader((TGAHeaderStrc*)&sTgaHeader)) {
       return 0;
     }
 
-    nWidth = (uint32_t)sTgaHeader.wWidth;
-    nHeight = (uint32_t)sTgaHeader.wHeight;
-    nBpp = (uint32_t)sTgaHeader.byPixelDepth;
-    if (sTgaHeader.byColorMapType != '\0') {
-      nPaletteDataSize = ((int)(sTgaHeader.byColorMapEntrySize + 7) >> 3) * (uint32_t)sTgaHeader.wColorMapLength;
+    uint32_t nWidth = sTgaHeader.wWidth;
+    uint32_t nHeight = sTgaHeader.wHeight;
+    uint32_t nBpp = sTgaHeader.byPixelDepth;
+    int nPaletteDataSize;
+    if (sTgaHeader.byColorMapType) {
+      nPaletteDataSize = (sTgaHeader.byColorMapEntrySize + 7) / 8 * sTgaHeader.wColorMapLength;
     } else {
       nPaletteDataSize = 0;
     }
+
+    int nImageSize;
     if (sTgaHeader.byImageType >= 9) {
-      nResult = 1;
+      nImageSize = 1;
     } else {
-      nResult = ((int)(nBpp + 7) >> 3) * nHeight * nWidth;
+      nImageSize = ((int)nBpp + 7) / 8 * nHeight * nWidth;
     }
 
-    nIdFieldLen = (uint32_t)sTgaHeader.byIdLength;
-    dwFileSize = SFile::SFileGetFileSize(hFile, (LPDWORD)0x0);
-    if (nIdFieldLen + nResult + 0x12 + nPaletteDataSize <= dwFileSize) {
-      if (pWidth) {
-        *pWidth = nWidth;
-      }
-      if (pHeight) {
-        *pHeight = nHeight;
-      }
-      if (pBpp) {
-        *pBpp = nBpp;
-      }
-
-      SFile::SFileSetFilePointer(hFile, nIdFieldLen, nullptr, 1);
-      if (pixels && sTgaHeader.byColorMapType != '\0') {
-        SFile::SFileReadFile(hFile, abPalette, nPaletteDataSize, nullptr, (LPOVERLAPPED)0x0);
-        BVar1 = SBMP_DecodeTGAPalette(&sTgaHeader, abPalette, nPaletteDataSize, (uint32_t*)pixels);
-        if (!BVar1) {
-          return 0;
-        }
-      }
-      if (pPixelsOut) {
-        dwFileSize = SFile::SFileGetFileSize(hFile, (LPDWORD)0x0);
-        nPaletteDataSize = dwFileSize + (-0x12 - (uint32_t)sTgaHeader.byIdLength - nPaletteDataSize);
-        pSrcData = (uint8_t*)SMem::SMemAlloc(nPaletteDataSize, ".\\SOURCE\\SBMP.CPP", 0x116, 0);
-        SFile::SFileReadFile(hFile, pSrcData, nPaletteDataSize, nullptr, (LPOVERLAPPED)0x0);
-        BVar1 = SBMP_DecodeTGAPixels(&sTgaHeader, pSrcData, nPaletteDataSize, pPixelsOut, nMaxPixelBytes);
-        if (!BVar1) {
-          SMem::SMemFree(pSrcData, ".\\SOURCE\\SBMP.CPP", 0x11d, 0);
-          return 0;
-        }
-
-        SMem::SMemFree(pSrcData, ".\\SOURCE\\SBMP.CPP", 0x120, 0);
-      }
-
-      return 1;
+    uint32_t nIdLength = sTgaHeader.byIdLength;
+    if (nIdLength + nImageSize + nPaletteDataSize + sizeof(sTgaHeader) > SFile::SFileGetFileSize(hFile, nullptr)) {
+      return 0;
     }
 
-    return 0;
+    if (pWidth) {
+      *pWidth = nWidth;
+    }
+    if (pHeight) {
+      *pHeight = nHeight;
+    }
+    if (pBpp) {
+      *pBpp = nBpp;
+    }
+
+    SFile::SFileSetFilePointer(hFile, nIdLength, nullptr, FILE_CURRENT);
+    if (palette && sTgaHeader.byColorMapType) {
+      uint8_t abPalette[0x400];
+      SFile::SFileReadFile(hFile, abPalette, nPaletteDataSize, nullptr, nullptr);
+      if (!SBMP_DecodeTGAPalette(&sTgaHeader, abPalette, nPaletteDataSize, (uint32_t*)palette)) {
+        return 0;
+      }
+    }
+
+    if (pixels) {
+      int nDataSize = SFile::SFileGetFileSize(hFile, nullptr) - sizeof(sTgaHeader) - sTgaHeader.byIdLength - nPaletteDataSize;
+      uint8_t* pSrcData = (uint8_t*)SMem::SMemAlloc(nDataSize, ".\\SOURCE\\SBMP.CPP", 0x116, 0);
+      SFile::SFileReadFile(hFile, pSrcData, nDataSize, nullptr, nullptr);
+      if (!SBMP_DecodeTGAPixels(&sTgaHeader, pSrcData, nDataSize, pixels, nMaxPixelBytes)) {
+        SMem::SMemFree(pSrcData, ".\\SOURCE\\SBMP.CPP", 0x11d, 0);
+        return 0;
+      }
+      SMem::SMemFree(pSrcData, ".\\SOURCE\\SBMP.CPP", 0x120, 0);
+    }
+
+    return 1;
 }
 
 static int __stdcall SBMP_LoadFromMemory(D2TgaHeaderStrc * pHeader, uint32_t dataSize, uint32_t * pPaletteOut, uint8_t * pixels, int nMaxPixelBytes, uint32_t * pWidth, uint32_t * pHeight, uint32_t * pBpp) {
@@ -1178,7 +1169,7 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
             }
           case 3:
             {
-              iReadResult = SBMP_DecodeTgaFile((D2MPQFileStrc*)pszPath, pnWidth, pPixels, (uint8_t*)pPalette, iReadResult, pnHeight, pnBpp);
+              iReadResult = SBMP_DecodeTgaFile((D2MPQFileStrc*)pszPath, pPalette, (uint8_t*)pPixels, pnWidth, iReadResult, pnHeight, pnBpp);
               SFile::SFileCloseFile((D2MPQFileStrc*)pszPath);
               return iReadResult;
             }
