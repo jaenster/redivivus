@@ -1321,80 +1321,36 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
 
 // 1.14d mac: 000d7b80
 static void QUESTLOG_SetActiveAct(int32_t nActIndex) {
-    BOOL bQuestCompleted;
-    eD2Quests eQuestId;
-    eD2QuestState eQuestState;
-    if (nActIndex >= 5) {
-      nActIndex = 0;
+    int32_t nAct = nActIndex;
+    if (nAct >= 5) {
+      nAct = 0;
     }
 
-    switch (nActIndex) {
-      case 1:
-        goto check_act2_access;
-      case 2:
-        break;
+    switch (nAct) {
       case 4:
-        eQuestState = QUESTSTATE_Completed;
-      eQuestId = QUEST_TerrorsEnd;
-      bQuestCompleted = D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, eQuestState);
-      if (!bQuestCompleted) {
-        nActIndex = 3;
-      }
-
+        if (!D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_TerrorsEnd, QUESTSTATE_Completed)) {
+          nAct = 3;
+        }
       case 3:
-        eQuestState = QUESTSTATE_Completed;
-      eQuestId = QUEST_AbleGoToAct4;
-      bQuestCompleted = D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, eQuestState);
-      if (!bQuestCompleted) {
-        nActIndex = 2;
-      }
-
-      break;
-      default:
-        gQuestLog.aQuestLogIconFrame[0] = 0;
-      gQuestLog.aQuestLogIconLastTick[0] = 0;
-      gQuestLog.aQuestLogIconFrame[1] = 0;
-      gQuestLog.aQuestLogIconLastTick[1] = 0;
-      gQuestLog.aQuestLogIconFrame[2] = 0;
-      gQuestLog.aQuestLogIconLastTick[2] = 0;
-      gQuestLog.aQuestLogIconFrame[3] = 0;
-      gQuestLog.aQuestLogIconLastTick[3] = 0;
-      gQuestLog.aQuestLogIconFrame[4] = 0;
-      gQuestLog.aQuestLogIconLastTick[4] = 0;
-      gQuestLog.aQuestLogIconFrame[5] = 0;
-      gQuestLog.aQuestLogIconLastTick[5] = 0;
-      gQuestLog.nQuestLogActiveAct_b = nActIndex;
-      gQuestLog.nQuestLogActiveAct = -1;
-      gQuestLog.nQuestLogSelectedIcon = -1;
-      return;
-    }
-
-    eQuestState = QUESTSTATE_Completed;
-    eQuestId = QUEST_AbleGoToAct3;
-    bQuestCompleted = D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, eQuestState);
-    if (!bQuestCompleted) {
-      nActIndex = 1;
-    }
-
-    check_act2_access:
-    eQuestState = QUESTSTATE_Completed;
-    eQuestId = QUEST_AbleGoToAct2;
-    bQuestCompleted = D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, eQuestState);
-    if (!bQuestCompleted) {
-      gQuestLog.nQuestLogActiveAct = -1;
-      gQuestLog.nQuestLogSelectedIcon = -1;
-      memset(gQuestLog.aQuestLogIconFrame, 0, 6 * sizeof(gQuestLog.aQuestLogIconFrame[0]));
-      memset(gQuestLog.aQuestLogIconLastTick, 0, 6 * sizeof(gQuestLog.aQuestLogIconLastTick[0]));
-      gQuestLog.nQuestLogActiveAct_b = 0;
-      return;
+        if (!D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_AbleGoToAct4, QUESTSTATE_Completed)) {
+          nAct = 2;
+        }
+      case 2:
+        if (!D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_AbleGoToAct3, QUESTSTATE_Completed)) {
+          nAct = 1;
+        }
+      case 1:
+        if (!D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_AbleGoToAct2, QUESTSTATE_Completed)) {
+          nAct = 0;
+        }
     }
 
     gQuestLog.nQuestLogActiveAct = -1;
     gQuestLog.nQuestLogSelectedIcon = -1;
-    memset(gQuestLog.aQuestLogIconFrame, 0, 6 * sizeof(gQuestLog.aQuestLogIconFrame[0]));
-    memset(gQuestLog.aQuestLogIconLastTick, 0, 6 * sizeof(gQuestLog.aQuestLogIconLastTick[0]));
-    gQuestLog.nQuestLogActiveAct_b = nActIndex;
-    return;
+    for (int i = 0; i < 6; i++) {
+      gQuestLog.aQuestLogIconLastTick[i] = gQuestLog.aQuestLogIconFrame[i] = 0;
+    }
+    gQuestLog.nQuestLogActiveAct_b = nAct;
 }
 
 // 1.14d mac: 000d80eb
