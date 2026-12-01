@@ -1181,23 +1181,30 @@ void __fastcall FormatAddressDebugString(D2CrashFrameStrc * pAddrInfo, D2FogAddr
 
 #if defined(_WIN32)
 void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, ::Report * pReport) {
-    char* pszLine;
-    uint32_t nLineLen;
-    D2FogDebugModuleEntryStrc* pModuleEntry;
     D2FogDebugModuleTableStrc sModuleTable;
-    char szLineBuffer[1024];
-    char cScanChar;
+    char szLine[1024];
     InitializeDebugInfoTable(&sModuleTable);
-    char bPsapiEnumOk = Engine::Application::DEBUG_EnumerateModulesViaPsapi((int*)&sModuleTable);
-    if (!(bool)bPsapiEnumOk) {
-      bool bToolhelpEnumOk;
-      bToolhelpEnumOk = Engine::Application::DEBUG_EnumerateModulesViaToolhelp32((int*)&sModuleTable);
-      if (!bToolhelpEnumOk) {
+    sModuleTable.nCount = 0;
+    if (!Engine::Application::DEBUG_EnumerateModulesViaPsapi((int*)&sModuleTable)) {
+      if (!Engine::Application::DEBUG_EnumerateModulesViaToolhelp32((int*)&sModuleTable)) {
         Engine::Application::DEBUG_EnumerateModulesViaPEB((int*)&sModuleTable);
       }
     }
 
-    qsort(sModuleTable.aEntries, 0, sizeof(D2FogDebugModuleEntryStrc), CompareUintDescending);
+    qsort(sModuleTable.aEntries, sModuleTable.nCount, sizeof(D2FogDebugModuleEntryStrc), CompareUintDescending);
+    for (uint32_t i = 0; i < sModuleTable.nCount; i++) {
+      FormatModuleDebugString(szLine, &sModuleTable.aEntries[i]);
+      size_t nLength = strlen(szLine);
+      if (nLength >= sizeof(szLine) - 1) {
+        szLine[sizeof(szLine) - 2] = '\n';
+        szLine[sizeof(szLine) - 1] = '\0';
+      } else {
+        szLine[nLength] = '\n';
+        szLine[nLength + 1] = '\0';
+      }
+
+      pOutputCallback(pReport, szLine);
+    }
 }
 #endif
 

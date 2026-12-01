@@ -52,6 +52,7 @@ start	end	name	tu	symbol	method	detail
 00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	Source/Fog/Debug	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap Debug.cpp.map
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	Source/Fog/Debug	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap Debug.cpp.map
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	Source/Fog/Debug	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
+00402c60	00402d52	Fog::Debug::FormatModuleDebugString	Source/Fog/Debug	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	Source/Fog/Debug	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap Debug.cpp.map
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	Source/Fog/Debug	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAUReport@@PAD@Z0@Z	sourcemap	sourcemap Debug.cpp.map
 00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	Source/Fog/Debug	?InitializeDebugInfoTable@Debug@Fog@@YAXPAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
