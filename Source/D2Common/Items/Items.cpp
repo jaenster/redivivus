@@ -3265,133 +3265,104 @@ uint32_t __stdcall ITEM_IsSocketable(D2UnitStrc * pUnit) {
 
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
 D2RuneTableStrc * __stdcall CalculateRunewordByItem(D2UnitStrc * pItem) {
-    int32_t _nSocketCount;
-    D2RunesTxtTableStrc* pRuneTable;
-    int nRuneSlot;
-    uint32_t bIsType;
-    int* pRuneEntry;
-    D2RuneTableStrc* runeTableRow;
-    int nItypeIdx;
-    short int* pTypeEntry;
-    int anSocketedClassIds[6];
-    D2RunesTxtTableStrc* pRuneTableHeader;
-    uint8_t nSocketCount;
-    int nRowIdx;
-    short int* nEtypeIdx;
-    /* This function loops trough the items and calculates which runeword it should
-                         be */ if (!pItem) {
-      return nullptr;
-    }
-    if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem && (uint32_t)(pItem->pUnitData.pUnitDataItem->eQuality - QUALITY_MAGIC) <= 5) {
+    if (!pItem) {
       return nullptr;
     }
 
-    D2ItemsTxt* pItemsTxt;
-    pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    if (GetTypeInline(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
+      switch (pItem->pUnitData.pUnitDataItem->eQuality) {
+      case QUALITY_MAGIC:
+      case QUALITY_SET:
+      case QUALITY_RARE:
+      case QUALITY_UNIQUE:
+      case QUALITY_CRAFTED:
+      case QUALITY_TAMPERED:
+        return nullptr;
+      default:
+        break;
+      }
+    }
+
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
     if (pItemsTxt->bQuest != '\0' || !pItem->pInventory) {
       return nullptr;
     }
 
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = INVENTORY::Inventory::INVENTORY_GetFirstItem(pItem->pInventory);
-    if (!pUnit_00) {
+    D2UnitStrc* pSocketNode = INVENTORY::Inventory::INVENTORY_GetFirstItem(pItem->pInventory);
+    if (!pSocketNode) {
       return nullptr;
     }
 
-    uint32_t nSocketedItemCount;
-    nSocketedItemCount = 0;
+    int anSocketedClassIds[6];
+    int nSocketedItemCount = 0;
     do {
-      D2UnitStrc* pSocketedItem;
-      pSocketedItem = INVENTORY::Inventory::GetCarriedItem(pUnit_00);
+      D2UnitStrc* pSocketedItem = INVENTORY::Inventory::GetCarriedItem(pSocketNode);
       if (!pSocketedItem) {
         return nullptr;
       }
 
-      anSocketedClassIds[nSocketedItemCount] = pSocketedItem->nClassId;
+      anSocketedClassIds[nSocketedItemCount] = Units::GetClassIdInline(pSocketedItem);
       nSocketedItemCount++;
-      pUnit_00 = INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit_00);
-    } while (pUnit_00);
+      pSocketNode = INVENTORY::Inventory::INVENTORY_GetNextItem(pSocketNode);
+    } while (pSocketNode);
 
-    uint32_t nFilledSocketCount;
-    nFilledSocketCount = nSocketedItemCount;
-    _nSocketCount = ITEM_GetSocketsCount(pItem);
-    if (_nSocketCount != nSocketedItemCount) {
+    int32_t nSocketCount = ITEM_GetSocketsCount(pItem);
+    if (nSocketCount != nSocketedItemCount) {
       return nullptr;
     }
 
-    pRuneTable = DATATBLS::ItemTbls::TXT_GetRuneTableSize();
+    D2RunesTxtTableStrc* pRuneTable = DATATBLS::ItemTbls::TXT_GetRuneTableSize();
     if (!pRuneTable) {
       return nullptr;
     }
 
-    nRowIdx = 0;
-    if (pRuneTable->nSize <= 0) {
-      return nullptr;
-    }
+    for (int nRowIdx = 0; nRowIdx < pRuneTable->nSize; nRowIdx++) {
+      D2RuneTableStrc* pRuneRow = (D2RuneTableStrc*)&pRuneTable->pTable[nRowIdx];
+      if (!pRuneRow->completed) {
+        continue;
+      }
 
-    pRuneTableHeader = pRuneTable;
-    do {
-      runeTableRow = (D2RuneTableStrc*)&pRuneTable->pTable[nRowIdx].name[0];
-      if (runeTableRow->completed != '\0') {
-        nRuneSlot = 0;
-        pRuneEntry = &runeTableRow->rune1;
-        do {
-          if (*pRuneEntry <= 0) {
-            break;
-          }
-          if ((int)nSocketedItemCount < nRuneSlot || anSocketedClassIds[nRuneSlot] != *pRuneEntry) {
-            goto next_runeword_row;
-          }
-
-          nRuneSlot++;
-          pRuneEntry++;
-        } while (nRuneSlot < 6);
-
-        if ((int)_nSocketCount <= nRuneSlot) {
-          nRuneSlot = 0;
-          pTypeEntry = &runeTableRow->etype1;
-          do {
-            if (!*pTypeEntry) {
-              break;
-            }
-
-            bIsType = ITEMS_IsA(pItem, (int)*pTypeEntry);
-            pRuneTable = pRuneTableHeader;
-            nSocketedItemCount = nFilledSocketCount;
-            if (bIsType) {
-              goto next_runeword_row;
-            }
-
-            nRuneSlot++;
-            pTypeEntry++;
-          } while (nRuneSlot < 3);
-
-          nItypeIdx = 0;
-          pTypeEntry = &runeTableRow->itype1;
-          do {
-            pRuneTable = pRuneTableHeader;
-            nSocketedItemCount = nFilledSocketCount;
-            if (!*pTypeEntry) {
-              break;
-            }
-
-            bIsType = ITEMS_IsA(pItem, (int)*pTypeEntry);
-            if (bIsType) {
-              return runeTableRow;
-            }
-
-            nItypeIdx++;
-            pTypeEntry++;
-            pRuneTable = pRuneTableHeader;
-            nSocketedItemCount = nFilledSocketCount;
-          } while (nItypeIdx < 6);
+      bool bMatch = true;
+      int nRuneSlot;
+      for (nRuneSlot = 0; nRuneSlot < 6; nRuneSlot++) {
+        int nRune = (&pRuneRow->rune1)[nRuneSlot];
+        if (nRune <= 0) {
+          break;
+        }
+        if (nSocketedItemCount < nRuneSlot || anSocketedClassIds[nRuneSlot] != nRune) {
+          bMatch = false;
+          break;
         }
       }
 
-      next_runeword_row:
-      ;
-      nRowIdx++;
-    } while (nRowIdx < pRuneTable->nSize);
+      if (!bMatch || nRuneSlot < nSocketCount) {
+        continue;
+      }
+
+      for (int nEtypeIdx = 0; nEtypeIdx < 3; nEtypeIdx++) {
+        short int nEtype = (&pRuneRow->etype1)[nEtypeIdx];
+        if (!nEtype) {
+          break;
+        }
+        if (ITEMS_IsA(pItem, nEtype)) {
+          bMatch = false;
+          break;
+        }
+      }
+      if (!bMatch) {
+        continue;
+      }
+
+      for (int nItypeIdx = 0; nItypeIdx < 6; nItypeIdx++) {
+        short int nItype = (&pRuneRow->itype1)[nItypeIdx];
+        if (!nItype) {
+          break;
+        }
+        if (ITEMS_IsA(pItem, nItype)) {
+          return pRuneRow;
+        }
+      }
+    }
 
     return nullptr;
 }
