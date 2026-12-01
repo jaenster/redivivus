@@ -90,25 +90,23 @@ void __stdcall RENDERER_D3D_InitSmackerVertexBuffer() {
 }
 
 int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
-    int nSurfaceOffset = 0;
-    do {
-      BOOL bSurfaceCreated;
-      RENDERER_D3D_CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[nSurfaceOffset], &gpD3DSmackerSystemTexture0[nSurfaceOffset], 0x100, 0x40);
-      if (!gpD3DSmackerSystemSurface0[nSurfaceOffset]) {
+    for (int i = 0; i < 2; ++i) {
+      RENDERER_D3D_CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
+      if (!gpD3DSmackerSystemSurface0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
       }
-      if (!gpD3DSmackerSystemTexture0[nSurfaceOffset]) {
+      if (!gpD3DSmackerSystemTexture0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
         exit(-1);
       }
 
-      bSurfaceCreated = RENDERER_D3D_CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[nSurfaceOffset], (void**)&gpD3DSmackerVideoTexture0[nSurfaceOffset], 0x100, 0x40);
-      if (!gpD3DSmackerVideoSurface0[nSurfaceOffset]) {
+      const BOOL bSurfaceCreated = RENDERER_D3D_CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
+      if (!gpD3DSmackerVideoSurface0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
         exit(-1);
       }
-      if (!gpD3DSmackerVideoTexture0[nSurfaceOffset]) {
+      if (!gpD3DSmackerVideoTexture0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
@@ -116,12 +114,9 @@ int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
         exit(-1);
       }
+    }
 
-      nSurfaceOffset++;
-      if (nSurfaceOffset >= 2) {
-        return nParam + 0x10000;
-      }
-    } while (true);
+    return nParam + 0x10000;
 }
 
 void __stdcall RENDERER_D3D_ReleaseSmackerBuffer() {
