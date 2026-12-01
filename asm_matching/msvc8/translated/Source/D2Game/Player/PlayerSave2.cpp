@@ -1646,83 +1646,50 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
     0x19
 }; D2_STATIC_GUARD(gdwPlayerSaveVersion, "D2Game::PLAYER::PlayerSave2::PLAYERSAVE_LoadModernFormat::gdwPlayerSaveVersion");
 
+    uint8_t* pReadPos = (uint8_t*)pSaveHeader;
+    uint8_t* pBufEnd = (uint8_t*)pSaveHeader + nSaveDataOffset;
+    D2UnitStrc* pUnit = nullptr;
+    *ppUnit = nullptr;
     int nLoadError;
     int nSavedHitpoints;
     int nSavedMana;
-    D2UnitStrc* pMerc;
-    D2RoomStrc* pRoom;
-    bool bIsFatalError;
-    int nSubError;
-    uint32_t dwFileVersion;
-    eD2UnitType eUnitType;
-    D2SaveFileHeaderStrc* pReadPos;
-    pReadPos = pSaveHeader;
-    D2SaveFileHeaderStrc* pBufEnd;
-    pBufEnd = (D2SaveFileHeaderStrc*)(pSaveHeader->szCharacterName + (nSaveDataOffset - 0x14));
-    D2UnitStrc* pUnit;
-    pUnit = 0;
-    *ppUnit = 0;
-    D2ClientStrc* pClientSaved;
-    pClientSaved = pClient;
     if (!pClient) {
       nLoadError = 3;
-      goto return_load_error;
-    }
-
-    nLoadError = PLAYERSAVE_ParseHeaderAndCreateUnit(pGame, pClient, &pReadPos, pBufEnd, ppUnit);
-    if (nLoadError) {
-      uint32_t nNewCharError;
-      if (nLoadError == 2) {
-        if (pReadPos == pBufEnd) {
-          nNewCharError = PLAYERSAVE_CreateNewCharacter(pClientSaved, pGame, ppUnit);
-          return nNewCharError;
-        }
-
-        goto return_load_error;
-      }
-
-      bIsFatalError = nLoadError < 0;
     } else {
-      dwFileVersion = pSaveHeader->dwFileVersion;
-      pUnit = *ppUnit;
-      nLoadError = PLRSAVE_ReadQuestsFromBuffer(pGame, pUnit, (int**)&pReadPos, (int*)pBufEnd, dwFileVersion);
-      bIsFatalError = nLoadError < 0;
-      if (!nLoadError) {
-        nLoadError = ReadWaypoints(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion);
-        bIsFatalError = nLoadError < 0;
+      nLoadError = PLAYERSAVE_ParseHeaderAndCreateUnit(pGame, pClient, (D2SaveFileHeaderStrc**)&pReadPos, (D2SaveFileHeaderStrc*)pBufEnd, ppUnit);
+      if (nLoadError) {
+        if (nLoadError == 2 && pReadPos == pBufEnd) {
+          return PLAYERSAVE_CreateNewCharacter(pClient, pGame, ppUnit);
+        }
+      } else {
+        pUnit = *ppUnit;
+        const uint32_t dwFileVersion = pSaveHeader->dwFileVersion;
+        nLoadError = PLRSAVE_ReadQuestsFromBuffer(pGame, pUnit, (int**)&pReadPos, (int*)pBufEnd, dwFileVersion);
         if (!nLoadError) {
-          nLoadError = LoadPlayerIntro(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion);
-          bIsFatalError = nLoadError < 0;
+          nLoadError = ReadWaypoints(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion);
           if (!nLoadError) {
-            nLoadError = ReadStats(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion, (uint32_t)pSaveHeader->nConst16);
-            bIsFatalError = nLoadError < 0;
+            nLoadError = LoadPlayerIntro(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion);
             if (!nLoadError) {
-              nSavedHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-              nSavedMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-              nLoadError = LoadHardSkills(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion, (uint32_t)pSaveHeader->nMaxSkillsCount);
-              bIsFatalError = nLoadError < 0;
+              nLoadError = ReadStats(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion, pSaveHeader->nConst16);
               if (!nLoadError) {
-                nLoadError = PLRSAVE_LoadItemsFromBuffer(pGame, pUnit, (uint8_t**)&pReadPos, (uint8_t*)pBufEnd, dwFileVersion, 0, &nSubError);
-                bIsFatalError = nLoadError < 0;
+                nSavedHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+                nSavedMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+                nLoadError = LoadHardSkills(pGame, pUnit, (short int**)&pReadPos, (short int*)pBufEnd, dwFileVersion, pSaveHeader->nMaxSkillsCount);
                 if (!nLoadError) {
-                  nLoadError = PLRSAVE_LoadCorpseFromBuffer(pGame, pUnit, (uint8_t**)&pReadPos, (uint8_t*)pBufEnd, dwFileVersion, &nSubError);
-                  bIsFatalError = nLoadError < 0;
+                  int nItemSize;
+                  nLoadError = PLRSAVE_LoadItemsFromBuffer(pGame, pUnit, &pReadPos, pBufEnd, dwFileVersion, 0, &nItemSize);
                   if (!nLoadError) {
-                    pMerc = LoadMerc(pGame, pUnit, &pSaveHeader->sMerc, dwFileVersion);
-                    nLoadError = LoadMerc2(pGame, pUnit, pMerc, (uint8_t**)&pReadPos, (uint8_t*)pBufEnd, dwFileVersion, &nSubError);
-                    bIsFatalError = nLoadError < 0;
+                    nLoadError = PLRSAVE_LoadCorpseFromBuffer(pGame, pUnit, &pReadPos, pBufEnd, dwFileVersion, &nItemSize);
                     if (!nLoadError) {
-                      if (pMerc) {
-                        Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
-                      }
-
-                      nLoadError = LoadGolem(pGame, pUnit, (uint8_t**)&pReadPos, (uint8_t*)pBufEnd, dwFileVersion);
+                      D2UnitStrc* pMerc = LoadMerc(pGame, pUnit, &pSaveHeader->sMerc, dwFileVersion);
+                      nLoadError = LoadMerc2(pGame, pUnit, pMerc, &pReadPos, pBufEnd, dwFileVersion, &nItemSize);
                       if (!nLoadError) {
-                        SetStatsAndHotkeys(pGame, pUnit, nSavedHitpoints, nSavedMana);
-                        return 0;
-                      }
+                        if (pMerc) {
+                          Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
+                        }
 
-                      bIsFatalError = nLoadError < 0;
+                        nLoadError = LoadGolem(pGame, pUnit, &pReadPos, pBufEnd, dwFileVersion);
+                      }
                     }
                   }
                 }
@@ -1732,23 +1699,28 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
         }
       }
     }
-    if (bIsFatalError || nLoadError >= 0x1b) {
-      nLoadError = 1;
-    }
-    if (pUnit) {
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      if (pRoom) {
-        nSavedHitpoints = pUnit->nUnitGUID;
-        eUnitType = pUnit->eUnitType;
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nSavedHitpoints);
+
+    if (nLoadError) {
+      if (nLoadError < 0 || nLoadError >= 27) {
+        nLoadError = 1;
       }
 
-      UNIT::SUnit::FreeServerUnit(pGame, pUnit);
+      if (pUnit) {
+        if (D2Common::Units::UNITS_GetRoom(pUnit)) {
+          const int32_t nUnitGUID = pUnit->nUnitGUID;
+          const eD2UnitType eUnitType = pUnit->eUnitType;
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nUnitGUID);
+        }
+
+        UNIT::SUnit::FreeServerUnit(pGame, pUnit);
+      }
+
+      GAME::Clients::SERVER_LinkServerPlayerUnitToClient(pClient, nullptr);
+      return gdwPlayerSaveVersion[nLoadError];
     }
 
-    return_load_error:
-    GAME::Clients::SERVER_LinkServerPlayerUnitToClient(pClientSaved, nullptr);
-    return gdwPlayerSaveVersion[nLoadError];
+    SetStatsAndHotkeys(pGame, pUnit, nSavedHitpoints, nSavedMana);
+    return 0;
 }
 
 static void * keep_00568d60 = (0 ? (PLRSAVE_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
