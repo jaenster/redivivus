@@ -226,7 +226,7 @@ void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength) {
           wsprintfA(pContext->acBuffer + pContext->nUsed, "%c", cByte);
           pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
         } else {
-          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, cByte ? "." : " ", 0x7fffffff);
+          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, (char*)(cByte ? "." : " "), 0x7fffffff);
         }
         if ((nCol & 7) == 3) {
           pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, " ", 0x7fffffff);

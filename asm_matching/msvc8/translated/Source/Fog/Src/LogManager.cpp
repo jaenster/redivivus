@@ -851,7 +851,7 @@ void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * pLogRecord) {
         uint32_t nColumn;
         for (nColumn = 0; nColumn < nChunkLen; nColumn++) {
           uint32_t nLen = strlen(szLineBuf);
-          Storm::Source::SSTR::SStrPrintf(&szLineBuf[nLen], sizeof(szLineBuf) - nLen, (nColumn & 3) ? "%02X" : " %02X", pCur[nColumn]);
+          Storm::Source::SSTR::SStrPrintf(&szLineBuf[nLen], sizeof(szLineBuf) - nLen, (char*)((nColumn & 3) ? "%02X" : " %02X"), pCur[nColumn]);
         }
 
         if (pDump->bAsciiColumn) {
