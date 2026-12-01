@@ -201,9 +201,6 @@ extern int CurrentRendingEngine;
 extern uint32_t gnCurrentEngineIndex;
 extern uint32_t fps;
 } // namespace D2Client::GAME::Rendering
-namespace D2Client::GAME::Roster {
-extern D2RosterStrc * gpRosterPlayers;
-} // namespace D2Client::GAME::Roster
 namespace D2Client::GAME::Select {
 extern uint32_t gbSuppressItemSelection;
 } // namespace D2Client::GAME::Select
@@ -255,8 +252,6 @@ extern uint16_t gwszChatInputText[257];
 } // namespace D2Client::UI::Chat
 namespace D2Client::UI::Dialog {
 extern D2DialogStrc * gpDialog;
-extern D2DialogStrc * gpDialogActual;
-extern int32_t gnDialogStructAllocCount;
 extern uint32_t gnDialogCounter_b;
 extern D2DialogStrc * gpTradeAgreeDialog;
 extern D2DialogStrc * gpTradeCancelDialog;

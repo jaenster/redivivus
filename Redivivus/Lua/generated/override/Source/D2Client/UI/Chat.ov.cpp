@@ -4,7 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2445 = &CHAT_InitEmpty_Unref_00477970; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2442 = &CHAT_InitEmpty_Unref_00477970; }
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+namespace D2Client { constexpr auto d2lua_ov_2443 = &INPUT_HandleIMEComposition; }
+#endif
+namespace D2Client { constexpr auto d2lua_ov_2444 = &INPUT_HandleIMEStartComposition; }
+namespace D2Client { constexpr auto d2lua_ov_2445 = &INPUT_HandleIMEEndComposition; }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
 namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2446 = &CHAT_HandleIMECandidateList; }
 #endif
@@ -52,7 +57,12 @@ namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2477 = &StaticInit_gaChat
 namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2478 = &StaticInit_gwcIMECompositionString; }
 namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2479 = &StaticInit_gwcImeCompositionBuffer; }
 
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2445, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2442, "v");
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_2443, "vp");
+#endif
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_2444, "vp");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_2445, "vp");
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
 D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleIMECandidateList", ::D2Client::UI::Chat::d2lua_ov_2446, "vp");
 #endif
@@ -101,7 +111,12 @@ D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwcIMECompositionString", ::D2Client
 D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwcImeCompositionBuffer", ::D2Client::UI::Chat::d2lua_ov_2479, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2445, "D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2445, 4, "v", ""),
+    D2LUA_OV(2442, "D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2442, 4, "v", ""),
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+    D2LUA_OV(2443, "D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_2443, 4, "vp", "D2UIMouseMsgStrc"),
+#endif
+    D2LUA_OV(2444, "D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_2444, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2445, "D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_2445, 4, "vp", "D2UIMouseMsgStrc"),
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
     D2LUA_OV(2446, "D2Client.UI.Chat.CHAT_HandleIMECandidateList", ::D2Client::UI::Chat::d2lua_ov_2446, 4, "vp", "HIMC"),
 #endif

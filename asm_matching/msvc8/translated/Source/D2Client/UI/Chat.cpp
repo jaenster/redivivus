@@ -122,7 +122,7 @@ static uint8_t gbChatInputEnabled = 0; D2_STATIC_GUARD(gbChatInputEnabled, "gbCh
 static uint16_t gnChatHistoryFillCount = 0; D2_STATIC_GUARD(gnChatHistoryFillCount, "gnChatHistoryFillCount");
 uint32_t gnChatInputTextCursorPosition = 0; D2_GLOBAL_GUARD(gnChatInputTextCursorPosition, "gnChatInputTextCursorPosition");
 int gnChatInputTextLength = 0; D2_GLOBAL_GUARD(gnChatInputTextLength, "gnChatInputTextLength");
-uint32_t gnIMEInputMode = 0; D2_GLOBAL_GUARD(gnIMEInputMode, "gnIMEInputMode");
+static uint32_t gnIMEInputMode = 0; D2_STATIC_GUARD(gnIMEInputMode, "gnIMEInputMode");
 static LPCANDIDATELIST gpIMECandidateList = nullptr; D2_STATIC_GUARD(gpIMECandidateList, "gpIMECandidateList");
 uint16_t gwcImeCompositionBuffer[32] = {0}; D2_GLOBAL_GUARD(gwcImeCompositionBuffer, "gwcImeCompositionBuffer");
 namespace D2Client { namespace UI { namespace Chat {
@@ -138,6 +138,121 @@ namespace D2Client { namespace UI { namespace Chat {
 void __stdcall CHAT_InitEmpty_Unref_00477970() {
 
 }
+
+}}} // namespace D2Client::UI::Chat
+
+namespace D2Client {
+
+#if !defined(_WIN32) && D2_MAC_CARBON
+// Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
+#else
+void __stdcall INPUT_HandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
+    char szMultiByte[200];
+    memset(szMultiByte, 0, sizeof(szMultiByte));
+    HIMC hImc = ImmGetContext(D2gfx::D2GFX::GetHwnd());
+    if (hImc) {
+      uint16_t wszWide[32];
+      for (int nChar = 0; nChar < 32; ++nChar) {
+        wszWide[nChar] = L'\0';
+      }
+
+      if (pMsg->uLParam.nLParam & GCS_RESULTSTR) {
+        DWORD dwBufLen = ImmGetCompositionStringA(hImc, GCS_RESULTSTR, nullptr, 0);
+        if (dwBufLen > 199) {
+          dwBufLen = 199;
+        }
+
+        ImmGetCompositionStringA(hImc, GCS_RESULTSTR, szMultiByte, dwBufLen);
+        szMultiByte[199] = '\0';
+        MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 32);
+        wszWide[31] = L'\0';
+        const int nNewLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer) < 0x7f) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(UI::Chat::gwszChatInputText, gwcImeCompositionBuffer);
+          gnChatInputTextCursorPosition += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer);
+        }
+
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText) + nNewLen < 0x7f) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(UI::Chat::gwszChatInputText, wszWide);
+          gnChatInputTextCursorPosition += nNewLen;
+        }
+
+        gwcImeCompositionBuffer[0] = L'\0';
+        gwcIMECompositionString[0] = L'\0';
+      }
+
+      if ((pMsg->uLParam.nLParam & GCS_COMPSTR) && ImmGetOpenStatus(hImc)) {
+        DWORD dwBufLen = ImmGetCompositionStringA(hImc, GCS_COMPSTR, nullptr, 0);
+        if (dwBufLen > 0) {
+          memset(szMultiByte, 0, sizeof(szMultiByte));
+          memset(wszWide, 0, sizeof(wszWide));
+          if (dwBufLen > 199) {
+            dwBufLen = 199;
+          }
+
+          if (ImmGetCompositionStringA(hImc, GCS_COMPSTR, szMultiByte, dwBufLen) > 0) {
+            szMultiByte[199] = '\0';
+            MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 32);
+            const int nCompLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
+            if (nCompLen < 31) {
+              wszWide[nCompLen] = L'\0';
+            } else {
+              wszWide[31] = L'\0';
+            }
+
+            if (nCompLen >= 32) {
+              D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(gwcIMECompositionString, wszWide, 31);
+              gwcIMECompositionString[31] = L'\0';
+              Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+            } else {
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(gwcIMECompositionString, wszWide);
+            }
+          }
+        }
+      }
+
+      ImmReleaseContext(D2gfx::D2GFX::GetHwnd(), hImc);
+    }
+
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
+}
+#endif
+
+void __stdcall INPUT_HandleIMEStartComposition(D2UIMouseMsgStrc * pMsg) {
+    gaChatInputBuffer = '\x01';
+    gwcIMECompositionString[0] = L'\0';
+    gwcImeCompositionBuffer[0] = L'\0';
+    if (UI::Chat::gnLanguageCode == 9) {
+      gnIMEInputMode = 4;
+    } else {
+      if (UI::Chat::gnLanguageCode == 8) {
+        gnIMEInputMode = 5;
+      }
+    }
+
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
+}
+
+void __stdcall INPUT_HandleIMEEndComposition(D2UIMouseMsgStrc * pMsg) {
+    gwcIMECompositionString[0] = L'\0';
+    gwcImeCompositionBuffer[0] = L'\0';
+    gnChatInputTextLength = -2;
+    if (UI::Chat::gnLanguageCode == 6) {
+      gaChatInputBuffer = '\0';
+    }
+
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
+}
+
+} // namespace D2Client
+
+namespace D2Client { namespace UI { namespace Chat {
 
 #if !defined(_WIN32) && D2_MAC_CARBON
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).

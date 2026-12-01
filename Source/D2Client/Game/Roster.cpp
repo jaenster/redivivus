@@ -39,7 +39,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2RosterStrc) == 0x84, "D2_NEW_AT(D
 
 
 namespace D2Client::GAME::Roster {
-D2RosterStrc * gpRosterPlayers = 0; D2_GLOBAL_GUARD(gpRosterPlayers, "D2Client::GAME::Roster::gpRosterPlayers");
+static D2RosterStrc * gpRosterPlayers = 0; D2_STATIC_GUARD(gpRosterPlayers, "D2Client::GAME::Roster::gpRosterPlayers");
 static D2RosterStrc * gpRosterOther = 0; D2_STATIC_GUARD(gpRosterOther, "D2Client::GAME::Roster::gpRosterOther");
 static D2RosterPartyListStrc * pRosterPartyList = 0; D2_STATIC_GUARD(pRosterPartyList, "D2Client::GAME::Roster::pRosterPartyList");
 } // namespace D2Client::GAME::Roster
@@ -487,19 +487,16 @@ void __stdcall ROSTER_FlattenPartyListsIntoSingleRosterChain() {
 }
 
 static void ROSTER_MoveRosterPlayerToFront(int32_t nRosterGUID) {
-    D2RosterStrc* pHead = gpRosterPlayers;
     D2RosterStrc* pPrev = 0;
-    for (D2RosterStrc* pCur = pHead; pCur; pCur = pCur->pNext) {
+    for (D2RosterStrc* pCur = gpRosterPlayers; pCur; pCur = pCur->pNext) {
       if (pCur->nRosterGUID == nRosterGUID && pPrev) {
         pPrev->pNext = pCur->pNext;
-        pCur->pNext = pHead;
-        pHead = pCur;
+        pCur->pNext = gpRosterPlayers;
+        gpRosterPlayers = pCur;
       }
 
       pPrev = pCur;
     }
-
-    gpRosterPlayers = pHead;
 }
 
 // 1.14d mac: 00074da9
@@ -608,26 +605,22 @@ D2RosterStrc * __fastcall GetRosterByGUID(int32_t nRosterGUID) {
 
 // 1.14d mac: 0007558b
 uint16_t __fastcall GetRosterPartyId(D2RosterStrc * pRoster) {
+    D2RosterStrc* pCurrent = gpRosterPlayers;
     int nMemberCount = 0;
-    D2RosterStrc* t2_c0 = gpRosterPlayers;
-    if (!(pRoster && t2_c0)) {
-      return 0xffff;
-    }
-
-    D2RosterStrc* pCurrent = t2_c0;
-    do {
-      if (pCurrent->nPartyId == pRoster->nPartyId) {
-        nMemberCount++;
+    if (pRoster && pCurrent) {
+      const uint16_t nPartyId = pRoster->nPartyId;
+      for (; pCurrent; pCurrent = pCurrent->pNext) {
+        if (pCurrent->nPartyId == nPartyId) {
+          nMemberCount++;
+        }
       }
 
-      pCurrent = pCurrent->pNext;
-    } while (pCurrent);
-
-    if (nMemberCount <= 1) {
-      return 0xffff;
+      if (nMemberCount > 1) {
+        return nPartyId;
+      }
     }
 
-    return pRoster->nPartyId;
+    return 0xffff;
 }
 
 // 1.14d mac: 000755d9
