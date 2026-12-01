@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13516 = &SMEM_TitleCaseString; }
-namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13517 = &SMemStringToUppercase; }
-namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13518 = &SMemEscapeString; }
-namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13519 = &SMemFormat64BitWithSeparators; }
+namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13520 = &SMEM_TitleCaseString; }
+namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13521 = &SMemStringToUppercase; }
+namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13522 = &SMemEscapeString; }
+namespace Fog::Src::String::FogString { constexpr auto d2lua_ov_13523 = &SMemFormat64BitWithSeparators; }
 
-D2LUA_OV_CHECK("Fog.Src.String.FogString.SMEM_TitleCaseString", ::Fog::Src::String::FogString::d2lua_ov_13516, "vp");
-D2LUA_OV_CHECK("Fog.Src.String.FogString.SMemStringToUppercase", ::Fog::Src::String::FogString::d2lua_ov_13517, "vpn");
-D2LUA_OV_CHECK("Fog.Src.String.FogString.SMemEscapeString", ::Fog::Src::String::FogString::d2lua_ov_13518, "pppnn");
-D2LUA_OV_CHECK("Fog.Src.String.FogString.SMemFormat64BitWithSeparators", ::Fog::Src::String::FogString::d2lua_ov_13519, "ppnnn");
+D2LUA_OV_CHECK("Fog.Src.String.FogString.SMEM_TitleCaseString", ::Fog::Src::String::FogString::d2lua_ov_13520, "vp");
+D2LUA_OV_CHECK("Fog.Src.String.FogString.SMemStringToUppercase", ::Fog::Src::String::FogString::d2lua_ov_13521, "vpn");
+D2LUA_OV_CHECK("Fog.Src.String.FogString.SMemEscapeString", ::Fog::Src::String::FogString::d2lua_ov_13522, "pppnn");
+D2LUA_OV_CHECK("Fog.Src.String.FogString.SMemFormat64BitWithSeparators", ::Fog::Src::String::FogString::d2lua_ov_13523, "ppnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13516, "Fog.Src.String.FogString.SMEM_TitleCaseString", ::Fog::Src::String::FogString::d2lua_ov_13516, 6, "vp", "char"),
-    D2LUA_OV(13517, "Fog.Src.String.FogString.SMemStringToUppercase", ::Fog::Src::String::FogString::d2lua_ov_13517, 6, "vpn", "char"),
-    D2LUA_OV(13518, "Fog.Src.String.FogString.SMemEscapeString", ::Fog::Src::String::FogString::d2lua_ov_13518, 6, "pppnn", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(13519, "Fog.Src.String.FogString.SMemFormat64BitWithSeparators", ::Fog::Src::String::FogString::d2lua_ov_13519, 6, "ppnnn", "char|char"),
+    D2LUA_OV(13520, "Fog.Src.String.FogString.SMEM_TitleCaseString", ::Fog::Src::String::FogString::d2lua_ov_13520, 6, "vp", "char"),
+    D2LUA_OV(13521, "Fog.Src.String.FogString.SMemStringToUppercase", ::Fog::Src::String::FogString::d2lua_ov_13521, 6, "vpn", "char"),
+    D2LUA_OV(13522, "Fog.Src.String.FogString.SMemEscapeString", ::Fog::Src::String::FogString::d2lua_ov_13522, 6, "pppnn", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(13523, "Fog.Src.String.FogString.SMemFormat64BitWithSeparators", ::Fog::Src::String::FogString::d2lua_ov_13523, 6, "ppnnn", "char|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_String_FogString = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

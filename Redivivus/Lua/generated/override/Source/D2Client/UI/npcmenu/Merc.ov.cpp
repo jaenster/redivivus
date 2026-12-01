@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3646 = &AddMercForHireToGlobalList; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3647 = &NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3648 = &NPCMENU_GetGameQuestRecord; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3649 = &NPCMENU_SetSelectedMercIndex; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3650 = &NPCMENU_MercItemFoundCb; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3651 = &NPCMENU_HandleMercListPacket; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3652 = &NPCMENU_ResurrectMerc; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3653 = &NPCMENU_ShowMercResurrectDialog; }
-namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3654 = &MERC_ClearHireInventory; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3648 = &AddMercForHireToGlobalList; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3649 = &NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3650 = &NPCMENU_GetGameQuestRecord; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3651 = &NPCMENU_SetSelectedMercIndex; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3652 = &NPCMENU_MercItemFoundCb; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3653 = &NPCMENU_HandleMercListPacket; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3654 = &NPCMENU_ResurrectMerc; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3655 = &NPCMENU_ShowMercResurrectDialog; }
+namespace D2Client::UI::npcmenu::Merc { constexpr auto d2lua_ov_3656 = &MERC_ClearHireInventory; }
 
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.AddMercForHireToGlobalList", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3646, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3647, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_GetGameQuestRecord", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3648, "p");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_SetSelectedMercIndex", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3649, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_MercItemFoundCb", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3650, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_HandleMercListPacket", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3651, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_ResurrectMerc", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3652, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_ShowMercResurrectDialog", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3653, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.MERC_ClearHireInventory", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3654, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.AddMercForHireToGlobalList", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3648, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3649, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_GetGameQuestRecord", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3650, "p");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_SetSelectedMercIndex", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3651, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_MercItemFoundCb", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3652, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_HandleMercListPacket", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3653, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_ResurrectMerc", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3654, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.NPCMENU_ShowMercResurrectDialog", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3655, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Merc.MERC_ClearHireInventory", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3656, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3646, "D2Client.UI.npcmenu.Merc.AddMercForHireToGlobalList", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3646, 4, "vp", "D2GSPacketSrv0x4E"),
-    D2LUA_OV(3647, "D2Client.UI.npcmenu.Merc.NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3647, 4, "vp", "char"),
-    D2LUA_OV(3648, "D2Client.UI.npcmenu.Merc.NPCMENU_GetGameQuestRecord", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3648, 4, "p", "D2BitBufferStrc"),
-    D2LUA_OV(3649, "D2Client.UI.npcmenu.Merc.NPCMENU_SetSelectedMercIndex", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3649, 4, "vn", ""),
-    D2LUA_OV(3650, "D2Client.UI.npcmenu.Merc.NPCMENU_MercItemFoundCb", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3650, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3651, "D2Client.UI.npcmenu.Merc.NPCMENU_HandleMercListPacket", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3651, 4, "vp", "D2GSPacketSrv0x8A"),
-    D2LUA_OV(3652, "D2Client.UI.npcmenu.Merc.NPCMENU_ResurrectMerc", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3652, 4, "v", ""),
-    D2LUA_OV(3653, "D2Client.UI.npcmenu.Merc.NPCMENU_ShowMercResurrectDialog", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3653, 4, "n", ""),
-    D2LUA_OV(3654, "D2Client.UI.npcmenu.Merc.MERC_ClearHireInventory", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3654, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3648, "D2Client.UI.npcmenu.Merc.AddMercForHireToGlobalList", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3648, 4, "vp", "D2GSPacketSrv0x4E"),
+    D2LUA_OV(3649, "D2Client.UI.npcmenu.Merc.NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3649, 4, "vp", "char"),
+    D2LUA_OV(3650, "D2Client.UI.npcmenu.Merc.NPCMENU_GetGameQuestRecord", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3650, 4, "p", "D2BitBufferStrc"),
+    D2LUA_OV(3651, "D2Client.UI.npcmenu.Merc.NPCMENU_SetSelectedMercIndex", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3651, 4, "vn", ""),
+    D2LUA_OV(3652, "D2Client.UI.npcmenu.Merc.NPCMENU_MercItemFoundCb", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3652, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3653, "D2Client.UI.npcmenu.Merc.NPCMENU_HandleMercListPacket", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3653, 4, "vp", "D2GSPacketSrv0x8A"),
+    D2LUA_OV(3654, "D2Client.UI.npcmenu.Merc.NPCMENU_ResurrectMerc", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3654, 4, "v", ""),
+    D2LUA_OV(3655, "D2Client.UI.npcmenu.Merc.NPCMENU_ShowMercResurrectDialog", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3655, 4, "n", ""),
+    D2LUA_OV(3656, "D2Client.UI.npcmenu.Merc.MERC_ClearHireInventory", ::D2Client::UI::npcmenu::Merc::d2lua_ov_3656, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_npcmenu_Merc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

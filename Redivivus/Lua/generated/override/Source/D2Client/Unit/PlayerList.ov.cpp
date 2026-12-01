@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4362 = &AllocPlayerList; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4363 = &FreePlayerList; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4364 = &AllocPlayerListSub; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4365 = &FreePlayerListSub; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4366 = &SetUnsetFlags; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4367 = &GetFlag; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4368 = &Unreferenced_004dc480; }
-namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4369 = &SetFlag; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4364 = &AllocPlayerList; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4365 = &FreePlayerList; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4366 = &AllocPlayerListSub; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4367 = &FreePlayerListSub; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4368 = &SetUnsetFlags; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4369 = &GetFlag; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4370 = &Unreferenced_004dc480; }
+namespace D2Client::UNIT::PlayerList { constexpr auto d2lua_ov_4371 = &SetFlag; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.AllocPlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4362, "p");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.FreePlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4363, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.AllocPlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4364, "vnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.FreePlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4365, "vnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.SetUnsetFlags", ::D2Client::UNIT::PlayerList::d2lua_ov_4366, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.GetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4367, "nnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.Unreferenced_004dc480", ::D2Client::UNIT::PlayerList::d2lua_ov_4368, "nnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.SetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4369, "vnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.AllocPlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4364, "p");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.FreePlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4365, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.AllocPlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4366, "vnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.FreePlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4367, "vnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.SetUnsetFlags", ::D2Client::UNIT::PlayerList::d2lua_ov_4368, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.GetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4369, "nnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.Unreferenced_004dc480", ::D2Client::UNIT::PlayerList::d2lua_ov_4370, "nnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlayerList.SetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4371, "vnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4362, "D2Client.UNIT.PlayerList.AllocPlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4362, 4, "p", "D2PlayerListStrc"),
-    D2LUA_OV(4363, "D2Client.UNIT.PlayerList.FreePlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4363, 4, "vp", "D2PlayerListStrc"),
-    D2LUA_OV(4364, "D2Client.UNIT.PlayerList.AllocPlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4364, 4, "vnn", ""),
-    D2LUA_OV(4365, "D2Client.UNIT.PlayerList.FreePlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4365, 4, "vnn", ""),
-    D2LUA_OV(4366, "D2Client.UNIT.PlayerList.SetUnsetFlags", ::D2Client::UNIT::PlayerList::d2lua_ov_4366, 4, "vnnnn", ""),
-    D2LUA_OV(4367, "D2Client.UNIT.PlayerList.GetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4367, 4, "nnnn", ""),
-    D2LUA_OV(4368, "D2Client.UNIT.PlayerList.Unreferenced_004dc480", ::D2Client::UNIT::PlayerList::d2lua_ov_4368, 4, "nnn", ""),
-    D2LUA_OV(4369, "D2Client.UNIT.PlayerList.SetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4369, 4, "vnnn", ""),
+    D2LUA_OV(4364, "D2Client.UNIT.PlayerList.AllocPlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4364, 4, "p", "D2PlayerListStrc"),
+    D2LUA_OV(4365, "D2Client.UNIT.PlayerList.FreePlayerList", ::D2Client::UNIT::PlayerList::d2lua_ov_4365, 4, "vp", "D2PlayerListStrc"),
+    D2LUA_OV(4366, "D2Client.UNIT.PlayerList.AllocPlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4366, 4, "vnn", ""),
+    D2LUA_OV(4367, "D2Client.UNIT.PlayerList.FreePlayerListSub", ::D2Client::UNIT::PlayerList::d2lua_ov_4367, 4, "vnn", ""),
+    D2LUA_OV(4368, "D2Client.UNIT.PlayerList.SetUnsetFlags", ::D2Client::UNIT::PlayerList::d2lua_ov_4368, 4, "vnnnn", ""),
+    D2LUA_OV(4369, "D2Client.UNIT.PlayerList.GetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4369, 4, "nnnn", ""),
+    D2LUA_OV(4370, "D2Client.UNIT.PlayerList.Unreferenced_004dc480", ::D2Client::UNIT::PlayerList::d2lua_ov_4370, 4, "nnn", ""),
+    D2LUA_OV(4371, "D2Client.UNIT.PlayerList.SetFlag", ::D2Client::UNIT::PlayerList::d2lua_ov_4371, 4, "vnnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_PlayerList = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

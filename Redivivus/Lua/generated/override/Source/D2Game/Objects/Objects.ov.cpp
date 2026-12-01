@@ -4,207 +4,207 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Objects { constexpr auto d2lua_ov_8862 = &MakeRandomShrine; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8863 = &MakeRandomChest; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8864 = &MakeRandomSparklyChest; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8865 = &OBJECT_CreateTombPortal; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8866 = &SERVER_InitUnitObject; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8867 = &AllocTimer; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8868 = &FrreeTimer; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8869 = &OBJECT_InitializeObject; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8870 = &OBJECT_SelectRandomShrineType; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8871 = &Objects_InitFn10; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8872 = &Objects_InitFn28_GoldPlaceholder; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8873 = &Objects_InitFn01_Shrine; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8874 = &Objects_InitFn05_Door_Unref_0054fb30; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8875 = &Objects_InitFn22_Fire; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8876 = &Objects_InitFn24_FloorTrap; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8877 = &Objects_InitFn02_Urn; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8878 = &Objects_InitFn27_GooPile; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8879 = &Objects_InitFn03_Chest; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8880 = &Objects_InitFn57_SparklyChest; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8881 = &Objects_InitFn58_Fissure; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8882 = &Objects_InitFn59_VileDogAfterglow; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8883 = &Objects_InitFn12_PermanentPortal; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8884 = &Objects_InitFn08_Torch; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8885 = &Objects_InitFn14; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8886 = &Objects_InitFn26; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8887 = &Objects_InitFn34_HellBrazier; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8888 = &Objects_InitFn05_Door; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8889 = &Objects_InitFn11_TownPortal; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8890 = &Objects_InitFn51_TrappedSoul; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8891 = &ROOM_CheckSpawnCollision; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8892 = &ROOM_CheckSpawnCollisionSimple; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8893 = &OBJECT_PlaceAtRandomPosition; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8894 = &OBJECT_PlaceWithCallback; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8895 = &Objects_InitFn46; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8896 = &OBJECT_PlaceAtBiasedPosition; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8897 = &Objects_PopulateFn1; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8898 = &OBJECTS_SpawnFliesOnCorpse; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8899 = &Objects_PopulateFn7_CorpseOnStick; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8900 = &Objects_PopulateFn3; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8901 = &Objects_PopulateFn9_TrappedSoul; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8902 = &Objects_PopulateFn6_Corpse; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8903 = &Objects_PopulateFn8; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8904 = &Objects_PopulateFn4; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8905 = &Objects_PopulateFn5_Crate; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8906 = &OBJECT_AlwaysReturnOne; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8907 = &OBJECT_PopulateGridObjects; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8908 = &OBJECT_PopulateGridItems; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8909 = &OBJECTS_SpawnArmorStandOrWeaponRack; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8910 = &RollArmorStand; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8911 = &RollWeaponRack; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8912 = &OBJECT_RollAndDispatchPopulateFn; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8913 = &OBJECT_PopulateRoomSpecialObjects; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8914 = &OBJECT_PopulateRoomObjects; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8915 = &OBJECT_CallPopulateFn; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8916 = &OBJECT_PopulateFromObjGroup; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8917 = &OBJECT_FreeObjectData; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8918 = &FreeObjects; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8919 = &OBJECT_GetDoubledTxtSize; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8920 = &OBJECT_GetDefaultSize; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8921 = &OBJECT_RemapClassIdFromParm; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8922 = &OBJECTS_SetUnitIdInTimerArg; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8923 = &GetUnitGUIDFromUnitTimerArg; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8924 = &Objects_InitFn16_Well; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8925 = &Objects_PopulateFn2_WaypointShrine; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8926 = &MONSTER_SetSpawnCoordList; }
-namespace D2Game::Objects { constexpr auto d2lua_ov_8927 = &StaticInit_gaObjectSpawnOffsetTables; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8864 = &MakeRandomShrine; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8865 = &MakeRandomChest; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8866 = &MakeRandomSparklyChest; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8867 = &OBJECT_CreateTombPortal; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8868 = &SERVER_InitUnitObject; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8869 = &AllocTimer; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8870 = &FrreeTimer; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8871 = &OBJECT_InitializeObject; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8872 = &OBJECT_SelectRandomShrineType; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8873 = &Objects_InitFn10; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8874 = &Objects_InitFn28_GoldPlaceholder; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8875 = &Objects_InitFn01_Shrine; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8876 = &Objects_InitFn05_Door_Unref_0054fb30; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8877 = &Objects_InitFn22_Fire; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8878 = &Objects_InitFn24_FloorTrap; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8879 = &Objects_InitFn02_Urn; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8880 = &Objects_InitFn27_GooPile; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8881 = &Objects_InitFn03_Chest; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8882 = &Objects_InitFn57_SparklyChest; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8883 = &Objects_InitFn58_Fissure; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8884 = &Objects_InitFn59_VileDogAfterglow; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8885 = &Objects_InitFn12_PermanentPortal; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8886 = &Objects_InitFn08_Torch; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8887 = &Objects_InitFn14; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8888 = &Objects_InitFn26; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8889 = &Objects_InitFn34_HellBrazier; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8890 = &Objects_InitFn05_Door; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8891 = &Objects_InitFn11_TownPortal; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8892 = &Objects_InitFn51_TrappedSoul; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8893 = &ROOM_CheckSpawnCollision; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8894 = &ROOM_CheckSpawnCollisionSimple; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8895 = &OBJECT_PlaceAtRandomPosition; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8896 = &OBJECT_PlaceWithCallback; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8897 = &Objects_InitFn46; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8898 = &OBJECT_PlaceAtBiasedPosition; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8899 = &Objects_PopulateFn1; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8900 = &OBJECTS_SpawnFliesOnCorpse; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8901 = &Objects_PopulateFn7_CorpseOnStick; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8902 = &Objects_PopulateFn3; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8903 = &Objects_PopulateFn9_TrappedSoul; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8904 = &Objects_PopulateFn6_Corpse; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8905 = &Objects_PopulateFn8; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8906 = &Objects_PopulateFn4; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8907 = &Objects_PopulateFn5_Crate; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8908 = &OBJECT_AlwaysReturnOne; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8909 = &OBJECT_PopulateGridObjects; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8910 = &OBJECT_PopulateGridItems; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8911 = &OBJECTS_SpawnArmorStandOrWeaponRack; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8912 = &RollArmorStand; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8913 = &RollWeaponRack; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8914 = &OBJECT_RollAndDispatchPopulateFn; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8915 = &OBJECT_PopulateRoomSpecialObjects; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8916 = &OBJECT_PopulateRoomObjects; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8917 = &OBJECT_CallPopulateFn; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8918 = &OBJECT_PopulateFromObjGroup; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8919 = &OBJECT_FreeObjectData; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8920 = &FreeObjects; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8921 = &OBJECT_GetDoubledTxtSize; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8922 = &OBJECT_GetDefaultSize; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8923 = &OBJECT_RemapClassIdFromParm; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8924 = &OBJECTS_SetUnitIdInTimerArg; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8925 = &GetUnitGUIDFromUnitTimerArg; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8926 = &Objects_InitFn16_Well; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8927 = &Objects_PopulateFn2_WaypointShrine; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8928 = &MONSTER_SetSpawnCoordList; }
+namespace D2Game::Objects { constexpr auto d2lua_ov_8929 = &StaticInit_gaObjectSpawnOffsetTables; }
 
-D2LUA_OV_CHECK("D2Game.Objects.MakeRandomShrine", ::D2Game::Objects::d2lua_ov_8862, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Objects.MakeRandomChest", ::D2Game::Objects::d2lua_ov_8863, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Objects.MakeRandomSparklyChest", ::D2Game::Objects::d2lua_ov_8864, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_CreateTombPortal", ::D2Game::Objects::d2lua_ov_8865, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Objects.SERVER_InitUnitObject", ::D2Game::Objects::d2lua_ov_8866, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Objects.AllocTimer", ::D2Game::Objects::d2lua_ov_8867, "pp");
-D2LUA_OV_CHECK("D2Game.Objects.FrreeTimer", ::D2Game::Objects::d2lua_ov_8868, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_InitializeObject", ::D2Game::Objects::d2lua_ov_8869, "vpwnpnn");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_SelectRandomShrineType", ::D2Game::Objects::d2lua_ov_8870, "npnnp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn10", ::D2Game::Objects::d2lua_ov_8871, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn28_GoldPlaceholder", ::D2Game::Objects::d2lua_ov_8872, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn01_Shrine", ::D2Game::Objects::d2lua_ov_8873, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn05_Door_Unref_0054fb30", ::D2Game::Objects::d2lua_ov_8874, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn22_Fire", ::D2Game::Objects::d2lua_ov_8875, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn24_FloorTrap", ::D2Game::Objects::d2lua_ov_8876, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn02_Urn", ::D2Game::Objects::d2lua_ov_8877, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn27_GooPile", ::D2Game::Objects::d2lua_ov_8878, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn03_Chest", ::D2Game::Objects::d2lua_ov_8879, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn57_SparklyChest", ::D2Game::Objects::d2lua_ov_8880, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn58_Fissure", ::D2Game::Objects::d2lua_ov_8881, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn59_VileDogAfterglow", ::D2Game::Objects::d2lua_ov_8882, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn12_PermanentPortal", ::D2Game::Objects::d2lua_ov_8883, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn08_Torch", ::D2Game::Objects::d2lua_ov_8884, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn14", ::D2Game::Objects::d2lua_ov_8885, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn26", ::D2Game::Objects::d2lua_ov_8886, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn34_HellBrazier", ::D2Game::Objects::d2lua_ov_8887, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn05_Door", ::D2Game::Objects::d2lua_ov_8888, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn11_TownPortal", ::D2Game::Objects::d2lua_ov_8889, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn51_TrappedSoul", ::D2Game::Objects::d2lua_ov_8890, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.ROOM_CheckSpawnCollision", ::D2Game::Objects::d2lua_ov_8891, "npnppn");
-D2LUA_OV_CHECK("D2Game.Objects.ROOM_CheckSpawnCollisionSimple", ::D2Game::Objects::d2lua_ov_8892, "npnnpp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PlaceAtRandomPosition", ::D2Game::Objects::d2lua_ov_8893, "wpnnnp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PlaceWithCallback", ::D2Game::Objects::d2lua_ov_8894, "wpnnnpnp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn46", ::D2Game::Objects::d2lua_ov_8895, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PlaceAtBiasedPosition", ::D2Game::Objects::d2lua_ov_8896, "wpnnnpnnp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn1", ::D2Game::Objects::d2lua_ov_8897, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECTS_SpawnFliesOnCorpse", ::D2Game::Objects::d2lua_ov_8898, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn7_CorpseOnStick", ::D2Game::Objects::d2lua_ov_8899, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn3", ::D2Game::Objects::d2lua_ov_8900, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn9_TrappedSoul", ::D2Game::Objects::d2lua_ov_8901, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn6_Corpse", ::D2Game::Objects::d2lua_ov_8902, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn8", ::D2Game::Objects::d2lua_ov_8903, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn4", ::D2Game::Objects::d2lua_ov_8904, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn5_Crate", ::D2Game::Objects::d2lua_ov_8905, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_AlwaysReturnOne", ::D2Game::Objects::d2lua_ov_8906, "nppp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateGridObjects", ::D2Game::Objects::d2lua_ov_8907, "nppp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateGridItems", ::D2Game::Objects::d2lua_ov_8908, "nppp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECTS_SpawnArmorStandOrWeaponRack", ::D2Game::Objects::d2lua_ov_8909, "vpppn");
-D2LUA_OV_CHECK("D2Game.Objects.RollArmorStand", ::D2Game::Objects::d2lua_ov_8910, "nppp");
-D2LUA_OV_CHECK("D2Game.Objects.RollWeaponRack", ::D2Game::Objects::d2lua_ov_8911, "nppp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_RollAndDispatchPopulateFn", ::D2Game::Objects::d2lua_ov_8912, "nppnp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateRoomSpecialObjects", ::D2Game::Objects::d2lua_ov_8913, "nppp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateRoomObjects", ::D2Game::Objects::d2lua_ov_8914, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_CallPopulateFn", ::D2Game::Objects::d2lua_ov_8915, "vppn");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateFromObjGroup", ::D2Game::Objects::d2lua_ov_8916, "vppn");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_FreeObjectData", ::D2Game::Objects::d2lua_ov_8917, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.FreeObjects", ::D2Game::Objects::d2lua_ov_8918, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_GetDoubledTxtSize", ::D2Game::Objects::d2lua_ov_8919, "np");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_GetDefaultSize", ::D2Game::Objects::d2lua_ov_8920, "n");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECT_RemapClassIdFromParm", ::D2Game::Objects::d2lua_ov_8921, "vw");
-D2LUA_OV_CHECK("D2Game.Objects.OBJECTS_SetUnitIdInTimerArg", ::D2Game::Objects::d2lua_ov_8922, "vwn");
-D2LUA_OV_CHECK("D2Game.Objects.GetUnitGUIDFromUnitTimerArg", ::D2Game::Objects::d2lua_ov_8923, "nw");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn16_Well", ::D2Game::Objects::d2lua_ov_8924, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn2_WaypointShrine", ::D2Game::Objects::d2lua_ov_8925, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Objects.MONSTER_SetSpawnCoordList", ::D2Game::Objects::d2lua_ov_8926, "vwp");
-D2LUA_OV_CHECK("D2Game.Objects.StaticInit_gaObjectSpawnOffsetTables", ::D2Game::Objects::d2lua_ov_8927, "v");
+D2LUA_OV_CHECK("D2Game.Objects.MakeRandomShrine", ::D2Game::Objects::d2lua_ov_8864, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Objects.MakeRandomChest", ::D2Game::Objects::d2lua_ov_8865, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Objects.MakeRandomSparklyChest", ::D2Game::Objects::d2lua_ov_8866, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_CreateTombPortal", ::D2Game::Objects::d2lua_ov_8867, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Objects.SERVER_InitUnitObject", ::D2Game::Objects::d2lua_ov_8868, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Objects.AllocTimer", ::D2Game::Objects::d2lua_ov_8869, "pp");
+D2LUA_OV_CHECK("D2Game.Objects.FrreeTimer", ::D2Game::Objects::d2lua_ov_8870, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_InitializeObject", ::D2Game::Objects::d2lua_ov_8871, "vpwnpnn");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_SelectRandomShrineType", ::D2Game::Objects::d2lua_ov_8872, "npnnp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn10", ::D2Game::Objects::d2lua_ov_8873, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn28_GoldPlaceholder", ::D2Game::Objects::d2lua_ov_8874, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn01_Shrine", ::D2Game::Objects::d2lua_ov_8875, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn05_Door_Unref_0054fb30", ::D2Game::Objects::d2lua_ov_8876, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn22_Fire", ::D2Game::Objects::d2lua_ov_8877, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn24_FloorTrap", ::D2Game::Objects::d2lua_ov_8878, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn02_Urn", ::D2Game::Objects::d2lua_ov_8879, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn27_GooPile", ::D2Game::Objects::d2lua_ov_8880, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn03_Chest", ::D2Game::Objects::d2lua_ov_8881, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn57_SparklyChest", ::D2Game::Objects::d2lua_ov_8882, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn58_Fissure", ::D2Game::Objects::d2lua_ov_8883, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn59_VileDogAfterglow", ::D2Game::Objects::d2lua_ov_8884, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn12_PermanentPortal", ::D2Game::Objects::d2lua_ov_8885, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn08_Torch", ::D2Game::Objects::d2lua_ov_8886, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn14", ::D2Game::Objects::d2lua_ov_8887, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn26", ::D2Game::Objects::d2lua_ov_8888, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn34_HellBrazier", ::D2Game::Objects::d2lua_ov_8889, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn05_Door", ::D2Game::Objects::d2lua_ov_8890, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn11_TownPortal", ::D2Game::Objects::d2lua_ov_8891, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn51_TrappedSoul", ::D2Game::Objects::d2lua_ov_8892, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.ROOM_CheckSpawnCollision", ::D2Game::Objects::d2lua_ov_8893, "npnppn");
+D2LUA_OV_CHECK("D2Game.Objects.ROOM_CheckSpawnCollisionSimple", ::D2Game::Objects::d2lua_ov_8894, "npnnpp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PlaceAtRandomPosition", ::D2Game::Objects::d2lua_ov_8895, "wpnnnp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PlaceWithCallback", ::D2Game::Objects::d2lua_ov_8896, "wpnnnpnp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn46", ::D2Game::Objects::d2lua_ov_8897, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PlaceAtBiasedPosition", ::D2Game::Objects::d2lua_ov_8898, "wpnnnpnnp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn1", ::D2Game::Objects::d2lua_ov_8899, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECTS_SpawnFliesOnCorpse", ::D2Game::Objects::d2lua_ov_8900, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn7_CorpseOnStick", ::D2Game::Objects::d2lua_ov_8901, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn3", ::D2Game::Objects::d2lua_ov_8902, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn9_TrappedSoul", ::D2Game::Objects::d2lua_ov_8903, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn6_Corpse", ::D2Game::Objects::d2lua_ov_8904, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn8", ::D2Game::Objects::d2lua_ov_8905, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn4", ::D2Game::Objects::d2lua_ov_8906, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn5_Crate", ::D2Game::Objects::d2lua_ov_8907, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_AlwaysReturnOne", ::D2Game::Objects::d2lua_ov_8908, "nppp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateGridObjects", ::D2Game::Objects::d2lua_ov_8909, "nppp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateGridItems", ::D2Game::Objects::d2lua_ov_8910, "nppp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECTS_SpawnArmorStandOrWeaponRack", ::D2Game::Objects::d2lua_ov_8911, "vpppn");
+D2LUA_OV_CHECK("D2Game.Objects.RollArmorStand", ::D2Game::Objects::d2lua_ov_8912, "nppp");
+D2LUA_OV_CHECK("D2Game.Objects.RollWeaponRack", ::D2Game::Objects::d2lua_ov_8913, "nppp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_RollAndDispatchPopulateFn", ::D2Game::Objects::d2lua_ov_8914, "nppnp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateRoomSpecialObjects", ::D2Game::Objects::d2lua_ov_8915, "nppp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateRoomObjects", ::D2Game::Objects::d2lua_ov_8916, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_CallPopulateFn", ::D2Game::Objects::d2lua_ov_8917, "vppn");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_PopulateFromObjGroup", ::D2Game::Objects::d2lua_ov_8918, "vppn");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_FreeObjectData", ::D2Game::Objects::d2lua_ov_8919, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.FreeObjects", ::D2Game::Objects::d2lua_ov_8920, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_GetDoubledTxtSize", ::D2Game::Objects::d2lua_ov_8921, "np");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_GetDefaultSize", ::D2Game::Objects::d2lua_ov_8922, "n");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECT_RemapClassIdFromParm", ::D2Game::Objects::d2lua_ov_8923, "vw");
+D2LUA_OV_CHECK("D2Game.Objects.OBJECTS_SetUnitIdInTimerArg", ::D2Game::Objects::d2lua_ov_8924, "vwn");
+D2LUA_OV_CHECK("D2Game.Objects.GetUnitGUIDFromUnitTimerArg", ::D2Game::Objects::d2lua_ov_8925, "nw");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_InitFn16_Well", ::D2Game::Objects::d2lua_ov_8926, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.Objects_PopulateFn2_WaypointShrine", ::D2Game::Objects::d2lua_ov_8927, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Objects.MONSTER_SetSpawnCoordList", ::D2Game::Objects::d2lua_ov_8928, "vwp");
+D2LUA_OV_CHECK("D2Game.Objects.StaticInit_gaObjectSpawnOffsetTables", ::D2Game::Objects::d2lua_ov_8929, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8862, "D2Game.Objects.MakeRandomShrine", ::D2Game::Objects::d2lua_ov_8862, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8863, "D2Game.Objects.MakeRandomChest", ::D2Game::Objects::d2lua_ov_8863, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8864, "D2Game.Objects.MakeRandomSparklyChest", ::D2Game::Objects::d2lua_ov_8864, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8865, "D2Game.Objects.OBJECT_CreateTombPortal", ::D2Game::Objects::d2lua_ov_8865, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8866, "D2Game.Objects.SERVER_InitUnitObject", ::D2Game::Objects::d2lua_ov_8866, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8867, "D2Game.Objects.AllocTimer", ::D2Game::Objects::d2lua_ov_8867, 2, "pp", "D2TimerArgStrc|SGAMEDATA"),
-    D2LUA_OV(8868, "D2Game.Objects.FrreeTimer", ::D2Game::Objects::d2lua_ov_8868, 2, "vpp", "SGAMEDATA|void"),
-    D2LUA_OV(8869, "D2Game.Objects.OBJECT_InitializeObject", ::D2Game::Objects::d2lua_ov_8869, 2, "vpwnpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(8870, "D2Game.Objects.OBJECT_SelectRandomShrineType", ::D2Game::Objects::d2lua_ov_8870, 2, "npnnp", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8871, "D2Game.Objects.Objects_InitFn10", ::D2Game::Objects::d2lua_ov_8871, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8872, "D2Game.Objects.Objects_InitFn28_GoldPlaceholder", ::D2Game::Objects::d2lua_ov_8872, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8873, "D2Game.Objects.Objects_InitFn01_Shrine", ::D2Game::Objects::d2lua_ov_8873, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8874, "D2Game.Objects.Objects_InitFn05_Door_Unref_0054fb30", ::D2Game::Objects::d2lua_ov_8874, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8875, "D2Game.Objects.Objects_InitFn22_Fire", ::D2Game::Objects::d2lua_ov_8875, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8876, "D2Game.Objects.Objects_InitFn24_FloorTrap", ::D2Game::Objects::d2lua_ov_8876, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8877, "D2Game.Objects.Objects_InitFn02_Urn", ::D2Game::Objects::d2lua_ov_8877, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8878, "D2Game.Objects.Objects_InitFn27_GooPile", ::D2Game::Objects::d2lua_ov_8878, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8879, "D2Game.Objects.Objects_InitFn03_Chest", ::D2Game::Objects::d2lua_ov_8879, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8880, "D2Game.Objects.Objects_InitFn57_SparklyChest", ::D2Game::Objects::d2lua_ov_8880, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8881, "D2Game.Objects.Objects_InitFn58_Fissure", ::D2Game::Objects::d2lua_ov_8881, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8882, "D2Game.Objects.Objects_InitFn59_VileDogAfterglow", ::D2Game::Objects::d2lua_ov_8882, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8883, "D2Game.Objects.Objects_InitFn12_PermanentPortal", ::D2Game::Objects::d2lua_ov_8883, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8884, "D2Game.Objects.Objects_InitFn08_Torch", ::D2Game::Objects::d2lua_ov_8884, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8885, "D2Game.Objects.Objects_InitFn14", ::D2Game::Objects::d2lua_ov_8885, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8886, "D2Game.Objects.Objects_InitFn26", ::D2Game::Objects::d2lua_ov_8886, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8887, "D2Game.Objects.Objects_InitFn34_HellBrazier", ::D2Game::Objects::d2lua_ov_8887, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8888, "D2Game.Objects.Objects_InitFn05_Door", ::D2Game::Objects::d2lua_ov_8888, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8889, "D2Game.Objects.Objects_InitFn11_TownPortal", ::D2Game::Objects::d2lua_ov_8889, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8890, "D2Game.Objects.Objects_InitFn51_TrappedSoul", ::D2Game::Objects::d2lua_ov_8890, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8891, "D2Game.Objects.ROOM_CheckSpawnCollision", ::D2Game::Objects::d2lua_ov_8891, 2, "npnppn", "D2RoomStrc|int|int"),
-    D2LUA_OV(8892, "D2Game.Objects.ROOM_CheckSpawnCollisionSimple", ::D2Game::Objects::d2lua_ov_8892, 2, "npnnpp", "D2RoomStrc|int|int"),
-    D2LUA_OV(8893, "D2Game.Objects.OBJECT_PlaceAtRandomPosition", ::D2Game::Objects::d2lua_ov_8893, 2, "wpnnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8894, "D2Game.Objects.OBJECT_PlaceWithCallback", ::D2Game::Objects::d2lua_ov_8894, 2, "wpnnnpnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|pfnObjectPlaceTestCallback"),
-    D2LUA_OV(8895, "D2Game.Objects.Objects_InitFn46", ::D2Game::Objects::d2lua_ov_8895, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8896, "D2Game.Objects.OBJECT_PlaceAtBiasedPosition", ::D2Game::Objects::d2lua_ov_8896, 2, "wpnnnpnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|pfnObjectPlaceTestCallback"),
-    D2LUA_OV(8897, "D2Game.Objects.Objects_PopulateFn1", ::D2Game::Objects::d2lua_ov_8897, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8898, "D2Game.Objects.OBJECTS_SpawnFliesOnCorpse", ::D2Game::Objects::d2lua_ov_8898, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8899, "D2Game.Objects.Objects_PopulateFn7_CorpseOnStick", ::D2Game::Objects::d2lua_ov_8899, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8900, "D2Game.Objects.Objects_PopulateFn3", ::D2Game::Objects::d2lua_ov_8900, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8901, "D2Game.Objects.Objects_PopulateFn9_TrappedSoul", ::D2Game::Objects::d2lua_ov_8901, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8902, "D2Game.Objects.Objects_PopulateFn6_Corpse", ::D2Game::Objects::d2lua_ov_8902, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8903, "D2Game.Objects.Objects_PopulateFn8", ::D2Game::Objects::d2lua_ov_8903, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8904, "D2Game.Objects.Objects_PopulateFn4", ::D2Game::Objects::d2lua_ov_8904, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8905, "D2Game.Objects.Objects_PopulateFn5_Crate", ::D2Game::Objects::d2lua_ov_8905, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8906, "D2Game.Objects.OBJECT_AlwaysReturnOne", ::D2Game::Objects::d2lua_ov_8906, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
-    D2LUA_OV(8907, "D2Game.Objects.OBJECT_PopulateGridObjects", ::D2Game::Objects::d2lua_ov_8907, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
-    D2LUA_OV(8908, "D2Game.Objects.OBJECT_PopulateGridItems", ::D2Game::Objects::d2lua_ov_8908, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
-    D2LUA_OV(8909, "D2Game.Objects.OBJECTS_SpawnArmorStandOrWeaponRack", ::D2Game::Objects::d2lua_ov_8909, 2, "vpppn", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
-    D2LUA_OV(8910, "D2Game.Objects.RollArmorStand", ::D2Game::Objects::d2lua_ov_8910, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
-    D2LUA_OV(8911, "D2Game.Objects.RollWeaponRack", ::D2Game::Objects::d2lua_ov_8911, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
-    D2LUA_OV(8912, "D2Game.Objects.OBJECT_RollAndDispatchPopulateFn", ::D2Game::Objects::d2lua_ov_8912, 2, "nppnp", "SGAMEDATA|D2RoomStrc|D2ObjectRngStrc"),
-    D2LUA_OV(8913, "D2Game.Objects.OBJECT_PopulateRoomSpecialObjects", ::D2Game::Objects::d2lua_ov_8913, 2, "nppp", "SGAMEDATA|D2LevelsTxt|D2RoomStrc"),
-    D2LUA_OV(8914, "D2Game.Objects.OBJECT_PopulateRoomObjects", ::D2Game::Objects::d2lua_ov_8914, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8915, "D2Game.Objects.OBJECT_CallPopulateFn", ::D2Game::Objects::d2lua_ov_8915, 2, "vppn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8916, "D2Game.Objects.OBJECT_PopulateFromObjGroup", ::D2Game::Objects::d2lua_ov_8916, 2, "vppn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8917, "D2Game.Objects.OBJECT_FreeObjectData", ::D2Game::Objects::d2lua_ov_8917, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8918, "D2Game.Objects.FreeObjects", ::D2Game::Objects::d2lua_ov_8918, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(8919, "D2Game.Objects.OBJECT_GetDoubledTxtSize", ::D2Game::Objects::d2lua_ov_8919, 2, "np", "D2ObjectsTxt"),
-    D2LUA_OV(8920, "D2Game.Objects.OBJECT_GetDefaultSize", ::D2Game::Objects::d2lua_ov_8920, 2, "n", ""),
-    D2LUA_OV(8921, "D2Game.Objects.OBJECT_RemapClassIdFromParm", ::D2Game::Objects::d2lua_ov_8921, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(8922, "D2Game.Objects.OBJECTS_SetUnitIdInTimerArg", ::D2Game::Objects::d2lua_ov_8922, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8923, "D2Game.Objects.GetUnitGUIDFromUnitTimerArg", ::D2Game::Objects::d2lua_ov_8923, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8924, "D2Game.Objects.Objects_InitFn16_Well", ::D2Game::Objects::d2lua_ov_8924, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(8925, "D2Game.Objects.Objects_PopulateFn2_WaypointShrine", ::D2Game::Objects::d2lua_ov_8925, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8926, "D2Game.Objects.MONSTER_SetSpawnCoordList", ::D2Game::Objects::d2lua_ov_8926, 2, "vwp", "D2UnitStrc|D2RoomCoordListStrc"),
-    D2LUA_OV(8927, "D2Game.Objects.StaticInit_gaObjectSpawnOffsetTables", ::D2Game::Objects::d2lua_ov_8927, 2, "v", ""),
+    D2LUA_OV(8864, "D2Game.Objects.MakeRandomShrine", ::D2Game::Objects::d2lua_ov_8864, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8865, "D2Game.Objects.MakeRandomChest", ::D2Game::Objects::d2lua_ov_8865, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8866, "D2Game.Objects.MakeRandomSparklyChest", ::D2Game::Objects::d2lua_ov_8866, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8867, "D2Game.Objects.OBJECT_CreateTombPortal", ::D2Game::Objects::d2lua_ov_8867, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8868, "D2Game.Objects.SERVER_InitUnitObject", ::D2Game::Objects::d2lua_ov_8868, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8869, "D2Game.Objects.AllocTimer", ::D2Game::Objects::d2lua_ov_8869, 2, "pp", "D2TimerArgStrc|SGAMEDATA"),
+    D2LUA_OV(8870, "D2Game.Objects.FrreeTimer", ::D2Game::Objects::d2lua_ov_8870, 2, "vpp", "SGAMEDATA|void"),
+    D2LUA_OV(8871, "D2Game.Objects.OBJECT_InitializeObject", ::D2Game::Objects::d2lua_ov_8871, 2, "vpwnpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(8872, "D2Game.Objects.OBJECT_SelectRandomShrineType", ::D2Game::Objects::d2lua_ov_8872, 2, "npnnp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8873, "D2Game.Objects.Objects_InitFn10", ::D2Game::Objects::d2lua_ov_8873, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8874, "D2Game.Objects.Objects_InitFn28_GoldPlaceholder", ::D2Game::Objects::d2lua_ov_8874, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8875, "D2Game.Objects.Objects_InitFn01_Shrine", ::D2Game::Objects::d2lua_ov_8875, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8876, "D2Game.Objects.Objects_InitFn05_Door_Unref_0054fb30", ::D2Game::Objects::d2lua_ov_8876, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8877, "D2Game.Objects.Objects_InitFn22_Fire", ::D2Game::Objects::d2lua_ov_8877, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8878, "D2Game.Objects.Objects_InitFn24_FloorTrap", ::D2Game::Objects::d2lua_ov_8878, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8879, "D2Game.Objects.Objects_InitFn02_Urn", ::D2Game::Objects::d2lua_ov_8879, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8880, "D2Game.Objects.Objects_InitFn27_GooPile", ::D2Game::Objects::d2lua_ov_8880, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8881, "D2Game.Objects.Objects_InitFn03_Chest", ::D2Game::Objects::d2lua_ov_8881, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8882, "D2Game.Objects.Objects_InitFn57_SparklyChest", ::D2Game::Objects::d2lua_ov_8882, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8883, "D2Game.Objects.Objects_InitFn58_Fissure", ::D2Game::Objects::d2lua_ov_8883, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8884, "D2Game.Objects.Objects_InitFn59_VileDogAfterglow", ::D2Game::Objects::d2lua_ov_8884, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8885, "D2Game.Objects.Objects_InitFn12_PermanentPortal", ::D2Game::Objects::d2lua_ov_8885, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8886, "D2Game.Objects.Objects_InitFn08_Torch", ::D2Game::Objects::d2lua_ov_8886, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8887, "D2Game.Objects.Objects_InitFn14", ::D2Game::Objects::d2lua_ov_8887, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8888, "D2Game.Objects.Objects_InitFn26", ::D2Game::Objects::d2lua_ov_8888, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8889, "D2Game.Objects.Objects_InitFn34_HellBrazier", ::D2Game::Objects::d2lua_ov_8889, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8890, "D2Game.Objects.Objects_InitFn05_Door", ::D2Game::Objects::d2lua_ov_8890, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8891, "D2Game.Objects.Objects_InitFn11_TownPortal", ::D2Game::Objects::d2lua_ov_8891, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8892, "D2Game.Objects.Objects_InitFn51_TrappedSoul", ::D2Game::Objects::d2lua_ov_8892, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8893, "D2Game.Objects.ROOM_CheckSpawnCollision", ::D2Game::Objects::d2lua_ov_8893, 2, "npnppn", "D2RoomStrc|int|int"),
+    D2LUA_OV(8894, "D2Game.Objects.ROOM_CheckSpawnCollisionSimple", ::D2Game::Objects::d2lua_ov_8894, 2, "npnnpp", "D2RoomStrc|int|int"),
+    D2LUA_OV(8895, "D2Game.Objects.OBJECT_PlaceAtRandomPosition", ::D2Game::Objects::d2lua_ov_8895, 2, "wpnnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8896, "D2Game.Objects.OBJECT_PlaceWithCallback", ::D2Game::Objects::d2lua_ov_8896, 2, "wpnnnpnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|pfnObjectPlaceTestCallback"),
+    D2LUA_OV(8897, "D2Game.Objects.Objects_InitFn46", ::D2Game::Objects::d2lua_ov_8897, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8898, "D2Game.Objects.OBJECT_PlaceAtBiasedPosition", ::D2Game::Objects::d2lua_ov_8898, 2, "wpnnnpnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|pfnObjectPlaceTestCallback"),
+    D2LUA_OV(8899, "D2Game.Objects.Objects_PopulateFn1", ::D2Game::Objects::d2lua_ov_8899, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8900, "D2Game.Objects.OBJECTS_SpawnFliesOnCorpse", ::D2Game::Objects::d2lua_ov_8900, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8901, "D2Game.Objects.Objects_PopulateFn7_CorpseOnStick", ::D2Game::Objects::d2lua_ov_8901, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8902, "D2Game.Objects.Objects_PopulateFn3", ::D2Game::Objects::d2lua_ov_8902, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8903, "D2Game.Objects.Objects_PopulateFn9_TrappedSoul", ::D2Game::Objects::d2lua_ov_8903, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8904, "D2Game.Objects.Objects_PopulateFn6_Corpse", ::D2Game::Objects::d2lua_ov_8904, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8905, "D2Game.Objects.Objects_PopulateFn8", ::D2Game::Objects::d2lua_ov_8905, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8906, "D2Game.Objects.Objects_PopulateFn4", ::D2Game::Objects::d2lua_ov_8906, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8907, "D2Game.Objects.Objects_PopulateFn5_Crate", ::D2Game::Objects::d2lua_ov_8907, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8908, "D2Game.Objects.OBJECT_AlwaysReturnOne", ::D2Game::Objects::d2lua_ov_8908, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
+    D2LUA_OV(8909, "D2Game.Objects.OBJECT_PopulateGridObjects", ::D2Game::Objects::d2lua_ov_8909, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
+    D2LUA_OV(8910, "D2Game.Objects.OBJECT_PopulateGridItems", ::D2Game::Objects::d2lua_ov_8910, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
+    D2LUA_OV(8911, "D2Game.Objects.OBJECTS_SpawnArmorStandOrWeaponRack", ::D2Game::Objects::d2lua_ov_8911, 2, "vpppn", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
+    D2LUA_OV(8912, "D2Game.Objects.RollArmorStand", ::D2Game::Objects::d2lua_ov_8912, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
+    D2LUA_OV(8913, "D2Game.Objects.RollWeaponRack", ::D2Game::Objects::d2lua_ov_8913, 2, "nppp", "SGAMEDATA|D2RoomStrc|D2DrlgRoomCoordsStrc"),
+    D2LUA_OV(8914, "D2Game.Objects.OBJECT_RollAndDispatchPopulateFn", ::D2Game::Objects::d2lua_ov_8914, 2, "nppnp", "SGAMEDATA|D2RoomStrc|D2ObjectRngStrc"),
+    D2LUA_OV(8915, "D2Game.Objects.OBJECT_PopulateRoomSpecialObjects", ::D2Game::Objects::d2lua_ov_8915, 2, "nppp", "SGAMEDATA|D2LevelsTxt|D2RoomStrc"),
+    D2LUA_OV(8916, "D2Game.Objects.OBJECT_PopulateRoomObjects", ::D2Game::Objects::d2lua_ov_8916, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8917, "D2Game.Objects.OBJECT_CallPopulateFn", ::D2Game::Objects::d2lua_ov_8917, 2, "vppn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8918, "D2Game.Objects.OBJECT_PopulateFromObjGroup", ::D2Game::Objects::d2lua_ov_8918, 2, "vppn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8919, "D2Game.Objects.OBJECT_FreeObjectData", ::D2Game::Objects::d2lua_ov_8919, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8920, "D2Game.Objects.FreeObjects", ::D2Game::Objects::d2lua_ov_8920, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(8921, "D2Game.Objects.OBJECT_GetDoubledTxtSize", ::D2Game::Objects::d2lua_ov_8921, 2, "np", "D2ObjectsTxt"),
+    D2LUA_OV(8922, "D2Game.Objects.OBJECT_GetDefaultSize", ::D2Game::Objects::d2lua_ov_8922, 2, "n", ""),
+    D2LUA_OV(8923, "D2Game.Objects.OBJECT_RemapClassIdFromParm", ::D2Game::Objects::d2lua_ov_8923, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(8924, "D2Game.Objects.OBJECTS_SetUnitIdInTimerArg", ::D2Game::Objects::d2lua_ov_8924, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8925, "D2Game.Objects.GetUnitGUIDFromUnitTimerArg", ::D2Game::Objects::d2lua_ov_8925, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8926, "D2Game.Objects.Objects_InitFn16_Well", ::D2Game::Objects::d2lua_ov_8926, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(8927, "D2Game.Objects.Objects_PopulateFn2_WaypointShrine", ::D2Game::Objects::d2lua_ov_8927, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8928, "D2Game.Objects.MONSTER_SetSpawnCoordList", ::D2Game::Objects::d2lua_ov_8928, 2, "vwp", "D2UnitStrc|D2RoomCoordListStrc"),
+    D2LUA_OV(8929, "D2Game.Objects.StaticInit_gaObjectSpawnOffsetTables", ::D2Game::Objects::d2lua_ov_8929, 2, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Objects_Objects = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

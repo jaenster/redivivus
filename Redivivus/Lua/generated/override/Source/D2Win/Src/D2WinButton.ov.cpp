@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12608 = &FORMS_DestroyD2WinButton; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12609 = &D2WINBUTTON_IsPressed; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12610 = &D2WINBUTTON_SetPressed; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12611 = &D2WINBUTTON_SetTextWithFont; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12612 = &D2WINBUTTON_SetLocalizedTextWithFont; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12613 = &D2WINBUTTON_SetBounds; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12614 = &D2WINBUTTON_InvokeClickCallback; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12615 = &D2WINBUTTON_SetImageIndex; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12616 = &D2WINBUTTON_HandleMouseWheel; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12617 = &D2WINBUTTON_SetCustomData; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12618 = &D2WINBUTTON_IsPointInside; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12619 = &D2WINBUTTON_DrawText; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12620 = static_cast<BOOL (__fastcall *)(::D2WinButton *)>(&Draw); }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12621 = &Push; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12622 = &Mouse; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12623 = &D2WINBUTTON_HandleHotkey; }
-namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12624 = &D2WinButton; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12612 = &FORMS_DestroyD2WinButton; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12613 = &D2WINBUTTON_IsPressed; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12614 = &D2WINBUTTON_SetPressed; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12615 = &D2WINBUTTON_SetTextWithFont; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12616 = &D2WINBUTTON_SetLocalizedTextWithFont; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12617 = &D2WINBUTTON_SetBounds; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12618 = &D2WINBUTTON_InvokeClickCallback; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12619 = &D2WINBUTTON_SetImageIndex; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12620 = &D2WINBUTTON_HandleMouseWheel; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12621 = &D2WINBUTTON_SetCustomData; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12622 = &D2WINBUTTON_IsPointInside; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12623 = &D2WINBUTTON_DrawText; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12624 = static_cast<BOOL (__fastcall *)(::D2WinButton *)>(&Draw); }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12625 = &Push; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12626 = &Mouse; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12627 = &D2WINBUTTON_HandleHotkey; }
+namespace D2Win::Src::D2WinButton { constexpr auto d2lua_ov_12628 = &D2WinButton; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.FORMS_DestroyD2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12608, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_IsPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12609, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12610, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12611, "vpnpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetLocalizedTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12612, "vpnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetBounds", ::D2Win::Src::D2WinButton::d2lua_ov_12613, "vpnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_InvokeClickCallback", ::D2Win::Src::D2WinButton::d2lua_ov_12614, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetImageIndex", ::D2Win::Src::D2WinButton::d2lua_ov_12615, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_HandleMouseWheel", ::D2Win::Src::D2WinButton::d2lua_ov_12616, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetCustomData", ::D2Win::Src::D2WinButton::d2lua_ov_12617, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_IsPointInside", ::D2Win::Src::D2WinButton::d2lua_ov_12618, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_DrawText", ::D2Win::Src::D2WinButton::d2lua_ov_12619, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.Draw", ::D2Win::Src::D2WinButton::d2lua_ov_12620, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.Push", ::D2Win::Src::D2WinButton::d2lua_ov_12621, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.Mouse", ::D2Win::Src::D2WinButton::d2lua_ov_12622, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_HandleHotkey", ::D2Win::Src::D2WinButton::d2lua_ov_12623, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12624, "pnnnnppnnnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.FORMS_DestroyD2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12612, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_IsPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12613, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12614, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12615, "vpnpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetLocalizedTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12616, "vpnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetBounds", ::D2Win::Src::D2WinButton::d2lua_ov_12617, "vpnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_InvokeClickCallback", ::D2Win::Src::D2WinButton::d2lua_ov_12618, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetImageIndex", ::D2Win::Src::D2WinButton::d2lua_ov_12619, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_HandleMouseWheel", ::D2Win::Src::D2WinButton::d2lua_ov_12620, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_SetCustomData", ::D2Win::Src::D2WinButton::d2lua_ov_12621, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_IsPointInside", ::D2Win::Src::D2WinButton::d2lua_ov_12622, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_DrawText", ::D2Win::Src::D2WinButton::d2lua_ov_12623, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.Draw", ::D2Win::Src::D2WinButton::d2lua_ov_12624, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.Push", ::D2Win::Src::D2WinButton::d2lua_ov_12625, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.Mouse", ::D2Win::Src::D2WinButton::d2lua_ov_12626, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WINBUTTON_HandleHotkey", ::D2Win::Src::D2WinButton::d2lua_ov_12627, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinButton.D2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12628, "pnnnnppnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12608, "D2Win.Src.D2WinButton.FORMS_DestroyD2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12608, 4, "np", "D2WinButton"),
-    D2LUA_OV(12609, "D2Win.Src.D2WinButton.D2WINBUTTON_IsPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12609, 4, "np", "D2WinButton"),
-    D2LUA_OV(12610, "D2Win.Src.D2WinButton.D2WINBUTTON_SetPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12610, 4, "vpn", "D2WinButton"),
-    D2LUA_OV(12611, "D2Win.Src.D2WinButton.D2WINBUTTON_SetTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12611, 4, "vpnpn", "D2WinButton|uint16_t"),
-    D2LUA_OV(12612, "D2Win.Src.D2WinButton.D2WINBUTTON_SetLocalizedTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12612, 4, "vpnnn", "D2WinButton"),
-    D2LUA_OV(12613, "D2Win.Src.D2WinButton.D2WINBUTTON_SetBounds", ::D2Win::Src::D2WinButton::d2lua_ov_12613, 4, "vpnnnn", "D2WinButton"),
-    D2LUA_OV(12614, "D2Win.Src.D2WinButton.D2WINBUTTON_InvokeClickCallback", ::D2Win::Src::D2WinButton::d2lua_ov_12614, 4, "vp", "D2ControlMsg"),
-    D2LUA_OV(12615, "D2Win.Src.D2WinButton.D2WINBUTTON_SetImageIndex", ::D2Win::Src::D2WinButton::d2lua_ov_12615, 4, "vpn", "D2WinButton"),
-    D2LUA_OV(12616, "D2Win.Src.D2WinButton.D2WINBUTTON_HandleMouseWheel", ::D2Win::Src::D2WinButton::d2lua_ov_12616, 4, "npn", "D2WinButton"),
-    D2LUA_OV(12617, "D2Win.Src.D2WinButton.D2WINBUTTON_SetCustomData", ::D2Win::Src::D2WinButton::d2lua_ov_12617, 4, "vpn", "D2WinButton"),
-    D2LUA_OV(12618, "D2Win.Src.D2WinButton.D2WINBUTTON_IsPointInside", ::D2Win::Src::D2WinButton::d2lua_ov_12618, 4, "npnn", "D2WinButton"),
-    D2LUA_OV(12619, "D2Win.Src.D2WinButton.D2WINBUTTON_DrawText", ::D2Win::Src::D2WinButton::d2lua_ov_12619, 4, "vpn", "D2WinButton"),
-    D2LUA_OV(12620, "D2Win.Src.D2WinButton.Draw", ::D2Win::Src::D2WinButton::d2lua_ov_12620, 4, "np", "D2WinButton"),
-    D2LUA_OV(12621, "D2Win.Src.D2WinButton.Push", ::D2Win::Src::D2WinButton::d2lua_ov_12621, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12622, "D2Win.Src.D2WinButton.Mouse", ::D2Win::Src::D2WinButton::d2lua_ov_12622, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12623, "D2Win.Src.D2WinButton.D2WINBUTTON_HandleHotkey", ::D2Win::Src::D2WinButton::d2lua_ov_12623, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12624, "D2Win.Src.D2WinButton.D2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12624, 4, "pnnnnppnnnnp", "D2WinButton|DC6|OnPress|Mouse"),
+    D2LUA_OV(12612, "D2Win.Src.D2WinButton.FORMS_DestroyD2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12612, 4, "np", "D2WinButton"),
+    D2LUA_OV(12613, "D2Win.Src.D2WinButton.D2WINBUTTON_IsPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12613, 4, "np", "D2WinButton"),
+    D2LUA_OV(12614, "D2Win.Src.D2WinButton.D2WINBUTTON_SetPressed", ::D2Win::Src::D2WinButton::d2lua_ov_12614, 4, "vpn", "D2WinButton"),
+    D2LUA_OV(12615, "D2Win.Src.D2WinButton.D2WINBUTTON_SetTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12615, 4, "vpnpn", "D2WinButton|uint16_t"),
+    D2LUA_OV(12616, "D2Win.Src.D2WinButton.D2WINBUTTON_SetLocalizedTextWithFont", ::D2Win::Src::D2WinButton::d2lua_ov_12616, 4, "vpnnn", "D2WinButton"),
+    D2LUA_OV(12617, "D2Win.Src.D2WinButton.D2WINBUTTON_SetBounds", ::D2Win::Src::D2WinButton::d2lua_ov_12617, 4, "vpnnnn", "D2WinButton"),
+    D2LUA_OV(12618, "D2Win.Src.D2WinButton.D2WINBUTTON_InvokeClickCallback", ::D2Win::Src::D2WinButton::d2lua_ov_12618, 4, "vp", "D2ControlMsg"),
+    D2LUA_OV(12619, "D2Win.Src.D2WinButton.D2WINBUTTON_SetImageIndex", ::D2Win::Src::D2WinButton::d2lua_ov_12619, 4, "vpn", "D2WinButton"),
+    D2LUA_OV(12620, "D2Win.Src.D2WinButton.D2WINBUTTON_HandleMouseWheel", ::D2Win::Src::D2WinButton::d2lua_ov_12620, 4, "npn", "D2WinButton"),
+    D2LUA_OV(12621, "D2Win.Src.D2WinButton.D2WINBUTTON_SetCustomData", ::D2Win::Src::D2WinButton::d2lua_ov_12621, 4, "vpn", "D2WinButton"),
+    D2LUA_OV(12622, "D2Win.Src.D2WinButton.D2WINBUTTON_IsPointInside", ::D2Win::Src::D2WinButton::d2lua_ov_12622, 4, "npnn", "D2WinButton"),
+    D2LUA_OV(12623, "D2Win.Src.D2WinButton.D2WINBUTTON_DrawText", ::D2Win::Src::D2WinButton::d2lua_ov_12623, 4, "vpn", "D2WinButton"),
+    D2LUA_OV(12624, "D2Win.Src.D2WinButton.Draw", ::D2Win::Src::D2WinButton::d2lua_ov_12624, 4, "np", "D2WinButton"),
+    D2LUA_OV(12625, "D2Win.Src.D2WinButton.Push", ::D2Win::Src::D2WinButton::d2lua_ov_12625, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12626, "D2Win.Src.D2WinButton.Mouse", ::D2Win::Src::D2WinButton::d2lua_ov_12626, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12627, "D2Win.Src.D2WinButton.D2WINBUTTON_HandleHotkey", ::D2Win::Src::D2WinButton::d2lua_ov_12627, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12628, "D2Win.Src.D2WinButton.D2WinButton", ::D2Win::Src::D2WinButton::d2lua_ov_12628, 4, "pnnnnppnnnnp", "D2WinButton|DC6|OnPress|Mouse"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinButton = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

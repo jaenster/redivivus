@@ -4,72 +4,72 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13495 = &closeSocket; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13496 = &StartUp; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13497 = &WSACleanup; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13498 = &Create; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13499 = static_cast<void (__fastcall *)(D2NetDataStrc *)>(&Free); }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13500 = &WSASocket2_Read; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13501 = &WSASocket2_Send; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13502 = &WSASocket2_SendOrCloseOnTimeout; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13503 = &SAFESOCK_EnterCriticalSection; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13504 = &LeaveCriticalSection_Safesock; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13505 = &Safesock_PollReadReady; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13506 = &GetPeerNameDoesReturn; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13507 = &GetSockNameDoesReturn; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13508 = &NET_GetLocalIp; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13509 = &NET_MakeIPV4AddressHumanFriendly; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13510 = &GetSocketStatusAndWsaResultToArguments; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13511 = &inet_nameToIp; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13512 = &SAFESOCK_SetSocketNonBlocking; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13513 = &SAFESOCK_EnableNonBlocking; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13514 = &SAFESOCK_DisableNonBlocking; }
-namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13515 = &SAFESOCK_CreateBlocking; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13499 = &closeSocket; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13500 = &StartUp; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13501 = &WSACleanup; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13502 = &Create; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13503 = static_cast<void (__fastcall *)(D2NetDataStrc *)>(&Free); }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13504 = &WSASocket2_Read; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13505 = &WSASocket2_Send; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13506 = &WSASocket2_SendOrCloseOnTimeout; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13507 = &SAFESOCK_EnterCriticalSection; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13508 = &LeaveCriticalSection_Safesock; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13509 = &Safesock_PollReadReady; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13510 = &GetPeerNameDoesReturn; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13511 = &GetSockNameDoesReturn; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13512 = &NET_GetLocalIp; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13513 = &NET_MakeIPV4AddressHumanFriendly; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13514 = &GetSocketStatusAndWsaResultToArguments; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13515 = &inet_nameToIp; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13516 = &SAFESOCK_SetSocketNonBlocking; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13517 = &SAFESOCK_EnableNonBlocking; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13518 = &SAFESOCK_DisableNonBlocking; }
+namespace Fog::Src::Safesock { constexpr auto d2lua_ov_13519 = &SAFESOCK_CreateBlocking; }
 
-D2LUA_OV_CHECK("Fog.Src.Safesock.closeSocket", ::Fog::Src::Safesock::d2lua_ov_13495, "nn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.StartUp", ::Fog::Src::Safesock::d2lua_ov_13496, "n");
-D2LUA_OV_CHECK("Fog.Src.Safesock.WSACleanup", ::Fog::Src::Safesock::d2lua_ov_13497, "n");
-D2LUA_OV_CHECK("Fog.Src.Safesock.Create", ::Fog::Src::Safesock::d2lua_ov_13498, "ppnpppn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.Free", ::Fog::Src::Safesock::d2lua_ov_13499, "vp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.WSASocket2_Read", ::Fog::Src::Safesock::d2lua_ov_13500, "nppn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.WSASocket2_Send", ::Fog::Src::Safesock::d2lua_ov_13501, "nppn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.WSASocket2_SendOrCloseOnTimeout", ::Fog::Src::Safesock::d2lua_ov_13502, "nppn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_EnterCriticalSection", ::Fog::Src::Safesock::d2lua_ov_13503, "vp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.LeaveCriticalSection_Safesock", ::Fog::Src::Safesock::d2lua_ov_13504, "vp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.Safesock_PollReadReady", ::Fog::Src::Safesock::d2lua_ov_13505, "np");
-D2LUA_OV_CHECK("Fog.Src.Safesock.GetPeerNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13506, "nppp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.GetSockNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13507, "nppp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.NET_GetLocalIp", ::Fog::Src::Safesock::d2lua_ov_13508, "p");
-D2LUA_OV_CHECK("Fog.Src.Safesock.NET_MakeIPV4AddressHumanFriendly", ::Fog::Src::Safesock::d2lua_ov_13509, "pn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.GetSocketStatusAndWsaResultToArguments", ::Fog::Src::Safesock::d2lua_ov_13510, "nppp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.inet_nameToIp", ::Fog::Src::Safesock::d2lua_ov_13511, "pp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_SetSocketNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13512, "npn");
-D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_EnableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13513, "vp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_DisableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13514, "vp");
-D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_CreateBlocking", ::Fog::Src::Safesock::d2lua_ov_13515, "ppnppp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.closeSocket", ::Fog::Src::Safesock::d2lua_ov_13499, "nn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.StartUp", ::Fog::Src::Safesock::d2lua_ov_13500, "n");
+D2LUA_OV_CHECK("Fog.Src.Safesock.WSACleanup", ::Fog::Src::Safesock::d2lua_ov_13501, "n");
+D2LUA_OV_CHECK("Fog.Src.Safesock.Create", ::Fog::Src::Safesock::d2lua_ov_13502, "ppnpppn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.Free", ::Fog::Src::Safesock::d2lua_ov_13503, "vp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.WSASocket2_Read", ::Fog::Src::Safesock::d2lua_ov_13504, "nppn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.WSASocket2_Send", ::Fog::Src::Safesock::d2lua_ov_13505, "nppn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.WSASocket2_SendOrCloseOnTimeout", ::Fog::Src::Safesock::d2lua_ov_13506, "nppn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_EnterCriticalSection", ::Fog::Src::Safesock::d2lua_ov_13507, "vp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.LeaveCriticalSection_Safesock", ::Fog::Src::Safesock::d2lua_ov_13508, "vp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.Safesock_PollReadReady", ::Fog::Src::Safesock::d2lua_ov_13509, "np");
+D2LUA_OV_CHECK("Fog.Src.Safesock.GetPeerNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13510, "nppp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.GetSockNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13511, "nppp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.NET_GetLocalIp", ::Fog::Src::Safesock::d2lua_ov_13512, "p");
+D2LUA_OV_CHECK("Fog.Src.Safesock.NET_MakeIPV4AddressHumanFriendly", ::Fog::Src::Safesock::d2lua_ov_13513, "pn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.GetSocketStatusAndWsaResultToArguments", ::Fog::Src::Safesock::d2lua_ov_13514, "nppp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.inet_nameToIp", ::Fog::Src::Safesock::d2lua_ov_13515, "pp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_SetSocketNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13516, "npn");
+D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_EnableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13517, "vp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_DisableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13518, "vp");
+D2LUA_OV_CHECK("Fog.Src.Safesock.SAFESOCK_CreateBlocking", ::Fog::Src::Safesock::d2lua_ov_13519, "ppnppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13495, "Fog.Src.Safesock.closeSocket", ::Fog::Src::Safesock::d2lua_ov_13495, 6, "nn", ""),
-    D2LUA_OV(13496, "Fog.Src.Safesock.StartUp", ::Fog::Src::Safesock::d2lua_ov_13496, 6, "n", ""),
-    D2LUA_OV(13497, "Fog.Src.Safesock.WSACleanup", ::Fog::Src::Safesock::d2lua_ov_13497, 6, "n", ""),
-    D2LUA_OV(13498, "Fog.Src.Safesock.Create", ::Fog::Src::Safesock::d2lua_ov_13498, 6, "ppnpppn", "D2NetDataStrc|char|LPTHREAD_START_ROUTINE|LPVOID|char"),
-    D2LUA_OV(13499, "Fog.Src.Safesock.Free", ::Fog::Src::Safesock::d2lua_ov_13499, 6, "vp", "D2NetDataStrc"),
-    D2LUA_OV(13500, "Fog.Src.Safesock.WSASocket2_Read", ::Fog::Src::Safesock::d2lua_ov_13500, 6, "nppn", "D2NetDataStrc|char"),
-    D2LUA_OV(13501, "Fog.Src.Safesock.WSASocket2_Send", ::Fog::Src::Safesock::d2lua_ov_13501, 6, "nppn", "D2NetDataStrc|char"),
-    D2LUA_OV(13502, "Fog.Src.Safesock.WSASocket2_SendOrCloseOnTimeout", ::Fog::Src::Safesock::d2lua_ov_13502, 6, "nppn", "D2NetDataStrc|char"),
-    D2LUA_OV(13503, "Fog.Src.Safesock.SAFESOCK_EnterCriticalSection", ::Fog::Src::Safesock::d2lua_ov_13503, 6, "vp", "D2NetDataStrc"),
-    D2LUA_OV(13504, "Fog.Src.Safesock.LeaveCriticalSection_Safesock", ::Fog::Src::Safesock::d2lua_ov_13504, 6, "vp", "D2NetDataStrc"),
-    D2LUA_OV(13505, "Fog.Src.Safesock.Safesock_PollReadReady", ::Fog::Src::Safesock::d2lua_ov_13505, 6, "np", "D2NetDataStrc"),
-    D2LUA_OV(13506, "Fog.Src.Safesock.GetPeerNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13506, 6, "nppp", "D2NetDataStrc|sockaddr|int"),
-    D2LUA_OV(13507, "Fog.Src.Safesock.GetSockNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13507, 6, "nppp", "D2NetDataStrc|sockaddr|int"),
-    D2LUA_OV(13508, "Fog.Src.Safesock.NET_GetLocalIp", ::Fog::Src::Safesock::d2lua_ov_13508, 6, "p", "char"),
-    D2LUA_OV(13509, "Fog.Src.Safesock.NET_MakeIPV4AddressHumanFriendly", ::Fog::Src::Safesock::d2lua_ov_13509, 6, "pn", "char"),
-    D2LUA_OV(13510, "Fog.Src.Safesock.GetSocketStatusAndWsaResultToArguments", ::Fog::Src::Safesock::d2lua_ov_13510, 6, "nppp", "D2NetDataStrc|int|int"),
-    D2LUA_OV(13511, "Fog.Src.Safesock.inet_nameToIp", ::Fog::Src::Safesock::d2lua_ov_13511, 6, "pp", "char|char"),
-    D2LUA_OV(13512, "Fog.Src.Safesock.SAFESOCK_SetSocketNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13512, 6, "npn", "D2NetDataStrc"),
-    D2LUA_OV(13513, "Fog.Src.Safesock.SAFESOCK_EnableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13513, 6, "vp", "D2NetDataStrc"),
-    D2LUA_OV(13514, "Fog.Src.Safesock.SAFESOCK_DisableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13514, 6, "vp", "D2NetDataStrc"),
-    D2LUA_OV(13515, "Fog.Src.Safesock.SAFESOCK_CreateBlocking", ::Fog::Src::Safesock::d2lua_ov_13515, 6, "ppnppp", "D2NetDataStrc|char|LPTHREAD_START_ROUTINE|LPVOID|char"),
+    D2LUA_OV(13499, "Fog.Src.Safesock.closeSocket", ::Fog::Src::Safesock::d2lua_ov_13499, 6, "nn", ""),
+    D2LUA_OV(13500, "Fog.Src.Safesock.StartUp", ::Fog::Src::Safesock::d2lua_ov_13500, 6, "n", ""),
+    D2LUA_OV(13501, "Fog.Src.Safesock.WSACleanup", ::Fog::Src::Safesock::d2lua_ov_13501, 6, "n", ""),
+    D2LUA_OV(13502, "Fog.Src.Safesock.Create", ::Fog::Src::Safesock::d2lua_ov_13502, 6, "ppnpppn", "D2NetDataStrc|char|LPTHREAD_START_ROUTINE|LPVOID|char"),
+    D2LUA_OV(13503, "Fog.Src.Safesock.Free", ::Fog::Src::Safesock::d2lua_ov_13503, 6, "vp", "D2NetDataStrc"),
+    D2LUA_OV(13504, "Fog.Src.Safesock.WSASocket2_Read", ::Fog::Src::Safesock::d2lua_ov_13504, 6, "nppn", "D2NetDataStrc|char"),
+    D2LUA_OV(13505, "Fog.Src.Safesock.WSASocket2_Send", ::Fog::Src::Safesock::d2lua_ov_13505, 6, "nppn", "D2NetDataStrc|char"),
+    D2LUA_OV(13506, "Fog.Src.Safesock.WSASocket2_SendOrCloseOnTimeout", ::Fog::Src::Safesock::d2lua_ov_13506, 6, "nppn", "D2NetDataStrc|char"),
+    D2LUA_OV(13507, "Fog.Src.Safesock.SAFESOCK_EnterCriticalSection", ::Fog::Src::Safesock::d2lua_ov_13507, 6, "vp", "D2NetDataStrc"),
+    D2LUA_OV(13508, "Fog.Src.Safesock.LeaveCriticalSection_Safesock", ::Fog::Src::Safesock::d2lua_ov_13508, 6, "vp", "D2NetDataStrc"),
+    D2LUA_OV(13509, "Fog.Src.Safesock.Safesock_PollReadReady", ::Fog::Src::Safesock::d2lua_ov_13509, 6, "np", "D2NetDataStrc"),
+    D2LUA_OV(13510, "Fog.Src.Safesock.GetPeerNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13510, 6, "nppp", "D2NetDataStrc|sockaddr|int"),
+    D2LUA_OV(13511, "Fog.Src.Safesock.GetSockNameDoesReturn", ::Fog::Src::Safesock::d2lua_ov_13511, 6, "nppp", "D2NetDataStrc|sockaddr|int"),
+    D2LUA_OV(13512, "Fog.Src.Safesock.NET_GetLocalIp", ::Fog::Src::Safesock::d2lua_ov_13512, 6, "p", "char"),
+    D2LUA_OV(13513, "Fog.Src.Safesock.NET_MakeIPV4AddressHumanFriendly", ::Fog::Src::Safesock::d2lua_ov_13513, 6, "pn", "char"),
+    D2LUA_OV(13514, "Fog.Src.Safesock.GetSocketStatusAndWsaResultToArguments", ::Fog::Src::Safesock::d2lua_ov_13514, 6, "nppp", "D2NetDataStrc|int|int"),
+    D2LUA_OV(13515, "Fog.Src.Safesock.inet_nameToIp", ::Fog::Src::Safesock::d2lua_ov_13515, 6, "pp", "char|char"),
+    D2LUA_OV(13516, "Fog.Src.Safesock.SAFESOCK_SetSocketNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13516, 6, "npn", "D2NetDataStrc"),
+    D2LUA_OV(13517, "Fog.Src.Safesock.SAFESOCK_EnableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13517, 6, "vp", "D2NetDataStrc"),
+    D2LUA_OV(13518, "Fog.Src.Safesock.SAFESOCK_DisableNonBlocking", ::Fog::Src::Safesock::d2lua_ov_13518, 6, "vp", "D2NetDataStrc"),
+    D2LUA_OV(13519, "Fog.Src.Safesock.SAFESOCK_CreateBlocking", ::Fog::Src::Safesock::d2lua_ov_13519, 6, "ppnppp", "D2NetDataStrc|char|LPTHREAD_START_ROUTINE|LPVOID|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_Safesock = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

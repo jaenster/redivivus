@@ -4,61 +4,61 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2912 = static_cast<void (__thiscall *)(::ListBoxWrapper *)>(&Destructor); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2913 = static_cast<::ListBoxWrapper * (__thiscall *)(::ListBoxWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2914 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2915 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2916 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2917 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2918 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2919 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2920 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2921 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2922 = static_cast<int (__thiscall *)(::ListBoxWrapper *)>(&GetValue); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2923 = static_cast<void (__thiscall *)(::ListBoxWrapper *)>(&Draw); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2924 = static_cast<void (__thiscall *)(::ListBoxWrapper *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int)>(&AddItem); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2925 = static_cast<uint32_t (__thiscall *)(::ListBoxWrapper *, int)>(&GetItemUserData); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2926 = static_cast<int (__thiscall *)(::ListBoxWrapper *)>(&GetItemCount); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2927 = static_cast<void (__thiscall *)(::ListBoxWrapper *)>(&Clear); }
-namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2928 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2914 = static_cast<void (__thiscall *)(::ListBoxWrapper *)>(&Destructor); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2915 = static_cast<::ListBoxWrapper * (__thiscall *)(::ListBoxWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2916 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2917 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2918 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2919 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2920 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2921 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2922 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2923 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2924 = static_cast<int (__thiscall *)(::ListBoxWrapper *)>(&GetValue); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2925 = static_cast<void (__thiscall *)(::ListBoxWrapper *)>(&Draw); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2926 = static_cast<void (__thiscall *)(::ListBoxWrapper *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int)>(&AddItem); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2927 = static_cast<uint32_t (__thiscall *)(::ListBoxWrapper *, int)>(&GetItemUserData); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2928 = static_cast<int (__thiscall *)(::ListBoxWrapper *)>(&GetItemCount); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2929 = static_cast<void (__thiscall *)(::ListBoxWrapper *)>(&Clear); }
+namespace D2Client::UI::ListBox::ListBoxWrapper { constexpr auto d2lua_ov_2930 = static_cast<int (__thiscall *)(::ListBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
 
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.Destructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2912, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2913, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnDownArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2914, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnUpArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2915, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnRightArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2916, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2917, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseDown", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2918, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseUp", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2919, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseMove", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2920, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnChar", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2921, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.GetValue", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2922, "np");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.Draw", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2923, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.AddItem", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2924, "vpppppppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.GetItemUserData", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2925, "npn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.GetItemCount", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2926, "np");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.Clear", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2927, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2928, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.Destructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2914, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2915, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnDownArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2916, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnUpArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2917, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnRightArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2918, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2919, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseDown", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2920, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseUp", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2921, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseMove", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2922, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnChar", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2923, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.GetValue", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2924, "np");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.Draw", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2925, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.AddItem", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2926, "vpppppppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.GetItemUserData", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2927, "npn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.GetItemCount", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2928, "np");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.Clear", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2929, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxWrapper.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2930, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2912, "D2Client.UI.ListBox.ListBoxWrapper.Destructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2912, 4, "vp", "ListBoxWrapper"),
-    D2LUA_OV(2913, "D2Client.UI.ListBox.ListBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2913, 4, "ppn", "ListBoxWrapper|ListBoxWrapper"),
-    D2LUA_OV(2914, "D2Client.UI.ListBox.ListBoxWrapper.OnDownArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2914, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2915, "D2Client.UI.ListBox.ListBoxWrapper.OnUpArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2915, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2916, "D2Client.UI.ListBox.ListBoxWrapper.OnRightArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2916, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2917, "D2Client.UI.ListBox.ListBoxWrapper.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2917, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2918, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseDown", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2918, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2919, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseUp", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2919, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2920, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseMove", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2920, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2921, "D2Client.UI.ListBox.ListBoxWrapper.OnChar", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2921, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2922, "D2Client.UI.ListBox.ListBoxWrapper.GetValue", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2922, 4, "np", "ListBoxWrapper"),
-    D2LUA_OV(2923, "D2Client.UI.ListBox.ListBoxWrapper.Draw", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2923, 4, "vp", "ListBoxWrapper"),
-    D2LUA_OV(2924, "D2Client.UI.ListBox.ListBoxWrapper.AddItem", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2924, 4, "vpppppppnnnn", "ListBoxWrapper|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(2925, "D2Client.UI.ListBox.ListBoxWrapper.GetItemUserData", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2925, 4, "npn", "ListBoxWrapper"),
-    D2LUA_OV(2926, "D2Client.UI.ListBox.ListBoxWrapper.GetItemCount", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2926, 4, "np", "ListBoxWrapper"),
-    D2LUA_OV(2927, "D2Client.UI.ListBox.ListBoxWrapper.Clear", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2927, 4, "vp", "ListBoxWrapper"),
-    D2LUA_OV(2928, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2928, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV_REFUSED(14526, "D2Client.ListBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
+    D2LUA_OV(2914, "D2Client.UI.ListBox.ListBoxWrapper.Destructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2914, 4, "vp", "ListBoxWrapper"),
+    D2LUA_OV(2915, "D2Client.UI.ListBox.ListBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2915, 4, "ppn", "ListBoxWrapper|ListBoxWrapper"),
+    D2LUA_OV(2916, "D2Client.UI.ListBox.ListBoxWrapper.OnDownArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2916, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2917, "D2Client.UI.ListBox.ListBoxWrapper.OnUpArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2917, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2918, "D2Client.UI.ListBox.ListBoxWrapper.OnRightArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2918, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2919, "D2Client.UI.ListBox.ListBoxWrapper.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2919, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2920, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseDown", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2920, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2921, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseUp", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2921, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2922, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseMove", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2922, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2923, "D2Client.UI.ListBox.ListBoxWrapper.OnChar", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2923, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2924, "D2Client.UI.ListBox.ListBoxWrapper.GetValue", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2924, 4, "np", "ListBoxWrapper"),
+    D2LUA_OV(2925, "D2Client.UI.ListBox.ListBoxWrapper.Draw", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2925, 4, "vp", "ListBoxWrapper"),
+    D2LUA_OV(2926, "D2Client.UI.ListBox.ListBoxWrapper.AddItem", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2926, 4, "vpppppppnnnn", "ListBoxWrapper|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(2927, "D2Client.UI.ListBox.ListBoxWrapper.GetItemUserData", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2927, 4, "npn", "ListBoxWrapper"),
+    D2LUA_OV(2928, "D2Client.UI.ListBox.ListBoxWrapper.GetItemCount", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2928, 4, "np", "ListBoxWrapper"),
+    D2LUA_OV(2929, "D2Client.UI.ListBox.ListBoxWrapper.Clear", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2929, 4, "vp", "ListBoxWrapper"),
+    D2LUA_OV(2930, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_2930, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV_REFUSED(14530, "D2Client.ListBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ListBox_ListBoxWrapper = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

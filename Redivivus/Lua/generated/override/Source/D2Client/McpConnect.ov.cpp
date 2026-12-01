@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::McpConnect { constexpr auto d2lua_ov_1916 = &MCPCONNECT_SetMCPCallback1; }
-namespace D2Client::McpConnect { constexpr auto d2lua_ov_1917 = &MCPCONNECT_SetMCPCallback2; }
+namespace D2Client::McpConnect { constexpr auto d2lua_ov_1918 = &MCPCONNECT_SetMCPCallback1; }
+namespace D2Client::McpConnect { constexpr auto d2lua_ov_1919 = &MCPCONNECT_SetMCPCallback2; }
 
-D2LUA_OV_CHECK("D2Client.McpConnect.MCPCONNECT_SetMCPCallback1", ::D2Client::McpConnect::d2lua_ov_1916, "vp");
-D2LUA_OV_CHECK("D2Client.McpConnect.MCPCONNECT_SetMCPCallback2", ::D2Client::McpConnect::d2lua_ov_1917, "vp");
+D2LUA_OV_CHECK("D2Client.McpConnect.MCPCONNECT_SetMCPCallback1", ::D2Client::McpConnect::d2lua_ov_1918, "vp");
+D2LUA_OV_CHECK("D2Client.McpConnect.MCPCONNECT_SetMCPCallback2", ::D2Client::McpConnect::d2lua_ov_1919, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1916, "D2Client.McpConnect.MCPCONNECT_SetMCPCallback1", ::D2Client::McpConnect::d2lua_ov_1916, 4, "vp", "pfnMCPMessage"),
-    D2LUA_OV(1917, "D2Client.McpConnect.MCPCONNECT_SetMCPCallback2", ::D2Client::McpConnect::d2lua_ov_1917, 4, "vp", "pfnMCPMessage"),
+    D2LUA_OV(1918, "D2Client.McpConnect.MCPCONNECT_SetMCPCallback1", ::D2Client::McpConnect::d2lua_ov_1918, 4, "vp", "pfnMCPMessage"),
+    D2LUA_OV(1919, "D2Client.McpConnect.MCPCONNECT_SetMCPCallback2", ::D2Client::McpConnect::d2lua_ov_1919, 4, "vp", "pfnMCPMessage"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_McpConnect = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

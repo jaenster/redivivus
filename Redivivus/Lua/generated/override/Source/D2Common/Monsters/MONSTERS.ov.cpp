@@ -4,81 +4,81 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6256 = &MONSTER_GetMonsterClassByDifficulty; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6257 = &MONSTERS_OnInitMonster_NoOp_Unref_0063db80; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6258 = &MONSTERS_OnInitMonster_NoOp_Unref_0063e050; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6259 = &MONSTER_GetMissileForAnimEvent; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6260 = &MONSTERS_GetGfxOffsetTable1; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6261 = &MONSTERS_GetGfxOffsetTable2; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6262 = &MONSTERS_GetGfxOffsetTable3; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6263 = &MONSTERS_GetCompositeDimensions; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6264 = &SetSuperUniqueName; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6265 = &MONSTER_CanBeInTown; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6266 = &MONSTER_IsSandLeaper; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6267 = &IsDemon; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6268 = &MONSTER_IsMonsterUndead; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6269 = &UnitIsMarkedBoss; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6270 = &CheckIfMonsterIsDead; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6271 = &SummonOrSpawnMode; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6272 = &MONSTERS_OnInitMonster_NoOp; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6273 = &MONSTERS_GetMaxLightRadiusFromEquipment; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6274 = &GetMonsterBaseId; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6275 = &MONSTERS_CheckMonStatFlag0xc_Bit7; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6276 = &MONSTERS_GetUpgradeSkillsAndCount; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6277 = &MONSTER_GetMercType; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6278 = &MONSTER_ApplyDifficultyScaling; }
-namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6279 = &MONSTER_GetSpawnParameters; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6258 = &MONSTER_GetMonsterClassByDifficulty; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6259 = &MONSTERS_OnInitMonster_NoOp_Unref_0063db80; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6260 = &MONSTERS_OnInitMonster_NoOp_Unref_0063e050; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6261 = &MONSTER_GetMissileForAnimEvent; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6262 = &MONSTERS_GetGfxOffsetTable1; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6263 = &MONSTERS_GetGfxOffsetTable2; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6264 = &MONSTERS_GetGfxOffsetTable3; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6265 = &MONSTERS_GetCompositeDimensions; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6266 = &SetSuperUniqueName; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6267 = &MONSTER_CanBeInTown; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6268 = &MONSTER_IsSandLeaper; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6269 = &IsDemon; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6270 = &MONSTER_IsMonsterUndead; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6271 = &UnitIsMarkedBoss; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6272 = &CheckIfMonsterIsDead; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6273 = &SummonOrSpawnMode; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6274 = &MONSTERS_OnInitMonster_NoOp; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6275 = &MONSTERS_GetMaxLightRadiusFromEquipment; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6276 = &GetMonsterBaseId; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6277 = &MONSTERS_CheckMonStatFlag0xc_Bit7; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6278 = &MONSTERS_GetUpgradeSkillsAndCount; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6279 = &MONSTER_GetMercType; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6280 = &MONSTER_ApplyDifficultyScaling; }
+namespace D2Common::Monsters::MONSTERS { constexpr auto d2lua_ov_6281 = &MONSTER_GetSpawnParameters; }
 
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetMonsterClassByDifficulty", ::D2Common::Monsters::MONSTERS::d2lua_ov_6256, "nnn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063db80", ::D2Common::Monsters::MONSTERS::d2lua_ov_6257, "vwn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063e050", ::D2Common::Monsters::MONSTERS::d2lua_ov_6258, "vwn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetMissileForAnimEvent", ::D2Common::Monsters::MONSTERS::d2lua_ov_6259, "nwn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable1", ::D2Common::Monsters::MONSTERS::d2lua_ov_6260, "nn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable2", ::D2Common::Monsters::MONSTERS::d2lua_ov_6261, "nn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable3", ::D2Common::Monsters::MONSTERS::d2lua_ov_6262, "nn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetCompositeDimensions", ::D2Common::Monsters::MONSTERS::d2lua_ov_6263, "vnpp");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.SetSuperUniqueName", ::D2Common::Monsters::MONSTERS::d2lua_ov_6264, "vwp");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_CanBeInTown", ::D2Common::Monsters::MONSTERS::d2lua_ov_6265, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_IsSandLeaper", ::D2Common::Monsters::MONSTERS::d2lua_ov_6266, "nwn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.IsDemon", ::D2Common::Monsters::MONSTERS::d2lua_ov_6267, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_IsMonsterUndead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6268, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.UnitIsMarkedBoss", ::D2Common::Monsters::MONSTERS::d2lua_ov_6269, "npw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.CheckIfMonsterIsDead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6270, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.SummonOrSpawnMode", ::D2Common::Monsters::MONSTERS::d2lua_ov_6271, "nwnnnppp");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp", ::D2Common::Monsters::MONSTERS::d2lua_ov_6272, "vwn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetMaxLightRadiusFromEquipment", ::D2Common::Monsters::MONSTERS::d2lua_ov_6273, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.GetMonsterBaseId", ::D2Common::Monsters::MONSTERS::d2lua_ov_6274, "npn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_CheckMonStatFlag0xc_Bit7", ::D2Common::Monsters::MONSTERS::d2lua_ov_6275, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetUpgradeSkillsAndCount", ::D2Common::Monsters::MONSTERS::d2lua_ov_6276, "vwpp");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetMercType", ::D2Common::Monsters::MONSTERS::d2lua_ov_6277, "nw");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_ApplyDifficultyScaling", ::D2Common::Monsters::MONSTERS::d2lua_ov_6278, "vwnn");
-D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetSpawnParameters", ::D2Common::Monsters::MONSTERS::d2lua_ov_6279, "vwppppnp");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetMonsterClassByDifficulty", ::D2Common::Monsters::MONSTERS::d2lua_ov_6258, "nnn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063db80", ::D2Common::Monsters::MONSTERS::d2lua_ov_6259, "vwn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063e050", ::D2Common::Monsters::MONSTERS::d2lua_ov_6260, "vwn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetMissileForAnimEvent", ::D2Common::Monsters::MONSTERS::d2lua_ov_6261, "nwn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable1", ::D2Common::Monsters::MONSTERS::d2lua_ov_6262, "nn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable2", ::D2Common::Monsters::MONSTERS::d2lua_ov_6263, "nn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable3", ::D2Common::Monsters::MONSTERS::d2lua_ov_6264, "nn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetCompositeDimensions", ::D2Common::Monsters::MONSTERS::d2lua_ov_6265, "vnpp");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.SetSuperUniqueName", ::D2Common::Monsters::MONSTERS::d2lua_ov_6266, "vwp");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_CanBeInTown", ::D2Common::Monsters::MONSTERS::d2lua_ov_6267, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_IsSandLeaper", ::D2Common::Monsters::MONSTERS::d2lua_ov_6268, "nwn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.IsDemon", ::D2Common::Monsters::MONSTERS::d2lua_ov_6269, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_IsMonsterUndead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6270, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.UnitIsMarkedBoss", ::D2Common::Monsters::MONSTERS::d2lua_ov_6271, "npw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.CheckIfMonsterIsDead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6272, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.SummonOrSpawnMode", ::D2Common::Monsters::MONSTERS::d2lua_ov_6273, "nwnnnppp");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp", ::D2Common::Monsters::MONSTERS::d2lua_ov_6274, "vwn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetMaxLightRadiusFromEquipment", ::D2Common::Monsters::MONSTERS::d2lua_ov_6275, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.GetMonsterBaseId", ::D2Common::Monsters::MONSTERS::d2lua_ov_6276, "npn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_CheckMonStatFlag0xc_Bit7", ::D2Common::Monsters::MONSTERS::d2lua_ov_6277, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTERS_GetUpgradeSkillsAndCount", ::D2Common::Monsters::MONSTERS::d2lua_ov_6278, "vwpp");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetMercType", ::D2Common::Monsters::MONSTERS::d2lua_ov_6279, "nw");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_ApplyDifficultyScaling", ::D2Common::Monsters::MONSTERS::d2lua_ov_6280, "vwnn");
+D2LUA_OV_CHECK("D2Common.Monsters.MONSTERS.MONSTER_GetSpawnParameters", ::D2Common::Monsters::MONSTERS::d2lua_ov_6281, "vwppppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6256, "D2Common.Monsters.MONSTERS.MONSTER_GetMonsterClassByDifficulty", ::D2Common::Monsters::MONSTERS::d2lua_ov_6256, 6, "nnn", ""),
-    D2LUA_OV(6257, "D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063db80", ::D2Common::Monsters::MONSTERS::d2lua_ov_6257, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6258, "D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063e050", ::D2Common::Monsters::MONSTERS::d2lua_ov_6258, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6259, "D2Common.Monsters.MONSTERS.MONSTER_GetMissileForAnimEvent", ::D2Common::Monsters::MONSTERS::d2lua_ov_6259, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6260, "D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable1", ::D2Common::Monsters::MONSTERS::d2lua_ov_6260, 6, "nn", ""),
-    D2LUA_OV(6261, "D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable2", ::D2Common::Monsters::MONSTERS::d2lua_ov_6261, 6, "nn", ""),
-    D2LUA_OV(6262, "D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable3", ::D2Common::Monsters::MONSTERS::d2lua_ov_6262, 6, "nn", ""),
-    D2LUA_OV(6263, "D2Common.Monsters.MONSTERS.MONSTERS_GetCompositeDimensions", ::D2Common::Monsters::MONSTERS::d2lua_ov_6263, 6, "vnpp", "int|int"),
-    D2LUA_OV(6264, "D2Common.Monsters.MONSTERS.SetSuperUniqueName", ::D2Common::Monsters::MONSTERS::d2lua_ov_6264, 6, "vwp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(6265, "D2Common.Monsters.MONSTERS.MONSTER_CanBeInTown", ::D2Common::Monsters::MONSTERS::d2lua_ov_6265, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6266, "D2Common.Monsters.MONSTERS.MONSTER_IsSandLeaper", ::D2Common::Monsters::MONSTERS::d2lua_ov_6266, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6267, "D2Common.Monsters.MONSTERS.IsDemon", ::D2Common::Monsters::MONSTERS::d2lua_ov_6267, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6268, "D2Common.Monsters.MONSTERS.MONSTER_IsMonsterUndead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6268, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6269, "D2Common.Monsters.MONSTERS.UnitIsMarkedBoss", ::D2Common::Monsters::MONSTERS::d2lua_ov_6269, 6, "npw", "D2MonStatsTxt|D2UnitStrc"),
-    D2LUA_OV(6270, "D2Common.Monsters.MONSTERS.CheckIfMonsterIsDead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6270, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6271, "D2Common.Monsters.MONSTERS.SummonOrSpawnMode", ::D2Common::Monsters::MONSTERS::d2lua_ov_6271, 6, "nwnnnppp", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(6272, "D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp", ::D2Common::Monsters::MONSTERS::d2lua_ov_6272, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6273, "D2Common.Monsters.MONSTERS.MONSTERS_GetMaxLightRadiusFromEquipment", ::D2Common::Monsters::MONSTERS::d2lua_ov_6273, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6274, "D2Common.Monsters.MONSTERS.GetMonsterBaseId", ::D2Common::Monsters::MONSTERS::d2lua_ov_6274, 6, "npn", "D2RoomStrc"),
-    D2LUA_OV(6275, "D2Common.Monsters.MONSTERS.MONSTERS_CheckMonStatFlag0xc_Bit7", ::D2Common::Monsters::MONSTERS::d2lua_ov_6275, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6276, "D2Common.Monsters.MONSTERS.MONSTERS_GetUpgradeSkillsAndCount", ::D2Common::Monsters::MONSTERS::d2lua_ov_6276, 6, "vwpp", "D2UnitStrc|uint32_t|uint32_t"),
-    D2LUA_OV(6277, "D2Common.Monsters.MONSTERS.MONSTER_GetMercType", ::D2Common::Monsters::MONSTERS::d2lua_ov_6277, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6278, "D2Common.Monsters.MONSTERS.MONSTER_ApplyDifficultyScaling", ::D2Common::Monsters::MONSTERS::d2lua_ov_6278, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6279, "D2Common.Monsters.MONSTERS.MONSTER_GetSpawnParameters", ::D2Common::Monsters::MONSTERS::d2lua_ov_6279, 6, "vwppppnp", "D2UnitStrc|int|uint32_t|uint32_t|eD2MonsterAnimMode|pfnMonsterSpawnClassIdCb"),
+    D2LUA_OV(6258, "D2Common.Monsters.MONSTERS.MONSTER_GetMonsterClassByDifficulty", ::D2Common::Monsters::MONSTERS::d2lua_ov_6258, 6, "nnn", ""),
+    D2LUA_OV(6259, "D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063db80", ::D2Common::Monsters::MONSTERS::d2lua_ov_6259, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6260, "D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp_Unref_0063e050", ::D2Common::Monsters::MONSTERS::d2lua_ov_6260, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6261, "D2Common.Monsters.MONSTERS.MONSTER_GetMissileForAnimEvent", ::D2Common::Monsters::MONSTERS::d2lua_ov_6261, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6262, "D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable1", ::D2Common::Monsters::MONSTERS::d2lua_ov_6262, 6, "nn", ""),
+    D2LUA_OV(6263, "D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable2", ::D2Common::Monsters::MONSTERS::d2lua_ov_6263, 6, "nn", ""),
+    D2LUA_OV(6264, "D2Common.Monsters.MONSTERS.MONSTERS_GetGfxOffsetTable3", ::D2Common::Monsters::MONSTERS::d2lua_ov_6264, 6, "nn", ""),
+    D2LUA_OV(6265, "D2Common.Monsters.MONSTERS.MONSTERS_GetCompositeDimensions", ::D2Common::Monsters::MONSTERS::d2lua_ov_6265, 6, "vnpp", "int|int"),
+    D2LUA_OV(6266, "D2Common.Monsters.MONSTERS.SetSuperUniqueName", ::D2Common::Monsters::MONSTERS::d2lua_ov_6266, 6, "vwp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(6267, "D2Common.Monsters.MONSTERS.MONSTER_CanBeInTown", ::D2Common::Monsters::MONSTERS::d2lua_ov_6267, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6268, "D2Common.Monsters.MONSTERS.MONSTER_IsSandLeaper", ::D2Common::Monsters::MONSTERS::d2lua_ov_6268, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6269, "D2Common.Monsters.MONSTERS.IsDemon", ::D2Common::Monsters::MONSTERS::d2lua_ov_6269, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6270, "D2Common.Monsters.MONSTERS.MONSTER_IsMonsterUndead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6270, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6271, "D2Common.Monsters.MONSTERS.UnitIsMarkedBoss", ::D2Common::Monsters::MONSTERS::d2lua_ov_6271, 6, "npw", "D2MonStatsTxt|D2UnitStrc"),
+    D2LUA_OV(6272, "D2Common.Monsters.MONSTERS.CheckIfMonsterIsDead", ::D2Common::Monsters::MONSTERS::d2lua_ov_6272, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6273, "D2Common.Monsters.MONSTERS.SummonOrSpawnMode", ::D2Common::Monsters::MONSTERS::d2lua_ov_6273, 6, "nwnnnppp", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(6274, "D2Common.Monsters.MONSTERS.MONSTERS_OnInitMonster_NoOp", ::D2Common::Monsters::MONSTERS::d2lua_ov_6274, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6275, "D2Common.Monsters.MONSTERS.MONSTERS_GetMaxLightRadiusFromEquipment", ::D2Common::Monsters::MONSTERS::d2lua_ov_6275, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6276, "D2Common.Monsters.MONSTERS.GetMonsterBaseId", ::D2Common::Monsters::MONSTERS::d2lua_ov_6276, 6, "npn", "D2RoomStrc"),
+    D2LUA_OV(6277, "D2Common.Monsters.MONSTERS.MONSTERS_CheckMonStatFlag0xc_Bit7", ::D2Common::Monsters::MONSTERS::d2lua_ov_6277, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6278, "D2Common.Monsters.MONSTERS.MONSTERS_GetUpgradeSkillsAndCount", ::D2Common::Monsters::MONSTERS::d2lua_ov_6278, 6, "vwpp", "D2UnitStrc|uint32_t|uint32_t"),
+    D2LUA_OV(6279, "D2Common.Monsters.MONSTERS.MONSTER_GetMercType", ::D2Common::Monsters::MONSTERS::d2lua_ov_6279, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6280, "D2Common.Monsters.MONSTERS.MONSTER_ApplyDifficultyScaling", ::D2Common::Monsters::MONSTERS::d2lua_ov_6280, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6281, "D2Common.Monsters.MONSTERS.MONSTER_GetSpawnParameters", ::D2Common::Monsters::MONSTERS::d2lua_ov_6281, 6, "vwppppnp", "D2UnitStrc|int|uint32_t|uint32_t|eD2MonsterAnimMode|pfnMonsterSpawnClassIdCb"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Monsters_MONSTERS = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,171 +4,171 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14468 = &SERR_GetLastError; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14469 = &SERR_IsErrorDialogActive; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14470 = &SMsgDoMessageLoop; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14471 = &WND_GetActiveWindow; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14472 = &SMsgPopRegisterState; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14473 = &SMsgPushRegisterState; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14474 = &WND_SetActiveWindow; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14475 = &Unreferenced_004203c0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14476 = &Unreferenced_004203d0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14477 = &WND_ResolveListOffset; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14478 = &Unreferenced_00420470; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14479 = &Unreferenced_004204f0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14480 = &Unreferenced_00420500; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14481 = &WND_GetNodeOrDefault; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14482 = &WND_InsertListNode; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14483 = &WND_GetNodeMaskedOffset; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14484 = &LINKEDLIST_UnlinkSelf_Unref_00420610; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14485 = &WND_UnlinkListNode; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14486 = &Unreferenced_004206a0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14487 = &Unreferenced_004206c0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14488 = &WND_GetNodeData; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14489 = &LINKEDLIST_UnlinkSelf_Unref_00420710; }
-constexpr auto d2lua_ov_14490 = static_cast<void (TSList<WNDREC, TSGetLink<WNDREC>>::*)()>(&TSList<WNDREC, TSGetLink<WNDREC>>::UnlinkAll);
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14491 = &WND_DetachAndClearChildren; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14492 = &Unreferenced_004207d0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14493 = &LINKEDLIST_UnlinkSelf_Unref_004207e0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14494 = &WND_AllocRecord; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14495 = &WND_UnlinkAndFreeRecord; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14496 = &SMSG_AddWindow; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14497 = &WND_RemoveAndFreeRecord; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14498 = &SMSG_FindWindow; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14499 = &SMSG_DeleteWindow; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14500 = &SMSG_InternalRegister; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14501 = &SMSG_InternalUnregister; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14502 = &Unreferenced_00420ae0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14503 = &SMsgDispatchMessage; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14504 = &SMsgRegisterCommand; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14505 = &SMsgRegisterKeyDown; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14506 = &SMsgRegisterKeyUp; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14507 = &SMsgRegisterMessage; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14508 = &SMsgUnregisterCommand; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14509 = &SMsgUnregisterKeyDown; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14510 = &SMsgUnregisterKeyUp; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14511 = &SMsgUnregisterMessage; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14512 = &GenericWndProc; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14513 = &WND_GetWndProc; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14514 = &Unreferenced_00420d80; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14515 = &Unreferenced_00420da0; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14516 = &WND_ByteBuffer_HasRoom; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14517 = &WND_EntryArray_AllocNext; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14518 = &WND_EntryArray_FreeEntries; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14519 = &WND_EntryArray_AllocOrReuse; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14520 = &StaticInit_gWndTrackingList; }
-namespace Storm::WindowHandle { constexpr auto d2lua_ov_14521 = &StaticFini_gWndTrackingList; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14472 = &SERR_GetLastError; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14473 = &SERR_IsErrorDialogActive; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14474 = &SMsgDoMessageLoop; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14475 = &WND_GetActiveWindow; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14476 = &SMsgPopRegisterState; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14477 = &SMsgPushRegisterState; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14478 = &WND_SetActiveWindow; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14479 = &Unreferenced_004203c0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14480 = &Unreferenced_004203d0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14481 = &WND_ResolveListOffset; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14482 = &Unreferenced_00420470; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14483 = &Unreferenced_004204f0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14484 = &Unreferenced_00420500; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14485 = &WND_GetNodeOrDefault; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14486 = &WND_InsertListNode; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14487 = &WND_GetNodeMaskedOffset; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14488 = &LINKEDLIST_UnlinkSelf_Unref_00420610; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14489 = &WND_UnlinkListNode; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14490 = &Unreferenced_004206a0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14491 = &Unreferenced_004206c0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14492 = &WND_GetNodeData; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14493 = &LINKEDLIST_UnlinkSelf_Unref_00420710; }
+constexpr auto d2lua_ov_14494 = static_cast<void (TSList<WNDREC, TSGetLink<WNDREC>>::*)()>(&TSList<WNDREC, TSGetLink<WNDREC>>::UnlinkAll);
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14495 = &WND_DetachAndClearChildren; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14496 = &Unreferenced_004207d0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14497 = &LINKEDLIST_UnlinkSelf_Unref_004207e0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14498 = &WND_AllocRecord; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14499 = &WND_UnlinkAndFreeRecord; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14500 = &SMSG_AddWindow; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14501 = &WND_RemoveAndFreeRecord; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14502 = &SMSG_FindWindow; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14503 = &SMSG_DeleteWindow; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14504 = &SMSG_InternalRegister; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14505 = &SMSG_InternalUnregister; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14506 = &Unreferenced_00420ae0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14507 = &SMsgDispatchMessage; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14508 = &SMsgRegisterCommand; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14509 = &SMsgRegisterKeyDown; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14510 = &SMsgRegisterKeyUp; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14511 = &SMsgRegisterMessage; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14512 = &SMsgUnregisterCommand; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14513 = &SMsgUnregisterKeyDown; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14514 = &SMsgUnregisterKeyUp; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14515 = &SMsgUnregisterMessage; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14516 = &GenericWndProc; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14517 = &WND_GetWndProc; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14518 = &Unreferenced_00420d80; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14519 = &Unreferenced_00420da0; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14520 = &WND_ByteBuffer_HasRoom; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14521 = &WND_EntryArray_AllocNext; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14522 = &WND_EntryArray_FreeEntries; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14523 = &WND_EntryArray_AllocOrReuse; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14524 = &StaticInit_gWndTrackingList; }
+namespace Storm::WindowHandle { constexpr auto d2lua_ov_14525 = &StaticFini_gWndTrackingList; }
 
-D2LUA_OV_CHECK("Storm.WindowHandle.SERR_GetLastError", ::Storm::WindowHandle::d2lua_ov_14468, "n");
-D2LUA_OV_CHECK("Storm.WindowHandle.SERR_IsErrorDialogActive", ::Storm::WindowHandle::d2lua_ov_14469, "n");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgDoMessageLoop", ::Storm::WindowHandle::d2lua_ov_14470, "npn");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14471, "p");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgPopRegisterState", ::Storm::WindowHandle::d2lua_ov_14472, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgPushRegisterState", ::Storm::WindowHandle::d2lua_ov_14473, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_SetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14474, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004203c0", ::Storm::WindowHandle::d2lua_ov_14475, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004203d0", ::Storm::WindowHandle::d2lua_ov_14476, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_ResolveListOffset", ::Storm::WindowHandle::d2lua_ov_14477, "ppn");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420470", ::Storm::WindowHandle::d2lua_ov_14478, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004204f0", ::Storm::WindowHandle::d2lua_ov_14479, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420500", ::Storm::WindowHandle::d2lua_ov_14480, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetNodeOrDefault", ::Storm::WindowHandle::d2lua_ov_14481, "nnn");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_InsertListNode", ::Storm::WindowHandle::d2lua_ov_14482, "vppnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetNodeMaskedOffset", ::Storm::WindowHandle::d2lua_ov_14483, "npp");
-D2LUA_OV_CHECK("Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420610", ::Storm::WindowHandle::d2lua_ov_14484, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_UnlinkListNode", ::Storm::WindowHandle::d2lua_ov_14485, "vpp");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004206a0", ::Storm::WindowHandle::d2lua_ov_14486, "pp");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004206c0", ::Storm::WindowHandle::d2lua_ov_14487, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetNodeData", ::Storm::WindowHandle::d2lua_ov_14488, "npp");
-D2LUA_OV_CHECK("Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420710", ::Storm::WindowHandle::d2lua_ov_14489, "vp");
-D2LUA_OV_CHECK("Storm.TSList_WNDREC_TSGetLink_WNDREC.UnlinkAll", ::d2lua_ov_14490, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_DetachAndClearChildren", ::Storm::WindowHandle::d2lua_ov_14491, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004207d0", ::Storm::WindowHandle::d2lua_ov_14492, "pp");
-D2LUA_OV_CHECK("Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_004207e0", ::Storm::WindowHandle::d2lua_ov_14493, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_AllocRecord", ::Storm::WindowHandle::d2lua_ov_14494, "ppnnn");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_UnlinkAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14495, "ppn");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_AddWindow", ::Storm::WindowHandle::d2lua_ov_14496, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_RemoveAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14497, "npp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_FindWindow", ::Storm::WindowHandle::d2lua_ov_14498, "pp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_DeleteWindow", ::Storm::WindowHandle::d2lua_ov_14499, "vp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_InternalRegister", ::Storm::WindowHandle::d2lua_ov_14500, "nppnn");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_InternalUnregister", ::Storm::WindowHandle::d2lua_ov_14501, "vnnpp");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420ae0", ::Storm::WindowHandle::d2lua_ov_14502, "n");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgDispatchMessage", ::Storm::WindowHandle::d2lua_ov_14503, "npnnnpp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterCommand", ::Storm::WindowHandle::d2lua_ov_14504, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14505, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14506, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterMessage", ::Storm::WindowHandle::d2lua_ov_14507, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterCommand", ::Storm::WindowHandle::d2lua_ov_14508, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14509, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14510, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterMessage", ::Storm::WindowHandle::d2lua_ov_14511, "vpnp");
-D2LUA_OV_CHECK("Storm.WindowHandle.GenericWndProc", ::Storm::WindowHandle::d2lua_ov_14512, "npnnn");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetWndProc", ::Storm::WindowHandle::d2lua_ov_14513, "pn");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420d80", ::Storm::WindowHandle::d2lua_ov_14514, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420da0", ::Storm::WindowHandle::d2lua_ov_14515, "np");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_ByteBuffer_HasRoom", ::Storm::WindowHandle::d2lua_ov_14516, "npn");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_EntryArray_AllocNext", ::Storm::WindowHandle::d2lua_ov_14517, "ppp");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_EntryArray_FreeEntries", ::Storm::WindowHandle::d2lua_ov_14518, "vpn");
-D2LUA_OV_CHECK("Storm.WindowHandle.WND_EntryArray_AllocOrReuse", ::Storm::WindowHandle::d2lua_ov_14519, "pppn");
-D2LUA_OV_CHECK("Storm.WindowHandle.StaticInit_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14520, "v");
-D2LUA_OV_CHECK("Storm.WindowHandle.StaticFini_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14521, "v");
+D2LUA_OV_CHECK("Storm.WindowHandle.SERR_GetLastError", ::Storm::WindowHandle::d2lua_ov_14472, "n");
+D2LUA_OV_CHECK("Storm.WindowHandle.SERR_IsErrorDialogActive", ::Storm::WindowHandle::d2lua_ov_14473, "n");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgDoMessageLoop", ::Storm::WindowHandle::d2lua_ov_14474, "npn");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14475, "p");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgPopRegisterState", ::Storm::WindowHandle::d2lua_ov_14476, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgPushRegisterState", ::Storm::WindowHandle::d2lua_ov_14477, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_SetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14478, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004203c0", ::Storm::WindowHandle::d2lua_ov_14479, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004203d0", ::Storm::WindowHandle::d2lua_ov_14480, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_ResolveListOffset", ::Storm::WindowHandle::d2lua_ov_14481, "ppn");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420470", ::Storm::WindowHandle::d2lua_ov_14482, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004204f0", ::Storm::WindowHandle::d2lua_ov_14483, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420500", ::Storm::WindowHandle::d2lua_ov_14484, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetNodeOrDefault", ::Storm::WindowHandle::d2lua_ov_14485, "nnn");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_InsertListNode", ::Storm::WindowHandle::d2lua_ov_14486, "vppnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetNodeMaskedOffset", ::Storm::WindowHandle::d2lua_ov_14487, "npp");
+D2LUA_OV_CHECK("Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420610", ::Storm::WindowHandle::d2lua_ov_14488, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_UnlinkListNode", ::Storm::WindowHandle::d2lua_ov_14489, "vpp");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004206a0", ::Storm::WindowHandle::d2lua_ov_14490, "pp");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004206c0", ::Storm::WindowHandle::d2lua_ov_14491, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetNodeData", ::Storm::WindowHandle::d2lua_ov_14492, "npp");
+D2LUA_OV_CHECK("Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420710", ::Storm::WindowHandle::d2lua_ov_14493, "vp");
+D2LUA_OV_CHECK("Storm.TSList_WNDREC_TSGetLink_WNDREC.UnlinkAll", ::d2lua_ov_14494, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_DetachAndClearChildren", ::Storm::WindowHandle::d2lua_ov_14495, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_004207d0", ::Storm::WindowHandle::d2lua_ov_14496, "pp");
+D2LUA_OV_CHECK("Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_004207e0", ::Storm::WindowHandle::d2lua_ov_14497, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_AllocRecord", ::Storm::WindowHandle::d2lua_ov_14498, "ppnnn");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_UnlinkAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14499, "ppn");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_AddWindow", ::Storm::WindowHandle::d2lua_ov_14500, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_RemoveAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14501, "npp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_FindWindow", ::Storm::WindowHandle::d2lua_ov_14502, "pp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_DeleteWindow", ::Storm::WindowHandle::d2lua_ov_14503, "vp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_InternalRegister", ::Storm::WindowHandle::d2lua_ov_14504, "nppnn");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMSG_InternalUnregister", ::Storm::WindowHandle::d2lua_ov_14505, "vnnpp");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420ae0", ::Storm::WindowHandle::d2lua_ov_14506, "n");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgDispatchMessage", ::Storm::WindowHandle::d2lua_ov_14507, "npnnnpp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterCommand", ::Storm::WindowHandle::d2lua_ov_14508, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14509, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14510, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgRegisterMessage", ::Storm::WindowHandle::d2lua_ov_14511, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterCommand", ::Storm::WindowHandle::d2lua_ov_14512, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14513, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14514, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.SMsgUnregisterMessage", ::Storm::WindowHandle::d2lua_ov_14515, "vpnp");
+D2LUA_OV_CHECK("Storm.WindowHandle.GenericWndProc", ::Storm::WindowHandle::d2lua_ov_14516, "npnnn");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_GetWndProc", ::Storm::WindowHandle::d2lua_ov_14517, "pn");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420d80", ::Storm::WindowHandle::d2lua_ov_14518, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.Unreferenced_00420da0", ::Storm::WindowHandle::d2lua_ov_14519, "np");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_ByteBuffer_HasRoom", ::Storm::WindowHandle::d2lua_ov_14520, "npn");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_EntryArray_AllocNext", ::Storm::WindowHandle::d2lua_ov_14521, "ppp");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_EntryArray_FreeEntries", ::Storm::WindowHandle::d2lua_ov_14522, "vpn");
+D2LUA_OV_CHECK("Storm.WindowHandle.WND_EntryArray_AllocOrReuse", ::Storm::WindowHandle::d2lua_ov_14523, "pppn");
+D2LUA_OV_CHECK("Storm.WindowHandle.StaticInit_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14524, "v");
+D2LUA_OV_CHECK("Storm.WindowHandle.StaticFini_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14525, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14468, "Storm.WindowHandle.SERR_GetLastError", ::Storm::WindowHandle::d2lua_ov_14468, 6, "n", ""),
-    D2LUA_OV(14469, "Storm.WindowHandle.SERR_IsErrorDialogActive", ::Storm::WindowHandle::d2lua_ov_14469, 6, "n", ""),
-    D2LUA_OV(14470, "Storm.WindowHandle.SMsgDoMessageLoop", ::Storm::WindowHandle::d2lua_ov_14470, 6, "npn", "pfnStormMsgIdleCallback"),
-    D2LUA_OV(14471, "Storm.WindowHandle.WND_GetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14471, 6, "p", "HWND"),
-    D2LUA_OV(14472, "Storm.WindowHandle.SMsgPopRegisterState", ::Storm::WindowHandle::d2lua_ov_14472, 6, "np", "HWND"),
-    D2LUA_OV(14473, "Storm.WindowHandle.SMsgPushRegisterState", ::Storm::WindowHandle::d2lua_ov_14473, 6, "np", "HWND"),
-    D2LUA_OV(14474, "Storm.WindowHandle.WND_SetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14474, 6, "np", "HWND"),
-    D2LUA_OV(14475, "Storm.WindowHandle.Unreferenced_004203c0", ::Storm::WindowHandle::d2lua_ov_14475, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(14476, "Storm.WindowHandle.Unreferenced_004203d0", ::Storm::WindowHandle::d2lua_ov_14476, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(14477, "Storm.WindowHandle.WND_ResolveListOffset", ::Storm::WindowHandle::d2lua_ov_14477, 6, "ppn", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14478, "Storm.WindowHandle.Unreferenced_00420470", ::Storm::WindowHandle::d2lua_ov_14478, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14479, "Storm.WindowHandle.Unreferenced_004204f0", ::Storm::WindowHandle::d2lua_ov_14479, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(14480, "Storm.WindowHandle.Unreferenced_00420500", ::Storm::WindowHandle::d2lua_ov_14480, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14481, "Storm.WindowHandle.WND_GetNodeOrDefault", ::Storm::WindowHandle::d2lua_ov_14481, 6, "nnn", ""),
-    D2LUA_OV(14482, "Storm.WindowHandle.WND_InsertListNode", ::Storm::WindowHandle::d2lua_ov_14482, 6, "vppnp", "int|int|int"),
-    D2LUA_OV(14483, "Storm.WindowHandle.WND_GetNodeMaskedOffset", ::Storm::WindowHandle::d2lua_ov_14483, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14484, "Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420610", ::Storm::WindowHandle::d2lua_ov_14484, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14485, "Storm.WindowHandle.WND_UnlinkListNode", ::Storm::WindowHandle::d2lua_ov_14485, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14486, "Storm.WindowHandle.Unreferenced_004206a0", ::Storm::WindowHandle::d2lua_ov_14486, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(14487, "Storm.WindowHandle.Unreferenced_004206c0", ::Storm::WindowHandle::d2lua_ov_14487, 6, "np", "StormLinkedListStrc"),
-    D2LUA_OV(14488, "Storm.WindowHandle.WND_GetNodeData", ::Storm::WindowHandle::d2lua_ov_14488, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14489, "Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420710", ::Storm::WindowHandle::d2lua_ov_14489, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14490, "Storm.TSList_WNDREC_TSGetLink_WNDREC.UnlinkAll", ::d2lua_ov_14490, 6, "vp", "TSList_WNDREC_TSGetLink_WNDREC"),
-    D2LUA_OV(14491, "Storm.WindowHandle.WND_DetachAndClearChildren", ::Storm::WindowHandle::d2lua_ov_14491, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14492, "Storm.WindowHandle.Unreferenced_004207d0", ::Storm::WindowHandle::d2lua_ov_14492, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14493, "Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_004207e0", ::Storm::WindowHandle::d2lua_ov_14493, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14494, "Storm.WindowHandle.WND_AllocRecord", ::Storm::WindowHandle::d2lua_ov_14494, 6, "ppnnn", "int|int"),
-    D2LUA_OV(14495, "Storm.WindowHandle.WND_UnlinkAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14495, 6, "ppn", "StormWndRecStrc|StormWndRecStrc"),
-    D2LUA_OV(14496, "Storm.WindowHandle.SMSG_AddWindow", ::Storm::WindowHandle::d2lua_ov_14496, 6, "vp", "HWND"),
-    D2LUA_OV(14497, "Storm.WindowHandle.WND_RemoveAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14497, 6, "npp", "StormLinkedListStrc|StormWndRecStrc"),
-    D2LUA_OV(14498, "Storm.WindowHandle.SMSG_FindWindow", ::Storm::WindowHandle::d2lua_ov_14498, 6, "pp", "StormWndRecStrc|HWND"),
-    D2LUA_OV(14499, "Storm.WindowHandle.SMSG_DeleteWindow", ::Storm::WindowHandle::d2lua_ov_14499, 6, "vp", "HWND"),
-    D2LUA_OV(14500, "Storm.WindowHandle.SMSG_InternalRegister", ::Storm::WindowHandle::d2lua_ov_14500, 6, "nppnn", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14501, "Storm.WindowHandle.SMSG_InternalUnregister", ::Storm::WindowHandle::d2lua_ov_14501, 6, "vnnpp", "pfnSEvtHandler|HWND"),
-    D2LUA_OV(14502, "Storm.WindowHandle.Unreferenced_00420ae0", ::Storm::WindowHandle::d2lua_ov_14502, 6, "n", ""),
-    D2LUA_OV(14503, "Storm.WindowHandle.SMsgDispatchMessage", ::Storm::WindowHandle::d2lua_ov_14503, 6, "npnnnpp", "HWND|BOOL|LRESULT"),
-    D2LUA_OV(14504, "Storm.WindowHandle.SMsgRegisterCommand", ::Storm::WindowHandle::d2lua_ov_14504, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14505, "Storm.WindowHandle.SMsgRegisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14505, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14506, "Storm.WindowHandle.SMsgRegisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14506, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14507, "Storm.WindowHandle.SMsgRegisterMessage", ::Storm::WindowHandle::d2lua_ov_14507, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14508, "Storm.WindowHandle.SMsgUnregisterCommand", ::Storm::WindowHandle::d2lua_ov_14508, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14509, "Storm.WindowHandle.SMsgUnregisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14509, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14510, "Storm.WindowHandle.SMsgUnregisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14510, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14511, "Storm.WindowHandle.SMsgUnregisterMessage", ::Storm::WindowHandle::d2lua_ov_14511, 6, "vpnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(14512, "Storm.WindowHandle.GenericWndProc", ::Storm::WindowHandle::d2lua_ov_14512, 6, "npnnn", "HWND"),
-    D2LUA_OV(14513, "Storm.WindowHandle.WND_GetWndProc", ::Storm::WindowHandle::d2lua_ov_14513, 6, "pn", "uint8_t"),
-    D2LUA_OV(14514, "Storm.WindowHandle.Unreferenced_00420d80", ::Storm::WindowHandle::d2lua_ov_14514, 6, "np", "uint32_t"),
-    D2LUA_OV(14515, "Storm.WindowHandle.Unreferenced_00420da0", ::Storm::WindowHandle::d2lua_ov_14515, 6, "np", "BigBuffer"),
-    D2LUA_OV(14516, "Storm.WindowHandle.WND_ByteBuffer_HasRoom", ::Storm::WindowHandle::d2lua_ov_14516, 6, "npn", "uint8_t"),
-    D2LUA_OV(14517, "Storm.WindowHandle.WND_EntryArray_AllocNext", ::Storm::WindowHandle::d2lua_ov_14517, 6, "ppp", "BigBuffer|BigStack|int"),
-    D2LUA_OV(14518, "Storm.WindowHandle.WND_EntryArray_FreeEntries", ::Storm::WindowHandle::d2lua_ov_14518, 6, "vpn", "BigStack"),
-    D2LUA_OV(14519, "Storm.WindowHandle.WND_EntryArray_AllocOrReuse", ::Storm::WindowHandle::d2lua_ov_14519, 6, "pppn", "BigBuffer|BigStack|BigBuffer"),
-    D2LUA_OV(14520, "Storm.WindowHandle.StaticInit_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14520, 6, "v", ""),
-    D2LUA_OV(14521, "Storm.WindowHandle.StaticFini_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14521, 6, "v", ""),
+    D2LUA_OV(14472, "Storm.WindowHandle.SERR_GetLastError", ::Storm::WindowHandle::d2lua_ov_14472, 6, "n", ""),
+    D2LUA_OV(14473, "Storm.WindowHandle.SERR_IsErrorDialogActive", ::Storm::WindowHandle::d2lua_ov_14473, 6, "n", ""),
+    D2LUA_OV(14474, "Storm.WindowHandle.SMsgDoMessageLoop", ::Storm::WindowHandle::d2lua_ov_14474, 6, "npn", "pfnStormMsgIdleCallback"),
+    D2LUA_OV(14475, "Storm.WindowHandle.WND_GetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14475, 6, "p", "HWND"),
+    D2LUA_OV(14476, "Storm.WindowHandle.SMsgPopRegisterState", ::Storm::WindowHandle::d2lua_ov_14476, 6, "np", "HWND"),
+    D2LUA_OV(14477, "Storm.WindowHandle.SMsgPushRegisterState", ::Storm::WindowHandle::d2lua_ov_14477, 6, "np", "HWND"),
+    D2LUA_OV(14478, "Storm.WindowHandle.WND_SetActiveWindow", ::Storm::WindowHandle::d2lua_ov_14478, 6, "np", "HWND"),
+    D2LUA_OV(14479, "Storm.WindowHandle.Unreferenced_004203c0", ::Storm::WindowHandle::d2lua_ov_14479, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(14480, "Storm.WindowHandle.Unreferenced_004203d0", ::Storm::WindowHandle::d2lua_ov_14480, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(14481, "Storm.WindowHandle.WND_ResolveListOffset", ::Storm::WindowHandle::d2lua_ov_14481, 6, "ppn", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14482, "Storm.WindowHandle.Unreferenced_00420470", ::Storm::WindowHandle::d2lua_ov_14482, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14483, "Storm.WindowHandle.Unreferenced_004204f0", ::Storm::WindowHandle::d2lua_ov_14483, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(14484, "Storm.WindowHandle.Unreferenced_00420500", ::Storm::WindowHandle::d2lua_ov_14484, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14485, "Storm.WindowHandle.WND_GetNodeOrDefault", ::Storm::WindowHandle::d2lua_ov_14485, 6, "nnn", ""),
+    D2LUA_OV(14486, "Storm.WindowHandle.WND_InsertListNode", ::Storm::WindowHandle::d2lua_ov_14486, 6, "vppnp", "int|int|int"),
+    D2LUA_OV(14487, "Storm.WindowHandle.WND_GetNodeMaskedOffset", ::Storm::WindowHandle::d2lua_ov_14487, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14488, "Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420610", ::Storm::WindowHandle::d2lua_ov_14488, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14489, "Storm.WindowHandle.WND_UnlinkListNode", ::Storm::WindowHandle::d2lua_ov_14489, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14490, "Storm.WindowHandle.Unreferenced_004206a0", ::Storm::WindowHandle::d2lua_ov_14490, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(14491, "Storm.WindowHandle.Unreferenced_004206c0", ::Storm::WindowHandle::d2lua_ov_14491, 6, "np", "StormLinkedListStrc"),
+    D2LUA_OV(14492, "Storm.WindowHandle.WND_GetNodeData", ::Storm::WindowHandle::d2lua_ov_14492, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14493, "Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_00420710", ::Storm::WindowHandle::d2lua_ov_14493, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14494, "Storm.TSList_WNDREC_TSGetLink_WNDREC.UnlinkAll", ::d2lua_ov_14494, 6, "vp", "TSList_WNDREC_TSGetLink_WNDREC"),
+    D2LUA_OV(14495, "Storm.WindowHandle.WND_DetachAndClearChildren", ::Storm::WindowHandle::d2lua_ov_14495, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14496, "Storm.WindowHandle.Unreferenced_004207d0", ::Storm::WindowHandle::d2lua_ov_14496, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14497, "Storm.WindowHandle.LINKEDLIST_UnlinkSelf_Unref_004207e0", ::Storm::WindowHandle::d2lua_ov_14497, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14498, "Storm.WindowHandle.WND_AllocRecord", ::Storm::WindowHandle::d2lua_ov_14498, 6, "ppnnn", "int|int"),
+    D2LUA_OV(14499, "Storm.WindowHandle.WND_UnlinkAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14499, 6, "ppn", "StormWndRecStrc|StormWndRecStrc"),
+    D2LUA_OV(14500, "Storm.WindowHandle.SMSG_AddWindow", ::Storm::WindowHandle::d2lua_ov_14500, 6, "vp", "HWND"),
+    D2LUA_OV(14501, "Storm.WindowHandle.WND_RemoveAndFreeRecord", ::Storm::WindowHandle::d2lua_ov_14501, 6, "npp", "StormLinkedListStrc|StormWndRecStrc"),
+    D2LUA_OV(14502, "Storm.WindowHandle.SMSG_FindWindow", ::Storm::WindowHandle::d2lua_ov_14502, 6, "pp", "StormWndRecStrc|HWND"),
+    D2LUA_OV(14503, "Storm.WindowHandle.SMSG_DeleteWindow", ::Storm::WindowHandle::d2lua_ov_14503, 6, "vp", "HWND"),
+    D2LUA_OV(14504, "Storm.WindowHandle.SMSG_InternalRegister", ::Storm::WindowHandle::d2lua_ov_14504, 6, "nppnn", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14505, "Storm.WindowHandle.SMSG_InternalUnregister", ::Storm::WindowHandle::d2lua_ov_14505, 6, "vnnpp", "pfnSEvtHandler|HWND"),
+    D2LUA_OV(14506, "Storm.WindowHandle.Unreferenced_00420ae0", ::Storm::WindowHandle::d2lua_ov_14506, 6, "n", ""),
+    D2LUA_OV(14507, "Storm.WindowHandle.SMsgDispatchMessage", ::Storm::WindowHandle::d2lua_ov_14507, 6, "npnnnpp", "HWND|BOOL|LRESULT"),
+    D2LUA_OV(14508, "Storm.WindowHandle.SMsgRegisterCommand", ::Storm::WindowHandle::d2lua_ov_14508, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14509, "Storm.WindowHandle.SMsgRegisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14509, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14510, "Storm.WindowHandle.SMsgRegisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14510, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14511, "Storm.WindowHandle.SMsgRegisterMessage", ::Storm::WindowHandle::d2lua_ov_14511, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14512, "Storm.WindowHandle.SMsgUnregisterCommand", ::Storm::WindowHandle::d2lua_ov_14512, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14513, "Storm.WindowHandle.SMsgUnregisterKeyDown", ::Storm::WindowHandle::d2lua_ov_14513, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14514, "Storm.WindowHandle.SMsgUnregisterKeyUp", ::Storm::WindowHandle::d2lua_ov_14514, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14515, "Storm.WindowHandle.SMsgUnregisterMessage", ::Storm::WindowHandle::d2lua_ov_14515, 6, "vpnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(14516, "Storm.WindowHandle.GenericWndProc", ::Storm::WindowHandle::d2lua_ov_14516, 6, "npnnn", "HWND"),
+    D2LUA_OV(14517, "Storm.WindowHandle.WND_GetWndProc", ::Storm::WindowHandle::d2lua_ov_14517, 6, "pn", "uint8_t"),
+    D2LUA_OV(14518, "Storm.WindowHandle.Unreferenced_00420d80", ::Storm::WindowHandle::d2lua_ov_14518, 6, "np", "uint32_t"),
+    D2LUA_OV(14519, "Storm.WindowHandle.Unreferenced_00420da0", ::Storm::WindowHandle::d2lua_ov_14519, 6, "np", "BigBuffer"),
+    D2LUA_OV(14520, "Storm.WindowHandle.WND_ByteBuffer_HasRoom", ::Storm::WindowHandle::d2lua_ov_14520, 6, "npn", "uint8_t"),
+    D2LUA_OV(14521, "Storm.WindowHandle.WND_EntryArray_AllocNext", ::Storm::WindowHandle::d2lua_ov_14521, 6, "ppp", "BigBuffer|BigStack|int"),
+    D2LUA_OV(14522, "Storm.WindowHandle.WND_EntryArray_FreeEntries", ::Storm::WindowHandle::d2lua_ov_14522, 6, "vpn", "BigStack"),
+    D2LUA_OV(14523, "Storm.WindowHandle.WND_EntryArray_AllocOrReuse", ::Storm::WindowHandle::d2lua_ov_14523, 6, "pppn", "BigBuffer|BigStack|BigBuffer"),
+    D2LUA_OV(14524, "Storm.WindowHandle.StaticInit_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14524, 6, "v", ""),
+    D2LUA_OV(14525, "Storm.WindowHandle.StaticFini_gWndTrackingList", ::Storm::WindowHandle::d2lua_ov_14525, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_WindowHandle = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

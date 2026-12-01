@@ -4,87 +4,87 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1019 = &CURSOR_IsAnimated; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1020 = &UI_GetCursorFrameOffset; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1021 = &UI_GetCursorMaxFrames; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1022 = &UI_HandleCursorMouseDown; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1023 = &UI_HandleCursorMouseMove; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1024 = &UI_HandleCursorMouseUp; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1025 = &CURSOR_SetCursorItem; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1026 = &CURSOR_GetAnimationFrame; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1027 = &UI_SetCursorToSpecialIcon; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1028 = &ITEM_SetItemOnHand; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1029 = &GetCursorItem; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1030 = &UI_InitializeCursor; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1031 = &UI_FreeCursor; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1032 = &UI_AnimateCursorForward; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1033 = &UI_AnimateCursorBackward; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1034 = &UI_UpdateCursorAnimation; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1035 = &MOUSE_DrawCursorSprite; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1036 = &UI_DrawCursorIcon; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1037 = &DrawCursor; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1038 = &UI_DrawCursorWithItem; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1039 = &GetMouseX; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1040 = &GetMouseY; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1041 = &UI_SetMousePosition; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1042 = &SetMouseXY; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1043 = &GetItemType; }
-namespace D2Client::Cursor { constexpr auto d2lua_ov_1044 = &UI_HandleMousePositionUpdate; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1021 = &CURSOR_IsAnimated; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1022 = &UI_GetCursorFrameOffset; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1023 = &UI_GetCursorMaxFrames; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1024 = &UI_HandleCursorMouseDown; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1025 = &UI_HandleCursorMouseMove; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1026 = &UI_HandleCursorMouseUp; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1027 = &CURSOR_SetCursorItem; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1028 = &CURSOR_GetAnimationFrame; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1029 = &UI_SetCursorToSpecialIcon; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1030 = &ITEM_SetItemOnHand; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1031 = &GetCursorItem; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1032 = &UI_InitializeCursor; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1033 = &UI_FreeCursor; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1034 = &UI_AnimateCursorForward; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1035 = &UI_AnimateCursorBackward; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1036 = &UI_UpdateCursorAnimation; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1037 = &MOUSE_DrawCursorSprite; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1038 = &UI_DrawCursorIcon; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1039 = &DrawCursor; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1040 = &UI_DrawCursorWithItem; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1041 = &GetMouseX; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1042 = &GetMouseY; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1043 = &UI_SetMousePosition; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1044 = &SetMouseXY; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1045 = &GetItemType; }
+namespace D2Client::Cursor { constexpr auto d2lua_ov_1046 = &UI_HandleMousePositionUpdate; }
 
-D2LUA_OV_CHECK("D2Client.Cursor.CURSOR_IsAnimated", ::D2Client::Cursor::d2lua_ov_1019, "nn");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_GetCursorFrameOffset", ::D2Client::Cursor::d2lua_ov_1020, "nn");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_GetCursorMaxFrames", ::D2Client::Cursor::d2lua_ov_1021, "nn");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleCursorMouseDown", ::D2Client::Cursor::d2lua_ov_1022, "vp");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleCursorMouseMove", ::D2Client::Cursor::d2lua_ov_1023, "vp");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleCursorMouseUp", ::D2Client::Cursor::d2lua_ov_1024, "vp");
-D2LUA_OV_CHECK("D2Client.Cursor.CURSOR_SetCursorItem", ::D2Client::Cursor::d2lua_ov_1025, "vwn");
-D2LUA_OV_CHECK("D2Client.Cursor.CURSOR_GetAnimationFrame", ::D2Client::Cursor::d2lua_ov_1026, "n");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_SetCursorToSpecialIcon", ::D2Client::Cursor::d2lua_ov_1027, "vnn");
-D2LUA_OV_CHECK("D2Client.Cursor.ITEM_SetItemOnHand", ::D2Client::Cursor::d2lua_ov_1028, "vw");
-D2LUA_OV_CHECK("D2Client.Cursor.GetCursorItem", ::D2Client::Cursor::d2lua_ov_1029, "w");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_InitializeCursor", ::D2Client::Cursor::d2lua_ov_1030, "nn");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_FreeCursor", ::D2Client::Cursor::d2lua_ov_1031, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_AnimateCursorForward", ::D2Client::Cursor::d2lua_ov_1032, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_AnimateCursorBackward", ::D2Client::Cursor::d2lua_ov_1033, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_UpdateCursorAnimation", ::D2Client::Cursor::d2lua_ov_1034, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.MOUSE_DrawCursorSprite", ::D2Client::Cursor::d2lua_ov_1035, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_DrawCursorIcon", ::D2Client::Cursor::d2lua_ov_1036, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.DrawCursor", ::D2Client::Cursor::d2lua_ov_1037, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_DrawCursorWithItem", ::D2Client::Cursor::d2lua_ov_1038, "v");
-D2LUA_OV_CHECK("D2Client.Cursor.GetMouseX", ::D2Client::Cursor::d2lua_ov_1039, "n");
-D2LUA_OV_CHECK("D2Client.Cursor.GetMouseY", ::D2Client::Cursor::d2lua_ov_1040, "n");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_SetMousePosition", ::D2Client::Cursor::d2lua_ov_1041, "vnn");
-D2LUA_OV_CHECK("D2Client.Cursor.SetMouseXY", ::D2Client::Cursor::d2lua_ov_1042, "vnn");
-D2LUA_OV_CHECK("D2Client.Cursor.GetItemType", ::D2Client::Cursor::d2lua_ov_1043, "n");
-D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleMousePositionUpdate", ::D2Client::Cursor::d2lua_ov_1044, "vp");
+D2LUA_OV_CHECK("D2Client.Cursor.CURSOR_IsAnimated", ::D2Client::Cursor::d2lua_ov_1021, "nn");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_GetCursorFrameOffset", ::D2Client::Cursor::d2lua_ov_1022, "nn");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_GetCursorMaxFrames", ::D2Client::Cursor::d2lua_ov_1023, "nn");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleCursorMouseDown", ::D2Client::Cursor::d2lua_ov_1024, "vp");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleCursorMouseMove", ::D2Client::Cursor::d2lua_ov_1025, "vp");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleCursorMouseUp", ::D2Client::Cursor::d2lua_ov_1026, "vp");
+D2LUA_OV_CHECK("D2Client.Cursor.CURSOR_SetCursorItem", ::D2Client::Cursor::d2lua_ov_1027, "vwn");
+D2LUA_OV_CHECK("D2Client.Cursor.CURSOR_GetAnimationFrame", ::D2Client::Cursor::d2lua_ov_1028, "n");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_SetCursorToSpecialIcon", ::D2Client::Cursor::d2lua_ov_1029, "vnn");
+D2LUA_OV_CHECK("D2Client.Cursor.ITEM_SetItemOnHand", ::D2Client::Cursor::d2lua_ov_1030, "vw");
+D2LUA_OV_CHECK("D2Client.Cursor.GetCursorItem", ::D2Client::Cursor::d2lua_ov_1031, "w");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_InitializeCursor", ::D2Client::Cursor::d2lua_ov_1032, "nn");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_FreeCursor", ::D2Client::Cursor::d2lua_ov_1033, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_AnimateCursorForward", ::D2Client::Cursor::d2lua_ov_1034, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_AnimateCursorBackward", ::D2Client::Cursor::d2lua_ov_1035, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_UpdateCursorAnimation", ::D2Client::Cursor::d2lua_ov_1036, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.MOUSE_DrawCursorSprite", ::D2Client::Cursor::d2lua_ov_1037, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_DrawCursorIcon", ::D2Client::Cursor::d2lua_ov_1038, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.DrawCursor", ::D2Client::Cursor::d2lua_ov_1039, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_DrawCursorWithItem", ::D2Client::Cursor::d2lua_ov_1040, "v");
+D2LUA_OV_CHECK("D2Client.Cursor.GetMouseX", ::D2Client::Cursor::d2lua_ov_1041, "n");
+D2LUA_OV_CHECK("D2Client.Cursor.GetMouseY", ::D2Client::Cursor::d2lua_ov_1042, "n");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_SetMousePosition", ::D2Client::Cursor::d2lua_ov_1043, "vnn");
+D2LUA_OV_CHECK("D2Client.Cursor.SetMouseXY", ::D2Client::Cursor::d2lua_ov_1044, "vnn");
+D2LUA_OV_CHECK("D2Client.Cursor.GetItemType", ::D2Client::Cursor::d2lua_ov_1045, "n");
+D2LUA_OV_CHECK("D2Client.Cursor.UI_HandleMousePositionUpdate", ::D2Client::Cursor::d2lua_ov_1046, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1019, "D2Client.Cursor.CURSOR_IsAnimated", ::D2Client::Cursor::d2lua_ov_1019, 4, "nn", ""),
-    D2LUA_OV(1020, "D2Client.Cursor.UI_GetCursorFrameOffset", ::D2Client::Cursor::d2lua_ov_1020, 4, "nn", ""),
-    D2LUA_OV(1021, "D2Client.Cursor.UI_GetCursorMaxFrames", ::D2Client::Cursor::d2lua_ov_1021, 4, "nn", ""),
-    D2LUA_OV(1022, "D2Client.Cursor.UI_HandleCursorMouseDown", ::D2Client::Cursor::d2lua_ov_1022, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(1023, "D2Client.Cursor.UI_HandleCursorMouseMove", ::D2Client::Cursor::d2lua_ov_1023, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(1024, "D2Client.Cursor.UI_HandleCursorMouseUp", ::D2Client::Cursor::d2lua_ov_1024, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(1025, "D2Client.Cursor.CURSOR_SetCursorItem", ::D2Client::Cursor::d2lua_ov_1025, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(1026, "D2Client.Cursor.CURSOR_GetAnimationFrame", ::D2Client::Cursor::d2lua_ov_1026, 4, "n", ""),
-    D2LUA_OV(1027, "D2Client.Cursor.UI_SetCursorToSpecialIcon", ::D2Client::Cursor::d2lua_ov_1027, 4, "vnn", ""),
-    D2LUA_OV(1028, "D2Client.Cursor.ITEM_SetItemOnHand", ::D2Client::Cursor::d2lua_ov_1028, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1029, "D2Client.Cursor.GetCursorItem", ::D2Client::Cursor::d2lua_ov_1029, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(1030, "D2Client.Cursor.UI_InitializeCursor", ::D2Client::Cursor::d2lua_ov_1030, 4, "nn", ""),
-    D2LUA_OV(1031, "D2Client.Cursor.UI_FreeCursor", ::D2Client::Cursor::d2lua_ov_1031, 4, "v", ""),
-    D2LUA_OV(1032, "D2Client.Cursor.UI_AnimateCursorForward", ::D2Client::Cursor::d2lua_ov_1032, 4, "v", ""),
-    D2LUA_OV(1033, "D2Client.Cursor.UI_AnimateCursorBackward", ::D2Client::Cursor::d2lua_ov_1033, 4, "v", ""),
-    D2LUA_OV(1034, "D2Client.Cursor.UI_UpdateCursorAnimation", ::D2Client::Cursor::d2lua_ov_1034, 4, "v", ""),
-    D2LUA_OV(1035, "D2Client.Cursor.MOUSE_DrawCursorSprite", ::D2Client::Cursor::d2lua_ov_1035, 4, "v", ""),
-    D2LUA_OV(1036, "D2Client.Cursor.UI_DrawCursorIcon", ::D2Client::Cursor::d2lua_ov_1036, 4, "v", ""),
-    D2LUA_OV(1037, "D2Client.Cursor.DrawCursor", ::D2Client::Cursor::d2lua_ov_1037, 4, "v", ""),
-    D2LUA_OV(1038, "D2Client.Cursor.UI_DrawCursorWithItem", ::D2Client::Cursor::d2lua_ov_1038, 4, "v", ""),
-    D2LUA_OV(1039, "D2Client.Cursor.GetMouseX", ::D2Client::Cursor::d2lua_ov_1039, 4, "n", ""),
-    D2LUA_OV(1040, "D2Client.Cursor.GetMouseY", ::D2Client::Cursor::d2lua_ov_1040, 4, "n", ""),
-    D2LUA_OV(1041, "D2Client.Cursor.UI_SetMousePosition", ::D2Client::Cursor::d2lua_ov_1041, 4, "vnn", ""),
-    D2LUA_OV(1042, "D2Client.Cursor.SetMouseXY", ::D2Client::Cursor::d2lua_ov_1042, 4, "vnn", ""),
-    D2LUA_OV(1043, "D2Client.Cursor.GetItemType", ::D2Client::Cursor::d2lua_ov_1043, 4, "n", ""),
-    D2LUA_OV(1044, "D2Client.Cursor.UI_HandleMousePositionUpdate", ::D2Client::Cursor::d2lua_ov_1044, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(1021, "D2Client.Cursor.CURSOR_IsAnimated", ::D2Client::Cursor::d2lua_ov_1021, 4, "nn", ""),
+    D2LUA_OV(1022, "D2Client.Cursor.UI_GetCursorFrameOffset", ::D2Client::Cursor::d2lua_ov_1022, 4, "nn", ""),
+    D2LUA_OV(1023, "D2Client.Cursor.UI_GetCursorMaxFrames", ::D2Client::Cursor::d2lua_ov_1023, 4, "nn", ""),
+    D2LUA_OV(1024, "D2Client.Cursor.UI_HandleCursorMouseDown", ::D2Client::Cursor::d2lua_ov_1024, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(1025, "D2Client.Cursor.UI_HandleCursorMouseMove", ::D2Client::Cursor::d2lua_ov_1025, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(1026, "D2Client.Cursor.UI_HandleCursorMouseUp", ::D2Client::Cursor::d2lua_ov_1026, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(1027, "D2Client.Cursor.CURSOR_SetCursorItem", ::D2Client::Cursor::d2lua_ov_1027, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(1028, "D2Client.Cursor.CURSOR_GetAnimationFrame", ::D2Client::Cursor::d2lua_ov_1028, 4, "n", ""),
+    D2LUA_OV(1029, "D2Client.Cursor.UI_SetCursorToSpecialIcon", ::D2Client::Cursor::d2lua_ov_1029, 4, "vnn", ""),
+    D2LUA_OV(1030, "D2Client.Cursor.ITEM_SetItemOnHand", ::D2Client::Cursor::d2lua_ov_1030, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1031, "D2Client.Cursor.GetCursorItem", ::D2Client::Cursor::d2lua_ov_1031, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(1032, "D2Client.Cursor.UI_InitializeCursor", ::D2Client::Cursor::d2lua_ov_1032, 4, "nn", ""),
+    D2LUA_OV(1033, "D2Client.Cursor.UI_FreeCursor", ::D2Client::Cursor::d2lua_ov_1033, 4, "v", ""),
+    D2LUA_OV(1034, "D2Client.Cursor.UI_AnimateCursorForward", ::D2Client::Cursor::d2lua_ov_1034, 4, "v", ""),
+    D2LUA_OV(1035, "D2Client.Cursor.UI_AnimateCursorBackward", ::D2Client::Cursor::d2lua_ov_1035, 4, "v", ""),
+    D2LUA_OV(1036, "D2Client.Cursor.UI_UpdateCursorAnimation", ::D2Client::Cursor::d2lua_ov_1036, 4, "v", ""),
+    D2LUA_OV(1037, "D2Client.Cursor.MOUSE_DrawCursorSprite", ::D2Client::Cursor::d2lua_ov_1037, 4, "v", ""),
+    D2LUA_OV(1038, "D2Client.Cursor.UI_DrawCursorIcon", ::D2Client::Cursor::d2lua_ov_1038, 4, "v", ""),
+    D2LUA_OV(1039, "D2Client.Cursor.DrawCursor", ::D2Client::Cursor::d2lua_ov_1039, 4, "v", ""),
+    D2LUA_OV(1040, "D2Client.Cursor.UI_DrawCursorWithItem", ::D2Client::Cursor::d2lua_ov_1040, 4, "v", ""),
+    D2LUA_OV(1041, "D2Client.Cursor.GetMouseX", ::D2Client::Cursor::d2lua_ov_1041, 4, "n", ""),
+    D2LUA_OV(1042, "D2Client.Cursor.GetMouseY", ::D2Client::Cursor::d2lua_ov_1042, 4, "n", ""),
+    D2LUA_OV(1043, "D2Client.Cursor.UI_SetMousePosition", ::D2Client::Cursor::d2lua_ov_1043, 4, "vnn", ""),
+    D2LUA_OV(1044, "D2Client.Cursor.SetMouseXY", ::D2Client::Cursor::d2lua_ov_1044, 4, "vnn", ""),
+    D2LUA_OV(1045, "D2Client.Cursor.GetItemType", ::D2Client::Cursor::d2lua_ov_1045, 4, "n", ""),
+    D2LUA_OV(1046, "D2Client.Cursor.UI_HandleMousePositionUpdate", ::D2Client::Cursor::d2lua_ov_1046, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Engine_Cursor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

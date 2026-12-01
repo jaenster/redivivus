@@ -4,267 +4,267 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3853 = &FindUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3854 = &UNITS_FindClientSideUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3855 = &UNITS_FindServerSideUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3856 = &MISSILE_GetOwnerUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3857 = &InsertIntoHashTable; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3858 = &CLIENT_SendIdlePlayerMessage; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3859 = &CUNIT_IterateHashTableWithCallback; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3860 = &CLIENT_ClearChangedStatFlags_Thunk; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3861 = &GetGfxInfo; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3862 = &SetGfxSequenceData; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3863 = &GetGfxSequenceData; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3864 = &SetPalShiftIndex; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3865 = &GetPalShiftIndex; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3866 = &WARP_IsPointInClickArea; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3867 = &CUNIT_IsClickInSpriteBounds; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3868 = &CUNIT_CalculateSpriteBounds; }
-namespace D2Client { constexpr auto d2lua_ov_3869 = &SKILL_SelectProc_IsCorpseConsumableBasic; }
-namespace D2Client { constexpr auto d2lua_ov_3870 = &SKILL_SelectProc_IsConvertibleCorpse; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3871 = &SKILL_ExecuteSelectProc; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3872 = &SKILL_CheckActiveSkillSelectProc; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3873 = &IsSelected; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3874 = &CUNIT_IsPlayerOrMonster; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3875 = &SetTargetByTypeAndGUID; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3876 = &FacePlayer; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3877 = &CLIENT_TurnPlayerToFaceUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3878 = &SKILL_IsSequenceInputReady; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3879 = &PlayerCanBeInterrupted; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3880 = &GetCurrentRoom; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3881 = &UpdateObjectAutoLightOnPeriodChange; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3882 = &GetServerCmd; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3883 = &SetServerCmd; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3884 = &CUNIT_ClearDeadSetAttackable; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3885 = &SetDeadFlag; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3886 = &IsActive; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3887 = &IsAlive; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3888 = &GetConfirmedTargetUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3889 = static_cast<void (__fastcall *)(D2UnitStrc *)>(&FreeLightMap); }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3890 = &CUNIT_IterateServerUnitsWithCallback; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3891 = &CUNIT_IterateMissilesWithCallback; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3892 = &CUNIT_IterateItemsWithCallback; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3893 = &CUNIT_IterateUntilWarp; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3894 = &ROOM_GetWarpDestinationName; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3895 = &GetName; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3896 = &DecrementGfxTimer; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3897 = &CUNIT_SetUnitFlag3; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3898 = &CUNIT_GetStartLight; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3899 = &SetLightRadius; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3900 = &CUNIT_IsItemInUnitInventory; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3901 = &CUNIT_IsItemInAnyInventory; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3902 = &UnitDoOverlay; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3903 = &SKILL_IsTargetOwnedPet; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3904 = &SKILL_IsTargetAlliedUnit; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3905 = &CLIENT_SyncPathFromServer; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3906 = &GetPlayerUnitPartyId; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3907 = &FindRoom; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3908 = &CLIENT_TeleportUnitToPosition; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3909 = &CLIENT_PlaySkillVisualEffect; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3910 = &FreeAny; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3911 = static_cast<void (__stdcall *)()>(&FreeAllUnits); }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3912 = &CLIENT_UpdateUnitGfxState; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3913 = &FaceTarget; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3914 = &CanInteractWith; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3915 = static_cast<void (*)(int32_t, eD2UnitType, D2UnitStrc * *, int32_t)>(&RemoveObject); }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3916 = &RemoveObjectFromServerObjectTable; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3917 = &UNITS_RemoveFromClientHashTable; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3918 = &FinalizeCreation; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3919 = &InitCommonData; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3920 = &UNIT_CreateWarp; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3921 = &UNIT_CreatePlayer; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3922 = &CreateObject; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3923 = &UNIT_CreateMonster; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3924 = &CreateMissileOrMonster; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3925 = &ROOM_SpawnPresetUnitAtCoords; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3926 = &CreateUnitsForMissiles; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3927 = &HitTestScreen; }
-namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3928 = &CleanupInventory; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3929 = &Unreferenced_004637f0; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3930 = &PLAYER_GetMonsterOwnerId; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3931 = &PLAYER_PlaceUnitInRoom; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3932 = &CLIENT_UpdateMonsterAllegiance; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3933 = &CLIENT_ClearServerAndClientUnitLists; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3934 = &CUNIT_UpdateClientFramesAndAI; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3935 = &HANDSHAKE_SetClientPlayerUnit; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3936 = &GetPlayerUnit_UI; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3937 = &GetPlayerUnit_Net; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3938 = &IsPlayerDead; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3855 = &FindUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3856 = &UNITS_FindClientSideUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3857 = &UNITS_FindServerSideUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3858 = &MISSILE_GetOwnerUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3859 = &InsertIntoHashTable; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3860 = &CLIENT_SendIdlePlayerMessage; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3861 = &CUNIT_IterateHashTableWithCallback; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3862 = &CLIENT_ClearChangedStatFlags_Thunk; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3863 = &GetGfxInfo; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3864 = &SetGfxSequenceData; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3865 = &GetGfxSequenceData; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3866 = &SetPalShiftIndex; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3867 = &GetPalShiftIndex; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3868 = &WARP_IsPointInClickArea; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3869 = &CUNIT_IsClickInSpriteBounds; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3870 = &CUNIT_CalculateSpriteBounds; }
+namespace D2Client { constexpr auto d2lua_ov_3871 = &SKILL_SelectProc_IsCorpseConsumableBasic; }
+namespace D2Client { constexpr auto d2lua_ov_3872 = &SKILL_SelectProc_IsConvertibleCorpse; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3873 = &SKILL_ExecuteSelectProc; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3874 = &SKILL_CheckActiveSkillSelectProc; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3875 = &IsSelected; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3876 = &CUNIT_IsPlayerOrMonster; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3877 = &SetTargetByTypeAndGUID; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3878 = &FacePlayer; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3879 = &CLIENT_TurnPlayerToFaceUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3880 = &SKILL_IsSequenceInputReady; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3881 = &PlayerCanBeInterrupted; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3882 = &GetCurrentRoom; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3883 = &UpdateObjectAutoLightOnPeriodChange; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3884 = &GetServerCmd; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3885 = &SetServerCmd; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3886 = &CUNIT_ClearDeadSetAttackable; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3887 = &SetDeadFlag; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3888 = &IsActive; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3889 = &IsAlive; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3890 = &GetConfirmedTargetUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3891 = static_cast<void (__fastcall *)(D2UnitStrc *)>(&FreeLightMap); }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3892 = &CUNIT_IterateServerUnitsWithCallback; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3893 = &CUNIT_IterateMissilesWithCallback; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3894 = &CUNIT_IterateItemsWithCallback; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3895 = &CUNIT_IterateUntilWarp; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3896 = &ROOM_GetWarpDestinationName; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3897 = &GetName; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3898 = &DecrementGfxTimer; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3899 = &CUNIT_SetUnitFlag3; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3900 = &CUNIT_GetStartLight; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3901 = &SetLightRadius; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3902 = &CUNIT_IsItemInUnitInventory; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3903 = &CUNIT_IsItemInAnyInventory; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3904 = &UnitDoOverlay; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3905 = &SKILL_IsTargetOwnedPet; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3906 = &SKILL_IsTargetAlliedUnit; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3907 = &CLIENT_SyncPathFromServer; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3908 = &GetPlayerUnitPartyId; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3909 = &FindRoom; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3910 = &CLIENT_TeleportUnitToPosition; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3911 = &CLIENT_PlaySkillVisualEffect; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3912 = &FreeAny; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3913 = static_cast<void (__stdcall *)()>(&FreeAllUnits); }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3914 = &CLIENT_UpdateUnitGfxState; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3915 = &FaceTarget; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3916 = &CanInteractWith; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3917 = static_cast<void (*)(int32_t, eD2UnitType, D2UnitStrc * *, int32_t)>(&RemoveObject); }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3918 = &RemoveObjectFromServerObjectTable; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3919 = &UNITS_RemoveFromClientHashTable; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3920 = &FinalizeCreation; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3921 = &InitCommonData; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3922 = &UNIT_CreateWarp; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3923 = &UNIT_CreatePlayer; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3924 = &CreateObject; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3925 = &UNIT_CreateMonster; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3926 = &CreateMissileOrMonster; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3927 = &ROOM_SpawnPresetUnitAtCoords; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3928 = &CreateUnitsForMissiles; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3929 = &HitTestScreen; }
+namespace D2Client::UNIT::CUnit { constexpr auto d2lua_ov_3930 = &CleanupInventory; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3931 = &Unreferenced_004637f0; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3932 = &PLAYER_GetMonsterOwnerId; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3933 = &PLAYER_PlaceUnitInRoom; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3934 = &CLIENT_UpdateMonsterAllegiance; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3935 = &CLIENT_ClearServerAndClientUnitLists; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3936 = &CUNIT_UpdateClientFramesAndAI; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3937 = &HANDSHAKE_SetClientPlayerUnit; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3938 = &GetPlayerUnit_UI; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3939 = &GetPlayerUnit_Net; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_3940 = &IsPlayerDead; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FindUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3853, "wpnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNITS_FindClientSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3854, "wnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNITS_FindServerSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3855, "wnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.MISSILE_GetOwnerUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3856, "ww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.InsertIntoHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3857, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_SendIdlePlayerMessage", ::D2Client::UNIT::CUnit::d2lua_ov_3858, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateHashTableWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3859, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_ClearChangedStatFlags_Thunk", ::D2Client::UNIT::CUnit::d2lua_ov_3860, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetGfxInfo", ::D2Client::UNIT::CUnit::d2lua_ov_3861, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3862, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3863, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3864, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3865, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.WARP_IsPointInClickArea", ::D2Client::UNIT::CUnit::d2lua_ov_3866, "nwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsClickInSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3867, "nnwpn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3868, "nnnwp");
-D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsCorpseConsumableBasic", ::D2Client::d2lua_ov_3869, "nww");
-D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsConvertibleCorpse", ::D2Client::d2lua_ov_3870, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_ExecuteSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3871, "nwnw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_CheckActiveSkillSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3872, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.IsSelected", ::D2Client::UNIT::CUnit::d2lua_ov_3873, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsPlayerOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3874, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetTargetByTypeAndGUID", ::D2Client::UNIT::CUnit::d2lua_ov_3875, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FacePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3876, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_TurnPlayerToFaceUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3877, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsSequenceInputReady", ::D2Client::UNIT::CUnit::d2lua_ov_3878, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.PlayerCanBeInterrupted", ::D2Client::UNIT::CUnit::d2lua_ov_3879, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetCurrentRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3880, "p");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UpdateObjectAutoLightOnPeriodChange", ::D2Client::UNIT::CUnit::d2lua_ov_3881, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3882, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3883, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_ClearDeadSetAttackable", ::D2Client::UNIT::CUnit::d2lua_ov_3884, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetDeadFlag", ::D2Client::UNIT::CUnit::d2lua_ov_3885, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.IsActive", ::D2Client::UNIT::CUnit::d2lua_ov_3886, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.IsAlive", ::D2Client::UNIT::CUnit::d2lua_ov_3887, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetConfirmedTargetUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3888, "ww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FreeLightMap", ::D2Client::UNIT::CUnit::d2lua_ov_3889, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateServerUnitsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3890, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateMissilesWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3891, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateItemsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3892, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateUntilWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3893, "wp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.ROOM_GetWarpDestinationName", ::D2Client::UNIT::CUnit::d2lua_ov_3894, "ppw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetName", ::D2Client::UNIT::CUnit::d2lua_ov_3895, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.DecrementGfxTimer", ::D2Client::UNIT::CUnit::d2lua_ov_3896, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_SetUnitFlag3", ::D2Client::UNIT::CUnit::d2lua_ov_3897, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_GetStartLight", ::D2Client::UNIT::CUnit::d2lua_ov_3898, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetLightRadius", ::D2Client::UNIT::CUnit::d2lua_ov_3899, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsItemInUnitInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3900, "nwww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsItemInAnyInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3901, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UnitDoOverlay", ::D2Client::UNIT::CUnit::d2lua_ov_3902, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_3903, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3904, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_SyncPathFromServer", ::D2Client::UNIT::CUnit::d2lua_ov_3905, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetPlayerUnitPartyId", ::D2Client::UNIT::CUnit::d2lua_ov_3906, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FindRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3907, "pnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_TeleportUnitToPosition", ::D2Client::UNIT::CUnit::d2lua_ov_3908, "vwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_PlaySkillVisualEffect", ::D2Client::UNIT::CUnit::d2lua_ov_3909, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FreeAny", ::D2Client::UNIT::CUnit::d2lua_ov_3910, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FreeAllUnits", ::D2Client::UNIT::CUnit::d2lua_ov_3911, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_UpdateUnitGfxState", ::D2Client::UNIT::CUnit::d2lua_ov_3912, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FaceTarget", ::D2Client::UNIT::CUnit::d2lua_ov_3913, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CanInteractWith", ::D2Client::UNIT::CUnit::d2lua_ov_3914, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.RemoveObject", ::D2Client::UNIT::CUnit::d2lua_ov_3915, "vnnpn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.RemoveObjectFromServerObjectTable", ::D2Client::UNIT::CUnit::d2lua_ov_3916, "vnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNITS_RemoveFromClientHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3917, "vnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FinalizeCreation", ::D2Client::UNIT::CUnit::d2lua_ov_3918, "ww");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.InitCommonData", ::D2Client::UNIT::CUnit::d2lua_ov_3919, "wwnnnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNIT_CreateWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3920, "wnnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNIT_CreatePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3921, "wnnnnp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CreateObject", ::D2Client::UNIT::CUnit::d2lua_ov_3922, "wnnnnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNIT_CreateMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3923, "wpppnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CreateMissileOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3924, "wnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.ROOM_SpawnPresetUnitAtCoords", ::D2Client::UNIT::CUnit::d2lua_ov_3925, "vpp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CreateUnitsForMissiles", ::D2Client::UNIT::CUnit::d2lua_ov_3926, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.HitTestScreen", ::D2Client::UNIT::CUnit::d2lua_ov_3927, "nwnnp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CleanupInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3928, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.Unreferenced_004637f0", ::D2Client::UNIT::Player::d2lua_ov_3929, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetMonsterOwnerId", ::D2Client::UNIT::Player::d2lua_ov_3930, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_PlaceUnitInRoom", ::D2Client::UNIT::Player::d2lua_ov_3931, "vnpwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_UpdateMonsterAllegiance", ::D2Client::UNIT::Player::d2lua_ov_3932, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_ClearServerAndClientUnitLists", ::D2Client::UNIT::Player::d2lua_ov_3933, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CUNIT_UpdateClientFramesAndAI", ::D2Client::UNIT::Player::d2lua_ov_3934, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.HANDSHAKE_SetClientPlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_3935, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.GetPlayerUnit_UI", ::D2Client::UNIT::Player::d2lua_ov_3936, "w");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.GetPlayerUnit_Net", ::D2Client::UNIT::Player::d2lua_ov_3937, "w");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.IsPlayerDead", ::D2Client::UNIT::Player::d2lua_ov_3938, "n");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FindUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3855, "wpnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNITS_FindClientSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3856, "wnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNITS_FindServerSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3857, "wnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.MISSILE_GetOwnerUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3858, "ww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.InsertIntoHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3859, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_SendIdlePlayerMessage", ::D2Client::UNIT::CUnit::d2lua_ov_3860, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateHashTableWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3861, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_ClearChangedStatFlags_Thunk", ::D2Client::UNIT::CUnit::d2lua_ov_3862, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetGfxInfo", ::D2Client::UNIT::CUnit::d2lua_ov_3863, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3864, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3865, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3866, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3867, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.WARP_IsPointInClickArea", ::D2Client::UNIT::CUnit::d2lua_ov_3868, "nwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsClickInSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3869, "nnwpn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3870, "nnnwp");
+D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsCorpseConsumableBasic", ::D2Client::d2lua_ov_3871, "nww");
+D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsConvertibleCorpse", ::D2Client::d2lua_ov_3872, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_ExecuteSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3873, "nwnw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_CheckActiveSkillSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3874, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.IsSelected", ::D2Client::UNIT::CUnit::d2lua_ov_3875, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsPlayerOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3876, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetTargetByTypeAndGUID", ::D2Client::UNIT::CUnit::d2lua_ov_3877, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FacePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3878, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_TurnPlayerToFaceUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3879, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsSequenceInputReady", ::D2Client::UNIT::CUnit::d2lua_ov_3880, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.PlayerCanBeInterrupted", ::D2Client::UNIT::CUnit::d2lua_ov_3881, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetCurrentRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3882, "p");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UpdateObjectAutoLightOnPeriodChange", ::D2Client::UNIT::CUnit::d2lua_ov_3883, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3884, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3885, "vwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_ClearDeadSetAttackable", ::D2Client::UNIT::CUnit::d2lua_ov_3886, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetDeadFlag", ::D2Client::UNIT::CUnit::d2lua_ov_3887, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.IsActive", ::D2Client::UNIT::CUnit::d2lua_ov_3888, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.IsAlive", ::D2Client::UNIT::CUnit::d2lua_ov_3889, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetConfirmedTargetUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3890, "ww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FreeLightMap", ::D2Client::UNIT::CUnit::d2lua_ov_3891, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateServerUnitsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3892, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateMissilesWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3893, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateItemsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3894, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IterateUntilWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3895, "wp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.ROOM_GetWarpDestinationName", ::D2Client::UNIT::CUnit::d2lua_ov_3896, "ppw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetName", ::D2Client::UNIT::CUnit::d2lua_ov_3897, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.DecrementGfxTimer", ::D2Client::UNIT::CUnit::d2lua_ov_3898, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_SetUnitFlag3", ::D2Client::UNIT::CUnit::d2lua_ov_3899, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_GetStartLight", ::D2Client::UNIT::CUnit::d2lua_ov_3900, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetLightRadius", ::D2Client::UNIT::CUnit::d2lua_ov_3901, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsItemInUnitInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3902, "nwww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsItemInAnyInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3903, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UnitDoOverlay", ::D2Client::UNIT::CUnit::d2lua_ov_3904, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_3905, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3906, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_SyncPathFromServer", ::D2Client::UNIT::CUnit::d2lua_ov_3907, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetPlayerUnitPartyId", ::D2Client::UNIT::CUnit::d2lua_ov_3908, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FindRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3909, "pnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_TeleportUnitToPosition", ::D2Client::UNIT::CUnit::d2lua_ov_3910, "vwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_PlaySkillVisualEffect", ::D2Client::UNIT::CUnit::d2lua_ov_3911, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FreeAny", ::D2Client::UNIT::CUnit::d2lua_ov_3912, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FreeAllUnits", ::D2Client::UNIT::CUnit::d2lua_ov_3913, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_UpdateUnitGfxState", ::D2Client::UNIT::CUnit::d2lua_ov_3914, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FaceTarget", ::D2Client::UNIT::CUnit::d2lua_ov_3915, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CanInteractWith", ::D2Client::UNIT::CUnit::d2lua_ov_3916, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.RemoveObject", ::D2Client::UNIT::CUnit::d2lua_ov_3917, "vnnpn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.RemoveObjectFromServerObjectTable", ::D2Client::UNIT::CUnit::d2lua_ov_3918, "vnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNITS_RemoveFromClientHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3919, "vnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FinalizeCreation", ::D2Client::UNIT::CUnit::d2lua_ov_3920, "ww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.InitCommonData", ::D2Client::UNIT::CUnit::d2lua_ov_3921, "wwnnnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNIT_CreateWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3922, "wnnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNIT_CreatePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3923, "wnnnnp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CreateObject", ::D2Client::UNIT::CUnit::d2lua_ov_3924, "wnnnnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UNIT_CreateMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3925, "wpppnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CreateMissileOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3926, "wnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.ROOM_SpawnPresetUnitAtCoords", ::D2Client::UNIT::CUnit::d2lua_ov_3927, "vpp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CreateUnitsForMissiles", ::D2Client::UNIT::CUnit::d2lua_ov_3928, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.HitTestScreen", ::D2Client::UNIT::CUnit::d2lua_ov_3929, "nwnnp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CleanupInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3930, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.Unreferenced_004637f0", ::D2Client::UNIT::Player::d2lua_ov_3931, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetMonsterOwnerId", ::D2Client::UNIT::Player::d2lua_ov_3932, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_PlaceUnitInRoom", ::D2Client::UNIT::Player::d2lua_ov_3933, "vnpwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_UpdateMonsterAllegiance", ::D2Client::UNIT::Player::d2lua_ov_3934, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_ClearServerAndClientUnitLists", ::D2Client::UNIT::Player::d2lua_ov_3935, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CUNIT_UpdateClientFramesAndAI", ::D2Client::UNIT::Player::d2lua_ov_3936, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.HANDSHAKE_SetClientPlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_3937, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.GetPlayerUnit_UI", ::D2Client::UNIT::Player::d2lua_ov_3938, "w");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.GetPlayerUnit_Net", ::D2Client::UNIT::Player::d2lua_ov_3939, "w");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.IsPlayerDead", ::D2Client::UNIT::Player::d2lua_ov_3940, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3853, "D2Client.UNIT.CUnit.FindUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3853, 4, "wpnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3854, "D2Client.UNIT.CUnit.UNITS_FindClientSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3854, 4, "wnn", "D2UnitStrc"),
-    D2LUA_OV(3855, "D2Client.UNIT.CUnit.UNITS_FindServerSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3855, 4, "wnn", "D2UnitStrc"),
-    D2LUA_OV(3856, "D2Client.UNIT.CUnit.MISSILE_GetOwnerUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3856, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3857, "D2Client.UNIT.CUnit.InsertIntoHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3857, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3858, "D2Client.UNIT.CUnit.CLIENT_SendIdlePlayerMessage", ::D2Client::UNIT::CUnit::d2lua_ov_3858, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3859, "D2Client.UNIT.CUnit.CUNIT_IterateHashTableWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3859, 4, "vpp", "D2UnitStrc|fnUnitIterCallback"),
-    D2LUA_OV(3860, "D2Client.UNIT.CUnit.CLIENT_ClearChangedStatFlags_Thunk", ::D2Client::UNIT::CUnit::d2lua_ov_3860, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3861, "D2Client.UNIT.CUnit.GetGfxInfo", ::D2Client::UNIT::CUnit::d2lua_ov_3861, 4, "pw", "D2GfxInfoStrc|D2UnitStrc"),
-    D2LUA_OV(3862, "D2Client.UNIT.CUnit.SetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3862, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3863, "D2Client.UNIT.CUnit.GetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3863, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3864, "D2Client.UNIT.CUnit.SetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3864, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3865, "D2Client.UNIT.CUnit.GetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3865, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3866, "D2Client.UNIT.CUnit.WARP_IsPointInClickArea", ::D2Client::UNIT::CUnit::d2lua_ov_3866, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(3867, "D2Client.UNIT.CUnit.CUNIT_IsClickInSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3867, 4, "nnwpn", "D2UnitStrc|D2ObjectsTxt"),
-    D2LUA_OV(3868, "D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3868, 4, "nnnwp", "D2UnitStrc|int"),
-    D2LUA_OV(3869, "D2Client.SKILL_SelectProc_IsCorpseConsumableBasic", ::D2Client::d2lua_ov_3869, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3870, "D2Client.SKILL_SelectProc_IsConvertibleCorpse", ::D2Client::d2lua_ov_3870, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3871, "D2Client.UNIT.CUnit.SKILL_ExecuteSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3871, 4, "nwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3872, "D2Client.UNIT.CUnit.SKILL_CheckActiveSkillSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3872, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3873, "D2Client.UNIT.CUnit.IsSelected", ::D2Client::UNIT::CUnit::d2lua_ov_3873, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3874, "D2Client.UNIT.CUnit.CUNIT_IsPlayerOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3874, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3875, "D2Client.UNIT.CUnit.SetTargetByTypeAndGUID", ::D2Client::UNIT::CUnit::d2lua_ov_3875, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(3876, "D2Client.UNIT.CUnit.FacePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3876, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3877, "D2Client.UNIT.CUnit.CLIENT_TurnPlayerToFaceUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3877, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3878, "D2Client.UNIT.CUnit.SKILL_IsSequenceInputReady", ::D2Client::UNIT::CUnit::d2lua_ov_3878, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(3879, "D2Client.UNIT.CUnit.PlayerCanBeInterrupted", ::D2Client::UNIT::CUnit::d2lua_ov_3879, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(3880, "D2Client.UNIT.CUnit.GetCurrentRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3880, 4, "p", "D2RoomStrc"),
-    D2LUA_OV(3881, "D2Client.UNIT.CUnit.UpdateObjectAutoLightOnPeriodChange", ::D2Client::UNIT::CUnit::d2lua_ov_3881, 4, "v", ""),
-    D2LUA_OV(3882, "D2Client.UNIT.CUnit.GetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3882, 4, "pw", "D2ServerCmdStrc|D2UnitStrc"),
-    D2LUA_OV(3883, "D2Client.UNIT.CUnit.SetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3883, 4, "vwp", "D2UnitStrc|D2ServerCmdStrc"),
-    D2LUA_OV(3884, "D2Client.UNIT.CUnit.CUNIT_ClearDeadSetAttackable", ::D2Client::UNIT::CUnit::d2lua_ov_3884, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3885, "D2Client.UNIT.CUnit.SetDeadFlag", ::D2Client::UNIT::CUnit::d2lua_ov_3885, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3886, "D2Client.UNIT.CUnit.IsActive", ::D2Client::UNIT::CUnit::d2lua_ov_3886, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3887, "D2Client.UNIT.CUnit.IsAlive", ::D2Client::UNIT::CUnit::d2lua_ov_3887, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3888, "D2Client.UNIT.CUnit.GetConfirmedTargetUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3888, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3889, "D2Client.UNIT.CUnit.FreeLightMap", ::D2Client::UNIT::CUnit::d2lua_ov_3889, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3890, "D2Client.UNIT.CUnit.CUNIT_IterateServerUnitsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3890, 4, "vp", "fnUnitIterCallback"),
-    D2LUA_OV(3891, "D2Client.UNIT.CUnit.CUNIT_IterateMissilesWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3891, 4, "vp", "fnUnitIterCallback"),
-    D2LUA_OV(3892, "D2Client.UNIT.CUnit.CUNIT_IterateItemsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3892, 4, "vp", "fnUnitIterCallback"),
-    D2LUA_OV(3893, "D2Client.UNIT.CUnit.CUNIT_IterateUntilWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3893, 4, "wp", "D2UnitStrc|int"),
-    D2LUA_OV(3894, "D2Client.UNIT.CUnit.ROOM_GetWarpDestinationName", ::D2Client::UNIT::CUnit::d2lua_ov_3894, 4, "ppw", "uint16_t|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(3895, "D2Client.UNIT.CUnit.GetName", ::D2Client::UNIT::CUnit::d2lua_ov_3895, 4, "pw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(3896, "D2Client.UNIT.CUnit.DecrementGfxTimer", ::D2Client::UNIT::CUnit::d2lua_ov_3896, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3897, "D2Client.UNIT.CUnit.CUNIT_SetUnitFlag3", ::D2Client::UNIT::CUnit::d2lua_ov_3897, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3898, "D2Client.UNIT.CUnit.CUNIT_GetStartLight", ::D2Client::UNIT::CUnit::d2lua_ov_3898, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3899, "D2Client.UNIT.CUnit.SetLightRadius", ::D2Client::UNIT::CUnit::d2lua_ov_3899, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3900, "D2Client.UNIT.CUnit.CUNIT_IsItemInUnitInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3900, 4, "nwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3901, "D2Client.UNIT.CUnit.CUNIT_IsItemInAnyInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3901, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3902, "D2Client.UNIT.CUnit.UnitDoOverlay", ::D2Client::UNIT::CUnit::d2lua_ov_3902, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(3903, "D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_3903, 4, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(3904, "D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3904, 4, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(3905, "D2Client.UNIT.CUnit.CLIENT_SyncPathFromServer", ::D2Client::UNIT::CUnit::d2lua_ov_3905, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3906, "D2Client.UNIT.CUnit.GetPlayerUnitPartyId", ::D2Client::UNIT::CUnit::d2lua_ov_3906, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3907, "D2Client.UNIT.CUnit.FindRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3907, 4, "pnn", "D2RoomStrc"),
-    D2LUA_OV(3908, "D2Client.UNIT.CUnit.CLIENT_TeleportUnitToPosition", ::D2Client::UNIT::CUnit::d2lua_ov_3908, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(3909, "D2Client.UNIT.CUnit.CLIENT_PlaySkillVisualEffect", ::D2Client::UNIT::CUnit::d2lua_ov_3909, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3910, "D2Client.UNIT.CUnit.FreeAny", ::D2Client::UNIT::CUnit::d2lua_ov_3910, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3911, "D2Client.UNIT.CUnit.FreeAllUnits", ::D2Client::UNIT::CUnit::d2lua_ov_3911, 4, "v", ""),
-    D2LUA_OV(3912, "D2Client.UNIT.CUnit.CLIENT_UpdateUnitGfxState", ::D2Client::UNIT::CUnit::d2lua_ov_3912, 4, "v", ""),
-    D2LUA_OV(3913, "D2Client.UNIT.CUnit.FaceTarget", ::D2Client::UNIT::CUnit::d2lua_ov_3913, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3914, "D2Client.UNIT.CUnit.CanInteractWith", ::D2Client::UNIT::CUnit::d2lua_ov_3914, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3915, "D2Client.UNIT.CUnit.RemoveObject", ::D2Client::UNIT::CUnit::d2lua_ov_3915, 4, "vnnpn", "D2UnitStrc"),
-    D2LUA_OV(3916, "D2Client.UNIT.CUnit.RemoveObjectFromServerObjectTable", ::D2Client::UNIT::CUnit::d2lua_ov_3916, 4, "vnn", ""),
-    D2LUA_OV(3917, "D2Client.UNIT.CUnit.UNITS_RemoveFromClientHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3917, 4, "vnn", ""),
-    D2LUA_OV(3918, "D2Client.UNIT.CUnit.FinalizeCreation", ::D2Client::UNIT::CUnit::d2lua_ov_3918, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3919, "D2Client.UNIT.CUnit.InitCommonData", ::D2Client::UNIT::CUnit::d2lua_ov_3919, 4, "wwnnnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3920, "D2Client.UNIT.CUnit.UNIT_CreateWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3920, 4, "wnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(3921, "D2Client.UNIT.CUnit.UNIT_CreatePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3921, 4, "wnnnnp", "D2UnitStrc|char"),
-    D2LUA_OV(3922, "D2Client.UNIT.CUnit.CreateObject", ::D2Client::UNIT::CUnit::d2lua_ov_3922, 4, "wnnnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(3923, "D2Client.UNIT.CUnit.UNIT_CreateMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3923, 4, "wpppnnn", "D2UnitStrc|D2CreateMonsterUnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(3924, "D2Client.UNIT.CUnit.CreateMissileOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3924, 4, "wnnnnn", "D2UnitStrc"),
-    D2LUA_OV(3925, "D2Client.UNIT.CUnit.ROOM_SpawnPresetUnitAtCoords", ::D2Client::UNIT::CUnit::d2lua_ov_3925, 4, "vpp", "D2RoomStrc|int"),
-    D2LUA_OV(3926, "D2Client.UNIT.CUnit.CreateUnitsForMissiles", ::D2Client::UNIT::CUnit::d2lua_ov_3926, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(3927, "D2Client.UNIT.CUnit.HitTestScreen", ::D2Client::UNIT::CUnit::d2lua_ov_3927, 4, "nwnnp", "D2UnitStrc|D2ObjectsTxt"),
-    D2LUA_OV(3928, "D2Client.UNIT.CUnit.CleanupInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3928, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3929, "D2Client.UNIT.Player.Unreferenced_004637f0", ::D2Client::UNIT::Player::d2lua_ov_3929, 4, "pw", "uint8_t|D2UnitStrc"),
-    D2LUA_OV(3930, "D2Client.UNIT.Player.PLAYER_GetMonsterOwnerId", ::D2Client::UNIT::Player::d2lua_ov_3930, 4, "pw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(3931, "D2Client.UNIT.Player.PLAYER_PlaceUnitInRoom", ::D2Client::UNIT::Player::d2lua_ov_3931, 4, "vnpwn", "D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(3932, "D2Client.UNIT.Player.CLIENT_UpdateMonsterAllegiance", ::D2Client::UNIT::Player::d2lua_ov_3932, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(3933, "D2Client.UNIT.Player.CLIENT_ClearServerAndClientUnitLists", ::D2Client::UNIT::Player::d2lua_ov_3933, 4, "v", ""),
-    D2LUA_OV(3934, "D2Client.UNIT.Player.CUNIT_UpdateClientFramesAndAI", ::D2Client::UNIT::Player::d2lua_ov_3934, 4, "vp", "D2UnitStrc"),
-    D2LUA_OV(3935, "D2Client.UNIT.Player.HANDSHAKE_SetClientPlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_3935, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3936, "D2Client.UNIT.Player.GetPlayerUnit_UI", ::D2Client::UNIT::Player::d2lua_ov_3936, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(3937, "D2Client.UNIT.Player.GetPlayerUnit_Net", ::D2Client::UNIT::Player::d2lua_ov_3937, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(3938, "D2Client.UNIT.Player.IsPlayerDead", ::D2Client::UNIT::Player::d2lua_ov_3938, 4, "n", ""),
+    D2LUA_OV(3855, "D2Client.UNIT.CUnit.FindUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3855, 4, "wpnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3856, "D2Client.UNIT.CUnit.UNITS_FindClientSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3856, 4, "wnn", "D2UnitStrc"),
+    D2LUA_OV(3857, "D2Client.UNIT.CUnit.UNITS_FindServerSideUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3857, 4, "wnn", "D2UnitStrc"),
+    D2LUA_OV(3858, "D2Client.UNIT.CUnit.MISSILE_GetOwnerUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3858, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3859, "D2Client.UNIT.CUnit.InsertIntoHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3859, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3860, "D2Client.UNIT.CUnit.CLIENT_SendIdlePlayerMessage", ::D2Client::UNIT::CUnit::d2lua_ov_3860, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3861, "D2Client.UNIT.CUnit.CUNIT_IterateHashTableWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3861, 4, "vpp", "D2UnitStrc|fnUnitIterCallback"),
+    D2LUA_OV(3862, "D2Client.UNIT.CUnit.CLIENT_ClearChangedStatFlags_Thunk", ::D2Client::UNIT::CUnit::d2lua_ov_3862, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3863, "D2Client.UNIT.CUnit.GetGfxInfo", ::D2Client::UNIT::CUnit::d2lua_ov_3863, 4, "pw", "D2GfxInfoStrc|D2UnitStrc"),
+    D2LUA_OV(3864, "D2Client.UNIT.CUnit.SetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3864, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3865, "D2Client.UNIT.CUnit.GetGfxSequenceData", ::D2Client::UNIT::CUnit::d2lua_ov_3865, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3866, "D2Client.UNIT.CUnit.SetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3866, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3867, "D2Client.UNIT.CUnit.GetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3867, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3868, "D2Client.UNIT.CUnit.WARP_IsPointInClickArea", ::D2Client::UNIT::CUnit::d2lua_ov_3868, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(3869, "D2Client.UNIT.CUnit.CUNIT_IsClickInSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3869, 4, "nnwpn", "D2UnitStrc|D2ObjectsTxt"),
+    D2LUA_OV(3870, "D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3870, 4, "nnnwp", "D2UnitStrc|int"),
+    D2LUA_OV(3871, "D2Client.SKILL_SelectProc_IsCorpseConsumableBasic", ::D2Client::d2lua_ov_3871, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3872, "D2Client.SKILL_SelectProc_IsConvertibleCorpse", ::D2Client::d2lua_ov_3872, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3873, "D2Client.UNIT.CUnit.SKILL_ExecuteSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3873, 4, "nwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3874, "D2Client.UNIT.CUnit.SKILL_CheckActiveSkillSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_3874, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3875, "D2Client.UNIT.CUnit.IsSelected", ::D2Client::UNIT::CUnit::d2lua_ov_3875, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3876, "D2Client.UNIT.CUnit.CUNIT_IsPlayerOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3876, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3877, "D2Client.UNIT.CUnit.SetTargetByTypeAndGUID", ::D2Client::UNIT::CUnit::d2lua_ov_3877, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(3878, "D2Client.UNIT.CUnit.FacePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3878, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3879, "D2Client.UNIT.CUnit.CLIENT_TurnPlayerToFaceUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3879, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3880, "D2Client.UNIT.CUnit.SKILL_IsSequenceInputReady", ::D2Client::UNIT::CUnit::d2lua_ov_3880, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(3881, "D2Client.UNIT.CUnit.PlayerCanBeInterrupted", ::D2Client::UNIT::CUnit::d2lua_ov_3881, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(3882, "D2Client.UNIT.CUnit.GetCurrentRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3882, 4, "p", "D2RoomStrc"),
+    D2LUA_OV(3883, "D2Client.UNIT.CUnit.UpdateObjectAutoLightOnPeriodChange", ::D2Client::UNIT::CUnit::d2lua_ov_3883, 4, "v", ""),
+    D2LUA_OV(3884, "D2Client.UNIT.CUnit.GetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3884, 4, "pw", "D2ServerCmdStrc|D2UnitStrc"),
+    D2LUA_OV(3885, "D2Client.UNIT.CUnit.SetServerCmd", ::D2Client::UNIT::CUnit::d2lua_ov_3885, 4, "vwp", "D2UnitStrc|D2ServerCmdStrc"),
+    D2LUA_OV(3886, "D2Client.UNIT.CUnit.CUNIT_ClearDeadSetAttackable", ::D2Client::UNIT::CUnit::d2lua_ov_3886, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3887, "D2Client.UNIT.CUnit.SetDeadFlag", ::D2Client::UNIT::CUnit::d2lua_ov_3887, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3888, "D2Client.UNIT.CUnit.IsActive", ::D2Client::UNIT::CUnit::d2lua_ov_3888, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3889, "D2Client.UNIT.CUnit.IsAlive", ::D2Client::UNIT::CUnit::d2lua_ov_3889, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3890, "D2Client.UNIT.CUnit.GetConfirmedTargetUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3890, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3891, "D2Client.UNIT.CUnit.FreeLightMap", ::D2Client::UNIT::CUnit::d2lua_ov_3891, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3892, "D2Client.UNIT.CUnit.CUNIT_IterateServerUnitsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3892, 4, "vp", "fnUnitIterCallback"),
+    D2LUA_OV(3893, "D2Client.UNIT.CUnit.CUNIT_IterateMissilesWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3893, 4, "vp", "fnUnitIterCallback"),
+    D2LUA_OV(3894, "D2Client.UNIT.CUnit.CUNIT_IterateItemsWithCallback", ::D2Client::UNIT::CUnit::d2lua_ov_3894, 4, "vp", "fnUnitIterCallback"),
+    D2LUA_OV(3895, "D2Client.UNIT.CUnit.CUNIT_IterateUntilWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3895, 4, "wp", "D2UnitStrc|int"),
+    D2LUA_OV(3896, "D2Client.UNIT.CUnit.ROOM_GetWarpDestinationName", ::D2Client::UNIT::CUnit::d2lua_ov_3896, 4, "ppw", "uint16_t|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(3897, "D2Client.UNIT.CUnit.GetName", ::D2Client::UNIT::CUnit::d2lua_ov_3897, 4, "pw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(3898, "D2Client.UNIT.CUnit.DecrementGfxTimer", ::D2Client::UNIT::CUnit::d2lua_ov_3898, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3899, "D2Client.UNIT.CUnit.CUNIT_SetUnitFlag3", ::D2Client::UNIT::CUnit::d2lua_ov_3899, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3900, "D2Client.UNIT.CUnit.CUNIT_GetStartLight", ::D2Client::UNIT::CUnit::d2lua_ov_3900, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3901, "D2Client.UNIT.CUnit.SetLightRadius", ::D2Client::UNIT::CUnit::d2lua_ov_3901, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3902, "D2Client.UNIT.CUnit.CUNIT_IsItemInUnitInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3902, 4, "nwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3903, "D2Client.UNIT.CUnit.CUNIT_IsItemInAnyInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3903, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3904, "D2Client.UNIT.CUnit.UnitDoOverlay", ::D2Client::UNIT::CUnit::d2lua_ov_3904, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(3905, "D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_3905, 4, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(3906, "D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_3906, 4, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(3907, "D2Client.UNIT.CUnit.CLIENT_SyncPathFromServer", ::D2Client::UNIT::CUnit::d2lua_ov_3907, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3908, "D2Client.UNIT.CUnit.GetPlayerUnitPartyId", ::D2Client::UNIT::CUnit::d2lua_ov_3908, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3909, "D2Client.UNIT.CUnit.FindRoom", ::D2Client::UNIT::CUnit::d2lua_ov_3909, 4, "pnn", "D2RoomStrc"),
+    D2LUA_OV(3910, "D2Client.UNIT.CUnit.CLIENT_TeleportUnitToPosition", ::D2Client::UNIT::CUnit::d2lua_ov_3910, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(3911, "D2Client.UNIT.CUnit.CLIENT_PlaySkillVisualEffect", ::D2Client::UNIT::CUnit::d2lua_ov_3911, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3912, "D2Client.UNIT.CUnit.FreeAny", ::D2Client::UNIT::CUnit::d2lua_ov_3912, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3913, "D2Client.UNIT.CUnit.FreeAllUnits", ::D2Client::UNIT::CUnit::d2lua_ov_3913, 4, "v", ""),
+    D2LUA_OV(3914, "D2Client.UNIT.CUnit.CLIENT_UpdateUnitGfxState", ::D2Client::UNIT::CUnit::d2lua_ov_3914, 4, "v", ""),
+    D2LUA_OV(3915, "D2Client.UNIT.CUnit.FaceTarget", ::D2Client::UNIT::CUnit::d2lua_ov_3915, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3916, "D2Client.UNIT.CUnit.CanInteractWith", ::D2Client::UNIT::CUnit::d2lua_ov_3916, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3917, "D2Client.UNIT.CUnit.RemoveObject", ::D2Client::UNIT::CUnit::d2lua_ov_3917, 4, "vnnpn", "D2UnitStrc"),
+    D2LUA_OV(3918, "D2Client.UNIT.CUnit.RemoveObjectFromServerObjectTable", ::D2Client::UNIT::CUnit::d2lua_ov_3918, 4, "vnn", ""),
+    D2LUA_OV(3919, "D2Client.UNIT.CUnit.UNITS_RemoveFromClientHashTable", ::D2Client::UNIT::CUnit::d2lua_ov_3919, 4, "vnn", ""),
+    D2LUA_OV(3920, "D2Client.UNIT.CUnit.FinalizeCreation", ::D2Client::UNIT::CUnit::d2lua_ov_3920, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3921, "D2Client.UNIT.CUnit.InitCommonData", ::D2Client::UNIT::CUnit::d2lua_ov_3921, 4, "wwnnnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3922, "D2Client.UNIT.CUnit.UNIT_CreateWarp", ::D2Client::UNIT::CUnit::d2lua_ov_3922, 4, "wnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(3923, "D2Client.UNIT.CUnit.UNIT_CreatePlayer", ::D2Client::UNIT::CUnit::d2lua_ov_3923, 4, "wnnnnp", "D2UnitStrc|char"),
+    D2LUA_OV(3924, "D2Client.UNIT.CUnit.CreateObject", ::D2Client::UNIT::CUnit::d2lua_ov_3924, 4, "wnnnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(3925, "D2Client.UNIT.CUnit.UNIT_CreateMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3925, 4, "wpppnnn", "D2UnitStrc|D2CreateMonsterUnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(3926, "D2Client.UNIT.CUnit.CreateMissileOrMonster", ::D2Client::UNIT::CUnit::d2lua_ov_3926, 4, "wnnnnn", "D2UnitStrc"),
+    D2LUA_OV(3927, "D2Client.UNIT.CUnit.ROOM_SpawnPresetUnitAtCoords", ::D2Client::UNIT::CUnit::d2lua_ov_3927, 4, "vpp", "D2RoomStrc|int"),
+    D2LUA_OV(3928, "D2Client.UNIT.CUnit.CreateUnitsForMissiles", ::D2Client::UNIT::CUnit::d2lua_ov_3928, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(3929, "D2Client.UNIT.CUnit.HitTestScreen", ::D2Client::UNIT::CUnit::d2lua_ov_3929, 4, "nwnnp", "D2UnitStrc|D2ObjectsTxt"),
+    D2LUA_OV(3930, "D2Client.UNIT.CUnit.CleanupInventory", ::D2Client::UNIT::CUnit::d2lua_ov_3930, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3931, "D2Client.UNIT.Player.Unreferenced_004637f0", ::D2Client::UNIT::Player::d2lua_ov_3931, 4, "pw", "uint8_t|D2UnitStrc"),
+    D2LUA_OV(3932, "D2Client.UNIT.Player.PLAYER_GetMonsterOwnerId", ::D2Client::UNIT::Player::d2lua_ov_3932, 4, "pw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(3933, "D2Client.UNIT.Player.PLAYER_PlaceUnitInRoom", ::D2Client::UNIT::Player::d2lua_ov_3933, 4, "vnpwn", "D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(3934, "D2Client.UNIT.Player.CLIENT_UpdateMonsterAllegiance", ::D2Client::UNIT::Player::d2lua_ov_3934, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(3935, "D2Client.UNIT.Player.CLIENT_ClearServerAndClientUnitLists", ::D2Client::UNIT::Player::d2lua_ov_3935, 4, "v", ""),
+    D2LUA_OV(3936, "D2Client.UNIT.Player.CUNIT_UpdateClientFramesAndAI", ::D2Client::UNIT::Player::d2lua_ov_3936, 4, "vp", "D2UnitStrc"),
+    D2LUA_OV(3937, "D2Client.UNIT.Player.HANDSHAKE_SetClientPlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_3937, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3938, "D2Client.UNIT.Player.GetPlayerUnit_UI", ::D2Client::UNIT::Player::d2lua_ov_3938, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(3939, "D2Client.UNIT.Player.GetPlayerUnit_Net", ::D2Client::UNIT::Player::d2lua_ov_3939, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(3940, "D2Client.UNIT.Player.IsPlayerDead", ::D2Client::UNIT::Player::d2lua_ov_3940, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_CUnit = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

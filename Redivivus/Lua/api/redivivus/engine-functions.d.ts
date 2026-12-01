@@ -154,7 +154,7 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "BNNEWS_ReallocateNewsTable": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, dwNewCapacity: number) => void>;
     readonly "BNNEWS_RoundToPowerOfTwo": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, dwSize: number) => number>;
     readonly "BNNEWS_RoundUpToMultiple": EngineFunction<(this: void, dwValue: number, dwMultiple: number) => number>;
-    readonly "BNNEWS_SaveToCache": EngineFunction<(this: void) => void>;
+    readonly "BNNEWS_SaveToCache": EngineFunction<(this: void) => number>;
     readonly "BNNEWS_SetNewsChannel": EngineFunction<(this: void, bIsClassic: number) => void>;
     readonly "BNNEWS_SetNewsEntryCount": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, dwNewCount: number) => void>;
     readonly "BNNEWS_Shutdown": EngineFunction<(this: void) => number>;
@@ -825,8 +825,10 @@ export interface NS_D2CMP_SRC_Tilecmp<T extends Tier> {
     readonly "TILECMP_FreeTileSetChain": EngineFunction<(this: void, pTileSetList: P<T, "D2TileCmpTileSetListStrc"> | undefined) => void>;
     readonly "TILECMP_Generate25SubTiles": EngineFunction<(this: void, pTileSet: P<T, "D2TileCmpTileSetStrc"> | undefined, pDT1Data: P<T, "void"> | undefined) => void>;
     readonly "TILECMP_InitTileSetFromDT1": EngineFunction<(this: void, pTileSet: P<T, "D2TileCmpTileSetStrc"> | undefined, nDT1Data: P<T, "void"> | undefined) => void>;
+    readonly "TILECMP_MoveNodeToSubTile": EngineFunction<(this: void, pDstSubTile: P<T, "D2GroundSubTileStrc"> | undefined, pSrcNode: P<T, "D2TileCmpTileNodeStrc"> | undefined) => void>;
     readonly "TILECMP_ProcessAllTilePixels": EngineFunction<(this: void, pTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined, pNodeByteIter: P<T, "void"> | undefined) => void>;
     readonly "TILECMP_RegisterTilesForLookup": EngineFunction<(this: void, pTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined) => P<T, "D2TileLibraryHashStrc"> | undefined>;
+    readonly "TILECMP_RelocateBlockPixelData": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, pBlockData: P<T, "uint8_t"> | undefined) => number>;
     readonly "TILECMP_RelocateSubTilePixelData": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined) => void>;
     readonly "TILECMP_SerializeTileSet": EngineFunction<(this: void, pSrcTileSet: P<T, "D2TileCmpTileSetStrc"> | undefined, pDstEntry: P<T, "D2TileLibraryEntryStrc"> | undefined, nErrLine: number) => void>;
     readonly "TILECMP_ShallowCopyZeroPointers": EngineFunction<(this: void, pSrcDt1: P<T, "D2TileLibraryHeaderStrc"> | undefined, ppDt1Copy: P<T, "void"> | undefined, pnSize: P<T, "size_t"> | undefined) => void>;
@@ -13996,6 +13998,7 @@ export interface NS_D2Win_Src_D2Comp<T extends Tier> {
     readonly "D2COMP_DrawCompositeUnit": EngineFunction<(this: void, pCompUnit: P<T, "D2CharSelCompStrc"> | undefined, nDrawColor: number) => void>;
     readonly "D2COMP_DrawUnitNameAndTitle": EngineFunction<(this: void, pCompUnit: P<T, "D2CharSelCompStrc"> | undefined) => number>;
     readonly "D2COMP_DrawUnitShadow": EngineFunction<(this: void, pCompUnit: P<T, "D2CharSelCompStrc"> | undefined) => void>;
+    readonly "D2COMP_FindCOFCacheEntry": EngineFunction<(this: void, nPlayerClassId: number, nAnimMode: number, dwWeaponClassToken: number) => P<T, "D2CompCofCacheEntryStrc"> | undefined>;
     readonly "D2COMP_FindCOFEntryByModeAndWeapon": EngineFunction<(this: void, ppCOFList: P<T, "D2CompCofListNodeStrc"> | undefined, nAnimMode: number, dwWeaponClassToken: number) => P<T, "D2CompCofListNodeStrc"> | undefined>;
     readonly "D2COMP_FindOrAllocCOFCacheEntry": EngineFunction<(this: void, nPlayerClassId: number, nAnimMode: number, dwWeaponClassToken: number, szText: P<T, "char"> | undefined) => P<T, "D2CompCofCacheEntryStrc"> | undefined>;
     readonly "D2COMP_FreeAllCompositeUnits": EngineFunction<(this: void) => void>;
@@ -14012,6 +14015,7 @@ export interface NS_D2Win_Src_D2Comp<T extends Tier> {
     readonly "D2COMP_InitComponentEntry": EngineFunction<(this: void, nAnimMode: number, nWeaponClass: number, nCOFContext: P<T, "D2CharSelCompStrc"> | undefined, bComponentType: number, pGfxData: P<T, "D2GfxDataStrc"> | undefined, nCOFData: P<T, "DC6"> | undefined) => void>;
     readonly "D2COMP_InitEmblemColorTables": EngineFunction<(this: void) => void>;
     readonly "D2COMP_IsItemTypeDescendant": EngineFunction<(this: void, nItemType: number, nAncestorType: number) => number>;
+    readonly "D2COMP_IsMaleTitleClass": EngineFunction<(this: void, nCharClass: number) => number>;
     readonly "D2COMP_LoadAllItemPalettes": EngineFunction<(this: void) => void>;
     readonly "D2COMP_LoadAndValidateCOFFile": EngineFunction<(this: void, szCOFFilePath: P<T, "char"> | undefined, pnSize: P<T, "uint32_t"> | undefined) => P<T, "uint8_t"> | undefined>;
     readonly "D2COMP_LoadExcelTxtFile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, szFileBaseName: P<T, "char"> | undefined, szFileExt: P<T, "char"> | undefined, pnSize: P<T, "uint32_t"> | undefined) => P<T, "void"> | undefined>;
