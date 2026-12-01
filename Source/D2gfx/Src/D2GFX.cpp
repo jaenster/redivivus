@@ -17,6 +17,9 @@
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2gfx/Src/D2GFX.data.h"
 #include "Source/D2gfx/D2GfxHelperStrc.data.h"
+#include "Source/D2CMP/D2CMP.h"
+#include "Source/D2Common/D2Common.h"
+#include "Source/D2Client/Game/Draw.h"
 #if D2_OS_WIN
 #if D2_RENDERER_OPENGL
 #include "Source/D2OpenGL/Src/D2gfxRenderer.h"
@@ -117,6 +120,19 @@ static int nD2GFX_PerspectiveScaleY = 0; D2_STATIC_GUARD(nD2GFX_PerspectiveScale
 static int32_t nD2GFX_PerspectiveScaleX = 0; D2_STATIC_GUARD(nD2GFX_PerspectiveScaleX, "nD2GFX_PerspectiveScaleX");
 static BYTE * gaPaletteBlendEntries[72] = {}; D2_STATIC_GUARD(gaPaletteBlendEntries, "gaPaletteBlendEntries");
 
+static int32_t gaYBufferRowOffsets[732] = {}; D2_STATIC_GUARD(gaYBufferRowOffsets, "gaYBufferRowOffsets");
+static uint32_t gbPerspectiveRenderEnabled = 0; D2_STATIC_GUARD(gbPerspectiveRenderEnabled, "gbPerspectiveRenderEnabled");
+namespace D2gfx::D2GFX {
+// also labelled: gPaletteBlendLookupTable
+uint8_t gaPaletteColorLUT[49][256] = {}; D2_GLOBAL_GUARD(gaPaletteColorLUT, "D2gfx::D2GFX::gaPaletteColorLUT");
+} // namespace D2gfx::D2GFX
+static uint8_t * pRenderSurfaceBuffer = 0; D2_STATIC_GUARD(pRenderSurfaceBuffer, "pRenderSurfaceBuffer");
+int32_t gRenderBufferPitch = 0; D2_GLOBAL_GUARD(gRenderBufferPitch, "gRenderBufferPitch");
+namespace D2gfx {
+static int gnTileClipLeft = 0; D2_STATIC_GUARD(gnTileClipLeft, "D2gfx::gnTileClipLeft");
+static int gnMinTileScreenY_b = 0; D2_STATIC_GUARD(gnMinTileScreenY_b, "D2gfx::gnMinTileScreenY_b");
+static int gnTileClipRight = 0; D2_STATIC_GUARD(gnTileClipRight, "D2gfx::gnTileClipRight");
+} // namespace D2gfx
 namespace D2gfx::D2GFX {
 
 void __stdcall RENDERING_ToggleCurrentEngineFlags() {
@@ -1834,255 +1850,238 @@ void __fastcall D2GFX_DrawWallTileWithPerspective(uint8_t * pbTileData, uint8_t 
 }
 
 void __fastcall D2GFX_DrawGroundTileBasic(int32_t nClipOriginX, int32_t nScreenYStart, uint8_t * pbTileData, uint8_t * pbDstRow, uint8_t * pbPaletteRow, int32_t nRowCount) {
-    uint32_t nClipLeft;
-    uint8_t* pbSrcPixel;
-    uint8_t* nDstRowPtr;
-    uint32_t nGapPixels;
-    uint32_t nClipRight;
-    int iRow = 0;
     uint8_t* pbDstPixel = pbDstRow;
-    uint8_t* pRowStart = pbDstRow;
-    int nScreenY = nScreenYStart;
+    int iRow = 0;
     if (nRowCount <= 0) {
       return;
     }
 
+    int nScreenY = nScreenYStart;
     do {
-      uint32_t nSkipCount;
-      nGapPixels = (uint32_t)*pbTileData;
-      nSkipCount = (uint32_t)pbTileData[1];
-      pbSrcPixel = pbTileData + 2;
-      if (!nGapPixels && !nSkipCount) {
+      int nGapPixels = *pbTileData++;
+      int nPixelCount = *pbTileData++;
+      if (!nGapPixels && !nPixelCount) {
         iRow++;
         nScreenY++;
-        nDstRowPtr = pRowStart + gRenderBufferPitch;
-        pbTileData = pbSrcPixel;
-        pRowStart = nDstRowPtr;
-        pbDstRow = nDstRowPtr;
+        pbDstRow += gRenderBufferPitch;
+        pbDstPixel = pbDstRow;
       } else {
         if (nScreenY >= gnMinTileScreenY) {
           return;
         }
-        if (!(nScreenY < gnMinTileScreenY_b)) {
-          pbTileData = pbSrcPixel + nSkipCount;
-          nDstRowPtr = pbDstPixel + (nSkipCount + nGapPixels);
-          nClipLeft = gnTileClipLeft - (int)(pbDstPixel - pRowStart + nClipOriginX + nGapPixels);
-          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
-          nClipRight = -(int)(pbDstPixel - pRowStart + nClipOriginX + nGapPixels) + gnTileClipRight;
-          nClipRight = (int)nClipRight <= 0 ? 0 : nClipRight;
-          if ((int)nClipRight >= (int)nSkipCount) {
-            nClipRight = nSkipCount;
-          }
 
-          pRowStart = pbDstRow;
-          if ((int)(nClipRight - nClipLeft) > 0) {
-            pbDstPixel += nClipLeft + nGapPixels;
-            pbSrcPixel += nClipLeft;
-            switch (nClipRight - nClipLeft) {
-              case 0x20:
-                pbDstPixel[0x1f] = pbPaletteRow[pbSrcPixel[0x1f]];
-              case 0x1f:
-                pbDstPixel[0x1e] = pbPaletteRow[pbSrcPixel[0x1e]];
-              case 0x1e:
-                pbDstPixel[0x1d] = pbPaletteRow[pbSrcPixel[0x1d]];
-              case 0x1d:
-                pbDstPixel[0x1c] = pbPaletteRow[pbSrcPixel[0x1c]];
-              case 0x1c:
-                pbDstPixel[0x1b] = pbPaletteRow[pbSrcPixel[0x1b]];
-              case 0x1b:
-                pbDstPixel[0x1a] = pbPaletteRow[pbSrcPixel[0x1a]];
-              case 0x1a:
-                pbDstPixel[0x19] = pbPaletteRow[pbSrcPixel[0x19]];
-              case 0x19:
-                pbDstPixel[0x18] = pbPaletteRow[pbSrcPixel[0x18]];
-              case 0x18:
-                pbDstPixel[0x17] = pbPaletteRow[pbSrcPixel[0x17]];
-              case 0x17:
-                pbDstPixel[0x16] = pbPaletteRow[pbSrcPixel[0x16]];
-              case 0x16:
-                pbDstPixel[0x15] = pbPaletteRow[pbSrcPixel[0x15]];
-              case 0x15:
-                pbDstPixel[0x14] = pbPaletteRow[pbSrcPixel[0x14]];
-              case 0x14:
-                pbDstPixel[0x13] = pbPaletteRow[pbSrcPixel[0x13]];
-              case 0x13:
-                pbDstPixel[0x12] = pbPaletteRow[pbSrcPixel[0x12]];
-              case 0x12:
-                pbDstPixel[0x11] = pbPaletteRow[pbSrcPixel[0x11]];
-              case 0x11:
-                pbDstPixel[0x10] = pbPaletteRow[pbSrcPixel[0x10]];
-              case 0x10:
-                pbDstPixel[0xf] = pbPaletteRow[pbSrcPixel[0xf]];
-              case 0xf:
-                pbDstPixel[0xe] = pbPaletteRow[pbSrcPixel[0xe]];
-              case 0xe:
-                pbDstPixel[0xd] = pbPaletteRow[pbSrcPixel[0xd]];
-              case 0xd:
-                pbDstPixel[0xc] = pbPaletteRow[pbSrcPixel[0xc]];
-              case 0xc:
-                pbDstPixel[0xb] = pbPaletteRow[pbSrcPixel[0xb]];
-              case 0xb:
-                pbDstPixel[10] = pbPaletteRow[pbSrcPixel[10]];
+        pbDstPixel += nGapPixels;
+        if (nScreenY >= gnMinTileScreenY_b) {
+          uint8_t* pbNextSrc = pbTileData + nPixelCount;
+          uint8_t* pbNextDst = pbDstPixel + nPixelCount;
+          int nScreenX = pbDstPixel - pbDstRow + nClipOriginX;
+          int nClipLeft = gnTileClipLeft - nScreenX;
+          nClipLeft = nClipLeft > 0 ? nClipLeft : 0;
+          int nClipRight = gnTileClipRight - nScreenX;
+          nClipRight = nClipRight > 0 ? nClipRight : 0;
+          nClipRight = nClipRight < nPixelCount ? nClipRight : nPixelCount;
+          int nLength = nClipRight - nClipLeft;
+          if (nLength > 0) {
+            pbDstPixel += nClipLeft;
+            pbTileData += nClipLeft;
+            switch (nLength) {
+              case 32:
+                pbDstPixel[31] = pbPaletteRow[pbTileData[31]];
+              case 31:
+                pbDstPixel[30] = pbPaletteRow[pbTileData[30]];
+              case 30:
+                pbDstPixel[29] = pbPaletteRow[pbTileData[29]];
+              case 29:
+                pbDstPixel[28] = pbPaletteRow[pbTileData[28]];
+              case 28:
+                pbDstPixel[27] = pbPaletteRow[pbTileData[27]];
+              case 27:
+                pbDstPixel[26] = pbPaletteRow[pbTileData[26]];
+              case 26:
+                pbDstPixel[25] = pbPaletteRow[pbTileData[25]];
+              case 25:
+                pbDstPixel[24] = pbPaletteRow[pbTileData[24]];
+              case 24:
+                pbDstPixel[23] = pbPaletteRow[pbTileData[23]];
+              case 23:
+                pbDstPixel[22] = pbPaletteRow[pbTileData[22]];
+              case 22:
+                pbDstPixel[21] = pbPaletteRow[pbTileData[21]];
+              case 21:
+                pbDstPixel[20] = pbPaletteRow[pbTileData[20]];
+              case 20:
+                pbDstPixel[19] = pbPaletteRow[pbTileData[19]];
+              case 19:
+                pbDstPixel[18] = pbPaletteRow[pbTileData[18]];
+              case 18:
+                pbDstPixel[17] = pbPaletteRow[pbTileData[17]];
+              case 17:
+                pbDstPixel[16] = pbPaletteRow[pbTileData[16]];
+              case 16:
+                pbDstPixel[15] = pbPaletteRow[pbTileData[15]];
+              case 15:
+                pbDstPixel[14] = pbPaletteRow[pbTileData[14]];
+              case 14:
+                pbDstPixel[13] = pbPaletteRow[pbTileData[13]];
+              case 13:
+                pbDstPixel[12] = pbPaletteRow[pbTileData[12]];
+              case 12:
+                pbDstPixel[11] = pbPaletteRow[pbTileData[11]];
+              case 11:
+                pbDstPixel[10] = pbPaletteRow[pbTileData[10]];
               case 10:
-                pbDstPixel[9] = pbPaletteRow[pbSrcPixel[9]];
+                pbDstPixel[9] = pbPaletteRow[pbTileData[9]];
               case 9:
-                pbDstPixel[8] = pbPaletteRow[pbSrcPixel[8]];
+                pbDstPixel[8] = pbPaletteRow[pbTileData[8]];
               case 8:
-                pbDstPixel[7] = pbPaletteRow[pbSrcPixel[7]];
+                pbDstPixel[7] = pbPaletteRow[pbTileData[7]];
               case 7:
-                pbDstPixel[6] = pbPaletteRow[pbSrcPixel[6]];
+                pbDstPixel[6] = pbPaletteRow[pbTileData[6]];
               case 6:
-                pbDstPixel[5] = pbPaletteRow[pbSrcPixel[5]];
+                pbDstPixel[5] = pbPaletteRow[pbTileData[5]];
               case 5:
-                pbDstPixel[4] = pbPaletteRow[pbSrcPixel[4]];
+                pbDstPixel[4] = pbPaletteRow[pbTileData[4]];
               case 4:
-                pbDstPixel[3] = pbPaletteRow[pbSrcPixel[3]];
+                pbDstPixel[3] = pbPaletteRow[pbTileData[3]];
               case 3:
-                pbDstPixel[2] = pbPaletteRow[pbSrcPixel[2]];
+                pbDstPixel[2] = pbPaletteRow[pbTileData[2]];
               case 2:
-                pbDstPixel[1] = pbPaletteRow[pbSrcPixel[1]];
+                pbDstPixel[1] = pbPaletteRow[pbTileData[1]];
               case 1:
-                *pbDstPixel = pbPaletteRow[*pbSrcPixel];
+                pbDstPixel[0] = pbPaletteRow[pbTileData[0]];
             }
           }
+
+          pbTileData = pbNextSrc;
+          pbDstPixel = pbNextDst;
         } else {
-          nDstRowPtr = pbDstPixel + (nSkipCount + nGapPixels);
-          pbTileData = pbSrcPixel + nSkipCount;
+          pbDstPixel += nPixelCount;
+          pbTileData += nPixelCount;
         }
       }
-
-      pbDstPixel = nDstRowPtr;
     } while (iRow < nRowCount);
 }
 
 void __fastcall D2GFX_DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_t nScreenYStart, uint8_t * pbTileData, uint8_t * nDstRowBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY, int32_t nRowCount, int32_t byShift) {
-    uint8_t* pbLightBufPixel;
-    uint32_t nClipLeft;
-    uint8_t* pbSrcPixel;
-    uint8_t* nDstRowPtr;
-    uint32_t nClipRight;
-    uint32_t nClipEnd;
-    int iRow = 0;
-    uint8_t (*pbLineBufRowPtr)[32] = gpLineBufferTileArray[nLightAccumX >> D2_SHIFT_COUNT(byShift)] + (nLightAccumY >> D2_SHIFT_COUNT(byShift));
-    uint8_t* pRowStart = nDstRowBase;
     uint8_t* pbDstPixel = nDstRowBase;
-    int nScreenY = nScreenYStart;
+    uint8_t* pbLight = gpLineBufferTileArray[nLightAccumX >> D2_SHIFT_COUNT(byShift)][nLightAccumY >> D2_SHIFT_COUNT(byShift)];
+    int iRow = 0;
     if (nRowCount <= 0) {
       return;
     }
 
+    int nScreenY = nScreenYStart;
     do {
-      uint32_t nRunLength;
-      nClipRight = (uint32_t)*pbTileData;
-      nRunLength = (uint32_t)pbTileData[1];
-      pbSrcPixel = pbTileData + 2;
-      if (!nClipRight && !nRunLength) {
-        nLightAccumY += nLightStepY;
-        nDstRowPtr = pRowStart + gRenderBufferPitch;
+      int nGapPixels = *pbTileData++;
+      int nPixelCount = *pbTileData++;
+      if (!nGapPixels && !nPixelCount) {
         iRow++;
         nScreenY++;
+        nDstRowBase += gRenderBufferPitch;
+        pbDstPixel = nDstRowBase;
         nLightAccumX += nLightStepX;
-        pbLineBufRowPtr = gpLineBufferTileArray[nLightAccumX >> D2_SHIFT_COUNT(byShift)] + (nLightAccumY >> D2_SHIFT_COUNT(byShift));
-        pbTileData = pbSrcPixel;
-        pRowStart = nDstRowPtr;
-        nDstRowBase = nDstRowPtr;
+        nLightAccumY += nLightStepY;
+        pbLight = gpLineBufferTileArray[nLightAccumX >> D2_SHIFT_COUNT(byShift)][nLightAccumY >> D2_SHIFT_COUNT(byShift)];
       } else {
         if (nScreenY >= gnMinTileScreenY) {
           return;
         }
 
-        pbLightBufPixel = *pbLineBufRowPtr + nClipRight;
-        if (!(nScreenY < gnMinTileScreenY_b)) {
-          pbTileData = pbSrcPixel + nRunLength;
-          nDstRowPtr = pbDstPixel + (nRunLength + nClipRight);
-          nClipLeft = gnTileClipLeft - (int)(pbDstPixel - pRowStart + nClipOriginX + nClipRight);
-          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
-          nClipEnd = -(int)(pbDstPixel - pRowStart + nClipOriginX + nClipRight) + gnTileClipRight;
-          nClipEnd = (int)nClipEnd <= 0 ? 0 : nClipEnd;
-          if ((int)nClipEnd >= (int)nRunLength) {
-            nClipEnd = nRunLength;
+        pbDstPixel += nGapPixels;
+        pbLight += nGapPixels;
+        if (nScreenY >= gnMinTileScreenY_b) {
+          uint8_t* pbNextSrc = pbTileData + nPixelCount;
+          uint8_t* pbNextDst = pbDstPixel + nPixelCount;
+          int nScreenX = pbDstPixel - nDstRowBase + nClipOriginX;
+          int nClipLeft = gnTileClipLeft - nScreenX;
+          nClipLeft = nClipLeft > 0 ? nClipLeft : 0;
+          int nClipRight = gnTileClipRight - nScreenX;
+          nClipRight = nClipRight > 0 ? nClipRight : 0;
+          if (nClipRight >= nPixelCount) {
+            nClipRight = nPixelCount;
           }
-          if ((int)(nClipEnd - nClipLeft) > 0) {
-            pbDstPixel += nClipLeft + nClipRight;
-            pbSrcPixel += nClipLeft;
-            switch (nClipEnd - nClipLeft) {
-              case 0x20:
-                pbDstPixel[0x1f] = gaPaletteColorLUT[pbLightBufPixel[0x1f]][pbSrcPixel[0x1f]];
-              case 0x1f:
-                pbDstPixel[0x1e] = gaPaletteColorLUT[pbLightBufPixel[0x1e]][pbSrcPixel[0x1e]];
-              case 0x1e:
-                pbDstPixel[0x1d] = gaPaletteColorLUT[pbLightBufPixel[0x1d]][pbSrcPixel[0x1d]];
-              case 0x1d:
-                pbDstPixel[0x1c] = gaPaletteColorLUT[pbLightBufPixel[0x1c]][pbSrcPixel[0x1c]];
-              case 0x1c:
-                pbDstPixel[0x1b] = gaPaletteColorLUT[pbLightBufPixel[0x1b]][pbSrcPixel[0x1b]];
-              case 0x1b:
-                pbDstPixel[0x1a] = gaPaletteColorLUT[pbLightBufPixel[0x1a]][pbSrcPixel[0x1a]];
-              case 0x1a:
-                pbDstPixel[0x19] = gaPaletteColorLUT[pbLightBufPixel[0x19]][pbSrcPixel[0x19]];
-              case 0x19:
-                pbDstPixel[0x18] = gaPaletteColorLUT[pbLightBufPixel[0x18]][pbSrcPixel[0x18]];
-              case 0x18:
-                pbDstPixel[0x17] = gaPaletteColorLUT[pbLightBufPixel[0x17]][pbSrcPixel[0x17]];
-              case 0x17:
-                pbDstPixel[0x16] = gaPaletteColorLUT[pbLightBufPixel[0x16]][pbSrcPixel[0x16]];
-              case 0x16:
-                pbDstPixel[0x15] = gaPaletteColorLUT[pbLightBufPixel[0x15]][pbSrcPixel[0x15]];
-              case 0x15:
-                pbDstPixel[0x14] = gaPaletteColorLUT[pbLightBufPixel[0x14]][pbSrcPixel[0x14]];
-              case 0x14:
-                pbDstPixel[0x13] = gaPaletteColorLUT[pbLightBufPixel[0x13]][pbSrcPixel[0x13]];
-              case 0x13:
-                pbDstPixel[0x12] = gaPaletteColorLUT[pbLightBufPixel[0x12]][pbSrcPixel[0x12]];
-              case 0x12:
-                pbDstPixel[0x11] = gaPaletteColorLUT[pbLightBufPixel[0x11]][pbSrcPixel[0x11]];
-              case 0x11:
-                pbDstPixel[0x10] = gaPaletteColorLUT[pbLightBufPixel[0x10]][pbSrcPixel[0x10]];
-              case 0x10:
-                pbDstPixel[0xf] = gaPaletteColorLUT[pbLightBufPixel[0xf]][pbSrcPixel[0xf]];
-              case 0xf:
-                pbDstPixel[0xe] = gaPaletteColorLUT[pbLightBufPixel[0xe]][pbSrcPixel[0xe]];
-              case 0xe:
-                pbDstPixel[0xd] = gaPaletteColorLUT[pbLightBufPixel[0xd]][pbSrcPixel[0xd]];
-              case 0xd:
-                pbDstPixel[0xc] = gaPaletteColorLUT[pbLightBufPixel[0xc]][pbSrcPixel[0xc]];
-              case 0xc:
-                pbDstPixel[0xb] = gaPaletteColorLUT[pbLightBufPixel[0xb]][pbSrcPixel[0xb]];
-              case 0xb:
-                pbDstPixel[10] = gaPaletteColorLUT[pbLightBufPixel[10]][pbSrcPixel[10]];
+
+          int nLength = nClipRight - nClipLeft;
+          if (nLength > 0) {
+            pbDstPixel += nClipLeft;
+            pbTileData += nClipLeft;
+            switch (nLength) {
+              case 32:
+                pbDstPixel[31] = gaPaletteColorLUT[pbLight[31]][pbTileData[31]];
+              case 31:
+                pbDstPixel[30] = gaPaletteColorLUT[pbLight[30]][pbTileData[30]];
+              case 30:
+                pbDstPixel[29] = gaPaletteColorLUT[pbLight[29]][pbTileData[29]];
+              case 29:
+                pbDstPixel[28] = gaPaletteColorLUT[pbLight[28]][pbTileData[28]];
+              case 28:
+                pbDstPixel[27] = gaPaletteColorLUT[pbLight[27]][pbTileData[27]];
+              case 27:
+                pbDstPixel[26] = gaPaletteColorLUT[pbLight[26]][pbTileData[26]];
+              case 26:
+                pbDstPixel[25] = gaPaletteColorLUT[pbLight[25]][pbTileData[25]];
+              case 25:
+                pbDstPixel[24] = gaPaletteColorLUT[pbLight[24]][pbTileData[24]];
+              case 24:
+                pbDstPixel[23] = gaPaletteColorLUT[pbLight[23]][pbTileData[23]];
+              case 23:
+                pbDstPixel[22] = gaPaletteColorLUT[pbLight[22]][pbTileData[22]];
+              case 22:
+                pbDstPixel[21] = gaPaletteColorLUT[pbLight[21]][pbTileData[21]];
+              case 21:
+                pbDstPixel[20] = gaPaletteColorLUT[pbLight[20]][pbTileData[20]];
+              case 20:
+                pbDstPixel[19] = gaPaletteColorLUT[pbLight[19]][pbTileData[19]];
+              case 19:
+                pbDstPixel[18] = gaPaletteColorLUT[pbLight[18]][pbTileData[18]];
+              case 18:
+                pbDstPixel[17] = gaPaletteColorLUT[pbLight[17]][pbTileData[17]];
+              case 17:
+                pbDstPixel[16] = gaPaletteColorLUT[pbLight[16]][pbTileData[16]];
+              case 16:
+                pbDstPixel[15] = gaPaletteColorLUT[pbLight[15]][pbTileData[15]];
+              case 15:
+                pbDstPixel[14] = gaPaletteColorLUT[pbLight[14]][pbTileData[14]];
+              case 14:
+                pbDstPixel[13] = gaPaletteColorLUT[pbLight[13]][pbTileData[13]];
+              case 13:
+                pbDstPixel[12] = gaPaletteColorLUT[pbLight[12]][pbTileData[12]];
+              case 12:
+                pbDstPixel[11] = gaPaletteColorLUT[pbLight[11]][pbTileData[11]];
+              case 11:
+                pbDstPixel[10] = gaPaletteColorLUT[pbLight[10]][pbTileData[10]];
               case 10:
-                pbDstPixel[9] = gaPaletteColorLUT[pbLightBufPixel[9]][pbSrcPixel[9]];
+                pbDstPixel[9] = gaPaletteColorLUT[pbLight[9]][pbTileData[9]];
               case 9:
-                pbDstPixel[8] = gaPaletteColorLUT[pbLightBufPixel[8]][pbSrcPixel[8]];
+                pbDstPixel[8] = gaPaletteColorLUT[pbLight[8]][pbTileData[8]];
               case 8:
-                pbDstPixel[7] = gaPaletteColorLUT[pbLightBufPixel[7]][pbSrcPixel[7]];
+                pbDstPixel[7] = gaPaletteColorLUT[pbLight[7]][pbTileData[7]];
               case 7:
-                pbDstPixel[6] = gaPaletteColorLUT[pbLightBufPixel[6]][pbSrcPixel[6]];
+                pbDstPixel[6] = gaPaletteColorLUT[pbLight[6]][pbTileData[6]];
               case 6:
-                pbDstPixel[5] = gaPaletteColorLUT[pbLightBufPixel[5]][pbSrcPixel[5]];
+                pbDstPixel[5] = gaPaletteColorLUT[pbLight[5]][pbTileData[5]];
               case 5:
-                pbDstPixel[4] = gaPaletteColorLUT[pbLightBufPixel[4]][pbSrcPixel[4]];
+                pbDstPixel[4] = gaPaletteColorLUT[pbLight[4]][pbTileData[4]];
               case 4:
-                pbDstPixel[3] = gaPaletteColorLUT[pbLightBufPixel[3]][pbSrcPixel[3]];
+                pbDstPixel[3] = gaPaletteColorLUT[pbLight[3]][pbTileData[3]];
               case 3:
-                pbDstPixel[2] = gaPaletteColorLUT[pbLightBufPixel[2]][pbSrcPixel[2]];
+                pbDstPixel[2] = gaPaletteColorLUT[pbLight[2]][pbTileData[2]];
               case 2:
-                pbDstPixel[1] = gaPaletteColorLUT[pbLightBufPixel[1]][pbSrcPixel[1]];
+                pbDstPixel[1] = gaPaletteColorLUT[pbLight[1]][pbTileData[1]];
               case 1:
-                *pbDstPixel = gaPaletteColorLUT[*pbLightBufPixel][*pbSrcPixel];
+                pbDstPixel[0] = gaPaletteColorLUT[pbLight[0]][pbTileData[0]];
             }
           }
 
-          pbLineBufRowPtr = (uint8_t (*)[32])(pbLightBufPixel + nRunLength);
-          pRowStart = nDstRowBase;
+          pbTileData = pbNextSrc;
+          pbDstPixel = pbNextDst;
+          pbLight += nPixelCount;
         } else {
-          nDstRowPtr = pbDstPixel + (nRunLength + nClipRight);
-          pbLineBufRowPtr = (uint8_t (*)[32])(pbLightBufPixel + nRunLength);
-          pbTileData = pbSrcPixel + nRunLength;
+          pbDstPixel += nPixelCount;
+          pbLight += nPixelCount;
+          pbTileData += nPixelCount;
         }
       }
-
-      pbDstPixel = nDstRowPtr;
     } while (iRow < nRowCount);
 }
 
@@ -2140,6 +2139,652 @@ void __fastcall D2GFX_FillYBufferFast(int32_t nScreenWidth, int32_t nScreenHeigh
     gnTileClipRight = nRight;
     gnMinTileScreenY = nBottom;
 }
+
+} // namespace D2gfx::D2GFX
+
+namespace D2gfx {
+
+void __stdcall D2GFX_ClearYBuffer() {
+    uint32_t nRowOffset = gRenderBufferPitch * -0x20;
+    uint32_t* pRow = (uint32_t*)gaYBufferRowOffsets;
+    do {
+      int32_t nPitch = gRenderBufferPitch;
+      *pRow = nRowOffset;
+      pRow++;
+      nRowOffset += nPitch;
+    } while ((intptr_t)pRow < (intptr_t)((char*)&gaYBufferRowOffsets + sizeof(gaYBufferRowOffsets)));
+}
+
+void __fastcall fpDrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY) {
+    uint32_t nClipRight;
+    uint32_t nClipLeft;
+    uint32_t nRunLen;
+    uint32_t uVar1;
+    int nRowsLeft;
+    uint8_t bySkip;
+    uint8_t* pScreenY;
+    if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
+      return;
+    }
+    if (!pRenderSurfaceBuffer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
+      exit(-1);
+    }
+
+    uint8_t* nDstRowPtr = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
+      nRowsLeft = 0x20;
+      pScreenY = nDstRowPtr;
+      do {
+        bySkip = *pbTileData;
+        nRunLen = (uint32_t)pbTileData[1];
+        pbTileData += 2;
+        if (!bySkip && !nRunLen) {
+          nRowsLeft--;
+          nDstRowPtr = (uint8_t*)((char*)pScreenY + gRenderBufferPitch);
+          pScreenY = nDstRowPtr;
+        } else {
+          memcpy(nDstRowPtr + bySkip, pbTileData, nRunLen);
+          nDstRowPtr = nDstRowPtr + bySkip + nRunLen;
+          pbTileData += nRunLen;
+        }
+      } while (nRowsLeft);
+
+      return;
+    }
+
+    nRowsLeft = 0;
+    int nCurRow = nScreenY;
+    int nCurScreenY = nScreenY;
+    uint8_t* nDstPtr = nDstRowPtr;
+    pScreenY = nDstRowPtr;
+    do {
+      nRunLen = (uint32_t)*pbTileData;
+      uVar1 = (uint32_t)pbTileData[1];
+      pbTileData += 2;
+      if (!nRunLen && !uVar1) {
+        nRowsLeft++;
+        nCurRow = nCurScreenY + 1;
+        nDstPtr = nDstRowPtr + gRenderBufferPitch;
+        nDstRowPtr = nDstPtr;
+        nCurScreenY = nCurRow;
+        pScreenY = nDstPtr;
+      } else {
+        if (nCurScreenY >= gnMinTileScreenY) {
+          return;
+        }
+        if (!(nCurScreenY < gnMinTileScreenY_b)) {
+          nClipLeft = gnTileClipLeft - (int)(nDstPtr - nDstRowPtr + nScreenX + nRunLen);
+          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
+          nClipRight = -(int)(nDstPtr - nDstRowPtr + nScreenX + nRunLen) + gnTileClipRight;
+          nClipRight = (int)nClipRight <= 0 ? 0 : nClipRight;
+          if ((int)nClipRight >= (int)uVar1) {
+            nClipRight = uVar1;
+          }
+          if ((int)(nClipRight - nClipLeft) > 0) {
+            memcpy(nDstPtr + (nClipLeft + nRunLen), pbTileData + nClipLeft, nClipRight - nClipLeft);
+          }
+
+          pbTileData += uVar1;
+          nDstPtr += uVar1 + nRunLen;
+          nDstRowPtr = pScreenY;
+          nCurScreenY = nCurRow;
+        } else {
+          nDstPtr += uVar1 + nRunLen;
+          pbTileData += uVar1;
+        }
+      }
+    } while (nRowsLeft < 0x20);
+}
+
+void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint32_t nLightLevel) {
+    if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
+      return;
+    }
+
+    uint8_t* pPaletteLUT = D2GFX::gaPaletteColorLUT[(uint8_t)nLightLevel >> 3];
+    uint8_t* pDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    if (!pRenderSurfaceBuffer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x373);
+      exit(-1);
+    }
+    if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
+      D2GFX::D2GFX_DrawWallTileBasic(nTileDataPtr, pDst, pPaletteLUT, 0x20);
+      return;
+    }
+
+    D2GFX::D2GFX_DrawGroundTileBasic(nScreenX, nScreenY, nTileDataPtr, pDst, pPaletteLUT, 0x20);
+}
+
+// Stack-slot reuse: with perspective on, the low byte of the pCoords slot caches the first byte read through pCoords (tested against 0xf8).
+void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t * pCoords) {
+    uint8_t* pDst;
+    uint8_t byFirstCoord;
+    uint32_t nCoords;
+    if (gbPerspectiveRenderEnabled) {
+      byFirstCoord = *pCoords;
+      nCoords = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&pCoords + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byFirstCoord);
+      if ((byFirstCoord & 0xf8) == 0xf8) {
+        fpDrawVisTile(pTileData, nScreenX, nScreenY);
+        return;
+      }
+
+      DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, nCoords);
+      return;
+    }
+
+    int nLightY = *(int*)(pCoords + 4);
+    int nDeltaX0 = *(int*)pCoords;
+    uint32_t nLightShifted = nDeltaX0 << 5;
+    int nDeltaX1 = *(int*)(pCoords + 0xc) - nDeltaX0;
+    int nDeltaY1 = *(int*)(pCoords + 8) - nLightY;
+    nDeltaX0 = nLightY - nDeltaX0;
+    if (nDeltaX0 < 0) {
+      nDeltaX0 = -nDeltaX0;
+    }
+
+    int nAbsDeltaXY = nDeltaX1;
+    if (nDeltaX1 < 0) {
+      nAbsDeltaXY = -nDeltaX1;
+    }
+
+    int nAbsDeltaY = nDeltaY1;
+    if (nDeltaY1 < 0) {
+      nAbsDeltaY = -nDeltaY1;
+    }
+    if (!D2GFXRenderedData.bLowQuality && nAbsDeltaY + nAbsDeltaXY + nDeltaX0 >= 10) {
+      if (nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin) {
+        if (!pRenderSurfaceBuffer) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3be);
+          exit(-1);
+        }
+
+        pDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+        if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
+          D2GFX::D2GFX_DrawWallTileWithPerspective(pTileData, pDst, nLightShifted, nDeltaX1, nLightY << 5, nDeltaY1, 0x20, 8);
+          return;
+        }
+
+        D2GFX::D2GFX_DrawGroundTileWithPerspective(nScreenX, nScreenY, pTileData, pDst, nLightShifted, nDeltaX1, nLightY << 5, nDeltaY1, 0x20, 8);
+        return;
+      }
+    } else {
+      if ((nLightShifted & -256) == 0x1f00) {
+        fpDrawVisTile(pTileData, nScreenX, nScreenY);
+        return;
+      }
+
+      DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, (uint32_t)*pCoords);
+    }
+}
+
+void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t nLightVal) {
+    uint8_t* nBlendTableBase;
+    uint32_t nSkip;
+    uint32_t nClipRight;
+    uint8_t* pbClipSrc;
+    uint32_t nClipLeft;
+    uint8_t* pRowNext;
+    uint8_t* pDst;
+    uint8_t* pbRunEnd;
+    uint32_t nRunLen;
+    uint8_t bySkipCount;
+    int32_t nErrorLine = nScreenY;
+    if ((uint8_t)nLightVal >= 0xc0) {
+      nBlendTableBase = *gpPaletteBlendLookupTable;
+    } else {
+      if ((uint8_t)nLightVal >= 0x80) {
+        nBlendTableBase = gpPaletteBlendLookupTable[1];
+      } else {
+        if ((uint8_t)nLightVal < 0x40) {
+          return;
+        }
+
+        nBlendTableBase = gpPaletteBlendLookupTable[2];
+      }
+    }
+    if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
+      return;
+    }
+    if (!pRenderSurfaceBuffer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f8);
+      exit(-1);
+    }
+
+    uint8_t* pRowDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
+      nScreenY = 0x20;
+      pDst = pRowDst;
+      do {
+        bySkipCount = *pTileData;
+        pbRunEnd = pTileData + 1;
+        pTileData += 2;
+        if (!bySkipCount && !*pbRunEnd) {
+          nScreenY--;
+          pRowDst += gRenderBufferPitch;
+          pDst = pRowDst;
+        } else {
+          pbRunEnd = pTileData + *pbRunEnd;
+          pDst += bySkipCount;
+          for (; pTileData < pbRunEnd; pTileData++) {
+            *pDst = nBlendTableBase[(uint32_t)*pTileData + ((uint32_t)*pDst << 8)];
+            pDst++;
+          }
+        }
+      } while (nScreenY);
+
+      return;
+    }
+
+    nScreenY = 0;
+    int nRowIdx = nErrorLine;
+    pDst = pRowDst;
+    uint8_t* pRowBase = pRowDst;
+    do {
+      nSkip = (uint32_t)*pTileData;
+      nRunLen = (uint32_t)pTileData[1];
+      pbRunEnd = pTileData + 2;
+      if (!nSkip && !nRunLen) {
+        nScreenY++;
+        nRowIdx = nErrorLine + 1;
+        pRowNext = pRowDst + gRenderBufferPitch;
+        pTileData = pbRunEnd;
+        nErrorLine = nRowIdx;
+        pRowDst = pRowNext;
+        pRowBase = pRowNext;
+      } else {
+        if (nErrorLine >= gnMinTileScreenY) {
+          return;
+        }
+        if (!(nErrorLine < gnMinTileScreenY_b)) {
+          pTileData = pbRunEnd + nRunLen;
+          pRowNext = pDst + (nRunLen + nSkip);
+          nClipLeft = gnTileClipLeft - (int)(pDst - pRowDst + nScreenX + nSkip);
+          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
+          nClipRight = -(int)(pDst - pRowDst + nScreenX + nSkip) + gnTileClipRight;
+          nClipRight = (int)nClipRight <= 0 ? 0 : nClipRight;
+          if ((int)nClipRight >= (int)nRunLen) {
+            nClipRight = nRunLen;
+          }
+
+          nErrorLine = nRowIdx;
+          pRowDst = pRowBase;
+          if ((int)(nClipRight - nClipLeft) > 0) {
+            pbRunEnd += nClipLeft;
+            pbClipSrc = pbRunEnd + (nClipRight - nClipLeft);
+            pDst += nClipLeft + nSkip;
+            for (; pbRunEnd < pbClipSrc; pbRunEnd++) {
+              *pDst = nBlendTableBase[(uint32_t)*pbRunEnd + ((uint32_t)*pDst << 8)];
+              pDst++;
+            }
+          }
+        } else {
+          pRowNext = pDst + (nRunLen + nSkip);
+          pTileData = pbRunEnd + nRunLen;
+        }
+      }
+
+      pDst = pRowNext;
+    } while (nScreenY < 0x20);
+}
+
+void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, int32_t nLightVal) {
+    uint8_t* pbLineBuf;
+    uint8_t* pbRunEnd;
+    uint8_t* nBlendTableBase;
+    uint32_t nClipLeft;
+    uint8_t* pbClipEnd;
+    uint8_t* pRowNext;
+    uint8_t* pDst;
+    uint32_t nSkip;
+    uint32_t nRunLen;
+    uint32_t nClipRight;
+    if ((uint8_t)nLightVal >= 0xc0) {
+      nBlendTableBase = *gpPaletteBlendLookupTable;
+    } else {
+      if ((uint8_t)nLightVal >= 0x80) {
+        nBlendTableBase = gpPaletteBlendLookupTable[1];
+      } else {
+        if ((uint8_t)nLightVal < 0x40) {
+          return;
+        }
+
+        nBlendTableBase = gpPaletteBlendLookupTable[2];
+      }
+    }
+
+    int nDeltaX = pCoords[3] - *pCoords;
+    int nDeltaY = pCoords[2] - pCoords[1];
+    int nLightX = *pCoords << 5;
+    int nLightY = pCoords[1] << 5;
+    if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
+      return;
+    }
+    if (!pRenderSurfaceBuffer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48b);
+      exit(-1);
+    }
+
+    uint8_t* pRowDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    uint8_t (*pbLineEnd)[32] = D2GFX::gpLineBufferTileArray[nLightX >> 8] + (nLightY >> 8);
+    int nCoords = nLightX;
+    uint8_t* pLightVal = pRowDst;
+    if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
+      nScreenY = 0x20;
+      pDst = pRowDst;
+      do {
+        nSkip = (uint32_t)*pTileData;
+        pbRunEnd = pTileData + 1;
+        pTileData += 2;
+        if (!nSkip && !*pbRunEnd) {
+          nLightX += nDeltaX;
+          nLightY += nDeltaY;
+          pRowDst += gRenderBufferPitch;
+          nScreenY--;
+          pbLineEnd = D2GFX::gpLineBufferTileArray[nLightX >> 8] + (nLightY >> 8);
+          pDst = pRowDst;
+          nCoords = nLightX;
+          pLightVal = pRowDst;
+        } else {
+          pDst += nSkip;
+          pbLineEnd = (uint8_t (*)[32])(*pbLineEnd + nSkip);
+          pbRunEnd = pTileData + *pbRunEnd;
+          for (; pTileData < pbRunEnd; pTileData++) {
+            *pDst = nBlendTableBase[(uint32_t)*pDst + ((uint32_t)D2GFX::gaPaletteColorLUT[(*pbLineEnd)[0]][*pTileData] << 8)];
+            pbLineEnd = (uint8_t (*)[32])(*pbLineEnd + 1);
+            pDst++;
+            nLightX = nCoords;
+            pRowDst = pLightVal;
+          }
+        }
+      } while (nScreenY);
+
+      return;
+    }
+
+    int nRowIdx = 0;
+    pDst = pRowDst;
+    do {
+      nSkip = (uint32_t)*pTileData;
+      nRunLen = (uint32_t)pTileData[1];
+      pbRunEnd = pTileData + 2;
+      if (!nSkip && !nRunLen) {
+        nLightY += nDeltaY;
+        pRowNext = pRowDst + gRenderBufferPitch;
+        nRowIdx++;
+        nScreenY++;
+        nCoords = (int)(nCoords + nDeltaX);
+        pbLineEnd = D2GFX::gpLineBufferTileArray[nCoords >> 8] + (nLightY >> 8);
+        pTileData = pbRunEnd;
+        pRowDst = pRowNext;
+        pLightVal = pRowNext;
+      } else {
+        if (nScreenY >= gnMinTileScreenY) {
+          return;
+        }
+
+        pbLineBuf = *pbLineEnd + nSkip;
+        if (!(nScreenY < gnMinTileScreenY_b)) {
+          pTileData = pbRunEnd + nRunLen;
+          pRowNext = pDst + (nRunLen + nSkip);
+          pbLineEnd = (uint8_t (*)[32])(pbLineBuf + nRunLen);
+          nClipLeft = gnTileClipLeft - (int)(pDst - pRowDst + nScreenX + nSkip);
+          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
+          nClipRight = -(int)(pDst - pRowDst + nScreenX + nSkip) + gnTileClipRight;
+          nClipRight = (int)nClipRight <= 0 ? 0 : nClipRight;
+          if ((int)nClipRight >= (int)nRunLen) {
+            nClipRight = nRunLen;
+          }
+
+          pRowDst = pLightVal;
+          if ((int)(nClipRight - nClipLeft) > 0) {
+            pbRunEnd += nClipLeft;
+            pbClipEnd = pbRunEnd + (nClipRight - nClipLeft);
+            pDst += nClipLeft + nSkip;
+            for (; pbRunEnd < pbClipEnd; pbRunEnd++) {
+              *pDst = nBlendTableBase[(uint32_t)*pDst + ((uint32_t)D2GFX::gaPaletteColorLUT[*pbLineBuf][*pbRunEnd] << 8)];
+              pbLineBuf++;
+              pDst++;
+            }
+          }
+        } else {
+          pRowNext = pDst + (nRunLen + nSkip);
+          pbLineEnd = (uint8_t (*)[32])(pbLineBuf + nRunLen);
+          pTileData = pbRunEnd + nRunLen;
+        }
+      }
+
+      pDst = pRowNext;
+    } while (nRowIdx < 0x20);
+}
+
+void __fastcall D2GFXHELPER_DrawGroundTileDispatch1(D2GroundSubTileStrc * pSubTile, uint8_t * pDst, uint8_t byLightVal) {
+    if (pSubTile->wFormat & 4) {
+      D2GFX::D2GFX_DrawWallTileBasic(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3], 0xf);
+      return;
+    }
+
+    D2GFX::D2GFX_DrawTileSimple(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3]);
+}
+
+void __fastcall D2GFXHELPER_DrawGroundTileDispatch2(D2GroundSubTileStrc * nSubTilePtr, uint8_t * pDst, int * pLightCorners) {
+    int nLightY = *pLightCorners << 4;
+    int nDeltaX = pLightCorners[3] - *pLightCorners;
+    int nLightX = pLightCorners[1] << 4;
+    int nDeltaY = pLightCorners[2] - pLightCorners[1];
+    if (nSubTilePtr->wFormat & 4) {
+      D2GFX::D2GFX_DrawWallTileWithPerspective(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY, 0xf, 7);
+      return;
+    }
+
+    D2GFX::D2GFX_DrawTileAdvanced(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY);
+}
+
+void __fastcall D2GFXHELPER_DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, uint8_t nLightVal) {
+    uint8_t* pPalette = D2GFX::gaPaletteColorLUT[nLightVal >> 3];
+    if (pSubTile->wFormat & 4) {
+      D2GFX::D2GFX_DrawGroundTileBasic(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, pPalette, 0xf);
+      return;
+    }
+
+    int nStartRow = gnMinTileScreenY_b - nScreenY <= 0 ? 0 : gnMinTileScreenY_b - nScreenY;
+    int nEndRow = gnMinTileScreenY - nScreenY < 0xf ? gnMinTileScreenY - nScreenY : 0xf;
+    uint8_t* pDstRow = pDstBase + gRenderBufferPitch * nStartRow;
+    for (int nRow = nStartRow; nRow < nEndRow; nRow++) {
+      int nRowX = -(D2GFX::gaGroundTileRowOffsets[nRow] + nScreenX);
+      uint8_t* pDst = pDstRow + D2GFX::gaGroundTileRowOffsets[nRow];
+      uint8_t* pbSrc = pSubTile->pPixelData + D2GFX::gaGroundTileSrcPointers[nRow];
+      int nClipLeft = gnTileClipLeft + nRowX;
+      nClipLeft = nClipLeft <= 0 ? 0 : nClipLeft;
+      int nClipRight = nRowX + gnTileClipRight;
+      int nRowWidth = D2GFX::gaGroundTileRowWidths[nRow];
+      nClipRight = nClipRight <= 0 ? 0 : nClipRight;
+      int nCount = (nClipRight < nRowWidth ? nClipRight : nRowWidth) - nClipLeft;
+      if (nCount > 0) {
+        pbSrc += nClipLeft;
+        pDst += nClipLeft;
+        for (uint8_t* pbSrcEnd = pbSrc + nCount; pbSrc < pbSrcEnd; pbSrc++) {
+          *pDst = pPalette[*pbSrc];
+          pDst++;
+        }
+      }
+
+      pDstRow += gRenderBufferPitch;
+    }
+}
+
+void __fastcall D2GFXHELPER_DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, int * pLightCorners) {
+    int nLightX = *pLightCorners << 4;
+    int nDeltaX = pLightCorners[3] - *pLightCorners;
+    int nLightY = pLightCorners[1] << 4;
+    int nDeltaY = pLightCorners[2] - pLightCorners[1];
+    if (pSubTile->wFormat & 4) {
+      D2GFX::D2GFX_DrawGroundTileWithPerspective(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, nLightX, nDeltaX, nLightY, nDeltaY, 0xf, 7);
+      return;
+    }
+
+    int nStartRow = gnMinTileScreenY_b - nScreenY <= 0 ? 0 : gnMinTileScreenY_b - nScreenY;
+    int nEndRow = gnMinTileScreenY - nScreenY < 0xf ? gnMinTileScreenY - nScreenY : 0xf;
+    uint8_t* pDstRow = pDstBase + gRenderBufferPitch * nStartRow;
+    for (int nRow = nStartRow; nRow < nEndRow; nRow++) {
+      int nRowX = -(nScreenX + D2GFX::gaGroundTileRowOffsets[nRow]);
+      uint8_t* pbLight = D2GFX::gpLineBufferTileArray[nLightX >> 7][nLightY >> 7] + D2GFX::gaGroundTileRowOffsets[nRow];
+      uint8_t* pDst = pDstRow + D2GFX::gaGroundTileRowOffsets[nRow];
+      uint8_t* pbSrc = pSubTile->pPixelData + D2GFX::gaGroundTileSrcPointers[nRow];
+      int nClipLeft = gnTileClipLeft + nRowX;
+      nClipLeft = nClipLeft <= 0 ? 0 : nClipLeft;
+      int nClipRight = nRowX + gnTileClipRight;
+      int nRowWidth = D2GFX::gaGroundTileRowWidths[nRow]; // steer-ok: the original reads the row width before clamping nClipRight at zero
+      nClipRight = nClipRight <= 0 ? 0 : nClipRight;
+      if (nClipRight >= nRowWidth) {
+        nClipRight = nRowWidth;
+      }
+
+      int nCount = nClipRight - nClipLeft;
+      if (nCount > 0) {
+        pbSrc += nClipLeft;
+        pDst += nClipLeft;
+        for (uint8_t* pbSrcEnd = pbSrc + nCount; pbSrc < pbSrcEnd; pbSrc++) {
+          *pDst = D2GFX::gaPaletteColorLUT[*pbLight][*pbSrc];
+          pDst++;
+          pbLight++;
+        }
+      }
+
+      pDstRow += gRenderBufferPitch;
+      nLightX += nDeltaX;
+      nLightY += nDeltaY;
+    }
+}
+
+// Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
+BOOL __fastcall fpDrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
+    uint8_t byLightVal_00;
+    uint8_t* pDst_00;
+    D2GroundSubTileStrc* pSubTile;
+    uint8_t byLightVal;
+    int nScreenX_00;
+    uint32_t nLightIndex;
+    uint32_t uVar5;
+    uint32_t uVar6;
+    int nLightDiff1;
+    int nLightDiff2;
+    int nLightTableIdx;
+    int nScreenY_00;
+    uint32_t nLightTableBase;
+    int32_t aLightCorners[4];
+    uint8_t* pDst;
+    int nSubTileY;
+    bool bFlatShaded;
+    uint8_t* puVar2 = pRenderSurfaceBuffer;
+    int iVar4 = gRenderBufferPitch * nScreenY;
+    BOOL BVar3 = 0;
+    int nSubTileCount = 0;
+    if (nTileBlockPtr->nSubTiles > 0) {
+      int iVar1;
+      nSubTileY = 0;
+      do {
+        pSubTile = &nTileBlockPtr->pSubTiles[nSubTileY];
+        pDst_00 = puVar2 + pSubTile->nOffsetY * gRenderBufferPitch + (int)pSubTile->nOffsetX + nScreenX + iVar4;
+        if (pSubTile->wFormat & 1) {
+          nScreenX_00 = pSubTile->nOffsetX + nScreenX;
+          nScreenY_00 = nScreenY + pSubTile->nOffsetY;
+          if (nScreenY_00 >= D2GFX::gnTileClipZMin && nScreenY_00 < D2GFX::gnTileClipBottom && nScreenX_00 >= D2GFX::gnTileClipXMin && nScreenX_00 < D2GFX::gnTileInnerXMax) {
+            byLightVal_00 = 0;
+            if (gbPerspectiveRenderEnabled) {
+              byLightVal = nLightTablePtr[pSubTile->nSubIdxLo + 9 + (uint32_t)pSubTile->nSubIdxHi * 8].sLight.nIntensity;
+              bFlatShaded = true;
+              byLightVal_00 = byLightVal;
+            } else {
+              iVar1 = (uint32_t)pSubTile->nSubIdxLo + (uint32_t)pSubTile->nSubIdxHi * 8;
+              uVar6 = (uint32_t)nLightTablePtr[iVar1 + 0x12].sLight.nIntensity;
+              uVar5 = (uint32_t)nLightTablePtr[iVar1 + 10].sLight.nIntensity;
+              nLightTableBase = (uint32_t)nLightTablePtr[iVar1 + 0x11].sLight.nIntensity;
+              byLightVal = nLightTablePtr[iVar1 + 9].sLight.nIntensity;
+              nLightIndex = (uint32_t)byLightVal;
+              nLightDiff1 = uVar5 - nLightIndex;
+              if (nLightDiff1 < 0) {
+                nLightDiff1 = -nLightDiff1;
+              }
+
+              nLightDiff2 = nLightTableBase - nLightIndex;
+              if (nLightDiff2 < 0) {
+                nLightDiff2 = -nLightDiff2;
+              }
+
+              nLightTableIdx = uVar6 - uVar5;
+              if (nLightTableIdx < 0) {
+                nLightTableIdx = -nLightTableIdx;
+              }
+              if (D2GFXRenderedData.bLowQuality || nLightTableIdx + nLightDiff2 + nLightDiff1 < 10) {
+                bFlatShaded = true;
+                byLightVal_00 = byLightVal;
+              } else {
+                aLightCorners[0] = (int)(nLightTableBase + nLightTablePtr[iVar1 + 0x10].sLight.nIntensity + nLightIndex + (uint32_t)nLightTablePtr[iVar1 + 8].sLight.nIntensity) >> 2;
+                aLightCorners[2] = (int)(nLightTablePtr[iVar1 + 0x13].sLight.nIntensity + nLightTableBase + (uint32_t)nLightTablePtr[iVar1 + 0xb].sLight.nIntensity + uVar5) >> 2;
+                aLightCorners[1] = (int)((uint32_t)nLightTablePtr[iVar1 + 1].sLight.nIntensity + nLightTablePtr[iVar1 + 2].sLight.nIntensity + uVar5 + nLightIndex) >> 2;
+                aLightCorners[3] = (int)((uint32_t)nLightTablePtr[iVar1 + 0x19].sLight.nIntensity + nLightTablePtr[iVar1 + 0x1a].sLight.nIntensity + uVar6 + nLightTableBase) >> 2;
+                bFlatShaded = false;
+              }
+            }
+            if (nScreenY_00 < D2GFX::gnTileInnerClipZMin || nScreenY_00 >= D2GFX::gnTileClipZMax || nScreenX_00 < D2GFX::gnTileViewportXOffset || nScreenX_00 >= D2GFX::gnTileInnerClipXMax) {
+              if (bFlatShaded) {
+                D2GFXHELPER_DrawGroundTileWithLight(pSubTile, nScreenX_00, nScreenY_00, pDst_00, byLightVal_00);
+              } else {
+                D2GFXHELPER_DrawGroundTileWithPerspectiveLight(pSubTile, nScreenX_00, nScreenY_00, pDst_00, aLightCorners);
+              }
+            } else if (bFlatShaded) {
+              D2GFXHELPER_DrawGroundTileDispatch1(pSubTile, pDst_00, byLightVal_00);
+            } else {
+              D2GFXHELPER_DrawGroundTileDispatch2(pSubTile, pDst_00, aLightCorners);
+            }
+          }
+        }
+
+        nSubTileY++;
+        BVar3 = nSubTileCount + 1;
+        nSubTileCount = BVar3;
+      } while (BVar3 < nTileBlockPtr->nSubTiles);
+    }
+
+    return BVar3;
+}
+
+void __stdcall D2GFX_SetupRenderFunctions() {
+    D2GFX::D2GFX_InitializeLineBuffer();
+    pRenderSurfaceBuffer = 0;
+}
+
+void Unreferenced_004f8dd0() {
+
+}
+
+void __fastcall fpFillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4) {
+    // Static local variables (originally global data)
+    static uint32_t fnFillYTableCookie = -0x1; D2_STATIC_GUARD(fnFillYTableCookie, "D2gfx::fpFillYBufferTable::fnFillYTableCookie");
+    static unsigned int gnRenderSurfaceHeight; D2_STATIC_GUARD_BSS(gnRenderSurfaceHeight, "D2gfx::fpFillYBufferTable::gnRenderSurfaceHeight");
+    static uint32_t gnFillYBufferCookie; D2_STATIC_GUARD_BSS(gnFillYBufferCookie, "D2gfx::fpFillYBufferTable::gnFillYBufferCookie");
+    static uint32_t gnLastRenderBufferWidth; D2_STATIC_GUARD_BSS(gnLastRenderBufferWidth, "D2gfx::fpFillYBufferTable::gnLastRenderBufferWidth");
+
+    pRenderSurfaceBuffer = (uint8_t*)ppvBits;
+    gRenderBufferPitch = nWidth;
+    gnRenderSurfaceHeight = nHeight;
+    gnFillYBufferCookie = a4;
+    if (nWidth != gnLastRenderBufferWidth) {
+      gRenderBufferPitch = nWidth;
+      gnLastRenderBufferWidth = nWidth;
+      D2GFX_ClearYBuffer();
+    }
+    if (D2GFX::gnGfxOverlayMode == fnFillYTableCookie) {
+      return;
+    }
+
+    D2GFX::D2GFX_FillYBufferFast(nWidth, nHeight);
+}
+
+} // namespace D2gfx
+
+namespace D2gfx::D2GFX {
 
 // Initializes color lookup tables for palette blending. Populates gPaletteBlendLookupTable (256x256 entries) by blending all combinations of source and destination palette indices. Used by rendering functions for alpha blending and color effects.
 void __fastcall PALETTE_InitColorLookupTables(BYTE * * ppPaletteTable) {
