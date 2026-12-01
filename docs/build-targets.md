@@ -134,7 +134,7 @@ CI builds the `msvc-x86-debug` and `msvc-x64-debug` presets.
   |`d2_modern`|the `Diablo II` executable|
   |`d2_modern_app`|`Diablo II.app`: Info.plist, SDL3 bundled, ad-hoc signature, verified|
   |`d2_modern_objs`|compile only: `ninja -k 0 d2_modern_objs` measures how much compiles|
-  |`d2_win32posix_test`, `d2_win32posix_crt_test`, `d2_mpqdir_test`, `d2_smem_test`, `d2_sockets_test`, `d2_directsound_test`, `d2_uni_test`|headless tests (`SDL_AUDIO_DRIVER=dummy SDL_VIDEO_DRIVER=dummy`)|
+  |`d2_win32posix_test`, `d2_win32posix_crt_test`, `d2_mpqdir_test`, `d2_smem_test`, `d2_scomp_test`, `d2_sockets_test`, `d2_directsound_test`, `d2_uni_test`|headless tests (`SDL_AUDIO_DRIVER=dummy SDL_VIDEO_DRIVER=dummy`)|
   |`d2_lua_ffi_dump`|the record layouts as Apple clang sees them, for the mods' raw tier ([Redivivus/Lua/README.md](../Redivivus/Lua/README.md))|
 
   `-DREDIVIVUS_OPENGL=OFF` leaves D2OpenGL out. `-DCMAKE_OSX_ARCHITECTURES=x86_64` builds the
