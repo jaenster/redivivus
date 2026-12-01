@@ -13837,7 +13837,7 @@ start	end	name	tu	symbol	method	detail
 0067d1e0	0067d24e	D2Common::Drlg::DrlgVer::DRLGVER_FreeVertices	Source/D2Common/Drlg/DrlgVer	?DRLGVER_FreeVertices@DrlgVer@Drlg@D2Common@@YIXPAUD2PoolManagerStrc@@PAPAUD2DrlgVertexStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map
 0067d250	0067d272	D2Common::Drlg::DrlgVer::Unreferenced_0067d250	Source/D2Common/Drlg/DrlgVer	?Unreferenced_0067d250@DrlgVer@Drlg@D2Common@@YIXPAPAUD2DrlgVertexStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map
 0067d280	0067d2cc	D2Common::Drlg::DrlgVer::GetCoordDiff	Source/D2Common/Drlg/DrlgVer	?GetCoordDiff@DrlgVer@Drlg@D2Common@@YIXPAUD2DrlgVertexStrc@@PAH1@Z	sourcemap	sourcemap DrlgVer.cpp.map
-0067d2d0	0067d538	D2Common::Drlg::DRLGROOMEX_AllocAndInitRoomGrids	Source/D2Common/Drlg/Drlg	?DRLGROOMEX_AllocAndInitRoomGrids@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
+0067d2d0	0067d538	D2Common::Drlg::DRLGROOMEX_AllocAndInitRoomGrids	Source/D2Common/Drlg/OutRoom	?DRLGROOMEX_AllocAndInitRoomGrids@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap OutRoom.cpp.map
 0067d540	0067d5c5	D2Common::Drlg::OutPlace::DRLGOUTROOM_CreateOutdoorRoomEx	Source/D2Common/Drlg/OutPlace	?DRLGOUTROOM_CreateOutdoorRoomEx@OutPlace@Drlg@D2Common@@YIPAUD2RoomExStrc@@PAUD2DrlgLevelStrc@@HHHHHHHH@Z	sourcemap	sourcemap OutPlace.cpp.map
 0067d610	0067d67c	D2Common::Drlg::OutRoom::DRLGOUTROOM_FreeDrlgOutdoorRoomData	Source/D2Common/Drlg/OutRoom	?DRLGOUTROOM_FreeDrlgOutdoorRoomData@OutRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap OutRoom.cpp.map
 0067d680	0067d6cd	D2Common::Drlg::OutRoom::DRLGOUTROOM_FreeOutRoomEx	Source/D2Common/Drlg/OutRoom	?DRLGOUTROOM_FreeOutRoomEx@OutRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap OutRoom.cpp.map
