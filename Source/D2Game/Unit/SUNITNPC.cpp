@@ -1494,199 +1494,95 @@ void __fastcall NPC_ValidateAndProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc *
 // Server-side NPC item-repair transaction handler (SUNITNPC.CPP). Validates that the interacted unit is a repair-capable smith NPC (classId 0x9A/0xB2/0xFD/0x101/0x1FF) and that the player is gambling/interacting. If nParam high bit set, performs a repair-all (ITEMS_CalculateRepairAllCost); otherwise repairs the single item with nItemGUID: checks it is repairable, not a full stack/throwable/ethereal, computes per-durability cost (CalculateTransactionCost), verifies the player can afford it, then partially restores durability (STATLIST_SetUnitStat UNITSTAT_durability) and sends 0x3E item-stat update. In all paths replies to the client with NET 0x2A NpcTransaction carrying a result code (2=ok, 9=fail, 0xC=cannot afford), the player's gold, and a cost/error. Halts if pGame is null.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 002890ff
-void __fastcall SUNITNPC_ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwParam, uint32_t nParam) {
-    int nCurDurability;
-    BOOL bCanAfford;
-    int nChargedSkillResult;
-    int32_t nCost;
-    uint32_t nCostPerDurPoint;
-    uint32_t nNewDurability;
-    D2ClientStrc* pClient;
-    uint8_t* pfnCallback;
-    uint8_t bSuccess;
-    int32_t nErrorLine;
-    uint8_t nTransactionResult;
+int32_t __fastcall SUNITNPC_ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwParam, uint32_t nRepairFlags) {
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9bc);
       exit(-1);
     }
 
-    D2UnitStrc* pItemUnit;
-    pItemUnit = SUnit::GetInteractedNpc(pGame, pUnit);
-    D2UnitStrc* pNpcUnit;
-    pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
-    if (!pNpcUnit || pItemUnit != pNpcUnit) {
-      bSuccess = 0;
-      nErrorLine = -1;
-      nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      nTransactionResult = 9;
-      nCost = 0x9c5;
-      goto send_failure;
+    D2UnitStrc* pInteractUnit = SUnit::GetInteractedNpc(pGame, pUnit);
+    D2UnitStrc* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+    if (!pNpcUnit || pInteractUnit != pNpcUnit) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9c5), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return 1;
     }
 
-    nCurDurability = pNpcUnit->nClassId;
-    if (nCurDurability != 0x101 && nCurDurability != 0x9a && nCurDurability != 0xb2 && nCurDurability != 0x1ff && nCurDurability != 0xfd) {
-      bSuccess = 0;
-      nErrorLine = -1;
-      nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      nTransactionResult = 9;
-      nCost = 0x9d2;
-      goto send_failure;
+    if (pNpcUnit->nClassId != 0x101 && pNpcUnit->nClassId != 0x9a && pNpcUnit->nClassId != 0xb2 && pNpcUnit->nClassId != 0x1ff && pNpcUnit->nClassId != 0xfd) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9d2), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return 1;
     }
-    if (nParam & 0x80000000) {
-      nTransactionResult = pGame->nDifficulty;
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[nTransactionResult];
-      nCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(pGame, pUnit, pNpcUnit->nClassId, (uint32_t)nTransactionResult, pQuestRecord, nullptr);
-      if (!nCost) {
-        bSuccess = 1;
-        nErrorLine = -1;
-        nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nTransactionResult = 2;
-        nCost = 0x9dd;
-      } else {
-        bCanAfford = CheckIfPlayerCanAffordCost(pGame, pUnit, nCost);
-        if (!bCanAfford) {
-          nErrorLine = -1;
-          nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-          bSuccess = (uint8_t)bCanAfford;
-          nTransactionResult = 0xc;
-          nCost = 0x9e4;
-          goto send_failure;
+
+    if (nRepairFlags & 0x80000000) {
+      const uint8_t nDifficulty = pGame->nDifficulty;
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[nDifficulty];
+      const int32_t nRepairCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(pGame, pUnit, pNpcUnit->nClassId, nDifficulty, pQuestRecord, nullptr);
+      if (!nRepairCost) {
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9dd), 0x2a, 2, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 1);
+        return 0;
+      }
+
+      if (!CheckIfPlayerCanAffordCost(pGame, pUnit, nRepairCost)) {
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e4), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+        return 1;
+      }
+
+      const uint32_t nNpcClassId = pNpcUnit->nClassId;
+      D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(pGame, pUnit, nNpcClassId, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), (pfnItemTransactionCb)SUNITNPC_RepairAllItemCallback);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e8), 0x2a, 2, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 1);
+      return 0;
+    }
+
+    D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    if (!pItem || !ITEMS::Items::Drop::AlreadyHoldingItem(pUnit, pItem, nullptr)) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9f0), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return 3;
+    }
+
+    const int32_t nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
+    const int32_t nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
+    if (!D2Common::ITEMS::Items::ITEM_CanBeRepaired(pItem)) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa05), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return 1;
+    }
+
+    if (!D2Common::ITEMS::Items::IsStackable(pItem) || !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pItem) || D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem) || D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) >= D2Common::ITEMS::Items::ITEM_GetMaxStack(pItem)) {
+      BOOL bFullyCharged;
+      if (!D2Common::ITEMS::Items::ITEMS_CheckChargedSkillFullyCharged(pItem, &bFullyCharged) || bFullyCharged) {
+        if (!nMaxDurability || nDurability >= nMaxDurability) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa21), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+          return 1;
         }
-
-        nCost = pNpcUnit->nClassId;
-        pfnCallback = (uint8_t*)SUNITNPC_RepairAllItemCallback;
-        D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(pGame, pUnit, nCost, (uint32_t)pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), (pfnItemTransactionCb)pfnCallback);
-        bSuccess = 1;
-        nErrorLine = -1;
-        nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nTransactionResult = 2;
-        nCost = 0x9e8;
-      }
-
-      pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", nCost);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClient, 0x2a, nTransactionResult, nCurDurability, nErrorLine, bSuccess);
-      return;
-    }
-
-    pItemUnit = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pItemUnit) {
-      reject_bad_item:
-      bSuccess = 0;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9f0), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, bSuccess);
-      return;
-    }
-
-    bCanAfford = ITEMS::Items::Drop::AlreadyHoldingItem(pUnit, pItemUnit, nullptr);
-    if (!bCanAfford) {
-      goto reject_bad_item;
-    }
-
-    nParam = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItemUnit);
-    nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemUnit, UNITSTAT_durability, 0);
-    uint32_t nCanRepair;
-    nCanRepair = D2Common::ITEMS::Items::ITEM_CanBeRepaired(pItemUnit);
-    if (!nCanRepair) {
-      nErrorLine = -1;
-      nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      bSuccess = (uint8_t)nCanRepair;
-      nTransactionResult = 9;
-      nCost = 0xa05;
-      goto send_failure;
-    }
-
-    float bIsStackable;
-    bIsStackable = (float)D2Common::ITEMS::Items::IsStackable(pItemUnit);
-    if (bIsStackable != 0.0) {
-      nCost = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pItemUnit);
-      if (!nCost) {
-        goto check_needs_repair;
-      }
-
-      nCanRepair = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItemUnit);
-      if (nCanRepair) {
-        goto check_needs_repair;
-      }
-
-      nItemGUID = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemUnit, UNITSTAT_quantity, 0);
-      nChargedSkillResult = D2Common::ITEMS::Items::ITEM_GetMaxStack(pItemUnit);
-      if ((int)nItemGUID >= nChargedSkillResult) {
-        goto check_needs_repair;
-      }
-    } else {
-      check_needs_repair:
-      bCanAfford = D2Common::ITEMS::Items::ITEMS_CheckChargedSkillFullyCharged(pItemUnit, (BOOL*)&nItemGUID);
-      if ((!bCanAfford || nItemGUID) && (!nParam || nCurDurability >= (int)nParam)) {
-        bSuccess = 0;
-        nErrorLine = -1;
-        nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nTransactionResult = 9;
-        nCost = 0xa21;
-        send_failure:
-        pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", nCost);
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClient, 0x2a, nTransactionResult, nCurDurability, nErrorLine, bSuccess);
-        return;
       }
     }
 
-    nChargedSkillResult = pNpcUnit->nClassId;
-    nCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pUnit, pItemUnit, (uint32_t)pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), nChargedSkillResult, 3);
-    bCanAfford = CheckIfPlayerCanAffordCost(pGame, pUnit, nCost);
-    if (!bCanAfford) {
-      nItemGUID = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      if ((int)nParam > nCurDurability) {
-        nCostPerDurPoint = (uint32_t)(nCost << 10) / (nParam - nCurDurability);
-        if ((int)nItemGUID > 0) {
-          nChargedSkillResult = nItemGUID << 0xa;
-          if ((int)nCostPerDurPoint < nChargedSkillResult && (int)nCostPerDurPoint > 0) {
-            bCanAfford = D2Common::ITEMS::Items::CheckItemFlag(pItemUnit, ITEMFLAG_BROKEN, 0xa43, ".\\UNIT\\SUNITNPC.CPP");
-            if (!bCanAfford) {
-              bCanAfford = CheckIfPlayerCanAffordCost(pGame, pUnit, nItemGUID);
-              if (bCanAfford) {
-                nNewDurability = nCurDurability + nChargedSkillResult / (int)nCostPerDurPoint;
-                nCanRepair = nParam;
-                if ((int)nParam >= (int)nNewDurability) {
-                  nCanRepair = nNewDurability;
-                }
-
-                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_durability, nCanRepair, 0);
-                GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4a), pItemUnit, '\x01', 0x48, nCanRepair, 0);
-                bSuccess = 1;
-                nErrorLine = -1;
-                nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-                nTransactionResult = 2;
-                nCost = 0xa4b;
-                pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", nCost);
-                GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClient, 0x2a, nTransactionResult, nCurDurability, nErrorLine, bSuccess);
-                return;
-              }
-            }
+    const int32_t nVendorClassId = pNpcUnit->nClassId;
+    const int32_t nCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pUnit, pItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), nVendorClassId, 3);
+    if (!CheckIfPlayerCanAffordCost(pGame, pUnit, nCost)) {
+      const int32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      if (nMaxDurability > nDurability) {
+        const int32_t nCostPerPoint = ((uint32_t)nCost << 10) / (uint32_t)(nMaxDurability - nDurability);
+        if (nGold > 0 && nCostPerPoint < nGold << 10 && nCostPerPoint > 0) {
+          const int32_t nRepairPoints = (nGold << 10) / nCostPerPoint;
+          if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0xa43, ".\\UNIT\\SUNITNPC.CPP") && CheckIfPlayerCanAffordCost(pGame, pUnit, nGold)) {
+            const int32_t nNewDurability = min(nMaxDurability, nDurability + nRepairPoints);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, nNewDurability, 0);
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4a), pItem, 1, UNITSTAT_durability, nNewDurability, 0);
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4b), 0x2a, 2, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 1);
+            return 0;
           }
         }
 
-        bSuccess = 0;
-        nErrorLine = -1;
-        nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nTransactionResult = 0xc;
-        nCost = 0xa50;
-      } else {
-        bSuccess = 0;
-        nErrorLine = -1;
-        nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nTransactionResult = 0xc;
-        nCost = 0xa54;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa50), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+        return 0;
       }
-    } else {
-      SUNITNPC_RepairItem(pGame, pItemUnit, pUnit);
-      bSuccess = 1;
-      nErrorLine = -1;
-      nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      nTransactionResult = 2;
-      nCost = 0xa5c;
+
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa54), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return 0;
     }
 
-    pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", nCost);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClient, 0x2a, nTransactionResult, nCurDurability, nErrorLine, bSuccess);
+    SUNITNPC_RepairItem(pGame, pItem, pUnit);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa5c), 0x2a, 2, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 1);
+    return 0;
 }
 
 // Server-side NPC identify-all handler (Deckard Cain). Validates the player is interacting with the given NPC GUID (Cain/act-equivalents) and that unidentified items exist; if the Search-for-Cain quest is incomplete it charges 100 gold per unidentified item. Walks the player inventory (INVENTORY/CUBE pages) and calls ITEMMODE_ProcessItemSell to identify each unidentified item, then sends NET_D2GS_SERVER_Send_0x2A NpcTransaction result (code 9=no items/not-found, 3=success, 0xC=cannot afford) with the player gold to the client.
