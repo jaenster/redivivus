@@ -52,7 +52,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEDispatcher", ::D2CMP::SRC
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithEffect", ::D2CMP::SRC::FastCmp::d2lua_ov_576, "vn");
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.DRAW_DebugFillRect", ::D2CMP::SRC::FastCmp::d2lua_ov_577, "vpn");
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC::FastCmp::d2lua_ov_578, "vppnnnnnnpn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_579, "npp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_579, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(556, "D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_556, 6, "vpnnnpp", "uint8_t|uint8_t|uint32_t"),
@@ -78,7 +78,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(576, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithEffect", ::D2CMP::SRC::FastCmp::d2lua_ov_576, 6, "vn", ""),
     D2LUA_OV(577, "D2CMP.SRC.FastCmp.DRAW_DebugFillRect", ::D2CMP::SRC::FastCmp::d2lua_ov_577, 6, "vpn", "uint8_t"),
     D2LUA_OV(578, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC::FastCmp::d2lua_ov_578, 6, "vppnnnnnnpn", "DC6Block|BYTE|BYTE"),
-    D2LUA_OV(579, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_579, 6, "npp", "CELLIST|DC6"),
+    D2LUA_OV(579, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_579, 6, "vpp", "CELLIST|DC6"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_FastCmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

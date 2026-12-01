@@ -463,69 +463,73 @@ D2ControlStrc * __stdcall FORMS_CreateAnyForm(FORMS_PredefinedFormStrc * pForm) 
 }
 
 // 1.14d mac: 0004aeb4
-void __stdcall FORMS_DestroyAnyForm(D2ControlStrc * * pForm) {
-    ::D2WinEditBox* pWinEditBox;
+BOOL __stdcall FORMS_DestroyAnyForm(D2ControlStrc * * pForm) {
     if (!pForm) {
-      return;
+      return FALSE;
     }
 
-    ::D2WinEditBox* pWinEditBox_00 = (::D2WinEditBox*)*pForm;
-    if (!pWinEditBox_00) {
-      return;
+    D2ControlStrc* pControl = *pForm;
+    if (!pControl) {
+      return FALSE;
     }
 
-    switch (pWinEditBox_00->sControl.neD2FormType) {
+    BOOL bResult;
+    switch (pControl->neD2FormType) {
       case FORM_TextBox:
-        D2WinTextBox::FORMS_DestroyD2WinTextBox((::D2WinTextBox*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinTextBox::FORMS_DestroyD2WinTextBox((::D2WinTextBox*)pControl);
+        *pForm = 0;
+        break;
       case FORM_EditBox:
-        D2WinEditBox::FORMS_DestroyD2WinEditBox(pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinEditBox::FORMS_DestroyD2WinEditBox((::D2WinEditBox*)pControl);
+        *pForm = 0;
+        break;
       case FORM_Image:
-        D2WinImage::FORMS_DestroyD2WinImage((::D2WinImage*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinImage::FORMS_DestroyD2WinImage((::D2WinImage*)pControl);
+        *pForm = 0;
+        break;
       case FORM_ImageEx:
-        D2WinImage::FORMS_DestroyD2WinImageEx((D2WinImageEx*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinImage::FORMS_DestroyD2WinImageEx((D2WinImageEx*)pControl);
+        *pForm = 0;
+        break;
       case FORM_AnimImage:
-        FORMS_DestroyD2WinAnimImage((::D2WinAnimImage*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = FORMS_DestroyD2WinAnimImage((::D2WinAnimImage*)pControl);
+        *pForm = 0;
+        break;
       case FORM_Scrollbar:
-        D2WinScrollbar::FORMS_DestroyD2WinScrollbar((::D2WinScrollbar*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinScrollbar::FORMS_DestroyD2WinScrollbar((::D2WinScrollbar*)pControl);
+        *pForm = 0;
+        break;
       case FORM_Button:
-        D2WinButton::FORMS_DestroyD2WinButton((::D2WinButton*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinButton::FORMS_DestroyD2WinButton((::D2WinButton*)pControl);
+        *pForm = 0;
+        break;
       case FORM_List:
-        D2WinList::FORMS_DestroyD2WinList((::D2WinList*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinList::FORMS_DestroyD2WinList((::D2WinList*)pControl);
+        *pForm = 0;
+        break;
       case FORM_Timer:
-        D2WinTimer::FORMS_DestroyD2WinTimer((::D2WinTimer*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinTimer::FORMS_DestroyD2WinTimer((::D2WinTimer*)pControl);
+        *pForm = 0;
+        break;
       case FORM_Smack:
-        D2WinSmack::FORMS_DestroyD2WinSmack((::D2WinSmack*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinSmack::FORMS_DestroyD2WinSmack((::D2WinSmack*)pControl);
+        *pForm = 0;
+        break;
       case FORM_ProgressBar:
-        D2WinProgressBar::FORMS_DestroyD2WinProgressBar((::D2WinProgressBar*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinProgressBar::FORMS_DestroyD2WinProgressBar((::D2WinProgressBar*)pControl);
+        *pForm = 0;
+        break;
       case FORM_AccountList:
-        D2WinAccountList::FORMS_DestroyD2WinAccountList((::D2WinAccountList*)pWinEditBox_00);
-      *pForm = 0;
-      return;
+        bResult = D2WinAccountList::FORMS_DestroyD2WinAccountList((::D2WinAccountList*)pControl);
+        *pForm = 0;
+        break;
+      default:
+        bResult = FALSE;
+        *pForm = 0;
+        break;
     }
 
-    *pForm = 0;
+    return bResult;
 }
 
 // Sets or clears bit 0 of control flags (offset +8), controlling visibility/enabled state
@@ -1083,7 +1087,7 @@ static BOOL __fastcall Unreferenced_004fa1b0(POINT * pPoint, D2ControlStrc * pCo
     return 0;
 }
 
-D2ControlStrc * __stdcall D2WIN_FindClosestControlToMouse(D2ControlStrc * pControl1, D2ControlStrc * pControl2) {
+static D2ControlStrc * __stdcall D2WIN_FindClosestControlToMouse(D2ControlStrc * pControl1, D2ControlStrc * pControl2) {
     if (!pControl1) {
       return pControl2;
     }

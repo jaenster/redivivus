@@ -2856,24 +2856,25 @@ static BOOL CHATDLG_HandleNotifyCommand(char * szCommand, char * szInput) {
 }
 
 static BOOL __stdcall CHATDLG_FindSubstringMatch(int32_t nTargetHash, int32_t nWordLen, char * szText) {
-    int nStart;
-    char cSaved;
     if (!nWordLen) {
       return 0;
     }
 
-    int nStrLen = Storm::Source::SSTR::SStrLen(szText);
-    int nMaxStart = nStrLen - nWordLen;
-    for (nStart = 0; nStart <= nMaxStart; nStart++) {
-      int nCmpTmp;
-      if ((nStart <= 0 || (nCmpTmp = isalnum((int)szText[nStart - 1]) , !nCmpTmp)) && (nStart >= nMaxStart || (nCmpTmp = isalnum((int)szText[nWordLen + nStart]) , !nCmpTmp))) {
-        cSaved = szText[nWordLen + nStart];
-        szText[nWordLen + nStart] = '\0';
-        nCmpTmp = Storm::Source::SSTR::SStrHashHT((uint8_t*)(szText + nStart));
-        szText[nWordLen + nStart] = cSaved;
-        if (nCmpTmp == nTargetHash) {
-          return 1;
-        }
+    int nTextLen = Storm::Source::SSTR::SStrLen(szText);
+    for (int nStart = 0; nStart <= nTextLen - nWordLen; ++nStart) {
+      if (nStart > 0 && isalnum(szText[nStart - 1])) {
+        continue;
+      }
+      if (nStart < nTextLen - nWordLen && isalnum((szText + nStart)[nWordLen])) {
+        continue;
+      }
+
+      char cSaved = (szText + nStart)[nWordLen];
+      (szText + nStart)[nWordLen] = '\0';
+      int nHash = Storm::Source::SSTR::SStrHashHT((uint8_t*)(szText + nStart));
+      (szText + nStart)[nWordLen] = cSaved;
+      if (nHash == nTargetHash) {
+        return 1;
       }
     }
 
@@ -4023,7 +4024,7 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(g_pLadderBoardTextBox, szNumBuf, nStartRank, 3);
       for (nCmp = 0; nCmp < 0x80; nCmp++) { ((uint32_t*)sRowBuf.wszCell)[nCmp] = 0; }
 
-      D2Lang::StrTable::strtable::STRTABLE_FormatUInt64WithAbbrev(sRowBuf.wszCell, *(uint32_t*)(pbEntry - 0xc), *(uint32_t*)(pbEntry - 8), 0xff);
+      D2Lang::StrTable::strtable::STRTABLE_FormatUInt64WithAbbrev(sRowBuf.wszCell, *(uint64_t*)(pbEntry - 0xc), 0xff);
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextWDirect(g_pLadderBoardTextBox, sRowBuf.wszCell, nStartRank, 4);
       pbEntry += nEntryStride;
       nStartRank = nNextRank;
@@ -4522,30 +4523,32 @@ int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
     static int32_t gaOOGUtilChannelListLangNames = -0x2; D2_STATIC_GUARD(gaOOGUtilChannelListLangNames, "D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick::gaOOGUtilChannelListLangNames");
     static unsigned int gdwLastChannelListClickTick; D2_STATIC_GUARD_BSS(gdwLastChannelListClickTick, "D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick::gdwLastChannelListClickTick");
 
-    uint16_t* pwszEditInput;
-    int32_t pCurSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpCtlChannelList);
-    if (pCurSelectedLine == -1) {
+    int32_t nSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpCtlChannelList);
+    if (nSelectedLine == -1) {
       return 0;
     }
 
-    int32_t pLastSelectedLine = gaOOGUtilChannelListLangNames;
-    uint32_t dwTickNow = gdwLastChannelListClickTick;
-    if (pControlMsg->uMsg == 0x201 && (dwTickNow = GetTickCount() , pLastSelectedLine = pCurSelectedLine , pCurSelectedLine == gaOOGUtilChannelListLangNames) && dwTickNow - gdwLastChannelListClickTick <= 0x1f4) {
-      char szValue[256];
-      pwszEditInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
-      if (pwszEditInput) {
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szValue, (uint16_t*)pwszEditInput, 0x100);
-        OOGUTIL_JoinChannelAndDestroyForms(szValue);
+    if (pControlMsg->uMsg == 0x201) {
+      DWORD dwTickNow = GetTickCount();
+      if (nSelectedLine == gaOOGUtilChannelListLangNames && dwTickNow - gdwLastChannelListClickTick <= 500) {
+        uint16_t* pwszChannelName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+        if (pwszChannelName) {
+          char szChannelName[256];
+          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
+          OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
+        }
+
         return 0;
       }
-    } else {
-      gaOOGUtilChannelListLangNames = pLastSelectedLine;
+
+      gaOOGUtilChannelListLangNames = nSelectedLine;
       gdwLastChannelListClickTick = dwTickNow;
-      pwszEditInput = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpCtlChannelList);
-      if (pwszEditInput) {
-        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpCtlChannelNameEditBox, pwszEditInput);
-        D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
-      }
+    }
+
+    uint16_t* pwszLineText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpCtlChannelList);
+    if (pwszLineText) {
+      D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpCtlChannelNameEditBox, pwszLineText);
+      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
     }
 
     return 0;
@@ -5457,45 +5460,27 @@ namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d22e1
 int __fastcall OOGUTIL_SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
-    char* pszSrc;
-    uint16_t* wszSubTitle;
-    int nSendResult;
-    uint16_t nTitleStrId;
-    char cFirstChar = *szText;
+    BOOL bIsCommand = *szText == '/';
     Storm::Source::SMem::SMemZero(OOGUtilities::gszOogChatInputBuffer, sizeof(OOGUtilities::gszOogChatInputBuffer));
-    if (!bUseChannelPrefix || cFirstChar == '/' || !gpCurrentChatRoomContext) {
-      pszSrc = szText;
-      do {
-        cFirstChar = *pszSrc;
-        pszSrc[(intptr_t)OOGUtilities::gszOogChatInputBuffer - (intptr_t)szText] = cFirstChar;
-        pszSrc++;
-      } while (cFirstChar != '\0');
+    if (bUseChannelPrefix && !bIsCommand && gpCurrentChatRoomContext) {
+      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::OOGUTIL_GetAccountName(gpCurrentChatRoomContext->szUsername), szText);
     } else {
-      char* pszChannelName;
-      pszSrc = szText;
-      pszChannelName = OOGUtilities::OOGUTIL_GetAccountName(gpCurrentChatRoomContext->szUsername);
-      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", pszChannelName, pszSrc);
+      strcpy(OOGUtilities::gszOogChatInputBuffer, szText);
     }
 
-    BOOL nMatch = CHATDLG_FindSubstringMatch(*(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4), szText);
-    if (nMatch) {
-      wszSubTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b38);
-      nTitleStrId = 0x2b37;
-    } else {
-      nMatch = CHATDLG_DetectCDKeyInString(szText);
-      if (!nMatch) {
-        nSendResult = OOGUtilities::CHAT_SendOutOfGameMessage();
-        return nSendResult;
-      }
-
-      wszSubTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b7b);
-      nTitleStrId = 0x2b7a;
+    if (CHATDLG_FindSubstringMatch(*(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4), szText)) {
+      UIMENU_DrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
+      OOGUtilities::gszOogChatInputBuffer[0] = '\0';
+      return 0;
     }
 
-    uint16_t* wszTitle = D2Lang::StrTable::strtable::GetLocaleString(nTitleStrId);
-    UIMENU_DrawTitleAndSubtitleOnCenterScreen(wszTitle, wszSubTitle);
-    OOGUtilities::gszOogChatInputBuffer[0] = '\0';
-    return 0;
+    if (CHATDLG_DetectCDKeyInString(szText)) {
+      UIMENU_DrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b7a), D2Lang::StrTable::strtable::GetLocaleString(0x2b7b));
+      OOGUtilities::gszOogChatInputBuffer[0] = '\0';
+      return 0;
+    }
+
+    return OOGUtilities::CHAT_SendOutOfGameMessage();
 }
 
 void StaticInit_6ca960() {

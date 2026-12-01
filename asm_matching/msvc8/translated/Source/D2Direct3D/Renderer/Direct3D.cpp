@@ -528,69 +528,67 @@ void __fastcall RENDERER_D3D_SaveDeviceConfigToRegistry(uint32_t nRenderMode, in
 }
 
 void __stdcall RENDERER_D3D_AllocateTextureCaches() {
-    int nSmackerBase;
-    int nGenericNodeBytes;
-    int nGenericCacheEnd;
-    uint32_t uSubtileCacheAlloc;
+    uint32_t nVideoMemory;
     g_nBytesPerPixel = 2;
     g_bSupportsTextureCachingInternal = 0;
-    uint32_t uSmallCacheAlloc = g_nVideoMemoryTotal;
-    if (!(Fog::BitBuffer::gadwBitMasks[1] & gnD3DTextureCapFlags) || g_nVideoMemoryTotal >= 0xd00000) {
-      if (g_nVideoMemoryTotal >= 0x2000000) {
-        uSmallCacheAlloc = 0x2000000;
-      }
-    } else {
+    if ((Fog::BitBuffer::gadwBitMasks[1] & gnD3DTextureCapFlags) && g_nVideoMemoryTotal < 0xd00000) {
       g_bSupportsTextureCachingInternal = 1;
       if (g_nVideoMemoryFree >= 0x2000000) {
         g_nVideoMemoryFree = 0x2000000;
       }
-      if (g_nVideoMemoryTotal <= g_nVideoMemoryFree) {
-        uSmallCacheAlloc = g_nVideoMemoryFree;
+      nVideoMemory = g_nVideoMemoryTotal;
+      if (nVideoMemory <= g_nVideoMemoryFree) {
+        nVideoMemory = g_nVideoMemoryFree;
+      }
+    } else {
+      nVideoMemory = g_nVideoMemoryTotal;
+      if (nVideoMemory >= 0x2000000) {
+        nVideoMemory = 0x2000000;
       }
     }
+
+    int nMemoryUsed = 0;
+    int nPoolStart;
+    uint32_t nPoolMemory;
     if (g_bPerspectiveMode) {
-      uint32_t uVideoMemBudget;
+      int nTileWidth;
+      int nTileHeight;
       if (Fog::BitBuffer::gadwBitMasks[6] & gnD3DTextureCapFlags) {
-        gnD3DTextureCacheCount = 0x50;
-        gnD3DTextureCacheBlockSize = 0xa0;
+        nTileWidth = 0xa0;
+        nTileHeight = 0x50;
       } else {
-        gnD3DTextureCacheCount = 0x80;
-        gnD3DTextureCacheBlockSize = 0x100;
+        nTileWidth = 0x100;
+        nTileHeight = 0x80;
       }
-
-      nSmackerBase = gnD3DTextureCacheCount * gnD3DTextureCacheBlockSize;
-      uSubtileCacheAlloc = uSmallCacheAlloc >> 1;
-      if (uSubtileCacheAlloc >= 0x600000) {
-        uSubtileCacheAlloc = 0x600000;
-      }
-
-      uVideoMemBudget = uSmallCacheAlloc >> 3;
-      if (uVideoMemBudget >= 0x300000) {
-        uVideoMemBudget = 0x300000;
-      }
-
-      nGenericNodeBytes = RENDERER_D3D_InitializeFontSystem(0);
-      gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = uSubtileCacheAlloc;
-      nSmackerBase = d3dFloorCache::D3DFLOOR_Initialize(&gD3DFloorTextureCache, nGenericNodeBytes, uSubtileCacheAlloc + nGenericNodeBytes, nSmackerBase * 2);
-      gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = uVideoMemBudget;
-      nSmackerBase = d3dSubtileCache::D3DSUBTILE_Initialize(&gD3DSubtileTextureCache, nSmackerBase, uVideoMemBudget + nSmackerBase, 0x800);
-      nGenericNodeBytes = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches, nSmackerBase, (uSmallCacheAlloc - nSmackerBase) * 0x14 / 100 + nSmackerBase, 0x100, 0x100);
-      nGenericCacheEnd = gD3DGenericTextureCache.aCaches[0].nMaxNodes * g_nBytesPerPixel;
-      uSubtileCacheAlloc = (uint32_t)((uint64_t)((uSmallCacheAlloc - nSmackerBase) * 0x4b) * 0x51eb851f >> 0x20);
+      gnD3DTextureCacheCount = nTileHeight;
+      gnD3DTextureCacheBlockSize = nTileWidth;
+      const uint32_t nTileBytes = 2 * nTileWidth * nTileHeight;
+      uint32_t nFloorMemory = nVideoMemory / 2 < 0x600000 ? nVideoMemory / 2 : 0x600000;
+      uint32_t nSubtileMemory = nVideoMemory / 8 < 0x300000 ? nVideoMemory / 8 : 0x300000;
+      nMemoryUsed = RENDERER_D3D_InitializeFontSystem(nMemoryUsed);
+      gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nFloorMemory;
+      nMemoryUsed = d3dFloorCache::D3DFLOOR_Initialize(&gD3DFloorTextureCache, nMemoryUsed, nMemoryUsed + nFloorMemory, nTileBytes);
+      gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = nSubtileMemory;
+      nMemoryUsed = d3dSubtileCache::D3DSUBTILE_Initialize(&gD3DSubtileTextureCache, nMemoryUsed, nMemoryUsed + nSubtileMemory, 0x800);
+      nPoolStart = nMemoryUsed;
+      nPoolMemory = nVideoMemory - nMemoryUsed;
+      nMemoryUsed = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches, nMemoryUsed, nMemoryUsed + nPoolMemory * 20 / 100, 0x100, 0x100);
+      gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[0].nMaxNodes * g_nBytesPerPixel * 0x10000;
+      nMemoryUsed = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches + 1, nMemoryUsed, nPoolStart + nPoolMemory * 75 / 100, 0x80, 0x80);
     } else {
       gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = 0;
       gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = 0;
-      nSmackerBase = RENDERER_D3D_CreateSmackerSurfaces(0);
-      nGenericNodeBytes = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches, nSmackerBase, (uSmallCacheAlloc - nSmackerBase) * 0x46 / 100 + nSmackerBase, 0x100, 0x100);
-      nGenericCacheEnd = gD3DGenericTextureCache.aCaches[0].nMaxNodes * g_nBytesPerPixel;
-      uSubtileCacheAlloc = (uint32_t)((uint64_t)((uSmallCacheAlloc - nSmackerBase) * 0x50) * 0x51eb851f >> 0x20);
+      nMemoryUsed = RENDERER_D3D_CreateSmackerSurfaces(nMemoryUsed);
+      nPoolStart = nMemoryUsed;
+      nPoolMemory = nVideoMemory - nMemoryUsed;
+      nMemoryUsed = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches, nMemoryUsed, nMemoryUsed + nPoolMemory * 70 / 100, 0x100, 0x100);
+      gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[0].nMaxNodes * g_nBytesPerPixel * 0x10000;
+      nMemoryUsed = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches + 1, nMemoryUsed, nPoolStart + nPoolMemory * 80 / 100, 0x80, 0x80);
     }
 
-    gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = nGenericCacheEnd * 0x10000;
-    nSmackerBase = d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches + 1, nGenericNodeBytes, (uSubtileCacheAlloc >> 5) + nSmackerBase, 0x80, 0x80);
-    gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[1].nMaxNodes * g_nBytesPerPixel << 0xe;
-    d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches + 2, nSmackerBase, uSmallCacheAlloc, 0x20, 0x20);
-    gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[2].nMaxNodes * g_nBytesPerPixel << 0xa;
+    gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[1].nMaxNodes * g_nBytesPerPixel * 0x4000;
+    d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches + 2, nMemoryUsed, nVideoMemory, 0x20, 0x20);
+    gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[2].nMaxNodes * g_nBytesPerPixel * 0x400;
     RENDERER_D3D_InitializeTexturePools();
     D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback((pfnLruFreeEntry)d3dFloorCache::D3D_InvalidateTileCachesForEntry);
 }
