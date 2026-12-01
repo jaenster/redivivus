@@ -39,39 +39,25 @@ static BOOL __stdcall SBMP_ValidateTGAHeader(TGAHeaderStrc * descriptor) {
 }
 
 // Decodes TGA color map (palette) into RGBA format. Reads palette entries from file, converts BGR(A) to RGBA byte order, and pads with alpha channel if needed. Supports 3 or 4 bytes per palette entry.
-static BOOL __thiscall SBMP_DecodeTGAPalette(D2TgaHeaderStrc * pHeader, int nPaletteDataSize, uint32_t * pPaletteOut, uint8_t * pPaletteData) {
-    uint8_t byAlpha;
-    uint32_t nFirstEntry = (uint32_t)pHeader->wColorMapFirst;
-    uint32_t nBytesPerEntry = pHeader->wColorMapLength + nFirstEntry;
-    int nEntryCount = nBytesPerEntry - nFirstEntry;
-    uint32_t nLastEntry = (int)(pHeader->byColorMapEntrySize + 7) >> 3;
-    if (nEntryCount * nLastEntry - nPaletteDataSize) {
+static BOOL __fastcall SBMP_DecodeTGAPalette(D2TgaHeaderStrc * pHeader, uint8_t * pPaletteData, int nPaletteDataSize, uint32_t * pPaletteOut) {
+    int nBytesPerEntry = (pHeader->byColorMapEntrySize + 7) / 8;
+    int nIndex = pHeader->wColorMapFirst;
+    int nEnd = nIndex + pHeader->wColorMapLength;
+    if ((nEnd - nIndex) * nBytesPerEntry != nPaletteDataSize) {
       return 0;
     }
 
-    SMem::SMemZero(pPaletteOut, nFirstEntry * sizeof(*pPaletteOut));
-    if (nFirstEntry < nBytesPerEntry) {
-      uint8_t* pDstEntry;
-      pDstEntry = (uint8_t*)(pPaletteOut + nFirstEntry) + 2;
-      nFirstEntry += nEntryCount;
-      do {
-        pDstEntry[-2] = pPaletteData[2];
-        pDstEntry[-1] = pPaletteData[1];
-        *pDstEntry = *pPaletteData;
-        if ((int32_t)nLastEntry > 3) {
-          byAlpha = pPaletteData[3];
-        } else {
-          byAlpha = 0;
-        }
-
-        pDstEntry[1] = byAlpha;
-        pPaletteData += nLastEntry;
-        pDstEntry += sizeof(*pPaletteOut);
-        nEntryCount--;
-      } while (nEntryCount);
+    SMem::SMemZero(pPaletteOut, nIndex * sizeof(*pPaletteOut));
+    for (; nIndex < nEnd; nIndex++) {
+      uint8_t* pDstEntry = (uint8_t*)&pPaletteOut[nIndex];
+      pDstEntry[0] = pPaletteData[2];
+      pDstEntry[1] = pPaletteData[1];
+      pDstEntry[2] = pPaletteData[0];
+      pDstEntry[3] = nBytesPerEntry > 3 ? pPaletteData[3] : 0;
+      pPaletteData += nBytesPerEntry;
     }
 
-    SMem::SMemZero(pPaletteOut + nFirstEntry, (0x100 - nFirstEntry) * sizeof(*pPaletteOut));
+    SMem::SMemZero(pPaletteOut + nIndex, (256 - nIndex) * sizeof(*pPaletteOut));
     return 1;
 }
 
@@ -318,7 +304,7 @@ static int __fastcall SBMP_DecodeTgaFile(D2MPQFileStrc * hFile, uint32_t * pWidt
       SFile::SFileSetFilePointer(hFile, nIdFieldLen, nullptr, 1);
       if (pixels && sTgaHeader.byColorMapType != '\0') {
         SFile::SFileReadFile(hFile, abPalette, nPaletteDataSize, nullptr, (LPOVERLAPPED)0x0);
-        BVar1 = SBMP_DecodeTGAPalette(&sTgaHeader, nPaletteDataSize, (uint32_t*)pixels, abPalette);
+        BVar1 = SBMP_DecodeTGAPalette(&sTgaHeader, abPalette, nPaletteDataSize, (uint32_t*)pixels);
         if (!BVar1) {
           return 0;
         }
@@ -381,7 +367,7 @@ static int __stdcall SBMP_LoadFromMemory(uint8_t * pData, uint32_t dataSize, uin
       *pBpp = (uint32_t)byBpp;
     }
     if (pPaletteOut && pData[1]) {
-      bPaletteDecoded = SBMP_DecodeTGAPalette((D2TgaHeaderStrc*)pData, nColorMapSize, pPaletteOut, pData + (*pData + 0x12));
+      bPaletteDecoded = SBMP_DecodeTGAPalette((D2TgaHeaderStrc*)pData, pData + (*pData + 0x12), nColorMapSize, pPaletteOut);
       if (!bPaletteDecoded) {
         return 0;
       }
