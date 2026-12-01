@@ -12932,6 +12932,7 @@ start	end	name	tu	symbol	method	detail
 00649400	00649558	D2Common::PATH::DynamicPath::PATH_AddUnitCollision	Source/D2Common/Path/Path	?PATH_AddUnitCollision@DynamicPath@PATH@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 00649560	0064975b	D2Common::PATH::DynamicPath::PATH_RemoveUnitCollision	Source/D2Common/Path/Path	?PATH_RemoveUnitCollision@DynamicPath@PATH@D2Common@@YGHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Path.cpp.map
 00649760	006497c9	D2Common::PATH::DynamicPath::PATH_CalculateMissilePath	Source/D2Common/Path/Path	?PATH_CalculateMissilePath@DynamicPath@PATH@D2Common@@YAHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
+006497d0	00649898	D2Common::PATH::DynamicPath::PATH_AimAtDoorSide	Source/D2Common/Path/Path	?PATH_AimAtDoorSide@DynamicPath@PATH@D2Common@@YAEPAUD2PathTypeArg@@@Z	bracket	between 00649760 and 006498a0
 006498a0	0064996c	D2Common::PATH::DynamicPath::PATH_ResolveTargetPosition	Source/D2Common/Path/Path	?PATH_ResolveTargetPosition@DynamicPath@PATH@D2Common@@YAEPAUD2PathTypeArg@@H@Z	sourcemap	sourcemap Path.cpp.map
 00649970	00649c92	D2Common::PATH::DynamicPath::PATH_CalculatePath	Source/D2Common/Path/Path	?PATH_CalculatePath@DynamicPath@PATH@D2Common@@YGIPAUD2DynamicPathStrc@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Path.cpp.map
 00649ca0	00649cf3	D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth	Source/D2Common/Path/Path	?PATH_UpdateCollisionWidth@DynamicPath@PATH@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
