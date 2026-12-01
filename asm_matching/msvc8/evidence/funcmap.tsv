@@ -6592,11 +6592,11 @@ start	end	name	tu	symbol	method	detail
 00519db0	0051a46d	Bnclient::Cache::CACHE_WriteData	Source/Bnclient/Cache	?CACHE_WriteData@Cache@Bnclient@@YIHPADPBXIPAU_FILETIME@@IH@Z	sourcemap	sourcemap Cache.cpp.map
 0051a470	0051a47a	Bnclient::Debug::DEBUG_GetTime32	Source/Bnclient/Debug	?DEBUG_GetTime32@Debug@Bnclient@@YGJPAJ@Z	sourcemap	sourcemap Debug.cpp.map
 0051a480	0051a481	Bnclient::Debug::DEBUG_Trace	Source/Bnclient/Debug	?DEBUG_Trace@Debug@Bnclient@@YAXPADZZ	sourcemap	sourcemap Debug.cpp.map
-0051a490	0051a53d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1E_ClientId2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x1E_ClientId2@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
-0051a540	0051a547	Bnclient::BnSend::BNSEND_SetServerToken	Source/Bnclient/BnSend	?BNSEND_SetServerToken@BnSend@Bnclient@@YIXI@Z	sourcemap	sourcemap BnSend.cpp.map
-0051a550	0051a556	Bnclient::BnSend::BNSEND_GetServerToken	Source/Bnclient/BnSend	?BNSEND_GetServerToken@BnSend@Bnclient@@YGIXZ	sourcemap	sourcemap BnSend.cpp.map
-0051a560	0051a567	Bnclient::BnSend::BNSEND_SetClientToken	Source/Bnclient/BnSend	?BNSEND_SetClientToken@BnSend@Bnclient@@YIXK@Z	sourcemap	sourcemap BnSend.cpp.map
-0051a570	0051a576	Bnclient::BnSend::BNCLIENT_GetBNetClientToken	Source/Bnclient/BnSend	?BNCLIENT_GetBNetClientToken@BnSend@Bnclient@@YGKXZ	sourcemap	sourcemap BnSend.cpp.map
+0051a490	0051a53d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1E_ClientId2	Source/Bnclient/Debug	?NET_SID_CLIENT_Send_0x1E_ClientId2@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
+0051a540	0051a547	Bnclient::BnSend::BNSEND_SetServerToken	Source/Bnclient/Debug	?BNSEND_SetServerToken@BnSend@Bnclient@@YIXI@Z	sourcemap	sourcemap Debug.cpp.map
+0051a550	0051a556	Bnclient::BnSend::BNSEND_GetServerToken	Source/Bnclient/Debug	?BNSEND_GetServerToken@BnSend@Bnclient@@YGIXZ	sourcemap	sourcemap Debug.cpp.map
+0051a560	0051a567	Bnclient::BnSend::BNSEND_SetClientToken	Source/Bnclient/Debug	?BNSEND_SetClientToken@BnSend@Bnclient@@YIXK@Z	sourcemap	sourcemap Debug.cpp.map
+0051a570	0051a576	Bnclient::BnSend::BNCLIENT_GetBNetClientToken	Source/Bnclient/Debug	?BNCLIENT_GetBNetClientToken@BnSend@Bnclient@@YGKXZ	sourcemap	sourcemap Debug.cpp.map
 0051a580	0051a65a	Bnclient::BnSend::NET_SID_CLIENT_Send_0x29_LogonResponse	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x29_LogonResponse@BnSend@Bnclient@@YIHPAD0@Z	sourcemap	sourcemap BnSend.cpp.map
 0051a660	0051a73a	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3A_LogonResponse2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x3A_LogonResponse2@BnSend@Bnclient@@YIHPAD0@Z	sourcemap	sourcemap BnSend.cpp.map
 0051a740	0051a7cf	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3D_CreateAccount2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x3D_CreateAccount2@BnSend@Bnclient@@YIHPAD0@Z	sourcemap	sourcemap BnSend.cpp.map
