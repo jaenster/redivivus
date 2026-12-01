@@ -691,6 +691,7 @@
 #include "Source/Storm/Source/SEVT.h"
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SFile.h"
+#include "Source/Storm/Source/SList.inline.h"
 #include "Source/Storm/Source/SLog.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SMem.inline.h"
