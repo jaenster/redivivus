@@ -537,30 +537,8 @@ BOOL __fastcall Skills_SrvDoFunc_020_Static(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Server-side skill DoFunc 21 (Telekinesis). Validates the casting player isn't busy/trading and has a target. On a player/monster target: rejects town targets and attacker/target, rolls vs skill Param1 for a knockback chance, builds a D2DamageStrc via SKILLS_AddRandomSkillDamage, applies skill ResultFlags/HitFlags/HitClass (plus knockback flag 9), then applies damage and hit calc. On an object target: triggers InteractWithObject (remote use). On an item target: telekinetically picks up the item to inventory if it is a scroll/gold/potion/missile/key type, else plays a deny sound. Returns TRUE on success, FALSE on validation failure.
 // 1.14d mac: 00270145
 BOOL __fastcall Skills_SrvDoFunc_021_Telekenis(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    // Frame slots -24..-4 are ONE object: &nInteractOut is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t nInteractOut;
-      uint32_t nPickupFlags;
-      D2UnitStrc* pTargetSaved;
-      BOOL bKnockback;
-      ::SGAMEDATA* pGameSaved;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2RoomStrc* pRoom;
-    BOOL bIsInTown;
-    uint32_t nRandRoll;
-    D2DamageStrc sDamage;
-    ::SGAMEDATA* pGameHit;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillTxt || !pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-      return 0;
-    }
-
-    __frame0.pGameSaved = pGame;
-    int32_t nTradeOrBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pUnit);
-    if (nTradeOrBusy) {
+    if (!pSkillTxt || !pUnit || pUnit->eUnitType != UNIT_PLAYER || PLAYER::Player::GetPlayerTradeTickOrBusy(pUnit)) {
       return 0;
     }
 
@@ -570,79 +548,62 @@ BOOL __fastcall Skills_SrvDoFunc_021_Telekenis(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-    __frame0.nPickupFlags = 0;
-    __frame0.pTargetSaved = pTarget;
-    switch (pTarget->eUnitType) {
+    uint32_t nPickupFlags = 0;
+    int32_t nInteractResult;
+    switch (D2Common::Units::GetTypeInline(pTarget)) {
       case UNIT_PLAYER:
-
-      case UNIT_MONSTER:
-        nRandRoll = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(__frame0.pGameSaved, pUnit, pTarget);
-      if (!nRandRoll) {
-        return 0;
-      }
-
-      pRoom = D2Common::Units::UNITS_GetRoom(pTarget);
-      bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-      if (bIsInTown) {
-        return 0;
-      }
-
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      __frame0.bKnockback = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-      if (__frame0.bKnockback) {
-        return 0;
-      }
-
-      nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      nTradeOrBusy = D2Common::Skills::GetSkilParam1(eSkill);
-      if ((int)nRandRoll < nTradeOrBusy) {
-        __frame0.bKnockback = 1;
-      }
-
-      memset(&sDamage, 0, sizeof(sDamage));
-      SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
-      SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
-      pGameHit = __frame0.pGameSaved;
-      pTarget = __frame0.pTargetSaved;
-      sDamage.wResultFlags |= pSkillTxt->ResultFlags;
-      sDamage.dwHitFlags |= pSkillTxt->HitFlags;
-      if (pSkillTxt->HitClass) {
-        sDamage.dwHitClass = pSkillTxt->HitClass;
-      }
-      if (__frame0.bKnockback) {
-        sDamage.wResultFlags |= 9;
-      }
-
-      UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(__frame0.pGameSaved, pUnit, __frame0.pTargetSaved, 1, &sDamage);
-      UNIT::SUnitDmg::SERVER_GetHitCalculation(pGameHit, pUnit, pTarget, &sDamage);
-      return 1;
-      case UNIT_ITEM:
-        nRandRoll = D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Scroll);
-      if (!nRandRoll) {
-        nRandRoll = D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Gold);
-        if (!nRandRoll) {
-          nRandRoll = D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_MissilePotion);
-          if (!nRandRoll) {
-            nRandRoll = D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Missile);
-            if (!nRandRoll) {
-              nRandRoll = D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Potion);
-              if (!nRandRoll) {
-                nRandRoll = D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Key);
-                if (!nRandRoll) {
-                  UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
-                  return 1;
-                }
-              }
-            }
-          }
+      case UNIT_MONSTER: {
+        if (!UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget)) {
+          return 0;
         }
-      }
 
-      ITEMS::ItemMode::SERVER_PickToInventory(__frame0.pGameSaved, pUnit, pTarget->nUnitGUID, &__frame0.nPickupFlags);
-      return 1;
+        if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pTarget))) {
+          return 0;
+        }
+
+        if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+          return 0;
+        }
+
+        BOOL bKnockback = FALSE;
+        if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < D2Common::Skills::GetSkilParam1(eSkill)) {
+          bKnockback = TRUE;
+        }
+
+        D2DamageStrc sDamage;
+        memset(&sDamage, 0, sizeof(sDamage));
+        SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
+        SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
+        sDamage.wResultFlags |= pSkillTxt->ResultFlags;
+        sDamage.dwHitFlags |= pSkillTxt->HitFlags;
+        if (pSkillTxt->HitClass) {
+          sDamage.dwHitClass = pSkillTxt->HitClass;
+        }
+
+        if (bKnockback) {
+          sDamage.wResultFlags |= 9;
+        }
+
+        UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
+        UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pUnit, pTarget, &sDamage);
+        return 1;
+      }
+      case UNIT_ITEM:
+        if (!D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Scroll)
+            && !D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Gold)
+            && !D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_MissilePotion)
+            && !D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Missile)
+            && !D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Potion)
+            && !D2Common::ITEMS::Items::ITEMS_IsA(pTarget, ITEMTYPE_Key)) {
+          UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
+          return 1;
+        }
+
+        ITEMS::ItemMode::SERVER_PickToInventory(pGame, pUnit, D2Common::Units::GetGUIDInline(pTarget), &nPickupFlags);
+        return 1;
       case UNIT_OBJECT:
-        Objects::ObjectsMode::InteractWithObject(__frame0.pGameSaved, pUnit, pTarget->eUnitType, pTarget->nUnitGUID, &__frame0.nInteractOut);
-      break;
+        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetTypeInline(pTarget), D2Common::Units::GetGUIDInline(pTarget), &nInteractResult);
+        break;
     }
 
     return 1;

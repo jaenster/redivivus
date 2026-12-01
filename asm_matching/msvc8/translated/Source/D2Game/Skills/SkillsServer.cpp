@@ -4105,62 +4105,46 @@ void __fastcall SKILLS_PeriodicSkillSpawnAndTimer(::SGAMEDATA * pGame, D2UnitStr
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026c254
 void __fastcall SKILLS_PeriodicSkillsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, int32_t nArg2) {
-    D2SkillStrc* pSkill;
-    BOOL bIsDead;
-    D2StatListExStrc* pStatList;
-    int nSkillLevel;
-    int nAuraStatListSkillId;
-    D2SkillsTxt* pSkillsTxt;
-    short int eAuraState;
     if (nSkillId == -1) {
-      pSkill = D2Common::Units::GetRightSkill(pUnit);
+      D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
       if (pSkill) {
-        eD2Skills eSkill;
-        eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xcbb);
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-        D2SkillsTxt* pSkillsTxt2;
-        if ((pSkillsTxt2 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr) && pSkillsTxt2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-          bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-          if (!bIsDead) {
-            SKILL_SpawnMissileFunction(pGame, pUnit, eSkill, nSkillLevel, 1, 0, 0);
-            SKILLS_SetPeriodicSkillTimer(pGame, pUnit, eSkill, nSkillLevel, 1);
-            return;
-          }
+        eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xcbb);
+        int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+        if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+          SKILL_SpawnMissileFunction(pGame, pUnit, eSkill, nSkillLevel, 1, 0, 0);
+          SKILLS_SetPeriodicSkillTimer(pGame, pUnit, eSkill, nSkillLevel, 1);
+          return;
         }
       }
 
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
-      return;
-    }
-    if (nSkillId <= 0) {
-      return;
-    }
+    } else if (nSkillId > 0) {
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+      if (!pSkillsTxt || pSkillsTxt->aurastate < 0 || (int)pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nSkillId);
+        return;
+      }
 
-    pSkillsTxt = nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-    if (pSkillsTxt) {
-      eAuraState = pSkillsTxt->aurastate;
-      if (eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-        bIsDead = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)eAuraState);
-        if (bIsDead) {
-          pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
-          if (pStatList) {
-            nSkillLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-            pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, nSkillId);
-            if (pSkill) {
-              nAuraStatListSkillId = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-              if (nSkillId == nAuraStatListSkillId) {
-                SKILL_SpawnMissileFunction(pGame, pUnit, nSkillId, nSkillLevel, 1, 0, 0);
-                SKILLS_SetPeriodicSkillTimer(pGame, pUnit, nSkillId, nSkillLevel, 0);
-                return;
-              }
-            }
-          }
-        }
+      if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillsTxt->aurastate)) {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nSkillId);
+        return;
+      }
+
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
+      if (!pStatList) {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nSkillId);
+        return;
+      }
+
+      int32_t nSkillLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+      if (D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, nSkillId) && nSkillId == D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0)) {
+        SKILL_SpawnMissileFunction(pGame, pUnit, nSkillId, nSkillLevel, 1, 0, 0);
+        SKILLS_SetPeriodicSkillTimer(pGame, pUnit, nSkillId, nSkillLevel, 0);
+      } else {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nSkillId);
       }
     }
-
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nSkillId);
-    return;
 }
 
 // 1.14d mac: 0026c4d5

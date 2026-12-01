@@ -1138,93 +1138,66 @@ void __stdcall CheckClientTimeouts(::SGAMEDATA * pGame, int * pbAnyDisconnected)
 
 // Processes all clients and sends state updates. Checks timeouts, saves all players every 8192 frames. For clients in state 3 (WAITING_ROOMS), waits for all nearby rooms to activate, then transitions to state 4 (FULLY_PLAYING), recalcs inventory, broadcasts 0x5a player join event with char/account names. For state 4, runs GAME_UpdateSingleClient which builds visibility lists and generates compressed update packets (0x6D positions, 0x51 vitals, 0x95 skills, 0xAC spawns). For state 5 (CHANGING_ACT), waits for rooms then transitions back to state 4. Calls BNet EnterGame callback on join completion.
 static void UpdateClients(::SGAMEDATA * pGame) {
-    int iVar1;
-    BOOL bAllRoomsActive;
-    D2UnitStrc* pPlayerUnit_lcl;
-    char* pszAccountNameLoop;
-    fnEnterGame* ppfpEnterGame;
-    char* szCharName;
-    char* szCharNameLoop;
-    D2Packet0x5aEventStructure packet0x5a;
-    char szAccountName[256];
-    int nClassId;
-    char cAccountChar;
-    D2ClientStrc* pClient;
-    D2ClientStrc* pClientNext;
-    uint32_t dwFrameMod8192 = pGame->dwGameFrame & 0x80001fff;
-    BOOL bIs8192thFrame = !dwFrameMod8192;
-    int nCharNameLoop = 0x0;
-    if ((int)dwFrameMod8192 < 0) {
-      bIs8192thFrame = (dwFrameMod8192 - 1 | -8192) == -1;
+    {
+      BOOL bSaveFrame = FALSE;
+      int bClientTimedOut = 0;
+      if (!(pGame->dwGameFrame % 8192)) {
+        bSaveFrame = TRUE;
+      }
+
+      if (!Arena::ARENA_GetClientUpdateFlag(pGame)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);
+        exit(-1);
+      }
+
+      CheckClientTimeouts(pGame, &bClientTimedOut);
+      if (bSaveFrame && !bClientTimedOut) {
+        SaveAllPlayers(pGame);
+      }
     }
 
-    uint32_t dwArenaUpdateFlag = Arena::ARENA_GetClientUpdateFlag(pGame);
-    if (!dwArenaUpdateFlag) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);
-      exit(-1);
-    }
-
-    CheckClientTimeouts(pGame, (int*)&nCharNameLoop);
-    if (bIs8192thFrame && !nCharNameLoop) {
-      SaveAllPlayers(pGame);
-    }
-
-    pClientNext = pGame->pClient;
-    while (pClient = pClientNext) {
-      iVar1 = pClient->ConnectionState;
-      pClientNext = pClient->pNext;
-      switch (iVar1) {
+    D2ClientStrc* pClient = pGame->pClient;
+    while (pClient) {
+      D2ClientStrc* pNext = pClient->pNext;
+      switch (pClient->ConnectionState) {
         case 3:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            bAllRoomsActive = D2Common::DUNGEON::Dungeon::DRLGROOM_AreAllNearRoomsActive(pClient->pRoom);
-            if (bAllRoomsActive) {
-              pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
-              if (pPlayerUnit_lcl) {
-                szCharName = pClient->szCharName;
-                szCharNameLoop = szCharName;
-                SRVLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, szCharName);
-                SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
-                Clients::CLIENT_SetConnectionState(pClient, 4);
-                pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
-                if (pPlayerUnit_lcl) {
-                  ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pPlayerUnit_lcl, 0, 1);
-                }
-
-                BroadcastPlayerJoin(pGame, pClient);
-                pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 1);
-                UNIT::PlayerList::PARTY_BroadcastPlayerToAllUnits(pGame, pPlayerUnit_lcl);
-                if (BattleNetServerService) {
-                  pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
-                  if (pPlayerUnit_lcl) {
-                    ppfpEnterGame = &BattleNetServerService->fpEnterGame;
-                    if (*ppfpEnterGame) {
-                      nClassId = pPlayerUnit_lcl->nClassId;
-                      dwArenaUpdateFlag = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, UNITSTAT_level, 0);
-                      dwFrameMod8192 = (uint32_t)pClient->nCharacterStatus;
-                      (**ppfpEnterGame)(pGame->nServerToken, szCharNameLoop, (uint16_t)nClassId, dwArenaUpdateFlag, dwFrameMod8192);
-                      szCharName = szCharNameLoop;
-                    }
-                  }
-                }
-
-                packet0x5a.nArgTypes = '\0';
-                memset(packet0x5a.szName1, 0, sizeof(packet0x5a.szName1));
-                memset(packet0x5a.szName2 + 4, 0, 12 * sizeof(packet0x5a.szName2[0]));
-                packet0x5a.nPacketId = 'Z';
-                packet0x5a.nMessageType = '\x02';
-                packet0x5a.nColor = '\x04';
-                packet0x5a.nArg = 0;
-                *(uint32_t*)packet0x5a.szName2 = 0;
-                Clients::GetAccountName(pClient, szAccountName);
-                if (strlen(szAccountName) != 0) {
-                  Storm::Source::SSTR::SStrCopy(packet0x5a.szName2, szAccountName, 0x10);
-                  *(uint32_t*)((char*)&packet0x5a.szName2 + 12) &= 0xffffff;
-                }
-
-                Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, szCharName, 0x10);
-                PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &packet0x5a);
+            if (D2Common::DUNGEON::Dungeon::DRLGROOM_AreAllNearRoomsActive(pClient->pRoom) && Clients::CLIENTS_GetControlUnit(pClient, 0)) {
+              SRVLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, pClient->szCharName);
+              SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
+              Clients::CLIENT_SetConnectionState(pClient, 4);
+              D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+              if (pPlayer) {
+                ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
               }
+
+              BroadcastPlayerJoin(pGame, pClient);
+              UNIT::PlayerList::PARTY_BroadcastPlayerToAllUnits(pGame, Clients::CLIENTS_GetControlUnit(pClient, 1));
+              if (BattleNetServerService) {
+                pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+                if (pPlayer && BattleNetServerService->fpEnterGame) {
+                  int nClassId = pPlayer->nClassId;
+                  BattleNetServerService->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0), pClient->nCharacterStatus);
+                }
+              }
+
+              D2Packet0x5aEventStructure packet0x5a;
+              memset(&packet0x5a, 0, sizeof(packet0x5a));
+              packet0x5a.nPacketId = 0x5a;
+              packet0x5a.nMessageType = 2;
+              packet0x5a.nColor = 4;
+              packet0x5a.nArg = 0;
+              packet0x5a.szName2[0] = '\0';
+              char szAccountName[256];
+              Clients::GetAccountName(pClient, szAccountName);
+              if (strlen(szAccountName) != 0) {
+                Storm::Source::SSTR::SStrCopy(packet0x5a.szName2, szAccountName, sizeof(packet0x5a.szName2));
+                packet0x5a.szName2[15] = '\0';
+              }
+
+              Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, pClient->szCharName, sizeof(packet0x5a.szName1));
+              PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &packet0x5a);
             }
 
             break;
@@ -1237,22 +1210,21 @@ static void UpdateClients(::SGAMEDATA * pGame) {
         case 5:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            bAllRoomsActive = D2Common::DUNGEON::Dungeon::DRLGROOM_AreAllNearRoomsActive(pClient->pRoom);
-            if (bAllRoomsActive) {
+            if (D2Common::DUNGEON::Dungeon::DRLGROOM_AreAllNearRoomsActive(pClient->pRoom)) {
               SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
               Clients::CLIENT_SetConnectionState(pClient, 4);
-              pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
-              if (pPlayerUnit_lcl) {
-                ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pPlayerUnit_lcl, 0, 1);
+              D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+              if (pPlayer) {
+                ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
               }
             }
 
             break;
           }
       }
-    }
 
-    return;
+      pClient = pNext;
+    }
 }
 
 // Tracks game performance metrics and memory usage. Every 1000+ milliseconds, calculates cycles per second (FPS metric) as (cycle_count * 1000) / elapsed_ticks, resets cycle counter and updates dwTickCount. Samples memory pool usage and updates global peak memory tracker. Resets peak memory tracking every 10 seconds (0x2711 ticks). Increments dwCycleCount every call. Used for server monitoring and diagnostics.
@@ -2856,78 +2828,66 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
     static int gbQServerFixedStatsTick = 0x1; D2_STATIC_GUARD(gbQServerFixedStatsTick, "D2Game::GAME::Server::SrvProcessAllGames::gbQServerFixedStatsTick");
     static uint32_t LastUpdateTick; D2_STATIC_GUARD_BSS(LastUpdateTick, "D2Game::GAME::Server::SrvProcessAllGames::LastUpdateTick");
 
-    ::SGAMEDATA* pGame;
-    LARGE_INTEGER qpcStart;
-    LARGE_INTEGER qpcEnd;
-    BOOL bTickedAnyGame;
-    bTickedAnyGame = 0;
-    QueryPerformanceCounter(&qpcStart);
-    DWORD dwCurrentTime;
-    dwCurrentTime = timeGetTime();
-    uint32_t updateStatTick;
-    updateStatTick = dwCurrentTime & 0x7fffffff;
+    LARGE_INTEGER qpcCounter[2];
+    BOOL bTickedAnyGame = FALSE;
+    QueryPerformanceCounter(&qpcCounter[0]);
+    uint32_t nNow = timeGetTime() & 0x7fffffff;
     if (!LastUpdateTick) {
-      LastUpdateTick = updateStatTick;
+      LastUpdateTick = nNow;
     }
-    if ((int)(updateStatTick - LastUpdateTick) < (int)Frames_TimeBetweenFrames) {
+
+    int nElapsed = nNow - LastUpdateTick;
+    if (nElapsed < (int)Frames_TimeBetweenFrames) {
       return 0;
     }
 
-    uint32_t nFrameDelta;
-    nFrameDelta = updateStatTick - LastUpdateTick - Frames_TimeBetweenFrames;
-    if (bLimitFrameSkip && nFrameDelta >= Frames_TimeBetweenFrames) {
-      nFrameDelta = Frames_TimeBetweenFrames;
+    uint32_t nLate = nElapsed - Frames_TimeBetweenFrames;
+    if (bLimitFrameSkip && nLate >= Frames_TimeBetweenFrames) {
+      nLate = Frames_TimeBetweenFrames;
     }
 
-    LastUpdateTick = updateStatTick - nFrameDelta;
-    uint32_t* pTokenCursor;
-    pTokenCursor = gaQServerGameTokens;
-    do {
-      uint32_t nToken = *pTokenCursor;
+    LastUpdateTick = nNow - nLate;
+    for (int i = 0; i < 1024; ++i) {
+      uint32_t nToken = gaQServerGameTokens[i];
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
         if (pGame) {
-          bTickedAnyGame = 1;
+          bTickedAnyGame = TRUE;
           if (!gbQServerFixedStatsTick) {
             if (pGame->bUpdateStatsTick) {
-              nFrameDelta = (updateStatTick - pGame->bUpdateStatsTick << 0xa) / Frames_TimeBetweenFrames;
-              pGame->dwStatsTick = nFrameDelta;
-              if (nFrameDelta < 10) {
+              uint32_t nStatsTick = ((nNow - pGame->bUpdateStatsTick) << 10) / Frames_TimeBetweenFrames;
+              pGame->dwStatsTick = nStatsTick;
+              if (nStatsTick < 10) {
                 pGame->dwStatsTick = 10;
-                pGame->bUpdateStatsTick = updateStatTick;
-                goto run_game_frame;
-              }
-              if (nFrameDelta > 0x800) {
+              } else if (nStatsTick > 0x800) {
                 pGame->dwStatsTick = 0x800;
               }
             }
 
-            pGame->bUpdateStatsTick = updateStatTick;
+            pGame->bUpdateStatsTick = nNow;
           } else {
             pGame->dwStatsTick = 0x400;
           }
 
-          run_game_frame:
           ServerGameLoop(pGame);
           if (!pGame->lpCriticalSection) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
             exit(-1);
           }
 
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+          LeaveCriticalSection(pGame->lpCriticalSection);
         }
       }
+    }
 
-      pTokenCursor++;
-      if ((intptr_t)pTokenCursor >= (intptr_t)(gaQServerGameTokens + 1024)) {
-        if (!bTickedAnyGame) {
-          return 0;
-        }
+    if (bTickedAnyGame) {
+      QueryPerformanceCounter(&qpcCounter[1]);
+      qpcCounter[0].QuadPart = qpcCounter[1].QuadPart - qpcCounter[0].QuadPart;
+    } else {
+      qpcCounter[0].QuadPart = 0;
+    }
 
-        /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&qpcEnd);
-        return qpcEnd.u.LowPart - qpcStart.u.LowPart;
-      }
-    } while (true);
+    return qpcCounter[0].u.LowPart;
 }
 
 // Server main-loop dispatcher: iterates the global game-token table, locks each active game, flushes all client packets via FlushClientPackets, and destroys games that have been empty for &gt;300 seconds or whose frame counter falls in the 0x5dc–0x1d4c cleanup window. Throttled to run at most every 40 ms unless pTokenCursor or bForceDispatch overrides. Returns elapsed QPC ticks if any game was dispatched, else 0.

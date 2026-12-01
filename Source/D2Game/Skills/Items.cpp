@@ -1492,65 +1492,55 @@ BOOL __fastcall ITEMMOD_GenerateSetOrUniqueVersioned(D2UnitStrc * pUnit, D2ItemG
 // @returns BOOL in EAX (1/0 on both cookie-checked exits)
 // Randomly selects and applies a superior-quality mod row from QualityItems.txt to pUnit. Limits the table to 4 entries for throwable or no-durability items. Uses the item's own seed in a rejection-sampling loop (tracks visited slots in aVisitedSlots[12]) to find a row that passes ITEMMOD_MatchesRepairType, then writes the file index, applies rune/gem stats via ApplyRuneAndGemStats, and calls StaffMod(pUnit, pItemGenContext). Protected by a stack-guard cookie.
 static BOOL __thiscall ITEMMOD_GenerateQualityItem(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    int32_t iVar2;
-    D2SeedStrc* pDVar7;
-    D2MagicAffixTxt* pMagicAffixLine;
-    uint32_t nClassId;
-    int iVisitedIdx;
-    DWORD nRandIdx;
-    uint32_t nTableSize;
-    char aVisitedSlots[12];
     D2QualityItemsTableStrc* pQualityItemsTableInfo = D2Common::DATATBLS::ItemTbls::TXT_QualityItems_GetTableInfo();
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
+    if (!pQualityItemsTableInfo) {
+      return 0;
     }
 
-    D2ItemsTxt* pDVar6 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (pQualityItemsTableInfo && pDVar6) {
-      nTableSize = pQualityItemsTableInfo->nSize;
-      memset(aVisitedSlots, 0, 10 * sizeof(aVisitedSlots[0]));
-      iVar2 = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit);
-      if (iVar2 || pDVar6->bNoDurability != '\0') {
-        nTableSize = 4;
-      }
-
-      while (true) {
-        do {
-          pDVar7 = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-          nRandIdx = D2_SeedRollLimited(pDVar7, nTableSize);
-        } while (aVisitedSlots[nRandIdx] != '\0');
-
-        pMagicAffixLine = (D2MagicAffixTxt*)D2Common::DATATBLS::ItemTbls::TXT_QualityItems_GetLine(nRandIdx);
-        if (!pMagicAffixLine) {
-          break;
-        }
-
-        nClassId = D2Common::ITEMS::ItemMods::ITEMMOD_MatchesRepairType(pUnit, (char*)pMagicAffixLine);
-        if (nClassId) {
-          D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nRandIdx);
-          D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(1, nullptr, pUnit, pMagicAffixLine, 0, 0);
-          StaffMod(pUnit, pItemGenContext);
-          return 1;
-        }
-
-        aVisitedSlots[nRandIdx] = '\x01';
-        if ((int)nTableSize <= 0) {
-          break;
-        }
-
-        iVisitedIdx = 0;
-        while (aVisitedSlots[iVisitedIdx] != '\0') {
-          iVisitedIdx++;
-          if (iVisitedIdx >= (int)nTableSize) {
-            return 0;
-          }
-        }
-      }
+    if (!pItemsTxt) {
+      return 0;
     }
 
-    return 0;
+    int nTableSize = pQualityItemsTableInfo->nSize;
+    char aVisitedSlots[10];
+    memset(aVisitedSlots, 0, sizeof(aVisitedSlots));
+    if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit) || pItemsTxt->bNoDurability) {
+      nTableSize = 4;
+    }
+
+    while (true) {
+      const DWORD nRandIdx = D2_SeedRollLimited(D2Common::ITEMS::Items::GetItemSeed(pUnit), nTableSize);
+      if (aVisitedSlots[nRandIdx]) {
+        continue;
+      }
+
+      D2MagicAffixTxt* pQualityItemsTxt = (D2MagicAffixTxt*)D2Common::DATATBLS::ItemTbls::TXT_QualityItems_GetLine(nRandIdx);
+      if (!pQualityItemsTxt) {
+        return 0;
+      }
+
+      if (D2Common::ITEMS::ItemMods::ITEMMOD_MatchesRepairType(pUnit, (char*)pQualityItemsTxt)) {
+        D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nRandIdx);
+        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(1, nullptr, pUnit, pQualityItemsTxt, 0, 0);
+        StaffMod(pUnit, pItemGenContext);
+        return 1;
+      }
+
+      aVisitedSlots[nRandIdx] = 1;
+
+      BOOL bAllVisited = 1;
+      for (int nIdx = 0; nIdx < nTableSize; nIdx++) {
+        if (!aVisitedSlots[nIdx]) {
+          bAllVisited = 0;
+          break;
+        }
+      }
+
+      if (bAllVisited) {
+        return 0;
+      }
+    }
 }
 
 // Reads the item version (ITEM_GetItemData_wItemVersion, result unused) and returns

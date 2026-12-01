@@ -1876,21 +1876,12 @@ void __fastcall SKILLSASS_StatExpireCallback_ClearStateSetFlag(D2UnitStrc * pUni
 // Server sustain function for the Assassin Blade Sentinel charge-up (skill 26 / STATE_inferno). If the unit already has the inferno state, extends the state timeout and fires another BladeSentinel if the cooldown has elapsed; otherwise checks mana, allocates a new state statlist, attaches it, and marks the skill param. Returns TRUE if the skill fired or state was initiated.
 // 1.14d mac: 0024c23a
 BOOL __fastcall SKILLASS_SrvStFn26_BladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int pExpireFramePtr;
-    BOOL bDidFire;
-    eD2UnitType eUnitType;
-    int nMissileOrGUID;
-    if (!((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    int32_t nLastFireFrameOrMana = SKILLASS_GetChargeUpMissile(pUnit, eSkill);
-    if (nLastFireFrameOrMana < 0) {
+    if (SKILLASS_GetChargeUpMissile(pUnit, eSkill) < 0) {
       return 0;
     }
 
@@ -1901,29 +1892,19 @@ BOOL __fastcall SKILLASS_SrvStFn26_BladeFury(::SGAMEDATA * pGame, D2UnitStrc * p
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
     if (!pStatList) {
-      if (pSkillTxt->startmana > 0) {
-        int32_t nCurMana;
-        nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-        if (nCurMana < pSkillTxt->startmana * 0x100) {
-          return 0;
-        }
+      if (pSkillTxt->startmana > 0 && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0) < pSkillTxt->startmana << 8) {
+        return 0;
       }
 
-      pExpireFramePtr = pGame->dwGameFrame + 0x15;
-      if (!pUnit) {
-        nMissileOrGUID = -1;
-        eUnitType = UNIT_COUNT;
-      } else {
-        nMissileOrGUID = pUnit->nUnitGUID;
-        eUnitType = pUnit->eUnitType;
-      }
-
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pExpireFramePtr, eUnitType, nMissileOrGUID);
+      int32_t nExpireFrame = pGame->dwGameFrame + 21;
+      int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;
       }
 
-      GAME::Event::SetEvent(pGame, pUnit, 0xc, pExpireFramePtr, 0, 0);
+      GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REMOVESTATE, nExpireFrame, 0, 0);
       D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
       D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, SKILLSASS_StatExpireCallback_ClearStateSetFlag);
       D2Common::Stats::StatsEx::SetState(pStatList, STATE_inferno);
@@ -1932,21 +1913,20 @@ BOOL __fastcall SKILLASS_SrvStFn26_BladeFury(::SGAMEDATA * pGame, D2UnitStrc * p
       return 1;
     }
 
-    pExpireFramePtr = pGame->dwGameFrame + 7;
-    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, pExpireFramePtr);
-    GAME::Event::SetEvent(pGame, pUnit, 0xc, pExpireFramePtr, 0, 0);
-    nLastFireFrameOrMana = D2Common::Skills::SKILL_GetParam1(pSkill);
-    if (!(nLastFireFrameOrMana <= pGame->dwGameFrame)) {
+    int32_t nExpireFrame = pGame->dwGameFrame + 7;
+    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, nExpireFrame);
+    GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REMOVESTATE, nExpireFrame, 0, 0);
+    if (D2Common::Skills::SKILL_GetParam1(pSkill) > pGame->dwGameFrame) {
       UNIT::SUnit::UNITS_SetupAnimTimerEventsWithDelay(pGame, pUnit, 1);
       return 1;
     }
 
-    bDidFire = Skills_SrvDoFunc_048_BladeFury(pGame, pUnit, eSkill, nSkillLvl);
-    if (bDidFire) {
+    BOOL bFired = Skills_SrvDoFunc_048_BladeFury(pGame, pUnit, eSkill, nSkillLvl);
+    if (bFired) {
       SkillsServer::CalculateManaUse(pGame, pUnit, eSkill, nSkillLvl);
     }
 
-    return bDidFire;
+    return bFired;
 }
 
 // Equips items onto a summoned monster unit (pUnit must be UNIT_MONSTER) from a monster-equipment table keyed by the monster class id (SKILLBAR_GetVelocityAndSpreadForMissile returns the table base). Walks the matching equip rows, and for each one with a valid body-loc range uses the summoner's RNG seed to pick a random equip slot. If that grid slot is empty it resolves an item code (a literal 4-char code, or for the "    " placeholder copies the corresponding item code from the owner unit's inventory at nParam1) and calls MONSTER_CreateAndEquipItem to spawn and equip it. __fastcall, no return. NOTE: many accesses go through raw offsets on the equip-table row (pUnit->unk0x19, +0x60 owner inventory) — the equip-table row type is unmodeled.
@@ -2417,21 +2397,8 @@ BOOL __fastcall Skills_SrvDoFunc_051_MindBlast(::SGAMEDATA * pGame, D2UnitStrc *
 // Server DoFunc for Assassin skill Dragon Flight (skill 52). On the first call (nSeqFrame bit 0x8000 clear) resolves the target position from cursor/target and teleports the unit there via SUNIT_RelocateUnit if the level permits teleportation (Teleport != 0 in LevelsTxt; LOS-wall check for Teleport==2). On subsequent calls (sequence frame flag set, meaning the unit has arrived) performs the melee damage phase: rolls to-hit including UNITSTAT_progressive_tohit, applies Whirlwind-style damage on hit, releases charge-up stacks via SKILLASS_ReleaseChargeUpAttack, and processes the combat queue. Returns 1 on success.
 // 1.14d mac: 0024e00e
 BOOL __fastcall Skills_SrvDoFunc_052_DragonFlight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    uint32_t nSeqFrameFlags;
-    eD2LevelId eLevel;
-    D2LevelsTxt* pLevelTxt;
-    BOOL bCollision;
-    uint32_t nToHit;
-    void* pCombatEntry;
-    D2DamageStrc sDamage;
-    uint8_t bySrcDamFinal;
-    eD2Skills eSkillCopy = eSkill;
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-
-    D2SkillsTxt* pDVar1 = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    if (!pDVar1) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt) {
       return 0;
     }
 
@@ -2440,55 +2407,45 @@ BOOL __fastcall Skills_SrvDoFunc_052_DragonFlight(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    bool bSeqIsZero = !((pUnit->nSeqFrame >> 8) % 2);
-    if (bSeqIsZero) {
+    if (!((pUnit->nSeqFrame >> 8) % 2)) {
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (!pRoom) {
         return 0;
       }
 
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
-      bCollision = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &eSkill, (uint32_t*)&nSkillLvl);
-      if (!bCollision) {
+      uint32_t nX;
+      uint32_t nY;
+      if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nX, &nY)) {
         return 0;
       }
 
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
-      if (!(pLevelTxt && pLevelTxt->Teleport != '\0')) {
+      D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+      if (!pLevelTxt || !pLevelTxt->Teleport || (pLevelTxt->Teleport == 2 && D2Common::Units::TestCollisionByCoordinates(pUnit, nX, nY, 0x804))) {
         return 0;
       }
-      if (pLevelTxt->Teleport == '\x02') {
-        bCollision = D2Common::Units::TestCollisionByCoordinates(pUnit, eSkill, nSkillLvl, 0x804);
-        if (bCollision) {
-          return 0;
-        }
-      }
 
-      UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, nullptr, eSkill, nSkillLvl, 0, 0);
-    } else {
-      uint32_t nSkillToHit;
-      memset(&sDamage, 0, sizeof(sDamage));
-      nSkillToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkillCopy, nSkillLvl);
-      nSkillToHit += (uint32_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nSkillToHit, 0);
-      if (sDamage.wResultFlags & 1U) {
-        sDamage.dwEnDmgPct = D2Common::Skills::TXT_Skills_GetSkillRange(eSkill, nSkillLvl);
-        SKILLASS_FillKickDamage(pGame, &sDamage, pTarget, eSkill, nSkillLvl, pUnit);
-      }
-
-      bySrcDamFinal = pDVar1->SrcDam;
-      *(uint8_t*)(char*)&nSkillLvl = bySrcDamFinal;
-      if (!bySrcDamFinal) {
-        *(uint8_t*)(char*)&nSkillLvl = 0x80;
-      }
-
-      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, (uint8_t)nSkillLvl);
-      pCombatEntry = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTarget);
-      SKILLASS_ReleaseChargeUpAttack(pGame, pUnit, (D2DamageStrc*)pCombatEntry);
-      UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+      UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, nullptr, nX, nY, 0, 0);
+      return 1;
     }
 
+    D2DamageStrc sDamage;
+    memset(&sDamage, 0, sizeof(sDamage));
+    uint32_t nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHit, 0);
+    if (sDamage.wResultFlags & 1) {
+      sDamage.dwEnDmgPct = D2Common::Skills::TXT_Skills_GetSkillRange(eSkill, nSkillLvl);
+      SKILLASS_FillKickDamage(pGame, &sDamage, pTarget, eSkill, nSkillLvl, pUnit);
+    }
+
+    uint8_t nSrcDam = pSkillTxt->SrcDam;
+    if (!nSrcDam) {
+      nSrcDam = 0x80;
+    }
+
+    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
+    SKILLASS_ReleaseChargeUpAttack(pGame, pUnit, (D2DamageStrc*)UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTarget));
+    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     return 1;
 }
 

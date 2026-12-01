@@ -1261,36 +1261,24 @@ void __stdcall ClearInteractInfo(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0027ae7d
 BOOL __fastcall CheckForModeZeroDeath(D2UnitStrc * pUnit) {
-    if (pUnit && !(pUnit->eUnitFlags & UNITFLAG_ISDEAD)) {
-      bool bIsDeadMode;
-      switch (pUnit->eUnitType) {
-        case UNIT_PLAYER:
-          {
-            if (pUnit->eAnimMode.ePlayerMode == Death) {
-              return 1;
-            }
+    if (!pUnit) {
+      return 1;
+    }
+    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_ISDEAD)) {
+      return 1;
+    }
 
-            bIsDeadMode = pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead;
-            break;
-          }
-        default:
-          {
-            return 1;
-          }
-        case UNIT_MONSTER:
-          {
-            if (pUnit->eAnimMode.ePlayerMode == Death) {
-              return 1;
-            }
-
-            bIsDeadMode = pUnit->eAnimMode.ePlayerMode == Kick;
-            break;
-          }
-      }
-
-      if (!bIsDeadMode) {
+    switch (pUnit->eUnitType) {
+      case UNIT_PLAYER:
+        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Death || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+          return 1;
+        }
         return 0;
-      }
+      case UNIT_MONSTER:
+        if (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death || pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+          return 1;
+        }
+        return 0;
     }
 
     return 1;
@@ -2445,57 +2433,41 @@ void __fastcall FreeWarpUnits(::SGAMEDATA * pGame) {
 }
 
 D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, D2RoomStrc * pRoom, eD2UnitType eUnitType, int nClassId, int32_t nX, int32_t nY, int32_t bInitItem, uint32_t dwParam8) {
-    D2UnitStrc* pDVar1;
-    int bItemInitOk;
-    D2ItemGenContextStrc sItemGenCtx;
-    D2UnitStrc* pCreatedUnit;
-    pCreatedUnit = 0;
+    D2UnitStrc* pUnit = nullptr;
     switch (eUnitType) {
-      case UNIT_MONSTER:
-        {
-          pCreatedUnit = Monsters::Spawn::SpawnMonster(pGame, pRoom, nClassId, nX, nY, bInitItem);
+      case UNIT_OBJECT:
+        if (nClassId > 0x23d) {
+          pUnit = Objects::SERVER_InitUnitObject(pGame, pRoom, nClassId, nX, nY, bInitItem);
           break;
         }
-      case UNIT_OBJECT:
-        {
-          if (nClassId > 0x23d) {
-            pCreatedUnit = Objects::SERVER_InitUnitObject(pGame, pRoom, nClassId, nX, nY, bInitItem);
-            goto flag_created_unit;
-          }
-          if (nClassId == 0x23d) {
+        if (nClassId == 0x23d) {
+          return nullptr;
+        }
+      default:
+        pUnit = CreateUnit(eUnitType, nClassId, nX, nY, pGame, pRoom, 1, bInitItem, 0);
+        if (eUnitType == UNIT_ITEM && pUnit) {
+          D2ItemGenContextStrc sItemGenCtx;
+          memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
+          sItemGenCtx.eQuality = QUALITY_NORMAL;
+          sItemGenCtx.nItemLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+          if (!ITEMS::Items::Drop::ITEM_InitItemBaseStats(pGame, &pUnit, &sItemGenCtx, 1)) {
+            FreeServerUnit(pGame, pUnit);
             return nullptr;
           }
         }
-      default:
-        {
-          pDVar1 = CreateUnit(eUnitType, nClassId, nX, nY, pGame, pRoom, 1, bInitItem, 0);
-          pCreatedUnit = pDVar1;
-          if (eUnitType == UNIT_ITEM) {
-            if (!pDVar1) {
-              pCreatedUnit = pDVar1;
-              return pDVar1;
-            }
-
-            memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-            sItemGenCtx.eQuality = QUALITY_NORMAL;
-            sItemGenCtx.nItemLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-            bItemInitOk = ITEMS::Items::Drop::ITEM_InitItemBaseStats(pGame, &pCreatedUnit, &sItemGenCtx, 1);
-            if (!bItemInitOk) {
-              FreeServerUnit(pGame, pCreatedUnit);
-              return nullptr;
-            }
-          }
+        if (pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
         }
+        return pUnit;
+      case UNIT_MONSTER:
+        pUnit = Monsters::Spawn::SpawnMonster(pGame, pRoom, nClassId, nX, nY, bInitItem);
+        break;
     }
 
-    flag_created_unit:
-    pDVar1 = pCreatedUnit;
-    if (pCreatedUnit) {
-      pCreatedUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
+    if (pUnit) {
+      pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     }
-
-    pCreatedUnit = pDVar1;
-    return pDVar1;
+    return pUnit;
 }
 
 void __fastcall SUNIT_SpawnPresetUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit) {
@@ -2523,85 +2495,52 @@ void __fastcall SUNIT_SpawnPresetUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D
 // Iterates all preset units in a room and spawns them via SUNIT_SpawnPresetUnit, with special-case filtering for Uber areas. In LEVEL_UberTristram: skips object class IDs 0x10c, 0x1a, 0x10d (Uber boss triggers). In LEVEL_MatronsDen and LEVEL_FurnaceofPain: skips object 0x18d. In LEVEL_ForgottenSands: skips object 0x192 and uses the game seed to decide which of a random 3-slot uber-object set to spawn. Non-monster presets are processed first; monsters are spawned in a second pass (skipped for UberTristram).
 // 1.14d mac: 00279af9
 void __fastcall SUNIT_SpawnPresetUnitsForRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    bool bSkipUberPreset;
-    eD2UnitType ePresetType;
-    int nClassId;
-    uint32_t nInitSeedLow;
-    D2PresetUnitStrc* pPresetUnit;
     if (!pGame) {
       return;
     }
 
-    D2PresetUnitStrc* pPresetUnitHead;
-    pPresetUnitHead = D2Common::DUNGEON::Dungeon::GetPresetUnitsFromRoom(pRoom);
-    eD2LevelId eRoomLevelId;
-    eRoomLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    for (pPresetUnit = pPresetUnitHead; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
-      ePresetType = pPresetUnit->eType;
-      if (ePresetType != UNIT_MONSTER && !(pPresetUnit->nFlags & 1)) {
+    D2PresetUnitStrc* pPresetUnitHead = D2Common::DUNGEON::Dungeon::GetPresetUnitsFromRoom(pRoom);
+    const eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    for (D2PresetUnitStrc* pPresetUnit = pPresetUnitHead; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
+      if (pPresetUnit->eType != UNIT_MONSTER && !(pPresetUnit->nFlags & 1)) {
         if (eRoomLevelId == LEVEL_UberTristram) {
-          if (ePresetType != UNIT_OBJECT || (nClassId = pPresetUnit->nClassId , nClassId != 0x10c && nClassId != 0x1a) && nClassId != 0x10d) {
+          if (pPresetUnit->eType != UNIT_OBJECT || pPresetUnit->nClassId != 0x10c && pPresetUnit->nClassId != 0x1a && pPresetUnit->nClassId != 0x10d) {
             SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnit);
           }
           if (pPresetUnit->nClassId == 0x1a) {
             D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
           }
-        } else {
-          switch (eRoomLevelId) {
-            case LEVEL_MatronsDen:
-              {
-                check_excluded_object:
-                if (ePresetType == UNIT_OBJECT) {
-                  bSkipUberPreset = false;
-                  if (pPresetUnit->nClassId == 0x18d) {
-                    bSkipUberPreset = true;
-                  }
-
-                  skip_if_excluded:
-                  if (bSkipUberPreset) {
-                    continue;
-                  }
-                }
-                break;
-              }
-            case LEVEL_FogottenSands:
-              {
-                if (ePresetType == UNIT_OBJECT) {
-                  if (pPresetUnit->nClassId == 0x192) {
-                    continue;
-                  }
-
-                  nInitSeedLow = pGame->pInitSeed.nSeedLow;
-                  pGame->nUberQuestObjectCount++;
-                  bSkipUberPreset = false;
-                  if (pGame->nUberQuestObjectCount == nInitSeedLow % 3 + 3) {
-                    bSkipUberPreset = true;
-                  }
-
-                  goto skip_if_excluded;
-                }
-
-                break;
-              }
-            case LEVEL_FurnaceofPain:
-              {
-                goto check_excluded_object;
-                break;
-              }
+        } else if (eRoomLevelId == LEVEL_MatronsDen) {
+          if (pPresetUnit->eType != UNIT_OBJECT || pPresetUnit->nClassId != 0x18d) {
+            SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnit);
           }
-
+        } else if (eRoomLevelId == LEVEL_FogottenSands) {
+          if (pPresetUnit->eType != UNIT_OBJECT) {
+            SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnit);
+          } else if (pPresetUnit->nClassId != 0x192) {
+            pGame->nUberQuestObjectCount++;
+            if (pGame->nUberQuestObjectCount != pGame->pInitSeed.nSeedLow % 3 + 3) {
+              SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnit);
+            }
+          }
+        } else if (eRoomLevelId == LEVEL_FurnaceofPain) {
+          if (pPresetUnit->eType != UNIT_OBJECT || pPresetUnit->nClassId != 0x18d) {
+            SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnit);
+          }
+        } else {
           SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnit);
         }
       }
     }
 
+    D2PresetUnitStrc* pMonsterPreset = pPresetUnitHead;
     if (eRoomLevelId == LEVEL_UberTristram) {
       return;
     }
 
-    for (; pPresetUnitHead; pPresetUnitHead = pPresetUnitHead->pPresetUnitNext) {
-      if (pPresetUnitHead->eType == UNIT_MONSTER && !(pPresetUnitHead->nFlags & 1)) {
-        SUNIT_SpawnPresetUnit(pGame, pRoom, pPresetUnitHead);
+    for (; pMonsterPreset; pMonsterPreset = pMonsterPreset->pPresetUnitNext) {
+      if (pMonsterPreset->eType == UNIT_MONSTER && !(pMonsterPreset->nFlags & 1)) {
+        SUNIT_SpawnPresetUnit(pGame, pRoom, pMonsterPreset);
       }
     }
 }

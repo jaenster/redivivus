@@ -3530,13 +3530,7 @@ void __fastcall ITEMMODE_ApplyItemStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bef3f
 BOOL __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    uint32_t nMaxCharges;
-    int nLevel;
-    uint32_t nSkillId;
-    D2StatStrc aStatBonusData[64];
-    int32_t bRechargedAny;
-    int nChargedStatIdx;
-    if (!(pGame && pItem && pItem->eUnitType == UNIT_ITEM)) {
+    if (!pGame || !pItem || pItem->eUnitType != UNIT_ITEM) {
       return 0;
     }
 
@@ -3545,19 +3539,19 @@ BOOL __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1a99);
     }
 
-    int32_t nStatCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, 0xcc, aStatBonusData, 0x40);
-    bRechargedAny = 0;
-    for (nChargedStatIdx = 0; nChargedStatIdx < nStatCount; nChargedStatIdx++) {
-      uint32_t uVar1;
-      uVar1 = (uint32_t)(uint16_t)aStatBonusData[nChargedStatIdx].uKey.sKey.wSubIndex;
-      nSkillId = D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & uVar1;
-      nMaxCharges = aStatBonusData[nChargedStatIdx].nStatValue >> 8;
-      nLevel = (int)uVar1 >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
-      if ((int)(aStatBonusData[nChargedStatIdx].nStatValue & 0xffU) < (int)nMaxCharges) {
-        D2Common::ITEMS::ItemMods::ITEMMOD_SetChargedSkillCharges(pItem, nLevel, nSkillId, nMaxCharges);
+    D2StatStrc aStats[64];
+    const int32_t nStatCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, UNITSTAT_item_charged_skill, aStats, _countof(aStats));
+    BOOL bRechargedAny = 0;
+    for (int nIdx = 0; nIdx < nStatCount; nIdx++) {
+      const int nLayer = (uint16_t)aStats[nIdx].uKey.sKey.wSubIndex;
+      const int nSkillId = nLayer >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
+      const int nSkillLevel = nLayer & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
+      const int nMaxCharges = aStats[nIdx].nStatValue >> 8;
+      if ((aStats[nIdx].nStatValue & 0xff) < nMaxCharges) {
+        D2Common::ITEMS::ItemMods::ITEMMOD_SetChargedSkillCharges(pItem, nSkillId, nSkillLevel, nMaxCharges);
         bRechargedAny = 1;
         if (pClient) {
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(pClient, pItem, '\x01', 0xcc, (uint8_t)nMaxCharges + (nMaxCharges << 8), (short int)(nLevel << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + ((uint16_t)D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & (uint16_t)nSkillId));
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(pClient, pItem, 1, UNITSTAT_item_charged_skill, (nMaxCharges & 0xff) + (nMaxCharges << 8), (uint16_t)(nSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + ((uint16_t)D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & (uint16_t)nSkillLevel));
         }
       }
     }

@@ -1302,59 +1302,51 @@ void __fastcall SUNITNPC_CloneItemFromSerialized(::SGAMEDATA * pGame, D2UnitStrc
 // For a stackable auto-stack item being purchased from an NPC, searches the player's main inventory then stash for an existing partial stack of the same type (via INVENTORY_FindSocketableItemInMain/Stash + IsItemSocketable). Returns the matching item and sets *pnStackOut to the remaining capacity, or NULL with *pnStackOut=maxStack if no partial stack exists. Returns NULL immediately for non-stackable or non-auto-stack items.
 // 1.14d mac: 00287efb
 D2UnitStrc * __fastcall SUNITNPC_FindExistingStackInInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pPlayer, D2UnitStrc * pUnit, int * pnStackOut) {
-    BOOL _Var1;
-    bool Var1;
-    D2UnitStrc* pMatchItem;
-    int nCurQuantity;
     *pnStackOut = 1;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (!pInventory) {
       return nullptr;
     }
 
-    _Var1 = D2Common::ITEMS::Items::IsStackable(pUnit);
-    if (!_Var1) {
+    if (!D2Common::ITEMS::Items::IsStackable(pUnit) || !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_autostack(pUnit)) {
       return nullptr;
     }
 
-    uint32_t bAutoStack = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_autostack(pUnit);
-    if (!bAutoStack) {
-      return nullptr;
-    }
-
+    D2UnitStrc* pMatchItem = nullptr;
     int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pUnit);
-    for (pMatchItem = D2Common::INVENTORY::Inventory::INVENTORY_FindEquippedItemForStack(pInventory, pUnit, nullptr); pMatchItem; pMatchItem = D2Common::INVENTORY::Inventory::INVENTORY_FindEquippedItemForStack(pInventory, pUnit, pMatchItem)) {
-      _Var1 = D2Common::ITEMS::Items::ITEMS_AreStackablesEqual(pUnit, pMatchItem);
-      if (_Var1) {
-        nCurQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMatchItem, UNITSTAT_quantity, 0);
+    while (true) {
+      pMatchItem = D2Common::INVENTORY::Inventory::INVENTORY_FindEquippedItemForStack(pInventory, pUnit, pMatchItem);
+      if (!pMatchItem) {
+        break;
+      }
+
+      if (D2Common::ITEMS::Items::ITEMS_AreStackablesEqual(pUnit, pMatchItem)) {
+        const int nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMatchItem, UNITSTAT_quantity, 0);
         nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pMatchItem);
-        if (nCurQuantity < nMaxStack) {
-          *pnStackOut = nMaxStack - nCurQuantity;
+        if (nQuantity < nMaxStack) {
+          *pnStackOut = nMaxStack - nQuantity;
           return pMatchItem;
         }
       }
     }
 
-    pMatchItem = D2Common::INVENTORY::Inventory::INVENTORY_FindBackpackItemForStack(pInventory, pUnit, nullptr);
-    do {
+    while (true) {
+      pMatchItem = D2Common::INVENTORY::Inventory::INVENTORY_FindBackpackItemForStack(pInventory, pUnit, pMatchItem);
       if (!pMatchItem) {
-        *pnStackOut = nMaxStack;
-        return nullptr;
+        break;
       }
 
-      _Var1 = D2Common::ITEMS::Items::ITEMS_AreStackablesEqual(pUnit, pMatchItem);
-      if (_Var1) {
-        nCurQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMatchItem, UNITSTAT_quantity, 0);
+      if (D2Common::ITEMS::Items::ITEMS_AreStackablesEqual(pUnit, pMatchItem)) {
+        const int nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMatchItem, UNITSTAT_quantity, 0);
         nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pMatchItem);
-        if (nCurQuantity < nMaxStack) {
-          *pnStackOut = nMaxStack - nCurQuantity;
+        if (nQuantity < nMaxStack) {
+          *pnStackOut = nMaxStack - nQuantity;
           return pMatchItem;
         }
       }
+    }
 
-      pMatchItem = D2Common::INVENTORY::Inventory::INVENTORY_FindBackpackItemForStack(pInventory, pUnit, pMatchItem);
-    } while (true);
-
+    *pnStackOut = nMaxStack;
     return nullptr;
 }
 
