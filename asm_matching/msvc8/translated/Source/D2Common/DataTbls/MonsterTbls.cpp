@@ -71,54 +71,42 @@ static inline void FilterNameString(char * szText1, char * szText2) {
     szText2[3] = cChar;
 }
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 // Post-processes all MonStats entries after TXT load: for each monster resolves its base MonStats ID (fixing out-of-range back-references), then queries AnimData to compute and store the scaled walk-anim frame count (offset +0x26) and run-anim frame count (offset +0x28), clamped to 0x7FFF, accounting for Velocity/Run speed overrides from the base monster.
 void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize) {
-    int pAnimDataRecord;
-    uint32_t nScaledFrames;
-    uint32_t nBaseMonStatsId;
-    uint32_t nMonIdx = 0;
-    if (nMonStatsSize <= 0) {
-      return;
-    }
-
-    do {
-      D2AnimDataRecordStrc* pAnimData;
-      nBaseMonStatsId = (uint32_t)sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
-      if ((int)nBaseMonStatsId < 0 || (int)nBaseMonStatsId >= nMonStatsSize) {
-        sgtDataTable.pTxtMonStats[nMonIdx].BaseId = (short int)nMonIdx;
-        nBaseMonStatsId = nMonIdx;
+    for (int i = 0; i < nMonStatsSize; ++i) {
+      int nBaseId = sgtDataTable.pTxtMonStats[i].BaseId;
+      if (nBaseId < 0 || nBaseId >= nMonStatsSize) {
+        sgtDataTable.pTxtMonStats[i].BaseId = (short)i;
+        nBaseId = i;
       }
 
-      pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 2, 1, nullptr);
-      pAnimDataRecord = pAnimData->nAnimSpeed;
-      if (nBaseMonStatsId != nMonIdx && sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity > 0) {
-        pAnimDataRecord = (uint32_t)(sgtDataTable.pTxtMonStats[nMonIdx].Velocity * pAnimDataRecord) / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity;
+      D2AnimDataRecordStrc* pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseId, 2, 1, nullptr);
+      uint32_t nAnimSpeed = pAnimData->nAnimSpeed;
+      if (nBaseId != i && sgtDataTable.pTxtMonStats[nBaseId].Velocity > 0) {
+        nAnimSpeed = (uint32_t)(sgtDataTable.pTxtMonStats[i].Velocity * nAnimSpeed) / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseId].Velocity;
       }
 
-      nScaledFrames = pAnimDataRecord ? pAnimDataRecord : 0;
-      if (nScaledFrames >= 0x7fff) {
-        nScaledFrames = 0x7fff;
-      }
-
-      sgtDataTable.pTxtMonStats[nMonIdx].wWalkAnimSpeed = (short int)nScaledFrames;
-      if ((int)nMonIdx >= 0x19a) {
-        pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 0xf, 1, nullptr);
-        nScaledFrames = pAnimData->nAnimSpeed;
+      sgtDataTable.pTxtMonStats[i].wWalkAnimSpeed = (short)min(max(nAnimSpeed, 0U), 0x7fffU);
+      if (i >= 0x19a) {
+        pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseId, 0xf, 1, nullptr);
+        nAnimSpeed = pAnimData->nAnimSpeed;
       } else {
-        nScaledFrames = (int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
+        nAnimSpeed = (int)sgtDataTable.pTxtMonStats[nBaseId].wWalkAnimSpeed / 2;
       }
-      if (nBaseMonStatsId != nMonIdx && sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run > 0) {
-        nScaledFrames = (int)sgtDataTable.pTxtMonStats[nMonIdx].Run * nScaledFrames / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run;
-      }
-
-      nScaledFrames = nScaledFrames ? nScaledFrames : 0;
-      if (nScaledFrames >= 0x7fff) {
-        nScaledFrames = 0x7fff;
+      if (nBaseId != i && sgtDataTable.pTxtMonStats[nBaseId].Run > 0) {
+        nAnimSpeed = (int)sgtDataTable.pTxtMonStats[i].Run * nAnimSpeed / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseId].Run;
       }
 
-      sgtDataTable.pTxtMonStats[nMonIdx].wRunAnimSpeed = (short int)nScaledFrames;
-      nMonIdx++;
-    } while ((int)nMonIdx < nMonStatsSize);
+      sgtDataTable.pTxtMonStats[i].wRunAnimSpeed = (short)min(max(nAnimSpeed, 0U), 0x7fffU);
+    }
 }
 
 void __stdcall MONSTERTBLS_FreeTransformArrays() {
