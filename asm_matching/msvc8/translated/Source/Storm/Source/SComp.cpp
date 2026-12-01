@@ -655,7 +655,7 @@ static int __stdcall SCOMP_ZlibCompress(uint8_t * pDst, uint32_t * pnOutLen, uin
     sArena.nSize = 300000;
     zStream.zalloc = (z_alloc_func)SCOMP_ArenaAlloc;
     zStream.zfree = (z_free_func)SCOMP_ArenaFree;
-    int nErr = _3rdparty::zlib::deflate::deflateInit_(&zStream, nLevel, "1.1.3", 0x38);
+    int nErr = _3rdparty::zlib::deflate::deflateInit_(&zStream, nLevel, "1.1.3", (int)sizeof(z_stream));
     if (nErr != 0) {
       return nErr;
     }
@@ -719,7 +719,7 @@ static int __stdcall SCOMP_InflateZlibStackArena(uint32_t * pnOutLen, uint8_t * 
     zStream.opaque = &sArena;
     zStream.zalloc = (z_alloc_func)SCOMP_ArenaAlloc;
     zStream.zfree = (z_free_func)SCOMP_ArenaFree;
-    int nRetInit = _3rdparty::zlib::inflate::inflateInit_(&zStream, "1.1.3", 0x38);
+    int nRetInit = _3rdparty::zlib::inflate::inflateInit_(&zStream, "1.1.3", (int)sizeof(z_stream));
     if (nRetInit) {
       return nRetInit;
     }
