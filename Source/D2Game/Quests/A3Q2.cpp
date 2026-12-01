@@ -161,131 +161,101 @@ static void __fastcall Q19_SendQuestStatePacket(uint8_t bStateByte, D2QuestDataS
 // Q19_Callback_04 (Khalim's Will). Item-interaction handler fired when player handles a Khalim relic / assembled Khalim's Will. Gates on QUEST_AbleGoToAct3=Completed and quest not already Completed. Inspects which of the 4 relics (Flail 0x20316671, Eye 0x20796571, Brain 0x20726271, Heart 0x20726871) and the combined Khalim's Will (0x20326671) the player holds, plus sub-steps 0x02-0x07, then sends the appropriate Q19_SendQuestStatePacket message. Reads quest state only; no SetQuestState here.
 // 1.14d mac: 0022dc95
 void __fastcall Q19_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    ::SGAMEDATA* pGame;
-    pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer;
-    pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState;
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
-    /* GetQuestState(KhalimsWill, Completed): bail if Khalim's Will already finished
-                          */ if (!bQuestState) {
+    ::SGAMEDATA* pGame = pQuestArgs->pGame;
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed)) {
       return;
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
-    if (bQuestState) {
-      return;
-    }
-
-    uint32_t nItemCode;
-    nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget);
+    uint32_t nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget);
+    bool bNoStep05 = false;
+    bool bNoStep07 = false;
     D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x02);
     D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x03);
     D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x04);
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x05);
+    if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x05)) {
+      bNoStep05 = true;
+    }
     D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x06);
-    BOOL bStep07Set;
-    bStep07Set = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x07);
-    D2UnitStrc* pRelicItem;
-    pRelicItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20316671);
-    bool bHasKhalimsFlail;
-    bHasKhalimsFlail = pRelicItem != 0;
+    if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x07)) {
+      bNoStep07 = true;
+    }
+
+    bool bHasEye = false;
+    bool bHasHeart = false;
+    bool bHasBrain = false;
+    bool bHasFlail = false;
+    if (ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20316671)) {
+      bHasFlail = true;
+    }
     ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20326671);
-    pRelicItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20796571);
-    bool bHasKhalimsEye;
-    bHasKhalimsEye = pRelicItem != 0;
-    pRelicItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20726271);
-    bool bMissingKhalimsRib;
-    bMissingKhalimsRib = !pRelicItem;
-    pRelicItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20726871);
-    bool bHasKhalimsHeart;
-    bHasKhalimsHeart = !pRelicItem;
+    if (ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20796571)) {
+      bHasEye = true;
+    }
+    if (ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20726271)) {
+      bHasBrain = true;
+    }
+    if (ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20726871)) {
+      bHasHeart = true;
+    }
+
     if (nItemCode == 0x20326671) {
       if (pQuestData->nStateFlagPrev) {
         pQuestData->nStateFlagPrev = 7;
       }
 
-      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
-      if (bQuestState) {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed)) {
         return;
       }
-      if (bStep07Set) {
-        Q19_SendQuestStatePacket('\x06', pQuestData, pQuestArgs);
-        return;
-      }
-    } else {
-      uint8_t nQuestStateArg;
-      if (nItemCode != 0x20316671) {
-        if (nItemCode == 0x20796571) {
-          if (bMissingKhalimsRib) {
-            goto send_state2_no_brain;
-          }
-          if (bHasKhalimsFlail) {
-            if (bHasKhalimsHeart) {
-              Q19_SendQuestStatePacket('\x04', pQuestData, pQuestArgs);
-              return;
-            }
 
-            Q19_SendQuestStatePacket('\a', pQuestData, pQuestArgs);
-            return;
-          }
-        } else if (nItemCode == 0x20726871) {
-          if (bMissingKhalimsRib) {
-            goto send_state2_no_brain;
-          }
-          if (bHasKhalimsFlail) {
-            if (!bHasKhalimsEye) {
-              Q19_SendQuestStatePacket('\x01', pQuestData, pQuestArgs);
-              return;
-            }
-
-            Q19_SendQuestStatePacket('\a', pQuestData, pQuestArgs);
-            return;
-          }
-        } else {
-          if (nItemCode != 0x20726271) {
-            return;
-          }
-          if (bHasKhalimsHeart) {
-            goto send_state4_no_heart;
-          }
-          if (bHasKhalimsFlail) {
-            nQuestStateArg = '\x01';
-            if (bHasKhalimsEye) {
-              nQuestStateArg = '\a';
-            }
-
-            Q19_SendQuestStatePacket(nQuestStateArg, pQuestData, pQuestArgs);
-            return;
-          }
-        }
-
-        Q19_SendQuestStatePacket('\x03', pQuestData, pQuestArgs);
-        return;
+      if (bNoStep07) {
+        Q19_SendQuestStatePacket(5, pQuestData, pQuestArgs);
+      } else {
+        Q19_SendQuestStatePacket(6, pQuestData, pQuestArgs);
       }
-      if (!bHasKhalimsEye) {
-        Q19_SendQuestStatePacket('\x01', pQuestData, pQuestArgs);
-        return;
+    } else if (nItemCode == 0x20316671) {
+      if (!bHasEye) {
+        Q19_SendQuestStatePacket(1, pQuestData, pQuestArgs);
+      } else if (!bHasBrain) {
+        Q19_SendQuestStatePacket(2, pQuestData, pQuestArgs);
+      } else if (!bHasHeart) {
+        Q19_SendQuestStatePacket(4, pQuestData, pQuestArgs);
+      } else if (bNoStep05) {
+        Q19_SendQuestStatePacket(5, pQuestData, pQuestArgs);
+      } else {
+        Q19_SendQuestStatePacket(7, pQuestData, pQuestArgs);
       }
-      if (bMissingKhalimsRib) {
-        send_state2_no_brain:
-        Q19_SendQuestStatePacket('\x02', pQuestData, pQuestArgs);
-        return;
+    } else if (nItemCode == 0x20796571) {
+      if (!bHasBrain) {
+        Q19_SendQuestStatePacket(2, pQuestData, pQuestArgs);
+      } else if (!bHasFlail) {
+        Q19_SendQuestStatePacket(3, pQuestData, pQuestArgs);
+      } else if (!bHasHeart) {
+        Q19_SendQuestStatePacket(4, pQuestData, pQuestArgs);
+      } else {
+        Q19_SendQuestStatePacket(7, pQuestData, pQuestArgs);
       }
-      if (bHasKhalimsHeart) {
-        send_state4_no_heart:
-        Q19_SendQuestStatePacket('\x04', pQuestData, pQuestArgs);
-        return;
+    } else if (nItemCode == 0x20726871) {
+      if (!bHasBrain) {
+        Q19_SendQuestStatePacket(2, pQuestData, pQuestArgs);
+      } else if (!bHasFlail) {
+        Q19_SendQuestStatePacket(3, pQuestData, pQuestArgs);
+      } else if (!bHasEye) {
+        Q19_SendQuestStatePacket(1, pQuestData, pQuestArgs);
+      } else {
+        Q19_SendQuestStatePacket(7, pQuestData, pQuestArgs);
       }
-      if (bQuestState) {
-        Q19_SendQuestStatePacket('\a', pQuestData, pQuestArgs);
-        return;
+    } else if (nItemCode == 0x20726271) {
+      if (!bHasHeart) {
+        Q19_SendQuestStatePacket(4, pQuestData, pQuestArgs);
+      } else if (!bHasFlail) {
+        Q19_SendQuestStatePacket(3, pQuestData, pQuestArgs);
+      } else if (!bHasEye) {
+        Q19_SendQuestStatePacket(1, pQuestData, pQuestArgs);
+      } else {
+        Q19_SendQuestStatePacket(7, pQuestData, pQuestArgs);
       }
     }
-
-    Q19_SendQuestStatePacket('\x05', pQuestData, pQuestArgs);
 }
 
 // Q19_Callback_13 (Khalim's Will). Quest-load/refresh handler. If not Completed: if Step0x07 not set but Step0x02 set, sets in-memory StateFlag=2/prev=7 (mid-quest resume). Also resumes StateFlag=2 when the quest GUID player-bitmask is non-empty. Reads QuestRecord; mutates only in-memory StateFlag.

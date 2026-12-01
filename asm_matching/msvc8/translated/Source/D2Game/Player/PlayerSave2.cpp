@@ -901,32 +901,26 @@ static int32_t __stdcall PLAYERSAVE_CreateNewCharacter(D2ClientStrc * pSaveConte
 
 // Parses the .d2s save-file header during game join/load, validates it, and creates the player's server unit. Verifies the stored checksum (zeroing the checksum field before recomputing), the recorded file size, and the file-version range (0x5c-0x60); confirms the saved character name matches the client's. Applies CalculateGetFlags policy (may reject or return code 2 for a 'hardcore dead' / status-bit-1 file). Sets the client's class, weapon-swap flag, file flags, create time, and current act from the per-difficulty progress byte; recovers the map seed for single-player. Creates the UNIT_PLAYER unit (pOutUnit), links it to the client, sends the init-unit packet, and restores all 16 hotkeys plus the L/R and weapon-swap skill assignments and guild info. ppSaveFileHeader is advanced past the consumed header on success. Returns 0 on success, 2 to signal a status-bit case, or error codes 3-7.
 int32_t __fastcall PLAYERSAVE_ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * * ppSaveFileHeader, D2SaveFileHeaderStrc * pHeader, D2UnitStrc * * pOutUnit) {
-    int32_t nRecoverSeed;
-    uint16_t wCharStatusHigh;
-    uint32_t dwWeaponSwapRaw;
-    uint32_t nHand;
-    uint32_t nItemGUID;
-    eD2Skills nHeader;
-    uint32_t nHeader5;
     D2SaveFileHeaderStrc* pSaveFile = *ppSaveFileHeader;
-    *pOutUnit = 0;
+    *pOutUnit = nullptr;
     GAME::Clients::SetFileFlags(pClient, 0);
-    D2SaveFileHeaderStrc* pDVar1 = pSaveFile + 1;
-    if (pDVar1 > pHeader) {
+    D2SaveFileHeaderStrc* pNext = pSaveFile + 1;
+    if (pNext > pHeader) {
       return 4;
     }
 
-    uint32_t nFileChecksum = pSaveFile->dwChecksum; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
-    uint32_t nFileSize = (uint32_t)((intptr_t)pHeader - (intptr_t)pSaveFile);
+    uint32_t nFileSize = (uint32_t)((uint8_t*)pHeader - (uint8_t*)pSaveFile);
+    uint32_t nFileChecksum = pSaveFile->dwChecksum;
     pSaveFile->dwChecksum = 0;
-    uint32_t nStoredChecksum = Fog::Save::CalculateChecksum((uint8_t*)pSaveFile, nFileSize);
-    if (nStoredChecksum != nFileChecksum) {
+    if (Fog::Save::CalculateChecksum((uint8_t*)pSaveFile, nFileSize) != nFileChecksum) {
       return 6;
     }
+
     if (nFileSize != pSaveFile->nFileSize) {
       return 5;
     }
-    if (!(pSaveFile->dwFileVersion > 0x5b && pSaveFile->dwFileVersion <= 0x60)) {
+
+    if (pSaveFile->dwFileVersion <= 0x5b || pSaveFile->dwFileVersion > 0x60) {
       return 7;
     }
 
@@ -936,78 +930,74 @@ int32_t __fastcall PLAYERSAVE_ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2Cl
       return 3;
     }
 
-    int nResult = _stricmp(szClientName, pSaveFile->szCharacterName);
-    if (nResult) {
+    if (_stricmp(szClientName, pSaveFile->szCharacterName)) {
       return 7;
     }
 
-    nResult = CalculateGetFlags(pGame, (uint16_t)pSaveFile->dwCharacterStatus, pClient);
-    if (!nResult) {
-      uint8_t bVar2 = pSaveFile->nPlayerClassId;
-      if (bVar2 > 7) {
-        return 4;
-      }
-
-      GAME::Clients::SetClassOfClient(pClient, (uint32_t)bVar2);
-      uint32_t nCharStatus = pSaveFile->dwCharacterStatus;
-      if (nCharStatus & 1) {
-        pSaveFile->dwCharacterStatus = nCharStatus & -2;
-        GAME::Clients::SetFileFlags(pClient, (uint16_t)nCharStatus & 0xfffe);
-        *ppSaveFileHeader = pDVar1;
-        return 2;
-      }
-
-      GAME::Clients::SetWeaponSwap(pClient, pSaveFile->bWeaponSwapped & 1);
-      GAME::Clients::SetFileFlags(pClient, (int16_t)pSaveFile->dwCharacterStatus);
-      GAME::Clients::SetCreateTime(pClient, pSaveFile->nCreateTime);
-      nRecoverSeed = pSaveFile->pDifficulty[pGame->nDifficulty] & 0x80;
-      uint8_t nAct = pSaveFile->pDifficulty[pGame->nDifficulty] & 0x7f;
-      if (nAct >= 5) {
-        nAct = 0;
-      }
-
-      GAME::Clients::CLIENT_SetAct(pClient, nAct);
-      /* Recovering Map Seed in Single Player */ if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pGame->bInitSeed && nRecoverSeed) {
-        pGame->pInitSeed.nSeedLow = pSaveFile->nInitSeed;
-      }
-
-      D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, (uint32_t)bVar2, 0, 0, pGame, nullptr, 0, 0, 0);
-      *pOutUnit = pUnit;
-      PLAYERSAVE_LinkPlayerToUnit(pGame, pUnit, pClient);
-      D2ClientStrc* pClientLocal = pClient; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
-      UNIT::SUnitMsg::SERVER_SendInitUnitPacket(GAME::Clients::CLIENT_GetGame(pClient), *pOutUnit, pClientLocal);
-      D2SaveHotKeyStrc* pHotKey = pSaveFile->pHotKeys;
-      nResult = 0;
-      do {
-        PlayerSave2::SetHotkey(pHotKey, (uint32_t*)&nHeader5, &nHand, &nItemGUID);
-        GAME::Clients::SetGotkeyInfo(pClient, nResult, (uint16_t)nHeader5, (uint8_t)nHand, nItemGUID);
-        pHotKey++;
-        nResult++;
-      } while (nResult < 0x10);
-
-      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(*pOutUnit);
-      if (!pPlayerData) {
-        return 4;
-      }
-
-      PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pLeftHand, (uint32_t*)&nHeader, &nHand, &nItemGUID);
-      pPlayerData->eLeftSkillId = nHeader;
-      pPlayerData->nLeftSkillOwnerGUID = nItemGUID;
-      PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pRightHand, (uint32_t*)&nHeader, &nHand, &nItemGUID);
-      pPlayerData->eRightSkillId = nHeader;
-      pPlayerData->nRightSkillOwnerGUID = nItemGUID;
-      PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pLeftSwapHand, (uint32_t*)&nHeader, &nHand, &nItemGUID);
-      pPlayerData->eSwitchLeftSkillId = nHeader;
-      pPlayerData->nSwitchLeftSkillOwnerGUID = nItemGUID;
-      PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pRightSwapHand, (uint32_t*)&nHeader, &nHand, &nItemGUID);
-      pPlayerData->eSwitchRightSkillId = nHeader;
-      pPlayerData->nSwitchRightSkillOwnerGUID = nItemGUID;
-      GAME::Clients::SetGuildInfo(pClient, pSaveFile->nGuildInfo[0], '\0', '\0');
-      *ppSaveFileHeader = pDVar1;
-      return 0;
+    int nResult = CalculateGetFlags(pGame, (uint16_t)pSaveFile->dwCharacterStatus, pClient);
+    if (nResult) {
+      return nResult;
     }
 
-    return nResult;
+    if (pSaveFile->nPlayerClassId > 7) {
+      return 4;
+    }
+
+    int nClass = pSaveFile->nPlayerClassId;
+    GAME::Clients::SetClassOfClient(pClient, nClass);
+    if (pSaveFile->dwCharacterStatus & 1) {
+      pSaveFile->dwCharacterStatus &= ~1;
+      GAME::Clients::SetFileFlags(pClient, (int16_t)pSaveFile->dwCharacterStatus);
+      *ppSaveFileHeader = pNext;
+      return 2;
+    }
+
+    GAME::Clients::SetWeaponSwap(pClient, pSaveFile->bWeaponSwapped & 1);
+    GAME::Clients::SetFileFlags(pClient, (int16_t)pSaveFile->dwCharacterStatus);
+    GAME::Clients::SetCreateTime(pClient, pSaveFile->nCreateTime);
+    uint8_t nDifficultyAct = pSaveFile->pDifficulty[pGame->nDifficulty];
+    int bRecoverSeed = nDifficultyAct & 0x80;
+    uint8_t nAct = nDifficultyAct & 0x7f;
+    if (nAct >= 5) {
+      nAct = 0;
+    }
+
+    GAME::Clients::CLIENT_SetAct(pClient, nAct);
+    if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pGame->bInitSeed && bRecoverSeed) {
+      pGame->pInitSeed.nSeedLow = pSaveFile->nInitSeed;
+    }
+
+    *pOutUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClass, 0, 0, pGame, nullptr, 0, 0, 0);
+    PLAYERSAVE_LinkPlayerToUnit(pGame, *pOutUnit, pClient);
+    UNIT::SUnitMsg::SERVER_SendInitUnitPacket(GAME::Clients::CLIENT_GetGame(pClient), *pOutUnit, pClient);
+    uint32_t nSkillId;
+    uint32_t nHand;
+    uint32_t nItemGUID;
+    for (int i = 0; i < 16; ++i) {
+      PlayerSave2::SetHotkey(&pSaveFile->pHotKeys[i], &nSkillId, &nHand, &nItemGUID);
+      GAME::Clients::SetGotkeyInfo(pClient, i, nSkillId, nHand, nItemGUID);
+    }
+
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(*pOutUnit);
+    if (!pPlayerData) {
+      return 4;
+    }
+
+    PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pLeftHand, &nSkillId, &nHand, &nItemGUID);
+    pPlayerData->eLeftSkillId = (eD2Skills)nSkillId;
+    pPlayerData->nLeftSkillOwnerGUID = nItemGUID;
+    PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pRightHand, &nSkillId, &nHand, &nItemGUID);
+    pPlayerData->eRightSkillId = (eD2Skills)nSkillId;
+    pPlayerData->nRightSkillOwnerGUID = nItemGUID;
+    PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pLeftSwapHand, &nSkillId, &nHand, &nItemGUID);
+    pPlayerData->eSwitchLeftSkillId = (eD2Skills)nSkillId;
+    pPlayerData->nSwitchLeftSkillOwnerGUID = nItemGUID;
+    PlayerSave2::SetHotkey((D2SaveHotKeyStrc*)&pSaveFile->pRightSwapHand, &nSkillId, &nHand, &nItemGUID);
+    pPlayerData->eSwitchRightSkillId = (eD2Skills)nSkillId;
+    pPlayerData->nSwitchRightSkillOwnerGUID = nItemGUID;
+    GAME::Clients::SetGuildInfo(pClient, pSaveFile->nGuildInfo[0], 0, 0);
+    *ppSaveFileHeader = pNext;
+    return 0;
 }
 
 // 1.14d mac: 0020c4ec
@@ -1488,90 +1478,52 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
 // Deserializes the Iron Golem item (and its socketed items) from the save stream. Reads the golem's base item via ITEM_CreateFromSaveData, then iterates usedSockets to read and socket each child item via PutItemInItem. Validates the runeword flag on completion. Returns 1 on success, 0 on any parse/create failure; advances *ppReadPos and writes *ppGolemItem.
 // 1.14d mac: 0020d05f
 BOOL __fastcall CreateItemIronGolemItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * * ppGolemItem, uint8_t * * ppReadPos, uint8_t * nEndOffset, uint32_t nVersion) {
-    // Frame slots -28..-8 are ONE object: &nPutItemResult is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t nPutItemResult;
-      int nUsedSockets;
-      D2UnitStrc* pOwnerUnit;
-      CreateItemIronGolemItem_Slotm10 uSlot10;
-      D2UnitStrc* pGolemItem;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    BOOL _bPutResult;
-    bool bPutResult;
-    eD2ItemFlag eItemFlags;
-    D2UnitStrc* pSocketedItem;
-    D2UnitDataItemDetailsStrc sItemDetails;
-    int32_t bSocketMode;
-    DWORD dwSocketedItemGUID;
-    int32_t nSocketBodyLoc;
-    int32_t nSocketSlotX;
-    int32_t nSocketSlotY;
-    int32_t* pInvDummy;
     uint8_t* pReadPos = *ppReadPos;
-    uint32_t nBytesConsumed = (intptr_t)nEndOffset - (intptr_t)pReadPos;
-    *ppGolemItem = 0;
-    __frame0.pOwnerUnit = pUnit;
-    D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pReadPos, nBytesConsumed, 1, &sItemDetails, nVersion);
+    *ppGolemItem = nullptr;
+    uint32_t nSize = (uint32_t)(nEndOffset - pReadPos);
+    D2UnitDataItemDetailsStrc sItemDetails;
+    D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pReadPos, nSize, 1, &sItemDetails, nVersion);
     if (sItemDetails.classId == -1) {
-      return 0;
+      return FALSE;
     }
 
-    __frame0.uSlot10.pCreatedItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pReadPos, nBytesConsumed, 1, &sItemDetails, (int*)&nBytesConsumed, nVersion);
-    if (!__frame0.uSlot10.pCreatedItem) {
-      return 0;
+    D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pReadPos, nSize, 1, &sItemDetails, (int*)&nSize, nVersion);
+    if (!pItem) {
+      return FALSE;
     }
 
-    pReadPos += nBytesConsumed;
-    GAME::Task::TASK_Nop(__frame0.uSlot10.pCreatedItem);
-    __frame0.nUsedSockets = sItemDetails.usedSockets;
-    __frame0.pGolemItem = __frame0.uSlot10.pCreatedItem;
-    __frame0.uSlot10.nSocketIdx = 0;
-    if ((int)sItemDetails.usedSockets > 0) {
-      do {
-        nBytesConsumed = (intptr_t)nEndOffset - (intptr_t)pReadPos;
-        D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pReadPos, nBytesConsumed, 1, &sItemDetails, nVersion);
-        pSocketedItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pReadPos, nBytesConsumed, 1, &sItemDetails, (int*)&nBytesConsumed, nVersion);
-        if (!pSocketedItem) {
-          UNIT::SUnit::FreeServerUnit(pGame, __frame0.pGolemItem);
-          return 0;
-        }
+    pReadPos += nSize;
+    GAME::Task::TASK_Nop(pItem);
+    int nUsedSockets = sItemDetails.usedSockets;
+    D2UnitStrc* pGolemItem = pItem;
+    for (int i = 0; i < nUsedSockets; ++i) {
+      nSize = (uint32_t)(nEndOffset - pReadPos);
+      D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pReadPos, nSize, 1, &sItemDetails, nVersion);
+      pItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pReadPos, nSize, 1, &sItemDetails, (int*)&nSize, nVersion);
+      if (!pItem) {
+        UNIT::SUnit::FreeServerUnit(pGame, pGolemItem);
+        return FALSE;
+      }
 
-        pReadPos += nBytesConsumed;
-        GAME::Task::TASK_Nop(pSocketedItem);
-        D2Common::Units::ChangeAnimMode(pSocketedItem, 4);
-        dwSocketedItemGUID = pSocketedItem->nUnitGUID;
-        nSocketSlotY = 0;
-        nSocketSlotX = 0;
-        bSocketMode = 1;
-        nSocketBodyLoc = 0;
-        pInvDummy = &__frame0.nPutItemResult;
-        _bPutResult = ITEMS::ItemMode::PutItemInItem(pGame, __frame0.pOwnerUnit, dwSocketedItemGUID, D2Common::Units::GetGUID(__frame0.pGolemItem), pInvDummy, nSocketBodyLoc, bSocketMode, nSocketSlotX, nSocketSlotY);
-        if (!_bPutResult) {
-          UNIT::SUnit::FreeServerUnit(pGame, __frame0.pGolemItem);
-          return 0;
-        }
-
-        __frame0.uSlot10.nSocketIdx++;
-      } while (__frame0.uSlot10.nSocketIdx < __frame0.nUsedSockets);
-    }
-
-    eItemFlags = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(__frame0.pGolemItem);
-    pSocketedItem = __frame0.pGolemItem;
-    if ((eItemFlags & ITEMFLAG_RUNEWORD) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      D2RuneTableStrc* pRuneword;
-      pRuneword = D2Common::ITEMS::Items::CalculateRunewordByItem(__frame0.pGolemItem);
-      if (!pRuneword) {
-        ITEMS::ItemMode::ITEM_RemoveItemFromCurrentLocation(pGame, __frame0.pOwnerUnit, pSocketedItem);
-        __frame0.pGolemItem = 0;
+      pReadPos += nSize;
+      GAME::Task::TASK_Nop(pItem);
+      D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
+      DWORD dwSocketedGUID = pItem->nUnitGUID;
+      int32_t nPutResult;
+      if (!ITEMS::ItemMode::PutItemInItem(pGame, pUnit, dwSocketedGUID, D2Common::Units::GetGUID(pGolemItem), &nPutResult, 0, 1, 0, 0)) {
+        UNIT::SUnit::FreeServerUnit(pGame, pGolemItem);
+        return FALSE;
       }
     }
 
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pGolemItem) & ITEMFLAG_RUNEWORD && !D2Common::ITEMS::Items::CalculateRunewordByItem(pGolemItem)) {
+      ITEMS::ItemMode::ITEM_RemoveItemFromCurrentLocation(pGame, pUnit, pGolemItem);
+      pGolemItem = nullptr;
+    }
+
     *ppReadPos = pReadPos;
-    *ppGolemItem = __frame0.pGolemItem;
-    return 1;
+    *ppGolemItem = pGolemItem;
+    return TRUE;
 }
 
 // Restores an Iron Golem from save (expansion-only, magic 0x666b). Reads the sacrificed item from the buffer via CreateItemIronGolemItem, equips it as the current skill, marks the golem for update, and registers its GUID on the client. If the golem byte is 0 (no golem), skips creation silently. Returns 0x17 on failure.
