@@ -61,7 +61,7 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 
 namespace D2Win { namespace Src { namespace D2WinEditBox {
 
-uint32_t __fastcall D2WINEDITBOX_GetTextLength(uint16_t * pwChar) {
+inline uint32_t __fastcall D2WINEDITBOX_GetTextLength(uint16_t * pwChar) {
     if (*pwChar < 0x100) {
       return (uint32_t)(*pwChar == 0xff);
     }
