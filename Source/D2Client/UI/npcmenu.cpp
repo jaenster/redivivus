@@ -3710,6 +3710,22 @@ void __stdcall NPCMENU_RandomizeAllNpcDialogs() {
     gNpcMenuState.bRandomDialogSeed = 1;
 }
 
+// Sets the NPC interface state.
+static void NPCMENU_SetUiState(eD2NpcUiState eState) {
+    gNpcMenuState.eNpcUiState = eState;
+}
+
+// The message is not among those already shown in this conversation.
+static inline bool NPCMENU_IsMessageUnhandled(uint16_t nMsgType) {
+    for (int i = 0; i < gNpcMenuState.nScrollMessageHead; i++) {
+      if ((uint16_t)gNpcMenuState.aHandledMessageIds[i] == nMsgType) {
+        return false;
+      }
+    }
+
+    return true;
+}
+
 // 1.14d mac: 000c5302
 uint16_t __fastcall NPCMENU_FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
     // Static local variables (originally global data)
@@ -3728,18 +3744,8 @@ uint16_t __fastcall NPCMENU_FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
       if (nMsgType == 0xffff) {
         return 0xffff;
       }
-      if (nMsgType != (uint16_t)nMsgTypeToFind) {
-        BOOL bHandled = FALSE;
-        for (int i = 0; i < gNpcMenuState.nScrollMessageHead; i++) {
-          if ((uint16_t)gNpcMenuState.aHandledMessageIds[i] == nMsgType) {
-            bHandled = TRUE;
-            break;
-          }
-        }
-
-        if (!bHandled) {
-          return nMsgType;
-        }
+      if (nMsgType != (uint16_t)nMsgTypeToFind && NPCMENU_IsMessageUnhandled(nMsgType)) {
+        return nMsgType;
       }
     }
 }
@@ -7541,6 +7547,8 @@ void StaticInit_gNpcMenuConfirmDialogStrings() {
     }
 }
 
+static void * keep_004b17d0 = (0 ? (NPCMENU_SetUiState(*(eD2NpcUiState *)0), (void *)0) : (void *)0);
+static void * keep_004b1800 = (0 ? (NPCMENU_IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
 static void * keep_004b1f60 = (0 ? (NPCMENU_IsItemIdentified(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b21c0 = (0 ? (NPCMENU_RemoveRowOptionSlot2(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004b21e0 = (0 ? (NPCMENU_RemoveRowOptionSlot3(*(int *)0), (void *)0) : (void *)0);

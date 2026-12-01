@@ -1043,6 +1043,17 @@ static int32_t __fastcall QUESTLOG_FindQuestIndexById(int32_t nQuestId) {
     return -1;
 }
 
+// The quest table row of a quest, or -1.
+static inline int32_t QUESTLOG_FindQuestIndexByQuestId(int32_t nQuestId) {
+    for (int nIndex = 0; nIndex < 41; nIndex++) {
+      if (gaQuestInfoTable[nIndex].nQuestId == nQuestId) {
+        return nIndex;
+      }
+    }
+
+    return -1;
+}
+
 // Populates quest log entry description text based on quest state. Scans gQuestIconsPerActTable to identify act, reads quest completion/reward/step states via GetQuestState, and formats locale strings based on 20+ quest-specific branches. For Den of Evil (quest 0xe82), appends monster count to description using a 10-wchar buffer and sprintf("%d"). Handles special cases: Prison of Ice step 8/9, Arcane Sanctuary completion, Betrayal of Haggorath step 4, and singleplayer vs multiplayer text variants.
 // 1.14d mac: 000d6e1a
 static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
@@ -1052,13 +1063,7 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     pEntry->bStepAdvanced = 0;
     pEntry->bHasDescription = 0;
 
-    int nIndex = -1;
-    for (int i = 0; i < 41; i++) {
-      if (gaQuestInfoTable[i].nQuestId == pEntry->eQuestId) {
-        nIndex = i;
-        break;
-      }
-    }
+    int nIndex = QUESTLOG_FindQuestIndexByQuestId(pEntry->eQuestId);
 
     if (nIndex == -1) {
       pEntry->nDisplayState = 2;
@@ -2048,6 +2053,17 @@ void __stdcall QUESTLOG_ResetQuestSelections() {
     gQuestLogSelectedQuestByAct[4] = -1;
 }
 
+// The quest behind a quest-log icon, or QUEST_ActIntroduced for none.
+static eD2Quests QUESTLOG_GetQuestIdByIcon(int32_t nQuestIconIndex) {
+    for (uint32_t i = 0; i < 0x29; ++i) {
+      if (gaQuestInfoTable[i].nStringIndex == nQuestIconIndex) {
+        return (eD2Quests)gaQuestInfoTable[i].nQuestId;
+      }
+    }
+
+    return QUEST_ActIntroduced;
+}
+
 // 1.14d mac: 000d8d5d
 void __stdcall QUESTLOG_PlayLevelUpCinematic() {
     if (gQuestLog.bQuestLogLevelUpCinematicPlayed != '\0') {
@@ -2844,5 +2860,8 @@ void __stdcall QUESTLOG_ClearOpenState1() {
     }
 }
 #endif
+
+static void * keep_004a1930 = (0 ? (QUESTLOG_FindQuestIndexByQuestId(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a3070 = (0 ? (QUESTLOG_GetQuestIdByIcon(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::QuestLog
