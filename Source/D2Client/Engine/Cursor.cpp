@@ -607,6 +607,8 @@ void __stdcall UI_HandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
 }
 
+static void * keep_00467ee0 = (0 ? (CURSOR_SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);
+
 } // namespace D2Client::Cursor
 
 #if !defined(_WIN32) && D2_OS_MAC
@@ -632,8 +634,6 @@ void __stdcall CURSOR_SetOverrideValueAndClear(int nValue) {
     gnCursorOverrideClear = (nValue == 0);
     gnCursorInitialized = nValue;
 }
-
-static void * keep_00467ee0 = (0 ? (CURSOR_SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Cursor
 #endif

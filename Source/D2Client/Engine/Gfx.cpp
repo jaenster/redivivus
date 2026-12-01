@@ -1106,14 +1106,14 @@ static uint32_t GFX_LoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) 
 }
 
 // Clears the loaded flag of each of a player's twenty component modes.
-static inline void GFX_ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void GFX_ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
     for (uint32_t nComponent = 0; nComponent < 0x14; nComponent++) {
       GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
 }
 
 // The same for a monster's sixteen modes.
-static inline void GFX_ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void GFX_ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 0x10; nComponent++) {
       GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
@@ -1150,7 +1150,7 @@ static void __stdcall GFX_FreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitS
 }
 
 // The same for an object's eight modes.
-static inline void GFX_ClearObjectGfxComponents(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void GFX_ClearObjectGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 8; nComponent++) {
       GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\0');
     }

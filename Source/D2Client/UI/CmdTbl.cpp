@@ -2176,6 +2176,8 @@ void StaticInit_gwKeyNameBuffer() {
     gwKeyNameBuffer[3] = L'\0';
 }
 
+static void * keep_00469a50 = (0 ? (CMD_LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
+
 } // namespace D2Client::UI::CmdTbl
 
 #if !defined(_WIN32) && D2_OS_MAC
@@ -2185,8 +2187,6 @@ namespace D2Client::UI::CmdTbl {
 void CMD_DisableKeyConfigMode() {
     CMD_ToggleKeyConfigMode(0, 0);
 }
-
-static void * keep_00469a50 = (0 ? (CMD_LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::CmdTbl
 #endif
