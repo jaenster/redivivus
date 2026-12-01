@@ -886,6 +886,8 @@ set(D2_MODULE_D2Direct3D_UNITS
     Source/D2Direct3D/Src/d3dSprite.cpp  # 006b5b10, 1 run
     Source/D2Direct3D/Src/d3dEngine.cpp  # 006b72a0, 1 run
     Source/D2Direct3D/Src/d3dWall.cpp  # 006b7f20, 1 run
+    Source/D2Direct3D/Src/d3dVertex.cpp  # 006b96c0, 1 run
+    Source/D2Direct3D/Src/d3dPerspective.cpp  # 006b97d0, 1 run
     Source/D2Direct3D/Src/d3dSmack.cpp  # 006b9a10, 1 run
     Source/D2Direct3D/Src/d3dTextureCache.cpp  # 006ba420, 1 run
     Source/D2Direct3D/Src/d3dSubtileCache.cpp  # 006ba9a0, 1 run

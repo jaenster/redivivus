@@ -393,30 +393,34 @@ int32_t __stdcall DRLGROOM_GetRoomShape(D2RoomStrc * pRoom, int32_t nMode) {
       exit(-1);
     }
 
-    int nLeft = pRoom->sCoords.sTileRect.left;
-    int nRight = pRoom->sCoords.sTileRect.right + nLeft;
-    if (nLeft > nRight) {
+    // The original compares the room's tile rect with itself (the second room is never read).
+    D2DrlgRoomCoordsStrc* pFirst = &pRoom->sCoords;
+    D2DrlgRoomCoordsStrc* pSecond = &pRoom->sCoords;
+    int nX2 = pSecond->sTileRect.left;
+    int nX1 = pFirst->sTileRect.left;
+    if (nX1 > nX2 + pSecond->sTileRect.right) {
       return 0;
     }
-
-    int nRightEdge = pRoom->sCoords.sTileRect.right + nLeft;
-    if (nRightEdge < nLeft) {
+    if (nX1 + pFirst->sTileRect.right < nX2) {
       return 0;
     }
-
-    int nTop = pRoom->sCoords.sTileRect.top;
-    int nTopPlusHeight = pRoom->sCoords.sTileRect.bottom + nTop;
-    if (nTop > nTopPlusHeight || pRoom->sCoords.sTileRect.bottom + nTop < nTop) {
+    int nY2 = pSecond->sTileRect.top;
+    if (pFirst->sTileRect.top > nY2 + pSecond->sTileRect.bottom) {
       return 0;
     }
-    if (nLeft == nRight) {
+    if (pFirst->sTileRect.top + pFirst->sTileRect.bottom < nY2) {
+      return 0;
+    }
+    if (nX1 == nX2 + pSecond->sTileRect.right) {
       return 1;
     }
-    if (nRightEdge == nLeft) {
+    if (nX1 + pFirst->sTileRect.right == nX2) {
       return 2;
     }
-
-    return nTop != nTopPlusHeight ? 4 : 3;
+    if (pFirst->sTileRect.top == nY2 + pSecond->sTileRect.bottom) {
+      return 3;
+    }
+    return 4;
 }
 
 D2RoomStrc * __stdcall FindRoomByTileCoordinates(D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY) {

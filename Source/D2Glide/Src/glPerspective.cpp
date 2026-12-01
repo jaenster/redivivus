@@ -249,4 +249,71 @@ void __stdcall RENDERER_GLIDE_FreePerspectiveLUT() {
     gpPerspectiveLookupTable = 0;
 }
 
+
+void __stdcall RENDERER_GLIDE_BuildPerspectiveLUT() {
+    int32_t* pLutEntry = gpPerspectiveLookupTable;
+    int nZ = -0x1000;
+    for (int i = 0; i < 0x2000; i++) {
+      int nClampedZ;
+      if (nZ > -2999 && nZ < 2999) {
+        nClampedZ = nZ;
+      } else if (nZ <= -2999) {
+        nClampedZ = -2999;
+      } else {
+        nClampedZ = 2999;
+      }
+      pLutEntry[i] = (int32_t)(0x2ee000 / (nClampedZ - 3000));
+      nZ++;
+    }
+
+    gnGlidePerspectiveScale = 0x100;
+}
+
+BOOL __stdcall RENDERER_GLIDE_IsPerspectiveEnabled() {
+    if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
+      return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
+    }
+
+    return 0;
+}
+
+void __fastcall SetPerspectiveScale(int32_t nScaleX, int32_t nScaleY) {
+    gnGlidePerspectiveOriginX = nScaleX;
+    gnGlidePerspectiveOriginY = nScaleY;
+}
+
+void __fastcall AdjustPerspectivePosition(int32_t nPosX, int32_t nPosY, int32_t nBais, int * pXAdjust, int * pYAdjust) {
+    int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
+    int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
+    int nDepth = (nDeltaY + nDeltaX) * 0x2d4;
+    int nHeight = nBais * 0x4cc;
+    int nPerspScale = gpPerspectiveLookupTable[((nDepth * 0x376 + nHeight * 0x200) >> 0x14) - 0x1000 & 0x1fff];
+    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
+    *pYAdjust = ((nHeight * 0x376 - nDepth * 0x200 >> 10) * nPerspScale >> 0x14) - 0x20 + RENDERER_nWindowHeight / 2;
+}
+
+void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
+    int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
+    int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
+    int nPerspScale = nDeltaY + nDeltaX;
+    int nLookupIdx = nPerspScale * 0x9c9b8 >> 0x14;
+    int nPerspFactor = gpPerspectiveLookupTable[nLookupIdx - 0x1000U & 0x1fff];
+    int nScaledDepth = nPerspScale * -0x5a800 >> 10;
+    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspFactor * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
+    int32_t* pLookupTable = gpPerspectiveLookupTable;
+    nPerspScale = nPerspFactor * nScaledDepth >> 0x14;
+    *pYAdjust = RENDERER_nWindowHeight / 2 - 0x10 + nPerspScale;
+    nPerspScale -= (nScaledDepth + 0x37400) * pLookupTable[nLookupIdx - 0xf80U & 0x1fff] >> 0x14;
+    if (bOrder) {
+      gnGlidePerspectiveScale = nPerspScale * 0x4cc >> 10;
+      return;
+    }
+
+    gnGlidePerspectiveScale = nPerspScale * 0x466 >> 10;
+}
+
+void __fastcall SetDefaultPerspectiveFactor() {
+    gnGlidePerspectiveScale = 0x100;
+}
+
 } // namespace D2Glide::Renderer::Glide

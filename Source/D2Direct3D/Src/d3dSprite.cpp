@@ -769,101 +769,110 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPos
     RENDERER_DIRECT3D_DrawPalettedQuad(&spriteInfo, nPosX, nPosY, -1, 0, nAlpha, 0);
 }
 
-static BOOL __fastcall RENDERER_D3D_ClipSpriteToRect(D2RenderClipOutStrc * pClipResult, int * pSpriteInfo, int nPosX, int nPosY, uint32_t * pClipRect) {
-    int nSpriteLeft = nPosX + pSpriteInfo[3];
-    int nSpriteW = pSpriteInfo[1];
-    int nSpriteTop = nPosY + pSpriteInfo[4];
-    int nSpriteH = pSpriteInfo[2];
-    pClipResult->nDrawHeight = nSpriteH;
-    pClipResult->nSkipLeft = 0;
-    pClipResult->nDrawWidth = nSpriteW;
-    pClipResult->nSkipTop = 0;
-    uint32_t uClipTop = (int)*pClipRect <= 0 ? 0 : *pClipRect;
-    uint32_t uClipLeft = RENDERER_nWindowWidth;
-    if ((int)pClipRect[1] < RENDERER_nWindowWidth) {
-      uClipLeft = pClipRect[1];
-    }
-    if (!((int)uClipTop <= (int)uClipLeft && nSpriteLeft < (int)uClipLeft && nSpriteW + nSpriteLeft >= (int)uClipTop)) {
-      return 1;
+#ifndef D2_DEFINED_D2GfxCropRectStrc
+#define D2_DEFINED_D2GfxCropRectStrc
+// The crop rectangle DrawClippedImage receives from D2gfx.
+struct D2GfxCropRectStrc {
+    /* 0x00 */ int32_t nLeft;
+    /* 0x04 */ int32_t nRight;
+    /* 0x08 */ int32_t nTop;
+    /* 0x0C */ int32_t nBottom;
+};
+#endif // D2_DEFINED_D2GfxCropRectStrc
+
+static BOOL __stdcall RENDERER_D3D_ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClip) {
+    nPosX += pSpriteInfo->nOffsetX;
+    int nWidth = pSpriteInfo->nWidth;
+    int nHeight = pSpriteInfo->nHeight;
+    nPosY += pSpriteInfo->nOffsetY;
+
+    pClip->nSkipLeft = 0;
+    pClip->nDrawWidth = nWidth;
+    pClip->nSkipTop = 0;
+    pClip->nDrawHeight = nHeight;
+
+    int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
+    int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
+    if (nLeft > nRight || nPosX >= nRight || nPosX + nWidth < nLeft) {
+        return TRUE;
     }
 
-    uint32_t uClipRight = (int)(pClipRect[2] + 2) <= 0 ? 0 : pClipRect[2] + 2;
-    uint32_t uClipBottom = RENDERER_nWindowHeight;
-    if ((int)pClipRect[3] < RENDERER_nWindowHeight) {
-      uClipBottom = pClipRect[3];
-    }
-    if (!((int)uClipRight <= (int)uClipBottom && nSpriteTop >= (int)uClipRight && nSpriteTop - nSpriteH <= (int)uClipBottom)) {
-      return 1;
-    }
-    if (!(nSpriteLeft < (int)uClipTop)) {
-      pClipResult->nSkipLeft = 0;
-    } else {
-      pClipResult->nSkipLeft = uClipTop - nSpriteLeft;
-    }
-    if (nSpriteW + nSpriteLeft < (int)uClipLeft) {
-      pClipResult->nDrawWidth = nSpriteW - pClipResult->nSkipLeft;
-    } else {
-      pClipResult->nDrawWidth = uClipLeft - pClipResult->nSkipLeft - nSpriteLeft;
-    }
-    if (!(nSpriteTop > (int)uClipBottom)) {
-      pClipResult->nSkipTop = 0;
-    } else {
-      pClipResult->nSkipTop = nSpriteTop - uClipBottom - 1;
-    }
-    if (!(nSpriteTop - nSpriteH < (int)uClipRight)) {
-      pClipResult->nDrawHeight = nSpriteH - pClipResult->nSkipTop;
-    } else {
-      pClipResult->nDrawHeight = nSpriteTop - pClipResult->nSkipTop - uClipRight + 1;
-    }
-    if (!(pClipResult->nDrawHeight > 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
-      exit(-1);
+    int nTop = pCropRect->nTop + 2 > 0 ? pCropRect->nTop + 2 : 0;
+    int nBottom = pCropRect->nBottom < RENDERER_nWindowHeight ? pCropRect->nBottom : RENDERER_nWindowHeight;
+    if (nTop > nBottom || nPosY < nTop || nPosY - nHeight > nBottom) {
+        return TRUE;
     }
 
-    return 0;
-    return 1;
+    if (nPosX >= nLeft) {
+        pClip->nSkipLeft = 0;
+    } else {
+        pClip->nSkipLeft = nLeft - nPosX;
+    }
+
+    if (nPosX + nWidth < nRight) {
+        pClip->nDrawWidth = nWidth - pClip->nSkipLeft;
+    } else {
+        pClip->nDrawWidth = nRight - pClip->nSkipLeft - nPosX;
+    }
+
+    if (nPosY <= nBottom) {
+        pClip->nSkipTop = 0;
+    } else {
+        pClip->nSkipTop = nPosY - nBottom - 1;
+    }
+
+    if (nPosY - nHeight >= nTop) {
+        pClip->nDrawHeight = nHeight - pClip->nSkipTop;
+    } else {
+        pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
+    }
+
+    if (pClip->nDrawHeight <= 0) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
+        exit(-1);
+    }
+    return FALSE;
 }
 
 void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, void * pCropRect, int nDrawMode) {
-    int nTexel;
     D2D3DSpriteInfoStrc spriteInfo;
     D2RenderClipOutStrc sClip;
+
     uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
-    BOOL nResult = RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo);
-    if (!nResult) {
-      return;
+    if (!RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo)) {
+        return;
     }
 
     RENDERER_D3D_CalculateTextureSize(&spriteInfo);
-    int32_t bTextureUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, nullptr, 0, 1);
-    if (!bTextureUploaded) {
-      return;
+    if (!RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, nullptr, 0, 1)) {
+        return;
     }
 
-    nResult = RENDERER_D3D_ClipSpriteToRect(&sClip, (int*)&spriteInfo, nPosX, nPosY, (uint32_t*)pCropRect);
-    if (nResult) {
-      return;
+    if (RENDERER_D3D_ClipSpriteToRect(&spriteInfo, nPosX, nPosY, (const D2GfxCropRectStrc*)pCropRect, &sClip)) {
+        return;
     }
+
+    float fRowScale = 1.0f / (float)spriteInfo.nTexHeight;
+    float fColumnScale = 1.0f / (float)spriteInfo.nTexWidth;
     if (sClip.nSkipTop) {
-      nTexel = spriteInfo.nTexHeight - sClip.nDrawHeight - sClip.nSkipTop;
-      nPosY -= sClip.nSkipTop;
-      spriteInfo.fV1 = 1.0 / (float)spriteInfo.nTexHeight * (float)(spriteInfo.nTexHeight - sClip.nSkipTop);
+        spriteInfo.fV0 = (float)(spriteInfo.nTexHeight - sClip.nDrawHeight - sClip.nSkipTop) * fRowScale;
+        nPosY -= sClip.nSkipTop;
+        spriteInfo.fV1 = (float)(spriteInfo.nTexHeight - sClip.nSkipTop) * fRowScale;
     } else {
-      nTexel = spriteInfo.nTexHeight - sClip.nDrawHeight;
+        spriteInfo.fV0 = (float)(spriteInfo.nTexHeight - sClip.nDrawHeight) * fRowScale;
     }
-
-    spriteInfo.fV0 = 1.0 / (float)spriteInfo.nTexHeight * (float)nTexel;
     spriteInfo.nTexHeight = sClip.nDrawHeight;
-    nTexel = sClip.nDrawWidth;
-    if (sClip.nSkipLeft) {
-      nPosX += sClip.nSkipLeft;
-      spriteInfo.fU0 = 1.0 / (float)spriteInfo.nTexWidth * (float)sClip.nSkipLeft;
-      nTexel = sClip.nDrawWidth + sClip.nSkipLeft;
-    }
 
-    spriteInfo.fU1 = 1.0 / (float)spriteInfo.nTexWidth * (float)nTexel;
+    if (sClip.nSkipLeft) {
+        nPosX += sClip.nSkipLeft;
+        spriteInfo.fU0 = (float)sClip.nSkipLeft * fColumnScale;
+        spriteInfo.fU1 = (float)(sClip.nSkipLeft + sClip.nDrawWidth) * fColumnScale;
+    } else {
+        spriteInfo.fU1 = (float)sClip.nDrawWidth * fColumnScale;
+    }
     spriteInfo.nTexWidth = sClip.nDrawWidth;
-    RENDERER_DIRECT3D_DrawPalettedQuad(&spriteInfo, nPosX, nPosY, -1, 0, nAlpha, 0);
+
+    RENDERER_DIRECT3D_DrawPalettedQuad(&spriteInfo, nPosX, nPosY, 0xffffffff, 0, nAlpha, 0);
 }
 
 // Draws the shadow sprite as one Direct3D quad through RENDERER_D3D_DrawShadowQuad, passing its D2D3DSpriteInfoStrc.

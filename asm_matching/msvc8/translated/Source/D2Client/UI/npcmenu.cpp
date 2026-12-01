@@ -5662,20 +5662,21 @@ int __stdcall NPCMENU_TradeOptionCallback() {
     }
 
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (pNpcUnit && pNpcUnit->pInventory) {
-      gNpcMenuState.eNpcUiState = NPCUI_SHOP;
-      gNpcMenuState.nShopMode = 0;
-      ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 1, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
-      gpNpcShopOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-      gbNpcMenuShopOpened = 0;
-    } else {
+    D2InventoryStrc* pNpcInventory = pNpcUnit ? pNpcUnit->pInventory : nullptr;
+    if (!pNpcInventory) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       Inv::INV_ResetHoverAndContextState();
       NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
       ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      return 1;
     }
 
+    gNpcMenuState.eNpcUiState = NPCUI_SHOP;
+    gNpcMenuState.nShopMode = 0;
+    ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 1, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
+    gpNpcShopOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
+    gbNpcMenuShopOpened = 0;
     return 1;
 }
 
@@ -6125,19 +6126,7 @@ namespace D2Client { namespace UI { namespace npcmenu {
 
 // 1.14d mac: 000cbf8b
 void __stdcall NPCMENU_ShowMainMenuDialog() {
-    int nCharIdx;
-    uint16_t wCurChar;
-    uint16_t* pszDialogPtr;
-    uint16_t wszNpcName[80];
-    uint16_t nDialogPosY[6];
-    POINT nDialogPosX;
-    fpDialogFunc pfnOptionCallback;
-    fpDialogFunc pfnRepairOnClick;
-    int32_t bOptionEnabled;
-    int32_t nCallbackParam;
-    uint32_t seedUpdated;
-    D2UnitStrc* pNpcUnit;
-    pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : 0;
+    D2UnitStrc* pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
     if (!pNpcUnit) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       Inv::INV_ResetHoverAndContextState();
@@ -6150,50 +6139,40 @@ void __stdcall NPCMENU_ShowMainMenuDialog() {
       exit(-1);
     }
 
-    nDialogPosX.x = 0;
-    nDialogPosX.y = 0;
-    NPCMENU_CalculateDialogPosition(&nDialogPosX);
-    gNpcMenuState.pMainMenuDialog = Dialog::AllocDialogStrc(nDialogPosX.x, nDialogPosX.y, NPCMENU_RepairDrawCallback, NPCMENU_RepairMouseCallback, 0, 0, 1, 0, 0, 0, 1);
+    POINT ptDialogPos;
+    ptDialogPos.x = 0;
+    ptDialogPos.y = 0;
+    NPCMENU_CalculateDialogPosition(&ptDialogPos);
+    gNpcMenuState.pMainMenuDialog = Dialog::AllocDialogStrc(ptDialogPos.x, ptDialogPos.y, NPCMENU_RepairDrawCallback, NPCMENU_RepairMouseCallback, 0, 0, 1, 0, 0, 0, 1);
     Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pMainMenuDialog, 1);
-    for (nCharIdx = 0; nCharIdx < 0x50; nCharIdx++) {
+
+    uint16_t wszNpcName[80];
+    for (int nCharIdx = 0; nCharIdx < 80; nCharIdx++) {
       wszNpcName[nCharIdx] = L'\0';
     }
 
-    if (gNpcMenuState.bInteractingWithNpc) {
-      pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    } else {
-      pNpcUnit = 0;
-    }
-
-    pszDialogPtr = UNIT::CUnit::GetName(pNpcUnit);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, pszDialogPtr);
-    bOptionEnabled = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNpcName);
-    for (nCharIdx = 0; nCharIdx < bOptionEnabled; nCharIdx++) {
-      wCurChar = wszNpcName[nCharIdx];
-      if ((uint16_t)wCurChar < 0x100) {
-        wCurChar = gnNpcMenuQuestIdTable[(uint16_t)wCurChar];
-      }
-
-      wszNpcName[nCharIdx] = wCurChar;
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, UNIT::CUnit::GetName(gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr));
+    int nNameLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNpcName);
+    for (int nCharIdx = 0; nCharIdx < nNameLength; nCharIdx++) {
+      uint16_t wChar = wszNpcName[nCharIdx];
+      wszNpcName[nCharIdx] = wChar < 0x100 ? gnNpcMenuQuestIdTable[wChar] : wChar;
     }
 
     Dialog::AddStringData(gNpcMenuState.pMainMenuDialog, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
     gNpcMenuState.eNpcUiState = NPCUI_MENU;
-    nDialogPosY[0] = 0xd3a;
-    nDialogPosY[1] = 0xd3b;
-    nDialogPosY[2] = 0xd3c;
-    nDialogPosY[3] = 0xd3d;
-    nDialogPosY[4] = 0xd3e;
-    pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-    seedUpdated = D2_SeedRoll(&pNpcUnit->sSeed);
-    nCallbackParam = 1;
-    pfnOptionCallback = NPCMENU_TradeDrawCallback;
-    Dialog::AddStringData(gNpcMenuState.pMainMenuDialog, D2Lang::StrTable::strtable::GetLocaleString(nDialogPosY[(int)(seedUpdated % 5)]), 0xf, 0, 0, 1, pfnOptionCallback, nCallbackParam);
-    nCallbackParam = 1;
-    pfnRepairOnClick = NPCMENU_RepairDrawCallback;
-    Dialog::AddStringData(gNpcMenuState.pMainMenuDialog, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, pfnRepairOnClick, nCallbackParam);
+
+    uint16_t aGreetingStrIds[5];
+    uint32_t nGreetings = 0;
+    aGreetingStrIds[nGreetings++] = 0xd3a;
+    aGreetingStrIds[nGreetings++] = 0xd3b;
+    aGreetingStrIds[nGreetings++] = 0xd3c;
+    aGreetingStrIds[nGreetings++] = 0xd3d;
+    aGreetingStrIds[nGreetings++] = 0xd3e;
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    uint32_t nGreeting = D2_SeedRoll(&pPlayer->sSeed) % nGreetings;
+    Dialog::AddStringData(gNpcMenuState.pMainMenuDialog, D2Lang::StrTable::strtable::GetLocaleString(aGreetingStrIds[nGreeting]), 0xf, 0, 0, 1, NPCMENU_TradeDrawCallback, 1);
+    Dialog::AddStringData(gNpcMenuState.pMainMenuDialog, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, NPCMENU_RepairDrawCallback, 1);
     Dialog::DIALOG_SetSelectedLine(gNpcMenuState.pMainMenuDialog, 1);
-    return;
 }
 
 void __stdcall NPCMENU_OpenInteraction(D2UnitStrc * pUnit) {

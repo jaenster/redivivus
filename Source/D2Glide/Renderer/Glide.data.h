@@ -57,7 +57,16 @@ typedef void (__stdcall *grVertexLayout)(FxU32 param, FxI32 offset, FxU32 mode);
 typedef FxBool (__stdcall *grSstWinClose)(GrContext_t context);
 
 extern uint64_t gaEnvironmentConstantData1;
-extern int gaPerspectiveImageSizeTable[14];
+#ifndef D2_DEFINED_D2GlideAspectDimStrc
+#define D2_DEFINED_D2GlideAspectDimStrc
+// Texture width and height in texels for each Glide aspect ratio, indexed by GrAspectRatio_t + 3
+// (GR_ASPECT_LOG2_1x8 = -3 .. GR_ASPECT_LOG2_8x1 = 3).
+struct D2GlideAspectDimStrc {
+    /* 0x00 */ int nWidth;
+    /* 0x04 */ int nHeight;
+};
+#endif // D2_DEFINED_D2GlideAspectDimStrc
+extern D2GlideAspectDimStrc gaPerspectiveImageSizeTable[7];
 extern grDrawVertexArrayContiguous GLIDEDLL_grDrawVertexArrayContiguous_16;
 extern grGlideInit GLIDEDLL_grGlideInit_0;
 extern pfnGlideDrawVertexArray GLIDEDLL_grDrawVertexArray_12;

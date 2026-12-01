@@ -14,6 +14,7 @@
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -128,122 +129,52 @@ static void __stdcall SKILLSCLT_CreateMultiMissileDirected(D2SkillsTxt * pSkills
     static int gnSkillBaseTableOffset[8] = { 0x7, 0x5, 0x0, -0x5, -0x7, -0x5, 0x0, 0x5 }; D2_STATIC_GUARD(gnSkillBaseTableOffset, "D2Client::SKILLS::SKILLSCLT_CreateMultiMissileDirected::gnSkillBaseTableOffset");
     static int gnSkillBaseTableIndex[8] = { 0x0, 0x5, 0x7, 0x5, 0x0, -0x5, -0x7, -0x5 }; D2_STATIC_GUARD(gnSkillBaseTableIndex, "D2Client::SKILLS::SKILLSCLT_CreateMultiMissileDirected::gnSkillBaseTableIndex");
 
-    int nUnitY;
-    D2SkillArgStrc sSkillArg;
-    eMissilesId eMissileSelected;
-    D2SeedStrc* pSeed;
-    pSeed = &pUnit->sSeed;
-    D2SeedStrc seedNext;
-    seedNext = D2_SEED_NEXT(pUnit->sSeed);
-    uint32_t nRandIdx2;
-    nRandIdx2 = seedNext.nSeedLow & 7;
-    *pSeed = seedNext;
-    eD2UnitType eUnitTypeA;
-    eUnitTypeA = pUnit->eUnitType;
-    if (eUnitTypeA == UNIT_OBJECT || (int)eUnitTypeA > 3 && (int)eUnitTypeA <= 5) {
-      eMissileSelected = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      eMissileSelected = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      eMissileSelected = 0;
-    }
-
-    eD2UnitType eUnitTypeB;
-    eUnitTypeB = pUnit->eUnitType;
-    if (eUnitTypeB == UNIT_OBJECT || (int)eUnitTypeB > 3 && (int)eUnitTypeB <= 5) {
-      nUnitY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitY = 0;
-    }
-
-    int nDirOffsetY;
-    nDirOffsetY = gnSkillBaseTableIndex[nRandIdx2];
-    int nDirOffsetX;
-    nDirOffsetX = gnSkillBaseTableOffset[nRandIdx2];
-    eMissilesId eMissileA;
-    eMissileA = (eMissilesId)pSkillsTxt->cltmissile[1];
-    int nMissileSpawnX;
-    nMissileSpawnX = eMissileSelected + nDirOffsetX;
-    if ((int)eMissileA < 0) {
+    uint32_t nIndex = D2_SeedRoll(&pUnit->sSeed) & 7;
+    int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nOffsetX = gnSkillBaseTableOffset[nIndex];
+    int32_t nOffsetY = gnSkillBaseTableIndex[nIndex];
+    int32_t nSpawnX = nUnitX + nOffsetX;
+    int32_t nSpawnY = nUnitY + nOffsetY;
+    int32_t nMissile = pSkillsTxt->cltmissile[1];
+    if (nMissile < 0) {
       return;
     }
 
-    eMissileSelected = eMissileA;
     if (pSkillsTxt->cltmissile[2] >= 0) {
       if (pSkillsTxt->cltmissile[3] >= 0) {
-        seedNext = D2_SEED_NEXT(*pSeed);
-        *pSeed = seedNext;
-        nRandIdx2 = seedNext.nSeedLow % 3;
-        switch (nRandIdx2) {
-          case 1:
-            {
-              eMissileSelected = (int)pSkillsTxt->cltmissile[3];
-            }
-          default:
-            {
-              goto spawn_selected_missile;
-            }
+        switch (D2_SeedRoll(&pUnit->sSeed) % 3) {
           case 0:
-            {
-              break;
-            }
+            nMissile = pSkillsTxt->cltmissile[2];
+            break;
+          case 1:
+            nMissile = pSkillsTxt->cltmissile[3];
+            break;
         }
-      } else {
-        seedNext = D2_SEED_NEXT(*pSeed);
-        pSeed->nSeedHigh = seedNext.nSeedHigh;
-        pSeed->nSeedLow = seedNext.nSeedLow;
-        if (seedNext.nSeedLow & 1) {
-          goto spawn_selected_missile;
-        }
+      } else if (!(D2_SeedRoll(&pUnit->sSeed) & 1)) {
+        nMissile = pSkillsTxt->cltmissile[2];
       }
-
-      eMissileSelected = (int)pSkillsTxt->cltmissile[2];
     }
 
-    spawn_selected_missile:
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nX = nMissileSpawnX;
-    sSkillArg.nMissileTxtNo = eMissileSelected;
-    sSkillArg.nUnitX = nDirOffsetY;
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nY = nUnitY + nDirOffsetY;
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
+    sSkillArg.nX = nSpawnX;
+    sSkillArg.nY = nSpawnY;
     sSkillArg.nSkillLevel = nSkillLevel;
-    sSkillArg.nUnitY = -nDirOffsetX;
+    sSkillArg.nUnitX = nOffsetY;
+    sSkillArg.nUnitY = -nOffsetX;
     D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
     if (!pMissile) {
       return;
     }
 
-    uint32_t nRandZOffset = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLevel);
-    nRandZOffset = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandZOffset);
-    Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, nRandZOffset);
-    eD2UnitType eUnitTypeC = pUnit->eUnitType;
-    if (eUnitTypeC == UNIT_OBJECT || (int)eUnitTypeC > 3 && (int)eUnitTypeC <= 5) {
-      nUnitY = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitY = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitY = 0;
-    }
-
-    D2Common::Units::Missile::SetTargetX(pMissile, nUnitY);
-    eD2UnitType eUnitTypeD = pUnit->eUnitType;
-    if (eUnitTypeD != UNIT_OBJECT && ((int)eUnitTypeD <= 3 || (int)eUnitTypeD > 5)) {
-      int32_t nOwnerTargetY;
-      if (pUnit->pPath.pDynamicPath) {
-        nOwnerTargetY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        D2Common::Units::Missile::SetTargetY(pMissile, nOwnerTargetY);
-        return;
-      }
-
-      D2Common::Units::Missile::SetTargetY(pMissile, 0);
-      return;
-    }
-
-    D2Common::Units::Missile::SetTargetY(pMissile, pUnit->pPath.pStaticPath->nPosY);
+    int32_t nSpread = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLevel);
+    Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nSpread));
+    D2Common::Units::Missile::SetTargetX(pMissile, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit));
+    D2Common::Units::Missile::SetTargetY(pMissile, D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit));
 }
 
 // Client-side do-function for multi-missile directed skills (e.g. Strafe, multi-shot variants). Validates skill id and txt row, checks room/town status, manages the progressive missile sound (plays if out of town, stops if in town). If not in town, evaluates cltcalc[0] for the repeat count and calls SKILLSCLT_CreateMultiMissileDirected three times per iteration for nSkillLvl calc rounds. Returns 0 if in town or skill invalid, 1 on success.

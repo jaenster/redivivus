@@ -1230,6 +1230,17 @@ export function readRecordsOf(root: string, headers: string[]): RecordDb {
         db.records.set(name, { ...distinct[0], variants: distinct });
     }
     resolveBases(db);
+    // A header that defines a record's definition guard without defining the record claims the name:
+    // the COM interface headers do so for the Vtbl structs their C++ classes replace. Where such a
+    // header is included the record is never defined, so it is not declared at all.
+    const definedIn = new Set(all.filter((r) => r.cname).map((r) => `${r.file}\t${r.cname}`));
+    for (const h of headers) {
+        const src = fs.readFileSync(path.join(root, h), "utf8");
+        for (const m of src.matchAll(/^[ \t]*#[ \t]*define[ \t]+D2_DEFINED_(\w+)[ \t]*$/gm)) {
+            const r = db.records.get(m[1]);
+            if (r && !r.skip && !definedIn.has(`${h}\t${m[1]}`)) db.records.set(m[1], { ...r, skip: `${h} claims its definition guard and defines no such record` });
+        }
+    }
     db.allTypedefs = allTypedefs;
     for (const t of allTypedefs) if (!db.typedefs.has(t.name)) db.typedefs.set(t.name, t);
     for (const e of allEnums) if (e.name && !db.enums.has(e.name)) db.enums.set(e.name, e);

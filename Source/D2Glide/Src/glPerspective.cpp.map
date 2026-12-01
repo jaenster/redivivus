@@ -34,6 +34,166 @@
         "FreeClientMemory"
       ],
       "dh": "256e6f8c"
+    },
+    {
+      "name": "RENDERER_GLIDE_BuildPerspectiveLUT",
+      "address": "0050dcd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050dcd0"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "RENDERER_GLIDE_BuildPerspectiveLUT"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "9a576427"
+    },
+    {
+      "name": "RENDERER_GLIDE_IsPerspectiveEnabled",
+      "address": "0050dd30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050dd30"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "RENDERER_GLIDE_IsPerspectiveEnabled"
+      ],
+      "dh": "1757ef6e"
+    },
+    {
+      "name": "SetPerspectiveScale",
+      "address": "0050dd50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050dd50"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "SetPerspectiveScale"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "029d0a6f",
+      "paramStorage": [
+        [
+          "nScaleX",
+          "ECX:4"
+        ],
+        [
+          "nScaleY",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AdjustPerspectivePosition",
+      "address": "0050dd60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050dd60"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "AdjustPerspectivePosition"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "fa91c2cc",
+      "paramStorage": [
+        [
+          "nPosX",
+          "ECX:4"
+        ],
+        [
+          "nPosY",
+          "EDX:4"
+        ],
+        [
+          "nBais",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pXAdjust",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pYAdjust",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "PerspectiveScalePosition",
+      "address": "0050de10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050de10"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "PerspectiveScalePosition"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "9a561afc",
+      "paramStorage": [
+        [
+          "nPosX",
+          "ECX:4"
+        ],
+        [
+          "nPosY",
+          "EDX:4"
+        ],
+        [
+          "nAngle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pXAdjust",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pYAdjust",
+          "Stack[0xc]:4"
+        ],
+        [
+          "bOrder",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetDefaultPerspectiveFactor",
+      "address": "0050df00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050df00"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "SetDefaultPerspectiveFactor"
+      ],
+      "dh": "cfbdcd42"
     }
   ]
 }

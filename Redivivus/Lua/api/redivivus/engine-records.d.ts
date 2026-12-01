@@ -450,6 +450,19 @@ export interface D2AiMephistoScanStrc {
     nUnused20: number;
     nUnused24: number;
 }
+/** struct D2AiMinionHealScanStrc (Source/D2Game/Monster/Ai/AI.h). */
+export interface D2AiMinionHealScanStrc {
+    nHealRange: number;
+    nBuffRange: number;
+    nLifePctThreshold: number;
+    pHealTarget: Pointer<"D2UnitStrc">;
+    pBuffTarget: Pointer<"D2UnitStrc">;
+    nCandidateCount: number;
+    nUnused18: number;
+    nUnused1C: number;
+    nUnused20: number;
+    nUnused24: number;
+}
 /** struct D2AiNearbyAllyScanStrc (Source/D2Game/Monster/Ai/AI.h). */
 export interface D2AiNearbyAllyScanStrc {
     pNearestAlly: Pointer<"D2UnitStrc">;
@@ -1382,6 +1395,47 @@ export interface D2CharSelStrc {
     ftLastWriteTimeHigh: number;
     dwRealmParam: number;
     pNext: Pointer<"D2CharSelStrc">;
+}
+/** struct D2CharStatsTxt (Source/D2Common/D2CharStatsTxt.h). */
+export interface D2CharStatsTxt {
+    wszClass: CArray<number>;
+    szClass: CArray<number>;
+    str: number;
+    dex: number;
+    _int: number;
+    vit: number;
+    stamina: number;
+    hpadd: number;
+    PercentStr: number;
+    PercentInt: number;
+    PercentDex: number;
+    PercentVit: number;
+    ManaRegen: number;
+    pad0x3B: number;
+    ToHitFactor: number;
+    WalkVelocity: number;
+    RunVelocity: number;
+    RunDrain: number;
+    LifePerLevel: number;
+    StaminaPerLevel: number;
+    ManaPerLevel: number;
+    LifePerVitality: number;
+    StaminaPerVitality: number;
+    ManaPerMagic: number;
+    BlockFactor: number;
+    pad0x4A: number;
+    basewclass: CArray<number>;
+    StatPerLevel: number;
+    pad0x51: number;
+    StrAllSkills: number;
+    StrSkillTab1: number;
+    StrSkillTab2: number;
+    StrSkillTab3: number;
+    StrClassOnly: number;
+    sItem: CArray<D2CharItemStrc>;
+    StartSkill: number;
+    Skill: CArray<number>;
+    pad0xC2: number;
 }
 /** struct D2CharTemplateTxt (Source/D2Common/DataTbls/ArenaTbls.h). */
 export interface D2CharTemplateTxt {
@@ -7279,6 +7333,11 @@ export interface D2GSPacketSrv0x5D {
     nAlertFlags: number;
     nFilterStatus: number;
     nExtra: number;
+}
+/** struct D2GSPacketSrv0x5E (Source/D2Game/Game/SCmd.h). */
+export interface D2GSPacketSrv0x5E {
+    nPacketId: number;
+    nAvailableQuest: CArray<number>;
 }
 /** struct D2GSPacketSrv0x5F (Source/D2Client/D2Client.h). */
 export interface D2GSPacketSrv0x5F {
@@ -23022,6 +23081,57 @@ export interface D2NpcMenuOptions {
     nOptionCallback: CArray<Pointer<"void">>;
     bEnabled: number;
 }
+/** struct D2NpcMenuStateStrc (Source/D2Client/UI/npcmenu.data.h). */
+export interface D2NpcMenuStateStrc {
+    bInitialized: number;
+    nActiveMode: number;
+    bRandomDialogSeed: number;
+    eNpcUiState: number;
+    dwUnk0x07: number;
+    nPlayerGold: number;
+    nRepairCostGold: number;
+    nTradeActionGold: number;
+    nScrollCompleteMode: number;
+    pCurrentSpeech: Pointer<"D2NPCSpeechStrc">;
+    nCainIdentifyGUID: number;
+    aMercForHire: CArray<D2MercForHire>;
+    nCurrentInteractedNpcGUID: number;
+    bInteractingWithNpc: number;
+    nCurrentInteractedNpcClassId: number;
+    nTransactionType: number;
+    dwUnk0xCD: number;
+    bTransactionMode1: number;
+    bTransactionMode2: number;
+    nPreviousGold: number;
+    pBitBuffer: Pointer<"D2BitBufferStrc">;
+    pGameQuestRecord: Pointer<"D2BitBufferStrc">;
+    nPendingUnk: number;
+    nPendingItemCost: number;
+    nCurrentNpcClassId: number;
+    nCurrentNpcGUID: number;
+    nLastTransactionGold: number;
+    pTransactionConfirmDialog: Pointer<"D2DialogStrc">;
+    pTradeErrorDialog: Pointer<"D2DialogStrc">;
+    pTransactionWaitDialog: Pointer<"D2DialogStrc">;
+    pInteractionDialog: Pointer<"D2DialogStrc">;
+    pGossipDialog: Pointer<"D2DialogStrc">;
+    pActionConfirmDialog: Pointer<"D2DialogStrc">;
+    pMercListDialog: Pointer<"D2DialogStrc">;
+    pMainMenuDialog: Pointer<"D2DialogStrc">;
+    nTransactionCost: number;
+    pMercListBox: Pointer<"ListBoxWrapper">;
+    tTradePacket: D2GSPacketSrv0x2A;
+    nActiveContainer: number;
+    aHandledMessageIds: CArray<number>;
+    wUnk0x144: number;
+    nScrollMessageHead: number;
+    nShopMode: number;
+    nNpcSoundIndex: number;
+    nNpcClassId: number;
+    nDialogX: number;
+    nDialogY: number;
+    nDialogWidth: number;
+}
 /** struct D2NpcPlayerInteractionStrc (Source/D2Game/D2Game.h). */
 export interface D2NpcPlayerInteractionStrc {
     nPlayerGUID: number;
@@ -23747,6 +23857,34 @@ export interface D2PetStrc {
     nPetGUID: number;
     pPetData: D2PetDataStrc;
     pNext: Pointer<"D2PetStrc">;
+}
+/** struct D2PetTypeTxt (Source/D2Common/D2Common.h). */
+export interface D2PetTypeTxt {
+    petType: number;
+    warp: number;
+    range: number;
+    partysend: number;
+    unsummon: number;
+    automap: number;
+    drawhp: number;
+    aFlagBytes: CArray<number>;
+    field_0x5: number;
+    field_0x6: number;
+    field_0x7: number;
+    group: number;
+    basemax: number;
+    name: number;
+    icontype: number;
+    baseicon: CArray<number>;
+    micon: CArray<CArray<number>>;
+    field_0xaf: number;
+    field_0xb0: number;
+    field_0xb1: number;
+    mclass: CArray<number>;
+    field_0xba: number;
+    field_0xbb: number;
+    nSkillIndexCounter: number;
+    nSkillId: CArray<number>;
 }
 /** struct D2PickableStrc (Source/globals/globals.h). */
 export interface D2PickableStrc {
@@ -25191,6 +25329,17 @@ export interface D2QuestIconsPositionningStrc {
     nClickAreaX: number;
     nClickAreaY: number;
 }
+/** struct D2QuestInitDataExtended (Source/D2Game/D2Game.h). */
+export interface D2QuestInitDataExtended {
+    fpQuestInit: Pointer<"void">;
+    nAct: number;
+    _pad05: CArray<number>;
+    field2_0x8: number;
+    field3_0xc: number;
+    _pad0D: CArray<number>;
+    nQuestNoInternal: number;
+    nQuestIdReal: number;
+}
 /** struct D2QuestInitDataSimple (Source/globals/globals.h). */
 export interface D2QuestInitDataSimple {
     fpQuestData: Pointer<"void">;
@@ -25914,6 +26063,13 @@ export interface D2SaveFileQuestsStrc {
     nSize: number;
     pActQuests: CArray<CArray<number>>;
 }
+/** struct D2SaveFileWaypointsStrc (Source/D2Game/Player/PlayerSave.h). */
+export interface D2SaveFileWaypointsStrc {
+    szMagic: number;
+    nVersion: number;
+    nSize: number;
+    pActWaypoints: D2SaveWaypointListStrc;
+}
 /** struct D2SaveHandSkillStrc (Source/Fog/Fog.h). */
 export interface D2SaveHandSkillStrc {
     nSkillId: number;
@@ -25950,6 +26106,18 @@ export interface D2SaveHeaderStrc {
 export interface D2SaveHotKeyStrc {
     nSkillIdAndHand: number;
     nItemIndex: number;
+}
+/** struct D2SaveWaypointListEntryStrc (Source/D2Game/Player/PlayerSave.h). */
+export interface D2SaveWaypointListEntryStrc {
+    nSignature: number;
+    dwWaypointBits: CArray<number>;
+    wWaypointBitsTail: number;
+    field1_0x10: number;
+    field2_0x14: number;
+}
+/** struct D2SaveWaypointListStrc (Source/D2Game/Player/PlayerSave.h). */
+export interface D2SaveWaypointListStrc {
+    pWaypoints: CArray<D2SaveWaypointListEntryStrc>;
 }
 /** struct D2ScompArenaStrc (Source/Storm/Source/SComp.h). */
 export interface D2ScompArenaStrc {
@@ -27235,6 +27403,13 @@ export interface D2TxtLinkStrc {
 export interface D2TxtLinkSub0x08Strc {
     szItemCode: CArray<number>;
     nRecords: number;
+}
+/** struct D2UIConfigTabEntryStrc (Source/globals/globals.h). */
+export interface D2UIConfigTabEntryStrc {
+    nLabelStringId: number;
+    pfnAction: Pointer<"void">;
+    nTabId: number;
+    aBounds: CArray<number>;
 }
 /** struct D2UIFlagDescStrc (Source/D2Client/D2Client.globals.h). */
 export interface D2UIFlagDescStrc {
@@ -28568,77 +28743,6 @@ export interface HeapManager {
     pChunkTail: Pointer<"void">;
     nFreeBytes: number;
 }
-/** struct IDirectSound3DBufferVtbl (Source/D2Client/D2Client.h). */
-export interface IDirectSound3DBufferVtbl {
-    QueryInterface: Pointer<"void">;
-    AddRef: Pointer<"void">;
-    Release: Pointer<"void">;
-    GetAllParameters: Pointer<"void">;
-    GetConeAngles: Pointer<"void">;
-    GetConeOrientation: Pointer<"void">;
-    GetConeOutsideVolume: Pointer<"void">;
-    GetMaxDistance: Pointer<"void">;
-    GetMinDistance: Pointer<"void">;
-    GetMode: Pointer<"void">;
-    GetPosition: Pointer<"void">;
-    GetVelocity: Pointer<"void">;
-    SetAllParameters: Pointer<"void">;
-    SetConeAngles: Pointer<"void">;
-    SetConeOrientation: Pointer<"void">;
-    SetConeOutsideVolume: Pointer<"void">;
-    SetMaxDistance: Pointer<"void">;
-    SetMinDistance: Pointer<"void">;
-    SetMode: Pointer<"void">;
-    SetPosition: Pointer<"void">;
-    SetVelocity: Pointer<"void">;
-}
-/** struct IDirectSoundBufferVtbl (Source/Storm/Source/SFile.h). */
-export interface IDirectSoundBufferVtbl {
-    QueryInterface: Pointer<"void">;
-    AddRef: Pointer<"void">;
-    Release: Pointer<"void">;
-    GetCaps: Pointer<"void">;
-    GetCurrentPosition: Pointer<"void">;
-    GetFormat: Pointer<"void">;
-    GetVolume: Pointer<"void">;
-    GetPan: Pointer<"void">;
-    GetFrequency: Pointer<"void">;
-    GetStatus: Pointer<"void">;
-    Initialize: Pointer<"void">;
-    Lock: Pointer<"void">;
-    Play: Pointer<"void">;
-    SetCurrentPosition: Pointer<"void">;
-    SetFormat: Pointer<"void">;
-    SetVolume: Pointer<"void">;
-    SetPan: Pointer<"void">;
-    SetFrequency: Pointer<"void">;
-    Stop: Pointer<"void">;
-    Unlock: Pointer<"void">;
-    Restore: Pointer<"void">;
-}
-/** struct IDirectSoundVtbl (Source/D2Sound/D2Sound.h). */
-export interface IDirectSoundVtbl {
-    QueryInterface: Pointer<"void">;
-    AddRef: Pointer<"void">;
-    Release: Pointer<"void">;
-    CreateSoundBuffer: Pointer<"void">;
-    GetCaps: Pointer<"void">;
-    DuplicateSoundBuffer: Pointer<"void">;
-    SetCooperativeLevel: Pointer<"void">;
-    Compact: Pointer<"void">;
-    GetSpeakerConfig: Pointer<"void">;
-    SetSpeakerConfig: Pointer<"void">;
-    Initialize: Pointer<"void">;
-}
-/** struct IKsPropertySetVtbl (Source/D2Client/D2Client.h). */
-export interface IKsPropertySetVtbl {
-    QueryInterface: Pointer<"void">;
-    AddRef: Pointer<"void">;
-    Release: Pointer<"void">;
-    Get: Pointer<"void">;
-    Set: Pointer<"void">;
-    QuerySupport: Pointer<"void">;
-}
 /** struct IMAGEHLP_MODULE64 (Source/Fog/Debug.h). */
 export interface IMAGEHLP_MODULE64 {
     SizeOfStruct: number;
@@ -29493,6 +29597,11 @@ export interface UIWidget {
     pVtable: Pointer<"UIWidgetVtable">;
     pfnCharFilter: Pointer<"void">;
 }
+/** struct UIWidgetBase (Source/D2Client/UI/UIWidgetClasses.h). */
+export interface UIWidgetBase {
+    pVtable: Pointer<"UIWidgetVtable">;
+    pfnCharFilter: Pointer<"void">;
+}
 /** struct UIWidgetVtable (Source/D2Client/D2Client.h). */
 export interface UIWidgetVtable {
     ScalarDeletingDestructor: Pointer<"void">;
@@ -29784,6 +29893,7 @@ export interface EngineRecords {
     D2AiListStrc: D2AiListStrc;
     D2AiLowLifeScanStrc: D2AiLowLifeScanStrc;
     D2AiMephistoScanStrc: D2AiMephistoScanStrc;
+    D2AiMinionHealScanStrc: D2AiMinionHealScanStrc;
     D2AiNearbyAllyScanStrc: D2AiNearbyAllyScanStrc;
     D2AiNearestUnitScanStrc: D2AiNearestUnitScanStrc;
     D2AiParamStrc: D2AiParamStrc;
@@ -29871,6 +29981,7 @@ export interface EngineRecords {
     D2CharSelLineBufStrc: D2CharSelLineBufStrc;
     D2CharSelSaveDataStrc: D2CharSelSaveDataStrc;
     D2CharSelStrc: D2CharSelStrc;
+    D2CharStatsTxt: D2CharStatsTxt;
     D2CharTemplateTxt: D2CharTemplateTxt;
     D2ChatBroadcastCtx: D2ChatBroadcastCtx;
     D2ChatCommandStrc: D2ChatCommandStrc;
@@ -30199,6 +30310,7 @@ export interface EngineRecords {
     D2GSPacketSrv0x5B: D2GSPacketSrv0x5B;
     D2GSPacketSrv0x5C: D2GSPacketSrv0x5C;
     D2GSPacketSrv0x5D: D2GSPacketSrv0x5D;
+    D2GSPacketSrv0x5E: D2GSPacketSrv0x5E;
     D2GSPacketSrv0x5F: D2GSPacketSrv0x5F;
     D2GSPacketSrv0x60: D2GSPacketSrv0x60;
     D2GSPacketSrv0x61: D2GSPacketSrv0x61;
@@ -30476,6 +30588,7 @@ export interface EngineRecords {
     D2NpcGreetingSoundsStrc: D2NpcGreetingSoundsStrc;
     D2NpcItemTablesStrc: D2NpcItemTablesStrc;
     D2NpcMenuOptions: D2NpcMenuOptions;
+    D2NpcMenuStateStrc: D2NpcMenuStateStrc;
     D2NpcPlayerInteractionStrc: D2NpcPlayerInteractionStrc;
     D2NpcProxyInventoryStrc: D2NpcProxyInventoryStrc;
     D2NpcQuestCallbackEntry: D2NpcQuestCallbackEntry;
@@ -30535,6 +30648,7 @@ export interface EngineRecords {
     D2PetDataStrc: D2PetDataStrc;
     D2PetListStrc: D2PetListStrc;
     D2PetStrc: D2PetStrc;
+    D2PetTypeTxt: D2PetTypeTxt;
     D2PickableStrc: D2PickableStrc;
     D2PlayerBasicsData: D2PlayerBasicsData;
     D2PlayerClassTxt: D2PlayerClassTxt;
@@ -30623,6 +30737,7 @@ export interface EngineRecords {
     D2QuestDataStrc: D2QuestDataStrc;
     D2QuestGUIDStrc: D2QuestGUIDStrc;
     D2QuestIconsPositionningStrc: D2QuestIconsPositionningStrc;
+    D2QuestInitDataExtended: D2QuestInitDataExtended;
     D2QuestInitDataSimple: D2QuestInitDataSimple;
     D2QuestJoinFrameSlotUnion: D2QuestJoinFrameSlotUnion;
     D2QuestLogEntryStrc: D2QuestLogEntryStrc;
@@ -30679,9 +30794,12 @@ export interface EngineRecords {
     D2SaveFileHeaderStrc: D2SaveFileHeaderStrc;
     D2SaveFileNpcStrc: D2SaveFileNpcStrc;
     D2SaveFileQuestsStrc: D2SaveFileQuestsStrc;
+    D2SaveFileWaypointsStrc: D2SaveFileWaypointsStrc;
     D2SaveHandSkillStrc: D2SaveHandSkillStrc;
     D2SaveHeaderStrc: D2SaveHeaderStrc;
     D2SaveHotKeyStrc: D2SaveHotKeyStrc;
+    D2SaveWaypointListEntryStrc: D2SaveWaypointListEntryStrc;
+    D2SaveWaypointListStrc: D2SaveWaypointListStrc;
     D2ScompArenaStrc: D2ScompArenaStrc;
     D2ScreenMessageListStrc: D2ScreenMessageListStrc;
     D2SeedStrc: D2SeedStrc;
@@ -30804,6 +30922,7 @@ export interface EngineRecords {
     D2TxtLinkNodeStrc: D2TxtLinkNodeStrc;
     D2TxtLinkStrc: D2TxtLinkStrc;
     D2TxtLinkSub0x08Strc: D2TxtLinkSub0x08Strc;
+    D2UIConfigTabEntryStrc: D2UIConfigTabEntryStrc;
     D2UIFlagDescStrc: D2UIFlagDescStrc;
     D2UIFlagInitStrc: D2UIFlagInitStrc;
     D2UIFlagStrc: D2UIFlagStrc;
@@ -30933,10 +31052,6 @@ export interface EngineRecords {
     HASHKEY_NONE: HASHKEY_NONE;
     HASHKEY_STRI: HASHKEY_STRI;
     HeapManager: HeapManager;
-    IDirectSound3DBufferVtbl: IDirectSound3DBufferVtbl;
-    IDirectSoundBufferVtbl: IDirectSoundBufferVtbl;
-    IDirectSoundVtbl: IDirectSoundVtbl;
-    IKsPropertySetVtbl: IKsPropertySetVtbl;
     IMAGEHLP_MODULE64: IMAGEHLP_MODULE64;
     INPUT_InventoryLeftClick_Slotm8: INPUT_InventoryLeftClick_Slotm8;
     INV_DrawHirelingStats_Slotm10: INV_DrawHirelingStats_Slotm10;
@@ -31045,6 +31160,7 @@ export interface EngineRecords {
     TSGrowableArray_Ui: TSGrowableArray_Ui;
     TXT_AllocTxt_itemstatcost_Slotm8: TXT_AllocTxt_itemstatcost_Slotm8;
     UIWidget: UIWidget;
+    UIWidgetBase: UIWidgetBase;
     UIWidgetVtable: UIWidgetVtable;
     UI_ShowGoldTransactionDialog_Slotm14: UI_ShowGoldTransactionDialog_Slotm14;
     UpdateGatewaysFromIni_Slotm1c: UpdateGatewaysFromIni_Slotm1c;

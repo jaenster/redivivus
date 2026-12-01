@@ -422,86 +422,48 @@ void __stdcall DRAW_Overlay_ArcaneStars() {
     static unsigned int gdwArcaneStarsLastUpdateTick; D2_STATIC_GUARD_BSS(gdwArcaneStarsLastUpdateTick, "D2Client::GAME::View::DRAW_Overlay_ArcaneStars::gdwArcaneStarsLastUpdateTick");
     static uint32_t gbArcaneStarsInitialized; D2_STATIC_GUARD_BSS(gbArcaneStarsInitialized, "D2Client::GAME::View::DRAW_Overlay_ArcaneStars::gbArcaneStarsInitialized");
 
-    uint8_t bVar2;
-    uint32_t nInitSeedLow;
-    int i;
-    int nColorIdx;
-    int nRed;
-    int nGreen;
-    int nBrightness;
-    uint32_t* pXPos;
-    D2SeedStrc seed;
     if (!gbArcaneStarsInitialized) {
-      D2SeedStrc* pDVar1;
       D2Common::Seed::SEED_InitDefault(gpArcaneStarsSeed);
-      nInitSeedLow = D2Common::Seed::SEED_GenerateRandomSeed(SHAKE_StartTickcount);
-      D2Common::Seed::InitSeed_Param_666(gpArcaneStarsSeed, nInitSeedLow);
-      nColorIdx = 0;
-      nBrightness = 0;
-      do {
-        pDVar1 = gpArcaneStarsSeed;
-        i = nBrightness / 7 + 0x80;
-        seed = D2_SEED_NEXT(*gpArcaneStarsSeed);
-        nRed = (seed.nSeedLow & 0x3f) - 0x20 + i;
-        gpArcaneStarsSeed->nSeedHigh = seed.nSeedHigh;
-        gpArcaneStarsSeed->nSeedLow = seed.nSeedLow;
+      D2Common::Seed::InitSeed_Param_666(gpArcaneStarsSeed, D2Common::Seed::SEED_GenerateRandomSeed(SHAKE_StartTickcount));
+      for (int nShade = 0; nShade < 8; ++nShade) {
+        int nBase = nShade * 0x80 / 7 + 0x80;
+        D2SeedStrc* pSeed = gpArcaneStarsSeed;
+        int nRed = (D2_SeedRoll(pSeed) & 0x3f) + nBase - 0x20;
         if (nRed > 0xff) {
           nRed = 0xff;
         }
-
-        seed = D2_SEED_NEXT_VAL(seed);
-        nGreen = (seed.nSeedLow & 0x3f) - 0x20 + i;
-        pDVar1->nSeedHigh = seed.nSeedHigh;
-        pDVar1->nSeedLow = seed.nSeedLow;
+        int nGreen = (D2_SeedRoll(pSeed) & 0x3f) + nBase - 0x20;
         if (nGreen > 0xff) {
           nGreen = 0xff;
         }
-
-        seed = D2_SEED_NEXT_VAL(seed);
-        i = (seed.nSeedLow & 0x3f) - 0x20 + i;
-        *pDVar1 = seed;
-        if (i > 0xff) {
-          i = 0xff;
+        int nBlue = (D2_SeedRoll(pSeed) & 0x3f) + nBase - 0x20;
+        if (nBlue > 0xff) {
+          nBlue = 0xff;
         }
+        gaArcaneStarColorTable[nShade] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nRed, nGreen, nBlue);
+      }
 
-        bVar2 = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete((uint8_t)nRed, (uint8_t)nGreen, (uint8_t)i);
-        gaArcaneStarColorTable[nColorIdx] = bVar2;
-        nBrightness += 0x80;
-        nColorIdx++;
-      } while (nBrightness < 0x400);
-
-      i = 0;
-      do {
+      for (int i = 0; i < 0x100; ++i) {
         VIEW_GenerateRandomViewParams(i, 0);
-        i++;
-      } while (i < 0x100);
+      }
 
       gbArcaneStarsInitialized = 1;
     }
 
-    i = 0;
-    do {
-      D2gfx::D2GFX::D2GFX_DrawLine(gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarXPos[i], gaArcaneStarYPos[i], (uint32_t)gaArcaneStarColors[i], 0xff);
-      i++;
-    } while (i < 0x100);
-
-    DWORD dwTickNow = GetTickCount();
-    uint32_t dwLastTick = gdwArcaneStarsLastUpdateTick;
-    if (dwTickNow - gdwArcaneStarsLastUpdateTick > 0x28) {
-      i = 0;
-      do {
-        pXPos = (uint32_t*)(gaArcaneStarXPos + i);
-        *pXPos += gaArcaneStarXVelocity[i];
-        if ((int)*pXPos < 0) {
-          VIEW_GenerateRandomViewParams(i, 1);
-        }
-
-        i++;
-        dwLastTick = dwTickNow;
-      } while (i < 0x100);
+    for (int i = 0; i < 0x100; ++i) {
+      D2gfx::D2GFX::D2GFX_DrawLine(gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarColors[i], 0xff);
     }
 
-    gdwArcaneStarsLastUpdateTick = dwLastTick;
+    DWORD dwTickNow = GetTickCount();
+    if (dwTickNow - gdwArcaneStarsLastUpdateTick > 0x28) {
+      for (int i = 0; i < 0x100; ++i) {
+        gaArcaneStarXPos[i] += gaArcaneStarXVelocity[i];
+        if (gaArcaneStarXPos[i] < 0) {
+          VIEW_GenerateRandomViewParams(i, 1);
+        }
+      }
+      gdwArcaneStarsLastUpdateTick = dwTickNow;
+    }
 }
 
 // Draws Ancients arena background with parallax scrolling summit (summit01.dc6, 4-tile wrap) and animated clouds (cloud01.dc6, 10 instances with RNG positions/velocities). Cloud positions stored in gAncientsBackgroundCellPtrs array. Scroll offset calculated from player X position delta divided by 8. Supports 800x600 and higher resolutions.

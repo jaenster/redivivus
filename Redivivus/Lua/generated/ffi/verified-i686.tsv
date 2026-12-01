@@ -20,6 +20,7 @@ S	D2AsyncDataCallbackStrc	r	28	1	-	0
 S	D2AsyncDataSlotStrc	r	12	1	-	0
 S	D2AutomapCellStrc	r	20	4	-	0
 S	D2BeltsEntryStrc	r	16	4	-	0
+S	D2BitBufferStrc	r	20	1	-	0
 S	D2CDKeyHashStrc	r	36	4	-	0
 S	D2CelDecodeStateStrc	r	152	4	-	0
 S	D2ChangedStatArrayStrc	r	8	4	-	0
@@ -39,6 +40,7 @@ S	D2CubeSetupEntryStrc	r	12	4	-	0
 S	D2D3DDisplayModeStrc	r	20	4	-	0
 S	D2DamageAuraArgView	r	112	1	-	0
 S	D2DamageStrc	r	112	4	-	0
+S	D2DialogStrc	r	2832	1	-	0
 S	D2DialogStringData	r	272	1	-	0
 S	D2DrlgCoordStrc	r	16	4	-	0
 S	D2DrlgCoordsStrc	r	16	1	-	0
@@ -71,6 +73,7 @@ S	D2GSMsg6CUploadSaveStrc	r	6	1	-	0
 S	D2GSMsg6DPingStrc	r	9	1	-	0
 S	D2GSPacketClt0x89	r	2	1	-	0
 S	D2GSPacketSrv0x27_Entry	r	4	2	-	0
+S	D2GSPacketSrv0x2A	r	15	1	-	0
 S	D2GSPacketSrv0x4C	r	16	1	-	0
 S	D2GSPacketSrv0x4D	r	17	1	-	0
 S	D2GSPacketSrv0x7F	r	10	1	-	0
@@ -92,6 +95,7 @@ S	D2LevelDefsColor	r	4	1	-	0
 S	D2LinkNodeStrc	r	8	4	-	0
 S	D2ListBoxItemStrc	r	12302	1	-	0
 S	D2MagixAffixModStrc	r	16	4	-	0
+S	D2MercForHire	r	16	4	-	0
 S	D2MercSaveDataStrc	r	32	4	-	0
 S	D2MonPropTxtEntry	r	16	4	-	0
 S	D2MonStatsTxtTC	r	8	2	-	0
@@ -100,6 +104,7 @@ S	D2MonsterPathParamOrNameUnion	r	4	4	-	0
 S	D2MonsterRegionFieldStrc	r	52	1	-	0
 S	D2MonsterRegionFieldSubStrc	r	16	1	-	0
 S	D2NPCMessageStrc	r	12	4	-	0
+S	D2NPCSpeechStrc	r	22	1	-	0
 S	D2NpcMenuOptionFunc	p	4	4	-	0
 S	D2NpcTradeStateStrc	r	28	4	-	0
 S	D2ObjectModeArg	r	8	4	-	0
@@ -225,6 +230,7 @@ S	LPCRITICAL_SECTION	p	4	4	-	0
 S	LPCWSTR	p	4	4	-	0
 S	LPWSTR	p	4	4	-	0
 S	LRESULT	i	4	4	-	0
+S	ListBoxWrapper	r	12	4	-	0
 S	PALETTEENTRY	r	4	1	-	0
 S	POINT	r	8	4	-	0
 S	QUESTCALLBACKFN	p	4	4	-	0
@@ -234,6 +240,7 @@ S	SOCKET	u	4	4	-	0
 S	SYSTEMTIME	r	16	2	-	0
 S	StormLinkStrc	r	8	4	-	0
 S	TSGrowableArray_Uc	r	16	4	-	0
+S	UIWidgetVtable	r	48	4	-	0
 S	ULONGLONG	u	8	8	-	0
 S	WAVEFORMATEX	r	18	1	-	0
 S	WINDOWPLACEMENT	r	44	4	-	0
@@ -267,6 +274,7 @@ S	eD2ItemQuality	u	4	4	-	0
 S	eD2ItemTypes	u	4	4	-	0
 S	eD2LevelId	u	4	4	-	0
 S	eD2MonsterAnimMode	u	4	4	-	0
+S	eD2NpcUiState	u	4	4	-	0
 S	eD2ObjectAnimMode	u	4	4	-	0
 S	eD2ObjectClientFn	u	1	1	-	0
 S	eD2PlayerAnimMode	u	4	4	-	0
@@ -886,6 +894,7 @@ C	D2GfxTileRectStrc	0	struct
 C	D2GfxUnknown_0xa8	0	struct
 C	D2GfxUtilNodeStrc	0	struct
 C	D2GifLzwEncoderStrc	0	struct
+C	D2GlideAspectDimStrc	0	struct
 C	D2GlideGroundVertexCursorStrc	0	struct
 C	D2GlideVertexStrc	0	struct
 C	D2GlideVertexTexCacheBlockStrc	0	struct
@@ -1077,6 +1086,7 @@ C	D2NpcControlInitStrc	0	struct
 C	D2NpcGreetingSoundsStrc	0	struct
 C	D2NpcItemTablesStrc	0	struct
 C	D2NpcMenuOptions	0	struct
+C	D2NpcMenuStateStrc	0	struct
 C	D2NpcPlayerInteractionStrc	0	struct
 C	D2NpcProxyInventoryStrc	0	struct
 C	D2NpcQuestCallbackEntry	0	struct
@@ -1549,8 +1559,6 @@ C	DSBCAPS	0	struct
 C	DSBUFFERDESC	0	struct
 C	DSCAPS	0	struct
 C	Direct3D	0	struct
-C	Direct3D7Vtable	0	struct
-C	Direct3DDevice7Vtable	0	struct
 C	DrlgVertBorderVariantPair	0	struct
 C	EH3_EXCEPTION_REGISTRATION	0	struct
 C	EH3_SCOPETABLE_ENTRY	0	struct
@@ -1579,34 +1587,6 @@ C	HANDLER	0	struct
 C	HASHKEY_NONE	0	struct
 C	HASHKEY_STRI	0	struct
 C	HeapManager	0	struct
-C	IDirect3DDevice	0	struct
-C	IDirect3DInterface7	0	struct
-C	IDirect3DTexture2	0	struct
-C	IDirect3DTexture2Vtbl	0	struct
-C	IDirect3DVertexBuffer	0	struct
-C	IDirect3DVertexBufferVtbl	0	struct
-C	IDirect3DViewport3	0	struct
-C	IDirect3DViewport3Vtbl	0	struct
-C	IDirectDraw	0	struct
-C	IDirectDraw1	0	struct
-C	IDirectDraw1Vtbl	0	struct
-C	IDirectDrawGammaControl	0	struct
-C	IDirectDrawGammaControlVtbl	0	struct
-C	IDirectDrawPalette	0	struct
-C	IDirectDrawPaletteVtbl	0	struct
-C	IDirectDrawSurface1	0	struct
-C	IDirectDrawSurface1Vtbl	0	struct
-C	IDirectDrawSurface7	0	struct
-C	IDirectDrawSurface7Vtbl	0	struct
-C	IDirectDrawVtbl	0	struct
-C	IDirectSound	0	struct
-C	IDirectSound3DBuffer	0	struct
-C	IDirectSound3DBufferVtbl	0	struct
-C	IDirectSoundBuffer	0	struct
-C	IDirectSoundBufferVtbl	0	struct
-C	IDirectSoundVtbl	0	struct
-C	IKsPropertySet	0	struct
-C	IKsPropertySetVtbl	0	struct
 C	IMAGEHLP_LINE64	0	struct
 C	IMAGEHLP_MODULE	0	struct
 C	IMAGEHLP_MODULE64	0	struct
@@ -1620,8 +1600,6 @@ C	KDHELP	0	struct
 C	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	0	union
 C	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	0	union
 C	LLDVRM_RESULT	0	struct
-C	Library	0	struct
-C	LibraryVtable	0	struct
 C	ListBoxImplementation	0	struct
 C	ListBoxImplementationVtable	0	struct
 C	ListBoxWrapper	0	struct
@@ -1722,11 +1700,10 @@ C	TSGrowableArray_Uc	0	struct
 C	TSGrowableArray_Ui	0	struct
 C	TXT_AllocTxt_itemstatcost_Slotm8	0	union
 C	UIWidget	0	struct
+C	UIWidgetBase	0	struct
 C	UIWidgetVtable	0	struct
 C	UI_ShowGoldTransactionDialog_Slotm14	0	union
 C	UpdateGatewaysFromIni_Slotm1c	0	union
-C	WardenClient	0	struct
-C	WardenClientVtable	0	struct
 C	ZlibHuffCode	0	struct
 C	_Unwind_Exception	0	struct
 C	_oldSaveGameLoadingPart7_part1_Slotm8	0	union
@@ -1809,7 +1786,7 @@ V	D2AiImpScanStrc	208952b21bba3ae7	ok
 V	D2AiListStrc	c66ab97ba8a2cf7e	ok
 V	D2AiLowLifeScanStrc	9f42e0360545335f	ok
 V	D2AiMephistoScanStrc	372fca4798d3d125	ok
-V	D2AiMinionHealScanStrc	440c18a1c6f9442d	ok
+V	D2AiMinionHealScanStrc	14ca2b160fe7ee2e	ok
 V	D2AiNearbyAllyScanStrc	32b70b400b3e1d11	ok
 V	D2AiNearestUnitScanStrc	abb1eb5b3eb01a29	ok
 V	D2AiParamStrc	b32af8e2cb3d47d9	ok
@@ -1897,7 +1874,7 @@ V	D2CharSelCompStrc	0b29b655cc03b5e1	ok
 V	D2CharSelLineBufStrc	fdfc9d47f5cd335e	ok
 V	D2CharSelSaveDataStrc	1ee23fb8ea186048	ok
 V	D2CharSelStrc	cea629502924abb0	ok
-V	D2CharStatsTxt	bf1ffe32cbe9676b	ok
+V	D2CharStatsTxt	e59ce4a3d7e38768	ok
 V	D2CharTemplateTxt	7755e10cb1f53474	ok
 V	D2ChatBroadcastCtx	f157cd52b659495c	ok
 V	D2ChatCommandStrc	5e65be7c497b263b	ok
@@ -2231,7 +2208,7 @@ V	D2GSPacketSrv0x58	5c53d4e6fb8ac162	ok
 V	D2GSPacketSrv0x5B	303ab24c76244fb5	ok
 V	D2GSPacketSrv0x5C	13c2b61ff9d0831e	ok
 V	D2GSPacketSrv0x5D	3711b60a6d32220e	ok
-V	D2GSPacketSrv0x5E	b87b039fcabea10f	ok
+V	D2GSPacketSrv0x5E	5ad78fab2388097f	ok
 V	D2GSPacketSrv0x5F	68f2adeb7e5f58aa	ok
 V	D2GSPacketSrv0x60	9643a58ba2c279dc	ok
 V	D2GSPacketSrv0x61	c91772fb6cf0d6d0	ok
@@ -2324,6 +2301,7 @@ V	D2GfxTileRectStrc	fde64d752d96fb56	ok
 V	D2GfxUnknown_0xa8	3430159c2798daa2	ok
 V	D2GfxUtilNodeStrc	5661489d0c2c91be	ok
 V	D2GifLzwEncoderStrc	e34ab172b9fc1f37	ok
+V	D2GlideAspectDimStrc	e32a692ad24e83c0	ok
 V	D2GlideGroundVertexCursorStrc	8e17be0e41226937	ok
 V	D2GlideVertexStrc	bfaaa2cb3153e29e	ok
 V	D2GlideVertexTexCacheBlockStrc	e0b6d4c146331f3c	ok
@@ -2382,7 +2360,7 @@ V	D2ItemTypesTxt	084e15c6b7c39856	ok
 V	D2ItemWeaponClassCodeStrc	10f6817e4972eacb	ok
 V	D2ItemsEventMethodStrc	bc43e64d155fab9d	ok
 V	D2ItemsTableStrc	4e435d67cde6dd40	ok
-V	D2ItemsTxt	6f5765337c68ade7	ok
+V	D2ItemsTxt	2af46d084e21f918	ok
 V	D2KeyBindStrc	328a419d954b409d	ok
 V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
 V	D2KeyFileStrc	680306e3934cf5e2	ok
@@ -2515,6 +2493,7 @@ V	D2NpcControlInitStrc	a9269b0a8ff092d8	ok
 V	D2NpcGreetingSoundsStrc	638bad023f7478f8	ok
 V	D2NpcItemTablesStrc	7417cb6ed4ae90b8	ok
 V	D2NpcMenuOptions	1e5f7717008ecf27	ok
+V	D2NpcMenuStateStrc	c89547776f55a7d7	ok
 V	D2NpcPlayerInteractionStrc	5a7bbd0f0b719a9d	ok
 V	D2NpcProxyInventoryStrc	7439d048614b6d67	ok
 V	D2NpcQuestCallbackEntry	cb28e7d1adbde976	ok
@@ -2574,7 +2553,7 @@ V	D2PetArguments	7b722d7e515f9667	ok
 V	D2PetDataStrc	96cfe154c06e6990	ok
 V	D2PetListStrc	5ed1720463f2fd1f	ok
 V	D2PetStrc	bacdf03a9cabf13a	ok
-V	D2PetTypeTxt	487b10c643e7824a	ok
+V	D2PetTypeTxt	0e803f55d0b04c80	ok
 V	D2PickableStrc	14a77b0e9b679e60	ok
 V	D2PlayerBasicsData	05d37043e7b1376d	ok
 V	D2PlayerClassTxt	5047bf49fa318d98	ok
@@ -2667,7 +2646,7 @@ V	D2QuestDataCallbacksStrc	05c8b062cbf42079	ok
 V	D2QuestDataStrc	3d899d7cf237c377	ok
 V	D2QuestGUIDStrc	def170f9b40b43a6	ok
 V	D2QuestIconsPositionningStrc	4676fd721560b575	ok
-V	D2QuestInitDataExtended	751a29b6672a4c9a	ok
+V	D2QuestInitDataExtended	1f3aa3848899bf41	ok
 V	D2QuestInitDataSimple	db834a671ed7ce1c	ok
 V	D2QuestJoinFrameSlotUnion	58d38e7a50bef8ae	ok
 V	D2QuestLogEntryStrc	01808e03ef152d1f	ok
@@ -2730,7 +2709,7 @@ V	D2SaveFileWaypointsStrc	a63d5448b91c4a00	ok
 V	D2SaveHandSkillStrc	79a6116d37934bc4	ok
 V	D2SaveHeaderStrc	a20640b0965e4090	ok
 V	D2SaveHotKeyStrc	3171f5c8d9fb0875	ok
-V	D2SaveWaypointListEntryStrc	ed3c11d11693dfac	ok
+V	D2SaveWaypointListEntryStrc	129fd29d6bd3d8f6	ok
 V	D2SaveWaypointListStrc	1f40db36373c8961	ok
 V	D2ScompArenaStrc	319b769f877f2365	ok
 V	D2ScreenMessageListStrc	f8cb53f40edaa7e3	ok
@@ -2856,7 +2835,7 @@ V	D2TxtCodeBufUnion	380d06ce9bafa16f	ok
 V	D2TxtLinkNodeStrc	c93354c847be9149	ok
 V	D2TxtLinkStrc	c7c8d4570ab322f8	ok
 V	D2TxtLinkSub0x08Strc	a4e05ab026911097	ok
-V	D2UIConfigTabEntryStrc	4df60215384cae8a	ok
+V	D2UIConfigTabEntryStrc	ff4a0850a3f893d1	ok
 V	D2UIFlagDescStrc	6fb2bd8bb1de05cb	ok
 V	D2UIFlagInitStrc	457223393709c5cf	ok
 V	D2UIFlagStrc	f8b6e6c5224053d8	ok
@@ -2987,8 +2966,6 @@ V	DSBCAPS	26542f1caeb85667	ok
 V	DSBUFFERDESC	6c5cf5e0734880ce	ok
 V	DSCAPS	c7e6cbb808364dde	ok
 V	Direct3D	f6e3c2f0f32d013a	ok
-V	Direct3D7Vtable	9f17249709da50fa	ok
-V	Direct3DDevice7Vtable	e2e27e283a8a2627	ok
 V	DrlgVertBorderVariantPair	d07e103dbc1b298e	ok
 V	EH3_EXCEPTION_REGISTRATION	efca832b94faa80e	ok
 V	EH3_SCOPETABLE_ENTRY	4222a280e431998a	ok
@@ -3010,41 +2987,13 @@ V	GlSubtileCacheNodeStrc	659f5acb6c7819c2	ok
 V	GlSubtileCacheStrc	c7b227d19b4b9715	ok
 V	GlTextureCacheNodeStrc	1c09680d3611640a	ok
 V	GlTextureCacheStrc	9e85e48b68639e47	ok
-V	GlideTexInfoStrc	ee7bbcebdec26272	ok
+V	GlideTexInfoStrc	ab54a92d81c5bc86	ok
 V	GrLfbInfo_t	c6428595198e505e	ok
 V	GrTexInfo	4aea2851d4d2ebf7	ok
 V	HANDLER	00733849cd2e0090	ok
 V	HASHKEY_NONE	203beb3a37f7d37f	ok
 V	HASHKEY_STRI	bdd01415f3665555	ok
 V	HeapManager	5598b233cec14e74	ok
-V	IDirect3DDevice	32d8e29f6e2b72a6	ok
-V	IDirect3DInterface7	069d7e90f679d66d	ok
-V	IDirect3DTexture2	dcf54ccf944aa55e	ok
-V	IDirect3DTexture2Vtbl	54597a9308a71b9f	ok
-V	IDirect3DVertexBuffer	509bb12eb2b1dbbd	ok
-V	IDirect3DVertexBufferVtbl	7739dd334b625c98	ok
-V	IDirect3DViewport3	98fa417664238bea	ok
-V	IDirect3DViewport3Vtbl	b197376ce6e32b29	ok
-V	IDirectDraw	185cc9b19110fd95	ok
-V	IDirectDraw1	1caea408aa9690c5	ok
-V	IDirectDraw1Vtbl	0dfae9dab7e23f84	ok
-V	IDirectDrawGammaControl	73dfe49b2de820a4	ok
-V	IDirectDrawGammaControlVtbl	ba61bec346bd6d05	ok
-V	IDirectDrawPalette	55b2d2ba26bce8db	ok
-V	IDirectDrawPaletteVtbl	49be7c86ed004e65	ok
-V	IDirectDrawSurface1	c36743bc61c7be47	ok
-V	IDirectDrawSurface1Vtbl	d990c9e737fc3d90	ok
-V	IDirectDrawSurface7	71a42ae19aec9f78	ok
-V	IDirectDrawSurface7Vtbl	3ed57844fd409bcc	ok
-V	IDirectDrawVtbl	10c1bb05bc7de2a3	ok
-V	IDirectSound	8d9ef260902f1814	ok
-V	IDirectSound3DBuffer	7798d138b2f35f24	ok
-V	IDirectSound3DBufferVtbl	1b8f5a7bf5a6c90f	ok
-V	IDirectSoundBuffer	5844a284f7eb89af	ok
-V	IDirectSoundBufferVtbl	ef5a2e9c4fabe804	ok
-V	IDirectSoundVtbl	05e6f8bd61fbd22e	ok
-V	IKsPropertySet	e349a2fda091e87f	ok
-V	IKsPropertySetVtbl	c01227e5dd61b6ee	ok
 V	IMAGEHLP_LINE64	7688a3ac368f5827	ok
 V	IMAGEHLP_MODULE	96dd2fda23fc6321	ok
 V	IMAGEHLP_MODULE64	9f1d42a4e615bf16	ok
@@ -3058,9 +3007,7 @@ V	KDHELP	512bda156aa22419	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	71da1e7184e96683	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	c59b1e8e6adf8f2e	ok
 V	LLDVRM_RESULT	a7eaa767636a5941	ok
-V	Library	944056b4f5c3a83a	ok
-V	LibraryVtable	12f491f5f5afc486	ok
-V	ListBoxImplementation	7bfff4a9741cbe85	ok
+V	ListBoxImplementation	dd5774b0cdd6319a	ok
 V	ListBoxImplementationVtable	5bbe00666ef40345	ok
 V	ListBoxWrapper	29b964b86858a426	ok
 V	ListBoxWrapperVtable	6e341e07f8ecf442	ok
@@ -3160,11 +3107,10 @@ V	TSGrowableArray_Uc	bcb7c53b4e355fda	ok
 V	TSGrowableArray_Ui	ceae9f05a80755b5	ok
 V	TXT_AllocTxt_itemstatcost_Slotm8	68509ca60f5312a0	ok
 V	UIWidget	eddf84f4a648d6fe	ok
+V	UIWidgetBase	c72b22f087f19e07	ok
 V	UIWidgetVtable	5c57ffa4758e836e	ok
 V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
 V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
-V	WardenClient	9ce4aa5dbe9f6a84	ok
-V	WardenClientVtable	f457cb744d9692a2	ok
 V	ZlibHuffCode	123f73bae7ee616e	ok
 V	_Unwind_Exception	a04882e714b9e4a8	ok
 V	_oldSaveGameLoadingPart7_part1_Slotm8	8008ad9e7bd45951	ok

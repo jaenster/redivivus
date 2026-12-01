@@ -1598,132 +1598,102 @@ int32_t __fastcall SKILLS_CastSkillClientArgsReversed(D2UnitStrc * pUnit, eD2Ski
 
 // Runs the client-side visual/audio presentation for a cast skill. Validates eSkill against Skills.txt and its cltdofunc index. If the skill has a cltmissile, spawns that client missile from the unit toward the target coords (resolved via GetCooordinates when bHasTarget, offset from the unit's path position) using either MakeMissile or MISSILE_CreateFromUnitWithOffset depending on skill flag bit1. Then invokes the skill's client DoFunc from the SKILLCLTDOFUNCS dispatch table (or ItemCltEffect override when targeted); both paths set the unit's SKSRVDOFUNC flag. Frees/swaps the skill light map. On success plays dosound on the caster and tgtsound/tgtoverlay on the confirmed target unit, and for the local player applies the skill's cast delay to the game data timer (clamped to 0xC, anim-mode guarded). Returns 1 if anything fired (missile/dofunc), else 0. Pure client effect, no gameplay state.
 uint32_t __fastcall SKILL_ExecuteClientDoFunc(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bHasTarget) {
-    D2UnitStrc* pMissileUnit;
-    BOOL bDoFuncResult;
-    D2LightMapStrc* pOldLightMap;
-    D2UnitStrc* pTargetUnit;
-    int32_t nTargetY;
-    int32_t nTargetX;
-    int32_t nTargetCoordX;
-    int32_t nTargetCoordY;
-    uint32_t nOffsetX;
-    uint32_t nOffsetY;
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillTxt;
-    pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
-    if (pSkillTxt->cltdofunc < 0) {
-      return 0;
-    }
-    if (pSkillTxt->cltdofunc >= SKILLCLTDOFUNCS_SIZE) {
+
+    if (pSkillTxt->cltdofunc < 0 || pSkillTxt->cltdofunc >= SKILLCLTDOFUNCS_SIZE) {
       return 0;
     }
 
-    int bFired;
-    bFired = 0;
-    eD2Skills eSkillId;
-    eSkillId = eSkill;
-    D2UnitStrc* pUnitSaved;
-    pUnitSaved = pUnit;
+    int32_t bFired = 0;
     if (pSkillTxt->cltmissile[0] > 0) {
-      int32_t nUnitOffsetX;
-      nTargetCoordX = 0;
-      nTargetCoordY = 0;
-      nOffsetX = 0;
-      nOffsetY = 0;
-      nTargetX = 0;
-      nTargetY = 0;
+      int32_t nOffsetX = 0;
+      int32_t nOffsetY = 0;
+      int32_t nTargetX = 0;
+      int32_t nTargetY = 0;
       if (bHasTarget) {
-        GetCooordinates(pUnit, &nTargetCoordX, &nTargetCoordY);
-        nTargetY = nTargetCoordY;
-        nTargetX = nTargetCoordX;
-        if (nTargetCoordX && nTargetCoordY) {
-          nOffsetX = nTargetCoordX;
-          nOffsetY = nTargetCoordY;
-          nUnitOffsetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnitSaved);
-          nTargetX -= nUnitOffsetX;
-          nUnitOffsetX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnitSaved);
-          nOffsetX += nTargetX;
-          nTargetY -= nUnitOffsetX;
-          nOffsetY += nTargetY;
+        GetCooordinates(pUnit, &nOffsetX, &nOffsetY);
+        if (nOffsetX && nOffsetY) {
+          nTargetX = nOffsetX;
+          nTargetY = nOffsetY;
+          nOffsetX -= D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          nOffsetY -= D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          nTargetX += nOffsetX;
+          nTargetY += nOffsetY;
         }
       }
+
+      D2UnitStrc* pMissile;
       if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-        pMissileUnit = UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnitSaved, (int)pSkillTxt->cltmissile[0], nTargetX, nTargetY, nOffsetX, nOffsetY, eSkillId, nSkillLevel, 0);
+        pMissile = UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, (eMissilesId)pSkillTxt->cltmissile[0], nOffsetX, nOffsetY, nTargetX, nTargetY, eSkill, nSkillLevel, 0);
       } else {
-        pMissileUnit = Skills::MakeMissile((int)pSkillTxt->cltmissile[0], pUnitSaved, eSkillId, nSkillLevel, nTargetX, nTargetY, nOffsetX, nOffsetY);
+        pMissile = Skills::MakeMissile((eMissilesId)pSkillTxt->cltmissile[0], pUnit, eSkill, nSkillLevel, nOffsetX, nOffsetY, nTargetX, nTargetY);
       }
-      if (pMissileUnit) {
+
+      if (pMissile) {
         bFired = 1;
       }
-      if (pUnitSaved) {
-        pUnitSaved->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+
+      if (pUnit) {
+        pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
     }
 
-    int nCltDoFunc;
-    nCltDoFunc = (int)pSkillTxt->cltdofunc;
+    int32_t nCltDoFunc = pSkillTxt->cltdofunc;
     if (bHasTarget && pSkillTxt->ItemCltEffect > 1) {
-      nCltDoFunc = (int)pSkillTxt->ItemCltEffect;
+      nCltDoFunc = pSkillTxt->ItemCltEffect;
     }
-    if (nCltDoFunc < 0 || nCltDoFunc >= SKILLCLTDOFUNCS_SIZE || !SKILLCLTDOFUNCS[nCltDoFunc]) {
-      if (pUnitSaved) {
-        pUnitSaved->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+
+    if (nCltDoFunc >= 0 && nCltDoFunc < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nCltDoFunc]) {
+      if (SKILLCLTDOFUNCS[nCltDoFunc](pUnit, eSkill, nSkillLevel)) {
+        bFired = 1;
       }
     } else {
-      bDoFuncResult = (*SKILLCLTDOFUNCS[nCltDoFunc])(pUnitSaved, eSkillId, nSkillLevel);
-      if (!bDoFuncResult) {
-        goto finish_dofunc;
+      if (pUnit) {
+        pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
+
+      bFired = 1;
     }
 
-    bFired = 1;
-    finish_dofunc:
-    pOldLightMap = D2Common::Skills::SwapLightMap(pUnitSaved, nullptr);
-    if (pOldLightMap) {
-      Draw::LightMap::FreeLightMap(pOldLightMap);
+    D2LightMapStrc* pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
+    if (pLightMap) {
+      Draw::LightMap::FreeLightMap(pLightMap);
     }
 
-    pMissileUnit = pUnitSaved;
     if (!bFired) {
       return 0;
     }
+
     if (pSkillTxt->dosound > 0) {
-      Sound::SOUND_PlaySound((int)pSkillTxt->dosound, pUnitSaved, 0, 0, 0);
+      Sound::SOUND_PlaySound(pSkillTxt->dosound, pUnit, 0, 0, 0);
     }
+
     if (pSkillTxt->tgtsound > 0) {
-      pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pMissileUnit);
-      if (pTargetUnit) {
-        Sound::SOUND_PlaySound((int)pSkillTxt->tgtsound, pTargetUnit, 0, 0, 0);
+      D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+      if (pTarget) {
+        Sound::SOUND_PlaySound(pSkillTxt->tgtsound, pTarget, 0, 0, 0);
       }
     }
+
     if (pSkillTxt->tgtoverlay > 0) {
-      pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pMissileUnit);
-      if (pTargetUnit) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pTargetUnit, (int)pSkillTxt->tgtoverlay, 2, 0, 0, 0, 0, 0);
+      D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+      if (pTarget) {
+        Engine::Gfx::GFX_AddOverlayToUnit(pTarget, pSkillTxt->tgtoverlay, 2, 0, 0, 0, 0, 0);
       }
     }
 
-    nTargetX = D2Common::Skills::D2GetSkillCalc(pMissileUnit, pSkillTxt->delay, eSkillId, nSkillLevel);
-    if (nTargetX <= 0) {
-      return 1;
-    }
+    int32_t nDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->delay, eSkill, nSkillLevel);
+    if (nDelay > 0 && UNIT::Player::GetPlayerUnit_UI() == pUnit) {
+      if (nDelay > 12) {
+        nDelay = 12;
+      }
 
-    pTargetUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (pTargetUnit != pMissileUnit) {
-      return 1;
-    }
-    if (nTargetX > 0xc) {
-      nTargetX = 0xc;
-    }
-    if (pSkillTxt->anim != '\x12' || !(pMissileUnit->nSeqFrame & 0xffffff00U)) {
-      nTargetY = GAME::Game::GetEntryIndex();
-      GAME::Game::GAME_SetSkillDelayEndFrame(nTargetY + nTargetX);
+      if (pSkillTxt->anim != eD2PlayerAnimMode_ns::Sequence || !(pUnit->nSeqFrame & 0xffffff00U)) {
+        GAME::Game::GAME_SetSkillDelayEndFrame(GAME::Game::GetEntryIndex() + nDelay);
+      }
     }
 
     return 1;

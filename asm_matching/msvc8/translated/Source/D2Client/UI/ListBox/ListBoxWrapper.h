@@ -234,7 +234,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ListBoxImplementation {
     /* 0x18070C */ int nPosY;
     /* 0x180710 */ int nWidth;
     /* 0x180714 */ int nHeight;
-    /* 0x180718 */ uint32_t nScrollTrackSegments; // 004be206 LISTBOX_DrawScrollbar
+    /* 0x180718 */ int32_t nScrollTrackSegments; // 004be206 LISTBOX_DrawScrollbar
     /* 0x18071C */ uint32_t bMouseDown; // 004bf483 LISTBOX_OnMouseDown
     /* 0x180720 */ uint32_t bScrollUpPressed; // 004beeff LISTBOX_Draw
     /* 0x180724 */ uint32_t bScrollDownPressed; // 004bef7e LISTBOX_Draw / 004bf4xx OnMouseDown - scroll-down pending flag
@@ -249,8 +249,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ListBoxImplementation {
     /* 0x180748 */ uint16_t nItemCount; // ushort. LISTBOX_GetItemCount @004be0a0 MOVZX EAX,word ptr[ECX+0x180748]; AddItem guards <0x80 and increments; ClearAllItems zeroes it
     /* 0x18074A */ void (*pfnOnItemActivated)(); // 004bec07 MOV EAX,[EDI+0x18074a] / 004bec0d CALL EAX, no arguments pushed. Also the null guard at the head of LISTBOX_OnMouseClick, SelectPrevItem @004be913, SelectNextItem @004be993, HitTestItem @004bea6c.
     /* 0x18074E */ int nVisibleRows;
-    /* 0x180752 */ uint32_t nThumbStartSegment; // 004be12c LISTBOX_DrawScrollbar
-    /* 0x180756 */ uint32_t nThumbEndSegment; // 004be132 LISTBOX_DrawScrollbar
+    /* 0x180752 */ int32_t nThumbStartSegment; // 004be12c LISTBOX_DrawScrollbar
+    /* 0x180756 */ int32_t nThumbEndSegment; // 004be132 LISTBOX_DrawScrollbar
     /* 0x18075A */ int nScrollBarX; // 004be26f DrawScrollbar; hit-test left/x origin in IsMouseOnScrollUp/Down/Track, HitTestItem, Draw
     /* 0x18075E */ int nScrollBarY; // 004be269 DrawScrollbar; hit-test top/y origin in IsMouseOnScrollUp/Down/Track, Draw
     /* 0x180762 */ uint32_t nScrollBarTileCount; // 004be790 IsMouseOnScrollDown / 004bef2d Draw

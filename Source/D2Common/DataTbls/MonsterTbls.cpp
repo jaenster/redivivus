@@ -37,7 +37,7 @@ static unsigned short gwMonsterTblsDefaultId = {}; D2_STATIC_GUARD(gwMonsterTbls
 
 namespace D2Common::DATATBLS::MonsterTbls {
 
-static void FilterNameString(char * szText1, char * szText2) {
+static inline void FilterNameString(char * szText1, char * szText2) {
     char cChar;
     if (*szText1 == '\0') {
       cChar = ' ';
@@ -1682,57 +1682,43 @@ D2HirelingTxt * __stdcall GetHirelingEntryByClassId(BOOL bIsExpansion, int32_t n
 
 // 1.14d mac: 001499c3
 D2HirelingTxt * __stdcall GetHirelingEntry(int32_t bIsExpansion, int32_t nNpcClassId, int32_t nDifficulty, D2HirelingTxt * pPrevEntry) {
-    *(uint16_t*)(char*)&bIsExpansion = bIsExpansion ? 100 : 0;
-    intptr_t nIndex = 0;
+    D2HirelingTxt* pEntry = nullptr;
+    uint16_t nVersion = bIsExpansion ? 100 : 0;
+    int nIndex = 0;
     if (pPrevEntry) {
-      nIndex = ((intptr_t)pPrevEntry - (intptr_t)sgtDataTable.pTxtHireling) / 0x118 + 1;
+      nIndex = pPrevEntry - sgtDataTable.pTxtHireling + 1;
     }
-    if (nIndex < sgtDataTable.nTxtHirelingSize) {
-      int* pDifficulty;
-      pDifficulty = &sgtDataTable.pTxtHireling[nIndex].difficulty;
-      while (pDifficulty[1] != nNpcClassId || *pDifficulty != nDifficulty + 1 || ((D2HirelingTxt*)(pDifficulty - 4))->version != (uint16_t)bIsExpansion) {
-        nIndex++;
-        pDifficulty += 0x46;
-        if (nIndex >= sgtDataTable.nTxtHirelingSize) {
-          return nullptr;
-        }
+
+    int nDifficultyId = nDifficulty + 1;
+    for (int i = nIndex; i < sgtDataTable.nTxtHirelingSize; i++) {
+      if (sgtDataTable.pTxtHireling[i].seller == nNpcClassId && sgtDataTable.pTxtHireling[i].difficulty == nDifficultyId && sgtDataTable.pTxtHireling[i].version == nVersion) {
+        pEntry = &sgtDataTable.pTxtHireling[i];
+        break;
       }
-
-      return sgtDataTable.pTxtHireling + nIndex;
     }
 
-    return nullptr;
+    return pEntry;
 }
 
 // 1.14d mac: 00149a45
 D2HirelingTxt * __stdcall GetHirelingDataTable(int32_t nVersion, int32_t nAct, int32_t nDifficulty, D2HirelingTxt * pHirelingTxt) {
-    *(uint16_t*)(char*)&nVersion = nVersion ? 100 : 0;
-    intptr_t nIndex = 0;
-    int nStartLevel = 0;
+    nAct++;
+    nDifficulty++;
+
+    uint16_t nHirelingVersion = nVersion ? 100 : 0;
+    int nIndex = 0;
+    int nLevel = 0;
     if (pHirelingTxt) {
-      nStartLevel = pHirelingTxt->level;
-      nIndex = ((intptr_t)pHirelingTxt - (intptr_t)sgtDataTable.pTxtHireling) / 0x118 + 1;
-    }
-    if (nIndex >= sgtDataTable.nTxtHirelingSize) {
-      return nullptr;
+      nIndex = pHirelingTxt - sgtDataTable.pTxtHireling + 1;
+      nLevel = pHirelingTxt->level;
     }
 
-    int* pDifficulty = &sgtDataTable.pTxtHireling[nIndex].difficulty;
-    do {
-      D2HirelingTxt* pEntry;
-      pEntry = (D2HirelingTxt*)(pDifficulty - 4);
-      if (pDifficulty[-1] == nAct + 1 && *pDifficulty == nDifficulty + 1 && pEntry->version == (uint16_t)nVersion) {
-        if (!nStartLevel) {
-          return pEntry;
-        }
-        if (pDifficulty[3] == nStartLevel) {
-          return pEntry;
-        }
+    for (int i = nIndex; i < sgtDataTable.nTxtHirelingSize; i++) {
+      D2HirelingTxt* pEntry = &sgtDataTable.pTxtHireling[i];
+      if (pEntry->act == nAct && pEntry->difficulty == nDifficulty && pEntry->version == nHirelingVersion && (!nLevel || pEntry->level == nLevel)) {
+        return pEntry;
       }
-
-      nIndex++;
-      pDifficulty += 0x46;
-    } while (nIndex < sgtDataTable.nTxtHirelingSize);
+    }
 
     return nullptr;
 }
@@ -1864,126 +1850,63 @@ D2MonSoundsTxt * __stdcall MONSTERTBLS_GetMonSoundsTxtRecord(int32_t nMonStatsId
 // Parses one comma-separated component-code field of a MonSeq/monster txt row into the row's compiled code table. For sequence slot nSeqSlot (<0x10) it clears the slot's count byte and three code entries, strips surrounding quotes, then tokenizes the input string on commas; each <=4-char token is packed into a 4-char code (space-padded), resolved to a class id via Excel GetClassIdFromName against pTxtCompCodeLink, and stored as a byte. Writes the resolved code count back to offset 0x15+nSeqSlot (max 12 codes). On the final slot (0xf) it sums frame counts across the parsed component groups and stores the clamped (<=0xfe) total at offset 0x25. Pure table-build side effects; no return.
 // 1.14d mac: 00149c0e
 void __fastcall MONSTERTBLS_ParseMonStats2ComponentVariants(char * szText, char * pRecord, uint32_t nComponent, int32_t nLinkerCtx1, int32_t nLinkerCtx2, int32_t nLinkerCtx3) {
-    int32_t nClassId;
-    uint32_t dwCodeBuf;
-    char cChar2;
-    if (!(pRecord && nComponent <= 0xf)) {
+    D2MonStats2Txt* pMonStats2Txt = (D2MonStats2Txt*)pRecord;
+    char szCode[4];
+    if (!pMonStats2Txt || nComponent > 15) {
       return;
     }
 
-    pRecord[nComponent + 0x15] = '\0';
-    char* pSeqCodes = pRecord + (nComponent * 0xc + 0x26);
-    pSeqCodes[0] = -1;
-    pSeqCodes[1] = -1;
-    pSeqCodes[2] = -1;
-    pSeqCodes[3] = -1;
-    pSeqCodes[4] = -1;
-    pSeqCodes[5] = -1;
-    pSeqCodes[6] = -1;
-    pSeqCodes[7] = -1;
-    pSeqCodes[8] = -1;
-    pSeqCodes[9] = -1;
-    pSeqCodes[10] = -1;
-    pSeqCodes[0xb] = -1;
+    pMonStats2Txt->aComponents[nComponent] = 0;
+    memset(&pMonStats2Txt->aCompCodes[nComponent * 12], -1, 12);
     if (!szText) {
       return;
     }
-    if (*szText == '\"') {
-      szText++;
+
+    char* pNext = szText;
+    if (*szText == '"') {
+      pNext = szText + 1;
     }
 
-    char cChar = *szText;
-    char* pComma = szText;
-    while (cChar != '\0') {
-      if (*pComma == '\"') {
-        *pComma = '\0';
+    for (char* pChar = pNext; *pChar; pChar++) {
+      if (*pChar == '"') {
+        *pChar = '\0';
       }
-
-      pComma++;
-      cChar = *pComma;
     }
 
-    int nCodeLen = 0;
-    while (true) {
-      char* pszNextToken;
-      pszNextToken = strchr(szText, 0x2c);
-      if (pszNextToken) {
-        *pszNextToken = '\0';
-        pszNextToken++;
+    int nCount = 0;
+    do {
+      char* szToken = pNext;
+      pNext = strchr(pNext, ',');
+      if (pNext) {
+        *pNext = '\0';
+        pNext++;
       }
-      if (!szText) {
+
+      if (!szToken || !*szToken || strlen(szToken) > 4) {
         break;
       }
 
-      cChar = *szText;
-      if (cChar == '\0') {
-        break;
-      }
+      FilterNameString(szToken, szCode);
+      pMonStats2Txt->aCompCodes[nComponent * 12 + nCount] = (uint8_t)Fog::Src::Excel::GetClassIdFromName(sgtDataTable.pTxtCompCodeLink, *(uint32_t*)szCode, 1);
+      nCount++;
+    } while (pNext && nCount < 12);
 
-      int nLen = (int)strlen(szText);
-      if ((uint32_t)nLen > 4) {
-        break;
-      }
-      if (szText[1] == '\0') {
-        *(uint16_t*)(char*)&dwCodeBuf = (uint16_t)((uint16_t)(uint8_t)0x20 << 8 | (uint16_t)(uint8_t)cChar);
-        d2_store24((char*)&dwCodeBuf, (uint32_t)((uint32_t)((uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)dwCodeBuf) & 0xffffffu));
-        dwCodeBuf = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodeBuf & 0xffffffu));
-      } else {
-        *(uint16_t*)(char*)&dwCodeBuf = (uint16_t)((uint16_t)(uint8_t)szText[1] << 8 | (uint16_t)(uint8_t)cChar);
-        if (szText[2] == '\0') {
-          d2_store24((char*)&dwCodeBuf, (uint32_t)((uint32_t)((uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)dwCodeBuf) & 0xffffffu));
-          dwCodeBuf = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodeBuf & 0xffffffu));
-        } else {
-          d2_store24((char*)&dwCodeBuf, (uint32_t)((uint32_t)((uint32_t)(uint8_t)szText[2] << 16 | (uint32_t)(uint16_t)dwCodeBuf) & 0xffffffu));
-          dwCodeBuf = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodeBuf & 0xffffffu));
-          if (szText[3] != '\0') {
-            dwCodeBuf = (uint32_t)((uint32_t)(uint8_t)szText[3] << 24 | (uint32_t)((uint32_t)dwCodeBuf & 0xffffffu));
-          }
+    pMonStats2Txt->aComponents[nComponent] = (uint8_t)nCount;
+
+    if (nComponent == 15) {
+      int nTotal = 0;
+      for (int i = 0; i < 16; i++) {
+        if (pMonStats2Txt->aComponents[i] > 1) {
+          nTotal += pMonStats2Txt->aComponents[i] - 1;
         }
       }
 
-      nClassId = Fog::Src::Excel::GetClassIdFromName(sgtDataTable.pTxtCompCodeLink, dwCodeBuf, 1);
-      pSeqCodes[nCodeLen] = (char)nClassId;
-      nCodeLen++;
-      if (!pszNextToken) {
-        break;
+      if (nTotal > 254) {
+        nTotal = 254;
       }
 
-      szText = pszNextToken;
-      if (nCodeLen >= 0xc) {
-        break;
-      }
+      pMonStats2Txt->byTotalFrames = (uint8_t)nTotal;
     }
-
-    pRecord[nComponent + 0x15] = (char)nCodeLen;
-    if (nComponent != 0xf) {
-      return;
-    }
-
-    int nTotalFrames = 0;
-    uint8_t* pFrameCount = (uint8_t*)(pRecord + 0x16);
-    for (int nLoopCount = 0; nLoopCount < 4; nLoopCount++) {
-      if (pFrameCount[-1] > 1) {
-        nTotalFrames = nTotalFrames - 1 + (uint32_t)pFrameCount[-1];
-      }
-      if (*pFrameCount > 1) {
-        nTotalFrames = nTotalFrames - 1 + (uint32_t)*pFrameCount;
-      }
-      if (pFrameCount[1] > 1) {
-        nTotalFrames = nTotalFrames - 1 + (uint32_t)pFrameCount[1];
-      }
-      if (pFrameCount[2] > 1) {
-        nTotalFrames = nTotalFrames - 1 + (uint32_t)pFrameCount[2];
-      }
-
-      pFrameCount += 4;
-    }
-
-    if (nTotalFrames > 0xfe) {
-      nTotalFrames = 0xfe;
-    }
-
-    pRecord[0x25] = (char)nTotalFrames;
 }
 
 // Builds the field-descriptor table for monstats2.txt and compiles it into the in-memory MonStatsEx binary table. Fills a 126-entry D2BinFieldInputStrc array mapping every monstats2 column (Height, sizes, gfx component vectors mode-link bits HD/TR/.../S8 with MONSTERTBLS_ParseMonSeqField linkers, selection/collision flags, light/transform, Heart/BodyPart, Inferno, ResurrectMode/Skill), creates the txt link strc, then calls DataTbls::CompileTxt to allocate sgtDataTable.pTxtMonStatsEx (record size 0x134) and store its row count. __fastcall, pMemory(ECX)=pool allocator; no return.

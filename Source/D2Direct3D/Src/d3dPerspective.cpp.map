@@ -1,0 +1,164 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Direct3D/Src/d3dPerspective.cpp",
+  "functions": [
+    {
+      "name": "RENDERER_D3D_InitPerspectiveTransformTable",
+      "address": "006b97d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b97d0"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "RENDERER_D3D_InitPerspectiveTransformTable"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "1f2b2a5b"
+    },
+    {
+      "name": "RENDERER_D3D_IsPerspectiveEnabled",
+      "address": "006b9830",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b9830"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "RENDERER_D3D_IsPerspectiveEnabled"
+      ],
+      "dh": "9b8b4b12"
+    },
+    {
+      "name": "SetPerspectiveScale",
+      "address": "006b9850",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b9850"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "SetPerspectiveScale"
+      ],
+      "dh": "4b6f1992",
+      "paramStorage": [
+        [
+          "nScaleX",
+          "ECX:4"
+        ],
+        [
+          "nScaleY",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AdjustPerspectivePosition",
+      "address": "006b9860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b9860"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "AdjustPerspectivePosition"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "8fc376de",
+      "paramStorage": [
+        [
+          "nPosX",
+          "ECX:4"
+        ],
+        [
+          "nPosY",
+          "EDX:4"
+        ],
+        [
+          "nBais",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pXAdjust",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pYAdjust",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "PerspectiveScalePosition",
+      "address": "006b9910",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b9910"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "PerspectiveScalePosition"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "6ce009ba",
+      "paramStorage": [
+        [
+          "nPosX",
+          "ECX:4"
+        ],
+        [
+          "nPosY",
+          "EDX:4"
+        ],
+        [
+          "nAngle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pXAdjust",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pYAdjust",
+          "Stack[0xc]:4"
+        ],
+        [
+          "bOrder",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetDefaultPerspectiveFactor",
+      "address": "006b9a00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b9a00"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "SetDefaultPerspectiveFactor"
+      ],
+      "dh": "1c98eae2"
+    }
+  ]
+}

@@ -1332,46 +1332,44 @@ static inline uint8_t * __stdcall UNITS_GetAnimTableEntry(int32_t nClassId, int3
     return (uint8_t*)(gaAnimTableExpansion + nAnimMode * 5);
 }
 
+// The monster modes an npc may speed up: walking and running.
+static inline BOOL UNITS_IsWalkOrRunMode(int32_t nAnimMode) {
+    switch (nAnimMode) {
+      case eD2MonsterAnimMode_ns::Walk:
+      case eD2MonsterAnimMode_ns::Run:
+        return 1;
+    }
+
+    return 0;
+}
+
 // Returns non-zero if the given animation mode is playable for the unit. For players, looks up the mode in gaPlayerAnimModeCheckTable; for monsters, uses gaAnimTableClassic/Expansion based on class ID. NPCs only allow modes 2 and 15. Also checks whether the current skill has the relevant skill-flag set (flag 0x1 with no 0x1000 override).
 static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(D2UnitStrc * pUnit, int32_t nClassId, eD2UnitType eUnitType, int32_t nAnimMode) {
     int* pAnimModeEntry;
-    if (eUnitType != UNIT_PLAYER) {
-      if (eUnitType != UNIT_MONSTER) {
-        if (eUnitType == UNIT_PLAYER) {
-          return 0;
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        pAnimModeEntry = gaPlayerAnimModeCheckTable + nAnimMode * 5;
+        break;
+      case UNIT_MONSTER:
+        if (DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId), npc)) {
+          return UNITS_IsWalkOrRunMode(nAnimMode);
         }
-        if (eUnitType != UNIT_MONSTER) {
+
+        pAnimModeEntry = (int*)UNITS_GetAnimTableEntry(nClassId, nAnimMode);
+        break;
+      default:
+        if (eUnitType != UNIT_PLAYER && eUnitType != UNIT_MONSTER) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xbd2);
           exit(-1);
         }
 
         return 0;
-      }
-
-      D2MonStatsTxt* pMonStatsTxt;
-      if ((pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0]) {
-        switch (nAnimMode) {
-          case 2:
-            {
-              return 1;
-            }
-          case 0xf:
-            {
-              return 1;
-            }
-        }
-
-        return 0;
-      }
-
-      pAnimModeEntry = (int*)UNITS_GetAnimTableEntry(nClassId, nAnimMode);
-    } else {
-      pAnimModeEntry = gaPlayerAnimModeCheckTable + nAnimMode * 5;
     }
+
     if (pAnimModeEntry[1]) {
       return 1;
     }
-    if (!*pAnimModeEntry) {
+    if (!pAnimModeEntry[0]) {
       return 0;
     }
 
@@ -1381,11 +1379,11 @@ static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(D2UnitStrc * pUnit, i
     }
 
     uint32_t dwSkillFlags = Skills::SKILL_GetFlags(pSkill);
-    if (!(dwSkillFlags & 1 && !(dwSkillFlags & 0x1000))) {
-      return 0;
+    if (dwSkillFlags & 1 && !(dwSkillFlags & 0x1000)) {
+      return 1;
     }
 
-    return 1;
+    return 0;
 }
 
 // Returns non-zero if the unit's current animation mode triggers at frame-end. Checks offset [3] of the anim-table entry for unconditional frame-end; if offset [2] is set, also checks the current skill's SkillsTxt nFlags bit 3 (animate-at-end flag). Dispatches per unit type (player vs monster) to the appropriate table (gaPlayerAnimModeCheckTable / gaAnimTableClassic / gaAnimTableExpansion).
@@ -1600,11 +1598,6 @@ void __stdcall SetAnimActionFrame(D2UnitStrc * pUnit, int32_t nFrame) {
 
 // 1.14d mac: 0019087e
 int32_t __stdcall GetEventFrameInfo(D2UnitStrc * pUnit, int32_t nFrame) {
-    D2MonSeqTxt* pSeqTxt;
-    uint32_t nSeqCurrentFrame;
-    uint32_t nSeqFrameCount;
-    int32_t nUnit;
-    int32_t nLine = nFrame;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdcc);
       exit(-1);
@@ -1620,15 +1613,23 @@ int32_t __stdcall GetEventFrameInfo(D2UnitStrc * pUnit, int32_t nFrame) {
           bIsSequence = TRUE;
         }
       case UNIT_MONSTER:
-        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Skill2 || bIsSequence) {
-          pSeqTxt = Merc::MERC_GetSequenceTxt(pUnit);
-          Merc::ANIM_GetSequenceFrameInfo(pSeqTxt, nLine << 8, nLine << 8, &nSeqCurrentFrame, &nSeqFrameCount, (uint32_t*)&nFrame, (uint32_t*)&nUnit);
-          return nUnit;
+        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Skill2) {
+          break;
         }
-        break;
+        if (bIsSequence) {
+          break;
+        }
+      default:
+        return (uint32_t)pUnit->pAnimData->pFrameFlags[nFrame];
     }
 
-    return (uint32_t)pUnit->pAnimData->pFrameFlags[nFrame];
+    uint32_t nMode;
+    uint32_t nSeqFrame;
+    uint32_t nDirection;
+    uint32_t nEvent;
+    D2MonSeqTxt* pSeqTxt = Merc::MERC_GetSequenceTxt(pUnit);
+    Merc::ANIM_GetSequenceFrameInfo(pSeqTxt, nFrame << 8, nFrame << 8, &nMode, &nSeqFrame, &nDirection, &nEvent);
+    return nEvent;
 }
 
 BOOL __stdcall HasCollision(D2UnitStrc * pUnit) {
@@ -2239,51 +2240,35 @@ BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
     static uint32_t gaHasShieldItemCodes[1] = { 0x20686374 }; D2_STATIC_GUARD(gaHasShieldItemCodes, "D2Common::Units::HasShield::gaHasShieldItemCodes");
     static unsigned int UINT_00744584 = 0x1; D2_STATIC_GUARD(UINT_00744584, "D2Common::Units::HasShield::UINT_00744584");
 
-    uint8_t byComponent;
-    eD2MonsterClassId nClassId;
-    uint32_t nComponentIdx;
-    D2UnitStrc* pShieldItem;
-    if (!pUnit || (nClassId = pUnit->nClassId , (int)nClassId < 0) || (int)nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nClassId = ~MonsterUnitSkeleton1;
-    }
-
-    switch (nClassId) {
+    switch (DATATBLS::MonsterTbls::ValidateClassIdInline(GetClassIdInline(pUnit))) {
       case MonsterUnitDiablo:
-
       case MonsterUnitDoomKnight:
-
       case MonsterUnitDiabloClone:
         return 1;
+
       case MonsterUnitWolf1:
         return 0;
     }
 
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
-      byComponent = 0;
-    } else {
-      byComponent = pUnit->pUnitData.pUnitDataMonster->Components[7];
-    }
-
-    uint32_t pOverlayCode = DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, 7, (uint32_t)byComponent);
-    if (!pOverlayCode) {
+    uint8_t nComponent = pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components[7] : 0;
+    uint32_t dwItemCode = DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, 7, nComponent);
+    if (!dwItemCode) {
       return 0;
     }
 
-    for (nComponentIdx = 0; nComponentIdx < UINT_00744584; nComponentIdx++) {
-      if (pOverlayCode == gaHasShieldItemCodes[nComponentIdx]) {
+    for (uint32_t nCodeIdx = 0; nCodeIdx < UINT_00744584; nCodeIdx++) {
+      if (dwItemCode == gaHasShieldItemCodes[nCodeIdx]) {
         return 0;
       }
     }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pOverlayCode, (int*)&pShieldItem);
-    if (!pItemsTxt) {
-      return 0;
-    }
-    if (pItemsTxt->wType != 2) {
-      return 0;
+    int32_t nItemId;
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemId);
+    if (pItemsTxt && pItemsTxt->wType == ITEMTYPE_Shield) {
+      return 1;
     }
 
-    return 1;
+    return 0;
 }
 
 // Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums UNITSTAT_toblock with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses UNITSTAT_toblock if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
@@ -2404,54 +2389,60 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
 // 1.14d mac: 0019203b D2Common::Units::Units::TestCollision
 static BOOL __stdcall TestCollision(int32_t nX1, int32_t nY1, int32_t nSize1, int32_t nX2, int32_t nY2, int32_t nSize2, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
     POINT ptUnit;
-    ptUnit.x = nX1;
-    ptUnit.y = nY1;
     POINT ptTarget;
-    ptTarget.x = nX2;
-    ptTarget.y = nY2;
-    int nDeltaX = nX2 - nX1;
+    int32_t nUnitX = nX1;
+    int32_t nUnitY = nY1;
+    int32_t nTargetX = nX2;
+    int32_t nTargetY = nY2;
+    int32_t nAbsX;
+    int32_t nAbsY;
+    int32_t nUnitSize = nSize1 < 3 ? nSize1 : 2;
+    int32_t nTargetSize = nSize2 < 3 ? nSize2 : 2;
+
+    int32_t nDeltaX = nX2 - nX1;
     if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
+      nAbsX = -nDeltaX;
+    } else {
+      nAbsX = nDeltaX;
     }
 
-    int nDeltaY = nY2 - nY1;
+    int32_t nDeltaY = nY2 - nY1;
     if (nDeltaY < 0) {
-      nDeltaY = -nDeltaY;
+      nAbsY = -nDeltaY;
+    } else {
+      nAbsY = nDeltaY;
     }
 
-    if (nSize1 > 2) {
-      nSize1 = 2;
-    }
-    if (nSize2 > 2) {
-      nSize2 = 2;
-    }
-
-    if (nDeltaY + nDeltaX < nSize1 + nSize2) {
+    if (nAbsX + nAbsY < nUnitSize + nTargetSize) {
       return 0;
     }
 
-    if (nSize1 || nSize2) {
-      if (nDeltaY <= nDeltaX) {
+    if (nUnitSize || nTargetSize) {
+      if (nAbsX >= nAbsY) {
         if (nX2 > nX1) {
-          ptUnit.x += nSize1;
-          ptTarget.x -= nSize2;
+          nUnitX += nUnitSize;
+          nTargetX -= nTargetSize;
         } else {
-          ptUnit.x -= nSize1;
-          ptTarget.x += nSize2;
+          nUnitX -= nUnitSize;
+          nTargetX += nTargetSize;
         }
       }
 
-      if (nDeltaY >= nDeltaX) {
+      if (nAbsY >= nAbsX) {
         if (nY2 > nY1) {
-          ptUnit.y += nSize1;
-          ptTarget.y -= nSize2;
+          nUnitY += nUnitSize;
+          nTargetY -= nTargetSize;
         } else {
-          ptUnit.y -= nSize1;
-          ptTarget.y += nSize2;
+          nUnitY -= nUnitSize;
+          nTargetY += nTargetSize;
         }
       }
     }
 
+    ptUnit.x = nUnitX;
+    ptUnit.y = nUnitY;
+    ptTarget.x = nTargetX;
+    ptTarget.y = nTargetY;
     return Collision::TestCollision(pRoom, &ptUnit, &ptTarget, eCollisionFlag);
 }
 
@@ -3272,22 +3263,16 @@ uint8_t __stdcall PATH_GetCurrentDirection(D2UnitStrc * pUnit) {
 // Returns the active weapon unit for a dual-wield-capable player, taking the current skill's weapsel field into account. weapsel 1=right hand, 2=skill-flag-driven left/right selection, 3=animation-frame-driven slot, 4=no weapon. Falls back to the default equipped weapon when the unit cannot dual-wield or the skill txt is missing. Returns NULL if no valid non-broken weapon is found.
 // 1.14d mac: 00191c27
 D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
-    D2UnitStrc* pRightHandItem;
-    uint32_t nWeaponSlot;
-    D2UnitStrc* pSelectedWeapon;
-    uint32_t bIsWeaponType;
-    uint32_t dwSkillFlags;
+    D2UnitStrc* pEquippedWeapon;
     int32_t eEquipBodyLoc;
     BOOL bIsDualWieldSlot;
-    D2UnitStrc* pEquippedWeapon;
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
       return nullptr;
     }
 
     INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pInventory, &pEquippedWeapon, &eEquipBodyLoc, &bIsDualWieldSlot);
-    BOOL bCanDualWield = CanDualWield(pUnit);
-    if (bCanDualWield) {
+    if (CanDualWield(pUnit)) {
       D2SkillStrc* pSkill = Skills::GetCurrentSkill(pUnit->pSkillsList);
       if (!pSkill) {
         return pEquippedWeapon;
@@ -3298,62 +3283,55 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
         return pEquippedWeapon;
       }
 
+      D2UnitStrc* pSelectedWeapon = nullptr;
       switch (pSkillsTxt->weapsel) {
-        case '\x02':
-          nWeaponSlot = Skills::SKILL_GetFlags(pSkill);
-        pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
-        pRightHandItem = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
-        if (!pSelectedWeapon || (bIsWeaponType = ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon) , !bIsWeaponType) || pRightHandItem && (bIsWeaponType = ITEMS::Items::ITEMS_IsA(pRightHandItem, ITEMTYPE_Weapon) , bIsWeaponType && nWeaponSlot & 0x2000)) {
-          pSelectedWeapon = pRightHandItem;
-        }
+        case 1:
+          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+          break;
 
-        break;
-        case '\x03':
-          dwSkillFlags = pUnit->nSeqFrame >> 8;
-        bIsWeaponType = CheckFlagWithMask(pUnit, 0x4000000);
-        if (bIsWeaponType) {
-          nWeaponSlot = (int)dwSkillFlags % 2;
-        } else {
-          nWeaponSlot = (uint32_t)((int)dwSkillFlags > 5);
-        }
-        if (dwSkillFlags && (!nParam || nWeaponSlot)) {
-          bIsWeaponType = 6;
-          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, bIsWeaponType);
+        case 2: {
+          int32_t nSkillFlags = Skills::SKILL_GetFlags(pSkill) & 0x2000;
+          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
+          D2UnitStrc* pOtherWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+          if (!pSelectedWeapon || !ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon) || pOtherWeapon && ITEMS::Items::ITEMS_IsA(pOtherWeapon, ITEMTYPE_Weapon) && nSkillFlags) {
+            pSelectedWeapon = pOtherWeapon;
+          }
           break;
         }
 
-        bIsWeaponType = 5;
-        pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, bIsWeaponType);
-        break;
-        case '\x04':
-          pEquippedWeapon = 0;
-        pSelectedWeapon = 0;
-        break;
-        default:
-          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
-        if (pSelectedWeapon) {
-          bIsWeaponType = ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon);
-          if (bIsWeaponType) {
-            break;
+        case 3: {
+          int32_t nFrame = pUnit->nSeqFrame >> 8;
+          int32_t bOtherHand;
+          if (CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
+            bOtherHand = nFrame % 2;
+          } else {
+            bOtherHand = nFrame > 5;
           }
+
+          if (nFrame && (!nParam || bOtherHand)) {
+            pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+          } else {
+            pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
+          }
+          break;
         }
 
-        case '\x01':
-          bIsWeaponType = 6;
-        pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, bIsWeaponType);
+        case 4:
+          pEquippedWeapon = nullptr;
+          break;
+
+        default:
+          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
+          if (!pSelectedWeapon || !ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon)) {
+            pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+          }
+          break;
       }
 
-      bIsWeaponType = ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon);
-      if (!bIsWeaponType) {
-        return pEquippedWeapon;
+      if (ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon) && ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSelectedWeapon)) {
+        return pSelectedWeapon;
       }
-
-      bCanDualWield = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSelectedWeapon);
-      if (!bCanDualWield) {
-        return pEquippedWeapon;
-      }
-
-      return pSelectedWeapon;
+      return pEquippedWeapon;
     }
 
     return pEquippedWeapon;

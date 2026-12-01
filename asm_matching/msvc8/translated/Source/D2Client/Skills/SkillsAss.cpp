@@ -11,6 +11,7 @@
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -271,22 +272,13 @@ BOOL __fastcall Skills_CltStFunc_SetChargeUpState(D2UnitStrc * pUnit, eD2Skills 
 // 1.14d mac: 0008622f
 BOOL __fastcall Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    int nUnitY;
-    int nUnitX;
-    if ((int)eSkill < 0) {
-      return 0;
-    }
-    if (!((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills;
-    if (!(pSkillTxt + eSkill)) {
-      return 0;
-    }
-
-    eMissilesId eMissileId = SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
-    if ((int)eMissileId < 0) {
+    int32_t nMissile = SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    if (nMissile < 0) {
       return 0;
     }
 
@@ -295,43 +287,44 @@ BOOL __fastcall Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge(D2UnitStrc * p
       return 0;
     }
 
-    uint32_t nAuraCalcVal = SKILLSASS_GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
-    if ((int)nAuraCalcVal <= 0) {
+    int32_t nCharges = SKILLSASS_GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
+    if (nCharges <= 0) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
 
-    BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nUnitX, &nUnitY);
-    if (!bGotCoords) {
+    int32_t nTargetX;
+    int32_t nTargetY;
+    if (!Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
 
     int32_t nChargeCount = D2Common::Skills::SKILL_GetParam1(pSkill);
     if (nChargeCount <= 0) {
-      D2UnitStrc* pMissileUnit;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nMissileTxtNo = eMissileId;
-      sSkillArg.nUnitY = nUnitY;
       sSkillArg.nFlags = 0x20;
-      sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nUnitX = nUnitX;
       sSkillArg.pOwner = pUnit;
       sSkillArg.pMissile = pUnit;
+      sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
       sSkillArg.eSkillNo = eSkill;
-      pMissileUnit = UNIT::Missile::MakeMissile(&sSkillArg);
-      if (pMissileUnit) {
-        Engine::Particle::SetPosVectorShifted(pMissileUnit, 0, 0, 0xf);
+      sSkillArg.nSkillLevel = nSkillLvl;
+      sSkillArg.nUnitX = nTargetX;
+      sSkillArg.nUnitY = nTargetY;
+      D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+      if (pMissile) {
+        Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, 0xf);
       }
+
+      D2Common::Skills::SKILL_SetParam1(pSkill, nCharges);
     } else {
-      nAuraCalcVal = nChargeCount - 1;
+      D2Common::Skills::SKILL_SetParam1(pSkill, nChargeCount - 1);
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nAuraCalcVal);
-    bGotCoords = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
-    if (bGotCoords) {
-      D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt[eSkill].seqinput - 1);
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno)) {
+      D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt->seqinput - 1);
       pUnit->nFrameCount = 0x800;
     }
 

@@ -25,7 +25,7 @@ export default defineMod({
     patch(engine) {                                     // once per Lua state, first, with no game
         if (engine.side !== Side.Server) return;
         engine.D2Game.SKILLS.SkillsServer.CalculateManaUse.override((next, game, unit, skill, level) => {
-            next(game, unit, skill, level);             // the stock deduction (or the next mod's override)
+            return next(game, unit, skill, level);      // the stock deduction (or the next mod's override)
         });
     },
     server(game) { game.on(Event.Tick, () => {}); },   // once for every game this process hosts
