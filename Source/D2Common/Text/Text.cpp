@@ -267,83 +267,44 @@ int32_t __fastcall TEXT_CompareMessagesByCode(uint16_t * pnCodeA, uint16_t * pnC
 }
 
 void __thiscall TEXT_SortMessages(uint16_t nCount, uint16_t * pEntries, pfnTextMessageCompare pfnCompare) {
-    // Frame slots -40..-32 are ONE object: &wNextCode is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint16_t wNextCode;
-      uint8_t __pad2;
-      uint8_t __pad3;
-      uint32_t dwNextData;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint16_t* pPivot;
-    uint16_t* pCurEntry;
-    int nInsertIndex;
-    uint16_t wInnerCode[2];
-    uint32_t dwInnerData;
-    uint16_t wPivotCode[2];
-    uint32_t dwPivotData;
-    uint16_t wTmpCode;
-    uint32_t dwTmpData;
-    uint32_t dwSwapData;
-    uint16_t wSwapCode;
-    int nSortedCountSaved;
     if (nCount <= 1) {
       return;
     }
 
-    __frame0.wNextCode = *pEntries;
-    __frame0.dwNextData = *(uint32_t*)(pEntries + 2);
-    if (nCount <= 1) {
-      return;
-    }
+    D2GSPacketSrv0x27_EntryStrc* pArray = (D2GSPacketSrv0x27_EntryStrc*)pEntries;
+    D2GSPacketSrv0x27_EntryStrc sPrev;
+    sPrev.nMessage = pArray[0].nMessage;
+    sPrev.nType = pArray[0].nType;
 
-    uint16_t* pSortedTail = pEntries - 6;
-    int nRemaining = nCount - 1;
-    int nSortedCount = 0;
-    uint16_t* pCurOuter = pEntries;
-    do {
-      int32_t nCmpOuter;
-      nInsertIndex = nSortedCount;
-      pPivot = pCurOuter + 6;
-      dwPivotData = *(uint32_t*)(pCurOuter + 8);
-      wPivotCode[0] = *pPivot;
-      nCmpOuter = (*pfnCompare)(&__frame0.wNextCode, wPivotCode);
-      if (nCmpOuter > 0) {
-        *pPivot = __frame0.wNextCode;
-        *(uint32_t*)(pCurOuter + 8) = __frame0.dwNextData;
-        nSortedCountSaved = nSortedCount;
-        nSortedCount = nInsertIndex;
-        pCurEntry = pSortedTail;
-        for (; (uint32_t)nInsertIndex > 0; nInsertIndex--) {
-          dwInnerData = *(uint32_t*)(pCurEntry + 2);
-          wInnerCode[0] = *pCurEntry;
-          nSortedCount = nSortedCountSaved;
-          nCmpOuter = (*pfnCompare)(wInnerCode, wPivotCode);
-          if (nCmpOuter <= 0) {
+    for (uint32_t i = 1; i < nCount; ++i) {
+      D2GSPacketSrv0x27_EntryStrc sPivot;
+      sPivot.nMessage = pArray[i].nMessage;
+      sPivot.nType = pArray[i].nType;
+      if ((*pfnCompare)((uint16_t*)&sPrev, (uint16_t*)&sPivot) > 0) {
+        pArray[i].nMessage = sPrev.nMessage;
+        pArray[i].nType = sPrev.nType;
+
+        uint32_t nInsertIndex = i - 1;
+        while (nInsertIndex > 0) {
+          D2GSPacketSrv0x27_EntryStrc sInner;
+          sInner.nType = pArray[nInsertIndex - 1].nType;
+          sInner.nMessage = pArray[nInsertIndex - 1].nMessage;
+          if ((*pfnCompare)((uint16_t*)&sInner, (uint16_t*)&sPivot) <= 0) {
             break;
           }
 
-          *(uint32_t*)(pCurEntry + 8) = dwInnerData;
-          pCurEntry[6] = wInnerCode[0];
-          pCurEntry += -6;
-          nSortedCountSaved = nSortedCount;
+          pArray[nInsertIndex].nType = sInner.nType;
+          pArray[nInsertIndex].nMessage = sInner.nMessage;
+          --nInsertIndex;
         }
 
-        *(uint32_t*)(pEntries + nInsertIndex * 6 + 2) = dwPivotData;
-        pEntries[nInsertIndex * 6] = wPivotCode[0];
-        nInsertIndex = nSortedCount;
+        pArray[nInsertIndex].nType = sPivot.nType;
+        pArray[nInsertIndex].nMessage = sPivot.nMessage;
       } else {
-        __frame0.wNextCode = wPivotCode[0];
-        __frame0.dwNextData = dwPivotData;
+        sPrev.nMessage = sPivot.nMessage;
+        sPrev.nType = sPivot.nType;
       }
-
-      pSortedTail += 6;
-      nSortedCount = nInsertIndex + 1;
-      nRemaining--;
-      pCurOuter = pPivot;
-    } while (nRemaining);
+    }
 }
 
 // @sourcefile .\Text\Text.cpp
