@@ -2267,108 +2267,96 @@ int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int 
 
 // 1.14d mac: 0001d9b5
 int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead) {
-    uint32_t uCodepoint;
-    uint8_t* pOutCur;
-    uint32_t uSurrPair;
-    int iResult;
-    uint16_t* pOutEnd;
-    int nPszUTF16Out;
-    uint16_t* pInEnd;
-    pInEnd = pszUTF16Out;
-    if (nInBytes == 0x7fffffff) {
-      pOutEnd = (uint16_t*)-1;
-    } else {
-      pOutEnd = pszUTF16Out + nInBytes;
-    }
+    uint16_t* pSrcStart = pszUTF16Out;
+    uint8_t* pDestStart = pbUTF8;
+    uint16_t* pSrcEnd = nInBytes == 0x7fffffff ? (uint16_t*)-1 : pszUTF16Out + nInBytes;
+    int iResult = 0;
+    uint8_t* pDestEnd = pbUTF8 + nOutMaxChars;
 
-    uint8_t* pInStart;
-    pInStart = pbUTF8;
-    uint16_t* pInCur;
-    pInCur = pszUTF16Out;
-    while (pInCur < pOutEnd) {
-      uCodepoint = (uint32_t)*pInCur;
-      nPszUTF16Out = (int)0x1;
-      if (uCodepoint >= 0xd800 && uCodepoint <= 0xdbff) {
-        if (pInCur + 1 >= pOutEnd) {
+    for (;;) {
+      if (pszUTF16Out >= pSrcEnd) {
+        iResult = -1;
+        break;
+      }
+
+      uint32_t uCodepoint = *pszUTF16Out;
+      int nUnits = 1;
+      if (uCodepoint - 0xd800 <= 0x3ff) {
+        if (pszUTF16Out + 1 >= pSrcEnd) {
+          iResult = -1;
           break;
         }
 
-        uSurrPair = (uint32_t)pInCur[1];
-        if (uSurrPair >= 0xdc00 && uSurrPair <= 0xdfff) {
-          uCodepoint = (uCodepoint - 0xd7f7 << 0xa) + uSurrPair;
-          nPszUTF16Out = (int)0x2;
+        uint32_t uLowSurrogate = pszUTF16Out[1];
+        if (uLowSurrogate - 0xdc00 <= 0x3ff) {
+          uCodepoint = ((uCodepoint - 0xd800) << 10) + (uLowSurrogate - 0xdc00) + 0x10000;
+          nUnits = 2;
         }
       }
+
+      int nBytes;
       if (uCodepoint < 0x80) {
-        iResult = 1;
+        nBytes = 1;
         if (!uCodepoint) {
-          if (pInStart < pbUTF8 + nOutMaxChars) {
-            *pInStart = 0;
-            pInStart++;
-            iResult = 0;
+          if (pbUTF8 >= pDestEnd) {
+            iResult = nBytes;
+            break;
           }
 
-          goto report_counts;
+          *pbUTF8 = (uint8_t)uCodepoint;
+          pbUTF8 += nBytes;
+          break;
         }
       } else if (uCodepoint < 0x800) {
-        iResult = 2;
+        nBytes = 2;
       } else if (uCodepoint < 0x10000) {
-        iResult = 3;
+        nBytes = 3;
       } else if (uCodepoint < 0x200000) {
-        iResult = 4;
+        nBytes = 4;
       } else if (uCodepoint < 0x4000000) {
-        iResult = 5;
+        nBytes = 5;
+      } else if (uCodepoint <= 0x7fffffff) {
+        nBytes = 6;
       } else {
-        if (uCodepoint <= 0x7fffffff) {
-          iResult = 6;
-        } else {
-          uCodepoint = 0xfffd;
-          iResult = 2;
-        }
+        uCodepoint = 0xfffd;
+        nBytes = 2;
       }
 
-      pOutCur = pInStart + iResult;
-      if (pOutCur > pbUTF8 + nOutMaxChars) {
-        goto report_counts;
+      if (pbUTF8 + nBytes > pDestEnd) {
+        iResult = nBytes;
+        break;
       }
 
-      switch (iResult) {
+      pbUTF8 += nBytes;
+      switch (nBytes) {
         case 6:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 5:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 4:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 3:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 2:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 1:
-          pOutCur--;
-        *pOutCur = *(uint8_t*)(gaUTF8LeadByteMarks + iResult) | (uint8_t)uCodepoint;
-        default:
-          pInCur += nPszUTF16Out;
-        pInStart = pOutCur + iResult;
+          *--pbUTF8 = (uint8_t)(gaUTF8LeadByteMarks[nBytes] | uCodepoint);
       }
+
+      pszUTF16Out += nUnits;
+      pbUTF8 += nBytes;
     }
 
-    iResult = -1;
-    report_counts:
     if (pnBytesRead) {
-      *pnBytesRead = (int)(pInCur - pInEnd);
+      *pnBytesRead = (int)(pszUTF16Out - pSrcStart);
     }
     if (pnCharsWritten) {
-      *pnCharsWritten = (int)(pInStart - pbUTF8);
+      *pnCharsWritten = (int)(pbUTF8 - pDestStart);
     }
 
     return iResult;
