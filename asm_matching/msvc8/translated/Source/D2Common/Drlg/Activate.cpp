@@ -234,12 +234,12 @@ static inline BOOL DRLGROOMEX_HasActivationRefInline(D2RoomExStrc * pRoomEx, int
     return FALSE;
 }
 
-static inline void DRLGROOMEX_AddActivationRefInline(D2RoomExStrc * pRoomEx, int nPriority) {
+// Runs the activation handler for nPriority when the room's status reaches it and the room holds no reference
+// at that priority or below yet. The callers expand it and count the new reference themselves.
+static D2_FORCEINLINE void DRLGROOMEX_ActivateIfUnreferencedInline(D2RoomExStrc * pRoomEx, int nPriority) {
     if (pRoomEx->fRoomStatus >= nPriority && !DRLGROOMEX_HasActivationRefInline(pRoomEx, nPriority)) {
       (*gaRoomExActivationHandlers[nPriority])(pRoomEx);
     }
-
-    ++pRoomEx->awRoomsInList[nPriority];
 }
 
 // Recursively activates nearby RoomEx neighbours up to depth 3. For each adjacent room within pRoomEx->ppDrlgRoomsExNear[], calls DRLGROOMEX_InitNearRoomsAndVisTiles if not yet populated, increments the room's reference count at the current priority level, and dispatches gaRoomExActivationHandlers[priority] when the room's fRoomStatus meets the recursion priority threshold.
@@ -252,11 +252,14 @@ void __fastcall InitNearRooms(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomE
       for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
         D2RoomExStrc* pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
         InitNearRooms(pMemory, pNearRoomEx, nRecursion + 1);
-        DRLGROOMEX_AddActivationRefInline(pNearRoomEx, nRecursion);
+        DRLGROOMEX_ActivateIfUnreferencedInline(pNearRoomEx, nRecursion);
+        ++pNearRoomEx->awRoomsInList[nRecursion];
       }
     } else {
       for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-        DRLGROOMEX_AddActivationRefInline(pRoomEx->ppDrlgRoomsExNear[i], nRecursion);
+        D2RoomExStrc* pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
+        DRLGROOMEX_ActivateIfUnreferencedInline(pNearRoomEx, nRecursion);
+        ++pNearRoomEx->awRoomsInList[nRecursion];
       }
     }
 }
@@ -264,7 +267,8 @@ void __fastcall InitNearRooms(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomE
 // Initializes room data for the given room extension at the specified recursion depth. Allocates near rooms and populates tile data via preset/outdoor/maze handlers.
 static void AddRoomDataActual(D2RoomExStrc * pRoomEx, uint8_t nInitDepth) {
     InitNearRooms(pRoomEx->pLevel->pDrlg->pMemoryPool, pRoomEx, nInitDepth + 1);
-    DRLGROOMEX_AddActivationRefInline(pRoomEx, nInitDepth);
+    DRLGROOMEX_ActivateIfUnreferencedInline(pRoomEx, nInitDepth);
+    ++pRoomEx->awRoomsInList[nInitDepth];
 }
 
 // Recalculates which activation priority list a RoomEx belongs to. Scans priorities 0-3 looking for the first one with a non-zero ref count, and moves the RoomEx to that list.
@@ -633,6 +637,7 @@ static void __stdcall DRLGROOM_SetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 
 namespace D2Common { namespace DUNGEON { namespace Dungeon {
 
+static void * keep_0061b360 = (0 ? (DRLGROOMEX_ActivateIfUnreferencedInline(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0061b290 = (0 ? (DRLGROOMEX_SetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2a0 = (0 ? (DRLGROOMEX_SetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2b0 = (0 ? (DRLGROOMEX_SetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
