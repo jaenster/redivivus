@@ -1569,103 +1569,64 @@ uint32_t __stdcall SStrToUnsigned(char * szText) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
 void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted) {
-    char* pWritePos;
-    uint32_t dwArgMask;
-    char* pWriteSaved;
-    BOOL bInQuoteSaved;
-    if (!szTokenOut && nMaxLen) {
-      dwArgMask = 0;
-    } else {
-      dwArgMask = -1;
-    }
-    if (!((ppszCursor && *ppszCursor ? szDelimiters != 0 ? (uint32_t)-1 : 0 : 0) & dwArgMask)) {
-      SErr::SErrSetLastError(0x57);
-      return;
-    }
+    D2_CHECKS_BEGIN;
+    D2_CHECK(ppszCursor);
+    D2_CHECKS_ASSUME_(ppszCursor);
+    D2_CHECK(*ppszCursor);
+    D2_CHECKS_ASSUME_(*ppszCursor);
+    D2_CHECK(szTokenOut || !nMaxLen);
+    D2_CHECK(szDelimiters);
+    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
 
-    char* pHasQuoteDelim;
-    pHasQuoteDelim = SStrChr(szDelimiters, '\"');
-    char* pRead;
-    pRead = *ppszCursor;
-    BOOL bInQuote;
-    bInQuote = FALSE;
-    uint32_t bWasQuoted;
-    bWasQuoted = 0;
-    char cCur;
-    cCur = *pRead;
-    while (TRUE) {
-      if (cCur == '\0' || (pWritePos = SStrChr(szDelimiters, cCur) , !pWritePos)) {
-        goto read_token;
-      }
-      if (pHasQuoteDelim && *pRead == '\"') {
+    BOOL bHasQuoteDelim = SStrChr(szDelimiters, '\"') != nullptr;
+    char* pRead = *ppszCursor;
+    BOOL bInQuote = FALSE;
+    uint32_t bWasQuoted = 0;
+
+    while (*pRead && SStrChr(szDelimiters, *pRead)) {
+      if (bHasQuoteDelim && *pRead == '\"') {
+        bWasQuoted = 1;
+        bInQuote = TRUE;
+        pRead++;
         break;
       }
-
-      cCur = pRead[1];
       pRead++;
     }
 
-    bWasQuoted = 1;
-    bInQuote = TRUE;
-    pRead++;
-    read_token:
-    cCur = *pRead;
     uint32_t nWritten = 0;
-    if (cCur != '\0') {
-      char* pReadCur;
-      pWriteSaved = szTokenOut;
-      pWritePos = szTokenOut;
-      pReadCur = pRead;
-      bInQuoteSaved = bInQuote;
-      do {
-        if (!pHasQuoteDelim || cCur != '\"') {
-          if (!bInQuote) {
-            pRead = SStrChr(szDelimiters, cCur);
-            pWritePos = pWriteSaved;
-            bInQuote = bInQuoteSaved;
-            if (pRead) {
-              pRead = pReadCur + 1;
-              break;
-            }
-          }
-          if ((uintptr_t)(pWritePos + (1 - (intptr_t)szTokenOut)) < nMaxLen) {
-            nWritten++;
-            *pWritePos = cCur;
-            pWritePos++;
-            pWriteSaved = pWritePos;
-          }
-        } else {
-          if (nWritten) {
-            pRead = pReadCur;
-            if (!bInQuote) {
-              break;
-            }
-          }
-
-          bInQuoteSaved = !bInQuote;
-          pRead = pReadCur + 1;
-          bWasQuoted = 1;
-          bInQuote = bInQuoteSaved;
-          if (!bInQuoteSaved) {
-            break;
-          }
+    char cCur;
+    while ((cCur = *pRead) != '\0') {
+      if (bHasQuoteDelim && cCur == '\"') {
+        if (nWritten && !bInQuote) {
+          break;
         }
+        bInQuote = !bInQuote;
+        pRead++;
+        bWasQuoted = 1;
+        if (!bInQuote) {
+          break;
+        }
+        continue;
+      }
 
-        pRead = pReadCur + 1;
-        cCur = *pRead;
-        pReadCur = pRead;
-      } while (cCur != '\0');
+      if (!bInQuote && SStrChr(szDelimiters, cCur)) {
+        pRead++;
+        break;
+      }
+      if (nWritten + 1 < nMaxLen) {
+        szTokenOut[nWritten++] = cCur;
+      }
+      pRead++;
     }
+
     if (nWritten < nMaxLen) {
       szTokenOut[nWritten] = '\0';
     }
 
     *ppszCursor = pRead;
-    if (!pbWasQuoted) {
-      return;
+    if (pbWasQuoted) {
+      *pbWasQuoted = bWasQuoted;
     }
-
-    *pbWasQuoted = bWasQuoted;
 }
 
 // @blizzard SStrHash (SSTR.CPP)
