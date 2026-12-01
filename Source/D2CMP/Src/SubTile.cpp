@@ -60,63 +60,46 @@ int __fastcall SUBTILE_CountRunLength(char byRunValue, char * pCur, char * pEnd,
 }
 
 char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd) {
-    int nRunLength;
-    int nLiteralCount;
-    char* pNextRowStart;
-    char cZeroRunLen;
-    uint32_t bExactMatch;
+    char* pWorkBuf = (char*)D2_ALLOC_AT(0xc20, ".\\SRC\\SubTile.cpp", 0x1c);
+    char* pDstPtr = pWorkBuf;
+    uint32_t iRow = 0;
+    char* pNextRowStart = pDataStart + 0x20;
+    char* pRowEnd = pDataStart + 0x20;
     int bAtEnd;
-    char* pWorkBuf;
-    pWorkBuf = (char*)D2_ALLOC_AT(0xc20, ".\\SRC\\SubTile.cpp", 0x1c);
-    char* pRowEnd;
-    pRowEnd = pDataStart + 0x20;
-    uint32_t iRow;
-    iRow = 0;
-    char* pRowStart;
-    pRowStart = pRowEnd;
-    char* pDstPtr;
-    pDstPtr = pWorkBuf;
-    do {
-      nRunLength = SubTile::SUBTILE_CountRunLength('\0', pDataStart, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
-      pDataStart += nRunLength;
-      if (!bAtEnd && !bExactMatch) {
-        pNextRowStart = pRowStart;
-        if (nRunLength == 0x7f) {
-          *pDstPtr = '\x7f';
-          pDstPtr++;
-        } else {
-          nLiteralCount = SUBTILE_CountRunLengthForByte(pDataStart, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
-          cZeroRunLen = (char)nRunLength; // steer-ok: generated form, kept as emitted
-          *pDstPtr = cZeroRunLen;
-          pDstPtr[1] = (char)nLiteralCount;
-          pDstPtr += 2;
-          for (; (uint32_t)nLiteralCount > 0; nLiteralCount--) {
-            *pDstPtr = *pDataStart;
-            pDstPtr++;
-            pDataStart++;
-          }
-
-          if (bAtEnd || bExactMatch) {
-            goto end_row;
-          }
-        }
-      } else {
-        end_row:
+    uint32_t bExactMatch;
+    while (iRow < 0x20) {
+      uint32_t nZeroRun = SubTile::SUBTILE_CountRunLength('\0', pDataStart, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
+      pDataStart += nZeroRun;
+      if (bAtEnd || bExactMatch) {
+        *pDstPtr++ = '\0';
+        *pDstPtr++ = '\0';
+        pDataStart = pNextRowStart;
+        pNextRowStart += 0x20;
         pRowEnd += 0x20;
-        *pDstPtr = '\0';
-        pDstPtr[1] = '\0';
-        pDstPtr += 2;
-        pNextRowStart = pRowStart + 0x20;
-        iRow++;
-        pDataStart = pRowStart;
-      }
+        ++iRow;
+      } else if (nZeroRun == 0x7f) {
+        *pDstPtr++ = (char)nZeroRun;
+      } else {
+        uint32_t nLiteralCount = SUBTILE_CountRunLengthForByte(pDataStart, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
+        *pDstPtr++ = (char)nZeroRun;
+        *pDstPtr++ = (char)nLiteralCount;
+        for (uint32_t i = 0; i < nLiteralCount; ++i) {
+          *pDstPtr++ = *pDataStart++;
+        }
 
-      pRowStart = pNextRowStart;
-      if (iRow >= 0x20) {
-        *ppCompressedEnd = (uint32_t)((intptr_t)pDstPtr - (intptr_t)pWorkBuf);
-        return pWorkBuf;
+        if (bAtEnd || bExactMatch) {
+          *pDstPtr++ = '\0';
+          *pDstPtr++ = '\0';
+          pDataStart = pNextRowStart;
+          pNextRowStart += 0x20;
+          pRowEnd += 0x20;
+          ++iRow;
+        }
       }
-    } while (true);
+    }
+
+    *ppCompressedEnd = (uint32_t)(pDstPtr - pWorkBuf);
+    return pWorkBuf;
 }
 
 void __fastcall SUBTILE_AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
