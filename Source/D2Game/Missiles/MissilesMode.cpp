@@ -3898,10 +3898,7 @@ void __fastcall Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance(::SGAMEDATA *
 
 // Applies missile hit result flags and damage to the target. Sets wResultFlags bit 0 (hit occurred). If target is not in STATE_uninterruptable, applies stun (flag 0x40->bit2) or knock-back (flag 0x80->bit14) from MissilesTxt flags, and rolls KnockBack chance. Calls DAMAGE_CheckBlockAndEvasion to determine block/evade/deflect and folds those into wResultFlags. Copies the missile's hit-class into pEvent->dwHitClass. Applies critical damage, pierce percent (from UNITSTAT_damage_framerate), and finally calls DAMAGE_ApplyDamageToUnit and SERVER_GetHitCalculation.
 void __fastcall MISSMODE_ApplyMissileHitDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pEvent) {
-    BOOL eState;
-    uint32_t nFlags;
-    uint32_t nHitClassHighNibble;
-    if (!(pUnit && pUnit->eUnitType == UNIT_MISSILE)) {
+    if (!pUnit || pUnit->eUnitType != UNIT_MISSILE) {
       return;
     }
 
@@ -3910,69 +3907,54 @@ void __fastcall MISSMODE_ApplyMissileHitDamage(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    int nClassId = pUnit->nClassId;
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(nClassId);
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(pUnit->nClassId);
     if (!pMissilesTxt) {
       return;
     }
 
     pEvent->wResultFlags |= 1;
-    eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_uninterruptable);
-    if (!eState) {
-      uint32_t nSeedRoll;
-      if (Fog::BitBuffer::gadwBitMasks[6] & pMissilesTxt->aFlagBytes[0]) {
+    if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_uninterruptable)) {
+      if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6]) {
         pEvent->wResultFlags |= 4;
-      } else {
-        if (Fog::BitBuffer::gadwBitMasks[7] & pMissilesTxt->aFlagBytes[0]) {
-          pEvent->wResultFlags |= 0x4000;
-        }
+      } else if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[7]) {
+        pEvent->wResultFlags |= 0x4000;
       }
-      if ((uint8_t)pMissilesTxt->KnockBack > '\0') {
-        nSeedRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)nSeedRoll < (int)(uint32_t)(uint8_t)pMissilesTxt->KnockBack) {
-          pEvent->wResultFlags |= 8;
-        }
+      if (pMissilesTxt->KnockBack > 0 && (int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMissilesTxt->KnockBack) {
+        pEvent->wResultFlags |= 8;
       }
     }
 
-    nFlags = UNIT::SUnitDmg::DAMAGE_CheckBlockAndEvasion(pGame, pOwner, pTarget, 1, (uint32_t)(pEvent->dwPhysDamage != 0));
-    if (nFlags & 0x1f && !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) && pMissilesTxt->KnockBack == '\0') {
-      pEvent->wResultFlags = pEvent->wResultFlags & 0xfffeU | 0x4000;
-      nFlags &= -32;
+    uint32_t nBlockFlags = UNIT::SUnitDmg::DAMAGE_CheckBlockAndEvasion(pGame, pOwner, pTarget, 1, pEvent->dwPhysDamage != 0);
+    if (nBlockFlags & 0x1f && !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) && !pMissilesTxt->KnockBack) {
+      pEvent->wResultFlags = pEvent->wResultFlags & 0xfffe | 0x4000;
+      nBlockFlags &= ~0x1f;
     }
-    if (nFlags & 8) {
+    if (nBlockFlags & 8) {
       pEvent->wResultFlags |= 0x200;
     }
-    if (nFlags & 2) {
+    if (nBlockFlags & 2) {
       pEvent->wResultFlags |= 0x100;
     }
-    if (nFlags & 0x11) {
+    if (nBlockFlags & 0x11) {
       pEvent->wResultFlags |= 0x10;
     }
-    if (nFlags) {
+    if (nBlockFlags) {
       pEvent->wResultFlags &= 0xfffe;
     }
 
-    nFlags = D2Common::Units::Missile::GetHitClass(pUnit);
-    nHitClassHighNibble = pEvent->dwHitClass & 0xf0;
-    pEvent->dwHitClass = nFlags | nHitClassHighNibble;
-    if (nFlags & 0xf0 || nHitClassHighNibble) {
+    pEvent->dwHitClass = pEvent->dwHitClass & 0xf0 | D2Common::Units::Missile::GetHitClass(pUnit);
+    if (pEvent->dwHitClass & 0xf0) {
       pEvent->nHitClassActiveSet = 1;
     }
 
     Monsters::ApplyDamageCritical(pOwner, pTarget, pEvent);
-    nFlags = D2Common::Units::Missile::GetFlags(pUnit);
-    if (nFlags & 1) {
+    if (D2Common::Units::Missile::GetFlags(pUnit) & 1) {
       pEvent->dwHitFlags |= 0x20;
     }
-
-    nFlags = D2Common::Units::Missile::GetFlags(pUnit);
-    if (nFlags & 2) {
+    if (D2Common::Units::Missile::GetFlags(pUnit) & 2) {
       pEvent->dwHitFlags |= 0x80;
     }
-
-    nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damage_framerate, 0);
-    pEvent->dwPiercePct = nClassId;
+    pEvent->dwPiercePct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damage_framerate, 0);
     if (pEvent->wResultFlags & 1) {
       UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pOwner, pTarget, 1, pEvent);
     }
