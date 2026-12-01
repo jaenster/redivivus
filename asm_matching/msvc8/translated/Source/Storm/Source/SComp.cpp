@@ -4272,60 +4272,52 @@ void __fastcall COMPRESS_DestroyEncoderContext(D2CompressEncoderStrc * pEncoder)
 }
 
 int __fastcall HUFFMAN_DecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, uint8_t * pDst, int32_t nDstMax, D2BitStreamReaderStrc * pBitBuf) {
-    uint16_t wRefill;
-    D2BitStreamReaderStrc* pBitBuf_00 = pBitBuf;
     if (!nDstMax) {
       return 0;
     }
 
-    uint32_t wWord = pBitBuf->nBitCount;
-    if (wWord <= 8) {
-      wRefill = *pBitBuf->pCur;
-      pBitBuf->nBitCount = wWord + 0x10;
-      pBitBuf->dwBitBuffer |= (uint32_t)wRefill << (uint8_t)wWord;
+    if (pBitBuf->nBitCount <= 8) {
+      pBitBuf->dwBitBuffer |= (uint32_t)(*pBitBuf->pCur) << pBitBuf->nBitCount;
+      pBitBuf->nBitCount += 16;
       pBitBuf->pCur++;
     }
 
-    uint32_t uVar1 = pBitBuf->dwBitBuffer;
+    uint32_t dwTableSel = pBitBuf->dwBitBuffer & 0xff;
+    pBitBuf->dwBitBuffer >>= 8;
     pBitBuf->nBitCount -= 8;
-    pBitBuf->dwBitBuffer = uVar1 >> 8;
-    vc8_thiscall(COMPRESS_InitEncoderContext)((D2CompressEncoderStrc*)pDecoderCtx, (uint8_t)uVar1);
+    vc8_thiscall(COMPRESS_InitEncoderContext)((D2CompressEncoderStrc*)pDecoderCtx, dwTableSel);
+    pDecoderCtx->nUnused0 = ((uint8_t)dwTableSel == 0);
     uint8_t* pOutCur = pDst;
-    pDecoderCtx->nUnused0 = (uint32_t)((char)uVar1 == '\0');
-    while (true) {
-      int32_t nSymbol;
-      nSymbol = vc8_thiscall(HUFFMAN_DecodeSymbol)(pDecoderCtx, pBitBuf_00);
+    do {
+      int32_t nSymbol = vc8_thiscall(HUFFMAN_DecodeSymbol)(pDecoderCtx, pBitBuf);
       if (nSymbol == 0x101) {
-        uVar1 = pBitBuf_00->nBitCount;
-        if (uVar1 <= 8) {
-          wRefill = *pBitBuf_00->pCur;
-          pBitBuf_00->nBitCount = uVar1 + 0x10;
-          pBitBuf_00->dwBitBuffer |= (uint32_t)wRefill << (uint8_t)uVar1;
-          pBitBuf_00->pCur++;
+        if (pBitBuf->nBitCount <= 8) {
+          pBitBuf->dwBitBuffer |= (uint32_t)(*pBitBuf->pCur) << pBitBuf->nBitCount;
+          pBitBuf->nBitCount += 16;
+          pBitBuf->pCur++;
         }
 
-        pBitBuf_00->nBitCount -= 8;
-        nSymbol = (uint8_t)pBitBuf_00->dwBitBuffer;
-        pBitBuf_00->dwBitBuffer >>= 8;
-        vc8_thiscall(COMPRESS_EncodeSymbol)((D2CompressEncoderStrc*)pDecoderCtx, nSymbol);
+        uint32_t dwRawByte = pBitBuf->dwBitBuffer & 0xff;
+        pBitBuf->dwBitBuffer >>= 8;
+        pBitBuf->nBitCount -= 8;
+        nSymbol = dwRawByte;
+        vc8_thiscall(COMPRESS_EncodeSymbol)((D2CompressEncoderStrc*)pDecoderCtx, dwRawByte);
         if (!pDecoderCtx->nUnused0) {
-          vc8_thiscall(COMPRESS_UpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[nSymbol]);
+          vc8_thiscall(COMPRESS_UpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[dwRawByte]);
         }
       }
       if (nSymbol == 0x100) {
         break;
       }
 
-      *pOutCur = (uint8_t)nSymbol;
-      pOutCur++;
-      nDstMax--;
-      if (!nDstMax) {
+      *pOutCur++ = (uint8_t)nSymbol;
+      if (--nDstMax == 0) {
         return (int)(pOutCur - pDst);
       }
       if (pDecoderCtx->nUnused0) {
         vc8_thiscall(COMPRESS_UpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[nSymbol]);
       }
-    }
+    } while (true);
 
     return (int)(pOutCur - pDst);
 }

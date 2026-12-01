@@ -311,79 +311,64 @@ static bool SFILE_GetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
 
 #if defined(_WIN32)
 int __fastcall SFILE_MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot) {
-    size_t nSrcGlobLen;
-    size_t nDstDirLen;
-    HANDLE hFindFile;
-    uint32_t nSubDirResult;
-    bool bDotMatch;
-    uint32_t nRecursiveResult;
     _WIN32_FIND_DATAA findData;
     char szDstPath[260];
     char szSrcPath[260];
     char szDstDir[260];
+
     Storm::Source::SSTR::SStrCopy(szDstDir, (char*)szDstRoot, 0x7fffffff);
-    char* pcVar8 = strrchr(szDstDir, 0x5c);
-    char cSaved2 = pcVar8[1];
-    pcVar8[1] = '\0';
+    char* pAfterSlash = strrchr(szDstDir, '\\') + 1;
+    char cSaved = *pAfterSlash;
+    *pAfterSlash = '\0';
     SafeCreateDirectoryTree(szDstDir);
-    /* LPCSTR lpNewFileName for MoveFileA */ /* LPCSTR lpExistingFileName for MoveFileA */ pcVar8[1] = cSaved2;
-    BOOL bSuccess = MoveFileA(szSrcRoot, szDstRoot);
-    if (bSuccess) {
+    *pAfterSlash = cSaved;
+    if (MoveFileA(szSrcRoot, szDstRoot)) {
       return 2;
     }
 
     DWORD dwAttributes = GetFileAttributesA(szSrcRoot);
     if (dwAttributes == -1) {
-      dwAttributes = GetLastError();
-      return dwAttributes != 2 ? 0x1U : 0x2U;
+      return GetLastError() != 2 ? 1 : 2;
     }
-    /* LPCSTR lpFileName for GetFileAttributesA */ if (dwAttributes & 0x10) {
-      uint32_t nLen;
-      dwAttributes = GetFileAttributesA(szDstRoot);
-      if (dwAttributes & 0x10) {
-        if (dwAttributes == -1) {
-          dwAttributes = GetLastError();
-          if (dwAttributes != 2) {
-            return 1;
-          }
+    if (!(dwAttributes & 0x10)) {
+      return 1;
+    }
 
-          nLen = Storm::Source::SSTR::SStrLen(szDstDir);
-          if ((nLen <= 0 || szSrcPath[nLen + 0x103] != '\\') && nLen != 0x103) {
-            szDstDir[nLen] = '\\';
-            szDstDir[nLen + 1] = '\0';
-          }
-
-          SafeCreateDirectoryTree(szDstDir);
-        }
-
-        nRecursiveResult = 0;
-        nSrcGlobLen = Storm::Source::SSTR::SStrPrintf(szSrcPath, 0x104, "%s\\*", szSrcRoot);
-        nDstDirLen = Storm::Source::SSTR::SStrPrintf(szDstPath, 0x104, "%s\\", szDstRoot);
-        /* LPWIN32_FIND_DATAA lpFindFileData for FindFirstFileA */ /* LPCSTR lpFileName for FindFirstFileA */ hFindFile = FindFirstFileA(szSrcPath, &findData);
-        if (hFindFile != (HANDLE)-1) {
-          do {
-            bDotMatch = !strcmp(findData.cFileName, ".");
-            if (!bDotMatch) {
-              bDotMatch = !strcmp(findData.cFileName, "..");
-              if (!bDotMatch) {
-                Storm::Source::SSTR::SStrCopy(szDstPath + (nSrcGlobLen + 0x103), findData.cFileName, 0x104 - (nSrcGlobLen - 1));
-                Storm::Source::SSTR::SStrCopy(szDstPath + nDstDirLen, findData.cFileName, 0x104 - nDstDirLen);
-                nSubDirResult = SFILE_MoveDirectoryRecursive(szSrcPath, szDstPath);
-                nRecursiveResult |= nSubDirResult;
-              }
-            }
-
-            /* LPWIN32_FIND_DATAA lpFindFileData for FindNextFileA */ /* HANDLE hFindFile for FindNextFileA */ bSuccess = FindNextFileA(hFindFile, &findData);
-          } while (bSuccess);
-        }
-
-        /* HANDLE hFindFile for FindClose */ FindClose(hFindFile);
-        /* LPCSTR lpPathName for RemoveDirectoryA */ RemoveDirectoryA(szSrcRoot);
-        return nRecursiveResult;
+    dwAttributes = GetFileAttributesA(szDstRoot);
+    if (!(dwAttributes & 0x10)) {
+      return 1;
+    }
+    if (dwAttributes == -1) {
+      if (GetLastError() != 2) {
+        return 1;
       }
+
+      uint32_t nLen = Storm::Source::SSTR::SStrLen(szDstDir);
+      if ((nLen <= 0 || szDstDir[nLen - 1] != '\\') && nLen + 1 != sizeof(szDstDir)) {
+        szDstDir[nLen] = '\\';
+        szDstDir[nLen + 1] = '\0';
+      }
+
+      SafeCreateDirectoryTree(szDstDir);
     }
 
-    return 1;
+    uint32_t nRecursiveResult = 0;
+    size_t nSrcDirLen = Storm::Source::SSTR::SStrPrintf(szSrcPath, sizeof(szSrcPath), "%s\\*", szSrcRoot) - 1;
+    size_t nDstDirLen = Storm::Source::SSTR::SStrPrintf(szDstPath, sizeof(szDstPath), "%s\\", szDstRoot);
+    HANDLE hFindFile = FindFirstFileA(szSrcPath, &findData);
+    if (hFindFile != (HANDLE)-1) {
+      do {
+        if (strcmp(findData.cFileName, ".") && strcmp(findData.cFileName, "..")) {
+          Storm::Source::SSTR::SStrCopy(szSrcPath + nSrcDirLen, findData.cFileName, sizeof(szSrcPath) - nSrcDirLen);
+          Storm::Source::SSTR::SStrCopy(szDstPath + nDstDirLen, findData.cFileName, sizeof(szDstPath) - nDstDirLen);
+          nRecursiveResult |= SFILE_MoveDirectoryRecursive(szSrcPath, szDstPath);
+        }
+      } while (FindNextFileA(hFindFile, &findData));
+    }
+
+    FindClose(hFindFile);
+    RemoveDirectoryA(szSrcRoot);
+    return nRecursiveResult;
 }
 #endif
 

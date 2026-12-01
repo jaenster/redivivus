@@ -459,16 +459,6 @@ void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinu
 // BNGatewayAccess::Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).
 // 1.14d mac: 000548a0
 void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
-    uint32_t pStrLen;
-    uint32_t nCurGateway;
-    char* pCur;
-    int nEntryCount;
-    char* pEndPtr;
-    int nGatewayCount;
-    int32_t nLine;
-    int nGatewayAccess;
-    D2BNetGatewayAccessStr* pGatewayAccess_00;
-    pGatewayAccess_00 = pGatewayAccess;
     if (pGatewayAccess->pGatewayData) {
       return;
     }
@@ -481,70 +471,61 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     pGatewayAccess->nFormatVersion = 0;
     *(uint8_t*)&pGatewayAccess->nCurrentGateway = 0;
     GetBattlenetRealmsList(pGatewayAccess);
-    pGatewayAccess_00->bIsOverride = 0;
-    GetGatewayList(pGatewayAccess_00, "Override Battle.net gateways");
-    if (pGatewayAccess_00->pGatewayData) {
-      pGatewayAccess_00->bIsOverride = 1;
+    pGatewayAccess->bIsOverride = 0;
+    GetGatewayList(pGatewayAccess, "Override Battle.net gateways");
+    if (pGatewayAccess->pGatewayData) {
+      pGatewayAccess->bIsOverride = 1;
     } else {
-      GetGatewayList(pGatewayAccess_00, "Diablo II Battle.net gateways");
-    }
-    if (pGatewayAccess_00->pGatewayData) {
-      if (pGatewayAccess_00->nFormatVersion < 1000) {
-        Bnet::BnetLog_WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess_00->nFormatVersion);
-        pGatewayAccess_00->bDirty = 0;
-        SaveAndUnload(pGatewayAccess_00);
-        Storm::Source::SReg::SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
-      }
-      if (pGatewayAccess_00->pGatewayData) {
-        goto parse_gateway_list;
-      }
+      GetGatewayList(pGatewayAccess, "Diablo II Battle.net gateways");
     }
 
-    Bnet::BnetLog_WriteLine("Writing default gateway list");
-    uint32_t* pFileData;
-    pFileData = WritingDefaultGatewayList((DWORD*)&pGatewayAccess);
-    if (pFileData) {
-      UpdateGatewaysFromIni(pGatewayAccess_00, (char*)pFileData);
+    if (pGatewayAccess->pGatewayData && pGatewayAccess->nFormatVersion < 1000) {
+      Bnet::BnetLog_WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->nFormatVersion);
+      pGatewayAccess->bDirty = 0;
+      SaveAndUnload(pGatewayAccess);
+      Storm::Source::SReg::SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
     }
 
-    parse_gateway_list:
-    if (pGatewayAccess_00->nFormatVersion < 1000) {
-      nLine = 0x5b;
-    } else {
-      pCur = pGatewayAccess_00->pGatewayData;
-      nEntryCount = -2;
-      nGatewayAccess = 0x0;
-      if ((int)pGatewayAccess_00->nGatewayDataSize > 0) {
-        do {
-          pStrLen = Storm::Source::SSTR::SStrLen(pCur);
-          nGatewayAccess += pStrLen + 1;
-          pCur += pStrLen + 1;
-          nEntryCount++;
-        } while (nGatewayAccess < (int)pGatewayAccess_00->nGatewayDataSize);
+    if (!pGatewayAccess->pGatewayData) {
+      Bnet::BnetLog_WriteLine("Writing default gateway list");
+      DWORD dwFileSize;
+      uint32_t* pFileData = WritingDefaultGatewayList(&dwFileSize);
+      if (pFileData) {
+        UpdateGatewaysFromIni(pGatewayAccess, (char*)pFileData);
       }
-
-      nGatewayCount = (nEntryCount - 1) / 3;
-      if (nEntryCount - 1 == nGatewayCount * 3) {
-        pCur = pGatewayAccess_00->pGatewayData;
-        pGatewayAccess_00->nGatewayCount = nGatewayCount;
-        pStrLen = Storm::Source::SSTR::SStrLen(pCur);
-        nCurGateway = strtoul(pCur + (pStrLen + 1), &pEndPtr, 10);
-        pGatewayAccess_00->nCurGatewayIdx = nCurGateway;
-        pGatewayAccess_00->bDirty = 0;
-        if (!((int)nCurGateway < 1 || (int)nCurGateway > pGatewayAccess_00->nGatewayCount)) {
-          return;
-        }
-
-        Bnet::BnetLog_WriteLine("Auto-picking gateway based on GMT");
-        nLine = GetSystemTimeZone(pGatewayAccess_00);
-        PickClosestZone(pGatewayAccess_00, nLine);
-        return;
-      }
-
-      nLine = 0x6c;
     }
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
+
+    if (pGatewayAccess->nFormatVersion < 1000) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
+      exit(-1);
+    }
+
+    char* pCur = pGatewayAccess->pGatewayData;
+    int nEntryCount = -2;
+    for (int nOffset = 0; nOffset < (int)pGatewayAccess->nGatewayDataSize; ) {
+      uint32_t nLen = Storm::Source::SSTR::SStrLen(pCur) + 1;
+      pCur += nLen;
+      nOffset += nLen;
+      nEntryCount++;
+    }
+
+    nEntryCount--;
+    if (nEntryCount - (nEntryCount / 3) * 3 != 0) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
+      exit(-1);
+    }
+
+    pGatewayAccess->nGatewayCount = nEntryCount / 3;
+    char* pData = pGatewayAccess->pGatewayData;
+    pData += Storm::Source::SSTR::SStrLen(pData) + 1;
+    char* pEndPtr;
+    int nCurGateway = strtoul(pData, &pEndPtr, 10);
+    pGatewayAccess->nCurGatewayIdx = nCurGateway;
+    pGatewayAccess->bDirty = 0;
+    if (nCurGateway < 1 || nCurGateway > pGatewayAccess->nGatewayCount) {
+      Bnet::BnetLog_WriteLine("Auto-picking gateway based on GMT");
+      PickClosestZone(pGatewayAccess, GetSystemTimeZone(pGatewayAccess));
+    }
 }
 
 // UpdateGatewaysFromIni(this, szIni) __stdcall (both args on stack: [ebp+8]=this,

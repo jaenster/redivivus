@@ -898,8 +898,6 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
 }
 
 int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMemHeapDetailsStrc * pHeapDetails) {
-    SMemHeapDetailsStrc* pOutInfo;
-    pOutInfo = pHeapDetails;
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
@@ -907,65 +905,66 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
         return 0;
       }
     }
-    if (!(pnNextHeapId && pHeapDetails ? (pHeapDetails->dwSize != 0x128) - 1 : 0)) {
-      SErr::SErrSetLastError(0x57);
-      return 0;
-    }
+
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pnNextHeapId);
+    D2_CHECKS_ASSUME_(pnNextHeapId);
+    D2_CHECK(pHeapDetails);
+    D2_CHECKS_ASSUME_(pHeapDetails);
+    D2_CHECK(pHeapDetails->dwSize == 0x128);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     SMemZero(&pHeapDetails->hHeap, pHeapDetails->dwSize - offsetof(SMemHeapDetailsStrc, hHeap));
-    uint32_t nBucketIndex;
-    nBucketIndex = 0;
+
+    uint32_t nBucketIndex = 0;
     if (nCurHeapId) {
       nBucketIndex = (uint8_t)nCurHeapId;
     }
 
-    uint32_t nPrevHeapId;
-    nPrevHeapId = 0;
-    if (nBucketIndex < 0x100) {
-      D2FogHeapDescStrc* pHeap;
-      LPCRITICAL_SECTION pBucketLock = DebugMemoryCriticalSection + nBucketIndex;
-      do {
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pBucketLock);
-        for (pHeap = g_SMemHeapBuckets[nBucketIndex]; pHeap; pHeap = pHeap->pNext) {
-          if (pHeap->bActive) {
-            if (nPrevHeapId == nCurHeapId && pHeap->nHash != nCurHeapId) {
-              goto found_next_heap;
-            }
-
-            nPrevHeapId = pHeap->nHash;
+    uint32_t nPrevHeapId = 0;
+    D2FogHeapDescStrc* pHeap = nullptr;
+    for (; nBucketIndex < 0x100; ++nBucketIndex) {
+      EnterCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+      for (pHeap = g_SMemHeapBuckets[nBucketIndex]; pHeap; pHeap = pHeap->pNext) {
+        if (pHeap->bActive) {
+          if (nPrevHeapId == nCurHeapId && pHeap->nHash != nCurHeapId) {
+            break;
           }
+
+          nPrevHeapId = pHeap->nHash;
         }
-
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pBucketLock);
-        pBucketLock++;
-        nBucketIndex++;
-      } while (nBucketIndex < 0x100);
-
-      if (false) {
-        found_next_heap:
-        *pnNextHeapId = pHeap->nHash;
-        pOutInfo->hHeap = pHeap->nHash;
-        pOutInfo->nLineNumber = pHeap->nSourceLine;
-        pOutInfo->dwMaximumSize = 0x7fffffff;
-        SSTR::SStrCopy(pOutInfo->szFilename, pHeap->szName, 0x104);
-        do {
-          if (pHeap->nHash == *pnNextHeapId) {
-            pOutInfo->dwCommittedBytes += pHeap->nCommitted + pHeap->nLargeBytes;
-            pOutInfo->dwReservedBytes += pHeap->nReserved + pHeap->nLargeBytes;
-            pOutInfo->nAllocatedBlocks += pHeap->nAllocCount;
-            pOutInfo->dwAllocatedBytes += pHeap->nBytesInUse;
-          }
-
-          pHeap = pHeap->pNext;
-        } while (pHeap);
-
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
-        return 1;
       }
+
+      if (pHeap) {
+        break;
+      }
+
+      LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
     }
 
-    *pnNextHeapId = 0;
-    return 0;
+    if (!pHeap) {
+      *pnNextHeapId = 0;
+      return 0;
+    }
+
+    *pnNextHeapId = pHeap->nHash;
+    pHeapDetails->hHeap = pHeap->nHash;
+    pHeapDetails->nLineNumber = pHeap->nSourceLine;
+    pHeapDetails->dwMaximumSize = 0x7fffffff;
+    SSTR::SStrCopy(pHeapDetails->szFilename, pHeap->szName, 0x104);
+    do {
+      if (pHeap->nHash == *pnNextHeapId) {
+        pHeapDetails->dwCommittedBytes += pHeap->nCommitted + pHeap->nLargeBytes;
+        pHeapDetails->dwReservedBytes += pHeap->nReserved + pHeap->nLargeBytes;
+        pHeapDetails->nAllocatedBlocks += pHeap->nAllocCount;
+        pHeapDetails->dwAllocatedBytes += pHeap->nBytesInUse;
+      }
+
+      pHeap = pHeap->pNext;
+    } while (pHeap);
+
+    LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+    return 1;
 }
 
 BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFlags) {
