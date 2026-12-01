@@ -884,44 +884,32 @@ int __fastcall Unreferenced_0047aa40(uint16_t * pChar) {
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
 #else
 void __stdcall INPUT_HandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
-    int32_t nNewLen;
-    int32_t nCompLen;
-    int32_t nResultLen;
-    BOOL bImeOpen;
-    uint32_t nResultBufLen;
-    LONG nResultBytes;
     char szMultiByte[200];
-    uint16_t wszWide[32];
     memset(szMultiByte, 0, sizeof(szMultiByte));
-    HWND hWnd = D2gfx::D2GFX::GetHwnd();
-    HIMC hImc = ImmGetContext(hWnd);
+    HIMC hImc = ImmGetContext(D2gfx::D2GFX::GetHwnd());
     if (hImc) {
-      DWORD dwBufLen;
-      for (int iFill = 0; iFill < (int)(sizeof(wszWide) / sizeof(wszWide[0])); iFill++) {
-        wszWide[iFill] = L'\0';
+      uint16_t wszWide[32];
+      for (int nChar = 0; nChar < 32; ++nChar) {
+        wszWide[nChar] = L'\0';
       }
 
-      if (pMsg->uLParam.nLParam & 0x800U) {
-        /* DWORD dwBufLen for ImmGetCompositionStringA */ /* LPVOID lpBuf for ImmGetCompositionStringA */ /* DWORD param_2 for ImmGetCompositionStringA */ /* HIMC param_1 for ImmGetCompositionStringA */ dwBufLen = ImmGetCompositionStringA(hImc, 0x800, (LPVOID)0x0, 0);
+      if (pMsg->uLParam.nLParam & GCS_RESULTSTR) {
+        DWORD dwBufLen = ImmGetCompositionStringA(hImc, GCS_RESULTSTR, nullptr, 0);
         if (dwBufLen > 199) {
           dwBufLen = 199;
         }
 
-        /* DWORD dwBufLen for ImmGetCompositionStringA */ /* LPVOID lpBuf for ImmGetCompositionStringA */ /* DWORD param_2 for ImmGetCompositionStringA */ /* HIMC param_1 for ImmGetCompositionStringA */ ImmGetCompositionStringA(hImc, 0x800, szMultiByte, dwBufLen);
-        /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ szMultiByte[199] = '\0';
-        MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 0x20);
-        wszWide[31] = 0;
-        nNewLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
-        nCompLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer);
-        nResultLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText);
-        if (nCompLen + nResultLen < 0x7f) {
+        ImmGetCompositionStringA(hImc, GCS_RESULTSTR, szMultiByte, dwBufLen);
+        szMultiByte[199] = '\0';
+        MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 32);
+        wszWide[31] = L'\0';
+        const int nNewLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer) < 0x7f) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(UI::Chat::gwszChatInputText, gwcImeCompositionBuffer);
-          nCompLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer);
-          gnChatInputTextCursorPosition += nCompLen;
+          gnChatInputTextCursorPosition += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer);
         }
 
-        nCompLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText);
-        if (nCompLen + nNewLen < 0x7f) {
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText) + nNewLen < 0x7f) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(UI::Chat::gwszChatInputText, wszWide);
           gnChatInputTextCursorPosition += nNewLen;
         }
@@ -929,40 +917,38 @@ void __stdcall INPUT_HandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
         gwcImeCompositionBuffer[0] = L'\0';
         gwcIMECompositionString[0] = L'\0';
       }
-      if (*(uint8_t*)&pMsg->uLParam & 8) {
-        /* HIMC param_1 for ImmGetOpenStatus */ bImeOpen = ImmGetOpenStatus(hImc);
-        if (bImeOpen) {
-          /* DWORD dwBufLen for ImmGetCompositionStringA */ /* LPVOID lpBuf for ImmGetCompositionStringA */ /* DWORD param_2 for ImmGetCompositionStringA */ /* HIMC param_1 for ImmGetCompositionStringA */ nResultBufLen = ImmGetCompositionStringA(hImc, 8, (LPVOID)0x0, 0);
-          if (nResultBufLen > 0) {
-            memset(szMultiByte, 0, sizeof(szMultiByte));
-            memset(wszWide, 0, sizeof(wszWide));
-            if (nResultBufLen > 199) {
-              nResultBufLen = 199;
+
+      if ((pMsg->uLParam.nLParam & GCS_COMPSTR) && ImmGetOpenStatus(hImc)) {
+        DWORD dwBufLen = ImmGetCompositionStringA(hImc, GCS_COMPSTR, nullptr, 0);
+        if (dwBufLen > 0) {
+          memset(szMultiByte, 0, sizeof(szMultiByte));
+          memset(wszWide, 0, sizeof(wszWide));
+          if (dwBufLen > 199) {
+            dwBufLen = 199;
+          }
+
+          if (ImmGetCompositionStringA(hImc, GCS_COMPSTR, szMultiByte, dwBufLen) > 0) {
+            szMultiByte[199] = '\0';
+            MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 32);
+            const int nCompLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
+            if (nCompLen < 31) {
+              wszWide[nCompLen] = L'\0';
+            } else {
+              wszWide[31] = L'\0';
             }
 
-            /* DWORD dwBufLen for ImmGetCompositionStringA */ /* LPVOID lpBuf for ImmGetCompositionStringA */ /* DWORD param_2 for ImmGetCompositionStringA */ /* HIMC param_1 for ImmGetCompositionStringA */ nResultBytes = ImmGetCompositionStringA(hImc, 8, szMultiByte, nResultBufLen);
-            if (nResultBytes > 0) {
-              /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ szMultiByte[199] = '\0';
-              MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 0x20);
-              nNewLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
-              if (nNewLen < 0x1f) {
-                wszWide[nNewLen] = L'\0';
-              } else {
-                wszWide[31] = 0;
-              }
-              if (nNewLen >= 0x20) {
-                D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(gwcIMECompositionString, wszWide, 0x1f);
-                gwcIMECompositionString[0x1f] = L'\0';
-                Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-              } else {
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(gwcIMECompositionString, wszWide);
-              }
+            if (nCompLen >= 32) {
+              D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(gwcIMECompositionString, wszWide, 31);
+              gwcIMECompositionString[31] = L'\0';
+              Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+            } else {
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(gwcIMECompositionString, wszWide);
             }
           }
         }
       }
 
-      /* HIMC param_2 for ImmReleaseContext */ /* HWND param_1 for ImmReleaseContext */ ImmReleaseContext(D2gfx::D2GFX::GetHwnd(), hImc);
+      ImmReleaseContext(D2gfx::D2GFX::GetHwnd(), hImc);
     }
 
     pMsg->bHandled = 1;
