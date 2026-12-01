@@ -643,8 +643,8 @@ void __fastcall AllocDrlgOrth(D2DrlgOrthStrc * * pRoomEx, D2DrlgLevelStrc * pLev
     DRLGORTH_InsertSorted(pRoomEx, pOrth);
 }
 
-// 1.14d mac: 0014fc8a
-BOOL __fastcall DRLGCOORDS_IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
+// DRLGCOORDS_IsWithinDistance (0066b800) as the original expands it in DefineRoomsNear (0066bc20).
+static inline BOOL DRLGCOORDS_IsWithinDistanceInline(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
     int nX1 = pCoords->WorldPosition.x;
     int nX2 = pCoords2->WorldPosition.x;
     if (nX1 < nX2) {
@@ -665,6 +665,11 @@ BOOL __fastcall DRLGCOORDS_IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCo
     }
 
     return 1;
+}
+
+// 1.14d mac: 0014fc8a
+BOOL __fastcall DRLGCOORDS_IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
+    return DRLGCOORDS_IsWithinDistanceInline(pCoords, pCoords2, nSize, nX, nY);
 }
 
 // 1.14d mac: 0014fce8
@@ -917,44 +922,26 @@ static void ReorderNearRoomList(D2RoomExStrc * * ppRoomList, int nRoomCount) {
 // Builds the ppDrlgRoomsExNear neighbour list for a single RoomEx. Iterates all rooms in the level and collects those whose world bounding box lies within 6 tiles (X and Y) of pRoomEx. Passes the raw list through ReorderNearRoomList, then allocates server memory for the final pointer array and copies it into pRoomEx->ppDrlgRoomsExNear / nDrlgRoomsExNearCount.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 static void __stdcall DefineRoomsNear(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
-    int nGapX;
     D2RoomExStrc* apNearRoomExList[30];
-    int nPosY2;
     D2RoomExStrc* pRoomExIter = pRoomEx->pLevel->pRoomExFirst;
     pRoomEx->nDrlgRoomsExNearCount = 0;
     while (pRoomExIter) {
-      int nGapY;
-      nGapX = pRoomEx->sCoords.WorldPosition.x;
-      nGapY = pRoomExIter->sCoords.WorldPosition.x;
-      if (nGapX < nGapY) {
-        nGapX = nGapY - pRoomEx->sCoords.WorldSize.x - nGapX;
-      } else {
-        nGapX = nGapX - pRoomExIter->sCoords.WorldSize.x - nGapY;
-      }
-
-      nGapY = pRoomEx->sCoords.WorldPosition.y;
-      nPosY2 = pRoomExIter->sCoords.WorldPosition.y;
-      if (nGapY < nPosY2) {
-        nGapY = nPosY2 - pRoomEx->sCoords.WorldSize.y - nGapY;
-      } else {
-        nGapY = nGapY - pRoomExIter->sCoords.WorldSize.y - nPosY2;
-      }
-      if (nGapX < 6 && nGapY < 6) {
-        nGapX = pRoomEx->nDrlgRoomsExNearCount;
-        apNearRoomExList[nGapX] = pRoomExIter;
+      int nX;
+      int nY;
+      if (DRLGCOORDS_IsWithinDistanceInline(&pRoomEx->sCoords, &pRoomExIter->sCoords, 6, &nX, &nY)) {
         pRoomExIter = pRoomExIter->pRoomExNext;
-        pRoomEx->nDrlgRoomsExNearCount = nGapX + 1;
       } else {
+        apNearRoomExList[pRoomEx->nDrlgRoomsExNearCount] = pRoomExIter;
         pRoomExIter = pRoomExIter->pRoomExNext;
+        ++pRoomEx->nDrlgRoomsExNearCount;
       }
     }
 
-    nGapX = pRoomEx->nDrlgRoomsExNearCount;
-    ReorderNearRoomList(apNearRoomExList, nGapX);
-    D2RoomExStrc** ppNearRooms = (D2RoomExStrc**)D2_ALLOC_POOL_AT(pMemory, nGapX * sizeof(D2RoomExStrc*), ".\\DRLG\\DrlgRoom.cpp", 0x2cb);
-    pRoomEx->ppDrlgRoomsExNear = ppNearRooms;
-    for (nGapX = 0; nGapX < pRoomEx->nDrlgRoomsExNearCount; nGapX++) {
-      pRoomEx->ppDrlgRoomsExNear[nGapX] = apNearRoomExList[nGapX];
+    int nRoomsNear = pRoomEx->nDrlgRoomsExNearCount;
+    ReorderNearRoomList(apNearRoomExList, nRoomsNear);
+    pRoomEx->ppDrlgRoomsExNear = (D2RoomExStrc**)D2_ALLOC_POOL_AT(pMemory, nRoomsNear * sizeof(D2RoomExStrc*), ".\\DRLG\\DrlgRoom.cpp", 715);
+    for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
+      pRoomEx->ppDrlgRoomsExNear[i] = apNearRoomExList[i];
     }
 }
 
@@ -1181,43 +1168,36 @@ D2DrlgStrc * __fastcall GetDrlgFromRoomEx(D2RoomExStrc * pRoomEx) {
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014f879
 void __fastcall DRLGROOMEX_FreeDrlgRoomEx(D2RoomExStrc * pRoomEx) {
-    D2RoomExStrc* pRoomExNext;
-    D2DrlgOrthStrc* pOrthCurrent;
-    D2RoomExStrc* pLinkedRoomEx;
-    D2PresetUnitStrc* pPresetNext;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     DRLGROOMEX_FreeDrlgRoomTile(pMemory, pRoomEx);
-    /* pRoomExNear */ if (pRoomEx->ppDrlgRoomsExNear) {
-      D2_FREE_POOL_AT(pMemory, pRoomEx->ppDrlgRoomsExNear, ".\\DRLG\\DrlgRoom.cpp", 0x69);
+    if (pRoomEx->ppDrlgRoomsExNear) {
+      D2_FREE_POOL_AT(pMemory, pRoomEx->ppDrlgRoomsExNear, ".\\DRLG\\DrlgRoom.cpp", 105);
       pRoomEx->nDrlgRoomsExNearCount = 0;
       pRoomEx->ppDrlgRoomsExNear = 0;
     }
 
-    /* nPresetType */ switch (pRoomEx->nPresetType) {
+    switch (pRoomEx->nPresetType) {
       case 1:
-        {
-          OutRoom::DRLGOUTROOM_FreeDrlgOutdoorRoomData(pRoomEx);
-          break;
-        }
+        OutRoom::DRLGOUTROOM_FreeDrlgOutdoorRoomData(pRoomEx);
+        break;
       case 2:
-        {
-          Preset::DRLGROOMEX_FreeRoomExDataPresetArea(pRoomEx);
-          break;
-        }
+        Preset::DRLGROOMEX_FreeRoomExDataPresetArea(pRoomEx);
+        break;
     }
 
-    D2PresetUnitStrc* pPresetIter = pRoomEx->pPresetUnit;
-    while (pPresetIter) {
-      pPresetNext = pPresetIter->pPresetUnitNext;
-      Preset::DRLGPRESETUNIT_FreeDrlgPresetUnit(pMemory, pPresetIter);
-      pPresetIter = pPresetNext;
+    D2PresetUnitStrc* pPresetUnit = pRoomEx->pPresetUnit;
+    while (pPresetUnit) {
+      D2PresetUnitStrc* pFree = pPresetUnit;
+      pPresetUnit = pPresetUnit->pPresetUnitNext;
+      Preset::DRLGPRESETUNIT_FreeDrlgPresetUnit(pMemory, pFree);
     }
 
-    D2DrlgOrthStrc* pOrthIter = pRoomEx->pOrth;
-    while (pOrthCurrent = pOrthIter) {
-      pOrthIter = pOrthCurrent->pNext;
-      if (pOrthCurrent->nType == 1) {
-        pLinkedRoomEx = pOrthCurrent->pLink.pRoomEx;
+    D2DrlgOrthStrc* pOrth = pRoomEx->pOrth;
+    while (pOrth) {
+      D2DrlgOrthStrc* pCurrent = pOrth;
+      pOrth = pOrth->pNext;
+      if (pCurrent->nType == 1) {
+        D2RoomExStrc* pLinkedRoomEx = pCurrent->pLink.pRoomEx;
         DRLGROOMEX_FreeOrthToRoomEx(pMemory, pRoomEx, pLinkedRoomEx);
         DRLGROOMEX_FreeOrthToRoomEx(pMemory, pLinkedRoomEx, pRoomEx);
       }
@@ -1228,26 +1208,22 @@ void __fastcall DRLGROOMEX_FreeDrlgRoomEx(D2RoomExStrc * pRoomEx) {
     D2RoomExStrc* pRoomExSearch = pLevel->pRoomExFirst;
     if (pRoomExSearch == pRoomEx) {
       pLevel->pRoomExFirst = pRoomEx->pRoomExNext;
-      pLevel->nRoomExCount--;
+      --pLevel->nRoomExCount;
     } else {
-      D2RoomExStrc* pRoomExIterNext;
-      pRoomExIterNext = pRoomExSearch->pRoomExNext;
-      while (pRoomExIterNext) {
-        pRoomExNext = pRoomExSearch->pRoomExNext;
-        if (pRoomExNext == pRoomEx) {
+      while (pRoomExSearch->pRoomExNext) {
+        if (pRoomExSearch->pRoomExNext == pRoomEx) {
           pRoomExSearch->pRoomExNext = pRoomEx->pRoomExNext;
-          pLevel->nRoomExCount--;
+          --pLevel->nRoomExCount;
           break;
         }
 
-        pRoomExSearch = pRoomExNext;
-        pRoomExIterNext = pRoomExNext->pRoomExNext;
+        pRoomExSearch = pRoomExSearch->pRoomExNext;
       }
     }
 
     RoomTile::DRLGROOMTILE_FreeRoomTilesAll(pRoomEx);
     DrlgLogic::FreeDrlgCoordList(pRoomEx);
-    D2_FREE_POOL_AT(pMemory, pRoomEx, ".\\DRLG\\DrlgRoom.cpp", 0xae);
+    D2_FREE_POOL_AT(pMemory, pRoomEx, ".\\DRLG\\DrlgRoom.cpp", 174);
 }
 
 // Links a RoomEx across levels using the vis arrays. For srcVisSlot (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via DRLGROOMEX_LinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.

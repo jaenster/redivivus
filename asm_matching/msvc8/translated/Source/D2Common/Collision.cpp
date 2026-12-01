@@ -14,6 +14,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -61,6 +62,16 @@ D2RoomStrc * __fastcall DRLGROOM_FindBetterNearbyRoom(D2RoomStrc * pRoom, int32_
 
     pRoom = 0;
     return pRoom;
+}
+
+// The two units' half sizes added, as the distance tests use it.
+static inline int32_t GetUnitsHalfSizeSum(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+    uint32_t nUnitSize = Units::GetUnitSizeX(pUnit);
+    uint32_t nUnitHalfSize = nUnitSize / 2;
+    uint32_t nUnit2Size = Units::GetUnitSizeX(pUnit2);
+    uint32_t nUnit2HalfSize = nUnit2Size / 2;
+    int32_t nHalfSizeSum = nUnitHalfSize + nUnit2HalfSize;
+    return nHalfSizeSum < 0 ? -nHalfSizeSum : nHalfSizeSum;
 }
 
 // Computes the tile distance between two units, accounting for unit collision sizes. Reads each unit's X/Y position from its static path (objects/tiles) or dynamic path (movers). For small, close units (dx,dy<8 and both sizes<4) it indexes a precomputed table gnCollisionGridMaxNodes for an exact short-range distance (with a -1 adjustment when a size==3). Otherwise it falls back to an edge-to-edge estimate: subtracts half-sizes from the axis deltas and combines them (diagonal-weighted: larger axis + 2*smaller). Returns the distance in tiles; 0 when the table entry is negative.
@@ -134,229 +145,90 @@ int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     0xb
 }; D2_STATIC_GUARD(gnCollisionGridMaxNodes, "D2Common::Collision::GetDistanceBetweenUnits::gnCollisionGridMaxNodes");
 
-    int nTargetX;
-    int32_t nSizeUnit2;
-    int32_t nSizeUnit;
-    int eUnitType2;
-    uint32_t nSizeX2;
-    uint32_t nSizeAdj2;
-    uint32_t nSizeX2Tmp;
-    int nSizeAdjY;
-    D2UnitStrc* pUnit1Saved = pUnit;
-    eD2UnitType eUnitType = pUnit2->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetX = pUnit2->pPath.pStaticPath->nPosX;
-    } else if (pUnit2->pPath.pDynamicPath) {
-      nTargetX = PATH::DynamicPath::GetXPos(pUnit2->pPath.pDynamicPath);
-    } else {
-      nTargetX = 0;
+    int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pUnit2) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
+    int32_t nAbsY = Units::GetYPosFromDynamicPathUnitInline(pUnit2) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    if (nAbsY < 0) {
+      nAbsY = -nAbsY;
     }
 
-    eD2UnitType eUnitTypeTmp = pUnit->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      eUnitType2 = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      eUnitType2 = PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      eUnitType2 = 0;
-    }
-
-    int nUnit = nTargetX - eUnitType2;
-    if (nUnit < 0) {
-      nUnit = -nUnit;
-    }
-
-    eUnitTypeTmp = pUnit2->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nTargetX = pUnit2->pPath.pStaticPath->nPosY;
-    } else if (pUnit2->pPath.pDynamicPath) {
-      nTargetX = PATH::DynamicPath::GetYPos(pUnit2->pPath.pDynamicPath);
-    } else {
-      nTargetX = 0;
-    }
-
-    eUnitTypeTmp = pUnit1Saved->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      eUnitType2 = pUnit1Saved->pPath.pStaticPath->nPosY;
-    } else if (pUnit1Saved->pPath.pDynamicPath) {
-      eUnitType2 = PATH::DynamicPath::GetYPos(pUnit1Saved->pPath.pDynamicPath);
-    } else {
-      eUnitType2 = 0;
-    }
-
-    nTargetX -= eUnitType2;
-    if (nTargetX < 0) {
-      nTargetX = -nTargetX;
-    }
-
-    nSizeUnit2 = Units::GetUnitSizeX(pUnit1Saved);
-    nSizeUnit = Units::GetUnitSizeX(pUnit2);
-    if (nUnit < 8 && nTargetX < 8 && nSizeUnit2 < 4 && nSizeUnit < 4) {
-      eUnitType2 = gnCollisionGridMaxNodes[(int)(nUnit + 0x19 + (nTargetX * 8 - 0x19))];
-      if (eUnitType2 < 0) {
+    int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
+    int32_t nUnit2Size = Units::GetUnitSizeX(pUnit2);
+    if (nAbsX < 8 && nAbsY < 8 && nUnitSize < 4 && nUnit2Size < 4) {
+      int32_t nDistance = gnCollisionGridMaxNodes[nAbsX + 8 * nAbsY];
+      if (nDistance < 0) {
         return 0;
       }
-      if (nSizeUnit2 == 3 || nSizeUnit == 3) {
-        eUnitType2--;
+      if (nUnitSize == 3 || nUnit2Size == 3) {
+        nDistance--;
       }
-      if (eUnitType2 < 0) {
-        eUnitType2 = 0;
+      if (nDistance < 0) {
+        nDistance = 0;
       }
-      if (nSizeUnit2 <= 1 || nSizeUnit <= 1) {
-        return eUnitType2 + 1;
-      }
-    } else {
-      uint32_t nSizeX1;
-      nSizeX1 = (uint32_t)Units::GetUnitSizeX(pUnit1Saved) >> 1;
-      nSizeX1 += (uint32_t)((uint32_t)Units::GetUnitSizeX(pUnit2) >> 1);
-      eUnitType2 = nSizeX1;
-      if (eUnitType2 < 0) {
-        eUnitType2 = -eUnitType2;
+      if (nUnitSize <= 1 || nUnit2Size <= 1) {
+        nDistance++;
       }
 
-      eUnitType2 = nUnit - eUnitType2;
-      nSizeAdj2 = (uint32_t)Units::GetUnitSizeX(pUnit1Saved) >> 1;
-      nSizeAdj2 += (uint32_t)((uint32_t)Units::GetUnitSizeX(pUnit2) >> 1);
-      nSizeAdjY = nSizeAdj2;
-      if (nSizeAdjY < 0) {
-        nSizeAdjY = -nSizeAdjY;
-      }
-
-      nTargetX -= nSizeAdjY;
-      if (eUnitType2 < 0) {
-        eUnitType2 = 0;
-      }
-      if (nTargetX < 0) {
-        nTargetX = 0;
-      }
-      if (eUnitType2 > nTargetX) {
-        return nTargetX + eUnitType2 * 2;
-      }
-
-      eUnitType2 += nTargetX * 2;
+      return nDistance;
     }
 
-    return eUnitType2;
+    nAbsX -= GetUnitsHalfSizeSum(pUnit, pUnit2);
+    nAbsY -= GetUnitsHalfSizeSum(pUnit, pUnit2);
+    if (nAbsX < 0) {
+      nAbsX = 0;
+    }
+    if (nAbsY < 0) {
+      nAbsY = 0;
+    }
+
+    return nAbsX > nAbsY ? nAbsY + 2 * nAbsX : nAbsX + 2 * nAbsY;
 }
 
 // Returns an isometric-style distance between two units suitable for collision/range checks. Fetches X and Y world positions for both units (handling static-path objects vs dynamic-path units), subtracts half the sum of their X-sizes to get edge-to-edge gaps, clamps negatives to zero, then applies the D2 diagonal approximation (shorter_axis + 2*longer_axis) / 2.
 // 1.14d mac: 00193551
 int32_t __stdcall GetCollisionDistance(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int nDx;
-    int nDy;
-    int32_t nSizeAdj;
-    int32_t nSizeUnit;
-    int32_t nSizeTarget;
-    int nHalfSizeSum;
-    eD2UnitType eUnitType = pTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDx = pTarget->pPath.pStaticPath->nPosX;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nDx = PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nDx = 0;
+    int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pTarget) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
+    int32_t nDistY = Units::GetYPosFromDynamicPathUnitInline(pTarget) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
+    int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
+    int32_t nTargetSize = Units::GetUnitSizeX(pTarget);
+    nAbsX = nAbsX - nUnitSize / 2 - nTargetSize / 2;
+    nAbsY = nAbsY - nUnitSize / 2 - nTargetSize / 2;
+    if (nAbsX < 0) {
+      nAbsX = 0;
+    }
+    if (nAbsY < 0) {
+      nAbsY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDy = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDy = PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDy = 0;
+    return (nAbsX > nAbsY ? nAbsY + 2 * nAbsX : nAbsX + 2 * nAbsY) / 2;
+}
+
+// The octagonal distance estimate of a delta: the longer axis plus half the shorter.
+static inline int32_t GetApproxDistance(int32_t nAbsX, int32_t nAbsY) {
+    if (nAbsX > nAbsY) {
+      return (nAbsY + 2 * nAbsX) / 2;
     }
 
-    nDx -= nDy;
-    if (nDx < 0) {
-      nDx = -nDx;
-    }
-
-    eUnitType = pTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDy = pTarget->pPath.pStaticPath->nPosY;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nDy = PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nDy = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSizeAdj = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSizeAdj = PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nSizeAdj = 0;
-    }
-
-    nDy -= nSizeAdj;
-    if (nDy < 0) {
-      nDy = -nDy;
-    }
-
-    nSizeUnit = Units::GetUnitSizeX(pUnit);
-    nSizeTarget = Units::GetUnitSizeX(pTarget) / 2;
-    nHalfSizeSum = -nSizeTarget - nSizeUnit / 2;
-    nDx += nHalfSizeSum;
-    nDy += nHalfSizeSum;
-    if (nDx < 0) {
-      nDx = 0;
-    }
-    if (nDy < 0) {
-      nDy = 0;
-    }
-
-    nHalfSizeSum = nDy + nDx * 2;
-    if (nDx <= nDy) {
-      nHalfSizeSum = nDx + nDy * 2;
-    }
-
-    return nHalfSizeSum / 2;
+    return (nAbsX + 2 * nAbsY) / 2;
 }
 
 // Returns the Chebyshev-approximated distance from pUnit's current position (static or dynamic path) to the world tile coordinate (nX, nY). Uses the formula max(|dx|,|dy|) blended as (shorter + longer*2)/2. Handles objects/items (static path) vs. moving units (dynamic path).
 // 1.14d mac: 00193679
 int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
-    int nPosX;
-    int nPosY;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosX = PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
+    int32_t nDistX = nX - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsX = nDistX < 0 ? -nDistX : nDistX;
+    int32_t nDistY = nY - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
+    if (nAbsX < 0) {
+      nAbsX = 0;
+    }
+    if (nAbsY < 0) {
+      nAbsY = 0;
     }
 
-    nPosX = nX - nPosX;
-    if (nPosX < 0) {
-      nPosX = -nPosX;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosY = PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
-
-    nPosY = nY - nPosY;
-    if (nPosY < 0) {
-      nPosY = -nPosY;
-    }
-    if (nPosX < 0) {
-      nPosX = 0;
-    }
-    if (nPosY < 0) {
-      nPosY = 0;
-    }
-    if (nPosX > nPosY) {
-      return (nPosY + nPosX * 2) / 2;
-    }
-
-    return (nPosX + nPosY * 2) / 2;
+    return GetApproxDistance(nAbsX, nAbsY);
 }
 
 // Returns 1 if pUnit's position is within nParam subtiles of the point (pnParam[0], pnParam[1]), using true squared Euclidean distance (|dx|²+|dy|² <= nParam²). Handles static vs. dynamic path units. pnParam is a 2-element int array [targetX, targetY].
@@ -392,23 +264,17 @@ uint32_t __stdcall COLLISION_IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition,
 }
 
 // 1.14d mac: 001937c0
-static BOOL CoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nSize, int32_t nY) {
+static BOOL CoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nSize) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    if (!(nX + nSize < sRoomCoords.dwXStart)) {
-      if (nY + nSize < sRoomCoords.dwYStart && nY - nSize > sRoomCoords.dwYSize + sRoomCoords.dwYStart) {
-        return 0;
-      }
-    } else {
-      if (nX - nSize > sRoomCoords.dwXSize + sRoomCoords.dwXStart) {
-        return 0;
-      }
-      if (nY + nSize < sRoomCoords.dwYStart && nY - nSize > sRoomCoords.dwYSize + sRoomCoords.dwYStart) {
-        return 0;
-      }
+    if (nX + nSize >= sRoomCoords.dwXStart) {
+      return nY + nSize >= sRoomCoords.dwYStart || nY - nSize <= sRoomCoords.dwYSize + sRoomCoords.dwYStart;
+    }
+    if (nX - nSize <= sRoomCoords.dwXSize + sRoomCoords.dwXStart) {
+      return nY + nSize >= sRoomCoords.dwYStart || nY - nSize <= sRoomCoords.dwYSize + sRoomCoords.dwYStart;
     }
 
-    return 1;
+    return 0;
 }
 
 // Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DRLGROOM_GetAdjacentRoomsList), and for each candidate player/monster/missile (skipping dead/special anim modes) computes a size-pair-indexed range test (switch on candidateSizeX + unitSizeX*3 - 4) between the two units' positions. On a position match it invokes pfCallback (a __stdcall code pointer, dwCallbackParam appears unused in the call) and returns the candidate unit if the callback returns nonzero. Returns NULL if none match.
@@ -446,7 +312,7 @@ D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pf
     DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pUnitRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
     for (nAdjRoomIdx = 0; nAdjRoomIdx < nAdjacentRoomCount; nAdjRoomIdx++) {
       iVar1 = nAdjRoomIdx;
-      _bCandidateInRoom = CoordIsInRoom(ppAdjacentRooms[nAdjRoomIdx], nPosX, 2, nPosY);
+      _bCandidateInRoom = CoordIsInRoom(ppAdjacentRooms[nAdjRoomIdx], nPosX, nPosY, 2);
       if (_bCandidateInRoom) {
         for (pCandidate = ppAdjacentRooms[iVar1]->pUnitList; pCandidate; pCandidate = pCandidate->pRoomNext) {
           if (!false) {
@@ -604,7 +470,7 @@ D2UnitStrc * __stdcall CallCollisionFunction(D2RoomStrc * pRoom, int32_t nX, int
     DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjRooms, &nAdjacentRoomCount);
     for (nAdjRoomIdx = 0; nAdjRoomIdx < nAdjacentRoomCount; nAdjRoomIdx = iVar1 + 1) {
       iVar1 = nAdjRoomIdx;
-      _bCandidateInRoom = CoordIsInRoom(ppAdjRooms[nAdjRoomIdx], nX, 2, nY);
+      _bCandidateInRoom = CoordIsInRoom(ppAdjRooms[nAdjRoomIdx], nX, nY, 2);
       if (_bCandidateInRoom) {
         pUnit = ppAdjRooms[iVar1]->pUnitList;
         for (; pUnit; pUnit = pUnit->pRoomNext) {

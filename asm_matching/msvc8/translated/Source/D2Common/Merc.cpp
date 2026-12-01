@@ -206,31 +206,25 @@ void __stdcall ANIM_GetSequenceFrameInfo(D2MonSeqTxt * pSeqData, int32_t nStartF
       return;
     }
 
-    int nStartSeqIdx = nStartFrame >> 8;
-    *pnMode = (uint32_t)pSeqData[nStartSeqIdx].mode;
-    *pnFrame = (uint32_t)pSeqData[nStartSeqIdx].frame;
-    *pnDirection = (uint32_t)pSeqData[nStartSeqIdx].dir;
+    D2MonSeqTxt* pTargetSeq = &pSeqData[nStartFrame >> 8];
+    *pnMode = pTargetSeq->mode;
+    *pnFrame = pTargetSeq->frame;
+    *pnDirection = pTargetSeq->dir;
+
     if (nStartFrame == nEndFrame) {
-      *pnEvent = (uint32_t)pSeqData[nStartSeqIdx].event;
+      *pnEvent = pTargetSeq->event;
       return;
     }
 
-    int nEndSeqIdx = (nEndFrame >> 8) + 1;
     *pnEvent = 0;
-    if (nEndSeqIdx > nStartSeqIdx) {
-      return;
-    }
-
-    uint8_t* pFrameFlags = &pSeqData[nEndSeqIdx].event;
-    nStartSeqIdx = nStartSeqIdx - nEndSeqIdx + 1;
-    do {
-      if (*pFrameFlags) {
-        *pnEvent = (uint32_t)*pFrameFlags;
+    int32_t nTargetIdx = nStartFrame >> 8;
+    int32_t nIdx = (nEndFrame >> 8) + 1;
+    D2MonSeqTxt* pSeq = &pSeqData[nIdx];
+    for (; nIdx <= nTargetIdx; ++nIdx, ++pSeq) {
+      if (pSeq->event) {
+        *pnEvent = pSeq->event;
       }
-
-      pFrameFlags += 6;
-      nStartSeqIdx--;
-    } while (nStartSeqIdx);
+    }
 }
 
 // 2022.01.09 - dzik
@@ -655,84 +649,66 @@ uint32_t __stdcall GetReviveCost(D2UnitStrc * pUnit) {
 // 1.14d mac: 0017bbcd
 BOOL __fastcall RollMercStats(int32_t nVersion, D2UnitStrc * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, D2HirelingHireData * pHireData) {
     D2HirelingTxt* pHirelingList[16];
-    D2SeedStrc nRollSeed;
-    int nCost;
-    D2UnitStrc* pBuyer = pUnit;
-    Seed::SEED_InitDefault(&nRollSeed);
-    Seed::InitSeed_Param_666(&nRollSeed, nMercSeed);
-    uint32_t nHirelingIdx = 0;
-    pHirelingList[0] = 0;
-    D2HirelingTxt* pHirelingTxt = DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nAct, nDifficulty, nullptr);
-    if (!pHirelingTxt) {
+    D2SeedStrc tSeed;
+
+    Seed::SEED_InitDefault(&tSeed);
+    Seed::InitSeed_Param_666(&tSeed, nMercSeed);
+
+    int32_t nEntries = 0;
+    pHirelingList[0] = nullptr;
+    for (D2HirelingTxt* pEntry = DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nAct, nDifficulty, nullptr); pEntry; pEntry = DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nAct, nDifficulty, pEntry)) {
+      pHirelingList[nEntries] = pEntry;
+      ++nEntries;
+    }
+
+    if (!nEntries) {
       return 0;
     }
 
-    do {
-      pHirelingList[nHirelingIdx] = pHirelingTxt;
-      nHirelingIdx++;
-      pHirelingTxt = DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nAct, nDifficulty, pHirelingTxt);
-    } while (pHirelingTxt);
+    D2HirelingTxt* pHirelingTxt = pHirelingList[Seed::RANDOM_RandomNumberSelector(&tSeed, nEntries)];
+    pHireData->nId = pHirelingTxt->id;
 
-    if (!nHirelingIdx) {
-      return 0;
+    int32_t nBaseLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0) - 5;
+    int32_t nLevel = nBaseLevel + D2_SeedRoll(&tSeed) % 5;
+    if (nLevel < 2) {
+      nLevel = 2;
     }
 
-    nHirelingIdx = Seed::RANDOM_RandomNumberSelector(&nRollSeed, nHirelingIdx);
-    D2HirelingTxt* pSelectedHireling = pHirelingList[nHirelingIdx];
-    pHireData->nId = pSelectedHireling->id;
-    int nMercLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pBuyer, UNITSTAT_level, 0);
-    nMercLevel = (nRollSeed.nSeedLow * 0x6ac690c5 + nRollSeed.nSeedHigh) % 5 + (nMercLevel - 5);
-    if (nMercLevel < 2) {
-      nMercLevel = 2;
-    }
+    int32_t nLevelUps = nLevel - pHirelingTxt->level;
+    nLevel = pHirelingTxt->level + nLevelUps;
+    pHireData->nLevel = nLevel;
 
-    int nLevelDiff = nMercLevel - pSelectedHireling->level;
-    nMercLevel = pSelectedHireling->level + nLevelDiff;
-    pHireData->nLevel = nMercLevel;
-    int nHp = pSelectedHireling->hp + pSelectedHireling->hpPerlvl * nLevelDiff;
-    pHireData->nHp = nHp;
-    if (nHp <= 0x28) {
-      nHp = 0x28;
-    }
+    pHireData->nHp = pHirelingTxt->hp + nLevelUps * pHirelingTxt->hpPerlvl;
+    pHireData->nHp = pHireData->nHp > 40 ? pHireData->nHp : 40;
 
-    pHireData->nHp = nHp;
-    int nStrength = pSelectedHireling->str + (pSelectedHireling->strPerlvl * nLevelDiff >> 3);
-    pHireData->nStrength = nStrength;
-    if (nStrength <= 0xa) {
-      nStrength = 10;
-    }
+    pHireData->nStrength = pHirelingTxt->str + (nLevelUps * pHirelingTxt->strPerlvl >> 3);
+    pHireData->nStrength = pHireData->nStrength > 10 ? pHireData->nStrength : 10;
 
-    pHireData->nStrength = nStrength;
-    int nDexterity = pSelectedHireling->dex + (pSelectedHireling->dexPerlvl * nLevelDiff >> 3);
-    pHireData->nDexterity = nDexterity;
-    if (nDexterity <= 0xa) {
-      nDexterity = 10;
-    }
+    pHireData->nDexterity = pHirelingTxt->dex + (nLevelUps * pHirelingTxt->dexPerlvl >> 3);
+    pHireData->nDexterity = pHireData->nDexterity > 10 ? pHireData->nDexterity : 10;
 
-    pHireData->nDexterity = nDexterity;
-    nHp = (nLevelDiff * 0xf + 100) * pSelectedHireling->gold / 100;
-    pHireData->nCost = nHp;
-    if (pSelectedHireling->gold > nHp) {
-      nHp = pSelectedHireling->gold;
-    }
+    pHireData->nCost = pHirelingTxt->gold * (15 * nLevelUps + 100) / 100;
+    pHireData->nCost = pHirelingTxt->gold > pHireData->nCost ? pHirelingTxt->gold : pHireData->nCost;
 
-    pHireData->nCost = nHp;
-    int nExperience = (nMercLevel + 1) * pSelectedHireling->expPerLvl * nMercLevel * nMercLevel;
-    pHireData->nExperience = nExperience <= 0 ? 0 : nExperience;
-    int nDefense = pSelectedHireling->defPerlvl * nLevelDiff + pSelectedHireling->defense;
-    pHireData->nDefense = nDefense <= 0 ? 0 : nDefense;
-    int nMinDamage = (pSelectedHireling->dmgPerlvl * nLevelDiff >> 3) + pSelectedHireling->dmgMin;
-    pHireData->nMinDamage = nMinDamage <= 0 ? 0 : nMinDamage;
-    int nMaxDamage = (pSelectedHireling->dmgPerlvl * nLevelDiff >> 3) + pSelectedHireling->dmgMax;
-    pHireData->nMaxDamage = nMaxDamage;
-    if (nMaxDamage <= 1) {
-      nMaxDamage = 1;
-    }
+    pHireData->nExperience = (nLevel + 1) * pHirelingTxt->expPerLvl * nLevel * nLevel;
+    pHireData->nExperience = pHireData->nExperience > 0 ? pHireData->nExperience : 0;
 
-    pHireData->nMaxDamage = nMaxDamage;
-    pHireData->nShare = pSelectedHireling->share <= 0 ? 0 : pSelectedHireling->share;
-    pHireData->nResists = pSelectedHireling->resist <= 0 ? 0 : pSelectedHireling->resist;
-    pHireData->nHireDescription = (uint32_t)pSelectedHireling->hiredesc;
+    pHireData->nDefense = pHirelingTxt->defense + nLevelUps * pHirelingTxt->defPerlvl;
+    pHireData->nDefense = pHireData->nDefense > 0 ? pHireData->nDefense : 0;
+
+    pHireData->nMinDamage = pHirelingTxt->dmgMin + (nLevelUps * pHirelingTxt->dmgPerlvl >> 3);
+    pHireData->nMinDamage = pHireData->nMinDamage > 0 ? pHireData->nMinDamage : 0;
+
+    pHireData->nMaxDamage = pHirelingTxt->dmgMax + (nLevelUps * pHirelingTxt->dmgPerlvl >> 3);
+    pHireData->nMaxDamage = pHireData->nMaxDamage > 1 ? pHireData->nMaxDamage : 1;
+
+    pHireData->nShare = pHirelingTxt->share;
+    pHireData->nShare = pHireData->nShare > 0 ? pHireData->nShare : 0;
+
+    pHireData->nResists = pHirelingTxt->resist;
+    pHireData->nResists = pHireData->nResists > 0 ? pHireData->nResists : 0;
+
+    pHireData->nHireDescription = pHirelingTxt->hiredesc;
     pHireData->field13_0x34 = 1;
     pHireData->field14_0x38 = 0;
     return 1;

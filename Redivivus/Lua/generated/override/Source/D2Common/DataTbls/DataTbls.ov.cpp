@@ -79,11 +79,11 @@ D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetDifficultyLevels", ::D2Common::DAT
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataBitMask", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4763, "vpn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataList", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4764, "vppn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_States_AllocItemTypesStateDataTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4765, "vppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4766, "vnpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4767, "vnpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4768, "vnpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4769, "vnpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4770, "vnpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4766, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4767, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4768, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4769, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4770, "vpnn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetUnitClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4771, "pwpn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetNameByClassIdAndType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4772, "pnnpn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.StoreDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4773, "vppnn");
@@ -133,11 +133,11 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4763, "D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataBitMask", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4763, 6, "vpn", "D2StatesDataTbls"),
     D2LUA_OV(4764, "D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataList", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4764, 6, "vppn", "D2AllStatesDataTbl|short"),
     D2LUA_OV(4765, "D2Common.DATATBLS.DataTbls.TXT_States_AllocItemTypesStateDataTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4765, 6, "vppn", "D2AllStatesDataTbl|short"),
-    D2LUA_OV(4766, "D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4766, 6, "vnpn", "char"),
-    D2LUA_OV(4767, "D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4767, 6, "vnpn", "char"),
-    D2LUA_OV(4768, "D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4768, 6, "vnpn", "char"),
-    D2LUA_OV(4769, "D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4769, 6, "vnpn", "char"),
-    D2LUA_OV(4770, "D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4770, 6, "vnpn", "char"),
+    D2LUA_OV(4766, "D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4766, 6, "vpnn", "char"),
+    D2LUA_OV(4767, "D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4767, 6, "vpnn", "char"),
+    D2LUA_OV(4768, "D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4768, 6, "vpnn", "char"),
+    D2LUA_OV(4769, "D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4769, 6, "vpnn", "char"),
+    D2LUA_OV(4770, "D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4770, 6, "vpnn", "char"),
     D2LUA_OV(4771, "D2Common.DATATBLS.DataTbls.GetUnitClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4771, 6, "pwpn", "char|D2UnitStrc|char"),
     D2LUA_OV(4772, "D2Common.DATATBLS.DataTbls.GetNameByClassIdAndType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4772, 6, "pnnpn", "char|char"),
     D2LUA_OV(4773, "D2Common.DATATBLS.DataTbls.StoreDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4773, 6, "vppnn", "char|void"),

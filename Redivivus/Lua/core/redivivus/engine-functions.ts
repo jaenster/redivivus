@@ -5277,7 +5277,7 @@ export interface NS_D2Common_Collision<T extends Tier> {
     readonly "CollisionGrid_AddCollision_BoundingBox": EngineFunction<(this: void, pCollisionMap: P<T, "D2RoomCollisionGridStrc"> | undefined, pBoundingBox: P<T, "D2BoundingBoxStrc"> | undefined, eCollisionFlag: number) => void>;
     readonly "CollisionGrid_CheckCollision_BoundingBox": EngineFunction<(this: void, pCollisionMap: P<T, "D2RoomCollisionGridStrc"> | undefined, pBoundingBox: P<T, "D2BoundingBoxStrc"> | undefined, eCollisionFlag: number) => number>;
     readonly "CollisionGrid_RemoveCollision_BoundingBox": EngineFunction<(this: void, pCollisionMap: P<T, "D2RoomCollisionGridStrc"> | undefined, pBoundingBox: P<T, "D2BoundingBoxStrc"> | undefined, eCollisionFlag: number) => void>;
-    readonly "CoordIsInRoom": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nSize: number, nY: number) => number>;
+    readonly "CoordIsInRoom": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, nSize: number) => number>;
     readonly "DRLGROOM_FindBetterNearbyRoom": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => P<T, "D2RoomStrc"> | undefined>;
     readonly "FreeRoomCollisionGrid": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => void>;
     readonly "GetCollisionDistance": EngineFunction<(this: void, pUnit: U<T> | undefined, pTarget: U<T> | undefined) => number>;
@@ -5374,12 +5374,12 @@ export interface NS_D2Common_DATATBLS_DataTbls<T extends Tier> {
     readonly "DATATBLS_NormalizeCodeTo4Chars": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => void>;
     readonly "FreeTables": EngineFunction<(this: void) => void>;
     readonly "GetDifficultyLevels": EngineFunction<(this: void, nDifficulty: number) => P<T, "D2DifficultyLevelsTxt"> | undefined>;
-    readonly "GetItemClassIdToName": EngineFunction<(this: void, nClassId: number, szResult: P<T, "char"> | undefined, nSize: number) => void>;
-    readonly "GetMissileClassIdToName": EngineFunction<(this: void, nClassId: number, szResult: P<T, "char"> | undefined, nSize: number) => void>;
-    readonly "GetMonsterClassIdToName": EngineFunction<(this: void, nClassId: number, szResult: P<T, "char"> | undefined, nSize: number) => void>;
+    readonly "GetItemClassIdToName": EngineFunction<(this: void, szResult: P<T, "char"> | undefined, nSize: number, nClassId: number) => void>;
+    readonly "GetMissileClassIdToName": EngineFunction<(this: void, szResult: P<T, "char"> | undefined, nSize: number, nClassId: number) => void>;
+    readonly "GetMonsterClassIdToName": EngineFunction<(this: void, szResult: P<T, "char"> | undefined, nSize: number, nClassId: number) => void>;
     readonly "GetNameByClassIdAndType": EngineFunction<(this: void, eUnitType: number, nClassId: number, szResult: P<T, "char"> | undefined, nSize: number) => P<T, "char"> | undefined>;
-    readonly "GetObjectClassIdToName": EngineFunction<(this: void, nClassId: number, szResult: P<T, "char"> | undefined, nSize: number) => void>;
-    readonly "GetPlayerClassIdToName": EngineFunction<(this: void, nClassId: number, szResult: P<T, "char"> | undefined, nSize: number) => void>;
+    readonly "GetObjectClassIdToName": EngineFunction<(this: void, szResult: P<T, "char"> | undefined, nSize: number, nClassId: number) => void>;
+    readonly "GetPlayerClassIdToName": EngineFunction<(this: void, szResult: P<T, "char"> | undefined, nSize: number, nClassId: number) => void>;
     readonly "GetSkillParam4": EngineFunction<(this: void, eSkill: number) => number>;
     readonly "GetUnitClassIdToName": EngineFunction<(this: void, pUnit: U<T> | undefined, szResult: P<T, "char"> | undefined, nSize: number) => P<T, "char"> | undefined>;
     readonly "INV_GetCharStatsTxtLine": EngineFunction<(this: void, nClassId: number) => P<T, "D2CharStatsTxt"> | undefined>;
@@ -6052,7 +6052,7 @@ export interface NS_D2Common_Drlg_DrlgLogic<T extends Tier> {
     readonly "DRLGLOGIC_BuildRoomCoordList": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nOrientGridFlags: P<T, "D2DrlgGridStrc"> | undefined, nFloorGridFlags: P<T, "D2DrlgGridStrc"> | undefined, pGrid: P<T, "D2DrlgGridStrc"> | undefined) => void>;
     readonly "DRLGLOGIC_FillTileGridFlags": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGLOGIC_GetCoordListFromSubtilePos": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number) => P<T, "D2RoomCoordListStrc"> | undefined>;
-    readonly "DRLGLOGIC_GetGridFlagsAtWorldPos": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pVertex: P<T, "D2DrlgVertexStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
+    readonly "DRLGLOGIC_GetGridFlagsAtWorldPos": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
     readonly "DRLGLOGIC_GetRoomCoordIndexAt": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "DRLGLOGIC_GetRoomCoordListAt": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nY: number, nX: number) => P<T, "D2RoomCoordListStrc"> | undefined>;
     readonly "DRLGLOGIC_LinkBorderCoordLists": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
@@ -6420,7 +6420,7 @@ export interface NS_D2Common_Drlg_Preset<T extends Tier> {
     readonly "UpdatePops": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number, bOtherRoom: number) => void>;
 }
 export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
-    readonly "CreatesPresets": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nWorldY: number, nRawTileFlags: number, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nTileType: number) => void>;
+    readonly "CreatesPresets": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nTileType: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nRawTileFlags: number, nWorldY: number) => void>;
     readonly "DRLGROOMTILE_AddTileData": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, nGridInfo: number, nX: number, nY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "DRLGROOMTILE_AllocRoomTileGrid": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMTILE_AllocTileDataArrays": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
@@ -6441,11 +6441,11 @@ export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
     readonly "DRLGROOMTILE_GetWarpDirectionByte": EngineFunction<(this: void, nTileType: number) => number>;
     readonly "DRLGROOMTILE_GrowTileDataArray": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pTileGrid: P<T, "D2DrlgTileGridStrc"> | undefined, nAdditionalTiles: number) => void>;
     readonly "DRLGROOMTILE_InitWarpCacheTiles": EngineFunction<(this: void, nPackedTileFlags: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number, nTileType: number) => void>;
-    readonly "DRLGROOMTILE_ProcessTile": EngineFunction<(this: void, nFlags: number, pRoom: P<T, "D2RoomExStrc"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, nX: number, nY: number, bFillBlankFloor: number, nTileType: number) => void>;
+    readonly "DRLGROOMTILE_ProcessTile": EngineFunction<(this: void, pRoom: P<T, "D2RoomExStrc"> | undefined, nFlags: number, pMemory: P<T, "D2PoolManagerStrc"> | undefined, nX: number, nY: number, bFillBlankFloor: number, nTileType: number) => void>;
     readonly "DRLGROOMTILE_SetWallTileFlags": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nTileType: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nWorldX: number, nRawTileFlags: number, nWorldY: number) => void>;
     readonly "DRLGROOMTILE_SetWarpTileDirection": EngineFunction<(this: void, pTileLink: P<T, "D2DrlgRoomExRoomTileNodeStrc"> | undefined, nTileType: number) => void>;
     readonly "DRLGROOMTILE_SetupWarpTile": EngineFunction<(this: void, pRoomExStrc: P<T, "D2RoomExStrc"> | undefined, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nGridInfo: number, nTileType: number) => void>;
-    readonly "DRLGROOMTILE_UpdateOrAddTile": EngineFunction<(this: void, nX: number, nY: number, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, nGridInfo: number) => void>;
+    readonly "DRLGROOMTILE_UpdateOrAddTile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, nGridInfo: number, nX: number, nY: number) => void>;
     readonly "DRLGROOMTILE_UpdateTileType": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, pRoomExStrc: P<T, "D2RoomExStrc"> | undefined, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pNeighborRoom: P<T, "D2RoomExStrc"> | undefined, nTileLayer: number, nGridFlags: number, nPosX: number, nPosY: number) => void>;
     readonly "DRLGROOMTILE_WorldToTileScreenPos": EngineFunction<(this: void, pOutCoords: P<T, "int"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
     readonly "InitGridCells": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
@@ -6646,7 +6646,7 @@ export interface NS_D2Common_ITEMS_ItemMods<T extends Tier> {
     readonly "ITEMMOD_ApplyIndestructible": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pItemUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, eStatCode: number, bClearStat: number, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => number>;
     readonly "ITEMMOD_ApplyPropertyToUnitStats": EngineFunction<(this: void, nType: number, pUnit2: U<T> | undefined, pSetsTxtF: P<T, "D2SetsTxtFStrc"> | undefined, pUnit: U<T> | undefined, dwParam2: P<T, "void"> | undefined, dwParam3: number, dwParam4: number, bClearStat: number, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_ApplyPropertyToUnitStatsExpansion": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, dwParam2: P<T, "void"> | undefined, dwParam3: number, dwParam4: number, pSetsTxtF: P<T, "D2SetsTxtFStrc"> | undefined, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => void>;
-    readonly "ITEMMOD_ApplyRandomStatValue": EngineFunction<(this: void, pUnit: U<T> | undefined, nType: number, pUnit2: U<T> | undefined, eUnitStat: number, bClearStat: number, bMaximize: number, nState: number, dwStatListFlags: number, pProperty: P<T, "D2SetsTxtFStrc"> | undefined) => number>;
+    readonly "ITEMMOD_ApplyRandomStatValue": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pItem: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, eUnitStat: number, bClearStat: number, bMaximize: number, nState: number, dwStatListFlags: number) => number>;
     readonly "ITEMMOD_ApplyRunewordProperties": EngineFunction<(this: void, pUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, bExpansion: number) => void>;
     readonly "ITEMMOD_ApplySetBonuses": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nApplyFlags: number) => void>;
     readonly "ITEMMOD_ApplySocketCount": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pItemUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, eStatCode: number, bClearStat: number, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => number>;
@@ -6655,13 +6655,13 @@ export interface NS_D2Common_ITEMS_ItemMods<T extends Tier> {
     readonly "ITEMMOD_CanApplyAutomod": EngineFunction<(this: void, pUnit: U<T> | undefined, pMagicAffixTxt: P<T, "D2MagicAffixTxt"> | undefined) => number>;
     readonly "ITEMMOD_FindChargedSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillId: number, nSkillLevel: number, pnCharges: P<T, "uint32_t"> | undefined, ppStatList: P<T, "D2StatListExStrc"> | undefined) => number>;
     readonly "ITEMMOD_GetMaxLevelAtIndex": EngineFunction<(this: void, pMagixAffixLine: P<T, "D2GemsTxt"> | undefined, nIndex: number, nModIndex: number) => P<T, "D2MagixAffixModStrc"> | undefined>;
-    readonly "ITEMMOD_GetOrCreateStatList": EngineFunction<(this: void, pUnit: U<T> | undefined, nState: number, nFlags: number, pUnitUnknown: U<T> | undefined) => P<T, "D2StatListExStrc"> | undefined>;
+    readonly "ITEMMOD_GetOrCreateStatList": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, nState: number, nFlags: number) => P<T, "D2StatListExStrc"> | undefined>;
     readonly "ITEMMOD_GetPropertyFromAffix": EngineFunction<(this: void, pMagicAffixLine: P<T, "D2MagicAffixTxt"> | undefined, nGemModType: number, nNumber: number, nSelector: number) => number>;
     readonly "ITEMMOD_MatchesRepairType": EngineFunction<(this: void, pUnit: U<T> | undefined, szRepairModes: P<T, "char"> | undefined) => number>;
     readonly "ITEMMOD_MaximizeStatForEnhanced": EngineFunction<(this: void, eEnhancedProp: number, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_RollGemRuneType": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_RollRandomValue": EngineFunction<(this: void, pUnit: U<T> | undefined, nMin: number, nMax: number) => number>;
-    readonly "ITEMMOD_ScaleValueForStatType": EngineFunction<(this: void, pnValue: P<T, "int"> | undefined, eStatType: number) => void>;
+    readonly "ITEMMOD_ScaleValueForStatType": EngineFunction<(this: void, eStatType: number, pnValue: P<T, "int"> | undefined) => void>;
     readonly "ITEMMOD_SetChargedSkillCharges": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillId: number, nChargeSlot: number, nNewChargeCount: number) => number>;
     readonly "ITEMPROP_AddEnhancedDamage": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, nSet: number, nStatId: number, nVal: number, nPercent: number, nState: number, dwFlags: number, pContextUnit: U<T> | undefined) => number>;
     readonly "ITEMPROP_AddMaxDamage": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, nSet: number, nStatId: number, nVal: number, nRolledValue: number, nState: number, dwFlags: number, pContextUnit: U<T> | undefined) => number>;

@@ -369,54 +369,39 @@ int32_t __fastcall DRLGOUTDOOR_GetAdjacentLevelVisMask(D2DrlgLevelStrc * pLevel,
 // Given a vertex position on the outdoor level grid, determines which edge direction it lies on (N/S/E/W corner), then searches the level's orthogonal link list for a matching neighbor in that direction whose world-coordinate bounds contain the vertex. If found and the link type is 0, returns the adjacent level's visibility mask via DRLGOUTDOOR_GetAdjacentLevelVisMask; otherwise returns 0.
 // 1.14d mac: 00154461
 int32_t __fastcall GetOutLinkVisFlag(D2DrlgLevelStrc * pLevel, D2DrlgVertexStrc * pDrlgVertex) {
-    // Static local variables (originally global data)
     static int gnOutdoorsGridHeightByLevel[8] = { -0x4, 0x4, 0x4, -0x4, 0xc, 0x4, 0x4, 0xc }; D2_STATIC_GUARD(gnOutdoorsGridHeightByLevel, "D2Common::Drlg::Outdoors::GetOutLinkVisFlag::gnOutdoorsGridHeightByLevel");
-
-    BOOL bInBounds;
-    int nGridWidth;
-    eDrlgDirection eEdgeDir;
     int nPosY = pDrlgVertex->nPosY;
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int nPresetOffsetX = pDrlgVertex->nPosX;
-    if (!nPresetOffsetX) {
-      eEdgeDir = (eDrlgDirection)!nPosY;
+    int nPosX = pDrlgVertex->nPosX;
+    int nSide;
+    if (!nPosX) {
+      nSide = nPosY == 0;
     } else {
-      nGridWidth = pLevelData->nGridCoordsWidth - 1;
+      int nMaxX = pLevelData->nGridCoordsWidth - 1;
       if (!nPosY) {
-        eEdgeDir = nPresetOffsetX == nGridWidth ? DIRECTION_SOUTHWEST : DIRECTION_NORTHEAST;
-      } else if (nPresetOffsetX == nGridWidth) {
-        eEdgeDir = nPosY == pLevelData->nGridCoordsHeight - 1 ? DIRECTION_NORTHWEST : DIRECTION_SOUTHWEST;
+        nSide = (nPosX == nMaxX) + 1;
+      } else if (nPosX == nMaxX) {
+        nSide = (nPosY == pLevelData->nGridCoordsHeight - 1) + 2;
+      } else if (nPosY == pLevelData->nGridCoordsHeight - 1) {
+        nSide = 3;
       } else {
-        if (nPosY != pLevelData->nGridCoordsHeight - 1) {
-          return 0;
-        }
-
-        eEdgeDir = DIRECTION_NORTHWEST;
-      }
-    }
-
-    nGridWidth = gnOutdoorsGridHeightByLevel[eEdgeDir * 2];
-    D2DrlgOrthStrc* pOrthIter = pLevelData->pOrthData;
-    int nOrthMatchResult = gnOutdoorsGridHeightByLevel[eEdgeDir * 2 + 1];
-    int nPresetOffsetY = pLevel->sCoordinatesAndSize.WorldPosition.x;
-    int nWorldPosY = pLevel->sCoordinatesAndSize.WorldPosition.y;
-    if (!pOrthIter) {
-      return 0;
-    }
-
-    while (eEdgeDir != pOrthIter->neDrlgDirection || (bInBounds = DrlgRoom::AreXYInsideCoordinates(pOrthIter->psCoordinatesAndSize, nGridWidth + nPresetOffsetX * 8 + nPresetOffsetY, nOrthMatchResult + nPosY * 8 + nWorldPosY) , !bInBounds)) {
-      pOrthIter = pOrthIter->pNext;
-      if (!pOrthIter) {
         return 0;
       }
     }
 
-    if (pOrthIter->nType) {
-      return 0;
+    int nSubtileX = gnOutdoorsGridHeightByLevel[nSide * 2] + 8 * pDrlgVertex->nPosX + pLevel->sCoordinatesAndSize.WorldPosition.x;
+    int nSubtileY = gnOutdoorsGridHeightByLevel[nSide * 2 + 1] + 8 * pDrlgVertex->nPosY + pLevel->sCoordinatesAndSize.WorldPosition.y;
+    for (D2DrlgOrthStrc* pOrth = pLevelData->pOrthData; pOrth; pOrth = pOrth->pNext) {
+      if (nSide == pOrth->neDrlgDirection && DrlgRoom::AreXYInsideCoordinates(pOrth->psCoordinatesAndSize, nSubtileX, nSubtileY)) {
+        if (pOrth->nType) {
+          return 0;
+        }
+
+        return DRLGOUTDOOR_GetAdjacentLevelVisMask(pLevel, pOrth->pLink.pLevel);
+      }
     }
 
-    int32_t nVisMask = DRLGOUTDOOR_GetAdjacentLevelVisMask(pLevel, pOrthIter->pLink.pLevel);
-    return nVisMask;
+    return 0;
 }
 
 // Checks grid flags for 0x200 and returns D2DrlgCoordStrc from secondary layer.
@@ -1039,72 +1024,62 @@ static void DRLGOUTDOOR_SimplifyOutdoorPoints(D2PoolManagerStrc * pMemory, D2Drl
 
 // Iterate grid of outdoor chunks (8×8 tiles). For open tiles (no wall/roof flags) spawn standard outdoor rooms, otherwise build preset map from DS1 data and call `BuildArea`. Picks `outdoorRoomStyle` based on level-type heuristics.
 static void DRLGOUTDOOR_CreateOutdoorRoomExGrid(D2DrlgLevelStrc * pLevel) {
-    uint32_t dwOutdoorFlags;
-    int tileTypeFlags;
-    D2DrlgCoordStrc mapCoords;
-    D2DrlgMapStrc* pDrlgMap;
-    int floorFlags;
-    int worldX;
-    int gridY;
     D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int32_t outdoorRoomStyle = 0;
+    int32_t nRoomStyle = 0;
     switch (pLevel->nLevelType) {
       case 2:
-        outdoorRoomStyle = 0x44103;
-      break;
-      case 0x10:
-
-      case 0x16:
-
-      case 0x1b:
-
-      case 0x1c:
-        outdoorRoomStyle = 1;
-      break;
-      case 0x15:
-        outdoorRoomStyle = 4;
-      break;
-      case 0x1e:
-
-      case 0x1f:
-        outdoorRoomStyle = 0x11;
+        nRoomStyle = 0x44103;
+        break;
+      case 16:
+        nRoomStyle = 1;
+        break;
+      case 21:
+        nRoomStyle = 4;
+        break;
+      case 22:
+        nRoomStyle = 1;
+        break;
+      case 27:
+        nRoomStyle = 1;
+        break;
+      case 28:
+        nRoomStyle = 1;
+        break;
+      case 30:
+        nRoomStyle = 0x11;
+        break;
+      case 31:
+        nRoomStyle = 0x11;
+        break;
     }
 
-    int worldY = pLevel->sCoordinatesAndSize.WorldPosition.y;
-    D2DrlgLevelDataWildernessLevel* pOutdoorsDataStable = pOutdoorsData;
-    for (gridY = 0; gridY < pOutdoorsData->nGridCoordsHeight; gridY++) {
-      int32_t nGridX;
-      worldX = pLevel->sCoordinatesAndSize.WorldPosition.x;
-      nGridX = 0;
-      if (pOutdoorsData->nGridCoordsWidth > 0) {
-        do {
-          floorFlags = DrlgGrid::GetGridFlags(&pOutdoorsData->sGridLink, nGridX, gridY);
-          dwOutdoorFlags = DrlgGrid::GetGridFlags(&pOutdoorsData->sGridOutdoor, nGridX, gridY);
-          if (dwOutdoorFlags & 0x200) {
-            tileTypeFlags = DrlgGrid::GetGridFlags(&pOutdoorsDataStable->sGridPreset, nGridX, gridY);
-            if (tileTypeFlags) {
-              mapCoords.nPosX = worldX;
-              mapCoords.nWidth = 0;
-              mapCoords.nHeight = 0;
-              mapCoords.nPosY = worldY;
-              pDrlgMap = Preset::DRLGPRESET_AllocDrlgMap(pLevel, tileTypeFlags, &mapCoords, &pLevel->sSeed);
-              Preset::DRLGPRESET_SetPickedFileInDrlgMap(pDrlgMap, dwOutdoorFlags >> 0x10 & 0xf);
-              Preset::BuildArea(pLevel, pDrlgMap, floorFlags, 0);
-            }
-          } else {
-            if (!(dwOutdoorFlags & 0x100)) {
-              tileTypeFlags = DrlgGrid::GetGridFlags(&pOutdoorsDataStable->sGridMisc, nGridX, gridY);
-              OutPlace::DRLGOUTROOM_CreateOutdoorRoomEx(pLevel, worldX, worldY, 8, 8, floorFlags, dwOutdoorFlags, tileTypeFlags, outdoorRoomStyle);
-            }
+    int nWorldY = pLevel->sCoordinatesAndSize.WorldPosition.y;
+    for (int nGridY = 0; nGridY < pOutdoorsData->nGridCoordsHeight; ++nGridY) {
+      int nWorldX = pLevel->sCoordinatesAndSize.WorldPosition.x;
+      for (int nGridX = 0; nGridX < pOutdoorsData->nGridCoordsWidth; ++nGridX) {
+        int nLinkFlags = DrlgGrid::GetGridFlags(&pOutdoorsData->sGridLink, nGridX, nGridY);
+        uint32_t dwOutdoorFlags = DrlgGrid::GetGridFlags(&pOutdoorsData->sGridOutdoor, nGridX, nGridY);
+        if (dwOutdoorFlags & 0x200) {
+          int nLvlPrestId = DrlgGrid::GetGridFlags(&pOutdoorsData->sGridPreset, nGridX, nGridY);
+          if (nLvlPrestId) {
+            D2DrlgCoordStrc mapCoords;
+            mapCoords.nPosX = nWorldX;
+            mapCoords.nPosY = nWorldY;
+            mapCoords.nWidth = 0;
+            mapCoords.nHeight = 0;
+            D2DrlgMapStrc* pDrlgMap = Preset::DRLGPRESET_AllocDrlgMap(pLevel, nLvlPrestId, &mapCoords, &pLevel->sSeed);
+            Preset::DRLGPRESET_SetPickedFileInDrlgMap(pDrlgMap, dwOutdoorFlags >> 16 & 0xf);
+            Preset::BuildArea(pLevel, pDrlgMap, nLinkFlags, 0);
           }
+        } else if (!(dwOutdoorFlags & 0x100)) {
+          int nMiscFlags = DrlgGrid::GetGridFlags(&pOutdoorsData->sGridMisc, nGridX, nGridY);
+          OutPlace::DRLGOUTROOM_CreateOutdoorRoomEx(pLevel, nWorldX, nWorldY, 8, 8, nLinkFlags, dwOutdoorFlags, nMiscFlags, nRoomStyle);
+        }
 
-          worldX += 8;
-          nGridX++;
-          pOutdoorsData = pOutdoorsDataStable;
-        } while (nGridX < pOutdoorsDataStable->nGridCoordsWidth);
+        nWorldX += 8;
       }
 
-      worldY += 8;
+      nWorldY += 8;
     }
 }
 
@@ -1147,43 +1122,37 @@ void __fastcall DRLGOUTDOOR_GenerateLevel(D2DrlgLevelStrc * pLevel) {
     D2DrlgLevelDataWildernessLevel* pDrlgLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     pDrlgLevelData->pGridCoordsCellFlags = 0;
     pDrlgLevelData->pGridCoordsRowOffsets = 0;
-    int nTileSize = pLevel->sCoordinatesAndSize.WorldSize.x;
-    pDrlgLevelData->nGridCoordsWidth = nTileSize / 8;
-    nTileSize = pLevel->sCoordinatesAndSize.WorldSize.y;
+    pDrlgLevelData->nGridCoordsWidth = pLevel->sCoordinatesAndSize.WorldSize.x / 8;
+    pDrlgLevelData->nGridCoordsHeight = pLevel->sCoordinatesAndSize.WorldSize.y / 8;
     int32_t nWidth = pDrlgLevelData->nGridCoordsWidth;
-    nTileSize = nTileSize / 8;
-    pDrlgLevelData->nGridCoordsHeight = nTileSize;
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridPreset, nWidth, nTileSize);
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridLink, nWidth, nTileSize);
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridOutdoor, nWidth, nTileSize);
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridMisc, nWidth, nTileSize);
-    eAct eActNoTmp = GetActNoFromLevelNumber(pLevel->eD2LevelId);
+    int32_t nHeight = pDrlgLevelData->nGridCoordsHeight;
+    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridPreset, nWidth, nHeight);
+    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridLink, nWidth, nHeight);
+    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridOutdoor, nWidth, nHeight);
+    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pDrlgLevelData->sGridMisc, nWidth, nHeight);
+    eAct eActNo = GetActNoFromLevelNumber(pLevel->eD2LevelId);
     DrlgVer::DRLGVER_CreateRoomVertices(pMemory, &pDrlgLevelData->pVertices, (D2DrlgCoordStrc*)&pLevel->sCoordinatesAndSize, '\0', pDrlgLevelData->pOrthData);
     DRLGOUTDOOR_SimplifyOutdoorPoints(pMemory, &pDrlgLevelData->pVertices);
-    eAct eActNo = ACT_II;
-    if (pLevel->eD2LevelId != 0x86) {
-      eActNo = eActNoTmp;
+    if (pLevel->eD2LevelId == 134) {
+      eActNo = ACT_II;
     }
 
     switch (eActNo) {
       case ACT_I:
         OutWild::InitAct1OutdoorLevel(pLevel);
-      DRLGOUTDOOR_CreateOutdoorRoomExGrid(pLevel);
-      return;
+        break;
       case ACT_II:
         OutDesr::InitAct2OutdoorLevel(pLevel);
-      DRLGOUTDOOR_CreateOutdoorRoomExGrid(pLevel);
-      return;
+        break;
       case ACT_III:
         OutPlace::InitAct3OutdoorLevel(pLevel);
-      DRLGOUTDOOR_CreateOutdoorRoomExGrid(pLevel);
-      return;
+        break;
       case ACT_IV:
         InitAct4OutdoorLevel(pLevel);
-      DRLGOUTDOOR_CreateOutdoorRoomExGrid(pLevel);
-      return;
+        break;
       case ACT_V:
         OutSiege::InitAct5OutdoorLevel(pLevel);
+        break;
     }
 
     DRLGOUTDOOR_CreateOutdoorRoomExGrid(pLevel);

@@ -19,6 +19,7 @@
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2CMP/D2CMP.h"
 #include "Source/D2Common/Composit/Composit.h"
@@ -838,15 +839,30 @@ int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirecti
 
 // DRLGPATH_CalcPathDirection - Wrapper for DRLGPATH_CalcDirectionVector. Converts path point coordinates to fixed-point format. Called by DRLGPATH_UpdatePathVelocityAndDirection and DRLGPATH_ScaleVelocityVector.
 void __fastcall DRLGPATH_CalcPathDirection(POINT * pPoint, uint32_t * pnDirection, uint32_t nFromX, uint32_t nFromY) {
-    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, (nFromX << 0x10) + 0x8000, (nFromX & -65536) + 0x8000, (nFromY << 0x10) + 0x8000, (nFromY & -65536) + 0x8000);
+    D2PathPointStrc tFrom = nFromX;
+    D2PathPointStrc tTo = nFromY;
+    POINT tStart;
+    POINT tTarget;
+    tStart.x = (tFrom.nX << 16) + 0x8000;
+    tStart.y = (tFrom.nY << 16) + 0x8000;
+    tTarget.x = (tTo.nX << 16) + 0x8000;
+    tTarget.y = (tTo.nY << 16) + 0x8000;
+    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
 }
 
 // DRLGPATH_GetDirectionFromCoords - Converts tile coordinates to fixed-point and calls DRLGPATH_CalcDirectionVector. Used by GetDirectionToCoords, Skills_SrvDoFunc_062, and Update to determine facing direction.
 // 1.14d mac: 001835ca
 uint32_t __stdcall DRLGPATH_GetDirectionFromCoords(uint32_t nX, int32_t nY, int32_t nNewX, int32_t nNewY) {
-    POINT ptResult;
-    DRLGPATH_CalcDirectionVector(&ptResult, &nX, (nX << 0x10) + 0x8000, nY * 0x10000 + 0x8000, nNewX * 0x10000 + 0x8000, nNewY * 0x10000 + 0x8000);
-    return nX;
+    POINT tVector;
+    uint32_t nDirection;
+    POINT tStart;
+    POINT tTarget;
+    tStart.x = (nX << 16) + 0x8000;
+    tStart.y = (nY << 16) + 0x8000;
+    tTarget.x = (nNewX << 16) + 0x8000;
+    tTarget.y = (nNewY << 16) + 0x8000;
+    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    return nDirection;
 }
 
 // The vector is written over the two From arguments: 32-bit __stdcall keeps them side by side
@@ -924,16 +940,8 @@ int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicP
 
 // Tests whether a single path step from nParam2 to nParam1 is passable for pDynamicPath's owner. If the path has flag 0x4 (teleport/move-collision update), directly calls UpdateCollision_Type and returns 1. Otherwise calls RemoveGetCollision_Type or RemoveGetCollision_Width (based on bbox flag 0x40000), accumulates the result into eCollisionFlag, and returns 1 (passable) or 0 (blocked) depending on collision bits 0x1/0x4.
 static BOOL __stdcall PATH_CheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathPointStrc tOldPos, D2DynamicPathStrc * pDynamicPath) {
-    eCollisionFlags eCheckCollisionPattern;
-    eCollisionFlags eCollResult;
-    if (pDynamicPath->nFlags & 4U) {
-      D2UnitStrc* pDVar1;
-      pDVar1 = pDynamicPath->pOwner;
-      if (!pDVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
-        exit(-1);
-      }
-      if (!(pDVar1->eUnitType == UNIT_PLAYER || pDVar1 && pDVar1->eUnitType == UNIT_MONSTER)) {
+    if (pDynamicPath->nFlags & 4) {
+      if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
         exit(-1);
       }
@@ -942,28 +950,24 @@ static BOOL __stdcall PATH_CheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathP
       return 1;
     }
 
-    uint32_t nBBoxFlag = pDynamicPath->nFlags & 0x40000;
-    int nCollisionPattern = pDynamicPath->nMoveTestCollisionMask;
-    if (nCollisionPattern == 0x3401) {
-      nCollisionPattern = 0x3c01;
-    }
-    if (nBBoxFlag) {
-      eCollResult = Collision::RemoveGetCollision_Width(pDynamicPath->pRoom, tOldPos.nX, tOldPos.nY, tNewPos.nX, tNewPos.nY, pDynamicPath->nUnitSize, pDynamicPath->nCollisionFlag, nCollisionPattern);
-    } else {
-      eCollResult = Collision::RemoveGetCollision_Type(pDynamicPath->pRoom, tOldPos.nX, tOldPos.nY, tNewPos.nX, tNewPos.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, nCollisionPattern);
+    uint32_t bMissile = pDynamicPath->nFlags & 0x40000;
+    int32_t nMoveTestCollisionMask = pDynamicPath->nMoveTestCollisionMask;
+    if (nMoveTestCollisionMask == 0x3401) {
+      nMoveTestCollisionMask = 0x3c01;
     }
 
-    pDynamicPath->eCollisionFlag |= eCollResult;
-    if (pDynamicPath->eCollisionFlag) {
-      if (!nBBoxFlag) {
-        return 0;
-      }
+    if (bMissile) {
+      pDynamicPath->eCollisionFlag |= Collision::RemoveGetCollision_Width(pDynamicPath->pRoom, tOldPos.nX, tOldPos.nY, tNewPos.nX, tNewPos.nY, pDynamicPath->nUnitSize, pDynamicPath->nCollisionFlag, nMoveTestCollisionMask);
     } else {
-      if (!nBBoxFlag) {
-        return 1;
-      }
+      pDynamicPath->eCollisionFlag |= Collision::RemoveGetCollision_Type(pDynamicPath->pRoom, tOldPos.nX, tOldPos.nY, tNewPos.nX, tNewPos.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, nMoveTestCollisionMask);
     }
-    if (pDynamicPath->eCollisionFlag & 5U) {
+
+    uint16_t nCollidedWithMask = pDynamicPath->eCollisionFlag;
+    if (nCollidedWithMask && !bMissile) {
+      return 0;
+    }
+
+    if (bMissile && nCollidedWithMask & 5) {
       return 0;
     }
 
@@ -1578,35 +1582,35 @@ BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc
 
 // 1.14d mac: 0018a9fc
 BOOL __stdcall IsAllyOf(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
-    if (!pUnit) {
-      return 0;
-    }
-    if (!pRosterUnit) {
-      return 0;
-    }
-    if (pUnit == pRosterUnit) {
-      return 1;
+    if (pUnit && pRosterUnit) {
+      if (pUnit == pRosterUnit) {
+        return 1;
+      }
+
+      int32_t nUnitAlignment = Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+      int32_t nRosterAlignment = Stats::StatsEx::STATSEX_GetAlignment(pRosterUnit);
+      switch (nUnitAlignment) {
+        case 0:
+          if (nRosterAlignment == 2 || nRosterAlignment == 1) {
+            return 0;
+          }
+          if (nRosterAlignment == 0) {
+            return 1;
+          }
+          break;
+
+        case 1:
+          return 0;
+
+        case 2:
+          if (nRosterAlignment == 2) {
+            return 1;
+          }
+          break;
+      }
     }
 
-    int32_t nUnitAlignment = Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-    int32_t nRosterAlignment = Stats::StatsEx::STATSEX_GetAlignment(pRosterUnit);
-    if (nUnitAlignment) {
-      if (nUnitAlignment == 1 || nUnitAlignment != 2 || nRosterAlignment != 2) {
-        return 0;
-      }
-    } else {
-      if (nRosterAlignment == 2) {
-        return 0;
-      }
-      if (nRosterAlignment == 1) {
-        return 0;
-      }
-      if (nRosterAlignment) {
-        return 0;
-      }
-    }
-
-    return 1;
+    return 0;
 }
 
 }}} // namespace D2Common::PATH::Path

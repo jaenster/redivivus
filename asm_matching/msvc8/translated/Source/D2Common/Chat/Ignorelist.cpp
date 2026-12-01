@@ -82,68 +82,25 @@ void __fastcall CloseAppendFile(::IgnoreList * pThis, int) {
 namespace D2Common { namespace Chat { namespace Ignorelist {
 
 void __fastcall IGNORELIST_ExtractPrefix(::IgnoreList * pThis, int, char * szText, char * pszDstBuf, int32_t nBufLen) {
-    char cCurrent = *szText;
-    uint32_t nCharIdx = 0;
-    if (cCurrent != '*') {
-      char* pSrc = szText;
-      do {
-        if (cCurrent == '\0') {
-          break;
-        }
-        if (nCharIdx > 0x10) {
-          pszDstBuf[nCharIdx] = '\0';
-          return;
-        }
-        if (nCharIdx >= nBufLen - 1U) {
-          break;
-        }
-
-        nCharIdx++;
-        pSrc[(intptr_t)pszDstBuf - (intptr_t)szText] = cCurrent;
-        cCurrent = szText[nCharIdx];
-        pSrc = szText + nCharIdx;
-      } while (cCurrent != '*');
-
-      pszDstBuf[nCharIdx] = '\0';
-      return;
+    uint32_t nIdx = 0;
+    while (szText[nIdx] != '*' && szText[nIdx] && nIdx <= 16 && nIdx < nBufLen - 1U) {
+      pszDstBuf[nIdx] = szText[nIdx];
+      nIdx++;
     }
-
-    *pszDstBuf = '\0';
-    return;
+    pszDstBuf[nIdx] = '\0';
 }
 
 void __fastcall IGNORELIST_ExtractSuffix(::IgnoreList * pThis, int, char * szText, char * nDstBuf, int32_t nBufLen) {
-    char cCurrent = *szText;
-    uint32_t nLen = 0;
-    if (cCurrent == '\0') {
-      return;
-    }
-
-    while (cCurrent != '*') {
-      cCurrent = szText[nLen + 1];
-      nLen++;
-      if (cCurrent == '\0') {
+    for (uint32_t nStar = 0; szText[nStar]; nStar++) {
+      if (szText[nStar] == '*') {
+        uint32_t nIdx = nStar;
+        for (; szText[nIdx] && nIdx - nStar <= 16 && nIdx < nBufLen - 1U; nIdx++) {
+          nDstBuf[nIdx - nStar] = szText[nIdx];
+        }
+        nDstBuf[nIdx] = '\0';
         return;
       }
     }
-
-    char* pEnd = szText + nLen;
-    if (szText[nLen] != '\0') {
-      uint32_t nIdx;
-      nIdx = 0;
-      do {
-        if (nIdx > 0x10 || nLen >= nBufLen - 1U) {
-          break;
-        }
-
-        nDstBuf[nIdx] = *pEnd;
-        nLen++;
-        pEnd = szText + nLen;
-        nIdx++;
-      } while (*pEnd != '\0');
-    }
-
-    nDstBuf[nLen] = '\0';
 }
 
 // 1.14d mac: 0019801e

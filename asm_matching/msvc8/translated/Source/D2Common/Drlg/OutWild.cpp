@@ -72,55 +72,31 @@ static int __stdcall DRLGOUTROOM_GetPresetVariantFromGridCell(uint32_t nGridFlag
 
 // Finds and places a river crossing preset pair in an outdoor wilderness level. Uses the level seed to pick a random starting row among usable grid rows (excluding top/bottom edge), then iterates rows looking for two horizontally adjacent cells whose grid flags both have bits 0x30000 set (river tile markers). On match, spawns preset 0x1c at both X positions; the second spawn variant depends on whether the road flag (dwFlags&4) is set.
 static void __stdcall DRLGOUTROOM_PlaceRiverCrossingPreset(D2DrlgLevelStrc * pDrlgLevelStrc, int nCrossingX) {
-    BOOL bCellEmpty;
-    uint32_t nGridFlags;
-    int nCandidateX;
-    uint32_t nStartYOffset;
-    D2DrlgLevelDataWildernessLevel* pWildData;
-    pWildData = pDrlgLevelStrc->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int nY;
-    nY = pWildData->nGridCoordsHeight;
-    uint32_t dwRoadFlags;
-    dwRoadFlags = pWildData->dwFlags & 4;
-    uint32_t nUsableRows;
-    nUsableRows = nY - 2;
-    nStartYOffset = D2_SeedRollLimited(&pDrlgLevelStrc->sSeed, nUsableRows);
-    int nYIter;
-    nYIter = 0;
-    if ((int)nUsableRows <= 0) {
-      return;
-    }
-
-    do {
-      nY = (int)(nYIter + nStartYOffset) % (int)nUsableRows + 1;
-      nCandidateX = nCrossingX - 1;
-      if (!dwRoadFlags) {
-        bCellEmpty = Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pDrlgLevelStrc, nCandidateX, nY);
-        if (bCellEmpty) {
-          nCandidateX = nCrossingX + 2;
-          goto try_place_crossing;
+    D2DrlgLevelDataWildernessLevel* pWildData = pDrlgLevelStrc->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    uint32_t dwBridge = pWildData->dwFlags & 4;
+    int nRowRange = pWildData->nGridCoordsHeight - 2;
+    int nRand = D2_SeedRollLimited(&pDrlgLevelStrc->sSeed, nRowRange);
+    for (int nRow = 0; nRow < nRowRange; ++nRow) {
+      int nY = (nRand + nRow) % nRowRange + 1;
+      if (dwBridge) {
+        if (!Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pDrlgLevelStrc, nCrossingX - 1, nY)) {
+          continue;
         }
       } else {
-        try_place_crossing:
-        bCellEmpty = Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pDrlgLevelStrc, nCandidateX, nY);
-        if (bCellEmpty) {
-          nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nCrossingX, nY);
-          if ((nGridFlags & 0xf0000) == 0x30000) {
-            nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nCrossingX + 1, nY);
-            if ((nGridFlags & 0xf0000) == 0x30000) {
-              Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevelStrc, nCrossingX, nY, 0x1c, 1, 0);
-              Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevelStrc, nCrossingX + 1, nY, 0x1c, dwRoadFlags != 0 ? 3 : 2, 0);
-              return;
-            }
-          }
+        if (!Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pDrlgLevelStrc, nCrossingX - 1, nY)) {
+          continue;
+        }
+        if (!Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pDrlgLevelStrc, nCrossingX + 2, nY)) {
+          continue;
         }
       }
 
-      nYIter++;
-      if (nYIter >= (int)nUsableRows) {
+      if ((DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nCrossingX, nY) & 0xf0000) == 0x30000 && (DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nCrossingX + 1, nY) & 0xf0000) == 0x30000) {
+        Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevelStrc, nCrossingX, nY, 28, 1, 0);
+        Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevelStrc, nCrossingX + 1, nY, 28, dwBridge ? 3 : 2, 0);
         return;
       }
-    } while (true);
+    }
 }
 
 // Spawns border column presets (0x1A and 0x1B) for two adjacent columns. Iterates all Y rows, determining the preset orientation from grid flags using lookup tables. If the level has road flags (0x14), also places a road transition preset. Called by FillBorderCornersAndPresets and SpawnTownTransitionsAndCaves.

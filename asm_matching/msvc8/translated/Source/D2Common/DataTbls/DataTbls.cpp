@@ -124,27 +124,31 @@ DWORD __stdcall TXT_Experience_GetLineLevel(int32_t ePlayerClass, int32_t nLevel
     return MonsterTbls::sgtDataTable.pTxtExperience[nLevel + 1].Class[ePlayerClass];
 }
 
-// Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
-// Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
-int32_t __stdcall TXT_Experience_GetMaxLevel(int32_t ePlayerClass) {
-    if (ePlayerClass < 0 || ePlayerClass >= 7) {
+// TXT_Experience_GetMaxLevel as the game expands it at its call sites in this unit.
+static inline int32_t TXT_Experience_GetMaxLevelInline(int32_t ePlayerClass) {
+    if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }
 
     return MonsterTbls::sgtDataTable.pTxtExperience->Class[ePlayerClass];
 }
 
+// Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
+// Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
+int32_t __stdcall TXT_Experience_GetMaxLevel(int32_t ePlayerClass) {
+    return TXT_Experience_GetMaxLevelInline(ePlayerClass);
+}
+
 // Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, SERVER_PlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
 int __stdcall DATATBLS_GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience) {
-    if (ePlayerClass < 0 || ePlayerClass >= 7) {
+    if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }
 
-    int nMaxLevel = MonsterTbls::sgtDataTable.pTxtExperience->Class[ePlayerClass < 0 || ePlayerClass >= 7 ? 0 : ePlayerClass];
-    int* pExpEntry = MonsterTbls::sgtDataTable.pTxtExperience[1].Class + ePlayerClass;
-    int nLevel = 0;
-    while (nExperience >= (uint32_t)*pExpEntry && nLevel < nMaxLevel) {
-      pExpEntry += 8;
+    D2ExperienceTxt* pExperienceTxt = MonsterTbls::sgtDataTable.pTxtExperience;
+    int32_t nMaxLevel = TXT_Experience_GetMaxLevelInline(ePlayerClass);
+    int32_t nLevel = 0;
+    while (nExperience >= (uint32_t)pExperienceTxt[nLevel + 1].Class[ePlayerClass] && nLevel < nMaxLevel) {
       nLevel++;
     }
 
@@ -407,7 +411,7 @@ void __fastcall TXT_States_AllocItemTypesStateDataTable(D2AllStatesDataTbl * * p
     } while (nStateIdx < MonsterTbls::sgtDataTable.nTxtStatesSize);
 }
 
-static void GetPlayerClassIdToName(int32_t nClassId, char * szResult, size_t nSize) {
+static void GetPlayerClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -427,7 +431,7 @@ static void GetPlayerClassIdToName(int32_t nClassId, char * szResult, size_t nSi
     szResult[nSize - 1] = '\0';
 }
 
-static void GetMonsterClassIdToName(int32_t nClassId, char * szResult, uint32_t nSize) {
+static void GetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
     uint16_t wNameStr;
     if ((int)nSize <= 0) {
       return;
@@ -448,7 +452,7 @@ static void GetMonsterClassIdToName(int32_t nClassId, char * szResult, uint32_t 
     szResult[nSize - 1] = '\0';
 }
 
-static void GetObjectClassIdToName(int32_t nClassId, char * szResult, size_t nSize) {
+static void GetObjectClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -463,7 +467,7 @@ static void GetObjectClassIdToName(int32_t nClassId, char * szResult, size_t nSi
     szResult[nSize - 1] = '\0';
 }
 
-static void GetItemClassIdToName(int32_t nClassId, char * szResult, uint32_t nSize) {
+static void GetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
     D2ItemsTxt* pTxtItem = ItemTbls::TXT_Items_GetLine(nClassId);
     if (pTxtItem && pTxtItem->wNameStr != 0x1506) {
       uint16_t* pwszLocaleName;
@@ -479,7 +483,7 @@ static void GetItemClassIdToName(int32_t nClassId, char * szResult, uint32_t nSi
     szResult[nSize - 1] = '\0';
 }
 
-static void GetMissileClassIdToName(int32_t nClassId, char * szResult, size_t nSize) {
+static void GetMissileClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -497,37 +501,39 @@ char * __stdcall GetUnitClassIdToName(D2UnitStrc * pUnit, char * szResult, uint3
 
     switch (pUnit->eUnitType) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetPlayerClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetMonsterClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_OBJECT:
-        GetObjectClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetObjectClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_MISSILE:
-        GetMissileClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetMissileClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_ITEM:
-        GetItemClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetItemClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       default:
         printf(szResult, "Invalid Unit");
-      return szResult;
+        break;
     }
+
+    return szResult;
 }
 
 char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId, char * szResult, uint32_t nSize) {
     *szResult = '\0';
     switch (eUnitType) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName((int)nClassId, szResult, nSize);
+        GetPlayerClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName((int)nClassId, szResult, nSize);
+        GetMonsterClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_OBJECT:
-        GetObjectClassIdToName((int)nClassId, szResult, nSize);
+        GetObjectClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_MISSILE:
         if ((int)nSize > 0) {
@@ -537,7 +543,7 @@ char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId
         }
       break;
       case UNIT_ITEM:
-        GetItemClassIdToName((int)nClassId, szResult, nSize);
+        GetItemClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       default:
         printf(szResult, "Invalid Unit Type");

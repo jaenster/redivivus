@@ -247,22 +247,23 @@ void __stdcall DRLGOUTROOM_PlaceAct5RoadPath(D2DrlgLevelStrc * pLevel) {
 
 // Walks grid perimeter spawning cliff/wall border presets. Adds corner caps.
 void __stdcall DRLGOUTROOM_PlaceAct5OuterWalls(D2DrlgLevelStrc * pLevel) {
-    int nPresetOffset;
-    int nYCurrent;
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int nMaxX = pWildData->nGridCoordsWidth - 2;
-    int nY = pWildData->nGridCoordsHeight - 2;
-    bool bIsBloodyFoothills = pLevel->eD2LevelId == 0x75;
-    int nXCur = nMaxX;
-    for (nYCurrent = 0; nXCur || nYCurrent != nY; nYCurrent += gnAct5OuterWallGridOffsetByType[nPresetOffset * 2 + 1] * 2) {
-      nPresetOffset = DrlgGrid::GetGridFlags(&pWildData->sGridPreset, nXCur, nYCurrent);
-      nPresetOffset -= bIsBloodyFoothills ? 0x3bd : 0x371;
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, nYCurrent, nPresetOffset + (bIsBloodyFoothills ? 0x3c9 : 0x37d), -1, 0);
-      nXCur += gnAct5OuterWallGridOffsetByType[nPresetOffset * 2] * 2;
+    int nRight = pWildData->nGridCoordsWidth - 2;
+    int nX = nRight;
+    int nY = 0;
+    int nBottom = pWildData->nGridCoordsHeight - 2;
+    BOOL bIsBloodyFoothills = pLevel->eD2LevelId == 117;
+    int nKindBase = bIsBloodyFoothills ? 0x3bd : 0x371;
+    int nPresetBase = bIsBloodyFoothills ? 0x3c9 : 0x37d;
+    while (nX || nY != nBottom) {
+      int nKind = DrlgGrid::GetGridFlags(&pWildData->sGridPreset, nX, nY);
+      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nKind - nKindBase + nPresetBase, -1, 0);
+      nX += 2 * gnAct5OuterWallGridOffsetByType[(nKind - nKindBase) * 2];
+      nY += 2 * gnAct5OuterWallGridOffsetByType[(nKind - nKindBase) * 2 + 1];
     }
 
-    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nMaxX, 0, bIsBloodyFoothills ? 0x3d6 : 0x38a, -1, 0);
-    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nY, bIsBloodyFoothills ? 0x3d5 : 0x389, -1, 0);
+    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nRight, 0, bIsBloodyFoothills ? 0x3d6 : 0x38a, -1, 0);
+    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nBottom, bIsBloodyFoothills ? 0x3d5 : 0x389, -1, 0);
 }
 
 // Looks up a secondary border preset ID from the LvlSub table.

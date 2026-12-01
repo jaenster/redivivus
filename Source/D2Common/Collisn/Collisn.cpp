@@ -131,52 +131,34 @@ static void __stdcall AddCollisionFlagToCoords(int32_t nY, int32_t nX, D2RoomCol
 
 // Stamps collision flags from a tile library array (pTileData, nTilesSize tiles) into pCollisionMap for tiles that fall inside the room bounds. Derives eCollisionFlags from per-tile nFlags bits (COLLIDE_ALTERNATE_FLOOR / BLOCK_PLAYER / WALL). bReplace selects between AddCollision and SetCollision (overwrite vs. OR). Called during room collision grid build.
 static void __stdcall TileLibrary_SetupCollision(D2DrlgTileDataStrc * pTileData, int32_t nTilesSize, D2RoomCollisionGridStrc * pCollisionMap, D2RoomCollisionGridStrc * pCollisionMapCurrent, BOOL bReplace) {
-    uint32_t eCollisionFlag;
-    int nY;
-    int nX;
-    int nWorldY;
-    int nWorldX;
-    uint32_t nTileFlags;
-    if (nTilesSize <= 0) {
-      return;
-    }
-
-    D2DrlgTileDataStrc* pTile = pTileData;
-    int nCounter = nTilesSize;
-    do {
-      BOOL bIsInsideRoom;
-      nWorldX = pTile->nPosX + pCollisionMapCurrent->sCoords.sTileRect.left;
-      nWorldY = pCollisionMapCurrent->sCoords.sTileRect.top + pTile->nPosY;
+    for (int nTile = 0; nTile < nTilesSize; nTile++) {
+      int nWorldX = pTileData[nTile].nPosX + pCollisionMapCurrent->sCoords.sTileRect.left;
+      int nWorldY = pTileData[nTile].nPosY + pCollisionMapCurrent->sCoords.sTileRect.top;
       Drlg::Transform::CoordsRoomToWorld(&nWorldX, &nWorldY);
-      bIsInsideRoom = DUNGEON::Dungeon::AreSubtileCoordinatesInsideRoom((D2DrlgCoordsStrc*)pCollisionMap, nWorldX, nWorldY);
-      if (bIsInsideRoom) {
-        nY = nWorldX - pCollisionMap->sCoords.dwXStart;
-        nX = nWorldY - pCollisionMap->sCoords.dwYStart;
+      if (DUNGEON::Dungeon::AreSubtileCoordinatesInsideRoom((D2DrlgCoordsStrc*)pCollisionMap, nWorldX, nWorldY)) {
+        int nRelX = nWorldX - pCollisionMap->sCoords.dwXStart;
+        int nRelY = nWorldY - pCollisionMap->sCoords.dwYStart;
         if (bReplace) {
-          TileLibrary_SetCollision(pTile->pTileLibraryEntry, nX, nY, pCollisionMap);
+          TileLibrary_SetCollision(pTileData[nTile].pTileLibraryEntry, nRelX, nRelY, pCollisionMap);
         } else {
-          TileLibrary_AddCollision(nY, nX, pTile->pTileLibraryEntry, pCollisionMap);
+          TileLibrary_AddCollision(nRelX, nRelY, pTileData[nTile].pTileLibraryEntry, pCollisionMap);
         }
 
-        nTileFlags = (uint32_t)pTile->nFlags;
-        eCollisionFlag = 0;
-        if (nTileFlags & 2) {
-          eCollisionFlag = 0x10;
+        int nCollisionFlags = COLBIT_NONE;
+        if (pTileData[nTile].nFlags & 2) {
+          nCollisionFlags = COLBIT_PRESET;
         }
-        if (nTileFlags & 0x40) {
-          eCollisionFlag |= 1;
+        if (pTileData[nTile].nFlags & 0x40) {
+          nCollisionFlags |= COLBIT_WALL;
         }
-        if (nTileFlags & 0x80) {
-          eCollisionFlag |= 4;
+        if (pTileData[nTile].nFlags & 0x80) {
+          nCollisionFlags |= COLBIT_MISSILE_BARRIER;
         }
-        if (eCollisionFlag) {
-          AddCollisionFlagToCoords(nY, nX, pCollisionMap, (eCollisionFlags)eCollisionFlag);
+        if (nCollisionFlags) {
+          AddCollisionFlagToCoords(nRelX, nRelY, pCollisionMap, (eCollisionFlags)nCollisionFlags);
         }
       }
-
-      pTile++;
-      nCounter--;
-    } while (nCounter);
+    }
 }
 
 // 1.14d mac: 00135a68
@@ -364,16 +346,17 @@ void __stdcall RemoveCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32
 
 // 1.14d mac: 00138f48
 static eCollisionFlags __stdcall CollisionGrid_CheckCollision_BoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, eCollisionFlags eCollisionFlag) {
-    int nY1 = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
-    int nX2 = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
-    int nY2 = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
-    int nX1 = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
-    eCollisionFlags* pCell = pCollisionMap->pMapStart + (nGridXSize * nY1 + nX1);
-    int nRowSkip = nGridXSize + nX1 - nX2 - 1;
     eCollisionFlags eResult = COLBIT_NONE;
-    for (int nY = nY1; nY <= nY2; nY++) {
-      for (int nX = nX1; nX <= nX2; nX++) {
+    int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
+    int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
+    int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
+    int nBeginX = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
+    int nRowSkip = pCollisionMap->sCoords.dwXSize;
+    eCollisionFlags* pCell = &pCollisionMap->pMapStart[nBeginX + nBeginY * nRowSkip];
+    nRowSkip -= nEndX - nBeginX + 1;
+
+    for (int nY = nBeginY; nY <= nEndY; nY++) {
+      for (int nX = nBeginX; nX <= nEndX; nX++) {
         eResult |= *pCell & eCollisionFlag;
         pCell++;
       }
@@ -385,43 +368,36 @@ static eCollisionFlags __stdcall CollisionGrid_CheckCollision_BoundingBox(D2Room
 }
 
 static void __stdcall CollisionGrid_RemoveCollision_BoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    int nRelTop = pCollisionMap->sCoords.dwYStart;
-    int nRelBottom = pBoundingBox->nBottom - nRelTop;
-    nRelTop = pBoundingBox->nTop - nRelTop;
-    int nRelRight = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
-    int nRelLeft = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
-    eCollisionFlags* pCell = pCollisionMap->pMapStart + (nGridXSize * nRelBottom + nRelLeft);
-    if (nRelBottom > nRelTop) {
-      return;
-    }
+    int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
+    int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
+    int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
+    int nBeginX = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
+    int nRowSkip = pCollisionMap->sCoords.dwXSize;
+    eCollisionFlags* pCell = &pCollisionMap->pMapStart[nBeginX + nBeginY * nRowSkip];
+    nRowSkip -= nEndX - nBeginX + 1;
+    uint16_t nInvMask = ~(uint16_t)eCollisionFlag;
 
-    nRelTop = nRelTop - nRelBottom + 1;
-    do {
-      if (nRelLeft <= nRelRight) {
-        nRelBottom = nRelRight - nRelLeft + 1;
-        do {
-          *pCell &= ~(uint16_t)eCollisionFlag;
-          pCell++;
-          nRelBottom--;
-        } while (nRelBottom);
+    for (int nY = nBeginY; nY <= nEndY; nY++) {
+      for (int nX = nBeginX; nX <= nEndX; nX++) {
+        *pCell &= nInvMask;
+        pCell++;
       }
 
-      pCell = pCell + nGridXSize - 1 + (nRelLeft - nRelRight);
-      nRelTop--;
-    } while (nRelTop);
+      pCell += nRowSkip;
+    }
 }
 
 static void __stdcall CollisionGrid_AddCollision_BoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    int nRelBottom = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
-    int nRelTop = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
-    int nRelRight = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
-    int nRelLeft = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
-    int nGridXSize = pCollisionMap->sCoords.dwXSize;
-    eCollisionFlags* pCell = pCollisionMap->pMapStart + nGridXSize * nRelBottom + nRelLeft;
-    int nRowSkip = nGridXSize + (nRelLeft - nRelRight) - 1;
-    for (int nY = nRelBottom; nY <= nRelTop; nY++) {
-      for (int nX = nRelLeft; nX <= nRelRight; nX++) {
+    int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
+    int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
+    int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
+    int nBeginX = pBoundingBox->nLeft - pCollisionMap->sCoords.dwXStart;
+    int nRowSkip = pCollisionMap->sCoords.dwXSize;
+    eCollisionFlags* pCell = &pCollisionMap->pMapStart[nBeginX + nBeginY * nRowSkip];
+    nRowSkip -= nEndX - nBeginX + 1;
+
+    for (int nY = nBeginY; nY <= nEndY; nY++) {
+      for (int nX = nBeginX; nX <= nEndX; nX++) {
         *pCell |= (eCollisionFlags)eCollisionFlag;
         pCell++;
       }
@@ -433,8 +409,6 @@ static void __stdcall CollisionGrid_AddCollision_BoundingBox(D2RoomCollisionGrid
 // Clips pBoundingBoxes to the collision grid bounds of pRoom, writing up to 3 sub-boxes into pBoundingBox[]. Returns the count of output boxes (0 on invalid/no-grid, 1–3 when the box spans grid edges in X and/or Y). Used to split a large bounding box across room boundaries before collision checks.
 // 1.14d mac: 00138d47
 static int32_t __stdcall BoundnigBox_AdaptBoundingBoxToGrid(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, D2BoundingBoxStrc * pBoundingBoxes) {
-    int* pBoundingBoxSrc;
-    int* pBoundingBoxDst;
     if (pBoundingBoxes->nBottom > pBoundingBoxes->nTop || pBoundingBoxes->nLeft > pBoundingBoxes->nRight) {
       return 0;
     }
@@ -444,33 +418,31 @@ static int32_t __stdcall BoundnigBox_AdaptBoundingBoxToGrid(D2RoomStrc * pRoom, 
       return 0;
     }
 
-    pBoundingBox->nBottom = pBoundingBoxes->nBottom;
-    pBoundingBox->nTop = pBoundingBoxes->nTop;
-    pBoundingBox->nLeft = pBoundingBoxes->nLeft;
-    pBoundingBox->nRight = pBoundingBoxes->nRight;
-    int nCoordMax = pCollisionMap->sCoords.dwXSize + pCollisionMap->sCoords.dwXStart;
-    int nWidth = 1;
-    if (pBoundingBoxes->nRight >= nCoordMax) {
-      pBoundingBox->nRight = nCoordMax - 1;
-      pBoundingBox[1].nLeft = nCoordMax;
-      pBoundingBox[1].nRight = pBoundingBoxes->nRight;
-      pBoundingBox[1].nBottom = pBoundingBox->nBottom;
-      pBoundingBox[1].nTop = pBoundingBox->nTop;
-      nWidth = 2;
+    int nBoxes = 1;
+    pBoundingBox[0].nBottom = pBoundingBoxes->nBottom;
+    pBoundingBox[0].nTop = pBoundingBoxes->nTop;
+    pBoundingBox[0].nLeft = pBoundingBoxes->nLeft;
+    pBoundingBox[0].nRight = pBoundingBoxes->nRight;
+
+    if (pBoundingBoxes->nRight >= pCollisionMap->sCoords.dwXStart + pCollisionMap->sCoords.dwXSize) {
+      pBoundingBox[0].nRight = pCollisionMap->sCoords.dwXStart + pCollisionMap->sCoords.dwXSize - 1;
+      pBoundingBox[nBoxes].nLeft = pBoundingBox[0].nRight + 1;
+      pBoundingBox[nBoxes].nRight = pBoundingBoxes->nRight;
+      pBoundingBox[nBoxes].nBottom = pBoundingBox[0].nBottom;
+      pBoundingBox[nBoxes].nTop = pBoundingBox[0].nTop;
+      nBoxes++;
     }
 
-    nCoordMax = pCollisionMap->sCoords.dwYStart + pCollisionMap->sCoords.dwYSize;
-    if (!(pBoundingBoxes->nTop < nCoordMax)) {
-      pBoundingBox->nTop = nCoordMax - 1;
-      D2BoundingBoxStrc* pSplitBox = pBoundingBox + nWidth;
-      pSplitBox->nLeft = pBoundingBox->nLeft;
-      pSplitBox->nRight = pBoundingBox->nRight;
-      pSplitBox->nBottom = pBoundingBox->nTop + 1;
-      pSplitBox->nTop = pBoundingBoxes->nTop;
-      return nWidth + 1;
+    if (pBoundingBoxes->nTop >= pCollisionMap->sCoords.dwYStart + pCollisionMap->sCoords.dwYSize) {
+      pBoundingBox[0].nTop = pCollisionMap->sCoords.dwYStart + pCollisionMap->sCoords.dwYSize - 1;
+      pBoundingBox[nBoxes].nLeft = pBoundingBox[0].nLeft;
+      pBoundingBox[nBoxes].nRight = pBoundingBox[0].nRight;
+      pBoundingBox[nBoxes].nBottom = pBoundingBox[0].nTop + 1;
+      pBoundingBox[nBoxes].nTop = pBoundingBoxes->nTop;
+      nBoxes++;
     }
 
-    return nWidth;
+    return nBoxes;
 }
 
 // The two stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3]. BoundnigBox_AdaptBoundingBoxToGrid (0064cdf0) writes up to 3 sub-boxes through the pointer it is handed and the loop here walks elements 1..n-1 from it; naming only the first two elements made the callee's third write land on whatever local the compiler put next, which smashed pCollisionGrid with a tile coordinate.

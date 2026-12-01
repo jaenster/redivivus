@@ -64,7 +64,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_BuildRoomCoordList", ::D2Commo
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5273, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_PopulateGridCoordIndices", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5273, 6, "vp", "D2DrlgCoordIndexCtxStrc"),
-    D2LUA_OV(5274, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetGridFlagsAtWorldPos", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5274, 6, "vppnn", "D2RoomExStrc|D2DrlgVertexStrc"),
+    D2LUA_OV(5274, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetGridFlagsAtWorldPos", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5274, 6, "vppnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
     D2LUA_OV(5275, "D2Common.Drlg.DrlgLogic.AllocEmptyDrlgCoordList_Unused", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5275, 6, "ppp", "D2DrlgCoordListStrc|D2PoolManagerStrc|D2RoomExStrc"),
     D2LUA_OV(5276, "D2Common.Drlg.DrlgLogic.AllocEmptyRoomCoordList_Unused", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5276, 6, "vppn", "D2PoolManagerStrc|D2DrlgCoordListStrc"),
     D2LUA_OV(5277, "D2Common.Drlg.DrlgLogic.FreeDrlgCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5277, 6, "vp", "D2RoomExStrc"),
