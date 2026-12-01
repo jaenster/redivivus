@@ -1189,53 +1189,32 @@ void D2WIN_HandleEditMenuCommand(void * pMsg) {
 
 // 1.14d mac: 0004bad3
 void __stdcall INPUT_FormMouseWheel(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMaxValue;
-    ::D2WinScrollbar* pControl;
-    ::D2WinScrollbar* pClosestScrollbar;
-    D2ControlStrc* pActiveForm;
-    int nWheelDelta;
-    nWheelDelta = (int)*(short int*)((intptr_t)&pMsg->nWParam + 2) / 0x78;
-    BOOL bHandled;
-    bHandled = D2WinPopup::D2WINPOPUP_IsActiveAndVisible();
-    if (bHandled) {
+    int nWheelDelta = (int)(short)(pMsg->nWParam >> 16) / 120;
+    if (D2WinPopup::D2WINPOPUP_IsActiveAndVisible()) {
       return;
     }
-    if (pFormImage) {
-      pActiveForm = pFormImage;
-    } else {
-      pActiveForm = pFormsList;
-    }
-    if (pActiveForm) {
-      uint32_t uVar1;
-      pClosestScrollbar = 0;
-      pControl = (::D2WinScrollbar*)pActiveForm;
-      do {
-        if (pControl->sControl.neD2FormType == FORM_Scrollbar) {
-          uVar1 = pControl->sControl.dwState;
-          if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
-            nMaxValue = D2WinScrollbar::D2WINSCROLLBAR_GetMaxValue(pControl);
-            if (nMaxValue > 0) {
-              pClosestScrollbar = (::D2WinScrollbar*)D2WIN_FindClosestControlToMouse(&pClosestScrollbar->sControl, &pControl->sControl);
-            }
-          }
-        }
 
-        pControl = (::D2WinScrollbar*)pControl->sControl.pNext;
+    ::D2WinScrollbar* pClosestScrollbar = 0;
+    D2ControlStrc* pActiveForm = pFormImage ? pFormImage : pFormsList;
+    if (pActiveForm) {
+      D2ControlStrc* pControl = pActiveForm;
+      do {
+        if (pControl->neD2FormType == FORM_Scrollbar && pControl->dwState & Fog::BitBuffer::gadwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gadwBitMasks[0] && D2WinScrollbar::D2WINSCROLLBAR_GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
+          pClosestScrollbar = (::D2WinScrollbar*)D2WIN_FindClosestControlToMouse(&pClosestScrollbar->sControl, pControl);
+        }
+        pControl = pControl->pNext;
       } while (pControl);
 
-      if (pClosestScrollbar) {
-        bHandled = D2WinScrollbar::D2WINSCROLLBAR_HandleMouseWheel(pMsg, pClosestScrollbar, nWheelDelta);
-        if (bHandled) {
-          goto consume_message;
+    }
+
+    if (!pClosestScrollbar || !D2WinScrollbar::D2WINSCROLLBAR_HandleMouseWheel(pMsg, pClosestScrollbar, nWheelDelta)) {
+      for (D2ControlStrc* pControl = pActiveForm; pControl; pControl = pControl->pNext) {
+        if (pControl->neD2FormType == FORM_Button && D2WinButton::D2WINBUTTON_HandleMouseWheel((::D2WinButton*)pControl, nWheelDelta)) {
+          break;
         }
       }
     }
 
-    while ((::D2WinButton*)pActiveForm && (((::D2WinButton*)pActiveForm)->sControl.neD2FormType != FORM_Button || (bHandled = D2WinButton::D2WINBUTTON_HandleMouseWheel((::D2WinButton*)pActiveForm, nWheelDelta) , !bHandled))) {
-      pActiveForm = ((::D2WinButton*)pActiveForm)->sControl.pNext;
-    }
-
-    consume_message:
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
