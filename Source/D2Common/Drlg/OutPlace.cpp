@@ -1010,15 +1010,62 @@ int gaOutPlaceAdjacentRoadIndex[81] = {
 
 namespace D2Common::Drlg::OutPlace {
 
-// Looks up road preset ID from direction data tables.
-// 1.14d mac: 00158400
-int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
+// DRLGOUTPLACE_GetRoadPresetId (006755c0) as PlaceAct1245OutdoorBorders (00675850) expands it.
+static inline int32_t DRLGOUTPLACE_GetRoadPresetIdInline(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
     int32_t nDirection = gaRoadPresetDirectionLookup[nDirX + nDirY * 3 + 4];
     if (nRoadType >= 4) {
       return gRoadPresetIdLookupTable[nRoadType - 4 + nDirection * 2];
     }
 
     return gnOutdoorsGridWidthByLevel[nRoadType + nDirection * 4 + 5];
+}
+
+// DRLGOUTPLACE_GetAdjacentRoadPresetId (00675600) as PlaceAct1245OutdoorBorders (00675850) expands it. The export keeps
+// its own body: calling this twin there schedules the parameter loads differently.
+static inline int32_t DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
+    if (nDirX < 0) {
+      nDirX += -2;
+    } else if (0 < nDirX) {
+      nDirX += 2;
+    }
+    if (nPrevDirX < 0) {
+      nPrevDirX += -2;
+    } else if (0 < nPrevDirX) {
+      nPrevDirX += 2;
+    }
+
+    int nTableIndex = gaOutPlaceAdjacentRoadIndex[nDirX + (nPrevDirX + nPrevDirY) * 9 + nDirY + 0x28];
+    if (nTableIndex == -1) {
+      return 0;
+    }
+    if (nRoadType >= 4) {
+      return gRoadPresetIdLookupTable[nRoadType - 6 + nTableIndex * 2];
+    }
+
+    return gnOutdoorsGridWidthByLevel[nRoadType + nTableIndex * 4 + 1];
+}
+
+// The road style of a level type: the original expands it twice in PlaceAct1245OutdoorBorders (00675850);
+// forced, VC8 does not expand it as plain inline there.
+static D2_FORCEINLINE int32_t DRLGOUTPLACE_GetRoadTypeInline(D2DrlgLevelStrc * pLevel, BOOL bAlternate) {
+    switch (pLevel->nLevelType) {
+      case 2:
+        return !bAlternate;
+      case 0x10:
+        return 2;
+      case 0x1b:
+        return 3;
+      case 0x1f:
+        return OutSiege::DRLGOUTROOM_GetGridDivisionSize(pLevel);
+    }
+
+    return -1;
+}
+
+// Looks up road preset ID from direction data tables.
+// 1.14d mac: 00158400
+int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
+    return DRLGOUTPLACE_GetRoadPresetIdInline(nDirX, nDirY, nRoadType);
 }
 
 // Extended road preset lookup with directional offsets.
@@ -1119,294 +1166,144 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
     0x177
 }; D2_STATIC_GUARD(gnOutPlaceGridHeightByAct, "D2Common::Drlg::OutPlace::PlaceAct1245OutdoorBorders::gnOutPlaceGridHeightByAct");
 
-    uint32_t nRoadType;
-    uint32_t nRoadTypeB;
-    int nPresetId;
-    D2DrlgGridStrc* pPresetGrid;
-    int nCornerPresetId;
-    int nCurY;
-    bool bIsLastVertex;
-    uint32_t park_38;
-    int nNextDy;
-    int nNextDx;
-    int park_2c;
-    int park_24;
     int nDx;
-    int park_1c;
     int nDy;
-    uint8_t park_5;
-    int nX;
-    int nY;
-    D2DrlgVertexStrc* pVertexCopy;
-    D2DrlgVertexStrc** ppNextNext;
-    eAct park_6;
-    park_6 = GetActNoFromLevelNumber(pLevel->eD2LevelId);
-    D2DrlgLevelDataWildernessLevel* park_28;
-    park_28 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    D2DrlgVertexStrc* pCurVertex;
-    pCurVertex = park_28->pVertices;
-    D2DrlgVertexStrc* pNextVertex;
-    pNextVertex = pCurVertex->pNext;
+    int nNextDx;
+    int nNextDy;
+    eAct eActNo = GetActNoFromLevelNumber(pLevel->eD2LevelId);
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    D2DrlgVertexStrc* pVertex = pOutdoors->pVertices;
+    D2DrlgVertexStrc* pNext = pVertex->pNext;
+
     do {
-      D2DrlgLevelStrc* park_18;
-      park_18 = pLevel;
-      pVertexCopy = pCurVertex;
-      DrlgVer::GetCoordDiff(pCurVertex, &nDx, &nDy);
-      DrlgVer::GetCoordDiff(pNextVertex, &nNextDx, &nNextDy);
+      DrlgVer::GetCoordDiff(pVertex, &nDx, &nDy);
+      DrlgVer::GetCoordDiff(pNext, &nNextDx, &nNextDy);
+
+      int nDxAbs;
       if (nDx >= 0) {
-        park_24 = nDx;
+        nDxAbs = nDx;
       } else {
-        park_24 = -nDx;
+        nDxAbs = -nDx;
       }
 
-      park_2c = nDy;
+      int nDyAbs;
       if (nDy < 0) {
-        park_2c = -nDy;
-      }
-
-      nCornerPresetId = pVertexCopy->nPosX;
-      nCurY = pVertexCopy->nPosY;
-      nX = pNextVertex->nPosX;
-      nY = pNextVertex->nPosY;
-      if (park_24) {
-        park_1c = nCornerPresetId - nX;
+        nDyAbs = -nDy;
       } else {
-        park_1c = nCurY - nY;
-      }
-      if (park_1c < 0) {
-        park_1c = -park_1c;
+        nDyAbs = nDy;
       }
 
-      park_5 = pVertexCopy->nDirection;
-      park_38 = park_5 != 0 ? 0x3U : 0x1U;
-      switch (park_18->nLevelType) {
-        case 2:
-          nRoadType = (uint32_t)!park_5;
-        break;
-        case 0x10:
-          nRoadType = 2;
-        break;
-        case 0x1b:
-          nRoadType = 3;
-        break;
-        case 0x1f:
-          nRoadType = OutSiege::DRLGOUTROOM_GetGridDivisionSize(park_18);
-        break;
-        default:
-          nRoadType = -1;
-        break;
-      }
-
-      if ((int)nRoadType >= 4) {
-        nPresetId = gRoadPresetIdLookupTable[nRoadType - 4 + gaRoadPresetDirectionLookup[nDy * 3 + (nDx + 4)] * 2];
+      int nCurX = pVertex->nPosX;
+      int nCurY = pVertex->nPosY;
+      int nNextX = pNext->nPosX;
+      int nNextY = pNext->nPosY;
+      int nDelta;
+      int nLength;
+      if (nDxAbs) {
+        nDelta = nCurX - nNextX;
+        if (nDelta < 0) {
+          nLength = -nDelta;
+        } else {
+          nLength = nDelta;
+        }
       } else {
-        nPresetId = gnOutdoorsGridWidthByLevel[nRoadType + gaRoadPresetDirectionLookup[nDy * 3 + (nDx + 4)] * 4 + 5];
+        nDelta = nCurY - nNextY;
+        if (nDelta < 0) {
+          nLength = -nDelta;
+        } else {
+          nLength = nDelta;
+        }
       }
-      if (!(pCurVertex->dwFlags & 2)) {
-        while (nCornerPresetId != nX || nCurY != nY) {
+
+      uint8_t nDirection = pVertex->nDirection;
+      int nGridFlags = nDirection != 0 ? 3 : 1;
+      int nPresetId = DRLGOUTPLACE_GetRoadPresetIdInline(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
+
+      if (!(pVertex->dwFlags & 2)) {
+        while (nCurX != nNextX || nCurY != nNextY) {
+          nCurX += nDx;
           nCurY += nDy;
-          nCornerPresetId += nDx;
-          Outdoors::SpawnOutdoorLevelPresetEx(park_18, nCornerPresetId, nCurY, nPresetId, -1, 0);
-          DrlgGrid::AlterGridFlag(&park_28->sGridOutdoor, nCornerPresetId, nCurY, park_38, 0);
+          Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nCurX, nCurY, nPresetId, -1, 0);
+          DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nCurX, nCurY, nGridFlags, 0);
         }
       }
-      if (pCurVertex->dwFlags & 1U && !(pCurVertex->dwFlags & 2U) && true) {
-        switch (park_6) {
+
+      if (pVertex->dwFlags & 1 && !(pVertex->dwFlags & 2)) {
+        int nX;
+        int nY;
+        switch (eActNo) {
           case ACT_I:
-
           case ACT_V:
-            nCornerPresetId = pNextVertex->nPosX;
-          if (pCurVertex->nPosX < pNextVertex->nPosX) {
-            nCornerPresetId = pCurVertex->nPosX;
-          }
-
-          nCornerPresetId = park_1c * park_24 / 2 + nCornerPresetId;
-          nCurY = pNextVertex->nPosY;
-          if (pCurVertex->nPosY < pNextVertex->nPosY) {
-            nCurY = pCurVertex->nPosY;
-          }
-
-          nCurY = park_1c * park_2c / 2 + nCurY;
-          pPresetGrid = &park_28->sGridOutdoor;
-          if (park_18->eD2LevelId == 0x11) {
-            DrlgGrid::AlterGridFlag(pPresetGrid, nCornerPresetId, nCurY, 0xf0000, 5);
-            DrlgGrid::AlterGridFlag(pPresetGrid, nCornerPresetId, nCurY, 0x40400, 0);
-          } else {
-            DrlgGrid::AlterGridFlag(pPresetGrid, nCornerPresetId, nCurY, 0xf0000, 5);
-            DrlgGrid::AlterGridFlag(pPresetGrid, nCornerPresetId, nCurY, 0x30400, 0);
-          }
-
-          break;
-          case ACT_IV:
-            nCornerPresetId = pNextVertex->nPosX;
-          if (pCurVertex->nPosX < pNextVertex->nPosX) {
-            nCornerPresetId = pCurVertex->nPosX;
-          }
-
-          nCornerPresetId = park_1c * park_24 / 2 + nCornerPresetId;
-          nCurY = pNextVertex->nPosY;
-          if (pCurVertex->nPosY < pNextVertex->nPosY) {
-            nCurY = pCurVertex->nPosY;
-          }
-
-          nCurY = park_1c * park_2c / 2 + nCurY;
-          pPresetGrid = &park_28->sGridOutdoor;
-          DrlgGrid::AlterGridFlag(pPresetGrid, nCornerPresetId, nCurY, 0xf0000, 5);
-          DrlgGrid::AlterGridFlag(pPresetGrid, nCornerPresetId, nCurY, 0x30400, 0);
-          break;
-          case ACT_II:
-            nCornerPresetId = pNextVertex->nPosX;
-          if (pCurVertex->nPosX < pNextVertex->nPosX) {
-            nCornerPresetId = pCurVertex->nPosX;
-          }
-
-          nCornerPresetId = park_1c * park_24 / 2 + nCornerPresetId;
-          nCurY = pCurVertex->nPosY;
-          if (pCurVertex->nPosY >= pNextVertex->nPosY) {
-            nCurY = pNextVertex->nPosY;
-          }
-
-          nCurY = park_1c * park_2c / 2 + nCurY;
-          nPresetId = nDx + 2 + nDy * 2;
-          Outdoors::SpawnOutdoorLevelPresetEx(park_18, nCornerPresetId, nCurY, gnOutPlaceGridHeightByAct[nPresetId * 2], -1, 0);
-          Outdoors::SpawnOutdoorLevelPresetEx(park_18, nCornerPresetId + park_24, nCurY + park_2c, gnOutPlaceGridHeightByAct[nPresetId * 2 + 1], -1, 0);
-          break;
-        }
-      }
-      if (park_5 || (park_5 = pNextVertex->nDirection , park_5 != 0)) {
-        park_38 |= 2;
-      }
-
-      switch (park_18->nLevelType) {
-        case 2:
-          nRoadTypeB = (uint32_t)!park_5;
-        break;
-        case 0x10:
-          nRoadTypeB = 2;
-        break;
-        case 0x1b:
-          nRoadTypeB = 3;
-        break;
-        case 0x1f:
-          nRoadTypeB = OutSiege::DRLGOUTROOM_GetGridDivisionSize(park_18);
-        break;
-        default:
-          nRoadTypeB = -1;
-        break;
-      }
-
-      if (pCurVertex->dwFlags & 2) {
-        nCornerPresetId = nDx;
-        if (pNextVertex->dwFlags & 2) {
-          if (nDx < 0) {
-            nCornerPresetId = nDx - 2;
-          } else if (0 < nDx) {
-            nCornerPresetId = nDx + 2;
-          }
-          if (nNextDx < 0) {
-            nCurY = nNextDx - 2 + nNextDy;
-          } else {
-            nCurY = nNextDx;
-            if (0 < nNextDx) {
-              nCurY = nNextDx + 2;
-            }
-
-            nCurY += nNextDy;
-          }
-        } else {
-          nCurY = nNextDx * 2;
-          if (nDx < 0) {
-            nCornerPresetId = nDx - 2;
-          } else if (0 < nDx) {
-            nCornerPresetId = nDx + 2;
-          }
-          if (nCurY < 0) {
-            nCurY += -2;
-          } else if (0 < nCurY) {
-            nCurY += 2;
-          }
-
-          nCurY += nNextDy * 2;
-        }
-
-        nCornerPresetId = gaOutPlaceAdjacentRoadIndex[nCornerPresetId + nCurY * 9 + nDy + 0x28];
-        if (nCornerPresetId != -1) {
-          if ((int)nRoadTypeB >= 4) {
-            nCornerPresetId = gRoadPresetIdLookupTable[nRoadTypeB - 6 + nCornerPresetId * 2];
-          } else {
-            nCornerPresetId = gnOutdoorsGridWidthByLevel[nRoadTypeB + nCornerPresetId * 4 + 1];
-          }
-
-          spawn_vertex_preset:
-          if (nCornerPresetId == 0x13) {
-            if (pCurVertex->nDirection == 1) {
-              nCornerPresetId = pNextVertex->nDirection != 1 ? 0x14 : 0x13;
+            nX = (pVertex->nPosX < pNext->nPosX ? pVertex->nPosX : pNext->nPosX) + nDxAbs * nLength / 2;
+            nY = (pVertex->nPosY < pNext->nPosY ? pVertex->nPosY : pNext->nPosY) + nDyAbs * nLength / 2;
+            if (pLevel->eD2LevelId == 0x11) {
+              DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0xf0000, 5);
+              DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x40400, 0);
             } else {
-              nCornerPresetId = 0x15;
+              DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0xf0000, 5);
+              DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x30400, 0);
             }
-          } else if (!nCornerPresetId) {
-            goto next_vertex;
+            break;
+
+          case ACT_IV:
+            nX = (pVertex->nPosX < pNext->nPosX ? pVertex->nPosX : pNext->nPosX) + nDxAbs * nLength / 2;
+            nY = (pVertex->nPosY < pNext->nPosY ? pVertex->nPosY : pNext->nPosY) + nDyAbs * nLength / 2;
+            DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0xf0000, 5);
+            DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x30400, 0);
+            break;
+
+          case ACT_II: {
+            nX = (pVertex->nPosX < pNext->nPosX ? pVertex->nPosX : pNext->nPosX) + nDxAbs * nLength / 2;
+            nY = (pVertex->nPosY < pNext->nPosY ? pVertex->nPosY : pNext->nPosY) + nDyAbs * nLength / 2;
+            int nIndex = nDx + 2 * nDy + 2;
+            Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, gnOutPlaceGridHeightByAct[nIndex * 2], -1, 0);
+            Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX + nDxAbs, nY + nDyAbs, gnOutPlaceGridHeightByAct[nIndex * 2 + 1], -1, 0);
+            break;
           }
-          Outdoors::SpawnOutdoorLevelPresetEx(park_18, nX, nY, nCornerPresetId, -1, 0);
-          DrlgGrid::AlterGridFlag(&park_28->sGridOutdoor, nX, nY, park_38, 0);
+        }
+      }
+
+      if (nDirection || (nDirection = pNext->nDirection) != 0) {
+        nGridFlags |= 2;
+      }
+
+      int nRoadType = DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0);
+      if (pVertex->dwFlags & 2) {
+        if (pNext->dwFlags & 2) {
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(nDx, nDy, nNextDx, nNextDy, nRoadType);
+        } else {
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       } else {
-        if (pNextVertex->dwFlags & 2) {
-          nCurY = nDx * 2;
-          if (nCurY < 0) {
-            nCurY += -2;
-          } else if (nCurY > 0) {
-            nCurY += 2;
-          }
-          if (nNextDx < 0) {
-            nCornerPresetId = nNextDx - 2 + nNextDy;
-          } else {
-            nCornerPresetId = nNextDx;
-            if (0 < nNextDx) {
-              nCornerPresetId = nNextDx + 2;
-            }
+        if (pNext->dwFlags & 2) {
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
+        } else {
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+        }
+      }
 
-            nCornerPresetId += nNextDy;
+      if (nPresetId == 0x13) {
+        if (pVertex->nDirection == 1) {
+          if (pNext->nDirection != 1) {
+            nPresetId = 0x14;
+          } else {
+            nPresetId = 0x13;
           }
         } else {
-          nCornerPresetId = nNextDx * 2;
-          nCurY = nDx * 2;
-          if (nCurY < 0) {
-            nCurY += -2;
-          } else if (nCurY > 0) {
-            nCurY += 2;
-          }
-          if (nCornerPresetId < 0) {
-            nCornerPresetId += -2;
-          } else if (0 < nCornerPresetId) {
-            nCornerPresetId += 2;
-          }
-
-          nCornerPresetId += nNextDy * 2;
-        }
-
-        nCornerPresetId = gaOutPlaceAdjacentRoadIndex[nCurY + nCornerPresetId * 9 + nDy * 2 + 0x28];
-        if (nCornerPresetId != -1) {
-          if ((int)nRoadTypeB >= 4) {
-            nCornerPresetId = gRoadPresetIdLookupTable[nRoadTypeB - 6 + nCornerPresetId * 2];
-          } else {
-            nCornerPresetId = gnOutdoorsGridWidthByLevel[nRoadTypeB + nCornerPresetId * 4 + 1];
-          }
-
-          goto spawn_vertex_preset;
+          nPresetId = 0x15;
         }
       }
 
-      next_vertex:
-      bIsLastVertex = pNextVertex == park_28->pVertices;
-      ppNextNext = &pNextVertex->pNext;
-      pCurVertex = pNextVertex;
-      pNextVertex = *ppNextNext;
-      if (bIsLastVertex) {
-        SetBlankBorderGridCells(park_18);
-        return;
+      if (nPresetId != 0) {
+        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nNextX, nNextY, nPresetId, -1, 0);
+        DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nNextX, nNextY, nGridFlags, 0);
       }
-    } while (true);
+
+      pVertex = pNext;
+      pNext = pNext->pNext;
+    } while (pVertex != pOutdoors->pVertices);
+
+    SetBlankBorderGridCells(pLevel);
 }
 
 } // namespace D2Common::Drlg::OutPlace
