@@ -45,62 +45,54 @@ BOOL gbCodecUseFallbackDecompressor = 0; D2_GLOBAL_GUARD(gbCodecUseFallbackDecom
 
 namespace D2CMP::SRC::FastCmp {
 
-static void __stdcall FASTCMP_CompressToRLE(int32_t nWidth, uint32_t nLineCount, uint32_t dwFlags, uint8_t * * ppRLEBuffer, uint32_t * ppRLEEnd, uint8_t * pBaseData) {
-    int nColorRunLen;
-    uint32_t nColorTailFlag;
-    int nZeroTailFlag;
-    uint8_t* pbRLEAlloc;
-    pbRLEAlloc = (uint8_t*)D2_ALLOC_AT((nWidth * 2 + 1) * nLineCount, ".\\SRC\\FastCmp.cpp", 0x25);
-    uint32_t nLinesDone;
-    nLinesDone = 0;
-    int32_t pbLineStride;
-    pbLineStride = nWidth;
+static void __stdcall FASTCMP_CompressToRLE(uint8_t * pBaseData, int32_t nWidth, uint32_t nLineCount, uint32_t dwFlags, uint8_t * * ppRLEBuffer, uint32_t * ppRLEEnd) {
+    uint8_t* pRLEBuffer = (uint8_t*)D2_ALLOC_AT((nWidth * 2 + 1) * nLineCount, ".\\SRC\\FastCmp.cpp", 0x25);
+    int32_t nLineStride;
+    uint8_t* pRLEOut = pRLEBuffer;
+    BOOL bRunAtEnd;
+    uint32_t bLineAtEnd;
+    uint32_t nLine = 0;
     if (!(dwFlags & 1)) {
       pBaseData += (nLineCount - 1) * nWidth;
-      pbLineStride = -nWidth;
+      nLineStride = -nWidth;
+    } else {
+      nLineStride = nWidth;
     }
 
-    uint8_t* pFlags;
-    pFlags = (uint8_t*)(pBaseData + pbLineStride);
-    char* pWidth;
-    pWidth = (char*)(pBaseData + nWidth);
-    uint8_t* pbRLEOut;
-    pbRLEOut = pbRLEAlloc;
-    if (nLineCount > 0) {
-      int32_t nZeroRunLen;
-      do {
-        if (!*pBaseData) {
-          nZeroRunLen = D2CMP::SUBTILE_CountRunLength((char*)pBaseData, pWidth, 0x7f, &nZeroTailFlag, &nColorTailFlag);
-          if (!nColorTailFlag && !nZeroTailFlag) {
-            *pbRLEOut = (uint8_t)nZeroRunLen | 0x80;
-            pbRLEOut++;
-            pBaseData += nZeroRunLen;
-          } else {
-            end_line:
-            pWidth = (char*)((char*)pWidth + pbLineStride);
-            *pbRLEOut = 0x80;
-            pbRLEOut++;
-            nLinesDone++;
-            pBaseData = pFlags;
-            pFlags = (uint8_t*)((char*)pFlags + pbLineStride);
-          }
+    uint8_t* pNextLine = pBaseData + nLineStride;
+    uint8_t* pLineEnd = pBaseData + nWidth;
+    while (nLine < nLineCount) {
+      if (!*pBaseData) {
+        int32_t nRunLength = D2CMP::SUBTILE_CountRunLength((char*)pBaseData, (char*)pLineEnd, 0x7f, &bRunAtEnd, &bLineAtEnd);
+        if (!bLineAtEnd && !bRunAtEnd) {
+          *pRLEOut++ = (uint8_t)(nRunLength | 0x80);
+          pBaseData += nRunLength;
         } else {
-          nColorRunLen = SUBTILE_CountRunLengthForByte((char*)pBaseData, pWidth, '\0', 0x7f, &nZeroTailFlag, &nColorTailFlag);
-          *pbRLEOut = (uint8_t)nColorRunLen;
-          for (; pbRLEOut++ , (uint32_t)nColorRunLen > 0; nColorRunLen--) {
-            *pbRLEOut = *pBaseData;
-            pBaseData++;
-          }
-
-          if (nZeroTailFlag) {
-            goto end_line;
-          }
+          pBaseData = pNextLine;
+          pNextLine += nLineStride;
+          pLineEnd += nLineStride;
+          *pRLEOut++ = 0x80;
+          ++nLine;
         }
-      } while (nLinesDone < nLineCount);
+      } else {
+        uint32_t nRunLength = D2CMP::SUBTILE_CountRunLengthForByte((char*)pBaseData, (char*)pLineEnd, '\0', 0x7f, &bRunAtEnd, &bLineAtEnd);
+        *pRLEOut++ = (uint8_t)nRunLength;
+        for (uint32_t i = 0; i < nRunLength; ++i) {
+          *pRLEOut++ = *pBaseData++;
+        }
+
+        if (bRunAtEnd) {
+          pBaseData = pNextLine;
+          pNextLine += nLineStride;
+          pLineEnd += nLineStride;
+          *pRLEOut++ = 0x80;
+          ++nLine;
+        }
+      }
     }
 
-    *ppRLEBuffer = pbRLEAlloc;
-    *ppRLEEnd = (uint32_t)((intptr_t)pbRLEOut - (intptr_t)pbRLEAlloc);
+    *ppRLEBuffer = pRLEBuffer;
+    *ppRLEEnd = (uint32_t)(pRLEOut - pRLEBuffer);
 }
 
 // Remap the palette indices of one already-decoded DC6 frame in place, walking the frame's RLE stream from +0x20 for nHeight rows and translating each pixel byte through the caller-supplied 256-byte remap table
@@ -174,7 +166,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
       }
 
       ppFrameDest = pDCC->pBlocks[nFrameIndex];
-      FASTCMP_CompressToRLE(ppFrameDest->nWidth, ppFrameDest->nHeight, ppFrameDest->nFlip, &pbCompressedData, &nCompressedSize, pbIndexedBuf);
+      FASTCMP_CompressToRLE(pbIndexedBuf, ppFrameDest->nWidth, ppFrameDest->nHeight, ppFrameDest->nFlip, &pbCompressedData, &nCompressedSize);
       D2_FREE_AT(pbIndexedBuf, ".\\SRC\\FastCmp.cpp", 0xf0);
       nCompressedSizeOut = nCompressedSize;
       pNewFrameData = (DC6Block*)D2_ALLOC_AT(nCompressedSize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0xf2);
@@ -1509,7 +1501,7 @@ uint32_t __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCS
     // (gapfnCelDecodeCachedByFormat) ignores the result.
     uint32_t nDirectionCount = 0;
     for (nFrameInDir = (::TCELENTRY*)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)nFrameInDir; nFrameInDir = (::TCELENTRY*)nFrameInDir->m_link.m_next) {
-      FASTCMP_CompressToRLE(nFrameInDir->nWidth, nFrameInDir->nHeight, nFrameInDir->dwArg7, &pbCompressedData, &nCompressedSize, nFrameInDir->pPixels);
+      FASTCMP_CompressToRLE(nFrameInDir->pPixels, nFrameInDir->nWidth, nFrameInDir->nHeight, nFrameInDir->dwArg7, &pbCompressedData, &nCompressedSize);
       nFrameTableIndex = nCompressedSize;
       pNewFrame = (DC6Block*)D2_ALLOC_AT(nCompressedSize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0x82);
       pMemoryToFree = pbCompressedData;
