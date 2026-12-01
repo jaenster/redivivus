@@ -3472,7 +3472,7 @@ export interface NS_D2Client_UI_Panel<T extends Tier> {
     readonly "DRAW_UI_BorderRight": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_BordersAndOrbsAndFillers": EngineFunction<(this: void) => void>;
     readonly "Draw_EquipmentNeedToRepairBody": EngineFunction<(this: void) => void>;
-    readonly "Draw_EquipmentNeedToRepairBody_1": EngineFunction<(this: void, bIsLeftSide: number, nSlotVariant: number, eEquipSlot: number, nRowBase: number) => void>;
+    readonly "Draw_EquipmentNeedToRepairBody_1": EngineFunction<(this: void, nRepairState: number, bIsShield: number, bIsQuiver: number, eEquipSlot: number) => void>;
     readonly "FreePanelImages": EngineFunction<(this: void) => void>;
     readonly "INPUT_PanelLeftClickDown": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_PanelLeftClickUp": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
