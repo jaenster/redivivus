@@ -2504,7 +2504,7 @@ start	end	name	tu	symbol	method	detail
 0045c4f0	0045c514	D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine	Source/D2Game/Player/PlayerTrade	?TXT_ItemStatCost_GetLine@ItemStats@DATATBLS@D2Common@@YIPAUD2ItemStatCostTxt@@I@Z	sourcemap	sourcemap ItemStats.cpp.map (the copy the link keeps, Source/D2Game/Player/PlayerTrade)
 0045c520	0045c61b	D2Client::GAME::SCmd::SaveCharacter	Source/D2Client/Game/SCmd	?SaveCharacter@SCmd@GAME@D2Client@@YGXXZ	sourcemap	sourcemap SCmd.cpp.map
 0045c620	0045c6c3	D2Client::GAME::SCmd::DownloadSave	Source/D2Client/Game/SCmd	?DownloadSave@SCmd@GAME@D2Client@@YAXPAD@Z	sourcemap	sourcemap SCmd.cpp.map
-0045c6d0	0045c7e7	D2Client::GAME::SCmd::CLIENT_HandleConnectionRefusedPacket	Source/D2Client/Game/SCmd	?	sourcemap	sourcemap SCmd.cpp.map
+0045c6d0	0045c850	D2Client::GAME::SCmd::CLIENT_HandleConnectionRefusedPacket	Source/D2Client/Game/SCmd	?	sourcemap	sourcemap SCmd.cpp.map
 0045c850	0045c8ac	D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF	Source/D2Client/Game/SCmd	?NET_D2GS_CLIENT_PacketHandle_from0xAF@SCmd@GAME@D2Client@@YIXPAEI@Z	sourcemap	sourcemap SCmd.cpp.map
 0045c8b0	0045c8de	D2Client::GAME::SCmd::NET_D2GS_CLIENT_Incoming0x01_NEWGAME	Source/D2Client/Game/SCmd	?NET_D2GS_CLIENT_Incoming0x01_NEWGAME@SCmd@GAME@D2Client@@YIXPAUD2GSPacketSrv0x01@@@Z	sourcemap	sourcemap SCmd.cpp.map
 0045c8e0	0045c8f5	D2Client::GAME::SCmd::NET_D2GS_CLIENT_Incoming0x03_NEWACT	Source/D2Client/Game/SCmd	?NET_D2GS_CLIENT_Incoming0x03_NEWACT@SCmd@GAME@D2Client@@YIXPAUD2GSPacketSrv0x03@@@Z	sourcemap	sourcemap SCmd.cpp.map
