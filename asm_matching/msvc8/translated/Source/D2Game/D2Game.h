@@ -269,7 +269,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CreateMonsterUnitStrc {
 #define D2_DEFINED_D2DamageStrc
 struct D2DamageStrc {
     /* 0x00 */ int dwHitFlags;
-    /* 0x04 */ short wResultFlags;
+    /* 0x04 */ uint16_t wResultFlags;
     /* 0x06 */ short wExtra;
     /* 0x08 */ int dwPhysDamage;
     /* 0x0C */ int dwEnDmgPct;

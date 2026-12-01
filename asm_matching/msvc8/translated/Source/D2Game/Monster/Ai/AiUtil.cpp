@@ -444,24 +444,27 @@ BOOL __fastcall TestIfMonsterCanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     return !D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX + nOffsetY, nTargetY - nOffsetX, 0x805);
 }
 
-int __fastcall Unreferenced_005dc840(D2UnitStrc * pUnit) {
-    BOOL BVar2;
-    if (pUnit) {
-      eD2UnitType eVar1;
-      eVar1 = pUnit->eUnitType;
-      if ((int)eVar1 >= 0) {
-        if ((int)eVar1 > 1) {
-          if (eVar1 == UNIT_MISSILE) {
-            return 1;
-          }
-        } else {
-          BVar2 = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-          return (uint32_t)!BVar2;
-        }
-      }
+// A live player or monster, or any missile: MONSTERAI_FindSwitchAiTarget and MONSTERAI_FindBestTarget
+// expand this in place; the original also kept the out-of-line copy below.
+static D2_FORCEINLINE BOOL MONSTERAI_IsLiveTargetInline(D2UnitStrc * pTarget) {
+    if (!pTarget) {
+      return FALSE;
     }
 
-    return 0;
+    const int32_t nUnitType = pTarget->eUnitType;
+    switch (nUnitType) {
+      case UNIT_PLAYER:
+      case UNIT_MONSTER:
+        return !UNIT::SUnit::CheckForModeZeroDeath(pTarget);
+      case UNIT_MISSILE:
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+int __fastcall Unreferenced_005dc840(D2UnitStrc * pUnit) {
+    return MONSTERAI_IsLiveTargetInline(pUnit);
 }
 
 // 1.14d mac: 001a58e5
@@ -1365,109 +1368,108 @@ static BOOL __stdcall MONSTERAI_ValidateSwitchTarget(D2UnitStrc * * ppUnit, int 
 // Resolves the current target for a monster's "switch AI" (the secondary AI targeting mode, e.g. for converted/charmed or special monsters). Only operates on UNIT_MONSTER units that have a switch-AI param. Param1 selects target domain: 1=player by GUID, 2=monster by GUID, 4=missile by GUID (looked up via FindUnitFromTable), 3=proximity scan (toggles alignment, runs AI ForEach over nearby units to pick the best by distance). For the resolved candidate, optionally requires line of sight (bRequireLOS) and that it is alive/valid; on success writes the unit to *ppOutUnit and distance to *pOutDistance and returns 1, else clears the switch-AI target params and returns 0. Custom register calling convention (pGame in EAX, pUnit in ESI).
 // 1.14d mac: 001a63fa
 static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS, D2UnitStrc * * ppOutUnit, int * pOutDistance, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pSwitchTarget;
-    uint32_t nTargetGUID;
-    int32_t nAlignment;
-    uint32_t nDistance;
-    int32_t nForEachMode;
-    uint8_t nAlignment_00;
-    eD2UnitType eTargetUnitType;
-    union {
-        D2MonsterAiParameterStruct sNearest;
-        D2AiThreatScanStrc sThreat;
-    } sAiParams;
-    eD2UnitType eTargetType;
-    if ((GetTypeInline(pUnit)) != UNIT_MONSTER) {
+    D2UnitStrc* pTarget = nullptr;
+    int nDistance = 0;
+    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
-    uint32_t pSwitchAiParam;
-    pSwitchAiParam = MonsterAI::AI_GetSwitchAiParam1(pUnit);
-    if (!pSwitchAiParam) {
+    const uint32_t nSwitchType = MonsterAI::AI_GetSwitchAiParam1(pUnit);
+    if (!nSwitchType) {
       return 0;
     }
 
-    switch (pSwitchAiParam) {
+    switch (nSwitchType) {
       case 1:
-        nTargetGUID = MonsterAI::AI_GetSwitchAiParam2(pUnit);
-      eTargetUnitType = UNIT_PLAYER;
-      break;
+        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, MonsterAI::AI_GetSwitchAiParam2(pUnit));
+        if (!pTarget) {
+          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          return 0;
+        }
+        nDistance = AI::GetDistance(pTarget, pUnit);
+        if (bRequireLOS && D2Common::Units::TestCollisionWithUnit(pTarget, pUnit, 4)) {
+          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          return 0;
+        }
+        break;
       case 2:
-        nTargetGUID = MonsterAI::AI_GetSwitchAiParam2(pUnit);
-      eTargetUnitType = UNIT_MONSTER;
-      break;
+        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, MonsterAI::AI_GetSwitchAiParam2(pUnit));
+        if (!pTarget) {
+          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          return 0;
+        }
+        nDistance = AI::GetDistance(pTarget, pUnit);
+        if (bRequireLOS && D2Common::Units::TestCollisionWithUnit(pTarget, pUnit, 4)) {
+          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          return 0;
+        }
+        break;
       case 4:
-        nTargetGUID = MonsterAI::AI_GetSwitchAiParam2(pUnit);
-      eTargetUnitType = UNIT_MISSILE;
-      break;
-      default:
-        goto no_target;
-      case 3:
-        nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-      nDistance = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-      if (nAlignment == 1) {
-        if (nDistance) {
-          UNIT::SUnit::SetAlignment(pUnit, 2, 1);
+        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, MonsterAI::AI_GetSwitchAiParam2(pUnit));
+        if (!pTarget) {
+          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          return 0;
+        }
+        nDistance = AI::GetDistance(pTarget, pUnit);
+        if (bRequireLOS && D2Common::Units::TestCollisionWithUnit(pTarget, pUnit, 4)) {
+          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          return 0;
+        }
+        break;
+      case 3: {
+        const int32_t nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+        if (nAlignment == 1) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            UNIT::SUnit::SetAlignment(pUnit, 2, 1);
+          } else {
+            UNIT::SUnit::SetAlignment(pUnit, 0, 1);
+          }
+        } else if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+          if (nAlignment == 0) {
+            UNIT::SUnit::SetAlignment(pUnit, 2, 1);
+          } else if (nAlignment == 2) {
+            UNIT::SUnit::SetAlignment(pUnit, 0, 1);
+          }
+        }
+
+        union {
+            D2MonsterAiParameterStruct sNearest;
+            D2AiThreatScanStrc sThreat;
+        } sAiParams;
+        if (!bRequireLOS) {
+          sAiParams.sThreat.pBestUnit = nullptr;
+          sAiParams.sThreat.nBestDistance = 0x7fffffff;
+          const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+          sAiParams.sThreat.bNeedLOS = bNeedLOS;
+          sAiParams.sThreat.nMaxScanRadius = 35;
+          sAiParams.sThreat.nGridIndex = nGridIndex;
+          sAiParams.sThreat.pLowThreatUnit = nullptr;
+          sAiParams.sThreat.nLowThreatDistance = 0x7fffffff;
+          ForEach(pGame, pUnit, &sAiParams.sNearest, nullptr, 5);
         } else {
-          UNIT::SUnit::SetAlignment(pUnit, 0, 1);
+          sAiParams.sNearest.pBestUnit = nullptr;
+          sAiParams.sNearest.nBestDistance = 0x7fffffff;
+          sAiParams.sNearest.pLOSFlagOrSecondary = nullptr;
+          sAiParams.sNearest.nMaxScanRadius = 0x7fffffff;
+          ForEach(pGame, pUnit, &sAiParams.sNearest, nullptr, 6);
         }
-      } else if (nDistance) {
-        if (!nAlignment) {
-          UNIT::SUnit::SetAlignment(pUnit, 2, 1);
-        } else if (nAlignment == 2) {
-          UNIT::SUnit::SetAlignment(pUnit, 0, 1);
-        }
-      }
 
-      sAiParams.sNearest.pBestUnit = 0;
-      sAiParams.sNearest.nBestDistance = 0x7fffffff;
-      if (!bRequireLOS) {
-        nForEachMode = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        sAiParams.sThreat.nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nForEachMode);
-        sAiParams.sThreat.bNeedLOS = bNeedLOS;
-        sAiParams.sThreat.nMaxScanRadius = 0x23;
-        sAiParams.sThreat.pLowThreatUnit = 0;
-        sAiParams.sThreat.nLowThreatDistance = 0x7fffffff;
-        ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sAiParams, nullptr, 5);
-      } else {
-        sAiParams.sNearest.pLOSFlagOrSecondary = 0;
-        sAiParams.sNearest.nMaxScanRadius = 0x7fffffff;
-        ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sAiParams, nullptr, 6);
+        pTarget = sAiParams.sNearest.pBestUnit;
+        nDistance = sAiParams.sNearest.nBestDistance;
+        UNIT::SUnit::SetAlignment(pUnit, (uint8_t)nAlignment, 1);
+        break;
       }
-
-      nTargetGUID = sAiParams.sNearest.nBestDistance;
-      pSwitchTarget = sAiParams.sNearest.pBestUnit;
-      UNIT::SUnit::SetAlignment(pUnit, (uint8_t)nAlignment, 1);
-      goto accept_live_target;
+      default:
+        MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+        return 0;
     }
 
-    pSwitchTarget = UNIT::SUnit::FindUnitFromTable(pGame, eTargetUnitType, nTargetGUID);
-    if (pSwitchTarget) {
-      BOOL bHasLOS;
-      nTargetGUID = AI::GetDistance(pSwitchTarget, pUnit);
-      if (!bRequireLOS || (bHasLOS = D2Common::Units::TestCollisionWithUnit(pSwitchTarget, pUnit, 4) , !bHasLOS)) {
-        accept_live_target:
-        if (pSwitchTarget) {
-          BOOL bValidTarget = FALSE;
-          switch ((int)pSwitchTarget->eUnitType) {
-            case UNIT_PLAYER:
-            case UNIT_MONSTER:
-              bValidTarget = !UNIT::SUnit::CheckForModeZeroDeath(pSwitchTarget);
-              break;
-            case UNIT_MISSILE:
-              bValidTarget = TRUE;
-              break;
-          }
-          if (bValidTarget) {
-            *ppOutUnit = pSwitchTarget;
-            *pOutDistance = nTargetGUID;
-            return 1;
-          }
-        }
-      }
+    if (MONSTERAI_IsLiveTargetInline(pTarget)) {
+      *ppOutUnit = pTarget;
+      *pOutDistance = nDistance;
+      return 1;
     }
 
-    no_target:
     MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
     return 0;
 }

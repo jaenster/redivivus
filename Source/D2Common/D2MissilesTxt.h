@@ -106,7 +106,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MissilesTxt {
     /* 0x0A6 */ short zoffset;
     /* 0x0A8 */ uint32_t HitFlags;
     /* 0x0AC */ short ResultFlags;
-    /* 0x0AE */ char KnockBack;
+    /* 0x0AE */ uint8_t KnockBack;
     /* 0x0AF */ uint8_t field_0xaf;
     /* 0x0B0 */ int MinDamage;
     /* 0x0B4 */ int MaxDamage;
