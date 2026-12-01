@@ -62,31 +62,25 @@ int __stdcall WSACleanup() {
 // @sourcefile .\Src\Safesock.cpp
 // 1.14d mac: 002f2914
 D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_START_ROUTINE pThreadProc, LPVOID pThreadParam, char * szConnectionAlias, uint32_t dwFlags) {
-    uint32_t nLocalIpAddr;
-    HANDLE hThread;
-    char* pDstIp;
-    char nSendBufSize[4];
-    u_long nNonBlockArg;
-    char nKeepAliveOpt[4];
-    char nNoDelayOpt[4];
     WSADATA wsaData;
-    uint8_t sockNameBuf[16];
-    char cIpChar;
-    int nHostNameOrSockLen;
-    LPVOID pThreadParamLocal = pThreadParam;
-    LPTHREAD_START_ROUTINE pThreadProcLocal = pThreadProc;
+    int nNoDelayOpt;
+    int nKeepAliveOpt;
+    int nSendBufSize;
+    u_long nNonBlockArg;
+    int nResult;
     char* szHostNameOrSockLen = szHostName;
     D2NetDataStrc* pSafesockStrc = D2_NEW_AT(D2NetDataStrc, ".\\Src\\Safesock.cpp", 0xcc);
     memset(pSafesockStrc, 0, sizeof(*pSafesockStrc));
-    if (!szConnectionAlias) {
-      szConnectionAlias = "UNKNOWN";
+    if (szConnectionAlias) {
+      Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, szConnectionAlias, 0x40);
+    } else {
+      Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, "UNKNOWN", 0x40);
     }
 
-    Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, szConnectionAlias, 0x40);
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&pSafesockStrc->pSync);
-    int nResult = WSAStartup(0x101, &wsaData);
+    InitializeCriticalSection(&pSafesockStrc->pSync);
+    nResult = WSAStartup(0x101, &wsaData);
     if (nResult) {
-      /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ pSafesockStrc->nWSALastError = nResult;
+      pSafesockStrc->nWSALastError = nResult;
       pSafesockStrc->nError = 1;
       DeleteCriticalSection(&pSafesockStrc->pSync);
       D2_FREE_AT(pSafesockStrc, ".\\Src\\Safesock.cpp", 0xdf);
@@ -98,30 +92,21 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
     if (hSocket == -1) {
       nResult = WSAGetLastError();
       pSafesockStrc->nWSALastError = nResult;
-      /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ pSafesockStrc->nError = 2;
+      pSafesockStrc->nError = 2;
       DeleteCriticalSection(&pSafesockStrc->pSync);
       D2_FREE_AT(pSafesockStrc, ".\\Src\\Safesock.cpp", 0xf3);
       return nullptr;
     }
 
-    /* int optlen for setsockopt */ nNoDelayOpt[0] = '\x01';
-    nNoDelayOpt[1] = '\0';
-    nNoDelayOpt[2] = '\0';
-    nNoDelayOpt[3] = '\0';
-    /* char * optval for setsockopt */ /* int optname for setsockopt */ /* int level for setsockopt */ /* SOCKET s for setsockopt */ setsockopt(hSocket, 6, 1, nNoDelayOpt, 4);
-    /* int optlen for setsockopt */ nKeepAliveOpt[0] = '\x01';
-    nKeepAliveOpt[1] = '\0';
-    nKeepAliveOpt[2] = '\0';
-    nKeepAliveOpt[3] = '\0';
-    /* char * optval for setsockopt */ /* int optname for setsockopt */ /* int level for setsockopt */ /* SOCKET s for setsockopt */ setsockopt(hSocket, 0xffff, 8, nKeepAliveOpt, 4);
-    /* int optlen for setsockopt */ nSendBufSize[0] = -0x48;
-    nSendBufSize[1] = '\v';
-    nSendBufSize[2] = '\0';
-    nSendBufSize[3] = '\0';
-    /* char * optval for setsockopt */ /* int optname for setsockopt */ /* int level for setsockopt */ /* SOCKET s for setsockopt */ setsockopt(hSocket, 0xffff, 0x1005, nSendBufSize, 4);
-    uint32_t bNonBlocking = dwFlags & 1;
-    if (bNonBlocking) {
-      /* u_long * argp for ioctlsocket */ /* long cmd for ioctlsocket */ /* SOCKET s for ioctlsocket */ nNonBlockArg = 1;
+    nNoDelayOpt = 1;
+    setsockopt(hSocket, 6, 1, (const char*)&nNoDelayOpt, 4);
+    nKeepAliveOpt = 1;
+    setsockopt(hSocket, 0xffff, 8, (const char*)&nKeepAliveOpt, 4);
+    nSendBufSize = 3000;
+    setsockopt(hSocket, 0xffff, 0x1005, (const char*)&nSendBufSize, 4);
+
+    if (dwFlags & 1) {
+      nNonBlockArg = 1;
       ioctlsocket(hSocket, -0x7ffb9982, &nNonBlockArg);
     }
 
@@ -132,43 +117,37 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
     u_short nPortBE = ntohs(nPort);
     connectAddr.sin_port = nPortBE;
     /* char * cp for inet_addr */ connectAddr.sin_addr = inet_addr(szHostNameOrSockLen);
-    /* int namelen for connect */ /* sockaddr * name for connect */ /* SOCKET s for connect */ nResult = connect(hSocket, (sockaddr*)&connectAddr, 0x10);
+    nResult = connect(hSocket, (sockaddr*)&connectAddr, 0x10);
     if (nResult == -1) {
       nResult = WSAGetLastError();
-      if (!bNonBlocking || nResult != 0x2733 && nResult != 0x2734) {
+      if (!(dwFlags & 1) || (nResult != 0x2733 && nResult != 0x2734)) {
         pSafesockStrc->nWSALastError = nResult;
-        /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ pSafesockStrc->nError = 3;
+        pSafesockStrc->nError = 3;
         DeleteCriticalSection(&pSafesockStrc->pSync);
         D2_FREE_AT(pSafesockStrc, ".\\Src\\Safesock.cpp", 0x123);
         return nullptr;
       }
     }
-    if (!bNonBlocking) {
+    if (!(dwFlags & 1)) {
       pSafesockStrc->bConnected = 1;
       pSafesockStrc->bInit = 0;
     }
-    /* char * cp for inet_addr */ if (cp_0075d040[0] == '\0' || (nLocalIpAddr = inet_addr(cp_0075d040) , !nLocalIpAddr)) {
-      char* pSrcIp;
-      /* int * namelen for getsockname */ /* sockaddr * name for getsockname */ /* SOCKET s for getsockname */ nHostNameOrSockLen = 0x10;
-      nResult = getsockname(hSocket, (sockaddr*)sockNameBuf, (int*)&nHostNameOrSockLen);
+    if (cp_0075d040[0] == '\0' || !inet_addr(cp_0075d040)) {
+      sockaddr_in sockNameBuf[1];
+      int nSockNameLen = 0x10;
+      nResult = getsockname(hSocket, (sockaddr*)sockNameBuf, &nSockNameLen);
       if (nResult != -1) {
+        char* pSrcIp;
         /* in_addr in for inet_ntoa */ pSrcIp = inet_ntoa(((sockaddr_in*)sockNameBuf)->sin_addr);
-        pDstIp = cp_0075d040;
-        do {
-          cIpChar = *pSrcIp;
-          *pDstIp = cIpChar;
-          pSrcIp++;
-          pDstIp++;
-        } while (cIpChar != '\0');
+        strcpy(cp_0075d040, pSrcIp);
       }
     }
-    if (pThreadProcLocal) {
+    if (pThreadProc) {
 #if !defined(_WIN32) && D2_MAC_CARBON
-      hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, pThreadProcLocal, pThreadParamLocal, 0, (LPDWORD)&pSafesockStrc->lpThreadId, "lpClientThread");
+      pSafesockStrc->hSocketThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, pThreadProc, pThreadParam, 0, (LPDWORD)&pSafesockStrc->lpThreadId, "lpClientThread");
 #else
-      /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, pThreadProcLocal, pThreadParamLocal, 0, (LPDWORD)&pSafesockStrc->lpThreadId);
+      pSafesockStrc->hSocketThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, pThreadProc, pThreadParam, 0, (LPDWORD)&pSafesockStrc->lpThreadId);
 #endif
-      pSafesockStrc->hSocketThread = hThread;
     }
 
     return pSafesockStrc;

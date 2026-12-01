@@ -1766,14 +1766,9 @@ void __stdcall CELCMP_FixupOffsetsAndSerialize(int * pOldFile, uint32_t * ppSeri
     int* pFrameOffsets;
     int* pFrameSlot;
     uint32_t iFrame;
-    uint32_t* pDstFrame;
-    uint32_t* pColorShiftDst;
     int nTotalFrames;
-    uint32_t* pDstFrameOffset;
-    size_t _Size;
     size_t nFrameTableBytes;
     size_t nSerializedSize;
-    char* pFrameEntry2;
     #if D2_ARCH_X64 || D2_ARCH_ARM64
     // The serialized image is handed back through a uint32_t, and the old cel frames are relocated in 32-bit slots: an x86-only converter.
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
@@ -1828,36 +1823,27 @@ void __stdcall CELCMP_FixupOffsetsAndSerialize(int * pOldFile, uint32_t * ppSeri
       pSerializedBlock[3] = 0;
       pSerializedBlock[4] = pSrcParam[4];
       pSerializedBlock[5] = pSrcParam[5];
-      if ((uint32_t)nTotalFrames > 0) {
-        pDstFrameOffset = pSerializedBlock + 6;
-        pSrcParam += 0xd;
-        pDstFrame = (uint32_t*)((intptr_t)nFrameTableBytes + (intptr_t)pSerializedBlock);
-        do {
-          *pDstFrameOffset = (uint32_t)((intptr_t)pDstFrame - (intptr_t)pSerializedBlock);
-          *pDstFrame = *(uint32_t*)(*pSrcParam + 4);
-          pDstFrame[1] = *(uint32_t*)(*pSrcParam + 0xc);
-          pDstFrame[2] = *(uint32_t*)(*pSrcParam + 0x10);
-          pDstFrame[3] = *(uint32_t*)(*pSrcParam + 0x14);
-          pDstFrame[4] = *(uint32_t*)(*pSrcParam + 0x18);
-          pDstFrame[5] = *(uint32_t*)(*pSrcParam + 0x1c);
-          _Size = *(size_t*)(*pSrcParam + 0x24);
-          pDstFrame[7] = _Size;
-          memcpy(pDstFrame + 8, (void*)(*pSrcParam + 0x28), _Size);
-          pFrameEntry2 = (char*)*pSrcParam;
-          pColorShiftDst = (uint32_t*)((char*)pDstFrame + (pDstFrame[7] + 0x23));
-          if (*(int*)(pFrameEntry2 + 0x20)) {
-            memcpy(pColorShiftDst, (void*)(pFrameEntry2 + 0x20), *(size_t*)(pFrameEntry2 + 0x1c));
-            pDstFrame[6] = (uint32_t)((intptr_t)pColorShiftDst - (intptr_t)pSerializedBlock);
-            pColorShiftDst = (uint32_t*)((intptr_t)pColorShiftDst + *(int*)(*pSrcParam + 0x1c));
-          } else {
-            pDstFrame[6] = 0;
-          }
-
-          pDstFrameOffset++;
-          pSrcParam++;
-          nTotalFrames--;
-          pDstFrame = pColorShiftDst;
-        } while (nTotalFrames);
+      uint8_t* pWrite = (uint8_t*)pSerializedBlock + nFrameTableBytes;
+      for (uint32_t i = 0; i < (uint32_t)nTotalFrames; i++) {
+        pSerializedBlock[6 + i] = (uint32_t)(pWrite - (uint8_t*)pSerializedBlock);
+        uint32_t* pDstFrame = (uint32_t*)pWrite;
+        pDstFrame[0] = *(uint32_t*)(pSrcParam[0xd + i] + 4);
+        pDstFrame[1] = *(uint32_t*)(pSrcParam[0xd + i] + 0xc);
+        pDstFrame[2] = *(uint32_t*)(pSrcParam[0xd + i] + 0x10);
+        pDstFrame[3] = *(uint32_t*)(pSrcParam[0xd + i] + 0x14);
+        pDstFrame[4] = *(uint32_t*)(pSrcParam[0xd + i] + 0x18);
+        pDstFrame[5] = *(uint32_t*)(pSrcParam[0xd + i] + 0x1c);
+        size_t nDataSize = *(size_t*)(pSrcParam[0xd + i] + 0x24);
+        pDstFrame[7] = nDataSize;
+        memcpy(pDstFrame + 8, (void*)(pSrcParam[0xd + i] + 0x28), nDataSize);
+        pWrite += pDstFrame[7] + 0x23;
+        if (*(int*)(pSrcParam[0xd + i] + 0x20)) {
+          memcpy(pWrite, (void*)(pSrcParam[0xd + i] + 0x20), *(size_t*)(pSrcParam[0xd + i] + 0x1c));
+          pDstFrame[6] = (uint32_t)(pWrite - (uint8_t*)pSerializedBlock);
+          pWrite += *(int*)(pSrcParam[0xd + i] + 0x1c);
+        } else {
+          pDstFrame[6] = 0;
+        }
       }
 
       *ppSerializedOut = (uint32_t)(uintptr_t)pSerializedBlock;
