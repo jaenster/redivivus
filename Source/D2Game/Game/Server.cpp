@@ -825,13 +825,9 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
     // Static local variables (originally global data)
     static long lpAddend_00883d64; D2_STATIC_GUARD_BSS(lpAddend_00883d64, "D2Game::GAME::Server::NET_D2GS_SERVER_ProcessClientMessage_System::lpAddend_00883d64");
 
-    int nCopyCount;
-    int32_t* pSrcInts;
-    int* pDstInts;
     D2PacketD2GS_SC_0xFF01 sPacketFF01;
     D2BNetSystemInfoStrc sSystemInfo;
     char szSendBuffer[32];
-    uint8_t head;
     char* pSendBuffer;
     int32_t nClientId;
     if (BattleNetServerService) {
@@ -867,30 +863,28 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
             if (BattleNetServerService->fpReserved2_systemMsg && BattleNetServerService->fpServerLogMessage) {
               BattleNetServerService->fpReserved2_systemMsg(&sSystemInfo);
               sPacketFF01.sHead.nPacketSubType = pBytes[5];
+              *(uint32_t*)((char*)&sPacketFF01.sHead + 1) = sSystemInfo.adwHeader[0];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 5) = sSystemInfo.adwHeader[1];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 9) = sSystemInfo.adwHeader[2];
-              *(uint32_t*)((char*)&sPacketFF01.sHead + 1) = sSystemInfo.adwHeader[0];
+              *(uint32_t*)((char*)&sPacketFF01.sHead + 13) = sSystemInfo.adwHeader[3];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 17) = sSystemInfo.adwHeader[4];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 21) = sSystemInfo.adwHeader[5];
-              *(uint32_t*)((char*)&sPacketFF01.sHead + 13) = sSystemInfo.adwHeader[3];
+              *(uint32_t*)((char*)&sPacketFF01.sHead + 25) = sSystemInfo.adwHeader[6];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 29) = sSystemInfo.adwHeader[7];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 33) = sSystemInfo.adwHeader[8];
-              *(uint32_t*)((char*)&sPacketFF01.sHead + 25) = sSystemInfo.adwHeader[6];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 37) = sSystemInfo.adwHeader[9];
               Storm::Source::SSTR::SStrCopy(sPacketFF01.sHead.szCompilationData, sSystemInfo.szCompilationData, 0x80);
-              sPacketFF01.field31_0x113 = sSystemInfo.dw0xB8 - lpAddend_00883d64;
               *(uint32_t*)((char*)&sPacketFF01.sHead + 169) = sSystemInfo.dw0xA8;
-              *(uint32_t*)((char*)&sPacketFF01 + 271) = sSystemInfo.dw0xB0;
-              sPacketFF01.sHead.field46_0xad = sSystemInfo.dw0xB0 + sSystemInfo.dw0xAC;
               *(uint32_t*)((char*)&sPacketFF01 + 267) = sSystemInfo.dw0xAC;
+              *(uint32_t*)((char*)&sPacketFF01 + 271) = sSystemInfo.dw0xB0;
+              sPacketFF01.field31_0x113 = sSystemInfo.dw0xB8 - lpAddend_00883d64;
               *(uint32_t*)((char*)&sPacketFF01 + 279) = sSystemInfo.dw0xBC;
-              sPacketFF01.sHead.field51_0xb5 = sSystemInfo.dw0xBC + sPacketFF01.field31_0x113;
-              *(uint32_t*)((char*)&sPacketFF01 + 189) = sSystemInfo.dw0xEC;
+              sPacketFF01.sHead.field46_0xad = sSystemInfo.dw0xB0 + sSystemInfo.dw0xAC;
               *(uint32_t*)((char*)&sPacketFF01.sHead + 177) = sSystemInfo.dw0xB4;
+              sPacketFF01.sHead.field51_0xb5 = sSystemInfo.dw0xBC + sPacketFF01.field31_0x113;
               *(uint32_t*)((char*)&sPacketFF01.sHead + 185) = sSystemInfo.dw0xC0;
-              /* Input Data */ /* Destination */ pSrcInts = sSystemInfo.aSomeInts; // steer-ok: generated form, kept as emitted
-              pDstInts = sPacketFF01.aSomeInts;
-              /* Set Array length */ /* Copy operation */ memcpy(pDstInts, pSrcInts, sizeof(sPacketFF01.aSomeInts));
+              *(uint32_t*)((char*)&sPacketFF01 + 189) = sSystemInfo.dw0xEC;
+              memcpy(sPacketFF01.aSomeInts, sSystemInfo.aSomeInts, sizeof(sPacketFF01.aSomeInts));
               *(uint32_t*)((char*)&sPacketFF01 + 225) = sSystemInfo.dw0x110;
               *(uint32_t*)((char*)&sPacketFF01 + 229) = sSystemInfo.dw0xC4;
               sPacketFF01.field14_0xe9 = sSystemInfo.dw0xC8;
@@ -903,13 +897,13 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
               sPacketFF01.field21_0x103 = sSystemInfo.adw0xD6[3];
               sPacketFF01.field22_0x107 = sSystemInfo.adw0xD6[4];
               memset(sPacketFF01.nZeroed, 0, sizeof(sPacketFF01.nZeroed));
-              nSize = 0xbd;
               switch (sPacketFF01.sHead.nPacketSubType) {
                 case 1:
-                  {
-                    nSize = 0x165;
-                    break;
-                  }
+                  nSize = 0x165;
+                  break;
+                default:
+                  nSize = 0xbd;
+                  break;
               }
 
               pSendBuffer = (char*)&sPacketFF01;
