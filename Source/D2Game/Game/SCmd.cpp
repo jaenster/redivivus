@@ -2243,32 +2243,20 @@ void __fastcall NET_D2GS_SERVER_Send_0x97_WeaponSwitch(D2ClientStrc * pClient) {
 
 // 1.14d mac: 001b3fa0
 void __fastcall GAME_SendNearbyUnitPositionPacket(D2ClientStrc * pClient) {
-    uint32_t nUnitCount = pClient->nPacketBuffer.nCount;
-    if (!nUnitCount) {
-      return;
+    int nCount = pClient->nPacketBuffer.nCount;
+    if (nCount) {
+      D2PacketListStrc* pDispatchList = Clients::CLIENT_GetDispatchList(pClient);
+      uint16_t wPacketSize = (uint16_t)(nCount * sizeof(D2ClientVisibilityEntryStrc) + 0xd);
+      uint8_t* pPacket = (uint8_t*)(pDispatchList->pBytes + pDispatchList->nSize);
+      pPacket[0] = 0x16;
+      pPacket[3] = (uint8_t)nCount;
+      *(uint16_t*)(pPacket + 1) = wPacketSize;
+      D2ClientVisibilityEntryStrc* pOut = (D2ClientVisibilityEntryStrc*)(pPacket + 4);
+      for (int i = 0; i < nCount; ++i) {
+        *pOut++ = pClient->nPacketBuffer.aEntries[i];
+      }
+      pDispatchList->nSize += wPacketSize;
     }
-
-    D2PacketListStrc* pDispatchList = Clients::CLIENT_GetDispatchList(pClient);
-    uint16_t wPacketSize = (short int)nUnitCount * 9 + 0xd;
-    char* pWriteCursor = pDispatchList->pBytes + pDispatchList->nSize;
-    *pWriteCursor = '\x16';
-    pWriteCursor[3] = (char)nUnitCount;
-    *(uint16_t*)(pWriteCursor + 1) = wPacketSize;
-    pWriteCursor += 4;
-    if ((int)nUnitCount > 0) {
-      D2ClientVisibilityEntryStrc* pReadCursor;
-      pReadCursor = pClient->nPacketBuffer.aEntries;
-      do {
-        *(uint32_t*)pWriteCursor = *(uint32_t*)pReadCursor;
-        *(uint32_t*)(pWriteCursor + 4) = *(uint32_t*)((intptr_t)&pReadCursor->nUnitGUID + 3);
-        pWriteCursor[8] = *(char*)((intptr_t)&pReadCursor->nY + 1);
-        pWriteCursor += 9;
-        pReadCursor++;
-        nUnitCount--;
-      } while (nUnitCount);
-    }
-
-    pDispatchList->nSize += (uint32_t)wPacketSize;
 }
 
 // 1.14d mac: 001b4019
