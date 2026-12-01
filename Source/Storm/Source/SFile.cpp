@@ -336,42 +336,31 @@ static D2MPQBlockEntryStrc * SFILE_GetBlockTableEntry(D2ArchiveStrc * pArchive, 
 
 // @blizzard SearchHashTable (SFILE.CPP)
 static uint32_t __stdcall SFILE_SearchHashTable(D2ArchiveStrc * pArchive, int16_t nLocale, char cPlatform, char * szFileName) {
-    char cEntryPlatform;
-    uint16_t nEntryLocale;
-    uint32_t nHashIndex = SFILE_Hash(0, szFileName);
-    uint32_t nHashA = SFILE_Hash(1, szFileName);
-    uint32_t nHashB = SFILE_Hash(2, szFileName);
-    uint32_t nTableMask = pArchive->pMpqHeader->dwHashTableSize - 1;
-    uint32_t nStartSlot = nTableMask & nHashIndex;
-    D2MPQHashEntryStrc* pHashSlot = pArchive->pHashTable + nStartSlot;
-    nHashIndex = pHashSlot->dwBlockIndex;
+    const uint32_t nHashIndex = SFILE_Hash(0, szFileName);
+    const uint32_t nHashA = SFILE_Hash(1, szFileName);
+    const uint32_t nHashB = SFILE_Hash(2, szFileName);
+    const uint32_t nTableSize = pArchive->pMpqHeader->dwHashTableSize;
+    uint32_t nSlot = (nTableSize - 1) & nHashIndex;
+    const uint32_t nStartSlot = nSlot;
     uint32_t nBestSlot = -1;
-    uint32_t nSlot = nStartSlot;
-    do {
-      if (nHashIndex == -1) {
-        return nBestSlot;
-      }
+    while (pArchive->pHashTable[nSlot].dwBlockIndex != -1) {
+      D2MPQHashEntryStrc* pHashSlot = &pArchive->pHashTable[nSlot];
       if (pHashSlot->dwHashA == nHashA && pHashSlot->dwHashB == nHashB && pHashSlot->dwBlockIndex != -2) {
-        nEntryLocale = pHashSlot->wLocale;
-        if (nEntryLocale == (uint16_t)nLocale && (char)pHashSlot->wPlatform == cPlatform) {
+        if (pHashSlot->wLocale == (uint16_t)nLocale && (char)pHashSlot->wPlatform == cPlatform) {
           return nSlot;
         }
-        if (!nEntryLocale || nEntryLocale == (uint16_t)nLocale) {
-          cEntryPlatform = (char)pHashSlot->wPlatform;
-          if (cEntryPlatform == '\0' || cEntryPlatform == cPlatform) {
-            nBestSlot = nSlot;
-          }
+        if ((!pHashSlot->wLocale || pHashSlot->wLocale == (uint16_t)nLocale) && (!(char)pHashSlot->wPlatform || (char)pHashSlot->wPlatform == cPlatform)) {
+          nBestSlot = nSlot;
         }
       }
 
-      nSlot = nSlot + 1 & nTableMask;
+      nSlot = (nSlot + 1) & (nTableSize - 1);
       if (nSlot == nStartSlot) {
-        return nBestSlot;
+        break;
       }
+    }
 
-      pHashSlot = pArchive->pHashTable + nSlot;
-      nHashIndex = pHashSlot->dwBlockIndex;
-    } while (true);
+    return nBestSlot;
 }
 
 void __thiscall SFILE_ShiftSectorTable(D2MPQBlockEntryStrc * pSectorTable, uint32_t nSectorCount) {
