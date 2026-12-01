@@ -454,37 +454,26 @@ static BOOL __fastcall SBIG_BigBuffer_IsLowestBitClear(BigBuffer * pBitSet) {
 // @oracle-method NOUN CORRECTION ONLY. Inlined on the oracle side. Tail unchanged and unverified.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 int32_t __stdcall SBIG_BigBuffer_FindLowestBit(BigBuffer * pBitSet) {
-    uint32_t uWord;
-    uint32_t nBit;
-    uint32_t uMask;
-    uint32_t nWordIndex = pBitSet->nStartWord;
+    uint32_t nStart = pBitSet->nStartWord;
+    uint32_t nWord = 0;
+    uint32_t nWords = BigBuffer_Count(pBitSet);
     uint32_t nCount = pBitSet->nCount;
-    uint32_t nSpan = nCount - nWordIndex;
-    if (nCount == nWordIndex) {
-      return 0;
-    }
-
-    int nByteOffset = nWordIndex * 4;
-    uint32_t nSlot = 0;
-    do {
-      if (nWordIndex < nCount && *(int*)(nByteOffset + (char*)pBitSet->pData)) {
-        uMask = 1;
-        nBit = 0;
-        do {
-          uWord = SBIG_BigBuffer_GetWord(pBitSet, nSlot);
-          if (uMask & uWord) {
-            return (nSlot << 5) + nBit;
+    if (nWords) {
+      uint32_t nPos = nStart;
+      do {
+        if (nPos < nCount && pBitSet->pData[nStart + nWord]) {
+          uint32_t uMask = 1;
+          for (uint32_t nBit = 0; nBit < 32; nBit++, uMask <<= 1) {
+            if (SBIG_BigBuffer_GetWord(pBitSet, nWord) & uMask) {
+              return nWord * 32 + nBit;
+            }
           }
+        }
 
-          nBit++;
-          uMask *= 2;
-        } while (nBit < 0x20);
-      }
-
-      nWordIndex++;
-      nSlot++;
-      nByteOffset += 4;
-    } while (nSlot < nSpan);
+        nWord++;
+        nPos++;
+      } while (nWord < nWords);
+    }
 
     return 0;
 }
