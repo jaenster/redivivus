@@ -14320,7 +14320,7 @@ constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN = 14;
 constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_COUNT = 15;
 }
 
-typedef uint32_t eD2TradeState;
+typedef int32_t eD2TradeState;
 namespace eD2TradeState_ns {
 constexpr eD2TradeState TRADESTATE_NONE = 0;
 constexpr eD2TradeState TRADESTATE_INIT_SIDE_A = 1;

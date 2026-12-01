@@ -562,32 +562,32 @@ void __fastcall DRLGROOMEX_FindReplaceAndFreeSub00ForBothRoomEx(D2PoolManagerStr
 
 // Sorting comparator: compares orths by direction first, then by coordinate for that direction.
 // 1.14d mac: 00150844
-BOOL __fastcall DRLGORTH_CompareByDirectionAndCoord(D2DrlgOrthStrc * pOrth1, D2DrlgOrthStrc * pOrth2) {
-    eDrlgDirection eDir1 = pOrth1->neDrlgDirection;
-    if ((int)pOrth2->neDrlgDirection > (int)eDir1) {
+static BOOL DRLGORTH_CompareByDirectionAndCoord(D2DrlgOrthStrc * pOrthOther, D2DrlgOrthStrc * pOrthNew) {
+    if ((int)pOrthOther->neDrlgDirection > (int)pOrthNew->neDrlgDirection) {
       return 1;
     }
-    if (pOrth2->neDrlgDirection == eDir1) {
-      switch (eDir1) {
+    if (pOrthOther->neDrlgDirection == pOrthNew->neDrlgDirection) {
+      switch (pOrthNew->neDrlgDirection) {
         case DIRECTION_SOUTHEAST:
-          if (pOrth2->psCoordinatesAndSize->WorldPosition.y > pOrth1->psCoordinatesAndSize->WorldPosition.y) {
+          if (pOrthOther->psCoordinatesAndSize->WorldPosition.y > pOrthNew->psCoordinatesAndSize->WorldPosition.y) {
             return 1;
           }
-        break;
+          break;
         case DIRECTION_NORTHEAST:
-          if (pOrth2->psCoordinatesAndSize->WorldPosition.x < pOrth1->psCoordinatesAndSize->WorldPosition.x) {
+          if (pOrthOther->psCoordinatesAndSize->WorldPosition.x < pOrthNew->psCoordinatesAndSize->WorldPosition.x) {
             return 1;
           }
-        break;
+          break;
         case DIRECTION_SOUTHWEST:
-          if (pOrth2->psCoordinatesAndSize->WorldPosition.y < pOrth1->psCoordinatesAndSize->WorldPosition.y) {
+          if (pOrthOther->psCoordinatesAndSize->WorldPosition.y < pOrthNew->psCoordinatesAndSize->WorldPosition.y) {
             return 1;
           }
-        break;
+          break;
         case DIRECTION_NORTHWEST:
-          if (pOrth2->psCoordinatesAndSize->WorldPosition.x > pOrth1->psCoordinatesAndSize->WorldPosition.x) {
+          if (pOrthOther->psCoordinatesAndSize->WorldPosition.x > pOrthNew->psCoordinatesAndSize->WorldPosition.x) {
             return 1;
           }
+          break;
       }
     }
 
@@ -595,33 +595,27 @@ BOOL __fastcall DRLGORTH_CompareByDirectionAndCoord(D2DrlgOrthStrc * pOrth1, D2D
 }
 
 static void __stdcall DRLGORTH_InsertSorted(D2DrlgOrthStrc * * pRoomEx, D2DrlgOrthStrc * pOrth) {
-    BOOL bShouldInsertBefore;
-    D2DrlgOrthStrc* pOrthPrev = *pRoomEx;
-    if (!pOrthPrev) {
+    if (!*pRoomEx) {
       *pRoomEx = pOrth;
       return;
     }
 
-    D2DrlgOrthStrc* pOrthNext = pOrthPrev->pNext;
+    D2DrlgOrthStrc* pOrthNext = (*pRoomEx)->pNext;
+    D2DrlgOrthStrc* pOrthPrev = *pRoomEx;
     if (!pOrthNext) {
-      bShouldInsertBefore = DRLGORTH_CompareByDirectionAndCoord(pOrth, pOrthPrev);
-      if (bShouldInsertBefore) {
-        pOrth->pNext = pOrthPrev;
+      if (DRLGORTH_CompareByDirectionAndCoord(pOrthPrev, pOrth)) {
+        pOrth->pNext = *pRoomEx;
         *pRoomEx = pOrth;
         return;
       }
     } else {
-      D2DrlgOrthStrc* pOrthIter;
       do {
-        pOrthIter = pOrthNext;
-        bShouldInsertBefore = DRLGORTH_CompareByDirectionAndCoord(pOrth, pOrthIter);
-        pOrthNext = pOrthIter;
-        if (bShouldInsertBefore) {
+        if (DRLGORTH_CompareByDirectionAndCoord(pOrthNext, pOrth)) {
           break;
         }
 
-        pOrthNext = pOrthIter->pNext;
-        pOrthPrev = pOrthIter;
+        pOrthPrev = pOrthNext;
+        pOrthNext = pOrthNext->pNext;
       } while (pOrthNext);
     }
 

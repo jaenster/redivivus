@@ -159,7 +159,6 @@ extern unsigned int nTxtMonModeSize;
 } // namespace D2Common::DATATBLS::TokTbls
 namespace D2Common::Drlg {
 extern uint8_t gaWallNeighborOrientTable[256];
-extern unsigned int gdwDrlgLevelPlacementFlags;
 } // namespace D2Common::Drlg
 namespace D2Common::Drlg::DrlgGrid {
 extern fpFlagOperations apFlagOperations[6];

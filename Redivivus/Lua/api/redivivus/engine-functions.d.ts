@@ -2196,7 +2196,7 @@ export interface NS_D2Client_GAME_Wall2<T extends Tier> {
     readonly "WALL2_InsertUnitShadowDraw": EngineFunction<(this: void, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => void>;
     readonly "WALL2_IsInDrawGrid": EngineFunction<(this: void, nX: number, nY: number, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => number>;
     readonly "WALL2_IsTileOccludingPlayer": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
-    readonly "WALL2_OnAllocGameView_NoOp": EngineFunction<(this: void) => void>;
+    readonly "WALL2_OnAllocGameView_NoOp": EngineFunction<(this: void, pPalPointerTable: P<T, "uint8_t"> | undefined, pPalByteTable32x16: P<T, "uint8_t"> | undefined) => void>;
     readonly "WALL2_OnAllocGameView_NoOp_Unref_004ddde0": EngineFunction<(this: void) => void>;
     readonly "WALL2_OnAllocGameView_NoOp_Unref_004df920": EngineFunction<(this: void) => void>;
     readonly "WALL2_OnAllocGameView_NoOp_Unref_004df930": EngineFunction<(this: void) => void>;
@@ -6090,7 +6090,7 @@ export interface NS_D2Common_Drlg_DrlgRoom<T extends Tier> {
     readonly "DRLGCOORDS_IsPointInside": EngineFunction<(this: void, pDrlgCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "DRLGCOORDS_IsWithinDistance": EngineFunction<(this: void, pCoords: P<T, "D2DrlgCoordsStrc"> | undefined, pCoords2: P<T, "D2DrlgCoordsStrc"> | undefined, nSize: number, nX: P<T, "int"> | undefined, nY: P<T, "int"> | undefined) => number>;
     readonly "DRLGLEVEL_GetWarpsIdIfExistsAndSetup": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nIdIndex: number, nDirection: number) => P<T, "D2LvlWarpTxt"> | undefined>;
-    readonly "DRLGORTH_CompareByDirectionAndCoord": EngineFunction<(this: void, pOrth1: P<T, "D2DrlgOrthStrc"> | undefined, pOrth2: P<T, "D2DrlgOrthStrc"> | undefined) => number>;
+    readonly "DRLGORTH_CompareByDirectionAndCoord": EngineFunction<(this: void, pOrthOther: P<T, "D2DrlgOrthStrc"> | undefined, pOrthNew: P<T, "D2DrlgOrthStrc"> | undefined) => number>;
     readonly "DRLGORTH_InsertSorted": EngineFunction<(this: void, pRoomEx: P<T, "D2DrlgOrthStrc"> | undefined, pOrth: P<T, "D2DrlgOrthStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_AllocNodesForBothRoomEx": EngineFunction<(this: void, pRoomExA: P<T, "D2RoomExStrc"> | undefined, pRoomExB: P<T, "D2RoomExStrc"> | undefined, eDirection: number) => void>;
     readonly "DRLGROOMEX_AllocNodesFromRoomExToRoomEx": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pDrlgRoomEx2: P<T, "D2RoomExStrc"> | undefined, neDrlgDirection: number) => void>;
@@ -12491,7 +12491,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_SetUnitToLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTargetLevel: number) => void>;
     readonly "DAMAGE_ShouldSkipHitRecovery": EngineFunction<(this: void, pUnit: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, nHitClass: number) => number>;
     readonly "EXPERIENCE_ApplyLevelDiffPenaulty": EngineFunction<(this: void, nDefenderLevel: number, nExperience: number, nAttackerLevel: number) => number>;
-    readonly "ExperienceLoopOverPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPartyExp: P<T, "D2PartyExperienceStrc"> | undefined) => number>;
+    readonly "ExperienceLoopOverPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPartyExp: P<T, "D2PartyExperienceStrc"> | undefined) => void>;
     readonly "FreeCombat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SERVER_CalculateExperienceForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPlayerLevel: number, pUnit: U<T> | undefined, nKillerLevel: number, baseExperience: number) => number>;
     readonly "SERVER_GetHitCalculation": EngineFunction<(this: void, pGameIn: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
@@ -12969,7 +12969,7 @@ export interface NS_D2Lang_Unicode_UNISYS<T extends Tier> {
     readonly "UNICODE_CheckTrailingPunctuation": EngineFunction<(this: void, szSourceFile: P<T, "char"> | undefined, pwChar: P<T, "uint16_t"> | undefined) => boolean>;
     readonly "UNICODE_CompareKamapEntry": EngineFunction<(this: void, pKey: P<T, "LPCVOID"> | undefined, pEntry: P<T, "LPCVOID"> | undefined) => number>;
     readonly "UNICODE_CompareWideStringsN": EngineFunction<(this: void, wszFirst: P<T, "uint16_t"> | undefined, wszSecond: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
-    readonly "UNICODE_CompareWideStringsNNoCase": EngineFunction<(this: void, pwszText1: P<T, "uint16_t"> | undefined, pwszText2: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
+    readonly "UNICODE_CompareWideStringsNNoCase": EngineFunction<(this: void, pwszText1: P<T, "UnicodeChar"> | undefined, pwszText2: P<T, "UnicodeChar"> | undefined, nMaxChars: number) => number>;
     readonly "UNICODE_CompareWideStringsNoCase": EngineFunction<(this: void, pwszText1: P<T, "uint16_t"> | undefined, pwszText2: P<T, "uint16_t"> | undefined) => number>;
     readonly "UNICODE_ConvertMultiByteToWide": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, szSource: P<T, "uint8_t"> | undefined, nSize: number) => P<T, "uint16_t"> | undefined>;
     readonly "UNICODE_ConvertWideToMultiByte": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, wszSource: P<T, "uint16_t"> | undefined, nSize: number) => P<T, "char"> | undefined>;

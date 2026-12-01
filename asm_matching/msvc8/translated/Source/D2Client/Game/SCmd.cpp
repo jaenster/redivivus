@@ -1138,8 +1138,8 @@ static D2NET_CLIENT_D2GS_ServerToClient NET_D2GS_CLIENT_INCOMING[175] = {
     }
 }; D2_STATIC_GUARD(NET_D2GS_CLIENT_INCOMING, "NET_D2GS_CLIENT_INCOMING");
 namespace D2Game { namespace Save {
-uint8_t * pRawSaveBuffer = 0; D2_GLOBAL_GUARD(pRawSaveBuffer, "D2Game::Save::pRawSaveBuffer");
-uint32_t nRawSaveBufferSize = 0; D2_GLOBAL_GUARD(nRawSaveBufferSize, "D2Game::Save::nRawSaveBufferSize");
+static uint8_t * pRawSaveBuffer = 0; D2_STATIC_GUARD(pRawSaveBuffer, "D2Game::Save::pRawSaveBuffer");
+static uint32_t nRawSaveBufferSize = 0; D2_STATIC_GUARD(nRawSaveBufferSize, "D2Game::Save::nRawSaveBufferSize");
 }} // namespace D2Game::Save
 static int nD2PacketsClientBufferSize = 0; D2_STATIC_GUARD(nD2PacketsClientBufferSize, "nD2PacketsClientBufferSize");
 

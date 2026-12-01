@@ -715,14 +715,14 @@ D2GameViewStrc * __stdcall AllocGameView() {
 
       pGameView = D2_NEW_AT(D2GameViewStrc, ".\\GAME\\View.cpp", 0x11d);
       /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameView->pView, 0, 0, 0, 0);
-      pPalByteTable16x32 = gpViewPalByteTable16x32;
-      pPalByteTable32x16 = gpViewPalByteTable32x16;
       pPalPointerTable = gpViewPalPointerTable32x8;
+      pPalByteTable32x16 = gpViewPalByteTable32x16;
+      pPalByteTable16x32 = gpViewPalByteTable16x32;
       pGameView->nFlags = 0;
       pGameView->pPalPointerTable32x8 = pPalPointerTable;
       pGameView->pPalByteTable32x16 = pPalByteTable32x16;
       pGameView->pPalByteTable16x32 = pPalByteTable16x32;
-      Wall2::WALL2_OnAllocGameView_NoOp();
+      Wall2::WALL2_OnAllocGameView_NoOp(pPalPointerTable, pPalByteTable32x16);
       Wall2::ResetWall2Data(pGameView);
       pGameView->nFlags |= 1;
       gnLastLightmapUpdateFrame = 0;

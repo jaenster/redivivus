@@ -13,7 +13,3 @@
 
 #include "Source/D2Headers/d2_platform.h"
 
-namespace D2Game { namespace Save {
-extern uint8_t * pRawSaveBuffer;
-extern uint32_t nRawSaveBufferSize;
-}} // namespace D2Game::Save

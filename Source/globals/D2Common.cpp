@@ -647,12 +647,6 @@ uint8_t gaWallNeighborOrientTable[256] = {
     0x1
 }; D2_GLOBAL_GUARD(gaWallNeighborOrientTable, "D2Common::Drlg::gaWallNeighborOrientTable");
 
-// =============================================================================
-// Initialized scalars
-// =============================================================================
-
-unsigned int gdwDrlgLevelPlacementFlags = {}; D2_GLOBAL_GUARD(gdwDrlgLevelPlacementFlags, "D2Common::Drlg::gdwDrlgLevelPlacementFlags");
-
 } // namespace D2Common::Drlg
 
 namespace Define_the_symbol__ATL_MIXED {

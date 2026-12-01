@@ -250,6 +250,22 @@ void __fastcall FreeRoomCollisionGrid(D2PoolManagerStrc * pMemory, D2RoomStrc * 
 }
 
 // 1.14d mac: 001360df
+// COLLISN_CheckCellMask_RegArgs as COLLISION_FindFreeCoordSpiral (0064e840) expands it. The
+// out-of-line copy keeps its own body: routing it through this twin changes its code.
+static inline eCollisionFlags COLLISN_CheckCellMaskInline(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    if (!pBetterRoom) {
+      return COLLISION_INVALID;
+    }
+
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    if (pCollisionMap && pCollisionMap->pMapStart) {
+      return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & (eCollisionFlags)eCollisionFlag;
+    }
+
+    return COLLISION_INVALID;
+}
+
 static eCollisionFlags __stdcall COLLISN_CheckCellMask_RegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
     if (!pBetterRoom) {
@@ -815,6 +831,21 @@ static int32_t __stdcall CheckCollision_BlockPlayer_BoundingBox1(D2RoomStrc * pR
 }
 
 // 1.14d mac: 00136388
+// CheckCollision_Vector as COLLISION_FindFreeCoordSpiral (0064e840) expands it, the cell test
+// expanded too. The export keeps calling the out-of-line cell test, as the original's does.
+static inline eCollisionFlags CheckCollision_VectorInline(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
+    if ((int)nVectorX <= 1 && (int)nVectorY <= 1) {
+      return COLLISN_CheckCellMaskInline(pRoom, nX, nY, eCollisionFlag);
+    }
+
+    D2BoundingBoxStrc bboxFromVector;
+    bboxFromVector.nLeft = nX - (nVectorX >> 1);
+    bboxFromVector.nRight = bboxFromVector.nLeft - 1 + nVectorX;
+    bboxFromVector.nBottom = nY - (nVectorY >> 1);
+    bboxFromVector.nTop = bboxFromVector.nBottom - 1 + nVectorY;
+    return CheckCollision_BoundingBox(pRoom, &bboxFromVector, eCollisionFlag);
+}
+
 eCollisionFlags __stdcall CheckCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
     eCollisionFlags eBBoxCollisionResult;
     D2BoundingBoxStrc bboxFromVector;
@@ -1070,32 +1101,13 @@ void __stdcall AddCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, u
 // Finds the nearest passable tile to a desired position for a unit of given size, minimizing distance from the origin. Takes pPoint (in/out: desired position, overwritten with the chosen free tile), an optional pFieldCoords path-source for line-of-fire/path validation, the unit footprint size, and collision masks. First tests the exact spot (room resolved via DRLGROOM_FindBetterNearbyRoom + CheckCollision_BlockAll_Width, optionally FIELDTBLS_TracePathCheckCollision for a clear path); if free, returns its room. Otherwise spirals outward in expanding square rings (step nPosIncrementValue, up to nMaxDistance) testing each candidate tile, keeping the one with the smallest manhattan distance to the origin that is collision-free (and path-clear when pFieldCoords given), writing it back into pPoint. Returns the containing room of the chosen tile, or NULL if none found (unless bAllowNeighboorRooms, which returns a fallback nearby room). Halts via Fog error if pPoint is NULL or the field-path alloc fails. Used to place spawned units/items on valid ground.
 // 1.14d mac: 001383a6
 D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms, int32_t nMaxDistance, int32_t nPosIncrementValue) {
-    eCollisionFlags eCollisionCheck;
-    D2RoomStrc* pFoundRoom;
-    BOOL nAbsDeltaX;
-    int iVar1;
-    int nDistX;
-    int nXRight;
-    int nYLow;
-    int nIterY;
-    int nIterX;
-    int nXLeft;
-    int nDeltaYMirror;
-    int nDeltaY;
-    int nDeltaX;
-    int nDeltaXMirror;
-    int nStepNeg;
-    int nStepPos;
-    int nSearchRadius;
-    int nYTop;
     if (!pPoint) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x726);
       exit(-1);
     }
 
-    int nStartY = pPoint->y;
-    int nStartX = pPoint->x;
-    POINT* pFieldPath = 0;
+    const POINT tStart = *pPoint;
+    POINT* pFieldPath = nullptr;
     if (pFieldCoords) {
       pFieldPath = DATATBLS::FieldTbls::FIELDTBLS_AllocPoint();
       if (!pFieldPath) {
@@ -1107,10 +1119,8 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
     }
 
     pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
-    if (pRoom) {
-      eCollisionFlags eCollisionResult;
-      eCollisionResult = CheckCollision_BlockAll_Width(pRoom, pPoint->x, pPoint->y, nUnitSize, eCollisionFlag);
-      if (eCollisionResult == COLBIT_NONE && (!pFieldCoords || (nAbsDeltaX = DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pRoom, pPoint->x, pPoint->y, eCollisionFlagField) , !nAbsDeltaX))) {
+    if (pRoom && !CheckCollision_BlockAll_Width(pRoom, pPoint->x, pPoint->y, nUnitSize, eCollisionFlag)) {
+      if (!pFieldCoords || !DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pRoom, pPoint->x, pPoint->y, eCollisionFlagField)) {
         if (pFieldPath) {
           DATATBLS::FieldTbls::FIELDTBLS_FreePoint(pFieldPath);
         }
@@ -1120,125 +1130,67 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
     }
 
     int nBestDist = -1;
-    if (nMaxDistance > 1) {
-      nYTop = nStartY + 1;
-      nYLow = nStartY - 1;
-      nStepNeg = -2;
-      nStepPos = 2;
-      nSearchRadius = 1;
-      nXRight = nStartX;
-      nXLeft = nStartX;
-      do {
-        nBestDist = -1;
-        if (nYLow <= nYTop) {
-          nDeltaY = -nStartX - 1 + nXLeft;
-          nDeltaYMirror = nSearchRadius;
-          nIterY = nYLow;
-          do {
-            nIterX = nXLeft - 1;
-            if (nIterX <= nXRight + 1) {
-              nDeltaX = nIterX - nStartX;
-              nDeltaXMirror = nStartX - nIterX;
-              do {
-                pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nIterX, nIterY);
-                if (pFoundRoom) {
-                  eCollisionCheck = CheckCollision_BlockAll_Width(pFoundRoom, nIterX, nIterY, nUnitSize, eCollisionFlag);
-                  pRoom = pFoundRoom;
-                  if (eCollisionCheck == COLLIDE_NONE && (!pFieldCoords || (nAbsDeltaX = DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pFoundRoom, nIterX, nIterY, eCollisionFlagField) , !nAbsDeltaX))) {
-                    nDistX = nDeltaX;
-                    if (nDeltaX < 0) {
-                      nDistX = nDeltaXMirror;
-                    }
-
-                    iVar1 = nDeltaY;
-                    if (nDeltaY < 0) {
-                      iVar1 = nDeltaYMirror;
-                    }
-                    if (nBestDist == -1 || iVar1 + nDistX < nBestDist) {
-                      pPoint->x = nIterX;
-                      pPoint->y = nIterY;
-                      nBestDist = iVar1 + nDistX;
-                    }
-                  }
-                }
-
-                nDeltaX += nStepPos;
-                nDeltaXMirror += nStepNeg;
-                nIterX += nStepPos;
-              } while (nIterX <= nXRight + 1);
+    for (int nRing = 1; nRing < nMaxDistance; nRing += nPosIncrementValue) {
+      nBestDist = -1;
+      for (int nY = tStart.y - nRing; nY <= tStart.y + nRing; nY += nPosIncrementValue) {
+        for (int nX = tStart.x - nRing; nX <= tStart.x + nRing; nX += 2 * nRing) {
+          D2RoomStrc* pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+          if (pFoundRoom) {
+            pRoom = pFoundRoom;
+            if (!CheckCollision_BlockAll_Width(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
+              && (!pFieldCoords || !DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
+              int nDistX = nX - tStart.x < 0 ? -(nX - tStart.x) : nX - tStart.x;
+              int nDistY = nY - tStart.y;
+              if (nDistY < 0) {
+                nDistY = -nDistY;
+              }
+              int nDist = nDistX + nDistY;
+              if (nBestDist == -1 || nDist < nBestDist) {
+                pPoint->x = nX;
+                pPoint->y = nY;
+                nBestDist = nDist;
+              }
             }
-
-            nDeltaY += nPosIncrementValue;
-            nDeltaYMirror -= nPosIncrementValue;
-            nIterY += nPosIncrementValue;
-          } while (nIterY <= nYTop);
+          }
         }
-        if (nXLeft <= nXRight) {
-          nDeltaX = -nStartX + nXLeft;
-          nDeltaXMirror = nSearchRadius - 1;
-          nIterY = nXLeft;
-          do {
-            if (nYLow <= nYTop) {
-              nDeltaY = nYLow - nStartY;
-              nDeltaYMirror = nStartY - nYLow;
-              nIterX = nYLow;
-              do {
-                pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nIterY, nIterX);
-                if (pFoundRoom) {
-                  eCollisionCheck = CheckCollision_BlockAll_Width(pFoundRoom, nIterY, nIterX, nUnitSize, eCollisionFlag);
-                  pRoom = pFoundRoom;
-                  if (eCollisionCheck == COLLIDE_NONE && (!pFieldCoords || (nAbsDeltaX = DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pFoundRoom, nIterY, nIterX, eCollisionFlagField) , !nAbsDeltaX))) {
-                    nDistX = nDeltaX;
-                    if (nDeltaX < 0) {
-                      nDistX = nDeltaXMirror;
-                    }
+      }
 
-                    iVar1 = nDeltaY;
-                    if (nDeltaY < 0) {
-                      iVar1 = nDeltaYMirror;
-                    }
-                    if (nBestDist == -1 || iVar1 + nDistX < nBestDist) {
-                      pPoint->x = nIterY;
-                      pPoint->y = nIterX;
-                      nBestDist = iVar1 + nDistX;
-                    }
-                  }
-                }
-
-                nDeltaYMirror += nStepNeg;
-                nDeltaY += nStepPos;
-                nIterX += nStepPos;
-              } while (nIterX <= nYTop);
+      for (int nX = tStart.x - nRing + 1; nX <= tStart.x + nRing - 1; nX += nPosIncrementValue) {
+        for (int nY = tStart.y - nRing; nY <= tStart.y + nRing; nY += 2 * nRing) {
+          D2RoomStrc* pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+          if (pFoundRoom) {
+            pRoom = pFoundRoom;
+            if (!CheckCollision_BlockAll_Width(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
+              && (!pFieldCoords || !DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
+              int nDistX = nX - tStart.x;
+              if (nDistX < 0) {
+                nDistX = -nDistX;
+              }
+              int nDist = nDistX + (nY - tStart.y < 0 ? -(nY - tStart.y) : nY - tStart.y);
+              if (nBestDist == -1 || nDist < nBestDist) {
+                pPoint->x = nX;
+                pPoint->y = nY;
+                nBestDist = nDist;
+              }
             }
-
-            nDeltaX += nPosIncrementValue;
-            nDeltaXMirror -= nPosIncrementValue;
-            nIterY += nPosIncrementValue;
-          } while (nIterY <= nXRight);
+          }
         }
-        if (nBestDist != -1) {
-          break;
-        }
+      }
 
-        nSearchRadius += nPosIncrementValue;
-        nYTop += nPosIncrementValue;
-        nXLeft += -nPosIncrementValue;
-        nYLow += -nPosIncrementValue;
-        nStepPos += nPosIncrementValue * 2;
-        nStepNeg += nPosIncrementValue * -2;
-        nXRight += nPosIncrementValue;
-      } while (1 - nStartX + nXRight < nMaxDistance);
+      if (nBestDist != -1) {
+        break;
+      }
     }
+
     if (pFieldPath) {
       DATATBLS::FieldTbls::FIELDTBLS_FreePoint(pFieldPath);
     }
+
     if (nBestDist != -1) {
-      pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
-      return pFoundRoom;
+      return DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
     }
     if (bAllowNeighboorRooms) {
-      pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
-      return pFoundRoom;
+      return DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
     }
 
     return nullptr;
@@ -1558,99 +1510,38 @@ D2RoomStrc * __stdcall GetFreeCoordinates_WithFieldCoords(D2RoomStrc * pRoom, PO
 // COLLISION_FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and SERVER_SpawnMonsterInternal to place units at valid locations.
 // 1.14d mac: 00138aeb
 void __fastcall COLLISION_FindFreeCoordSpiral(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, D2RoomStrc * * ppRoom) {
-    eCollisionFlags eCollisionResult;
-    D2RoomStrc* pRoomForX;
-    uint32_t nCheckSize;
-    D2RoomStrc* pCollisionRoom;
-    D2RoomCollisionGridStrc* pCollisionGrid;
-    int nCandidateX;
-    int nCheckX;
+    POINT tCenter;
+    tCenter.x = pPoint->x;
+    tCenter.y = pPoint->y;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    D2BoundingBoxStrc sBoundingBox;
-    int nTestY;
-    int nOffsetY;
-    int nTestX;
-    int nOffsetX;
-    D2RoomStrc* pRoomForY;
-    LONG nOrigX = pPoint->x;
-    LONG nOrigY = pPoint->y;
-    POINT* pOrigPoint = pPoint;
-    D2RoomStrc* pCurrentRoom = pRoom;
     DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    int32_t nRadiusPos = 1;
-    int32_t nRadiusNeg = -1;
-    do {
-      int nCheckY;
-      nCheckY = nRadiusNeg;
-      if (nRadiusNeg < nRadiusPos) {
-        nCheckX = nRadiusNeg + nOrigY;
-        nOffsetY = nRadiusNeg;
-        do {
-          pRoomForY = pCurrentRoom;
-          pPoint->y = nCheckX;
-          nTestY = nCheckX;
-          if (nCheckX < sRoomCoords.dwYStart || nCheckX >= sRoomCoords.dwYSize + sRoomCoords.dwYStart) {
-            pRoomForY = DRLGROOM_FindBetterNearbyRoom(pCurrentRoom, pPoint->x, nCheckX);
-            nCheckY = nRadiusNeg;
+    for (int nRadius = 1; nRadius < 50; ++nRadius) {
+      for (int nOffsetY = -nRadius; nOffsetY < nRadius; nOffsetY += 2) {
+        D2RoomStrc* pRowRoom = pRoom;
+        pPoint->y = nOffsetY + tCenter.y;
+        if (pPoint->y < sRoomCoords.dwYStart || pPoint->y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
+          pRowRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+        }
+
+        if (pRowRoom) {
+          for (int nOffsetX = -nRadius; nOffsetX < nRadius; nOffsetX += 2) {
+            D2RoomStrc* pTestRoom = pRowRoom;
+            DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRowRoom, &sRoomCoords);
+            pPoint->x = nOffsetX + tCenter.x;
+            if (pPoint->x < sRoomCoords.dwXStart || pPoint->x >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
+              pTestRoom = DRLGROOM_FindBetterNearbyRoom(pRowRoom, pPoint->x, pPoint->y);
+            }
+
+            if (pTestRoom && !CheckCollision_VectorInline(pTestRoom, pPoint->x, pPoint->y, nUnitSize + 2, nUnitSize + 2, eCollisionFlag)) {
+              *ppRoom = pTestRoom;
+              return;
+            }
           }
-          if (pRoomForY) {
-            nCandidateX = nCheckY + nOrigX;
-            nOffsetX = nCheckY;
-            do {
-              pRoomForX = pRoomForY;
-              nTestX = nCandidateX;
-              DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoomForY, &sRoomCoords);
-              pPoint->x = nCandidateX;
-              if (nCandidateX < sRoomCoords.dwXStart || nCandidateX >= sRoomCoords.dwXSize + sRoomCoords.dwXStart) {
-                pRoomForX = DRLGROOM_FindBetterNearbyRoom(pRoomForY, nCandidateX, pPoint->y);
-              }
-              if (pRoomForX) {
-                nCheckY = pPoint->y;
-                nCheckX = pPoint->x;
-                nCheckSize = nUnitSize + 2;
-                if ((int)nCheckSize <= 1) {
-                  pCollisionRoom = DRLGROOM_FindBetterNearbyRoom(pRoomForX, nCheckX, nCheckY);
-                  if (!pCollisionRoom || (pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pCollisionRoom) , !pCollisionGrid) || !pCollisionGrid->pMapStart) {
-                    eCollisionResult = COLBIT_BLANK | COLBIT_MISSILE_BARRIER | COLBIT_VISIBLE | COLBIT_WALL;
-                  } else {
-                    eCollisionResult = pCollisionGrid->pMapStart[(nCheckY - pCollisionGrid->sCoords.dwYStart) * pCollisionGrid->sCoords.dwXSize - pCollisionGrid->sCoords.dwXStart + nCheckX] & (eCollisionFlags)eCollisionFlag;
-                  }
-                } else {
-                  sBoundingBox.nLeft = nCheckX - (nCheckSize >> 1);
-                  sBoundingBox.nRight = sBoundingBox.nLeft - 1 + nCheckSize;
-                  sBoundingBox.nBottom = nCheckY - (nCheckSize >> 1);
-                  sBoundingBox.nTop = sBoundingBox.nBottom - 1 + nCheckSize;
-                  eCollisionResult = CheckCollision_BoundingBox(pRoomForX, &sBoundingBox, eCollisionFlag);
-                }
-
-                nCandidateX = nTestX;
-                pPoint = pOrigPoint;
-                if (eCollisionResult == COLBIT_NONE) {
-                  *ppRoom = pRoomForX;
-                  return;
-                }
-              }
-
-              nOffsetX += 2;
-              nCandidateX += 2;
-              nCheckY = nRadiusNeg;
-              nCheckX = nTestY;
-              nTestX = nCandidateX;
-            } while (nOffsetX < nRadiusPos);
-          }
-
-          nOffsetY += 2;
-          nCheckX += 2;
-        } while (nOffsetY < nRadiusPos);
+        }
       }
+    }
 
-      nRadiusNeg = nCheckY - 1;
-      nRadiusPos++;
-      if (nRadiusNeg <= -0x32) {
-        *ppRoom = 0;
-        return;
-      }
-    } while (true);
+    *ppRoom = nullptr;
 }
 
 // 1.14d mac: 00136fd4
@@ -1734,6 +1625,7 @@ void __stdcall RemoveCollision_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY,
 
     switch (nWidth) {
       case COLLISION_UNIT_SIZE_NONE:
+        return;
       case COLLISION_UNIT_SIZE_POINT:
         COLLISN_ClearCellMask(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
         return;
