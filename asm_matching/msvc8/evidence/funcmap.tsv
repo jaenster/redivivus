@@ -6853,6 +6853,7 @@ start	end	name	tu	symbol	method	detail
 00523020	00523057	Bnclient::_net_sid::NET_SID_CLIENT_CalculateAlignedBufferSize	Source/Bnclient/grid	?NET_SID_CLIENT_CalculateAlignedBufferSize@_net_sid@Bnclient@@YIHI@Z	sourcemap	sourcemap grid.cpp.map
 00523060	00523279	Bnclient::_net_sid::NET_SID_CLIENT_EncodeBuffer	Source/Bnclient/grid	?NET_SID_CLIENT_EncodeBuffer@_net_sid@Bnclient@@YIXPAIIHPAD@Z	sourcemap	sourcemap grid.cpp.map
 005232b0	0052334c	Bnclient::_net_sid::NET_SID_CLIENT_DecodeAndValidateBuffer	Source/Bnclient/grid	?NET_SID_CLIENT_DecodeAndValidateBuffer@_net_sid@Bnclient@@YAHPAHI@Z	sourcemap	sourcemap grid.cpp.map
+00523420	00523471	Bnclient::_net_sid::NET_SID_CLIENT_FreeKeyStrings	Source/Bnclient/grid	?NET_SID_CLIENT_FreeKeyStrings@_net_sid@Bnclient@@YAXPAD0@Z	sourcemap	sourcemap grid.cpp.map
 00523480	005234ca	Bnclient::_net_sid::NET_SID_CLIENT_LoadAndDecodeCDKeyFile	Source/Bnclient/grid	?NET_SID_CLIENT_LoadAndDecodeCDKeyFile@_net_sid@Bnclient@@YAPAIPAIPAK@Z	sourcemap	sourcemap grid.cpp.map
 005234d0	005239b9	Bnclient::_net_sid::DecodeAndLoadKeys	Source/Bnclient/grid	?DecodeAndLoadKeys@_net_sid@Bnclient@@YGXXZ	sourcemap	sourcemap grid.cpp.map
 005239c0	005239f3	Bnclient::_net_sid::FreeKeys	Source/Bnclient/grid	?FreeKeys@_net_sid@Bnclient@@YGXXZ	sourcemap	sourcemap grid.cpp.map
@@ -6866,6 +6867,7 @@ start	end	name	tu	symbol	method	detail
 005241c0	005241f6	Bnclient::_net_sid::NET_SID_CLIENT_GetSHAState	Source/Bnclient/grid	?NET_SID_CLIENT_GetSHAState@_net_sid@Bnclient@@YIXHPAI@Z	sourcemap	sourcemap grid.cpp.map
 00524200	00524277	Bnclient::_net_sid::NET_SID_CLIENT_SHA1Compress	Source/Bnclient/grid	?NET_SID_CLIENT_SHA1Compress@_net_sid@Bnclient@@YIXHPAI0@Z	sourcemap	sourcemap grid.cpp.map
 00524280	005242b5	Bnclient::_net_sid::NET_SID_CLIENT_InitSHAContext	Source/Bnclient/grid	?NET_SID_CLIENT_InitSHAContext@_net_sid@Bnclient@@YIXH@Z	sourcemap	sourcemap grid.cpp.map
+005242c0	005242f0	Bnclient::_net_sid::NET_SID_CLIENT_IDEAMul	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAMul@_net_sid@Bnclient@@YIIII@Z	sourcemap	sourcemap grid.cpp.map
 005242f0	00524357	Bnclient::_net_sid::NET_SID_CLIENT_IDEAMultInverse	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAMultInverse@_net_sid@Bnclient@@YIII@Z	sourcemap	sourcemap grid.cpp.map
 00524360	005243dd	Bnclient::_net_sid::NET_SID_CLIENT_IDEAExpandKey	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAExpandKey@_net_sid@Bnclient@@YIXPAG0@Z	sourcemap	sourcemap grid.cpp.map
 005243e0	0052453d	Bnclient::_net_sid::NET_SID_CLIENT_IDEAInvertKey	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAInvertKey@_net_sid@Bnclient@@YIXPAG0@Z	sourcemap	sourcemap grid.cpp.map
