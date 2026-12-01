@@ -838,24 +838,23 @@ int32_t __fastcall RENDERER_D3D_CreateSystemMemoryTexture(IDirectDrawSurface7 * 
 }
 
 void __stdcall RENDERER_D3D_ClearBackbuffer() {
-    DDSURFACEDESC2 ddSurfDescSize;
-    IDirectDrawSurface7* pTargetSurface = g_pD3DSurfaceBackbuffer;
-    if (D3DSurfaceSecondary) {
-      pTargetSurface = D3DSurfaceSecondary;
-    }
-
-    ddSurfDescSize.dwSize = sizeof(ddSurfDescSize);
-    memset(&ddSurfDescSize.dwFlags, 0, sizeof(ddSurfDescSize) - sizeof(ddSurfDescSize.dwSize));
-    DWORD nResult = pTargetSurface->Lock(nullptr, &ddSurfDescSize, 0x21, nullptr);
-    int nRowsLeft = RENDERER_nWindowHeight;
+    IDirectDrawSurface7* pTargetSurface = D3DSurfaceSecondary ? D3DSurfaceSecondary : g_pD3DSurfaceBackbuffer;
+    DDSURFACEDESC2 tSurfaceDesc;
+    tSurfaceDesc.dwSize = sizeof(tSurfaceDesc);
+    memset(&tSurfaceDesc.dwFlags, 0, sizeof(tSurfaceDesc) - sizeof(tSurfaceDesc.dwSize));
+    const DWORD nResult = pTargetSurface->Lock(nullptr, &tSurfaceDesc, 0x21, nullptr);
     if (nResult) {
       DIRECTD3D_LogError("Failed to lock render surface for clear", nResult);
       return;
     }
 
-    for (; nRowsLeft; nRowsLeft--) {
-      memset(ddSurfDescSize.lpSurface, 0, ddSurfDescSize.lPitch);
-      ddSurfDescSize.lpSurface = (void*)((char*)ddSurfDescSize.lpSurface + ddSurfDescSize.lPitch);
+    int nRowsLeft = RENDERER_nWindowHeight;
+    const int nPitch = tSurfaceDesc.lPitch;
+    uint8_t* pRow = (uint8_t*)tSurfaceDesc.lpSurface;
+    while (nRowsLeft) {
+      --nRowsLeft;
+      memset(pRow, 0, nPitch);
+      pRow += nPitch;
     }
 
     pTargetSurface->Unlock(nullptr);
