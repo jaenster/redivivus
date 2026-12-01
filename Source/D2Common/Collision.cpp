@@ -563,4 +563,6 @@ uint32_t Unreferenced_0064c8f0() {
     return 0;
 }
 
+static void * keep_006419a0 = (0 ? (COLLISION_IsUnitTargetable(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+
 } // namespace D2Common::Collision

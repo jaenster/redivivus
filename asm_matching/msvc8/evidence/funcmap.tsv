@@ -11952,6 +11952,7 @@ start	end	name	tu	symbol	method	detail
 006213d0	0062141c	D2Common::Units::UNITS_GetAnimFrameTime	Source/D2Common/Units/Units	?UNITS_GetAnimFrameTime@Units@D2Common@@YAHIHH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621420	00621445	D2Common::Units::UNITS_GetAnimTableEntry	Source/D2Common/Units/Units	?UNITS_GetAnimTableEntry@Units@D2Common@@YGPAEHH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621450	00621471	D2Common::Units::UNITS_IsKnockbackMode	Source/D2Common/Units/Units	?UNITS_IsKnockbackMode@Units@D2Common@@YAHIH@Z	exact	identical code, 14 insns
+00621480	00621493	D2Common::Units::UNITS_IsWalkOrRunMode	Source/D2Common/Units/Units	?UNITS_IsWalkOrRunMode@Units@D2Common@@YAHH@Z	exact	identical code, 8 insns
 006214a0	0062157f	D2Common::Units::UNITS_CanAnimModeUseVelocityModifier	Source/D2Common/Units/Units	?UNITS_CanAnimModeUseVelocityModifier@Units@D2Common@@YGHPAUD2UnitStrc@@HIH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621580	0062162c	D2Common::Units::UNITS_CanAnimModeUseAttackRate	Source/D2Common/Units/Units	?UNITS_CanAnimModeUseAttackRate@Units@D2Common@@YIIHIPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621630	00621679	D2Common::Units::UNITS_IsAnimModeSpeedFixed	Source/D2Common/Units/Units	?UNITS_IsAnimModeSpeedFixed@Units@D2Common@@YGHHHI@Z	sourcemap	sourcemap Units.cpp.map (bare name)
@@ -12626,6 +12627,7 @@ start	end	name	tu	symbol	method	detail
 006417f0	0064188e	D2Common::Collision::GetDistanceToXY	Source/D2Common/Collision	?GetDistanceToXY@Collision@D2Common@@YGHPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap Collision.cpp.map (bare name)
 00641890	00641925	D2Common::Collision::COLLISION_IsUnitInRange	Source/D2Common/Collision	?COLLISION_IsUnitInRange@Collision@D2Common@@YGIPAUD2UnitStrc@@PAHH@Z	sourcemap	sourcemap Collision.cpp.map (bare name)
 00641930	00641998	D2Common::Collision::CoordIsInRoom	Source/D2Common/Collision	?CoordIsInRoom@Collision@D2Common@@YAHPAUD2RoomStrc@@HHH@Z	sourcemap	sourcemap Collision.cpp.map (bare name)
+006419a0	006419f0	D2Common::Collision::COLLISION_IsUnitTargetable	Source/D2Common/Collision	?COLLISION_IsUnitTargetable@Collision@D2Common@@YAHPAUD2UnitStrc@@@Z	exact	identical code, 22 insns
 006419f0	00641ca4	D2Common::Collision::COLLISION_FindNearbyUnitByCallback	Source/D2Common/Collision	?COLLISION_FindNearbyUnitByCallback@Collision@D2Common@@YGPAUD2UnitStrc@@PAU3@P6IH0PAX@Z1@Z	sourcemap	sourcemap Collision.cpp.map (bare name)
 00641cb0	00641f1c	D2Common::Collision::CallCollisionFunction	Source/D2Common/Collision	?CallCollisionFunction@Collision@D2Common@@YGPAUD2UnitStrc@@PAUD2RoomStrc@@HHP6IHPAU3@PAX@Z2H@Z	sourcemap	sourcemap Collision.cpp.map (bare name)
 00641f20	00641f57	D2Common::Drlg::PLAYER_SetSkillHitFlagAndStoreTarget	Source/D2Common/Drlg/Drlg	?PLAYER_SetSkillHitFlagAndStoreTarget@Drlg@D2Common@@YIXPAUD2UnitStrc@@IHH@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
@@ -13782,6 +13784,7 @@ start	end	name	tu	symbol	method	detail
 0067a420	0067a4a0	D2Common::Drlg::Path::DRLGPATH_CheckRayCollisionToTarget	Source/D2Common/Drlg/PathMisc	?DRLGPATH_CheckRayCollisionToTarget@Path@Drlg@D2Common@@YGHIIPAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap PathMisc.cpp.map
 0067a4a0	0067a549	D2Common::Drlg::Path::DRLGPATH_ValidateFullPath	Source/D2Common/Drlg/PathMisc	?DRLGPATH_ValidateFullPath@Path@Drlg@D2Common@@YIIPAUD2PathTypeArg@@@Z	sourcemap	sourcemap PathMisc.cpp.map
 0067a550	0067a587	D2Common::Drlg::Path::DRLGPATH_GetSimpleDistancePacked	Source/D2Common/Drlg/IDAstar	?DRLGPATH_GetSimpleDistancePacked@Path@Drlg@D2Common@@YGHII@Z	sourcemap	sourcemap IDAstar.cpp.map
+0067a590	0067a5ce	D2Common::Drlg::Path::DRLGPATH_AllocAStarNodeInline	Source/D2Common/Drlg/IDAstar	?DRLGPATH_AllocAStarNodeInline@Path@Drlg@D2Common@@YAPAUD2DrlgRoomAStarNodeStrc@@PAUD2DrlgAStarContextStrc@@@Z	exact	identical code, 19 insns
 0067a5d0	0067a5e5	D2Common::Drlg::Path::DRLGPATH_GetDirectionDeltaTable	Source/D2Common/Drlg/IDAstar	?DRLGPATH_GetDirectionDeltaTable@Path@Drlg@D2Common@@YGPAEHH@Z	sourcemap	sourcemap IDAstar.cpp.map
 0067a5f0	0067a62c	D2Common::Drlg::Path::DRLGPATH_IsPositionInBounds	Source/D2Common/Drlg/IDAstar	?DRLGPATH_IsPositionInBounds@Path@Drlg@D2Common@@YIIPAUD2DrlgAStarContextStrc@@HI@Z	sourcemap	sourcemap IDAstar.cpp.map
 0067a630	0067a682	D2Common::Drlg::Path::DRLGPATH_AdvanceNodeDirection	Source/D2Common/Drlg/IDAstar	?DRLGPATH_AdvanceNodeDirection@Path@Drlg@D2Common@@YAXPAUD2DrlgRoomAStarNodeStrc@@PAUD2DrlgAStarContextStrc@@@Z	sourcemap	sourcemap IDAstar.cpp.map
@@ -13851,6 +13854,7 @@ start	end	name	tu	symbol	method	detail
 0067d6d0	0067d70e	D2Common::Drlg::OutRoom::DRLGOUTROOM_AllocOutdoorRoomData	Source/D2Common/Drlg/OutRoom	?DRLGOUTROOM_AllocOutdoorRoomData@OutRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap OutRoom.cpp.map
 0067d710	0067d7a0	D2Common::Drlg::DRLGROOMEX_InitializeOutdoorRoom	Source/D2Common/Drlg/Drlg	?DRLGROOMEX_InitializeOutdoorRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d7a0	0067d7ac	D2Common::Drlg::DRLGOUTROOM_HasOutdoorBorderFlag	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_HasOutdoorBorderFlag@Drlg@D2Common@@YIIPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
+0067d7b0	0067d7d8	D2Common::Drlg::DRLGPLACE_SetOrientedSizeInline	Source/D2Common/Drlg/Drlg	?DRLGPLACE_SetOrientedSizeInline@Drlg@D2Common@@YAXPAUD2DrlgCoordsStrc@@H@Z	exact	identical code, 10 insns
 0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_SetupRoomCoordsFromTable@Drlg@D2Common@@YGHPAHH0H@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d830	0067d8d3	D2Common::Drlg::DRLGPLACE_OrientedFixedOffset	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedFixedOffset@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d8e0	0067d97f	D2Common::Drlg::DRLGPLACE_OrientedAbsolutePos	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedAbsolutePos@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
@@ -13902,6 +13906,7 @@ start	end	name	tu	symbol	method	detail
 0067fcd0	0067fd1e	D2Common::Drlg::OutWild::DRLGOUTROOM_GetPresetVariantFromGridCell	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_GetPresetVariantFromGridCell@OutWild@Drlg@D2Common@@YGHIHH@Z	sourcemap	sourcemap OutWild.cpp.map
 0067fd20	0067fe83	D2Common::Drlg::OutWild::DRLGOUTROOM_PlaceRiverCrossingPreset	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_PlaceRiverCrossingPreset@OutWild@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@H@Z	sourcemap	sourcemap OutWild.cpp.map
 0067fe90	0067ffa6	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnVerticalBorderPresets	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_SpawnVerticalBorderPresets@OutWild@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@H@Z	sourcemap	sourcemap OutWild.cpp.map
+00680040	00680065	D2Common::Drlg::OutWild::DRLGOUTROOM_IsBorderRunEndInline	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_IsBorderRunEndInline@OutWild@Drlg@D2Common@@YAHPAUD2DrlgVertexStrc@@@Z	exact	identical code, 14 insns
 00680070	00680196	D2Common::Drlg::OutWild::DRLGOUTROOM_MarkBorderJunctions	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_MarkBorderJunctions@OutWild@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap OutWild.cpp.map
 006801a0	006801ec	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnCornerFillPreset	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_SpawnCornerFillPreset@OutWild@Drlg@D2Common@@YGHPAUD2DrlgLevelStrc@@HH@Z	sourcemap	sourcemap OutWild.cpp.map
 006801f0	00680200	D2Common::Drlg::OutWild::Unreferenced_006801f0	Source/D2Common/Drlg/OutWild	?Unreferenced_006801f0@OutWild@Drlg@D2Common@@YIHPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap OutWild.cpp.map
@@ -13920,6 +13925,7 @@ start	end	name	tu	symbol	method	detail
 00681000	00681240	D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_ComputeExitTargetPositions@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 00681240	00681418	D2Common::Drlg::DRLGOUTROOM_BuildVertexPathsWithJitter	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_BuildVertexPathsWithJitter@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@H@Z	sourcemap	sourcemap Drlg.cpp.map
 00681420	0068148d	D2Common::Drlg::DRLGOUTROOM_LinkOutdoorRoomExits	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_LinkOutdoorRoomExits@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
+00681490	006814d1	D2Common::Drlg::DRLGOUTROOM_AllocPathNodeInline	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_AllocPathNodeInline@Drlg@D2Common@@YAPAUD2DrlgOutRoomPathNodeStrc@@PAUD2DrlgOutRoomPathPoolStrc@@@Z	exact	identical code, 21 insns
 006814e0	00681505	D2Common::Drlg::DRLGOUTROOM_EstimatePathDistance	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_EstimatePathDistance@Drlg@D2Common@@YGHHHHH@Z	sourcemap	sourcemap Drlg.cpp.map
 00681510	00681531	D2Common::Drlg::DRLGOUTROOM_GetDirectionChangeCost	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_GetDirectionChangeCost@Drlg@D2Common@@YGHPAHHH@Z	sourcemap	sourcemap Drlg.cpp.map
 00681540	00681554	D2Common::Drlg::DRLGOUTROOM_GetDirectionDeltaLookup	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_GetDirectionDeltaLookup@Drlg@D2Common@@YGPAEDD@Z	sourcemap	sourcemap Drlg.cpp.map

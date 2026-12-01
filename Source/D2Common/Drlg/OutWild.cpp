@@ -170,7 +170,7 @@ static inline BOOL DRLGOUTROOM_IsJunctionVertexInline(D2DrlgVertexStrc * pVertex
     return FALSE;
 }
 
-static D2_FORCEINLINE BOOL DRLGOUTROOM_IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
+static inline BOOL DRLGOUTROOM_IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
     D2DrlgVertexStrc* pNext = pVertex->pNext;
     if (pVertex->nPosY < pNext->nPosY) {
       return TRUE;
