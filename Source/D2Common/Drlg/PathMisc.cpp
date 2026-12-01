@@ -652,78 +652,51 @@ static BOOL DRLGPATH_CheckTargetReachable(D2PathPointStrc * pTargetPos, D2Dynami
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. PATH_FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached PATH_CalculatePath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
 // 1.14d mac: 0018141b
 int32_t __fastcall DRLGPATH_SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
-    BOOL _bFoundDir;
-    bool bFoundDir;
-    D2PathPointStrc nPackedCur;
-    uint32_t nChosenDir;
-    D2PathPointStrc* pWaypointOut;
-    D2DynamicPathStrc* pPathStrc;
-    pPathStrc = pPathTypeArg->pDynamicPath;
-    int nMaxWaypoints;
-    nMaxWaypoints = pPathTypeArg->nDistMax;
-    int nWaypointCount;
-    nWaypointCount = pPathStrc->dwPathPoints;
-    D2PathPointStrc nPackedSrc;
-    nPackedSrc = pPathTypeArg->tStartCoord;
-    int nDirOffset;
-    nDirOffset = pPathStrc->nDirOffset;
-    uint32_t nPackedDst;
-    nPackedDst = *(uint32_t*)&pPathTypeArg->tTargetCoord;
-    uint32_t nPrevDir;
-    nPrevDir = 0xff;
-    BOOL bWaypointAdded;
-    bWaypointAdded = 0;
-    int nIterCount;
-    nIterCount = 0;
-    if (nMaxWaypoints > 0) {
-      int32_t aDirTriplet[3];
-      pWaypointOut = pPathStrc->PathPoints + nWaypointCount;
-      do {
-        nPackedCur = nPackedSrc;
-        if (nPackedSrc.nX == (uint16_t)nPackedDst && nPackedSrc.nY == (uint16_t)((uint32_t)nPackedDst >> 16)) {
-          goto finish_walk;
-        }
-
-        bWaypointAdded = 0;
-        DRLGPATH_GetPathDirectionTripletPacked(aDirTriplet, (uint32_t)d2_bits_of(nPackedSrc), nPackedDst);
-        aDirTriplet[0] = aDirTriplet[0] + nDirOffset & 7;
-        aDirTriplet[1] = aDirTriplet[1] + nDirOffset & 7;
-        aDirTriplet[2] = aDirTriplet[2] + nDirOffset & 7;
-        _bFoundDir = DRLGPATH_FindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(nPackedCur), aDirTriplet, (int*)&nChosenDir, pPathTypeArg);
-        if (!_bFoundDir || (nChosenDir - 4 & 7) == nPrevDir) {
-          goto append_end_point;
-        }
-
-        nPackedSrc.nY += (short int)gPathDirectionOffsetsX[nChosenDir * 2 + 1];
-        nPackedSrc.nX += (short int)gPathDirectionOffsetsX[nChosenDir * 2];
-        if (nChosenDir != nPrevDir) {
-          nWaypointCount++;
-          *pWaypointOut = nPackedCur;
-          pWaypointOut++;
-          bWaypointAdded = 1;
-        }
-
-        nIterCount++;
-        nPrevDir = nChosenDir;
-        if (nIterCount >= nMaxWaypoints) {
-          goto finish_walk;
-        }
-      } while (true);
-    }
-
-    while (true) {
-      pPathStrc->dwPathPoints = nWaypointCount;
-      return nWaypointCount;
-      finish_walk:
-      nPackedCur = nPackedSrc;
-      if (!bWaypointAdded) {
-        append_end_point:
-        if (nIterCount) {
-          pPathStrc->PathPoints[nWaypointCount] = nPackedCur;
-          nWaypointCount++;
-        }
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    int nPrevDir = 0xff;
+    int nPathPoints = pDynamicPath->dwPathPoints;
+    int nDistMax = pPathTypeArg->nDistMax;
+    D2PathPointStrc tSegmentEnd = pPathTypeArg->tStartCoord;
+    int nDirOffset = pDynamicPath->nDirOffset;
+    BOOL bSegmentEndAdded = FALSE;
+    D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;
+    D2PathPointStrc tCur = tSegmentEnd;
+    int nStep;
+    for (nStep = 0; nStep < nDistMax; ++nStep) {
+      if (tCur.nX == tTarget.nX && tCur.nY == tTarget.nY) {
+        break;
       }
+
+      bSegmentEndAdded = FALSE;
+      int32_t aDirTriplet[3];
+      DRLGPATH_GetPathDirectionTripletPacked(aDirTriplet, tSegmentEnd, tTarget);
+      aDirTriplet[0] = aDirTriplet[0] + nDirOffset & 7;
+      aDirTriplet[1] = aDirTriplet[1] + nDirOffset & 7;
+      aDirTriplet[2] = aDirTriplet[2] + nDirOffset & 7;
+      int nDir;
+      if (!DRLGPATH_FindNonBlockedDirectionFromTriplet(tSegmentEnd, aDirTriplet, &nDir, pPathTypeArg) || (nDir - 4 & 7) == nPrevDir) {
+        break;
+      }
+
+      tCur.nX += gPathDirectionOffsetsX[nDir * 2];
+      tCur.nY += gPathDirectionOffsetsX[nDir * 2 + 1];
+      if (nDir != nPrevDir) {
+        pDynamicPath->PathPoints[nPathPoints] = tSegmentEnd;
+        ++nPathPoints;
+        bSegmentEndAdded = TRUE;
+      }
+
+      tSegmentEnd = tCur;
+      nPrevDir = nDir;
     }
+
+    if (!bSegmentEndAdded && nStep) {
+      pDynamicPath->PathPoints[nPathPoints] = tSegmentEnd;
+      ++nPathPoints;
+    }
+
+    pDynamicPath->dwPathPoints = nPathPoints;
+    return nPathPoints;
 }
 
 // Builds a coarse dynamic path from the unit's current position toward the target stored in pPathTypeArg, writing waypoints into pDynamicPath->PathPoints and returning the count. If a direction offset is already set, delegates to DRLGPATH_SmoothPathPoints. Otherwise: if the target is directly reachable (CheckTargetReachable) or within the IDA* distance threshold, emits a single waypoint; else walks step-by-step toward the target via DRLGPATH_GetPathDirectionTripletPacked + FindNonBlockedDirectionFromTriplet (using gPathDirectionOffsetsX/Y), recording a waypoint each time the chosen direction changes, bounded by nDistMax iterations and anti-backtracking.
