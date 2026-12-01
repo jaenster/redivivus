@@ -1656,6 +1656,7 @@ C	UIWidget	0	struct
 C	UIWidgetBase	0	struct
 C	UIWidgetVtable	0	struct
 C	UI_ShowGoldTransactionDialog_Slotm14	0	union
+C	UnicodeChar	0	struct
 C	UpdateGatewaysFromIni_Slotm1c	0	union
 C	VS_FIXEDFILEINFO	0	struct
 C	WIN32_FIND_DATA	0	struct
@@ -1972,7 +1973,7 @@ V	D2DrlgSubstGroupStrc	bef05d56d6d45d48	ok
 V	D2DrlgTileDataStrc	c1c67866d2f7a1b4	ok
 V	D2DrlgTileGridStrc	ae5b4915daca125d	ok
 V	D2DrlgTileLinkStrc	34c562ff45f9ae72	ok
-V	D2DrlgVertexStrc	91d9232375f0f1e0	ok
+V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
 V	D2DynamicPathCoordsStrc	c1712117fb2cd036	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
@@ -3031,6 +3032,7 @@ V	UIWidget	eddf84f4a648d6fe	ok
 V	UIWidgetBase	c72b22f087f19e07	ok
 V	UIWidgetVtable	5c57ffa4758e836e	ok
 V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
+V	UnicodeChar	5f30c965cc3f6f36	ok
 V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
 V	VS_FIXEDFILEINFO	d0efb5ad40ee5d3e	ok
 V	WIN32_FIND_DATA	adaf92b39a584ab3	ok
