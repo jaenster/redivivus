@@ -308,7 +308,7 @@ static uint32_t GFX_HashTextureName(char * pArchive) {
 }
 
 // 1.14d mac: 000695a0
-static void GFX_ExtractFilenameFromPath(char * szPath, char * szOutFilename) {
+static void __fastcall GFX_ExtractFilenameFromPath(char * szPath, char * szOutFilename) {
     char* pcEnd = szPath;
     pcEnd = pcEnd + strlen(pcEnd) + 1;
     char* pcCur = szPath + (int)(pcEnd - (szPath + 1) - 4);
@@ -331,70 +331,43 @@ static void GFX_ExtractFilenameFromPath(char * szPath, char * szOutFilename) {
 
 // 1.14d mac: 0006938b
 void * __stdcall GFX_FindTextureInCache(D2CofCacheStrc * pTextureCache, char * szPath) {
-    uint32_t nHash;
-    uint32_t nHashUnused;
-    char nFilenameWord0[260];
-    D2CofTextureCacheEntryStrc* pEntry;
-    *(uint32_t*)(char*)&nFilenameWord0 &= -256;
-    memset(nFilenameWord0 + 1, 0, sizeof(nFilenameWord0) - 1);
-    GFX_ExtractFilenameFromPath(szPath, nFilenameWord0);
-    _strlwr(nFilenameWord0);
-    nHash = GFX_HashTextureName(nFilenameWord0);
-    pEntry = pTextureCache->apBuckets[nHash];
-    while (true) {
-      if (!pEntry) {
-        return nullptr;
+    char szFilename[260] = { 0 };
+    GFX_ExtractFilenameFromPath(szPath, szFilename);
+    _strlwr(szFilename);
+    for (D2CofTextureCacheEntryStrc* pEntry = pTextureCache->apBuckets[GFX_HashTextureName(szFilename)]; pEntry; pEntry = pEntry->pNext) {
+      if (((uint32_t*)szFilename)[0] == ((uint32_t*)pEntry->szName)[0] && ((uint32_t*)szFilename)[1] == ((uint32_t*)pEntry->szName)[1]) {
+        return pEntry;
       }
-      if (*(uint32_t*)(char*)&nFilenameWord0 == *(int*)pEntry->szName && ((uint32_t*)nFilenameWord0)[1] == ((int*)pEntry->szName)[1]) {
-        break;
-      }
-
-      pEntry = pEntry->pNext;
     }
 
-    return pEntry;
+    return nullptr;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069427
 static void * __stdcall GFX_LoadCofFile(D2CofCacheStrc * pTextureCache, char * szPath) {
-    char* pcSrcFile;
-    uint8_t* pLoadedFile;
-    uint32_t nHash;
-    uint32_t dwUnused;
-    char szFilename[MAX_PATH] = "";
-    int32_t nSrcLine;
-    uint32_t* pSize;
+    char szFilename[MAX_PATH] = { 0 };
     GFX_ExtractFilenameFromPath(szPath, szFilename);
     _strlwr(szFilename);
-    void* nAddress = GFX_FindTextureInCache(pTextureCache, szFilename);
-    if (!nAddress) {
+    if (!GFX_FindTextureInCache(pTextureCache, szFilename)) {
       D2CofTextureCacheEntryStrc* pEntry = D2_NEW_AT(D2CofTextureCacheEntryStrc, ".\\ENGINE\\Gfx.cpp", 0xdc);
-      pEntry->pNext = 0;
-      pEntry->dwFlags = 0;
-      pEntry->nFileSize = 0;
-      memset(pEntry->szName, 0, sizeof(pEntry->szName));
-      pEntry->pFileData = 0;
-      *(uint32_t*)&pEntry->field_0x18 = 0;
+      memset(pEntry, 0, sizeof(*pEntry));
       pEntry->dwFlags |= 1;
       strcpy(pEntry->szName, szFilename);
-      nSrcLine = 0xe0;
-      pcSrcFile = ".\\ENGINE\\Gfx.cpp";
-      pSize = &pEntry->nFileSize;
-      pLoadedFile = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, pSize, pcSrcFile, nSrcLine);
-      pEntry->pFileData = pLoadedFile;
-      if (!pLoadedFile) {
+      pEntry->pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, &pEntry->nFileSize, ".\\ENGINE\\Gfx.cpp", 0xe0);
+      if (!pEntry->pFileData) {
         return nullptr;
       }
-      if (pLoadedFile[2] > 0x40) {
+
+      if (pEntry->pFileData[2] > 0x40) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
         exit(-1);
       }
 
-      nHash = GFX_HashTextureName(szFilename);
+      const uint32_t nHash = GFX_HashTextureName(szFilename);
       pEntry->pNext = pTextureCache->apBuckets[nHash];
       pTextureCache->apBuckets[nHash] = pEntry;
-      gnCofCacheMemUsage = gnCofCacheMemUsage + 0x1c + pEntry->nFileSize;
+      gnCofCacheMemUsage += pEntry->nFileSize + sizeof(*pEntry);
       return pEntry;
     }
 

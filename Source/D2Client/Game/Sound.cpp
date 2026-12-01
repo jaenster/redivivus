@@ -524,68 +524,39 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
     pSoundChannel->dwLastEaxObstruction = nSoundDescSaved->fUnitDistance;
 }
 
-// 1.14d mac: 0009440b D2Client::GAME::Sound::SOUND_SetSoundMixer
-BOOL __fastcall SOUND_SetSoundMixer(int32_t nMixer) {
-    DWORD dwInitFlag;
-    if (nMixer == 1) {
-      dwInitFlag = D2Sound::SOUND_GetPrimaryBufferModeFlag();
-      if (!dwInitFlag) {
-        return 0;
-      }
-    } else if (nMixer == 2 && (dwInitFlag = D2Sound::SOUND_GetSound3DFlag() , !dwInitFlag)) {
+static inline BOOL SOUND_SetSoundMixerInline(int32_t nMixer) {
+    if (nMixer == 1 && !D2Sound::SOUND_GetPrimaryBufferModeFlag()) {
+      return 0;
+    }
+
+    if (nMixer == 2 && !D2Sound::SOUND_GetSound3DFlag()) {
       return 0;
     }
 
     SOUND_ShutdownAudio();
-    BOOL nCurMixer = SOUND_InitStreamChannels(nMixer);
-    if (!nCurMixer) {
+    if (!SOUND_InitStreamChannels(nMixer)) {
       return 0;
     }
 
-    int32_t nActiveMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-    if (nActiveMixer != nMixer) {
+    if (D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer() != nMixer) {
       D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer(nMixer);
     }
 
     return 1;
 }
 
+// 1.14d mac: 0009440b D2Client::GAME::Sound::SOUND_SetSoundMixer
+BOOL __fastcall SOUND_SetSoundMixer(int32_t nMixer) {
+    return SOUND_SetSoundMixerInline(nMixer);
+}
+
 // Sets the global BackgroundSoundsActive flag then reinitializes the audio stream channels to apply the change. Queries the current mixer mode (DirectSound=1 or Sound3D=2), checks whether the corresponding subsystem is initialized, and calls SOUND_ShutdownAudio + SOUND_InitStreamChannels. Falls back to mixer mode 0 on init failure and adjusts the stored mixer setting accordingly.
 // 1.14d mac: 0009458b
 void __fastcall SOUND_SetBackgroundSoundsActive(BOOL bActive) {
     BackgroundSoundsActive = bActive;
-    int32_t nMixerMode = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-    if (nMixerMode == 1) {
-      if (!D2Sound::SOUND_GetPrimaryBufferModeFlag()) {
-      fall_back_to_mixer0:
-        SOUND_ShutdownAudio();
-        if (!SOUND_InitStreamChannels(0)) {
-          return;
-        }
-
-        if (!D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer()) {
-          return;
-        }
-
-        D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer(0);
-        return;
-      }
-    } else if (nMixerMode == 2) {
-      if (!D2Sound::SOUND_GetSound3DFlag()) {
-        goto fall_back_to_mixer0;
-      }
+    if (!SOUND_SetSoundMixerInline(D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer())) {
+      SOUND_SetSoundMixerInline(0);
     }
-
-    SOUND_ShutdownAudio();
-    if (!SOUND_InitStreamChannels(nMixerMode)) {
-      goto fall_back_to_mixer0;
-    }
-
-    if (D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer() == nMixerMode) {
-      return;
-    }
-
-    D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer(nMixerMode);
 }
 
 // JMP thunk

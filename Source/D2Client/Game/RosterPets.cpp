@@ -509,22 +509,19 @@ int32_t __fastcall GetRosterClass(int32_t nRosterGUID) {
     return pRosterPet->nRosterClass;
 }
 
-// 1.14d mac: 000769f0
-DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID) {
-    D2RosterPetStrc* pRosterPet;
-    pRosterPet = RosterPets::pRosterPet;
-    while (true) {
-      if (!pRosterPet) {
-        return -1;
-      }
+static inline DWORD GetRosterOwnerGUIDInline(DWORD nRosterGUID) {
+    for (D2RosterPetStrc* pRosterPet = RosterPets::pRosterPet; pRosterPet; pRosterPet = pRosterPet->pNext) {
       if (pRosterPet->nRosterGUID == nRosterGUID) {
-        break;
+        return pRosterPet->nOwnerGUID;
       }
-
-      pRosterPet = pRosterPet->pNext;
     }
 
-    return pRosterPet->nOwnerGUID;
+    return -1;
+}
+
+// 1.14d mac: 000769f0
+DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID) {
+    return GetRosterOwnerGUIDInline(nRosterGUID);
 }
 
 // 1.14d mac: 00076a1a D2Client::GAME::RosterPets::GetSkillId
@@ -547,41 +544,19 @@ int32_t __fastcall GetSkillId(int32_t nRosterGUID) {
 
 // Returns 1 if pUnit is hostile to the local player, 0 if friendly. If pUnit is a known roster pet, resolves to the pet's owner GUID first. Then queries the player-list hostility flag (bit 8) between the resolved GUID and the local player's GUID via GetFlag. Halts if the local player unit is missing.
 uint32_t __fastcall ROSTER_IsUnitHostileToPlayer(D2UnitStrc * pUnit) {
-    int nGUID;
-    D2RosterPetStrc* pRosterPet;
-    pRosterPet = RosterPets::pRosterPet;
-    if (!pUnit) {
-      nGUID = -1;
-    } else {
-      nGUID = pUnit->nUnitGUID;
-    }
-
-    do {
-      if (!pRosterPet) {
-        nGUID = -1;
-        break;
-      }
-      if (pRosterPet->nRosterGUID == nGUID) {
-        nGUID = pRosterPet->nOwnerGUID;
-        break;
-      }
-
-      pRosterPet = pRosterPet->pNext;
-    } while (true);
-
+    const int nOwnerGUID = GetRosterOwnerGUIDInline(!pUnit ? -1 : pUnit->nUnitGUID);
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    if (pPlayer && pPlayer->nUnitGUID != -1) {
-      uint32_t bHostile;
-      if (nGUID != -1) {
-        bHostile = UNIT::PlayerList::GetFlag(nGUID, pPlayer->nUnitGUID, 8);
-        return bHostile;
-      }
-
-      return 1;
+    const int nPlayerGUID = pPlayer ? pPlayer->nUnitGUID : -1;
+    if (nPlayerGUID == -1) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
+      exit(-1);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
-    exit(-1);
+    if (nOwnerGUID != -1) {
+      return UNIT::PlayerList::GetFlag(nOwnerGUID, nPlayerGUID, 8);
+    }
+
+    return 1;
 }
 
 void __fastcall ROSTER_UpdateMercHostileColors(int32_t nOwnerGUID) {

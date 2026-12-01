@@ -223,99 +223,84 @@ using ::D2Common::Units::GetGUIDInline;
 // Client-side unit-selection setter (__fastcall via EAX:pUnit). Updates D2Client::_Selection state to the hovered/clicked pUnit. Handles NPC overhead-text menu selection, deselect of a previously selected warp (UpdateWarpRoomDeselect), and per-type selection effects: monster (caches attackable non-NPC monster class into gnSelectConstant13_X/Y), object door (debounced 500ms, sends 'AoF'/0x3d highlight-door packet to GS via NET_D2GS_CLIENT_Send_INT), and warp (UpdateWarpRoomSelect + view dirty flag). No return; mutates global selection state and may emit a network message.
 // 1.14d mac: 0007b052
 static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
-    D2UnitStrc* pLookupUnit;
-    BOOL bIsDoor;
-    DWORD dwTickCount;
-    D2MonStatsTxt* pMonStats;
-    D2MonStats2Txt* pMonStats2;
     char szDebugString[512];
-    int nDoorUnitGUID;
-    int32_t nErrorLine;
-    eD2LevelId nWarpClassId;
     if (_Selection::bCanSelectUnit) {
       return;
     }
 
-    uint32_t uResult;
-    uResult = UI::Text::TEXT_IsScrollingTextActive();
-    if (uResult) {
-      pLookupUnit = UI::Text::TEXT_GetOverheadSpeakerUnit();
-      if (pLookupUnit == pUnit) {
-        UI::Text::TEXT_SetNpcMenuSelection(pUnit);
-        return;
-      }
+    if (UI::Text::TEXT_IsScrollingTextActive() && UI::Text::TEXT_GetOverheadSpeakerUnit() == pUnit) {
+      UI::Text::TEXT_SetNpcMenuSelection(pUnit);
+      return;
     }
 
     UI::Text::TEXT_ClearNpcMenuSelection();
-    BOOL bSameUnitAsLast;
-    bSameUnitAsLast = 0;
+    BOOL bSameUnitAsLast = 0;
+    eD2UnitType eUnitType;
+    int nUnitGUID;
     if (pUnit) {
-      uResult = UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr);
-      if (!uResult) {
+      if (!UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
-      eD2UnitType eUnitType = GetTypeInline(pUnit);
-      int nUnitGUID = GetGUIDInline(pUnit);
-      if (!_Selection::bHasSelectedUnit) {
-        goto store_selection;
-      }
-      if (eUnitType == _Selection::eSelectedUnitType && nUnitGUID == _Selection::nSelectedUnitGUID) {
-        bSameUnitAsLast = 1;
-        goto store_selection;
-      }
+
+      eUnitType = pUnit->eUnitType;
+      nUnitGUID = pUnit->nUnitGUID;
     }
-    if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
-      pLookupUnit = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
-      if (pLookupUnit) {
-        nWarpClassId = pLookupUnit->nClassId;
-        D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pLookupUnit), nWarpClassId);
+
+    if (pUnit && _Selection::bHasSelectedUnit && eUnitType == _Selection::eSelectedUnitType && nUnitGUID == _Selection::nSelectedUnitGUID) {
+      bSameUnitAsLast = 1;
+    }
+
+    if (!bSameUnitAsLast && _Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
+      D2UnitStrc* pPrevWarp = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
+      if (pPrevWarp) {
+        D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pPrevWarp), pPrevWarp->nClassId);
         View::SetFlag0x1(Game::D2GameView);
       }
     }
 
-    store_selection:
     if (!pUnit) {
-      _Selection::bHasSelectedUnit = (BOOL)(uintptr_t)pUnit;
+      _Selection::bHasSelectedUnit = 0;
       return;
     }
-    _Selection::eSelectedUnitType = GetTypeInline(pUnit);
-    _Selection::nSelectedUnitGUID = GetGUIDInline(pUnit);
+
+    eUnitType = pUnit->eUnitType;
+    nUnitGUID = GetGUIDInline(pUnit);
+    _Selection::eSelectedUnitType = eUnitType;
+    _Selection::nSelectedUnitGUID = nUnitGUID;
     _Selection::bHasSelectedUnit = 1;
     switch (_Selection::eSelectedUnitType) {
-      case UNIT_MONSTER:
+      case UNIT_WARP:
         if (!bSameUnitAsLast) {
-          nErrorLine = pUnit->nClassId;
-          pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nErrorLine);
-          if (pMonStats) {
-            pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nErrorLine);
-            if (pMonStats2 && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && pMonStats->Align != '\x01' && pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-              if (!(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
-                gnSelectConstant13_X = nErrorLine;
-              }
-              gnSelectConstant13_Y = nErrorLine;
-            }
-          }
+          D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetClassIdInline(pUnit));
+          View::SetFlag0x1(Game::D2GameView);
         }
         break;
       case UNIT_OBJECT:
-        bIsDoor = D2Common::Units::IsDoor(pUnit);
-        if (bIsDoor && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
-          dwTickCount = GetTickCount();
+        if (D2Common::Units::IsDoor(pUnit) && pUnit->eAnimMode.eObjectMode != Special2) {
+          const DWORD dwTickCount = GetTickCount();
           if (dwTickCount - pUnit->dwTickCount > 500) {
             sprintf(szDebugString, "msg at %d\n", dwTickCount);
-            /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(szDebugString);
-            nDoorUnitGUID = _Selection::nSelectedUnitGUID;
+            OutputDebugStringA(szDebugString);
+            const int nDoorUnitGUID = _Selection::nSelectedUnitGUID;
             pUnit->dwTickCount = dwTickCount;
-            /* Highlight a door? */ Msg::NET_D2GS_CLIENT_Send_INT(0x3d, nDoorUnitGUID);
+            Msg::NET_D2GS_CLIENT_Send_INT(0x3d, nDoorUnitGUID);
           }
         }
         break;
-      case UNIT_WARP:
+      case UNIT_MONSTER:
         if (!bSameUnitAsLast) {
-          nWarpClassId = pUnit->nClassId;
-          D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UNITS_GetRoom(pUnit), nWarpClassId);
-          View::SetFlag0x1(Game::D2GameView);
+          const int nClassId = pUnit->nClassId;
+          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+          if (pMonStats) {
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+            if (pMonStats2 && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && pMonStats->Align != 1 && pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+              if (!(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+                gnSelectConstant13_X = nClassId;
+              }
+              gnSelectConstant13_Y = nClassId;
+            }
+          }
         }
         break;
     }
