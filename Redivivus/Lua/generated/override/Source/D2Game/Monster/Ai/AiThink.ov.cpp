@@ -4,72 +4,72 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8403 = &ReturnFirstArgument_Unref_00518b90; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8404 = &GetDistanceBetween; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8405 = &AI_Fn1_None; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8406 = &AI_Fn1_Idle; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8407 = &AI_FindClosestAllyOfSameType; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8408 = &ReturnFirstArgument; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8409 = &SetDwArgsIfNotNeg0x29a; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8410 = &AI_CanSwitchAi; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8411 = &AttachCorrectAiFunctionToMonster; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8412 = &MonsterNeedsToOpenDoor; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8413 = &SUMMON_CheckOwnerAlive; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8414 = &CheckStunnedOpenDoorAndParent; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8415 = &MonsterIsBossHasCloseByPlayerTarget; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8416 = &CheckIfBossNeedsToTeleport; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8417 = &DistanceAndCollisionChecks; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8418 = &HirelingFarWander; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8419 = &MONSTERAI_GetAiFunctionFromTable; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8420 = &AiDecideTarget; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8421 = &MONSTERAI_ExecuteAiFunction; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8422 = &AI_Fn1_None_Unref_005b72a0; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8423 = &AI_Fn1_None_Unref_005b8740; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8426 = &ReturnFirstArgument_Unref_00518b90; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8427 = &GetDistanceBetween; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8428 = &AI_Fn1_None; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8429 = &AI_Fn1_Idle; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8430 = &AI_FindClosestAllyOfSameType; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8431 = &ReturnFirstArgument; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8432 = &SetDwArgsIfNotNeg0x29a; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8433 = &AI_CanSwitchAi; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8434 = &AttachCorrectAiFunctionToMonster; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8435 = &MonsterNeedsToOpenDoor; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8436 = &SUMMON_CheckOwnerAlive; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8437 = &CheckStunnedOpenDoorAndParent; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8438 = &MonsterIsBossHasCloseByPlayerTarget; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8439 = &CheckIfBossNeedsToTeleport; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8440 = &DistanceAndCollisionChecks; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8441 = &HirelingFarWander; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8442 = &MONSTERAI_GetAiFunctionFromTable; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8443 = &AiDecideTarget; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8444 = &MONSTERAI_ExecuteAiFunction; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8445 = &AI_Fn1_None_Unref_005b72a0; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8446 = &AI_Fn1_None_Unref_005b8740; }
 
-D2LUA_OV_CHECK("D2Game.Monster.AI.ReturnFirstArgument_Unref_00518b90", ::D2Game::Monster::AI::d2lua_ov_8403, "np");
-D2LUA_OV_CHECK("D2Game.Monster.AI.GetDistanceBetween", ::D2Game::Monster::AI::d2lua_ov_8404, "nww");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_None", ::D2Game::Monster::AI::d2lua_ov_8405, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_Idle", ::D2Game::Monster::AI::d2lua_ov_8406, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_FindClosestAllyOfSameType", ::D2Game::Monster::AI::d2lua_ov_8407, "wnwwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.ReturnFirstArgument", ::D2Game::Monster::AI::d2lua_ov_8408, "np");
-D2LUA_OV_CHECK("D2Game.Monster.AI.SetDwArgsIfNotNeg0x29a", ::D2Game::Monster::AI::d2lua_ov_8409, "vpnnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_CanSwitchAi", ::D2Game::Monster::AI::d2lua_ov_8410, "nwpnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AttachCorrectAiFunctionToMonster", ::D2Game::Monster::AI::d2lua_ov_8411, "vpwpn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MonsterNeedsToOpenDoor", ::D2Game::Monster::AI::d2lua_ov_8412, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.SUMMON_CheckOwnerAlive", ::D2Game::Monster::AI::d2lua_ov_8413, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.CheckStunnedOpenDoorAndParent", ::D2Game::Monster::AI::d2lua_ov_8414, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MonsterIsBossHasCloseByPlayerTarget", ::D2Game::Monster::AI::d2lua_ov_8415, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.CheckIfBossNeedsToTeleport", ::D2Game::Monster::AI::d2lua_ov_8416, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.DistanceAndCollisionChecks", ::D2Game::Monster::AI::d2lua_ov_8417, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.HirelingFarWander", ::D2Game::Monster::AI::d2lua_ov_8418, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_GetAiFunctionFromTable", ::D2Game::Monster::AI::d2lua_ov_8419, "pwn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AiDecideTarget", ::D2Game::Monster::AI::d2lua_ov_8420, "npwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_ExecuteAiFunction", ::D2Game::Monster::AI::d2lua_ov_8421, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_None_Unref_005b72a0", ::D2Game::Monster::AI::d2lua_ov_8422, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_None_Unref_005b8740", ::D2Game::Monster::AI::d2lua_ov_8423, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.ReturnFirstArgument_Unref_00518b90", ::D2Game::Monster::AI::d2lua_ov_8426, "np");
+D2LUA_OV_CHECK("D2Game.Monster.AI.GetDistanceBetween", ::D2Game::Monster::AI::d2lua_ov_8427, "nww");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_None", ::D2Game::Monster::AI::d2lua_ov_8428, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_Idle", ::D2Game::Monster::AI::d2lua_ov_8429, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_FindClosestAllyOfSameType", ::D2Game::Monster::AI::d2lua_ov_8430, "wnwwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.ReturnFirstArgument", ::D2Game::Monster::AI::d2lua_ov_8431, "np");
+D2LUA_OV_CHECK("D2Game.Monster.AI.SetDwArgsIfNotNeg0x29a", ::D2Game::Monster::AI::d2lua_ov_8432, "vpnnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_CanSwitchAi", ::D2Game::Monster::AI::d2lua_ov_8433, "nwpnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AttachCorrectAiFunctionToMonster", ::D2Game::Monster::AI::d2lua_ov_8434, "vpwpn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MonsterNeedsToOpenDoor", ::D2Game::Monster::AI::d2lua_ov_8435, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.SUMMON_CheckOwnerAlive", ::D2Game::Monster::AI::d2lua_ov_8436, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.CheckStunnedOpenDoorAndParent", ::D2Game::Monster::AI::d2lua_ov_8437, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MonsterIsBossHasCloseByPlayerTarget", ::D2Game::Monster::AI::d2lua_ov_8438, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.CheckIfBossNeedsToTeleport", ::D2Game::Monster::AI::d2lua_ov_8439, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.DistanceAndCollisionChecks", ::D2Game::Monster::AI::d2lua_ov_8440, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.HirelingFarWander", ::D2Game::Monster::AI::d2lua_ov_8441, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_GetAiFunctionFromTable", ::D2Game::Monster::AI::d2lua_ov_8442, "pwn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AiDecideTarget", ::D2Game::Monster::AI::d2lua_ov_8443, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_ExecuteAiFunction", ::D2Game::Monster::AI::d2lua_ov_8444, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_None_Unref_005b72a0", ::D2Game::Monster::AI::d2lua_ov_8445, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_None_Unref_005b8740", ::D2Game::Monster::AI::d2lua_ov_8446, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8403, "D2Game.Monster.AI.ReturnFirstArgument_Unref_00518b90", ::D2Game::Monster::AI::d2lua_ov_8403, 2, "np", "uint32_t"),
-    D2LUA_OV(8404, "D2Game.Monster.AI.GetDistanceBetween", ::D2Game::Monster::AI::d2lua_ov_8404, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8405, "D2Game.Monster.AI.AI_Fn1_None", ::D2Game::Monster::AI::d2lua_ov_8405, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8406, "D2Game.Monster.AI.AI_Fn1_Idle", ::D2Game::Monster::AI::d2lua_ov_8406, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8407, "D2Game.Monster.AI.AI_FindClosestAllyOfSameType", ::D2Game::Monster::AI::d2lua_ov_8407, 2, "wnwwp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|D2MonsterAiParameterStruct"),
-    D2LUA_OV(8408, "D2Game.Monster.AI.ReturnFirstArgument", ::D2Game::Monster::AI::d2lua_ov_8408, 2, "np", "uint32_t"),
-    D2LUA_OV(8409, "D2Game.Monster.AI.SetDwArgsIfNotNeg0x29a", ::D2Game::Monster::AI::d2lua_ov_8409, 2, "vpnnn", "D2AiGeneralStrc"),
-    D2LUA_OV(8410, "D2Game.Monster.AI.AI_CanSwitchAi", ::D2Game::Monster::AI::d2lua_ov_8410, 2, "nwpnn", "D2UnitStrc|D2MonStatsTxt"),
-    D2LUA_OV(8411, "D2Game.Monster.AI.AttachCorrectAiFunctionToMonster", ::D2Game::Monster::AI::d2lua_ov_8411, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2AiGeneralStrc"),
-    D2LUA_OV(8412, "D2Game.Monster.AI.MonsterNeedsToOpenDoor", ::D2Game::Monster::AI::d2lua_ov_8412, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8413, "D2Game.Monster.AI.SUMMON_CheckOwnerAlive", ::D2Game::Monster::AI::d2lua_ov_8413, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8414, "D2Game.Monster.AI.CheckStunnedOpenDoorAndParent", ::D2Game::Monster::AI::d2lua_ov_8414, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8415, "D2Game.Monster.AI.MonsterIsBossHasCloseByPlayerTarget", ::D2Game::Monster::AI::d2lua_ov_8415, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8416, "D2Game.Monster.AI.CheckIfBossNeedsToTeleport", ::D2Game::Monster::AI::d2lua_ov_8416, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8417, "D2Game.Monster.AI.DistanceAndCollisionChecks", ::D2Game::Monster::AI::d2lua_ov_8417, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8418, "D2Game.Monster.AI.HirelingFarWander", ::D2Game::Monster::AI::d2lua_ov_8418, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8419, "D2Game.Monster.AI.MONSTERAI_GetAiFunctionFromTable", ::D2Game::Monster::AI::d2lua_ov_8419, 2, "pwn", "D2AiListStrc|D2UnitStrc"),
-    D2LUA_OV(8420, "D2Game.Monster.AI.AiDecideTarget", ::D2Game::Monster::AI::d2lua_ov_8420, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8421, "D2Game.Monster.AI.MONSTERAI_ExecuteAiFunction", ::D2Game::Monster::AI::d2lua_ov_8421, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8422, "D2Game.Monster.AI.AI_Fn1_None_Unref_005b72a0", ::D2Game::Monster::AI::d2lua_ov_8422, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8423, "D2Game.Monster.AI.AI_Fn1_None_Unref_005b8740", ::D2Game::Monster::AI::d2lua_ov_8423, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8426, "D2Game.Monster.AI.ReturnFirstArgument_Unref_00518b90", ::D2Game::Monster::AI::d2lua_ov_8426, 2, "np", "uint32_t"),
+    D2LUA_OV(8427, "D2Game.Monster.AI.GetDistanceBetween", ::D2Game::Monster::AI::d2lua_ov_8427, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8428, "D2Game.Monster.AI.AI_Fn1_None", ::D2Game::Monster::AI::d2lua_ov_8428, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8429, "D2Game.Monster.AI.AI_Fn1_Idle", ::D2Game::Monster::AI::d2lua_ov_8429, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8430, "D2Game.Monster.AI.AI_FindClosestAllyOfSameType", ::D2Game::Monster::AI::d2lua_ov_8430, 2, "wnwwp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|D2MonsterAiParameterStruct"),
+    D2LUA_OV(8431, "D2Game.Monster.AI.ReturnFirstArgument", ::D2Game::Monster::AI::d2lua_ov_8431, 2, "np", "uint32_t"),
+    D2LUA_OV(8432, "D2Game.Monster.AI.SetDwArgsIfNotNeg0x29a", ::D2Game::Monster::AI::d2lua_ov_8432, 2, "vpnnn", "D2AiGeneralStrc"),
+    D2LUA_OV(8433, "D2Game.Monster.AI.AI_CanSwitchAi", ::D2Game::Monster::AI::d2lua_ov_8433, 2, "nwpnn", "D2UnitStrc|D2MonStatsTxt"),
+    D2LUA_OV(8434, "D2Game.Monster.AI.AttachCorrectAiFunctionToMonster", ::D2Game::Monster::AI::d2lua_ov_8434, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2AiGeneralStrc"),
+    D2LUA_OV(8435, "D2Game.Monster.AI.MonsterNeedsToOpenDoor", ::D2Game::Monster::AI::d2lua_ov_8435, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8436, "D2Game.Monster.AI.SUMMON_CheckOwnerAlive", ::D2Game::Monster::AI::d2lua_ov_8436, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8437, "D2Game.Monster.AI.CheckStunnedOpenDoorAndParent", ::D2Game::Monster::AI::d2lua_ov_8437, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8438, "D2Game.Monster.AI.MonsterIsBossHasCloseByPlayerTarget", ::D2Game::Monster::AI::d2lua_ov_8438, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8439, "D2Game.Monster.AI.CheckIfBossNeedsToTeleport", ::D2Game::Monster::AI::d2lua_ov_8439, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8440, "D2Game.Monster.AI.DistanceAndCollisionChecks", ::D2Game::Monster::AI::d2lua_ov_8440, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8441, "D2Game.Monster.AI.HirelingFarWander", ::D2Game::Monster::AI::d2lua_ov_8441, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8442, "D2Game.Monster.AI.MONSTERAI_GetAiFunctionFromTable", ::D2Game::Monster::AI::d2lua_ov_8442, 2, "pwn", "D2AiListStrc|D2UnitStrc"),
+    D2LUA_OV(8443, "D2Game.Monster.AI.AiDecideTarget", ::D2Game::Monster::AI::d2lua_ov_8443, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8444, "D2Game.Monster.AI.MONSTERAI_ExecuteAiFunction", ::D2Game::Monster::AI::d2lua_ov_8444, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8445, "D2Game.Monster.AI.AI_Fn1_None_Unref_005b72a0", ::D2Game::Monster::AI::d2lua_ov_8445, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8446, "D2Game.Monster.AI.AI_Fn1_None_Unref_005b8740", ::D2Game::Monster::AI::d2lua_ov_8446, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Ai_AiThink = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

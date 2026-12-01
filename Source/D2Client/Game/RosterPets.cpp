@@ -218,6 +218,36 @@ void __fastcall RemoveRosterPet(int32_t nRosterGUID) {
     D2_FREE_AT(pCur, ".\\GAME\\RosterPets.cpp", 0xd1);
 }
 
+// The roster pet's owner relative to the local player, whatever the pet type: 0 = not found or
+// another party, 1 = the local player's own pet, 2 = a pet of the local player's party.
+int __fastcall ROSTER_GetPetOwnerRelation(int32_t nRosterGUID) {
+    D2RosterPetStrc* pPet = pRosterPet;
+    while (pPet && pPet->nRosterGUID != nRosterGUID) {
+      pPet = pPet->pNext;
+    }
+
+    if (pPet) {
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      int nPlayerGUID;
+      if (!pPlayer) {
+        nPlayerGUID = -1;
+      } else {
+        nPlayerGUID = pPlayer->nUnitGUID;
+      }
+
+      if (pPet->nOwnerGUID == nPlayerGUID) {
+        return 1;
+      }
+
+      uint16_t nMyPartyId = Roster::GetRosterPartyId(Roster::GetRosterByGUID(nPlayerGUID));
+      if (nMyPartyId != 0xffff && nMyPartyId == Roster::GetRosterPartyId(Roster::GetRosterByGUID(pPet->nOwnerGUID))) {
+        return 2;
+      }
+    }
+
+    return 0;
+}
+
 // Returns the ownership relation of a roster pet to the local player: 0=not found or different party, 1=owned by local player, 2=owned by same-party member, 3=pet type lacks the party-share flag (nFlags&0x10==0) or skill out of range. Looks up the pet by nRosterGUID, checks PetType txt flags, then compares party IDs.
 int __fastcall ROSTER_GetPetOwnershipRelation(int32_t nRosterGUID) {
     D2RosterPetStrc* pPet = pRosterPet;

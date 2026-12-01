@@ -2782,6 +2782,7 @@ start	end	name	tu	symbol	method	detail
 00463b80	00463bb5	D2Client::UNIT::CUnit::CLIENT_SendIdlePlayerMessage	Source/D2Client/Unit/CUnit	?CLIENT_SendIdlePlayerMessage@CUnit@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap CUnit.cpp.map
 00463bc0	00463bf1	D2Client::UNIT::Player::PLAYER_PlaceUnitInRoom	Source/D2Client/Unit/CUnit	?PLAYER_PlaceUnitInRoom@Player@UNIT@D2Client@@YGXHPAUD2RoomStrc@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap CUnit.cpp.map
 00463c00	00463c56	D2Client::UNIT::Player::CLIENT_UpdateMonsterAllegiance	Source/D2Client/Unit/CUnit	?CLIENT_UpdateMonsterAllegiance@Player@UNIT@D2Client@@YIXPAUD2UnitStrc@@EE@Z	sourcemap	sourcemap CUnit.cpp.map
+00463c60	00463c70	D2Client::UNIT::CUnit::CUNIT_RemoveWarpFromRoom	Source/D2Client/Unit/CUnit	?CUNIT_RemoveWarpFromRoom@CUnit@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap CUnit.cpp.map
 00463c70	00463c8d	D2Client::UNIT::Player::CLIENT_ClearServerAndClientUnitLists	Source/D2Client/Unit/CUnit	?CLIENT_ClearServerAndClientUnitLists@Player@UNIT@D2Client@@YGXXZ	sourcemap	sourcemap CUnit.cpp.map
 00463c90	00463cc0	D2Client::UNIT::CUnit::CUNIT_IterateHashTableWithCallback	Source/D2Client/Unit/CUnit	?CUNIT_IterateHashTableWithCallback@CUnit@UNIT@D2Client@@YGXPAPAUD2UnitStrc@@P6IXPAX@Z@Z	sourcemap	sourcemap CUnit.cpp.map
 00463cc0	00463d70	D2Client::UNIT::Player::CUNIT_UpdateClientFramesAndAI	Source/D2Client/Unit/CUnit	?CUNIT_UpdateClientFramesAndAI@Player@UNIT@D2Client@@YGXPAPAUD2UnitStrc@@@Z	sourcemap	sourcemap CUnit.cpp.map
@@ -3337,6 +3338,7 @@ start	end	name	tu	symbol	method	detail
 00478b10	00478ba7	D2Client::GAME::RosterPets::AddRosterPet	Source/D2Client/Game/RosterPets	?AddRosterPet@RosterPets@GAME@D2Client@@YIXHHHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478bb0	00478c8b	D2Client::GAME::RosterPets::AddRosterPetMerc	Source/D2Client/Game/RosterPets	?AddRosterPetMerc@RosterPets@GAME@D2Client@@YIXKHHHPAUD2RosterMercArg@@@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478c90	00478d02	D2Client::GAME::RosterPets::RemoveRosterPet	Source/D2Client/Game/RosterPets	?RemoveRosterPet@RosterPets@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap RosterPets.cpp.map
+00478d10	00478d81	D2Client::GAME::RosterPets::ROSTER_GetPetOwnerRelation	Source/D2Client/Game/RosterPets	?ROSTER_GetPetOwnerRelation@RosterPets@GAME@D2Client@@YIHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478d90	00478e3d	D2Client::GAME::RosterPets::ROSTER_GetPetOwnershipRelation	Source/D2Client/Game/RosterPets	?ROSTER_GetPetOwnershipRelation@RosterPets@GAME@D2Client@@YIHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478e40	00478e63	D2Client::GAME::RosterPets::GetSeed	Source/D2Client/Game/RosterPets	?GetSeed@RosterPets@GAME@D2Client@@YIPAUD2RosterPetSeedStrc@@H@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478e70	00478ed5	D2Client::GAME::RosterPets::ROSTER_AreUnitsHostile	Source/D2Client/Game/RosterPets	?ROSTER_AreUnitsHostile@RosterPets@GAME@D2Client@@YIIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap RosterPets.cpp.map
@@ -3353,6 +3355,7 @@ start	end	name	tu	symbol	method	detail
 00479180	004791a3	D2Client::GAME::RosterPets::GetSkillId	Source/D2Client/Game/RosterPets	?GetSkillId@RosterPets@GAME@D2Client@@YIHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 004791b0	00479221	D2Client::GAME::RosterPets::ROSTER_IsUnitHostileToPlayer	Source/D2Client/Game/RosterPets	?ROSTER_IsUnitHostileToPlayer@RosterPets@GAME@D2Client@@YIIPAUD2UnitStrc@@@Z	sourcemap	sourcemap RosterPets.cpp.map
 00479230	004792b3	D2Client::GAME::RosterPets::ROSTER_UpdateMercHostileColors	Source/D2Client/Game/RosterPets	?ROSTER_UpdateMercHostileColors@RosterPets@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap RosterPets.cpp.map
+004792c0	004792db	D2Client::GAME::Roster::ROSTER_HasLinkedGUID	Source/D2Client/Game/Roster	?ROSTER_HasLinkedGUID@Roster@GAME@D2Client@@YAHPAUD2RosterStrc@@H@Z	sourcemap	sourcemap Roster.cpp.map
 004792e0	00479318	D2Client::GAME::Roster::GetRosterPlayerByGUID	Source/D2Client/Game/Roster	?GetRosterPlayerByGUID@Roster@GAME@D2Client@@YGPAUD2RosterStrc@@H@Z	sourcemap	sourcemap Roster.cpp.map
 00479320	00479359	D2Client::GAME::Roster::GetPlayerRoster	Source/D2Client/Game/Roster	?GetPlayerRoster@Roster@GAME@D2Client@@YGPAUD2RosterStrc@@XZ	sourcemap	sourcemap Roster.cpp.map
 00479360	004793b7	D2Client::GAME::Roster::GetRosterByGuidOrName	Source/D2Client/Game/Roster	?GetRosterByGuidOrName@Roster@GAME@D2Client@@YAPAUD2RosterStrc@@PADH@Z	sourcemap	sourcemap Roster.cpp.map
@@ -3657,6 +3660,7 @@ start	end	name	tu	symbol	method	detail
 00482970	00482b32	D2Client::Sound::SoundHdr::SOUNDHDR_LoadSoundFile	Source/D2Client/Sound/SoundHdr	?SOUNDHDR_LoadSoundFile@SoundHdr@Sound@D2Client@@YIXHHH@Z	sourcemap	sourcemap SoundHdr.cpp.map
 00482b40	00482c16	D2Client::Sound::SoundHdr::SOUNDHDR_ProcessAsyncLoads	Source/D2Client/Sound/SoundHdr	?SOUNDHDR_ProcessAsyncLoads@SoundHdr@Sound@D2Client@@YIXH@Z	sourcemap	sourcemap SoundHdr.cpp.map
 00482c20	00482c6a	D2Client::Sound::SoundHdr::DRAW_AfterDraw	Source/D2Client/Sound/SoundHdr	?DRAW_AfterDraw@SoundHdr@Sound@D2Client@@YGXXZ	sourcemap	sourcemap SoundHdr.cpp.map
+00482c70	00482c9b	D2Client::Sound::SoundHdr::SOUNDHDR_GetVersionFlag	Source/D2Client/Sound/SoundHdr	?SOUNDHDR_GetVersionFlag@SoundHdr@Sound@D2Client@@YAEE@Z	sourcemap	sourcemap SoundHdr.cpp.map
 00482ca0	00482dfc	D2Client::Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion	Source/D2Client/Sound/SoundHdr	?SOUNDHDR_UpdateRegistryVersion@SoundHdr@Sound@D2Client@@YIXH@Z	sourcemap	sourcemap SoundHdr.cpp.map
 00482e00	00482e2c	D2Client::Sound::SOUND_FileExists	Source/D2Client/Sound/SoundHdr	?SOUND_FileExists@Sound@D2Client@@YIHPAD@Z	sourcemap	sourcemap SoundHdr.cpp.map
 00482e30	00482ee4	D2Client::SOUND_LocalizeSoundPath	Source/D2Client/Sound/SoundHdr	?SOUND_LocalizeSoundPath@D2Client@@YAXPAD00@Z	sourcemap	sourcemap SoundHdr.cpp.map
@@ -3682,6 +3686,7 @@ start	end	name	tu	symbol	method	detail
 00483b40	00483b92	D2Client::UI::Inv::IsInBankPageScreenRange	Source/D2Client/UI/Inv	?IsInBankPageScreenRange@Inv@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Inv.cpp.map
 00483ba0	00483bea	D2Client::UI::Inv::IsInBankPageScreenRangeOpenTop	Source/D2Client/UI/Inv	?IsInBankPageScreenRangeOpenTop@Inv@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Inv.cpp.map
 00483bf0	00483c19	D2Client::UI::Inv::IsInTransmogrifyScreenRange	Source/D2Client/UI/Inv	?IsInTransmogrifyScreenRange@Inv@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Inv.cpp.map
+00483c20	00483c45	D2Client::UI::Inv::IsInTransmogrifyBoxScreenRange	Source/D2Client/UI/Inv	?IsInTransmogrifyBoxScreenRange@Inv@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Inv.cpp.map
 00483c50	00483e0a	D2Client::UI::Inv::INV_DrawGridPlacementHighlight	Source/D2Client/UI/Inv	?INV_DrawGridPlacementHighlight@Inv@UI@D2Client@@YGXPAUD2InventoryStrc@@PAUD2UnitStrc@@IHPAUD2GridScreenCoordinates@@@Z	sourcemap	sourcemap Inv.cpp.map
 00483e10	00483e36	D2Client::UI::Inv::INV_IsPlayerInventoryMode	Source/D2Client/UI/Inv	?INV_IsPlayerInventoryMode@Inv@UI@D2Client@@YGHXZ	sourcemap	sourcemap Inv.cpp.map
 00483e40	00483f7c	D2Client::UI::Inv::INV_DrawSocketedItems	Source/D2Client/UI/Inv	?INV_DrawSocketedItems@Inv@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2GridScreenCoordinates@@HH@Z	sourcemap	sourcemap Inv.cpp.map
@@ -3708,6 +3713,7 @@ start	end	name	tu	symbol	method	detail
 004861d0	00486366	D2Client::UI::Inv::INV_FormatAttackSpeedText	Source/D2Client/UI/Inv	?INV_FormatAttackSpeedText@Inv@UI@D2Client@@YGXPAGPAUD2UnitStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 00486370	004865c9	D2Client::UI::Inv::INV_FormatItemSpellDescText	Source/D2Client/UI/Inv	?INV_FormatItemSpellDescText@Inv@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2ItemsTxt@@PAG@Z	sourcemap	sourcemap Inv.cpp.map
 004865d0	0048663c	D2Client::UI::Inv::INV_FormatSocketFillerDesc	Source/D2Client/UI/Inv	?INV_FormatSocketFillerDesc@Inv@UI@D2Client@@YAXPAG@Z	sourcemap	sourcemap Inv.cpp.map
+00486640	0048666a	D2Client::UI::Inv::INV_FormatCharmDesc	Source/D2Client/UI/Inv	?INV_FormatCharmDesc@Inv@UI@D2Client@@YAXPAG@Z	sourcemap	sourcemap Inv.cpp.map
 00486670	0048676f	D2Client::UI::Inv::INV_FormatRunewordName	Source/D2Client/UI/Inv	?INV_FormatRunewordName@Inv@UI@D2Client@@YGXPAGPAUD2UnitStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 00486770	0048681f	D2Client::UI::Inv::GetSetItem	Source/D2Client/UI/Inv	?GetSetItem@Inv@UI@D2Client@@YAPAUD2UnitStrc@@HPAUD2InventoryStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 00486820	00486860	D2Client::UI::Inv::INV_IsMouseInRect	Source/D2Client/UI/Inv	?INV_IsMouseInRect@Inv@UI@D2Client@@YGHHHHH@Z	sourcemap	sourcemap Inv.cpp.map
@@ -3746,6 +3752,8 @@ start	end	name	tu	symbol	method	detail
 00487cc0	00487d2d	D2Client::UI::Inv::INV_SelectDefaultNpcButton	Source/D2Client/UI/Inv	?INV_SelectDefaultNpcButton@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
 00487d30	00487d3b	D2Client::UI::Inv::INV_SetIdentifyMode	Source/D2Client/UI/Inv	?INV_SetIdentifyMode@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
 00487d40	00487d9d	D2Client::UI::Inv::INV_ExitIdentifyMode	Source/D2Client/UI/Inv	?INV_ExitIdentifyMode@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
+00487da0	00487dd5	D2Client::UI::Inv::INV_SetNpcButtonRepairAll	Source/D2Client/UI/Inv	?INV_SetNpcButtonRepairAll@Inv@UI@D2Client@@YAXH@Z	sourcemap	sourcemap Inv.cpp.map
+00487de0	00487e15	D2Client::UI::Inv::INV_SetNpcButtonRepair	Source/D2Client/UI/Inv	?INV_SetNpcButtonRepair@Inv@UI@D2Client@@YAXH@Z	sourcemap	sourcemap Inv.cpp.map
 00487e20	00487e57	D2Client::UI::Inv::INV_SetNpcButtonBuy	Source/D2Client/UI/Inv	?INV_SetNpcButtonBuy@Inv@UI@D2Client@@YAXH@Z	sourcemap	sourcemap Inv.cpp.map
 00487e60	00487e97	D2Client::UI::Inv::INV_SetNpcButtonSell	Source/D2Client/UI/Inv	?INV_SetNpcButtonSell@Inv@UI@D2Client@@YAXH@Z	sourcemap	sourcemap Inv.cpp.map
 00487ea0	00487ecf	D2Client::UI::Inv::INV_ClearNpcButton	Source/D2Client/UI/Inv	?INV_ClearNpcButton@Inv@UI@D2Client@@YAXH@Z	sourcemap	sourcemap Inv.cpp.map
@@ -3866,6 +3874,7 @@ start	end	name	tu	symbol	method	detail
 00493020	00493096	D2Client::UI::Hireables::GetAndDrawHirelingName	Source/D2Client/UI/Hireables	?GetAndDrawHirelingName@Hireables@UI@D2Client@@YGXHHH@Z	sourcemap	sourcemap Hireables.cpp.map
 004930a0	004930fc	D2Client::UI::Hireables::UI_DrawHirelingNameFromString	Source/D2Client/UI/Hireables	?UI_DrawHirelingNameFromString@Hireables@UI@D2Client@@YIXPADHH@Z	sourcemap	sourcemap Hireables.cpp.map
 00493100	00493213	D2Client::UI::Hireables::UI_DrawSummonCount	Source/D2Client/UI/Hireables	?UI_DrawSummonCount@Hireables@UI@D2Client@@YGXHH@Z	sourcemap	sourcemap Hireables.cpp.map
+00493220	00493239	D2Client::UI::Hireables::HIRELING_ToggleNameRow	Source/D2Client/UI/Hireables	?HIRELING_ToggleNameRow@Hireables@UI@D2Client@@YAXPAH0@Z	sourcemap	sourcemap Hireables.cpp.map
 00493240	00493332	D2Client::UI::Hireables::GetRosterIcon	Source/D2Client/UI/Hireables	?GetRosterIcon@Hireables@UI@D2Client@@YIPAUDC6@@PAUD2UnitStrc@@HPAHPAI@Z	sourcemap	sourcemap Hireables.cpp.map
 00493340	00493421	D2Client::UI::Hireables::DRAW_Overlay_PetsAndPartyMembers	Source/D2Client/UI/Hireables	?DRAW_Overlay_PetsAndPartyMembers@Hireables@UI@D2Client@@YGXXZ	sourcemap	sourcemap Hireables.cpp.map
 00493430	004934aa	D2Client::UI::Hireables::INPUT_HireableInteract	Source/D2Client/UI/Hireables	?INPUT_HireableInteract@Hireables@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Hireables.cpp.map
@@ -3998,6 +4007,7 @@ start	end	name	tu	symbol	method	detail
 0049b330	0049b989	D2Client::UI::Party::UI_HandlePartyButtonTooltips	Source/D2Client/UI/Party	?UI_HandlePartyButtonTooltips@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
 0049b990	0049bac4	D2Client::UI::Party::ClickParty_II	Source/D2Client/UI/Party	?ClickParty_II@Party@UI@D2Client@@YAIHPAUD2RosterStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 0049bad0	0049bb38	D2Client::UI::Party::UI_HandlePartyButtonClick	Source/D2Client/UI/Party	?UI_HandlePartyButtonClick@Party@UI@D2Client@@YAXPAUD2UiPartyStrc@@PAUD2RosterStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
+0049bb40	0049bb53	D2Client::UI::Party::UI_ShowPartyButtonPressed	Source/D2Client/UI/Party	?UI_ShowPartyButtonPressed@Party@UI@D2Client@@YAXPAUD2UiPartyStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
 0049bb60	0049bdcb	D2Client::UI::Party::INPUT_PartyScreenLeftClick	Source/D2Client/UI/Party	?INPUT_PartyScreenLeftClick@Party@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 0049bdd0	0049c09b	D2Client::UI::Party::INPUT_PartyScreenMouseUp	Source/D2Client/UI/Party	?INPUT_PartyScreenMouseUp@Party@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 0049c0a0	0049c0ec	D2Client::UI::Party::LoadPartyDC6	Source/D2Client/UI/Party	?LoadPartyDC6@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
@@ -4006,6 +4016,7 @@ start	end	name	tu	symbol	method	detail
 0049c170	0049c261	D2Client::UI::Party::UI_DrawPartyMemberLevel	Source/D2Client/UI/Party	?UI_DrawPartyMemberLevel@Party@UI@D2Client@@YGXIHH@Z	sourcemap	sourcemap Party.cpp.map
 0049c270	0049c3c1	D2Client::UI::Party::UI_DrawPartyMembers	Source/D2Client/UI/Party	?UI_DrawPartyMembers@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
 0049c3d0	0049c462	D2Client::UI::Party::DRAW_UI_PartyWindow	Source/D2Client/UI/Party	?DRAW_UI_PartyWindow@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
+0049c470	0049c48b	D2Client::UI::Waypoint::WAYPOINT_IsOnCloseButton	Source/D2Client/UI/Waypoint	?WAYPOINT_IsOnCloseButton@Waypoint@UI@D2Client@@YA_NHH@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049c490	0049c50f	D2Client::UI::Waypoint::WAYPOINT_GetActIndexFromMouse	Source/D2Client/UI/Waypoint	?WAYPOINT_GetActIndexFromMouse@Waypoint@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049c510	0049c559	D2Client::UI::Waypoint::WAYPOINT_GetWaypointIndexFromMouse	Source/D2Client/UI/Waypoint	?WAYPOINT_GetWaypointIndexFromMouse@Waypoint@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049c560	0049c572	D2Client::UI::Waypoint::Unreferenced_0049c560	Source/D2Client/UI/Waypoint	?Unreferenced_0049c560@Waypoint@UI@D2Client@@YAXXZ	sourcemap	sourcemap Waypoint.cpp.map
@@ -4025,6 +4036,7 @@ start	end	name	tu	symbol	method	detail
 0049d160	0049d2d9	D2Client::UI::Waypoint::INPUT_WaypointMouseDown	Source/D2Client/UI/Waypoint	?INPUT_WaypointMouseDown@Waypoint@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049d310	0049d367	D2Client::UI::ui::UI_ReadLineFromShortArray	Source/D2Client/UI/ui	?UI_ReadLineFromShortArray@ui@UI@D2Client@@YGXPAFHPAPAF@Z	sourcemap	sourcemap ui.cpp.map
 0049d370	0049d3aa	D2Client::UI::Text::TEXT_FreeTextLineList	Source/D2Client/UI/Text	?TEXT_FreeTextLineList@Text@UI@D2Client@@YAXPAUD2TextLineStrc@@@Z	sourcemap	sourcemap Text.cpp.map
+0049d3b0	0049d3b8	D2Client::UI::Text::TEXT_ResetScrollRate	Source/D2Client/UI/Text	?TEXT_ResetScrollRate@Text@UI@D2Client@@YAXPAUD2TextBoxStrc@@@Z	sourcemap	sourcemap Text.cpp.map
 0049d3c0	0049d409	D2Client::UI::Text::TEXT_RecalcTextBoxDimensions	Source/D2Client/UI/Text	?TEXT_RecalcTextBoxDimensions@Text@UI@D2Client@@YAXPAUD2TextBoxStrc@@@Z	sourcemap	sourcemap Text.cpp.map
 0049d410	0049d43a	D2Client::UI::Text::TEXT_FreeTextBox	Source/D2Client/UI/Text	?TEXT_FreeTextBox@Text@UI@D2Client@@YGXPAUD2TextBoxStrc@@@Z	sourcemap	sourcemap Text.cpp.map
 0049d440	0049d48c	D2Client::UI::Text::TEXT_InitTextDisplaySettings	Source/D2Client/UI/Text	?TEXT_InitTextDisplaySettings@Text@UI@D2Client@@YGXXZ	sourcemap	sourcemap Text.cpp.map
@@ -4339,6 +4351,7 @@ start	end	name	tu	symbol	method	detail
 004ae150	004ae164	D2Client::UNIT::Monster::SetOwnerGUID	Source/D2Client/Unit/Monster	?SetOwnerGUID@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Monster.cpp.map
 004ae170	004ae187	D2Client::UNIT::Monster::MONSTER_GetAiDataPtr	Source/D2Client/Unit/Monster	?MONSTER_GetAiDataPtr@Monster@UNIT@D2Client@@YIPAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
 004ae190	004ae1a4	D2Client::UNIT::Monster::Unreferenced_004ae190	Source/D2Client/Unit/Monster	?Unreferenced_004ae190@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Monster.cpp.map
+004ae1b0	004ae1c8	D2Client::UNIT::Monster::MONSTER_GetNecroPetGUID	Source/D2Client/Unit/Monster	?MONSTER_GetNecroPetGUID@Monster@UNIT@D2Client@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
 004ae1d0	004ae207	D2Client::UNIT::Monster::MONSTER_ResetToNeutralFacingTarget	Source/D2Client/Unit/Monster	?MONSTER_ResetToNeutralFacingTarget@Monster@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
 004ae210	004ae315	D2Client::UNIT::Monster::MONSTER_InitLightMap	Source/D2Client/Unit/Monster	?MONSTER_InitLightMap@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
 004ae320	004ae336	D2Client::UNIT::Monster::IsMonsterChampion	Source/D2Client/Unit/Monster	?IsMonsterChampion@Monster@UNIT@D2Client@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
@@ -4379,6 +4392,8 @@ start	end	name	tu	symbol	method	detail
 004b1680	004b179f	D2Client::UI::npcmenu::NPCMENU_SelectRandomDialogOption	Source/D2Client/UI/npcmenu	?NPCMENU_SelectRandomDialogOption@npcmenu@UI@D2Client@@YGXPAUD2NPCSpeechStrc@@@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b17a0	004b17cf	D2Client::UI::npcmenu::NPCMENU_RandomizeAllNpcDialogs	Source/D2Client/UI/npcmenu	?NPCMENU_RandomizeAllNpcDialogs@npcmenu@UI@D2Client@@YGXXZ	sourcemap	sourcemap npcmenu.cpp.map
 004b17d0	004b17d6	D2Client::UI::npcmenu::NPCMENU_SetUiState	Source/D2Client/UI/npcmenu	?NPCMENU_SetUiState@npcmenu@UI@D2Client@@YAXI@Z	sourcemap	sourcemap npcmenu.cpp.map
+004b17e0	004b17e6	D2Client::UI::npcmenu::NPCMENU_SetShopOwnerUnit	Source/D2Client/UI/npcmenu	?NPCMENU_SetShopOwnerUnit@npcmenu@UI@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap npcmenu.cpp.map
+004b17f0	004b17f7	D2Client::UI::npcmenu::NPCMENU_SetShopOpened	Source/D2Client/UI/npcmenu	?NPCMENU_SetShopOpened@npcmenu@UI@D2Client@@YAXF@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b1800	004b1827	D2Client::UI::npcmenu::NPCMENU_IsMessageUnhandled	Source/D2Client/UI/npcmenu	?NPCMENU_IsMessageUnhandled@npcmenu@UI@D2Client@@YA_NG@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b1830	004b18bc	D2Client::UI::npcmenu::NPCMENU_FindNextUnhandledMessage	Source/D2Client/UI/npcmenu	?NPCMENU_FindNextUnhandledMessage@npcmenu@UI@D2Client@@YIGF@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b18c0	004b1964	D2Client::UI::npcmenu::NPCMENU_ScrollCompleteShowNextMessage	Source/D2Client/UI/npcmenu	?NPCMENU_ScrollCompleteShowNextMessage@npcmenu@UI@D2Client@@YIHPAXIH@Z	sourcemap	sourcemap npcmenu.cpp.map
@@ -4511,6 +4526,7 @@ start	end	name	tu	symbol	method	detail
 004b6dd0	004b70e2	D2Client::UI::npcmenu::UI_HandleNpcInteractionPacket	Source/D2Client/UI/npcmenu	?UI_HandleNpcInteractionPacket@npcmenu@UI@D2Client@@YIXEHPADE@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b70f0	004b70f6	D2Client::UI::Dialog::DIALOG_GetActualDialog	Source/D2Client/UI/Dialog	?DIALOG_GetActualDialog@Dialog@UI@D2Client@@YGPAUD2DialogStrc@@XZ	sourcemap	sourcemap Dialog.cpp.map
 004b7100	004b7148	D2Client::UI::Dialog::UI_ScrollNpcMenuList	Source/D2Client/UI/Dialog	?UI_ScrollNpcMenuList@Dialog@UI@D2Client@@YAXHPAUD2DialogStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
+004b7150	004b7178	D2Client::UI::Dialog::DIALOG_SelectFirstClickableLine	Source/D2Client/UI/Dialog	?DIALOG_SelectFirstClickableLine@Dialog@UI@D2Client@@YAXPAUD2DialogStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
 004b7180	004b71fd	D2Client::UI::Dialog::DIALOG_HandleMouseUpEvent	Source/D2Client/UI/Dialog	?DIALOG_HandleMouseUpEvent@Dialog@UI@D2Client@@YAHPAUD2DialogStrc@@PAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
 004b7200	004b7265	D2Client::UI::Dialog::DIALOG_HandleMouseDownEvent	Source/D2Client/UI/Dialog	?DIALOG_HandleMouseDownEvent@Dialog@UI@D2Client@@YGHPAUD2DialogStrc@@PAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
 004b7270	004b72dc	D2Client::UI::Dialog::INPUT_DialogClickHandler	Source/D2Client/UI/Dialog	?INPUT_DialogClickHandler@Dialog@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
@@ -4580,6 +4596,7 @@ start	end	name	tu	symbol	method	detail
 004b93a0	004b93e2	D2Client::Sound::SOUND_CalculatePanning	Source/D2Client/Sound/Sound	?SOUND_CalculatePanning@Sound@D2Client@@YGMMMM@Z	sourcemap	sourcemap Sound.cpp.map
 004b93f0	004b943d	D2Client::Sound::SOUND_GetChannelArray	Source/D2Client/Sound/SoundInst	?SOUND_GetChannelArray@Sound@D2Client@@YGPAUD2SoundChannelStrc@@XZ	sourcemap	sourcemap SoundInst.cpp.map
 004b9440	004b9461	D2Client::Sound::Unreferenced_004b9440	Source/D2Client/Sound/SoundInst	?Unreferenced_004b9440@Sound@D2Client@@YIPAUD2SoundChannelStrc@@H@Z	sourcemap	sourcemap SoundInst.cpp.map
+004b9470	004b949a	D2Client::Sound::SOUND_FreeChannelUnitList	Source/D2Client/Sound/SoundInst	?SOUND_FreeChannelUnitList@Sound@D2Client@@YAXPAUD2SoundChannelStrc@@@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b94a0	004b94d4	D2Client::Sound::SOUNDINST_StopChannel	Source/D2Client/Sound/SoundInst	?SOUNDINST_StopChannel@Sound@D2Client@@YGXPAUD2SoundChannelStrc@@@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b94e0	004b9554	D2Client::Sound::SOUND_ReleaseChannel	Source/D2Client/Sound/SoundInst	?SOUND_ReleaseChannel@Sound@D2Client@@YAXPAUD2SoundChannelStrc@@@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b9560	004b9588	D2Client::Sound::Unreferenced_004b9560	Source/D2Client/Sound/SoundInst	?Unreferenced_004b9560@Sound@D2Client@@YIHH@Z	sourcemap	sourcemap SoundInst.cpp.map
@@ -5065,6 +5082,7 @@ start	end	name	tu	symbol	method	detail
 004cb9c0	004cbddc	D2Client::UNIT::UnitSnd::UNITSND_PlayPlayerSound	Source/D2Client/Unit/UnitSnd	?UNITSND_PlayPlayerSound@UnitSnd@UNIT@D2Client@@YIXPAUD2UnitStrc@@G@Z	sourcemap	sourcemap UnitSnd.cpp.map
 004cbde0	004cc15c	D2Client::UNIT::UnitSnd::UNITSND_PlaySoundForMercenary	Source/D2Client/Unit/UnitSnd	?UNITSND_PlaySoundForMercenary@UnitSnd@UNIT@D2Client@@YIXHEH@Z	sourcemap	sourcemap UnitSnd.cpp.map
 004cc160	004cc246	D2Client::UNIT::UnitSnd::MuteOrUnmuteUnitSounds	Source/D2Client/Unit/UnitSnd	?MuteOrUnmuteUnitSounds@UnitSnd@UNIT@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap UnitSnd.cpp.map
+004cc250	004cc26e	D2Client::UNIT::UnitSnd::UNITSND_IsLevelInMusicSet	Source/D2Client/Unit/UnitSnd	?UNITSND_IsLevelInMusicSet@UnitSnd@UNIT@D2Client@@YAHPAHI@Z	sourcemap	sourcemap UnitSnd.cpp.map
 004cc270	004cc37b	D2Client::UNIT::UnitSnd::SOUND_UpdateAmbientMusic	Source/D2Client/Unit/UnitSnd	?SOUND_UpdateAmbientMusic@UnitSnd@UNIT@D2Client@@YGXXZ	sourcemap	sourcemap UnitSnd.cpp.map
 004cc380	004cc405	D2Client::UNIT::UnitSnd::PlayUnitInitSound	Source/D2Client/Unit/UnitSnd	?PlayUnitInitSound@UnitSnd@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap UnitSnd.cpp.map
 004cc410	004cc5ac	D2Client::UNIT::UnitSnd::UNITSND_PlayModeChangeSound	Source/D2Client/Unit/UnitSnd	?UNITSND_PlayModeChangeSound@UnitSnd@UNIT@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap UnitSnd.cpp.map
@@ -5095,6 +5113,7 @@ start	end	name	tu	symbol	method	detail
 004cd170	004cd1b5	D2Client::UNIT::Missile::MISSILE_FreeClientMissile	Source/D2Client/Unit/Missile	?MISSILE_FreeClientMissile@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
 004cd1c0	004cd235	D2Client::UNIT::Missile::MISSILE_UpdateLightFlicker	Source/D2Client/Unit/Missile	?MISSILE_UpdateLightFlicker@Missile@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
 004cd240	004cd284	D2Client::UNIT::Missile::MISSILE_CltHitFn40_HealingBolt	Source/D2Client/Unit/Missile	?MISSILE_CltHitFn40_HealingBolt@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Missile.cpp.map
+004cd290	004cd2c7	D2Client::UNIT::Missile::MISSILE_UpdateHfSpiritSpeed	Source/D2Client/Unit/Missile	?MISSILE_UpdateHfSpiritSpeed@Missile@UNIT@D2Client@@YAXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Missile.cpp.map
 004cd2d0	004cd30d	D2Client::UNIT::Missile::MISSILE_GetSpeedTier	Source/D2Client/Unit/Missile	?MISSILE_GetSpeedTier@Missile@UNIT@D2Client@@YAHH@Z	sourcemap	sourcemap Missile.cpp.map
 004cd310	004cd374	D2Client::UNIT::Missile::MISSILE_CheckAndDecrementPierce	Source/D2Client/Unit/Missile	?MISSILE_CheckAndDecrementPierce@Missile@UNIT@D2Client@@YAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
 004cd380	004cd38c	D2Client::MISSILES_StatExpireCallback_ClearState	Source/D2Client/Unit/Missile	?MISSILES_StatExpireCallback_ClearState@D2Client@@YIXPAUD2UnitStrc@@IPAUD2StatListExStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
@@ -5329,6 +5348,7 @@ start	end	name	tu	symbol	method	detail
 004daab0	004dab3a	D2Client::Engine::GfxUtil::GFXUTIL_GetArmorAppearanceFromTorso	Source/D2Client/Engine/GfxUtil	?GFXUTIL_GetArmorAppearanceFromTorso@GfxUtil@Engine@D2Client@@YIXPAUD2UnitStrc@@PAUD2InventoryStrc@@HPAE@Z	sourcemap	sourcemap GfxUtil.cpp.map
 004dab40	004dabb5	D2Client::Engine::GfxUtil::GFXUTIL_IsDC6BlockOnScreen	Source/D2Client/Engine/GfxUtil	?GFXUTIL_IsDC6BlockOnScreen@GfxUtil@Engine@D2Client@@YIIPAUDC6Block@@HHH@Z	sourcemap	sourcemap GfxUtil.cpp.map
 004dabc0	004dad19	D2Client::Engine::GfxUtil::GFXUTIL_SetItemGfxFile	Source/D2Client/Engine/GfxUtil	?GFXUTIL_SetItemGfxFile@GfxUtil@Engine@D2Client@@YAXPAUD2GfxDataStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap GfxUtil.cpp.map
+004dad20	004dad4c	D2Client::Engine::GfxUtil::GFXUTIL_SetOverlayGfxFile	Source/D2Client/Engine/GfxUtil	?GFXUTIL_SetOverlayGfxFile@GfxUtil@Engine@D2Client@@YAXPAUD2GfxDataStrc@@@Z	sourcemap	sourcemap GfxUtil.cpp.map
 004dad50	004dad80	D2Client::Engine::GfxUtil::GFXUTIL_GetOverlayNumDirections	Source/D2Client/Engine/GfxUtil	?GFXUTIL_GetOverlayNumDirections@GfxUtil@Engine@D2Client@@YAHH@Z	sourcemap	sourcemap GfxUtil.cpp.map
 004dad80	004dae5d	D2Client::Engine::GfxUtil::GFXUTIL_GetBodyLocWeaponToken	Source/D2Client/Engine/GfxUtil	?GFXUTIL_GetBodyLocWeaponToken@GfxUtil@Engine@D2Client@@YAHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap GfxUtil.cpp.map
 004dae60	004daf6a	D2Client::Engine::GfxUtil::GFXUTIL_UnitHasAnimMode	Source/D2Client/Engine/GfxUtil	?GFXUTIL_UnitHasAnimMode@GfxUtil@Engine@D2Client@@YIHPAUD2UnitStrc@@I@Z	sourcemap	sourcemap GfxUtil.cpp.map
@@ -5366,6 +5386,7 @@ start	end	name	tu	symbol	method	detail
 004dc210	004dc265	D2Client::CUNITEVENT_DispatchCallbacks	Source/D2Client/D2ClientRoot	?CUNITEVENT_DispatchCallbacks@D2Client@@YIHHPAUD2UnitStrc@@0I@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
 004dc270	004dc2aa	D2Client::UNIT::PlayerList::AllocPlayerList	Source/D2Client/Unit/PlayerList	?AllocPlayerList@PlayerList@UNIT@D2Client@@YGPAUD2PlayerListStrc@@XZ	sourcemap	sourcemap PlayerList.cpp.map
 004dc2b0	004dc2ea	D2Client::UNIT::PlayerList::FreePlayerList	Source/D2Client/Unit/PlayerList	?FreePlayerList@PlayerList@UNIT@D2Client@@YIXPAUD2PlayerListStrc@@@Z	sourcemap	sourcemap PlayerList.cpp.map
+004dc2f0	004dc313	D2Client::UNIT::PlayerList::PLAYERLIST_FindEntry	Source/D2Client/Unit/PlayerList	?PLAYERLIST_FindEntry@PlayerList@UNIT@D2Client@@YAPAUD2PlayerListSubStrc@@HH@Z	sourcemap	sourcemap PlayerList.cpp.map
 004dc320	004dc37a	D2Client::UNIT::PlayerList::AllocPlayerListSub	Source/D2Client/Unit/PlayerList	?AllocPlayerListSub@PlayerList@UNIT@D2Client@@YIXHH@Z	sourcemap	sourcemap PlayerList.cpp.map
 004dc380	004dc3d8	D2Client::UNIT::PlayerList::FreePlayerListSub	Source/D2Client/Unit/PlayerList	?FreePlayerListSub@PlayerList@UNIT@D2Client@@YIXHH@Z	sourcemap	sourcemap PlayerList.cpp.map
 004dc3e0	004dc431	D2Client::UNIT::PlayerList::SetUnsetFlags	Source/D2Client/Unit/PlayerList	?SetUnsetFlags@PlayerList@UNIT@D2Client@@YIXHHIH@Z	sourcemap	sourcemap PlayerList.cpp.map
@@ -5401,6 +5422,7 @@ start	end	name	tu	symbol	method	detail
 004dde00	004dde3d	D2Client::DRAW_ShouldDrawEdges	Source/D2Client/Draw/dFloor	?DRAW_ShouldDrawEdges@D2Client@@YGHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004dde40	004dde7c	D2Client::DFLOOR_IsPointInRect	Source/D2Client/Draw/dFloor	?DFLOOR_IsPointInRect@D2Client@@YGHPAUtagRECT@@HH@Z	sourcemap	sourcemap dFloor.cpp.map
 004dde80	004ddebd	D2Client::GAME::Draw::DRAW_UpdateTileVisibilityBounds	Source/D2Client/Draw/dFloor	?DRAW_UpdateTileVisibilityBounds@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HPAUD2DrlgTileDataStrc@@HH@Z	sourcemap	sourcemap dFloor.cpp.map
+004ddec0	004ddeef	D2Client::GAME::Draw::DRAW_SetFloorLightGridFullBright	Source/D2Client/Draw/dFloor	?DRAW_SetFloorLightGridFullBright@Draw@GAME@D2Client@@YAXPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap dFloor.cpp.map
 004ddef0	004ddfc4	D2Client::GAME::Draw::GetIntensityFlagsForTile	Source/D2Client/Draw/dFloor	?GetIntensityFlagsForTile@Draw@GAME@D2Client@@YGXHHHPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap dFloor.cpp.map
 004ddfd0	004de070	D2Client::GAME::Draw::DRAW_CalcRoofLightGridOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridOrtho@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de070	004de187	D2Client::GAME::Draw::DRAW_CalcRoofLightOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightOrtho@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
@@ -5418,6 +5440,7 @@ start	end	name	tu	symbol	method	detail
 004def80	004df1b9	D2Client::GAME::Draw::WALL2_DrawWallTilesWithAlpha	Source/D2Client/Game/View	?WALL2_DrawWallTilesWithAlpha@Draw@GAME@D2Client@@YGXPAUD2Wall2CellStrc@@IPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
 004df1c0	004df47b	D2Client::GAME::Draw::dWallPass	Source/D2Client/Game/View	?dWallPass@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
 004df480	004df4ae	D2Client::GAME::Draw::DRAW_WORLD_UnderFloor	Source/D2Client/Game/View	?DRAW_WORLD_UnderFloor@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
+004df4b0	004df505	D2Client::GAME::Draw::DRAW_DrawShadowNode	Source/D2Client/Game/View	?DRAW_DrawShadowNode@Draw@GAME@D2Client@@YAXPAUD2GameViewStrc@@PAUD2Wall2DrawEntryStrc@@I@Z	sourcemap	sourcemap View.cpp.map
 004df510	004df628	D2Client::GAME::Draw::dShadowPass	Source/D2Client/Game/View	?dShadowPass@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
 004df630	004df6b3	D2Client::GAME::Sound::SOUND_ParseStreamWavHeader	Source/D2Client/Game/Sound	?SOUND_ParseStreamWavHeader@Sound@GAME@D2Client@@YIHPAUD2SoundsTxt@@@Z	sourcemap	sourcemap Sound.cpp.map
 004df6c0	004df76c	D2Client::GAME::Sound::SOUND_SetEaxEnvironment	Source/D2Client/Game/Sound	?SOUND_SetEaxEnvironment@Sound@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap Sound.cpp.map

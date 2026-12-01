@@ -83,6 +83,19 @@ void __fastcall DRAW_UpdateTileVisibilityBounds(D2DrawFloorStrc * pDrawFloor, in
     pDrawFloor->nMaxTileY = nWorldY;
 }
 
+// Lights every cell of an 8x8 floor light grid at full white.
+static D2_FORCEINLINE void DRAW_SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
+    for (int nRow = 0; nRow < 8; nRow++) {
+      for (int nCol = 0; nCol < 8; nCol++) {
+        pLightGrid->sLight.nIntensity = 0xff;
+        pLightGrid->sLight.nRed = 0xff;
+        pLightGrid->sLight.nBlue = 0xff;
+        pLightGrid->sLight.nGreen = 0xff;
+        pLightGrid++;
+      }
+    }
+}
+
 // Fills an 8x8 grid of D2GfxLightExStrc entries with light colour and intensity for a tile. For indoor tiles, queries the act environment for a flat intensity and RGB colour, then writes those constant values to all 64 cells. For outdoor tiles, iterates the 8x8 world-coordinate grid (tile origin * 8, stepped by 8) and calls DRAW_CoordIsInCoord for each cell to compute per-cell light colour from the outdoor lighting model.
 static void __stdcall GetIntensityFlagsForTile(int32_t nTileX, int32_t nTileY, int32_t nIndoorFlag, D2GfxLightExStrc * pLightGrid) {
     int nCol;
@@ -338,7 +351,6 @@ void __stdcall DRAW_CalcRoofLightPerspective(uint8_t * pLightBuffer, int32_t nTi
 // 1.14d mac: 0005f8ea
 void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc * pTileData, void * pParam, int32_t nScreenX, int32_t nScreenY, int32_t nWorldX, int32_t nWorldY) {
     D2GfxLightExStrc* pLightEx;
-    int nColIter;
     uint32_t nScreenPanels;
     D2GfxLightExStrc aFloorLightGrid8x8[64];
     D2GfxLightExStrc aFloorLightGrid6x6[36];
@@ -368,15 +380,7 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
                          version of the game) */ if (nRowY < 4) {
       pLightEx = aFloorLightGrid8x8;
       if (pTileOther->nFlags & 0x100U) {
-        for (nRowY = 0; nRowY < 8; nRowY++) {
-          for (nColIter = 0; nColIter < 8; nColIter++) {
-            pLightEx->sLight.nIntensity = 0xff;
-            pLightEx->sLight.nRed = 0xff;
-            pLightEx->sLight.nBlue = 0xff;
-            pLightEx->sLight.nGreen = 0xff;
-            pLightEx++;
-          }
-        }
+        DRAW_SetFloorLightGridFullBright(pLightEx);
       } else {
         GetIntensityFlagsForTile(nWorldX, nWorldY, 0, pLightEx);
       }
@@ -720,5 +724,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
       nCellsLeft = nGridTotal;
     } while (nRenderLayer <= 4);
 }
+
+static void * keep_004ddec0 = (0 ? (DRAW_SetFloorLightGridFullBright(*(D2GfxLightExStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Draw

@@ -4,99 +4,99 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10315 = &SendQuestBitsIfNeeded; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10316 = &CreateObject0x235Tentacle4; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10317 = &Q36_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10318 = &SetStep0x2And0x3; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10319 = &Q36_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10320 = &Q36_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10321 = &Q36_SetCompleteForPartyMember; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10322 = &Q36_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10323 = &Q36_CompleteQuestAndSetStatus; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10324 = &Q36_PropagateCompleteToParty; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10325 = &SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10326 = &Q36_SendCompletionNotification; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10327 = &Q36_CheckWorldstoneChamber; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10328 = &Q36_Callback_08_CompleteQuest; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10329 = &Q36_SendQuestSpecialPacket; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10330 = &Q36_SendQuestSpecialPacketCallback; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10331 = &Q36_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10332 = &Q36_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10333 = &Q36_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10334 = &Q36_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10335 = &Q36_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10336 = &Q36_InitData; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10337 = &SetFlagToOpenedStairs; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10338 = &Q36_IsBaalAlive; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10339 = &Objects_InitFn75_BaalsPortal; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10340 = &OBJOP_A5Q6_WorldstoneLevelTransition; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10341 = &Objects_InitFn77_LastPortal; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10342 = &OBJOP_A5Q6_TyraelPortalToEnd; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10343 = &Objects_InitFn79_Zoo; }
-namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10344 = &SpawnTyrael; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10338 = &SendQuestBitsIfNeeded; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10339 = &CreateObject0x235Tentacle4; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10340 = &Q36_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10341 = &SetStep0x2And0x3; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10342 = &Q36_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10343 = &Q36_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10344 = &Q36_SetCompleteForPartyMember; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10345 = &Q36_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10346 = &Q36_CompleteQuestAndSetStatus; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10347 = &Q36_PropagateCompleteToParty; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10348 = &SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10349 = &Q36_SendCompletionNotification; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10350 = &Q36_CheckWorldstoneChamber; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10351 = &Q36_Callback_08_CompleteQuest; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10352 = &Q36_SendQuestSpecialPacket; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10353 = &Q36_SendQuestSpecialPacketCallback; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10354 = &Q36_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10355 = &Q36_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10356 = &Q36_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10357 = &Q36_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10358 = &Q36_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10359 = &Q36_InitData; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10360 = &SetFlagToOpenedStairs; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10361 = &Q36_IsBaalAlive; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10362 = &Objects_InitFn75_BaalsPortal; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10363 = &OBJOP_A5Q6_WorldstoneLevelTransition; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10364 = &Objects_InitFn77_LastPortal; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10365 = &OBJOP_A5Q6_TyraelPortalToEnd; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10366 = &Objects_InitFn79_Zoo; }
+namespace D2Game::Quests::QUESTS::A5Q6 { constexpr auto d2lua_ov_10367 = &SpawnTyrael; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SendQuestBitsIfNeeded", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10315, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.CreateObject0x235Tentacle4", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10316, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10317, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SetStep0x2And0x3", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10318, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10319, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10320, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10321, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10322, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_CompleteQuestAndSetStatus", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10323, "vwpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10324, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10325, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SendCompletionNotification", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10326, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_CheckWorldstoneChamber", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10327, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback_08_CompleteQuest", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10328, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacket", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10329, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacketCallback", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10330, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10331, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10332, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10333, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10334, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10335, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_InitData", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10336, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SetFlagToOpenedStairs", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10337, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_IsBaalAlive", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10338, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Objects_InitFn75_BaalsPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10339, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_WorldstoneLevelTransition", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10340, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Objects_InitFn77_LastPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10341, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_TyraelPortalToEnd", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10342, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Objects_InitFn79_Zoo", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10343, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SpawnTyrael", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10344, "vppw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SendQuestBitsIfNeeded", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10338, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.CreateObject0x235Tentacle4", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10339, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10340, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SetStep0x2And0x3", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10341, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10342, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10343, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10344, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10345, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_CompleteQuestAndSetStatus", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10346, "vwpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10347, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10348, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SendCompletionNotification", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10349, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_CheckWorldstoneChamber", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10350, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback_08_CompleteQuest", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10351, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacket", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10352, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacketCallback", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10353, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10354, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10355, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10356, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10357, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10358, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_InitData", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10359, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SetFlagToOpenedStairs", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10360, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Q36_IsBaalAlive", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10361, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Objects_InitFn75_BaalsPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10362, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_WorldstoneLevelTransition", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10363, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Objects_InitFn77_LastPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10364, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_TyraelPortalToEnd", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10365, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.Objects_InitFn79_Zoo", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10366, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q6.SpawnTyrael", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10367, "vppw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10315, "D2Game.Quests.QUESTS.A5Q6.SendQuestBitsIfNeeded", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10315, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10316, "D2Game.Quests.QUESTS.A5Q6.CreateObject0x235Tentacle4", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10316, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10317, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10317, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10318, "D2Game.Quests.QUESTS.A5Q6.SetStep0x2And0x3", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10318, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10319, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10319, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10320, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10320, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10321, "D2Game.Quests.QUESTS.A5Q6.Q36_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10321, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10322, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10322, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10323, "D2Game.Quests.QUESTS.A5Q6.Q36_CompleteQuestAndSetStatus", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10323, 2, "vwpp", "D2UnitStrc|SGAMEDATA|D2BitBufferStrc"),
-    D2LUA_OV(10324, "D2Game.Quests.QUESTS.A5Q6.Q36_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10324, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10325, "D2Game.Quests.QUESTS.A5Q6.SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10325, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10326, "D2Game.Quests.QUESTS.A5Q6.Q36_SendCompletionNotification", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10326, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10327, "D2Game.Quests.QUESTS.A5Q6.Q36_CheckWorldstoneChamber", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10327, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10328, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback_08_CompleteQuest", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10328, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10329, "D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacket", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10329, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10330, "D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacketCallback", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10330, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10331, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10331, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10332, "D2Game.Quests.QUESTS.A5Q6.Q36_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10332, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10333, "D2Game.Quests.QUESTS.A5Q6.Q36_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10333, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10334, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10334, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10335, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10335, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10336, "D2Game.Quests.QUESTS.A5Q6.Q36_InitData", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10336, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10337, "D2Game.Quests.QUESTS.A5Q6.SetFlagToOpenedStairs", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10337, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10338, "D2Game.Quests.QUESTS.A5Q6.Q36_IsBaalAlive", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10338, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10339, "D2Game.Quests.QUESTS.A5Q6.Objects_InitFn75_BaalsPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10339, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10340, "D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_WorldstoneLevelTransition", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10340, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10341, "D2Game.Quests.QUESTS.A5Q6.Objects_InitFn77_LastPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10341, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10342, "D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_TyraelPortalToEnd", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10342, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10343, "D2Game.Quests.QUESTS.A5Q6.Objects_InitFn79_Zoo", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10343, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10344, "D2Game.Quests.QUESTS.A5Q6.SpawnTyrael", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10344, 2, "vppw", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(10338, "D2Game.Quests.QUESTS.A5Q6.SendQuestBitsIfNeeded", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10338, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10339, "D2Game.Quests.QUESTS.A5Q6.CreateObject0x235Tentacle4", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10339, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10340, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10340, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10341, "D2Game.Quests.QUESTS.A5Q6.SetStep0x2And0x3", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10341, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10342, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10342, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10343, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10343, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10344, "D2Game.Quests.QUESTS.A5Q6.Q36_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10344, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10345, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10345, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10346, "D2Game.Quests.QUESTS.A5Q6.Q36_CompleteQuestAndSetStatus", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10346, 2, "vwpp", "D2UnitStrc|SGAMEDATA|D2BitBufferStrc"),
+    D2LUA_OV(10347, "D2Game.Quests.QUESTS.A5Q6.Q36_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10347, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10348, "D2Game.Quests.QUESTS.A5Q6.SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10348, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10349, "D2Game.Quests.QUESTS.A5Q6.Q36_SendCompletionNotification", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10349, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10350, "D2Game.Quests.QUESTS.A5Q6.Q36_CheckWorldstoneChamber", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10350, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10351, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback_08_CompleteQuest", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10351, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10352, "D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacket", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10352, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10353, "D2Game.Quests.QUESTS.A5Q6.Q36_SendQuestSpecialPacketCallback", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10353, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10354, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10354, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10355, "D2Game.Quests.QUESTS.A5Q6.Q36_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10355, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10356, "D2Game.Quests.QUESTS.A5Q6.Q36_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10356, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10357, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10357, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10358, "D2Game.Quests.QUESTS.A5Q6.Q36_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10358, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10359, "D2Game.Quests.QUESTS.A5Q6.Q36_InitData", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10359, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10360, "D2Game.Quests.QUESTS.A5Q6.SetFlagToOpenedStairs", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10360, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10361, "D2Game.Quests.QUESTS.A5Q6.Q36_IsBaalAlive", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10361, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10362, "D2Game.Quests.QUESTS.A5Q6.Objects_InitFn75_BaalsPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10362, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10363, "D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_WorldstoneLevelTransition", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10363, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10364, "D2Game.Quests.QUESTS.A5Q6.Objects_InitFn77_LastPortal", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10364, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10365, "D2Game.Quests.QUESTS.A5Q6.OBJOP_A5Q6_TyraelPortalToEnd", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10365, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10366, "D2Game.Quests.QUESTS.A5Q6.Objects_InitFn79_Zoo", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10366, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10367, "D2Game.Quests.QUESTS.A5Q6.SpawnTyrael", ::D2Game::Quests::QUESTS::A5Q6::d2lua_ov_10367, 2, "vppw", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q6 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

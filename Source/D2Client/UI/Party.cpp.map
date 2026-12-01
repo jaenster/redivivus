@@ -979,6 +979,20 @@
       ]
     },
     {
+      "name": "UI_ShowPartyButtonPressed",
+      "address": "0049bb40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0049bb40"
+        }
+      ],
+      "namespace": "D2Client::UI::Party",
+      "calledFunctions": [
+        "UI_ShowPartyButtonPressed"
+      ]
+    },
+    {
       "name": "INPUT_PartyScreenLeftClick",
       "address": "0049bb60",
       "lines": [

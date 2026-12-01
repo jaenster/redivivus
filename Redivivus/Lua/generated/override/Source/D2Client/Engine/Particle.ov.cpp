@@ -4,87 +4,87 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1172 = &AllocParticle; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1173 = &FreeParticle; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1174 = &PARTICLE_GetX; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1175 = &PARTICLE_GetY; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1176 = &PARTICLE_GetScreenZ; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1177 = &PARTICLE_GetPosXShifted; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1178 = &PARTICLE_GetPosYShifted; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1179 = &PARTICLE_GetPosZShifted; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1180 = &PARTICLE_GetPosXRaw; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1181 = &PARTICLE_GetPosYRaw; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1182 = &PARTICLE_GetPosZRaw; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1183 = &SetPosVectorShifted; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1184 = &SetOffsetVector; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1185 = &PARTICLE_SetVelocityOffset; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1186 = &PARTICLE_SetBoundsOffset; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1187 = &PARTICLE_SetBounceParams; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1188 = &PARTICLE_GetBounceCount; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1189 = &PARTICLE_ClearLifetimeFlag; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1190 = &PARTICLE_UpdatePosition; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1191 = &PARTICLE_InitProjectile; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1192 = &PARTICLE_SetAttachedToOwner; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1193 = &PARTICLE_SetStopped; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1194 = &PARTICLE_IsStopped; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1195 = &PARTICLE_SetStoppedWithFade; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1196 = &PARTICLE_IsStoppedOrFading; }
-namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1197 = &PARTICLE_SetReverseDirection; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1174 = &AllocParticle; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1175 = &FreeParticle; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1176 = &PARTICLE_GetX; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1177 = &PARTICLE_GetY; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1178 = &PARTICLE_GetScreenZ; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1179 = &PARTICLE_GetPosXShifted; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1180 = &PARTICLE_GetPosYShifted; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1181 = &PARTICLE_GetPosZShifted; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1182 = &PARTICLE_GetPosXRaw; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1183 = &PARTICLE_GetPosYRaw; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1184 = &PARTICLE_GetPosZRaw; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1185 = &SetPosVectorShifted; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1186 = &SetOffsetVector; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1187 = &PARTICLE_SetVelocityOffset; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1188 = &PARTICLE_SetBoundsOffset; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1189 = &PARTICLE_SetBounceParams; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1190 = &PARTICLE_GetBounceCount; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1191 = &PARTICLE_ClearLifetimeFlag; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1192 = &PARTICLE_UpdatePosition; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1193 = &PARTICLE_InitProjectile; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1194 = &PARTICLE_SetAttachedToOwner; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1195 = &PARTICLE_SetStopped; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1196 = &PARTICLE_IsStopped; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1197 = &PARTICLE_SetStoppedWithFade; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1198 = &PARTICLE_IsStoppedOrFading; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1199 = &PARTICLE_SetReverseDirection; }
 
-D2LUA_OV_CHECK("D2Client.Engine.Particle.AllocParticle", ::D2Client::Engine::Particle::d2lua_ov_1172, "vw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.FreeParticle", ::D2Client::Engine::Particle::d2lua_ov_1173, "vw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetX", ::D2Client::Engine::Particle::d2lua_ov_1174, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetY", ::D2Client::Engine::Particle::d2lua_ov_1175, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetScreenZ", ::D2Client::Engine::Particle::d2lua_ov_1176, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosXShifted", ::D2Client::Engine::Particle::d2lua_ov_1177, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosYShifted", ::D2Client::Engine::Particle::d2lua_ov_1178, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosZShifted", ::D2Client::Engine::Particle::d2lua_ov_1179, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosXRaw", ::D2Client::Engine::Particle::d2lua_ov_1180, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosYRaw", ::D2Client::Engine::Particle::d2lua_ov_1181, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosZRaw", ::D2Client::Engine::Particle::d2lua_ov_1182, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.SetPosVectorShifted", ::D2Client::Engine::Particle::d2lua_ov_1183, "vwnnn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.SetOffsetVector", ::D2Client::Engine::Particle::d2lua_ov_1184, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetVelocityOffset", ::D2Client::Engine::Particle::d2lua_ov_1185, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetBoundsOffset", ::D2Client::Engine::Particle::d2lua_ov_1186, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetBounceParams", ::D2Client::Engine::Particle::d2lua_ov_1187, "vwnn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetBounceCount", ::D2Client::Engine::Particle::d2lua_ov_1188, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_ClearLifetimeFlag", ::D2Client::Engine::Particle::d2lua_ov_1189, "vw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_UpdatePosition", ::D2Client::Engine::Particle::d2lua_ov_1190, "vw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_InitProjectile", ::D2Client::Engine::Particle::d2lua_ov_1191, "vwnn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetAttachedToOwner", ::D2Client::Engine::Particle::d2lua_ov_1192, "vwn");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetStopped", ::D2Client::Engine::Particle::d2lua_ov_1193, "vw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_IsStopped", ::D2Client::Engine::Particle::d2lua_ov_1194, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetStoppedWithFade", ::D2Client::Engine::Particle::d2lua_ov_1195, "vw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_IsStoppedOrFading", ::D2Client::Engine::Particle::d2lua_ov_1196, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetReverseDirection", ::D2Client::Engine::Particle::d2lua_ov_1197, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.AllocParticle", ::D2Client::Engine::Particle::d2lua_ov_1174, "vw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.FreeParticle", ::D2Client::Engine::Particle::d2lua_ov_1175, "vw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetX", ::D2Client::Engine::Particle::d2lua_ov_1176, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetY", ::D2Client::Engine::Particle::d2lua_ov_1177, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetScreenZ", ::D2Client::Engine::Particle::d2lua_ov_1178, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosXShifted", ::D2Client::Engine::Particle::d2lua_ov_1179, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosYShifted", ::D2Client::Engine::Particle::d2lua_ov_1180, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosZShifted", ::D2Client::Engine::Particle::d2lua_ov_1181, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosXRaw", ::D2Client::Engine::Particle::d2lua_ov_1182, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosYRaw", ::D2Client::Engine::Particle::d2lua_ov_1183, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetPosZRaw", ::D2Client::Engine::Particle::d2lua_ov_1184, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.SetPosVectorShifted", ::D2Client::Engine::Particle::d2lua_ov_1185, "vwnnn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.SetOffsetVector", ::D2Client::Engine::Particle::d2lua_ov_1186, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetVelocityOffset", ::D2Client::Engine::Particle::d2lua_ov_1187, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetBoundsOffset", ::D2Client::Engine::Particle::d2lua_ov_1188, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetBounceParams", ::D2Client::Engine::Particle::d2lua_ov_1189, "vwnn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_GetBounceCount", ::D2Client::Engine::Particle::d2lua_ov_1190, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_ClearLifetimeFlag", ::D2Client::Engine::Particle::d2lua_ov_1191, "vw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_UpdatePosition", ::D2Client::Engine::Particle::d2lua_ov_1192, "vw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_InitProjectile", ::D2Client::Engine::Particle::d2lua_ov_1193, "vwnn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetAttachedToOwner", ::D2Client::Engine::Particle::d2lua_ov_1194, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetStopped", ::D2Client::Engine::Particle::d2lua_ov_1195, "vw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_IsStopped", ::D2Client::Engine::Particle::d2lua_ov_1196, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetStoppedWithFade", ::D2Client::Engine::Particle::d2lua_ov_1197, "vw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_IsStoppedOrFading", ::D2Client::Engine::Particle::d2lua_ov_1198, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetReverseDirection", ::D2Client::Engine::Particle::d2lua_ov_1199, "vwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1172, "D2Client.Engine.Particle.AllocParticle", ::D2Client::Engine::Particle::d2lua_ov_1172, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1173, "D2Client.Engine.Particle.FreeParticle", ::D2Client::Engine::Particle::d2lua_ov_1173, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1174, "D2Client.Engine.Particle.PARTICLE_GetX", ::D2Client::Engine::Particle::d2lua_ov_1174, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1175, "D2Client.Engine.Particle.PARTICLE_GetY", ::D2Client::Engine::Particle::d2lua_ov_1175, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1176, "D2Client.Engine.Particle.PARTICLE_GetScreenZ", ::D2Client::Engine::Particle::d2lua_ov_1176, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1177, "D2Client.Engine.Particle.PARTICLE_GetPosXShifted", ::D2Client::Engine::Particle::d2lua_ov_1177, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1178, "D2Client.Engine.Particle.PARTICLE_GetPosYShifted", ::D2Client::Engine::Particle::d2lua_ov_1178, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1179, "D2Client.Engine.Particle.PARTICLE_GetPosZShifted", ::D2Client::Engine::Particle::d2lua_ov_1179, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1180, "D2Client.Engine.Particle.PARTICLE_GetPosXRaw", ::D2Client::Engine::Particle::d2lua_ov_1180, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1181, "D2Client.Engine.Particle.PARTICLE_GetPosYRaw", ::D2Client::Engine::Particle::d2lua_ov_1181, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1182, "D2Client.Engine.Particle.PARTICLE_GetPosZRaw", ::D2Client::Engine::Particle::d2lua_ov_1182, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1183, "D2Client.Engine.Particle.SetPosVectorShifted", ::D2Client::Engine::Particle::d2lua_ov_1183, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(1184, "D2Client.Engine.Particle.SetOffsetVector", ::D2Client::Engine::Particle::d2lua_ov_1184, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(1185, "D2Client.Engine.Particle.PARTICLE_SetVelocityOffset", ::D2Client::Engine::Particle::d2lua_ov_1185, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(1186, "D2Client.Engine.Particle.PARTICLE_SetBoundsOffset", ::D2Client::Engine::Particle::d2lua_ov_1186, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(1187, "D2Client.Engine.Particle.PARTICLE_SetBounceParams", ::D2Client::Engine::Particle::d2lua_ov_1187, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(1188, "D2Client.Engine.Particle.PARTICLE_GetBounceCount", ::D2Client::Engine::Particle::d2lua_ov_1188, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1189, "D2Client.Engine.Particle.PARTICLE_ClearLifetimeFlag", ::D2Client::Engine::Particle::d2lua_ov_1189, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1190, "D2Client.Engine.Particle.PARTICLE_UpdatePosition", ::D2Client::Engine::Particle::d2lua_ov_1190, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1191, "D2Client.Engine.Particle.PARTICLE_InitProjectile", ::D2Client::Engine::Particle::d2lua_ov_1191, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(1192, "D2Client.Engine.Particle.PARTICLE_SetAttachedToOwner", ::D2Client::Engine::Particle::d2lua_ov_1192, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(1193, "D2Client.Engine.Particle.PARTICLE_SetStopped", ::D2Client::Engine::Particle::d2lua_ov_1193, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1194, "D2Client.Engine.Particle.PARTICLE_IsStopped", ::D2Client::Engine::Particle::d2lua_ov_1194, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1195, "D2Client.Engine.Particle.PARTICLE_SetStoppedWithFade", ::D2Client::Engine::Particle::d2lua_ov_1195, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1196, "D2Client.Engine.Particle.PARTICLE_IsStoppedOrFading", ::D2Client::Engine::Particle::d2lua_ov_1196, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1197, "D2Client.Engine.Particle.PARTICLE_SetReverseDirection", ::D2Client::Engine::Particle::d2lua_ov_1197, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(1174, "D2Client.Engine.Particle.AllocParticle", ::D2Client::Engine::Particle::d2lua_ov_1174, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1175, "D2Client.Engine.Particle.FreeParticle", ::D2Client::Engine::Particle::d2lua_ov_1175, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1176, "D2Client.Engine.Particle.PARTICLE_GetX", ::D2Client::Engine::Particle::d2lua_ov_1176, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1177, "D2Client.Engine.Particle.PARTICLE_GetY", ::D2Client::Engine::Particle::d2lua_ov_1177, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1178, "D2Client.Engine.Particle.PARTICLE_GetScreenZ", ::D2Client::Engine::Particle::d2lua_ov_1178, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1179, "D2Client.Engine.Particle.PARTICLE_GetPosXShifted", ::D2Client::Engine::Particle::d2lua_ov_1179, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1180, "D2Client.Engine.Particle.PARTICLE_GetPosYShifted", ::D2Client::Engine::Particle::d2lua_ov_1180, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1181, "D2Client.Engine.Particle.PARTICLE_GetPosZShifted", ::D2Client::Engine::Particle::d2lua_ov_1181, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1182, "D2Client.Engine.Particle.PARTICLE_GetPosXRaw", ::D2Client::Engine::Particle::d2lua_ov_1182, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1183, "D2Client.Engine.Particle.PARTICLE_GetPosYRaw", ::D2Client::Engine::Particle::d2lua_ov_1183, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1184, "D2Client.Engine.Particle.PARTICLE_GetPosZRaw", ::D2Client::Engine::Particle::d2lua_ov_1184, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1185, "D2Client.Engine.Particle.SetPosVectorShifted", ::D2Client::Engine::Particle::d2lua_ov_1185, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(1186, "D2Client.Engine.Particle.SetOffsetVector", ::D2Client::Engine::Particle::d2lua_ov_1186, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(1187, "D2Client.Engine.Particle.PARTICLE_SetVelocityOffset", ::D2Client::Engine::Particle::d2lua_ov_1187, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(1188, "D2Client.Engine.Particle.PARTICLE_SetBoundsOffset", ::D2Client::Engine::Particle::d2lua_ov_1188, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(1189, "D2Client.Engine.Particle.PARTICLE_SetBounceParams", ::D2Client::Engine::Particle::d2lua_ov_1189, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(1190, "D2Client.Engine.Particle.PARTICLE_GetBounceCount", ::D2Client::Engine::Particle::d2lua_ov_1190, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1191, "D2Client.Engine.Particle.PARTICLE_ClearLifetimeFlag", ::D2Client::Engine::Particle::d2lua_ov_1191, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1192, "D2Client.Engine.Particle.PARTICLE_UpdatePosition", ::D2Client::Engine::Particle::d2lua_ov_1192, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1193, "D2Client.Engine.Particle.PARTICLE_InitProjectile", ::D2Client::Engine::Particle::d2lua_ov_1193, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(1194, "D2Client.Engine.Particle.PARTICLE_SetAttachedToOwner", ::D2Client::Engine::Particle::d2lua_ov_1194, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(1195, "D2Client.Engine.Particle.PARTICLE_SetStopped", ::D2Client::Engine::Particle::d2lua_ov_1195, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1196, "D2Client.Engine.Particle.PARTICLE_IsStopped", ::D2Client::Engine::Particle::d2lua_ov_1196, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1197, "D2Client.Engine.Particle.PARTICLE_SetStoppedWithFade", ::D2Client::Engine::Particle::d2lua_ov_1197, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1198, "D2Client.Engine.Particle.PARTICLE_IsStoppedOrFading", ::D2Client::Engine::Particle::d2lua_ov_1198, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1199, "D2Client.Engine.Particle.PARTICLE_SetReverseDirection", ::D2Client::Engine::Particle::d2lua_ov_1199, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Engine_Particle = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

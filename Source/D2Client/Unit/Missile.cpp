@@ -784,6 +784,20 @@ int32_t __fastcall MISSILE_CltHitFn40_HealingBolt(D2UnitStrc * pUnit, D2UnitStrc
     return nRosterOwnerGUID == GetGUIDInline(pOwner);
 }
 
+// The Hellfire spirit speeds up when 35 frames remain and slows down again when eight remain.
+static inline void MISSILE_UpdateHfSpiritSpeed(D2UnitStrc * pUnit, int32_t nRemainingFrames) {
+    switch (nRemainingFrames) {
+      case 8:
+        Engine::Particle::PARTICLE_SetVelocityOffset(pUnit, 0, 0, 0x100, 0);
+        D2Common::Units::SetAnimationSpeed(pUnit, pUnit->nAnimSpeed >> 1);
+        break;
+
+      case 0x23:
+        D2Common::Units::SetAnimationSpeed(pUnit, pUnit->nAnimSpeed * 2);
+        break;
+    }
+}
+
 static int32_t MISSILE_GetSpeedTier(int32_t nRemainingFrames) {
     if (nRemainingFrames < 0x96) {
       return 0x14;
@@ -7415,22 +7429,7 @@ void __fastcall MISSILE_CltDoFn37_DiabloAppears(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00113050
 void __fastcall MISSILE_CltDoFn41_HfSpirit(D2UnitStrc * pUnit) {
-    int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    switch (nRemainingFrames) {
-      case 8:
-        {
-          Engine::Particle::PARTICLE_SetVelocityOffset(pUnit, 0, 0, 0x100, 0);
-          D2Common::Units::SetAnimationSpeed(pUnit, (int)pUnit->nAnimSpeed >> 1);
-          break;
-        }
-      case 0x23:
-        {
-          D2Common::Units::SetAnimationSpeed(pUnit, pUnit->nAnimSpeed * 2);
-          MISSILE_CltDoFn01_BasicMissile(pUnit);
-          return;
-        }
-    }
-
+    MISSILE_UpdateHfSpiritSpeed(pUnit, D2Common::Units::Missile::GetRemainingFrames(pUnit));
     MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
@@ -8508,5 +8507,6 @@ void __fastcall MISSILE_CltDoFn60_Hurricane(D2UnitStrc * pUnit) {
 }
 
 static void * keep_004cc800 = (0 ? (MISSILE_CheckLineOfSight(*(int32_t *)0, *(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004cd290 = (0 ? (MISSILE_UpdateHfSpiritSpeed(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::Missile

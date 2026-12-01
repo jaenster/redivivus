@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2503 = &CMD_ToggleRunMode; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2504 = &CMD_ToggleAlwaysRun; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2505 = &CMD_SetClickModifier; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2506 = &CMD_ShowEscMenu; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2507 = &CMD_CyclePrevSkill; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2508 = &CMD_CycleNextSkill; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2509 = &CMD_SwapWeaponSet; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2510 = &CMD_ToggleMercInventory; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2511 = &CMDTBL_InvokeMouseLeftButtonHandler; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2512 = &CMD_InvokeCallback_0x1144; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2513 = &CMD_InvokeCallback_0x1152; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2514 = &CMDTBL_InvokeMouseRightButtonHandler; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2515 = &CMD_InvokeCallback_0x1148; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2516 = &CMDTBL_InvokeMouseMiddleButtonHandler; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2517 = &CMD_InvokeCallbackByParam; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2518 = &CMD_ValidateMouseButtonBinding; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2519 = &SORT_CompareInts; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2520 = &CMD_RebuildDerivedBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2521 = &GetKeyFileHandle; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2522 = &CMD_WriteKeyFile; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2523 = &CMD_LoadDefaultKeyBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2524 = &CMD_LoadDefaultKeyBindingsOnly; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2525 = &CMD_ResetKeyBindingsToDefaults; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2526 = &CMD_GetKeyForCommand; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2527 = &CMD_IsBindableKey; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2528 = &CMD_SetKeyBinding; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2529 = &CMD_AcceptKeyBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2530 = &CMD_SaveKeyBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2531 = &CMD_RevertKeyBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2532 = &CMD_UnbindCommand; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2533 = &CMD_IsCommandBound; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2534 = &CMD_GetKeyNameForCommand; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2535 = &CMD_GetKeyDescForCommand; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2536 = &WindowsKeyPressedEvent; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2537 = &INPUT_DispatchKeyCommand; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2538 = &CMD_ToggleKeyConfigMode; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2539 = &CMD_LoadUserKeyBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2540 = &CMD_InitKeyBindings; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2541 = &CMD_ExitKeyConfigMode; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2542 = &CMD_InitKeyConfigUI; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2543 = &StaticInit_6caab0; }
-namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2544 = &StaticInit_gwKeyNameBuffer; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2510 = &CMD_ToggleRunMode; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2511 = &CMD_ToggleAlwaysRun; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2512 = &CMD_SetClickModifier; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2513 = &CMD_ShowEscMenu; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2514 = &CMD_CyclePrevSkill; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2515 = &CMD_CycleNextSkill; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2516 = &CMD_SwapWeaponSet; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2517 = &CMD_ToggleMercInventory; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2518 = &CMDTBL_InvokeMouseLeftButtonHandler; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2519 = &CMD_InvokeCallback_0x1144; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2520 = &CMD_InvokeCallback_0x1152; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2521 = &CMDTBL_InvokeMouseRightButtonHandler; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2522 = &CMD_InvokeCallback_0x1148; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2523 = &CMDTBL_InvokeMouseMiddleButtonHandler; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2524 = &CMD_InvokeCallbackByParam; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2525 = &CMD_ValidateMouseButtonBinding; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2526 = &SORT_CompareInts; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2527 = &CMD_RebuildDerivedBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2528 = &GetKeyFileHandle; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2529 = &CMD_WriteKeyFile; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2530 = &CMD_LoadDefaultKeyBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2531 = &CMD_LoadDefaultKeyBindingsOnly; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2532 = &CMD_ResetKeyBindingsToDefaults; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2533 = &CMD_GetKeyForCommand; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2534 = &CMD_IsBindableKey; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2535 = &CMD_SetKeyBinding; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2536 = &CMD_AcceptKeyBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2537 = &CMD_SaveKeyBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2538 = &CMD_RevertKeyBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2539 = &CMD_UnbindCommand; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2540 = &CMD_IsCommandBound; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2541 = &CMD_GetKeyNameForCommand; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2542 = &CMD_GetKeyDescForCommand; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2543 = &WindowsKeyPressedEvent; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2544 = &INPUT_DispatchKeyCommand; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2545 = &CMD_ToggleKeyConfigMode; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2546 = &CMD_LoadUserKeyBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2547 = &CMD_InitKeyBindings; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2548 = &CMD_ExitKeyConfigMode; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2549 = &CMD_InitKeyConfigUI; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2550 = &StaticInit_6caab0; }
+namespace D2Client::UI::CmdTbl { constexpr auto d2lua_ov_2551 = &StaticInit_gwKeyNameBuffer; }
 
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleRunMode", ::D2Client::UI::CmdTbl::d2lua_ov_2503, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleAlwaysRun", ::D2Client::UI::CmdTbl::d2lua_ov_2504, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SetClickModifier", ::D2Client::UI::CmdTbl::d2lua_ov_2505, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ShowEscMenu", ::D2Client::UI::CmdTbl::d2lua_ov_2506, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_CyclePrevSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2507, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_CycleNextSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2508, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SwapWeaponSet", ::D2Client::UI::CmdTbl::d2lua_ov_2509, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleMercInventory", ::D2Client::UI::CmdTbl::d2lua_ov_2510, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMDTBL_InvokeMouseLeftButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2511, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1144", ::D2Client::UI::CmdTbl::d2lua_ov_2512, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1152", ::D2Client::UI::CmdTbl::d2lua_ov_2513, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMDTBL_InvokeMouseRightButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2514, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1148", ::D2Client::UI::CmdTbl::d2lua_ov_2515, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMDTBL_InvokeMouseMiddleButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2516, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallbackByParam", ::D2Client::UI::CmdTbl::d2lua_ov_2517, "vn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ValidateMouseButtonBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2518, "nnnp");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.SORT_CompareInts", ::D2Client::UI::CmdTbl::d2lua_ov_2519, "npp");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_RebuildDerivedBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2520, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.GetKeyFileHandle", ::D2Client::UI::CmdTbl::d2lua_ov_2521, "pnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_WriteKeyFile", ::D2Client::UI::CmdTbl::d2lua_ov_2522, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2523, "vn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindingsOnly", ::D2Client::UI::CmdTbl::d2lua_ov_2524, "vn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ResetKeyBindingsToDefaults", ::D2Client::UI::CmdTbl::d2lua_ov_2525, "vn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_GetKeyForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2526, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_IsBindableKey", ::D2Client::UI::CmdTbl::d2lua_ov_2527, "nn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SetKeyBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2528, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_AcceptKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2529, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SaveKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2530, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_RevertKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2531, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_UnbindCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2532, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_IsCommandBound", ::D2Client::UI::CmdTbl::d2lua_ov_2533, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_GetKeyNameForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2534, "pnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_GetKeyDescForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2535, "pnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.WindowsKeyPressedEvent", ::D2Client::UI::CmdTbl::d2lua_ov_2536, "vp");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.INPUT_DispatchKeyCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2537, "vp");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2538, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_LoadUserKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2539, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InitKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2540, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ExitKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2541, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InitKeyConfigUI", ::D2Client::UI::CmdTbl::d2lua_ov_2542, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.StaticInit_6caab0", ::D2Client::UI::CmdTbl::d2lua_ov_2543, "v");
-D2LUA_OV_CHECK("D2Client.UI.CmdTbl.StaticInit_gwKeyNameBuffer", ::D2Client::UI::CmdTbl::d2lua_ov_2544, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleRunMode", ::D2Client::UI::CmdTbl::d2lua_ov_2510, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleAlwaysRun", ::D2Client::UI::CmdTbl::d2lua_ov_2511, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SetClickModifier", ::D2Client::UI::CmdTbl::d2lua_ov_2512, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ShowEscMenu", ::D2Client::UI::CmdTbl::d2lua_ov_2513, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_CyclePrevSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2514, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_CycleNextSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2515, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SwapWeaponSet", ::D2Client::UI::CmdTbl::d2lua_ov_2516, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleMercInventory", ::D2Client::UI::CmdTbl::d2lua_ov_2517, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMDTBL_InvokeMouseLeftButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2518, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1144", ::D2Client::UI::CmdTbl::d2lua_ov_2519, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1152", ::D2Client::UI::CmdTbl::d2lua_ov_2520, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMDTBL_InvokeMouseRightButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2521, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1148", ::D2Client::UI::CmdTbl::d2lua_ov_2522, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMDTBL_InvokeMouseMiddleButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2523, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InvokeCallbackByParam", ::D2Client::UI::CmdTbl::d2lua_ov_2524, "vn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ValidateMouseButtonBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2525, "nnnp");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.SORT_CompareInts", ::D2Client::UI::CmdTbl::d2lua_ov_2526, "npp");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_RebuildDerivedBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2527, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.GetKeyFileHandle", ::D2Client::UI::CmdTbl::d2lua_ov_2528, "pnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_WriteKeyFile", ::D2Client::UI::CmdTbl::d2lua_ov_2529, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2530, "vn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindingsOnly", ::D2Client::UI::CmdTbl::d2lua_ov_2531, "vn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ResetKeyBindingsToDefaults", ::D2Client::UI::CmdTbl::d2lua_ov_2532, "vn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_GetKeyForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2533, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_IsBindableKey", ::D2Client::UI::CmdTbl::d2lua_ov_2534, "nn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SetKeyBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2535, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_AcceptKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2536, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_SaveKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2537, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_RevertKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2538, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_UnbindCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2539, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_IsCommandBound", ::D2Client::UI::CmdTbl::d2lua_ov_2540, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_GetKeyNameForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2541, "pnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_GetKeyDescForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2542, "pnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.WindowsKeyPressedEvent", ::D2Client::UI::CmdTbl::d2lua_ov_2543, "vp");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.INPUT_DispatchKeyCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2544, "vp");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ToggleKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2545, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_LoadUserKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2546, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InitKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2547, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_ExitKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2548, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.CMD_InitKeyConfigUI", ::D2Client::UI::CmdTbl::d2lua_ov_2549, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.StaticInit_6caab0", ::D2Client::UI::CmdTbl::d2lua_ov_2550, "v");
+D2LUA_OV_CHECK("D2Client.UI.CmdTbl.StaticInit_gwKeyNameBuffer", ::D2Client::UI::CmdTbl::d2lua_ov_2551, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2503, "D2Client.UI.CmdTbl.CMD_ToggleRunMode", ::D2Client::UI::CmdTbl::d2lua_ov_2503, 4, "v", ""),
-    D2LUA_OV(2504, "D2Client.UI.CmdTbl.CMD_ToggleAlwaysRun", ::D2Client::UI::CmdTbl::d2lua_ov_2504, 4, "v", ""),
-    D2LUA_OV(2505, "D2Client.UI.CmdTbl.CMD_SetClickModifier", ::D2Client::UI::CmdTbl::d2lua_ov_2505, 4, "v", ""),
-    D2LUA_OV(2506, "D2Client.UI.CmdTbl.CMD_ShowEscMenu", ::D2Client::UI::CmdTbl::d2lua_ov_2506, 4, "v", ""),
-    D2LUA_OV(2507, "D2Client.UI.CmdTbl.CMD_CyclePrevSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2507, 4, "v", ""),
-    D2LUA_OV(2508, "D2Client.UI.CmdTbl.CMD_CycleNextSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2508, 4, "v", ""),
-    D2LUA_OV(2509, "D2Client.UI.CmdTbl.CMD_SwapWeaponSet", ::D2Client::UI::CmdTbl::d2lua_ov_2509, 4, "v", ""),
-    D2LUA_OV(2510, "D2Client.UI.CmdTbl.CMD_ToggleMercInventory", ::D2Client::UI::CmdTbl::d2lua_ov_2510, 4, "v", ""),
-    D2LUA_OV(2511, "D2Client.UI.CmdTbl.CMDTBL_InvokeMouseLeftButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2511, 4, "v", ""),
-    D2LUA_OV(2512, "D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1144", ::D2Client::UI::CmdTbl::d2lua_ov_2512, 4, "v", ""),
-    D2LUA_OV(2513, "D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1152", ::D2Client::UI::CmdTbl::d2lua_ov_2513, 4, "v", ""),
-    D2LUA_OV(2514, "D2Client.UI.CmdTbl.CMDTBL_InvokeMouseRightButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2514, 4, "v", ""),
-    D2LUA_OV(2515, "D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1148", ::D2Client::UI::CmdTbl::d2lua_ov_2515, 4, "v", ""),
-    D2LUA_OV(2516, "D2Client.UI.CmdTbl.CMDTBL_InvokeMouseMiddleButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2516, 4, "v", ""),
-    D2LUA_OV(2517, "D2Client.UI.CmdTbl.CMD_InvokeCallbackByParam", ::D2Client::UI::CmdTbl::d2lua_ov_2517, 4, "vn", ""),
-    D2LUA_OV(2518, "D2Client.UI.CmdTbl.CMD_ValidateMouseButtonBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2518, 4, "nnnp", "uint16_t"),
-    D2LUA_OV(2519, "D2Client.UI.CmdTbl.SORT_CompareInts", ::D2Client::UI::CmdTbl::d2lua_ov_2519, 4, "npp", "D2KeyBindStrc|D2KeyBindStrc"),
-    D2LUA_OV(2520, "D2Client.UI.CmdTbl.CMD_RebuildDerivedBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2520, 4, "v", ""),
-    D2LUA_OV(2521, "D2Client.UI.CmdTbl.GetKeyFileHandle", ::D2Client::UI::CmdTbl::d2lua_ov_2521, 4, "pnn", "HANDLE"),
-    D2LUA_OV(2522, "D2Client.UI.CmdTbl.CMD_WriteKeyFile", ::D2Client::UI::CmdTbl::d2lua_ov_2522, 4, "v", ""),
-    D2LUA_OV(2523, "D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2523, 4, "vn", ""),
-    D2LUA_OV(2524, "D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindingsOnly", ::D2Client::UI::CmdTbl::d2lua_ov_2524, 4, "vn", ""),
-    D2LUA_OV(2525, "D2Client.UI.CmdTbl.CMD_ResetKeyBindingsToDefaults", ::D2Client::UI::CmdTbl::d2lua_ov_2525, 4, "vn", ""),
-    D2LUA_OV(2526, "D2Client.UI.CmdTbl.CMD_GetKeyForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2526, 4, "nnn", ""),
-    D2LUA_OV(2527, "D2Client.UI.CmdTbl.CMD_IsBindableKey", ::D2Client::UI::CmdTbl::d2lua_ov_2527, 4, "nn", ""),
-    D2LUA_OV(2528, "D2Client.UI.CmdTbl.CMD_SetKeyBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2528, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(2529, "D2Client.UI.CmdTbl.CMD_AcceptKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2529, 4, "v", ""),
-    D2LUA_OV(2530, "D2Client.UI.CmdTbl.CMD_SaveKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2530, 4, "v", ""),
-    D2LUA_OV(2531, "D2Client.UI.CmdTbl.CMD_RevertKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2531, 4, "v", ""),
-    D2LUA_OV(2532, "D2Client.UI.CmdTbl.CMD_UnbindCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2532, 4, "vnn", ""),
-    D2LUA_OV(2533, "D2Client.UI.CmdTbl.CMD_IsCommandBound", ::D2Client::UI::CmdTbl::d2lua_ov_2533, 4, "nnn", ""),
-    D2LUA_OV(2534, "D2Client.UI.CmdTbl.CMD_GetKeyNameForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2534, 4, "pnn", "uint16_t"),
-    D2LUA_OV(2535, "D2Client.UI.CmdTbl.CMD_GetKeyDescForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2535, 4, "pnn", "uint16_t"),
-    D2LUA_OV(2536, "D2Client.UI.CmdTbl.WindowsKeyPressedEvent", ::D2Client::UI::CmdTbl::d2lua_ov_2536, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2537, "D2Client.UI.CmdTbl.INPUT_DispatchKeyCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2537, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2538, "D2Client.UI.CmdTbl.CMD_ToggleKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2538, 4, "vnn", ""),
-    D2LUA_OV(2539, "D2Client.UI.CmdTbl.CMD_LoadUserKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2539, 4, "v", ""),
-    D2LUA_OV(2540, "D2Client.UI.CmdTbl.CMD_InitKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2540, 4, "v", ""),
-    D2LUA_OV(2541, "D2Client.UI.CmdTbl.CMD_ExitKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2541, 4, "v", ""),
-    D2LUA_OV(2542, "D2Client.UI.CmdTbl.CMD_InitKeyConfigUI", ::D2Client::UI::CmdTbl::d2lua_ov_2542, 4, "vnnnnn", ""),
-    D2LUA_OV(2543, "D2Client.UI.CmdTbl.StaticInit_6caab0", ::D2Client::UI::CmdTbl::d2lua_ov_2543, 4, "v", ""),
-    D2LUA_OV(2544, "D2Client.UI.CmdTbl.StaticInit_gwKeyNameBuffer", ::D2Client::UI::CmdTbl::d2lua_ov_2544, 4, "v", ""),
+    D2LUA_OV(2510, "D2Client.UI.CmdTbl.CMD_ToggleRunMode", ::D2Client::UI::CmdTbl::d2lua_ov_2510, 4, "v", ""),
+    D2LUA_OV(2511, "D2Client.UI.CmdTbl.CMD_ToggleAlwaysRun", ::D2Client::UI::CmdTbl::d2lua_ov_2511, 4, "v", ""),
+    D2LUA_OV(2512, "D2Client.UI.CmdTbl.CMD_SetClickModifier", ::D2Client::UI::CmdTbl::d2lua_ov_2512, 4, "v", ""),
+    D2LUA_OV(2513, "D2Client.UI.CmdTbl.CMD_ShowEscMenu", ::D2Client::UI::CmdTbl::d2lua_ov_2513, 4, "v", ""),
+    D2LUA_OV(2514, "D2Client.UI.CmdTbl.CMD_CyclePrevSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2514, 4, "v", ""),
+    D2LUA_OV(2515, "D2Client.UI.CmdTbl.CMD_CycleNextSkill", ::D2Client::UI::CmdTbl::d2lua_ov_2515, 4, "v", ""),
+    D2LUA_OV(2516, "D2Client.UI.CmdTbl.CMD_SwapWeaponSet", ::D2Client::UI::CmdTbl::d2lua_ov_2516, 4, "v", ""),
+    D2LUA_OV(2517, "D2Client.UI.CmdTbl.CMD_ToggleMercInventory", ::D2Client::UI::CmdTbl::d2lua_ov_2517, 4, "v", ""),
+    D2LUA_OV(2518, "D2Client.UI.CmdTbl.CMDTBL_InvokeMouseLeftButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2518, 4, "v", ""),
+    D2LUA_OV(2519, "D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1144", ::D2Client::UI::CmdTbl::d2lua_ov_2519, 4, "v", ""),
+    D2LUA_OV(2520, "D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1152", ::D2Client::UI::CmdTbl::d2lua_ov_2520, 4, "v", ""),
+    D2LUA_OV(2521, "D2Client.UI.CmdTbl.CMDTBL_InvokeMouseRightButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2521, 4, "v", ""),
+    D2LUA_OV(2522, "D2Client.UI.CmdTbl.CMD_InvokeCallback_0x1148", ::D2Client::UI::CmdTbl::d2lua_ov_2522, 4, "v", ""),
+    D2LUA_OV(2523, "D2Client.UI.CmdTbl.CMDTBL_InvokeMouseMiddleButtonHandler", ::D2Client::UI::CmdTbl::d2lua_ov_2523, 4, "v", ""),
+    D2LUA_OV(2524, "D2Client.UI.CmdTbl.CMD_InvokeCallbackByParam", ::D2Client::UI::CmdTbl::d2lua_ov_2524, 4, "vn", ""),
+    D2LUA_OV(2525, "D2Client.UI.CmdTbl.CMD_ValidateMouseButtonBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2525, 4, "nnnp", "uint16_t"),
+    D2LUA_OV(2526, "D2Client.UI.CmdTbl.SORT_CompareInts", ::D2Client::UI::CmdTbl::d2lua_ov_2526, 4, "npp", "D2KeyBindStrc|D2KeyBindStrc"),
+    D2LUA_OV(2527, "D2Client.UI.CmdTbl.CMD_RebuildDerivedBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2527, 4, "v", ""),
+    D2LUA_OV(2528, "D2Client.UI.CmdTbl.GetKeyFileHandle", ::D2Client::UI::CmdTbl::d2lua_ov_2528, 4, "pnn", "HANDLE"),
+    D2LUA_OV(2529, "D2Client.UI.CmdTbl.CMD_WriteKeyFile", ::D2Client::UI::CmdTbl::d2lua_ov_2529, 4, "v", ""),
+    D2LUA_OV(2530, "D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2530, 4, "vn", ""),
+    D2LUA_OV(2531, "D2Client.UI.CmdTbl.CMD_LoadDefaultKeyBindingsOnly", ::D2Client::UI::CmdTbl::d2lua_ov_2531, 4, "vn", ""),
+    D2LUA_OV(2532, "D2Client.UI.CmdTbl.CMD_ResetKeyBindingsToDefaults", ::D2Client::UI::CmdTbl::d2lua_ov_2532, 4, "vn", ""),
+    D2LUA_OV(2533, "D2Client.UI.CmdTbl.CMD_GetKeyForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2533, 4, "nnn", ""),
+    D2LUA_OV(2534, "D2Client.UI.CmdTbl.CMD_IsBindableKey", ::D2Client::UI::CmdTbl::d2lua_ov_2534, 4, "nn", ""),
+    D2LUA_OV(2535, "D2Client.UI.CmdTbl.CMD_SetKeyBinding", ::D2Client::UI::CmdTbl::d2lua_ov_2535, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(2536, "D2Client.UI.CmdTbl.CMD_AcceptKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2536, 4, "v", ""),
+    D2LUA_OV(2537, "D2Client.UI.CmdTbl.CMD_SaveKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2537, 4, "v", ""),
+    D2LUA_OV(2538, "D2Client.UI.CmdTbl.CMD_RevertKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2538, 4, "v", ""),
+    D2LUA_OV(2539, "D2Client.UI.CmdTbl.CMD_UnbindCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2539, 4, "vnn", ""),
+    D2LUA_OV(2540, "D2Client.UI.CmdTbl.CMD_IsCommandBound", ::D2Client::UI::CmdTbl::d2lua_ov_2540, 4, "nnn", ""),
+    D2LUA_OV(2541, "D2Client.UI.CmdTbl.CMD_GetKeyNameForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2541, 4, "pnn", "uint16_t"),
+    D2LUA_OV(2542, "D2Client.UI.CmdTbl.CMD_GetKeyDescForCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2542, 4, "pnn", "uint16_t"),
+    D2LUA_OV(2543, "D2Client.UI.CmdTbl.WindowsKeyPressedEvent", ::D2Client::UI::CmdTbl::d2lua_ov_2543, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2544, "D2Client.UI.CmdTbl.INPUT_DispatchKeyCommand", ::D2Client::UI::CmdTbl::d2lua_ov_2544, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2545, "D2Client.UI.CmdTbl.CMD_ToggleKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2545, 4, "vnn", ""),
+    D2LUA_OV(2546, "D2Client.UI.CmdTbl.CMD_LoadUserKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2546, 4, "v", ""),
+    D2LUA_OV(2547, "D2Client.UI.CmdTbl.CMD_InitKeyBindings", ::D2Client::UI::CmdTbl::d2lua_ov_2547, 4, "v", ""),
+    D2LUA_OV(2548, "D2Client.UI.CmdTbl.CMD_ExitKeyConfigMode", ::D2Client::UI::CmdTbl::d2lua_ov_2548, 4, "v", ""),
+    D2LUA_OV(2549, "D2Client.UI.CmdTbl.CMD_InitKeyConfigUI", ::D2Client::UI::CmdTbl::d2lua_ov_2549, 4, "vnnnnn", ""),
+    D2LUA_OV(2550, "D2Client.UI.CmdTbl.StaticInit_6caab0", ::D2Client::UI::CmdTbl::d2lua_ov_2550, 4, "v", ""),
+    D2LUA_OV(2551, "D2Client.UI.CmdTbl.StaticInit_gwKeyNameBuffer", ::D2Client::UI::CmdTbl::d2lua_ov_2551, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_CmdTbl = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

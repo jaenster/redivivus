@@ -327,6 +327,20 @@
       ]
     },
     {
+      "name": "CUNIT_RemoveWarpFromRoom",
+      "address": "00463c60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463c60"
+        }
+      ],
+      "namespace": "D2Client::UNIT::CUnit",
+      "calledFunctions": [
+        "CUNIT_RemoveWarpFromRoom"
+      ]
+    },
+    {
       "name": "CLIENT_ClearServerAndClientUnitLists",
       "address": "00463c70",
       "lines": [

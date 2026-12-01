@@ -4,156 +4,156 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5606 = &PRESET_EnterCriticalSection_0096d610; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5607 = &PRESET_LeaveCriticalSection_0096d610; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5608 = &ParsePresetsOfDrlgFile; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5609 = &AllocDrlgFile; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5610 = &DRLGPRESET_CopyMapAI; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5611 = &DRLGPRESET_TransferMapAI; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5612 = &DRLGPRESET_FreeSpawnPointList; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5613 = &CreatePresetObject_Unused; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5614 = &CreateObjectPresets; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5615 = &CreateObjectPresets2; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5616 = &CreateObjectPresetsForMap; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5617 = &CreateMonsterPreset; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5618 = &DRLGPRESET_FreePresetRoomGrids; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5619 = &DRLGROOMEX_FreeRoomExDataPresetArea; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5620 = &DRLGPRESET_FreePresetRoomGridsFromRoomEx; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5621 = &DRLGROOMEX_AllocRoomExDataPresetArea; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5622 = &DRLGROOMEX_AllocRoomExTypePreset; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5623 = &DRLGPRESET_AddAndSetPresetUnits; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5624 = &DRLGPRESET_InitGridsFromDS1File; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5625 = &DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5626 = static_cast<void (__fastcall *)(D2RoomExStrc *, D2CoordStrc * *, int *)>(&GetTombStoneTileCoords); }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5627 = &DRLGROOMEX_InitializePresetRoom; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5628 = &DRLGPRESET_InitDrlgMapPopLocations; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5629 = &DRLGPRESET_SetPickedFileInDrlgMap; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5630 = &DRLGPRESET_AllocDrlgMap; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5631 = &GetSizeX; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5632 = &GetSizeY; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5633 = &Unreferenced_00666ff0; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5634 = &Unreferenced_00667000; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5635 = &DRLGPRESET_GetPickedFilePathFromRoomEx; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5636 = &DRLGPRESET_GetDrlgFileSize; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5637 = &DRLGPRESET_UpdatePopTiles; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5638 = static_cast<void (__fastcall *)(D2RoomExStrc *, int32_t, int32_t, BOOL)>(&UpdatePops); }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5639 = &Unreferenced_00667420; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5640 = &DRLGLEVEL_InitializeWithPresetArea; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5641 = &DRLGPRESET_FreePresetLevelData; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5642 = &CopyPresetUnit; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5643 = &DRLGPRESETUNIT_FreeDrlgPresetUnit; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5644 = &DRLGPRESET_AddPresetUnitToDrlgMap; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5645 = &DRLGPRESET_CreateMonsterPresets; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5646 = &DRLGPRESET_BuildPresetArea; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5647 = &BuildArea; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5648 = &DRLGPRESET_InitializeRoomEx; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5649 = &DRLGPRESET_FreeDrlgFile; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5650 = &DRLGPRESET_ReleaseDrlgFile; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5651 = &DRLGPRESET_FreeDrlgMapList; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5652 = &DRLGPRESET_FindPresetTypeIndex; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5653 = &StaticInit_CriticalSection_0096d610; }
-namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5654 = &StaticFini_CriticalSection_0096d610; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5629 = &PRESET_EnterCriticalSection_0096d610; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5630 = &PRESET_LeaveCriticalSection_0096d610; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5631 = &ParsePresetsOfDrlgFile; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5632 = &AllocDrlgFile; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5633 = &DRLGPRESET_CopyMapAI; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5634 = &DRLGPRESET_TransferMapAI; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5635 = &DRLGPRESET_FreeSpawnPointList; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5636 = &CreatePresetObject_Unused; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5637 = &CreateObjectPresets; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5638 = &CreateObjectPresets2; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5639 = &CreateObjectPresetsForMap; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5640 = &CreateMonsterPreset; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5641 = &DRLGPRESET_FreePresetRoomGrids; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5642 = &DRLGROOMEX_FreeRoomExDataPresetArea; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5643 = &DRLGPRESET_FreePresetRoomGridsFromRoomEx; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5644 = &DRLGROOMEX_AllocRoomExDataPresetArea; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5645 = &DRLGROOMEX_AllocRoomExTypePreset; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5646 = &DRLGPRESET_AddAndSetPresetUnits; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5647 = &DRLGPRESET_InitGridsFromDS1File; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5648 = &DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5649 = static_cast<void (__fastcall *)(D2RoomExStrc *, D2CoordStrc * *, int *)>(&GetTombStoneTileCoords); }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5650 = &DRLGROOMEX_InitializePresetRoom; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5651 = &DRLGPRESET_InitDrlgMapPopLocations; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5652 = &DRLGPRESET_SetPickedFileInDrlgMap; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5653 = &DRLGPRESET_AllocDrlgMap; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5654 = &GetSizeX; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5655 = &GetSizeY; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5656 = &Unreferenced_00666ff0; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5657 = &Unreferenced_00667000; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5658 = &DRLGPRESET_GetPickedFilePathFromRoomEx; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5659 = &DRLGPRESET_GetDrlgFileSize; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5660 = &DRLGPRESET_UpdatePopTiles; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5661 = static_cast<void (__fastcall *)(D2RoomExStrc *, int32_t, int32_t, BOOL)>(&UpdatePops); }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5662 = &Unreferenced_00667420; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5663 = &DRLGLEVEL_InitializeWithPresetArea; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5664 = &DRLGPRESET_FreePresetLevelData; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5665 = &CopyPresetUnit; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5666 = &DRLGPRESETUNIT_FreeDrlgPresetUnit; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5667 = &DRLGPRESET_AddPresetUnitToDrlgMap; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5668 = &DRLGPRESET_CreateMonsterPresets; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5669 = &DRLGPRESET_BuildPresetArea; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5670 = &BuildArea; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5671 = &DRLGPRESET_InitializeRoomEx; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5672 = &DRLGPRESET_FreeDrlgFile; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5673 = &DRLGPRESET_ReleaseDrlgFile; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5674 = &DRLGPRESET_FreeDrlgMapList; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5675 = &DRLGPRESET_FindPresetTypeIndex; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5676 = &StaticInit_CriticalSection_0096d610; }
+namespace D2Common::Drlg::Preset { constexpr auto d2lua_ov_5677 = &StaticFini_CriticalSection_0096d610; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.PRESET_EnterCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5606, "v");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.PRESET_LeaveCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5607, "v");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.ParsePresetsOfDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5608, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.AllocDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5609, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_CopyMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5610, "ppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_TransferMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5611, "ppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreeSpawnPointList", ::D2Common::Drlg::Preset::d2lua_ov_5612, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreatePresetObject_Unused", ::D2Common::Drlg::Preset::d2lua_ov_5613, "vnnpnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateObjectPresets", ::D2Common::Drlg::Preset::d2lua_ov_5614, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateObjectPresets2", ::D2Common::Drlg::Preset::d2lua_ov_5615, "vnppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateObjectPresetsForMap", ::D2Common::Drlg::Preset::d2lua_ov_5616, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateMonsterPreset", ::D2Common::Drlg::Preset::d2lua_ov_5617, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGrids", ::D2Common::Drlg::Preset::d2lua_ov_5618, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_FreeRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5619, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGridsFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5620, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5621, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExTypePreset", ::D2Common::Drlg::Preset::d2lua_ov_5622, "ppppnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_AddAndSetPresetUnits", ::D2Common::Drlg::Preset::d2lua_ov_5623, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_InitGridsFromDS1File", ::D2Common::Drlg::Preset::d2lua_ov_5624, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds", ::D2Common::Drlg::Preset::d2lua_ov_5625, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.GetTombStoneTileCoords", ::D2Common::Drlg::Preset::d2lua_ov_5626, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_InitializePresetRoom", ::D2Common::Drlg::Preset::d2lua_ov_5627, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_InitDrlgMapPopLocations", ::D2Common::Drlg::Preset::d2lua_ov_5628, "vnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_SetPickedFileInDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5629, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_AllocDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5630, "ppnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.GetSizeX", ::D2Common::Drlg::Preset::d2lua_ov_5631, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.GetSizeY", ::D2Common::Drlg::Preset::d2lua_ov_5632, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.Unreferenced_00666ff0", ::D2Common::Drlg::Preset::d2lua_ov_5633, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.Unreferenced_00667000", ::D2Common::Drlg::Preset::d2lua_ov_5634, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_GetPickedFilePathFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5635, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_GetDrlgFileSize", ::D2Common::Drlg::Preset::d2lua_ov_5636, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_UpdatePopTiles", ::D2Common::Drlg::Preset::d2lua_ov_5637, "vpnpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.UpdatePops", ::D2Common::Drlg::Preset::d2lua_ov_5638, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.Unreferenced_00667420", ::D2Common::Drlg::Preset::d2lua_ov_5639, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGLEVEL_InitializeWithPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5640, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreePresetLevelData", ::D2Common::Drlg::Preset::d2lua_ov_5641, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.CopyPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5642, "pppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESETUNIT_FreeDrlgPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5643, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_AddPresetUnitToDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5644, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_CreateMonsterPresets", ::D2Common::Drlg::Preset::d2lua_ov_5645, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_BuildPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5646, "vpppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.BuildArea", ::D2Common::Drlg::Preset::d2lua_ov_5647, "pppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_InitializeRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5648, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5649, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_ReleaseDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5650, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgMapList", ::D2Common::Drlg::Preset::d2lua_ov_5651, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FindPresetTypeIndex", ::D2Common::Drlg::Preset::d2lua_ov_5652, "nnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.StaticInit_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5653, "v");
-D2LUA_OV_CHECK("D2Common.Drlg.Preset.StaticFini_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5654, "v");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.PRESET_EnterCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5629, "v");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.PRESET_LeaveCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5630, "v");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.ParsePresetsOfDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5631, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.AllocDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5632, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_CopyMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5633, "ppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_TransferMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5634, "ppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreeSpawnPointList", ::D2Common::Drlg::Preset::d2lua_ov_5635, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreatePresetObject_Unused", ::D2Common::Drlg::Preset::d2lua_ov_5636, "vnnpnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateObjectPresets", ::D2Common::Drlg::Preset::d2lua_ov_5637, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateObjectPresets2", ::D2Common::Drlg::Preset::d2lua_ov_5638, "vnppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateObjectPresetsForMap", ::D2Common::Drlg::Preset::d2lua_ov_5639, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.CreateMonsterPreset", ::D2Common::Drlg::Preset::d2lua_ov_5640, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGrids", ::D2Common::Drlg::Preset::d2lua_ov_5641, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_FreeRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5642, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGridsFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5643, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5644, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExTypePreset", ::D2Common::Drlg::Preset::d2lua_ov_5645, "ppppnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_AddAndSetPresetUnits", ::D2Common::Drlg::Preset::d2lua_ov_5646, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_InitGridsFromDS1File", ::D2Common::Drlg::Preset::d2lua_ov_5647, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds", ::D2Common::Drlg::Preset::d2lua_ov_5648, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.GetTombStoneTileCoords", ::D2Common::Drlg::Preset::d2lua_ov_5649, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGROOMEX_InitializePresetRoom", ::D2Common::Drlg::Preset::d2lua_ov_5650, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_InitDrlgMapPopLocations", ::D2Common::Drlg::Preset::d2lua_ov_5651, "vnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_SetPickedFileInDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5652, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_AllocDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5653, "ppnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.GetSizeX", ::D2Common::Drlg::Preset::d2lua_ov_5654, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.GetSizeY", ::D2Common::Drlg::Preset::d2lua_ov_5655, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.Unreferenced_00666ff0", ::D2Common::Drlg::Preset::d2lua_ov_5656, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.Unreferenced_00667000", ::D2Common::Drlg::Preset::d2lua_ov_5657, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_GetPickedFilePathFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5658, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_GetDrlgFileSize", ::D2Common::Drlg::Preset::d2lua_ov_5659, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_UpdatePopTiles", ::D2Common::Drlg::Preset::d2lua_ov_5660, "vpnpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.UpdatePops", ::D2Common::Drlg::Preset::d2lua_ov_5661, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.Unreferenced_00667420", ::D2Common::Drlg::Preset::d2lua_ov_5662, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGLEVEL_InitializeWithPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5663, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreePresetLevelData", ::D2Common::Drlg::Preset::d2lua_ov_5664, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.CopyPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5665, "pppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESETUNIT_FreeDrlgPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5666, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_AddPresetUnitToDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5667, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_CreateMonsterPresets", ::D2Common::Drlg::Preset::d2lua_ov_5668, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_BuildPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5669, "vpppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.BuildArea", ::D2Common::Drlg::Preset::d2lua_ov_5670, "pppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_InitializeRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5671, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5672, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_ReleaseDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5673, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgMapList", ::D2Common::Drlg::Preset::d2lua_ov_5674, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.DRLGPRESET_FindPresetTypeIndex", ::D2Common::Drlg::Preset::d2lua_ov_5675, "nnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.StaticInit_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5676, "v");
+D2LUA_OV_CHECK("D2Common.Drlg.Preset.StaticFini_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5677, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5606, "D2Common.Drlg.Preset.PRESET_EnterCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5606, 6, "v", ""),
-    D2LUA_OV(5607, "D2Common.Drlg.Preset.PRESET_LeaveCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5607, 6, "v", ""),
-    D2LUA_OV(5608, "D2Common.Drlg.Preset.ParsePresetsOfDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5608, 6, "vppp", "D2DrlgFileStrc|D2PoolManagerStrc|char"),
-    D2LUA_OV(5609, "D2Common.Drlg.Preset.AllocDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5609, 6, "vppp", "D2DrlgFileStrc|D2PoolManagerStrc|char"),
-    D2LUA_OV(5610, "D2Common.Drlg.Preset.DRLGPRESET_CopyMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5610, 6, "ppp", "D2MapAIStrc|D2PoolManagerStrc|D2MapAIStrc"),
-    D2LUA_OV(5611, "D2Common.Drlg.Preset.DRLGPRESET_TransferMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5611, 6, "ppp", "D2MapAIStrc|D2MapAIStrc|D2MapAIStrc"),
-    D2LUA_OV(5612, "D2Common.Drlg.Preset.DRLGPRESET_FreeSpawnPointList", ::D2Common::Drlg::Preset::d2lua_ov_5612, 6, "vpp", "D2PoolManagerStrc|D2MapAIStrc"),
-    D2LUA_OV(5613, "D2Common.Drlg.Preset.CreatePresetObject_Unused", ::D2Common::Drlg::Preset::d2lua_ov_5613, 6, "vnnpnp", "D2PoolManagerStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5614, "D2Common.Drlg.Preset.CreateObjectPresets", ::D2Common::Drlg::Preset::d2lua_ov_5614, 6, "vnnpp", "D2DrlgMapStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5615, "D2Common.Drlg.Preset.CreateObjectPresets2", ::D2Common::Drlg::Preset::d2lua_ov_5615, 6, "vnppp", "D2DrlgGridStrc|D2PoolManagerStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5616, "D2Common.Drlg.Preset.CreateObjectPresetsForMap", ::D2Common::Drlg::Preset::d2lua_ov_5616, 6, "vpp", "D2DrlgMapStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5617, "D2Common.Drlg.Preset.CreateMonsterPreset", ::D2Common::Drlg::Preset::d2lua_ov_5617, 6, "vpp", "D2PoolManagerStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5618, "D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGrids", ::D2Common::Drlg::Preset::d2lua_ov_5618, 6, "vpp", "D2RoomExStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5619, "D2Common.Drlg.Preset.DRLGROOMEX_FreeRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5619, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5620, "D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGridsFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5620, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5621, "D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5621, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5622, "D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExTypePreset", ::D2Common::Drlg::Preset::d2lua_ov_5622, 6, "ppppnnnp", "D2RoomExStrc|D2DrlgLevelStrc|D2DrlgMapStrc|D2DrlgCoordStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5623, "D2Common.Drlg.Preset.DRLGPRESET_AddAndSetPresetUnits", ::D2Common::Drlg::Preset::d2lua_ov_5623, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5624, "D2Common.Drlg.Preset.DRLGPRESET_InitGridsFromDS1File", ::D2Common::Drlg::Preset::d2lua_ov_5624, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5625, "D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds", ::D2Common::Drlg::Preset::d2lua_ov_5625, 6, "vpp", "D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5626, "D2Common.Drlg.Preset.GetTombStoneTileCoords", ::D2Common::Drlg::Preset::d2lua_ov_5626, 6, "vppp", "D2RoomExStrc|D2CoordStrc|int"),
-    D2LUA_OV(5627, "D2Common.Drlg.Preset.DRLGROOMEX_InitializePresetRoom", ::D2Common::Drlg::Preset::d2lua_ov_5627, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5628, "D2Common.Drlg.Preset.DRLGPRESET_InitDrlgMapPopLocations", ::D2Common::Drlg::Preset::d2lua_ov_5628, 6, "vnp", "D2DrlgMapStrc"),
-    D2LUA_OV(5629, "D2Common.Drlg.Preset.DRLGPRESET_SetPickedFileInDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5629, 6, "npn", "D2DrlgMapStrc"),
-    D2LUA_OV(5630, "D2Common.Drlg.Preset.DRLGPRESET_AllocDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5630, 6, "ppnpp", "D2DrlgMapStrc|D2DrlgLevelStrc|D2DrlgCoordStrc|D2SeedStrc"),
-    D2LUA_OV(5631, "D2Common.Drlg.Preset.GetSizeX", ::D2Common::Drlg::Preset::d2lua_ov_5631, 6, "nn", ""),
-    D2LUA_OV(5632, "D2Common.Drlg.Preset.GetSizeY", ::D2Common::Drlg::Preset::d2lua_ov_5632, 6, "nn", ""),
-    D2LUA_OV(5633, "D2Common.Drlg.Preset.Unreferenced_00666ff0", ::D2Common::Drlg::Preset::d2lua_ov_5633, 6, "pp", "D2DrlgGridStrc|D2RoomExStrc"),
-    D2LUA_OV(5634, "D2Common.Drlg.Preset.Unreferenced_00667000", ::D2Common::Drlg::Preset::d2lua_ov_5634, 6, "pp", "eD2GridCellFlags|D2RoomExStrc"),
-    D2LUA_OV(5635, "D2Common.Drlg.Preset.DRLGPRESET_GetPickedFilePathFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5635, 6, "pp", "char|D2RoomExStrc"),
-    D2LUA_OV(5636, "D2Common.Drlg.Preset.DRLGPRESET_GetDrlgFileSize", ::D2Common::Drlg::Preset::d2lua_ov_5636, 6, "vppp", "D2RoomExStrc|int32_t|int32_t"),
-    D2LUA_OV(5637, "D2Common.Drlg.Preset.DRLGPRESET_UpdatePopTiles", ::D2Common::Drlg::Preset::d2lua_ov_5637, 6, "vpnpnn", "D2RoomExStrc|D2DrlgCoordsStrc"),
-    D2LUA_OV(5638, "D2Common.Drlg.Preset.UpdatePops", ::D2Common::Drlg::Preset::d2lua_ov_5638, 6, "vpnnn", "D2RoomExStrc"),
-    D2LUA_OV(5639, "D2Common.Drlg.Preset.Unreferenced_00667420", ::D2Common::Drlg::Preset::d2lua_ov_5639, 6, "pp", "D2DrlgVertexStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5640, "D2Common.Drlg.Preset.DRLGLEVEL_InitializeWithPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5640, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5641, "D2Common.Drlg.Preset.DRLGPRESET_FreePresetLevelData", ::D2Common::Drlg::Preset::d2lua_ov_5641, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5642, "D2Common.Drlg.Preset.CopyPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5642, 6, "pppnn", "D2PresetUnitStrc|D2PoolManagerStrc|D2PresetUnitStrc"),
-    D2LUA_OV(5643, "D2Common.Drlg.Preset.DRLGPRESETUNIT_FreeDrlgPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5643, 6, "vpp", "D2PoolManagerStrc|D2PresetUnitStrc"),
-    D2LUA_OV(5644, "D2Common.Drlg.Preset.DRLGPRESET_AddPresetUnitToDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5644, 6, "vppp", "D2PoolManagerStrc|D2DrlgMapStrc|D2SeedStrc"),
-    D2LUA_OV(5645, "D2Common.Drlg.Preset.DRLGPRESET_CreateMonsterPresets", ::D2Common::Drlg::Preset::d2lua_ov_5645, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5646, "D2Common.Drlg.Preset.DRLGPRESET_BuildPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5646, 6, "vpppnn", "D2DrlgMapStrc|D2DrlgLevelStrc|D2DrlgGridStrc"),
-    D2LUA_OV(5647, "D2Common.Drlg.Preset.BuildArea", ::D2Common::Drlg::Preset::d2lua_ov_5647, 6, "pppnn", "D2RoomExStrc|D2DrlgLevelStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5648, "D2Common.Drlg.Preset.DRLGPRESET_InitializeRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5648, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5649, "D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5649, 6, "vp", "D2DrlgFileStrc"),
-    D2LUA_OV(5650, "D2Common.Drlg.Preset.DRLGPRESET_ReleaseDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5650, 6, "vp", "D2DrlgFileStrc"),
-    D2LUA_OV(5651, "D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgMapList", ::D2Common::Drlg::Preset::d2lua_ov_5651, 6, "vpp", "D2PoolManagerStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5652, "D2Common.Drlg.Preset.DRLGPRESET_FindPresetTypeIndex", ::D2Common::Drlg::Preset::d2lua_ov_5652, 6, "nnnn", ""),
-    D2LUA_OV(5653, "D2Common.Drlg.Preset.StaticInit_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5653, 6, "v", ""),
-    D2LUA_OV(5654, "D2Common.Drlg.Preset.StaticFini_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5654, 6, "v", ""),
+    D2LUA_OV(5629, "D2Common.Drlg.Preset.PRESET_EnterCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5629, 6, "v", ""),
+    D2LUA_OV(5630, "D2Common.Drlg.Preset.PRESET_LeaveCriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5630, 6, "v", ""),
+    D2LUA_OV(5631, "D2Common.Drlg.Preset.ParsePresetsOfDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5631, 6, "vppp", "D2DrlgFileStrc|D2PoolManagerStrc|char"),
+    D2LUA_OV(5632, "D2Common.Drlg.Preset.AllocDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5632, 6, "vppp", "D2DrlgFileStrc|D2PoolManagerStrc|char"),
+    D2LUA_OV(5633, "D2Common.Drlg.Preset.DRLGPRESET_CopyMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5633, 6, "ppp", "D2MapAIStrc|D2PoolManagerStrc|D2MapAIStrc"),
+    D2LUA_OV(5634, "D2Common.Drlg.Preset.DRLGPRESET_TransferMapAI", ::D2Common::Drlg::Preset::d2lua_ov_5634, 6, "ppp", "D2MapAIStrc|D2MapAIStrc|D2MapAIStrc"),
+    D2LUA_OV(5635, "D2Common.Drlg.Preset.DRLGPRESET_FreeSpawnPointList", ::D2Common::Drlg::Preset::d2lua_ov_5635, 6, "vpp", "D2PoolManagerStrc|D2MapAIStrc"),
+    D2LUA_OV(5636, "D2Common.Drlg.Preset.CreatePresetObject_Unused", ::D2Common::Drlg::Preset::d2lua_ov_5636, 6, "vnnpnp", "D2PoolManagerStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5637, "D2Common.Drlg.Preset.CreateObjectPresets", ::D2Common::Drlg::Preset::d2lua_ov_5637, 6, "vnnpp", "D2DrlgMapStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5638, "D2Common.Drlg.Preset.CreateObjectPresets2", ::D2Common::Drlg::Preset::d2lua_ov_5638, 6, "vnppp", "D2DrlgGridStrc|D2PoolManagerStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5639, "D2Common.Drlg.Preset.CreateObjectPresetsForMap", ::D2Common::Drlg::Preset::d2lua_ov_5639, 6, "vpp", "D2DrlgMapStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5640, "D2Common.Drlg.Preset.CreateMonsterPreset", ::D2Common::Drlg::Preset::d2lua_ov_5640, 6, "vpp", "D2PoolManagerStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5641, "D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGrids", ::D2Common::Drlg::Preset::d2lua_ov_5641, 6, "vpp", "D2RoomExStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5642, "D2Common.Drlg.Preset.DRLGROOMEX_FreeRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5642, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5643, "D2Common.Drlg.Preset.DRLGPRESET_FreePresetRoomGridsFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5643, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5644, "D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExDataPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5644, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5645, "D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExTypePreset", ::D2Common::Drlg::Preset::d2lua_ov_5645, 6, "ppppnnnp", "D2RoomExStrc|D2DrlgLevelStrc|D2DrlgMapStrc|D2DrlgCoordStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5646, "D2Common.Drlg.Preset.DRLGPRESET_AddAndSetPresetUnits", ::D2Common::Drlg::Preset::d2lua_ov_5646, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5647, "D2Common.Drlg.Preset.DRLGPRESET_InitGridsFromDS1File", ::D2Common::Drlg::Preset::d2lua_ov_5647, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5648, "D2Common.Drlg.Preset.DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds", ::D2Common::Drlg::Preset::d2lua_ov_5648, 6, "vpp", "D2PoolManagerStrc|D2RoomExStrc"),
+    D2LUA_OV(5649, "D2Common.Drlg.Preset.GetTombStoneTileCoords", ::D2Common::Drlg::Preset::d2lua_ov_5649, 6, "vppp", "D2RoomExStrc|D2CoordStrc|int"),
+    D2LUA_OV(5650, "D2Common.Drlg.Preset.DRLGROOMEX_InitializePresetRoom", ::D2Common::Drlg::Preset::d2lua_ov_5650, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5651, "D2Common.Drlg.Preset.DRLGPRESET_InitDrlgMapPopLocations", ::D2Common::Drlg::Preset::d2lua_ov_5651, 6, "vnp", "D2DrlgMapStrc"),
+    D2LUA_OV(5652, "D2Common.Drlg.Preset.DRLGPRESET_SetPickedFileInDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5652, 6, "npn", "D2DrlgMapStrc"),
+    D2LUA_OV(5653, "D2Common.Drlg.Preset.DRLGPRESET_AllocDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5653, 6, "ppnpp", "D2DrlgMapStrc|D2DrlgLevelStrc|D2DrlgCoordStrc|D2SeedStrc"),
+    D2LUA_OV(5654, "D2Common.Drlg.Preset.GetSizeX", ::D2Common::Drlg::Preset::d2lua_ov_5654, 6, "nn", ""),
+    D2LUA_OV(5655, "D2Common.Drlg.Preset.GetSizeY", ::D2Common::Drlg::Preset::d2lua_ov_5655, 6, "nn", ""),
+    D2LUA_OV(5656, "D2Common.Drlg.Preset.Unreferenced_00666ff0", ::D2Common::Drlg::Preset::d2lua_ov_5656, 6, "pp", "D2DrlgGridStrc|D2RoomExStrc"),
+    D2LUA_OV(5657, "D2Common.Drlg.Preset.Unreferenced_00667000", ::D2Common::Drlg::Preset::d2lua_ov_5657, 6, "pp", "eD2GridCellFlags|D2RoomExStrc"),
+    D2LUA_OV(5658, "D2Common.Drlg.Preset.DRLGPRESET_GetPickedFilePathFromRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5658, 6, "pp", "char|D2RoomExStrc"),
+    D2LUA_OV(5659, "D2Common.Drlg.Preset.DRLGPRESET_GetDrlgFileSize", ::D2Common::Drlg::Preset::d2lua_ov_5659, 6, "vppp", "D2RoomExStrc|int32_t|int32_t"),
+    D2LUA_OV(5660, "D2Common.Drlg.Preset.DRLGPRESET_UpdatePopTiles", ::D2Common::Drlg::Preset::d2lua_ov_5660, 6, "vpnpnn", "D2RoomExStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(5661, "D2Common.Drlg.Preset.UpdatePops", ::D2Common::Drlg::Preset::d2lua_ov_5661, 6, "vpnnn", "D2RoomExStrc"),
+    D2LUA_OV(5662, "D2Common.Drlg.Preset.Unreferenced_00667420", ::D2Common::Drlg::Preset::d2lua_ov_5662, 6, "pp", "D2DrlgVertexStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5663, "D2Common.Drlg.Preset.DRLGLEVEL_InitializeWithPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5663, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5664, "D2Common.Drlg.Preset.DRLGPRESET_FreePresetLevelData", ::D2Common::Drlg::Preset::d2lua_ov_5664, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5665, "D2Common.Drlg.Preset.CopyPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5665, 6, "pppnn", "D2PresetUnitStrc|D2PoolManagerStrc|D2PresetUnitStrc"),
+    D2LUA_OV(5666, "D2Common.Drlg.Preset.DRLGPRESETUNIT_FreeDrlgPresetUnit", ::D2Common::Drlg::Preset::d2lua_ov_5666, 6, "vpp", "D2PoolManagerStrc|D2PresetUnitStrc"),
+    D2LUA_OV(5667, "D2Common.Drlg.Preset.DRLGPRESET_AddPresetUnitToDrlgMap", ::D2Common::Drlg::Preset::d2lua_ov_5667, 6, "vppp", "D2PoolManagerStrc|D2DrlgMapStrc|D2SeedStrc"),
+    D2LUA_OV(5668, "D2Common.Drlg.Preset.DRLGPRESET_CreateMonsterPresets", ::D2Common::Drlg::Preset::d2lua_ov_5668, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5669, "D2Common.Drlg.Preset.DRLGPRESET_BuildPresetArea", ::D2Common::Drlg::Preset::d2lua_ov_5669, 6, "vpppnn", "D2DrlgMapStrc|D2DrlgLevelStrc|D2DrlgGridStrc"),
+    D2LUA_OV(5670, "D2Common.Drlg.Preset.BuildArea", ::D2Common::Drlg::Preset::d2lua_ov_5670, 6, "pppnn", "D2RoomExStrc|D2DrlgLevelStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5671, "D2Common.Drlg.Preset.DRLGPRESET_InitializeRoomEx", ::D2Common::Drlg::Preset::d2lua_ov_5671, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5672, "D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5672, 6, "vp", "D2DrlgFileStrc"),
+    D2LUA_OV(5673, "D2Common.Drlg.Preset.DRLGPRESET_ReleaseDrlgFile", ::D2Common::Drlg::Preset::d2lua_ov_5673, 6, "vp", "D2DrlgFileStrc"),
+    D2LUA_OV(5674, "D2Common.Drlg.Preset.DRLGPRESET_FreeDrlgMapList", ::D2Common::Drlg::Preset::d2lua_ov_5674, 6, "vpp", "D2PoolManagerStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5675, "D2Common.Drlg.Preset.DRLGPRESET_FindPresetTypeIndex", ::D2Common::Drlg::Preset::d2lua_ov_5675, 6, "nnnn", ""),
+    D2LUA_OV(5676, "D2Common.Drlg.Preset.StaticInit_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5676, 6, "v", ""),
+    D2LUA_OV(5677, "D2Common.Drlg.Preset.StaticFini_CriticalSection_0096d610", ::D2Common::Drlg::Preset::d2lua_ov_5677, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Preset = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

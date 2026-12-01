@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11296 = &PLAYER_SetStartingLevelForAct; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11297 = &PLAYER_InitBaseStats; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11298 = &thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11299 = &PLAYERSTATS_LevelUp; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11300 = &PLAYER_AddEnergyStatPoints; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11301 = &PLAYER_AddVitalityStatPoints; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11302 = &ClearStats; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11303 = &PLAYER_AssignStatPoint; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11304 = &PLAYER_SendStateListToClient; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11305 = &PLAYER_SendStateDeltaToClient; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11306 = &PLAYER_SendStateUpdate; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11307 = &PLAYER_SendOverlayToClient; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11308 = &SendRemoveObject; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11309 = &PLAYER_SendHoverTextToClient; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11310 = &UNITMSG_SendSoundPacketToClient; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11311 = &UnitQueuePacket0x99; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11312 = &UnitQueuePacket0x9A; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11313 = &UnitQueuePacket0x9E; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11314 = &UnitQueuePacket0xA1; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11315 = &UnitQueuePacket0xAB; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11316 = &SERVER_SendUnitMessagePacket; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11317 = &UnitQueuePacket0xA5; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11318 = &SERVER_UnitQueuePacket0xA4; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11319 = &SERVER_SendPacket0x23; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11320 = &SERVER_UnitQueuePacketSend; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11321 = &SERVER_UnitQueuePacketFree; }
-namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11322 = &SERVER_SendInitUnitPacket; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11319 = &PLAYER_SetStartingLevelForAct; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11320 = &PLAYER_InitBaseStats; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11321 = &thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11322 = &PLAYERSTATS_LevelUp; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11323 = &PLAYER_AddEnergyStatPoints; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11324 = &PLAYER_AddVitalityStatPoints; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11325 = &ClearStats; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11326 = &PLAYER_AssignStatPoint; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11327 = &PLAYER_SendStateListToClient; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11328 = &PLAYER_SendStateDeltaToClient; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11329 = &PLAYER_SendStateUpdate; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11330 = &PLAYER_SendOverlayToClient; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11331 = &SendRemoveObject; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11332 = &PLAYER_SendHoverTextToClient; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11333 = &UNITMSG_SendSoundPacketToClient; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11334 = &UnitQueuePacket0x99; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11335 = &UnitQueuePacket0x9A; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11336 = &UnitQueuePacket0x9E; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11337 = &UnitQueuePacket0xA1; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11338 = &UnitQueuePacket0xAB; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11339 = &SERVER_SendUnitMessagePacket; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11340 = &UnitQueuePacket0xA5; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11341 = &SERVER_UnitQueuePacket0xA4; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11342 = &SERVER_SendPacket0x23; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11343 = &SERVER_UnitQueuePacketSend; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11344 = &SERVER_UnitQueuePacketFree; }
+namespace D2Game::UNIT::SUnitMsg { constexpr auto d2lua_ov_11345 = &SERVER_SendInitUnitPacket; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SetStartingLevelForAct", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11296, "vnpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_InitBaseStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11297, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11298, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYERSTATS_LevelUp", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11299, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_AddEnergyStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11300, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_AddVitalityStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11301, "vnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.ClearStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11302, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_AssignStatPoint", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11303, "nwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendStateListToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11304, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendStateDeltaToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11305, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendStateUpdate", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11306, "vwpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendOverlayToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11307, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SendRemoveObject", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11308, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendHoverTextToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11309, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UNITMSG_SendSoundPacketToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11310, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0x99", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11311, "vwnnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9A", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11312, "vwnnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9E", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11313, "vwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA1", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11314, "vwnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0xAB", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11315, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_SendUnitMessagePacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11316, "vwwnnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA5", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11317, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacket0xA4", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11318, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_SendPacket0x23", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11319, "vwnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketSend", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11320, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketFree", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11321, "vw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_SendInitUnitPacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11322, "vpwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SetStartingLevelForAct", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11319, "vnpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_InitBaseStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11320, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11321, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYERSTATS_LevelUp", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11322, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_AddEnergyStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11323, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_AddVitalityStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11324, "vnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.ClearStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11325, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_AssignStatPoint", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11326, "nwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendStateListToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11327, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendStateDeltaToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11328, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendStateUpdate", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11329, "vwpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendOverlayToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11330, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SendRemoveObject", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11331, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.PLAYER_SendHoverTextToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11332, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UNITMSG_SendSoundPacketToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11333, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0x99", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11334, "vwnnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9A", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11335, "vwnnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9E", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11336, "vwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA1", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11337, "vwnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0xAB", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11338, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_SendUnitMessagePacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11339, "vwwnnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA5", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11340, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacket0xA4", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11341, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_SendPacket0x23", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11342, "vwnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketSend", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11343, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketFree", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11344, "vw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitMsg.SERVER_SendInitUnitPacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11345, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11296, "D2Game.UNIT.SUnitMsg.PLAYER_SetStartingLevelForAct", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11296, 2, "vnpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11297, "D2Game.UNIT.SUnitMsg.PLAYER_InitBaseStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11297, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11298, "D2Game.UNIT.SUnitMsg.thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11298, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11299, "D2Game.UNIT.SUnitMsg.PLAYERSTATS_LevelUp", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11299, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11300, "D2Game.UNIT.SUnitMsg.PLAYER_AddEnergyStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11300, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11301, "D2Game.UNIT.SUnitMsg.PLAYER_AddVitalityStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11301, 2, "vnw", "D2UnitStrc"),
-    D2LUA_OV(11302, "D2Game.UNIT.SUnitMsg.ClearStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11302, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11303, "D2Game.UNIT.SUnitMsg.PLAYER_AssignStatPoint", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11303, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(11304, "D2Game.UNIT.SUnitMsg.PLAYER_SendStateListToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11304, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11305, "D2Game.UNIT.SUnitMsg.PLAYER_SendStateDeltaToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11305, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11306, "D2Game.UNIT.SUnitMsg.PLAYER_SendStateUpdate", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11306, 2, "vwpn", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11307, "D2Game.UNIT.SUnitMsg.PLAYER_SendOverlayToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11307, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11308, "D2Game.UNIT.SUnitMsg.SendRemoveObject", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11308, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11309, "D2Game.UNIT.SUnitMsg.PLAYER_SendHoverTextToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11309, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11310, "D2Game.UNIT.SUnitMsg.UNITMSG_SendSoundPacketToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11310, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11311, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0x99", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11311, 2, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(11312, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9A", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11312, 2, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(11313, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9E", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11313, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11314, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA1", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11314, 2, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(11315, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0xAB", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11315, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11316, "D2Game.UNIT.SUnitMsg.SERVER_SendUnitMessagePacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11316, 2, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11317, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA5", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11317, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11318, "D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacket0xA4", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11318, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11319, "D2Game.UNIT.SUnitMsg.SERVER_SendPacket0x23", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11319, 2, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(11320, "D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketSend", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11320, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11321, "D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketFree", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11321, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11322, "D2Game.UNIT.SUnitMsg.SERVER_SendInitUnitPacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11322, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11319, "D2Game.UNIT.SUnitMsg.PLAYER_SetStartingLevelForAct", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11319, 2, "vnpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11320, "D2Game.UNIT.SUnitMsg.PLAYER_InitBaseStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11320, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11321, "D2Game.UNIT.SUnitMsg.thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11321, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11322, "D2Game.UNIT.SUnitMsg.PLAYERSTATS_LevelUp", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11322, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11323, "D2Game.UNIT.SUnitMsg.PLAYER_AddEnergyStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11323, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11324, "D2Game.UNIT.SUnitMsg.PLAYER_AddVitalityStatPoints", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11324, 2, "vnw", "D2UnitStrc"),
+    D2LUA_OV(11325, "D2Game.UNIT.SUnitMsg.ClearStats", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11325, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11326, "D2Game.UNIT.SUnitMsg.PLAYER_AssignStatPoint", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11326, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(11327, "D2Game.UNIT.SUnitMsg.PLAYER_SendStateListToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11327, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11328, "D2Game.UNIT.SUnitMsg.PLAYER_SendStateDeltaToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11328, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11329, "D2Game.UNIT.SUnitMsg.PLAYER_SendStateUpdate", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11329, 2, "vwpn", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11330, "D2Game.UNIT.SUnitMsg.PLAYER_SendOverlayToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11330, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11331, "D2Game.UNIT.SUnitMsg.SendRemoveObject", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11331, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11332, "D2Game.UNIT.SUnitMsg.PLAYER_SendHoverTextToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11332, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11333, "D2Game.UNIT.SUnitMsg.UNITMSG_SendSoundPacketToClient", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11333, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11334, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0x99", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11334, 2, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(11335, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9A", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11335, 2, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(11336, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0x9E", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11336, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11337, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA1", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11337, 2, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(11338, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0xAB", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11338, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11339, "D2Game.UNIT.SUnitMsg.SERVER_SendUnitMessagePacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11339, 2, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11340, "D2Game.UNIT.SUnitMsg.UnitQueuePacket0xA5", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11340, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11341, "D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacket0xA4", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11341, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11342, "D2Game.UNIT.SUnitMsg.SERVER_SendPacket0x23", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11342, 2, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(11343, "D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketSend", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11343, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11344, "D2Game.UNIT.SUnitMsg.SERVER_UnitQueuePacketFree", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11344, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11345, "D2Game.UNIT.SUnitMsg.SERVER_SendInitUnitPacket", ::D2Game::UNIT::SUnitMsg::d2lua_ov_11345, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_SUnitMsg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

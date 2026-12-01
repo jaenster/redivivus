@@ -322,6 +322,16 @@ void __fastcall Unreferenced_004ae190(D2UnitStrc * pUnit, int nNecroPetGUID) {
     pUnit->pUnitData.pUnitDataMonster->nNecroPetGUID = nNecroPetGUID;
 }
 
+// The GUID of the necromancer who raised the monster, or -1 for a unit that is not a monster.
+int __fastcall MONSTER_GetNecroPetGUID(D2UnitStrc * pUnit) {
+    D2UnitDataMonsterStrc* pMonsterData = pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    if (!pMonsterData) {
+      return -1;
+    }
+
+    return pMonsterData->nNecroPetGUID;
+}
+
 static void MONSTER_ResetToNeutralFacingTarget(D2UnitStrc * pUnit) {
     if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
       return;

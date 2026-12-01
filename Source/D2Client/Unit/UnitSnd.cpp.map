@@ -1649,6 +1649,20 @@
       ]
     },
     {
+      "name": "UNITSND_IsLevelInMusicSet",
+      "address": "004cc250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004cc250"
+        }
+      ],
+      "namespace": "D2Client::UNIT::UnitSnd",
+      "calledFunctions": [
+        "UNITSND_IsLevelInMusicSet"
+      ]
+    },
+    {
       "name": "SOUND_UpdateAmbientMusic",
       "address": "004cc270",
       "lines": [

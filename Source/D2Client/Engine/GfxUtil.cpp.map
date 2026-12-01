@@ -427,6 +427,20 @@
       ]
     },
     {
+      "name": "GFXUTIL_SetOverlayGfxFile",
+      "address": "004dad20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004dad20"
+        }
+      ],
+      "namespace": "D2Client::Engine::GfxUtil",
+      "calledFunctions": [
+        "GFXUTIL_SetOverlayGfxFile"
+      ]
+    },
+    {
       "name": "GFXUTIL_GetOverlayNumDirections",
       "address": "004dad50",
       "lines": [

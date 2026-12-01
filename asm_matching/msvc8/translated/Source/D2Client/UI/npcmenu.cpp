@@ -3715,6 +3715,16 @@ static void NPCMENU_SetUiState(eD2NpcUiState eState) {
     gNpcMenuState.eNpcUiState = eState;
 }
 
+// Sets the unit whose inventory the shop screen trades against.
+static inline void NPCMENU_SetShopOwnerUnit(D2UnitStrc * pUnit) {
+    gpNpcShopOwnerUnit = pUnit;
+}
+
+// Sets whether the shop screen has been opened.
+static inline void NPCMENU_SetShopOpened(short bOpened) {
+    gbNpcMenuShopOpened = bOpened;
+}
+
 // The message is not among those already shown in this conversation.
 static inline bool NPCMENU_IsMessageUnhandled(uint16_t nMsgType) {
     for (int i = 0; i < gNpcMenuState.nScrollMessageHead; i++) {
@@ -5367,8 +5377,8 @@ int __stdcall NPCMENU_OpenNpcShop() {
       gNpcMenuState.nShopMode = 1;
       ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 2, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
-      gpNpcShopOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-      gbNpcMenuShopOpened = 0;
+      NPCMENU_SetShopOwnerUnit(UNIT::Player::GetPlayerUnit_UI());
+      NPCMENU_SetShopOpened(0);
     }
 
     return 1;
@@ -5637,8 +5647,8 @@ int __stdcall NPCMENU_TradeOptionCallback() {
     gNpcMenuState.nShopMode = 0;
     ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
     GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 1, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
-    gpNpcShopOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-    gbNpcMenuShopOpened = 0;
+    NPCMENU_SetShopOwnerUnit(UNIT::Player::GetPlayerUnit_UI());
+    NPCMENU_SetShopOpened(0);
     return 1;
 }
 
@@ -7548,6 +7558,8 @@ void StaticInit_gNpcMenuConfirmDialogStrings() {
 }
 
 static void * keep_004b17d0 = (0 ? (NPCMENU_SetUiState(*(eD2NpcUiState *)0), (void *)0) : (void *)0);
+static void * keep_004b17e0 = (0 ? (NPCMENU_SetShopOwnerUnit(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b17f0 = (0 ? (NPCMENU_SetShopOpened(*(short *)0), (void *)0) : (void *)0);
 static void * keep_004b1800 = (0 ? (NPCMENU_IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
 static void * keep_004b1f60 = (0 ? (NPCMENU_IsItemIdentified(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b21c0 = (0 ? (NPCMENU_RemoveRowOptionSlot2(*(int *)0), (void *)0) : (void *)0);

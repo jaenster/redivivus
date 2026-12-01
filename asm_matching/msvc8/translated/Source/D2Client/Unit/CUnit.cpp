@@ -1779,6 +1779,13 @@ static void CLIENT_PlaySkillVisualEffect(D2UnitStrc * pUnit, int32_t nEffectId) 
     }
 }
 
+// Takes a warp unit out of its room while an act is loaded.
+static inline void CUNIT_RemoveWarpFromRoom(D2UnitStrc * pUnit) {
+    if (GAME::Game::sgpDrlgAct) {
+      D2Common::Unit::RemoveUnitFromRoom(pUnit);
+    }
+}
+
 // Client-side unit teardown dispatcher. Frees the unit's light maps (primary + skill swap), particles, and sound FX, then dispatches on eUnitType: players and monsters free hover text and call type-specific free fns + sound iteration; objects also free static path; missiles call MISSILE_FreeClientMissile; items free item unit + item data; warps remove from room. Finally frees event list, server cmd, clears pPlayerUnit if applicable, and calls Units::Free.
 static void FreeAny(D2UnitStrc * pUnit) {
     D2LightMapStrc* pLightMap = pUnit->uSideData.pClientSide.pLight;
@@ -1830,9 +1837,7 @@ static void FreeAny(D2UnitStrc * pUnit) {
         Missile::MISSILE_FreeClientMissile(pUnit);
       break;
       case UNIT_WARP:
-        if (GAME::Game::sgpDrlgAct) {
-          D2Common::Unit::RemoveUnitFromRoom(pUnit);
-        }
+        CUNIT_RemoveWarpFromRoom(pUnit);
       D2Common::Units::FreeStaticPath(pUnit);
     }
 
@@ -2818,6 +2823,7 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     } while (true);
 }
 
+static void * keep_00463c60 = (0 ? (CUNIT_RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00464e20 = (0 ? (CUNIT_PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
 static void * keep_004667f0 = (0 ? (ROOM_SpawnPresetUnitAtCoords(*(D2RoomStrc * *)0, *(int * *)0), (void *)0) : (void *)0);
 

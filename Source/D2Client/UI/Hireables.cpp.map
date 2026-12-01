@@ -257,6 +257,20 @@
       ]
     },
     {
+      "name": "HIRELING_ToggleNameRow",
+      "address": "00493220",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00493220"
+        }
+      ],
+      "namespace": "D2Client::UI::Hireables",
+      "calledFunctions": [
+        "HIRELING_ToggleNameRow"
+      ]
+    },
+    {
       "name": "GetRosterIcon",
       "address": "00493240",
       "lines": [

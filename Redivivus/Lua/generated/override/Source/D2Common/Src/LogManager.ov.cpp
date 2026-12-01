@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Src::LogManager { constexpr auto d2lua_ov_6619 = &LOGGING_EnableLogFile; }
+namespace D2Common::Src::LogManager { constexpr auto d2lua_ov_6642 = &LOGGING_EnableLogFile; }
 
-D2LUA_OV_CHECK("D2Common.Src.LogManager.LOGGING_EnableLogFile", ::D2Common::Src::LogManager::d2lua_ov_6619, "vn");
+D2LUA_OV_CHECK("D2Common.Src.LogManager.LOGGING_EnableLogFile", ::D2Common::Src::LogManager::d2lua_ov_6642, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6619, "D2Common.Src.LogManager.LOGGING_EnableLogFile", ::D2Common::Src::LogManager::d2lua_ov_6619, 6, "vn", ""),
+    D2LUA_OV(6642, "D2Common.Src.LogManager.LOGGING_EnableLogFile", ::D2Common::Src::LogManager::d2lua_ov_6642, 6, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Src_LogManager = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -1504,6 +1504,7 @@ export interface NS_D2Client_Engine_GfxUtil<T extends Tier> {
     readonly "GFXUTIL_SetGfxInfoComponent": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponentIndex: number, byComponentVal: number) => void>;
     readonly "GFXUTIL_SetItemGfxFile": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "GFXUTIL_SetMissileCelFile": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, pMissile: U<T> | undefined) => void>;
+    readonly "GFXUTIL_SetOverlayGfxFile": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => void>;
     readonly "GFXUTIL_UnitHasAnimMode": EngineFunction<(this: void, pUnit: U<T> | undefined, nMode: number) => number>;
     readonly "GFXUTIL_UpdateDirectionForMode": EngineFunction<(this: void, nDirection: number, nAnimMode: number, pUnit: U<T> | undefined, nPrevDirection: number, nNewDirection: number) => void>;
     readonly "InitializeModeTokens": EngineFunction<(this: void) => void>;
@@ -1558,7 +1559,10 @@ export interface NS_D2Client_GAME_Draw<T extends Tier> {
     readonly "DRAW_CalcRoofLightOrtho": EngineFunction<(this: void, pLightGrid: P<T, "D2GfxLightExStrc"> | undefined, nScreenX: number, nScreenY: number, nTileX: number, nTileY: number, nIndoorFlag: number, nSplitSide: number, bBorderOnly: number) => void>;
     readonly "DRAW_CalcRoofLightPerspective": EngineFunction<(this: void, pLightBuffer: P<T, "uint8_t"> | undefined, nTileX: number, nTileY: number, nDepth: number, nSplitSide: number, bBorderOnly: number) => void>;
     readonly "DRAW_DrawEdgeFloorTile": EngineFunction<(this: void, pDrawFloor: P<T, "D2DrawFloorStrc"> | undefined, nWorldX: number, nParam: number) => void>;
+    readonly "DRAW_DrawShadowNode": EngineFunction<(this: void, pGameView: P<T, "D2GameViewStrc"> | undefined, pShadowNode: P<T, "D2Wall2DrawEntryStrc"> | undefined, nScreenPanels: number) => void>;
     readonly "DRAW_GetIntensityTableForMode": EngineFunction<(this: void, pnTableMode: P<T, "int"> | undefined, bPerspective: number, pnIntensityMode: P<T, "int"> | undefined) => P<T, "int32_t"> | undefined>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "DRAW_SetFloorLightGridFullBright": RefusedFunction;
     readonly "DRAW_UpdateTileVisibilityBounds": EngineFunction<(this: void, pDrawFloor: P<T, "D2DrawFloorStrc"> | undefined, pActSub18: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
     readonly "DRAW_WORLD_UnderFloor": EngineFunction<(this: void, pGameView: P<T, "D2GameViewStrc"> | undefined) => void>;
     readonly "DrawFloorByViewAndFloor": EngineFunction<(this: void, pDrawFloor: P<T, "D2DrawFloorStrc"> | undefined, pGameView: P<T, "D2GameViewStrc"> | undefined) => void>;
@@ -1883,6 +1887,7 @@ export interface NS_D2Client_GAME_Roster<T extends Tier> {
     readonly "ROSTER_GroupPlayersIntoParties": EngineFunction<(this: void) => void>;
     readonly "ROSTER_HasIncomingHostile": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined) => number>;
     readonly "ROSTER_HasIncomingLoot": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined) => number>;
+    readonly "ROSTER_HasLinkedGUID": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined, nRosterGUID: number) => number>;
     readonly "ROSTER_HasOutgoingHostile": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined) => number>;
     readonly "ROSTER_HasOutgoingLoot": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined) => number>;
     readonly "ROSTER_InitializeFields": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined, szPlayerName: P<T, "char"> | undefined, szClanTag: P<T, "char"> | undefined, nRosterGUID: number, nCharType: number, nUnitLevel: number, nPartyId: number, bInParty: number, nGuildFlags: number, szGuildTag: P<T, "char"> | undefined) => void>;
@@ -1931,6 +1936,7 @@ export interface NS_D2Client_GAME_RosterPets<T extends Tier> {
     readonly "ROSTERPETS_GetPetData": EngineFunction<(this: void, nRosterGUID: number, pnSkillId: P<T, "int"> | undefined, pnField6_0x18: P<T, "int"> | undefined) => void>;
     readonly "ROSTERPETS_RemoveRosterPetsBySkillID": EngineFunction<(this: void, nRosterGUID: number) => void>;
     readonly "ROSTER_AreUnitsHostile": EngineFunction<(this: void, pUnit: U<T> | undefined, pRosterUnit: U<T> | undefined) => number>;
+    readonly "ROSTER_GetPetOwnerRelation": EngineFunction<(this: void, nRosterGUID: number) => number>;
     readonly "ROSTER_GetPetOwnershipRelation": EngineFunction<(this: void, nRosterGUID: number) => number>;
     readonly "ROSTER_IsUnitHostileToPlayer": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ROSTER_UpdateHostileColors": EngineFunction<(this: void) => void>;
@@ -2534,6 +2540,8 @@ export interface NS_D2Client_Sound<T extends Tier> {
     readonly "SOUND_FileExists": EngineFunction<(this: void, szFileName: P<T, "char"> | undefined) => number>;
     readonly "SOUND_FindActiveStreamChannel": EngineFunction<(this: void, pExcludeChannel: P<T, "D2SoundChannelStrc"> | undefined, nListKey: number) => P<T, "D2SoundChannelStrc"> | undefined>;
     readonly "SOUND_FindChannelForSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "SOUND_FreeChannelUnitList": RefusedFunction;
     readonly "SOUND_GetAmbientMusicState": EngineFunction<(this: void) => number>;
     readonly "SOUND_GetChannelArray": EngineFunction<(this: void) => P<T, "D2SoundChannelStrc"> | undefined>;
     readonly "SOUND_GetCurrentMusic": EngineFunction<(this: void, nSoundId: number) => number>;
@@ -2604,6 +2612,7 @@ export interface NS_D2Client_Sound_SoundHdr<T extends Tier> {
     readonly "SOUNDHDR_GetSoundLoopFlag": EngineFunction<(this: void, nSoundId: number) => number>;
     readonly "SOUNDHDR_GetTxtSoundEnvironSize": EngineFunction<(this: void) => number>;
     readonly "SOUNDHDR_GetTxtSoundsSize": EngineFunction<(this: void) => number>;
+    readonly "SOUNDHDR_GetVersionFlag": EngineFunction<(this: void, nBuild: number) => number>;
     readonly "SOUNDHDR_Init": EngineFunction<(this: void, bBackgroundActive: number) => void>;
     readonly "SOUNDHDR_LoadSoundFile": EngineFunction<(this: void, nSoundId: number, bForceSync: number, bRespectRecency: number) => void>;
     readonly "SOUNDHDR_Nop": EngineFunction<(this: void) => void>;
@@ -3012,6 +3021,8 @@ export interface NS_D2Client_UI_Dialog<T extends Tier> {
     readonly "DIALOG_InitializeSystem": EngineFunction<(this: void) => void>;
     readonly "DIALOG_RecalculateLayout": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined) => void>;
     readonly "DIALOG_RegisterHandler": EngineFunction<(this: void) => void>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "DIALOG_SelectFirstClickableLine": RefusedFunction;
     readonly "DIALOG_SetHighlightStyle": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined, nStyle: number) => void>;
     readonly "DIALOG_SetSelectedLine": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined, nSubIndex: number) => void>;
     readonly "FreeDialogStrc": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined) => void>;
@@ -3202,6 +3213,7 @@ export interface NS_D2Client_UI_Hireables<T extends Tier> {
     readonly "HIRELING_DrawPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, nY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawPortraitIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnYToggle: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined, pnY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawSummonIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nY: P<T, "int32_t"> | undefined, pnYToggle: P<T, "int"> | undefined, nSkillId: number, nX: P<T, "int32_t"> | undefined) => number>;
+    readonly "HIRELING_ToggleNameRow": EngineFunction<(this: void, pnY: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined) => void>;
     readonly "INPUT_HireableHireClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_HireableInteract": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_HireableLongPress": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -3274,6 +3286,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_FormatArmorClassText": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "INV_FormatAttackSpeedText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "INV_FormatBlockChanceText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pItemsTxt: P<T, "D2ItemsTxt"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "INV_FormatCharmDesc": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "INV_FormatDefenseRangeText": EngineFunction<(this: void, pUnit: U<T> | undefined, pStatRecord: P<T, "D2ItemsTxt"> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "INV_FormatDurabilityText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "INV_FormatEtherealSocketedText": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
@@ -3363,6 +3376,8 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_SetItemDescPending": EngineFunction<(this: void) => void>;
     readonly "INV_SetMercInventoryMode": EngineFunction<(this: void) => void>;
     readonly "INV_SetNpcButtonBuy": EngineFunction<(this: void, nButtonIndex: number) => void>;
+    readonly "INV_SetNpcButtonRepair": EngineFunction<(this: void, nButtonIndex: number) => void>;
+    readonly "INV_SetNpcButtonRepairAll": EngineFunction<(this: void, nButtonIndex: number) => void>;
     readonly "INV_SetNpcButtonSell": EngineFunction<(this: void, nButtonIndex: number) => void>;
     readonly "INV_SetRefreshFlag": EngineFunction<(this: void) => void>;
     readonly "INV_SetRepairMode": EngineFunction<(this: void) => void>;
@@ -3389,6 +3404,8 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "IsInInventoryScreenRange": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "IsInTradePage2ScreenRange": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "IsInTradepage1ScreenRange": EngineFunction<(this: void, nX: number, nY: number) => number>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "IsInTransmogrifyBoxScreenRange": RefusedFunction;
     readonly "IsInTransmogrifyScreenRange": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "LoadItemDesc": EngineFunction<(this: void, pUnit: U<T> | undefined, bUsePlayer: number) => void>;
     readonly "OpenCube": EngineFunction<(this: void) => void>;
@@ -3585,6 +3602,7 @@ export interface NS_D2Client_UI_Party<T extends Tier> {
     readonly "UI_HandlePartyButtonClick": EngineFunction<(this: void, pUiParty: P<T, "D2UiPartyStrc"> | undefined, pRoster: P<T, "D2RosterStrc"> | undefined, nButtonIdx: number) => void>;
     readonly "UI_HandlePartyButtonTooltips": EngineFunction<(this: void) => void>;
     readonly "UI_InitializePartyButtonStruct": EngineFunction<(this: void, nX: number, nY: number, nDC6OrCallback: number, nFrame: number, nButtonType: number, nData1: number, nData2: number, pButton: P<T, "uint32_t"> | undefined) => void>;
+    readonly "UI_ShowPartyButtonPressed": EngineFunction<(this: void, pUiParty: P<T, "D2UiPartyStrc"> | undefined, nButtonIdx: number) => void>;
     readonly "Unreferenced_0049a2a0": EngineFunction<(this: void) => number>;
 }
 export interface NS_D2Client_UI_Path<T extends Tier> {
@@ -3976,6 +3994,7 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_PrintPartyMessage": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, byColor: number) => void>;
     readonly "TEXT_ProcessChatMessage": EngineFunction<(this: void, pMessage: P<T, "MessageStrc"> | undefined) => void>;
     readonly "TEXT_RecalcTextBoxDimensions": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined) => void>;
+    readonly "TEXT_ResetScrollRate": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined) => void>;
     readonly "TEXT_SetNpcMenuSelection": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "TEXT_SetScrollCompleteCallback": EngineFunction<(this: void, pfnCallback: P<T, "pfnTextScrollComplete"> | undefined, pUserParam: P<T, "void"> | undefined) => void>;
     readonly "TEXT_SetTextBoxExclusionRect": EngineFunction<(this: void) => void>;
@@ -4030,6 +4049,7 @@ export interface NS_D2Client_UI_Waypoint<T extends Tier> {
     readonly "WAYPOINT_GetActIndexFromMouse": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
     readonly "WAYPOINT_GetWaypointIndexFromMouse": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
     readonly "WAYPOINT_Init": EngineFunction<(this: void, pPacket: P<T, "uint8_t"> | undefined) => void>;
+    readonly "WAYPOINT_IsOnCloseButton": EngineFunction<(this: void, nX: number, nY: number) => boolean>;
     readonly "WAYPOINT_PopulateList": EngineFunction<(this: void) => void>;
     readonly "WAYPOINT_SendClosePacket": EngineFunction<(this: void) => void>;
     readonly "WAYPOINT_SendOpenPacket": EngineFunction<(this: void) => void>;
@@ -4137,6 +4157,8 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "NPCMENU_ScrollCompleteShowNextMessage": EngineFunction<(this: void, pUserParam: P<T, "void"> | undefined, nReason: number, bDismissed: number) => number>;
     readonly "NPCMENU_SelectRandomDialogOption": EngineFunction<(this: void, pSpeech: P<T, "D2NPCSpeechStrc"> | undefined) => void>;
     readonly "NPCMENU_SendCainIdentifyItems": EngineFunction<(this: void, bUseGossip: number, nSpeechIndex: number) => void>;
+    readonly "NPCMENU_SetShopOpened": EngineFunction<(this: void, bOpened: number) => void>;
+    readonly "NPCMENU_SetShopOwnerUnit": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "NPCMENU_SetTransactionMode": EngineFunction<(this: void, pMsg: P<T, "D2GSPacketSrv0x50"> | undefined) => void>;
     readonly "NPCMENU_SetUiState": EngineFunction<(this: void, eState: number) => void>;
     readonly "NPCMENU_ShowAkaraRespecConfirm_Unused": EngineFunction<(this: void) => number>;
@@ -4506,6 +4528,7 @@ export interface NS_D2Client_UNIT_CUnit<T extends Tier> {
     readonly "CUNIT_IterateServerUnitsWithCallback": EngineFunction<(this: void, pfnCallback: P<T, "fnUnitIterCallback"> | undefined) => void>;
     readonly "CUNIT_IterateUntilWarp": EngineFunction<(this: void, pUnit: P<T, "int"> | undefined) => U<T> | undefined>;
     readonly "CUNIT_PlayOverlaySound": EngineFunction<(this: void, pUnit: U<T> | undefined, eOverlay: number) => void>;
+    readonly "CUNIT_RemoveWarpFromRoom": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CUNIT_SetUnitFlag3": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CanInteractWith": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "CleanupInventory": EngineFunction<(this: void, pUnit: U<T> | undefined, bCheckInventory: number) => void>;
@@ -4732,6 +4755,7 @@ export interface NS_D2Client_UNIT_Missile<T extends Tier> {
     readonly "MISSILE_SpawnAreaOfEffect": EngineFunction<(this: void, pUnit: U<T> | undefined, pMissileIds: P<T, "int32_t"> | undefined, nMissileArraySize: number, nRadius: number, nChanceDivisor: number, nChanceThreshold: number) => void>;
     readonly "MISSILE_SpawnMissilesInArea": EngineFunction<(this: void, pUnit: U<T> | undefined, nCenterX: number, nCenterY: number, nRadius: number, nMissileId: number, eSkill: number, nSkillLevel: number, nChance: number, nStep: number) => void>;
     readonly "MISSILE_SpawnRandomScatter": EngineFunction<(this: void, pUnit: U<T> | undefined, nSpawnInterval: number, nCount: number, nRadius: number, nMissileId: number) => void>;
+    readonly "MISSILE_UpdateHfSpiritSpeed": EngineFunction<(this: void, pUnit: U<T> | undefined, nRemainingFrames: number) => void>;
     readonly "MISSILE_UpdateLightFlicker": EngineFunction<(this: void, pUnitRaw: U<T> | undefined) => void>;
     readonly "MakeMissile": EngineFunction<(this: void, pSkillArg: P<T, "D2SkillArgStrc"> | undefined) => U<T> | undefined>;
     readonly "MakeMissileAtXY": EngineFunction<(this: void, pUnit: U<T> | undefined, neMissilesId: number, nX: number, nY: number, eSkill: number, nSkillLevel: number) => U<T> | undefined>;
@@ -4789,6 +4813,7 @@ export interface NS_D2Client_UNIT_Monster<T extends Tier> {
     readonly "MONSTER_GetAiDataPtr": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "int"> | undefined>;
     readonly "MONSTER_GetAnimModeDataEntry": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "D2ClientMonAnimModeEntryStrc"> | undefined>;
     readonly "MONSTER_GetNameModifierStringId": EngineFunction<(this: void, pUnit: U<T> | undefined, wMask: number) => number>;
+    readonly "MONSTER_GetNecroPetGUID": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "MONSTER_HandleBurrowTransition": EngineFunction<(this: void, pUnit: U<T> | undefined, nMsgType: number) => void>;
     readonly "MONSTER_HandleSkillAnimEnd": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "MONSTER_InitLightMap": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -4938,6 +4963,7 @@ export interface NS_D2Client_UNIT_PlayerList<T extends Tier> {
     readonly "FreePlayerList": EngineFunction<(this: void, pPlayerList: P<T, "D2PlayerListStrc"> | undefined) => void>;
     readonly "FreePlayerListSub": EngineFunction<(this: void, nUnitGUID: number, nRosterGUID: number) => void>;
     readonly "GetFlag": EngineFunction<(this: void, nUnitGUID: number, nRosterGUID: number, nFlag: number) => number>;
+    readonly "PLAYERLIST_FindEntry": EngineFunction<(this: void, nUnitGUID: number, nRosterGUID: number) => P<T, "D2PlayerListSubStrc"> | undefined>;
     readonly "SetFlag": EngineFunction<(this: void, nUnitGUID: number, nRosterGUID: number, nFlag: number) => void>;
     readonly "SetUnsetFlags": EngineFunction<(this: void, nUnitGUID: number, nRosterGUID: number, nFlag: number, bSetUnset: number) => void>;
     readonly "Unreferenced_004dc480": EngineFunction<(this: void, nUnitGUID: number, nRosterGUID: number) => number>;
@@ -5047,6 +5073,7 @@ export interface NS_D2Client_UNIT_UnitSnd<T extends Tier> {
     readonly "UNITSND_GetTileDataAtPosition": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nPosX: number, nPosY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "UNITSND_GetUnitSfxFlag": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "UNITSND_HasActiveSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
+    readonly "UNITSND_IsLevelInMusicSet": EngineFunction<(this: void, pLevelSet: P<T, "int"> | undefined, eLevelId: number) => number>;
     readonly "UNITSND_PlayAttackSound": EngineFunction<(this: void, pUnit: U<T> | undefined, nAttackMode: number, bPlayDelayed: number) => void>;
     readonly "UNITSND_PlayFleeSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "UNITSND_PlayGetHitSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;

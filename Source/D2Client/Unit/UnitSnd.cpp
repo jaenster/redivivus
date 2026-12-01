@@ -4150,6 +4150,20 @@ void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
     }
 }
 
+// The level is one of the music set's levels (up to ten, ended by LEVEL_None).
+static inline BOOL UNITSND_IsLevelInMusicSet(int * pLevelSet, eD2LevelId eLevelId) {
+    for (int nIndex = 0; nIndex < 10; nIndex++) {
+      if (pLevelSet[nIndex] == LEVEL_None) {
+        return FALSE;
+      }
+      if (pLevelSet[nIndex] == eLevelId) {
+        return TRUE;
+      }
+    }
+
+    return FALSE;
+}
+
 // Client-side ambient/level music updater: gets the local player's current room and level id, and if that level changed since the last call (geLastProcessedAmbientMusicLevelId) and hasn't already been played, scans the global ambient-music level table (gnAmbientMusicUpdateFrame) for the entry whose level list contains the current level. Marks the matched levels as played, checks an optional quest-availability gate, and—if enough ticks elapsed since the player's last SFX and no music is currently playing—plays the entry's player sound id (offset +0x2c). No return.
 void __stdcall SOUND_UpdateAmbientMusic() {
     // Static local variables (originally global data)
@@ -4208,13 +4222,8 @@ void __stdcall SOUND_UpdateAmbientMusic() {
         return;
       }
 
-      for (nTableIdx = 0; nTableIdx < 10; nTableIdx++) {
-        if (nMusicTableEntryPtr[nTableIdx] == LEVEL_None) {
-          break;
-        }
-        if (nMusicTableEntryPtr[nTableIdx] == eCurrentLevelId) {
-          goto mark_set_played;
-        }
+      if (UNITSND_IsLevelInMusicSet(nMusicTableEntryPtr, eCurrentLevelId)) {
+        goto mark_set_played;
       }
 
       pMusicTableRow++;
@@ -4491,5 +4500,6 @@ static void * keep_004cac00 = (0 ? (UNITSND_GetSfxStepTicks(*(D2UnitStrc * *)0),
 static void * keep_004caca0 = (0 ? (SetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_004cb170 = (0 ? (Unreferenced_004cb170(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cb180 = (0 ? (Unreferenced_004cb180(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004cc250 = (0 ? (UNITSND_IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::UnitSnd

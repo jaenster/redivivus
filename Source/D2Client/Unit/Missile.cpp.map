@@ -816,6 +816,20 @@
       ]
     },
     {
+      "name": "MISSILE_UpdateHfSpiritSpeed",
+      "address": "004cd290",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004cd290"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Missile",
+      "calledFunctions": [
+        "MISSILE_UpdateHfSpiritSpeed"
+      ]
+    },
+    {
       "name": "MISSILE_GetSpeedTier",
       "address": "004cd2d0",
       "lines": [

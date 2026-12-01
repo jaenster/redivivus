@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Chat::Ignorelist::ChatIgnoreList { constexpr auto d2lua_ov_4659 = static_cast<void (__thiscall *)(::ChatIgnoreList *)>(&Destructor); }
-namespace D2Common::Chat::Ignorelist::ChatIgnoreList { constexpr auto d2lua_ov_4660 = static_cast<::ChatIgnoreList * (__thiscall *)(::ChatIgnoreList *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Common::Chat::Ignorelist::ChatIgnoreList { constexpr auto d2lua_ov_4661 = static_cast<::ChatIgnoreList * (__thiscall *)(::ChatIgnoreList *)>(&Constructor); }
+namespace D2Common::Chat::Ignorelist::ChatIgnoreList { constexpr auto d2lua_ov_4682 = static_cast<void (__thiscall *)(::ChatIgnoreList *)>(&Destructor); }
+namespace D2Common::Chat::Ignorelist::ChatIgnoreList { constexpr auto d2lua_ov_4683 = static_cast<::ChatIgnoreList * (__thiscall *)(::ChatIgnoreList *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Common::Chat::Ignorelist::ChatIgnoreList { constexpr auto d2lua_ov_4684 = static_cast<::ChatIgnoreList * (__thiscall *)(::ChatIgnoreList *)>(&Constructor); }
 
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.ChatIgnoreList.Destructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4659, "vp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.ChatIgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4660, "ppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.ChatIgnoreList.Constructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4661, "pp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.ChatIgnoreList.Destructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4682, "vp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.ChatIgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4683, "ppn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.ChatIgnoreList.Constructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4684, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4659, "D2Common.Chat.Ignorelist.ChatIgnoreList.Destructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4659, 6, "vp", "ChatIgnoreList"),
-    D2LUA_OV(4660, "D2Common.Chat.Ignorelist.ChatIgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4660, 6, "ppn", "ChatIgnoreList|ChatIgnoreList"),
-    D2LUA_OV(4661, "D2Common.Chat.Ignorelist.ChatIgnoreList.Constructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4661, 6, "pp", "ChatIgnoreList|ChatIgnoreList"),
+    D2LUA_OV(4682, "D2Common.Chat.Ignorelist.ChatIgnoreList.Destructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4682, 6, "vp", "ChatIgnoreList"),
+    D2LUA_OV(4683, "D2Common.Chat.Ignorelist.ChatIgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4683, 6, "ppn", "ChatIgnoreList|ChatIgnoreList"),
+    D2LUA_OV(4684, "D2Common.Chat.Ignorelist.ChatIgnoreList.Constructor", ::D2Common::Chat::Ignorelist::ChatIgnoreList::d2lua_ov_4684, 6, "pp", "ChatIgnoreList|ChatIgnoreList"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist_ChatIgnoreList = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

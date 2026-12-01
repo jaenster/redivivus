@@ -2302,12 +2302,17 @@ static void TEXT_FreeTextLineList(D2TextLineStrc * pLine) {
     }
 }
 
+// Restarts the text box's scroll at its configured rate.
+static inline void TEXT_ResetScrollRate(D2TextBoxStrc * pTextBox) {
+    pTextBox->nScrollRateCopy = pTextBox->nScrollRate;
+}
+
 static void TEXT_RecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     int32_t nWidth;
     D2TextLineStrc* pDVar1 = pTextBox->pLineList;
     int nMaxWidth = 0;
     pTextBox->unk0x08 = 0;
-    pTextBox->nScrollRateCopy = (uint32_t)pTextBox->nScrollRate;
+    TEXT_ResetScrollRate(pTextBox);
     for (; pDVar1; pDVar1 = pDVar1->pNext) {
       nWidth = D2Win::Src::D2WinFont::DRAW_text0(pDVar1->wszLine);
       if (nMaxWidth <= nWidth) {
@@ -7229,5 +7234,7 @@ void __stdcall INPUT_TextKeyFilter(D2UIMouseMsgStrc * pMsg) {
 void StaticInit_gnTextBoxExclusionX() {
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
 }
+
+static void * keep_0049d3b0 = (0 ? (TEXT_ResetScrollRate(*(D2TextBoxStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Text

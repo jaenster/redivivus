@@ -220,6 +220,20 @@
       ]
     },
     {
+      "name": "MONSTER_GetNecroPetGUID",
+      "address": "004ae1b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ae1b0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONSTER_GetNecroPetGUID"
+      ]
+    },
+    {
       "name": "MONSTER_ResetToNeutralFacingTarget",
       "address": "004ae1d0",
       "lines": [

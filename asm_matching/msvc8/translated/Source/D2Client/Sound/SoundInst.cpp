@@ -64,6 +64,15 @@ D2SoundChannelStrc * __fastcall Unreferenced_004b9440(int nChannelHandle) {
     return nullptr;
 }
 
+// Drops the channel from the sound records of every unit on its list, then frees the list.
+static D2_FORCEINLINE void SOUND_FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
+    for (D2SoundListNodeStrc* pSfxNode = pChannel->pUnitList; pSfxNode; pSfxNode = pSfxNode->pNext) {
+      UNIT::UnitSnd::FreeSfxData((D2UnitStrc*)pSfxNode->nItemKey, pChannel->nChannelHandle);
+    }
+
+    D2Sound::D2SoundUntil::SOUNDUTIL_FreeLinkedList(&pChannel->pUnitList);
+}
+
 // pSoundInst in ESI: when +0x30 is 1, calls SOUND_StopAndDetach on the channel at +0x2c; then halts (SoundInst.cpp line 147, !ptInst->hChannel) if the channel is still set.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static void __stdcall SOUNDINST_StopChannel(D2SoundChannelStrc * pSoundInst) {
@@ -81,17 +90,12 @@ static void __stdcall SOUNDINST_StopChannel(D2SoundChannelStrc * pSoundInst) {
 // 1.14d mac: 00097182
 static void SOUND_ReleaseChannel(D2SoundChannelStrc * pChannel) {
     D2SoundChannelStrc* pChanNode;
-    D2SoundListNodeStrc* pSfxNode;
     if (!pChannel) {
       return;
     }
 
     D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free((D2SoundListNodeStrc**)&gpActiveSoundChannelsHead, (intptr_t)pChannel);
-    for (pSfxNode = pChannel->pUnitList; pSfxNode; pSfxNode = pSfxNode->pNext) {
-      UNIT::UnitSnd::FreeSfxData((D2UnitStrc*)pSfxNode->nItemKey, pChannel->nChannelHandle);
-    }
-
-    D2Sound::D2SoundUntil::SOUNDUTIL_FreeLinkedList(&pChannel->pUnitList);
+    SOUND_FreeChannelUnitList(pChannel);
     if (pChannel->nPlayMode == 1) {
       GAME::Sound::SOUND_StopAndDetach(pChannel->pClientChannel);
     }
@@ -1085,6 +1089,7 @@ void __fastcall SOUND_StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * 
     SOUND_StopUnitSound(nChanDataPtr);
 }
 
+static void * keep_004b9470 = (0 ? (SOUND_FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b94a0 = (0 ? (SOUNDINST_StopChannel(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Client::Sound

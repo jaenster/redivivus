@@ -572,6 +572,15 @@ static void GFXUTIL_SetItemGfxFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit)
     return;
 }
 
+// Points the gfx data at its overlay's file.
+static inline void GFXUTIL_SetOverlayGfxFile(D2GfxDataStrc * pGfxData) {
+    int32_t nOverlayId = pGfxData->nOverlayId;
+    D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
+    if (pOverlayTxt) {
+      pGfxData->szFilename = pOverlayTxt->Filename;
+    }
+}
+
 static int32_t GFXUTIL_GetOverlayNumDirections(int32_t nOverlayId) {
     D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
     if (!pOverlayTxt) {
@@ -1216,7 +1225,6 @@ static BOOL __stdcall GFXUTIL_BuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc *
     uint8_t byComponentType;
     int i;
     int nMode;
-    int nOverlayId;
     BOOL BVar2;
     eD2UnitType eEffectiveUnitType;
     eEffectiveUnitType = UNIT_COUNT;
@@ -1382,12 +1390,8 @@ static BOOL __stdcall GFXUTIL_BuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc *
       case UNIT_WARP:
         return 0;
       default:
-        nOverlayId = pGfxData->nOverlayId;
-      pGfxData->dwFlags |= 2;
-      D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
-      if (pOverlayTxt) {
-        pGfxData->szFilename = pOverlayTxt->Filename;
-      }
+        pGfxData->dwFlags |= 2;
+      GFXUTIL_SetOverlayGfxFile(pGfxData);
 
       return 1;
     }
@@ -1624,5 +1628,7 @@ void * __fastcall GFXUTIL_Identity_Unref_005641e0(void * pData) {
 void * __fastcall GFXUTIL_Identity_Unref_006c40c0(void * pData) {
     return pData;
 }
+
+static void * keep_004dad20 = (0 ? (GFXUTIL_SetOverlayGfxFile(*(D2GfxDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Engine::GfxUtil
