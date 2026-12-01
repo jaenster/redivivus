@@ -109,13 +109,18 @@ static inline uint32_t BitLength(uint32_t nValue) {
 #endif
 }
 
-static int32_t ComputeSizeClassIndex(int32_t nSize) {
+// InitializePoolSystem 00409dd0 expands this body in place.
+static inline int32_t ComputeSizeClassIndexInline(int32_t nSize) {
     if (nSize <= 0x10) {
       return 0;
     }
 
     uint32_t nBits = nSize < 3 ? 1 : BitLength(nSize - 1);
     return nBits - 4;
+}
+
+static int32_t ComputeSizeClassIndex(int32_t nSize) {
+    return ComputeSizeClassIndexInline(nSize);
 }
 
 int32_t __fastcall FindFirstFreeBit(uint32_t dwBits) {
@@ -679,113 +684,79 @@ void FreeMemoryPool(D2PoolManagerStrc * pMemory) {
     DeleteCriticalSection(&pGlobalPoolSystem.pSync);
 }
 
-void InitializePoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused) {
-    int nSizeClass;
-    uint32_t nBlocksPerRegion;
-    uint32_t nRegionSize;
-    uint32_t nBlockSize;
-    size_t nManagerIndex;
+int InitializePoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused) {
     if (!pPoolManager) {
       memset(&pGlobalPoolSystem, 0, sizeof(pGlobalPoolSystem));
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&pGlobalPoolSystem.pSync);
+      InitializeCriticalSection(&pGlobalPoolSystem.pSync);
       pGlobalPoolSystem.bInit = 1;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pGlobalPoolSystem.pSync);
+    EnterCriticalSection(&pGlobalPoolSystem.pSync);
+    D2PoolManagerStrc* pNewManager;
     if (pGlobalPoolSystem.nFreeManagerIndex) {
-      nManagerIndex = pGlobalPoolSystem.nManagerIndex[pGlobalPoolSystem.nFreeManagerIndex - 1];
-      pGlobalPoolSystem.nFreeManagerIndex--;
+      --pGlobalPoolSystem.nFreeManagerIndex;
+      pNewManager = &pGlobalPoolSystem.pManagers[pGlobalPoolSystem.nManagerIndex[pGlobalPoolSystem.nFreeManagerIndex]];
     } else {
-      if ((int)pGlobalPoolSystem.nManagers >= 8) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pGlobalPoolSystem.pSync);
+      if (pGlobalPoolSystem.nManagers >= 8) {
+        LeaveCriticalSection(&pGlobalPoolSystem.pSync);
 #if defined(_WIN32)
         OutOfMemoryHandler("Insufficient pre-allocated pool systems");
+        RaiseException(0xe0000001, 0, 0, nullptr);
 #endif
-#if defined(_WIN32)
-        /* ULONG_PTR * lpArguments for RaiseException */ /* DWORD nNumberOfArguments for RaiseException */ /* DWORD dwExceptionFlags for RaiseException */ /* DWORD dwExceptionCode for RaiseException */ RaiseException(0xe0000001, 0, 0, nullptr);
-#endif
-        return;
+        return 0;
       }
 
-      nManagerIndex = pGlobalPoolSystem.nManagers;
-      pGlobalPoolSystem.nManagers++;
+      pNewManager = &pGlobalPoolSystem.pManagers[pGlobalPoolSystem.nManagers];
+      ++pGlobalPoolSystem.nManagers;
     }
-
-    D2PoolManagerStrc* pNewManager = pGlobalPoolSystem.pManagers + nManagerIndex;
     LeaveCriticalSection(&pGlobalPoolSystem.pSync);
-    /* Initialize memory with memcpy(pPoolManager, 0, sizeof(PoolManager)) */ memset(pNewManager, 0, sizeof(D2PoolManagerStrc));
+
+    memset(pNewManager, 0, sizeof(*pNewManager));
     if (pPoolManager) {
       *pPoolManager = pNewManager;
     }
 
-    CRITICAL_SECTION* lpCriticalSection = &pGlobalPoolSystem.pManagers[nManagerIndex].pSync;
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(lpCriticalSection);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    int nPoolIndex = 0;
+    CRITICAL_SECTION* lpCriticalSection = &pNewManager->pSync;
+    InitializeCriticalSection(lpCriticalSection);
+    EnterCriticalSection(lpCriticalSection);
     if (szName) {
-      Storm::Source::SSTR::SStrCopy(pGlobalPoolSystem.pManagers[nManagerIndex].szName, szName, 0x20);
-      pGlobalPoolSystem.pManagers[nManagerIndex].szName[0x1f] = '\0';
-    }
-    if (nMaxBlockSize <= 0x10) {
-      nSizeClass = 0;
-    } else {
-      if (nMaxBlockSize < 3) {
-        nSizeClass = 1;
-      } else {
-        nRegionSize = nMaxBlockSize - 1;
-        if (!nRegionSize) {
-          nSizeClass = 0;
-        } else {
-          nSizeClass = 0x1f;
-          if (nRegionSize) {
-            for (; !(nRegionSize >> nSizeClass); nSizeClass--) {}
-          }
-
-          nSizeClass++;
-        }
-      }
-
-      nSizeClass += -4;
+      Storm::Source::SSTR::SStrCopy(pNewManager->szName, szName, sizeof(pNewManager->szName));
+      pNewManager->szName[sizeof(pNewManager->szName) - 1] = '\0';
     }
 
-    uint32_t nPoolCount = nSizeClass + 1;
-    if ((int)nPoolCount > 0x28) {
+    int nValue = ComputeSizeClassIndexInline(nMaxBlockSize);
+    const int nPoolCount = nValue + 1;
+    if (nPoolCount > (int)_countof(pNewManager->pPools)) {
       Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
     }
 
-    pGlobalPoolSystem.pManagers[nManagerIndex].nPools = nPoolCount;
-    pGlobalPoolSystem.pManagers[nManagerIndex].pBlocks = 0;
-    if ((int)nPoolCount > 0) {
-      do {
-        /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&pNewManager->pPools[nPoolIndex].pSync);
-        if (!nPoolIndex) {
-          nBlockSize = 0x10;
-        } else {
-          nBlockSize = 1 << D2_SHIFT_COUNT(nPoolIndex + 4U);
+    pNewManager->nPools = nPoolCount;
+    pNewManager->pBlocks = nullptr;
+    for (int nPoolIndex = 0; nPoolIndex < nPoolCount; ++nPoolIndex) {
+      InitializeCriticalSection(&pNewManager->pPools[nPoolIndex].pSync);
+      int nBlockSize;
+      if (nPoolIndex == 0) {
+        nBlockSize = 0x10;
+      } else {
+        nBlockSize = 1 << (nPoolIndex + 4);
+      }
+      pNewManager->pPools[nPoolIndex].nBlockSize = nBlockSize;
+      if (nBlockSize > 1000000 || (nBlockSize << 8) >= 0x40000) {
+        nValue = 0x80000 / nBlockSize;
+      } else {
+        nValue = 0x100;
+        if ((nBlockSize << 8) < 0x10000) {
+          nValue = 0x10000 / nBlockSize;
         }
-
-        pNewManager->pPools[nPoolIndex].nBlockSize = nBlockSize;
-        if ((int)nBlockSize <= 0xf4240 && (int)(nBlockSize << 8) < 0x40000) {
-          nBlocksPerRegion = 0x100;
-          if ((int)(nBlockSize << 8) < 0x10000) {
-            nRegionSize = 0x10000;
-            nBlocksPerRegion = (int)nRegionSize / (int)nBlockSize;
-          }
-        } else {
-          nRegionSize = 0x80000;
-          nBlocksPerRegion = (int)nRegionSize / (int)nBlockSize;
-        }
-
-        nSizeClass = nPoolIndex + 1;
-        pNewManager->pPools[nPoolIndex].nBlocks = nBlocksPerRegion;
-        pNewManager->pPools[nPoolIndex].nSize = nBlockSize * nBlocksPerRegion;
-        nPoolIndex = nSizeClass;
-      } while (nSizeClass < (int)nPoolCount);
+      }
+      pNewManager->pPools[nPoolIndex].nBlocks = nValue;
+      pNewManager->pPools[nPoolIndex].nSize = nBlockSize * nValue;
     }
 
-    memset(pGlobalPoolSystem.pManagers[nManagerIndex].pOverflow, 0, sizeof(pGlobalPoolSystem.pManagers[nManagerIndex].pOverflow));
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+    memset(pNewManager->pOverflow, 0, sizeof(pNewManager->pOverflow));
+    LeaveCriticalSection(lpCriticalSection);
+    return 0;
 }
 
 // 1.14d mac: 002f33fa

@@ -221,7 +221,7 @@ start	end	name	tu	symbol	method	detail
 00409b80	00409c62	Fog::Memory::InitializeMemoryManagers	Source/Fog/Memory	?InitializeMemoryManagers@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
 00409c70	00409c71	Fog::Return_Unref_00409c70	Source/Fog/FogRoot	?Return_Unref_00409c70@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
 00409c80	00409dcd	Fog::Memory::FreeMemoryPool	Source/Fog/Memory	?FreeMemoryPool@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409dd0	00409fea	Fog::Memory::InitializePoolSystem	Source/Fog/Memory	?InitializePoolSystem@Memory@Fog@@YAXPAPAUD2PoolManagerStrc@@PADHH@Z	sourcemap	sourcemap Memory.cpp.map
+00409dd0	00409fea	Fog::Memory::InitializePoolSystem	Source/Fog/Memory	?InitializePoolSystem@Memory@Fog@@YAHPAPAUD2PoolManagerStrc@@PADHH@Z	sourcemap	sourcemap Memory.cpp.map
 00409ff0	0040a021	Fog::Memory::SetPoolIdForMemoryManager	Source/Fog/Memory	?SetPoolIdForMemoryManager@Memory@Fog@@YAXPAUD2PoolManagerStrc@@H@Z	sourcemap	sourcemap Memory.cpp.map
 0040a030	0040a031	Fog::Return_Unref_0040a030	Source/Fog/FogRoot	?Return_Unref_0040a030@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
 0040a040	0040a06e	Fog::Memory::getDwMemory	Source/Fog/Memory	?getDwMemory@Memory@Fog@@YAKPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map

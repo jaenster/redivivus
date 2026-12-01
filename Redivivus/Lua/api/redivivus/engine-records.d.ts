@@ -21880,15 +21880,6 @@ export interface D2McpGameInfoStrc {
     awPlayerLevel: CArray<number>;
     aszPlayerName: CArray<CArray<number>>;
 }
-/** struct D2MemoryManagerStrc (Source/Fog/D2MemoryManagerStrc.h). */
-export interface D2MemoryManagerStrc {
-    bInit: number;
-    pSync: CData;
-    pManagers: CArray<D2PoolManagerStrc>;
-    nManagers: number | CInt64;
-    nManagerIndex: CArray<number | CInt64>;
-    nFreeManagerIndex: number | CInt64;
-}
 /** struct D2MercBaseStrc (Source/D2Client/D2Client.h). */
 export interface D2MercBaseStrc {
     nBaseAttackRating: number;
@@ -30554,7 +30545,6 @@ export interface EngineRecords {
     D2ManaAbsorbFieldStrc: D2ManaAbsorbFieldStrc;
     D2MapAIStrc: D2MapAIStrc;
     D2McpGameInfoStrc: D2McpGameInfoStrc;
-    D2MemoryManagerStrc: D2MemoryManagerStrc;
     D2MercBaseStrc: D2MercBaseStrc;
     D2MercDifficultyStrc: D2MercDifficultyStrc;
     D2MercForHire: D2MercForHire;

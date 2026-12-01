@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1402 records, arm64: 1370 records; none on any other target.
+// i686: 1401 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -23051,14 +23051,6 @@ static const char kPart9[] =
     "DWORD dwMemory;\n"
     "char szName[32];\n"
     "};\n"
-    "struct __attribute__((packed)) D2MemoryManagerStrc {\n"
-    "BOOL bInit;\n"
-    "CRITICAL_SECTION pSync;\n"
-    "struct D2PoolManagerStrc pManagers[8];\n"
-    "size_t nManagers;\n"
-    "size_t nManagerIndex[8];\n"
-    "size_t nFreeManagerIndex;\n"
-    "};\n"
     "struct D2MercBaseStrc {\n"
     "uint32_t nBaseAttackRating;\n"
     "uint32_t nBaseDefense;\n"
@@ -25355,9 +25347,6 @@ static const char kPart9[] =
     "uint32_t nExpectedMaskedToken;\n"
     "uint32_t nMaskTableIndex;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerWorkerTelemetryStrc {\n"
     "LARGE_INTEGER qpcAcceptLoopAccum;\n"
     "LARGE_INTEGER qpcReserved08;\n"
@@ -25385,6 +25374,9 @@ static const char kPart10[] =
     "int nAcceptedClients;\n"
     "uint32_t dwWorkerSlotValue;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerStrc {\n"
     "int bUseNtLocalMode;\n"
     "int clientsCount;\n"
@@ -27532,9 +27524,6 @@ static const char kPart10[] =
     "uint8_t nCount;\n"
     "int dwParam;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2SpellSelGridRegionStrc {\n"
     "int aSkillGrid[60];\n"
     "int aSkillGridRow2[60];\n"
@@ -27573,6 +27562,9 @@ static const char kPart11[] =
     "uint8_t aOutputBuffer[20];\n"
     "uint32_t nBytesAvailable;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct D2SrpCredentialsStrc {\n"
     "char szUsername[32];\n"
     "char szPassword[32];\n"
@@ -29766,9 +29758,6 @@ static const char kPart11[] =
     "int nMaxDamage;\n"
     "eD2UnitStat *pDmgTypeStatArray;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "union ITEM_BuildSetItemTooltip_Slotm8 {\n"
     "int32_t nAdjReqDexValue;\n"
     "struct D2SetItemsTxt **ppSetItemsTxtEntry;\n"
@@ -29814,6 +29803,9 @@ static const char kPart12[] =
     "int jquality;\n"
     "uint8_t unmodelled_tail[19948];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct KDHELP {\n"
     "DWORD Thread;\n"
     "DWORD ThCallbackStack;\n"
@@ -30859,7 +30851,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1402;
+static const int kRecords = 1401;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -53785,14 +53777,6 @@ static const char kPart9[] =
     "DWORD dwMemory;\n"
     "char szName[32];\n"
     "};\n"
-    "struct __attribute__((packed)) D2MemoryManagerStrc {\n"
-    "BOOL bInit;\n"
-    "CRITICAL_SECTION pSync;\n"
-    "struct D2PoolManagerStrc pManagers[8];\n"
-    "size_t nManagers;\n"
-    "size_t nManagerIndex[8];\n"
-    "size_t nFreeManagerIndex;\n"
-    "};\n"
     "struct D2MercBaseStrc {\n"
     "uint32_t nBaseAttackRating;\n"
     "uint32_t nBaseDefense;\n"
@@ -56089,9 +56073,6 @@ static const char kPart9[] =
     "uint32_t nExpectedMaskedToken;\n"
     "uint32_t nMaskTableIndex;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerWorkerTelemetryStrc {\n"
     "LARGE_INTEGER qpcAcceptLoopAccum;\n"
     "LARGE_INTEGER qpcReserved08;\n"
@@ -56119,6 +56100,9 @@ static const char kPart10[] =
     "int nAcceptedClients;\n"
     "uint32_t dwWorkerSlotValue;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerStrc {\n"
     "int bUseNtLocalMode;\n"
     "int clientsCount;\n"
@@ -58265,9 +58249,6 @@ static const char kPart10[] =
     "uint8_t sGridIndex[5];\n"
     "uint8_t pad_3c0[3];\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2SpriteCacheEntryStrc {\n"
     "void *pData;\n"
     "uint32_t nSize;\n"
@@ -58310,6 +58291,9 @@ static const char kPart11[] =
     "uint8_t aSalt[32];\n"
     "uint8_t aVerifier[32];\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2SrpSeedEntropyStrc {\n"
     "__time32_t tTime;\n"
     "uint32_t dwSeed;\n"
@@ -60517,9 +60501,6 @@ static const char kPart11[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -60568,6 +60549,9 @@ static const char kPart12[] =
     "struct D2XSHA1Strc sPasswordHash;\n"
     "char szUsername[256];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_ReportVersion {\n"
     "uint32_t dwPlatformId;\n"
     "uint32_t dwProductId;\n"
@@ -61249,7 +61233,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1370;
+static const int kRecords = 1369;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

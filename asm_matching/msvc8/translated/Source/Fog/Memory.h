@@ -63,7 +63,7 @@ namespace Fog { namespace Memory {
 // Function declarations
 void InitializeMemoryManagers(struct D2PoolManagerStrc * pMemory);
 void FreeMemoryPool(struct D2PoolManagerStrc * pMemory);
-void InitializePoolSystem(struct D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused);
+int InitializePoolSystem(struct D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused);
 void SetPoolIdForMemoryManager(struct D2PoolManagerStrc * pMemory, int32_t nPoolId);
 DWORD getDwMemory(struct D2PoolManagerStrc * pMemory);
 void * __fastcall AllocClientMemory(size_t nAllocSize, char * szFile, int32_t nLine, int32_t nNull);

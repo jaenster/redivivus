@@ -63,7 +63,7 @@ D2LUA_OV_CHECK("Fog.Memory.PromoteBlockToFreeListHead", ::Fog::Memory::d2lua_ov_
 D2LUA_OV_CHECK("Fog.Memory.Free", ::Fog::Memory::d2lua_ov_13111, "vpppn");
 D2LUA_OV_CHECK("Fog.Memory.InitializeMemoryManagers", ::Fog::Memory::d2lua_ov_13112, "vp");
 D2LUA_OV_CHECK("Fog.Memory.FreeMemoryPool", ::Fog::Memory::d2lua_ov_13113, "vp");
-D2LUA_OV_CHECK("Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13114, "vppnn");
+D2LUA_OV_CHECK("Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13114, "nppnn");
 D2LUA_OV_CHECK("Fog.Memory.SetPoolIdForMemoryManager", ::Fog::Memory::d2lua_ov_13115, "vpn");
 D2LUA_OV_CHECK("Fog.Memory.getDwMemory", ::Fog::Memory::d2lua_ov_13116, "np");
 D2LUA_OV_CHECK("Fog.Memory.Alloc", ::Fog::Memory::d2lua_ov_13117, "ppnpn");
@@ -103,7 +103,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13111, "Fog.Memory.Free", ::Fog::Memory::d2lua_ov_13111, 6, "vpppn", "D2PoolManagerStrc|void|char"),
     D2LUA_OV(13112, "Fog.Memory.InitializeMemoryManagers", ::Fog::Memory::d2lua_ov_13112, 6, "vp", "D2PoolManagerStrc"),
     D2LUA_OV(13113, "Fog.Memory.FreeMemoryPool", ::Fog::Memory::d2lua_ov_13113, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(13114, "Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13114, 6, "vppnn", "D2PoolManagerStrc|char"),
+    D2LUA_OV(13114, "Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13114, 6, "nppnn", "D2PoolManagerStrc|char"),
     D2LUA_OV(13115, "Fog.Memory.SetPoolIdForMemoryManager", ::Fog::Memory::d2lua_ov_13115, 6, "vpn", "D2PoolManagerStrc"),
     D2LUA_OV(13116, "Fog.Memory.getDwMemory", ::Fog::Memory::d2lua_ov_13116, 6, "np", "D2PoolManagerStrc"),
     D2LUA_OV(13117, "Fog.Memory.Alloc", ::Fog::Memory::d2lua_ov_13117, 6, "ppnpn", "void|D2PoolManagerStrc|char"),

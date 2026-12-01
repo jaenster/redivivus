@@ -14562,7 +14562,7 @@ export interface NS_Fog_Memory<T extends Tier> {
     readonly "FreeServerMemory": EngineFunction<(this: void, pPoolManagerStrc: P<T, "D2PoolManagerStrc"> | undefined, pMemoryToFree: P<T, "void"> | undefined, szFile: P<T, "char"> | undefined, nLine: number, nNull: number) => number>;
     readonly "FreeTrackedAllocation": EngineFunction<(this: void, nManager: P<T, "D2PoolManagerStrc"> | undefined, nUserPtr: P<T, "void"> | undefined, szFile: P<T, "char"> | undefined, nLine: number) => void>;
     readonly "InitializeMemoryManagers": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined) => void>;
-    readonly "InitializePoolSystem": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, szName: P<T, "char"> | undefined, nMaxBlockSize: number, nUnused: number) => void>;
+    readonly "InitializePoolSystem": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, szName: P<T, "char"> | undefined, nMaxBlockSize: number, nUnused: number) => number>;
     readonly "InsertBlockIntoSortedArray": EngineFunction<(this: void, pBlock: P<T, "D2PoolBlockStrc"> | undefined, nManager: P<T, "D2PoolManagerStrc"> | undefined) => void>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "OutOfMemoryHandler": RefusedFunction;
