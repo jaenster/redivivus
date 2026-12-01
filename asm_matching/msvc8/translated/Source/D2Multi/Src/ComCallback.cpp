@@ -1856,81 +1856,63 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
     // Static local variables (originally global data)
     static int gbLastChatSendTickPadding; D2_STATIC_GUARD_BSS(gbLastChatSendTickPadding, "D2Multi::ComCallback::COMCALLBACK_HandleUserListClick::gbLastChatSendTickPadding");
 
-    int nIndex;
-    char* pbScanName;
-    DWORD dwTick;
-    uint32_t dwCompFlags;
-    char* pbScanAccount;
-    D2ChannelUserStrc* pClickedUser;
-    D2ChannelUserStrc* pUser;
-    int nUserIndex = 0;
-    while ((::D2WinButton*)pnClickMsg->pControl != gaChatUserListButtonArray[nUserIndex]) {
-      nUserIndex++;
-      if (nUserIndex >= 11) {
-        return 0;
-      }
-    }
+    for (int nButton = 0; nButton < 11; ++nButton) {
+      if ((::D2WinButton*)pnClickMsg->pControl == gaChatUserListButtonArray[nButton]) {
+        int nUserIndex = gnChannelUserListScrollOffset + nButton;
+        if (pnClickMsg->uMsg == 0x205) {
+          int nIndex = 0;
+          for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
+            if (nIndex == nUserIndex) {
+              OOGUtilities::OOGUTIL_CloseProfileDialog();
+              char* szName = pUser->szUsername;
+              char* szAccount = Storm::Source::SSTR::SStrChr(szName, '*');
+              if (szAccount && szAccount[1]) {
+                ++szAccount;
+              } else {
+                szAccount = szName;
+              }
 
-    nUserIndex = gnChannelUserListScrollOffset + nUserIndex;
-    if (pnClickMsg->uMsg == 0x205) {
-      char* szText;
-      nIndex = 0;
-      pClickedUser = gpChannelUserListHead;
-      if (gpChannelUserListHead) {
-        while (nIndex != nUserIndex) {
-          pClickedUser = pClickedUser->pNext;
-          nIndex++;
-          if (!pClickedUser) {
+              if (!strcmp(szAccount, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount)) {
+                OOGUtilities::OOGUTIL_CreateEditProfileDialog(pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
+                return 1;
+              }
+
+              OOGUtilities::OOGUTIL_CreateViewProfileDialog(szName, pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
+              return 1;
+            }
+          }
+        } else {
+          DWORD dwTick = GetTickCount();
+          if (nUserIndex == gnCurrentChannelContextId) {
+            COMCALLBACK_ClearChannelListView();
             return 1;
           }
-        }
+          if (nUserIndex < gnChannelUserCount) {
+            COMCALLBACK_ClearChannelListView();
+            int nIndex = 0;
+            for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
+              if (nIndex == nUserIndex) {
+                if (!pUser->pComposite) {
+                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
+                  exit(-1);
+                }
 
-        OOGUtilities::OOGUTIL_CloseProfileDialog();
-        szText = pClickedUser->szUsername;
-        pbScanAccount = Storm::Source::SSTR::SStrChr(szText, '*');
-        if (!pbScanAccount || (pbScanName = pbScanAccount + 1 , !pbScanAccount[1])) {
-          pbScanName = szText;
-        }
-
-        nUserIndex = strcmp(pbScanName, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount);
-        if (!nUserIndex) {
-          OOGUtilities::OOGUTIL_CreateEditProfileDialog(pClickedUser->szFormattedName, pClickedUser->nHardcoreFlag, pClickedUser->nExpansionFlag);
-          return 1;
-        }
-
-        OOGUtilities::OOGUTIL_CreateViewProfileDialog(szText, pClickedUser->szFormattedName, pClickedUser->nHardcoreFlag, pClickedUser->nExpansionFlag);
-        return 1;
-      }
-    } else {
-      dwTick = GetTickCount();
-      if (nUserIndex == gnCurrentChannelContextId) {
-        COMCALLBACK_ClearChannelListView();
-        return 1;
-      }
-      if (nUserIndex < gnChannelUserCount) {
-        COMCALLBACK_ClearChannelListView();
-        nIndex = 0;
-        for (pUser = gpChannelUserListHead; pUser; pUser = pUser->pNext) {
-          if (nIndex == nUserIndex) {
-            if (!pUser->pComposite) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
-              exit(-1);
+                uint32_t dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUser->pComposite);
+                D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
+                gpCurrentChatRoomContext = pUser;
+                gnCurrentChannelContextId = nUserIndex;
+                gbLastChatSendTickPadding = dwTick;
+                COMCALLBACK_ClearChannelUserList();
+              }
             }
-
-            dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUser->pComposite);
-            D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
-            gpCurrentChatRoomContext = pUser;
-            gnCurrentChannelContextId = nUserIndex;
-            gbLastChatSendTickPadding = dwTick;
-            COMCALLBACK_ClearChannelUserList();
           }
-
-          nIndex++;
         }
+
+        return 1;
       }
     }
 
-    return 1;
+    return 0;
 }
 
 // Handles Battle.net game list errors by auto-squelching spamming users. When chat room context exists and throttle timer expires (1000ms cooldown), extracts username from context (strips clan tag *prefix), formats "/squelch *username" command, sends to network layer, clears channel view, and optionally adds user to ignore list if not self-squelching. Returns 1 on success, 0 if network send fails.

@@ -67,35 +67,29 @@ uint32_t __fastcall FOG_GetMissileField(D2DataArrayStrc * pMissilesTxt) {
       exit(-1);
     }
 
-    size_t nSlotStride = pMissilesTxt->nObjectSize;
-    int nSlotIndex = pMissilesTxt->nNextFreeIndex;
-    uint16_t* pSlotEntry = (uint16_t*)(pMissilesTxt->pData + nSlotStride * nSlotIndex);
-    if (nSlotIndex >= pMissilesTxt->numObjects) {
-      return nMissileSlot;
-    }
+    uint16_t* pSlotEntry = (uint16_t*)(pMissilesTxt->pData + pMissilesTxt->nObjectSize * pMissilesTxt->nNextFreeIndex);
+    for (int nSlotIndex = pMissilesTxt->nNextFreeIndex; nSlotIndex < pMissilesTxt->numObjects; ++nSlotIndex) {
+      if (!*pSlotEntry) {
+        memset(pSlotEntry, 0, pMissilesTxt->nObjectSize);
+        *pSlotEntry = pMissilesTxt->nMagic;
+        pMissilesTxt->nMagic++;
+        if (!pMissilesTxt->nMagic) {
+          pMissilesTxt->nMagic = -0x8000;
+        }
 
-    while (*pSlotEntry) {
-      nSlotIndex++;
-      pSlotEntry = (uint16_t*)((char*)pSlotEntry + nSlotStride);
-      if (nSlotIndex >= pMissilesTxt->numObjects) {
-        return nMissileSlot;
+        pMissilesTxt->nUsedCount++;
+        pMissilesTxt->nNextFreeIndex = nSlotIndex + 1;
+        if (pMissilesTxt->nHighestUsedIndex < nSlotIndex) {
+          pMissilesTxt->nHighestUsedIndex = nSlotIndex;
+        }
+
+        nMissileSlot = *pSlotEntry | nSlotIndex << 16;
+        break;
       }
+
+      pSlotEntry = (uint16_t*)((char*)pSlotEntry + pMissilesTxt->nObjectSize);
     }
 
-    memset(pSlotEntry, 0, nSlotStride);
-    *pSlotEntry = pMissilesTxt->nMagic;
-    pMissilesTxt->nMagic++;
-    if (!pMissilesTxt->nMagic) {
-      pMissilesTxt->nMagic = -0x8000;
-    }
-
-    pMissilesTxt->nUsedCount++;
-    pMissilesTxt->nNextFreeIndex = nSlotIndex + 1;
-    if (pMissilesTxt->nHighestUsedIndex < nSlotIndex) {
-      pMissilesTxt->nHighestUsedIndex = nSlotIndex;
-    }
-
-    nMissileSlot = (uint32_t)*pSlotEntry | nSlotIndex << 0x10;
     return nMissileSlot;
 }
 
