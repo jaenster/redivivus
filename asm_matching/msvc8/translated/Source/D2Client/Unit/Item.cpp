@@ -2179,146 +2179,167 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
 // Client-side handler for an item-unequip body packet. Parses the item details (ExtractItemDetails) and resolves the owner unit via UNITS_FindClientSideUnit; gets the equipped item at the packet's body-loc grid offset. Removes/recalcs that item's stats (STATLIST_RemoveFromOwnerAndRecalc, ITEM_ProcessSetItemEquip, swap-primary-weapon handling), then re-validates the whole equipped set: re-enables active charms whose requirements are now met, disables/removes body items that fail equip requirements, and iteratively (up to 100 passes) re-equips items that now qualify, reapplying socketable/equip stats. Finally restores skill selections, reloads the unit COF gfx (or sends monster message 7), and for the local player drops/reloads/creates the unequipped item, updates the cursor/NPC menu UI, and clears weapon-hand class ids. Fatal-halts via Fog ErrorManager on missing inventory/item-create failure.
 // @sourcefile .\UNIT\Item.cpp
 void __fastcall HandleItemUnequip(uint8_t * pBytes) {
+    int nItemQuality;
+    uint32_t nItemComponent;
+    uint32_t bIsReload;
+    int32_t nEquipReqResult;
+    bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc stItemDetails;
+    uint8_t* pBytesSaved = pBytes;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
     D2UnitStrc* pLocalPlayer = Player::GetPlayerUnit_UI();
-    BOOL bToCursor = FALSE;
     D2UnitStrc* pOwnerUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
     if (!pOwnerUnit) {
       return;
     }
 
     D2InventoryStrc* pInventory = pOwnerUnit->pInventory;
-    if (!pOwnerUnit->pInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65c);
+    D2InventoryStrc* pInventory2 = pInventory;
+    D2UnitStrc* pOwnerUnitSaved2 = pOwnerUnit;
+    if (!pInventory) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x65c);
       exit(-1);
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, stItemDetails.nBodyLoc);
-    if (!pItem) {
+    D2UnitStrc* pUnequippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, (uint32_t)*(uint32_t*)((char*)&stItemDetails + 16) >> 8 & 0xff);
+    if (!pUnequippedItem) {
       return;
     }
 
     Units::IfPlayer(pOwnerUnit);
-    D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, pItem);
-    Engine::Gfx::GFX_ClearAllModeFlags(pOwnerUnit, pBytes[3]);
-    D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwnerUnit, pInventory, &pItem, stItemDetails.nBodyLoc);
-    D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
-    D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, stItemDetails.nBodyLoc);
-    D2Common::ITEM_ProcessSetItemEquip(pOwnerUnit, pRemovedItem, 1, 1);
+    D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, pUnequippedItem);
+    Engine::Gfx::GFX_ClearAllModeFlags(pOwnerUnit, (uint32_t)pBytes[3]);
+    D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwnerUnit, pInventory, &pUnequippedItem, (uint32_t)*(uint32_t*)((char*)&stItemDetails + 16) >> 8 & 0xff);
+    D2UnitStrc* pBodyItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pUnequippedItem);
+    D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, (uint32_t)*(uint32_t*)((char*)&stItemDetails + 16) >> 8 & 0xff);
+    D2Common::ITEM_ProcessSetItemEquip(pOwnerUnit, pBodyItem, 1, 1);
     if (pOwnerUnit->eUnitType == UNIT_PLAYER) {
       D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOwnerUnit->pInventory);
     }
 
-    if (!D2Common::ITEMS::Items::CheckItemFlag(pRemovedItem, ITEMFLAG_BROKEN, 0x96, ".\\UNIT\\Item.cpp")) {
-      D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pOwnerUnit, pRemovedItem);
+    BOOL bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pBodyItem, ITEMFLAG_BROKEN, 0x96, ".\\UNIT\\Item.cpp");
+    if (!bIsBroken) {
+      D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pOwnerUnit, pBodyItem);
     }
 
     ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
     Engine::Gfx::GFX_LoadUnitModeCof(pOwnerUnit, 0);
+    uint8_t* pOwnerUnitSaved3 = pBytesSaved;
     if (pOwnerUnit == pLocalPlayer) {
-      UI::npcmenu::NPCMENU_OnItemUnequip(!pItem ? -1 : pItem->nUnitGUID);
+      uint8_t byBodyLoc;
+      if (!pUnequippedItem) {
+        nEquipReqResult = -1;
+      } else {
+        nEquipReqResult = pUnequippedItem->nUnitGUID;
+      }
+
+      UI::npcmenu::NPCMENU_OnItemUnequip(nEquipReqResult);
       UI::Inv::INV_ResetHoverAndContextState();
-      if (stItemDetails.nBodyLoc == BODYLOC_R_ARM) {
+      byBodyLoc = stItemDetails.nBodyLoc;
+      if (byBodyLoc == 4) {
         gnWeaponHandClassId_Right = 0;
-      } else if (stItemDetails.nBodyLoc == BODYLOC_L_ARM) {
+      } else if (byBodyLoc == 5) {
         gnWeaponHandClassId_Left = 0;
       }
 
-      if (!D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED)) {
-        if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
-          CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
-          pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
-          if (!pItem) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67e);
-            exit(-1);
-          }
-        } else {
-          ITEM_DropItemToGroundWithMode(pItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
-        }
-
-        D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pItem);
-        Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
-        ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
-        ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
-        bToCursor = TRUE;
-      } else {
-        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
+      nItemComponent = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED);
+      if (nItemComponent) {
+        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytesSaved + 4), UNIT_ITEM);
+        return;
       }
-    } else if (CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM)) {
-      CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
-    }
 
-    if (bToCursor && pItem) {
-      ITEM_RemoveUninterruptableState(pItem);
-      if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0x69c, ".\\UNIT\\Item.cpp")) {
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
+      bIsReload = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
+      pOwnerUnitSaved3 = pBytesSaved;
+      if (bIsReload) {
+        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytesSaved + 4), UNIT_ITEM);
+        pUnequippedItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pOwnerUnitSaved3, &stItemDetails);
+        if (!pUnequippedItem) {
+          pUnequippedItem = 0;
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x67e);
+          exit(-1);
+        }
+      } else {
+        ITEM_DropItemToGroundWithMode(pUnequippedItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+        pOwnerUnit = pOwnerUnitSaved2;
+        pInventory = pInventory2;
+      }
+
+      D2Common::ITEMS::Items::SetBodyLoc(pUnequippedItem, BODYLOC_NONE);
+      D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pUnequippedItem);
+      pBodyItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+      Cursor::ITEM_SetItemOnHand(pBodyItem);
+      ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
+      ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
+      if (pUnequippedItem) {
+        ITEM_RemoveUninterruptableState(pUnequippedItem);
+        bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pUnequippedItem, ITEMFLAG_DISABLED, 0x69c, ".\\UNIT\\Item.cpp");
+        if (bIsBroken) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnequippedItem, ITEMFLAG_DISABLED, 0);
+        }
+      }
+    } else {
+      pOwnerUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytesSaved + 4), UNIT_ITEM);
+      if (pOwnerUnit) {
+        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pOwnerUnitSaved3 + 4), UNIT_ITEM);
+        return;
       }
     }
 }
 
 // Client-side handler that equips/swaps an item into a player body location from a body-equip packet. Resolves the owner unit (must be UNIT_PLAYER); for a non-RELOAD item it locates the existing item, sets its anim mode/page; for a RELOAD item it removes the old server object and recreates the item from the packet. Sets the target body location, places the item in the inventory (slot 3, or 4 for body-loc 0xb/0xc), binds it to the body location, updates the primary weapon and GFX flags, applies socketable/equip stats, then runs the full equip-requirement recalc loop (disable failing, re-equip qualifying up to 100 passes, re-apply set bonuses) and reloads the unit mode COF. Halts via Fog ErrorManager on invalid state.
 void __stdcall ITEM_HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsStrc * pItemDetails) {
-    int nItemQuality;
-    uint32_t bIsReload;
-    int bPlaced;
-    uint32_t bPlacedInBodyLoc;
-    bool bNeedsGfxReload;
-    D2InventoryStrc* pInventory;
     D2UnitStrc* pOwnerUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pOwnerUnit) {
       return;
     }
+
     if (pOwnerUnit->eUnitType != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6b0);
       exit(-1);
     }
 
-    {
-      D2UnitStrc* pItem;
-      pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
-      bIsReload = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemDetails->flags, ITEMFLAG_RELOAD);
-      if (bIsReload) {
-        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
-        pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pPacket, pItemDetails);
-        if (!pItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6b7);
-          exit(-1);
-        }
-      } else {
-        ITEM_DropItemToGroundWithMode(pItem, 0, 0, pItemDetails->nAnimMode, 0, pItemDetails->nInvPage);
-      }
-
-      D2Common::ITEMS::Items::SetBodyLoc(pItem, pItemDetails->nBodyLoc);
-      pInventory = pOwnerUnit->pInventory;
-      if (!pInventory) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6be);
+    D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemDetails->flags, ITEMFLAG_RELOAD)) {
+      CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
+      pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pPacket, pItemDetails);
+      if (!pItem) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6b7);
         exit(-1);
       }
+    } else {
+      ITEM_DropItemToGroundWithMode(pItem, 0, 0, pItemDetails->nAnimMode, 0, pItemDetails->nInvPage);
+    }
 
-      bPlaced = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, pItemDetails->nBodyLoc == 0xb || pItemDetails->nBodyLoc == 0xc ? 4 : 3);
-      if (!bPlaced) {
-        return;
-      }
+    D2Common::ITEMS::Items::SetBodyLoc(pItem, pItemDetails->nBodyLoc);
+    D2InventoryStrc* pInventory = pOwnerUnit->pInventory;
+    if (!pInventory) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6be);
+      exit(-1);
+    }
 
-      bPlacedInBodyLoc = ITEM_SetItemInBodyLocation(pInventory, pItem, (uint32_t)pItemDetails->nBodyLoc);
-      if (!bPlacedInBodyLoc) {
-        return;
-      }
+    int nInvSlot = 3;
+    if (pItemDetails->nBodyLoc == 0xb || pItemDetails->nBodyLoc == 0xc) {
+      nInvSlot = 4;
+    }
 
-      Units::IfPlayer(pOwnerUnit);
-      D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
-      Engine::Gfx::GFX_SetAllGfxInfoFlags(pOwnerUnit, '\0');
-      ITEM_ApplySocketableAndEquipStats(0, pOwnerUnit, pItem);
-      ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
-      ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
-      ITEM_SaveWeaponHandClassId(pItem, pItemDetails->nBodyLoc);
-      Engine::Gfx::GFX_LoadUnitModeCof(pOwnerUnit, 0);
-      UI::ui::UI_SendMouseMoveMessage();
-      ITEM_RemoveUninterruptableState(pItem);
+    if (!D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, nInvSlot)) {
       return;
     }
+
+    if (!ITEM_SetItemInBodyLocation(pInventory, pItem, pItemDetails->nBodyLoc)) {
+      return;
+    }
+
+    Units::IfPlayer(pOwnerUnit);
+    D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
+    Engine::Gfx::GFX_SetAllGfxInfoFlags(pOwnerUnit, 0);
+    ITEM_ApplySocketableAndEquipStats(0, pOwnerUnit, pItem);
+    ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
+    ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
+    ITEM_SaveWeaponHandClassId(pItem, pItemDetails->nBodyLoc);
+    Engine::Gfx::GFX_LoadUnitModeCof(pOwnerUnit, 0);
+    UI::ui::UI_SendMouseMoveMessage();
+    ITEM_RemoveUninterruptableState(pItem);
 }
 
 // Client-side handler called when a body-location item is unequipped via a swap packet. Looks up the owner unit, swaps weapon hand if needed, clears GFX mode flags, removes the item's stat contribution, and processes set-item unequip. If the RELOAD flag is clear, drops the item to the ground; otherwise recreates it from the body packet. For the local player, resets inventory UI and places the item on the cursor.

@@ -554,191 +554,139 @@ void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
 #else
 void __stdcall CHAT_DrawIMECandidates() {
-    int nWideCount;
-    DWORD dwOffset;
-    uint16_t* pwszClear;
-    char szNumberPrefix[20];
-    uint16_t wszNumberPrefix[20];
-    uint32_t nEndIndex;
-    DWORD* pdwOffsetTable;
     if (!gpIMECandidateList) {
       return;
     }
 
     LPCANDIDATELIST pCandidateList = gpIMECandidateList;
-    if (gpIMECandidateList->dwPageSize) {
-      dwOffset = gpIMECandidateList->dwPageStart;
-      nEndIndex = gpIMECandidateList->dwPageSize + dwOffset;
-      if (gpIMECandidateList->dwCount < nEndIndex) {
-        nEndIndex = gpIMECandidateList->dwCount;
+    int32_t nFirst;
+    int32_t nLast;
+    if (pCandidateList->dwPageSize) {
+      nFirst = pCandidateList->dwPageStart;
+      if (pCandidateList->dwCount < pCandidateList->dwPageStart + pCandidateList->dwPageSize) {
+        nLast = pCandidateList->dwCount;
+      } else {
+        nLast = pCandidateList->dwPageStart + pCandidateList->dwPageSize;
       }
     } else {
-      nEndIndex = gpIMECandidateList->dwCount;
-      dwOffset = 0;
-      if (nEndIndex >= 0x14) {
-        nEndIndex = 0x14;
+      nFirst = 0;
+      nLast = pCandidateList->dwCount;
+      if (pCandidateList->dwCount >= 20) {
+        nLast = 20;
       }
     }
 
-    uint32_t nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
-    if ((int)dwOffset >= (int)nEndIndex) {
-      return;
-    }
+    int32_t nDisplayNumber = 0;
+    const int32_t nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+    for (int32_t i = nFirst; i < nLast; ++i) {
+      const char* szCandidate = (const char*)pCandidateList + pCandidateList->dwOffset[i];
+      ++nDisplayNumber;
+      const int32_t nPosY = nDisplayNumber * nFontHeight;
 
-    DWORD* pdwCurOffset = pCandidateList->dwOffset + dwOffset;
-    int nPosY = 0;
-    int nDisplayNumber = 0;
-    int dwIndex = dwOffset;
-    do {
-      uint16_t wszCandidate[256];
-      dwOffset = *pdwCurOffset;
-      pdwOffsetTable = pCandidateList->dwOffset;
-      nPosY += nFontHeight;
-      nDisplayNumber++;
-      for (int iFill = 0; iFill < 20; iFill++) {
-        wszNumberPrefix[iFill] = L'\0';
-      }
-
+      uint16_t wszNumberPrefix[20];
+      memset(wszNumberPrefix, 0, sizeof(wszNumberPrefix));
+      char szNumberPrefix[20];
       sprintf(szNumberPrefix, "%d: ", nDisplayNumber);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumberPrefix, szNumberPrefix, 0x14);
-      D2Win::Src::D2WinFont::DRAW_text(wszNumberPrefix, 0x14, nPosY - 0x170 + Inv::ScreenSizeY, 0, 0);
-      for (nWideCount = 0; nWideCount < 0x100; nWideCount++) {
-        wszCandidate[nWideCount] = L'\0';
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumberPrefix, szNumberPrefix, _countof(wszNumberPrefix));
+      D2Win::Src::D2WinFont::DRAW_text(wszNumberPrefix, 20, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
+
+      uint16_t wszCandidate[256];
+      for (size_t j = 0; j < _countof(wszCandidate); ++j) {
+        wszCandidate[j] = 0;
+      }
+      if (MultiByteToWideChar(0, 1, szCandidate, -1, (LPWSTR)wszCandidate, 0x101)) {
+        D2Win::Src::D2WinFont::DRAW_text(wszCandidate, 0x1e, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
       }
 
-      /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ nWideCount = MultiByteToWideChar(0, 1, (LPCSTR)((char*)pdwOffsetTable + (dwOffset - 0x18)), -1, (LPWSTR)wszCandidate, 0x101);
-      if (nWideCount) {
-        D2Win::Src::D2WinFont::DRAW_text(wszCandidate, 0x1e, nPosY - 0x170 + Inv::ScreenSizeY, 0, 0);
-      }
       if (nPosY > 0x118) {
-        return;
+        break;
       }
-
-      pdwCurOffset++;
-      dwIndex++;
-    } while (dwIndex < (int)nEndIndex);
+    }
 }
 #endif
 
 // 1.14d mac: 0009ec08
 void __stdcall DRAW_UI_ChatInput() {
-    int i;
-    uint16_t wszInputCopy[258];
-    int nLineCount;
-    D2TextLineStrc* pWrapList;
-    uint16_t wszModeLabel[20];
-    int nLineIdx;
-    D2TextLineStrc* pWrapNext;
-    int32_t nPrevFont;
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
+    const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     if (gbChatInputEnabled) {
-      for (int iFill = 0; iFill < 20; iFill++) {
-        wszModeLabel[iFill] = L'\0';
-      }
-
+      uint16_t wszModeLabel[20];
+      memset(wszModeLabel, 0, sizeof(wszModeLabel));
       switch (gnIMEInputMode) {
         case 0:
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszModeLabel, "Alphanumeric", 0x14);
-        break;
+          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszModeLabel, "Alphanumeric", _countof(wszModeLabel));
+          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          break;
         case 4:
-
         case 5:
-          wszModeLabel[0] = L'\0';
-        wszModeLabel[1] = L'\x6f22';
-        wszModeLabel[2] = L'\0';
-        wszModeLabel[3] = L'\0';
-        D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
-        CHAT_DrawIMECandidates();
-        default:
-          goto draw_input_box;
+          wszModeLabel[1] = 0x6f22;
+          wszModeLabel[2] = 0;
+          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          CHAT_DrawIMECandidates();
+          break;
         case 1:
-          wszModeLabel[0] = L'\xd55c';
-        wszModeLabel[1] = L'\xae00';
-        wszModeLabel[2] = L'\0';
-        wszModeLabel[3] = L'\0';
-        break;
+          wszModeLabel[0] = 0xd55c;
+          wszModeLabel[1] = 0xae00;
+          wszModeLabel[2] = 0;
+          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          break;
         case 2:
-
         case 3:
-          memcpy(wszModeLabel, D2_U16("日本語"), 8);
-        break;
+          wszModeLabel[0] = 0x65e5;
+          wszModeLabel[1] = 0x672c;
+          wszModeLabel[2] = 0x8a9e;
+          wszModeLabel[3] = 0;
+          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          break;
       }
-
-      D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
     }
 
-    draw_input_box:
     gnChatInputTextLength++;
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(0x7f, Inv::ScreenSizeY - 0x67, ui::ScreenSizeX - 0xff, 0x2f, 0, DRAW_TRANSPARENT);
-    int32_t nCursorX;
-    nCursorX = 0;
-    BOOL bExitFlag;
-    bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
-    if (bExitFlag) {
+    int32_t nCursorX = 0;
+    if (GAME::Game::GAMEDATA_GetExitFlag3()) {
       ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
     }
 
-    int nCursorLineIdx;
-    nCursorLineIdx = 0;
-    int32_t nInputLen;
-    nInputLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText);
-    if (nInputLen > 0) {
-      D2TextLineStrc* pWrapLine;
-      for (i = 0; i < 257; i++) {
-        wszInputCopy[i] = L'\0';
+    int32_t nCursorLineIdx = 0;
+    if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText) > 0) {
+      uint16_t wszInputCopy[257];
+      for (int32_t i = 0; i < 257; ++i) {
+        wszInputCopy[i] = 0;
       }
-
       D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszInputCopy, gwszChatInputText, 0x100);
-      pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszInputCopy, &nLineCount, ui::ScreenSizeX - 0x109);
-      nLineIdx = 0;
-      if (pWrapList) {
-        i = 0;
-        pWrapLine = pWrapList;
-        do {
-          nCursorLineIdx = nLineIdx;
-          if (nLineIdx < 3) {
-            D2Win::Src::D2WinFont::DRAW_text(pWrapLine->wszLine, 0x83, i - 0x58 + Inv::ScreenSizeY, 0, 0);
-            nCursorX = D2Win::Src::D2WinFont::DRAW_text0(pWrapLine->wszLine);
-          }
 
-          pWrapNext = pWrapLine->pNext;
-          if (!pWrapNext && gbChatInputEnabled && gaChatInputBuffer != '\0') {
-            CHAT_DrawIMEComposition(D2Win::Src::D2WinFont::DRAW_text0(pWrapLine->wszLine) + 0x83, i - 0x58 + Inv::ScreenSizeY);
-          }
-
-          nLineIdx++;
-          i += 0xf;
-          pWrapLine = pWrapNext;
-        } while (pWrapNext);
-      }
-
-      i = nLineIdx;
-      D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
-      if (i > 0) {
-        nCursorLineIdx = i - 1;
-        if (nCursorLineIdx > 2) {
-          nCursorLineIdx = 2;
-        }
-      }
-
-      maybe_draw_cursor:
-      i = nCursorLineIdx;
-      if (gbChatInputEnabled && gaChatInputBuffer != '\0') {
-        goto restore_font;
-      }
-    } else {
-      i = 0;
-      if (gbChatInputEnabled) {
-        if (gaChatInputBuffer != '\0') {
-          CHAT_DrawIMEComposition(0x83, Inv::ScreenSizeY - 0x58);
+      int nLineCount;
+      D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszInputCopy, &nLineCount, ui::ScreenSizeX - 0x109);
+      D2TextLineStrc* pWrapLine = pWrapList;
+      int32_t nLineIdx = 0;
+      while (pWrapLine) {
+        nCursorLineIdx = nLineIdx;
+        if (nLineIdx < 3) {
+          D2Win::Src::D2WinFont::DRAW_text(pWrapLine->wszLine, 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58, 0, 0);
+          nCursorX = D2Win::Src::D2WinFont::DRAW_text0(pWrapLine->wszLine);
         }
 
-        goto maybe_draw_cursor;
+        D2TextLineStrc* pWrapNext = pWrapLine->pNext;
+        if (!pWrapNext && gbChatInputEnabled && gaChatInputBuffer) {
+          CHAT_DrawIMEComposition(D2Win::Src::D2WinFont::DRAW_text0(pWrapLine->wszLine) + 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58);
+        }
+
+        ++nLineIdx;
+        pWrapLine = pWrapNext;
       }
+      D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)pWrapList);
+
+      if (nLineIdx > 0) {
+        nCursorLineIdx = nLineIdx - 1 > 2 ? 2 : nLineIdx - 1;
+      }
+    } else if (gbChatInputEnabled && gaChatInputBuffer) {
+      CHAT_DrawIMEComposition(0x83, Inv::ScreenSizeY - 0x58);
     }
 
-    CHAT_DrawCursor(i * 0xf - 0x58 + Inv::ScreenSizeY, nCursorX, 0);
-    restore_font:
+    if (!gbChatInputEnabled || !gaChatInputBuffer) {
+      CHAT_DrawCursor(15 * nCursorLineIdx + Inv::ScreenSizeY - 0x58, nCursorX, 0);
+    }
+
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
