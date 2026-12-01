@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_528 = &CELDATAHASH_UnlinkEntry; }
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_529 = &CELDATAHASH_InitHashTable; }
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_530 = &GFX_FreeAllCacheEntries; }
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_531 = &CELDATAHASH_FindByFilename; }
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_532 = &CELDATAHASH_AllocEntry; }
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_533 = &GFX_RemoveCacheEntry; }
-namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_534 = &IGNORELIST_Initialize_Unref_0060b130; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_583 = &CELDATAHASH_UnlinkEntry; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_584 = &CELDATAHASH_InitHashTable; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_585 = &GFX_FreeAllCacheEntries; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_586 = &CELDATAHASH_FindByFilename; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_587 = &CELDATAHASH_AllocEntry; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_588 = &GFX_RemoveCacheEntry; }
+namespace D2CMP::SRC::CelDataHash { constexpr auto d2lua_ov_589 = &IGNORELIST_Initialize_Unref_0060b130; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_UnlinkEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_528, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_InitHashTable", ::D2CMP::SRC::CelDataHash::d2lua_ov_529, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.GFX_FreeAllCacheEntries", ::D2CMP::SRC::CelDataHash::d2lua_ov_530, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_FindByFilename", ::D2CMP::SRC::CelDataHash::d2lua_ov_531, "ppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_AllocEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_532, "ppppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.GFX_RemoveCacheEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_533, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.IGNORELIST_Initialize_Unref_0060b130", ::D2CMP::SRC::CelDataHash::d2lua_ov_534, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_UnlinkEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_583, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_InitHashTable", ::D2CMP::SRC::CelDataHash::d2lua_ov_584, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.GFX_FreeAllCacheEntries", ::D2CMP::SRC::CelDataHash::d2lua_ov_585, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_FindByFilename", ::D2CMP::SRC::CelDataHash::d2lua_ov_586, "ppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.CELDATAHASH_AllocEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_587, "ppppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.GFX_RemoveCacheEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_588, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelDataHash.IGNORELIST_Initialize_Unref_0060b130", ::D2CMP::SRC::CelDataHash::d2lua_ov_589, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(528, "D2CMP.SRC.CelDataHash.CELDATAHASH_UnlinkEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_528, 6, "vppp", "D2CelDataHashTableStrc|D2CelDataHashEntryStrc|D2PoolManagerStrc"),
-    D2LUA_OV(529, "D2CMP.SRC.CelDataHash.CELDATAHASH_InitHashTable", ::D2CMP::SRC::CelDataHash::d2lua_ov_529, 6, "vp", "D2CelDataHashTableStrc"),
-    D2LUA_OV(530, "D2CMP.SRC.CelDataHash.GFX_FreeAllCacheEntries", ::D2CMP::SRC::CelDataHash::d2lua_ov_530, 6, "vpp", "D2PoolManagerStrc|D2CelDataHashTableStrc"),
-    D2LUA_OV(531, "D2CMP.SRC.CelDataHash.CELDATAHASH_FindByFilename", ::D2CMP::SRC::CelDataHash::d2lua_ov_531, 6, "ppp", "D2CelDataHashEntryStrc|D2CelDataHashTableStrc|char"),
-    D2LUA_OV(532, "D2CMP.SRC.CelDataHash.CELDATAHASH_AllocEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_532, 6, "ppppp", "D2CelDataHashEntryStrc|D2PoolManagerStrc|D2CelDataHashTableStrc|void|char"),
-    D2LUA_OV(533, "D2CMP.SRC.CelDataHash.GFX_RemoveCacheEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_533, 6, "vppp", "D2PoolManagerStrc|D2CelDataHashTableStrc|D2CelDataHashEntryStrc"),
-    D2LUA_OV(534, "D2CMP.SRC.CelDataHash.IGNORELIST_Initialize_Unref_0060b130", ::D2CMP::SRC::CelDataHash::d2lua_ov_534, 6, "vp", "D2CelDataHashTableStrc"),
+    D2LUA_OV(583, "D2CMP.SRC.CelDataHash.CELDATAHASH_UnlinkEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_583, 6, "vppp", "D2CelDataHashTableStrc|D2CelDataHashEntryStrc|D2PoolManagerStrc"),
+    D2LUA_OV(584, "D2CMP.SRC.CelDataHash.CELDATAHASH_InitHashTable", ::D2CMP::SRC::CelDataHash::d2lua_ov_584, 6, "vp", "D2CelDataHashTableStrc"),
+    D2LUA_OV(585, "D2CMP.SRC.CelDataHash.GFX_FreeAllCacheEntries", ::D2CMP::SRC::CelDataHash::d2lua_ov_585, 6, "vpp", "D2PoolManagerStrc|D2CelDataHashTableStrc"),
+    D2LUA_OV(586, "D2CMP.SRC.CelDataHash.CELDATAHASH_FindByFilename", ::D2CMP::SRC::CelDataHash::d2lua_ov_586, 6, "ppp", "D2CelDataHashEntryStrc|D2CelDataHashTableStrc|char"),
+    D2LUA_OV(587, "D2CMP.SRC.CelDataHash.CELDATAHASH_AllocEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_587, 6, "ppppp", "D2CelDataHashEntryStrc|D2PoolManagerStrc|D2CelDataHashTableStrc|void|char"),
+    D2LUA_OV(588, "D2CMP.SRC.CelDataHash.GFX_RemoveCacheEntry", ::D2CMP::SRC::CelDataHash::d2lua_ov_588, 6, "vppp", "D2PoolManagerStrc|D2CelDataHashTableStrc|D2CelDataHashEntryStrc"),
+    D2LUA_OV(589, "D2CMP.SRC.CelDataHash.IGNORELIST_Initialize_Unref_0060b130", ::D2CMP::SRC::CelDataHash::d2lua_ov_589, 6, "vp", "D2CelDataHashTableStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelDataHash = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

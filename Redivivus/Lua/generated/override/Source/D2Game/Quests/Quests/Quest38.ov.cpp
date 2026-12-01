@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10384 = &Q38_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10385 = &Q38_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10386 = &Q38_StatusFilter; }
-namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10387 = &Q38_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10388 = &Q38_InitData; }
+namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10378 = &Q38_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10379 = &Q38_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10380 = &Q38_StatusFilter; }
+namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10381 = &Q38_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::Quest38 { constexpr auto d2lua_ov_10382 = &Q38_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10384, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10385, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_StatusFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10386, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_ActiveFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10387, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_InitData", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10388, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10378, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10379, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_StatusFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10380, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_ActiveFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10381, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest38.Q38_InitData", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10382, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10384, "D2Game.Quests.QUESTS.Quest38.Q38_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10384, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10385, "D2Game.Quests.QUESTS.Quest38.Q38_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10385, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10386, "D2Game.Quests.QUESTS.Quest38.Q38_StatusFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10386, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10387, "D2Game.Quests.QUESTS.Quest38.Q38_ActiveFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10387, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10388, "D2Game.Quests.QUESTS.Quest38.Q38_InitData", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10388, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10378, "D2Game.Quests.QUESTS.Quest38.Q38_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10378, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10379, "D2Game.Quests.QUESTS.Quest38.Q38_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10379, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10380, "D2Game.Quests.QUESTS.Quest38.Q38_StatusFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10380, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10381, "D2Game.Quests.QUESTS.Quest38.Q38_ActiveFilter", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10381, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10382, "D2Game.Quests.QUESTS.Quest38.Q38_InitData", ::D2Game::Quests::QUESTS::Quest38::d2lua_ov_10382, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_Quests_Quest38 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

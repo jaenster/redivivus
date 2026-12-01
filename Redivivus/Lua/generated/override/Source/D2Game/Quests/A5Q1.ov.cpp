@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10054 = &Q31_NpcGossipHandler; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10055 = &Q31_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10056 = &Q31_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10057 = &Q31_HandleLarzukRewardState; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10058 = &Q31_SyncQuestProgress; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10059 = &Q31_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10060 = &Q31_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10061 = &Q31_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10062 = &Q31_CheckNearShenk; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10063 = &Q31_SetCompleteForPartyMember; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10064 = &Q31_PropagateCompleteToParty; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10065 = &Q31_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10066 = &Q31_PlayCompletionSound; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10067 = &Q31_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10068 = &Q31_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10069 = &Q31_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10070 = &Q31_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10071 = &Unreferenced_005875d0; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10072 = &Q31_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10073 = &Q31_InitData; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10074 = &Q31_ClaimReward; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10075 = &Objects_InitFn70; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10076 = &Objects_InitFn71_LarzukStandard; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10077 = &Q31_OnOverseerDeath; }
-namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10078 = &Q31_OnPresetObjectLoad; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10048 = &Q31_NpcGossipHandler; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10049 = &Q31_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10050 = &Q31_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10051 = &Q31_HandleLarzukRewardState; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10052 = &Q31_SyncQuestProgress; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10053 = &Q31_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10054 = &Q31_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10055 = &Q31_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10056 = &Q31_CheckNearShenk; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10057 = &Q31_SetCompleteForPartyMember; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10058 = &Q31_PropagateCompleteToParty; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10059 = &Q31_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10060 = &Q31_PlayCompletionSound; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10061 = &Q31_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10062 = &Q31_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10063 = &Q31_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10064 = &Q31_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10065 = &Unreferenced_005875d0; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10066 = &Q31_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10067 = &Q31_InitData; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10068 = &Q31_ClaimReward; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10069 = &Objects_InitFn70; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10070 = &Objects_InitFn71_LarzukStandard; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10071 = &Q31_OnOverseerDeath; }
+namespace D2Game::Quests::QUESTS::A5Q1 { constexpr auto d2lua_ov_10072 = &Q31_OnPresetObjectLoad; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_NpcGossipHandler", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10054, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_StatusFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10055, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10056, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_HandleLarzukRewardState", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10057, "vpnwb");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SyncQuestProgress", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10058, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10059, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10060, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10061, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_CheckNearShenk", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10062, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10063, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10064, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10065, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10066, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10067, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10068, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10069, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10070, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Unreferenced_005875d0", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10071, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10072, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_InitData", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10073, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_ClaimReward", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10074, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Objects_InitFn70", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10075, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Objects_InitFn71_LarzukStandard", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10076, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_OnOverseerDeath", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10077, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_OnPresetObjectLoad", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10078, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_NpcGossipHandler", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10048, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_StatusFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10049, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10050, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_HandleLarzukRewardState", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10051, "vpnwb");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SyncQuestProgress", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10052, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10053, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10054, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10055, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_CheckNearShenk", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10056, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10057, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10058, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10059, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10060, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10061, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10062, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10063, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10064, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Unreferenced_005875d0", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10065, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10066, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_InitData", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10067, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_ClaimReward", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10068, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Objects_InitFn70", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10069, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Objects_InitFn71_LarzukStandard", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10070, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_OnOverseerDeath", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10071, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q1.Q31_OnPresetObjectLoad", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10072, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10054, "D2Game.Quests.QUESTS.A5Q1.Q31_NpcGossipHandler", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10054, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10055, "D2Game.Quests.QUESTS.A5Q1.Q31_StatusFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10055, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10056, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10056, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10057, "D2Game.Quests.QUESTS.A5Q1.Q31_HandleLarzukRewardState", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10057, 2, "vpnwb", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10058, "D2Game.Quests.QUESTS.A5Q1.Q31_SyncQuestProgress", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10058, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10059, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10059, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10060, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10060, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10061, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10061, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10062, "D2Game.Quests.QUESTS.A5Q1.Q31_CheckNearShenk", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10062, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10063, "D2Game.Quests.QUESTS.A5Q1.Q31_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10063, 2, "vpwp", "SGAMEDATA|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(10064, "D2Game.Quests.QUESTS.A5Q1.Q31_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10064, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10065, "D2Game.Quests.QUESTS.A5Q1.Q31_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10065, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10066, "D2Game.Quests.QUESTS.A5Q1.Q31_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10066, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10067, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10067, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10068, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10068, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10069, "D2Game.Quests.QUESTS.A5Q1.Q31_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10069, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10070, "D2Game.Quests.QUESTS.A5Q1.Q31_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10070, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10071, "D2Game.Quests.QUESTS.A5Q1.Unreferenced_005875d0", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10071, 2, "vp", "uint8_t"),
-    D2LUA_OV(10072, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10072, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10073, "D2Game.Quests.QUESTS.A5Q1.Q31_InitData", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10073, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10074, "D2Game.Quests.QUESTS.A5Q1.Q31_ClaimReward", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10074, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10075, "D2Game.Quests.QUESTS.A5Q1.Objects_InitFn70", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10075, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10076, "D2Game.Quests.QUESTS.A5Q1.Objects_InitFn71_LarzukStandard", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10076, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10077, "D2Game.Quests.QUESTS.A5Q1.Q31_OnOverseerDeath", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10077, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10078, "D2Game.Quests.QUESTS.A5Q1.Q31_OnPresetObjectLoad", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10078, 2, "vpp", "void|D2MapAIStrc"),
+    D2LUA_OV(10048, "D2Game.Quests.QUESTS.A5Q1.Q31_NpcGossipHandler", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10048, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10049, "D2Game.Quests.QUESTS.A5Q1.Q31_StatusFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10049, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10050, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10050, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10051, "D2Game.Quests.QUESTS.A5Q1.Q31_HandleLarzukRewardState", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10051, 2, "vpnwb", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10052, "D2Game.Quests.QUESTS.A5Q1.Q31_SyncQuestProgress", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10052, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10053, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10053, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10054, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10054, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10055, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10055, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10056, "D2Game.Quests.QUESTS.A5Q1.Q31_CheckNearShenk", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10056, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10057, "D2Game.Quests.QUESTS.A5Q1.Q31_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10057, 2, "vpwp", "SGAMEDATA|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(10058, "D2Game.Quests.QUESTS.A5Q1.Q31_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10058, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10059, "D2Game.Quests.QUESTS.A5Q1.Q31_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10059, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10060, "D2Game.Quests.QUESTS.A5Q1.Q31_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10060, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10061, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10061, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10062, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10062, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10063, "D2Game.Quests.QUESTS.A5Q1.Q31_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10063, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10064, "D2Game.Quests.QUESTS.A5Q1.Q31_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10064, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10065, "D2Game.Quests.QUESTS.A5Q1.Unreferenced_005875d0", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10065, 2, "vp", "uint8_t"),
+    D2LUA_OV(10066, "D2Game.Quests.QUESTS.A5Q1.Q31_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10066, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10067, "D2Game.Quests.QUESTS.A5Q1.Q31_InitData", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10067, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10068, "D2Game.Quests.QUESTS.A5Q1.Q31_ClaimReward", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10068, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10069, "D2Game.Quests.QUESTS.A5Q1.Objects_InitFn70", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10069, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10070, "D2Game.Quests.QUESTS.A5Q1.Objects_InitFn71_LarzukStandard", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10070, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10071, "D2Game.Quests.QUESTS.A5Q1.Q31_OnOverseerDeath", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10071, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10072, "D2Game.Quests.QUESTS.A5Q1.Q31_OnPresetObjectLoad", ::D2Game::Quests::QUESTS::A5Q1::d2lua_ov_10072, 2, "vpp", "void|D2MapAIStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

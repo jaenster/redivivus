@@ -5,431 +5,431 @@
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12945 = &DebugThread; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12939 = &DebugThread; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12946 = &DEBUG_LoadDbgHelp64Apis; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12940 = &DEBUG_LoadDbgHelp64Apis; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12947 = &Unreferenced_00401c80; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12941 = &Unreferenced_00401c80; }
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12948 = &InitializeDebugSymbols; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12949 = &Unreferenced_00401dd0; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12942 = &InitializeDebugSymbols; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12950 = &GetModuleInfoForAddress; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12943 = &Unreferenced_00401dd0; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12951 = &GetSymbolNameForAddress; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12944 = &GetModuleInfoForAddress; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12952 = &GetSourceLineForAddress; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12945 = &GetSymbolNameForAddress; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12953 = &EnumerateLoadedModules; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12946 = &GetSourceLineForAddress; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12954 = &SetSymbolSearchPath; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12947 = &EnumerateLoadedModules; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12955 = &FindSymbolFile; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12948 = &SetSymbolSearchPath; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12956 = &LoadModuleSymbols; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12949 = &FindSymbolFile; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12957 = &UnloadModuleSymbols; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12950 = &LoadModuleSymbols; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12958 = &WalkStackFrame; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12951 = &UnloadModuleSymbols; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12959 = &WriteCrashDumpViaThread; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12952 = &WalkStackFrame; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12960 = &DEBUG_CrashDumpRequestThreadProc; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12953 = &WriteCrashDumpViaThread; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12961 = &CrashDumpWriterThread; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12954 = &DEBUG_CrashDumpRequestThreadProc; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12962 = &InitializeDebugSubsystem; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12955 = &CrashDumpWriterThread; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12963 = &DEBUG_GetDbgHelpModuleRange; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12956 = &InitializeDebugSubsystem; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12964 = &CleanupDebugSymbols; }
-#endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12965 = &ZeroStruct36Bytes; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12966 = &ZeroStruct16Bytes; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12967 = &ZeroStruct16BytesDuplicate; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12968 = &SKILLSTXT_ZeroOutFields; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12969 = &CompareUintDescending; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12970 = &Unreferenced_00402c30; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12971 = &FormatModuleDebugString; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12972 = &FormatAddressDebugString; }
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12973 = &EnumerateAndDumpAllFunctions; }
-#endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12974 = &InitializeDebugInfoTable; }
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12975 = &CRASH_DumpThreadContext; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12957 = &DEBUG_GetDbgHelpModuleRange; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12976 = &CRASH_FormatStackTrace; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12958 = &CleanupDebugSymbols; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12977 = &DEBUG_UnloadStackCrawlDbgHelp; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12959 = &ZeroStruct36Bytes; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12960 = &ZeroStruct16Bytes; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12961 = &ZeroStruct16BytesDuplicate; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12962 = &SKILLSTXT_ZeroOutFields; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12963 = &CompareUintDescending; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12964 = &Unreferenced_00402c30; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12965 = &FormatModuleDebugString; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12966 = &FormatAddressDebugString; }
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12978 = &DumpThreadContext; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12967 = &EnumerateAndDumpAllFunctions; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12979 = &GetSourceLineWithRetry; }
-namespace Fog::Debug { constexpr auto d2lua_ov_12980 = &FOG_FreeModuleList; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12968 = &InitializeDebugInfoTable; }
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12981 = &EnumerateModulesToolhelp32; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12982 = &EnumerateModulesPsapi; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12983 = &EnumerateAndLogModules; }
-#endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12984 = &FindModuleContainingAddress; }
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12985 = &DumpAnnotatedStackMemory; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12969 = &CRASH_DumpThreadContext; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12986 = &LoadSymbolsForAllModules; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12970 = &CRASH_FormatStackTrace; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12987 = &FILETOOLS_GetExecutableFolderPath; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12971 = &DEBUG_UnloadStackCrawlDbgHelp; }
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12988 = &BuildSymbolSearchPath; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12972 = &DumpThreadContext; }
 #endif
+namespace Fog::Debug { constexpr auto d2lua_ov_12973 = &GetSourceLineWithRetry; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12974 = &FOG_FreeModuleList; }
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12989 = &GetLogicalAddress; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12990 = &InitializeSymbolsWithRefcount; }
-#endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12991 = &CleanupSymbolsWithRefcount; }
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12992 = &QuickStackWalkWithSymbols; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12975 = &EnumerateModulesToolhelp32; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12993 = &FullStackWalkWithAnnotations; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12976 = &EnumerateModulesPsapi; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12994 = &WriteCrashDump; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12977 = &EnumerateAndLogModules; }
+#endif
+namespace Fog::Debug { constexpr auto d2lua_ov_12978 = &FindModuleContainingAddress; }
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12979 = &DumpAnnotatedStackMemory; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12995 = &LoadPreviousCrashDump; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12980 = &LoadSymbolsForAllModules; }
+#endif
+namespace Fog::Debug { constexpr auto d2lua_ov_12981 = &FILETOOLS_GetExecutableFolderPath; }
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12982 = &BuildSymbolSearchPath; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12996 = &HandleExceptionWithStackDump; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12983 = &GetLogicalAddress; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12997 = &DEBUG_LoadStackCrawlDbgHelp; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12984 = &InitializeSymbolsWithRefcount; }
+#endif
+namespace Fog::Debug { constexpr auto d2lua_ov_12985 = &CleanupSymbolsWithRefcount; }
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12986 = &QuickStackWalkWithSymbols; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_12998 = &TriggerManualStackDump; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12987 = &FullStackWalkWithAnnotations; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_12999 = &__GSHandlerCheck_EH_6ca575; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13000 = &__GSHandlerCheck_EH_6ca595; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13001 = &__GSHandlerCheck_EH_6ca5b5; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13002 = &__GSHandlerCheck_EH_6ca5d5; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13003 = &__GSHandlerCheck_EH_6ca5f5; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13004 = &__GSHandlerCheck_EH_6ca615; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13005 = &__GSHandlerCheck_EH_6ca635; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13006 = &__GSHandlerCheck_EH_6ca655; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13007 = &__GSHandlerCheck_EH_6ca675; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13008 = &__GSHandlerCheck_EH_6ca695; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13009 = &__GSHandlerCheck_EH_6ca6c5; }
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12988 = &WriteCrashDump; }
+#endif
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12989 = &LoadPreviousCrashDump; }
+#endif
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12990 = &HandleExceptionWithStackDump; }
+#endif
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12991 = &DEBUG_LoadStackCrawlDbgHelp; }
+#endif
+#if defined(_WIN32)
+namespace Fog::Debug { constexpr auto d2lua_ov_12992 = &TriggerManualStackDump; }
+#endif
+namespace Fog::Debug { constexpr auto d2lua_ov_12993 = &__GSHandlerCheck_EH_6ca575; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12994 = &__GSHandlerCheck_EH_6ca595; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12995 = &__GSHandlerCheck_EH_6ca5b5; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12996 = &__GSHandlerCheck_EH_6ca5d5; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12997 = &__GSHandlerCheck_EH_6ca5f5; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12998 = &__GSHandlerCheck_EH_6ca615; }
+namespace Fog::Debug { constexpr auto d2lua_ov_12999 = &__GSHandlerCheck_EH_6ca635; }
+namespace Fog::Debug { constexpr auto d2lua_ov_13000 = &__GSHandlerCheck_EH_6ca655; }
+namespace Fog::Debug { constexpr auto d2lua_ov_13001 = &__GSHandlerCheck_EH_6ca675; }
+namespace Fog::Debug { constexpr auto d2lua_ov_13002 = &__GSHandlerCheck_EH_6ca695; }
+namespace Fog::Debug { constexpr auto d2lua_ov_13003 = &__GSHandlerCheck_EH_6ca6c5; }
 
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DebugThread", ::Fog::Debug::d2lua_ov_12945, "v");
+D2LUA_OV_CHECK("Fog.Debug.DebugThread", ::Fog::Debug::d2lua_ov_12939, "v");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DEBUG_LoadDbgHelp64Apis", ::Fog::Debug::d2lua_ov_12946, "b");
+D2LUA_OV_CHECK("Fog.Debug.DEBUG_LoadDbgHelp64Apis", ::Fog::Debug::d2lua_ov_12940, "b");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00401c80", ::Fog::Debug::d2lua_ov_12947, "v");
+D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00401c80", ::Fog::Debug::d2lua_ov_12941, "v");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.InitializeDebugSymbols", ::Fog::Debug::d2lua_ov_12948, "b");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00401dd0", ::Fog::Debug::d2lua_ov_12949, "v");
+D2LUA_OV_CHECK("Fog.Debug.InitializeDebugSymbols", ::Fog::Debug::d2lua_ov_12942, "b");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.GetModuleInfoForAddress", ::Fog::Debug::d2lua_ov_12950, "bnpp");
+D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00401dd0", ::Fog::Debug::d2lua_ov_12943, "v");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.GetSymbolNameForAddress", ::Fog::Debug::d2lua_ov_12951, "bnpp");
+D2LUA_OV_CHECK("Fog.Debug.GetModuleInfoForAddress", ::Fog::Debug::d2lua_ov_12944, "bnpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.GetSourceLineForAddress", ::Fog::Debug::d2lua_ov_12952, "bnpp");
+D2LUA_OV_CHECK("Fog.Debug.GetSymbolNameForAddress", ::Fog::Debug::d2lua_ov_12945, "bnpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.EnumerateLoadedModules", ::Fog::Debug::d2lua_ov_12953, "bpp");
+D2LUA_OV_CHECK("Fog.Debug.GetSourceLineForAddress", ::Fog::Debug::d2lua_ov_12946, "bnpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_12954, "vp");
+D2LUA_OV_CHECK("Fog.Debug.EnumerateLoadedModules", ::Fog::Debug::d2lua_ov_12947, "bpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.FindSymbolFile", ::Fog::Debug::d2lua_ov_12955, "nppppnnnpp");
+D2LUA_OV_CHECK("Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_12948, "vp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.LoadModuleSymbols", ::Fog::Debug::d2lua_ov_12956, "npppnnn");
+D2LUA_OV_CHECK("Fog.Debug.FindSymbolFile", ::Fog::Debug::d2lua_ov_12949, "nppppnnnpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.UnloadModuleSymbols", ::Fog::Debug::d2lua_ov_12957, "nnn");
+D2LUA_OV_CHECK("Fog.Debug.LoadModuleSymbols", ::Fog::Debug::d2lua_ov_12950, "npppnnn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.WalkStackFrame", ::Fog::Debug::d2lua_ov_12958, "bppp");
+D2LUA_OV_CHECK("Fog.Debug.UnloadModuleSymbols", ::Fog::Debug::d2lua_ov_12951, "nnn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.WriteCrashDumpViaThread", ::Fog::Debug::d2lua_ov_12959, "v");
+D2LUA_OV_CHECK("Fog.Debug.WalkStackFrame", ::Fog::Debug::d2lua_ov_12952, "bppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DEBUG_CrashDumpRequestThreadProc", ::Fog::Debug::d2lua_ov_12960, "np");
+D2LUA_OV_CHECK("Fog.Debug.WriteCrashDumpViaThread", ::Fog::Debug::d2lua_ov_12953, "v");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.CrashDumpWriterThread", ::Fog::Debug::d2lua_ov_12961, "bpppn");
+D2LUA_OV_CHECK("Fog.Debug.DEBUG_CrashDumpRequestThreadProc", ::Fog::Debug::d2lua_ov_12954, "np");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.InitializeDebugSubsystem", ::Fog::Debug::d2lua_ov_12962, "v");
+D2LUA_OV_CHECK("Fog.Debug.CrashDumpWriterThread", ::Fog::Debug::d2lua_ov_12955, "bpppn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DEBUG_GetDbgHelpModuleRange", ::Fog::Debug::d2lua_ov_12963, "bpp");
+D2LUA_OV_CHECK("Fog.Debug.InitializeDebugSubsystem", ::Fog::Debug::d2lua_ov_12956, "v");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_12964, "v");
-#endif
-D2LUA_OV_CHECK("Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_12965, "pp");
-D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_12966, "vp");
-D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_12967, "vp");
-D2LUA_OV_CHECK("Fog.Debug.SKILLSTXT_ZeroOutFields", ::Fog::Debug::d2lua_ov_12968, "pp");
-D2LUA_OV_CHECK("Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_12969, "npp");
-D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00402c30", ::Fog::Debug::d2lua_ov_12970, "bpp");
-D2LUA_OV_CHECK("Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_12971, "vpp");
-D2LUA_OV_CHECK("Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_12972, "vppp");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_12973, "vpp");
-#endif
-D2LUA_OV_CHECK("Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_12974, "vp");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_12975, "vnpppnnn");
+D2LUA_OV_CHECK("Fog.Debug.DEBUG_GetDbgHelpModuleRange", ::Fog::Debug::d2lua_ov_12957, "bpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.CRASH_FormatStackTrace", ::Fog::Debug::d2lua_ov_12976, "vnpnppnn");
+D2LUA_OV_CHECK("Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_12958, "v");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.DEBUG_UnloadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12977, "n");
+D2LUA_OV_CHECK("Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_12959, "pp");
+D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_12960, "vp");
+D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_12961, "vp");
+D2LUA_OV_CHECK("Fog.Debug.SKILLSTXT_ZeroOutFields", ::Fog::Debug::d2lua_ov_12962, "pp");
+D2LUA_OV_CHECK("Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_12963, "npp");
+D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00402c30", ::Fog::Debug::d2lua_ov_12964, "bpp");
+D2LUA_OV_CHECK("Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_12965, "vpp");
+D2LUA_OV_CHECK("Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_12966, "vppp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DumpThreadContext", ::Fog::Debug::d2lua_ov_12978, "vp");
+D2LUA_OV_CHECK("Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_12967, "vpp");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.GetSourceLineWithRetry", ::Fog::Debug::d2lua_ov_12979, "npnpp");
-D2LUA_OV_CHECK("Fog.Debug.FOG_FreeModuleList", ::Fog::Debug::d2lua_ov_12980, "vp");
+D2LUA_OV_CHECK("Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_12968, "vp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.EnumerateModulesToolhelp32", ::Fog::Debug::d2lua_ov_12981, "pn");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.EnumerateModulesPsapi", ::Fog::Debug::d2lua_ov_12982, "pp");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.EnumerateAndLogModules", ::Fog::Debug::d2lua_ov_12983, "ppn");
-#endif
-D2LUA_OV_CHECK("Fog.Debug.FindModuleContainingAddress", ::Fog::Debug::d2lua_ov_12984, "pnp");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DumpAnnotatedStackMemory", ::Fog::Debug::d2lua_ov_12985, "vppp");
+D2LUA_OV_CHECK("Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_12969, "vnpppnnn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.LoadSymbolsForAllModules", ::Fog::Debug::d2lua_ov_12986, "ppn");
+D2LUA_OV_CHECK("Fog.Debug.CRASH_FormatStackTrace", ::Fog::Debug::d2lua_ov_12970, "vnpnppnn");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.FILETOOLS_GetExecutableFolderPath", ::Fog::Debug::d2lua_ov_12987, "npn");
+D2LUA_OV_CHECK("Fog.Debug.DEBUG_UnloadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12971, "n");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.BuildSymbolSearchPath", ::Fog::Debug::d2lua_ov_12988, "pp");
+D2LUA_OV_CHECK("Fog.Debug.DumpThreadContext", ::Fog::Debug::d2lua_ov_12972, "vp");
 #endif
+D2LUA_OV_CHECK("Fog.Debug.GetSourceLineWithRetry", ::Fog::Debug::d2lua_ov_12973, "npnpp");
+D2LUA_OV_CHECK("Fog.Debug.FOG_FreeModuleList", ::Fog::Debug::d2lua_ov_12974, "vp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.GetLogicalAddress", ::Fog::Debug::d2lua_ov_12989, "vppppn");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.InitializeSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12990, "n");
-#endif
-D2LUA_OV_CHECK("Fog.Debug.CleanupSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12991, "nn");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.QuickStackWalkWithSymbols", ::Fog::Debug::d2lua_ov_12992, "nppp");
+D2LUA_OV_CHECK("Fog.Debug.EnumerateModulesToolhelp32", ::Fog::Debug::d2lua_ov_12975, "pn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_12993, "vpp");
+D2LUA_OV_CHECK("Fog.Debug.EnumerateModulesPsapi", ::Fog::Debug::d2lua_ov_12976, "pp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.WriteCrashDump", ::Fog::Debug::d2lua_ov_12994, "vnnnnp");
+D2LUA_OV_CHECK("Fog.Debug.EnumerateAndLogModules", ::Fog::Debug::d2lua_ov_12977, "ppn");
+#endif
+D2LUA_OV_CHECK("Fog.Debug.FindModuleContainingAddress", ::Fog::Debug::d2lua_ov_12978, "pnp");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.DumpAnnotatedStackMemory", ::Fog::Debug::d2lua_ov_12979, "vppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.LoadPreviousCrashDump", ::Fog::Debug::d2lua_ov_12995, "npp");
+D2LUA_OV_CHECK("Fog.Debug.LoadSymbolsForAllModules", ::Fog::Debug::d2lua_ov_12980, "ppn");
+#endif
+D2LUA_OV_CHECK("Fog.Debug.FILETOOLS_GetExecutableFolderPath", ::Fog::Debug::d2lua_ov_12981, "npn");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.BuildSymbolSearchPath", ::Fog::Debug::d2lua_ov_12982, "pp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.HandleExceptionWithStackDump", ::Fog::Debug::d2lua_ov_12996, "vnp");
+D2LUA_OV_CHECK("Fog.Debug.GetLogicalAddress", ::Fog::Debug::d2lua_ov_12983, "vppppn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.DEBUG_LoadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12997, "n");
+D2LUA_OV_CHECK("Fog.Debug.InitializeSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12984, "n");
+#endif
+D2LUA_OV_CHECK("Fog.Debug.CleanupSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12985, "nn");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.QuickStackWalkWithSymbols", ::Fog::Debug::d2lua_ov_12986, "nppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.TriggerManualStackDump", ::Fog::Debug::d2lua_ov_12998, "vp");
+D2LUA_OV_CHECK("Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_12987, "vpp");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca575", ::Fog::Debug::d2lua_ov_12999, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca595", ::Fog::Debug::d2lua_ov_13000, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5b5", ::Fog::Debug::d2lua_ov_13001, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5d5", ::Fog::Debug::d2lua_ov_13002, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5f5", ::Fog::Debug::d2lua_ov_13003, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca615", ::Fog::Debug::d2lua_ov_13004, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca635", ::Fog::Debug::d2lua_ov_13005, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca655", ::Fog::Debug::d2lua_ov_13006, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca675", ::Fog::Debug::d2lua_ov_13007, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca695", ::Fog::Debug::d2lua_ov_13008, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13009, "npppp");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.WriteCrashDump", ::Fog::Debug::d2lua_ov_12988, "vnnnnp");
+#endif
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.LoadPreviousCrashDump", ::Fog::Debug::d2lua_ov_12989, "npp");
+#endif
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.HandleExceptionWithStackDump", ::Fog::Debug::d2lua_ov_12990, "vnp");
+#endif
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.DEBUG_LoadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12991, "n");
+#endif
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Debug.TriggerManualStackDump", ::Fog::Debug::d2lua_ov_12992, "vp");
+#endif
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca575", ::Fog::Debug::d2lua_ov_12993, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca595", ::Fog::Debug::d2lua_ov_12994, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5b5", ::Fog::Debug::d2lua_ov_12995, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5d5", ::Fog::Debug::d2lua_ov_12996, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5f5", ::Fog::Debug::d2lua_ov_12997, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca615", ::Fog::Debug::d2lua_ov_12998, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca635", ::Fog::Debug::d2lua_ov_12999, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca655", ::Fog::Debug::d2lua_ov_13000, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca675", ::Fog::Debug::d2lua_ov_13001, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca695", ::Fog::Debug::d2lua_ov_13002, "npppp");
+D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13003, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
-    D2LUA_OV(12945, "Fog.Debug.DebugThread", ::Fog::Debug::d2lua_ov_12945, 6, "v", ""),
+    D2LUA_OV(12939, "Fog.Debug.DebugThread", ::Fog::Debug::d2lua_ov_12939, 6, "v", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12946, "Fog.Debug.DEBUG_LoadDbgHelp64Apis", ::Fog::Debug::d2lua_ov_12946, 6, "b", ""),
+    D2LUA_OV(12940, "Fog.Debug.DEBUG_LoadDbgHelp64Apis", ::Fog::Debug::d2lua_ov_12940, 6, "b", ""),
 #endif
-    D2LUA_OV(12947, "Fog.Debug.Unreferenced_00401c80", ::Fog::Debug::d2lua_ov_12947, 6, "v", ""),
+    D2LUA_OV(12941, "Fog.Debug.Unreferenced_00401c80", ::Fog::Debug::d2lua_ov_12941, 6, "v", ""),
 #if defined(_WIN32)
-    D2LUA_OV(12948, "Fog.Debug.InitializeDebugSymbols", ::Fog::Debug::d2lua_ov_12948, 6, "b", ""),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(12949, "Fog.Debug.Unreferenced_00401dd0", ::Fog::Debug::d2lua_ov_12949, 6, "v", ""),
+    D2LUA_OV(12942, "Fog.Debug.InitializeDebugSymbols", ::Fog::Debug::d2lua_ov_12942, 6, "b", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12950, "Fog.Debug.GetModuleInfoForAddress", ::Fog::Debug::d2lua_ov_12950, 6, "bnpp", "uintptr_t|char"),
+    D2LUA_OV(12943, "Fog.Debug.Unreferenced_00401dd0", ::Fog::Debug::d2lua_ov_12943, 6, "v", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12951, "Fog.Debug.GetSymbolNameForAddress", ::Fog::Debug::d2lua_ov_12951, 6, "bnpp", "char|uint32_t"),
+    D2LUA_OV(12944, "Fog.Debug.GetModuleInfoForAddress", ::Fog::Debug::d2lua_ov_12944, 6, "bnpp", "uintptr_t|char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12952, "Fog.Debug.GetSourceLineForAddress", ::Fog::Debug::d2lua_ov_12952, 6, "bnpp", "char|uint32_t"),
+    D2LUA_OV(12945, "Fog.Debug.GetSymbolNameForAddress", ::Fog::Debug::d2lua_ov_12945, 6, "bnpp", "char|uint32_t"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12953, "Fog.Debug.EnumerateLoadedModules", ::Fog::Debug::d2lua_ov_12953, 6, "bpp", "void|void"),
+    D2LUA_OV(12946, "Fog.Debug.GetSourceLineForAddress", ::Fog::Debug::d2lua_ov_12946, 6, "bnpp", "char|uint32_t"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12954, "Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_12954, 6, "vp", "char"),
+    D2LUA_OV(12947, "Fog.Debug.EnumerateLoadedModules", ::Fog::Debug::d2lua_ov_12947, 6, "bpp", "void|void"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12955, "Fog.Debug.FindSymbolFile", ::Fog::Debug::d2lua_ov_12955, 6, "nppppnnnpp", "void|char|char|void|char|void"),
+    D2LUA_OV(12948, "Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_12948, 6, "vp", "char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12956, "Fog.Debug.LoadModuleSymbols", ::Fog::Debug::d2lua_ov_12956, 6, "npppnnn", "HANDLE|char|char"),
+    D2LUA_OV(12949, "Fog.Debug.FindSymbolFile", ::Fog::Debug::d2lua_ov_12949, 6, "nppppnnnpp", "void|char|char|void|char|void"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12957, "Fog.Debug.UnloadModuleSymbols", ::Fog::Debug::d2lua_ov_12957, 6, "nnn", ""),
+    D2LUA_OV(12950, "Fog.Debug.LoadModuleSymbols", ::Fog::Debug::d2lua_ov_12950, 6, "npppnnn", "HANDLE|char|char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12958, "Fog.Debug.WalkStackFrame", ::Fog::Debug::d2lua_ov_12958, 6, "bppp", "HANDLE|void|void"),
+    D2LUA_OV(12951, "Fog.Debug.UnloadModuleSymbols", ::Fog::Debug::d2lua_ov_12951, 6, "nnn", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12959, "Fog.Debug.WriteCrashDumpViaThread", ::Fog::Debug::d2lua_ov_12959, 6, "v", ""),
+    D2LUA_OV(12952, "Fog.Debug.WalkStackFrame", ::Fog::Debug::d2lua_ov_12952, 6, "bppp", "HANDLE|void|void"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12960, "Fog.Debug.DEBUG_CrashDumpRequestThreadProc", ::Fog::Debug::d2lua_ov_12960, 6, "np", "void"),
+    D2LUA_OV(12953, "Fog.Debug.WriteCrashDumpViaThread", ::Fog::Debug::d2lua_ov_12953, 6, "v", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12961, "Fog.Debug.CrashDumpWriterThread", ::Fog::Debug::d2lua_ov_12961, 6, "bpppn", "LPCSTR|char|_EXCEPTION_POINTERS"),
+    D2LUA_OV(12954, "Fog.Debug.DEBUG_CrashDumpRequestThreadProc", ::Fog::Debug::d2lua_ov_12954, 6, "np", "void"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12962, "Fog.Debug.InitializeDebugSubsystem", ::Fog::Debug::d2lua_ov_12962, 6, "v", ""),
+    D2LUA_OV(12955, "Fog.Debug.CrashDumpWriterThread", ::Fog::Debug::d2lua_ov_12955, 6, "bpppn", "LPCSTR|char|_EXCEPTION_POINTERS"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12963, "Fog.Debug.DEBUG_GetDbgHelpModuleRange", ::Fog::Debug::d2lua_ov_12963, 6, "bpp", "LPVOID|DWORD"),
+    D2LUA_OV(12956, "Fog.Debug.InitializeDebugSubsystem", ::Fog::Debug::d2lua_ov_12956, 6, "v", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12964, "Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_12964, 6, "v", ""),
-#endif
-    D2LUA_OV(12965, "Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_12965, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(12966, "Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_12966, 6, "vp", "void"),
-    D2LUA_OV(12967, "Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_12967, 6, "vp", "void"),
-    D2LUA_OV(12968, "Fog.Debug.SKILLSTXT_ZeroOutFields", ::Fog::Debug::d2lua_ov_12968, 6, "pp", "D2SkillsTxt|D2SkillsTxt"),
-    D2LUA_OV(12969, "Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_12969, 6, "npp", "LPCVOID|LPCVOID"),
-    D2LUA_OV(12970, "Fog.Debug.Unreferenced_00402c30", ::Fog::Debug::d2lua_ov_12970, 6, "bpp", "D2FogDebugModuleEntryStrc|D2FogDebugModuleTableStrc"),
-    D2LUA_OV(12971, "Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_12971, 6, "vpp", "char|D2FogDebugModuleEntryStrc"),
-    D2LUA_OV(12972, "Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_12972, 6, "vppp", "D2CrashFrameStrc|D2FogAddressInfoStrc|char"),
-#if defined(_WIN32)
-    D2LUA_OV(12973, "Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_12973, 6, "vpp", "fnCrashOutputLine|Report"),
-#endif
-    D2LUA_OV(12974, "Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_12974, 6, "vp", "D2FogDebugModuleTableStrc"),
-#if defined(_WIN32)
-    D2LUA_OV(12975, "Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_12975, 6, "vnpppnnn", "void|fnCrashOutputLine|Report"),
+    D2LUA_OV(12957, "Fog.Debug.DEBUG_GetDbgHelpModuleRange", ::Fog::Debug::d2lua_ov_12957, 6, "bpp", "LPVOID|DWORD"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12976, "Fog.Debug.CRASH_FormatStackTrace", ::Fog::Debug::d2lua_ov_12976, 6, "vnpnppnn", "D2CrashFrameStrc|fnCrashOutputLine|Report"),
+    D2LUA_OV(12958, "Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_12958, 6, "v", ""),
 #endif
-    D2LUA_OV(12977, "Fog.Debug.DEBUG_UnloadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12977, 6, "n", ""),
+    D2LUA_OV(12959, "Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_12959, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(12960, "Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_12960, 6, "vp", "void"),
+    D2LUA_OV(12961, "Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_12961, 6, "vp", "void"),
+    D2LUA_OV(12962, "Fog.Debug.SKILLSTXT_ZeroOutFields", ::Fog::Debug::d2lua_ov_12962, 6, "pp", "D2SkillsTxt|D2SkillsTxt"),
+    D2LUA_OV(12963, "Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_12963, 6, "npp", "LPCVOID|LPCVOID"),
+    D2LUA_OV(12964, "Fog.Debug.Unreferenced_00402c30", ::Fog::Debug::d2lua_ov_12964, 6, "bpp", "D2FogDebugModuleEntryStrc|D2FogDebugModuleTableStrc"),
+    D2LUA_OV(12965, "Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_12965, 6, "vpp", "char|D2FogDebugModuleEntryStrc"),
+    D2LUA_OV(12966, "Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_12966, 6, "vppp", "D2CrashFrameStrc|D2FogAddressInfoStrc|char"),
 #if defined(_WIN32)
-    D2LUA_OV(12978, "Fog.Debug.DumpThreadContext", ::Fog::Debug::d2lua_ov_12978, 6, "vp", "HANDLE"),
+    D2LUA_OV(12967, "Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_12967, 6, "vpp", "fnCrashOutputLine|Report"),
 #endif
-    D2LUA_OV(12979, "Fog.Debug.GetSourceLineWithRetry", ::Fog::Debug::d2lua_ov_12979, 6, "npnpp", "HANDLE|void|void"),
-    D2LUA_OV(12980, "Fog.Debug.FOG_FreeModuleList", ::Fog::Debug::d2lua_ov_12980, 6, "vp", "D2FogModuleNodeStrc"),
+    D2LUA_OV(12968, "Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_12968, 6, "vp", "D2FogDebugModuleTableStrc"),
 #if defined(_WIN32)
-    D2LUA_OV(12981, "Fog.Debug.EnumerateModulesToolhelp32", ::Fog::Debug::d2lua_ov_12981, 6, "pn", "D2FogModuleNodeStrc"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(12982, "Fog.Debug.EnumerateModulesPsapi", ::Fog::Debug::d2lua_ov_12982, 6, "pp", "D2FogModuleNodeStrc|HANDLE"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(12983, "Fog.Debug.EnumerateAndLogModules", ::Fog::Debug::d2lua_ov_12983, 6, "ppn", "D2FogModuleNodeStrc|HANDLE"),
-#endif
-    D2LUA_OV(12984, "Fog.Debug.FindModuleContainingAddress", ::Fog::Debug::d2lua_ov_12984, 6, "pnp", "D2FogModuleNodeStrc|D2FogModuleNodeStrc"),
-#if defined(_WIN32)
-    D2LUA_OV(12985, "Fog.Debug.DumpAnnotatedStackMemory", ::Fog::Debug::d2lua_ov_12985, 6, "vppp", "HANDLE|CONTEXT|D2FogModuleNodeStrc"),
+    D2LUA_OV(12969, "Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_12969, 6, "vnpppnnn", "void|fnCrashOutputLine|Report"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12986, "Fog.Debug.LoadSymbolsForAllModules", ::Fog::Debug::d2lua_ov_12986, 6, "ppn", "D2FogModuleNodeStrc|HANDLE"),
+    D2LUA_OV(12970, "Fog.Debug.CRASH_FormatStackTrace", ::Fog::Debug::d2lua_ov_12970, 6, "vnpnppnn", "D2CrashFrameStrc|fnCrashOutputLine|Report"),
 #endif
-    D2LUA_OV(12987, "Fog.Debug.FILETOOLS_GetExecutableFolderPath", ::Fog::Debug::d2lua_ov_12987, 6, "npn", "LPSTR"),
+    D2LUA_OV(12971, "Fog.Debug.DEBUG_UnloadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12971, 6, "n", ""),
 #if defined(_WIN32)
-    D2LUA_OV(12988, "Fog.Debug.BuildSymbolSearchPath", ::Fog::Debug::d2lua_ov_12988, 6, "pp", "char|char"),
+    D2LUA_OV(12972, "Fog.Debug.DumpThreadContext", ::Fog::Debug::d2lua_ov_12972, 6, "vp", "HANDLE"),
 #endif
+    D2LUA_OV(12973, "Fog.Debug.GetSourceLineWithRetry", ::Fog::Debug::d2lua_ov_12973, 6, "npnpp", "HANDLE|void|void"),
+    D2LUA_OV(12974, "Fog.Debug.FOG_FreeModuleList", ::Fog::Debug::d2lua_ov_12974, 6, "vp", "D2FogModuleNodeStrc"),
 #if defined(_WIN32)
-    D2LUA_OV(12989, "Fog.Debug.GetLogicalAddress", ::Fog::Debug::d2lua_ov_12989, 6, "vppppn", "void|char|int|uint32_t"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(12990, "Fog.Debug.InitializeSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12990, 6, "n", ""),
-#endif
-    D2LUA_OV(12991, "Fog.Debug.CleanupSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12991, 6, "nn", ""),
-#if defined(_WIN32)
-    D2LUA_OV(12992, "Fog.Debug.QuickStackWalkWithSymbols", ::Fog::Debug::d2lua_ov_12992, 6, "nppp", "char|HANDLE|CONTEXT"),
+    D2LUA_OV(12975, "Fog.Debug.EnumerateModulesToolhelp32", ::Fog::Debug::d2lua_ov_12975, 6, "pn", "D2FogModuleNodeStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12993, "Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_12993, 6, "vpp", "HANDLE|CONTEXT"),
+    D2LUA_OV(12976, "Fog.Debug.EnumerateModulesPsapi", ::Fog::Debug::d2lua_ov_12976, 6, "pp", "D2FogModuleNodeStrc|HANDLE"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12994, "Fog.Debug.WriteCrashDump", ::Fog::Debug::d2lua_ov_12994, 6, "vnnnnp", "void"),
+    D2LUA_OV(12977, "Fog.Debug.EnumerateAndLogModules", ::Fog::Debug::d2lua_ov_12977, 6, "ppn", "D2FogModuleNodeStrc|HANDLE"),
+#endif
+    D2LUA_OV(12978, "Fog.Debug.FindModuleContainingAddress", ::Fog::Debug::d2lua_ov_12978, 6, "pnp", "D2FogModuleNodeStrc|D2FogModuleNodeStrc"),
+#if defined(_WIN32)
+    D2LUA_OV(12979, "Fog.Debug.DumpAnnotatedStackMemory", ::Fog::Debug::d2lua_ov_12979, 6, "vppp", "HANDLE|CONTEXT|D2FogModuleNodeStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12995, "Fog.Debug.LoadPreviousCrashDump", ::Fog::Debug::d2lua_ov_12995, 6, "npp", "uint8_t|int"),
+    D2LUA_OV(12980, "Fog.Debug.LoadSymbolsForAllModules", ::Fog::Debug::d2lua_ov_12980, 6, "ppn", "D2FogModuleNodeStrc|HANDLE"),
+#endif
+    D2LUA_OV(12981, "Fog.Debug.FILETOOLS_GetExecutableFolderPath", ::Fog::Debug::d2lua_ov_12981, 6, "npn", "LPSTR"),
+#if defined(_WIN32)
+    D2LUA_OV(12982, "Fog.Debug.BuildSymbolSearchPath", ::Fog::Debug::d2lua_ov_12982, 6, "pp", "char|char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12996, "Fog.Debug.HandleExceptionWithStackDump", ::Fog::Debug::d2lua_ov_12996, 6, "vnp", "_EXCEPTION_POINTERS"),
+    D2LUA_OV(12983, "Fog.Debug.GetLogicalAddress", ::Fog::Debug::d2lua_ov_12983, 6, "vppppn", "void|char|int|uint32_t"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12997, "Fog.Debug.DEBUG_LoadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12997, 6, "n", ""),
+    D2LUA_OV(12984, "Fog.Debug.InitializeSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12984, 6, "n", ""),
+#endif
+    D2LUA_OV(12985, "Fog.Debug.CleanupSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_12985, 6, "nn", ""),
+#if defined(_WIN32)
+    D2LUA_OV(12986, "Fog.Debug.QuickStackWalkWithSymbols", ::Fog::Debug::d2lua_ov_12986, 6, "nppp", "char|HANDLE|CONTEXT"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12998, "Fog.Debug.TriggerManualStackDump", ::Fog::Debug::d2lua_ov_12998, 6, "vp", "char"),
+    D2LUA_OV(12987, "Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_12987, 6, "vpp", "HANDLE|CONTEXT"),
 #endif
-    D2LUA_OV(12999, "Fog.Debug.__GSHandlerCheck_EH_6ca575", ::Fog::Debug::d2lua_ov_12999, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13000, "Fog.Debug.__GSHandlerCheck_EH_6ca595", ::Fog::Debug::d2lua_ov_13000, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13001, "Fog.Debug.__GSHandlerCheck_EH_6ca5b5", ::Fog::Debug::d2lua_ov_13001, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13002, "Fog.Debug.__GSHandlerCheck_EH_6ca5d5", ::Fog::Debug::d2lua_ov_13002, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13003, "Fog.Debug.__GSHandlerCheck_EH_6ca5f5", ::Fog::Debug::d2lua_ov_13003, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13004, "Fog.Debug.__GSHandlerCheck_EH_6ca615", ::Fog::Debug::d2lua_ov_13004, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13005, "Fog.Debug.__GSHandlerCheck_EH_6ca635", ::Fog::Debug::d2lua_ov_13005, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13006, "Fog.Debug.__GSHandlerCheck_EH_6ca655", ::Fog::Debug::d2lua_ov_13006, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13007, "Fog.Debug.__GSHandlerCheck_EH_6ca675", ::Fog::Debug::d2lua_ov_13007, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13008, "Fog.Debug.__GSHandlerCheck_EH_6ca695", ::Fog::Debug::d2lua_ov_13008, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13009, "Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13009, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+#if defined(_WIN32)
+    D2LUA_OV(12988, "Fog.Debug.WriteCrashDump", ::Fog::Debug::d2lua_ov_12988, 6, "vnnnnp", "void"),
+#endif
+#if defined(_WIN32)
+    D2LUA_OV(12989, "Fog.Debug.LoadPreviousCrashDump", ::Fog::Debug::d2lua_ov_12989, 6, "npp", "uint8_t|int"),
+#endif
+#if defined(_WIN32)
+    D2LUA_OV(12990, "Fog.Debug.HandleExceptionWithStackDump", ::Fog::Debug::d2lua_ov_12990, 6, "vnp", "_EXCEPTION_POINTERS"),
+#endif
+#if defined(_WIN32)
+    D2LUA_OV(12991, "Fog.Debug.DEBUG_LoadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_12991, 6, "n", ""),
+#endif
+#if defined(_WIN32)
+    D2LUA_OV(12992, "Fog.Debug.TriggerManualStackDump", ::Fog::Debug::d2lua_ov_12992, 6, "vp", "char"),
+#endif
+    D2LUA_OV(12993, "Fog.Debug.__GSHandlerCheck_EH_6ca575", ::Fog::Debug::d2lua_ov_12993, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(12994, "Fog.Debug.__GSHandlerCheck_EH_6ca595", ::Fog::Debug::d2lua_ov_12994, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(12995, "Fog.Debug.__GSHandlerCheck_EH_6ca5b5", ::Fog::Debug::d2lua_ov_12995, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(12996, "Fog.Debug.__GSHandlerCheck_EH_6ca5d5", ::Fog::Debug::d2lua_ov_12996, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(12997, "Fog.Debug.__GSHandlerCheck_EH_6ca5f5", ::Fog::Debug::d2lua_ov_12997, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(12998, "Fog.Debug.__GSHandlerCheck_EH_6ca615", ::Fog::Debug::d2lua_ov_12998, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(12999, "Fog.Debug.__GSHandlerCheck_EH_6ca635", ::Fog::Debug::d2lua_ov_12999, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(13000, "Fog.Debug.__GSHandlerCheck_EH_6ca655", ::Fog::Debug::d2lua_ov_13000, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(13001, "Fog.Debug.__GSHandlerCheck_EH_6ca675", ::Fog::Debug::d2lua_ov_13001, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(13002, "Fog.Debug.__GSHandlerCheck_EH_6ca695", ::Fog::Debug::d2lua_ov_13002, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(13003, "Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13003, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Debug = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

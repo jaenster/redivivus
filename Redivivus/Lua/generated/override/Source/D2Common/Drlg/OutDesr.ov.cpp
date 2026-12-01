@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5391 = &PlacePresetVariants; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5392 = &DRLGOUTPLACE_PlaceAct2CanyonExitPresets; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5393 = &PlaceCliffs; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5394 = &AddAct124SecondaryBorderSubId213; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5395 = &AddExits; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5396 = &PlaceFillsInRockyWaste; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5397 = &PlaceFillsInDryHills; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5398 = &DRLGOUTPLACE_PlaceAct2DesertVariants; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5399 = &PlaceFillsInFarOasis; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5400 = &PlaceRuinsInLostCity; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5401 = &PlaceFillsInLostCity; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5402 = &PlaceTombEntriesInCanyon; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5403 = &PlaceFillsInCanyon; }
-namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5404 = &InitAct2OutdoorLevel; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5413 = &PlacePresetVariants; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5414 = &DRLGOUTPLACE_PlaceAct2CanyonExitPresets; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5415 = &PlaceCliffs; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5416 = &AddAct124SecondaryBorderSubId213; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5417 = &AddExits; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5418 = &PlaceFillsInRockyWaste; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5419 = &PlaceFillsInDryHills; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5420 = &DRLGOUTPLACE_PlaceAct2DesertVariants; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5421 = &PlaceFillsInFarOasis; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5422 = &PlaceRuinsInLostCity; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5423 = &PlaceFillsInLostCity; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5424 = &PlaceTombEntriesInCanyon; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5425 = &PlaceFillsInCanyon; }
+namespace D2Common::Drlg::OutDesr { constexpr auto d2lua_ov_5426 = &InitAct2OutdoorLevel; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlacePresetVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5391, "vppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2CanyonExitPresets", ::D2Common::Drlg::OutDesr::d2lua_ov_5392, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceCliffs", ::D2Common::Drlg::OutDesr::d2lua_ov_5393, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.AddAct124SecondaryBorderSubId213", ::D2Common::Drlg::OutDesr::d2lua_ov_5394, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.AddExits", ::D2Common::Drlg::OutDesr::d2lua_ov_5395, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInRockyWaste", ::D2Common::Drlg::OutDesr::d2lua_ov_5396, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInDryHills", ::D2Common::Drlg::OutDesr::d2lua_ov_5397, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2DesertVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5398, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInFarOasis", ::D2Common::Drlg::OutDesr::d2lua_ov_5399, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceRuinsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5400, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5401, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceTombEntriesInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5402, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5403, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.InitAct2OutdoorLevel", ::D2Common::Drlg::OutDesr::d2lua_ov_5404, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlacePresetVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5413, "vppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2CanyonExitPresets", ::D2Common::Drlg::OutDesr::d2lua_ov_5414, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceCliffs", ::D2Common::Drlg::OutDesr::d2lua_ov_5415, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.AddAct124SecondaryBorderSubId213", ::D2Common::Drlg::OutDesr::d2lua_ov_5416, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.AddExits", ::D2Common::Drlg::OutDesr::d2lua_ov_5417, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInRockyWaste", ::D2Common::Drlg::OutDesr::d2lua_ov_5418, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInDryHills", ::D2Common::Drlg::OutDesr::d2lua_ov_5419, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2DesertVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5420, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInFarOasis", ::D2Common::Drlg::OutDesr::d2lua_ov_5421, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceRuinsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5422, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5423, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceTombEntriesInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5424, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.PlaceFillsInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5425, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutDesr.InitAct2OutdoorLevel", ::D2Common::Drlg::OutDesr::d2lua_ov_5426, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5391, "D2Common.Drlg.OutDesr.PlacePresetVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5391, 6, "vppnn", "D2DrlgLevelStrc|D2LvlPrestId"),
-    D2LUA_OV(5392, "D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2CanyonExitPresets", ::D2Common::Drlg::OutDesr::d2lua_ov_5392, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5393, "D2Common.Drlg.OutDesr.PlaceCliffs", ::D2Common::Drlg::OutDesr::d2lua_ov_5393, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5394, "D2Common.Drlg.OutDesr.AddAct124SecondaryBorderSubId213", ::D2Common::Drlg::OutDesr::d2lua_ov_5394, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5395, "D2Common.Drlg.OutDesr.AddExits", ::D2Common::Drlg::OutDesr::d2lua_ov_5395, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5396, "D2Common.Drlg.OutDesr.PlaceFillsInRockyWaste", ::D2Common::Drlg::OutDesr::d2lua_ov_5396, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5397, "D2Common.Drlg.OutDesr.PlaceFillsInDryHills", ::D2Common::Drlg::OutDesr::d2lua_ov_5397, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5398, "D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2DesertVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5398, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5399, "D2Common.Drlg.OutDesr.PlaceFillsInFarOasis", ::D2Common::Drlg::OutDesr::d2lua_ov_5399, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5400, "D2Common.Drlg.OutDesr.PlaceRuinsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5400, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5401, "D2Common.Drlg.OutDesr.PlaceFillsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5401, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5402, "D2Common.Drlg.OutDesr.PlaceTombEntriesInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5402, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5403, "D2Common.Drlg.OutDesr.PlaceFillsInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5403, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5404, "D2Common.Drlg.OutDesr.InitAct2OutdoorLevel", ::D2Common::Drlg::OutDesr::d2lua_ov_5404, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5413, "D2Common.Drlg.OutDesr.PlacePresetVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5413, 6, "vppnn", "D2DrlgLevelStrc|D2LvlPrestId"),
+    D2LUA_OV(5414, "D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2CanyonExitPresets", ::D2Common::Drlg::OutDesr::d2lua_ov_5414, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5415, "D2Common.Drlg.OutDesr.PlaceCliffs", ::D2Common::Drlg::OutDesr::d2lua_ov_5415, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5416, "D2Common.Drlg.OutDesr.AddAct124SecondaryBorderSubId213", ::D2Common::Drlg::OutDesr::d2lua_ov_5416, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5417, "D2Common.Drlg.OutDesr.AddExits", ::D2Common::Drlg::OutDesr::d2lua_ov_5417, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5418, "D2Common.Drlg.OutDesr.PlaceFillsInRockyWaste", ::D2Common::Drlg::OutDesr::d2lua_ov_5418, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5419, "D2Common.Drlg.OutDesr.PlaceFillsInDryHills", ::D2Common::Drlg::OutDesr::d2lua_ov_5419, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5420, "D2Common.Drlg.OutDesr.DRLGOUTPLACE_PlaceAct2DesertVariants", ::D2Common::Drlg::OutDesr::d2lua_ov_5420, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5421, "D2Common.Drlg.OutDesr.PlaceFillsInFarOasis", ::D2Common::Drlg::OutDesr::d2lua_ov_5421, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5422, "D2Common.Drlg.OutDesr.PlaceRuinsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5422, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5423, "D2Common.Drlg.OutDesr.PlaceFillsInLostCity", ::D2Common::Drlg::OutDesr::d2lua_ov_5423, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5424, "D2Common.Drlg.OutDesr.PlaceTombEntriesInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5424, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5425, "D2Common.Drlg.OutDesr.PlaceFillsInCanyon", ::D2Common::Drlg::OutDesr::d2lua_ov_5425, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5426, "D2Common.Drlg.OutDesr.InitAct2OutdoorLevel", ::D2Common::Drlg::OutDesr::d2lua_ov_5426, 6, "vp", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_OutDesr = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

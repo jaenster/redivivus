@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10394 = &TXT_SuperUniquesHardcoded_GetSuperUniqueIndex; }
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10395 = &Q40_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10396 = &Q40_StatusFilter; }
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10397 = &Q40_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10398 = &Q40_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10399 = &Q40_InitData; }
-namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10400 = &Objects_InitFn66_DrehyaStartInTown; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10388 = &TXT_SuperUniquesHardcoded_GetSuperUniqueIndex; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10389 = &Q40_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10390 = &Q40_StatusFilter; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10391 = &Q40_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10392 = &Q40_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10393 = &Q40_InitData; }
+namespace D2Game::Quests::QUESTS::Quest40 { constexpr auto d2lua_ov_10394 = &Objects_InitFn66_DrehyaStartInTown; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.TXT_SuperUniquesHardcoded_GetSuperUniqueIndex", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10394, "nn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10395, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_StatusFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10396, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_ActiveFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10397, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10398, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_InitData", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10399, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Objects_InitFn66_DrehyaStartInTown", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10400, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.TXT_SuperUniquesHardcoded_GetSuperUniqueIndex", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10388, "nn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10389, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_StatusFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10390, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_ActiveFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10391, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10392, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Q40_InitData", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10393, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Quest40.Objects_InitFn66_DrehyaStartInTown", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10394, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10394, "D2Game.Quests.QUESTS.Quest40.TXT_SuperUniquesHardcoded_GetSuperUniqueIndex", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10394, 2, "nn", ""),
-    D2LUA_OV(10395, "D2Game.Quests.QUESTS.Quest40.Q40_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10395, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10396, "D2Game.Quests.QUESTS.Quest40.Q40_StatusFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10396, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10397, "D2Game.Quests.QUESTS.Quest40.Q40_ActiveFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10397, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10398, "D2Game.Quests.QUESTS.Quest40.Q40_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10398, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10399, "D2Game.Quests.QUESTS.Quest40.Q40_InitData", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10399, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10400, "D2Game.Quests.QUESTS.Quest40.Objects_InitFn66_DrehyaStartInTown", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10400, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10388, "D2Game.Quests.QUESTS.Quest40.TXT_SuperUniquesHardcoded_GetSuperUniqueIndex", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10388, 2, "nn", ""),
+    D2LUA_OV(10389, "D2Game.Quests.QUESTS.Quest40.Q40_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10389, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10390, "D2Game.Quests.QUESTS.Quest40.Q40_StatusFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10390, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10391, "D2Game.Quests.QUESTS.Quest40.Q40_ActiveFilter", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10391, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10392, "D2Game.Quests.QUESTS.Quest40.Q40_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10392, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10393, "D2Game.Quests.QUESTS.Quest40.Q40_InitData", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10393, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10394, "D2Game.Quests.QUESTS.Quest40.Objects_InitFn66_DrehyaStartInTown", ::D2Game::Quests::QUESTS::Quest40::d2lua_ov_10394, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_Quests_Quest40 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

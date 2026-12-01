@@ -4,110 +4,110 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_1858 = static_cast<TSLink<::SGAMEDATA>* (TSLink<SGAMEDATA>::*)(intptr_t)>(&TSLink<SGAMEDATA>::NextLink);
-constexpr auto d2lua_ov_1859 = &TSLink<SGAMEDATA>::LINKEDLIST_UnlinkSelf_Unref_0044ddd0;
-constexpr auto d2lua_ov_1860 = static_cast<TSExplicitList<::SGAMEDATA, -572662307>* (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::OperatorIndex);
-constexpr auto d2lua_ov_1861 = &TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044de40;
-constexpr auto d2lua_ov_1862 = static_cast<TSLink<::SGAMEDATA>* (__thiscall *)(TSLink<::SGAMEDATA>*, intptr_t)>(&NextLink_Unreferenced);
-constexpr auto d2lua_ov_1863 = &TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::RoundToMultiple;
-constexpr auto d2lua_ov_1864 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(TSExplicitList<::SGAMEDATA, -572662307>*)>(&TSExplicitList<SGAMEDATA, -572662307>::Assign);
-constexpr auto d2lua_ov_1865 = static_cast<TSLink<::SGAMEDATA>* (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::Link);
-constexpr auto d2lua_ov_1866 = &TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed40;
-constexpr auto d2lua_ov_1867 = &TSExplicitList<SGAMEDATA, -572662307>::LINKEDLIST_UnlinkSelf_Unref_0044ed50;
-constexpr auto d2lua_ov_1868 = &TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed90;
-constexpr auto d2lua_ov_1869 = static_cast<TSLink<::SGAMEDATA>* (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, ::SGAMEDATA *)>(&Link_Unreferenced);
-constexpr auto d2lua_ov_1870 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::UnlinkNode);
-constexpr auto d2lua_ov_1871 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(int32_t)>(&TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset);
-constexpr auto d2lua_ov_1872 = static_cast<void (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, int32_t)>(&SetLinkOffset_Unreferenced);
-constexpr auto d2lua_ov_1873 = static_cast<TSExplicitList<::SGAMEDATA, -572662307>* (TSExplicitList<SGAMEDATA, -572662307>::*)(TSExplicitList<::SGAMEDATA, -572662307>*)>(&TSExplicitList<SGAMEDATA, -572662307>::CopyConstructor);
-constexpr auto d2lua_ov_1874 = static_cast<void (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, ::SGAMEDATA *)>(&UnlinkNode_Unreferenced);
-constexpr auto d2lua_ov_1875 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(int32_t)>(&TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset);
-constexpr auto d2lua_ov_1876 = &TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044f9d0;
-constexpr auto d2lua_ov_1877 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)()>(&TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044f9f0);
-constexpr auto d2lua_ov_1878 = static_cast<void (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*)>(&Destructor_Unreferenced);
-constexpr auto d2lua_ov_1879 = static_cast<void (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Destructor);
-constexpr auto d2lua_ov_1880 = static_cast<TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Constructor);
-constexpr auto d2lua_ov_1881 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)()>(&TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fb50);
-constexpr auto d2lua_ov_1882 = static_cast<TSExplicitList<::SGAMEDATA, -572662307>* (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, TSExplicitList<::SGAMEDATA, -572662307>*)>(&CopyConstructor_Unreferenced);
-constexpr auto d2lua_ov_1883 = static_cast<void (TSGrowableArray<SGAMEDATA>::*)(uint32_t)>(&TSGrowableArray<SGAMEDATA>::ReallocData);
-constexpr auto d2lua_ov_1884 = static_cast<void (TSGrowableArray<SGAMEDATA>::*)(uint32_t, int32_t)>(&TSGrowableArray<SGAMEDATA>::Reserve);
-constexpr auto d2lua_ov_1885 = static_cast<::SGAMEDATA * (TSGrowableArray<SGAMEDATA>::*)()>(&TSGrowableArray<SGAMEDATA>::New);
-constexpr auto d2lua_ov_1886 = static_cast<void (TSGrowableArray<SGAMEDATA>::*)(uint32_t)>(&TSGrowableArray<SGAMEDATA>::ReserveNoRound);
-constexpr auto d2lua_ov_1887 = static_cast<void (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_00450f70);
-constexpr auto d2lua_ov_1888 = static_cast<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode);
-constexpr auto d2lua_ov_1889 = static_cast<void (TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Unreferenced_00451160);
-struct D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_1889 : D2LuaOv::ClassOf<decltype(::d2lua_ov_1889)> {
+constexpr auto d2lua_ov_1855 = static_cast<TSLink<::SGAMEDATA>* (TSLink<SGAMEDATA>::*)(intptr_t)>(&TSLink<SGAMEDATA>::NextLink);
+constexpr auto d2lua_ov_1856 = &TSLink<SGAMEDATA>::LINKEDLIST_UnlinkSelf_Unref_0044ddd0;
+constexpr auto d2lua_ov_1857 = static_cast<TSExplicitList<::SGAMEDATA, -572662307>* (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::OperatorIndex);
+constexpr auto d2lua_ov_1858 = &TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044de40;
+constexpr auto d2lua_ov_1859 = static_cast<TSLink<::SGAMEDATA>* (__thiscall *)(TSLink<::SGAMEDATA>*, intptr_t)>(&NextLink_Unreferenced);
+constexpr auto d2lua_ov_1860 = &TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::RoundToMultiple;
+constexpr auto d2lua_ov_1861 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(TSExplicitList<::SGAMEDATA, -572662307>*)>(&TSExplicitList<SGAMEDATA, -572662307>::Assign);
+constexpr auto d2lua_ov_1862 = static_cast<TSLink<::SGAMEDATA>* (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::Link);
+constexpr auto d2lua_ov_1863 = &TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed40;
+constexpr auto d2lua_ov_1864 = &TSExplicitList<SGAMEDATA, -572662307>::LINKEDLIST_UnlinkSelf_Unref_0044ed50;
+constexpr auto d2lua_ov_1865 = &TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed90;
+constexpr auto d2lua_ov_1866 = static_cast<TSLink<::SGAMEDATA>* (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, ::SGAMEDATA *)>(&Link_Unreferenced);
+constexpr auto d2lua_ov_1867 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::UnlinkNode);
+constexpr auto d2lua_ov_1868 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(int32_t)>(&TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset);
+constexpr auto d2lua_ov_1869 = static_cast<void (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, int32_t)>(&SetLinkOffset_Unreferenced);
+constexpr auto d2lua_ov_1870 = static_cast<TSExplicitList<::SGAMEDATA, -572662307>* (TSExplicitList<SGAMEDATA, -572662307>::*)(TSExplicitList<::SGAMEDATA, -572662307>*)>(&TSExplicitList<SGAMEDATA, -572662307>::CopyConstructor);
+constexpr auto d2lua_ov_1871 = static_cast<void (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, ::SGAMEDATA *)>(&UnlinkNode_Unreferenced);
+constexpr auto d2lua_ov_1872 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)(int32_t)>(&TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset);
+constexpr auto d2lua_ov_1873 = &TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044f9d0;
+constexpr auto d2lua_ov_1874 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)()>(&TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044f9f0);
+constexpr auto d2lua_ov_1875 = static_cast<void (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*)>(&Destructor_Unreferenced);
+constexpr auto d2lua_ov_1876 = static_cast<void (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Destructor);
+constexpr auto d2lua_ov_1877 = static_cast<TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Constructor);
+constexpr auto d2lua_ov_1878 = static_cast<void (TSExplicitList<SGAMEDATA, -572662307>::*)()>(&TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fb50);
+constexpr auto d2lua_ov_1879 = static_cast<TSExplicitList<::SGAMEDATA, -572662307>* (__thiscall *)(TSExplicitList<::SGAMEDATA, -572662307>*, TSExplicitList<::SGAMEDATA, -572662307>*)>(&CopyConstructor_Unreferenced);
+constexpr auto d2lua_ov_1880 = static_cast<void (TSGrowableArray<SGAMEDATA>::*)(uint32_t)>(&TSGrowableArray<SGAMEDATA>::ReallocData);
+constexpr auto d2lua_ov_1881 = static_cast<void (TSGrowableArray<SGAMEDATA>::*)(uint32_t, int32_t)>(&TSGrowableArray<SGAMEDATA>::Reserve);
+constexpr auto d2lua_ov_1882 = static_cast<::SGAMEDATA * (TSGrowableArray<SGAMEDATA>::*)()>(&TSGrowableArray<SGAMEDATA>::New);
+constexpr auto d2lua_ov_1883 = static_cast<void (TSGrowableArray<SGAMEDATA>::*)(uint32_t)>(&TSGrowableArray<SGAMEDATA>::ReserveNoRound);
+constexpr auto d2lua_ov_1884 = static_cast<void (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_00450f70);
+constexpr auto d2lua_ov_1885 = static_cast<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode);
+constexpr auto d2lua_ov_1886 = static_cast<void (TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Unreferenced_00451160);
+struct D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_1886 : D2LuaOv::ClassOf<decltype(::d2lua_ov_1886)> {
     virtual void D2LuaOvKey();
 };
-void D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_1889::D2LuaOvKey() {}
-extern const void* const d2lua_ovvt_1889[] __asm__(D2LUA_OV_SYMBOL("_ZTV46D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_1889"));
+void D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_1886::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_1886[] __asm__(D2LUA_OV_SYMBOL("_ZTV46D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_1886"));
 
-D2LUA_OV_CHECK("D2Client.TSLink_SGAMEDATA.NextLink", ::d2lua_ov_1858, "ppn");
-D2LUA_OV_CHECK("D2Client.TSLink_SGAMEDATA.LINKEDLIST_UnlinkSelf_Unref_0044ddd0", ::d2lua_ov_1859, "vp");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.OperatorIndex", ::d2lua_ov_1860, "ppn");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044de40", ::d2lua_ov_1861, "n");
-D2LUA_OV_CHECK("D2Client.NextLink_Unreferenced", ::d2lua_ov_1862, "ppn");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.RoundToMultiple", ::d2lua_ov_1863, "nnn");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Assign", ::d2lua_ov_1864, "vpp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Link", ::d2lua_ov_1865, "ppp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed40", ::d2lua_ov_1866, "pp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.LINKEDLIST_UnlinkSelf_Unref_0044ed50", ::d2lua_ov_1867, "vp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed90", ::d2lua_ov_1868, "pp");
-D2LUA_OV_CHECK("D2Client.Link_Unreferenced", ::d2lua_ov_1869, "ppp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.UnlinkNode", ::d2lua_ov_1870, "vpp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.SetLinkOffset", ::d2lua_ov_1871, "vpn");
-D2LUA_OV_CHECK("D2Client.SetLinkOffset_Unreferenced", ::d2lua_ov_1872, "vpn");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.CopyConstructor", ::d2lua_ov_1873, "ppp");
-D2LUA_OV_CHECK("D2Client.UnlinkNode_Unreferenced", ::d2lua_ov_1874, "vpp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.ChangeLinkOffset", ::d2lua_ov_1875, "vpn");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9d0", ::d2lua_ov_1876, "pp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9f0", ::d2lua_ov_1877, "vp");
-D2LUA_OV_CHECK("D2Client.Destructor_Unreferenced_0044fa90", ::d2lua_ov_1878, "vp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Destructor", ::d2lua_ov_1879, "vp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Constructor", ::d2lua_ov_1880, "pp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044fb50", ::d2lua_ov_1881, "vp");
-D2LUA_OV_CHECK("D2Client.CopyConstructor_Unreferenced", ::d2lua_ov_1882, "ppp");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.ReallocData", ::d2lua_ov_1883, "vpn");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.Reserve", ::d2lua_ov_1884, "vpnn");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.New", ::d2lua_ov_1885, "pp");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.ReserveNoRound", ::d2lua_ov_1886, "vpn");
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_00450f70", ::d2lua_ov_1887, "vp");
-D2LUA_OV_CHECK("D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.NewNode", ::d2lua_ov_1888, "ppnnn");
-D2LUA_OV_CHECK("D2Client.TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0.Unreferenced_00451160", ::d2lua_ov_1889, "vp");
+D2LUA_OV_CHECK("D2Client.TSLink_SGAMEDATA.NextLink", ::d2lua_ov_1855, "ppn");
+D2LUA_OV_CHECK("D2Client.TSLink_SGAMEDATA.LINKEDLIST_UnlinkSelf_Unref_0044ddd0", ::d2lua_ov_1856, "vp");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.OperatorIndex", ::d2lua_ov_1857, "ppn");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044de40", ::d2lua_ov_1858, "n");
+D2LUA_OV_CHECK("D2Client.NextLink_Unreferenced", ::d2lua_ov_1859, "ppn");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.RoundToMultiple", ::d2lua_ov_1860, "nnn");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Assign", ::d2lua_ov_1861, "vpp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Link", ::d2lua_ov_1862, "ppp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed40", ::d2lua_ov_1863, "pp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.LINKEDLIST_UnlinkSelf_Unref_0044ed50", ::d2lua_ov_1864, "vp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed90", ::d2lua_ov_1865, "pp");
+D2LUA_OV_CHECK("D2Client.Link_Unreferenced", ::d2lua_ov_1866, "ppp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.UnlinkNode", ::d2lua_ov_1867, "vpp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.SetLinkOffset", ::d2lua_ov_1868, "vpn");
+D2LUA_OV_CHECK("D2Client.SetLinkOffset_Unreferenced", ::d2lua_ov_1869, "vpn");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.CopyConstructor", ::d2lua_ov_1870, "ppp");
+D2LUA_OV_CHECK("D2Client.UnlinkNode_Unreferenced", ::d2lua_ov_1871, "vpp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.ChangeLinkOffset", ::d2lua_ov_1872, "vpn");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9d0", ::d2lua_ov_1873, "pp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9f0", ::d2lua_ov_1874, "vp");
+D2LUA_OV_CHECK("D2Client.Destructor_Unreferenced_0044fa90", ::d2lua_ov_1875, "vp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Destructor", ::d2lua_ov_1876, "vp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Constructor", ::d2lua_ov_1877, "pp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044fb50", ::d2lua_ov_1878, "vp");
+D2LUA_OV_CHECK("D2Client.CopyConstructor_Unreferenced", ::d2lua_ov_1879, "ppp");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.ReallocData", ::d2lua_ov_1880, "vpn");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.Reserve", ::d2lua_ov_1881, "vpnn");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.New", ::d2lua_ov_1882, "pp");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_SGAMEDATA.ReserveNoRound", ::d2lua_ov_1883, "vpn");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_00450f70", ::d2lua_ov_1884, "vp");
+D2LUA_OV_CHECK("D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.NewNode", ::d2lua_ov_1885, "ppnnn");
+D2LUA_OV_CHECK("D2Client.TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0.Unreferenced_00451160", ::d2lua_ov_1886, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1858, "D2Client.TSLink_SGAMEDATA.NextLink", ::d2lua_ov_1858, 4, "ppn", "TSLink_SGAMEDATA|TSLink_SGAMEDATA"),
-    D2LUA_OV(1859, "D2Client.TSLink_SGAMEDATA.LINKEDLIST_UnlinkSelf_Unref_0044ddd0", ::d2lua_ov_1859, 4, "vp", "StormLinkStrc"),
-    D2LUA_OV(1860, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.OperatorIndex", ::d2lua_ov_1860, 4, "ppn", "TSExplicitList_SGAMEDATA_572662307|TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1861, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044de40", ::d2lua_ov_1861, 4, "n", ""),
-    D2LUA_OV(1862, "D2Client.NextLink_Unreferenced", ::d2lua_ov_1862, 4, "ppn", "TSLink_SGAMEDATA|TSLink_SGAMEDATA"),
-    D2LUA_OV(1863, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.RoundToMultiple", ::d2lua_ov_1863, 4, "nnn", ""),
-    D2LUA_OV(1864, "D2Client.TSExplicitList_SGAMEDATA_572662307.Assign", ::d2lua_ov_1864, 4, "vpp", "TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1865, "D2Client.TSExplicitList_SGAMEDATA_572662307.Link", ::d2lua_ov_1865, 4, "ppp", "TSLink_SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(1866, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed40", ::d2lua_ov_1866, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(1867, "D2Client.TSExplicitList_SGAMEDATA_572662307.LINKEDLIST_UnlinkSelf_Unref_0044ed50", ::d2lua_ov_1867, 4, "vp", "StormLinkStrc"),
-    D2LUA_OV(1868, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed90", ::d2lua_ov_1868, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(1869, "D2Client.Link_Unreferenced", ::d2lua_ov_1869, 4, "ppp", "TSLink_SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(1870, "D2Client.TSExplicitList_SGAMEDATA_572662307.UnlinkNode", ::d2lua_ov_1870, 4, "vpp", "TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(1871, "D2Client.TSExplicitList_SGAMEDATA_572662307.SetLinkOffset", ::d2lua_ov_1871, 4, "vpn", "TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1872, "D2Client.SetLinkOffset_Unreferenced", ::d2lua_ov_1872, 4, "vpn", "TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1873, "D2Client.TSExplicitList_SGAMEDATA_572662307.CopyConstructor", ::d2lua_ov_1873, 4, "ppp", "TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1874, "D2Client.UnlinkNode_Unreferenced", ::d2lua_ov_1874, 4, "vpp", "TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(1875, "D2Client.TSExplicitList_SGAMEDATA_572662307.ChangeLinkOffset", ::d2lua_ov_1875, 4, "vpn", "TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1876, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9d0", ::d2lua_ov_1876, 4, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(1877, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9f0", ::d2lua_ov_1877, 4, "vp", "TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1878, "D2Client.Destructor_Unreferenced_0044fa90", ::d2lua_ov_1878, 4, "vp", "TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1879, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Destructor", ::d2lua_ov_1879, 4, "vp", "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
-    D2LUA_OV(1880, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Constructor", ::d2lua_ov_1880, 4, "pp", "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
-    D2LUA_OV(1881, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044fb50", ::d2lua_ov_1881, 4, "vp", "TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1882, "D2Client.CopyConstructor_Unreferenced", ::d2lua_ov_1882, 4, "ppp", "TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1883, "D2Client.TSGrowableArray_SGAMEDATA.ReallocData", ::d2lua_ov_1883, 4, "vpn", "TSGrowableArray_SGAMEDATA"),
-    D2LUA_OV(1884, "D2Client.TSGrowableArray_SGAMEDATA.Reserve", ::d2lua_ov_1884, 4, "vpnn", "TSGrowableArray_SGAMEDATA"),
-    D2LUA_OV(1885, "D2Client.TSGrowableArray_SGAMEDATA.New", ::d2lua_ov_1885, 4, "pp", "SGAMEDATA|TSGrowableArray_SGAMEDATA"),
-    D2LUA_OV(1886, "D2Client.TSGrowableArray_SGAMEDATA.ReserveNoRound", ::d2lua_ov_1886, 4, "vpn", "TSGrowableArray_SGAMEDATA"),
-    D2LUA_OV(1887, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_00450f70", ::d2lua_ov_1887, 4, "vp", "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
-    D2LUA_OV(1888, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.NewNode", ::d2lua_ov_1888, 4, "ppnnn", "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE|TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
-    D2LUA_OV_V(1889, "D2Client.TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0.Unreferenced_00451160", ::d2lua_ov_1889, d2lua_ovvt_1889, 4, "vp", "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"),
+    D2LUA_OV(1855, "D2Client.TSLink_SGAMEDATA.NextLink", ::d2lua_ov_1855, 4, "ppn", "TSLink_SGAMEDATA|TSLink_SGAMEDATA"),
+    D2LUA_OV(1856, "D2Client.TSLink_SGAMEDATA.LINKEDLIST_UnlinkSelf_Unref_0044ddd0", ::d2lua_ov_1856, 4, "vp", "StormLinkStrc"),
+    D2LUA_OV(1857, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.OperatorIndex", ::d2lua_ov_1857, 4, "ppn", "TSExplicitList_SGAMEDATA_572662307|TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1858, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044de40", ::d2lua_ov_1858, 4, "n", ""),
+    D2LUA_OV(1859, "D2Client.NextLink_Unreferenced", ::d2lua_ov_1859, 4, "ppn", "TSLink_SGAMEDATA|TSLink_SGAMEDATA"),
+    D2LUA_OV(1860, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.RoundToMultiple", ::d2lua_ov_1860, 4, "nnn", ""),
+    D2LUA_OV(1861, "D2Client.TSExplicitList_SGAMEDATA_572662307.Assign", ::d2lua_ov_1861, 4, "vpp", "TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1862, "D2Client.TSExplicitList_SGAMEDATA_572662307.Link", ::d2lua_ov_1862, 4, "ppp", "TSLink_SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(1863, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed40", ::d2lua_ov_1863, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(1864, "D2Client.TSExplicitList_SGAMEDATA_572662307.LINKEDLIST_UnlinkSelf_Unref_0044ed50", ::d2lua_ov_1864, 4, "vp", "StormLinkStrc"),
+    D2LUA_OV(1865, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044ed90", ::d2lua_ov_1865, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(1866, "D2Client.Link_Unreferenced", ::d2lua_ov_1866, 4, "ppp", "TSLink_SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(1867, "D2Client.TSExplicitList_SGAMEDATA_572662307.UnlinkNode", ::d2lua_ov_1867, 4, "vpp", "TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(1868, "D2Client.TSExplicitList_SGAMEDATA_572662307.SetLinkOffset", ::d2lua_ov_1868, 4, "vpn", "TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1869, "D2Client.SetLinkOffset_Unreferenced", ::d2lua_ov_1869, 4, "vpn", "TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1870, "D2Client.TSExplicitList_SGAMEDATA_572662307.CopyConstructor", ::d2lua_ov_1870, 4, "ppp", "TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1871, "D2Client.UnlinkNode_Unreferenced", ::d2lua_ov_1871, 4, "vpp", "TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(1872, "D2Client.TSExplicitList_SGAMEDATA_572662307.ChangeLinkOffset", ::d2lua_ov_1872, 4, "vpn", "TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1873, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9d0", ::d2lua_ov_1873, 4, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(1874, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044f9f0", ::d2lua_ov_1874, 4, "vp", "TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1875, "D2Client.Destructor_Unreferenced_0044fa90", ::d2lua_ov_1875, 4, "vp", "TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1876, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Destructor", ::d2lua_ov_1876, 4, "vp", "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
+    D2LUA_OV(1877, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.Constructor", ::d2lua_ov_1877, 4, "pp", "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
+    D2LUA_OV(1878, "D2Client.TSExplicitList_SGAMEDATA_572662307.Unreferenced_0044fb50", ::d2lua_ov_1878, 4, "vp", "TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1879, "D2Client.CopyConstructor_Unreferenced", ::d2lua_ov_1879, 4, "ppp", "TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307|TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1880, "D2Client.TSGrowableArray_SGAMEDATA.ReallocData", ::d2lua_ov_1880, 4, "vpn", "TSGrowableArray_SGAMEDATA"),
+    D2LUA_OV(1881, "D2Client.TSGrowableArray_SGAMEDATA.Reserve", ::d2lua_ov_1881, 4, "vpnn", "TSGrowableArray_SGAMEDATA"),
+    D2LUA_OV(1882, "D2Client.TSGrowableArray_SGAMEDATA.New", ::d2lua_ov_1882, 4, "pp", "SGAMEDATA|TSGrowableArray_SGAMEDATA"),
+    D2LUA_OV(1883, "D2Client.TSGrowableArray_SGAMEDATA.ReserveNoRound", ::d2lua_ov_1883, 4, "vpn", "TSGrowableArray_SGAMEDATA"),
+    D2LUA_OV(1884, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_00450f70", ::d2lua_ov_1884, 4, "vp", "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(1885, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.NewNode", ::d2lua_ov_1885, 4, "ppnnn", "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE|TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
+    D2LUA_OV_V(1886, "D2Client.TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0.Unreferenced_00451160", ::d2lua_ov_1886, d2lua_ovvt_1886, 4, "vp", "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_stpl_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

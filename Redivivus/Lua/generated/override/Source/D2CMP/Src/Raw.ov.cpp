@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::Raw { constexpr auto d2lua_ov_595 = &RAW_CreateCelFrames; }
+namespace D2CMP::SRC::Raw { constexpr auto d2lua_ov_650 = &RAW_CreateCelFrames; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.Raw.RAW_CreateCelFrames", ::D2CMP::SRC::Raw::d2lua_ov_595, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.Raw.RAW_CreateCelFrames", ::D2CMP::SRC::Raw::d2lua_ov_650, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(595, "D2CMP.SRC.Raw.RAW_CreateCelFrames", ::D2CMP::SRC::Raw::d2lua_ov_595, 6, "vpp", "CELLIST|DC6"),
+    D2LUA_OV(650, "D2CMP.SRC.Raw.RAW_CreateCelFrames", ::D2CMP::SRC::Raw::d2lua_ov_650, 6, "vpp", "CELLIST|DC6"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_Raw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

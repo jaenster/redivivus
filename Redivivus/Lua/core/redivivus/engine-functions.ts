@@ -566,7 +566,6 @@ export interface NS_D2CMP_SRC<T extends Tier> {
 }
 export interface NS_D2CMP_SRC_CelCmp<T extends Tier> {
     readonly "CELLIST": NS_D2CMP_SRC_CelCmp_CELLIST<T>;
-    readonly "TCELENTRY": NS_D2CMP_SRC_CelCmp_TCELENTRY<T>;
     readonly "BITSTREAM_AdvanceBits": EngineFunction<(this: void, pThis: P<T, "D2CodecBitStateStrc"> | undefined, nBitCount: number) => void>;
     readonly "BITSTREAM_CopyState": EngineFunction<(this: void, dest: P<T, "D2CodecBitStateStrc"> | undefined, src: P<T, "D2CodecBitStateStrc"> | undefined) => void>;
     readonly "BITSTREAM_GetByteOffset": EngineFunction<(this: void, pBitState: P<T, "D2CodecBitStateStrc"> | undefined) => P<T, "uint8_t"> | undefined>;
@@ -616,12 +615,7 @@ export interface NS_D2CMP_SRC_CelCmp<T extends Tier> {
 }
 export interface NS_D2CMP_SRC_CelCmp_CELLIST<T extends Tier> {
     readonly "CopyConstructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined, pSource: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined) => void>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined, dwFlags: number) => P<T, "CELLIST"> | undefined>;
     readonly "Unreferenced_00602bd0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined, pnLinkOffset: P<T, "int32_t"> | undefined) => void>;
-}
-export interface NS_D2CMP_SRC_CelCmp_TCELENTRY<T extends Tier> {
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TCELENTRY"> | undefined, dwFlags: number) => P<T, "TCELENTRY"> | undefined>;
 }
 export interface NS_D2CMP_SRC_CelDataHash<T extends Tier> {
     readonly "CELDATAHASH_AllocEntry": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pHashTable: P<T, "D2CelDataHashTableStrc"> | undefined, nRefCount: P<T, "void"> | undefined, szFileName: P<T, "char"> | undefined) => P<T, "D2CelDataHashEntryStrc"> | undefined>;
@@ -5165,7 +5159,6 @@ export interface NS_D2Common_Chat<T extends Tier> {
 export interface NS_D2Common_Chat_Ignorelist<T extends Tier> {
     readonly "IgnoreList": NS_D2Common_Chat_Ignorelist_IgnoreList<T>;
     readonly "MappingEntryNode": NS_D2Common_Chat_Ignorelist_MappingEntryNode<T>;
-    readonly "StringEntryNode": NS_D2Common_Chat_Ignorelist_StringEntryNode<T>;
     readonly "IGNORELIST_ExtractPrefix": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined, szText: P<T, "char"> | undefined, pszDstBuf: P<T, "char"> | undefined, nBufLen: number) => void>;
     readonly "IGNORELIST_ExtractSuffix": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined, szText: P<T, "char"> | undefined, nDstBuf: P<T, "char"> | undefined, nBufLen: number) => void>;
     readonly "IGNORELIST_Initialize": EngineFunction<(this: void) => void>;
@@ -5192,11 +5185,6 @@ export interface NS_D2Common_Chat_Ignorelist_IgnoreList<T extends Tier> {
 }
 export interface NS_D2Common_Chat_Ignorelist_MappingEntryNode<T extends Tier> {
     readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined, szMappedValue: P<T, "char"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined) => void>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
-}
-export interface NS_D2Common_Chat_Ignorelist_StringEntryNode<T extends Tier> {
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "StringEntryNode"> | undefined, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
 }
 export interface NS_D2Common_Collision<T extends Tier> {
     readonly "AddCollision": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, eCollisionFlag: number) => void>;

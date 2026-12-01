@@ -19,6 +19,8 @@
 #include "Source/D2CMP/D2CMP.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2Arch.h"
+#include "Source/Storm/Storm.h"
+#include "Source/D2Common/Chat/Ignorelist/MappingEntryNode.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(::TCELENTRY) == 0x24, "SMemAlloc(sizeof(TCELENTRY)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
 
@@ -563,6 +565,2117 @@ static uint32_t gaCelCmpDirectionLookupByDirectionAndFrame[512] = {
 }; D2_STATIC_GUARD(gaCelCmpDirectionLookupByDirectionAndFrame, "gaCelCmpDirectionLookupByDirectionAndFrame");
 static pfnCelPixelDataFree gpCelPixelDataFreeCallback = (pfnCelPixelDataFree)0; D2_STATIC_GUARD(gpCelPixelDataFreeCallback, "gpCelPixelDataFreeCallback");
 static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_008f03e4");
+
+typedef TSHashObjectChunk<::CELLIST, HASHKEY_NONE> CELLISTCHUNK;
+
+static_assert(sizeof(void*) != 4 || offsetof(::CELLIST, m_linktoslot) == 4, "CELLIST: the slot link sits at 4 in 1.14d");
+static_assert(sizeof(void*) != 4 || offsetof(::CELLIST, m_linktofull) == 0xc, "CELLIST: the full-list link sits at 0xc in 1.14d");
+static_assert(sizeof(void*) != 4 || offsetof(CELLISTCHUNK, m_link) == 0x10, "TSHashObjectChunk<CELLIST>: the chunk link sits at 0x10 in 1.14d");
+
+
+template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncEnterLock(int32_t * pLockedHandle, int32_t bForWriting) {
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&this->tSync.m_critsect);
+    *pLockedHandle = bForWriting != 0 ? 0x1U : 0xffffffff;
+}
+
+template<> TSLink<::CELLIST>* TSLink<CELLIST>::NextLink(intptr_t nLinkOffset) {
+    intptr_t nOffsetOrRef = this->m_next;
+    if (nOffsetOrRef < 0) {
+      return (TSLink<::CELLIST>*)~nOffsetOrRef;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)this - this->m_prevlink->m_next;
+    }
+
+    return (TSLink<::CELLIST>*)(nOffsetOrRef + nLinkOffset);
+}
+
+// stpl-orphan: a COMDAT copy in TSLink<CELLIST> that no member owns
+TSLink<::CELLIST>* __fastcall NextLink_Unreferenced(TSLink<::CELLIST>* pThis, int, intptr_t nLinkOffset) {
+    intptr_t nOffsetOrRef = pThis->m_next;
+    if (nOffsetOrRef < 0) {
+      return (TSLink<::CELLIST>*)~nOffsetOrRef;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)pThis - pThis->m_prevlink->m_next;
+    }
+
+    return (TSLink<::CELLIST>*)(nOffsetOrRef + nLinkOffset);
+}
+
+template<> void __fastcall TSLink<CELLIST>::LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc * pNode) {
+    StormLinkStrc** piVar3;
+    StormLinkStrc* pSVar1 = pNode->pPrevLink;
+    if (!pSVar1) {
+      return;
+    }
+
+    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *piVar3 = pSVar1;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
+}
+
+template<> int32_t TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::IsForWriting(int32_t nLockedHandle) {
+    return (uint32_t)(nLockedHandle == 1);
+}
+
+template<> TSExplicitList<::CELLIST, -572662307>* TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::OperatorIndex(uint32_t nIndex) {
+    return this->m_data + nIndex;
+}
+
+template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unreferenced_00601cf0() {
+    return this;
+}
+
+template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot(uint32_t dwHashVal) {
+    return this->nSlotMask & dwHashVal;
+}
+
+// stpl-orphan: a COMDAT copy in TSLink<CELLIST> that no member owns
+TSLink<::CELLIST>* __fastcall NextLink_Unreferenced2(TSLink<::CELLIST>* pThis, int, intptr_t nLinkOffset) {
+    intptr_t nOffsetOrRef = pThis->m_next;
+    if (nOffsetOrRef < 0) {
+      return (TSLink<::CELLIST>*)~nOffsetOrRef;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)pThis - pThis->m_prevlink->m_next;
+    }
+
+    return (TSLink<::CELLIST>*)(nOffsetOrRef + nLinkOffset);
+}
+
+template<> uint32_t TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < 0x15) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 0x15;
+      nCount = 0x15;
+    }
+
+    return nCount;
+}
+
+// Copies pSource's link offset and resets this list's terminator to empty.
+// Byte-identical to TSExplicitList<StringEntryNode,..>::Assign 0060e370.
+template<> void TSExplicitList<CELLIST, -572662307>::Assign(TSExplicitList<::CELLIST, -572662307>* pSource) {
+    int nSrcVal = pSource->m_linkoffset;
+    TSLink<::CELLIST>* pLink = &this->m_terminator;
+    pLink->m_prevlink = pLink;
+    this->m_linkoffset = nSrcVal;
+    this->m_terminator.m_next = ~(uintptr_t)pLink;
+}
+
+template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Unlock(int32_t nLockedHandle) {
+    if (!nLockedHandle) {
+      return;
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
+}
+
+template<> TSLink<::CELLIST>* TSExplicitList<CELLIST, -572662307>::Link(::CELLIST * pNode) {
+    if (pNode) {
+      return (TSLink<::CELLIST>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    }
+
+    return &this->m_terminator;
+}
+
+template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602140(StormLinkStrc * pNode) {
+    StormLinkStrc** piVar3;
+    StormLinkStrc* pSVar1 = pNode->pPrevLink;
+    if (!pSVar1) {
+      return;
+    }
+
+    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *piVar3 = pSVar1;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
+}
+
+template<> __declspec(noinline) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode) {
+    if (pNode->m_linktoslot.m_next) {
+      TSLink<::CELLIST>* pLink = &pNode->m_linktoslot;
+      TSLink<::CELLIST>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::CELLIST>** ppNextBack = (TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+
+      pLink = &pNode->m_linktofull;
+      pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::CELLIST>** ppNextBack = (TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode) {
+    TSLink<::CELLIST>* pLink = pNode ? (TSLink<::CELLIST>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
+    return (::CELLIST*)pLink->m_next;
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
+TSLink<::CELLIST>* __fastcall Link_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, int, ::CELLIST * ptr) {
+    if (ptr) {
+      return (TSLink<::CELLIST>*)((intptr_t)&ptr->m_hashval + pThis->m_linkoffset);
+    }
+
+    return &pThis->m_terminator;
+}
+
+template<> void TSExplicitList<CELLIST, -572662307>::UnlinkNode(::CELLIST * pNode) {
+    TSLink<::CELLIST>* pSlot;
+    TSLink<::CELLIST>** pBackLink;
+    if (pNode) {
+      pSlot = (TSLink<::CELLIST>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSlot = &this->m_terminator;
+    }
+
+    TSLink<::CELLIST>* nEntry = pSlot->m_prevlink;
+    if (!nEntry) {
+      return;
+    }
+
+    pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pSlot, -1);
+    *pBackLink = nEntry;
+    pSlot->m_prevlink->m_next = pSlot->m_next;
+    pSlot->m_prevlink = 0;
+    pSlot->m_next = 0;
+}
+
+template<> void TSExplicitList<CELLIST, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    TSLink<::CELLIST>* pLink = &this->m_terminator;
+    pLink->m_prevlink = pLink;
+    this->m_terminator.m_next = ~(uintptr_t)pLink;
+}
+
+template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNode) {
+    TSLink<::CELLIST>* pLink = pNode ? (TSLink<::CELLIST>*)((char*)pNode + this->m_linkoffset) : &this->m_terminator;
+    intptr_t nOffsetOrRef = pLink->m_next;
+    return (::CELLIST*)(nOffsetOrRef <= 0 ? 0 : nOffsetOrRef);
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
+void __fastcall SetLinkOffset_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, int, int32_t nLinkOffset) {
+    pThis->m_linkoffset = nLinkOffset;
+    TSLink<::CELLIST>* pLink = &pThis->m_terminator;
+    pLink->m_prevlink = pLink;
+    pThis->m_terminator.m_next = ~(uintptr_t)pLink;
+}
+
+template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::CopyConstructor(TSExplicitList<::CELLIST, -572662307>* pSource) {
+    TSLink<::CELLIST>* pLink = &this->m_terminator;
+    pLink->m_prevlink = 0;
+    pLink->m_next = 0;
+    int nSrcVal = pSource->m_linkoffset;
+    pLink->m_prevlink = pLink;
+    this->m_linkoffset = nSrcVal;
+    this->m_terminator.m_next = ~(uintptr_t)pLink;
+    return this;
+}
+
+template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncLeaveLock(int32_t nLockedHandle) {
+    if (!nLockedHandle) {
+      return;
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
+}
+
+template<> void TSHashObject<CELLIST, HASHKEY_NONE>::Destructor() {
+    TSLink<::CELLIST>** pBackLink2;
+    TSLink<::CELLIST>* pFullLink = &this->m_linktofull;
+    TSLink<::CELLIST>* pPreviousLink = pFullLink->m_prevlink;
+    if (pPreviousLink) {
+      TSLink<::CELLIST>** pBackLink;
+      pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pFullLink, -1);
+      *pBackLink = pPreviousLink;
+      pFullLink->m_prevlink->m_next = pFullLink->m_next;
+      pFullLink->m_prevlink = 0;
+      pFullLink->m_next = 0;
+    }
+
+    TSLink<::CELLIST>* pSlotLink = &this->m_linktoslot;
+    pPreviousLink = pSlotLink->m_prevlink;
+    if (!pPreviousLink) {
+      return;
+    }
+
+    pBackLink2 = (TSLink<::CELLIST>**)D2_StormNextLink(pSlotLink, -1);
+    *pBackLink2 = pPreviousLink;
+    pSlotLink->m_prevlink->m_next = pSlotLink->m_next;
+    pSlotLink->m_prevlink = 0;
+    pSlotLink->m_next = 0;
+}
+
+template<> void TSExplicitList<CELLIST, -572662307>::LinkNode(::CELLIST * pNode, uint32_t nLinkType, ::CELLIST * pExisting) {
+    TSLink<::CELLIST>* pTVar1;
+    TSLink<::CELLIST>* pSrcSlot;
+    if (pNode) {
+      pSrcSlot = (TSLink<::CELLIST>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSrcSlot = &this->m_terminator;
+    }
+
+    TSLink<::CELLIST>* pDstSlot = pSrcSlot->m_prevlink;
+    if (pDstSlot) {
+      TSLink<::CELLIST>** pBackLink;
+      pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pSrcSlot, -1);
+      *pBackLink = pDstSlot;
+      pSrcSlot->m_prevlink->m_next = pSrcSlot->m_next;
+      pSrcSlot->m_prevlink = 0;
+      pSrcSlot->m_next = 0;
+    }
+    if (pExisting) {
+      pDstSlot = (TSLink<::CELLIST>*)((intptr_t)&pExisting->m_hashval + this->m_linkoffset);
+    } else {
+      pDstSlot = &this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          pSrcSlot->m_prevlink = pDstSlot;
+          pSrcSlot->m_next = pDstSlot->m_next;
+          *(TSLink<::CELLIST>**)D2_StormNextLink(pDstSlot, this->m_linkoffset) = (TSLink<::CELLIST>*)pSrcSlot;
+          pDstSlot->m_next = (intptr_t)pNode;
+          return;
+        }
+      default:
+        {
+          pTVar1 = pDstSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pTVar1;
+          pSrcSlot->m_next = pTVar1->m_next;
+          pTVar1->m_next = (intptr_t)pNode;
+          pDstSlot->m_prevlink = pSrcSlot;
+          return;
+        }
+    }
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
+void __fastcall UnlinkNode_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, int, ::CELLIST * ptr) {
+    TSLink<::CELLIST>* pSlot;
+    TSLink<::CELLIST>** pBackLink;
+    if (ptr) {
+      pSlot = (TSLink<::CELLIST>*)((intptr_t)&ptr->m_hashval + pThis->m_linkoffset);
+    } else {
+      pSlot = &pThis->m_terminator;
+    }
+
+    TSLink<::CELLIST>* nEntry = pSlot->m_prevlink;
+    if (!nEntry) {
+      return;
+    }
+
+    pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pSlot, -1);
+    *pBackLink = nEntry;
+    pSlot->m_prevlink->m_next = pSlot->m_next;
+    pSlot->m_prevlink = 0;
+    pSlot->m_next = 0;
+}
+
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode) {
+    this->Unlink(pNode);
+    this->InternalDelete(pNode);
+}
+
+template<> __declspec(noinline) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      TSLink<::CELLIST>* pLink = (TSLink<::CELLIST>*)(this->m_linkoffset + nNode);
+      TSLink<::CELLIST>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::CELLIST>** ppNextBack = (TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>*)(this->m_linkoffset + nNode);
+      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** ppNextBack = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+template<> void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset) {
+    if (nLinkOffset == this->m_linkoffset) {
+      return;
+    }
+
+    this->UnlinkAll();
+    TSLink<::CELLIST>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = nLinkOffset;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+}
+
+template<> StormLinkedListStrc * __fastcall TSExplicitList<CELLIST, -572662307>::Unreferenced_00602730(StormLinkedListStrc * pList) {
+    StormLinkStrc* pSVar1 = &pList->head;
+    pSVar1->pPrevLink = 0;
+    pSVar1->pNext = 0;
+    pList->head.pPrevLink = pSVar1;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)pSVar1;
+    return pList;
+}
+
+template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::Unreferenced_00602750(uint32_t * pData) {
+    *pData = 0;
+    pData[1] = 0;
+    return pData;
+}
+
+template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602760(StormLinkStrc * pNode) {
+    StormLinkStrc** piVar3;
+    StormLinkStrc* pSVar1 = pNode->pPrevLink;
+    if (!pSVar1) {
+      return;
+    }
+
+    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *piVar3 = pSVar1;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
+}
+
+// 1.14d mac: 0012c3fc TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly) {
+    this->nFullnessIndicator = 0;
+    this->tFullList.UnlinkAll();
+    for (uint32_t i = 0; i < this->tSlotListArray.m_count; i++) {
+      while (true) {
+        TSExplicitList<::CELLIST, -572662307>* pList = &this->tSlotListArray.m_data[i];
+        ::CELLIST* pNode = pList->m_terminator.m_next > 0 ? (::CELLIST*)pList->m_terminator.m_next : nullptr;
+        if (!pNode) {
+          break;
+        }
+        if (bUnlinkOnly) {
+          TSLink<::CELLIST>* pLink = (TSLink<::CELLIST>*)((intptr_t)pNode + pList->m_linkoffset);
+          TSLink<::CELLIST>* pPrevLink = pLink->m_prevlink;
+          if (pPrevLink) {
+            TSLink<::CELLIST>** ppNextBack = (TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1);
+            *ppNextBack = pPrevLink;
+            pLink->m_prevlink->m_next = pLink->m_next;
+            pLink->m_prevlink = 0;
+            pLink->m_next = 0;
+          }
+        } else {
+          this->InternalDelete(pNode);
+        }
+      }
+    }
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
+void __fastcall Destructor_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, int) {
+    TSLink<::CELLIST>** pBackLink;
+    pThis->UnlinkAll();
+    TSLink<::CELLIST>* pTVar1 = &pThis->m_terminator;
+    TSLink<::CELLIST>* nNext = pTVar1->m_prevlink;
+    if (!nNext) {
+      return;
+    }
+
+    pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar1, -1);
+    *pBackLink = nNext;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor() {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
+    this->UnlinkAll();
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* nNext = pTVar1->m_prevlink;
+    if (!nNext) {
+      return;
+    }
+
+    pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
+    *pBackLink = nNext;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor() {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
+    this->m_terminator.m_prevlink = 0;
+    pTVar1->m_next = 0;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = offsetof(CELLISTCHUNK, m_link);
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+    return this;
+}
+
+template<> void TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950() {
+    if (!this) {
+      return;
+    }
+
+    TSLink<::CELLIST>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+    this->m_terminator.m_prevlink = pTVar1;
+    this->m_linkoffset = -0x22222223;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+}
+
+template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::DeleteUnlock(::CELLIST * pNode, int32_t nLockedHandle) {
+    this->Delete(pNode);
+    if (!nLockedHandle) {
+      return;
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
+}
+
+// Walk the chunk list and free all CelList object chunks
+template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Clear() {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
+    TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pObject;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* nNext;
+    while (true) {
+      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1;
+      pObject = (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)this->m_terminator.m_next;
+      if ((intptr_t)pObject <= 0) {
+        break;
+      }
+
+      nNext = pObject->m_link.m_prevlink;
+      pTVar1 = &pObject->m_link;
+      if (nNext) {
+        pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
+        *pBackLink = nNext;
+        pTVar1->m_prevlink->m_next = pTVar1->m_next;
+        pTVar1->m_prevlink = 0;
+        pTVar1->m_next = 0;
+      }
+
+      ((TSGrowableArray<::CELLIST>*)pObject)->Destructor();
+      Storm::Source::SMem::SMemFree(pObject, D2CMP::Draw::s___AV__TSHashObjectChunk_UCELLIST_00741fb4, -2, 0);
+    }
+}
+
+template<> __declspec(noinline) inline TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable() {
+    TSExplicitList<::CELLIST, -572662307>* pBucketSlot = &this->tFullList;
+    TSLink<::CELLIST>* pvSentinel;
+    this->nFullnessIndicator = 0;
+    if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktofull)) {
+      pBucketSlot->UnlinkAll();
+      pvSentinel = &this->tFullList.m_terminator;
+      pvSentinel->m_prevlink = pvSentinel;
+      pBucketSlot->m_linkoffset = offsetof(::CELLIST, m_linktofull);
+      this->tFullList.m_terminator.m_next = ~(uintptr_t)pvSentinel;
+    }
+
+    this->nSlotMask = 3;
+    this->tSlotListArray.SetCount(4);
+    uint32_t nBucketIdx = 0;
+    do {
+      pBucketSlot = &this->tSlotListArray.m_data[nBucketIdx];
+      if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
+        pBucketSlot->UnlinkAll();
+        pvSentinel = &pBucketSlot->m_terminator;
+        pvSentinel->m_prevlink = pvSentinel;
+        pBucketSlot->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
+        pBucketSlot->m_terminator.m_next = ~(uintptr_t)pvSentinel;
+      }
+
+      nBucketIdx++;
+    } while (nBucketIdx <= this->nSlotMask);
+}
+
+// Rehash all CelList entries into a doubled bucket array
+// [override: patch]
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::GrowListArray() {
+    TSHashTable<::CELLIST, HASHKEY_NONE>* pThis = this;
+    // The values VC8 kept in nIndex's one frame slot, one member each: a frame object reaches the slot.
+    union nIndex_u {
+      uint32_t nIndex2;
+      uint32_t nCount;
+    };
+    static_assert(sizeof(void*) != 4 || sizeof(nIndex_u) == 4, "nIndex_u must stay one 4-byte frame slot");
+    TSLink<::CELLIST>* pNextLink;
+    TSLink<::CELLIST>* ppDstHead;
+    TSExplicitList<::CELLIST, -572662307>* pPrevLink;
+    TSLink<::CELLIST>** pNodeIt;
+    int nBucketByteOffset;
+    TSExplicitList<::CELLIST, -572662307> nTempSentinel;
+    nIndex_u nIndex;
+    int nBucketOffset;
+    intptr_t nBucketNextLink;
+    TSLink<::CELLIST>* pNodeHead;
+    nTempSentinel.m_terminator.m_prevlink = &nTempSentinel.m_terminator;
+    uint32_t nNewSize = pThis->nSlotMask + 1;
+    uint32_t nDoubleBucketCount = nNewSize * 2;
+    uint32_t* pBucket = (uint32_t*)~(uintptr_t)nTempSentinel.m_terminator.m_prevlink;
+    nTempSentinel.m_linkoffset = -0x22222223;
+    nTempSentinel.m_terminator.m_next = (intptr_t)pBucket;
+    TSHashTable<::CELLIST, HASHKEY_NONE>* pHashTable = pThis;
+    nTempSentinel.UnlinkAll();
+    nTempSentinel.m_terminator.m_prevlink = &nTempSentinel.m_terminator;
+    nTempSentinel.m_linkoffset = offsetof(::CELLIST, m_linktoslot);
+    nTempSentinel.m_terminator.m_next = (intptr_t)pBucket;
+    nIndex.nIndex2 = 0;
+    if (nNewSize) {
+      TSLink<::CELLIST>** pBackLink1;
+      nBucketOffset = 0;
+      ppDstHead = nTempSentinel.m_terminator.m_prevlink;
+      do {
+        while (0 < (nBucketNextLink = pThis->tSlotListArray.m_data[nBucketOffset].m_terminator.m_next)) {
+          pNextLink = &((::CELLIST*)nBucketNextLink)->m_linktoslot;
+          pNodeHead = pNextLink->m_prevlink;
+          if (pNodeHead) {
+            pBackLink1 = (TSLink<::CELLIST>**)D2_StormNextLink(pNextLink, -1);
+            *pBackLink1 = pNodeHead;
+            pNextLink->m_prevlink->m_next = ((::CELLIST*)nBucketNextLink)->m_linktoslot.m_next;
+            pNextLink->m_prevlink = 0;
+            ((::CELLIST*)nBucketNextLink)->m_linktoslot.m_next = 0;
+            ppDstHead = nTempSentinel.m_terminator.m_prevlink;
+          }
+
+          pNextLink->m_prevlink = ppDstHead;
+          ((::CELLIST*)nBucketNextLink)->m_linktoslot.m_next = ppDstHead->m_next;
+          ppDstHead->m_next = nBucketNextLink;
+          ppDstHead = pNextLink;
+          nTempSentinel.m_terminator.m_prevlink = pNextLink;
+          pThis = pHashTable;
+        }
+
+        nBucketOffset++;
+        nIndex.nIndex2++;
+        pThis = pHashTable;
+      } while (nIndex.nIndex2 < nNewSize);
+    }
+
+    uint32_t puVar1 = nDoubleBucketCount;
+    pThis->tSlotListArray.SetCount(nDoubleBucketCount);
+    if (puVar1) {
+      nBucketByteOffset = 0;
+      nIndex.nCount = puVar1;
+      do {
+        pPrevLink = &pThis->tSlotListArray.m_data[nBucketByteOffset];
+        if (pPrevLink->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
+          pPrevLink->UnlinkAll();
+          ppDstHead = &pPrevLink->m_terminator;
+          ppDstHead->m_prevlink = ppDstHead;
+          pPrevLink->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
+          pPrevLink->m_terminator.m_next = ~(uintptr_t)ppDstHead;
+        }
+
+        nBucketByteOffset++;
+        nIndex.nCount--;
+      } while (nIndex.nCount);
+
+      nIndex.nIndex2 = 0;
+      puVar1 = nDoubleBucketCount;
+    }
+
+    pThis->nSlotMask = puVar1 - 1;
+    while (0 < nTempSentinel.m_terminator.m_next) {
+      intptr_t nSavedNode = nTempSentinel.m_terminator.m_next; // steer-ok: generated form, kept as emitted
+      pPrevLink = pThis->tSlotListArray.m_data + (*(uint32_t*)nTempSentinel.m_terminator.m_next & pThis->nSlotMask);
+      pNextLink = (TSLink<::CELLIST>*)(pPrevLink->m_linkoffset + nTempSentinel.m_terminator.m_next);
+      ppDstHead = pNextLink->m_prevlink;
+      if (ppDstHead) {
+        pNodeIt = (TSLink<::CELLIST>**)D2_StormNextLink(pNextLink, -1);
+        *pNodeIt = ppDstHead;
+        pNextLink->m_prevlink->m_next = pNextLink->m_next;
+        pNextLink->m_prevlink = 0;
+        pNextLink->m_next = 0;
+      }
+
+      ppDstHead = pPrevLink->m_terminator.m_prevlink;
+      pNextLink->m_prevlink = ppDstHead;
+      pNextLink->m_next = ppDstHead->m_next;
+      ppDstHead->m_next = nSavedNode;
+      pPrevLink->m_terminator.m_prevlink = pNextLink;
+    }
+
+    nTempSentinel.UnlinkAll();
+    if (!nTempSentinel.m_terminator.m_prevlink) {
+      return;
+    }
+    if (nTempSentinel.m_terminator.m_next < 0) {
+      *(TSLink<::CELLIST>**)~nTempSentinel.m_terminator.m_next = nTempSentinel.m_terminator.m_prevlink;
+    } else {
+      *(TSLink<::CELLIST>**)(nTempSentinel.m_terminator.m_next + (intptr_t)&nTempSentinel + (4 - nTempSentinel.m_terminator.m_prevlink->m_next)) = nTempSentinel.m_terminator.m_prevlink;
+    }
+
+    nTempSentinel.m_terminator.m_prevlink->m_next = nTempSentinel.m_terminator.m_next;
+}
+
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy() {
+    this->tChunkList.Clear();
+    this->tReuseList.Clear();
+}
+
+template<> TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::TSHashTableReuse() {
+    TSExplicitList<::CELLIST, -572662307>* this_00 = &this->tReuseList;
+    TSLink<::CELLIST>* pTVar1;
+    this->nChunkSize = 0x10;
+    if (this_00->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
+      this_00->UnlinkAll();
+      pTVar1 = &this->tReuseList.m_terminator;
+      pTVar1->m_prevlink = pTVar1;
+      this_00->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
+      this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
+    }
+}
+
+template<> uint8_t TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unreferenced_00603ed0() {
+    const int* pFields = (const int*)this;
+    return (uint8_t)(pFields[0] - pFields[1]);
+}
+
+template<> uint32_t TSGrowableArray<CELLIST>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < 8) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 8;
+      nCount = 8;
+    }
+
+    return nCount;
+}
+
+// Copies pSource's link offset and resets this list's terminator to empty.
+// Byte-identical to TSExplicitList<StringEntryNode,..>::Assign 0060e370.
+template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Assign(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pSource) {
+    int pNodeVal = pSource->m_linkoffset;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = pNodeVal;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+}
+
+template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Unreferenced_00603f70(void* param_1, int param_2, int param_3) {
+    uint32_t* pWords = (uint32_t*)param_1;
+    pWords[1] = 0;
+    pWords[2] = 0;
+    pWords[3] = 0;
+    pWords[4] = 0;
+    return param_1;
+}
+
+// Init pool node: copy nHeadEntry from src, zero both list links
+template<> TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::CopyConstructor(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pSource) {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+    int pNodeVal = pSource->m_linkoffset;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = pNodeVal;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+    return this;
+}
+
+template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::LinkNode(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pExisting) {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* ppSrcSlot;
+    if (pNode) {
+      ppSrcSlot = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>*)((intptr_t)&pNode->nArrayAlloc + this->m_linkoffset);
+    } else {
+      ppSrcSlot = &this->m_terminator;
+    }
+
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* ppDstSlot = ppSrcSlot->m_prevlink;
+    if (ppDstSlot) {
+      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLinkSrc;
+      pBackLinkSrc = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(ppSrcSlot, -1);
+      *pBackLinkSrc = ppDstSlot;
+      ppSrcSlot->m_prevlink->m_next = ppSrcSlot->m_next;
+      ppSrcSlot->m_prevlink = 0;
+      ppSrcSlot->m_next = 0;
+    }
+    if (pExisting) {
+      ppDstSlot = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>*)((intptr_t)&pExisting->nArrayAlloc + this->m_linkoffset);
+    } else {
+      ppDstSlot = &this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          ppSrcSlot->m_prevlink = ppDstSlot;
+          ppSrcSlot->m_next = ppDstSlot->m_next;
+          *(TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(ppDstSlot, this->m_linkoffset) = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>*)ppSrcSlot;
+          ppDstSlot->m_next = (intptr_t)pNode;
+          return;
+        }
+      default:
+        {
+          pTVar1 = ppDstSlot->m_prevlink;
+          ppSrcSlot->m_prevlink = pTVar1;
+          ppSrcSlot->m_next = pTVar1->m_next;
+          pTVar1->m_next = (intptr_t)pNode;
+          ppDstSlot->m_prevlink = ppSrcSlot;
+          return;
+        }
+    }
+}
+
+
+static_assert(sizeof(void*) != 4 || sizeof(::TCELENTRY) == 0x24, "SMemAlloc(sizeof(TCELENTRY)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
+
+
+
+template<> TSLink<::TCELENTRY>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Link(::TCELENTRY * ptr) {
+    if (!ptr) {
+      ptr = (::TCELENTRY*)&this->m_terminator;
+    }
+
+    return &ptr->m_link;
+}
+
+template<> __declspec(noinline) inline void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::LinkNode(::TCELENTRY * ptr, uint32_t nLinkType, ::TCELENTRY * pExisting) {
+    ::TCELENTRY* pEntry = ptr;
+    if (!ptr) {
+      pEntry = (::TCELENTRY*)&this->m_terminator;
+    }
+
+    TSLink<::TCELENTRY>* pHead = pEntry->m_link.m_prevlink;
+    if (pHead) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pEntry, -1);
+      *pBackLink = pHead;
+      pEntry->m_link.m_prevlink->m_next = pEntry->m_link.m_next;
+      pEntry->m_link.m_prevlink = 0;
+      pEntry->m_link.m_next = 0;
+    }
+    if (!pExisting) {
+      pExisting = (::TCELENTRY*)&this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          pEntry->m_link.m_prevlink = &pExisting->m_link;
+          pEntry->m_link.m_next = pExisting->m_link.m_next;
+          *(::TCELENTRY**)D2_StormNextLink(&pExisting->m_link, this->m_linkoffset) = (::TCELENTRY*)pEntry;
+          pExisting->m_link.m_next = (intptr_t)ptr;
+          return;
+        }
+      default:
+        {
+          pHead = pExisting->m_link.m_prevlink;
+          pEntry->m_link.m_prevlink = pHead;
+          pEntry->m_link.m_next = pHead->m_next;
+          pHead->m_next = (intptr_t)ptr;
+          pExisting->m_link.m_prevlink = &pEntry->m_link;
+          return;
+        }
+    }
+}
+
+template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Next(::TCELENTRY * ptr) {
+    if (!ptr) {
+      ptr = (::TCELENTRY*)&this->m_terminator;
+    }
+
+    intptr_t dwNext = ptr->m_link.m_next;
+    return (::TCELENTRY*)(dwNext <= 0 ? 0 : dwNext);
+}
+
+template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkNode(::TCELENTRY * ptr) {
+    TSLink<::TCELENTRY>** pBackLink;
+    if (!ptr) {
+      ptr = (::TCELENTRY*)&this->m_terminator;
+    }
+
+    TSLink<::TCELENTRY>* nEntry = ptr->m_link.m_prevlink;
+    if (!nEntry) {
+      return;
+    }
+
+    pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(ptr, -1);
+    *pBackLink = nEntry;
+    ptr->m_link.m_prevlink->m_next = ptr->m_link.m_next;
+    ptr->m_link.m_prevlink = 0;
+    ptr->m_link.m_next = 0;
+}
+
+template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::RawNext(::TCELENTRY * ptr) {
+    if (ptr) {
+      return (::TCELENTRY*)ptr->m_link.m_next;
+    }
+
+    return (::TCELENTRY*)this->m_terminator.m_next;
+}
+
+// 1.14d mac: 0012bf30 TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll
+template<> __declspec(noinline) inline void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll() {
+    TSLink<::TCELENTRY>** pBackLink;
+    TSLink<::TCELENTRY>* pNext;
+    while (true) {
+      TSLink<::TCELENTRY>* pNode;
+      pNode = (intptr_t)(TSLink<::TCELENTRY>*)this->m_terminator.m_next > 0 ? (TSLink<::TCELENTRY>*)this->m_terminator.m_next : 0;
+      if (!pNode) {
+        break;
+      }
+
+      pNext = pNode->m_prevlink;
+      if (pNext) {
+        pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pNode, -1);
+        *pBackLink = pNext;
+        pNode->m_prevlink->m_next = pNode->m_next;
+        pNode->m_prevlink = 0;
+        pNode->m_next = 0;
+      }
+    }
+}
+
+template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor() {
+    TSLink<::TCELENTRY>** pBackLink;
+    this->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &this->m_terminator;
+    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
+    if (!nNext) {
+      return;
+    }
+
+    pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+    *pBackLink = nNext;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* pSource) {
+    TSLink<::TCELENTRY>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+    int uPrevHead = pSource->m_linkoffset;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = uPrevHead;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+    return this;
+}
+
+template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
+    ::TCELENTRY* pNewEntryNew = (::TCELENTRY*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::TCELENTRY), D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, dwFlags | 8);
+    ::TCELENTRY* pNewEntry;
+    if (pNewEntryNew) {
+      pNewEntryNew->m_link.m_prevlink = 0;
+      pNewEntryNew->m_link.m_next = 0;
+      pNewEntry = pNewEntryNew;
+    } else {
+      pNewEntry = 0;
+    }
+    if (nLinkType) {
+      this->LinkNode(pNewEntry, nLinkType, nullptr);
+    }
+
+    return pNewEntry;
+}
+
+
+namespace D2CMP { namespace SRC { namespace CelCmp { namespace TCELENTRY {
+
+::TCELENTRY * __fastcall ScalarDeletingDestructor(::TCELENTRY * pThis, int, uint32_t dwFlags) {
+    TSLink<::TCELENTRY>* nNext = pThis->m_link.m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pThis, -1);
+      *pBackLink = nNext;
+      pThis->m_link.m_prevlink->m_next = pThis->m_link.m_next;
+      pThis->m_link.m_prevlink = 0;
+      pThis->m_link.m_next = 0;
+    }
+    if (dwFlags & 1) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
+}
+
+}}}} // namespace D2CMP::SRC::CelCmp::TCELENTRY
+
+
+static_assert(sizeof(void*) != 4 || sizeof(::CELLIST) == 0x38, "SMemAlloc(sizeof(CELLIST)): the 32-bit layout must be the 0x38 bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>) == 0x18, "SMemAlloc(sizeof(TSHashObjectChunk<CELLIST>)): the 32-bit chunk must be the 0x18 bytes 1.14d allocates");
+
+
+
+#ifndef RECON_FPTD_pfnEHHandlerRoutine
+#define RECON_FPTD_pfnEHHandlerRoutine
+typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
+#endif
+
+template<> void TSExplicitList<CELLIST, -572662307>::Destructor() {
+    TSLink<::CELLIST>** pBackLink;
+    this->UnlinkAll();
+    TSLink<::CELLIST>* pTVar1 = &this->m_terminator;
+    TSLink<::CELLIST>* nNext = pTVar1->m_prevlink;
+    if (!nNext) {
+      return;
+    }
+
+    pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar1, -1);
+    *pBackLink = nNext;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16> that no member owns
+void __fastcall Destructor_Unreferenced(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pThis, int) {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
+    pThis->UnlinkAll();
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &pThis->m_terminator;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* nNext = pTVar1->m_prevlink;
+    if (!nNext) {
+      return;
+    }
+
+    pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
+    *pBackLink = nNext;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags) {
+    this->UnlinkAll();
+    TSLink<::CELLIST>* pLink = &this->m_terminator;
+    TSLink<::CELLIST>* pPrev = pLink->m_prevlink;
+    if (pPrev) {
+      *(TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1) = pPrev;
+      pLink->m_prevlink->m_next = pLink->m_next;
+      pLink->m_prevlink = 0;
+      pLink->m_next = 0;
+    }
+
+    if (dwFlags & 1 && this) {
+      Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
+    }
+
+    return this;
+}
+
+template<> __declspec(noinline) inline void TSExplicitList<CELLIST, -572662307>::Clear() {
+    while (true) {
+      ::CELLIST* pObject = (intptr_t)this->m_terminator.m_next > 0 ? (::CELLIST*)this->m_terminator.m_next : nullptr;
+      if (!pObject) {
+        break;
+      }
+
+      TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pObject->m_frames;
+      pFrames->UnlinkAll();
+      TSLink<::TCELENTRY>* pFramesLink = &pFrames->m_terminator;
+      TSLink<::TCELENTRY>* pFramesPrev = pFramesLink->m_prevlink;
+      if (pFramesPrev) {
+        *(TSLink<::TCELENTRY>**)D2_StormNextLink(pFramesLink, -1) = pFramesPrev;
+        pFramesLink->m_prevlink->m_next = pFramesLink->m_next;
+        pFramesLink->m_prevlink = 0;
+        pFramesLink->m_next = 0;
+      }
+
+      TSLink<::CELLIST>* pLink = &pObject->m_linktofull;
+      TSLink<::CELLIST>* pPrev = pLink->m_prevlink;
+      if (pPrev) {
+        *(TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1) = pPrev;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+
+      pLink = &pObject->m_linktoslot;
+      pPrev = pLink->m_prevlink;
+      if (pPrev) {
+        *(TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1) = pPrev;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+
+      Storm::Source::SMem::SMemFree(pObject, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    }
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
+void __fastcall Destructor_Unreferenced2(TSExplicitList<::CELLIST, -572662307>* pThis, int) {
+    TSLink<::CELLIST>** pBackLink;
+    pThis->UnlinkAll();
+    TSLink<::CELLIST>* pTVar1 = &pThis->m_terminator;
+    TSLink<::CELLIST>* nNext = pTVar1->m_prevlink;
+    if (!nNext) {
+      return;
+    }
+
+    pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar1, -1);
+    *pBackLink = nNext;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST * pNode) {
+    TSLink<::CELLIST>* pLinkField;
+    if (pNode) {
+      pLinkField = (TSLink<::CELLIST>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pLinkField = &this->m_terminator;
+    }
+
+    intptr_t uReturnLink = pLinkField->m_next;
+    ::CELLIST* pNextNode = (::CELLIST*)(uReturnLink <= 0 ? 0 : uReturnLink); // steer-ok: the asm computes the returned node before UnlinkAll and keeps it in ebx
+    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pList = &pNode->m_frames;
+    pList->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &pList->m_terminator;
+    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = nNext;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    pNode->Destructor();
+    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    return pNextNode;
+}
+
+// stpl-orphan: a COMDAT copy in D2CMP::SRC::CelCmp::CELLIST that no member owns
+void __fastcall Destructor_Unreferenced(::CELLIST * pThis, int) {
+    TSList<::TCELENTRY, TSGetLink<::TCELENTRY>>* pList = &pThis->m_frames;
+    pList->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &pList->m_terminator;
+    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = nNext;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    pThis->Destructor();
+}
+
+template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc) {
+    TSExplicitList<::CELLIST, -572662307>* pBucketSlot;
+    TSExplicitList<::CELLIST, -572662307>* puVar1; // a slot list sits one pointer-sized word (its int link offset, padded) before its terminator
+    TSLink<::CELLIST>** pBackLink2;
+    TSLink<::CELLIST>* pTVar2;
+    TSLink<::CELLIST>* nNext;
+    TSLink<::CELLIST>* pNewTerminator;
+    intptr_t uLinkOffset; // steer-ok: generated form, kept as emitted
+    int uNewSize;
+    uint32_t nSavedNewCount = nAlloc;
+    TSExplicitList<::CELLIST, -572662307>* pBlock = this->m_data;
+    if (nAlloc < this->m_count) {
+      TSLink<::CELLIST>** pBackLink;
+      pBucketSlot = pBlock + nAlloc;
+      do {
+        pTVar2 = &pBucketSlot->m_terminator;
+        ((TSExplicitList<::CELLIST, -572662307>*)((intptr_t*)pTVar2 - 1))->UnlinkAll();
+        nNext = pTVar2->m_prevlink;
+        if (nNext) {
+          uLinkOffset = pTVar2->m_next;
+          pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar2, -1);
+          *pBackLink = nNext;
+          pTVar2->m_prevlink->m_next = pTVar2->m_next;
+          pTVar2->m_prevlink = 0;
+          pTVar2->m_next = 0;
+        }
+
+        nAlloc++;
+        pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)(pTVar2 + 1);
+      } while (nAlloc < this->m_count);
+    }
+
+    this->m_alloc = nSavedNewCount;
+    pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pBlock, nSavedNewCount * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0x10);
+    this->m_data = pBucketSlot;
+    if (pBucketSlot) {
+      return;
+    }
+
+    pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemAlloc(nSavedNewCount * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+    this->m_data = pBucketSlot;
+    if (!pBlock) {
+      return;
+    }
+
+    nAlloc = this->m_count;
+    if (nSavedNewCount < this->m_count) {
+      nAlloc = nSavedNewCount;
+    }
+    if (nAlloc > 0) {
+      pBucketSlot = pBlock;
+      do {
+        nNext = &pBucketSlot->m_terminator;
+        puVar1 = (TSExplicitList<::CELLIST, -572662307>*)(-(intptr_t)sizeof(intptr_t) - (intptr_t)pBlock + (intptr_t)nNext + (intptr_t)this->m_data);
+        if (puVar1) {
+          pNewTerminator = &puVar1->m_terminator;
+          pNewTerminator->m_prevlink = 0;
+          puVar1->m_terminator.m_next = 0;
+          uNewSize = ((TSExplicitList<::CELLIST, -572662307>*)((intptr_t*)nNext - 1))->m_linkoffset;
+          pNewTerminator->m_prevlink = pNewTerminator;
+          puVar1->m_linkoffset = uNewSize;
+          puVar1->m_terminator.m_next = ~(intptr_t)pNewTerminator;
+        }
+
+        ((TSExplicitList<::CELLIST, -572662307>*)((intptr_t*)nNext - 1))->UnlinkAll();
+        pTVar2 = nNext->m_prevlink;
+        if (pTVar2) {
+          uLinkOffset = nNext->m_next;
+          pBackLink2 = (TSLink<::CELLIST>**)D2_StormNextLink(nNext, -1);
+          *pBackLink2 = pTVar2;
+          nNext->m_prevlink->m_next = nNext->m_next;
+          nNext->m_prevlink = 0;
+          nNext->m_next = 0;
+        }
+
+        pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)(nNext + 1);
+        nAlloc--;
+      } while (nAlloc);
+    }
+
+    Storm::Source::SMem::SMemFree(pBlock, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+}
+
+template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() {
+    TSExplicitList<::CELLIST, -572662307>* pBucketSlot;
+    TSLink<::CELLIST>* nNext;
+    uint32_t nBucketIdx = 0;
+    if (this->m_count > 0) {
+      TSLink<::CELLIST>* pTVar1;
+      do {
+        pBucketSlot = &this->m_data[nBucketIdx];
+        pBucketSlot->UnlinkAll();
+        pTVar1 = &pBucketSlot->m_terminator;
+        nNext = pTVar1->m_prevlink;
+        if (nNext) {
+          *(TSLink<::CELLIST>**)D2_StormNextLink(pTVar1, -1) = nNext;
+          pTVar1->m_prevlink->m_next = pTVar1->m_next;
+          pTVar1->m_prevlink = 0;
+          pTVar1->m_next = 0;
+        }
+
+        nBucketIdx++;
+      } while (nBucketIdx < this->m_count);
+    }
+    if (!this->m_data) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(this->m_data, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+}
+
+template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
+    intptr_t uBucketHead = this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator.m_next;
+    ::CELLIST* pEntry = (::CELLIST*)(uBucketHead <= 0 ? 0 : uBucketHead);
+    while (true) {
+      if ((intptr_t)pEntry <= 0) {
+        return nullptr;
+      }
+      if (pEntry->m_hashval == dwHashVal) {
+        break;
+      }
+
+      pEntry = *(::CELLIST**)((intptr_t)&pEntry->m_linktoslot.m_prevlink + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset);
+    }
+
+    return pEntry;
+}
+
+template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::Destructor() {
+    for (uint32_t nIdx = 0; nIdx < this->m_count; nIdx++) {
+      ::CELLIST* pEntry = &this->m_data[nIdx];
+      TSList<::TCELENTRY, TSGetLink<::TCELENTRY>>* pFrames = &pEntry->m_frames;
+      pFrames->UnlinkAll();
+      TSLink<::TCELENTRY>* pLink = &pFrames->m_terminator;
+      if (pLink->m_prevlink) {
+        *(TSLink<::TCELENTRY>**)D2_StormNextLink(pLink, -1) = pLink->m_prevlink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+
+      pEntry->Destructor();
+    }
+
+    if (!this->m_data) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(this->m_data, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+}
+
+// D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
+static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
+    if (n % g) {
+        n = g - n % g + n;
+    }
+    return n;
+}
+
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Reserve(uint32_t nCount, int32_t bRound) {
+    nCount = nCount + this->m_count;
+    if (nCount <= this->m_alloc) {
+      return;
+    }
+    if (bRound) {
+      uint32_t nAlignStep;
+      nAlignStep = this->m_chunk;
+      if (!nAlignStep) {
+        nAlignStep = this->CalcChunkSize(nCount);
+      }
+
+      nCount = D2_RoundUp(nCount, nAlignStep);
+    }
+
+    this->ReallocData(nCount);
+}
+
+// stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<CELLIST, -572662307>> that no member owns
+// JMP thunk
+void __fastcall Destructor_UnwindThunk(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis, int) {
+    pThis->Destructor();
+}
+
+template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Ptr(uint32_t nHandle) {
+    ::CELLIST* pCVar1 = this->TSHashTable<::CELLIST, HASHKEY_NONE>::Ptr(nHandle, &this->tKey);
+    return pCVar1;
+}
+
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00603270() {
+    ((TSGrowableArray<::CELLIST>*)this)->Destructor();
+}
+
+// 1.14d mac: 001af15c
+template<> __declspec(noinline) inline uint32_t TSExportTableSimple<CELLIST, HCELLIST__*, 0>::GenerateUniqueHandle() {
+    while (true) {
+      uint32_t& nSequence = this->nSequence;
+      const uint32_t nHandle = ++nSequence;
+      if (!nHandle) {
+        this->bWrapped = 1;
+        continue;
+      }
+      if (!this->bWrapped) {
+        return nHandle;
+      }
+      if (!this->TSHashTable<::CELLIST, HASHKEY_NONE>::Ptr(nHandle, &this->tKey)) {
+        return this->nSequence;
+      }
+    }
+}
+
+template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::SetCount(uint32_t nCount) {
+    if (nCount > this->m_count) {
+      uint32_t nGranularity;
+      if (nCount > this->m_alloc) {
+        nGranularity = this->m_chunk;
+        if (!nGranularity) {
+          nGranularity = this->CalcChunkSize(nCount);
+        }
+
+        uint32_t nAligned = nCount;
+        if (nCount % nGranularity) {
+          nAligned = nGranularity - nCount % nGranularity + nCount;
+        }
+
+        this->ReallocData(nAligned);
+      }
+
+      const uint32_t nOldCount = this->m_count;
+      if (nOldCount < nCount) {
+        int nByteOffset = nOldCount * sizeof(*this->m_data);
+        int nRemaining = nCount - nOldCount;
+        do {
+          TSExplicitList<::CELLIST, -572662307>* pInitSlot = reinterpret_cast<TSExplicitList<::CELLIST, -572662307>*>(reinterpret_cast<char*>(this->m_data) + nByteOffset);
+          if (pInitSlot) {
+            TSLink<::CELLIST>* pTerminator = &pInitSlot->m_terminator;
+            pTerminator->m_prevlink = 0;
+            pTerminator->m_next = 0;
+            pInitSlot->m_terminator.m_prevlink = pTerminator;
+            pInitSlot->m_linkoffset = -0x22222223;
+            pInitSlot->m_terminator.m_next = ~reinterpret_cast<intptr_t>(pTerminator);
+          }
+
+          nByteOffset += sizeof(*this->m_data);
+          nRemaining--;
+        } while (nRemaining);
+      }
+    } else if (nCount < this->m_count) {
+      uint32_t nIndex = nCount;
+      int nByteOffset = nCount * sizeof(*this->m_data);
+      do {
+        TSExplicitList<::CELLIST, -572662307>* pSlotI = reinterpret_cast<TSExplicitList<::CELLIST, -572662307>*>(reinterpret_cast<char*>(this->m_data) + nByteOffset);
+        pSlotI->UnlinkAll();
+        TSLink<::CELLIST>* pTerminator = &pSlotI->m_terminator;
+        TSLink<::CELLIST>* pPrevious = pTerminator->m_prevlink;
+        if (pPrevious) {
+          TSLink<::CELLIST>** pBackLink = reinterpret_cast<TSLink<::CELLIST>**>(D2_StormNextLink(pTerminator, -1));
+          *pBackLink = pPrevious;
+          pTerminator->m_prevlink->m_next = pTerminator->m_next;
+          pTerminator->m_prevlink = 0;
+          pTerminator->m_next = 0;
+        }
+
+        nIndex++;
+        nByteOffset += sizeof(*this->m_data);
+      } while (nIndex < this->m_count);
+
+      this->m_count = nCount;
+      return;
+    }
+
+    this->m_count = nCount;
+}
+
+template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Lock(uint32_t nHandle, int32_t * pLockedHandle, int32_t bForWriting) {
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&this->tSync.m_critsect);
+    *pLockedHandle = bForWriting != 0 ? 0x1U : 0xffffffff;
+    ::CELLIST* pFoundEntry = this->TSHashTable<::CELLIST, HASHKEY_NONE>::Ptr(nHandle, &this->tKey);
+    if (!pFoundEntry) {
+      if (*pLockedHandle) {
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
+      }
+
+      *pLockedHandle = 0;
+    }
+
+    return pFoundEntry;
+}
+
+template<> __declspec(noinline) inline TSHashTable<CELLIST, HASHKEY_NONE>::~TSHashTable() {
+    pfnEHHandlerRoutine pExHandler = D2CMP::SRC::CelCmp::__GSHandlerCheck_EH_6ca286;
+    void* pPrevSehFrame = ExceptionList;
+    ExceptionList = &pPrevSehFrame;
+    int nDtorFlags = 1;
+    this->InternalClear(1);
+    this->tSlotListArray.Destructor();
+    this->tFullList.UnlinkAll();
+    uint8_t* pActiveHead = (uint8_t*)this->tFullList.m_terminator.m_prevlink;
+    TSLink<::CELLIST>* pTVar1 = &this->tFullList.m_terminator;
+    if (pActiveHead) {
+      uint8_t** pPrevLinkPtr;
+      pPrevLinkPtr = (uint8_t**)D2_StormNextLink(pTVar1, -1);
+      *pPrevLinkPtr = pActiveHead;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    ExceptionList = pPrevSehFrame;
+}
+
+template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
+    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    ::CELLIST* pNewEntry;
+    if (pAlloc) {
+      pAlloc->m_linktoslot.m_prevlink = 0;
+      pAlloc->m_linktoslot.m_next = 0;
+      pAlloc->m_linktofull.m_prevlink = 0;
+      pAlloc->m_linktofull.m_next = 0;
+      TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pAlloc->m_frames;
+      TSLink<::TCELENTRY>* pTerminator = &pFrames->m_terminator;
+      pTerminator->m_prevlink = 0;
+      pTerminator->m_next = 0;
+      pTerminator->m_prevlink = pTerminator;
+      pFrames->m_linkoffset = 0;
+      pFrames->m_terminator.m_next = ~(uintptr_t)pTerminator;
+      pNewEntry = pAlloc;
+    } else {
+      pNewEntry = 0;
+    }
+    if (nLocation) {
+      this->LinkNode(pNewEntry, nLocation, nullptr);
+    }
+
+    return pNewEntry;
+}
+
+// @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalNew (STORM.H)
+template<> ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
+    TSLink<::CELLIST>* pInsertPoint;
+    TSLink<::CELLIST>** pPrevLink;
+    ::CELLIST* pNewEntry = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    if (pNewEntry) {
+      TSLink<::TCELENTRY>* pTVar1;
+      pNewEntry->m_linktoslot.m_prevlink = 0;
+      pNewEntry->m_linktoslot.m_next = 0;
+      pNewEntry->m_linktofull.m_prevlink = 0;
+      pNewEntry->m_linktofull.m_next = 0;
+      pNewEntry->m_frames.m_terminator.m_next = 0;
+      pTVar1 = &pNewEntry->m_frames.m_terminator;
+      pTVar1->m_prevlink = pTVar1;
+      pNewEntry->m_frames.m_terminator.m_next = ~(uintptr_t)pTVar1;
+      pNewEntry->m_frames.m_linkoffset = 0;
+      pInsertPoint = (TSLink<::CELLIST>*)((intptr_t)&pNewEntry->m_hashval + pList->m_linkoffset);
+    } else {
+      pNewEntry = 0;
+      pInsertPoint = &pList->m_terminator;
+    }
+
+    TSLink<::CELLIST>* pActiveHead = pInsertPoint->m_prevlink;
+    if (pActiveHead) {
+      pPrevLink = (TSLink<::CELLIST>**)D2_StormNextLink(pInsertPoint, -1);
+      *pPrevLink = pActiveHead;
+      pInsertPoint->m_prevlink->m_next = pInsertPoint->m_next;
+      pInsertPoint->m_prevlink = 0;
+      pInsertPoint->m_next = 0;
+    }
+
+    pActiveHead = &pList->m_terminator;
+    pInsertPoint->m_prevlink = pActiveHead;
+    pInsertPoint->m_next = pList->m_terminator.m_next;
+    intptr_t pTailLink2 = pList->m_terminator.m_next;
+    intptr_t pNextLink = pList->m_linkoffset;
+    if (pTailLink2 < 0) {
+      *(TSLink<::CELLIST>**)~pTailLink2 = (TSLink<::CELLIST>*)pInsertPoint;
+    } else {
+      if (pNextLink < 0) {
+        pNextLink = (intptr_t)pActiveHead - pActiveHead->m_prevlink->m_next;
+      }
+
+      *(TSLink<::CELLIST>**)(pTailLink2 + pNextLink) = (TSLink<::CELLIST>*)pInsertPoint;
+    }
+
+    pActiveHead->m_next = (intptr_t)pNewEntry;
+    return pNewEntry;
+}
+
+// @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalDelete (STORM.H)
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(::CELLIST * pNode) {
+    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pNode->m_frames;
+    pFrames->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &pFrames->m_terminator;
+    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = nNext;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    pNode->Destructor();
+    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+}
+
+template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
+    this->Destructor();
+    if (dwFlags & 1 && this) {
+      Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
+    }
+
+    return this;
+}
+
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Clear() {
+    this->Destructor();
+    this->m_alloc = 0;
+    this->m_count = 0;
+    this->m_data = 0;
+}
+
+// @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::Destroy (STORM.H)
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Destroy() {
+    this->InternalClear(1);
+    this->nFullnessIndicator = 0;
+    this->nSlotMask = 0;
+    TSGrowableArray<TSExplicitList<CELLIST, -572662307>>* pArray = &this->tSlotListArray;
+    pArray->Destructor();
+    pArray->m_alloc = 0;
+    pArray->m_count = 0;
+    pArray->m_data = 0;
+}
+
+template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSHashObjectChunk<CELLIST, HASHKEY_NONE>::ScalarDeletingDestructor(uint32_t dwFlags) {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = &this->m_link;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPrev = pLink->m_prevlink;
+    if (pPrev) {
+      *(TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1) = pPrev;
+      pLink->m_prevlink->m_next = pLink->m_next;
+      pLink->m_prevlink = 0;
+      pLink->m_next = 0;
+    }
+
+    ((TSGrowableArray<::CELLIST>*)this)->Destructor();
+    if (dwFlags & 1 && this) {
+      Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
+    }
+
+    return this;
+}
+
+// stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<CELLIST, -572662307>> that no member owns
+void __fastcall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis, int, uint32_t nCount) {
+    pThis->SetCount(nCount);
+}
+
+// Free a pool node: flush its active CelList, unlink from free list, unlink both entries, then SMemFree
+// @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(::CELLIST * pNode) {
+    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pNode->m_frames;
+    pFrames->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &pFrames->m_terminator;
+    TSLink<::TCELENTRY>* nNextEntry = pTVar1->m_prevlink;
+    if (nNextEntry) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = nNextEntry;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    pNode->Destructor();
+    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+}
+
+// Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
+// ReallocData walks the records by their m_frames.m_terminator link; the record holds pointers, so the distances differ on x64.
+#define CELLIST_TERM_OFFSET ((intptr_t)offsetof(::CELLIST, m_frames.m_terminator))
+#define CELLIST_OF_TERM(pLink) ((::CELLIST*)((char*)(pLink) - CELLIST_TERM_OFFSET))
+
+template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc) {
+    TSLink<::TCELENTRY>** pBackLinkR;
+    TSLink<::TCELENTRY>** pFreeListEntry;
+    TSLink<::TCELENTRY>* pFreeListSlot;
+    int nAllocPolicy;
+    intptr_t nCopyCount; // steer-ok: generated form, kept as emitted
+    TSLink<::TCELENTRY>* pActiveNext;
+    uint32_t nNewCapacityValue = nAlloc;
+    ::CELLIST* pOldBlock = this->m_data;
+    if (nAlloc < this->m_count) {
+      pFreeListSlot = &pOldBlock[nAlloc].m_frames.m_terminator;
+      do {
+        CELLIST_OF_TERM(pFreeListSlot)->m_frames.UnlinkAll();
+        pActiveNext = pFreeListSlot->m_prevlink;
+        if (pActiveNext) {
+          nCopyCount = pFreeListSlot->m_next;
+          pBackLinkR = (TSLink<::TCELENTRY>**)D2_StormNextLink(pFreeListSlot, -1);
+          *pBackLinkR = pActiveNext;
+          pFreeListSlot->m_prevlink->m_next = pFreeListSlot->m_next;
+          pFreeListSlot->m_prevlink = 0;
+          pFreeListSlot->m_next = 0;
+        }
+
+        ((TSHashObject<::CELLIST, HASHKEY_NONE>*)CELLIST_OF_TERM(pFreeListSlot))->Destructor();
+        nAlloc++;
+        pFreeListSlot = (TSLink<::TCELENTRY>*)((char*)pFreeListSlot + sizeof(::CELLIST));
+      } while (nAlloc < this->m_count);
+    }
+
+    this->m_alloc = nNewCapacityValue;
+    ::CELLIST* pFallbackBlock = (::CELLIST*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldBlock, nNewCapacityValue * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0x10);
+    this->m_data = pFallbackBlock;
+    if (pFallbackBlock) {
+      return;
+    }
+
+    pFallbackBlock = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nNewCapacityValue * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    this->m_data = pFallbackBlock;
+    if (!pOldBlock) {
+      return;
+    }
+
+    nAlloc = this->m_count;
+    if (nNewCapacityValue < this->m_count) {
+      nAlloc = nNewCapacityValue;
+    }
+    if (nAlloc > 0) {
+      ::CELLIST* nNewNodeBase;
+      pFreeListSlot = &pOldBlock->m_frames.m_terminator;
+      do {
+        nNewNodeBase = (::CELLIST*)(-CELLIST_TERM_OFFSET - (intptr_t)pOldBlock + (intptr_t)pFreeListSlot + (intptr_t)this->m_data);
+        if (nNewNodeBase) {
+          nNewNodeBase->m_linktoslot.m_prevlink = 0;
+          nNewNodeBase->m_linktoslot.m_next = 0;
+          nNewNodeBase->m_linktofull.m_prevlink = 0;
+          nNewNodeBase->m_linktofull.m_next = 0;
+          nNewNodeBase->dwFlags = CELLIST_OF_TERM(pFreeListSlot)->dwFlags;
+          nNewNodeBase->nFormat = CELLIST_OF_TERM(pFreeListSlot)->nFormat;
+          nNewNodeBase->pRawData = CELLIST_OF_TERM(pFreeListSlot)->pRawData;
+          nNewNodeBase->nFrameCount = CELLIST_OF_TERM(pFreeListSlot)->nFrameCount;
+          nNewNodeBase->nDirections = CELLIST_OF_TERM(pFreeListSlot)->nDirections;
+          pActiveNext = &nNewNodeBase->m_frames.m_terminator;
+          pActiveNext->m_prevlink = 0;
+          nNewNodeBase->m_frames.m_terminator.m_next = 0;
+          nAllocPolicy = CELLIST_OF_TERM(pFreeListSlot)->m_frames.m_linkoffset;
+          pActiveNext->m_prevlink = pActiveNext;
+          nNewNodeBase->m_frames.m_linkoffset = nAllocPolicy;
+          nNewNodeBase->m_frames.m_terminator.m_next = ~(uintptr_t)pActiveNext;
+        }
+
+        CELLIST_OF_TERM(pFreeListSlot)->m_frames.UnlinkAll();
+        pActiveNext = pFreeListSlot->m_prevlink;
+        if (pActiveNext) {
+          nCopyCount = pFreeListSlot->m_next;
+          pFreeListEntry = (TSLink<::TCELENTRY>**)D2_StormNextLink(pFreeListSlot, -1);
+          *pFreeListEntry = pActiveNext;
+          pFreeListSlot->m_prevlink->m_next = pFreeListSlot->m_next;
+          pFreeListSlot->m_prevlink = 0;
+          pFreeListSlot->m_next = 0;
+        }
+
+        ((TSHashObject<::CELLIST, HASHKEY_NONE>*)CELLIST_OF_TERM(pFreeListSlot))->Destructor();
+        pFreeListSlot = (TSLink<::TCELENTRY>*)((char*)pFreeListSlot + sizeof(::CELLIST));
+        nAlloc--;
+      } while (nAlloc);
+    }
+
+    Storm::Source::SMem::SMemFree(pOldBlock, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+}
+
+#undef CELLIST_OF_TERM
+#undef CELLIST_TERM_OFFSET
+
+
+template<> void TSGrowableArray<CELLIST>::Reserve(uint32_t nCount, int32_t bRound) {
+    nCount = nCount + this->m_count;
+    if (nCount <= this->m_alloc) {
+      return;
+    }
+    if (bRound) {
+      uint32_t nAlignStep;
+      nAlignStep = this->m_chunk;
+      if (!nAlignStep) {
+        nAlignStep = this->CalcChunkSize(nCount);
+      }
+
+      nCount = D2_RoundUp(nCount, nAlignStep);
+    }
+
+    this->ReallocData(nCount);
+}
+
+template<> __declspec(noinline) inline ::CELLIST * TSGrowableArray<CELLIST>::New() {
+    uint32_t nNeeded = this->m_count + 1;
+    if (nNeeded > this->m_alloc) {
+      uint32_t nGranularity = this->m_chunk;
+      if (!nGranularity) {
+        nGranularity = this->CalcChunkSize(nNeeded);
+      }
+
+      nNeeded = D2_RoundUp(nNeeded, nGranularity);
+      this->ReallocData(nNeeded);
+    }
+
+    ::CELLIST* pNewEntry = this->m_data + this->m_count;
+    if (pNewEntry) {
+      pNewEntry->m_linktoslot.m_prevlink = 0;
+      pNewEntry->m_linktoslot.m_next = 0;
+      pNewEntry->m_linktofull.m_prevlink = 0;
+      pNewEntry->m_linktofull.m_next = 0;
+      TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pNewEntry->m_frames;
+      TSLink<::TCELENTRY>* pTerminator = &pFrames->m_terminator;
+      pTerminator->m_prevlink = 0;
+      pTerminator->m_next = 0;
+      pTerminator->m_prevlink = pTerminator;
+      pFrames->m_linkoffset = 0;
+      pFrames->m_terminator.m_next = ~(uintptr_t)pTerminator;
+    }
+
+    return &this->m_data[this->m_count++];
+}
+
+template<> void TSGrowableArray<CELLIST>::ReserveNoRound(uint32_t nCount) {
+    uint32_t nRequiredCapacity = this->m_count + nCount;
+    if (nRequiredCapacity <= this->m_alloc) {
+      return;
+    }
+
+    this->ReallocData(nRequiredCapacity);
+}
+
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00604460() {
+    ((TSGrowableArray<::CELLIST>*)this)->New();
+}
+
+template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
+    TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunkNew = (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>), D2CMP::Draw::s___AV__TSHashObjectChunk_UCELLIST_00741fb4, -2, dwFlags | 8);
+    TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunk;
+    if (pNewChunkNew) {
+      pNewChunkNew->nArrayAlloc = 0;
+      pNewChunkNew->nArrayCount = 0;
+      pNewChunkNew->pArray = 0;
+      pNewChunkNew->nArrayChunk = 0;
+      pNewChunkNew->m_link.m_prevlink = 0;
+      pNewChunkNew->m_link.m_next = 0;
+      pNewChunk = pNewChunkNew;
+    } else {
+      pNewChunk = 0;
+    }
+    if (nLocation) {
+      this->LinkNode(pNewChunk, nLocation, nullptr);
+    }
+
+    return pNewChunk;
+}
+
+// @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalNew (STORM.H)
+template<> ::CELLIST * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
+    TSLink<::CELLIST>* ppInsertSlot;
+    TSLink<::CELLIST>** pBackLink;
+    ::CELLIST* pNewNode = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    if (pNewNode) {
+      TSLink<::TCELENTRY>* pTVar1;
+      pNewNode->m_linktoslot.m_prevlink = 0;
+      pNewNode->m_linktoslot.m_next = 0;
+      pNewNode->m_linktofull.m_prevlink = 0;
+      pNewNode->m_linktofull.m_next = 0;
+      pNewNode->m_frames.m_terminator.m_next = 0;
+      pTVar1 = &pNewNode->m_frames.m_terminator;
+      pTVar1->m_prevlink = pTVar1;
+      pNewNode->m_frames.m_terminator.m_next = ~(uintptr_t)pTVar1;
+      pNewNode->m_frames.m_linkoffset = 0;
+      ppInsertSlot = (TSLink<::CELLIST>*)((intptr_t)&pNewNode->m_hashval + pList->m_linkoffset);
+    } else {
+      pNewNode = 0;
+      ppInsertSlot = &pList->m_terminator;
+    }
+
+    TSLink<::CELLIST>* pFreeListHead = ppInsertSlot->m_prevlink;
+    if (pFreeListHead) {
+      pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(ppInsertSlot, -1);
+      *pBackLink = pFreeListHead;
+      ppInsertSlot->m_prevlink->m_next = ppInsertSlot->m_next;
+      ppInsertSlot->m_prevlink = 0;
+      ppInsertSlot->m_next = 0;
+    }
+
+    pFreeListHead = &pList->m_terminator;
+    ppInsertSlot->m_prevlink = pFreeListHead;
+    ppInsertSlot->m_next = pList->m_terminator.m_next;
+    intptr_t pOldTail2 = pList->m_terminator.m_next;
+    intptr_t pListTail = pList->m_linkoffset;
+    if (pOldTail2 < 0) {
+      *(TSLink<::CELLIST>**)~pOldTail2 = (TSLink<::CELLIST>*)ppInsertSlot;
+    } else {
+      if (pListTail < 0) {
+        pListTail = (intptr_t)pFreeListHead - pFreeListHead->m_prevlink->m_next;
+      }
+
+      *(TSLink<::CELLIST>**)(pOldTail2 + pListTail) = (TSLink<::CELLIST>*)ppInsertSlot;
+    }
+
+    pFreeListHead->m_next = (intptr_t)pNewNode;
+    return pNewNode;
+}
+
+// Check load factor; if chain too long trigger a rehash of the CelList hash table
+template<> __declspec(noinline) inline int32_t TSHashTable<CELLIST, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
+    TSLink<::CELLIST>* pTVar1;
+    if (this->nSlotMask >= 0x3ff) {
+      return 0;
+    }
+    if (this->nFullnessIndicator > 3) {
+      this->nFullnessIndicator -= 3;
+    } else {
+      this->nFullnessIndicator = 0;
+    }
+
+    intptr_t nChainLen = this->tSlotListArray.m_data[nSlot].m_terminator.m_next;
+    nChainLen = (int)nChainLen <= 0 ? 0 : nChainLen;
+    while (true) {
+      TSExplicitList<::CELLIST, -572662307>* pBucketEntry;
+      if ((int)nChainLen <= 0) {
+        return 0;
+      }
+
+      this->nFullnessIndicator++;
+      if (this->nFullnessIndicator > 0xd) {
+        break;
+      }
+
+      pBucketEntry = this->tSlotListArray.m_data + nSlot;
+      if (nChainLen) {
+        pTVar1 = (TSLink<::CELLIST>*)(pBucketEntry->m_linkoffset + nChainLen);
+      } else {
+        pTVar1 = &pBucketEntry->m_terminator;
+      }
+
+      nChainLen = pTVar1->m_next;
+    }
+
+    this->nFullnessIndicator = 0;
+    this->GrowListArray();
+    return 1;
+}
+
+// Destructor: free all chunk lists and pool nodes, unlink free lists, call base hash table dtor
+template<> __declspec(noinline) TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse() {
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
+    this->tChunkList.Clear();
+    this->tReuseList.Clear();
+    this->tChunkList.UnlinkAll();
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPoolNext = this->tChunkList.m_terminator.m_prevlink;
+    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->tChunkList.m_terminator;
+    if (pPoolNext) {
+      pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = pPoolNext;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    this->tReuseList.UnlinkAll();
+    TSLink<::CELLIST>* pCelListNext = this->tReuseList.m_terminator.m_prevlink;
+    TSLink<::CELLIST>* pTVar2 = &this->tReuseList.m_terminator;
+    if (pCelListNext) {
+      TSLink<::CELLIST>** pCelListBackLink;
+      pCelListBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar2, -1);
+      *pCelListBackLink = pCelListNext;
+      pTVar2->m_prevlink->m_next = pTVar2->m_next;
+      pTVar2->m_prevlink = 0;
+      pTVar2->m_next = 0;
+    }
+}
+
+// Clear all bucket chains and free all CelList chunk pools
+// @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::Destroy (STORM.H)
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy() {
+    this->InternalClear(0);
+    this->tChunkList.Clear();
+    this->tReuseList.Clear();
+}
+
+// Allocates a CelList hash entry, links it into the bucket for nHashKey and returns it. The tail is MOV [EAX],ECX at 006047ed with EAX still holding the new node, and CELCMP_AllocateCelListKeyThreadSafe (006048c0) tail-returns it - nothing writes EAX after the call. CELCMP_AllocateCelListKey then writes six fields through the result (+0x18/+0x1c/+0x24/+0x28/+0x2c), so typing this void made every cel-list key allocation write through an uninitialised pointer.
+template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::New(uint32_t dwHashVal, HASHKEY_NONE * pKey, uint32_t nExtraBytes, uint32_t dwFlags) {
+    TSLink<::CELLIST>* ppBucketSlot;
+    uint32_t nBucketIndex = dwHashVal & this->nSlotMask;
+    int32_t bRehashed = this->MonitorFullness(nBucketIndex);
+    if (bRehashed) {
+      nBucketIndex = dwHashVal & this->nSlotMask;
+    }
+
+    TSExplicitList<::CELLIST, -572662307>* pSlotList = this->tSlotListArray.m_data + nBucketIndex; // steer-ok: the original computes the slot list argument before loading nExtraBytes and dwFlags (TSHashTable::New argument order)
+    ::CELLIST* pNewEntry = this->InternalNew(pSlotList, nExtraBytes, dwFlags);
+    if (pNewEntry) {
+      ppBucketSlot = (TSLink<::CELLIST>*)((intptr_t)&pNewEntry->m_hashval + this->tFullList.m_linkoffset);
+    } else {
+      ppBucketSlot = &this->tFullList.m_terminator;
+    }
+
+    TSLink<::CELLIST>* pTVar1 = ppBucketSlot->m_prevlink;
+    if (pTVar1) {
+      TSLink<::CELLIST>** pBackLink;
+      intptr_t nUnlinkedNext = ppBucketSlot->m_next;
+      pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(ppBucketSlot, -1);
+      *pBackLink = pTVar1;
+      ppBucketSlot->m_prevlink->m_next = ppBucketSlot->m_next;
+      ppBucketSlot->m_prevlink = 0;
+      ppBucketSlot->m_next = 0;
+    }
+
+    pTVar1 = this->tFullList.m_terminator.m_prevlink;
+    ppBucketSlot->m_prevlink = pTVar1;
+    ppBucketSlot->m_next = pTVar1->m_next;
+    pTVar1->m_next = (intptr_t)pNewEntry;
+    this->tFullList.m_terminator.m_prevlink = ppBucketSlot;
+    pNewEntry->m_hashval = dwHashVal;
+    return pNewEntry;
+}
+
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00604800() {
+    ((TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>*)this)->TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse();
+}
+
+// Allocate the next available hash key from the CEL hash table and insert the new CEL list entry
+template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::New(uint32_t * pHandle) {
+    uint32_t nAllocatedKey = this->GenerateUniqueHandle();
+    *pHandle = nAllocatedKey;
+    ::CELLIST* pCVar1 = this->TSHashTable<::CELLIST, HASHKEY_NONE>::New(nAllocatedKey, &this->tKey, 0, 0);
+    return pCVar1;
+}
+
+// Tail-calls TSHASH_InsertCelListEntry and returns straight through; that callee computes pNewEntry via a vtable factory call and leaves it in EAX at its own RET, so this wrapper's real EAX at exit is the new cel-list entry pointer.
+// 1.14d mac: 001aefdc
+template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::NewLock(uint32_t * pHandle, int32_t * pLockedHandle) {
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&this->tSync.m_critsect);
+    *pLockedHandle = 1;
+    uint32_t nHandle = this->GenerateUniqueHandle();
+    *pHandle = nHandle;
+    ::CELLIST* pCVar1 = this->TSHashTable<::CELLIST, HASHKEY_NONE>::New(nHandle, &this->tKey, 0, 0);
+    return pCVar1;
+}
+
+
+namespace D2CMP { namespace SRC { namespace CelCmp { namespace CELLIST {
+
+void __fastcall Destructor(::CELLIST * pThis, int) {
+    TSList<::TCELENTRY, TSGetLink<::TCELENTRY>>* pList = &pThis->m_frames;
+    pList->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &pList->m_terminator;
+    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = nNext;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    pThis->Destructor();
+}
+
+void __fastcall Unreferenced_00602bd0(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
+    if (!pList) {
+      return;
+    }
+
+    StormLinkStrc* pSVar1 = &pList->head;
+    pSVar1->pPrevLink = 0;
+    pSVar1->pNext = 0;
+    int32_t iVar2 = *pnLinkOffset;
+    pSVar1->pPrevLink = pSVar1;
+    pList->nLinkOffset = iVar2;
+    pList->head.pNext = ~(uintptr_t)pSVar1;
+}
+
+::CELLIST * __fastcall ScalarDeletingDestructor(::CELLIST * pThis, int, uint32_t dwFlags) {
+    TSList<::TCELENTRY, TSGetLink<::TCELENTRY>>* pList = &pThis->m_frames;
+    pList->UnlinkAll();
+    TSLink<::TCELENTRY>* pTVar1 = &pList->m_terminator;
+    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pBackLink;
+      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
+      *pBackLink = nNext;
+      pTVar1->m_prevlink->m_next = pTVar1->m_next;
+      pTVar1->m_prevlink = 0;
+      pTVar1->m_next = 0;
+    }
+
+    pThis->Destructor();
+    if (dwFlags & 1 && pThis) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
+}
+
+// Copy pool metadata from src pool and init free-list sentinel links on this node
+::CELLIST * __fastcall CopyConstructor(::CELLIST * pThis, int, ::CELLIST * pSource) {
+    pThis->m_linktoslot.m_prevlink = 0;
+    pThis->m_linktoslot.m_next = 0;
+    pThis->m_linktofull.m_prevlink = 0;
+    pThis->m_linktofull.m_next = 0;
+    pThis->dwFlags = pSource->dwFlags;
+    pThis->nFormat = pSource->nFormat;
+    pThis->pRawData = pSource->pRawData;
+    pThis->nFrameCount = pSource->nFrameCount;
+    pThis->nDirections = pSource->nDirections;
+    TSLink<::TCELENTRY>* pTVar1 = &pThis->m_frames.m_terminator;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+    int nAllocPolicy = pSource->m_frames.m_linkoffset;
+    pTVar1->m_prevlink = pTVar1;
+    pThis->m_frames.m_linkoffset = nAllocPolicy;
+    pThis->m_frames.m_terminator.m_next = ~(uintptr_t)pTVar1;
+    return pThis;
+}
+
+}}}} // namespace D2CMP::SRC::CelCmp::CELLIST
+
+
+template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Clear() {
+    TSLink<::TCELENTRY>** pBackLink;
+    TSLink<::TCELENTRY>* nNext;
+    while (true) {
+      TSLink<::TCELENTRY>* pObject;
+      pObject = (intptr_t)(TSLink<::TCELENTRY>*)this->m_terminator.m_next > 0 ? (TSLink<::TCELENTRY>*)this->m_terminator.m_next : 0;
+      if (!pObject) {
+        break;
+      }
+
+      nNext = pObject->m_prevlink;
+      if (nNext) {
+        pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pObject, -1);
+        *pBackLink = nNext;
+        pObject->m_prevlink->m_next = pObject->m_next;
+        pObject->m_prevlink = 0;
+        pObject->m_next = 0;
+      }
+
+      Storm::Source::SMem::SMemFree(pObject, D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, 0);
+    }
+}
+
+template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::DeleteNode(::TCELENTRY * ptr) {
+    ::TCELENTRY* pTVar1 = ptr ? ptr : (::TCELENTRY*)&this->m_terminator;
+    intptr_t uReturnLink = pTVar1->m_link.m_next <= 0 ? 0 : pTVar1->m_link.m_next; // steer-ok: the next link is read before the unlink below clears it
+    TSLink<::TCELENTRY>* nNext = ptr->m_link.m_prevlink;
+    if (nNext) {
+      TSLink<::TCELENTRY>** pTargetLink;
+      pTargetLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(ptr, -1);
+      *pTargetLink = nNext;
+      ptr->m_link.m_prevlink->m_next = ptr->m_link.m_next;
+      ptr->m_link.m_prevlink = 0;
+      ptr->m_link.m_next = 0;
+    }
+
+    Storm::Source::SMem::SMemFree(ptr, D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, 0);
+    return (::TCELENTRY*)uReturnLink;
+}
+
+
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear_Unref_00604070() {
+    ((TSHashTable<::CELLIST, HASHKEY_NONE>*)this)->InternalClear(0);
+}
+
+// Static data members
 
 namespace D2CMP { namespace SRC { namespace CelCmp {
 

@@ -4,312 +4,312 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client { constexpr auto d2lua_ov_794 = &CMD_AutomapCenterOnPlayer_Unref_0040d530; }
-namespace D2Client { constexpr auto d2lua_ov_795 = &TriggerEndGameCongratsExit; }
-namespace D2Client { constexpr auto d2lua_ov_796 = &LOADER_RunInsertDiscPopup; }
-namespace D2Client { constexpr auto d2lua_ov_797 = &LOADER_PopupGameLoopCallback; }
-namespace D2Client { constexpr auto d2lua_ov_798 = &SKILL_SelectProc_IsSelectableCorpse2; }
-namespace D2Client { constexpr auto d2lua_ov_799 = &SKILL_SelectProc_IsCorpseValidForRevive; }
-namespace D2Client { constexpr auto d2lua_ov_800 = &SKILL_SelectProc_CanReviveMonster; }
-namespace D2Client { constexpr auto d2lua_ov_801 = &SKILL_SelectProc_IsSelectableCorpse; }
-namespace D2Client { constexpr auto d2lua_ov_802 = &ITEM_IsQuestItem; }
-namespace D2Client { constexpr auto d2lua_ov_803 = &CMD_ToggleCharScreen; }
-namespace D2Client { constexpr auto d2lua_ov_804 = &CMD_ToggleInventory; }
-namespace D2Client { constexpr auto d2lua_ov_805 = &CMD_TogglePartyScreen; }
-namespace D2Client { constexpr auto d2lua_ov_806 = &CMD_ToggleMsgLog; }
-namespace D2Client { constexpr auto d2lua_ov_807 = &CMD_ToggleQuestLog; }
-namespace D2Client { constexpr auto d2lua_ov_808 = &CMD_ToggleChatBox; }
-namespace D2Client { constexpr auto d2lua_ov_809 = &CMD_ToggleAutomap; }
-namespace D2Client { constexpr auto d2lua_ov_810 = &CMD_AutomapCenterOnPlayer; }
-namespace D2Client { constexpr auto d2lua_ov_811 = &CMD_AutomapCycleFade; }
-namespace D2Client { constexpr auto d2lua_ov_812 = &CMD_AutomapToggleParty; }
-namespace D2Client { constexpr auto d2lua_ov_813 = &CMD_AutomapTogglePartyNames; }
-namespace D2Client { constexpr auto d2lua_ov_814 = &CMD_AutomapToggleLeft; }
-namespace D2Client { constexpr auto d2lua_ov_815 = &CMD_ToggleSkillTree; }
-namespace D2Client { constexpr auto d2lua_ov_816 = &CMD_ToggleSkillSelect; }
-namespace D2Client { constexpr auto d2lua_ov_817 = &CMD_SelectSkillHotkeySlot; }
-namespace D2Client { constexpr auto d2lua_ov_818 = &CMD_ActivateSkillSlot_F1; }
-namespace D2Client { constexpr auto d2lua_ov_819 = &CMD_ActivateSkillSlot_F2; }
-namespace D2Client { constexpr auto d2lua_ov_820 = &CMD_ActivateSkillSlot_F3; }
-namespace D2Client { constexpr auto d2lua_ov_821 = &CMD_ActivateSkillSlot_F4; }
-namespace D2Client { constexpr auto d2lua_ov_822 = &CMD_ActivateSkillSlot_F5; }
-namespace D2Client { constexpr auto d2lua_ov_823 = &CMD_ActivateSkillSlot_F6; }
-namespace D2Client { constexpr auto d2lua_ov_824 = &CMD_ActivateSkillSlot_F7; }
-namespace D2Client { constexpr auto d2lua_ov_825 = &CMD_ActivateSkillSlot_F8; }
-namespace D2Client { constexpr auto d2lua_ov_826 = &CMD_ActivateSkillSlot_F9; }
-namespace D2Client { constexpr auto d2lua_ov_827 = &CMD_ActivateSkillSlot_F10; }
-namespace D2Client { constexpr auto d2lua_ov_828 = &CMD_ActivateSkillSlot_F11; }
-namespace D2Client { constexpr auto d2lua_ov_829 = &CMD_ActivateSkillSlot_F12; }
-namespace D2Client { constexpr auto d2lua_ov_830 = &CMD_ActivateSkillSlot_F13; }
-namespace D2Client { constexpr auto d2lua_ov_831 = &CMD_ActivateSkillSlot_F14; }
-namespace D2Client { constexpr auto d2lua_ov_832 = &CMD_ActivateSkillSlot_F15; }
-namespace D2Client { constexpr auto d2lua_ov_833 = &CMD_ActivateSkillSlot_F16; }
-namespace D2Client { constexpr auto d2lua_ov_834 = &thunk_NET_D2GS_CLIENT_Send_SHORT_Walk; }
-namespace D2Client { constexpr auto d2lua_ov_835 = &thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity; }
-namespace D2Client { constexpr auto d2lua_ov_836 = &thunk_NET_D2GS_CLIENT_Send_SHORT_Run; }
-namespace D2Client { constexpr auto d2lua_ov_837 = &thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity; }
-namespace D2Client { constexpr auto d2lua_ov_838 = &thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc; }
-namespace D2Client { constexpr auto d2lua_ov_839 = &thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity; }
-namespace D2Client { constexpr auto d2lua_ov_840 = &thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx; }
-namespace D2Client { constexpr auto d2lua_ov_841 = &CMD_SetHoldAlt; }
-namespace D2Client { constexpr auto d2lua_ov_842 = &CMD_StopRun; }
-namespace D2Client { constexpr auto d2lua_ov_843 = &CMD_ClearClickModifier; }
-namespace D2Client { constexpr auto d2lua_ov_844 = &CMD_ReleaseHoldAltAndClearSelection; }
-namespace D2Client { constexpr auto d2lua_ov_845 = &ClientLight_UpdateRoomLightPulse; }
-namespace D2Client { constexpr auto d2lua_ov_846 = &RNG_GetRandomInRangeWithMin; }
-namespace D2Client { constexpr auto d2lua_ov_847 = &CLIENT_IsArenaLevel; }
-namespace D2Client { constexpr auto d2lua_ov_848 = &CLIENT_GetArenaFlags; }
-namespace D2Client { constexpr auto d2lua_ov_849 = &CLIENT_SetArenaFlags; }
-namespace D2Client { constexpr auto d2lua_ov_850 = &CLIENT_ToggleDefaultActiveFlag; }
-namespace D2Client { constexpr auto d2lua_ov_851 = &ROSTER_GetArenaKillCountGlobal; }
-namespace D2Client { constexpr auto d2lua_ov_852 = &Unreferenced_0047a9e0; }
-namespace D2Client { constexpr auto d2lua_ov_853 = &Unreferenced_0047a9f0; }
-namespace D2Client { constexpr auto d2lua_ov_854 = &Unreferenced_0047aa00; }
-namespace D2Client { constexpr auto d2lua_ov_855 = &CLIENT_SetDefaultCharClass; }
-namespace D2Client { constexpr auto d2lua_ov_856 = &CLIENT_GetDefaultCharClass; }
-namespace D2Client { constexpr auto d2lua_ov_857 = &CLIENT_IsArenaMode; }
-namespace D2Client { constexpr auto d2lua_ov_858 = &Unreferenced_0047aa40; }
+namespace D2Client { constexpr auto d2lua_ov_791 = &CMD_AutomapCenterOnPlayer_Unref_0040d530; }
+namespace D2Client { constexpr auto d2lua_ov_792 = &TriggerEndGameCongratsExit; }
+namespace D2Client { constexpr auto d2lua_ov_793 = &LOADER_RunInsertDiscPopup; }
+namespace D2Client { constexpr auto d2lua_ov_794 = &LOADER_PopupGameLoopCallback; }
+namespace D2Client { constexpr auto d2lua_ov_795 = &SKILL_SelectProc_IsSelectableCorpse2; }
+namespace D2Client { constexpr auto d2lua_ov_796 = &SKILL_SelectProc_IsCorpseValidForRevive; }
+namespace D2Client { constexpr auto d2lua_ov_797 = &SKILL_SelectProc_CanReviveMonster; }
+namespace D2Client { constexpr auto d2lua_ov_798 = &SKILL_SelectProc_IsSelectableCorpse; }
+namespace D2Client { constexpr auto d2lua_ov_799 = &ITEM_IsQuestItem; }
+namespace D2Client { constexpr auto d2lua_ov_800 = &CMD_ToggleCharScreen; }
+namespace D2Client { constexpr auto d2lua_ov_801 = &CMD_ToggleInventory; }
+namespace D2Client { constexpr auto d2lua_ov_802 = &CMD_TogglePartyScreen; }
+namespace D2Client { constexpr auto d2lua_ov_803 = &CMD_ToggleMsgLog; }
+namespace D2Client { constexpr auto d2lua_ov_804 = &CMD_ToggleQuestLog; }
+namespace D2Client { constexpr auto d2lua_ov_805 = &CMD_ToggleChatBox; }
+namespace D2Client { constexpr auto d2lua_ov_806 = &CMD_ToggleAutomap; }
+namespace D2Client { constexpr auto d2lua_ov_807 = &CMD_AutomapCenterOnPlayer; }
+namespace D2Client { constexpr auto d2lua_ov_808 = &CMD_AutomapCycleFade; }
+namespace D2Client { constexpr auto d2lua_ov_809 = &CMD_AutomapToggleParty; }
+namespace D2Client { constexpr auto d2lua_ov_810 = &CMD_AutomapTogglePartyNames; }
+namespace D2Client { constexpr auto d2lua_ov_811 = &CMD_AutomapToggleLeft; }
+namespace D2Client { constexpr auto d2lua_ov_812 = &CMD_ToggleSkillTree; }
+namespace D2Client { constexpr auto d2lua_ov_813 = &CMD_ToggleSkillSelect; }
+namespace D2Client { constexpr auto d2lua_ov_814 = &CMD_SelectSkillHotkeySlot; }
+namespace D2Client { constexpr auto d2lua_ov_815 = &CMD_ActivateSkillSlot_F1; }
+namespace D2Client { constexpr auto d2lua_ov_816 = &CMD_ActivateSkillSlot_F2; }
+namespace D2Client { constexpr auto d2lua_ov_817 = &CMD_ActivateSkillSlot_F3; }
+namespace D2Client { constexpr auto d2lua_ov_818 = &CMD_ActivateSkillSlot_F4; }
+namespace D2Client { constexpr auto d2lua_ov_819 = &CMD_ActivateSkillSlot_F5; }
+namespace D2Client { constexpr auto d2lua_ov_820 = &CMD_ActivateSkillSlot_F6; }
+namespace D2Client { constexpr auto d2lua_ov_821 = &CMD_ActivateSkillSlot_F7; }
+namespace D2Client { constexpr auto d2lua_ov_822 = &CMD_ActivateSkillSlot_F8; }
+namespace D2Client { constexpr auto d2lua_ov_823 = &CMD_ActivateSkillSlot_F9; }
+namespace D2Client { constexpr auto d2lua_ov_824 = &CMD_ActivateSkillSlot_F10; }
+namespace D2Client { constexpr auto d2lua_ov_825 = &CMD_ActivateSkillSlot_F11; }
+namespace D2Client { constexpr auto d2lua_ov_826 = &CMD_ActivateSkillSlot_F12; }
+namespace D2Client { constexpr auto d2lua_ov_827 = &CMD_ActivateSkillSlot_F13; }
+namespace D2Client { constexpr auto d2lua_ov_828 = &CMD_ActivateSkillSlot_F14; }
+namespace D2Client { constexpr auto d2lua_ov_829 = &CMD_ActivateSkillSlot_F15; }
+namespace D2Client { constexpr auto d2lua_ov_830 = &CMD_ActivateSkillSlot_F16; }
+namespace D2Client { constexpr auto d2lua_ov_831 = &thunk_NET_D2GS_CLIENT_Send_SHORT_Walk; }
+namespace D2Client { constexpr auto d2lua_ov_832 = &thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity; }
+namespace D2Client { constexpr auto d2lua_ov_833 = &thunk_NET_D2GS_CLIENT_Send_SHORT_Run; }
+namespace D2Client { constexpr auto d2lua_ov_834 = &thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity; }
+namespace D2Client { constexpr auto d2lua_ov_835 = &thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc; }
+namespace D2Client { constexpr auto d2lua_ov_836 = &thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity; }
+namespace D2Client { constexpr auto d2lua_ov_837 = &thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx; }
+namespace D2Client { constexpr auto d2lua_ov_838 = &CMD_SetHoldAlt; }
+namespace D2Client { constexpr auto d2lua_ov_839 = &CMD_StopRun; }
+namespace D2Client { constexpr auto d2lua_ov_840 = &CMD_ClearClickModifier; }
+namespace D2Client { constexpr auto d2lua_ov_841 = &CMD_ReleaseHoldAltAndClearSelection; }
+namespace D2Client { constexpr auto d2lua_ov_842 = &ClientLight_UpdateRoomLightPulse; }
+namespace D2Client { constexpr auto d2lua_ov_843 = &RNG_GetRandomInRangeWithMin; }
+namespace D2Client { constexpr auto d2lua_ov_844 = &CLIENT_IsArenaLevel; }
+namespace D2Client { constexpr auto d2lua_ov_845 = &CLIENT_GetArenaFlags; }
+namespace D2Client { constexpr auto d2lua_ov_846 = &CLIENT_SetArenaFlags; }
+namespace D2Client { constexpr auto d2lua_ov_847 = &CLIENT_ToggleDefaultActiveFlag; }
+namespace D2Client { constexpr auto d2lua_ov_848 = &ROSTER_GetArenaKillCountGlobal; }
+namespace D2Client { constexpr auto d2lua_ov_849 = &Unreferenced_0047a9e0; }
+namespace D2Client { constexpr auto d2lua_ov_850 = &Unreferenced_0047a9f0; }
+namespace D2Client { constexpr auto d2lua_ov_851 = &Unreferenced_0047aa00; }
+namespace D2Client { constexpr auto d2lua_ov_852 = &CLIENT_SetDefaultCharClass; }
+namespace D2Client { constexpr auto d2lua_ov_853 = &CLIENT_GetDefaultCharClass; }
+namespace D2Client { constexpr auto d2lua_ov_854 = &CLIENT_IsArenaMode; }
+namespace D2Client { constexpr auto d2lua_ov_855 = &Unreferenced_0047aa40; }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Client { constexpr auto d2lua_ov_859 = &INPUT_HandleIMEComposition; }
+namespace D2Client { constexpr auto d2lua_ov_856 = &INPUT_HandleIMEComposition; }
 #endif
-namespace D2Client { constexpr auto d2lua_ov_860 = &INPUT_HandleIMEStartComposition; }
-namespace D2Client { constexpr auto d2lua_ov_861 = &INPUT_HandleIMEEndComposition; }
-namespace D2Client { constexpr auto d2lua_ov_862 = &AUTOMAP_UpdatePartyNamesCallback; }
-namespace D2Client { constexpr auto d2lua_ov_863 = &MONUNIQUE_Clt_SpawnPainWormDeathExplosion; }
-namespace D2Client { constexpr auto d2lua_ov_864 = &TRADE_HandleTradeComplete; }
-namespace D2Client { constexpr auto d2lua_ov_865 = &D2CLIENT_GetTradeAcceptedFlags; }
-namespace D2Client { constexpr auto d2lua_ov_866 = &D2CLIENT_GetTradePlayerGoldAmount; }
-namespace D2Client { constexpr auto d2lua_ov_867 = &TRADE_SendGoldToPartner; }
-namespace D2Client { constexpr auto d2lua_ov_868 = &TRADE_IsTradeThrottled; }
-namespace D2Client { constexpr auto d2lua_ov_869 = &SHOP_CleanupAssets; }
-namespace D2Client { constexpr auto d2lua_ov_870 = &NET_D2GS_CLIENT_Handle0x50_QuestSpecial; }
-namespace D2Client { constexpr auto d2lua_ov_871 = &NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS; }
-namespace D2Client { constexpr auto d2lua_ov_872 = &Unreferenced_004b92d0; }
-namespace D2Client { constexpr auto d2lua_ov_873 = &GetQuestAvailabilityByIndex; }
-namespace D2Client { constexpr auto d2lua_ov_874 = &thunk_ExitGamePlayCutScene; }
-namespace D2Client { constexpr auto d2lua_ov_875 = &NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER; }
-namespace D2Client { constexpr auto d2lua_ov_876 = &TEXT_EmptyCallback; }
-namespace D2Client { constexpr auto d2lua_ov_877 = &TEXT_InitializeTextSystem; }
-namespace D2Client { constexpr auto d2lua_ov_878 = &TEXT_SetUnknownFlag; }
-namespace D2Client { constexpr auto d2lua_ov_879 = &TEXT_EmptyCallback_Unref_004c2530; }
-namespace D2Client { constexpr auto d2lua_ov_880 = &SOUND_ClearGlobalState; }
-namespace D2Client { constexpr auto d2lua_ov_881 = &DRAW_WORLD_SetWarpFadeTimer; }
-namespace D2Client { constexpr auto d2lua_ov_882 = &dSceneTransitionDraw; }
-namespace D2Client { constexpr auto d2lua_ov_883 = &DRAW_WORLD_ClearWarpFadeTimer; }
-namespace D2Client { constexpr auto d2lua_ov_884 = &CUNITEVENT_DispatchCallbacks; }
-namespace D2Client { constexpr auto d2lua_ov_885 = &UI_GetDialogLineCount; }
-namespace D2Client { constexpr auto d2lua_ov_886 = &WARDEN_DecryptBuffer; }
+namespace D2Client { constexpr auto d2lua_ov_857 = &INPUT_HandleIMEStartComposition; }
+namespace D2Client { constexpr auto d2lua_ov_858 = &INPUT_HandleIMEEndComposition; }
+namespace D2Client { constexpr auto d2lua_ov_859 = &AUTOMAP_UpdatePartyNamesCallback; }
+namespace D2Client { constexpr auto d2lua_ov_860 = &MONUNIQUE_Clt_SpawnPainWormDeathExplosion; }
+namespace D2Client { constexpr auto d2lua_ov_861 = &TRADE_HandleTradeComplete; }
+namespace D2Client { constexpr auto d2lua_ov_862 = &D2CLIENT_GetTradeAcceptedFlags; }
+namespace D2Client { constexpr auto d2lua_ov_863 = &D2CLIENT_GetTradePlayerGoldAmount; }
+namespace D2Client { constexpr auto d2lua_ov_864 = &TRADE_SendGoldToPartner; }
+namespace D2Client { constexpr auto d2lua_ov_865 = &TRADE_IsTradeThrottled; }
+namespace D2Client { constexpr auto d2lua_ov_866 = &SHOP_CleanupAssets; }
+namespace D2Client { constexpr auto d2lua_ov_867 = &NET_D2GS_CLIENT_Handle0x50_QuestSpecial; }
+namespace D2Client { constexpr auto d2lua_ov_868 = &NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS; }
+namespace D2Client { constexpr auto d2lua_ov_869 = &Unreferenced_004b92d0; }
+namespace D2Client { constexpr auto d2lua_ov_870 = &GetQuestAvailabilityByIndex; }
+namespace D2Client { constexpr auto d2lua_ov_871 = &thunk_ExitGamePlayCutScene; }
+namespace D2Client { constexpr auto d2lua_ov_872 = &NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER; }
+namespace D2Client { constexpr auto d2lua_ov_873 = &TEXT_EmptyCallback; }
+namespace D2Client { constexpr auto d2lua_ov_874 = &TEXT_InitializeTextSystem; }
+namespace D2Client { constexpr auto d2lua_ov_875 = &TEXT_SetUnknownFlag; }
+namespace D2Client { constexpr auto d2lua_ov_876 = &TEXT_EmptyCallback_Unref_004c2530; }
+namespace D2Client { constexpr auto d2lua_ov_877 = &SOUND_ClearGlobalState; }
+namespace D2Client { constexpr auto d2lua_ov_878 = &DRAW_WORLD_SetWarpFadeTimer; }
+namespace D2Client { constexpr auto d2lua_ov_879 = &dSceneTransitionDraw; }
+namespace D2Client { constexpr auto d2lua_ov_880 = &DRAW_WORLD_ClearWarpFadeTimer; }
+namespace D2Client { constexpr auto d2lua_ov_881 = &CUNITEVENT_DispatchCallbacks; }
+namespace D2Client { constexpr auto d2lua_ov_882 = &UI_GetDialogLineCount; }
+namespace D2Client { constexpr auto d2lua_ov_883 = &WARDEN_DecryptBuffer; }
 #if !(!defined(_WIN32))
-namespace D2Client { constexpr auto d2lua_ov_887 = &WARDEN_DecryptModule; }
+namespace D2Client { constexpr auto d2lua_ov_884 = &WARDEN_DecryptModule; }
 #endif
-namespace D2Client { constexpr auto d2lua_ov_888 = &WARDEN_RC4Init; }
-namespace D2Client { constexpr auto d2lua_ov_889 = &SKILLSSOR_StatExpireCallback_ClearState; }
-namespace D2Client { constexpr auto d2lua_ov_890 = &SKILLSASS_StatExpireCallback_ClearState; }
+namespace D2Client { constexpr auto d2lua_ov_885 = &WARDEN_RC4Init; }
+namespace D2Client { constexpr auto d2lua_ov_886 = &SKILLSSOR_StatExpireCallback_ClearState; }
+namespace D2Client { constexpr auto d2lua_ov_887 = &SKILLSASS_StatExpireCallback_ClearState; }
 
-D2LUA_OV_CHECK("D2Client.CMD_AutomapCenterOnPlayer_Unref_0040d530", ::D2Client::d2lua_ov_794, "v");
-D2LUA_OV_CHECK("D2Client.TriggerEndGameCongratsExit", ::D2Client::d2lua_ov_795, "v");
-D2LUA_OV_CHECK("D2Client.LOADER_RunInsertDiscPopup", ::D2Client::d2lua_ov_796, "n");
-D2LUA_OV_CHECK("D2Client.LOADER_PopupGameLoopCallback", ::D2Client::d2lua_ov_797, "nn");
-D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsSelectableCorpse2", ::D2Client::d2lua_ov_798, "nww");
-D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsCorpseValidForRevive", ::D2Client::d2lua_ov_799, "nww");
-D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_CanReviveMonster", ::D2Client::d2lua_ov_800, "nww");
-D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsSelectableCorpse", ::D2Client::d2lua_ov_801, "nww");
-D2LUA_OV_CHECK("D2Client.ITEM_IsQuestItem", ::D2Client::d2lua_ov_802, "nwp");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleCharScreen", ::D2Client::d2lua_ov_803, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleInventory", ::D2Client::d2lua_ov_804, "v");
-D2LUA_OV_CHECK("D2Client.CMD_TogglePartyScreen", ::D2Client::d2lua_ov_805, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleMsgLog", ::D2Client::d2lua_ov_806, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleQuestLog", ::D2Client::d2lua_ov_807, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleChatBox", ::D2Client::d2lua_ov_808, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleAutomap", ::D2Client::d2lua_ov_809, "v");
-D2LUA_OV_CHECK("D2Client.CMD_AutomapCenterOnPlayer", ::D2Client::d2lua_ov_810, "v");
-D2LUA_OV_CHECK("D2Client.CMD_AutomapCycleFade", ::D2Client::d2lua_ov_811, "v");
-D2LUA_OV_CHECK("D2Client.CMD_AutomapToggleParty", ::D2Client::d2lua_ov_812, "v");
-D2LUA_OV_CHECK("D2Client.CMD_AutomapTogglePartyNames", ::D2Client::d2lua_ov_813, "v");
-D2LUA_OV_CHECK("D2Client.CMD_AutomapToggleLeft", ::D2Client::d2lua_ov_814, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleSkillTree", ::D2Client::d2lua_ov_815, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ToggleSkillSelect", ::D2Client::d2lua_ov_816, "v");
-D2LUA_OV_CHECK("D2Client.CMD_SelectSkillHotkeySlot", ::D2Client::d2lua_ov_817, "vn");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F1", ::D2Client::d2lua_ov_818, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F2", ::D2Client::d2lua_ov_819, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F3", ::D2Client::d2lua_ov_820, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F4", ::D2Client::d2lua_ov_821, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F5", ::D2Client::d2lua_ov_822, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F6", ::D2Client::d2lua_ov_823, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F7", ::D2Client::d2lua_ov_824, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F8", ::D2Client::d2lua_ov_825, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F9", ::D2Client::d2lua_ov_826, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F10", ::D2Client::d2lua_ov_827, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F11", ::D2Client::d2lua_ov_828, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F12", ::D2Client::d2lua_ov_829, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F13", ::D2Client::d2lua_ov_830, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F14", ::D2Client::d2lua_ov_831, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F15", ::D2Client::d2lua_ov_832, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F16", ::D2Client::d2lua_ov_833, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Walk", ::D2Client::d2lua_ov_834, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity", ::D2Client::d2lua_ov_835, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Run", ::D2Client::d2lua_ov_836, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity", ::D2Client::d2lua_ov_837, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc", ::D2Client::d2lua_ov_838, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity", ::D2Client::d2lua_ov_839, "v");
-D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx", ::D2Client::d2lua_ov_840, "v");
-D2LUA_OV_CHECK("D2Client.CMD_SetHoldAlt", ::D2Client::d2lua_ov_841, "v");
-D2LUA_OV_CHECK("D2Client.CMD_StopRun", ::D2Client::d2lua_ov_842, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ClearClickModifier", ::D2Client::d2lua_ov_843, "v");
-D2LUA_OV_CHECK("D2Client.CMD_ReleaseHoldAltAndClearSelection", ::D2Client::d2lua_ov_844, "v");
-D2LUA_OV_CHECK("D2Client.ClientLight_UpdateRoomLightPulse", ::D2Client::d2lua_ov_845, "v");
-D2LUA_OV_CHECK("D2Client.RNG_GetRandomInRangeWithMin", ::D2Client::d2lua_ov_846, "npnn");
-D2LUA_OV_CHECK("D2Client.CLIENT_IsArenaLevel", ::D2Client::d2lua_ov_847, "n");
-D2LUA_OV_CHECK("D2Client.CLIENT_GetArenaFlags", ::D2Client::d2lua_ov_848, "n");
-D2LUA_OV_CHECK("D2Client.CLIENT_SetArenaFlags", ::D2Client::d2lua_ov_849, "vn");
-D2LUA_OV_CHECK("D2Client.CLIENT_ToggleDefaultActiveFlag", ::D2Client::d2lua_ov_850, "vn");
-D2LUA_OV_CHECK("D2Client.ROSTER_GetArenaKillCountGlobal", ::D2Client::d2lua_ov_851, "n");
-D2LUA_OV_CHECK("D2Client.Unreferenced_0047a9e0", ::D2Client::d2lua_ov_852, "n");
-D2LUA_OV_CHECK("D2Client.Unreferenced_0047a9f0", ::D2Client::d2lua_ov_853, "n");
-D2LUA_OV_CHECK("D2Client.Unreferenced_0047aa00", ::D2Client::d2lua_ov_854, "n");
-D2LUA_OV_CHECK("D2Client.CLIENT_SetDefaultCharClass", ::D2Client::d2lua_ov_855, "vn");
-D2LUA_OV_CHECK("D2Client.CLIENT_GetDefaultCharClass", ::D2Client::d2lua_ov_856, "n");
-D2LUA_OV_CHECK("D2Client.CLIENT_IsArenaMode", ::D2Client::d2lua_ov_857, "n");
-D2LUA_OV_CHECK("D2Client.Unreferenced_0047aa40", ::D2Client::d2lua_ov_858, "np");
+D2LUA_OV_CHECK("D2Client.CMD_AutomapCenterOnPlayer_Unref_0040d530", ::D2Client::d2lua_ov_791, "v");
+D2LUA_OV_CHECK("D2Client.TriggerEndGameCongratsExit", ::D2Client::d2lua_ov_792, "v");
+D2LUA_OV_CHECK("D2Client.LOADER_RunInsertDiscPopup", ::D2Client::d2lua_ov_793, "n");
+D2LUA_OV_CHECK("D2Client.LOADER_PopupGameLoopCallback", ::D2Client::d2lua_ov_794, "nn");
+D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsSelectableCorpse2", ::D2Client::d2lua_ov_795, "nww");
+D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsCorpseValidForRevive", ::D2Client::d2lua_ov_796, "nww");
+D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_CanReviveMonster", ::D2Client::d2lua_ov_797, "nww");
+D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsSelectableCorpse", ::D2Client::d2lua_ov_798, "nww");
+D2LUA_OV_CHECK("D2Client.ITEM_IsQuestItem", ::D2Client::d2lua_ov_799, "nwp");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleCharScreen", ::D2Client::d2lua_ov_800, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleInventory", ::D2Client::d2lua_ov_801, "v");
+D2LUA_OV_CHECK("D2Client.CMD_TogglePartyScreen", ::D2Client::d2lua_ov_802, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleMsgLog", ::D2Client::d2lua_ov_803, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleQuestLog", ::D2Client::d2lua_ov_804, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleChatBox", ::D2Client::d2lua_ov_805, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleAutomap", ::D2Client::d2lua_ov_806, "v");
+D2LUA_OV_CHECK("D2Client.CMD_AutomapCenterOnPlayer", ::D2Client::d2lua_ov_807, "v");
+D2LUA_OV_CHECK("D2Client.CMD_AutomapCycleFade", ::D2Client::d2lua_ov_808, "v");
+D2LUA_OV_CHECK("D2Client.CMD_AutomapToggleParty", ::D2Client::d2lua_ov_809, "v");
+D2LUA_OV_CHECK("D2Client.CMD_AutomapTogglePartyNames", ::D2Client::d2lua_ov_810, "v");
+D2LUA_OV_CHECK("D2Client.CMD_AutomapToggleLeft", ::D2Client::d2lua_ov_811, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleSkillTree", ::D2Client::d2lua_ov_812, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ToggleSkillSelect", ::D2Client::d2lua_ov_813, "v");
+D2LUA_OV_CHECK("D2Client.CMD_SelectSkillHotkeySlot", ::D2Client::d2lua_ov_814, "vn");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F1", ::D2Client::d2lua_ov_815, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F2", ::D2Client::d2lua_ov_816, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F3", ::D2Client::d2lua_ov_817, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F4", ::D2Client::d2lua_ov_818, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F5", ::D2Client::d2lua_ov_819, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F6", ::D2Client::d2lua_ov_820, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F7", ::D2Client::d2lua_ov_821, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F8", ::D2Client::d2lua_ov_822, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F9", ::D2Client::d2lua_ov_823, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F10", ::D2Client::d2lua_ov_824, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F11", ::D2Client::d2lua_ov_825, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F12", ::D2Client::d2lua_ov_826, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F13", ::D2Client::d2lua_ov_827, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F14", ::D2Client::d2lua_ov_828, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F15", ::D2Client::d2lua_ov_829, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ActivateSkillSlot_F16", ::D2Client::d2lua_ov_830, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Walk", ::D2Client::d2lua_ov_831, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity", ::D2Client::d2lua_ov_832, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Run", ::D2Client::d2lua_ov_833, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity", ::D2Client::d2lua_ov_834, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc", ::D2Client::d2lua_ov_835, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity", ::D2Client::d2lua_ov_836, "v");
+D2LUA_OV_CHECK("D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx", ::D2Client::d2lua_ov_837, "v");
+D2LUA_OV_CHECK("D2Client.CMD_SetHoldAlt", ::D2Client::d2lua_ov_838, "v");
+D2LUA_OV_CHECK("D2Client.CMD_StopRun", ::D2Client::d2lua_ov_839, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ClearClickModifier", ::D2Client::d2lua_ov_840, "v");
+D2LUA_OV_CHECK("D2Client.CMD_ReleaseHoldAltAndClearSelection", ::D2Client::d2lua_ov_841, "v");
+D2LUA_OV_CHECK("D2Client.ClientLight_UpdateRoomLightPulse", ::D2Client::d2lua_ov_842, "v");
+D2LUA_OV_CHECK("D2Client.RNG_GetRandomInRangeWithMin", ::D2Client::d2lua_ov_843, "npnn");
+D2LUA_OV_CHECK("D2Client.CLIENT_IsArenaLevel", ::D2Client::d2lua_ov_844, "n");
+D2LUA_OV_CHECK("D2Client.CLIENT_GetArenaFlags", ::D2Client::d2lua_ov_845, "n");
+D2LUA_OV_CHECK("D2Client.CLIENT_SetArenaFlags", ::D2Client::d2lua_ov_846, "vn");
+D2LUA_OV_CHECK("D2Client.CLIENT_ToggleDefaultActiveFlag", ::D2Client::d2lua_ov_847, "vn");
+D2LUA_OV_CHECK("D2Client.ROSTER_GetArenaKillCountGlobal", ::D2Client::d2lua_ov_848, "n");
+D2LUA_OV_CHECK("D2Client.Unreferenced_0047a9e0", ::D2Client::d2lua_ov_849, "n");
+D2LUA_OV_CHECK("D2Client.Unreferenced_0047a9f0", ::D2Client::d2lua_ov_850, "n");
+D2LUA_OV_CHECK("D2Client.Unreferenced_0047aa00", ::D2Client::d2lua_ov_851, "n");
+D2LUA_OV_CHECK("D2Client.CLIENT_SetDefaultCharClass", ::D2Client::d2lua_ov_852, "vn");
+D2LUA_OV_CHECK("D2Client.CLIENT_GetDefaultCharClass", ::D2Client::d2lua_ov_853, "n");
+D2LUA_OV_CHECK("D2Client.CLIENT_IsArenaMode", ::D2Client::d2lua_ov_854, "n");
+D2LUA_OV_CHECK("D2Client.Unreferenced_0047aa40", ::D2Client::d2lua_ov_855, "np");
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_859, "vp");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_856, "vp");
 #endif
-D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_860, "vp");
-D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_861, "vp");
-D2LUA_OV_CHECK("D2Client.AUTOMAP_UpdatePartyNamesCallback", ::D2Client::d2lua_ov_862, "vpp");
-D2LUA_OV_CHECK("D2Client.MONUNIQUE_Clt_SpawnPainWormDeathExplosion", ::D2Client::d2lua_ov_863, "vwnn");
-D2LUA_OV_CHECK("D2Client.TRADE_HandleTradeComplete", ::D2Client::d2lua_ov_864, "vnn");
-D2LUA_OV_CHECK("D2Client.D2CLIENT_GetTradeAcceptedFlags", ::D2Client::d2lua_ov_865, "n");
-D2LUA_OV_CHECK("D2Client.D2CLIENT_GetTradePlayerGoldAmount", ::D2Client::d2lua_ov_866, "n");
-D2LUA_OV_CHECK("D2Client.TRADE_SendGoldToPartner", ::D2Client::d2lua_ov_867, "vn");
-D2LUA_OV_CHECK("D2Client.TRADE_IsTradeThrottled", ::D2Client::d2lua_ov_868, "n");
-D2LUA_OV_CHECK("D2Client.SHOP_CleanupAssets", ::D2Client::d2lua_ov_869, "v");
-D2LUA_OV_CHECK("D2Client.NET_D2GS_CLIENT_Handle0x50_QuestSpecial", ::D2Client::d2lua_ov_870, "vp");
-D2LUA_OV_CHECK("D2Client.NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS", ::D2Client::d2lua_ov_871, "vp");
-D2LUA_OV_CHECK("D2Client.Unreferenced_004b92d0", ::D2Client::d2lua_ov_872, "nn");
-D2LUA_OV_CHECK("D2Client.GetQuestAvailabilityByIndex", ::D2Client::d2lua_ov_873, "nnn");
-D2LUA_OV_CHECK("D2Client.thunk_ExitGamePlayCutScene", ::D2Client::d2lua_ov_874, "vp");
-D2LUA_OV_CHECK("D2Client.NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER", ::D2Client::d2lua_ov_875, "vp");
-D2LUA_OV_CHECK("D2Client.TEXT_EmptyCallback", ::D2Client::d2lua_ov_876, "n");
-D2LUA_OV_CHECK("D2Client.TEXT_InitializeTextSystem", ::D2Client::d2lua_ov_877, "v");
-D2LUA_OV_CHECK("D2Client.TEXT_SetUnknownFlag", ::D2Client::d2lua_ov_878, "vp");
-D2LUA_OV_CHECK("D2Client.TEXT_EmptyCallback_Unref_004c2530", ::D2Client::d2lua_ov_879, "n");
-D2LUA_OV_CHECK("D2Client.SOUND_ClearGlobalState", ::D2Client::d2lua_ov_880, "v");
-D2LUA_OV_CHECK("D2Client.DRAW_WORLD_SetWarpFadeTimer", ::D2Client::d2lua_ov_881, "v");
-D2LUA_OV_CHECK("D2Client.dSceneTransitionDraw", ::D2Client::d2lua_ov_882, "v");
-D2LUA_OV_CHECK("D2Client.DRAW_WORLD_ClearWarpFadeTimer", ::D2Client::d2lua_ov_883, "v");
-D2LUA_OV_CHECK("D2Client.CUNITEVENT_DispatchCallbacks", ::D2Client::d2lua_ov_884, "nnwwn");
-D2LUA_OV_CHECK("D2Client.UI_GetDialogLineCount", ::D2Client::d2lua_ov_885, "nn");
-D2LUA_OV_CHECK("D2Client.WARDEN_DecryptBuffer", ::D2Client::d2lua_ov_886, "ppn");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_857, "vp");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_858, "vp");
+D2LUA_OV_CHECK("D2Client.AUTOMAP_UpdatePartyNamesCallback", ::D2Client::d2lua_ov_859, "vpp");
+D2LUA_OV_CHECK("D2Client.MONUNIQUE_Clt_SpawnPainWormDeathExplosion", ::D2Client::d2lua_ov_860, "vwnn");
+D2LUA_OV_CHECK("D2Client.TRADE_HandleTradeComplete", ::D2Client::d2lua_ov_861, "vnn");
+D2LUA_OV_CHECK("D2Client.D2CLIENT_GetTradeAcceptedFlags", ::D2Client::d2lua_ov_862, "n");
+D2LUA_OV_CHECK("D2Client.D2CLIENT_GetTradePlayerGoldAmount", ::D2Client::d2lua_ov_863, "n");
+D2LUA_OV_CHECK("D2Client.TRADE_SendGoldToPartner", ::D2Client::d2lua_ov_864, "vn");
+D2LUA_OV_CHECK("D2Client.TRADE_IsTradeThrottled", ::D2Client::d2lua_ov_865, "n");
+D2LUA_OV_CHECK("D2Client.SHOP_CleanupAssets", ::D2Client::d2lua_ov_866, "v");
+D2LUA_OV_CHECK("D2Client.NET_D2GS_CLIENT_Handle0x50_QuestSpecial", ::D2Client::d2lua_ov_867, "vp");
+D2LUA_OV_CHECK("D2Client.NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS", ::D2Client::d2lua_ov_868, "vp");
+D2LUA_OV_CHECK("D2Client.Unreferenced_004b92d0", ::D2Client::d2lua_ov_869, "nn");
+D2LUA_OV_CHECK("D2Client.GetQuestAvailabilityByIndex", ::D2Client::d2lua_ov_870, "nnn");
+D2LUA_OV_CHECK("D2Client.thunk_ExitGamePlayCutScene", ::D2Client::d2lua_ov_871, "vp");
+D2LUA_OV_CHECK("D2Client.NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER", ::D2Client::d2lua_ov_872, "vp");
+D2LUA_OV_CHECK("D2Client.TEXT_EmptyCallback", ::D2Client::d2lua_ov_873, "n");
+D2LUA_OV_CHECK("D2Client.TEXT_InitializeTextSystem", ::D2Client::d2lua_ov_874, "v");
+D2LUA_OV_CHECK("D2Client.TEXT_SetUnknownFlag", ::D2Client::d2lua_ov_875, "vp");
+D2LUA_OV_CHECK("D2Client.TEXT_EmptyCallback_Unref_004c2530", ::D2Client::d2lua_ov_876, "n");
+D2LUA_OV_CHECK("D2Client.SOUND_ClearGlobalState", ::D2Client::d2lua_ov_877, "v");
+D2LUA_OV_CHECK("D2Client.DRAW_WORLD_SetWarpFadeTimer", ::D2Client::d2lua_ov_878, "v");
+D2LUA_OV_CHECK("D2Client.dSceneTransitionDraw", ::D2Client::d2lua_ov_879, "v");
+D2LUA_OV_CHECK("D2Client.DRAW_WORLD_ClearWarpFadeTimer", ::D2Client::d2lua_ov_880, "v");
+D2LUA_OV_CHECK("D2Client.CUNITEVENT_DispatchCallbacks", ::D2Client::d2lua_ov_881, "nnwwn");
+D2LUA_OV_CHECK("D2Client.UI_GetDialogLineCount", ::D2Client::d2lua_ov_882, "nn");
+D2LUA_OV_CHECK("D2Client.WARDEN_DecryptBuffer", ::D2Client::d2lua_ov_883, "ppn");
 #if !(!defined(_WIN32))
-D2LUA_OV_CHECK("D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_887, "npnpn");
+D2LUA_OV_CHECK("D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_884, "npnpn");
 #endif
-D2LUA_OV_CHECK("D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_888, "vppn");
-D2LUA_OV_CHECK("D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_889, "vwnp");
-D2LUA_OV_CHECK("D2Client.SKILLSASS_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_890, "vwnp");
+D2LUA_OV_CHECK("D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_885, "vppn");
+D2LUA_OV_CHECK("D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_886, "vwnp");
+D2LUA_OV_CHECK("D2Client.SKILLSASS_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_887, "vwnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(794, "D2Client.CMD_AutomapCenterOnPlayer_Unref_0040d530", ::D2Client::d2lua_ov_794, 4, "v", ""),
-    D2LUA_OV(795, "D2Client.TriggerEndGameCongratsExit", ::D2Client::d2lua_ov_795, 4, "v", ""),
-    D2LUA_OV(796, "D2Client.LOADER_RunInsertDiscPopup", ::D2Client::d2lua_ov_796, 4, "n", ""),
-    D2LUA_OV(797, "D2Client.LOADER_PopupGameLoopCallback", ::D2Client::d2lua_ov_797, 4, "nn", ""),
-    D2LUA_OV(798, "D2Client.SKILL_SelectProc_IsSelectableCorpse2", ::D2Client::d2lua_ov_798, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(799, "D2Client.SKILL_SelectProc_IsCorpseValidForRevive", ::D2Client::d2lua_ov_799, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(800, "D2Client.SKILL_SelectProc_CanReviveMonster", ::D2Client::d2lua_ov_800, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(801, "D2Client.SKILL_SelectProc_IsSelectableCorpse", ::D2Client::d2lua_ov_801, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(802, "D2Client.ITEM_IsQuestItem", ::D2Client::d2lua_ov_802, 4, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
-    D2LUA_OV(803, "D2Client.CMD_ToggleCharScreen", ::D2Client::d2lua_ov_803, 4, "v", ""),
-    D2LUA_OV(804, "D2Client.CMD_ToggleInventory", ::D2Client::d2lua_ov_804, 4, "v", ""),
-    D2LUA_OV(805, "D2Client.CMD_TogglePartyScreen", ::D2Client::d2lua_ov_805, 4, "v", ""),
-    D2LUA_OV(806, "D2Client.CMD_ToggleMsgLog", ::D2Client::d2lua_ov_806, 4, "v", ""),
-    D2LUA_OV(807, "D2Client.CMD_ToggleQuestLog", ::D2Client::d2lua_ov_807, 4, "v", ""),
-    D2LUA_OV(808, "D2Client.CMD_ToggleChatBox", ::D2Client::d2lua_ov_808, 4, "v", ""),
-    D2LUA_OV(809, "D2Client.CMD_ToggleAutomap", ::D2Client::d2lua_ov_809, 4, "v", ""),
-    D2LUA_OV(810, "D2Client.CMD_AutomapCenterOnPlayer", ::D2Client::d2lua_ov_810, 4, "v", ""),
-    D2LUA_OV(811, "D2Client.CMD_AutomapCycleFade", ::D2Client::d2lua_ov_811, 4, "v", ""),
-    D2LUA_OV(812, "D2Client.CMD_AutomapToggleParty", ::D2Client::d2lua_ov_812, 4, "v", ""),
-    D2LUA_OV(813, "D2Client.CMD_AutomapTogglePartyNames", ::D2Client::d2lua_ov_813, 4, "v", ""),
-    D2LUA_OV(814, "D2Client.CMD_AutomapToggleLeft", ::D2Client::d2lua_ov_814, 4, "v", ""),
-    D2LUA_OV(815, "D2Client.CMD_ToggleSkillTree", ::D2Client::d2lua_ov_815, 4, "v", ""),
-    D2LUA_OV(816, "D2Client.CMD_ToggleSkillSelect", ::D2Client::d2lua_ov_816, 4, "v", ""),
-    D2LUA_OV(817, "D2Client.CMD_SelectSkillHotkeySlot", ::D2Client::d2lua_ov_817, 4, "vn", ""),
-    D2LUA_OV(818, "D2Client.CMD_ActivateSkillSlot_F1", ::D2Client::d2lua_ov_818, 4, "v", ""),
-    D2LUA_OV(819, "D2Client.CMD_ActivateSkillSlot_F2", ::D2Client::d2lua_ov_819, 4, "v", ""),
-    D2LUA_OV(820, "D2Client.CMD_ActivateSkillSlot_F3", ::D2Client::d2lua_ov_820, 4, "v", ""),
-    D2LUA_OV(821, "D2Client.CMD_ActivateSkillSlot_F4", ::D2Client::d2lua_ov_821, 4, "v", ""),
-    D2LUA_OV(822, "D2Client.CMD_ActivateSkillSlot_F5", ::D2Client::d2lua_ov_822, 4, "v", ""),
-    D2LUA_OV(823, "D2Client.CMD_ActivateSkillSlot_F6", ::D2Client::d2lua_ov_823, 4, "v", ""),
-    D2LUA_OV(824, "D2Client.CMD_ActivateSkillSlot_F7", ::D2Client::d2lua_ov_824, 4, "v", ""),
-    D2LUA_OV(825, "D2Client.CMD_ActivateSkillSlot_F8", ::D2Client::d2lua_ov_825, 4, "v", ""),
-    D2LUA_OV(826, "D2Client.CMD_ActivateSkillSlot_F9", ::D2Client::d2lua_ov_826, 4, "v", ""),
-    D2LUA_OV(827, "D2Client.CMD_ActivateSkillSlot_F10", ::D2Client::d2lua_ov_827, 4, "v", ""),
-    D2LUA_OV(828, "D2Client.CMD_ActivateSkillSlot_F11", ::D2Client::d2lua_ov_828, 4, "v", ""),
-    D2LUA_OV(829, "D2Client.CMD_ActivateSkillSlot_F12", ::D2Client::d2lua_ov_829, 4, "v", ""),
-    D2LUA_OV(830, "D2Client.CMD_ActivateSkillSlot_F13", ::D2Client::d2lua_ov_830, 4, "v", ""),
-    D2LUA_OV(831, "D2Client.CMD_ActivateSkillSlot_F14", ::D2Client::d2lua_ov_831, 4, "v", ""),
-    D2LUA_OV(832, "D2Client.CMD_ActivateSkillSlot_F15", ::D2Client::d2lua_ov_832, 4, "v", ""),
-    D2LUA_OV(833, "D2Client.CMD_ActivateSkillSlot_F16", ::D2Client::d2lua_ov_833, 4, "v", ""),
-    D2LUA_OV(834, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Walk", ::D2Client::d2lua_ov_834, 4, "v", ""),
-    D2LUA_OV(835, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity", ::D2Client::d2lua_ov_835, 4, "v", ""),
-    D2LUA_OV(836, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Run", ::D2Client::d2lua_ov_836, 4, "v", ""),
-    D2LUA_OV(837, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity", ::D2Client::d2lua_ov_837, 4, "v", ""),
-    D2LUA_OV(838, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc", ::D2Client::d2lua_ov_838, 4, "v", ""),
-    D2LUA_OV(839, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity", ::D2Client::d2lua_ov_839, 4, "v", ""),
-    D2LUA_OV(840, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx", ::D2Client::d2lua_ov_840, 4, "v", ""),
-    D2LUA_OV(841, "D2Client.CMD_SetHoldAlt", ::D2Client::d2lua_ov_841, 4, "v", ""),
-    D2LUA_OV(842, "D2Client.CMD_StopRun", ::D2Client::d2lua_ov_842, 4, "v", ""),
-    D2LUA_OV(843, "D2Client.CMD_ClearClickModifier", ::D2Client::d2lua_ov_843, 4, "v", ""),
-    D2LUA_OV(844, "D2Client.CMD_ReleaseHoldAltAndClearSelection", ::D2Client::d2lua_ov_844, 4, "v", ""),
-    D2LUA_OV(845, "D2Client.ClientLight_UpdateRoomLightPulse", ::D2Client::d2lua_ov_845, 4, "v", ""),
-    D2LUA_OV(846, "D2Client.RNG_GetRandomInRangeWithMin", ::D2Client::d2lua_ov_846, 4, "npnn", "uint32_t"),
-    D2LUA_OV(847, "D2Client.CLIENT_IsArenaLevel", ::D2Client::d2lua_ov_847, 4, "n", ""),
-    D2LUA_OV(848, "D2Client.CLIENT_GetArenaFlags", ::D2Client::d2lua_ov_848, 4, "n", ""),
-    D2LUA_OV(849, "D2Client.CLIENT_SetArenaFlags", ::D2Client::d2lua_ov_849, 4, "vn", ""),
-    D2LUA_OV(850, "D2Client.CLIENT_ToggleDefaultActiveFlag", ::D2Client::d2lua_ov_850, 4, "vn", ""),
-    D2LUA_OV(851, "D2Client.ROSTER_GetArenaKillCountGlobal", ::D2Client::d2lua_ov_851, 4, "n", ""),
-    D2LUA_OV(852, "D2Client.Unreferenced_0047a9e0", ::D2Client::d2lua_ov_852, 4, "n", ""),
-    D2LUA_OV(853, "D2Client.Unreferenced_0047a9f0", ::D2Client::d2lua_ov_853, 4, "n", ""),
-    D2LUA_OV(854, "D2Client.Unreferenced_0047aa00", ::D2Client::d2lua_ov_854, 4, "n", ""),
-    D2LUA_OV(855, "D2Client.CLIENT_SetDefaultCharClass", ::D2Client::d2lua_ov_855, 4, "vn", ""),
-    D2LUA_OV(856, "D2Client.CLIENT_GetDefaultCharClass", ::D2Client::d2lua_ov_856, 4, "n", ""),
-    D2LUA_OV(857, "D2Client.CLIENT_IsArenaMode", ::D2Client::d2lua_ov_857, 4, "n", ""),
-    D2LUA_OV(858, "D2Client.Unreferenced_0047aa40", ::D2Client::d2lua_ov_858, 4, "np", "uint16_t"),
+    D2LUA_OV(791, "D2Client.CMD_AutomapCenterOnPlayer_Unref_0040d530", ::D2Client::d2lua_ov_791, 4, "v", ""),
+    D2LUA_OV(792, "D2Client.TriggerEndGameCongratsExit", ::D2Client::d2lua_ov_792, 4, "v", ""),
+    D2LUA_OV(793, "D2Client.LOADER_RunInsertDiscPopup", ::D2Client::d2lua_ov_793, 4, "n", ""),
+    D2LUA_OV(794, "D2Client.LOADER_PopupGameLoopCallback", ::D2Client::d2lua_ov_794, 4, "nn", ""),
+    D2LUA_OV(795, "D2Client.SKILL_SelectProc_IsSelectableCorpse2", ::D2Client::d2lua_ov_795, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(796, "D2Client.SKILL_SelectProc_IsCorpseValidForRevive", ::D2Client::d2lua_ov_796, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(797, "D2Client.SKILL_SelectProc_CanReviveMonster", ::D2Client::d2lua_ov_797, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(798, "D2Client.SKILL_SelectProc_IsSelectableCorpse", ::D2Client::d2lua_ov_798, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(799, "D2Client.ITEM_IsQuestItem", ::D2Client::d2lua_ov_799, 4, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
+    D2LUA_OV(800, "D2Client.CMD_ToggleCharScreen", ::D2Client::d2lua_ov_800, 4, "v", ""),
+    D2LUA_OV(801, "D2Client.CMD_ToggleInventory", ::D2Client::d2lua_ov_801, 4, "v", ""),
+    D2LUA_OV(802, "D2Client.CMD_TogglePartyScreen", ::D2Client::d2lua_ov_802, 4, "v", ""),
+    D2LUA_OV(803, "D2Client.CMD_ToggleMsgLog", ::D2Client::d2lua_ov_803, 4, "v", ""),
+    D2LUA_OV(804, "D2Client.CMD_ToggleQuestLog", ::D2Client::d2lua_ov_804, 4, "v", ""),
+    D2LUA_OV(805, "D2Client.CMD_ToggleChatBox", ::D2Client::d2lua_ov_805, 4, "v", ""),
+    D2LUA_OV(806, "D2Client.CMD_ToggleAutomap", ::D2Client::d2lua_ov_806, 4, "v", ""),
+    D2LUA_OV(807, "D2Client.CMD_AutomapCenterOnPlayer", ::D2Client::d2lua_ov_807, 4, "v", ""),
+    D2LUA_OV(808, "D2Client.CMD_AutomapCycleFade", ::D2Client::d2lua_ov_808, 4, "v", ""),
+    D2LUA_OV(809, "D2Client.CMD_AutomapToggleParty", ::D2Client::d2lua_ov_809, 4, "v", ""),
+    D2LUA_OV(810, "D2Client.CMD_AutomapTogglePartyNames", ::D2Client::d2lua_ov_810, 4, "v", ""),
+    D2LUA_OV(811, "D2Client.CMD_AutomapToggleLeft", ::D2Client::d2lua_ov_811, 4, "v", ""),
+    D2LUA_OV(812, "D2Client.CMD_ToggleSkillTree", ::D2Client::d2lua_ov_812, 4, "v", ""),
+    D2LUA_OV(813, "D2Client.CMD_ToggleSkillSelect", ::D2Client::d2lua_ov_813, 4, "v", ""),
+    D2LUA_OV(814, "D2Client.CMD_SelectSkillHotkeySlot", ::D2Client::d2lua_ov_814, 4, "vn", ""),
+    D2LUA_OV(815, "D2Client.CMD_ActivateSkillSlot_F1", ::D2Client::d2lua_ov_815, 4, "v", ""),
+    D2LUA_OV(816, "D2Client.CMD_ActivateSkillSlot_F2", ::D2Client::d2lua_ov_816, 4, "v", ""),
+    D2LUA_OV(817, "D2Client.CMD_ActivateSkillSlot_F3", ::D2Client::d2lua_ov_817, 4, "v", ""),
+    D2LUA_OV(818, "D2Client.CMD_ActivateSkillSlot_F4", ::D2Client::d2lua_ov_818, 4, "v", ""),
+    D2LUA_OV(819, "D2Client.CMD_ActivateSkillSlot_F5", ::D2Client::d2lua_ov_819, 4, "v", ""),
+    D2LUA_OV(820, "D2Client.CMD_ActivateSkillSlot_F6", ::D2Client::d2lua_ov_820, 4, "v", ""),
+    D2LUA_OV(821, "D2Client.CMD_ActivateSkillSlot_F7", ::D2Client::d2lua_ov_821, 4, "v", ""),
+    D2LUA_OV(822, "D2Client.CMD_ActivateSkillSlot_F8", ::D2Client::d2lua_ov_822, 4, "v", ""),
+    D2LUA_OV(823, "D2Client.CMD_ActivateSkillSlot_F9", ::D2Client::d2lua_ov_823, 4, "v", ""),
+    D2LUA_OV(824, "D2Client.CMD_ActivateSkillSlot_F10", ::D2Client::d2lua_ov_824, 4, "v", ""),
+    D2LUA_OV(825, "D2Client.CMD_ActivateSkillSlot_F11", ::D2Client::d2lua_ov_825, 4, "v", ""),
+    D2LUA_OV(826, "D2Client.CMD_ActivateSkillSlot_F12", ::D2Client::d2lua_ov_826, 4, "v", ""),
+    D2LUA_OV(827, "D2Client.CMD_ActivateSkillSlot_F13", ::D2Client::d2lua_ov_827, 4, "v", ""),
+    D2LUA_OV(828, "D2Client.CMD_ActivateSkillSlot_F14", ::D2Client::d2lua_ov_828, 4, "v", ""),
+    D2LUA_OV(829, "D2Client.CMD_ActivateSkillSlot_F15", ::D2Client::d2lua_ov_829, 4, "v", ""),
+    D2LUA_OV(830, "D2Client.CMD_ActivateSkillSlot_F16", ::D2Client::d2lua_ov_830, 4, "v", ""),
+    D2LUA_OV(831, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Walk", ::D2Client::d2lua_ov_831, 4, "v", ""),
+    D2LUA_OV(832, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity", ::D2Client::d2lua_ov_832, 4, "v", ""),
+    D2LUA_OV(833, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_Run", ::D2Client::d2lua_ov_833, 4, "v", ""),
+    D2LUA_OV(834, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity", ::D2Client::d2lua_ov_834, 4, "v", ""),
+    D2LUA_OV(835, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc", ::D2Client::d2lua_ov_835, 4, "v", ""),
+    D2LUA_OV(836, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity", ::D2Client::d2lua_ov_836, 4, "v", ""),
+    D2LUA_OV(837, "D2Client.thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx", ::D2Client::d2lua_ov_837, 4, "v", ""),
+    D2LUA_OV(838, "D2Client.CMD_SetHoldAlt", ::D2Client::d2lua_ov_838, 4, "v", ""),
+    D2LUA_OV(839, "D2Client.CMD_StopRun", ::D2Client::d2lua_ov_839, 4, "v", ""),
+    D2LUA_OV(840, "D2Client.CMD_ClearClickModifier", ::D2Client::d2lua_ov_840, 4, "v", ""),
+    D2LUA_OV(841, "D2Client.CMD_ReleaseHoldAltAndClearSelection", ::D2Client::d2lua_ov_841, 4, "v", ""),
+    D2LUA_OV(842, "D2Client.ClientLight_UpdateRoomLightPulse", ::D2Client::d2lua_ov_842, 4, "v", ""),
+    D2LUA_OV(843, "D2Client.RNG_GetRandomInRangeWithMin", ::D2Client::d2lua_ov_843, 4, "npnn", "uint32_t"),
+    D2LUA_OV(844, "D2Client.CLIENT_IsArenaLevel", ::D2Client::d2lua_ov_844, 4, "n", ""),
+    D2LUA_OV(845, "D2Client.CLIENT_GetArenaFlags", ::D2Client::d2lua_ov_845, 4, "n", ""),
+    D2LUA_OV(846, "D2Client.CLIENT_SetArenaFlags", ::D2Client::d2lua_ov_846, 4, "vn", ""),
+    D2LUA_OV(847, "D2Client.CLIENT_ToggleDefaultActiveFlag", ::D2Client::d2lua_ov_847, 4, "vn", ""),
+    D2LUA_OV(848, "D2Client.ROSTER_GetArenaKillCountGlobal", ::D2Client::d2lua_ov_848, 4, "n", ""),
+    D2LUA_OV(849, "D2Client.Unreferenced_0047a9e0", ::D2Client::d2lua_ov_849, 4, "n", ""),
+    D2LUA_OV(850, "D2Client.Unreferenced_0047a9f0", ::D2Client::d2lua_ov_850, 4, "n", ""),
+    D2LUA_OV(851, "D2Client.Unreferenced_0047aa00", ::D2Client::d2lua_ov_851, 4, "n", ""),
+    D2LUA_OV(852, "D2Client.CLIENT_SetDefaultCharClass", ::D2Client::d2lua_ov_852, 4, "vn", ""),
+    D2LUA_OV(853, "D2Client.CLIENT_GetDefaultCharClass", ::D2Client::d2lua_ov_853, 4, "n", ""),
+    D2LUA_OV(854, "D2Client.CLIENT_IsArenaMode", ::D2Client::d2lua_ov_854, 4, "n", ""),
+    D2LUA_OV(855, "D2Client.Unreferenced_0047aa40", ::D2Client::d2lua_ov_855, 4, "np", "uint16_t"),
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(859, "D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_859, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(856, "D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_856, 4, "vp", "D2UIMouseMsgStrc"),
 #endif
-    D2LUA_OV(860, "D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_860, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(861, "D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_861, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(862, "D2Client.AUTOMAP_UpdatePartyNamesCallback", ::D2Client::d2lua_ov_862, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(863, "D2Client.MONUNIQUE_Clt_SpawnPainWormDeathExplosion", ::D2Client::d2lua_ov_863, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(864, "D2Client.TRADE_HandleTradeComplete", ::D2Client::d2lua_ov_864, 4, "vnn", ""),
-    D2LUA_OV(865, "D2Client.D2CLIENT_GetTradeAcceptedFlags", ::D2Client::d2lua_ov_865, 4, "n", ""),
-    D2LUA_OV(866, "D2Client.D2CLIENT_GetTradePlayerGoldAmount", ::D2Client::d2lua_ov_866, 4, "n", ""),
-    D2LUA_OV(867, "D2Client.TRADE_SendGoldToPartner", ::D2Client::d2lua_ov_867, 4, "vn", ""),
-    D2LUA_OV(868, "D2Client.TRADE_IsTradeThrottled", ::D2Client::d2lua_ov_868, 4, "n", ""),
-    D2LUA_OV(869, "D2Client.SHOP_CleanupAssets", ::D2Client::d2lua_ov_869, 4, "v", ""),
-    D2LUA_OV(870, "D2Client.NET_D2GS_CLIENT_Handle0x50_QuestSpecial", ::D2Client::d2lua_ov_870, 4, "vp", "D2GSPacketSrv0x50"),
-    D2LUA_OV(871, "D2Client.NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS", ::D2Client::d2lua_ov_871, 4, "vp", "char"),
-    D2LUA_OV(872, "D2Client.Unreferenced_004b92d0", ::D2Client::d2lua_ov_872, 4, "nn", ""),
-    D2LUA_OV(873, "D2Client.GetQuestAvailabilityByIndex", ::D2Client::d2lua_ov_873, 4, "nnn", ""),
-    D2LUA_OV(874, "D2Client.thunk_ExitGamePlayCutScene", ::D2Client::d2lua_ov_874, 4, "vp", "uint8_t"),
-    D2LUA_OV(875, "D2Client.NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER", ::D2Client::d2lua_ov_875, 4, "vp", "char"),
-    D2LUA_OV(876, "D2Client.TEXT_EmptyCallback", ::D2Client::d2lua_ov_876, 4, "n", ""),
-    D2LUA_OV(877, "D2Client.TEXT_InitializeTextSystem", ::D2Client::d2lua_ov_877, 4, "v", ""),
-    D2LUA_OV(878, "D2Client.TEXT_SetUnknownFlag", ::D2Client::d2lua_ov_878, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(879, "D2Client.TEXT_EmptyCallback_Unref_004c2530", ::D2Client::d2lua_ov_879, 4, "n", ""),
-    D2LUA_OV(880, "D2Client.SOUND_ClearGlobalState", ::D2Client::d2lua_ov_880, 4, "v", ""),
-    D2LUA_OV(881, "D2Client.DRAW_WORLD_SetWarpFadeTimer", ::D2Client::d2lua_ov_881, 4, "v", ""),
-    D2LUA_OV(882, "D2Client.dSceneTransitionDraw", ::D2Client::d2lua_ov_882, 4, "v", ""),
-    D2LUA_OV(883, "D2Client.DRAW_WORLD_ClearWarpFadeTimer", ::D2Client::d2lua_ov_883, 4, "v", ""),
-    D2LUA_OV(884, "D2Client.CUNITEVENT_DispatchCallbacks", ::D2Client::d2lua_ov_884, 4, "nnwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(885, "D2Client.UI_GetDialogLineCount", ::D2Client::d2lua_ov_885, 4, "nn", ""),
-    D2LUA_OV(886, "D2Client.WARDEN_DecryptBuffer", ::D2Client::d2lua_ov_886, 4, "ppn", "pfnWardenCreateInterface|D2WardenModuleStrc"),
+    D2LUA_OV(857, "D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_857, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(858, "D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_858, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(859, "D2Client.AUTOMAP_UpdatePartyNamesCallback", ::D2Client::d2lua_ov_859, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(860, "D2Client.MONUNIQUE_Clt_SpawnPainWormDeathExplosion", ::D2Client::d2lua_ov_860, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(861, "D2Client.TRADE_HandleTradeComplete", ::D2Client::d2lua_ov_861, 4, "vnn", ""),
+    D2LUA_OV(862, "D2Client.D2CLIENT_GetTradeAcceptedFlags", ::D2Client::d2lua_ov_862, 4, "n", ""),
+    D2LUA_OV(863, "D2Client.D2CLIENT_GetTradePlayerGoldAmount", ::D2Client::d2lua_ov_863, 4, "n", ""),
+    D2LUA_OV(864, "D2Client.TRADE_SendGoldToPartner", ::D2Client::d2lua_ov_864, 4, "vn", ""),
+    D2LUA_OV(865, "D2Client.TRADE_IsTradeThrottled", ::D2Client::d2lua_ov_865, 4, "n", ""),
+    D2LUA_OV(866, "D2Client.SHOP_CleanupAssets", ::D2Client::d2lua_ov_866, 4, "v", ""),
+    D2LUA_OV(867, "D2Client.NET_D2GS_CLIENT_Handle0x50_QuestSpecial", ::D2Client::d2lua_ov_867, 4, "vp", "D2GSPacketSrv0x50"),
+    D2LUA_OV(868, "D2Client.NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS", ::D2Client::d2lua_ov_868, 4, "vp", "char"),
+    D2LUA_OV(869, "D2Client.Unreferenced_004b92d0", ::D2Client::d2lua_ov_869, 4, "nn", ""),
+    D2LUA_OV(870, "D2Client.GetQuestAvailabilityByIndex", ::D2Client::d2lua_ov_870, 4, "nnn", ""),
+    D2LUA_OV(871, "D2Client.thunk_ExitGamePlayCutScene", ::D2Client::d2lua_ov_871, 4, "vp", "uint8_t"),
+    D2LUA_OV(872, "D2Client.NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER", ::D2Client::d2lua_ov_872, 4, "vp", "char"),
+    D2LUA_OV(873, "D2Client.TEXT_EmptyCallback", ::D2Client::d2lua_ov_873, 4, "n", ""),
+    D2LUA_OV(874, "D2Client.TEXT_InitializeTextSystem", ::D2Client::d2lua_ov_874, 4, "v", ""),
+    D2LUA_OV(875, "D2Client.TEXT_SetUnknownFlag", ::D2Client::d2lua_ov_875, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(876, "D2Client.TEXT_EmptyCallback_Unref_004c2530", ::D2Client::d2lua_ov_876, 4, "n", ""),
+    D2LUA_OV(877, "D2Client.SOUND_ClearGlobalState", ::D2Client::d2lua_ov_877, 4, "v", ""),
+    D2LUA_OV(878, "D2Client.DRAW_WORLD_SetWarpFadeTimer", ::D2Client::d2lua_ov_878, 4, "v", ""),
+    D2LUA_OV(879, "D2Client.dSceneTransitionDraw", ::D2Client::d2lua_ov_879, 4, "v", ""),
+    D2LUA_OV(880, "D2Client.DRAW_WORLD_ClearWarpFadeTimer", ::D2Client::d2lua_ov_880, 4, "v", ""),
+    D2LUA_OV(881, "D2Client.CUNITEVENT_DispatchCallbacks", ::D2Client::d2lua_ov_881, 4, "nnwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(882, "D2Client.UI_GetDialogLineCount", ::D2Client::d2lua_ov_882, 4, "nn", ""),
+    D2LUA_OV(883, "D2Client.WARDEN_DecryptBuffer", ::D2Client::d2lua_ov_883, 4, "ppn", "pfnWardenCreateInterface|D2WardenModuleStrc"),
 #if !(!defined(_WIN32))
-    D2LUA_OV(887, "D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_887, 4, "npnpn", "D2WardenModuleStrc|uint32_t"),
+    D2LUA_OV(884, "D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_884, 4, "npnpn", "D2WardenModuleStrc|uint32_t"),
 #endif
-    D2LUA_OV(888, "D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_888, 4, "vppn", "D2RC4StateStrc|uint8_t"),
-    D2LUA_OV(889, "D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_889, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(890, "D2Client.SKILLSASS_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_890, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(885, "D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_885, 4, "vppn", "D2RC4StateStrc|uint8_t"),
+    D2LUA_OV(886, "D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_886, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(887, "D2Client.SKILLSASS_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_887, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_D2ClientRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

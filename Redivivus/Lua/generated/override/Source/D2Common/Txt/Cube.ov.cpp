@@ -4,102 +4,102 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6683 = &FIELDTBLS_FreePlayerData_STUB_Unref_006429d0; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6684 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648370; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6685 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648380; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6686 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648430; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6687 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648440; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6688 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648450; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6689 = &FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6690 = &FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6691 = &TXT_GetCharTemplateTxtRecordCount; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6692 = &CUBE_PadItemCodeString; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6693 = &CUBE_TokenizeAndParseInt; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6694 = &CUBE_ParseInputItem; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6695 = &CUBE_ParseOutputItem; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6696 = &CUBE_ParseInputItemField; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6697 = &CUBE_ParseOutputItemField; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6698 = &DATATBLS_LinkerItemStatCost; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6699 = &CUBE_LoadCubeMainTable; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6700 = &CUBE_FreeCubeMainTable; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6701 = &CUBE_GetRecipeByIndex; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6702 = &CUBE_GetRecipeCount; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6703 = &nullsub_Unref_0066a210; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6704 = static_cast<void (__stdcall *)(D2UnitStrc *, uint32_t)>(&nullsub); }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6705 = &FIELDTBLS_AllocPlayerData_NoOp; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6706 = &FIELDTBLS_FreePlayerData_STUB; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6707 = &FIELDTBLS_InitTxtFiles_NoOp; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6708 = &FIELDTBLS_FreeTables_NoOp; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6709 = &FIELDTBLS_Unused_HaltLine101; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6710 = &FIELDTBLS_GetFieldDataTableWidth; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6711 = &FIELDTBLS_GetFieldDataTableHeight; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6712 = &FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0; }
-namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6713 = &CUBE_PadItemCodeString_Unref_006bcd50; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6677 = &FIELDTBLS_FreePlayerData_STUB_Unref_006429d0; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6678 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648370; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6679 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648380; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6680 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648430; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6681 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648440; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6682 = &FIELDTBLS_FreePlayerData_STUB_Unref_00648450; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6683 = &FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6684 = &FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6685 = &TXT_GetCharTemplateTxtRecordCount; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6686 = &CUBE_PadItemCodeString; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6687 = &CUBE_TokenizeAndParseInt; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6688 = &CUBE_ParseInputItem; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6689 = &CUBE_ParseOutputItem; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6690 = &CUBE_ParseInputItemField; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6691 = &CUBE_ParseOutputItemField; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6692 = &DATATBLS_LinkerItemStatCost; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6693 = &CUBE_LoadCubeMainTable; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6694 = &CUBE_FreeCubeMainTable; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6695 = &CUBE_GetRecipeByIndex; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6696 = &CUBE_GetRecipeCount; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6697 = &nullsub_Unref_0066a210; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6698 = static_cast<void (__stdcall *)(D2UnitStrc *, uint32_t)>(&nullsub); }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6699 = &FIELDTBLS_AllocPlayerData_NoOp; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6700 = &FIELDTBLS_FreePlayerData_STUB; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6701 = &FIELDTBLS_InitTxtFiles_NoOp; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6702 = &FIELDTBLS_FreeTables_NoOp; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6703 = &FIELDTBLS_Unused_HaltLine101; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6704 = &FIELDTBLS_GetFieldDataTableWidth; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6705 = &FIELDTBLS_GetFieldDataTableHeight; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6706 = &FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0; }
+namespace D2Common::Txt::Cube { constexpr auto d2lua_ov_6707 = &CUBE_PadItemCodeString_Unref_006bcd50; }
 
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_006429d0", ::D2Common::Txt::Cube::d2lua_ov_6683, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648370", ::D2Common::Txt::Cube::d2lua_ov_6684, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648380", ::D2Common::Txt::Cube::d2lua_ov_6685, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648430", ::D2Common::Txt::Cube::d2lua_ov_6686, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648440", ::D2Common::Txt::Cube::d2lua_ov_6687, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648450", ::D2Common::Txt::Cube::d2lua_ov_6688, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0", ::D2Common::Txt::Cube::d2lua_ov_6689, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740", ::D2Common::Txt::Cube::d2lua_ov_6690, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.TXT_GetCharTemplateTxtRecordCount", ::D2Common::Txt::Cube::d2lua_ov_6691, "n");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_PadItemCodeString", ::D2Common::Txt::Cube::d2lua_ov_6692, "vpp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_TokenizeAndParseInt", ::D2Common::Txt::Cube::d2lua_ov_6693, "npp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6694, "npp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6695, "npp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItemField", ::D2Common::Txt::Cube::d2lua_ov_6696, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItemField", ::D2Common::Txt::Cube::d2lua_ov_6697, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.DATATBLS_LinkerItemStatCost", ::D2Common::Txt::Cube::d2lua_ov_6698, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_LoadCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6699, "vp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_FreeCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6700, "v");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_GetRecipeByIndex", ::D2Common::Txt::Cube::d2lua_ov_6701, "pn");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_GetRecipeCount", ::D2Common::Txt::Cube::d2lua_ov_6702, "n");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.nullsub_Unref_0066a210", ::D2Common::Txt::Cube::d2lua_ov_6703, "vwn");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.nullsub", ::D2Common::Txt::Cube::d2lua_ov_6704, "vwn");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6705, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB", ::D2Common::Txt::Cube::d2lua_ov_6706, "vw");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_InitTxtFiles_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6707, "vp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6708, "v");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_Unused_HaltLine101", ::D2Common::Txt::Cube::d2lua_ov_6709, "v");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableWidth", ::D2Common::Txt::Cube::d2lua_ov_6710, "n");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableHeight", ::D2Common::Txt::Cube::d2lua_ov_6711, "n");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0", ::D2Common::Txt::Cube::d2lua_ov_6712, "v");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_PadItemCodeString_Unref_006bcd50", ::D2Common::Txt::Cube::d2lua_ov_6713, "vpp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_006429d0", ::D2Common::Txt::Cube::d2lua_ov_6677, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648370", ::D2Common::Txt::Cube::d2lua_ov_6678, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648380", ::D2Common::Txt::Cube::d2lua_ov_6679, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648430", ::D2Common::Txt::Cube::d2lua_ov_6680, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648440", ::D2Common::Txt::Cube::d2lua_ov_6681, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648450", ::D2Common::Txt::Cube::d2lua_ov_6682, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0", ::D2Common::Txt::Cube::d2lua_ov_6683, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740", ::D2Common::Txt::Cube::d2lua_ov_6684, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.TXT_GetCharTemplateTxtRecordCount", ::D2Common::Txt::Cube::d2lua_ov_6685, "n");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_PadItemCodeString", ::D2Common::Txt::Cube::d2lua_ov_6686, "vpp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_TokenizeAndParseInt", ::D2Common::Txt::Cube::d2lua_ov_6687, "npp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6688, "npp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6689, "npp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItemField", ::D2Common::Txt::Cube::d2lua_ov_6690, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItemField", ::D2Common::Txt::Cube::d2lua_ov_6691, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.DATATBLS_LinkerItemStatCost", ::D2Common::Txt::Cube::d2lua_ov_6692, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_LoadCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6693, "vp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_FreeCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6694, "v");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_GetRecipeByIndex", ::D2Common::Txt::Cube::d2lua_ov_6695, "pn");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_GetRecipeCount", ::D2Common::Txt::Cube::d2lua_ov_6696, "n");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.nullsub_Unref_0066a210", ::D2Common::Txt::Cube::d2lua_ov_6697, "vwn");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.nullsub", ::D2Common::Txt::Cube::d2lua_ov_6698, "vwn");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6699, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB", ::D2Common::Txt::Cube::d2lua_ov_6700, "vw");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_InitTxtFiles_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6701, "vp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6702, "v");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_Unused_HaltLine101", ::D2Common::Txt::Cube::d2lua_ov_6703, "v");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableWidth", ::D2Common::Txt::Cube::d2lua_ov_6704, "n");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableHeight", ::D2Common::Txt::Cube::d2lua_ov_6705, "n");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0", ::D2Common::Txt::Cube::d2lua_ov_6706, "v");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_PadItemCodeString_Unref_006bcd50", ::D2Common::Txt::Cube::d2lua_ov_6707, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6683, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_006429d0", ::D2Common::Txt::Cube::d2lua_ov_6683, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6684, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648370", ::D2Common::Txt::Cube::d2lua_ov_6684, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6685, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648380", ::D2Common::Txt::Cube::d2lua_ov_6685, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6686, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648430", ::D2Common::Txt::Cube::d2lua_ov_6686, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6687, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648440", ::D2Common::Txt::Cube::d2lua_ov_6687, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6688, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648450", ::D2Common::Txt::Cube::d2lua_ov_6688, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6689, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0", ::D2Common::Txt::Cube::d2lua_ov_6689, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6690, "D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740", ::D2Common::Txt::Cube::d2lua_ov_6690, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6691, "D2Common.Txt.Cube.TXT_GetCharTemplateTxtRecordCount", ::D2Common::Txt::Cube::d2lua_ov_6691, 6, "n", ""),
-    D2LUA_OV(6692, "D2Common.Txt.Cube.CUBE_PadItemCodeString", ::D2Common::Txt::Cube::d2lua_ov_6692, 6, "vpp", "char|char"),
-    D2LUA_OV(6693, "D2Common.Txt.Cube.CUBE_TokenizeAndParseInt", ::D2Common::Txt::Cube::d2lua_ov_6693, 6, "npp", "char|char"),
-    D2LUA_OV(6694, "D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6694, 6, "npp", "char|D2CubeInputStrc"),
-    D2LUA_OV(6695, "D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6695, 6, "npp", "D2CubeOutputStrc|char"),
-    D2LUA_OV(6696, "D2Common.Txt.Cube.CUBE_ParseInputItemField", ::D2Common::Txt::Cube::d2lua_ov_6696, 6, "vppnnnn", "char|D2CubeMainTxt"),
-    D2LUA_OV(6697, "D2Common.Txt.Cube.CUBE_ParseOutputItemField", ::D2Common::Txt::Cube::d2lua_ov_6697, 6, "vppnnnn", "char|D2CubeMainTxt"),
-    D2LUA_OV(6698, "D2Common.Txt.Cube.DATATBLS_LinkerItemStatCost", ::D2Common::Txt::Cube::d2lua_ov_6698, 6, "vppnnnn", "char|int32_t"),
-    D2LUA_OV(6699, "D2Common.Txt.Cube.CUBE_LoadCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6699, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(6700, "D2Common.Txt.Cube.CUBE_FreeCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6700, 6, "v", ""),
-    D2LUA_OV(6701, "D2Common.Txt.Cube.CUBE_GetRecipeByIndex", ::D2Common::Txt::Cube::d2lua_ov_6701, 6, "pn", "D2CubeMainTxt"),
-    D2LUA_OV(6702, "D2Common.Txt.Cube.CUBE_GetRecipeCount", ::D2Common::Txt::Cube::d2lua_ov_6702, 6, "n", ""),
-    D2LUA_OV(6703, "D2Common.Txt.Cube.nullsub_Unref_0066a210", ::D2Common::Txt::Cube::d2lua_ov_6703, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6704, "D2Common.Txt.Cube.nullsub", ::D2Common::Txt::Cube::d2lua_ov_6704, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6705, "D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6705, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6706, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB", ::D2Common::Txt::Cube::d2lua_ov_6706, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6707, "D2Common.Txt.Cube.FIELDTBLS_InitTxtFiles_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6707, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(6708, "D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6708, 6, "v", ""),
-    D2LUA_OV(6709, "D2Common.Txt.Cube.FIELDTBLS_Unused_HaltLine101", ::D2Common::Txt::Cube::d2lua_ov_6709, 6, "v", ""),
-    D2LUA_OV(6710, "D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableWidth", ::D2Common::Txt::Cube::d2lua_ov_6710, 6, "n", ""),
-    D2LUA_OV(6711, "D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableHeight", ::D2Common::Txt::Cube::d2lua_ov_6711, 6, "n", ""),
-    D2LUA_OV(6712, "D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0", ::D2Common::Txt::Cube::d2lua_ov_6712, 6, "v", ""),
-    D2LUA_OV(6713, "D2Common.Txt.Cube.CUBE_PadItemCodeString_Unref_006bcd50", ::D2Common::Txt::Cube::d2lua_ov_6713, 6, "vpp", "char|char"),
+    D2LUA_OV(6677, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_006429d0", ::D2Common::Txt::Cube::d2lua_ov_6677, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6678, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648370", ::D2Common::Txt::Cube::d2lua_ov_6678, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6679, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648380", ::D2Common::Txt::Cube::d2lua_ov_6679, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6680, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648430", ::D2Common::Txt::Cube::d2lua_ov_6680, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6681, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648440", ::D2Common::Txt::Cube::d2lua_ov_6681, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6682, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00648450", ::D2Common::Txt::Cube::d2lua_ov_6682, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6683, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0", ::D2Common::Txt::Cube::d2lua_ov_6683, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6684, "D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740", ::D2Common::Txt::Cube::d2lua_ov_6684, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6685, "D2Common.Txt.Cube.TXT_GetCharTemplateTxtRecordCount", ::D2Common::Txt::Cube::d2lua_ov_6685, 6, "n", ""),
+    D2LUA_OV(6686, "D2Common.Txt.Cube.CUBE_PadItemCodeString", ::D2Common::Txt::Cube::d2lua_ov_6686, 6, "vpp", "char|char"),
+    D2LUA_OV(6687, "D2Common.Txt.Cube.CUBE_TokenizeAndParseInt", ::D2Common::Txt::Cube::d2lua_ov_6687, 6, "npp", "char|char"),
+    D2LUA_OV(6688, "D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6688, 6, "npp", "char|D2CubeInputStrc"),
+    D2LUA_OV(6689, "D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6689, 6, "npp", "D2CubeOutputStrc|char"),
+    D2LUA_OV(6690, "D2Common.Txt.Cube.CUBE_ParseInputItemField", ::D2Common::Txt::Cube::d2lua_ov_6690, 6, "vppnnnn", "char|D2CubeMainTxt"),
+    D2LUA_OV(6691, "D2Common.Txt.Cube.CUBE_ParseOutputItemField", ::D2Common::Txt::Cube::d2lua_ov_6691, 6, "vppnnnn", "char|D2CubeMainTxt"),
+    D2LUA_OV(6692, "D2Common.Txt.Cube.DATATBLS_LinkerItemStatCost", ::D2Common::Txt::Cube::d2lua_ov_6692, 6, "vppnnnn", "char|int32_t"),
+    D2LUA_OV(6693, "D2Common.Txt.Cube.CUBE_LoadCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6693, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(6694, "D2Common.Txt.Cube.CUBE_FreeCubeMainTable", ::D2Common::Txt::Cube::d2lua_ov_6694, 6, "v", ""),
+    D2LUA_OV(6695, "D2Common.Txt.Cube.CUBE_GetRecipeByIndex", ::D2Common::Txt::Cube::d2lua_ov_6695, 6, "pn", "D2CubeMainTxt"),
+    D2LUA_OV(6696, "D2Common.Txt.Cube.CUBE_GetRecipeCount", ::D2Common::Txt::Cube::d2lua_ov_6696, 6, "n", ""),
+    D2LUA_OV(6697, "D2Common.Txt.Cube.nullsub_Unref_0066a210", ::D2Common::Txt::Cube::d2lua_ov_6697, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6698, "D2Common.Txt.Cube.nullsub", ::D2Common::Txt::Cube::d2lua_ov_6698, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6699, "D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6699, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6700, "D2Common.Txt.Cube.FIELDTBLS_FreePlayerData_STUB", ::D2Common::Txt::Cube::d2lua_ov_6700, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6701, "D2Common.Txt.Cube.FIELDTBLS_InitTxtFiles_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6701, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(6702, "D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp", ::D2Common::Txt::Cube::d2lua_ov_6702, 6, "v", ""),
+    D2LUA_OV(6703, "D2Common.Txt.Cube.FIELDTBLS_Unused_HaltLine101", ::D2Common::Txt::Cube::d2lua_ov_6703, 6, "v", ""),
+    D2LUA_OV(6704, "D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableWidth", ::D2Common::Txt::Cube::d2lua_ov_6704, 6, "n", ""),
+    D2LUA_OV(6705, "D2Common.Txt.Cube.FIELDTBLS_GetFieldDataTableHeight", ::D2Common::Txt::Cube::d2lua_ov_6705, 6, "n", ""),
+    D2LUA_OV(6706, "D2Common.Txt.Cube.FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0", ::D2Common::Txt::Cube::d2lua_ov_6706, 6, "v", ""),
+    D2LUA_OV(6707, "D2Common.Txt.Cube.CUBE_PadItemCodeString_Unref_006bcd50", ::D2Common::Txt::Cube::d2lua_ov_6707, 6, "vpp", "char|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Txt_Cube = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

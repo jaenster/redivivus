@@ -4,147 +4,147 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4235 = &DIALOG_FreeNpcInteractionDialog; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4236 = &OBJECT_SetLightRGB; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4237 = &OBJECT_CheckAutoLight; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4238 = &AllocObjectData; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4239 = &OBJECT_AddVisualOverlay; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4240 = &FreeObjectData; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4241 = &OBJECT_ToggleDoorState; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4242 = &OBJECT_AnimateDoorTransition; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4243 = &OBJECT_UpdateAnimation; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4244 = &OBJECT_HandlePortalOpen; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4245 = &OBJECT_UpdateModeAndProperties; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4246 = &OBJECT_ShrineGloaming_ReversePlayerName; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4247 = &OBJECT_SpawnFireballGrid; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4248 = &OBJECT_SpawnExplosivePotionGrid; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4249 = &OBJECT_SpawnChokingGasGrid; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4250 = &OBJECT_UpdateShrineOverlay; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4251 = &OBJECT_PlayShrineSound; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4252 = &OBJECT_DispatchShrineServerActivate; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4253 = &OBJECT_DispatchShrineClientFunc; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4254 = &SetShrineTextInfo; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4255 = &ObjectMessage; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4256 = &OBJECT_ClientFn_PeriodicOperate; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4257 = &OBJECT_ClientFn_PeriodicOperateWithSound; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4258 = &OBJECT_ClientFn_TimedSpecial1_7to12s; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4259 = &OBJECT_ClientFn_TimedSpecial1Or2_23to33s; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4260 = &OBJECT_ClientFn_TimedSpecial1_20to30s; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4261 = &OBJECT_ClientFn_OperateCycle_10s; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4262 = &OBJECT_ClientFn_Nop_0B; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4263 = &OBJECT_ClientFn_OperateCycle_3s; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4264 = &OBJECT_ClientFn_Nop_01; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4265 = &OBJECT_ClientFn_RemoveWhenPlayerFar; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4266 = &OBJECT_ClientFn_PlayActBossCinematic; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4267 = &OBJECT_ClientFn_RiteOfPassageAncients; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4268 = &OBJECT_ClientFn_PlayLevelUpCinematic; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4269 = &OBJECT_ClientFn_AutoLightPulse; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4270 = &OBJECT_ClientFn_NeutralModeOverlay; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4271 = &OBJECT_ClientFn_ZooKeeper; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4272 = &OBJECT_ClientFn_OperateToOpened; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4273 = &OBJECT_ClientFn_Zoo; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4274 = &OBJECT_ExecuteClientFunction; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4275 = &WAYPOINT_HandleActivation; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4276 = &OBJECT_GetOwnerName; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4277 = &SetObjectDataOwnerName; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4278 = &OBJECT_UpdateAndExecuteClient; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4279 = &TEXT_InitializeMessageLog; }
-namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4280 = &TEXT_CleanupMessageLog; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4232 = &DIALOG_FreeNpcInteractionDialog; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4233 = &OBJECT_SetLightRGB; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4234 = &OBJECT_CheckAutoLight; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4235 = &AllocObjectData; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4236 = &OBJECT_AddVisualOverlay; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4237 = &FreeObjectData; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4238 = &OBJECT_ToggleDoorState; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4239 = &OBJECT_AnimateDoorTransition; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4240 = &OBJECT_UpdateAnimation; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4241 = &OBJECT_HandlePortalOpen; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4242 = &OBJECT_UpdateModeAndProperties; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4243 = &OBJECT_ShrineGloaming_ReversePlayerName; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4244 = &OBJECT_SpawnFireballGrid; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4245 = &OBJECT_SpawnExplosivePotionGrid; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4246 = &OBJECT_SpawnChokingGasGrid; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4247 = &OBJECT_UpdateShrineOverlay; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4248 = &OBJECT_PlayShrineSound; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4249 = &OBJECT_DispatchShrineServerActivate; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4250 = &OBJECT_DispatchShrineClientFunc; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4251 = &SetShrineTextInfo; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4252 = &ObjectMessage; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4253 = &OBJECT_ClientFn_PeriodicOperate; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4254 = &OBJECT_ClientFn_PeriodicOperateWithSound; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4255 = &OBJECT_ClientFn_TimedSpecial1_7to12s; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4256 = &OBJECT_ClientFn_TimedSpecial1Or2_23to33s; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4257 = &OBJECT_ClientFn_TimedSpecial1_20to30s; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4258 = &OBJECT_ClientFn_OperateCycle_10s; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4259 = &OBJECT_ClientFn_Nop_0B; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4260 = &OBJECT_ClientFn_OperateCycle_3s; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4261 = &OBJECT_ClientFn_Nop_01; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4262 = &OBJECT_ClientFn_RemoveWhenPlayerFar; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4263 = &OBJECT_ClientFn_PlayActBossCinematic; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4264 = &OBJECT_ClientFn_RiteOfPassageAncients; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4265 = &OBJECT_ClientFn_PlayLevelUpCinematic; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4266 = &OBJECT_ClientFn_AutoLightPulse; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4267 = &OBJECT_ClientFn_NeutralModeOverlay; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4268 = &OBJECT_ClientFn_ZooKeeper; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4269 = &OBJECT_ClientFn_OperateToOpened; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4270 = &OBJECT_ClientFn_Zoo; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4271 = &OBJECT_ExecuteClientFunction; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4272 = &WAYPOINT_HandleActivation; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4273 = &OBJECT_GetOwnerName; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4274 = &SetObjectDataOwnerName; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4275 = &OBJECT_UpdateAndExecuteClient; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4276 = &TEXT_InitializeMessageLog; }
+namespace D2Client::UNIT::Object { constexpr auto d2lua_ov_4277 = &TEXT_CleanupMessageLog; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Object.DIALOG_FreeNpcInteractionDialog", ::D2Client::UNIT::Object::d2lua_ov_4235, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SetLightRGB", ::D2Client::UNIT::Object::d2lua_ov_4236, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_CheckAutoLight", ::D2Client::UNIT::Object::d2lua_ov_4237, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.AllocObjectData", ::D2Client::UNIT::Object::d2lua_ov_4238, "vwpnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_AddVisualOverlay", ::D2Client::UNIT::Object::d2lua_ov_4239, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.FreeObjectData", ::D2Client::UNIT::Object::d2lua_ov_4240, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ToggleDoorState", ::D2Client::UNIT::Object::d2lua_ov_4241, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_AnimateDoorTransition", ::D2Client::UNIT::Object::d2lua_ov_4242, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateAnimation", ::D2Client::UNIT::Object::d2lua_ov_4243, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_HandlePortalOpen", ::D2Client::UNIT::Object::d2lua_ov_4244, "vnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateModeAndProperties", ::D2Client::UNIT::Object::d2lua_ov_4245, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ShrineGloaming_ReversePlayerName", ::D2Client::UNIT::Object::d2lua_ov_4246, "vwwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SpawnFireballGrid", ::D2Client::UNIT::Object::d2lua_ov_4247, "vwwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SpawnExplosivePotionGrid", ::D2Client::UNIT::Object::d2lua_ov_4248, "vwwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SpawnChokingGasGrid", ::D2Client::UNIT::Object::d2lua_ov_4249, "vwwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateShrineOverlay", ::D2Client::UNIT::Object::d2lua_ov_4250, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_PlayShrineSound", ::D2Client::UNIT::Object::d2lua_ov_4251, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_DispatchShrineServerActivate", ::D2Client::UNIT::Object::d2lua_ov_4252, "vpw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_DispatchShrineClientFunc", ::D2Client::UNIT::Object::d2lua_ov_4253, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.SetShrineTextInfo", ::D2Client::UNIT::Object::d2lua_ov_4254, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.ObjectMessage", ::D2Client::UNIT::Object::d2lua_ov_4255, "vnwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperate", ::D2Client::UNIT::Object::d2lua_ov_4256, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperateWithSound", ::D2Client::UNIT::Object::d2lua_ov_4257, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_7to12s", ::D2Client::UNIT::Object::d2lua_ov_4258, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1Or2_23to33s", ::D2Client::UNIT::Object::d2lua_ov_4259, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_20to30s", ::D2Client::UNIT::Object::d2lua_ov_4260, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_10s", ::D2Client::UNIT::Object::d2lua_ov_4261, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_Nop_0B", ::D2Client::UNIT::Object::d2lua_ov_4262, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_3s", ::D2Client::UNIT::Object::d2lua_ov_4263, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_Nop_01", ::D2Client::UNIT::Object::d2lua_ov_4264, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_RemoveWhenPlayerFar", ::D2Client::UNIT::Object::d2lua_ov_4265, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PlayActBossCinematic", ::D2Client::UNIT::Object::d2lua_ov_4266, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_RiteOfPassageAncients", ::D2Client::UNIT::Object::d2lua_ov_4267, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PlayLevelUpCinematic", ::D2Client::UNIT::Object::d2lua_ov_4268, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_AutoLightPulse", ::D2Client::UNIT::Object::d2lua_ov_4269, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_NeutralModeOverlay", ::D2Client::UNIT::Object::d2lua_ov_4270, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_ZooKeeper", ::D2Client::UNIT::Object::d2lua_ov_4271, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_OperateToOpened", ::D2Client::UNIT::Object::d2lua_ov_4272, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_Zoo", ::D2Client::UNIT::Object::d2lua_ov_4273, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ExecuteClientFunction", ::D2Client::UNIT::Object::d2lua_ov_4274, "bw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.WAYPOINT_HandleActivation", ::D2Client::UNIT::Object::d2lua_ov_4275, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_GetOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4276, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.SetObjectDataOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4277, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateAndExecuteClient", ::D2Client::UNIT::Object::d2lua_ov_4278, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.TEXT_InitializeMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4279, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.Object.TEXT_CleanupMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4280, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.DIALOG_FreeNpcInteractionDialog", ::D2Client::UNIT::Object::d2lua_ov_4232, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SetLightRGB", ::D2Client::UNIT::Object::d2lua_ov_4233, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_CheckAutoLight", ::D2Client::UNIT::Object::d2lua_ov_4234, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.AllocObjectData", ::D2Client::UNIT::Object::d2lua_ov_4235, "vwpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_AddVisualOverlay", ::D2Client::UNIT::Object::d2lua_ov_4236, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.FreeObjectData", ::D2Client::UNIT::Object::d2lua_ov_4237, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ToggleDoorState", ::D2Client::UNIT::Object::d2lua_ov_4238, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_AnimateDoorTransition", ::D2Client::UNIT::Object::d2lua_ov_4239, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateAnimation", ::D2Client::UNIT::Object::d2lua_ov_4240, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_HandlePortalOpen", ::D2Client::UNIT::Object::d2lua_ov_4241, "vnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateModeAndProperties", ::D2Client::UNIT::Object::d2lua_ov_4242, "vwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ShrineGloaming_ReversePlayerName", ::D2Client::UNIT::Object::d2lua_ov_4243, "vwwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SpawnFireballGrid", ::D2Client::UNIT::Object::d2lua_ov_4244, "vwwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SpawnExplosivePotionGrid", ::D2Client::UNIT::Object::d2lua_ov_4245, "vwwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_SpawnChokingGasGrid", ::D2Client::UNIT::Object::d2lua_ov_4246, "vwwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateShrineOverlay", ::D2Client::UNIT::Object::d2lua_ov_4247, "vwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_PlayShrineSound", ::D2Client::UNIT::Object::d2lua_ov_4248, "vww");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_DispatchShrineServerActivate", ::D2Client::UNIT::Object::d2lua_ov_4249, "vpw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_DispatchShrineClientFunc", ::D2Client::UNIT::Object::d2lua_ov_4250, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.SetShrineTextInfo", ::D2Client::UNIT::Object::d2lua_ov_4251, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.ObjectMessage", ::D2Client::UNIT::Object::d2lua_ov_4252, "vnwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperate", ::D2Client::UNIT::Object::d2lua_ov_4253, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperateWithSound", ::D2Client::UNIT::Object::d2lua_ov_4254, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_7to12s", ::D2Client::UNIT::Object::d2lua_ov_4255, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1Or2_23to33s", ::D2Client::UNIT::Object::d2lua_ov_4256, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_20to30s", ::D2Client::UNIT::Object::d2lua_ov_4257, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_10s", ::D2Client::UNIT::Object::d2lua_ov_4258, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_Nop_0B", ::D2Client::UNIT::Object::d2lua_ov_4259, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_3s", ::D2Client::UNIT::Object::d2lua_ov_4260, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_Nop_01", ::D2Client::UNIT::Object::d2lua_ov_4261, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_RemoveWhenPlayerFar", ::D2Client::UNIT::Object::d2lua_ov_4262, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PlayActBossCinematic", ::D2Client::UNIT::Object::d2lua_ov_4263, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_RiteOfPassageAncients", ::D2Client::UNIT::Object::d2lua_ov_4264, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_PlayLevelUpCinematic", ::D2Client::UNIT::Object::d2lua_ov_4265, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_AutoLightPulse", ::D2Client::UNIT::Object::d2lua_ov_4266, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_NeutralModeOverlay", ::D2Client::UNIT::Object::d2lua_ov_4267, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_ZooKeeper", ::D2Client::UNIT::Object::d2lua_ov_4268, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_OperateToOpened", ::D2Client::UNIT::Object::d2lua_ov_4269, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ClientFn_Zoo", ::D2Client::UNIT::Object::d2lua_ov_4270, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_ExecuteClientFunction", ::D2Client::UNIT::Object::d2lua_ov_4271, "bw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.WAYPOINT_HandleActivation", ::D2Client::UNIT::Object::d2lua_ov_4272, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_GetOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4273, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.SetObjectDataOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4274, "vwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.OBJECT_UpdateAndExecuteClient", ::D2Client::UNIT::Object::d2lua_ov_4275, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.TEXT_InitializeMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4276, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.Object.TEXT_CleanupMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4277, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4235, "D2Client.UNIT.Object.DIALOG_FreeNpcInteractionDialog", ::D2Client::UNIT::Object::d2lua_ov_4235, 4, "v", ""),
-    D2LUA_OV(4236, "D2Client.UNIT.Object.OBJECT_SetLightRGB", ::D2Client::UNIT::Object::d2lua_ov_4236, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(4237, "D2Client.UNIT.Object.OBJECT_CheckAutoLight", ::D2Client::UNIT::Object::d2lua_ov_4237, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4238, "D2Client.UNIT.Object.AllocObjectData", ::D2Client::UNIT::Object::d2lua_ov_4238, 4, "vwpnnnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(4239, "D2Client.UNIT.Object.OBJECT_AddVisualOverlay", ::D2Client::UNIT::Object::d2lua_ov_4239, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4240, "D2Client.UNIT.Object.FreeObjectData", ::D2Client::UNIT::Object::d2lua_ov_4240, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4241, "D2Client.UNIT.Object.OBJECT_ToggleDoorState", ::D2Client::UNIT::Object::d2lua_ov_4241, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4242, "D2Client.UNIT.Object.OBJECT_AnimateDoorTransition", ::D2Client::UNIT::Object::d2lua_ov_4242, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4243, "D2Client.UNIT.Object.OBJECT_UpdateAnimation", ::D2Client::UNIT::Object::d2lua_ov_4243, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4244, "D2Client.UNIT.Object.OBJECT_HandlePortalOpen", ::D2Client::UNIT::Object::d2lua_ov_4244, 4, "vnnw", "D2UnitStrc"),
-    D2LUA_OV(4245, "D2Client.UNIT.Object.OBJECT_UpdateModeAndProperties", ::D2Client::UNIT::Object::d2lua_ov_4245, 4, "vwp", "D2UnitStrc|D2ServerMessageHandleStrc"),
-    D2LUA_OV(4246, "D2Client.UNIT.Object.OBJECT_ShrineGloaming_ReversePlayerName", ::D2Client::UNIT::Object::d2lua_ov_4246, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
-    D2LUA_OV(4247, "D2Client.UNIT.Object.OBJECT_SpawnFireballGrid", ::D2Client::UNIT::Object::d2lua_ov_4247, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
-    D2LUA_OV(4248, "D2Client.UNIT.Object.OBJECT_SpawnExplosivePotionGrid", ::D2Client::UNIT::Object::d2lua_ov_4248, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
-    D2LUA_OV(4249, "D2Client.UNIT.Object.OBJECT_SpawnChokingGasGrid", ::D2Client::UNIT::Object::d2lua_ov_4249, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
-    D2LUA_OV(4250, "D2Client.UNIT.Object.OBJECT_UpdateShrineOverlay", ::D2Client::UNIT::Object::d2lua_ov_4250, 4, "vwp", "D2UnitStrc|D2ShrinesTxt"),
-    D2LUA_OV(4251, "D2Client.UNIT.Object.OBJECT_PlayShrineSound", ::D2Client::UNIT::Object::d2lua_ov_4251, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4252, "D2Client.UNIT.Object.OBJECT_DispatchShrineServerActivate", ::D2Client::UNIT::Object::d2lua_ov_4252, 4, "vpw", "int|D2UnitStrc"),
-    D2LUA_OV(4253, "D2Client.UNIT.Object.OBJECT_DispatchShrineClientFunc", ::D2Client::UNIT::Object::d2lua_ov_4253, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4254, "D2Client.UNIT.Object.SetShrineTextInfo", ::D2Client::UNIT::Object::d2lua_ov_4254, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4255, "D2Client.UNIT.Object.ObjectMessage", ::D2Client::UNIT::Object::d2lua_ov_4255, 4, "vnwp", "D2UnitStrc|D2ServerMessageHandleStrc"),
-    D2LUA_OV(4256, "D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperate", ::D2Client::UNIT::Object::d2lua_ov_4256, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4257, "D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperateWithSound", ::D2Client::UNIT::Object::d2lua_ov_4257, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4258, "D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_7to12s", ::D2Client::UNIT::Object::d2lua_ov_4258, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4259, "D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1Or2_23to33s", ::D2Client::UNIT::Object::d2lua_ov_4259, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4260, "D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_20to30s", ::D2Client::UNIT::Object::d2lua_ov_4260, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4261, "D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_10s", ::D2Client::UNIT::Object::d2lua_ov_4261, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4262, "D2Client.UNIT.Object.OBJECT_ClientFn_Nop_0B", ::D2Client::UNIT::Object::d2lua_ov_4262, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4263, "D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_3s", ::D2Client::UNIT::Object::d2lua_ov_4263, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4264, "D2Client.UNIT.Object.OBJECT_ClientFn_Nop_01", ::D2Client::UNIT::Object::d2lua_ov_4264, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4265, "D2Client.UNIT.Object.OBJECT_ClientFn_RemoveWhenPlayerFar", ::D2Client::UNIT::Object::d2lua_ov_4265, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4266, "D2Client.UNIT.Object.OBJECT_ClientFn_PlayActBossCinematic", ::D2Client::UNIT::Object::d2lua_ov_4266, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4267, "D2Client.UNIT.Object.OBJECT_ClientFn_RiteOfPassageAncients", ::D2Client::UNIT::Object::d2lua_ov_4267, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4268, "D2Client.UNIT.Object.OBJECT_ClientFn_PlayLevelUpCinematic", ::D2Client::UNIT::Object::d2lua_ov_4268, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4269, "D2Client.UNIT.Object.OBJECT_ClientFn_AutoLightPulse", ::D2Client::UNIT::Object::d2lua_ov_4269, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4270, "D2Client.UNIT.Object.OBJECT_ClientFn_NeutralModeOverlay", ::D2Client::UNIT::Object::d2lua_ov_4270, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4271, "D2Client.UNIT.Object.OBJECT_ClientFn_ZooKeeper", ::D2Client::UNIT::Object::d2lua_ov_4271, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4272, "D2Client.UNIT.Object.OBJECT_ClientFn_OperateToOpened", ::D2Client::UNIT::Object::d2lua_ov_4272, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4273, "D2Client.UNIT.Object.OBJECT_ClientFn_Zoo", ::D2Client::UNIT::Object::d2lua_ov_4273, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4274, "D2Client.UNIT.Object.OBJECT_ExecuteClientFunction", ::D2Client::UNIT::Object::d2lua_ov_4274, 4, "bw", "D2UnitStrc"),
-    D2LUA_OV(4275, "D2Client.UNIT.Object.WAYPOINT_HandleActivation", ::D2Client::UNIT::Object::d2lua_ov_4275, 4, "vp", "uint8_t"),
-    D2LUA_OV(4276, "D2Client.UNIT.Object.OBJECT_GetOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4276, 4, "pw", "char|D2UnitStrc"),
-    D2LUA_OV(4277, "D2Client.UNIT.Object.SetObjectDataOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4277, 4, "vwp", "D2UnitStrc|char"),
-    D2LUA_OV(4278, "D2Client.UNIT.Object.OBJECT_UpdateAndExecuteClient", ::D2Client::UNIT::Object::d2lua_ov_4278, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4279, "D2Client.UNIT.Object.TEXT_InitializeMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4279, 4, "v", ""),
-    D2LUA_OV(4280, "D2Client.UNIT.Object.TEXT_CleanupMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4280, 4, "v", ""),
+    D2LUA_OV(4232, "D2Client.UNIT.Object.DIALOG_FreeNpcInteractionDialog", ::D2Client::UNIT::Object::d2lua_ov_4232, 4, "v", ""),
+    D2LUA_OV(4233, "D2Client.UNIT.Object.OBJECT_SetLightRGB", ::D2Client::UNIT::Object::d2lua_ov_4233, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(4234, "D2Client.UNIT.Object.OBJECT_CheckAutoLight", ::D2Client::UNIT::Object::d2lua_ov_4234, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4235, "D2Client.UNIT.Object.AllocObjectData", ::D2Client::UNIT::Object::d2lua_ov_4235, 4, "vwpnnnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(4236, "D2Client.UNIT.Object.OBJECT_AddVisualOverlay", ::D2Client::UNIT::Object::d2lua_ov_4236, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4237, "D2Client.UNIT.Object.FreeObjectData", ::D2Client::UNIT::Object::d2lua_ov_4237, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4238, "D2Client.UNIT.Object.OBJECT_ToggleDoorState", ::D2Client::UNIT::Object::d2lua_ov_4238, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4239, "D2Client.UNIT.Object.OBJECT_AnimateDoorTransition", ::D2Client::UNIT::Object::d2lua_ov_4239, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4240, "D2Client.UNIT.Object.OBJECT_UpdateAnimation", ::D2Client::UNIT::Object::d2lua_ov_4240, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4241, "D2Client.UNIT.Object.OBJECT_HandlePortalOpen", ::D2Client::UNIT::Object::d2lua_ov_4241, 4, "vnnw", "D2UnitStrc"),
+    D2LUA_OV(4242, "D2Client.UNIT.Object.OBJECT_UpdateModeAndProperties", ::D2Client::UNIT::Object::d2lua_ov_4242, 4, "vwp", "D2UnitStrc|D2ServerMessageHandleStrc"),
+    D2LUA_OV(4243, "D2Client.UNIT.Object.OBJECT_ShrineGloaming_ReversePlayerName", ::D2Client::UNIT::Object::d2lua_ov_4243, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
+    D2LUA_OV(4244, "D2Client.UNIT.Object.OBJECT_SpawnFireballGrid", ::D2Client::UNIT::Object::d2lua_ov_4244, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
+    D2LUA_OV(4245, "D2Client.UNIT.Object.OBJECT_SpawnExplosivePotionGrid", ::D2Client::UNIT::Object::d2lua_ov_4245, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
+    D2LUA_OV(4246, "D2Client.UNIT.Object.OBJECT_SpawnChokingGasGrid", ::D2Client::UNIT::Object::d2lua_ov_4246, 4, "vwwp", "D2UnitStrc|D2UnitStrc|D2ShrinesTxt"),
+    D2LUA_OV(4247, "D2Client.UNIT.Object.OBJECT_UpdateShrineOverlay", ::D2Client::UNIT::Object::d2lua_ov_4247, 4, "vwp", "D2UnitStrc|D2ShrinesTxt"),
+    D2LUA_OV(4248, "D2Client.UNIT.Object.OBJECT_PlayShrineSound", ::D2Client::UNIT::Object::d2lua_ov_4248, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4249, "D2Client.UNIT.Object.OBJECT_DispatchShrineServerActivate", ::D2Client::UNIT::Object::d2lua_ov_4249, 4, "vpw", "int|D2UnitStrc"),
+    D2LUA_OV(4250, "D2Client.UNIT.Object.OBJECT_DispatchShrineClientFunc", ::D2Client::UNIT::Object::d2lua_ov_4250, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4251, "D2Client.UNIT.Object.SetShrineTextInfo", ::D2Client::UNIT::Object::d2lua_ov_4251, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4252, "D2Client.UNIT.Object.ObjectMessage", ::D2Client::UNIT::Object::d2lua_ov_4252, 4, "vnwp", "D2UnitStrc|D2ServerMessageHandleStrc"),
+    D2LUA_OV(4253, "D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperate", ::D2Client::UNIT::Object::d2lua_ov_4253, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4254, "D2Client.UNIT.Object.OBJECT_ClientFn_PeriodicOperateWithSound", ::D2Client::UNIT::Object::d2lua_ov_4254, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4255, "D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_7to12s", ::D2Client::UNIT::Object::d2lua_ov_4255, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4256, "D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1Or2_23to33s", ::D2Client::UNIT::Object::d2lua_ov_4256, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4257, "D2Client.UNIT.Object.OBJECT_ClientFn_TimedSpecial1_20to30s", ::D2Client::UNIT::Object::d2lua_ov_4257, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4258, "D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_10s", ::D2Client::UNIT::Object::d2lua_ov_4258, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4259, "D2Client.UNIT.Object.OBJECT_ClientFn_Nop_0B", ::D2Client::UNIT::Object::d2lua_ov_4259, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4260, "D2Client.UNIT.Object.OBJECT_ClientFn_OperateCycle_3s", ::D2Client::UNIT::Object::d2lua_ov_4260, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4261, "D2Client.UNIT.Object.OBJECT_ClientFn_Nop_01", ::D2Client::UNIT::Object::d2lua_ov_4261, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4262, "D2Client.UNIT.Object.OBJECT_ClientFn_RemoveWhenPlayerFar", ::D2Client::UNIT::Object::d2lua_ov_4262, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4263, "D2Client.UNIT.Object.OBJECT_ClientFn_PlayActBossCinematic", ::D2Client::UNIT::Object::d2lua_ov_4263, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4264, "D2Client.UNIT.Object.OBJECT_ClientFn_RiteOfPassageAncients", ::D2Client::UNIT::Object::d2lua_ov_4264, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4265, "D2Client.UNIT.Object.OBJECT_ClientFn_PlayLevelUpCinematic", ::D2Client::UNIT::Object::d2lua_ov_4265, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4266, "D2Client.UNIT.Object.OBJECT_ClientFn_AutoLightPulse", ::D2Client::UNIT::Object::d2lua_ov_4266, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4267, "D2Client.UNIT.Object.OBJECT_ClientFn_NeutralModeOverlay", ::D2Client::UNIT::Object::d2lua_ov_4267, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4268, "D2Client.UNIT.Object.OBJECT_ClientFn_ZooKeeper", ::D2Client::UNIT::Object::d2lua_ov_4268, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4269, "D2Client.UNIT.Object.OBJECT_ClientFn_OperateToOpened", ::D2Client::UNIT::Object::d2lua_ov_4269, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4270, "D2Client.UNIT.Object.OBJECT_ClientFn_Zoo", ::D2Client::UNIT::Object::d2lua_ov_4270, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4271, "D2Client.UNIT.Object.OBJECT_ExecuteClientFunction", ::D2Client::UNIT::Object::d2lua_ov_4271, 4, "bw", "D2UnitStrc"),
+    D2LUA_OV(4272, "D2Client.UNIT.Object.WAYPOINT_HandleActivation", ::D2Client::UNIT::Object::d2lua_ov_4272, 4, "vp", "uint8_t"),
+    D2LUA_OV(4273, "D2Client.UNIT.Object.OBJECT_GetOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4273, 4, "pw", "char|D2UnitStrc"),
+    D2LUA_OV(4274, "D2Client.UNIT.Object.SetObjectDataOwnerName", ::D2Client::UNIT::Object::d2lua_ov_4274, 4, "vwp", "D2UnitStrc|char"),
+    D2LUA_OV(4275, "D2Client.UNIT.Object.OBJECT_UpdateAndExecuteClient", ::D2Client::UNIT::Object::d2lua_ov_4275, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4276, "D2Client.UNIT.Object.TEXT_InitializeMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4276, 4, "v", ""),
+    D2LUA_OV(4277, "D2Client.UNIT.Object.TEXT_CleanupMessageLog", ::D2Client::UNIT::Object::d2lua_ov_4277, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_Object = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
