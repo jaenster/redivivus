@@ -3318,6 +3318,7 @@ start	end	name	tu	symbol	method	detail
 00479180	004791a3	D2Client::GAME::RosterPets::GetSkillId	Source/D2Client/Game/RosterPets	?GetSkillId@RosterPets@GAME@D2Client@@YIHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 004791b0	00479221	D2Client::GAME::RosterPets::ROSTER_IsUnitHostileToPlayer	Source/D2Client/Game/RosterPets	?ROSTER_IsUnitHostileToPlayer@RosterPets@GAME@D2Client@@YIIPAUD2UnitStrc@@@Z	sourcemap	sourcemap RosterPets.cpp.map
 00479230	004792b3	D2Client::GAME::RosterPets::ROSTER_UpdateMercHostileColors	Source/D2Client/Game/RosterPets	?ROSTER_UpdateMercHostileColors@RosterPets@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap RosterPets.cpp.map
+004792c0	004792db	D2Client::GAME::Roster::ROSTER_HasLinkedGUID	Source/D2Client/Game/Roster	?ROSTER_HasLinkedGUID@Roster@GAME@D2Client@@YAHPAUD2RosterStrc@@H@Z	sourcemap	sourcemap Roster.cpp.map
 004792e0	00479318	D2Client::GAME::Roster::GetRosterPlayerByGUID	Source/D2Client/Game/Roster	?GetRosterPlayerByGUID@Roster@GAME@D2Client@@YGPAUD2RosterStrc@@H@Z	sourcemap	sourcemap Roster.cpp.map
 00479320	00479359	D2Client::GAME::Roster::GetPlayerRoster	Source/D2Client/Game/Roster	?GetPlayerRoster@Roster@GAME@D2Client@@YGPAUD2RosterStrc@@XZ	sourcemap	sourcemap Roster.cpp.map
 00479360	004793b7	D2Client::GAME::Roster::GetRosterByGuidOrName	Source/D2Client/Game/Roster	?GetRosterByGuidOrName@Roster@GAME@D2Client@@YAPAUD2RosterStrc@@PADH@Z	sourcemap	sourcemap Roster.cpp.map
@@ -3978,6 +3979,7 @@ start	end	name	tu	symbol	method	detail
 0049c170	0049c261	D2Client::UI::Party::UI_DrawPartyMemberLevel	Source/D2Client/UI/Party	?UI_DrawPartyMemberLevel@Party@UI@D2Client@@YGXIHH@Z	sourcemap	sourcemap Party.cpp.map
 0049c270	0049c3c1	D2Client::UI::Party::UI_DrawPartyMembers	Source/D2Client/UI/Party	?UI_DrawPartyMembers@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
 0049c3d0	0049c462	D2Client::UI::Party::DRAW_UI_PartyWindow	Source/D2Client/UI/Party	?DRAW_UI_PartyWindow@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
+0049c470	0049c48b	D2Client::UI::Waypoint::WAYPOINT_IsOnCloseButton	Source/D2Client/UI/Waypoint	?WAYPOINT_IsOnCloseButton@Waypoint@UI@D2Client@@YA_NHH@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049c490	0049c50f	D2Client::UI::Waypoint::WAYPOINT_GetActIndexFromMouse	Source/D2Client/UI/Waypoint	?WAYPOINT_GetActIndexFromMouse@Waypoint@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049c510	0049c559	D2Client::UI::Waypoint::WAYPOINT_GetWaypointIndexFromMouse	Source/D2Client/UI/Waypoint	?WAYPOINT_GetWaypointIndexFromMouse@Waypoint@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap Waypoint.cpp.map
 0049c560	0049c572	D2Client::UI::Waypoint::Unreferenced_0049c560	Source/D2Client/UI/Waypoint	?Unreferenced_0049c560@Waypoint@UI@D2Client@@YAXXZ	sourcemap	sourcemap Waypoint.cpp.map

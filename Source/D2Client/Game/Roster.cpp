@@ -46,9 +46,19 @@ static D2RosterPartyListStrc * pRosterPartyList = 0; D2_STATIC_GUARD(pRosterPart
 
 namespace D2Client::GAME::Roster {
 
+// The roster carries a link to the GUID.
+static inline BOOL ROSTER_HasLinkedGUID(D2RosterStrc * pRoster, int32_t nRosterGUID) {
+    for (D2RosterLinkListStrc* pRosterLink = pRoster->pRosterLinkList; pRosterLink; pRosterLink = pRosterLink->pNext) {
+      if (pRosterLink->nRosterGUID == nRosterGUID) {
+        return TRUE;
+      }
+    }
+
+    return FALSE;
+}
+
 // 1.14d mac: 0007517f
 static D2RosterStrc * __stdcall GetRosterPlayerByGUID(int32_t nRosterGUID) {
-    D2RosterLinkListStrc* pRosterLink;
     D2RosterStrc* pRosterIter = gpRosterPlayers;
     if (nRosterGUID == -1) {
       return nullptr;
@@ -59,10 +69,8 @@ static D2RosterStrc * __stdcall GetRosterPlayerByGUID(int32_t nRosterGUID) {
         return pRosterIter;
       }
 
-      for (pRosterLink = pRosterIter->pRosterLinkList; pRosterLink; pRosterLink = pRosterLink->pNext) {
-        if (pRosterLink->nRosterGUID == nRosterGUID) {
-          return pRosterIter;
-        }
+      if (ROSTER_HasLinkedGUID(pRosterIter, nRosterGUID)) {
+        return pRosterIter;
       }
     }
 
@@ -1477,6 +1485,7 @@ void __fastcall PlayerLeft(int32_t nPlayerUid) {
     UI::Party::ResetPartyUi();
 }
 
+static void * keep_004792c0 = (0 ? (ROSTER_HasLinkedGUID(*(D2RosterStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00479470 = (0 ? (FreeRosterLinkList(*(D2RosterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00479770 = (0 ? (AllocRosterPartyList(*(uint16_t *)0), (void *)0) : (void *)0);
 

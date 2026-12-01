@@ -4,6 +4,20 @@
   "file": "Source/D2Client/UI/Waypoint.cpp",
   "functions": [
     {
+      "name": "WAYPOINT_IsOnCloseButton",
+      "address": "0049c470",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0049c470"
+        }
+      ],
+      "namespace": "D2Client::UI::Waypoint",
+      "calledFunctions": [
+        "WAYPOINT_IsOnCloseButton"
+      ]
+    },
+    {
       "name": "WAYPOINT_GetActIndexFromMouse",
       "address": "0049c490",
       "lines": [
