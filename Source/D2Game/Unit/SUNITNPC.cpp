@@ -328,136 +328,106 @@ void __fastcall SUNITNPC_SetItemForNpc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
 // Stack-slot reuse: the low byte of the nParam2 slot holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to SERVER_ItemToInventory.
 // 1.14d mac: 00285707
 D2UnitStrc * __fastcall SUNITNPC_GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode, ::SGAMEDATA * pGame, int32_t bIsVendorItem, eD2ItemQuality eQuality, uint32_t nItemLevel, int32_t nPlayerLevel) {
-    D2ItemsTxt* pItemsTxt;
-    D2SeedStrc* pNpcControl;
-    uint32_t nRandVal;
-    D2UnitStrc* pCreatedItem;
-    int nItemQuality;
-    D2LowQualityItemsTxt* szItemCodeStr;
-    int32_t nUnitGUID;
-    int32_t nRetryCount;
-    uint32_t dwTargetItemCode;
-    bool bItemAccepted;
-    uint32_t nClassId;
-    int32_t nGame;
-    ::SGAMEDATA* pGame_00 = pGame;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
-    } else {
-      eInventoryPage eStorePage;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
-        exit(-1);
-      }
+    }
 
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, (int*)&nGame);
-      dwTargetItemCode = dwItemCode;
-      if (pGame_00->nDifficulty > 0 && nPlayerLevel > 0x19) {
-        if (pGame_00->nDifficulty == 1) {
-          pNpcControl = sunitproxy::SUNITPROXY_GetNpcControl(pGame_00);
-          nRandVal = D2Common::Seed::RANDOM_RandomNumberSelector(pNpcControl, 100000);
-          if (nRandVal < (nItemLevel << 6) + 4000 && (nRandVal = pItemsTxt->dwUberCode , nRandVal != 0) && nRandVal != 0x20202020) {
-            D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nRandVal, (int*)&nGame);
-            dwTargetItemCode = pItemsTxt->dwUberCode;
-          } else if (pItemsTxt->dwNightmareUpgrade != 0x20787878) {
-            D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwNightmareUpgrade, (int*)&nGame);
-            dwTargetItemCode = pItemsTxt->dwNightmareUpgrade;
-          }
-        } else {
-          pNpcControl = sunitproxy::SUNITPROXY_GetNpcControl(pGame_00);
-          nRandVal = D2Common::Seed::RANDOM_RandomNumberSelector(pNpcControl, 100000);
-          if (!pGame_00->bExpansion || nRandVal >= (nItemLevel << 4) + 1000 || (nClassId = pItemsTxt->dwUltraCode , !nClassId) || nClassId == 0x20202020) {
-            if (nRandVal < (nItemLevel << 7) + 5000) {
-              nRandVal = pItemsTxt->dwUberCode;
-              if (nRandVal != 0x20202020 && nRandVal) {
-                D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nRandVal, (int*)&nGame);
-                dwTargetItemCode = pItemsTxt->dwUberCode;
-              }
-            }
-          } else {
-            D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nClassId, (int*)&nGame);
-            dwTargetItemCode = pItemsTxt->dwUltraCode;
-          }
-          if (pItemsTxt->dwHellUpgrade != 0x20787878) {
-            D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwHellUpgrade, (int*)&nGame);
-            dwTargetItemCode = pItemsTxt->dwHellUpgrade;
-          }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
+      exit(-1);
+    }
+
+    int nItemId;
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemId);
+    uint32_t dwTargetItemCode = dwItemCode;
+    if (pGame->nDifficulty > 0 && nPlayerLevel > 25) {
+      if (pGame->nDifficulty == 1) {
+        const uint32_t nChance = D2Common::Seed::RANDOM_RandomNumberSelector(sunitproxy::SUNITPROXY_GetNpcControl(pGame), 100000);
+        if (nChance < 64 * nItemLevel + 4000 && pItemsTxt->dwUberCode && pItemsTxt->dwUberCode != 0x20202020) {
+          D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwUberCode, &nItemId);
+          dwTargetItemCode = pItemsTxt->dwUberCode;
+        } else if (pItemsTxt->dwNightmareUpgrade != 0x20787878) {
+          D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwNightmareUpgrade, &nItemId);
+          dwTargetItemCode = pItemsTxt->dwNightmareUpgrade;
+        }
+      } else {
+        const uint32_t nChance = D2Common::Seed::RANDOM_RandomNumberSelector(sunitproxy::SUNITPROXY_GetNpcControl(pGame), 100000);
+        if (pGame->bExpansion && nChance < 16 * nItemLevel + 1000 && pItemsTxt->dwUltraCode && pItemsTxt->dwUltraCode != 0x20202020) {
+          D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwUltraCode, &nItemId);
+          dwTargetItemCode = pItemsTxt->dwUltraCode;
+        } else if (nChance < 128 * nItemLevel + 5000 && pItemsTxt->dwUberCode != 0x20202020 && pItemsTxt->dwUberCode) {
+          D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwUberCode, &nItemId);
+          dwTargetItemCode = pItemsTxt->dwUberCode;
+        }
+
+        if (pItemsTxt->dwHellUpgrade != 0x20787878) {
+          D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemsTxt->dwHellUpgrade, &nItemId);
+          dwTargetItemCode = pItemsTxt->dwHellUpgrade;
         }
       }
+    }
 
-      nRetryCount = 0;
+    D2UnitStrc* pItem;
+    for (int nAttempt = 0; nAttempt < 2; ++nAttempt) {
+      BOOL bAccepted;
+      int nTry = 0;
       do {
-        nPlayerLevel = 0;
-        while (true) {
-          bItemAccepted = true;
-          pCreatedItem = ITEMS::Items::Drop::ITEM_CreateFromTemplate(pUnit, nGame, pGame_00, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
-          nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pCreatedItem);
-          if (nItemQuality == 1) {
-            nItemQuality = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCreatedItem);
-            szItemCodeStr = D2Common::DATATBLS::ItemTbls::TXT_LowQualityItems_GetLine(nItemQuality);
-            nItemQuality = _stricmp(szItemCodeStr->Name, "Cracked");
-            if (!nItemQuality) {
-              ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame_00, pCreatedItem);
-              pCreatedItem = 0;
-              bItemAccepted = false;
-            }
-          }
-
-          nPlayerLevel++;
-          if (bItemAccepted) {
-            break;
-          }
-          if (nPlayerLevel >= 5) {
-            return nullptr;
+        bAccepted = TRUE;
+        pItem = ITEMS::Items::Drop::ITEM_CreateFromTemplate(pUnit, nItemId, pGame, 4, eQuality, 0, 1, nItemLevel, 0, 0, 0);
+        if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_LOW) {
+          D2LowQualityItemsTxt* pLowQualityTxt = D2Common::DATATBLS::ItemTbls::TXT_LowQualityItems_GetLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem));
+          if (!_stricmp(pLowQualityTxt->Name, "Cracked")) {
+            ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
+            pItem = nullptr;
+            bAccepted = FALSE;
           }
         }
 
-        nRandVal = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCreatedItem);
-        if (dwTargetItemCode != nRandVal) {
-          ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame_00, pCreatedItem);
-          eQuality = QUALITY_NORMAL;
-          pCreatedItem = 0;
-        } else {
-          nRetryCount = 2;
-        }
+        ++nTry;
+      } while (!bAccepted && nTry < 5);
 
-        nRetryCount++;
-      } while (nRetryCount < 2);
-
-      if (!pCreatedItem) {
-        return pCreatedItem;
-      }
-
-      eStorePage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pCreatedItem);
-      nItemLevel = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nItemLevel + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)eStorePage);
-      if (eStorePage == INVPAGE_None) {
-        ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame_00, pCreatedItem);
+      if (!bAccepted) {
         return nullptr;
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCreatedItem, eStorePage);
-      SUNITNPC_RepairItem(pGame_00, pCreatedItem, nullptr);
-      nUnitGUID = pCreatedItem->nUnitGUID;
-      nItemQuality = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x16c, pGame_00, pUnit, nUnitGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pCreatedItem), D2Common::Units::GetYPosFromDynamicPathUnit(pCreatedItem), 1, 1, 0);
-      if (!nItemQuality) {
-        if ((char)nItemLevel != '\x01') {
-          sunitproxy::SUNITPROXY_AddItemToNpcProxy(pUnit, pGame_00, pCreatedItem, 0);
-          return nullptr;
-        }
+      if (dwTargetItemCode != D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pItem)) {
+        ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
+        eQuality = QUALITY_NORMAL;
+        pItem = nullptr;
+      } else {
+        nAttempt = 2;
+      }
+    }
 
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCreatedItem, INVPAGE_TRADEGRID2);
-        nItemLevel = pCreatedItem->nUnitGUID;
-        nItemQuality = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x172, pGame_00, pUnit, nItemLevel, D2Common::Units::GetXPosFromDynamicPathUnit(pCreatedItem), D2Common::Units::GetYPosFromDynamicPathUnit(pCreatedItem), 1, 1, 0);
-        if (!nItemQuality) {
-          sunitproxy::SUNITPROXY_AddItemToNpcProxy(pUnit, pGame_00, pCreatedItem, 0);
-          return nullptr;
-        }
+    if (pItem) {
+      const eInventoryPage eStorePage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pItem);
+      if (eStorePage == INVPAGE_None) {
+        ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
+        return nullptr;
       }
 
-      SUNITNPC_SetItemForNpc(pUnit, pCreatedItem, pGame_00, bIsVendorItem, 0);
-      return pCreatedItem;
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, eStorePage);
+      SUNITNPC_RepairItem(pGame, pItem, nullptr);
+      const int32_t nItemGUID = pItem->nUnitGUID;
+      if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x16c, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 1, 1, 0)) {
+        if (eStorePage == INVPAGE_TRADEGRID1) {
+          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_TRADEGRID2);
+          const int32_t nRetryGUID = pItem->nUnitGUID;
+          if (ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x172, pGame, pUnit, nRetryGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 1, 1, 0)) {
+            SUNITNPC_SetItemForNpc(pUnit, pItem, pGame, bIsVendorItem, 0);
+            return pItem;
+          }
+        }
+
+        sunitproxy::SUNITPROXY_AddItemToNpcProxy(pUnit, pGame, pItem, 0);
+        return nullptr;
+      }
+
+      SUNITNPC_SetItemForNpc(pUnit, pItem, pGame, bIsVendorItem, 0);
     }
+
+    return pItem;
 }
 
 using ::D2Common::Units::GetGUIDInline;
