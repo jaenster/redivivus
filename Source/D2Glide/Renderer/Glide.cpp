@@ -1696,106 +1696,52 @@ void RENDERER_GLIDE_InitGroundTileVertices() {
     } while ((intptr_t)pfVertexX < (intptr_t)((char*)&gaGlideGroundTileVertices + sizeof(gaGlideGroundTileVertices)));
 }
 
-BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
-    // Static local variables (originally global data)
+// Expanded at each vertex of DrawGroundTile.
+static D2_FORCEINLINE void RENDERER_GLIDE_SetGroundVertex(const D2GfxLightExStrc* pSource, D2GlideVertexStrc* pVertex) {
+    const uint8_t* pLightRow = &gpGlideLightingTable[pSource->sLight.nIntensity << 8];
+    pVertex->dwColor = (((-1 << 8 | pLightRow[pSource->sLight.nRed]) << 8 | pLightRow[pSource->sLight.nGreen]) << 8) | pLightRow[pSource->sLight.nBlue];
+    pVertex->fX = (float)pSource->nX;
+    pVertex->fY = (float)pSource->nY;
+}
+
+void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
     static void * gapGlideGroundQuadCornerPtrs[4] = { (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices, (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices[5].fX, (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices[35].fX, (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices[30].fX }; D2_STATIC_GUARD(gapGlideGroundQuadCornerPtrs, "D2Glide::Renderer::Glide::DrawGroundTile::gapGlideGroundQuadCornerPtrs");
 
-    int _nAlpha;
-    uint8_t byIntensity;
-    BOOL nTexHandle = glBlocks::GLBLOCKS_LoadFloorTileTexture(pTile);
-    FxU32 bResult = 0;
-    if (!nTexHandle) {
-      return bResult;
+    if (!glBlocks::GLBLOCKS_LoadFloorTileTexture(pTile)) {
+        return;
     }
 
     RENDERER_GLIDE_SetColorCombine(1);
     if (nAlpha == 0xff) {
-      RENDERER_GLIDE_SetAlphaBlendMode(1);
+        RENDERER_GLIDE_SetAlphaBlendMode(1);
     } else {
-      RENDERER_GLIDE_SetAlphaBlendMode(4);
-      (*GLIDEDLL_grConstantColorValue_4)((GrColor_t)nAlpha);
+        RENDERER_GLIDE_SetAlphaBlendMode(4);
+        (*GLIDEDLL_grConstantColorValue_4)((GrColor_t)nAlpha);
+    }
+    if (pTileData) {
+        RENDERER_GLIDE_SetTextureFiltering(2);
+    } else {
+        RENDERER_GLIDE_SetTextureFiltering(1);
     }
 
-    int32_t nTexFilterMode = 2;
-    if (!pTileData) {
-      nTexFilterMode = 1;
-    }
-
-    RENDERER_GLIDE_SetTextureFiltering(nTexFilterMode);
     if (pD2GFXRenderedDataStrc->bLowQuality) {
-      byIntensity = pLight->sLight.nIntensity;
-      gaGlideGroundTileVertices[0].dwColor = ((gpGlideLightingTable[(uint32_t)pLight->sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight->sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight->sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      gaGlideGroundTileVertices[0].fX = (float)pLight->nX;
-      gaGlideGroundTileVertices[0].fY = (float)pLight->nY;
-      byIntensity = pLight[5].sLight.nIntensity;
-      gaGlideGroundTileVertices[5].dwColor = ((gpGlideLightingTable[(uint32_t)pLight[5].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight[5].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight[5].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      gaGlideGroundTileVertices[5].fX = (float)pLight[5].nX;
-      gaGlideGroundTileVertices[5].fY = (float)pLight[5].nY;
-      byIntensity = pLight[0x23].sLight.nIntensity;
-      gaGlideGroundTileVertices[0x23].dwColor = ((gpGlideLightingTable[(uint32_t)pLight[0x23].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight[0x23].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight[0x23].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      gaGlideGroundTileVertices[0x23].fX = (float)pLight[0x23].nX;
-      gaGlideGroundTileVertices[0x23].fY = (float)pLight[0x23].nY;
-      byIntensity = pLight[0x1e].sLight.nIntensity;
-      gaGlideGroundTileVertices[0x1e].dwColor = ((gpGlideLightingTable[(uint32_t)pLight[0x1e].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight[0x1e].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)gpGlideLightingTable[(uint32_t)pLight[0x1e].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      gaGlideGroundTileVertices[0x1e].fX = (float)pLight[0x1e].nX;
-      gaGlideGroundTileVertices[0x1e].fY = (float)pLight[0x1e].nY;
-      bResult = (*GLIDEDLL_grDrawVertexArray_12)(5, 4, gapGlideGroundQuadCornerPtrs);
-      return bResult;
+        RENDERER_GLIDE_SetGroundVertex(&pLight[0], &gaGlideGroundTileVertices[0]);
+        RENDERER_GLIDE_SetGroundVertex(&pLight[5], &gaGlideGroundTileVertices[5]);
+        RENDERER_GLIDE_SetGroundVertex(&pLight[35], &gaGlideGroundTileVertices[35]);
+        RENDERER_GLIDE_SetGroundVertex(&pLight[30], &gaGlideGroundTileVertices[30]);
+        (*GLIDEDLL_grDrawVertexArray_12)(5, 4, gapGlideGroundQuadCornerPtrs);
+        return;
     }
 
-    _nAlpha = 4;
-    D2GfxLightExStrc* pLightEntry = pLight;
-    D2GlideGroundVertexCursorStrc* pfVertexSlot = (D2GlideGroundVertexCursorStrc*)&gaGlideGroundTileVertices[0].fY;
-    do {
-      uint8_t* pLightingTable = gpGlideLightingTable;
-      byIntensity = pLightEntry->sLight.nIntensity;
-      pfVertexSlot->dwColor = ((pLightingTable[(uint32_t)pLightEntry->sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry->sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry->sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[-1].fXNext = (float)pLightEntry->nX;
-      pfVertexSlot->fY = (float)pLightEntry->nY;
-      byIntensity = pLightEntry[1].sLight.nIntensity;
-      pfVertexSlot[1].dwColor = ((pLightingTable[(uint32_t)pLightEntry[1].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[1].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[1].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot->fXNext = (float)pLightEntry[1].nX;
-      pfVertexSlot[1].fY = (float)pLightEntry[1].nY;
-      byIntensity = pLightEntry[2].sLight.nIntensity;
-      pfVertexSlot[2].dwColor = ((pLightingTable[(uint32_t)pLightEntry[2].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[2].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[2].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[1].fXNext = (float)pLightEntry[2].nX;
-      pfVertexSlot[2].fY = (float)pLightEntry[2].nY;
-      byIntensity = pLightEntry[3].sLight.nIntensity;
-      pfVertexSlot[3].dwColor = ((pLightingTable[(uint32_t)pLightEntry[3].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[3].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[3].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[2].fXNext = (float)pLightEntry[3].nX;
-      pfVertexSlot[3].fY = (float)pLightEntry[3].nY;
-      byIntensity = pLightEntry[4].sLight.nIntensity;
-      pfVertexSlot[4].dwColor = ((pLightingTable[(uint32_t)pLightEntry[4].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[4].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[4].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[3].fXNext = (float)pLightEntry[4].nX;
-      pfVertexSlot[4].fY = (float)pLightEntry[4].nY;
-      byIntensity = pLightEntry[5].sLight.nIntensity;
-      pfVertexSlot[5].dwColor = ((pLightingTable[(uint32_t)pLightEntry[5].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[5].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[5].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[4].fXNext = (float)pLightEntry[5].nX;
-      pfVertexSlot[5].fY = (float)pLightEntry[5].nY;
-      byIntensity = pLightEntry[6].sLight.nIntensity;
-      pfVertexSlot[6].dwColor = ((pLightingTable[(uint32_t)pLightEntry[6].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[6].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[6].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[5].fXNext = (float)pLightEntry[6].nX;
-      pfVertexSlot[6].fY = (float)pLightEntry[6].nY;
-      byIntensity = pLightEntry[7].sLight.nIntensity;
-      pfVertexSlot[7].dwColor = ((pLightingTable[(uint32_t)pLightEntry[7].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[7].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[7].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      pfVertexSlot[6].fXNext = (float)pLightEntry[7].nX;
-      pfVertexSlot[7].fY = (float)pLightEntry[7].nY;
-      byIntensity = pLightEntry[8].sLight.nIntensity;
-      pfVertexSlot[8].dwColor = ((pLightingTable[(uint32_t)pLightEntry[8].sLight.nRed + ((uint32_t)byIntensity << 8)] | -256) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[8].sLight.nGreen + ((uint32_t)byIntensity << 8)]) << 8 | (uint32_t)pLightingTable[(uint32_t)pLightEntry[8].sLight.nBlue + ((uint32_t)byIntensity << 8)];
-      _nAlpha--;
-      pfVertexSlot[7].fXNext = (float)pLightEntry[8].nX;
-      pfVertexSlot[8].fY = (float)pLightEntry[8].nY;
-      pLightEntry += 9;
-      pfVertexSlot += 9;
-    } while (_nAlpha);
+    D2GfxLightExStrc* pSource = pLight;
+    D2GlideVertexStrc* pVertex = gaGlideGroundTileVertices;
+    for (uint32_t i = 0; i < 36; i++, pSource++, pVertex++) {
+        RENDERER_GLIDE_SetGroundVertex(pSource, pVertex);
+    }
 
-    void** ppVertexPtrs = gapGlideGroundStripVertexPtrs;
-    do {
-      bResult = (*GLIDEDLL_grDrawVertexArray_12)(4, 0xc, ppVertexPtrs);
-      ppVertexPtrs += 0xc;
-    } while ((intptr_t)ppVertexPtrs < (intptr_t)((char*)&gapGlideGroundStripVertexPtrs + sizeof(gapGlideGroundStripVertexPtrs)));
-
-    return bResult;
+    for (int i = 0; i < 5; i++) {
+        (*GLIDEDLL_grDrawVertexArray_12)(4, 12, &gapGlideGroundStripVertexPtrs[i * 12]);
+    }
 }
 
 } // namespace D2Glide::Renderer::Glide
