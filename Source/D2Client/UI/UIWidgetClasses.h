@@ -134,7 +134,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementationClass : UIWi
     int nPosY;
     int nWidth;
     int nHeight;
-    uint32_t nScrollTrackSegments;
+    int32_t nScrollTrackSegments;
     uint32_t bMouseDown;
     uint32_t bScrollUpPressed;
     uint32_t bScrollDownPressed;
@@ -149,8 +149,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementationClass : UIWi
     uint16_t nItemCount;
     void (*pfnOnItemActivated)();
     int nVisibleRows;
-    uint32_t nThumbStartSegment;
-    uint32_t nThumbEndSegment;
+    int32_t nThumbStartSegment;
+    int32_t nThumbEndSegment;
     int nScrollBarX;
     int nScrollBarY;
     uint32_t nScrollBarTileCount;

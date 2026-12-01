@@ -303,96 +303,82 @@ void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32
 // Client-side skill start-function (StFunc) for the Paladin Charge-type movement skill. Validates the unit's current skill matches eSkill and (for the local player) that the skill is flagged active and has a dynamic path. If a target is already in melee range, hands off to CLIENT_HandleUnitMessage0x16 and returns. Otherwise plays the skill's start sound (player dosounda, or a monster charge variant), sets skill Param1/Param2 to the target's type+GUID (or 6/0 if target is uninterruptable/none), Param4=7 (or 0xF for class 0xD3), computes charge velocity from char/monstats Run velocity scaled by velocitypercent and the skill mana-cost multiplier, applies it to the path, calculates the path, faces the target, sets skill flags 0x1001, and creates the active-skill stat list. Returns TRUE on setup.
 // 1.14d mac: 000917b9
 BOOL __fastcall Skills_CltStFunc_SetupHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    eD2Skills eCurrentSkillId;
-    D2UnitStrc* pPlayerUnit_lcl;
-    uint32_t nSkillFlags;
-    BOOL bInMeleeRange;
-    D2MonStatsTxt* pMonStatsTxt;
-    int nVelocityPct;
-    int32_t nClassId;
-    eD2Sounds nSoundId;
-    short int nSndId;
-    D2SkillStrc* pSkill;
-    pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillsTxt || (eCurrentSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsPal.cpp", 0x176) , eCurrentSkillId == eSkill && (pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI() , pUnit == pPlayerUnit_lcl)) && (nSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill) , (nSkillFlags & 1) != 0)) {
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
 
-    D2DynamicPathStrc* pDynamicPath;
-    pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
+    if (D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsPal.cpp", 0x176) == eSkill && pUnit == UNIT::Player::GetPlayerUnit_UI() && (D2Common::Skills::SKILL_GetFlags(pSkill) & 1)) {
       return 0;
     }
 
-    pPlayerUnit_lcl = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pUnit->eUnitType == UNIT_PLAYER && pPlayerUnit_lcl) {
-      bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pPlayerUnit_lcl, 0);
-      if (bInMeleeRange) {
-        bInMeleeRange = Skills::CLIENT_HandleUnitMessage0x16(pUnit, pPlayerUnit_lcl);
-        return bInMeleeRange;
-      }
-    }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      nSndId = pSkillsTxt->dosounda;
-      if (nSndId <= 0) {
-        goto setup_charge;
-      }
-
-      nSoundId = (eD2Sounds)nSndId;
-    } else if (pUnit->eUnitType != UNIT_MONSTER || (nSoundId = SKILLSCLT_CalcChargeSkillDuration(pUnit, eSkill) , (int)nSoundId <= 0)) {
-      goto setup_charge;
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (!pPath) {
+      return 0;
     }
 
-    Sound::SOUND_PlaySound(nSoundId, pUnit, 0, 0, 0);
-    setup_charge:
-    if (!pPlayerUnit_lcl || (bInMeleeRange = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pPlayerUnit_lcl, STATE_uninterruptable) , bInMeleeRange != 0)) {
-      D2Common::Skills::SKILL_SetParam1(pSkill, 6);
-      nVelocityPct = 0;
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
+      return Skills::CLIENT_HandleUnitMessage0x16(pUnit, pTarget);
+    }
+
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      if (pSkillsTxt->dosounda > 0) {
+        Sound::SOUND_PlaySound((eD2Sounds)pSkillsTxt->dosounda, pUnit, 0, 0, 0);
+      }
+    } else if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      int32_t nSound = SKILLSCLT_CalcChargeSkillDuration(pUnit, eSkill);
+      if (nSound > 0) {
+        Sound::SOUND_PlaySound((eD2Sounds)nSound, pUnit, 0, 0, 0);
+      }
+    }
+
+    if (pTarget) {
+      if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_uninterruptable)) {
+        D2Common::Skills::SKILL_SetParam1(pSkill, D2Common::Units::GetTypeInline(pTarget));
+        D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+      } else {
+        D2Common::Skills::SKILL_SetParam1(pSkill, UNIT_COUNT);
+        D2Common::Skills::SKILL_SetParam2(pSkill, 0);
+      }
     } else {
-      D2Common::Skills::SKILL_SetParam1(pSkill, pPlayerUnit_lcl->eUnitType);
-      nVelocityPct = pPlayerUnit_lcl->nUnitGUID;
+      D2Common::Skills::SKILL_SetParam1(pSkill, UNIT_COUNT);
+      D2Common::Skills::SKILL_SetParam2(pSkill, 0);
     }
-    D2Common::Skills::SKILL_SetParam2(pSkill, nVelocityPct);
-    int32_t nBaseVelocity = 0x100;
+
+    int32_t nVelocity = 0x100;
     D2Common::Skills::SKILL_SetParam4(pSkill, 7);
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      D2CharStatsTxt* pCharStatsTxt;
-      pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pUnit->nClassId);
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pUnit->nClassId);
       if (pCharStatsTxt) {
-        nBaseVelocity = (uint32_t)pCharStatsTxt->RunVelocity << 8;
+        nVelocity = pCharStatsTxt->RunVelocity << 8;
       }
     } else {
-      nClassId = pUnit->nClassId;
-      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+      int32_t nClassId = pUnit->nClassId;
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
       if (pMonStatsTxt) {
-        nBaseVelocity = (int)pMonStatsTxt->Run << 8;
+        nVelocity = pMonStatsTxt->Run << 8;
         if (nClassId == 0xd3) {
           D2Common::Skills::SKILL_SetParam4(pSkill, 0xf);
         }
 
-        D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 0x1e);
+        D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pPath, 0x1e);
       }
     }
 
-    nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
-    if (nVelocityPct <= 0x32) {
-      nVelocityPct = 0x32;
+    int32_t nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    if (nVelocityPct <= 50) {
+      nVelocityPct = 50;
     }
 
-    int32_t nLineNo = 0x1ca;
-    char* szSkillsBarCpp = ".\\SKILLS\\SkillsPal.cpp";
-    int32_t nPctDivisor = 100;
-    nClassId = D2Common::Skills::SKILLS_GetManaCostMultiplier(eSkill);
-    nBaseVelocity = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBaseVelocity, nClassId + nVelocityPct, nPctDivisor);
-    D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nBaseVelocity, szSkillsBarCpp, nLineNo);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-    if (pPlayerUnit_lcl) {
+    D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, D2Common::Skills::SKILLS_GetManaCostMultiplier(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkillsPal.cpp", 0x1ca);
+    D2Common::PATH::DynamicPath::PATH_CalculatePath(pPath, pUnit, 0);
+    if (pTarget) {
       UNIT::CUnit::FaceTarget(pUnit, 1);
     }
 
