@@ -553,60 +553,33 @@ void __fastcall SKILL_CreateLeapArcParticle(D2UnitStrc * pUnit, D2SkillStrc * pS
 
 // Client-side skill missile position update, used by skills whose missile tracks a moving target (e.g. Guided Arrow). Retrieves the target unit from skill params 3/4, snaps the server path, sets the missile to single-step mode, then computes a lead position as (caster_pos * 3 - target_pos * 2). Aborts if the lead position falls inside a town room. Finally sets the server path's destination to the lead position and recalculates the path (type 0xB).
 static void __stdcall CLIENT_UpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t nDestX, int32_t nDestY, D2UnitStrc * pUnit) {
-    int nTargetXPos;
-    int nTargetYPos;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return;
     }
 
-    eD2UnitType eTargetUnitType = D2Common::Skills::SKILL_GetParam3(pSkill);
-    int32_t nTargetUnitId = D2Common::Skills::SKILL_GetParam4(pSkill);
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nTargetUnitId, eTargetUnitType);
+    D2UnitStrc* pTargetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(D2Common::Skills::SKILL_GetParam4(pSkill), D2Common::Skills::SKILL_GetParam3(pSkill));
     if (!pTargetUnit) {
       return;
     }
 
     D2Common::Skills::SKILL_SetFlags(pSkill, 1);
-    D2Common::Units::SetSequenceFrame(pUnit, 0xc);
+    D2Common::Units::SetSequenceFrame(pUnit, 12);
     pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
     D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
     D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
     D2Common::PATH::DynamicPath::SetStepNum(pDynamicPath, 1);
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
-    eTargetUnitType = pTargetUnit->eUnitType;
-    if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-      nTargetXPos = pTargetUnit->pPath.pStaticPath->nPosX;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetXPos = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetXPos = 0;
-    }
-
-    nTargetXPos = nDestX * 3 + nTargetXPos * -2;
-    eTargetUnitType = pTargetUnit->eUnitType;
-    if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-      nTargetYPos = pTargetUnit->pPath.pStaticPath->nPosY;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetYPos = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetYPos = 0;
-    }
-
-    int nTargetY = nDestY * 3 + nTargetYPos * -2;
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nTargetXPos, nTargetY);
-    BOOL bIsTown;
-    bIsTown = pRoom ? D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) : 0;
-    if (!bIsTown) {
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetXPos, (int16_t)nTargetY);
-      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0xb);
+    nDestX = 3 * nDestX - 2 * D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
+    nDestY = 3 * nDestY - 2 * D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nDestX, nDestY);
+    if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
+      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 11);
       D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-      return;
     }
-
-    return;
 }
 
 // Teleport/leap landing fixup: removes stale collision at the target tile and resets the unit's dynamic-path collision type, pattern and path type.
