@@ -12668,7 +12668,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "GLSMACK_AllocTextureMemory": EngineFunction<(this: void, dwBaseAddr: number, dwTexSize: number) => number>;
     readonly "GLSMACK_ConvertPaletteToRGB565": EngineFunction<(this: void, pRgbPalette: P<T, "uint8_t"> | undefined) => void>;
     readonly "GLSMACK_DestroyNoop": EngineFunction<(this: void) => void>;
-    readonly "GLSMACK_DrawSmackerQuad": EngineFunction<(this: void, pSmackerData: P<T, "D2SmackerContextStrc"> | undefined, nOffsetY: number, nAlpha: number) => void>;
+    readonly "GLSMACK_DrawSmackerQuad": EngineFunction<(this: void, pSmackerData: P<T, "D2SmackerContextStrc"> | undefined, nHeight: number, nWidth: number) => void>;
     readonly "GLSMACK_FreeBuffers": EngineFunction<(this: void) => void>;
     readonly "GLSMACK_UploadTextures": EngineFunction<(this: void) => void>;
     readonly "GetBackBuffer": EngineFunction<(this: void, pBuffer: P<T, "BYTE"> | undefined) => number>;
@@ -14266,7 +14266,7 @@ export interface NS_D2gfx<T extends Tier> {
     readonly "fpDrawGroundTile": EngineFunction<(this: void, nTileBlockPtr: P<T, "D2TileLibraryEntryStrc"> | undefined, nScreenX: number, nScreenY: number, nLightTablePtr: P<T, "D2GfxLightExStrc"> | undefined) => number>;
     readonly "fpDrawRoofTile": EngineFunction<(this: void, pTileData: P<T, "uint8_t"> | undefined, nScreenX: number, nScreenY: number, pCoords: P<T, "int"> | undefined, nLightVal: number) => void>;
     readonly "fpDrawVisTile": EngineFunction<(this: void, pbTileData: P<T, "uint8_t"> | undefined, nScreenX: number, nScreenY: number) => void>;
-    readonly "fpDrawWallTile": EngineFunction<(this: void, pTileData: P<T, "uint8_t"> | undefined, nScreenX: number, nScreenY: number, pCoords: P<T, "uint8_t"> | undefined) => void>;
+    readonly "fpDrawWallTile": EngineFunction<(this: void, pTileData: P<T, "uint8_t"> | undefined, nScreenX: number, nScreenY: number, pnLightCorners: P<T, "int32_t"> | undefined) => void>;
     readonly "fpFillYBufferTable": EngineFunction<(this: void, ppvBits: P<T, "void"> | undefined, nWidth: number, nHeight: number, a4: number) => void>;
 }
 export interface NS_D2gfx_D2GFX<T extends Tier> {
