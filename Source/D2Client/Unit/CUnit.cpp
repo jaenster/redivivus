@@ -1151,8 +1151,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       case UNIT_WARP:
         return nullptr;
       case UNIT_ITEM: {
-        int32_t nClassId = pUnit->nClassId;
-        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId)->wNameStr);
+        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId)->wNameStr);
       }
     }
 
