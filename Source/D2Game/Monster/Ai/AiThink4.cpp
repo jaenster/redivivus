@@ -2691,7 +2691,7 @@ void __fastcall HirelingCombatThink(::SGAMEDATA * pGame, D2UnitStrc * pMerc, int
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     int32_t nChance;
-    if (nClassId == MonsterUnitGuard || nClassId > MonsterUnitStairs && nClassId <= MonsterUnitH2) {
+    if (nClassId == (int32_t)MonsterUnitGuard || nClassId > (int32_t)MonsterUnitStairs && nClassId <= (int32_t)MonsterUnitH2) {
       nChance = 98;
     } else {
       int32_t nBaseChance = pAiGeneral->dwArg0 + 40;
