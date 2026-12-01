@@ -1930,97 +1930,45 @@ D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, 
 // Serializes a client's character header/appearance block into the save/wire buffer pbParam (used in the player save & "exit game" cleanup path). Writes a 0x0E length tag, then the player's level, two SaveCharAppearance blobs (head+body, 0xFF-padded), class code (nClassId+1, wrapped), a level byte, char status (sets the death-flag bit 8 when dead and bit 4 set), guild flags, 3 guild-info bytes (0->0xFF), and the 4-byte guild tag. Returns (in the guarded value) the buffer pointer when the record is invalid (bad level/class/status or wrong length), having zeroed the first byte; otherwise null. __fastcall(pClient, pbParam).
 // 1.14d mac: 001a8b8b
 void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPreview) {
-    uint8_t bClassCode;
-    int nClassId;
-    uint32_t nCharStatus;
-    uint32_t szGuildTagLen;
-    uint8_t bGuildInfo2;
-    uint8_t bGuildInfo1;
-    uint32_t byClass;
     char aBodyAppearance[16];
     char aHeadAppearance[16];
     char aBodyAppearance2[16];
-    uint16_t wCharStatusOut;
     Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview, 0xe);
+    uint8_t* pCursor = pPreview + 2;
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
     if (pUnit) {
-      uint8_t bLevel;
-      nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-      bLevel = (uint8_t)nClassId;
-      nClassId = pUnit->nClassId;
-      aHeadAppearance[0] = -1;
-      aHeadAppearance[1] = -1;
-      aHeadAppearance[2] = -1;
-      aHeadAppearance[3] = -1;
-      aHeadAppearance[4] = -1;
-      aHeadAppearance[5] = -1;
-      aHeadAppearance[6] = -1;
-      aHeadAppearance[7] = -1;
-      aHeadAppearance[8] = -1;
-      aHeadAppearance[9] = -1;
-      aHeadAppearance[10] = -1;
-      aHeadAppearance[0xb] = -1;
-      aHeadAppearance[0xc] = -1;
-      aHeadAppearance[0xd] = -1;
-      aHeadAppearance[0xe] = -1;
-      aHeadAppearance[0xf] = -1;
+      uint8_t bLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+      int nClassId = pUnit->nClassId;
+      memset(aHeadAppearance, 0xff, sizeof(aHeadAppearance));
       D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aHeadAppearance, aBodyAppearance);
-      Storm::Source::SMem::SMemCopy(pPreview + 2, aHeadAppearance, 0xb);
-      byClass = (uint8_t)nClassId;
-      if (byClass < 7) {
-        bClassCode = byClass + 1;
-      } else {
-        bClassCode = 1;
-      }
-
-      pPreview[0xd] = bClassCode;
-      aBodyAppearance2[0] = -1;
-      aBodyAppearance2[1] = -1;
-      aBodyAppearance2[2] = -1;
-      aBodyAppearance2[3] = -1;
-      aBodyAppearance2[4] = -1;
-      aBodyAppearance2[5] = -1;
-      aBodyAppearance2[6] = -1;
-      aBodyAppearance2[7] = -1;
-      aBodyAppearance2[8] = -1;
-      aBodyAppearance2[9] = -1;
-      aBodyAppearance2[10] = -1;
-      aBodyAppearance2[0xb] = -1;
-      aBodyAppearance2[0xc] = -1;
-      aBodyAppearance2[0xd] = -1;
-      aBodyAppearance2[0xe] = -1;
-      aBodyAppearance2[0xf] = -1;
+      Storm::Source::SMem::SMemCopy(pCursor, aHeadAppearance, 0xb);
+      pCursor[0xb] = ((uint8_t)nClassId < 7) ? ((uint8_t)nClassId + 1) : 1;
+      memset(aBodyAppearance2, 0xff, sizeof(aBodyAppearance2));
       D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aBodyAppearance, aBodyAppearance2);
-      nClassId = 0;
-      do {
-        if (aBodyAppearance2[nClassId] == '\0') {
-          aBodyAppearance2[nClassId] = -1;
+      for (int i = 0; i < 0x10; i++) {
+        if (aBodyAppearance2[i] == '\0') {
+          aBodyAppearance2[i] = -1;
         }
-
-        nClassId++;
-      } while (nClassId < 0x10);
-
-      Storm::Source::SMem::SMemCopy(pPreview + 0xe, aBodyAppearance2, 0xb);
-      bClassCode = bLevel - 1;
-      if (bClassCode > 0x62) {
-        bLevel = 1;
       }
 
-      pPreview[0x19] = bLevel;
-      wCharStatusOut = pClient->nCharacterStatus;
-      if ((pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) && wCharStatusOut & 4) {
-        nCharStatus = wCharStatusOut | 8;
+      Storm::Source::SMem::SMemCopy(pCursor + 0xc, aBodyAppearance2, 0xb);
+      uint8_t bLevelMinus1 = bLevel - 1;
+      pCursor[0x17] = (bLevelMinus1 <= 0x62) ? bLevel : 1;
+      uint16_t wCharStatus = pClient->nCharacterStatus;
+      uint32_t nCharStatus = wCharStatus;
+      if ((pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) && (wCharStatus & 4)) {
+        nCharStatus |= 8;
       } else {
-        nCharStatus = wCharStatusOut & 0xfff7;
+        nCharStatus &= 0xfff7;
       }
 
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview + 0x1a, nCharStatus);
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview + 0x1c, (uint32_t)(uint16_t)pClient->wGuildFlags);
-      bLevel = pClient->nGuildInfo[0];
-      bGuildInfo1 = pClient->nGuildInfo[1];
-      bGuildInfo2 = pClient->nGuildInfo[2];
-      if (!bLevel) {
-        bLevel = 0xff;
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pCursor + 0x18, nCharStatus);
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pCursor + 0x1a, (uint32_t)(uint16_t)pClient->wGuildFlags);
+      uint8_t bGuildInfo0 = pClient->nGuildInfo[0];
+      uint8_t bGuildInfo1 = pClient->nGuildInfo[1];
+      uint8_t bGuildInfo2 = pClient->nGuildInfo[2];
+      if (!bGuildInfo0) {
+        bGuildInfo0 = 0xff;
       }
       if (!bGuildInfo1) {
         bGuildInfo1 = 0xff;
@@ -2029,12 +1977,15 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
         bGuildInfo2 = 0xff;
       }
 
-      pPreview[0x1e] = bLevel;
-      pPreview[0x1f] = bGuildInfo1;
-      pPreview[0x20] = bGuildInfo2;
-      *(uint32_t*)(pPreview + 0x21) = *(uint32_t*)pClient->szGuildTag;
-      szGuildTagLen = Storm::Source::SSTR::SStrLen((char*)pPreview);
-      if (0x62 < bClassCode || 6 < byClass || nCharStatus & 0x13 || szGuildTagLen != 0x21) {
+      pCursor[0x1c] = bGuildInfo0;
+      pCursor[0x1d] = bGuildInfo1;
+      pCursor[0x1e] = bGuildInfo2;
+      *(uint32_t*)(pCursor + 0x1f) = *(uint32_t*)pClient->szGuildTag;
+      BOOL bInvalidLevel = (bLevel < 1 || bLevel > 99) ? 1 : 0;
+      BOOL bInvalidClass = ((uint8_t)nClassId < 7) ? 0 : 1;
+      BOOL bInvalidStatus = ((nCharStatus & 1) || (nCharStatus & 2) || (nCharStatus & 0x10)) ? 1 : 0;
+      BOOL bInvalidLen = (Storm::Source::SSTR::SStrLen((char*)pPreview) != 0x21) ? 1 : 0;
+      if (bInvalidLevel || bInvalidClass || bInvalidStatus || bInvalidLen) {
         *pPreview = 0;
       }
     }

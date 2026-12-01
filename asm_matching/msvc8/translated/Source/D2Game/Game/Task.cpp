@@ -199,102 +199,76 @@ static void TASK_InsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeSt
 // Moves queued tasks from the existing slots into pSlot, then appends pSlot to the slot ring. avg = gnTaskQueueTailIndex / gnTaskQueueSlotCounter. For each slot on the gsTaskQueueListHead ring (walked along sSlotLink+4), under aTaskQueueCriticalSections[nSlotIndex] it steps along sTaskList a count derived from the slot's nTaskCount, avg and the remainder gnTaskQueueTailIndex % gnTaskQueueSlotCounter, and cuts the list there; outside the lock the cut-off nodes are merged into pSlot->sTaskList by timestamp. Finally links pSlot->sSlotLink into the ring at gsTaskQueueListHead+4; halts at line 0x78 if that link is NULL. Called by TASK_AllocateTaskQueue (005649e2).
 // Provenance: asm 00564460..005645da.
 void __stdcall TASK_MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
-    D2LinkNodeStrc* pInsertBefore;
-    D2LinkNodeStrc* pNextTask;
-    D2LinkNodeStrc* pCurTask;
-    int nStepsRemaining;
-    D2LinkNodeStrc* pSortCur;
-    D2LinkNodeStrc* pSortNext;
-    D2LinkNodeStrc** ppNextLink;
-    uint32_t nTailCycleCount;
-    nTailCycleCount = gnTaskQueueTailIndex / gnTaskQueueSlotCounter;
-    uint32_t nSlotMask;
-    nSlotMask = gnTaskQueueSlotCounter - 1;
+    uint32_t nTailCycleCount = gnTaskQueueTailIndex / gnTaskQueueSlotCounter;
+    uint32_t nSlotMask = gnTaskQueueSlotCounter - 1;
     if (nSlotMask >= 0x20) {
       nSlotMask = 0x20;
     }
 
-    int nRemainingSlots;
-    nRemainingSlots = nSlotMask - gnTaskQueueTailIndex % gnTaskQueueSlotCounter;
-    D2LinkNodeStrc* pSlotNode;
-    pSlotNode = gsTaskQueueListHead.pPrev;
-    if (gsTaskQueueListHead.pPrev != &gsTaskQueueListHead) {
-      D2LinkNodeStrc* pReadyTask;
-      do {
-        nRemainingSlots--;
-        nStepsRemaining = ((D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->nTaskCount - (uint32_t)!((nRemainingSlots >= 0) + nTailCycleCount);
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + ((D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->nSlotIndex);
-        pInsertBefore = &((D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList;
-        pSortCur = ((D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pNext;
-        for (pCurTask = pSortCur; nStepsRemaining && (nStepsRemaining-- , pCurTask != pInsertBefore); pCurTask = pCurTask->pPrev) {}
+    int nRemainingSlots = nSlotMask - gnTaskQueueTailIndex % gnTaskQueueSlotCounter;
+    for (D2LinkNodeStrc* pSlotNode = gsTaskQueueListHead.pPrev; pSlotNode != &gsTaskQueueListHead; pSlotNode = pSlotNode->pPrev) {
+      D2TaskQueueSlotStrc* pCurSlot = (D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink));
+      nRemainingSlots--;
+      int nStepsRemaining = pCurSlot->nTaskCount - (uint32_t)!((nRemainingSlots >= 0) + nTailCycleCount);
+      EnterCriticalSection(aTaskQueueCriticalSections + pCurSlot->nSlotIndex);
+      D2LinkNodeStrc* pListHead = &pCurSlot->sTaskList;
+      D2LinkNodeStrc* pSortCur = pCurSlot->sTaskList.pNext;
+      D2LinkNodeStrc* pCurTask = pSortCur;
+      for (; nStepsRemaining && (nStepsRemaining--, pCurTask != pListHead); pCurTask = pCurTask->pPrev) {}
 
-        pReadyTask = pCurTask->pPrev;
-        pCurTask->pPrev = pInsertBefore;
-        pInsertBefore->pNext = pCurTask;
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + ((D2TaskQueueSlotStrc*)((char*)pSlotNode - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->nSlotIndex);
-        if (pReadyTask != pInsertBefore) {
-          pCurTask = &pSlot->sTaskList;
-          pSortCur->pPrev = 0;
-          pInsertBefore = pCurTask->pNext;
-          while (pInsertBefore != pCurTask && (int32_t)(((D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - ((D2TaskNodeStrc*)((char*)pInsertBefore - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp) < 0) {
-            pInsertBefore = pInsertBefore->pNext;
-          }
-
-          pNextTask = pInsertBefore->pPrev;
-          while (pNextTask != pCurTask) {
-            pSortNext = pReadyTask->pPrev;
-            pReadyTask->pNext = pInsertBefore;
-            pNextTask = pInsertBefore->pPrev;
-            pReadyTask->pPrev = pNextTask;
-            pNextTask->pNext = pReadyTask;
-            pInsertBefore->pPrev = pReadyTask;
-            if (!pSortNext) {
-              goto next_slot;
-            }
-
-            pInsertBefore = pReadyTask;
-            if (pReadyTask->pPrev != pCurTask) {
-              pNextTask = pReadyTask->pPrev;
-              do {
-                pInsertBefore = pReadyTask;
-                if (((D2TaskNodeStrc*)((char*)pSortNext - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp == ((D2TaskNodeStrc*)((char*)pNextTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp || (int32_t)(((D2TaskNodeStrc*)((char*)pSortNext - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - ((D2TaskNodeStrc*)((char*)pNextTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp) < 0) {
-                  break;
-                }
-
-                ppNextLink = &pNextTask->pPrev;
-                pInsertBefore = pNextTask;
-                pReadyTask = pNextTask;
-                pNextTask = *ppNextLink;
-              } while (*ppNextLink != pCurTask);
-            }
-
-            pReadyTask = pSortNext;
-            pNextTask = pInsertBefore->pPrev;
-          }
-
-          pReadyTask->pNext = pInsertBefore;
-          pSortCur->pPrev = pCurTask;
-          pInsertBefore->pPrev = pReadyTask;
-          pCurTask->pNext = pSortCur;
+      D2LinkNodeStrc* pReadyTask = pCurTask->pPrev;
+      pCurTask->pPrev = pListHead;
+      pListHead->pNext = pCurTask;
+      LeaveCriticalSection(aTaskQueueCriticalSections + pCurSlot->nSlotIndex);
+      if (pReadyTask != pListHead) {
+        D2LinkNodeStrc* pDstHead = &pSlot->sTaskList;
+        pSortCur->pPrev = nullptr;
+        D2LinkNodeStrc* pInsertBefore = pDstHead->pNext;
+        while (pInsertBefore != pDstHead &&
+               (int32_t)(((D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp -
+                         ((D2TaskNodeStrc*)((char*)pInsertBefore - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp) < 0) {
+          pInsertBefore = pInsertBefore->pNext;
         }
 
-        next_slot:
-        ppNextLink = &pSlotNode->pPrev;
-        pSlotNode = *ppNextLink;
-      } while (*ppNextLink != &gsTaskQueueListHead);
+        while (pInsertBefore->pPrev != pDstHead) {
+          D2LinkNodeStrc* pSortNext = pReadyTask->pPrev;
+          pReadyTask->pNext = pInsertBefore;
+          D2LinkNodeStrc* pPrev = pInsertBefore->pPrev;
+          pReadyTask->pPrev = pPrev;
+          pPrev->pNext = pReadyTask;
+          pInsertBefore->pPrev = pReadyTask;
+          if (!pSortNext) {
+            goto next_slot;
+          }
+
+          pInsertBefore = pReadyTask;
+          pReadyTask = pSortNext;
+          while (pInsertBefore->pPrev != pDstHead &&
+                 (int32_t)(((D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp -
+                           ((D2TaskNodeStrc*)((char*)pInsertBefore->pPrev - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp) > 0) {
+            pInsertBefore = pInsertBefore->pPrev;
+          }
+        }
+
+        pReadyTask->pNext = pInsertBefore;
+        pSortCur->pPrev = pDstHead;
+        pInsertBefore->pPrev = pReadyTask;
+        pDstHead->pNext = pSortCur;
+      }
+
+      next_slot:;
     }
 
-    pSlotNode = &pSlot->sSlotLink;
-    if (!pSlotNode) {
+    D2LinkNodeStrc* pSlotLink = &pSlot->sSlotLink;
+    if (!pSlotLink) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
       exit(-1);
     }
 
-    pSlotNode->pNext = &gsTaskQueueListHead;
-    pSlot->sSlotLink.pPrev = gsTaskQueueListHead.pPrev;
-    gsTaskQueueListHead.pPrev->pNext = pSlotNode;
-    gsTaskQueueListHead.pPrev = pSlotNode;
-    return;
+    pSlotLink->pNext = &gsTaskQueueListHead;
+    pSlotLink->pPrev = gsTaskQueueListHead.pPrev;
+    gsTaskQueueListHead.pPrev->pNext = pSlotLink;
+    gsTaskQueueListHead.pPrev = pSlotLink;
 }
 
 // Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nParam&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
