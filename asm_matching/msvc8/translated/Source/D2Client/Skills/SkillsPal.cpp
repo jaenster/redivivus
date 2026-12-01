@@ -231,120 +231,73 @@ BOOL __fastcall Skills_CltDoFunc_Pal_RandomRadiusMissileField(D2UnitStrc * pUnit
 // Client-side particle FX: draws a fading trail of charge particles behind a moving unit (e.g. Charge/Leap). Gets the unit's current skill and screen velocity via PATH_GetScreenVelocity; bails if velocity Y sign doesn't match nDirectionFlag (selects above- vs below-ground trail half). Normalizes velocity to a length-15 step, walks SKILL_GetParam3 frames backward through the unit's animation frames, and at each step calls DRAW_WORLD_Unit_1 to redraw the unit at an interpolated offset, passing nGamma through as its EDX gamma/brightness byte (perspective-corrected when D2GFX perspective is active). Restores the unit's original gfx frame before returning.
 // 1.14d mac: 000915c4
 void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nDirectionFlag) {
-    uint32_t bPerspective;
-    uint32_t nRandDir;
-    int nWorldOffsetXOrY;
-    int nCurFrame;
-    int nAccumX;
-    int nAccumY;
-    int nVelX;
-    int nNormStepX;
-    int nNormStepY;
-    int nNormVelX;
-    DRAWMODE nDrawY;
-    int nSavedFrame;
-    uint32_t nTrailCount;
-    BOOL bOrder;
-    int nDrawX;
-    int nWorldOffsetY;
-    uint32_t* pXpos;
-    DRAWMODE* pYpos;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return;
     }
 
-    uint32_t nTargetX = D2Common::Units::GetScreenX(pUnit);
-    int32_t nTargetY = D2Common::Units::GetScreenY(pUnit);
-    int nScreenVelX = 0;
-    int nScreenVelY = 0;
-    D2Common::PATH::Path::PATH_GetScreenVelocity(pUnit, &nScreenVelX, &nScreenVelY);
+    int32_t nScreenX = D2Common::Units::GetScreenX(pUnit);
+    int32_t nScreenY = D2Common::Units::GetScreenY(pUnit);
+    int nVelX = 0;
+    int nVelY = 0;
+    D2Common::PATH::Path::PATH_GetScreenVelocity(pUnit, &nVelX, &nVelY);
     if (nDirectionFlag) {
-      if (nScreenVelY < 0) {
+      if (nVelY < 0) {
         return;
       }
+    } else if (nVelY >= 0) {
+      return;
+    }
+
+    int32_t nAbsX = nVelX < 0 ? -nVelX : nVelX;
+    int32_t nAbsY = nVelY < 0 ? -nVelY : nVelY;
+    int32_t nLength;
+    if (nAbsX > nAbsY) {
+      nLength = (nAbsY + 2 * nAbsX) / 2;
     } else {
-      if (nScreenVelY >= 0) {
-        return;
+      nLength = (nAbsX + 2 * nAbsY) / 2;
+    }
+
+    if (!nLength) {
+      nLength = 1;
+    }
+
+    int32_t nStepX = 15 * nVelX / nLength;
+    int32_t nStepY = 15 * nVelY / nLength;
+    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    int32_t nStartFrame = pUnit->nGfxCurrentFrame >> 8;
+    int32_t nFrame = nStartFrame;
+    int32_t nCount = D2Common::Skills::SKILL_GetParam3(pSkill);
+    for (int32_t i = 0; i < nCount; ++i) {
+      int nDrawX = 0;
+      int nDrawY = 0;
+      --nFrame;
+      if (nFrame < 0) {
+        nFrame += 8;
       }
+
+      pUnit->nGfxCurrentFrame = nFrame << 8;
+      if (bPerspective) {
+        D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0x60, &nDrawX, &nDrawY, 0);
+        nDrawX += UI::Path::DRAW_GetWorldOffsetX();
+        nDrawY += UI::Path::DRAW_GetWorldOffsetY();
+      } else {
+        nDrawX = nScreenX;
+        nDrawY = nScreenY;
+      }
+
+      if (nDirectionFlag) {
+        nDrawX -= (nCount - i) * nStepX;
+        nDrawY -= (nCount - i) * nStepY;
+      } else {
+        nDrawX -= (i + 1) * nStepX;
+        nDrawY -= (i + 1) * nStepY;
+      }
+
+      Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nDrawX, (DRAWMODE)nDrawY, 1, 0);
     }
 
-    int nAbsVelX = nScreenVelX;
-    if (nScreenVelX < 0) {
-      nAbsVelX = -nScreenVelX;
-    }
-
-    int nAbsVelY = nScreenVelY;
-    if (nScreenVelY < 0) {
-      nAbsVelY = -nScreenVelY;
-    }
-    if (nAbsVelX > nAbsVelY) {
-      nAbsVelY += nAbsVelX * 2;
-    } else {
-      nAbsVelY = nAbsVelX + nAbsVelY * 2;
-    }
-
-    nAbsVelY /= 2;
-    if (!nAbsVelY) {
-      nAbsVelY = 1;
-    }
-
-    nNormVelX = nScreenVelX * 0xf / nAbsVelY;
-    nAbsVelY = nScreenVelY * 0xf / nAbsVelY;
-    bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    nCurFrame = pUnit->nGfxCurrentFrame >> 8;
-    nSavedFrame = nCurFrame;
-    nVelX = D2Common::Skills::SKILL_GetParam3(pSkill);
-    nAbsVelX = nNormVelX;
-    if (nVelX > 0) {
-      int32_t nPrecisionY;
-      nAccumX = nVelX * nAbsVelY;
-      nNormStepY = nNormVelX;
-      nAccumY = nVelX * nNormVelX;
-      nNormStepX = nAbsVelY;
-      do {
-        nTrailCount = 0;
-        nDrawY = DRAW_VERYTRANSPARENT;
-        nWorldOffsetXOrY = nSavedFrame - 1;
-        if (nSavedFrame - 1 < 0) {
-          nWorldOffsetXOrY = nSavedFrame + 7;
-        }
-
-        nSavedFrame = nWorldOffsetXOrY;
-        pUnit->nGfxCurrentFrame = nSavedFrame << 8;
-        nRandDir = nTargetX;
-        nWorldOffsetXOrY = nTargetY;
-        if (bPerspective) {
-          bOrder = 0;
-          pYpos = &nDrawY;
-          pXpos = &nTrailCount;
-          D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0x60, (int*)pXpos, (int*)pYpos, bOrder);
-          nPrecisionY = UI::Path::DRAW_GetWorldOffsetX();
-          nTrailCount += nPrecisionY;
-          nPrecisionY = UI::Path::DRAW_GetWorldOffsetY();
-          nRandDir = nTrailCount;
-          nWorldOffsetXOrY = nDrawY + nPrecisionY;
-        }
-
-        nDrawX = nNormStepY;
-        nWorldOffsetY = nNormStepX;
-        if (nDirectionFlag) {
-          nDrawX = nAccumY;
-          nWorldOffsetY = nAccumX;
-        }
-
-        nDrawY = nWorldOffsetXOrY - nWorldOffsetY;
-        nTrailCount = nRandDir - nDrawX;
-        Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nTrailCount, nDrawY, 1, 0);
-        nNormStepY += nNormVelX;
-        nNormStepX += nAbsVelY;
-        nAccumY -= nAbsVelX;
-        nAccumX -= nAbsVelY;
-        nVelX--;
-      } while (nVelX);
-    }
-
-    pUnit->nGfxCurrentFrame = nCurFrame << 8;
+    pUnit->nGfxCurrentFrame = nStartFrame << 8;
 }
 
 // Client-side skill start-function (StFunc) for the Paladin Charge-type movement skill. Validates the unit's current skill matches eSkill and (for the local player) that the skill is flagged active and has a dynamic path. If a target is already in melee range, hands off to CLIENT_HandleUnitMessage0x16 and returns. Otherwise plays the skill's start sound (player dosounda, or a monster charge variant), sets skill Param1/Param2 to the target's type+GUID (or 6/0 if target is uninterruptable/none), Param4=7 (or 0xF for class 0xD3), computes charge velocity from char/monstats Run velocity scaled by velocitypercent and the skill mana-cost multiplier, applies it to the path, calculates the path, faces the target, sets skill flags 0x1001, and creates the active-skill stat list. Returns TRUE on setup.

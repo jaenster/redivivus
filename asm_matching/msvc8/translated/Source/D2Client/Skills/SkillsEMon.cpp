@@ -448,100 +448,70 @@ BOOL __fastcall Skills_CltDoFunc_EMon_ScreenShake(D2UnitStrc * pUnit, eD2Skills 
 // Client-side enchant/event-monster skill DoFunc that spawns a delayed chain of missiles along the line from the caster to its target coordinates. Validates the skill and its cltmissileb missile record, gets the target coords (GetCooordinates) and line distance, then steps along the line at Param1 spacing casting cltmissileb missiles (CastAttack), each given an increasing total/current-frame delay (Param2 step) and set NODRAW so they activate sequentially. Finally fires the primary cltmissilea missile (CastAttackWithDistanceCheck), offsetting its activation frame by the accumulated chain delay so it lands after the line. Returns TRUE on success.
 // 1.14d mac: 0008b5ae
 BOOL __fastcall Skills_CltDoFunc_EMon_DelayedLineMissileChain(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pMissile;
-    int32_t nChainBaseTotalFrames;
-    int nUnitY;
-    int nUnitScaledDeltaY;
-    int nScaledDeltaY;
-    int32_t nDestY;
-    int32_t nDestX;
-    int nChainFrameDelay;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    eMissilesId eMissileChainId = (eMissilesId)pSkillsTxt->cltmissile[2];
-    D2MissilesTxt* pMissileTxt = (int)eMissileChainId >= 0 && (int)eMissileChainId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileChainId : nullptr;
+    int32_t nChainMissile = pSkillsTxt->cltmissile[2];
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(nChainMissile);
     if (!pMissileTxt) {
       return 0;
     }
 
-    eD2Skills eSavedSkill = eSkill;
-    BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nDestX, &nDestY);
-    if (!bGotCoords) {
+    int32_t nTargetX;
+    int32_t nTargetY;
+    if (!Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
 
-    int32_t nDistance = D2Common::Collision::GetDistanceToXY(pUnit, nDestX, nDestY);
+    int32_t nDistance = D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY);
     if (nDistance < 1) {
       nDistance = 1;
     }
 
-    int32_t nCalcA = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nUnitX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    int nScaledDeltaX = (nDestX - nCalcA) * 100 / nDistance;
-    int nCurDist = pMissileTxt->Param1;
-    if (nCurDist < 1) {
-      nCurDist = 1;
+    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nDeltaX = 100 * (nTargetX - nSrcX) / nDistance;
+    int32_t nDeltaY = 100 * (nTargetY - nSrcY) / nDistance;
+    int32_t nSpacing = pMissileTxt->Param1 < 1 ? 1 : pMissileTxt->Param1;
+    int32_t nFrameStep = pMissileTxt->Param2 < 1 ? 1 : pMissileTxt->Param2;
+    int32_t nPos = nSpacing;
+    int32_t nCount = 0;
+    while (nPos < nDistance) {
+      D2UnitStrc* pMissile = UNIT::Missile::CastAttack(pUnit, (eMissilesId)nChainMissile, nSrcX + nPos * nDeltaX / 100, nSrcY + nPos * nDeltaY / 100, eSkill, nSkillLvl);
+      if (pMissile) {
+        D2Common::PATH::DynamicPath::PATH_SetNewDirection(pMissile->pPath.pDynamicPath, D2Common::Units::GetDirection(pUnit));
+        int32_t nFrames = D2Common::Units::Missile::GetTotalFrames(pMissile);
+        D2Common::Units::Missile::SetTotalFrames(pMissile, nFrames + nCount * nFrameStep);
+        D2Common::Units::Missile::SetCurrentFrame(pMissile, nFrames + nCount * nFrameStep);
+        D2Common::Units::Missile::SetActivateFrame(pMissile, nFrames - nCount * nFrameStep);
+        pMissile->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
+      }
+
+      nPos += nSpacing;
+      ++nCount;
     }
 
-    int nChainFrameStep = 1;
-    if (pMissileTxt->Param2 >= 1) {
-      nChainFrameStep = pMissileTxt->Param2;
+    int32_t nMissile = pSkillsTxt->cltmissile[1];
+    if (nMissile >= 0 && nMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      D2UnitStrc* pMissile = Skills::CastAttackWithDistanceCheck(pUnit, (eMissilesId)nMissile, eSkill, nSkillLvl);
+      if (!pMissile) {
+        return 0;
+      }
+
+      int32_t nAnimSpeed = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+      if (nAnimSpeed > 0) {
+        D2Common::Units::SetAnimationSpeed(pMissile, nAnimSpeed);
+      }
+
+      int32_t nFrames = D2Common::Units::Missile::GetTotalFrames(pMissile);
+      D2Common::Units::Missile::SetTotalFrames(pMissile, nFrames + nCount * nFrameStep);
+      D2Common::Units::Missile::SetCurrentFrame(pMissile, nFrames + nCount * nFrameStep);
+      D2Common::Units::Missile::SetActivateFrame(pMissile, nFrames - nCount * nFrameStep);
+      pMissile->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
     }
 
-    int nSpawnedChainCount = 0;
-    int nChainSpacing = nCurDist;
-    if (nCurDist < nDistance) {
-      uint8_t byChainDir;
-      nChainFrameDelay = 0;
-      nUnitY = nCurDist * nScaledDeltaX;
-      nUnitScaledDeltaY = nCurDist * ((nDestY - nUnitX) * 100 / nDistance);
-      nScaledDeltaY = nUnitScaledDeltaY;
-      nScaledDeltaX = nUnitY;
-      do {
-        pMissile = UNIT::Missile::CastAttack(pUnit, eMissileChainId, nScaledDeltaX / 100 + nCalcA, nScaledDeltaY / 100 + nUnitX, eSavedSkill, nSkillLvl);
-        if (pMissile) {
-          byChainDir = D2Common::Units::GetDirection(pUnit);
-          D2Common::PATH::DynamicPath::PATH_SetNewDirection(pMissile->pPath.pDynamicPath, byChainDir);
-          nChainBaseTotalFrames = D2Common::Units::Missile::GetTotalFrames(pMissile);
-          D2Common::Units::Missile::SetTotalFrames(pMissile, nChainFrameDelay + nChainBaseTotalFrames);
-          D2Common::Units::Missile::SetCurrentFrame(pMissile, nChainFrameDelay + nChainBaseTotalFrames);
-          D2Common::Units::Missile::SetActivateFrame(pMissile, nChainBaseTotalFrames - nChainFrameDelay);
-          pMissile->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
-        }
-
-        nCurDist += nChainSpacing;
-        nScaledDeltaY += nUnitScaledDeltaY;
-        nScaledDeltaX += nUnitY;
-        nSpawnedChainCount++;
-        nChainFrameDelay += nChainFrameStep;
-      } while (nCurDist < nDistance);
-    }
-
-    eMissileChainId = (eMissilesId)pSkillsTxt->cltmissile[1];
-    if (!((int)eMissileChainId >= 0 && (int)eMissileChainId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
-      return 1;
-    }
-
-    pMissile = Skills::CastAttackWithDistanceCheck(pUnit, eMissileChainId, eSavedSkill, nSkillLvl);
-    if (!pMissile) {
-      return 0;
-    }
-
-    nCalcA = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSavedSkill, nSkillLvl);
-    if (nCalcA > 0) {
-      D2Common::Units::SetAnimationSpeed(pMissile, nCalcA);
-    }
-
-    nCalcA = D2Common::Units::Missile::GetTotalFrames(pMissile);
-    nUnitY = nSpawnedChainCount * nChainFrameStep;
-    nScaledDeltaY = nUnitY + nCalcA;
-    D2Common::Units::Missile::SetTotalFrames(pMissile, nScaledDeltaY);
-    D2Common::Units::Missile::SetCurrentFrame(pMissile, nScaledDeltaY);
-    D2Common::Units::Missile::SetActivateFrame(pMissile, nCalcA - nUnitY);
-    pMissile->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
     return 1;
 }
 

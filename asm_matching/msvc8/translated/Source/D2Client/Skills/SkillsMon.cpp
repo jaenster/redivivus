@@ -1239,121 +1239,76 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ChargeAnim(D2UnitStrc * pUnit, eD2Skills eS
 // Monster client-side skill DoFunc (eSkill, nSkillLvl) firing a line/spread of missiles. Validates the skill index and its cltmissilea against the data-table bounds, sets UNITFLAG_SKSRVDOFUNC on pUnit, and gets the target coords. Computes the cast direction (relative to the unit's tile) into 8-way step deltas (nStepX/nStepY), uses skill calc[0] as the missile count N, then walks an N-step line perpendicular to the aim direction, calling MakeMissile for each via a D2SkillArgStrc (flags=3, owner=pUnit, per-step x/y). Returns TRUE if missiles were spawned, FALSE on bad skill/missile id or no direction.
 // 1.14d mac: 0008e91b
 BOOL __fastcall Skills_CltDoFunc_Mon_LineMissileSpread(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int32_t nOriginY;
-    int nStepX;
-    int nDirY;
-    int nMissileCount;
-    D2SkillArgStrc sSkillArg;
-    int nRelY;
-    int nRelX;
-    int nStepY;
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillTxt;
-    pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId;
-    eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
-    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    int32_t nMissile = pSkillTxt->cltmissile[1];
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    eD2Skills nMissileCountDown;
-    nMissileCountDown = eSkill;
-    D2UnitStrc* pUnitOrig;
-    pUnitOrig = pUnit;
-    BOOL bGotCoords;
-    bGotCoords = Skills::GetCooordinates(pUnit, &nRelX, &nRelY);
-    if (!bGotCoords) {
+    int32_t nTargetX;
+    int32_t nTargetY;
+    if (!Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
 
-    int32_t nSrcX;
-    nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nSrcY;
-    nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    nRelX -= nSrcX;
-    nStepX = 0;
-    nRelY -= nSrcY;
+    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nRelX = nTargetX - nSrcX;
+    int32_t nRelY = nTargetY - nSrcY;
     if (!nRelX && !nRelY) {
       return 0;
     }
 
-    nStepY = 0;
+    int32_t nStepX = 0;
+    int32_t nStepY = 0;
     if (nRelX < 0 && nRelY < 0) {
+      nStepX = 2;
+      nStepY = -2;
+    } else if (nRelX == 0 && nRelY < 0) {
+      nStepX = 2;
+    } else if (nRelX > 0 && nRelY < 0) {
+      nStepX = 2;
       nStepY = 2;
-    } else {
-      if (!nRelX) {
-        if (nRelY < 0) {
-          nStepY = 2;
-        } else if (0 < nRelY) {
-          nStepY = -2;
-        }
-
-        goto spawn_missile_line;
-      }
-      if (nRelX > 0) {
-        if (nRelY < 0) {
-          nStepX = 2;
-          nStepY = 2;
-          goto spawn_missile_line;
-        }
-        if (!nRelY) {
-          nStepX = 2;
-          goto spawn_missile_line;
-        }
-        if (nRelY > 0) {
-          nStepY = -2;
-          nStepX = 2;
-          goto spawn_missile_line;
-        }
-      }
-      if (nRelX >= 0) {
-        goto spawn_missile_line;
-      }
-      if (nRelY > 0) {
-        nStepX = -2;
-        nStepY = -2;
-        goto spawn_missile_line;
-      }
-      if (nRelY) {
-        goto spawn_missile_line;
-      }
+    } else if (nRelX > 0 && nRelY == 0) {
+      nStepY = 2;
+    } else if (nRelX > 0 && nRelY > 0) {
+      nStepX = -2;
+      nStepY = 2;
+    } else if (nRelX == 0 && nRelY > 0) {
+      nStepX = -2;
+    } else if (nRelX < 0 && nRelY > 0) {
+      nStepX = -2;
+      nStepY = -2;
+    } else if (nRelX < 0 && nRelY == 0) {
+      nStepY = -2;
     }
 
-    nStepX = -2;
-    spawn_missile_line:
-    nOriginY = D2Common::Skills::D2GetSkillCalc(pUnitOrig, pSkillTxt->calc[0], nMissileCountDown, nSkillLvl);
-    nMissileCount = nRelX - nOriginY / 2 * nStepY;
-    nDirY = nRelY - nOriginY / 2 * nStepX;
+    int32_t nCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
+    nRelX -= nCount / 2 * nStepX;
+    nRelY -= nCount / 2 * nStepY;
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 3;
-    nMissileCountDown = nOriginY;
-    if (nOriginY <= 0) {
-      return 1;
-    }
-
-    do {
-      sSkillArg.pOwner = pUnitOrig;
-      sSkillArg.nX = nMissileCount / 6 + nSrcX;
+    for (int32_t i = 0; i < nCount; ++i) {
+      sSkillArg.pOwner = pUnit;
+      sSkillArg.nX = nSrcX + nRelX / 6;
+      sSkillArg.nUnitX = nRelX;
+      sSkillArg.nUnitY = nRelY;
+      sSkillArg.nY = nSrcY + nRelY / 6;
       sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nUnitX = nMissileCount;
-      sSkillArg.nUnitY = nDirY;
-      sSkillArg.nY = nDirY / 6 + nSrcY;
-      sSkillArg.nMissileTxtNo = eMissileId;
+      sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
       UNIT::Missile::MakeMissile(&sSkillArg);
-      nMissileCount += nStepY;
-      nDirY += nStepX;
-      nMissileCountDown--;
-    } while (nMissileCountDown);
+      nRelX += nStepX;
+      nRelY += nStepY;
+    }
 
     return 1;
 }
