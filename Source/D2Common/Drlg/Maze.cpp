@@ -2844,71 +2844,58 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
 }; D2_STATIC_GUARD(gaDrlgBarracksReplacements_B, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gaDrlgBarracksReplacements_B");
     static fpDrlgMazeFindEdgeRoom gapfnBarracksFindEdgeRoom[3] = { &D2Common::Drlg::Maze::DRLGMAZE_FindRightMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindBottomMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindLeftMostRoom }; D2_STATIC_GUARD(gapfnBarracksFindEdgeRoom, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gapfnBarracksFindEdgeRoom");
 
-    uint32_t nExitDir;
-    D2DrlgReplaceRoomStrc* pReplaceData;
-    D2RoomExStrc* pConnectorRoom;
-    uint32_t lSeedProduct;
-    uint32_t nSizeY;
-    int* pLevelData;
-    D2DrlgLevelStrc* pBarracksLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x1b);
-    uint32_t nJailExitVariant = pBarracksLevel->pDrlgLevelData.pTxtLvlMaze->Rooms[0];
+    D2DrlgLevelStrc* pJailLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x1b);
+    uint32_t nJailExitVariant = pJailLevel->pDrlgLevelData.pTxtLvlMaze->Rooms[0];
     D2RoomExStrc* pJailRoom = (*gapfnBarracksFindEdgeRoom[nJailExitVariant])(pDrlgLevelStrc);
-    int nOffsetY = pBarracksLevel->sCoordinatesAndSize.WorldPosition.y;
-    int nOffsetX = pBarracksLevel->sCoordinatesAndSize.WorldPosition.x;
+    int nOffsetX = pJailLevel->sCoordinatesAndSize.WorldPosition.x;
     D2LvlMazeTxt* pLvlMazeTxt = pDrlgLevelStrc->pDrlgLevelData.pTxtLvlMaze;
+    int nOffsetY = pJailLevel->sCoordinatesAndSize.WorldPosition.y;
+    D2RoomExStrc* pConnectorRoom = nullptr;
     switch (nJailExitVariant) {
       case 0:
-        {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
-          DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_SOUTHWEST, 0);
-          nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
-          nOffsetY += pBarracksLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
-          break;
-        }
+        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
+        DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHWEST, 0);
+        nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
+        nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
+        break;
+
       case 1:
-        {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
-          DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_NORTHWEST, 0);
-          nOffsetX = nOffsetX - 6 + (pBarracksLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x);
-          nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
-          break;
-        }
+        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
+        DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_NORTHWEST, 0);
+        nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x - 6;
+        nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
+        break;
+
       case 2:
-        {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
-          DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_SOUTHEAST, 0);
-          nOffsetX += pBarracksLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
-          nOffsetY = nOffsetY + 1 + (pBarracksLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y);
-          break;
-        }
+        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
+        DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHEAST, 0);
+        nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
+        nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y + 1;
+        break;
     }
 
-    uint32_t DVar1 = D2_SeedRoll(&pDrlgLevelStrc->sSeed);
-    if (DVar1 & 1) {
-      ReplaceRoom(pDrlgLevelStrc, gaDrlgBarracksReplacements_A + nJailExitVariant, &nJailExitVariant);
-      pReplaceData = gaDrlgBarracksReplacements_B + nJailExitVariant;
+    if (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1) {
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
     } else {
-      ReplaceRoom(pDrlgLevelStrc, gaDrlgBarracksReplacements_B + nJailExitVariant, &nJailExitVariant);
-      pReplaceData = gaDrlgBarracksReplacements_A + nJailExitVariant;
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
     }
 
-    ReplaceRoom(pDrlgLevelStrc, pReplaceData, &nJailExitVariant);
-    for (pJailRoom = pDrlgLevelStrc->pRoomExFirst; pJailRoom; pJailRoom = pJailRoom->pRoomExNext) {
-      int64_t* pWorldPosY;
-      pJailRoom->sCoords.WorldPosition.x += nOffsetX;
-      pWorldPosY = (int64_t*)&pJailRoom->sCoords.WorldPosition.y;
-      *(int*)pWorldPosY = (int)*pWorldPosY + nOffsetY;
+    for (D2RoomExStrc* pRoomEx = pDrlgLevelStrc->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      pRoomEx->sCoords.WorldPosition.x += nOffsetX;
+      pRoomEx->sCoords.WorldPosition.y += nOffsetY;
     }
 
     int nMinX = 0;
     int nMinY = 0;
-    int nMaxY = 0;
     int nMaxX = 0;
-    GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxY, &nMaxX);
+    int nMaxY = 0;
+    GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxX, &nMaxY);
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.x = nMinX;
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.y = nMinY;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxY - nMinX;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxX - nMinY;
+    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxX - nMinX;
+    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxY - nMinY;
 }
 
 // Generates the Act 4 River of Flames level layout. Skips if already in Act 4. Finds the bottom-most and top-most maze rooms, allocates two connector RoomEx entries linked to the adjacent Chaos Sanctuary (level 0x6C), picks one of two predefined replacement room sets (seeded RNG), expands preset rooms, then translates all room world coordinates so the RoF grid aligns with the Chaos Sanctuary. Finally recalculates and writes the level's bounding box from the updated room positions.
