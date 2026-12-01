@@ -2603,7 +2603,7 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
     nLevelHeightCells = nLevelHeightCells / 8 - 4;
     switch (pLevel->eD2LevelId) {
       case 0x4f:
-        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, '\x0f');
+        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, 0xf);
       OutJung::SpawnRandomPreset(pLevel, 0x26a, 0x26a, 4);
       OutJung::SpawnRandomPreset(pLevel, 0x268, 0x269, 0);
       OutJung::SpawnRandomPreset(pLevel, 0x267, 0x267, 0);
@@ -2611,9 +2611,9 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
       case 0x50:
         Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 3, 3, 0x275, 0, 0);
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nLevelWidthCells, 3, 0x275, 1, 0);
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x276, 0, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x276, 1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x276, 0, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x276, 1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, 0xf);
       OutJung::SpawnRandomPreset(pLevel, 0x27b, 0x27b, 4);
       OutJung::SpawnRandomPreset(pLevel, 0x279, 0x27a, 0);
       OutJung::SpawnRandomPreset(pLevel, 0x278, 0x278, 0);
@@ -2621,9 +2621,9 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
       case 0x51:
         Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 3, nLevelHeightCells, 0x286, 0, 0);
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nLevelWidthCells, nLevelHeightCells, 0x286, 1, 0);
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x287, 0, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x287, 1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x287, 0, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x287, 1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x277, 0, 0, 0xf);
       OutJung::SpawnRandomPreset(pLevel, 0x28b, 0x28b, 4);
       OutJung::SpawnRandomPreset(pLevel, 0x289, 0x28a, 0);
       OutJung::SpawnRandomPreset(pLevel, 0x288, 0x288, 0);

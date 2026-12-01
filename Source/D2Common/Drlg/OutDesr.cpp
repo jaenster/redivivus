@@ -138,10 +138,10 @@ static void __stdcall PlacePresetVariants(D2DrlgLevelStrc * pLevel, D2LvlPrestId
         pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(pLevelPrestIds[nRandVariantIdx]);
         nFileCount = pLvlPrest->Files;
         for (nFileIdx = 0; nFileIdx < nFileCount; nFileIdx++) {
-          Outdoors::SpawnOutdoorLevelPreset(pLevel, pLevelPrestIds[nRandVariantIdx], nFileIdx, 0, '\x0f');
+          Outdoors::SpawnOutdoorLevelPreset(pLevel, pLevelPrestIds[nRandVariantIdx], nFileIdx, 0, 0xf);
         }
       } else {
-        Outdoors::SpawnOutdoorLevelPreset(pLevel, pLevelPrestIds[nRandVariantIdx], -1, 0, '\x0f');
+        Outdoors::SpawnOutdoorLevelPreset(pLevel, pLevelPrestIds[nRandVariantIdx], -1, 0, 0xf);
       }
 
       nRandVariantIdx = (int)(nRandVariantIdx + 1) % (int)nVariants;
@@ -379,7 +379,7 @@ void __fastcall AddExits(D2DrlgLevelStrc * pLevel) {
         }
     }
 
-    BOOL bSpawnResult = Outdoors::SpawnOutdoorLevelPreset(pLevel, nLine, -1, 0, '\x0f');
+    BOOL bSpawnResult = Outdoors::SpawnOutdoorLevelPreset(pLevel, nLine, -1, 0, 0xf);
     if (!bSpawnResult) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
       exit(-1);
