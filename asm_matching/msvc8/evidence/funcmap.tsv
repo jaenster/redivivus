@@ -779,6 +779,7 @@ start	end	name	tu	symbol	method	detail
 0041c690	0041c6d2	Storm::Source::SErr::SSYSTEM_ListUnlink	Source/Storm/Source/SErr	?SSYSTEM_ListUnlink@SErr@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c6e0	0041c700	Storm::Source::SErr::Unreferenced_0041c6e0	Source/Storm/Source/SErr	?Unreferenced_0041c6e0@SErr@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c700	0041c718	Storm::Source::SErr::SSYSTEM_ListGetData	Source/Storm/Source/SErr	?SSYSTEM_ListGetData@SErr@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
+0041c720	0041c730	Storm::Source::SErr::TSLink_Construct_0041c720	Source/Storm/Source/SErr	?TSLink_Construct_0041c720@SErr@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c730	0041c762	Storm::Source::SErr::LINKEDLIST_UnlinkSelf_Unref_0041c730	Source/Storm/Source/SErr	?LINKEDLIST_UnlinkSelf_Unref_0041c730@SErr@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c770	0041c7ad	TSList<>::UnlinkAll	Source/Storm/Source/SErr	?UnlinkAll@?$TSList@UHANDLER@@V?$TSGetLink@UHANDLER@@@@@@QAEXXZ	sourcemap	sourcemap SErr.cpp.map (bare name)
 0041c7b0	0041c7ec	Storm::Source::SErr::TSList_HANDLER_Destructor	Source/Storm/Source/SErr	?TSList_HANDLER_Destructor@SErr@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
@@ -789,6 +790,7 @@ start	end	name	tu	symbol	method	detail
 0041c900	0041c9b8	Storm::Source::SErr::SErrRegisterHandler	Source/Storm/Source/SErr	?SErrRegisterHandler@SErr@Source@Storm@@YGXP6GHIPADPAXH0@Z@Z	sourcemap	sourcemap SErr.cpp.map
 0041c9c0	0041ca0e	Storm::Source::SErr::TSList_HANDLER_Clear	Source/Storm/Source/SErr	?TSList_HANDLER_Clear@SErr@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
 0041ca10	0041ca7a	Storm::Source::SErr::SSYSTEM_ListRemoveAndFree	Source/Storm/Source/SErr	?SSYSTEM_ListRemoveAndFree@SErr@Source@Storm@@YIPAUHANDLER@@PAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
+0041ca80	0041caeb	Storm::Source::SErr::SErrDestroy	Source/Storm/Source/SErr	?SErrDestroy@SErr@Source@Storm@@YGHXZ	sourcemap	sourcemap SErr.cpp.map
 0041caf0	0041cfb0	Storm::Source::SErr::SErrDisplayError	Source/Storm/Source/SErr	?SErrDisplayError@SErr@Source@Storm@@YGHIPADH0HI@Z	sourcemap	sourcemap SErr.cpp.map
 0041cfb0	0041d00a	Storm::Source::SErr::SErrDisplayErrorFmt	Source/Storm/Source/SErr	?SErrDisplayErrorFmt@SErr@Source@Storm@@YAXIPADHHI0ZZ	sourcemap	sourcemap SErr.cpp.map
 0041d010	0041d110	Storm::Source::SErr::SErrReportNamedResourceLeak	Source/Storm/Source/SErr	?SErrReportNamedResourceLeak@SErr@Source@Storm@@YGXPAD0@Z	sourcemap	sourcemap SErr.cpp.map

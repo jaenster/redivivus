@@ -548,6 +548,17 @@
       ]
     },
     {
+      "name": "TSLink_Construct_0041c720",
+      "address": "0041c720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041c720"
+        }
+      ],
+      "namespace": "Storm::Source::SErr"
+    },
+    {
       "name": "LINKEDLIST_UnlinkSelf_Unref_0041c730",
       "address": "0041c730",
       "lines": [
@@ -831,6 +842,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "SErrDestroy",
+      "address": "0041ca80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041ca80"
+        }
+      ],
+      "namespace": "Storm::Source::SErr"
     },
     {
       "name": "SErrDisplayError",
