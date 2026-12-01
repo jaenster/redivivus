@@ -8104,6 +8104,7 @@ start	end	name	tu	symbol	method	detail
 00552d60	00552d74	D2Game::Objects::MONSTER_SetSpawnCoordList	Source/D2Game/Objects/Objects	?MONSTER_SetSpawnCoordList@Objects@D2Game@@YIXPAUD2UnitStrc@@PAUD2RoomCoordListStrc@@@Z	sourcemap	sourcemap Objects.cpp.map (bare name)
 00552d80	00552daa	D2Game::UNIT::SUnit::UNITS_SetNextUnit	Source/D2Game/Unit/SUnit	?UNITS_SetNextUnit@SUnit@UNIT@D2Game@@YIXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap SUnit.cpp.map
 00552db0	00552dda	D2Game::UNIT::SUnit::GetNextUnit	Source/D2Game/Unit/SUnit	?GetNextUnit@SUnit@UNIT@D2Game@@YIPAUD2UnitStrc@@PAU4@@Z	sourcemap	sourcemap SUnit.cpp.map
+00552de0	00552def	D2Game::UNIT::SUnit::SUNIT_FillWarpData	Source/D2Game/Unit/SUnit	?SUNIT_FillWarpData@SUnit@UNIT@D2Game@@YAXPAUD2UnitStrc@@I@Z	sourcemap	sourcemap SUnit.cpp.map
 00552df0	00552e84	D2Game::UNIT::SUnit::SetSeed	Source/D2Game/Unit/SUnit	?SetSeed@SUnit@UNIT@D2Game@@YIXPAUD2UnitStrc@@PAUD2SeedStrc@@@Z	sourcemap	sourcemap SUnit.cpp.map
 00552e90	00552ed5	D2Game::UNIT::SUnit::SetItemSeeds	Source/D2Game/Unit/SUnit	?SetItemSeeds@SUnit@UNIT@D2Game@@YIXPAUD2UnitStrc@@PAUD2SeedStrc@@@Z	sourcemap	sourcemap SUnit.cpp.map
 00552ee0	00552f20	D2Game::UNIT::SUnit::UNITS_IncrementUnitGUIDCounter	Source/D2Game/Unit/SUnit	?UNITS_IncrementUnitGUIDCounter@SUnit@UNIT@D2Game@@YIIPAUSGAMEDATA@@I@Z	sourcemap	sourcemap SUnit.cpp.map
