@@ -316,62 +316,38 @@ static inline int32_t STATLIST_GetStatValueByIdAndLayerInline(D2StatListExStrc *
 
 // Computes the aggregate value of one stat (packed key = wStatIndex<<16 | wSubIndex == nStatId) for a stat-list. Binary-searches the list's own base stats for the value, then if the list is a full/aggregating list (flags bit 0x80000000) walks its active child stat-lists and binary-searches each (its full stats, or base stats if the child isn't aggregating), summing their values. Damage-related stats (ItemStatCost flag) skip children flagged 0x40000000. Returns the summed total. STATLIST_BinarySearchStatById is inlined here.
 static int32_t __stdcall STATLIST_CalcFullStatFromChildren(int32_t nStatId, D2ItemStatCostTxt * pTxtItemStatCostLine, D2StatListExStrc * pStatListEx) {
-    D2StatStrc* pDVar1;
-    int iVar2;
-    int nPackedStatKey;
-    int nCount;
-    int nCount2;
-    int nTotalValue;
-    D2StatListExStrc* pChildStatEntry;
-    D2StatInfoStrc* pChildStatArray;
-    pChildStatArray = &pStatListEx->sStatList.sBaseStats;
-    long int lVar3;
-    lVar3 = STATLIST_BinarySearchStatById(nStatId, pChildStatArray);
-    if (lVar3 < 0 || (pDVar1 = pChildStatArray->pStatInfo + lVar3 , !pDVar1)) {
-      nTotalValue = 0;
-    } else {
-      nTotalValue = pDVar1->nStatValue;
-    }
+    D2StatInfoStrc* pBaseStats = &pStatListEx->sStatList.sBaseStats;
+    long nStatIdx = STATLIST_BinarySearchStatById(nStatId, pBaseStats);
+    D2StatStrc* pStat = nStatIdx >= 0 ? pBaseStats->pStatInfo + nStatIdx : nullptr;
+    int32_t nTotalValue = !pStat ? 0 : pStat->nStatValue;
+
+    BOOL bDirectStat = (uint8_t)pTxtItemStatCostLine->dwItemStatFlags & Fog::BitBuffer::gadwBitMasks[2];
     if (!(pStatListEx->sStatList.nFlags & 0x80000000U)) {
       return nTotalValue;
     }
 
-    for (pChildStatEntry = pStatListEx->pActiveHead; pChildStatEntry; pChildStatEntry = pChildStatEntry->sStatList.pPrevLink) {
-      if (!((uint8_t)(char)pTxtItemStatCostLine->dwItemStatFlags & Fog::BitBuffer::gadwBitMasks[2]) || !(pChildStatEntry->sStatList.nFlags & 0x40000000U)) {
-        pChildStatArray = &pChildStatEntry->sFullStats;
-        if (!(pChildStatEntry->sStatList.nFlags & 0x80000000U)) {
-          pChildStatArray = &pChildStatEntry->sStatList.sBaseStats;
+    for (D2StatListExStrc* pChild = pStatListEx->pActiveHead; pChild; pChild = pChild->sStatList.pPrevLink) {
+      if (!bDirectStat || !(pChild->sStatList.nFlags & 0x40000000U)) {
+        D2StatInfoStrc* pChildStatArray = (pChild->sStatList.nFlags & 0x80000000U) ? &pChild->sFullStats : &pChild->sStatList.sBaseStats;
+        int nHigh = pChildStatArray->wStatCount;
+        D2StatStrc* pEntries = pChildStatArray->pStatInfo;
+        int nLow = 0;
+        int nFoundIdx = -1;
+        while (nLow < nHigh) {
+          int nMid = (nHigh - nLow) / 2 + nLow;
+          int32_t nEntryKey = pEntries[nMid].uKey.nPackedStatId;
+          if (nStatId > nEntryKey) {
+            nLow = nMid + 1;
+          } else if (nStatId < nEntryKey) {
+            nHigh = nMid;
+          } else {
+            nFoundIdx = nMid;
+            break;
+          }
         }
 
-        nCount2 = (int)pChildStatArray->wStatCount;
-        nCount = 0;
-        if (nCount2 <= 0) {
-          child_stat_absent:
-          nCount = 0;
-        } else {
-          do {
-            nPackedStatKey = (nCount2 - nCount) / 2 + nCount;
-            iVar2 = pChildStatArray->pStatInfo[nPackedStatKey].uKey.nPackedStatId;
-            if (nStatId > iVar2) {
-              nCount = nPackedStatKey + 1;
-              nPackedStatKey = nCount2;
-            } else if (iVar2 <= nStatId) {
-              if (nPackedStatKey < 0 || (pDVar1 = pChildStatArray->pStatInfo + nPackedStatKey , !pDVar1)) {
-                goto child_stat_absent;
-              }
-
-              nCount = pDVar1->nStatValue;
-              goto add_child_value;
-            }
-
-            nCount2 = nPackedStatKey;
-          } while (nCount < nPackedStatKey);
-
-          nCount = 0;
-        }
-
-        add_child_value:
-        nTotalValue += nCount;
+        D2StatStrc* pChildStat = nFoundIdx >= 0 ? pEntries + nFoundIdx : nullptr;
+        nTotalValue += !pChildStat ? 0 : pChildStat->nStatValue;
       }
     }
 
