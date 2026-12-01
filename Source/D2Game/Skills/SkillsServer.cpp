@@ -1114,9 +1114,9 @@ static BOOL __stdcall SKILLS_UseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillS
 
     int nChargeSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x382);
     int nChargeSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-    uint32_t nCharges = 0;
+    int32_t nCharges = 0;
     D2StatListExStrc* pChargedStatList = nullptr;
-    if (!D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill(pWeaponUnit, nChargeSkillId, nChargeSkillLevel, &nCharges, &pChargedStatList) || (int)nCharges <= 0) {
+    if (!D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill(pWeaponUnit, nChargeSkillId, nChargeSkillLevel, &nCharges, &pChargedStatList) || nCharges <= 0) {
       return 0;
     }
 

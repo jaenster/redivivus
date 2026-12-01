@@ -955,72 +955,40 @@ void __fastcall MONSTERAI_CommandRunToUnitMinStep(::SGAMEDATA * pGame, D2UnitStr
 // Commands a monster to walk toward a target unit, offset by nOffset tiles in the direction of approach. Resolves world positions for both pUnit and pTarget (handling static vs dynamic paths), computes the unit-step direction vector (nDeltaX, nDeltaY each -1/0/1), then calls StartMonsterMove in Walk mode to a destination of (targetX + nOffset*dX, targetY + nOffset*dY). If nOffset > 5, first applies combat/mon-stats via ApplyCombatAndMonStats. Returns the result of StartMonsterMove (non-zero on success).
 // 1.14d mac: 001a3210
 int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nOffset, int32_t bForce) {
-    int32_t nUnitPosX;
-    int nDeltaY;
-    int nDeltaX;
-    int nUnitPosY;
-    eD2UnitType eUnitType;
-    eD2UnitType eUnitType2;
-    int nTarget;
-    D2UnitStrc* pTargetUnit = pTarget;
-    int nTargetPosX = 0;
-    if (pUnit && pTarget) {
-      int nTargetPosY;
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nTarget = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nTarget = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nTarget = 0x0;
-      }
-
-      eUnitType2 = pUnit->eUnitType;
-      if (eUnitType2 == UNIT_OBJECT || (int)eUnitType2 > 3 && (int)eUnitType2 <= 5) {
-        nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitPosY = 0;
-      }
-
-      eUnitType2 = pTargetUnit->eUnitType;
-      if (eUnitType2 == UNIT_OBJECT || (int)eUnitType2 > 3 && (int)eUnitType2 <= 5) {
-        nTargetPosX = pTargetUnit->pPath.pStaticPath->nPosX;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nTargetPosX = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-      }
-
-      eUnitType2 = pTargetUnit->eUnitType;
-      if (eUnitType2 == UNIT_OBJECT || (int)eUnitType2 > 3 && (int)eUnitType2 <= 5) {
-        nTargetPosY = pTargetUnit->pPath.pStaticPath->nPosY;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nTargetPosY = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-      } else {
-        nTargetPosY = 0;
-      }
-
-      nDeltaX = 0;
-      nDeltaY = 0;
-      if (nTargetPosX > nTarget) {
-        nDeltaX = -1;
-      } else if (nTargetPosX < nTarget) {
-        nDeltaX = 1;
-      }
-      if (nTargetPosY > nUnitPosY) {
-        nDeltaY = -1;
-      } else if (nTargetPosY < nUnitPosY) {
-        nDeltaY = 1;
-      }
-      if (nOffset > 5) {
-        AITACTICS_SetPathOverrides(pUnit, 0, 0, nOffset);
-      }
-
-      nUnitPosX = StartMonsterMove(pGame, pUnit, nullptr, Walk, (int32_t)(nTarget + ((uint32_t)nOffset * nDeltaX - 0x19) + 25), (uint32_t)nOffset * nDeltaY + nUnitPosY, '\x01', bForce ? 4 : 0);
-      return nUnitPosX;
+    if (!pUnit || !pTarget) {
+      return 0;
     }
 
-    return 0;
+    int32_t nUnitX = GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
+    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    int nDeltaX = 0;
+    int nDeltaY = 0;
+    if (nTargetX > nUnitX) {
+      nDeltaX = -1;
+    } else if (nTargetX < nUnitX) {
+      nDeltaX = 1;
+    }
+    if (nTargetY > nUnitY) {
+      nDeltaY = -1;
+    } else if (nTargetY < nUnitY) {
+      nDeltaY = 1;
+    }
+
+    int32_t nDestX = nUnitX + nOffset * nDeltaX;
+    int32_t nDestY = nUnitY + nOffset * nDeltaY;
+    if (nOffset > 5) {
+      AITACTICS_SetPathOverrides(pUnit, 0, 0, nOffset);
+    }
+
+    int32_t nMoveFlags;
+    if (bForce) {
+      nMoveFlags = 4;
+    } else {
+      nMoveFlags = 0;
+    }
+    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nDestX, nDestY, 1, nMoveFlags);
 }
 
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement, dropping the result.
@@ -1091,72 +1059,29 @@ int32_t __fastcall MONSTERAI_CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitS
 
 // Commands a monster to walk one step directly away from pFleeTarget. Reads both units' X/Y positions via path accessors, computes the flee direction sign in each axis, adds nFleeDistance in each axis to get a flee destination tile, sets the path step count to 1, then calls MONSTERAI_ExecuteLifecycleTransition with the Walk skill and the computed target coords to trigger the move animation and pathfinding.
 void __fastcall MONSTERAI_CommandWalkAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance) {
-    uint32_t nTargetPosX;
-    D2ModeChangeStrc sKillInfo;
-    uint32_t nPosX;
-    uint32_t nPosYCoord;
-    int nFleeTarget;
-    D2UnitStrc* pFleeTargetSaved = pFleeTarget;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    ::SGAMEDATA* pGameSaved = pGame;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
+    int32_t nPosX = GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    uint32_t nFleeTargetPosX = GetXPosFromDynamicPathUnitInline(pFleeTarget);
+    uint32_t nFleeTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pFleeTarget);
+    D2Common::PATH::DynamicPath::UpdateDirection(pFleeTarget->pPath.pDynamicPath);
+    int nDeltaY = 0;
+    int nDeltaX = 0;
+    if (nFleeTargetPosX > nPosX) {
+      nDeltaX = -1;
+    }
+    if (nFleeTargetPosX < nPosX) {
+      nDeltaX = 1;
+    }
+    if (nFleeTargetPosY > nPosY) {
+      nDeltaY = -1;
+    }
+    if (nFleeTargetPosY < nPosY) {
+      nDeltaY = 1;
     }
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosYCoord = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosYCoord = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosYCoord = 0;
-    }
-
-    eUnitType = pFleeTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetPosX = pFleeTarget->pPath.pStaticPath->nPosX;
-    } else if (pFleeTarget->pPath.pDynamicPath) {
-      nTargetPosX = D2Common::PATH::DynamicPath::GetXPos(pFleeTarget->pPath.pDynamicPath);
-    } else {
-      nTargetPosX = 0;
-    }
-
-    eUnitType = pFleeTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nFleeTarget = pFleeTarget->pPath.pStaticPath->nPosY;
-    } else if (pFleeTarget->pPath.pDynamicPath) {
-      nFleeTarget = D2Common::PATH::DynamicPath::GetYPos(pFleeTarget->pPath.pDynamicPath);
-    } else {
-      nFleeTarget = 0x0;
-    }
-
-    D2Common::PATH::DynamicPath::UpdateDirection(pFleeTargetSaved->pPath.pDynamicPath);
-    int nFleeX = 0;
-    int nDirX = 0;
-    if (nTargetPosX > nPosX) {
-      nDirX = -1;
-    }
-    if (nTargetPosX < nPosX) {
-      nDirX = 1;
-    }
-    if ((uintptr_t)nFleeTarget > nPosYCoord) {
-      nFleeX = -1;
-    }
-    if ((uintptr_t)nFleeTarget < nPosYCoord) {
-      nFleeX = 1;
-    }
-
-    nDirX = nPosX + (uint32_t)nFleeDistance * nDirX;
-    nFleeX = nPosYCoord + (uint32_t)nFleeDistance * nFleeX;
-    D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
-    MonsterMode::MONMODE_InitModeChange(pUnit, Walk, &sKillInfo);
-    sKillInfo.nTargetX = nDirX;
-    sKillInfo.nTargetY = nFleeX;
-    MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameSaved, &sKillInfo, 1);
+    nPosX += nFleeDistance * nDeltaX;
+    nPosY += nFleeDistance * nDeltaY;
+    StartMonsterMoveInline(pGame, pUnit, nullptr, Walk, nPosX, nPosY, 1, 0);
 }
 
 // Tail-calls MONSTERAI_ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
@@ -1272,15 +1197,19 @@ namespace D2Game::Monster::AI {
 
 // 1.14d mac: 001a391a
 int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nState, int32_t directionFlags) {
-    uint32_t seedNext = D2_SeedRoll(&pUnit->sSeed);
     int32_t nCombatDist = 6;
-    if ((seedNext & 0xff) < 0x80) {
+    if ((D2_SeedRoll(&pUnit->sSeed) & 0xff) < 0x80) {
       nCombatDist = 5;
     }
 
     AITACTICS_SetPathOverrides(pUnit, nCombatDist, 0, nState);
-    nCombatDist = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', directionFlags ? 4 : 0);
-    return nCombatDist;
+    int32_t nMoveFlags;
+    if (directionFlags) {
+      nMoveFlags = 4;
+    } else {
+      nMoveFlags = 0;
+    }
+    return StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nMoveFlags);
 }
 
 // Makes a monster cast eSkill at a randomly-offset world position within nRange tiles of its current position. Uses the unit's own seed (LCG step) to pick independent X and Y offsets in [-nRange, +nRange], then calls SERVER_UNIT_CastSkill with targetGUID=0 (ground-targeted). Handles static-path objects and dynamic-path units for position resolution.

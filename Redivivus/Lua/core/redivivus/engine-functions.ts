@@ -6653,7 +6653,7 @@ export interface NS_D2Common_ITEMS_ItemMods<T extends Tier> {
     readonly "ITEMMOD_ApplyTripleStat": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pItemUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, eStatCode: number, bClearStat: number, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => number>;
     readonly "ITEMMOD_CanApplyAffix": EngineFunction<(this: void, pUnit: U<T> | undefined, pRareAffixTxt: P<T, "D2RareAffixTxt"> | undefined) => number>;
     readonly "ITEMMOD_CanApplyAutomod": EngineFunction<(this: void, pUnit: U<T> | undefined, pMagicAffixTxt: P<T, "D2MagicAffixTxt"> | undefined) => number>;
-    readonly "ITEMMOD_FindChargedSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillId: number, nSkillLevel: number, pnCharges: P<T, "uint32_t"> | undefined, ppStatList: P<T, "D2StatListExStrc"> | undefined) => number>;
+    readonly "ITEMMOD_FindChargedSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillId: number, nSkillLevel: number, pnCharges: P<T, "int32_t"> | undefined, ppStatList: P<T, "D2StatListExStrc"> | undefined) => number>;
     readonly "ITEMMOD_GetMaxLevelAtIndex": EngineFunction<(this: void, pMagixAffixLine: P<T, "D2GemsTxt"> | undefined, nIndex: number, nModIndex: number) => P<T, "D2MagixAffixModStrc"> | undefined>;
     readonly "ITEMMOD_GetOrCreateStatList": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, nState: number, nFlags: number) => P<T, "D2StatListExStrc"> | undefined>;
     readonly "ITEMMOD_GetPropertyFromAffix": EngineFunction<(this: void, pMagicAffixLine: P<T, "D2MagicAffixTxt"> | undefined, nGemModType: number, nNumber: number, nSelector: number) => number>;

@@ -170,6 +170,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Client/Unit/Player.h"
 #include "Source/D2Client/Unit/PlrSkills.h"
@@ -3711,97 +3712,77 @@ bool __fastcall AI_Monster_CheckReturnToHome(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // Two exit paths tail-call CastSkillWithDistanceOffset (already fixed to return int) immediately before their bare return, with nothing else touching EAX in between.
 bool __fastcall _PlayerNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t bIsTradeBusy;
-    uint32_t nDistToHome;
     BOOL nNearestGuid = 0;
-    ::SGAMEDATA* pGameLocal = pGame;
     D2UnitStrc* pPlayer = MONSTERAI_FindNearestUnit(pGame, pUnit, &nNearestGuid);
     int32_t nDistToPlayer = AI::GetDistance(pUnit, pPlayer);
-    if ((GetTypeInline(pUnit)) != UNIT_MONSTER) {
-      return false;
-    }
-    if (!pUnit->pUnitData.pUnitDataMonster) {
-      return false;
-    }
-
-    D2MonsterAiStrc* pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    D2MonsterAiStrc* pMonsterAi = MonsterAI::GetMonsterAiInline(pUnit);
     if (!pMonsterAi) {
       return false;
     }
 
-    BOOL bPlayerInSubAi = MonsterAI::HasUnitInSubAi(pMonsterAi, pPlayer);
-    if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER) {
-      bIsTradeBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pPlayer);
-      if (bIsTradeBusy == 1) {
-        bPlayerInSubAi = 1;
-      }
+    BOOL bPlayerInteracting = MonsterAI::HasUnitInSubAi(pMonsterAi, pPlayer);
+    if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER && PLAYER::Player::GetPlayerTradeTickOrBusy(pPlayer) == 1) {
+      bPlayerInteracting = 1;
     }
 
     BOOL bHasAiSub = MonsterAI::HasAiSub(pMonsterAi);
-    ::SGAMEDATA* pGameCopy = pGameLocal;
-    D2AiGeneralStrc* nAiBase = pAiParam->pMonsterAiGeneral;
-    if (!bHasAiSub && !bPlayerInSubAi && nAiBase->dwArg0 <= 0) {
-      BOOL bVar1;
-      if (!pPlayer) {
-        return false;
-      }
-      if (pPlayer == pUnit) {
-        return false;
-      }
-      if (nDistToPlayer - 3U > 0x14) {
-        D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
-        if (!nAiBase->dwArg1) {
-          nAiBase->dwArg1 = 0x3c;
-          if (pPlayer->eUnitType == UNIT_PLAYER) {
-            UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x12, pPlayer);
-            PlanNextAiMove(pGameLocal, pUnit, 0x14);
-            return true;
-          }
-        } else {
-          if (nAiBase->dwArg1 < 0) {
-            nAiBase->dwArg1 = 0;
-          }
-          if (nAiBase->dwArg1 > 0) {
-            nAiBase->dwArg1--;
-          }
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    if (bHasAiSub || bPlayerInteracting || pAiGeneral->dwArg0 > 0) {
+      uint32_t nDistToHome = MONSTERAI_GetDistanceToCoords(pUnit, pAiGeneral->dwArg1, pAiGeneral->dwArg2);
+      if (nDistToHome > 2 && pAiGeneral->dwArg0 > 36) {
+        WalkToCoords(pGame, pUnit, pAiGeneral->dwArg1, pAiGeneral->dwArg2);
+      } else if (pAiGeneral->dwArg0 > 0) {
+        if (pUnit->pPath.pDynamicPath) {
+          D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
         }
 
-        PlanNextAiMove(pGameLocal, pUnit, 0x14);
-        return true;
+        PlanNextAiMove(pGame, pUnit, 8);
       }
 
-      bVar1 = AI_Monster_CheckReturnToHome(pGameLocal, pUnit, pAiParam, 0x10);
-      if (!bVar1) {
-        AITACTICS_SetPathOverrides(pUnit, 1, 0, '\0');
-        if (nDistToPlayer >= 5) {
-          MONSTERAI_CommandWalkToDistance(pGameCopy, pUnit, pPlayer, 3, 2);
-          return true;
-        }
-
-        MONSTERAI_CommandWalkToDistance(pGameCopy, pUnit, pPlayer, nDistToPlayer - 2, 2);
-        return true;
-      }
-    } else {
-      nDistToHome = MONSTERAI_GetDistanceToCoords(pUnit, nAiBase->dwArg1, nAiBase->dwArg2);
-      if (nDistToHome <= 2 || nAiBase->dwArg0 <= 0x24) {
-        if (nAiBase->dwArg0 > 0) {
-          if (pUnit->pPath.pDynamicPath) {
-            D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
-          }
-
-          PlanNextAiMove(pGameLocal, pUnit, 8);
-        }
+      if (pAiGeneral->dwArg0 < 0) {
+        pAiGeneral->dwArg0 = 0;
       } else {
-        WalkToCoords(pGameLocal, pUnit, nAiBase->dwArg1, nAiBase->dwArg2);
-      }
-      if (nAiBase->dwArg0 < 0) {
-        nAiBase->dwArg0 = 0;
-        return true;
+        pAiGeneral->dwArg0--;
       }
 
-      nAiBase->dwArg0--;
+      return true;
     }
 
+    if (!pPlayer || pPlayer == pUnit) {
+      return false;
+    }
+
+    if (nDistToPlayer >= 3 && nDistToPlayer <= 23) {
+      if (AI_Monster_CheckReturnToHome(pGame, pUnit, pAiParam, 16)) {
+        return true;
+      }
+
+      AITACTICS_SetPathOverrides(pUnit, 1, 0, 0);
+      if (nDistToPlayer >= 5) {
+        MONSTERAI_CommandWalkToDistance(pGame, pUnit, pPlayer, 3, 2);
+      } else {
+        MONSTERAI_CommandWalkToDistance(pGame, pUnit, pPlayer, nDistToPlayer - 2, 2);
+      }
+
+      return true;
+    }
+
+    D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
+    if (!pAiGeneral->dwArg1) {
+      pAiGeneral->dwArg1 = 60;
+      if (pPlayer->eUnitType == UNIT_PLAYER) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 18, pPlayer);
+      }
+    } else {
+      if (pAiGeneral->dwArg1 < 0) {
+        pAiGeneral->dwArg1 = 0;
+      }
+      if (pAiGeneral->dwArg1 > 0) {
+        pAiGeneral->dwArg1--;
+      }
+    }
+
+    PlanNextAiMove(pGame, pUnit, 20);
     return true;
 }
 
@@ -6475,89 +6456,46 @@ int __fastcall MONSTERAI_ValidateSkillConditions(::SGAMEDATA * pGame, D2UnitStrc
 
 // Server-side predicate deciding whether a monster should cast a given skill this tick. Returns 0 (no) unless: skill/target/AI-state pointers are valid, the target's class matches the skill's owning character class (SKILLS_GetCharClassFromSkillId), MONSTERAI_ValidateSkillConditions passes, and a mana-cost-weighted RNG roll succeeds. Then enforces a per-AI-state-block cooldown/budget (fields at +0x14/+0x18/+0x1c keyed off cast-frequency min/max columns at pAiParam[7]+0x82/+0x84 and game frame at pGame+0xa8), doing a second weighted RNG roll. On success updates the budget and returns 1. nSkillId 0 (the basic/attack skill) short-circuits to 1 after the class/condition checks.
 BOOL __fastcall MONSTERAI_ShouldCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2SkillStrc * pSkill, int32_t nSkillId, uint32_t dwParam, D2AiParamStrc * pAiParam) {
-    int nCastFreqMax;
-    if (!pSkill || !pTarget || !pAiParam) {
-      return 0;
-    }
-
-    D2AiGeneralStrc* nAiStateBlock;
-    nAiStateBlock = pAiParam->pMonsterAiGeneral;
-    if (!nAiStateBlock) {
-      return 0;
-    }
-
-    int nManaCostPct;
-    nManaCostPct = pTarget->nClassId;
-    int32_t nCharClass;
-    nCharClass = D2Common::Skills::SKILLS_GetCharClassFromSkillId(nSkillId);
-    if (nCharClass != nManaCostPct) {
-      return 0;
-    }
-
-    nManaCostPct = MONSTERAI_ValidateSkillConditions(pGame, pTarget, pUnit, nSkillId, pAiParam);
-    if (!nManaCostPct) {
-      return 0;
-    }
-
-    nManaCostPct = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-    if (!nSkillId) {
-      return 1;
-    }
-
-    nCharClass = D2Common::Skills::SKILLS_CalculateManaCostShifted(nSkillId, nManaCostPct);
-    D2SeedStrc* pSeed;
-    pSeed = &pUnit->sSeed;
-    uint32_t nRandRoll;
-    nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-    if ((int)nRandRoll > 100 - nCharClass * 0xa0 / 100) {
-      return 0;
-    }
-    if (nAiStateBlock->dwArg0 > pGame->dwGameFrame) {
-      return 0;
-    }
-
-    short int nCastFreqMin;
-    nCastFreqMin = pAiParam->pMonStats->aip[7][1];
-    if (nCastFreqMin > 1) {
-      if (nCastFreqMin < 0x80) {
-        if (nCastFreqMin <= 1) {
-          goto floor_cast_freq_at_1;
+    if (pSkill && pTarget && pAiParam) {
+      D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+      if (pAiGeneral) {
+        int nTargetClassId = pTarget->nClassId;
+        if (D2Common::Skills::SKILLS_GetCharClassFromSkillId(nSkillId) != nTargetClassId) {
+          return 0;
+        }
+        if (!MONSTERAI_ValidateSkillConditions(pGame, pTarget, pUnit, nSkillId, pAiParam)) {
+          return 0;
         }
 
-        nManaCostPct = (int)nCastFreqMin;
-      } else {
-        nManaCostPct = 0x80;
+        int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+        if (!nSkillId) {
+          return 1;
+        }
+
+        int32_t nManaCost = D2Common::Skills::SKILLS_CalculateManaCostShifted(nSkillId, nSkillLevel);
+        D2SeedStrc* pSeed = &pUnit->sSeed;
+        if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) > 100 - nManaCost * 160 / 100) {
+          return 0;
+        }
+        if (pAiGeneral->dwArg0 > pGame->dwGameFrame) {
+          return 0;
+        }
+
+        int nCastFreqMin = D2_MIN(D2_MAX(pAiParam->pMonStats->aip[7][1], 1), 128);
+        int nCastFreqMax = D2_MIN(D2_MAX(pAiParam->pMonStats->aip[7][2], 1), 256);
+        if (pAiGeneral->dwArg1 < nCastFreqMin || pAiGeneral->dwArg1 > 32 * nCastFreqMax) {
+          pAiGeneral->dwArg1 = nCastFreqMin;
+        }
+        if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, pAiGeneral->dwArg1) > (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100)) {
+          return 0;
+        }
+
+        pAiGeneral->dwArg1 += (320 - pAiGeneral->dwArg2) * nManaCost / (pAiGeneral->dwArg2 + 100);
+        return 1;
       }
-    } else {
-      floor_cast_freq_at_1:
-      nManaCostPct = 1;
     }
 
-    nCastFreqMin = pAiParam->pMonStats->aip[7][2];
-    if (nCastFreqMin > 1) {
-      if (0xff < nCastFreqMin) {
-        nCastFreqMax = 0x100;
-        goto roll_cast_chance;
-      }
-      if (nCastFreqMin > 1) {
-        nCastFreqMax = (int)nCastFreqMin;
-        goto roll_cast_chance;
-      }
-    }
-
-    nCastFreqMax = 1;
-    roll_cast_chance:
-    if (nAiStateBlock->dwArg1 < nManaCostPct || nAiStateBlock->dwArg1 > nCastFreqMax * 0x20) {
-      nAiStateBlock->dwArg1 = nManaCostPct;
-    }
-    nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nAiStateBlock->dwArg1);
-    uint32_t nRandChance = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-    if ((int)nRandRoll > (int)nRandChance) {
-      return 0;
-    }
-
-    nAiStateBlock->dwArg1 += (0x140 - nAiStateBlock->dwArg2) * nCharClass / (nAiStateBlock->dwArg2 + 100);
-    return 1;
+    return 0;
 }
 
 // 1.14d mac: 002a9c49

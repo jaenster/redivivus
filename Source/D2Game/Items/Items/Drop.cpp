@@ -724,7 +724,7 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_SOCKETED, 1);
     int nSockets;
     if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
-      nSockets = (uint32_t)D2Common::ITEMS::Items::GetModSeed(pUnit) % nMaxSockCount + 1;
+      nSockets = D2Common::ITEMS::Items::GetModSeed(pUnit) % nMaxSockCount + 1;
     } else {
       if (nMaxSockCount > 3) {
         nMaxSockCount = 3;
@@ -2319,7 +2319,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
       return nullptr;
     }
 
-    D2UnitStrc* pItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, nItemClassId, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, (uint8_t)pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
+    D2UnitStrc* pItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, nItemClassId, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
     D2UnitStrc* pInitItem = pItem;
     if (!pItem) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x809);
