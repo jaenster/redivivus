@@ -1176,8 +1176,15 @@ void __fastcall DRLGROOMTILE_FreeRoomTilesAll(D2RoomExStrc * pRoomEx) {
 
 namespace D2Common { namespace Drlg {
 
+// Drops the tile lists the room's warp tile nodes flag on selection.
+static inline void DRLGROOMTILE_ClearSelectTileListsInline(D2RoomExStrc * pRoomEx) {
+    for (D2DrlgRoomExRoomTileNodeStrc* pTileNode = pRoomEx->pRoomTileNodes; pTileNode; pTileNode = pTileNode->pRoomTileNext) {
+      pTileNode->pTileListClearedOnSelect = 0;
+      pTileNode->pTileListSetOnSelect = 0;
+    }
+}
+
 void __fastcall FreeRoomEx(D2RoomExStrc * pRoomEx, BOOL bServerSide) {
-    D2DrlgRoomExRoomTileNodeStrc* pAnimTileGrid;
     D2DrlgStrc* pDrlg = pRoomEx->pLevel->pDrlg;
     if (!bServerSide && pRoomEx->pRoom) {
       DUNGEON::Dungeon::DRLGROOM_RemoveRoomFromAct(pDrlg->pAct, pRoomEx->pRoom);
@@ -1205,10 +1212,7 @@ void __fastcall FreeRoomEx(D2RoomExStrc * pRoomEx, BOOL bServerSide) {
         }
     }
 
-    for (pAnimTileGrid = pRoomEx->pRoomTileNodes; pAnimTileGrid; pAnimTileGrid = pAnimTileGrid->pRoomTileNext) {
-      pAnimTileGrid->pTileListClearedOnSelect = 0;
-      pAnimTileGrid->pTileListSetOnSelect = 0;
-    }
+    DRLGROOMTILE_ClearSelectTileListsInline(pRoomEx);
 
     if (!bServerSide) {
       return;
@@ -1477,6 +1481,7 @@ void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * 
 namespace D2Common { namespace Drlg { namespace RoomTile {
 
 static void * keep_0066dc10 = (0 ? (DRLGROOMTILE_WorldToTileScreenPos(*(int * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0066f180 = (0 ? (DRLGROOMTILE_ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::RoomTile
 

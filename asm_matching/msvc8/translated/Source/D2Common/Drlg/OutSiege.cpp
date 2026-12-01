@@ -395,13 +395,22 @@ void __stdcall DRLGOUTROOM_PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
     }
 }
 
+// Swaps the grid cell's Bloody Foothills preset (0x393..0x39a) for its variant 0x10 further on; TRUE when it did.
+static inline BOOL DRLGOUTROOM_SpawnFoothillsVariantInline(D2DrlgLevelStrc * pLevel, int nGridX, int nGridY) {
+    int nPresetId = Outdoors::DRLGOUTDOOR_GetPresetCoordFromGrid(pLevel, nGridX, nGridY);
+    if (nPresetId >= 0x393 && nPresetId <= 0x39a) {
+      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nGridX, nGridY, nPresetId + 0x10, -1, 0);
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
 // Places random decorative presets in Act 5 Bloody Foothills (level 0x6F). Tries up to 90 random positions to place up to 3 presets on empty grid cells, using seed-based random offsets and grid wrapping.
 // 1.14d mac: 0015cff8
 static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc * pLevel) {
     uint32_t nGridX;
     uint32_t nGridY;
-    int32_t nPresetCoord;
-    int32_t nGridPresetId;
     int nGridWidth;
     int nY;
     int nAttempts;
@@ -428,9 +437,7 @@ static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc *
 
       nGridX = Seed::UNIT_GetModuloFromSeed(&pLevel->sSeed, pLevelData->nGridCoordsWidth / 2) * 2;
       nGridY = Seed::UNIT_GetModuloFromSeed(&pLevel->sSeed, pLevelData->nGridCoordsHeight / 2) * 2;
-      nPresetCoord = Outdoors::DRLGOUTDOOR_GetPresetCoordFromGrid(pLevel, nGridX, nGridY);
-      if (nPresetCoord >= 0x393 && nPresetCoord <= 0x39a) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nGridX, nGridY, nPresetCoord + 0x10, -1, 0);
+      if (DRLGOUTROOM_SpawnFoothillsVariantInline(pLevel, nGridX, nGridY)) {
         nPlacedCount++;
       }
 
@@ -449,9 +456,7 @@ static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc *
       for (nXIter = 0; nXIter < pLevelData->nGridCoordsWidth && nPlacedCount < 3; nXIter++) {
         nGridWidth = (int)(nXIter + nStartX * 2) % pLevelData->nGridCoordsWidth;
         nY = (int)(nAttempts + nStartY * 2) % pLevelData->nGridCoordsHeight;
-        nGridPresetId = Outdoors::DRLGOUTDOOR_GetPresetCoordFromGrid(pLevel, nGridWidth, nY);
-        if (nGridPresetId >= 0x393 && nGridPresetId <= 0x39a) {
-          Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nGridWidth, nY, nGridPresetId + 0x10, -1, 0);
+        if (DRLGOUTROOM_SpawnFoothillsVariantInline(pLevel, nGridWidth, nY)) {
           nPlacedCount++;
         }
       }
@@ -557,5 +562,7 @@ void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
 }
 
 static void * keep_0067db00 = (0 ? (DRLGOUTROOM_SpawnPresetIfGridFlagged(*(D2DrlgLevelStrc * *)0, *(D2DrlgLevelDataWildernessLevel * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0067dca0 = (0 ? (DRLGOUTROOM_MarkFrigidHighlandsExitInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067e210 = (0 ? (DRLGOUTROOM_SpawnFoothillsVariantInline(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutSiege

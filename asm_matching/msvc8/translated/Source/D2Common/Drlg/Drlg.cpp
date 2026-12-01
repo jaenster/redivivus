@@ -1381,6 +1381,20 @@ uint32_t __fastcall DRLGOUTROOM_HasOutdoorBorderFlag(D2RoomExStrc * pRoomEx) {
     return pRoomEx->pRoomExData.pRoomExDataOutdoorRoom->dwFlags & 0x80;
 }
 
+// Sizes a level placed in orientation 0 (narrow, tall) or 1 (wide, flat).
+static inline void DRLGPLACE_SetOrientedSizeInline(D2DrlgCoordsStrc * pCoords, int nOrientation) {
+    switch (nOrientation) {
+      case 0:
+        pCoords->WorldSize.x = 0x40;
+        pCoords->WorldSize.y = 0xa0;
+        break;
+      case 1:
+        pCoords->WorldSize.x = 0xa0;
+        pCoords->WorldSize.y = 0x40;
+        break;
+    }
+}
+
 // NOTE: Callee-saved register params inferred (medium confidence): pint (ESI): int*
 static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(int * pOutCoords, int32_t nDirection, int * pSrcCoords, int32_t nTableRow) {
     switch (nDirection) {
@@ -1413,16 +1427,7 @@ BOOL __fastcall DRLGPLACE_OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelU
     pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nOrientation;
     pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = nOrientation;
     D2DrlgCoordsStrc* pCurNode = pLevelUnknown->aCoordsAndSize + pLevelUnknown->nCurrentNode;
-    switch (nOrientation) {
-      case 0:
-        pCurNode->WorldSize.x = 0x40;
-        pCurNode->WorldSize.y = 0xa0;
-        break;
-      case 1:
-        pCurNode->WorldSize.x = 0xa0;
-        pCurNode->WorldSize.y = 0x40;
-        break;
-    }
+    DRLGPLACE_SetOrientedSizeInline(pCurNode, nOrientation);
 
     D2DrlgCoordsStrc* pPrevNode = &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev];
     pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
@@ -1437,16 +1442,7 @@ BOOL __fastcall DRLGPLACE_OrientedAbsolutePos(D2DrlgLevelPlacementStrc * pLevelU
     pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nOrientDir;
     pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = nOrientDir;
     D2DrlgCoordsStrc* pCurrentNode = pLevelUnknown->aCoordsAndSize + pLevelUnknown->nCurrentNode;
-    switch (nOrientDir) {
-      case 0:
-        pCurrentNode->WorldSize.x = 0x40;
-        pCurrentNode->WorldSize.y = 0xa0;
-        break;
-      case 1:
-        pCurrentNode->WorldSize.x = 0xa0;
-        pCurrentNode->WorldSize.y = 0x40;
-        break;
-    }
+    DRLGPLACE_SetOrientedSizeInline(pCurrentNode, nOrientDir);
 
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(pLevelUnknown->neD2LevelId);
     pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode].WorldPosition.x = pLevelDefs->OffsetX;
@@ -1976,6 +1972,19 @@ void __fastcall DRLGOUTROOM_LinkOutdoorRoomExits(D2DrlgLevelStrc * pLevel) {
 }
 
 // Estimates path distance between two grid positions (nX1,nY1) and (nX2,nY2 on stack). Uses a weighted Manhattan heuristic: min(dx,dy) + 2*max(dx,dy), which approximates diagonal+cardinal movement cost. Used by outdoor room pathfinding to rank exit connections.
+// Takes the next node of the search's pool, cleared; nullptr once every node is in use.
+static inline D2DrlgOutRoomPathNodeStrc * DRLGOUTROOM_AllocPathNodeInline(D2DrlgOutRoomPathPoolStrc * pPool) {
+    int nNodeIndex = pPool->nNodeCount;
+    if (nNodeIndex == _countof(pPool->aNodes)) {
+      return nullptr;
+    }
+
+    D2DrlgOutRoomPathNodeStrc* pNode = pPool->aNodes + nNodeIndex;
+    pPool->nNodeCount = nNodeIndex + 1;
+    memset(pNode, 0, sizeof(*pNode));
+    return pNode;
+}
+
 static int __stdcall DRLGOUTROOM_EstimatePathDistance(int nX1, int nY1, int nX2, int nY2) {
     int nDx = nX1 - nX2;
     if (nDx < 0) {
@@ -2101,23 +2110,7 @@ D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_PathSearchStep(D2DrlgOutRoomPa
         nFCost = nHMin + nMoveCost;
         if (nFCost <= nMaxFCost) {
           if (!pAdvancedNode->pChild) {
-            nHCost = ppNodeList->nNodeCount;
-            if (nHCost == 900) {
-              ppNewNodeSlot = 0;
-            } else {
-              ppNewNodeSlot = ppNodeList->aNodes + nHCost;
-              ppNodeList->nNodeCount = nHCost + 1;
-              ppNewNodeSlot->nFCost = 0;
-              ppNewNodeSlot->nHCost = 0;
-              ppNewNodeSlot->nGCost = 0;
-              ppNewNodeSlot->nX = 0;
-              ppNewNodeSlot->nY = 0;
-              ppNewNodeSlot->nDirStepCount = 0;
-              ppNewNodeSlot->pDirDelta = 0;
-              *(uint32_t*)&ppNewNodeSlot->nDirection = 0;
-              ppNewNodeSlot->pParent = 0;
-              ppNewNodeSlot->pChild = 0;
-            }
+            ppNewNodeSlot = DRLGOUTROOM_AllocPathNodeInline(ppNodeList);
 
             pAdvancedNode->pChild = ppNewNodeSlot;
             if (!ppNewNodeSlot) {
@@ -2245,8 +2238,10 @@ BOOL __fastcall DRLGOUTROOM_FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32
 
     return FALSE;
 }
+static void * keep_0067d7b0 = (0 ? (DRLGPLACE_SetOrientedSizeInline(*(D2DrlgCoordsStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0067d7e0 = (0 ? (DRLGOUTROOM_SetupRoomCoordsFromTable(*(int * *)0, *(int32_t *)0, *(int * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00680950 = (0 ? (DRLGOUTROOM_SlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_00681490 = (0 ? (DRLGOUTROOM_AllocPathNodeInline(*(D2DrlgOutRoomPathPoolStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006814e0 = (0 ? (DRLGOUTROOM_EstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00681510 = (0 ? (DRLGOUTROOM_GetDirectionChangeCost(*(int * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00681540 = (0 ? (DRLGOUTROOM_GetDirectionDeltaLookup(*(char *)0, *(char *)0), (void *)0) : (void *)0);
