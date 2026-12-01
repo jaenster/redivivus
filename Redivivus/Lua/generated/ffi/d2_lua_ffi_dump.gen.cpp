@@ -23364,7 +23364,7 @@ static void R642() {
 }
 static d2_lua_ffi_dump::Add s_tR642(&R642);
 
-// D2LangTableEntryStrc: Source/D2Lang/D2Lang.h:22
+// D2LangTableEntryStrc: Source/D2Lang/D2Lang.h:23
 static void R643() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LangTableEntryStrc T;
@@ -36445,7 +36445,7 @@ static void R1071() {
 }
 static d2_lua_ffi_dump::Add s_tR1071(&R1071);
 
-// D2StringTableTblFileStrc: Source/D2Lang/D2Lang.h:33
+// D2StringTableTblFileStrc: Source/D2Lang/D2Lang.h:34
 static void R1072() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StringTableTblFileStrc T;
@@ -37313,7 +37313,7 @@ static void R1122() {
 }
 static d2_lua_ffi_dump::Add s_tR1122(&R1122);
 
-// D2UnicodeKamapEntryStrc: Source/D2Lang/D2Lang.h:45
+// D2UnicodeKamapEntryStrc: Source/D2Lang/D2Lang.h:46
 static void R1123() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnicodeKamapEntryStrc T;
@@ -38119,7 +38119,7 @@ static void R1160() {
 }
 static d2_lua_ffi_dump::Add s_tR1160(&R1160);
 
-// D2UntranslatedStringCacheNodeStrc: Source/D2Lang/D2Lang.h:54
+// D2UntranslatedStringCacheNodeStrc: Source/D2Lang/D2Lang.h:55
 static void R1161() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UntranslatedStringCacheNodeStrc T;
@@ -38146,7 +38146,7 @@ static void R1162() {
 }
 static d2_lua_ffi_dump::Add s_tR1162(&R1162);
 
-// D2Utf8DecodeRowStrc: Source/D2Lang/D2Lang.h:62
+// D2Utf8DecodeRowStrc: Source/D2Lang/D2Lang.h:63
 static void R1163() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Utf8DecodeRowStrc T;
@@ -42531,7 +42531,7 @@ static void R1409() {
 }
 static d2_lua_ffi_dump::Add s_tR1409(&R1409);
 
-// UnicodeChar: Source/D2Lang/Unicode/UnicodeChar.h:8
+// UnicodeChar: Source/D2Lang/Unicode/UnicodeChar.h:9
 static void R1410() {
     using namespace d2_lua_ffi_dump;
     typedef ::UnicodeChar T;

@@ -81,7 +81,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11603, "D2Lang.Unicode.UNISYS.STRING_CompareWideStrings", ::D2Lang::Unicode::UNISYS::d2lua_ov_11603, 6, "npp", "uint16_t|uint16_t"),
     D2LUA_OV(11604, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11604, 6, "nppn", "uint16_t|uint16_t"),
     D2LUA_OV(11605, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11605, 6, "npp", "uint16_t|uint16_t"),
-    D2LUA_OV(11606, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11606, 6, "nppn", "uint16_t|uint16_t"),
+    D2LUA_OV(11606, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11606, 6, "nppn", "UnicodeChar|UnicodeChar"),
     D2LUA_OV(11607, "D2Lang.Unicode.UNISYS.UNICODE_FindWideChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11607, 6, "ppn", "uint16_t|uint16_t"),
     D2LUA_OV(11608, "D2Lang.Unicode.UNISYS.AppendToBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11608, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
     D2LUA_OV(11609, "D2Lang.Unicode.UNISYS.UNICODE_AppendWideStringN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11609, 6, "pppn", "uint16_t|uint16_t|uint16_t"),
