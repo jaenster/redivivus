@@ -911,15 +911,18 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int3
     RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
 }
 
+#ifndef D2_DEFINED_D2GfxCropRectStrc
+#define D2_DEFINED_D2GfxCropRectStrc
 // The crop rectangle DrawClippedImage receives from D2gfx.
-struct D2GlideCropRectStrc {
+struct D2GfxCropRectStrc {
     /* 0x00 */ int32_t nLeft;
     /* 0x04 */ int32_t nRight;
     /* 0x08 */ int32_t nTop;
     /* 0x0C */ int32_t nBottom;
 };
+#endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GlideCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
     nPosX += pTexInfo->nLeft;
     int nWidth = pTexInfo->nWidth;
     int nHeight = pTexInfo->nHeight;
@@ -985,7 +988,7 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
     }
 
     D2RenderClipOutStrc sClip;
-    if (RENDERER_GLIDE_CalculateClipRect(&texInfo, nPosY, (const D2GlideCropRectStrc*)pCropRect, nPosX, &sClip)) {
+    if (RENDERER_GLIDE_CalculateClipRect(&texInfo, nPosY, (const D2GfxCropRectStrc*)pCropRect, nPosX, &sClip)) {
         return;
     }
 
