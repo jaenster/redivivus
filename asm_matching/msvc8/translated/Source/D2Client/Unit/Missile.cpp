@@ -7232,81 +7232,57 @@ void __fastcall MISSILE_CltDoFn53_TigerFury(D2UnitStrc * pUnit) {
 // Client-side per-frame tick for missile 056 (multi-stage burst). Counts valid CltSubMissile/CltParam2 pairs (up to 3). Before CltParam1 frames have elapsed, randomly selects one sub-missile slot (power-of-2 mask or modulo) and if its interval matches remaining frames, spawns a sub-missile via MakeMissile and immediately explodes it client-side. Falls through to Missiles_CltDoFunc_001; removes on invalid class.
 // 1.14d mac: 0010daae
 void __fastcall MISSILE_CltDoFn56_BaalTauntControl(D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt;
-    int32_t nRemainingFrames;
-    int32_t nPosX;
-    D2UnitStrc* pSubMissile;
-    short int* pSubMissileIter;
-    int* pIntervalIter;
-    uint32_t nValidSubCount;
-    D2SkillArgStrc sSkillArg;
-    eD2UnitType eUnitTypeCheck;
-    int nClassId;
-    uint32_t sNextSeed;
+    D2MissilesTxt* pMissileTxt = nullptr;
     if (pUnit) {
-      D2SeedStrc* pSeed;
-      nClassId = pUnit->nClassId;
-      if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-        pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId;
-        if (pMissileTxt) {
-          nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-          nValidSubCount = 0;
-          pIntervalIter = &pMissileTxt->CltParam2;
-          pSubMissileIter = &pMissileTxt->CltSubMissile1;
-          do {
-            if (*pSubMissileIter < 0 || *pIntervalIter <= 0) {
-              break;
-            }
-
-            nValidSubCount++;
-            pSubMissileIter++;
-            pIntervalIter++;
-          } while ((int)nValidSubCount < 3);
-
-          if ((int)nValidSubCount <= 0) {
-            MISSILE_ClientHitExplode(pUnit, nullptr, 0);
-            return;
-          }
-          if (nRemainingFrames >= pMissileTxt->CltParam1) {
-            eUnitTypeCheck = pUnit->eUnitType;
-            if (eUnitTypeCheck == UNIT_OBJECT || (int)eUnitTypeCheck > 3 && (int)eUnitTypeCheck <= 5) {
-              nPosX = pUnit->pPath.pStaticPath->nPosX;
-            } else if (pUnit->pPath.pDynamicPath) {
-              nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-            } else {
-              nPosX = 0;
-            }
-
-            pSeed = &pUnit->sSeed;
-            D2Common::Seed::InitSeed_Param_666(pSeed, nPosX);
-            if (nValidSubCount & nValidSubCount - 1) {
-              sNextSeed = D2_SeedRoll(pSeed);
-              nValidSubCount = sNextSeed % nValidSubCount;
-            } else {
-              sNextSeed = D2_SeedRoll(pSeed);
-              nValidSubCount = nValidSubCount - 1 & sNextSeed;
-            }
-            if (!(nRemainingFrames % (&pMissileTxt->CltParam2)[nValidSubCount])) {
-              memset(&sSkillArg, 0, sizeof(sSkillArg));
-              sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-              sSkillArg.pMissile = pUnit;
-              sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-              sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-              sSkillArg.nMissileTxtNo = (eMissilesId)(&pMissileTxt->CltSubMissile1)[nValidSubCount];
-              pSubMissile = Missile::MakeMissile(&sSkillArg);
-              if (pSubMissile) {
-                MISSILE_ClientHitExplode(pSubMissile, nullptr, 1);
-              }
-            }
-          }
-
-          MISSILE_CltDoFn01_BasicMissile(pUnit);
-          return;
-        }
-      }
+      pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(pUnit->nClassId);
     }
 
-    MISSILE_RemoveClientSide(pUnit);
+    if (!pMissileTxt) {
+      MISSILE_RemoveClientSide(pUnit);
+      return;
+    }
+
+    int32_t nFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    int32_t nCount = 0;
+    do {
+      if ((&pMissileTxt->CltSubMissile1)[nCount] < 0 || (&pMissileTxt->CltParam2)[nCount] <= 0) {
+        break;
+      }
+
+      ++nCount;
+    } while (nCount < 3);
+
+    if (nCount <= 0) {
+      MISSILE_ClientHitExplode(pUnit, nullptr, 0);
+      return;
+    }
+
+    if (nFrames < pMissileTxt->CltParam1) {
+      MISSILE_CltDoFn01_BasicMissile(pUnit);
+      return;
+    }
+
+    D2Common::Seed::InitSeed_Param_666(&pUnit->sSeed, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit));
+    int32_t nIndex = D2_SeedRollLimited(&pUnit->sSeed, nCount);
+    if (nFrames % (&pMissileTxt->CltParam2)[nIndex]) {
+      MISSILE_CltDoFn01_BasicMissile(pUnit);
+      return;
+    }
+
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    sSkillArg.pMissile = pUnit;
+    sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+    int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    sSkillArg.nMissileTxtNo = (eMissilesId)(&pMissileTxt->CltSubMissile1)[nIndex];
+    sSkillArg.nSkillLevel = nSkillLevel;
+    D2UnitStrc* pSubMissile = Missile::MakeMissile(&sSkillArg);
+    if (pSubMissile) {
+      MISSILE_ClientHitExplode(pSubMissile, nullptr, 1);
+    }
+
+    MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
 // Client-side per-frame do-function for missile type 057 (owner-tracking repeating spawner). Each frame: runs Missiles_CltDoFunc_043 for base movement, fetches the owner's current coordinates via GetCooordinates, increments a spawn counter (TargetY) up to the cap in TargetX, then spawns a CltSubMissile1 child missile at the owner's position with path type 0xE and recalculates its path. Resets TargetY to 0 after spawn and delegates to Missiles_CltDoFunc_001. Removes client-side if owner is gone or TXT invalid.

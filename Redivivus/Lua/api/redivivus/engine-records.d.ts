@@ -2874,8 +2874,7 @@ export interface D2DrlgOutdoorRoomStrc {
 }
 /** struct D2DrlgPathNodeStrc (Source/D2Common/Drlg/Path.h). */
 export interface D2DrlgPathNodeStrc {
-    nX: number;
-    nY: number;
+    tPoint: D2PathPointStrc;
     nFCost: number;
     nHCost: number;
     nGCost: number;
@@ -2957,8 +2956,7 @@ export interface D2DrlgRoomAStarNodeStrc {
     nHCost: number;
     nGCost: number;
     nFlags: number;
-    nX: number;
-    nY: number;
+    tCoord: D2PathPointStrc;
     pSeedPtr: Pointer<"int">;
     nDirection: number;
     pParent: Pointer<"D2DrlgRoomAStarNodeStrc">;
@@ -24097,6 +24095,39 @@ export interface D2QSSocketStrc {
     pHandlerContext: Pointer<"void">;
     aQueue: D2QSQueueStrc;
 }
+/** struct D2QServerClientConnectionStrc (Source/Fog/Fog.h). */
+export interface D2QServerClientConnectionStrc {
+    nClientToken: number;
+    pNextByToken: Pointer<"D2QServerClientConnectionStrc">;
+    nRefCount: number;
+    bClosePending: number;
+    socket: number | CInt64;
+    nWorkerIndex: number;
+    ipAddress: CData;
+    pNextByIpHash: Pointer<"D2QServerClientConnectionStrc">;
+    nServerToken: number;
+    dwSpamWindowStartTick: number;
+    nSpamBytesAccum: number;
+    clientLock: CData;
+    ovRead: CData;
+    dwReadFlags: number;
+    ovWrite: CData;
+    dwWriteFlags: number;
+    pSendQueueHead: Pointer<"D2QServerClientPacketStrc">;
+    localSockaddr: D2SockaddrInStrc;
+    peerSockaddr: D2SockaddrInStrc;
+    dwCreatedTick: number;
+    dwLastRecvTick: number;
+    dwLastSendTick: number;
+    dwReservedInitTickA4: number;
+    nBytesRead: number;
+    dwReadTransferSize: number;
+    aRecvBuffer: CArray<number>;
+}
+/** struct D2QServerClientContainerStrc (Source/Fog/Src/QServer/QServer.h). */
+export interface D2QServerClientContainerStrc {
+    client: D2QServerClientConnectionStrc;
+}
 /** struct D2QServerClientListStrc (Source/Fog/Src/QServer/QServer.h). */
 export interface D2QServerClientListStrc {
     pQServerClient: CArray<Pointer<"D2QServerClientConnectionStrc">>;
@@ -24331,11 +24362,25 @@ export interface D2QServerGameStatsStrc {
     eArenaFlags: number;
     pMemoryPool: Pointer<"D2PoolManagerStrc">;
 }
+/** struct D2QServerHacklistEntryStrc (Source/Fog/Fog.h). */
+export interface D2QServerHacklistEntryStrc {
+    ipAddress: CData;
+    nPrimaryTtlSec: number;
+    nSecondaryTtlSec: number;
+    pNext: Pointer<"D2QServerHacklistEntryStrc">;
+}
 /** struct D2QServerIpConnCountEntryStrc (Source/Fog/Fog.h). */
 export interface D2QServerIpConnCountEntryStrc {
     nIpAddress: number;
     nActiveConnectionCount: number;
     pNext: Pointer<"D2QServerIpConnCountEntryStrc">;
+}
+/** struct D2QServerIpRateEntryStrc (Source/Fog/Fog.h). */
+export interface D2QServerIpRateEntryStrc {
+    ipAddress: CData;
+    dwLastAttemptTick: number;
+    nAttemptsInWindow: number;
+    pNext: Pointer<"D2QServerIpRateEntryStrc">;
 }
 /** struct D2QServerModePacketNodeStrc (Source/Fog/Fog.h). */
 export interface D2QServerModePacketNodeStrc {
@@ -26536,6 +26581,13 @@ export interface D2SmackerContextStrc {
 export interface D2SmackerGlideBufferStrc {
     aPaletteLUT: CArray<number>;
     pFrameBuffer: Pointer<"void">;
+}
+/** struct D2SockaddrInStrc (Source/Fog/Fog.h). */
+export interface D2SockaddrInStrc {
+    sin_family: number;
+    sin_port: number;
+    sin_addr: CData;
+    sin_zero: CArray<number>;
 }
 /** struct D2SocketOffsetStrc (Source/globals/globals.h). */
 export interface D2SocketOffsetStrc {
@@ -30675,6 +30727,8 @@ export interface EngineRecords {
     D2QSQueueEntryStrc: D2QSQueueEntryStrc;
     D2QSQueueStrc: D2QSQueueStrc;
     D2QSSocketStrc: D2QSSocketStrc;
+    D2QServerClientConnectionStrc: D2QServerClientConnectionStrc;
+    D2QServerClientContainerStrc: D2QServerClientContainerStrc;
     D2QServerClientListStrc: D2QServerClientListStrc;
     D2QServerClientPacketStrc: D2QServerClientPacketStrc;
     D2QServerClientStrcExt: D2QServerClientStrcExt;
@@ -30682,7 +30736,9 @@ export interface EngineRecords {
     D2QServerField17Strc: D2QServerField17Strc;
     D2QServerField7StrcWrapper: D2QServerField7StrcWrapper;
     D2QServerGameStatsStrc: D2QServerGameStatsStrc;
+    D2QServerHacklistEntryStrc: D2QServerHacklistEntryStrc;
     D2QServerIpConnCountEntryStrc: D2QServerIpConnCountEntryStrc;
+    D2QServerIpRateEntryStrc: D2QServerIpRateEntryStrc;
     D2QServerModePacketNodeStrc: D2QServerModePacketNodeStrc;
     D2QServerStrc: D2QServerStrc;
     D2QServerTokenFilterEntryStrc: D2QServerTokenFilterEntryStrc;
@@ -30840,6 +30896,7 @@ export interface EngineRecords {
     D2SkillsPerClassStrc: D2SkillsPerClassStrc;
     D2SmackerContextStrc: D2SmackerContextStrc;
     D2SmackerGlideBufferStrc: D2SmackerGlideBufferStrc;
+    D2SockaddrInStrc: D2SockaddrInStrc;
     D2SocketOffsetStrc: D2SocketOffsetStrc;
     D2SoundChannelNodeStrc: D2SoundChannelNodeStrc;
     D2SoundChannelStrc: D2SoundChannelStrc;

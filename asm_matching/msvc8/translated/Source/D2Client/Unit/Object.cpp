@@ -23,6 +23,7 @@
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Client/Unit/Object.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -735,75 +736,28 @@ void __fastcall OBJECT_ShrineGloaming_ReversePlayerName(D2UnitStrc * pUnit, D2Un
 // Spawns a 5×5 grid of Fireball missiles (MISSILE_Fireball) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
 // 1.14d mac: 0012096b
 void __fastcall OBJECT_SpawnFireballGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * pShrinesTxt) {
-    int nLevel;
-    D2SkillArgStrc sSkillArg;
-    int nYNeg;
-    bool bToggleY;
-    eD2UnitType eUnitType;
-    bool bToggleX = true;
-    int nXNeg = -5;
-    int nXPos = 5;
-    do {
-      int nYOffset;
-      bToggleY = true;
-      nYNeg = -5;
-      nYOffset = 5;
-      do {
+    for (int32_t i = 1; i < 5; ++i) {
+      for (int32_t j = 1; j < 5; ++j) {
+        D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
-        eUnitType = pUnit->eUnitType;
         sSkillArg.nFlags = 3;
-        int nXValue;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nXValue = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nXValue = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nXValue = 0;
-        }
-
-        sSkillArg.nX = nXValue;
-        eUnitType = pUnit->eUnitType;
-        int nYValue;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nYValue = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nYValue = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nYValue = 0;
-        }
-
-        sSkillArg.nY = nYValue;
-        if (bToggleX) {
-          sSkillArg.nUnitX = nXPos;
-        } else {
-          sSkillArg.nUnitX = nXNeg;
-        }
-
-        sSkillArg.nUnitY = nYOffset;
-        if (!bToggleY) {
-          sSkillArg.nUnitY = nYNeg;
-        }
-
+        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        sSkillArg.nUnitX = (i & 1) ? 5 * i : -5 * i;
+        sSkillArg.nUnitY = (j & 1) ? 5 * j : -5 * j;
         sSkillArg.pOwner = pPlayer;
         sSkillArg.nMissileTxtNo = MISSILE_Fireball;
-        nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0);
-        sSkillArg.nSkillLevel = nLevel / 5;
-        if (sSkillArg.nSkillLevel < 1) {
-          sSkillArg.nSkillLevel = 1;
-        } else if (sSkillArg.nSkillLevel > 8) {
-          sSkillArg.nSkillLevel = 8;
+        int32_t nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+        if (nLevel < 1) {
+          nLevel = 1;
+        } else if (nLevel > 8) {
+          nLevel = 8;
         }
 
+        sSkillArg.nSkillLevel = nLevel;
         Missile::MakeMissile(&sSkillArg);
-        bToggleY = (bool)(bToggleY ^ 1);
-        nYNeg += -5;
-        nYOffset += 5;
-      } while (nYOffset < 0x19);
-
-      bToggleX = (bool)(bToggleX ^ 1);
-      nXNeg += -5;
-      nXPos += 5;
-    } while (nXPos < 0x19);
+      }
+    }
 }
 
 // Spawns a 6-missile ring of MISSILE_Explosivepotion around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.

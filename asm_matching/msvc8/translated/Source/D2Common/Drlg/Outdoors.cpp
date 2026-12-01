@@ -22,6 +22,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Drlg/Outdoors.data.h"
 #include "Source/D2Common/Seed.inline.h"
+#include "Source/D2Common/Drlg/Outdoors.inline.h"
+#include "Source/D2Common/D2CoordStrc.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -106,14 +108,8 @@ int gnOutdoorsGridWidthByLevel[53] = {
 namespace D2Common { namespace Drlg { namespace Outdoors {
 
 // Gets primary wall grid flags at the given Y coordinate. Checks sGridMisc.nHeight before reading from the embedded wall grid at 0xA4.
-static int __stdcall DRLGOUTDOOR_GetPrimaryWallGridFlags(D2LvlSubTxt * pLvlSub, int32_t nGridY, int32_t nGridX) {
-    if (pLvlSub->pDrlgFile->nWallLayers) {
-      int nFlags;
-      nFlags = DrlgGrid::GetGridFlags(&pLvlSub->pWallGrid[0], nGridX, nGridY);
-      return nFlags;
-    }
-
-    return 0;
+static int __stdcall DRLGOUTDOOR_GetPrimaryWallGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
+    return DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(nGridX, nGridY, pLvlSub);
 }
 
 // Already documented — existing description is accurate and meaningful.
@@ -446,70 +442,51 @@ BOOL __fastcall DRLGOUTDOOR_IsGridCellPresetFree(D2DrlgLevelStrc * pLevel, int32
 // Tests grid flags against 0x1b81, returns 1 if cell is available.
 // 1.14d mac: 0015467f
 BOOL __fastcall DRLGOUTDOOR_IsGridCellEmpty(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
-    D2DrlgLevelDataUnion t2_c2 = pLevel->pDrlgLevelData;
-    uint32_t uFlags = DrlgGrid::GetGridFlags(&t2_c2.pDrlgLevelOutdoorsData->sGridOutdoor, nX, nY);
-    return (uint32_t)!(uFlags & 0x1b81);
+    return DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nX, nY);
 }
 
 // Tests whether a rectangular area (sized from lvlprest txt SizeX/SizeY, optionally expanded by nOffset in the directions indicated by nFlags bits 0–3) can be placed at grid position (nX, nY) in the outdoor level. Returns 0 immediately if any cell falls outside the grid area or has any of the occupied/blocked grid flags (0x1b81); returns 1 if all cells are free.
-BOOL __fastcall TestOutdoorLevelPreset(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nLevelPrestId, int32_t nOffset, char nFlags) {
+BOOL __fastcall TestOutdoorLevelPreset(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nLevelPrestId, int32_t nOffset, int32_t nFlags)
+{
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     int nSizeX;
-    BOOL bIsInGrid;
-    uint32_t nGridFlags;
     int nSizeY;
-    int nXIter;
-    D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (!nLevelPrestId) {
-      nSizeY = 1;
       nSizeX = 1;
+      nSizeY = 1;
     } else {
-      D2LvlPrestTxt* pLvlPrestTxt;
-      pLvlPrestTxt = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(nLevelPrestId);
-      nSizeY = pLvlPrestTxt->SizeX / 8;
-      nSizeX = pLvlPrestTxt->SizeY / 8;
+      D2LvlPrestTxt* pLvlPrestTxt = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(nLevelPrestId);
+      nSizeX = pLvlPrestTxt->SizeX / 8;
+      nSizeY = pLvlPrestTxt->SizeY / 8;
     }
 
-    int nX0 = nX;
     if (nOffset) {
-      if (nFlags & 1U) {
+      if (nFlags & 1) {
         nY -= nOffset;
-        nSizeX += nOffset;
-      }
-      if (nFlags & 2U) {
         nSizeY += nOffset;
       }
-      if (nFlags & 4U) {
+      if (nFlags & 2) {
         nSizeX += nOffset;
       }
-      if (nFlags & 8U) {
-        nX0 = nX - nOffset;
+      if (nFlags & 4) {
         nSizeY += nOffset;
+      }
+      if (nFlags & 8) {
+        nX -= nOffset;
+        nSizeX += nOffset;
       }
     }
 
-    nSizeX += nY;
-    while (nY < nSizeX) {
-      if (nX0 < nSizeY + nX0) {
-        nXIter = nX0;
-        do {
-          bIsInGrid = DrlgGrid::IsPointInsideGridArea(&pLevelData->sGridOutdoor, nXIter, nY);
-          if (!bIsInGrid) {
-            return 0;
-          }
-
-          nGridFlags = DrlgGrid::GetGridFlags(&pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->sGridOutdoor, nXIter, nY);
-          if (nGridFlags & 0x1b81) {
-            return 0;
-          }
-
-          nXIter++;
-        } while (nXIter < nSizeY + nX0);
+    int nYEnd = nY + nSizeY;
+    for (int nCurY = nY; nCurY < nYEnd; ++nCurY) {
+      for (int nCurX = nX; nCurX < nX + nSizeX; ++nCurX) {
+        if (!DrlgGrid::IsPointInsideGridArea(&pOutdoors->sGridOutdoor, nCurX, nCurY) || !DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nCurX, nCurY)) {
+          return FALSE;
+        }
       }
-
-      nY++;
     }
 
-    return 1;
+    return TRUE;
 }
 
 // Creates/finds level preset tracker cycling through files.
@@ -569,7 +546,7 @@ void __fastcall SpawnOutdoorLevelPresetEx(D2DrlgLevelStrc * pLevel, int nX, int 
 
 // Outdoor DRLG preset placement: scans all interior grid cells of pLevel (using the level's RNG seed for a randomized start offset) for a spot where TestOutdoorLevelPreset succeeds, picking the candidate cell whose Manhattan-ish weighted distance from the level's reference coord (pDrlgCoord) is greatest (i.e. farthest away). On success calls SpawnOutdoorLevelPresetEx at the best cell and returns TRUE; returns FALSE if no valid cell found. Mutates pLevel->sSeed as it draws randoms.
 // 1.14d mac: 00154a37
-BOOL __fastcall SpawnPresetFarAway(D2DrlgLevelStrc * pLevel, D2DrlgCoordStrc * pDrlgCoord, int32_t nLvlPrestId, int32_t nRand, int32_t nOffset, char nFlags) {
+BOOL __fastcall SpawnPresetFarAway(D2DrlgLevelStrc * pLevel, D2DrlgCoordStrc * pDrlgCoord, int32_t nLvlPrestId, int32_t nRand, int32_t nOffset, int32_t nFlags) {
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     int nWorldX = pLevel->sCoordinatesAndSize.WorldPosition.x;
     int nWorldY = pLevel->sCoordinatesAndSize.WorldPosition.y;
@@ -621,377 +598,193 @@ BOOL __fastcall SpawnPresetFarAway(D2DrlgLevelStrc * pLevel, D2DrlgCoordStrc * p
 
 // Outdoor DRLG preset placement that tries cells in a fully randomized order: builds a shuffle table of every interior grid cell, Fisher-Yates-shuffles it using pLevel->sSeed, then walks the shuffled cells calling TestOutdoorLevelPreset and, on the first cell that passes, calls SpawnOutdoorLevelPresetEx and returns TRUE. Returns FALSE if no cell is valid. Mutates pLevel->sSeed. Contrast with SpawnPresetFarAway which picks the farthest valid cell instead of the first random one.
 // 1.14d mac: 00154c58
-BOOL __fastcall SpawnOutdoorLevelPreset(D2DrlgLevelStrc * pLevel, int32_t nLevelPrestId, int32_t nRand, int32_t nOffset, char nFlags) {
-    BOOL bCanPlace;
-    uint32_t nRandIdxA;
-    int nCellX;
-    uint32_t nRandIdxB;
-    int aCellShuffleTable[513];
-    int32_t nSwapCellX;
-    int32_t nSwapCellY;
-    uint32_t nShuffleCount;
-    uint32_t nRemainingShuffle;
-    int32_t nSwapTmp;
-    int nGridWidth = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth - 2;
-    uint32_t nTotalCells = (pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsHeight - 2) * nGridWidth;
-    int32_t nLvlPrestId = nLevelPrestId;
-    if (!nTotalCells) {
-      return 0;
-    }
+BOOL __fastcall SpawnOutdoorLevelPreset(D2DrlgLevelStrc * pLevel, int32_t nLevelPrestId, int32_t nRand, int32_t nOffset, int32_t nFlags) {
+    D2CoordStrc aCells[256];
+    int nWidth = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth - 2;
+    int nArea = nWidth * (pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsHeight - 2);
+    if (nArea) {
+      for (int i = 0; i < nArea; ++i) {
+        aCells[i].nX = i % nWidth;
+        aCells[i].nY = i / nWidth;
+      }
 
-    int i = 0;
-    if ((int)nTotalCells > 0) {
-      int nCellY;
-      do {
-        nCellY = i / nGridWidth;
-        nCellX = i % nGridWidth;
-        i++;
-        aCellShuffleTable[i * 2 - 2] = nCellX;
-        aCellShuffleTable[i * 2 - 1] = nCellY;
-      } while (i < (int)nTotalCells);
+      for (int i = 0; i < nArea; ++i) {
+        uint32_t nRandA = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+        uint32_t nRandB = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+        D2CoordStrc tCell = aCells[nRandA];
+        aCells[nRandA] = aCells[nRandB];
+        aCells[nRandB] = tCell;
+      }
 
-      nShuffleCount = nTotalCells;
-      if ((int)nTotalCells > 0) {
-        do {
-          nRandIdxA = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nRandIdxB = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nRemainingShuffle = nShuffleCount - 1;
-          nShuffleCount = nRemainingShuffle;
-          nGridWidth = aCellShuffleTable[nRandIdxA * 2];
-          nSwapCellX = aCellShuffleTable[nRandIdxA * 2 + 1];
-          aCellShuffleTable[nRandIdxA * 2] = aCellShuffleTable[nRandIdxB * 2];
-          aCellShuffleTable[nRandIdxA * 2 + 1] = aCellShuffleTable[nRandIdxB * 2 + 1];
-          nSwapTmp = nSwapCellX;
-          aCellShuffleTable[nRandIdxB * 2] = nGridWidth;
-          aCellShuffleTable[nRandIdxB * 2 + 1] = nSwapTmp;
-        } while (nRemainingShuffle);
+      for (int i = 0; i < nArea; ++i) {
+        int nX = aCells[i].nX + 1;
+        int nY = aCells[i].nY + 1;
+        if (TestOutdoorLevelPreset(pLevel, nX, nY, nLevelPrestId, nOffset, nFlags)) {
+          SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nLevelPrestId, nRand, 0);
+          return TRUE;
+        }
       }
     }
 
-    nShuffleCount = 0;
-    if ((int)nTotalCells <= 0) {
-      return 0;
-    }
-
-    do {
-      nGridWidth = aCellShuffleTable[nShuffleCount * 2];
-      nSwapCellY = aCellShuffleTable[nShuffleCount * 2 + 1] + 1;
-      bCanPlace = TestOutdoorLevelPreset(pLevel, nGridWidth + 1, nSwapCellY, nLvlPrestId, nOffset, nFlags);
-      if (bCanPlace) {
-        SpawnOutdoorLevelPresetEx(pLevel, nGridWidth + 1, nSwapCellY, nLvlPrestId, nRand, 0);
-        return 1;
-      }
-
-      nShuffleCount++;
-    } while ((int)nShuffleCount < (int)nTotalCells);
-
-    return 0;
+    return FALSE;
 }
 
 // DRLG outdoor generator: tries to place a single outdoor level preset (DS1, nLvlPrestId) at a random valid cell of the level grid, with seed nRand. Builds a shuffled (Fisher-Yates, level-seeded) list of interior grid cells (grid minus a 2-cell border), then scans cells whose grid-flags have the high bit set, testing up to 8 sub-offsets (from gaOutdoorsGridWidthByLevel tables) via TestOutdoorLevelPreset; on the first cell that passes it spawns via SpawnOutdoorLevelPresetEx and returns TRUE. If no shuffled cell works, falls back to SpawnOutdoorLevelPreset and returns its result. Mutates pLevel->sSeed.
 // 1.14d mac: 00154e38
 BOOL __fastcall SpawnRandomOutdoorDS1(D2DrlgLevelStrc * pLevel, int32_t nLvlPrestId, int32_t nRand) {
     // Static local variables (originally global data)
-    static uint8_t gaOutdoorsGridWidthByLevel_2[8] = { 0x0, 0xff, 0x1, 0x0, 0xff, 0x1, 0xff, 0x1 }; D2_STATIC_GUARD(gaOutdoorsGridWidthByLevel_2, "D2Common::Drlg::Outdoors::SpawnRandomOutdoorDS1::gaOutdoorsGridWidthByLevel_2");
-    static uint8_t gaOutdoorsGridWidthByLevel_0[8] = { 0xff, 0x0, 0x0, 0x1, 0xff, 0x1, 0x1, 0xff }; D2_STATIC_GUARD(gaOutdoorsGridWidthByLevel_0, "D2Common::Drlg::Outdoors::SpawnRandomOutdoorDS1::gaOutdoorsGridWidthByLevel_0");
+    static int8_t gaOutdoorsGridWidthByLevel_2[8] = { 0, -1, 1, 0, -1, 1, -1, 1 }; D2_STATIC_GUARD(gaOutdoorsGridWidthByLevel_2, "D2Common::Drlg::Outdoors::SpawnRandomOutdoorDS1::gaOutdoorsGridWidthByLevel_2");
+    static int8_t gaOutdoorsGridWidthByLevel_0[8] = { -1, 0, 0, 1, -1, 1, 1, -1 }; D2_STATIC_GUARD(gaOutdoorsGridWidthByLevel_0, "D2Common::Drlg::Outdoors::SpawnRandomOutdoorDS1::gaOutdoorsGridWidthByLevel_0");
 
-    int nCellY;
-    BOOL bCanPlace;
-    uint32_t nRandIdxA;
-    int nCellX;
-    uint32_t nRandIdxB;
-    int32_t nGridX;
-    int aCellShuffleTable[513];
-    int32_t nSwapCellY;
-    int32_t nSeedHighTmp;
-    int32_t nSwapCellX;
-    int32_t nSubPresetOffset;
-    int32_t nSwapCellXTmp;
-    uint8_t nDsOffset;
-    uint32_t nShuffleRemaining;
-    D2DrlgGridStrc* pDrlgGrid;
-    int32_t nLvlPrestIdCopy = nLvlPrestId;
     DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(nLvlPrestId);
-    D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    uint32_t nGridWidthM2 = pOutdoorsData->nGridCoordsWidth - 2;
-    uint32_t nTotalCells = (pOutdoorsData->nGridCoordsHeight - 2) * nGridWidthM2;
-    D2DrlgLevelDataWildernessLevel* pDrlgLevelDataWildernessLevel = pOutdoorsData;
-    uint32_t nTotalCellsCopy = nTotalCells;
-    if (!nTotalCells) {
-      return 0;
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    int nWidth = pOutdoors->nGridCoordsWidth - 2;
+    int nArea = nWidth * (pOutdoors->nGridCoordsHeight - 2);
+    if (!nArea) {
+      return FALSE;
     }
 
-    int i = 0;
-    if ((int)nTotalCells > 0) {
-      do {
-        nCellY = i / (int)nGridWidthM2;
-        nCellX = i % (int)nGridWidthM2;
-        i++;
-        aCellShuffleTable[i * 2 - 2] = nCellX;
-        aCellShuffleTable[i * 2 - 1] = nCellY;
-      } while (i < (int)nTotalCells);
+    D2CoordStrc aCells[256];
+    for (int i = 0; i < nArea; ++i) {
+      aCells[i].nX = i % nWidth;
+      aCells[i].nY = i / nWidth;
+    }
 
-      nGridWidthM2 = nTotalCells;
-      if ((int)nTotalCells > 0) {
-        do {
-          nRandIdxA = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nRandIdxB = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nShuffleRemaining = nGridWidthM2 - 1;
-          nGridWidthM2 = nShuffleRemaining;
-          i = aCellShuffleTable[nRandIdxA * 2];
-          nSwapCellX = aCellShuffleTable[nRandIdxA * 2 + 1];
-          aCellShuffleTable[nRandIdxA * 2] = aCellShuffleTable[nRandIdxB * 2];
-          aCellShuffleTable[nRandIdxA * 2 + 1] = aCellShuffleTable[nRandIdxB * 2 + 1];
-          nSwapCellXTmp = nSwapCellX;
-          aCellShuffleTable[nRandIdxB * 2] = i;
-          aCellShuffleTable[nRandIdxB * 2 + 1] = nSwapCellXTmp;
-          pOutdoorsData = pDrlgLevelDataWildernessLevel;
-        } while (nShuffleRemaining);
+    for (int i = 0; i < nArea; ++i) {
+      uint32_t nRandA = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+      uint32_t nRandB = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+      D2CoordStrc tCell = aCells[nRandA];
+      aCells[nRandA] = aCells[nRandB];
+      aCells[nRandB] = tCell;
+    }
+
+    for (int i = 0; i < nArea; ++i) {
+      int nX = aCells[i].nX + 1;
+      int nY = aCells[i].nY + 1;
+      if (DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x80) {
+        for (int j = 0; j < 8; ++j) {
+          int nTestX = nX + gaOutdoorsGridWidthByLevel_0[j];
+          int nTestY = nY + gaOutdoorsGridWidthByLevel_2[j];
+          if (TestOutdoorLevelPreset(pLevel, nTestX, nTestY, nLvlPrestId, 0, 0xf)) {
+            SpawnOutdoorLevelPresetEx(pLevel, nTestX, nTestY, nLvlPrestId, nRand, 0);
+            return TRUE;
+          }
+        }
       }
     }
 
-    nGridWidthM2 = 0;
-    if ((int)nTotalCells > 0) {
-      pDrlgGrid = &pOutdoorsData->sGridOutdoor;
-      do {
-        nSeedHighTmp = aCellShuffleTable[nGridWidthM2 * 2 + 1] + 1;
-        nGridX = aCellShuffleTable[nGridWidthM2 * 2] + 1;
-        nSwapCellY = nGridX;
-        i = DrlgGrid::GetGridFlags(pDrlgGrid, nGridX, nSeedHighTmp);
-        if (i & 0x80) {
-          nSubPresetOffset = 0;
-          do {
-            nDsOffset = gaOutdoorsGridWidthByLevel_0[nSubPresetOffset];
-            i = (char)gaOutdoorsGridWidthByLevel_2[nSubPresetOffset] + nSeedHighTmp;
-            bCanPlace = TestOutdoorLevelPreset(pLevel, (char)nDsOffset + nGridX, i, nLvlPrestIdCopy, 0, '\x0f');
-            if (bCanPlace) {
-              SpawnOutdoorLevelPresetEx(pLevel, (char)nDsOffset + nGridX, i, nLvlPrestIdCopy, nRand, 0);
-              return 1;
-            }
-
-            nSubPresetOffset++;
-            nGridX = nSwapCellY;
-            nTotalCells = nTotalCellsCopy;
-          } while (nSubPresetOffset < 8);
-        }
-
-        nGridWidthM2++;
-      } while ((int)nGridWidthM2 < (int)nTotalCells);
-    }
-
-    bCanPlace = SpawnOutdoorLevelPreset(pLevel, nLvlPrestIdCopy, nRand, 0, '\x0f');
-    return bCanPlace;
+    return SpawnOutdoorLevelPreset(pLevel, nLvlPrestId, nRand, 0, 0xf);
 }
 
 // Places the waypoint marker tile on an outdoor DRLG level. For the Cold Plains level (id 3) it first looks for the visited-warp direction toward the level and scans the outdoor grid for a cell matching that warp-direction bit and the walkable flag (0x400), nudging the chosen cell off the edges, then stamps the waypoint via AlterGridFlag (sets 0x20000 in the layout grid and 0x800 in the collision grid). Otherwise it builds a list of interior cells, seed-shuffles them (Fisher-Yates using the level seed LCG), and picks the first cell whose collision flags clear mask 0x1b81, marking it as the waypoint (0x10000 / 0x800). Pure side effect on the level's DRLG grid data; advances the level seed.
 // 1.14d mac: 001550f8
 void __fastcall SpawnAct12Waypoint(D2DrlgLevelStrc * pLevel) {
-    int* pVisArray;
-    uint32_t nGridHeight;
-    int nSwapY;
-    int nVisIdx;
-    uint32_t nShuffleIdxA;
-    int nSwapX;
-    uint32_t nShuffleIdxB;
-    int32_t nGridY;
-    int32_t nGridX2;
-    int32_t nGridX;
-    int aCellShuffleTable[513];
-    uint32_t dwWaypointDirMask;
-    uint32_t dwOutdoorGridFlags;
-    int nGridWidth;
-    uint32_t nGridHeightCopy;
-    uint32_t nRemaining;
-    D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    D2DrlgLevelDataWildernessLevel* pOutdoorsDataConst = pOutdoorsData;
-    if (pLevel->eD2LevelId == 3) {
-      pVisArray = DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(pLevel->pDrlg, LEVEL_ColdPlains);
-      nVisIdx = 0;
-      do {
-        if (pVisArray[nVisIdx] == 2) {
+    D2CoordStrc aCells[256];
+    int nLevelId = pLevel->eD2LevelId;
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    if (nLevelId == LEVEL_ColdPlains) {
+      int* pVisArray = DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(pLevel->pDrlg, nLevelId);
+      int nVisIdx;
+      for (nVisIdx = 0; nVisIdx < 8; ++nVisIdx) {
+        if (pVisArray[nVisIdx] == LEVEL_BloodMoor) {
           break;
         }
+      }
 
-        nVisIdx++;
-      } while (nVisIdx < 8);
+      int nLinkMask = 1 << (nVisIdx + 4);
+      int nGridWidth = pOutdoors->nGridCoordsWidth;
+      int nGridHeight = pOutdoors->nGridCoordsHeight;
+      for (int nY = 0; nY < nGridHeight; ++nY) {
+        for (int nX = 0; nX < nGridWidth; ++nX) {
+          int nLinkFlags = DrlgGrid::GetGridFlags(&pOutdoors->sGridLink, nX, nY);
+          int nOutdoorFlags = DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY);
+          if (nLinkFlags & nLinkMask && nOutdoorFlags & 0x400) {
+            if (!nX) {
+              nX = 1;
+            }
+            if (!nY) {
+              nY = 1;
+            }
+            if (nX == nGridWidth - 1) {
+              --nX;
+            }
+            if (nY == nGridHeight - 1) {
+              --nY;
+            }
 
-      nGridY = 0;
-      dwWaypointDirMask = 1 << (char)nVisIdx + 4U;
-      nGridWidth = pOutdoorsData->nGridCoordsWidth;
-      nGridHeight = pOutdoorsData->nGridCoordsHeight;
-      nGridHeightCopy = nGridHeight;
-      if ((int)nGridHeight > 0) {
-        do {
-          nGridX = 0;
-          if (nGridWidth > 0) {
-            do {
-              dwOutdoorGridFlags = DrlgGrid::GetGridFlags(&pOutdoorsDataConst->sGridLink, nGridX, nGridY);
-              nGridHeight = DrlgGrid::GetGridFlags(&pOutdoorsDataConst->sGridOutdoor, nGridX, nGridY);
-              pOutdoorsData = pOutdoorsDataConst;
-              if (dwOutdoorGridFlags & dwWaypointDirMask && nGridHeight & 0x400) {
-                if (!nGridX) {
-                  nGridX = 1;
-                }
-                if (!nGridY) {
-                  nGridY = 1;
-                }
-                if (nGridX == nGridWidth - 1) {
-                  nGridX--;
-                }
-                if (nGridY == nGridHeightCopy - 1) {
-                  nGridY--;
-                }
-
-                DrlgGrid::AlterGridFlag(&pOutdoorsDataConst->sGridLink, nGridX, nGridY, 0x20000, 0);
-                DrlgGrid::AlterGridFlag(&pOutdoorsData->sGridOutdoor, nGridX, nGridY, 0x800, 0);
-                return;
-              }
-
-              nGridX++;
-              nGridHeight = nGridHeightCopy;
-            } while (nGridX < nGridWidth);
+            DrlgGrid::AlterGridFlag(&pOutdoors->sGridLink, nX, nY, 0x20000, 0);
+            DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x800, 0);
+            return;
           }
-
-          nGridY++;
-          pOutdoorsData = pOutdoorsDataConst;
-        } while (nGridY < (int)nGridHeight);
+        }
       }
     }
 
-    nVisIdx = pOutdoorsData->nGridCoordsWidth - 2;
-    nGridHeight = (pOutdoorsData->nGridCoordsHeight - 2) * nVisIdx;
-    if (!nGridHeight) {
-      return;
-    }
-
-    int nCellIdx = 0;
-    if ((int)nGridHeight > 0) {
-      do {
-        nSwapY = nCellIdx / nVisIdx;
-        nSwapX = nCellIdx % nVisIdx;
-        nCellIdx++;
-        aCellShuffleTable[nCellIdx * 2 - 2] = nSwapX;
-        aCellShuffleTable[nCellIdx * 2 - 1] = nSwapY;
-      } while (nCellIdx < (int)nGridHeight);
-
-      nShuffleIdxA = nGridHeight;
-      if ((int)nGridHeight > 0) {
-        do {
-          nGridHeightCopy = nShuffleIdxA;
-          nShuffleIdxA = D2_SeedRollLimited(&pLevel->sSeed, nGridHeight);
-          nShuffleIdxB = D2_SeedRollLimited(&pLevel->sSeed, nGridHeight);
-          nRemaining = nGridHeightCopy - 1;
-          nGridHeightCopy = nRemaining;
-          nVisIdx = aCellShuffleTable[nShuffleIdxA * 2];
-          nGridWidth = aCellShuffleTable[nShuffleIdxA * 2 + 1];
-          aCellShuffleTable[nShuffleIdxA * 2] = aCellShuffleTable[nShuffleIdxB * 2];
-          aCellShuffleTable[nShuffleIdxA * 2 + 1] = aCellShuffleTable[nShuffleIdxB * 2 + 1];
-          aCellShuffleTable[nShuffleIdxB * 2] = nVisIdx;
-          aCellShuffleTable[nShuffleIdxB * 2 + 1] = nGridWidth;
-          nShuffleIdxA = nGridHeightCopy;
-        } while (nRemaining);
-      }
-    }
-
-    nGridWidth = 0;
-    if ((int)nGridHeight <= 0) {
-      return;
-    }
-
-    while (true) {
-      dwOutdoorGridFlags = aCellShuffleTable[nGridWidth * 2 + 1] + 1;
-      nGridX2 = aCellShuffleTable[nGridWidth * 2] + 1;
-      nShuffleIdxB = DrlgGrid::GetGridFlags(&pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->sGridOutdoor, nGridX2, dwOutdoorGridFlags);
-      pOutdoorsData = pOutdoorsDataConst;
-      nShuffleIdxA = dwOutdoorGridFlags;
-      if (!(nShuffleIdxB & 0x1b81)) {
-        break;
+    int nWidth = pOutdoors->nGridCoordsWidth - 2;
+    int nArea = nWidth * (pOutdoors->nGridCoordsHeight - 2);
+    if (nArea) {
+      for (int i = 0; i < nArea; ++i) {
+        aCells[i].nX = i % nWidth;
+        aCells[i].nY = i / nWidth;
       }
 
-      nGridWidth++;
-      if (nGridWidth >= (int)nGridHeight) {
-        return;
+      for (int i = 0; i < nArea; ++i) {
+        uint32_t nRandA = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+        uint32_t nRandB = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+        D2CoordStrc tCell = aCells[nRandA];
+        aCells[nRandA] = aCells[nRandB];
+        aCells[nRandB] = tCell;
+      }
+
+      for (int i = 0; i < nArea; ++i) {
+        int nX = aCells[i].nX + 1;
+        int nY = aCells[i].nY + 1;
+        if (DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nX, nY)) {
+          DrlgGrid::AlterGridFlag(&pOutdoors->sGridLink, nX, nY, 0x10000, 0);
+          DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x800, 0);
+          break;
+        }
       }
     }
-
-    DrlgGrid::AlterGridFlag(&pOutdoorsDataConst->sGridLink, nGridX2, dwOutdoorGridFlags, 0x10000, 0);
-    DrlgGrid::AlterGridFlag(&pOutdoorsData->sGridOutdoor, nGridX2, nShuffleIdxA, 0x800, 0);
 }
 
 // DRLG outdoor decorator that scatters up to nShrines special tiles into a wilderness level grid. Builds a list of all interior (x,y) cells, Fisher-Yates shuffles it using the level seed, then walks the shuffled cells placing a shrine/decoration where the collision grid is clear (flags & 0x1b81 == 0): writes a per-style grid value (gnOutdoorsGridWidthByLevel[style]) into one grid and sets flag 0x1000 in the collision grid, cycling the 0..3 style index each placement. Stops once nShrines are placed or cells exhausted. Mutates pLevel grids and seed; no return.
 // 1.14d mac: 00155463
 void __fastcall SpawnAct12Shrines(D2DrlgLevelStrc * pLevel, int32_t nShrines) {
-    uint32_t nRandIdxA;
-    int nCellX;
-    uint32_t nRandIdxB;
-    int32_t nGridX;
-    int aCellShuffleTable[513];
-    int nSwapY;
-    int32_t nGridY;
-    uint32_t nShuffleIdx;
-    uint32_t nRemaining;
-    D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int32_t nShrinesLeft = nShrines;
-    D2SeedStrc sNewSeed = D2_SEED_NEXT(pLevel->sSeed);
-    pLevel->sSeed = sNewSeed;
-    int nGridWidth = pLevelData->nGridCoordsWidth - 2;
-    uint32_t nTotalCells = (pLevelData->nGridCoordsHeight - 2) * nGridWidth;
-    uint32_t nShrineStyleIdx = sNewSeed.nSeedLow & 3;
-    if (!nTotalCells) {
-      return;
-    }
-
-    int i = 0;
-    if ((int)nTotalCells > 0) {
-      int nCellY;
-      do {
-        nCellY = i / nGridWidth;
-        nCellX = i % nGridWidth;
-        i++;
-        aCellShuffleTable[i * 2 - 2] = nCellX;
-        aCellShuffleTable[i * 2 - 1] = nCellY;
-      } while (i < (int)nTotalCells);
-
-      nShuffleIdx = nTotalCells;
-      if ((int)nTotalCells > 0) {
-        do {
-          nRandIdxA = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nRandIdxB = D2_SeedRollLimited(&pLevel->sSeed, nTotalCells);
-          nRemaining = nShuffleIdx - 1;
-          nShuffleIdx = nRemaining;
-          nGridWidth = aCellShuffleTable[nRandIdxA * 2];
-          nSwapY = aCellShuffleTable[nRandIdxA * 2 + 1];
-          aCellShuffleTable[nRandIdxA * 2] = aCellShuffleTable[nRandIdxB * 2];
-          aCellShuffleTable[nRandIdxA * 2 + 1] = aCellShuffleTable[nRandIdxB * 2 + 1];
-          i = nSwapY;
-          aCellShuffleTable[nRandIdxB * 2] = nGridWidth;
-          aCellShuffleTable[nRandIdxB * 2 + 1] = i;
-        } while (nRemaining);
-      }
-    }
-
-    nShuffleIdx = 0;
-    if ((int)nTotalCells <= 0) {
-      return;
-    }
-
-    do {
-      if (nShrinesLeft <= 0) {
-        return;
+    D2CoordStrc aCells[256];
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    int nStyleIdx = D2_SeedRoll(&pLevel->sSeed) & 3;
+    int nWidth = pOutdoors->nGridCoordsWidth - 2;
+    int nArea = nWidth * (pOutdoors->nGridCoordsHeight - 2);
+    if (nArea) {
+      for (int i = 0; i < nArea; ++i) {
+        aCells[i].nX = i % nWidth;
+        aCells[i].nY = i / nWidth;
       }
 
-      nGridY = aCellShuffleTable[nShuffleIdx * 2 + 1] + 1;
-      nGridX = aCellShuffleTable[nShuffleIdx * 2] + 1;
-      nRandIdxA = DrlgGrid::GetGridFlags(&pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->sGridOutdoor, nGridX, nGridY);
-      if (!(nRandIdxA & 0x1b81)) {
-        DrlgGrid::AlterGridFlag(&pLevelData->sGridLink, nGridX, nGridY, gnOutdoorsGridWidthByLevel[nShrineStyleIdx], 0);
-        DrlgGrid::AlterGridFlag(&pLevelData->sGridOutdoor, nGridX, nGridY, 0x1000, 0);
-        nShrineStyleIdx = (int)(nShrineStyleIdx + 1) % 4;
-        nShrinesLeft--;
+      for (int i = 0; i < nArea; ++i) {
+        uint32_t nRandA = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+        uint32_t nRandB = D2_SeedRollLimited(&pLevel->sSeed, nArea);
+        D2CoordStrc tCell = aCells[nRandA];
+        aCells[nRandA] = aCells[nRandB];
+        aCells[nRandB] = tCell;
       }
 
-      nShuffleIdx++;
-    } while ((int)nShuffleIdx < (int)nTotalCells);
+      for (int i = 0; i < nArea; ++i) {
+        if (nShrines <= 0) {
+          break;
+        }
+
+        int nX = aCells[i].nX + 1;
+        int nY = aCells[i].nY + 1;
+        if (DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nX, nY)) {
+          DrlgGrid::AlterGridFlag(&pOutdoors->sGridLink, nX, nY, gnOutdoorsGridWidthByLevel[nStyleIdx], 0);
+          DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x1000, 0);
+          nStyleIdx = (nStyleIdx + 1) % 4;
+          --nShrines;
+        }
+      }
+    }
 }
 
 // Snap each outdoor vertex to 8-tile grid (divide by 8) and merge duplicate vertices by latching next pointer, OR-ing flags, and freeing redundant entries.
@@ -1213,37 +1006,37 @@ static void DRLGOUTPLACE_PlaceAct4SpecialPresets(D2DrlgLevelStrc * pLevel) {
 // Spawns outdoor presets for Act4 City of Damned / Plains of Despair.
 static void DRLGOUTDOOR_SpawnAct4OutdoorPresets(D2DrlgLevelStrc * pLevel) {
     if (pLevel->eD2LevelId == 0x6a) {
-      SpawnOutdoorLevelPreset(pLevel, 0x32b, -1, 0, '\x0f');
+      SpawnOutdoorLevelPreset(pLevel, 0x32b, -1, 0, 0xf);
     }
 
     int nPresetBaseA = aAct4OutdoorPresetBaseByLevel[pLevel->eD2LevelId - 104];
     int nPresetBaseB = aAct4OutdoorSceneryBaseByLevel[pLevel->eD2LevelId - 104];
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 1, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 1, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 2, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 2, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 3, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 3, -1, 0, '\x0f');
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 1, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 1, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 2, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 2, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 3, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA + 3, -1, 0, 0xf);
     if (pLevel->eD2LevelId == 0x69) {
-      SpawnOutdoorLevelPreset(pLevel, 0x336, -1, 0, '\x0f');
+      SpawnOutdoorLevelPreset(pLevel, 0x336, -1, 0, 0xf);
     }
 
     nPresetBaseA += 4;
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 1, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 1, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 2, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 2, -1, 0, '\x0f');
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseA, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 1, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 1, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 2, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nPresetBaseB + 2, -1, 0, 0xf);
     int nLastSceneryBase = nPresetBaseB + 3;
-    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, '\x0f');
-    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, '\x0f');
+    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, 0xf);
+    SpawnOutdoorLevelPreset(pLevel, nLastSceneryBase, -1, 0, 0xf);
 }
 
 static void BuildChaosSanctuary(D2DrlgLevelStrc * pLevel) {
@@ -1310,6 +1103,6 @@ void __fastcall InitAct4OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     }
 }
 
-static void * keep_0066f380 = (0 ? (DRLGOUTDOOR_GetPrimaryWallGridFlags(*(D2LvlSubTxt * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0066f380 = (0 ? (DRLGOUTDOOR_GetPrimaryWallGridFlags(*(int32_t *)0, *(int32_t *)0, *(D2LvlSubTxt * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Outdoors

@@ -795,10 +795,10 @@ int32_t __stdcall DRLGPATH_GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_
 }
 
 // Searches the open list hash table for a node matching the given packed position. Returns the node if found, NULL otherwise.
-D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInOpenList(D2DrlgPathSearchCtxStrc * nOpenListBase, D2CoordsShort nPackedPos) {
+D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInOpenList(D2DrlgPathSearchCtxStrc * nOpenListBase, D2PathPointStrc nPackedPos) {
     D2DrlgPathNodeStrc* pNode = nOpenListBase->apOpenBuckets[gnPathNodeMax[(uint32_t)d2_bits_of(nPackedPos) >> 0x10 & 0x7f] + gnPathSearchMax[(uint32_t)d2_bits_of(nPackedPos) & 0x7f] & 0x7f];
     while (pNode) {
-      if (nPackedPos.nX == pNode->nX && nPackedPos.nY == pNode->nY) {
+      if (nPackedPos.nX == pNode->tPoint.nX && nPackedPos.nY == pNode->tPoint.nY) {
         return pNode;
       }
 
@@ -809,10 +809,10 @@ D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInOpenList(D2DrlgPathSearchCtxSt
 }
 
 // Searches the closed list hash table (offset 0x200 from the open list) for a node matching the given packed position. Returns the node if found, NULL otherwise.
-D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInClosedList(D2DrlgPathSearchCtxStrc * nOpenListBase, D2CoordsShort nPackedPos) {
+D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInClosedList(D2DrlgPathSearchCtxStrc * nOpenListBase, D2PathPointStrc nPackedPos) {
     D2DrlgPathNodeStrc* pNode = nOpenListBase->apClosedBuckets[gnPathNodeMax[(uint32_t)d2_bits_of(nPackedPos) >> 0x10 & 0x7f] + gnPathSearchMax[(uint32_t)d2_bits_of(nPackedPos) & 0x7f] & 0x7f];
     while (pNode) {
-      if (nPackedPos.nX == pNode->nX && nPackedPos.nY == pNode->nY) {
+      if (nPackedPos.nX == pNode->tPoint.nX && nPackedPos.nY == pNode->tPoint.nY) {
         return pNode;
       }
 
@@ -826,7 +826,7 @@ D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInClosedList(D2DrlgPathSearchCtx
 static void DRLGPATH_InsertNodeSorted(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeStrc * pNode) {
     D2DrlgPathNodeStrc* pSortedNode = (D2DrlgPathNodeStrc*)pSearchCtx->pSortedHead;
     D2DrlgPathNodeStrc* pPrevSortedNode = 0;
-    uint32_t nHashIdx = (gnPathNodeMax[(uint8_t)pNode->nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->nX & 0x7f]) & 0x7f;
+    uint32_t nHashIdx = (gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f]) & 0x7f;
     pNode->pHashNext = pSearchCtx->apOpenBuckets[nHashIdx];
     pSearchCtx->apOpenBuckets[nHashIdx] = pNode;
     int nFCost = pNode->nFCost;
@@ -857,7 +857,7 @@ static int32_t * DRLGPATH_PopBestNodeFromOpenList(D2DrlgPathSearchCtxStrc * nOpe
     }
 
     nOpenListBase->pSortedHead = pNode->pSortedNext;
-    uint32_t nHashIdx = gnPathNodeMax[(uint8_t)pNode->nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->nX & 0x7f] & 0x7f;
+    uint32_t nHashIdx = gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f] & 0x7f;
     D2DrlgPathNodeStrc* pPrev = nullptr;
     for (D2DrlgPathNodeStrc* pCur = nOpenListBase->apOpenBuckets[nHashIdx]; pCur != pNode; pCur = pCur->pHashNext) {
       pPrev = pCur;
@@ -870,7 +870,7 @@ static int32_t * DRLGPATH_PopBestNodeFromOpenList(D2DrlgPathSearchCtxStrc * nOpe
     }
 
     pNode->pHashNext = 0;
-    nHashIdx = gnPathNodeMax[(uint8_t)pNode->nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->nX & 0x7f] & 0x7f;
+    nHashIdx = gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f] & 0x7f;
     pNode->pHashNext = nOpenListBase->apClosedBuckets[nHashIdx];
     nOpenListBase->apClosedBuckets[nHashIdx] = pNode;
     return (int32_t*)pNode;
@@ -890,7 +890,7 @@ static void DRLGPATH_PropagateNodeCosts(D2DrlgPathNodeStrc * pStartNode, D2DrlgP
         }
 
         int nStepCost;
-        if (pCurNode->nX == pNeighborNode->nX || pCurNode->nY == pNeighborNode->nY) {
+        if (pCurNode->tPoint.nX == pNeighborNode->tPoint.nX || pCurNode->tPoint.nY == pNeighborNode->tPoint.nY) {
           nStepCost = 2;
         } else {
           nStepCost = 3;
@@ -927,12 +927,12 @@ static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * n
     short int nEdgeCost;
     D2DrlgPathNodeStrc* pNewNode;
     int32_t nHCost;
-    if (pParentNode->nX == (short int)nPackedNeighbor || (nEdgeCost = 3 , pParentNode->nY == (short int)(nPackedNeighbor >> 0x10))) {
+    if (pParentNode->tPoint.nX == (uint16_t)nPackedNeighbor || (nEdgeCost = 3 , pParentNode->tPoint.nY == (uint16_t)(nPackedNeighbor >> 0x10))) {
       nEdgeCost = 2;
     }
 
     nEdgeCost = pParentNode->nGCost + nEdgeCost;
-    D2DrlgPathNodeStrc* pExistingNode = DRLGPATH_FindNodeInOpenList(nOpenList, (D2CoordsShort)nPackedNeighbor);
+    D2DrlgPathNodeStrc* pExistingNode = DRLGPATH_FindNodeInOpenList(nOpenList, (D2PathPointStrc)nPackedNeighbor);
     if (pExistingNode) {
       if (!pParentNode->pChildren[0]) {
         pParentNode->pChildren[0] = pExistingNode;
@@ -959,7 +959,7 @@ static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * n
       }
     } else {
       D2DrlgPathNodeStrc* pClosedNode;
-      pClosedNode = DRLGPATH_FindNodeInClosedList(nOpenList, (D2CoordsShort)nPackedNeighbor);
+      pClosedNode = DRLGPATH_FindNodeInClosedList(nOpenList, (D2PathPointStrc)nPackedNeighbor);
       if (pClosedNode) {
         if (!pParentNode->pChildren[0]) {
           pParentNode->pChildren[0] = pClosedNode;
@@ -995,8 +995,8 @@ static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * n
         pNewNode->nGCost = nEdgeCost;
         nHCost = DRLGPATH_GetSimpleDistancePacked2(nPackedNeighbor, nPackedTarget);
         pNewNode->nHCost = (short int)nHCost;
-        pNewNode->nX = (uint16_t)nPackedNeighbor;
-        pNewNode->nY = *(uint16_t*)((char*)&nPackedNeighbor + 2);
+        pNewNode->tPoint.nX = (uint16_t)nPackedNeighbor;
+        pNewNode->tPoint.nY = *(uint16_t*)((char*)&nPackedNeighbor + 2);
         pNewNode->nFCost = (short int)nHCost + nEdgeCost;
         DRLGPATH_InsertNodeSorted(nOpenList, pNewNode);
         if (!pParentNode->pChildren[0]) {
@@ -1123,45 +1123,32 @@ static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(uint16_t * pCurNodeCoords, D2D
 
 // Extracts a path from the A* grid search result by walking parent pointers. Similar to ExtractPathFromResult but used by the grid-based A* (PathTypeFunc_01). Returns the number of waypoints (max 77).
 static int32_t DRLGPATH_ExtractPathFromResult2(D2PathTypeArg * pPathTypeArg, D2DrlgPathNodeStrc * pCurNode) {
-    int iVar1;
-    int nDeltaY;
-    D2PathExtractFrameStrc sFrame;
-    sFrame.pWaypointDst = pPathTypeArg->pDynamicPath->PathPoints;
-    int nWaypointCount = 0;
+    D2PathPointStrc* pPathPoints = pPathTypeArg->pDynamicPath->PathPoints;
+    D2PathPointStrc aPathPoints[78];
+    int nPointCount = 0;
     int nPrevDeltaX = -2;
-    sFrame.nPrevDeltaY = -2;
-    if (!pCurNode) {
-      return 0;
-    }
-
-    sFrame.pWritePtr = sFrame.aWaypoints + 0x4d;
-    do {
-      if (nWaypointCount >= 0x4e) {
-        break;
-      }
-
-      sFrame.pParentNode = (void**)pCurNode->pParent;
-      if ((D2DrlgPathNodeStrc*)sFrame.pParentNode) {
-        iVar1 = (uint32_t)(uint16_t)pCurNode->nX - (uint32_t)(uint16_t)((D2DrlgPathNodeStrc*)sFrame.pParentNode)->nX;
-        nDeltaY = (uint32_t)(uint16_t)pCurNode->nY - (uint32_t)(uint16_t)((D2DrlgPathNodeStrc*)sFrame.pParentNode)->nY;
-        if (iVar1 != nPrevDeltaX || nDeltaY != sFrame.nPrevDeltaY) {
-          *sFrame.pWritePtr = *(uint32_t*)pCurNode;
-          nWaypointCount++;
-          sFrame.pWritePtr--;
-          nPrevDeltaX = iVar1;
-          sFrame.nPrevDeltaY = nDeltaY;
+    int nPrevDeltaY = -2;
+    while (pCurNode && nPointCount < 78) {
+      if (pCurNode->pParent) {
+        int nDeltaX = pCurNode->tPoint.nX - pCurNode->pParent->tPoint.nX;
+        int nDeltaY = pCurNode->tPoint.nY - pCurNode->pParent->tPoint.nY;
+        if (nDeltaX != nPrevDeltaX || nDeltaY != nPrevDeltaY) {
+          aPathPoints[77 - nPointCount] = pCurNode->tPoint;
+          ++nPointCount;
+          nPrevDeltaX = nDeltaX;
+          nPrevDeltaY = nDeltaY;
         }
       }
 
-      pCurNode = (D2DrlgPathNodeStrc*)sFrame.pParentNode;
-    } while ((D2DrlgPathNodeStrc*)sFrame.pParentNode);
-
-    if (nWaypointCount >= 0x1 && nWaypointCount <= 0x4d) {
-      memcpy(sFrame.pWaypointDst, (void*)((intptr_t)&sFrame + (nWaypointCount * -4 + 0x138)), nWaypointCount * 4);
-      return nWaypointCount;
+      pCurNode = pCurNode->pParent;
     }
 
-    return 0;
+    if (nPointCount <= 0 || nPointCount >= 78) {
+      return 0;
+    }
+
+    memcpy(pPathPoints, &aPathPoints[78 - nPointCount], sizeof(D2PathPointStrc) * nPointCount);
+    return nPointCount;
 }
 
 // Already has a meaningful description.
@@ -1262,8 +1249,8 @@ int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
       nHeuristic = (short int)nDeltaX + (short int)nDeltaY * 2;
     }
 
-    pClosestNode->nX = DVar1.nX;
-    pClosestNode->nY = DVar1.nY;
+    pClosestNode->tPoint.nX = DVar1.nX;
+    pClosestNode->tPoint.nY = DVar1.nY;
     pClosestNode->nHCost = nHeuristic;
     pClosestNode->nFCost = nHeuristic;
     DRLGPATH_InsertNodeSorted(&abyOpenList, pClosestNode);

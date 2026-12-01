@@ -109,7 +109,7 @@ BOOL __fastcall DRLGMAZE_IsPresetSingleFile(D2DrlgLevelStrc * pDrlgMap) {
 namespace D2Common { namespace Drlg { namespace Maze {
 
 // Positions a replacement DRLG room adjacent to an existing room in one of 8 directions (0-7: W, N, E, S, and the four diagonals) by computing the new room's world position from the source room's position and size, then validates the placement: walks the source room's orth (adjacency) list calling FreeRoomEx, and returns the Manhattan-distance-based fitness from ComputeRectanglesManhattanDistance. Returns 0/false (as a float-derived bool) if any adjacency check fails or direction is out of range. Mutates pNewRoom's coords in place. (pRoomExStrc passed in ESI.)
-static int __stdcall DRLGMAZE_PlaceRoomAdjacent(int nDirection, D2RoomExStrc * pNewRoom, D2RoomExStrc * pRoomExStrc) {
+static int __stdcall DRLGMAZE_PlaceRoomAdjacent(D2RoomExStrc * pRoomExStrc, int nDirection, D2RoomExStrc * pNewRoom) {
     D2DrlgCoordsStrc* pCoords = &pNewRoom->sCoords;
     switch (nDirection) {
       case 0:
@@ -404,7 +404,7 @@ static inline D2RoomExStrc * AllocateRoomExInline(D2RoomExStrc * pSourceRoom, eD
     D2LvlMazeTxt* pMaze = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pRoomEx->sCoords.WorldSize.x = pMaze->SizeX;
     pRoomEx->sCoords.WorldSize.y = pMaze->SizeY;
-    if (!DRLGMAZE_PlaceRoomAdjacent(eNeighborDir, pRoomEx, pSourceRoom)) {
+    if (!DRLGMAZE_PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pRoomEx)) {
       DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
       return nullptr;
     }
@@ -425,7 +425,7 @@ static D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlg
     D2LvlMazeTxt* pMaze = pDrlgRoomExAllocated->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pDrlgRoomExAllocated->sCoords.WorldSize.x = pMaze->SizeX;
     pDrlgRoomExAllocated->sCoords.WorldSize.y = pMaze->SizeY;
-    int bReplaced = DRLGMAZE_PlaceRoomAdjacent(eNeighborDir, pDrlgRoomExAllocated, pSourceRoom);
+    int bReplaced = DRLGMAZE_PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pDrlgRoomExAllocated);
     if (!bReplaced) {
       DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pDrlgRoomExAllocated);
       return nullptr;
@@ -505,7 +505,7 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, in
         D2LvlMazeTxt* pMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
         pNewRoom->sCoords.WorldSize.x = pMazeTxt->SizeX;
         pNewRoom->sCoords.WorldSize.y = pMazeTxt->SizeY;
-        if (!DRLGMAZE_PlaceRoomAdjacent(nDirection, pNewRoom, pRoomEx)) {
+        if (!DRLGMAZE_PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
           DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
           pNewRoom = 0;
         } else {
@@ -530,106 +530,35 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, in
 // DRLG maze generator: builds a closed rectangular ring/grid of maze RoomEx blocks starting from pLevel->pRoomExFirst. Allocates rooms (DRLGROOMEX_AllocRoomEx), sizes them from the maze .txt (D2LvlMazeTxt SizeX/SizeY), and links them in the four cardinal directions (dir codes 1/0/3/2) via ReplaceRoomWithNewRoom + DRLGROOMEX_AllocNodesForBothRoomEx, freeing rooms whose placement fails. nGridSize sets the side length (e.g. 2 => 2x2). Finally closes the loop by linking the last room back to the first and picks presets for each room.
 // 1.14d mac: 0015317b
 static void __stdcall DRLGMAZE_BuildRoomGrid(int32_t nGridSize, D2DrlgLevelStrc * pLevel) {
-    D2LvlMazeTxt* pDVar1;
-    int bPlaceOk;
     D2RoomExStrc* pFirstRoom = pLevel->pRoomExFirst;
-    int nRemaining = nGridSize - 1;
     D2RoomExStrc* pRoomEx = pFirstRoom;
-    D2RoomExStrc* pNewRoom = pFirstRoom;
-    if (nRemaining > 0) {
-      D2LvlMazeTxt* pMazeTxt;
+    int nCount1 = nGridSize - 1;
+    if (nCount1 > 0) {
+      int i = nCount1;
       do {
-        pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pNewRoom->pLevel, 2);
-        pMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
-        pRoomEx->sCoords.WorldSize.x = pMazeTxt->SizeX;
-        pRoomEx->sCoords.WorldSize.y = pMazeTxt->SizeY;
-        bPlaceOk = DRLGMAZE_PlaceRoomAdjacent(1, pRoomEx, pNewRoom);
-        if (!bPlaceOk) {
-          DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
-          pRoomEx = 0;
-        } else {
-          DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pNewRoom, pRoomEx, 1);
-          DRLGMAZE_PickRoomPresets(pRoomEx);
-          DrlgRoom::AddRoomExToLevel(pNewRoom->pLevel, pRoomEx);
-          DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-          DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-        }
-
-        nRemaining--;
-        pNewRoom = pRoomEx;
-      } while (nRemaining);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(1, pRoomEx, TRUE);
+      } while (--i);
     }
-
-    nRemaining = nGridSize - 1;
-    if (nRemaining > 0) {
+    int nCount0 = nGridSize - 1;
+    if (nCount0 > 0) {
+      int i = nCount0;
       do {
-        pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
-        pDVar1 = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-        pNewRoom->sCoords.WorldSize.x = pDVar1->SizeX;
-        pNewRoom->sCoords.WorldSize.y = pDVar1->SizeY;
-        bPlaceOk = DRLGMAZE_PlaceRoomAdjacent(0, pNewRoom, pRoomEx);
-        if (!bPlaceOk) {
-          DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-          pRoomEx = 0;
-        } else {
-          DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, 0);
-          DRLGMAZE_PickRoomPresets(pNewRoom);
-          DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-          DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-          DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-          pRoomEx = pNewRoom;
-        }
-
-        nRemaining--;
-      } while (nRemaining);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(0, pRoomEx, TRUE);
+      } while (--i);
     }
-
-    nRemaining = nGridSize - 1;
-    if (nRemaining > 0) {
+    int nCount3 = nGridSize - 1;
+    if (nCount3 > 0) {
+      int i = nCount3;
       do {
-        pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
-        pDVar1 = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-        pNewRoom->sCoords.WorldSize.x = pDVar1->SizeX;
-        pNewRoom->sCoords.WorldSize.y = pDVar1->SizeY;
-        bPlaceOk = DRLGMAZE_PlaceRoomAdjacent(3, pNewRoom, pRoomEx);
-        if (!bPlaceOk) {
-          DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-          pRoomEx = 0;
-        } else {
-          DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, 3);
-          DRLGMAZE_PickRoomPresets(pNewRoom);
-          DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-          DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-          DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-          pRoomEx = pNewRoom;
-        }
-
-        nRemaining--;
-      } while (nRemaining);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(3, pRoomEx, TRUE);
+      } while (--i);
     }
-
-    nGridSize += -2;
-    if (nGridSize > 0) {
+    int nCount2 = nGridSize - 2;
+    if (nCount2 > 0) {
+      int i = nCount2;
       do {
-        pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
-        pDVar1 = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-        pNewRoom->sCoords.WorldSize.x = pDVar1->SizeX;
-        pNewRoom->sCoords.WorldSize.y = pDVar1->SizeY;
-        bPlaceOk = DRLGMAZE_PlaceRoomAdjacent(2, pNewRoom, pRoomEx);
-        if (!bPlaceOk) {
-          DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-          pRoomEx = 0;
-        } else {
-          DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, 2);
-          DRLGMAZE_PickRoomPresets(pNewRoom);
-          DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-          DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-          DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-          pRoomEx = pNewRoom;
-        }
-
-        nGridSize--;
-      } while (nGridSize);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(2, pRoomEx, TRUE);
+      } while (--i);
     }
 
     DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pFirstRoom, 2);
@@ -675,7 +604,7 @@ void __stdcall ActualLevelGeneration(D2DrlgLevelStrc * pLevel) {
         pMazeTxt = pRoomExNew->pLevel->pDrlgLevelData.pTxtLvlMaze;
         pRoomExNew->sCoords.WorldSize.x = pMazeTxt->SizeX;
         pRoomExNew->sCoords.WorldSize.y = pMazeTxt->SizeY;
-        bReplaceResult = DRLGMAZE_PlaceRoomAdjacent(nRandDirection, pRoomExNew, pRoomEx);
+        bReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pRoomEx, nRandDirection, pRoomExNew);
         if (!bReplaceResult) {
           DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomExNew);
         } else {
@@ -717,7 +646,7 @@ static void __stdcall DRLGMAZE_ExpandRoomsWithPresets(D2DrlgLevelStrc * pLevel, 
           pLvlMazeTxt = pExpandedRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
           pExpandedRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
           pExpandedRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-          bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDir, pExpandedRoom, pRoomIter);
+          bReplaced = DRLGMAZE_PlaceRoomAdjacent(pRoomIter, nDir, pExpandedRoom);
           if (!bReplaced) {
             DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pExpandedRoom);
           } else {
@@ -871,7 +800,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pNewRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
       pNewRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-      fReplaceRoomResult = DRLGMAZE_PlaceRoomAdjacent(nDirection, pNewRoom, pRoomExStrc);
+      fReplaceRoomResult = DRLGMAZE_PlaceRoomAdjacent(pRoomExStrc, nDirection, pNewRoom);
       if (!fReplaceRoomResult) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
         pNewRoom = 0;
@@ -889,7 +818,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -908,7 +837,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirWrapped, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirWrapped, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -926,7 +855,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -944,7 +873,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -962,7 +891,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -980,7 +909,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -999,7 +928,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection_00, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection_00, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -1017,7 +946,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
       } else {
@@ -1033,7 +962,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection_00, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection_00, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -1052,7 +981,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -1070,7 +999,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -1088,7 +1017,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirWrapped, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirWrapped, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
       } else {
@@ -1104,7 +1033,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -1122,7 +1051,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       pLvlMazeTxtArm = pAllocRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pAllocRoom->sCoords.WorldSize.x = pLvlMazeTxtArm->SizeX;
       pAllocRoom->sCoords.WorldSize.y = pLvlMazeTxtArm->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(nDirection, pAllocRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, nDirection, pAllocRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pAllocRoom);
         pAllocRoom = 0;
@@ -1946,7 +1875,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pLvlMazeTxt = pTempRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pTempRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
       pTempRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-      fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(1, pTempRoom, pNewRoom);
+      fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, 1, pTempRoom);
       if (!fReplaceResult) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pTempRoom);
         pTempRoom = 0;
@@ -1962,7 +1891,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pLvlData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pNewRoom->sCoords.WorldSize.x = pLvlData->SizeX;
       pNewRoom->sCoords.WorldSize.y = pLvlData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(1, pNewRoom, pTempRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pTempRoom, 1, pNewRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
         pNewRoom = 0;
@@ -1980,7 +1909,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pLvlData = pTempRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pTempRoom->sCoords.WorldSize.x = pLvlData->SizeX;
       pTempRoom->sCoords.WorldSize.y = pLvlData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(2, pTempRoom, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, 2, pTempRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pTempRoom);
         pTempRoom = 0;
@@ -1996,7 +1925,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pLvlData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pNewRoom->sCoords.WorldSize.x = pLvlData->SizeX;
       pNewRoom->sCoords.WorldSize.y = pLvlData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(2, pNewRoom, pTempRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pTempRoom, 2, pNewRoom);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
         pNewRoom = 0;
@@ -2013,7 +1942,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pLvlData = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pRoomEx->sCoords.WorldSize.x = pLvlData->SizeX;
       pRoomEx->sCoords.WorldSize.y = pLvlData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(eDir, pRoomEx, pNewRoom);
+      bReplaced = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, eDir, pRoomEx);
       if (!bReplaced) {
         DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
       } else {
@@ -2844,71 +2773,58 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
 }; D2_STATIC_GUARD(gaDrlgBarracksReplacements_B, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gaDrlgBarracksReplacements_B");
     static fpDrlgMazeFindEdgeRoom gapfnBarracksFindEdgeRoom[3] = { &D2Common::Drlg::Maze::DRLGMAZE_FindRightMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindBottomMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindLeftMostRoom }; D2_STATIC_GUARD(gapfnBarracksFindEdgeRoom, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gapfnBarracksFindEdgeRoom");
 
-    uint32_t nExitDir;
-    D2DrlgReplaceRoomStrc* pReplaceData;
-    D2RoomExStrc* pConnectorRoom;
-    uint32_t lSeedProduct;
-    uint32_t nSizeY;
-    int* pLevelData;
-    D2DrlgLevelStrc* pBarracksLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x1b);
-    uint32_t nJailExitVariant = pBarracksLevel->pDrlgLevelData.pTxtLvlMaze->Rooms[0];
+    D2DrlgLevelStrc* pJailLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x1b);
+    uint32_t nJailExitVariant = pJailLevel->pDrlgLevelData.pTxtLvlMaze->Rooms[0];
     D2RoomExStrc* pJailRoom = (*gapfnBarracksFindEdgeRoom[nJailExitVariant])(pDrlgLevelStrc);
-    int nOffsetY = pBarracksLevel->sCoordinatesAndSize.WorldPosition.y;
-    int nOffsetX = pBarracksLevel->sCoordinatesAndSize.WorldPosition.x;
+    int nOffsetX = pJailLevel->sCoordinatesAndSize.WorldPosition.x;
     D2LvlMazeTxt* pLvlMazeTxt = pDrlgLevelStrc->pDrlgLevelData.pTxtLvlMaze;
+    int nOffsetY = pJailLevel->sCoordinatesAndSize.WorldPosition.y;
+    D2RoomExStrc* pConnectorRoom = nullptr;
     switch (nJailExitVariant) {
       case 0:
-        {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
-          DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_SOUTHWEST, 0);
-          nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
-          nOffsetY += pBarracksLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
-          break;
-        }
+        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
+        DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHWEST, 0);
+        nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
+        nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
+        break;
+
       case 1:
-        {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
-          DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_NORTHWEST, 0);
-          nOffsetX = nOffsetX - 6 + (pBarracksLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x);
-          nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
-          break;
-        }
+        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
+        DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_NORTHWEST, 0);
+        nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x - 6;
+        nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
+        break;
+
       case 2:
-        {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
-          DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_SOUTHEAST, 0);
-          nOffsetX += pBarracksLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
-          nOffsetY = nOffsetY + 1 + (pBarracksLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y);
-          break;
-        }
+        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
+        DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHEAST, 0);
+        nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
+        nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y + 1;
+        break;
     }
 
-    uint32_t DVar1 = D2_SeedRoll(&pDrlgLevelStrc->sSeed);
-    if (DVar1 & 1) {
-      ReplaceRoom(pDrlgLevelStrc, gaDrlgBarracksReplacements_A + nJailExitVariant, &nJailExitVariant);
-      pReplaceData = gaDrlgBarracksReplacements_B + nJailExitVariant;
+    if (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1) {
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
     } else {
-      ReplaceRoom(pDrlgLevelStrc, gaDrlgBarracksReplacements_B + nJailExitVariant, &nJailExitVariant);
-      pReplaceData = gaDrlgBarracksReplacements_A + nJailExitVariant;
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
+      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
     }
 
-    ReplaceRoom(pDrlgLevelStrc, pReplaceData, &nJailExitVariant);
-    for (pJailRoom = pDrlgLevelStrc->pRoomExFirst; pJailRoom; pJailRoom = pJailRoom->pRoomExNext) {
-      int64_t* pWorldPosY;
-      pJailRoom->sCoords.WorldPosition.x += nOffsetX;
-      pWorldPosY = (int64_t*)&pJailRoom->sCoords.WorldPosition.y;
-      *(int*)pWorldPosY = (int)*pWorldPosY + nOffsetY;
+    for (D2RoomExStrc* pRoomEx = pDrlgLevelStrc->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      pRoomEx->sCoords.WorldPosition.x += nOffsetX;
+      pRoomEx->sCoords.WorldPosition.y += nOffsetY;
     }
 
     int nMinX = 0;
     int nMinY = 0;
-    int nMaxY = 0;
     int nMaxX = 0;
-    GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxY, &nMaxX);
+    int nMaxY = 0;
+    GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxX, &nMaxY);
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.x = nMinX;
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.y = nMinY;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxY - nMinX;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxX - nMinY;
+    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxX - nMinX;
+    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxY - nMinY;
 }
 
 // Generates the Act 4 River of Flames level layout. Skips if already in Act 4. Finds the bottom-most and top-most maze rooms, allocates two connector RoomEx entries linked to the adjacent Chaos Sanctuary (level 0x6C), picks one of two predefined replacement room sets (seeded RNG), expands preset rooms, then translates all room world coordinates so the RoF grid aligns with the Chaos Sanctuary. Finally recalculates and writes the level's bounding box from the updated room positions.
@@ -2943,7 +2859,7 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
     D2LvlMazeTxt* pLvlMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pRoomEx->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
     pRoomEx->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-    int fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(1, pRoomEx, pNewRoom);
+    int fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, 1, pRoomEx);
     if (!fReplaceResult) {
       DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
       pRoomEx = 0;
@@ -2961,7 +2877,7 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
     pLvlMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pNewRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
     pNewRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-    fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(1, pNewRoom, pRoomEx);
+    fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pRoomEx, 1, pNewRoom);
     if (!fReplaceResult) {
       DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
       pNewRoom = 0;
@@ -3160,101 +3076,75 @@ static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
 
 // DRLG maze generation: for special-room levels (selected by nLevelType, mapping to a base preset-file offset), randomly marks a fraction (~roomCount/5, min 2) of the level's RoomEx entries with a chosen preset variant. Uses the level's LCG seed to Fisher-Yates shuffle a 15-entry index table, then walks RoomEx rooms matching a target file index and rewrites their room-data fields (sets bit 2, replaces the file id, sets field[1]=-1). Skips eD2LevelId 8 (Den of Evil), hence the name. Mutates pLevel->sSeed as it consumes randoms.
 void __fastcall ForAllButDenOfEvil(D2DrlgLevelStrc * pLevel) {
-    D2RoomExStrc* pDVar1;
-    D2DrlgPresetRoomStrc* pDVar2;
-    int nSwapTemp;
-    int nShufflePos;
-    int aShuffleTable[16];
-    int nFirstFileOffset;
+    int nLevelPrestId;
     switch (pLevel->nLevelType) {
       case 3:
-        nFirstFileOffset = 0x34;
-      break;
+        nLevelPrestId = 0x34;
+        break;
       case 4:
-        nFirstFileOffset = 0x6c;
-      break;
+        nLevelPrestId = 0x6c;
+        break;
+      case 7:
+        nLevelPrestId = 0xa7;
+        break;
+      case 8:
+        nLevelPrestId = 0xcd;
+        break;
+      case 10:
+        nLevelPrestId = 0x101;
+        break;
+      case 0xd:
+        nLevelPrestId = 0x12d;
+        break;
+      case 0x11:
+        nLevelPrestId = 0x19d;
+        break;
+      case 0x16:
+        nLevelPrestId = 0x2f1;
+        break;
+      case 0x18:
+        nLevelPrestId = 0x298;
+        break;
+      case 0x19:
+        nLevelPrestId = 0x2c0;
+        break;
       default:
         return;
-      case 7:
-        nFirstFileOffset = 0xa7;
-      break;
-      case 8:
-        nFirstFileOffset = 0xcd;
-      break;
-      case 10:
-        nFirstFileOffset = 0x101;
-      break;
-      case 0xd:
-        nFirstFileOffset = 0x12d;
-      break;
-      case 0x11:
-        nFirstFileOffset = 0x19d;
-      break;
-      case 0x16:
-        nFirstFileOffset = 0x2f1;
-      break;
-      case 0x18:
-        nFirstFileOffset = 0x298;
-      break;
-      case 0x19:
-        nFirstFileOffset = 0x2c0;
     }
 
-    if (pLevel->eD2LevelId == 8) {
+    if (pLevel->eD2LevelId == LEVEL_DenOfEvil) {
       return;
     }
 
-    aShuffleTable[8] = 8;
-    uint32_t DVar3 = D2_SeedRoll(&pLevel->sSeed);
-    aShuffleTable[0xf] = DVar3 % 0xf;
-    int nTargetCount = pLevel->nRoomExCount / 5 + 1;
-    aShuffleTable[0] = 0;
-    aShuffleTable[1] = 1;
-    aShuffleTable[2] = 2;
-    aShuffleTable[3] = 3;
-    aShuffleTable[4] = 4;
-    aShuffleTable[5] = 5;
-    aShuffleTable[6] = 6;
-    aShuffleTable[7] = 7;
-    aShuffleTable[9] = 9;
-    aShuffleTable[10] = 10;
-    aShuffleTable[0xb] = 0xb;
-    aShuffleTable[0xc] = 0xc;
-    aShuffleTable[0xd] = 0xd;
-    aShuffleTable[0xe] = 0xe;
-    if (nTargetCount < 3) {
-      nTargetCount = 2;
+    int aSlots[15] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 };
+    int nIndex = D2_SeedRoll(&pLevel->sSeed) % 15;
+    int nRemaining = pLevel->nRoomExCount / 5 + 1 > 2 ? pLevel->nRoomExCount / 5 + 1 : 2;
+    int nTries = 2 * pLevel->nRoomExCount;
+    for (int i = 0; i < 15; ++i) {
+      int nFirst = D2_SeedRoll(&pLevel->sSeed) % 15;
+      int nSecond = D2_SeedRoll(&pLevel->sSeed) % 15;
+      int nSlot = aSlots[nFirst];
+      aSlots[nFirst] = aSlots[nSecond];
+      aSlots[nSecond] = nSlot;
     }
 
-    int nMaxTries = pLevel->nRoomExCount * 2;
-    int nShuffleCount = 0xf;
-    do {
-      uint32_t DVar4;
-      DVar3 = D2_SeedRoll(&pLevel->sSeed);
-      DVar4 = D2_SeedRoll(&pLevel->sSeed);
-      nSwapTemp = nShuffleCount - 1;
-      nShuffleCount = nSwapTemp;
-      nShufflePos = aShuffleTable[DVar3 % 0xf];
-      aShuffleTable[DVar3 % 0xf] = aShuffleTable[DVar4 % 0xf];
-      aShuffleTable[DVar4 % 0xf] = nShufflePos;
-      nShufflePos = aShuffleTable[0xf];
-    } while (nSwapTemp);
-
-    for (; nTargetCount && nMaxTries; nMaxTries--) {
-      aShuffleTable[0xf] = aShuffleTable[nShufflePos] + nFirstFileOffset + 0xf;
-      for (pDVar1 = pLevel->pRoomExFirst; pDVar1; pDVar1 = pDVar1->pRoomExNext) {
-        pDVar2 = pDVar1->pRoomExData.pRoomExDataPreset;
-        if (~(pDVar2->nFlags >> 1) & 1 && pDVar2->nLevelPrest == aShuffleTable[nShufflePos] + nFirstFileOffset) {
-          pDVar2->nFlags |= 2;
-          nTargetCount--;
-          pDVar2->nLevelPrest = aShuffleTable[0xf];
-          pDVar2->nPickedFile = -1;
+    while (nRemaining && nTries) {
+      int nPresetId = nLevelPrestId + aSlots[nIndex];
+      int nNewPresetId = nLevelPrestId + aSlots[nIndex] + 15;
+      for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+        if (~(pRoomEx->pRoomExData.pRoomExDataPreset->nFlags >> 1) & 1 && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
+          D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
+          pPreset->nFlags |= 2;
+          --nRemaining;
+          pPreset->nLevelPrest = nNewPresetId;
+          pPreset->nPickedFile = -1;
           break;
         }
       }
 
-      nShufflePos++;
-      nShufflePos += nShufflePos / -15 * 0xf;
+      --nTries;
+      ++nIndex;
+      nIndex -= nIndex / 15 * 15;
     }
 }
 

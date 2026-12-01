@@ -117,7 +117,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.GetActNoFromLevelNumber", ::D2Common::Drlg::d2lua_
 D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetSaveMonsters", ::D2Common::Drlg::d2lua_ov_5153, "nn");
 D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetLOSDraw", ::D2Common::Drlg::d2lua_ov_5154, "nn");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_AllocWarpsInfo", ::D2Common::Drlg::d2lua_ov_5155, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5156, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5156, "ppnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.TXT_LvlTypes_GetActFromLvlTypeId", ::D2Common::Drlg::d2lua_ov_5157, "nn");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_CheckFlag0x1", ::D2Common::Drlg::d2lua_ov_5158, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.InitCache", ::D2Common::Drlg::d2lua_ov_5159, "vpp");
@@ -208,7 +208,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5153, "D2Common.Drlg.TXT_LevelDefs_GetSaveMonsters", ::D2Common::Drlg::d2lua_ov_5153, 6, "nn", ""),
     D2LUA_OV(5154, "D2Common.Drlg.TXT_LevelDefs_GetLOSDraw", ::D2Common::Drlg::d2lua_ov_5154, 6, "nn", ""),
     D2LUA_OV(5155, "D2Common.Drlg.DRLGACT_AllocWarpsInfo", ::D2Common::Drlg::d2lua_ov_5155, 6, "ppn", "D2DrlgActWarpsInfoStrc|D2DrlgStrc"),
-    D2LUA_OV(5156, "D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5156, 6, "vpnnn", "D2DrlgActWarpsInfoStrc"),
+    D2LUA_OV(5156, "D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5156, 6, "ppnnn", "D2DrlgActWarpsInfoStrc|D2DrlgActWarpsInfoStrc"),
     D2LUA_OV(5157, "D2Common.Drlg.TXT_LvlTypes_GetActFromLvlTypeId", ::D2Common::Drlg::d2lua_ov_5157, 6, "nn", ""),
     D2LUA_OV(5158, "D2Common.Drlg.DRLGACTMISC_CheckFlag0x1", ::D2Common::Drlg::d2lua_ov_5158, 6, "np", "D2DrlgStrc"),
     D2LUA_OV(5159, "D2Common.Drlg.InitCache", ::D2Common::Drlg::d2lua_ov_5159, 6, "vpp", "D2DrlgStrc|D2DrlgTileDataStrc"),

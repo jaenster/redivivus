@@ -11,6 +11,7 @@
 #include "Source/D2gfx/D2gfx.public.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -140,76 +141,41 @@ void __fastcall DEBUG_DrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
 }
 
 void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
-    RECT rect;
-    int nY;
-    int32_t nX;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    D2LvlWarpTxt* pShadows = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
-    if (!pShadows) {
+    D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
+    if (!pLvlWarpTxt) {
       return;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    D2LvlWarpTxt* pShadowData = pShadows;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nY = 0;
-    }
-
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nX, &nY);
-    int nYStart = pShadows->SelectY - MouseYOffset + nY;
-    int nXStart = pShadows->SelectX - MouseXOffset + nX;
-    int nBottomY = pShadowData->SelectDY + nYStart;
-    int nXEnd = pShadows->SelectDX + nXStart;
-    D2gfx::D2GFX::D2GFX_DrawLine(nXStart, nYStart, nXStart, nBottomY, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nXStart, nYStart, nXEnd, nYStart, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nXStart, nBottomY, nXEnd, nBottomY, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nXEnd, nYStart, nXEnd, nBottomY, 0xff, 0xff);
-    nX++;
+    int32_t nLeft = pLvlWarpTxt->SelectX - MouseXOffset + nX;
+    int32_t nTop = pLvlWarpTxt->SelectY - MouseYOffset + nY;
+    int32_t nRight = pLvlWarpTxt->SelectDX + nLeft;
+    int32_t nBottom = pLvlWarpTxt->SelectDY + nTop;
+    D2gfx::D2GFX::D2GFX_DrawLine(nLeft, nTop, nLeft, nBottom, 0xff, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawLine(nLeft, nTop, nRight, nTop, 0xff, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawLine(nLeft, nBottom, nRight, nBottom, 0xff, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawLine(nRight, nTop, nRight, nBottom, 0xff, 0xff);
+    nX += 1;
+    RECT rect;
     rect.left = nX - MouseXOffset - 0x10;
     rect.right = nX - MouseXOffset + 0x10;
     rect.top = nY - MouseYOffset;
-    rect.bottom = rect.top + 0x10;
+    rect.bottom = nY - MouseYOffset + 0x10;
     D2gfx::D2GFX::D2GFX_DrawRect(&rect, 0xff);
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nXEnd = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nXEnd = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nXEnd = 0;
-    }
-
-    nX += pShadowData->ExitWalkX;
-    nY = pShadowData->ExitWalkY + nXEnd;
+    nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nX += pLvlWarpTxt->ExitWalkX;
+    nY += pLvlWarpTxt->ExitWalkY;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nX, &nY);
-    nX++;
+    nX += 1;
     rect.left = nX - MouseXOffset - 0x10;
     rect.right = nX - MouseXOffset + 0x10;
     rect.top = nY - MouseYOffset;
-    rect.bottom = rect.top + 0x10;
-    D2gfx::D2GFX::D2GFX_DrawRect(&rect, '-');
+    rect.bottom = nY - MouseYOffset + 0x10;
+    D2gfx::D2GFX::D2GFX_DrawRect(&rect, 0x2d);
 }
 
 void __stdcall DEBUG_DrawWarpUnitBounds() {

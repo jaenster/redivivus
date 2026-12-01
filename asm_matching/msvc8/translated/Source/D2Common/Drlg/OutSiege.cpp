@@ -148,101 +148,76 @@ void __stdcall DRLGOUTROOM_PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
     Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, nXIter, 0x38b, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
 }
 
+static inline int32_t DRLGOUTROOM_GetGridDivisionSizeInline(D2DrlgLevelStrc * pLevel) {
+    return pLevel->eD2LevelId == LEVEL_FrozenTundra ? 5 : 4;
+}
+
+static inline void DRLGOUTROOM_MarkFrigidHighlandsExitInline(D2DrlgLevelStrc * pLevel) {
+    D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    int nX = pWildData->nGridCoordsWidth - 2;
+    int nY = pWildData->nGridCoordsHeight - 3;
+    D2DrlgGridStrc* pGrid = &pWildData->sGridOutdoor;
+    DrlgGrid::AlterGridFlag(pGrid, pWildData->nGridCoordsWidth - 2, pWildData->nGridCoordsHeight - 4, 0x400, 0);
+    DrlgGrid::AlterGridFlag(pGrid, nX, nY, 0x400, 0);
+}
+
 // Returns the base preset ID for Act 5 outer wall tiles. Returns 5 for the Bloody Foothills (level 0x75) or 4 for other Act 5 levels. Called by PlaceAct1245OutdoorBorders. Trivial getter.
 // 1.14d mac: 0015c55c
 int32_t __fastcall DRLGOUTROOM_GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
-    return pLevel->eD2LevelId == 0x75 ? 5 : 4;
+    return DRLGOUTROOM_GetGridDivisionSizeInline(pLevel);
 }
 
 // Lays down road presets along the DrlgVertex path chain for Act5 outdoor levels.
 void __stdcall DRLGOUTROOM_PlaceAct5RoadPath(D2DrlgLevelStrc * pLevel) {
-    int nMaxCoord;
-    int32_t nAdjacentPresetId;
-    D2DrlgGridStrc* pDrlgGrid;
-    uint32_t nCurrentX;
-    uint32_t nCurrentY;
-    bool bNotAtStart;
-    int nNextDx;
-    int nNextDy;
-    int nRoadPresetId;
-    uint32_t nNextXAligned;
-    uint32_t nNextYAligned;
-    int nDy;
-    int nAbsDx;
-    int nAbsDy;
-    int nDx;
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int nBasePresetId = pLevel->eD2LevelId == 0x75 ? 5 : 4;
-    D2DrlgVertexStrc* pDrlgVertex = pWildData->pVertices;
-    D2DrlgVertexStrc* pNextVertex = pWildData->pVertices->pNext;
+    D2DrlgVertexStrc* pVertex = pWildData->pVertices;
+    D2DrlgVertexStrc* pNext = pVertex->pNext;
+    int nBasePresetId = DRLGOUTROOM_GetGridDivisionSizeInline(pLevel);
     do {
-      D2DrlgVertexStrc** ppDVar1;
-      DrlgVer::GetCoordDiff(pDrlgVertex, &nDx, &nDy);
-      DrlgVer::GetCoordDiff(pNextVertex, &nNextDx, &nNextDy);
-      nAbsDx = nDx;
-      if (nDx < 0) {
-        nAbsDx = -nDx;
-      }
-      if (nDy >= 0) {
-        nAbsDy = nDy;
-      } else {
-        nAbsDy = -nDy;
-      }
-
-      nNextXAligned = pNextVertex->nPosX & -2;
-      nNextYAligned = pNextVertex->nPosY & -2;
-      nCurrentX = pDrlgVertex->nPosX & -2;
-      nCurrentY = pDrlgVertex->nPosY & -2;
-      nRoadPresetId = OutPlace::DRLGOUTPLACE_GetRoadPresetId(nDx, nDy, nBasePresetId);
-      if (!(pDrlgVertex->dwFlags & 2)) {
-        while (nCurrentX != nNextXAligned || nCurrentY != nNextYAligned) {
-          nCurrentY += nDy * 2;
-          nCurrentX += nDx * 2;
-          Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nCurrentX, nCurrentY, nRoadPresetId, -1, 0);
-          DrlgGrid::AlterGridFlag(&pWildData->sGridOutdoor, nCurrentX, nCurrentY, 1, 0);
+      int nDx;
+      int nDy;
+      int nNextDx;
+      int nNextDy;
+      DrlgVer::GetCoordDiff(pVertex, &nDx, &nDy);
+      DrlgVer::GetCoordDiff(pNext, &nNextDx, &nNextDy);
+      int nAbsDx = nDx < 0 ? -nDx : nDx;
+      int nAbsDy = nDy >= 0 ? nDy : -nDy;
+      int nX = pVertex->nPosX & ~1;
+      int nY = pVertex->nPosY & ~1;
+      int nNextX = pNext->nPosX & ~1;
+      int nNextY = pNext->nPosY & ~1;
+      int nRoadPresetId = OutPlace::DRLGOUTPLACE_GetRoadPresetId(nDx, nDy, nBasePresetId);
+      if (!(pVertex->dwFlags & 2)) {
+        while (nX != nNextX || nY != nNextY) {
+          nX += 2 * nDx;
+          nY += 2 * nDy;
+          Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nRoadPresetId, -1, 0);
+          DrlgGrid::AlterGridFlag(&pWildData->sGridOutdoor, nX, nY, 1, 0);
         }
       }
-      if (pDrlgVertex->dwFlags & 1) {
-        nMaxCoord = pDrlgVertex->nPosX;
-        if (pDrlgVertex->nPosX <= pNextVertex->nPosX) {
-          nMaxCoord = pNextVertex->nPosX;
-        }
 
-        nCurrentY = nMaxCoord + nAbsDx * -4 & -2;
-        nMaxCoord = pNextVertex->nPosY;
-        if (pDrlgVertex->nPosY > pNextVertex->nPosY) {
-          nMaxCoord = pDrlgVertex->nPosY;
-        }
-
-        nCurrentX = nMaxCoord + nAbsDy * -4 & -2;
-        pDrlgGrid = &pWildData->sGridOutdoor;
-        DrlgGrid::AlterGridFlag(pDrlgGrid, nCurrentY, nCurrentX, 0x400, 0);
-        DrlgGrid::AlterGridFlag(pDrlgGrid, nCurrentY + nAbsDx * 2, nCurrentX + nAbsDy * 2, 0x400, 0);
+      if (pVertex->dwFlags & 1) {
+        int nMaxX = pVertex->nPosX <= pNext->nPosX ? pNext->nPosX : pVertex->nPosX;
+        int nMarkX = (nMaxX - 4 * nAbsDx) & ~1;
+        int nMaxY = pVertex->nPosY > pNext->nPosY ? pVertex->nPosY : pNext->nPosY;
+        int nMarkY = (nMaxY - 4 * nAbsDy) & ~1;
+        DrlgGrid::AlterGridFlag(&pWildData->sGridOutdoor, nMarkX, nMarkY, 0x400, 0);
+        DrlgGrid::AlterGridFlag(&pWildData->sGridOutdoor, nMarkX + 2 * nAbsDx, nMarkY + 2 * nAbsDy, 0x400, 0);
       }
 
-      nAdjacentPresetId = OutPlace::DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx * 2, nDy * 2, nNextDx * 2, nNextDy * 2, nBasePresetId);
-      nCurrentX = nNextYAligned;
-      nCurrentY = nNextXAligned;
-      if (nAdjacentPresetId) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nNextXAligned, nNextYAligned, nAdjacentPresetId, -1, 0);
-        DrlgGrid::AlterGridFlag(&pWildData->sGridOutdoor, nCurrentY, nCurrentX, 1, 0);
+      int nCornerPresetId = OutPlace::DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nBasePresetId);
+      if (nCornerPresetId) {
+        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nNextX, nNextY, nCornerPresetId, -1, 0);
+        DrlgGrid::AlterGridFlag(&pWildData->sGridOutdoor, nNextX, nNextY, 1, 0);
       }
 
-      bNotAtStart = pNextVertex != pWildData->pVertices;
-      ppDVar1 = &pNextVertex->pNext;
-      pDrlgVertex = pNextVertex;
-      pNextVertex = *ppDVar1;
-    } while (bNotAtStart);
+      pVertex = pNext;
+      pNext = pNext->pNext;
+    } while (pVertex != pWildData->pVertices);
 
-    if (pLevel->eD2LevelId != 0x6f) {
-      return;
+    if (pLevel->eD2LevelId == LEVEL_FrigidHighlands) {
+      DRLGOUTROOM_MarkFrigidHighlandsExitInline(pLevel);
     }
-
-    D2DrlgLevelDataWildernessLevel* pWildDataFinal = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    nMaxCoord = pWildDataFinal->nGridCoordsWidth - 2;
-    int nHeight = pWildDataFinal->nGridCoordsHeight;
-    DrlgGrid::AlterGridFlag(&pWildDataFinal->sGridOutdoor, nMaxCoord, nHeight - 4, 0x400, 0);
-    DrlgGrid::AlterGridFlag(&pWildDataFinal->sGridOutdoor, nMaxCoord, nHeight - 3, 0x400, 0);
 }
 
 // Walks grid perimeter spawning cliff/wall border presets. Adds corner caps.
@@ -404,7 +379,7 @@ void __stdcall DRLGOUTROOM_PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
         int nCount = 0;
         if (gaAct5SceneryPresetTable_0[i][5] > 0) {
           do {
-            bSuccess = Outdoors::SpawnOutdoorLevelPreset(pLevel, nPresetId, nErrCode, 0, '\x0f');
+            bSuccess = Outdoors::SpawnOutdoorLevelPreset(pLevel, nPresetId, nErrCode, 0, 0xf);
             nCount++;
           } while (nCount < gaAct5SceneryPresetTable_0[i][5]);
 

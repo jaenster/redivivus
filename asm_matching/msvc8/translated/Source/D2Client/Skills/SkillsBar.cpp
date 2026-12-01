@@ -18,6 +18,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 
@@ -552,60 +553,33 @@ void __fastcall SKILL_CreateLeapArcParticle(D2UnitStrc * pUnit, D2SkillStrc * pS
 
 // Client-side skill missile position update, used by skills whose missile tracks a moving target (e.g. Guided Arrow). Retrieves the target unit from skill params 3/4, snaps the server path, sets the missile to single-step mode, then computes a lead position as (caster_pos * 3 - target_pos * 2). Aborts if the lead position falls inside a town room. Finally sets the server path's destination to the lead position and recalculates the path (type 0xB).
 static void __stdcall CLIENT_UpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t nDestX, int32_t nDestY, D2UnitStrc * pUnit) {
-    int nTargetXPos;
-    int nTargetYPos;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return;
     }
 
-    eD2UnitType eTargetUnitType = D2Common::Skills::SKILL_GetParam3(pSkill);
-    int32_t nTargetUnitId = D2Common::Skills::SKILL_GetParam4(pSkill);
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nTargetUnitId, eTargetUnitType);
+    D2UnitStrc* pTargetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(D2Common::Skills::SKILL_GetParam4(pSkill), D2Common::Skills::SKILL_GetParam3(pSkill));
     if (!pTargetUnit) {
       return;
     }
 
     D2Common::Skills::SKILL_SetFlags(pSkill, 1);
-    D2Common::Units::SetSequenceFrame(pUnit, 0xc);
+    D2Common::Units::SetSequenceFrame(pUnit, 12);
     pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
     D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
     D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
     D2Common::PATH::DynamicPath::SetStepNum(pDynamicPath, 1);
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
-    eTargetUnitType = pTargetUnit->eUnitType;
-    if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-      nTargetXPos = pTargetUnit->pPath.pStaticPath->nPosX;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetXPos = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetXPos = 0;
-    }
-
-    nTargetXPos = nDestX * 3 + nTargetXPos * -2;
-    eTargetUnitType = pTargetUnit->eUnitType;
-    if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-      nTargetYPos = pTargetUnit->pPath.pStaticPath->nPosY;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetYPos = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetYPos = 0;
-    }
-
-    int nTargetY = nDestY * 3 + nTargetYPos * -2;
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nTargetXPos, nTargetY);
-    BOOL bIsTown;
-    bIsTown = pRoom ? D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) : 0;
-    if (!bIsTown) {
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetXPos, (int16_t)nTargetY);
-      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0xb);
+    nDestX = 3 * nDestX - 2 * D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
+    nDestY = 3 * nDestY - 2 * D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nDestX, nDestY);
+    if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
+      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 11);
       D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-      return;
     }
-
-    return;
 }
 
 // Teleport/leap landing fixup: removes stale collision at the target tile and resets the unit's dynamic-path collision type, pattern and path type.
@@ -646,93 +620,55 @@ static void __stdcall PATH_ResetCollisionOnLanding(D2UnitStrc * pUnit, int32_t n
 // Client-side skill cast feedback for a unit (pDynamicPath is treated as the casting unit). Reads the active skill's param1/param2 (target X/Y) and the unit's shifted Z. If the unit has landed (Z==0) at the cast target it plays the skill sound, clears the position vector, optionally adds the dust overlay, plays a footstep sound (and a paladin chat sound / missile-position update for specific anim modes). Otherwise it sets the unit's sequence frame to a per-state value (jump/charge based on anim mode and distance to target) and bumps nUnitWidth. Returns 1 when the cast effect completed, 0 while still animating. Custom-register convention.
 // 1.14d mac: 00088bdb
 static BOOL __stdcall CLIENT_PlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, D2UnitStrc * pUnit) {
-    int nUnitTypeOrMode;
-    uint32_t nDistToTarget;
-    int nAnimMode;
-    int32_t nDestX;
-    nDestX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int32_t nDestY;
-    nDestY = D2Common::Skills::SKILL_GetParam2(pSkill);
-    int32_t nPosZ;
-    nPosZ = Engine::Particle::PARTICLE_GetPosZShifted(pUnit);
-    eD2UnitType nXcoord;
-    nXcoord = UNIT_COUNT;
-    if (pUnit) {
-      nXcoord = pUnit->eUnitType;
-    }
-
-    bool bNotInAnimation;
-    bNotInAnimation = nXcoord != UNIT_MONSTER;
-    if (bNotInAnimation || !pUnit || pUnit->eUnitType != UNIT_MONSTER || (nAnimMode = pUnit->nClassId , nAnimMode < 0)) {
-      nAnimMode = -1;
+    int32_t nDestX = D2Common::Skills::SKILL_GetParam1(pSkill);
+    int32_t nDestY = D2Common::Skills::SKILL_GetParam2(pSkill);
+    int32_t nPosZ = Engine::Particle::PARTICLE_GetPosZShifted(pUnit);
+    BOOL bMonster = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER;
+    int32_t nBaseId;
+    if (bMonster) {
+      nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
     } else {
-      D2MonStatsTxt* pMonStatsTxt = nAnimMode < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nAnimMode : nullptr;
-      if (pMonStatsTxt) {
-        nAnimMode = (int)pMonStatsTxt->BaseId;
-      }
-      if (nAnimMode < 0 || nAnimMode >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        nAnimMode = -1;
-      }
+      nBaseId = -1;
     }
-    if (!nPosZ) {
-      on_landed:
-      PATH_ResetCollisionOnLanding(pUnit, nDestX, nDestY);
-      Engine::Particle::SetPosVectorShifted(pUnit, 0, 0, 0);
-      if (bAddDust) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_dust, 2, 0, 0, 0, 0, 0);
+
+    if (nPosZ && (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) != nDestX || D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) != nDestY)) {
+      if (bMonster) {
+        int32_t nFrame = 0;
+        if (nBaseId == MonsterUnitSandLeaper) {
+          nFrame = 8;
+        } else if (nBaseId == 0x21c) {
+          uint32_t nDistance = D2Common::Collision::GetDistanceToXY(pUnit, nDestX, nDestY);
+          nFrame = nDistance < 2 ? 12 : 10;
+        }
+
+        D2Common::Units::SetSequenceFrame(pUnit, nFrame);
+        pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
+        return 0;
       }
 
+      D2Common::Units::SetSequenceFrame(pUnit, 10);
+      pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
+      return 0;
+    }
+
+    PATH_ResetCollisionOnLanding(pUnit, nDestX, nDestY);
+    Engine::Particle::SetPosVectorShifted(pUnit, 0, 0, 0);
+    if (bAddDust) {
+      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_dust, 2, 0, 0, 0, 0, 0);
+    }
+
+    if (bMonster) {
       Sound::SOUND_PlaySound(UNIT::UnitSnd::UNITSND_GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
-      if (!bNotInAnimation) {
-        if (nAnimMode == 0x4e) {
-          CLIENT_UpdateSkillMissilePosition(pSkill, nDestX, nDestY, pUnit);
-          return 1;
-        }
-      } else {
-        Sound::SOUND_PlaySound(SOUND_PALADIN_CHAT_F_1, pUnit, 0, 0, 0);
+      if (nBaseId == MonsterUnitSandLeaper) {
+        CLIENT_UpdateSkillMissilePosition(pSkill, nDestX, nDestY, pUnit);
       }
 
       return 1;
     }
 
-    nXcoord = pUnit->eUnitType;
-    if (nXcoord == UNIT_OBJECT || (int)nXcoord > 3 && (int)nXcoord <= 5) {
-      nUnitTypeOrMode = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitTypeOrMode = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitTypeOrMode = 0;
-    }
-    if (nUnitTypeOrMode == nDestX) {
-      nXcoord = pUnit->eUnitType;
-      if (nXcoord == UNIT_OBJECT || (int)nXcoord > 3 && (int)nXcoord <= 5) {
-        nUnitTypeOrMode = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitTypeOrMode = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitTypeOrMode = 0;
-      }
-      if (nUnitTypeOrMode == nDestY) {
-        goto on_landed;
-      }
-    }
-    if (!bNotInAnimation) {
-      nPosZ = 0;
-      if (nAnimMode == 0x4e) {
-        nPosZ = 8;
-      } else if (nAnimMode == 0x21c) {
-        nDistToTarget = D2Common::Collision::GetDistanceToXY(pUnit, nDestX, nDestY);
-        nPosZ = 0xa + (nDistToTarget < 2 ? 2 : 0);
-      }
-
-      D2Common::Units::SetSequenceFrame(pUnit, nPosZ);
-      pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
-      return 0;
-    }
-
-    D2Common::Units::SetSequenceFrame(pUnit, 10);
-    pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
-    return 0;
+    Sound::SOUND_PlaySound(UNIT::UnitSnd::UNITSND_GetFootstepSound(pUnit, 1), pUnit, 0, 0, 0);
+    Sound::SOUND_PlaySound(SOUND_PALADIN_CHAT_F_1, pUnit, 0, 0, 0);
+    return 1;
 }
 
 // Client-side landing handler for Barbarian Leap (and general teleport). Checks whether the unit's current collision type already matches the expected post-land type; if not, reads the destination X/Y from skill param1/param2 (or from path if no active skill), removes the stale collision at that position, teleports the unit to the destination via CLIENT_TeleportUnitToPosition, then calls SKILLS_PlaySkillSound to restore collision/path state.

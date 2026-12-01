@@ -39,6 +39,7 @@
 #include "Source/D2Common/Drlg/Drlg.data.h"
 #include "Source/D2Common/Drlg/OutPlace.data.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/Drlg/Outdoors.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1244,41 +1245,24 @@ void __fastcall DRLGROOMEX_InitTileData(D2RoomExStrc * pRoomEx) {
 }
 
 // Gets secondary floor grid flags at the given Y coordinate. Checks if the misc grid's sub-grid flag is set before reading from the embedded coords grid at 0xF4.
-static int __stdcall DRLGOUTDOOR_GetSecondaryFloorGridFlags(D2LvlSubTxt * pLvlSub, int32_t nGridY, int32_t nGridX) {
-    if (pLvlSub->pDrlgFile->nFloorLayers) {
-      int nFlags;
-      nFlags = DrlgGrid::GetGridFlags(&pLvlSub->pFloorGrid, nGridX, nGridY);
-      return nFlags;
-    }
-
-    return 0;
+static int __stdcall DRLGOUTDOOR_GetSecondaryFloorGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
+    return DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(nGridX, nGridY, pLvlSub);
 }
 
 // Paste preset units from a LvlSub definition into the active outdoor room. Converts bounds to world coordinates, then for each preset check if it falls inside the sub-rect and spawn a new preset unit offset into the room’s local space.
 static void __stdcall DRLGOUTDOOR_CopyPresetUnitsFromSubTxt(int32_t roomX, int32_t roomY, D2DrlgWallLayerGridsStrc * pRoomCtx, D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSub, int * pRect) {
-    D2PresetUnitStrc* pCurrentPreset;
-    int presetY1;
-    int rectX0 = *pRect;
-    int rectY0 = pRect[1];
-    int rectX1 = pRect[2];
-    int rectY1 = pRect[3];
-    int worldYBase = roomX;
-    int worldXBase = roomY;
-    Transform::CoordsRoomToWorld(&worldYBase, &worldXBase);
-    Transform::CoordsRoomToWorld(&rectX0, &rectY0);
-    Transform::CoordsRoomToWorld(&rectX1, &rectY1);
-    int presetY0 = rectY0;
-    int presetX0 = rectX0;
-    for (pCurrentPreset = pLvlSub->pDrlgFile->pPresetUnit; pCurrentPreset; pCurrentPreset = pCurrentPreset->pPresetUnitNext) {
-      int presetX1;
-      presetX1 = pCurrentPreset->nPosX;
-      if (presetX1 > presetX0) {
-        presetY1 = pCurrentPreset->nPosY;
-        if (presetY1 > presetY0 && presetX1 < rectX1 + presetX0 && presetY1 < rectY1 + presetY0) {
-          DrlgRoom::AllocPresetUnit(pRoomCtx->pRoomEx, pMemory, pCurrentPreset->eType, pCurrentPreset->nClassId, pCurrentPreset->nMode, presetX1 - presetX0 + worldYBase, presetY1 - presetY0 + worldXBase);
-          presetX0 = rectX0;
-          presetY0 = rectY0;
-        }
+    int nSubX = roomX;
+    int nSubY = roomY;
+    int nMinX = pRect[0];
+    int nMinY = pRect[1];
+    int nSizeX = pRect[2];
+    int nSizeY = pRect[3];
+    Transform::CoordsRoomToWorld(&nSubX, &nSubY);
+    Transform::CoordsRoomToWorld(&nMinX, &nMinY);
+    Transform::CoordsRoomToWorld(&nSizeX, &nSizeY);
+    for (D2PresetUnitStrc* pPresetUnit = pLvlSub->pDrlgFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
+      if (pPresetUnit->nPosX > nMinX && pPresetUnit->nPosY > nMinY && pPresetUnit->nPosX < nMinX + nSizeX && pPresetUnit->nPosY < nMinY + nSizeY) {
+        DrlgRoom::AllocPresetUnit(pRoomCtx->pRoomEx, pMemory, pPresetUnit->eType, pPresetUnit->nClassId, pPresetUnit->nMode, nSubX + pPresetUnit->nPosX - nMinX, nSubY + pPresetUnit->nPosY - nMinY);
       }
     }
 }
@@ -1375,59 +1359,40 @@ void __stdcall DRLGOUTDOOR_ApplyLvlSubTileData(D2PoolManagerStrc * pMemory, int3
 
 // Checks whether a DS1 sub-tile strip can be placed at a given offset in an outdoor level room. For each cell in the strip, compares tile-type flags from the sub-tile grid against those of the destination room grids; if floor or wall special bits differ the function returns 0 (no match), otherwise 1. Called during outdoor level generation to validate sub-tile placement before objects are applied.
 static BOOL __stdcall DRLGOUTDOOR_MatchSubTileTypes(int32_t nRoomX, int32_t nRoomY, D2DrlgWallLayerGridsStrc * pDrlgUnkn, D2LvlSubTxt * pLvlSubTxt, int * pnGroupEntry) {
-    int nSubTileType;
-    int nRoomTileType;
-    uint32_t uSubFlags;
-    uint32_t uRoomFlags;
-    uint32_t floorFlag;
-    int row;
-    int nY;
-    for (row = 0; row < pnGroupEntry[3]; row++) {
-      int nCol;
-      nCol = 0;
-      if (pnGroupEntry[2] > 0) {
-        nY = row + nRoomY;
-        do {
-          nSubTileType = DrlgGrid::GetGridFlags(pLvlSubTxt->pTileTypeGrid, *pnGroupEntry + nCol, pnGroupEntry[1] + row);
-          nRoomTileType = DrlgGrid::GetGridFlags(pDrlgUnkn->apTileTypeGrids[0], nRoomX + nCol, nY);
-          if (nSubTileType != nRoomTileType) {
-            return 0;
-          }
-          if (pLvlSubTxt->pDrlgFile->nFloorLayers) {
-            floorFlag = DrlgGrid::GetGridFlags(&pLvlSubTxt->pFloorGrid, *pnGroupEntry + nCol, pnGroupEntry[1] + row);
-          } else {
-            floorFlag = 0;
-          }
-          if (floorFlag & 2) {
-            uSubFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->pFloorGrid, nCol + nRoomX, nY);
-            if (!(uSubFlags & 2)) {
-              return 0;
-            }
-            if ((uSubFlags ^ floorFlag) & 0x3f0ff00) {
-              return 0;
-            }
-          }
-          if (pLvlSubTxt->pDrlgFile->nWallLayers) {
-            uSubFlags = DrlgGrid::GetGridFlags(pLvlSubTxt->pWallGrid, *pnGroupEntry + nCol, pnGroupEntry[1] + row);
-          } else {
-            uSubFlags = 0;
-          }
-          if (uSubFlags & 1) {
-            uRoomFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->apWallGrids[0], nCol + nRoomX, nY);
-            if (!(uRoomFlags & 1)) {
-              return 0;
-            }
-            if ((uRoomFlags ^ uSubFlags) & 0x3f0ff00) {
-              return 0;
-            }
+    for (int nY = 0; nY < pnGroupEntry[3]; ++nY) {
+      for (int nX = 0; nX < pnGroupEntry[2]; ++nX) {
+        int nSubTileType = DrlgGrid::GetGridFlags(pLvlSubTxt->pTileTypeGrid, nX + pnGroupEntry[0], nY + pnGroupEntry[1]);
+        if (nSubTileType != DrlgGrid::GetGridFlags(pDrlgUnkn->apTileTypeGrids[0], nX + nRoomX, nY + nRoomY)) {
+          return FALSE;
+        }
+
+        int nSubFloorFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
+        if (nSubFloorFlags & 2) {
+          int nRoomFloorFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->pFloorGrid, nX + nRoomX, nY + nRoomY);
+          if (!(nRoomFloorFlags & 2)) {
+            return FALSE;
           }
 
-          nCol++;
-        } while (nCol < pnGroupEntry[2]);
+          if ((nSubFloorFlags ^ nRoomFloorFlags) & 0x3F0FF00) {
+            return FALSE;
+          }
+        }
+
+        int nSubWallFlags = Outdoors::DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
+        if (nSubWallFlags & 1) {
+          int nRoomWallFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->apWallGrids[0], nX + nRoomX, nY + nRoomY);
+          if (!(nRoomWallFlags & 1)) {
+            return FALSE;
+          }
+
+          if ((nSubWallFlags ^ nRoomWallFlags) & 0x3F0FF00) {
+            return FALSE;
+          }
+        }
       }
     }
 
-    return 1;
+    return TRUE;
 }
 
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via DRLGOUTDOOR_ApplyLvlSubTileData.
@@ -1612,6 +1577,6 @@ static void * keep_0066dc10 = (0 ? (DRLGROOMTILE_WorldToTileScreenPos(*(int * *)
 
 namespace D2Common { namespace Drlg {
 
-static void * keep_0066f350 = (0 ? (DRLGOUTDOOR_GetSecondaryFloorGridFlags(*(D2LvlSubTxt * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0066f350 = (0 ? (DRLGOUTDOOR_GetSecondaryFloorGridFlags(*(int32_t *)0, *(int32_t *)0, *(D2LvlSubTxt * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Common::Drlg
