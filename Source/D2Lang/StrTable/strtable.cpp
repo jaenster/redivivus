@@ -422,6 +422,8 @@ static uint16_t gcAbbrevTrilSymbol = 0x54; D2_STATIC_GUARD(gcAbbrevTrilSymbol, "
 
 namespace D2Lang::StrTable::strtable {
 
+static D2UntranslatedStringCacheNodeStrc * gpUntranslatedStringCacheHead = 0; D2_STATIC_GUARD(gpUntranslatedStringCacheHead, "D2Lang::StrTable::strtable::gpUntranslatedStringCacheHead");
+
 BOOL __stdcall ARCHIVE_LoadMPQFiles() {
     if (MPQ_d2data) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a);
@@ -550,81 +552,26 @@ uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
 // @sourcefile .\StrTable\strtable.cpp
 // 1.14d mac: 002b9227
 uint16_t * __fastcall STRTABLE_GetTranslatedString(uint8_t * pbKey) {
-    int nCmp;
-    uint8_t* pbKeyCopy;
-    char* pcVar1;
-    char* pcFormatted;
-    char* pcSuffixEnd;
-    int32_t pcKeyEnd;
-    uint16_t* wszText;
-    uint8_t* pbSrc;
-    uint32_t nCopyCount;
-    char* pcSuffixSrc;
-    char* pcSuffixDst;
-    uint8_t bByte;
-    D2UntranslatedStringCacheNodeStrc* pCacheNode = gpUntranslatedStringCacheHead;
-    do {
-      if (!pCacheNode) {
-        pCacheNode = D2_NEW_AT(D2UntranslatedStringCacheNodeStrc, ".\\StrTable\\strtable.cpp", 0x259);
-        pCacheNode->pNext = gpUntranslatedStringCacheHead;
-        pbSrc = pbKey;
-        pbSrc = pbSrc + strlen((char*)pbSrc) + 1;
-        gpUntranslatedStringCacheHead = pCacheNode;
-        pbKeyCopy = (uint8_t*)D2_ALLOC_AT((size_t)(pbSrc + (1 - (intptr_t)(pbKey + 1))), ".\\StrTable\\strtable.cpp", 0x264);
-        pCacheNode->szKey = (char*)pbKeyCopy;
-        pbSrc = pbKey;
-        do {
-          bByte = *pbSrc;
-          *pbKeyCopy = bByte;
-          pbSrc++;
-          pbKeyCopy++;
-        } while (bByte);
-
-        pbSrc = pbKey + 1;
-        pbKeyCopy = pbKey;
-        pbKeyCopy = pbKeyCopy + strlen((char*)pbKeyCopy) + 1;
-        pcFormatted = s__not_xlated_call_ken_w_00730520;
-        pcVar1 = pcFormatted + strlen(pcFormatted);
-        pcFormatted = pcVar1 + 1; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
-        pcFormatted = (char*)D2_ALLOC_AT((size_t)((pbKeyCopy - pbSrc) + (pcVar1 - (char*)&s__not_xlated_call_ken_w_00730520) + 1), ".\\StrTable\\strtable.cpp", 0x26c);
-        strcpy(pcFormatted, (char*)pbKey);
-        pcSuffixDst = s__not_xlated_call_ken_w_00730520;
-        pcSuffixEnd = pcSuffixDst + strlen(pcSuffixDst);
-        pcSuffixDst = pcSuffixEnd + 1; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
-        pcSuffixDst = pcFormatted - 1;
-        do {
-          pcSuffixSrc = pcSuffixDst + 1;
-          pcSuffixDst++;
-        } while (*pcSuffixSrc != '\0');
-
-        pcSuffixSrc = s__not_xlated_call_ken_w_00730520;
-        for (nCopyCount = (uint32_t)((uintptr_t)(pcSuffixEnd - ((intptr_t)&s__not_xlated_call_ken_w_00730520 - 1)) >> 2); nCopyCount; nCopyCount--) {
-          *(uint32_t*)pcSuffixDst = *(uint32_t*)pcSuffixSrc;
-          pcSuffixSrc += 4;
-          pcSuffixDst += 4;
-        }
-
-        for (nCopyCount = (uint32_t)((uintptr_t)(pcSuffixEnd - ((intptr_t)&s__not_xlated_call_ken_w_00730520 - 1)) & 3); nCopyCount; nCopyCount--) {
-          *pcSuffixDst = *pcSuffixSrc;
-          pcSuffixSrc++;
-          pcSuffixDst++;
-        }
-
-        pcKeyEnd = Unicode::UNISYS::UNICODE_GetWideCharCount(pcFormatted, (int32_t)((pbKeyCopy - pbSrc) + (pcVar1 - (char*)&s__not_xlated_call_ken_w_00730520))); // key length + suffix length
-        wszText = (uint16_t*)D2_ALLOC_AT(pcKeyEnd * sizeof(uint16_t) + sizeof(uint16_t), ".\\StrTable\\strtable.cpp", 0x271);
-        pCacheNode->wszText = (uint16_t*)wszText;
-        UTF8_ConvertToWideChar(wszText, pcFormatted, pcKeyEnd);
-        D2_FREE_AT(pcFormatted, ".\\StrTable\\strtable.cpp", 0x277);
-        return (uint16_t*)pCacheNode->wszText;
+    for (D2UntranslatedStringCacheNodeStrc* pCacheNode = gpUntranslatedStringCacheHead; pCacheNode; pCacheNode = pCacheNode->pNext) {
+      if (!strcmp((char*)pbKey, pCacheNode->szKey)) {
+        return pCacheNode->wszText;
       }
+    }
 
-      nCmp = strcmp((char*)pbKey, (char*)(uint8_t*)pCacheNode->szKey);
-      if (!nCmp) {
-        return (uint16_t*)pCacheNode->wszText;
-      }
-
-      pCacheNode = pCacheNode->pNext;
-    } while (true);
+    D2UntranslatedStringCacheNodeStrc* pCacheNode = D2_NEW_AT(D2UntranslatedStringCacheNodeStrc, ".\\StrTable\\strtable.cpp", 0x259);
+    pCacheNode->pNext = gpUntranslatedStringCacheHead;
+    gpUntranslatedStringCacheHead = pCacheNode;
+    pCacheNode->szKey = (char*)D2_ALLOC_AT(strlen((char*)pbKey) + 1, ".\\StrTable\\strtable.cpp", 0x264);
+    strcpy(pCacheNode->szKey, (char*)pbKey);
+    int nTextLen = strlen((char*)pbKey) + strlen(s__not_xlated_call_ken_w_00730520);
+    char* szText = (char*)D2_ALLOC_AT(nTextLen + 1, ".\\StrTable\\strtable.cpp", 0x26c);
+    strcpy(szText, (char*)pbKey);
+    strcat(szText, s__not_xlated_call_ken_w_00730520);
+    int32_t nWideLen = Unicode::UNISYS::UNICODE_GetWideCharCount(szText, nTextLen);
+    pCacheNode->wszText = (uint16_t*)D2_ALLOC_AT(nWideLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\StrTable\\strtable.cpp", 0x271);
+    UTF8_ConvertToWideChar(pCacheNode->wszText, szText, nWideLen);
+    D2_FREE_AT(szText, ".\\StrTable\\strtable.cpp", 0x277);
+    return pCacheNode->wszText;
 }
 
 static uint16_t __stdcall STRTABLE_FindStringByKey(uint16_t * * ppHashTable, uint8_t * pbKey, uint16_t * * pnTextOut, D2StringTableTblFileStrc * pStrTable) {
@@ -995,94 +942,69 @@ void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int64_t nValue, int32_t 
 }
 #endif
 
-void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint32_t dwValueLo, uint32_t dwValueHi, int32_t nMaxLen) {
-    int nNextOutPos;
-    uint16_t wAbbrevChar;
-    int nMagnitude;
+void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen) {
     uint16_t wszFallback[2];
     char szDigitBuf[64];
-    char cChar;
-    int nCommaCounter;
-    nCommaCounter = 0;
+    int nCommaCounter = 0;
+    int nMagnitude;
     if (nMaxLen <= 2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54b);
       exit(-1);
     }
 
-    _ui64toa((uint64_t)((uint64_t)(uint32_t)dwValueHi << 32 | (uint64_t)(uint32_t)dwValueLo), szDigitBuf, 10);
-    int nDigitCount;
-    nDigitCount = (int)strlen(szDigitBuf);
+    _ui64toa(nValue, szDigitBuf, 10);
+    int nDigitCount = (int)strlen(szDigitBuf);
     if (nDigitCount) {
-      int nOutPos;
       nMagnitude = (nDigitCount - 1) / 3 - 1;
       if (nMagnitude >= 4) {
         nMagnitude = 4;
-      } else {
-        if (nMagnitude < 0) {
-          nMagnitude = 0;
-        }
+      } else if (nMagnitude < 0) {
+        nMagnitude = 0;
       }
-
       nDigitCount += nMagnitude * -3;
-      nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
-      if (nOutPos < 1 || nOutPos >= nMaxLen - 2) {
-        goto write_placeholder;
-      }
+      int nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
+      if (nOutPos >= 1 && nOutPos < nMaxLen - 2) {
+        wszText[nOutPos + 1] = L'\0';
+        switch (nMagnitude) {
+          case 0:
+            wszText[nOutPos] = L'\0';
+            break;
+          case 1:
+            wszText[nOutPos] = gcAbbrevKilSymbol;
+            break;
+          case 2:
+            wszText[nOutPos] = gcAbbrevMilSymbol;
+            break;
+          case 3:
+            wszText[nOutPos] = gcAbbrevBilSymbol;
+            break;
+          case 4:
+            wszText[nOutPos] = gcAbbrevTrilSymbol;
+            break;
+        }
+        while (nDigitCount) {
+          if (!nOutPos) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x580);
+            exit(-1);
+          }
 
-      wszText[nOutPos + 1] = L'\0';
-      switch (nMagnitude) {
-        case 0:
-          wszText[nOutPos] = L'\0';
-        goto write_digits;
-        case 1:
-          wAbbrevChar = gcAbbrevKilSymbol;
-        break;
-        case 2:
-          wAbbrevChar = gcAbbrevMilSymbol;
-        break;
-        case 3:
-          wAbbrevChar = gcAbbrevBilSymbol;
-        break;
-        case 4:
-          wAbbrevChar = gcAbbrevTrilSymbol;
-        break;
-        default:
-          goto write_digits;
-      }
-
-      wszText[nOutPos] = wAbbrevChar;
-      write_digits:
-      if (nDigitCount) {
-        while (nOutPos) {
-          nMagnitude = nDigitCount + 3;
-          nDigitCount--;
-          nNextOutPos = nOutPos - 1;
-          nCommaCounter++;
-          wszText[nNextOutPos] = (short int)*(char*)((char*)wszFallback + nMagnitude);
-          if (nCommaCounter >= 3) {
+          wszText[--nOutPos] = szDigitBuf[--nDigitCount];
+          if (++nCommaCounter >= 3) {
             nCommaCounter = 0;
-            if (nNextOutPos > 0) {
-              nNextOutPos = nOutPos - 2;
-              wszText[nNextOutPos] = L',';
+            if (nOutPos > 0) {
+              wszText[--nOutPos] = L',';
             }
           }
-          if (!nDigitCount) {
-            return;
-          }
-
-          nOutPos = nNextOutPos;
         }
 
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x580);
-        exit(-1);
+        return;
       }
-    } else {
-      write_placeholder:
-      wszFallback[0] = L'\0';
-      wszFallback[1] = L'\0';
-      UTF8_ConvertToWideChar(wszFallback, "*", 2);
-      Unicode::UNISYS::STRING_CopyWideString(wszText, wszFallback);
     }
+
+    wszFallback[0] = L'\0';
+    wszFallback[1] = L'\0';
+    UTF8_ConvertToWideChar(wszFallback, "*", 2);
+    Unicode::UNISYS::STRING_CopyWideString(wszText, wszFallback);
 }
 
 static void STRTABLE_LoadAbbreviationSymbols() {
@@ -1341,7 +1263,6 @@ namespace D2Lang::StrTable::strtable {
 
 // Initialized scalars
 
-D2UntranslatedStringCacheNodeStrc * gpUntranslatedStringCacheHead = 0; D2_GLOBAL_GUARD(gpUntranslatedStringCacheHead, "D2Lang::StrTable::strtable::gpUntranslatedStringCacheHead");
 D2StringTableTblFileStrc * gpStringTableBase = 0; D2_GLOBAL_GUARD(gpStringTableBase, "D2Lang::StrTable::strtable::gpStringTableBase");
 D2StringTableTblFileStrc * gpStringTablePatchD2 = 0; D2_GLOBAL_GUARD(gpStringTablePatchD2, "D2Lang::StrTable::strtable::gpStringTablePatchD2");
 D2StringTableTblFileStrc * gpStringTableExpansion = 0; D2_GLOBAL_GUARD(gpStringTableExpansion, "D2Lang::StrTable::strtable::gpStringTableExpansion");

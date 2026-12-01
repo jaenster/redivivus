@@ -1174,7 +1174,7 @@ int __fastcall D2WINTEXTBOX_GetScrollbarStyle(::D2WinTextBox * pTextBox) {
 }
 
 // 1.14d mac: 0004df38
-void __fastcall FORMS_DestroyD2WinTextBox(::D2WinTextBox * pWinTextBox) {
+BOOL __fastcall FORMS_DestroyD2WinTextBox(::D2WinTextBox * pWinTextBox) {
     if (!pWinTextBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
       exit(-1);
@@ -1188,8 +1188,7 @@ void __fastcall FORMS_DestroyD2WinTextBox(::D2WinTextBox * pWinTextBox) {
       }
 
       D2WINTEXTBOX_ClearAllLines(pWinTextBox);
-      D2WinMain::FORMS_DestroyControl(&pWinTextBox->sControl);
-      return;
+      return D2WinMain::FORMS_DestroyControl(&pWinTextBox->sControl);
     }
 }
 
@@ -1395,88 +1394,63 @@ void __fastcall D2WINTEXTBOX_SetLineCellTextWDirect(::D2WinTextBox * pTextBox, u
 
 // @sourcefile .\Src\D2WinTextBox.cpp
 BOOL __fastcall D2WINTEXTBOX_WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText, int32_t nLineStyle, int32_t nAlignment) {
-    uint16_t* pSecondLine;
-    int nAvailWidth;
-    int32_t nPrevCharCount;
-    int32_t nWrapCharCount;
-    uint16_t wszIndentBuf[6];
-    uint16_t* pWorkBuf;
-    int32_t nTotalLen;
-    uint16_t* pLastSpace;
-    int nMaxPixelWidth;
-    uint16_t* pCharCursor;
-    int32_t nLine;
-    int nPszCurScan;
-    uint16_t* pszCurScan = wszText;
-    ::D2WinTextBox* pTextBoxSaved = pTextBox;
     if (!pTextBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x482);
       exit(-1);
-    } else {
-      uint16_t* pFirstLine;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x483);
-        exit(-1);
-      }
-
-      nAvailWidth = pTextBox->sControl.dwSizeX + pTextBox->sListState.nTextOffsetX * -2;
-      nMaxPixelWidth = nAvailWidth;
-      if (nAlignment == 2) {
-        Fog::File::CONTAINER_InitializeBuffer(wszIndentBuf, 2, 6, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        memcpy(wszIndentBuf, D2_U16("     "), sizeof(wszIndentBuf));
-        nAvailWidth -= D2WinFont::DRAW_text0(wszIndentBuf);
-        nMaxPixelWidth = nAvailWidth;
-      }
-
-      pFirstLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x497, 0);
-      pWorkBuf = pFirstLine;
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pFirstLine, wszText);
-      nTotalLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pFirstLine);
-      pLastSpace = 0;
-      pCharCursor = pFirstLine;
-      nWrapCharCount = 0;
-      nPrevCharCount = 0;
-      if (nTotalLen > 0) {
-        do {
-          if (*pCharCursor == L' ') {
-            pLastSpace = pCharCursor;
-          }
-
-          nWrapCharCount = nPrevCharCount + 1;
-          nLine = D2WinFont::D2WINFONT_GetStringPixelWidth(pszCurScan, nWrapCharCount);
-          if (nLine >= nMaxPixelWidth) {
-            nWrapCharCount = nPrevCharCount;
-            if (pLastSpace) {
-              nWrapCharCount = (int32_t)(pLastSpace - pFirstLine);
-              pCharCursor = pLastSpace;
-            }
-
-            break;
-          }
-
-          pCharCursor++;
-          nPrevCharCount = nWrapCharCount;
-        } while ((int)nWrapCharCount < nTotalLen);
-      }
-
-      pFirstLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4b7, 0);
-      pSecondLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4b8, 0);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pFirstLine, pWorkBuf, nWrapCharCount);
-      nPszCurScan = nTotalLen - nWrapCharCount;
-      pFirstLine[nWrapCharCount] = L'\0';
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pSecondLine, pCharCursor, (size_t)nPszCurScan);
-      pSecondLine[nPszCurScan] = L'\0';
-      Storm::Source::SMem::SMemFree(pWorkBuf, ".\\Src\\D2WinTextBox.cpp", 0x4bf, 0);
-      D2WinTextBox::SetText(pTextBoxSaved, pFirstLine, nLineStyle, true, nAlignment);
-      if (nAlignment == 1) {
-        nAlignment = 2;
-      }
-
-      D2WinTextBox::SetText(pTextBoxSaved, pSecondLine, nLineStyle, false, nAlignment);
-      Storm::Source::SMem::SMemFree(pFirstLine, ".\\Src\\D2WinTextBox.cpp", 0x4c4, 0);
-      Storm::Source::SMem::SMemFree(pSecondLine, ".\\Src\\D2WinTextBox.cpp", 0x4c5, 0);
-      return 1;
     }
+    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x483);
+      exit(-1);
+    }
+
+    int nMaxPixelWidth = pTextBox->sControl.dwSizeX - 2 * pTextBox->sListState.nTextOffsetX;
+    if (nAlignment == 2) {
+      uint16_t wszIndentBuf[6];
+      Fog::File::CONTAINER_InitializeBuffer(wszIndentBuf, 2, 6, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      wszIndentBuf[0] = wszIndentBuf[1] = wszIndentBuf[2] = wszIndentBuf[3] = wszIndentBuf[4] = L' ';
+      wszIndentBuf[5] = L'\0';
+      nMaxPixelWidth -= D2WinFont::DRAW_text0(wszIndentBuf);
+    }
+
+    uint16_t* pWorkBuf = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x497, 0);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pWorkBuf, wszText);
+
+    int32_t nSplit = 0;
+    int32_t nTotalLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pWorkBuf);
+    uint16_t* pCharCursor = pWorkBuf;
+    uint16_t* pLastSpace = 0;
+    while (nSplit < nTotalLen) {
+      if (*pCharCursor == L' ') {
+        pLastSpace = pCharCursor;
+      }
+
+      int32_t nNext = nSplit + 1;
+      if (D2WinFont::D2WINFONT_GetStringPixelWidth(wszText, nNext) >= nMaxPixelWidth) {
+        if (pLastSpace) {
+          nSplit = (int32_t)(pLastSpace - pWorkBuf);
+          pCharCursor = pLastSpace;
+        }
+        break;
+      }
+
+      ++pCharCursor;
+      ++nSplit;
+    }
+
+    uint16_t* pFirstLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4b7, 0);
+    uint16_t* pSecondLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4b8, 0);
+    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pFirstLine, pWorkBuf, nSplit);
+    pFirstLine[nSplit] = L'\0';
+    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pSecondLine, pCharCursor, nTotalLen - nSplit);
+    pSecondLine[nTotalLen - nSplit] = L'\0';
+    Storm::Source::SMem::SMemFree(pWorkBuf, ".\\Src\\D2WinTextBox.cpp", 0x4bf, 0);
+
+    D2WinTextBox::SetText(pTextBox, pFirstLine, nLineStyle, true, nAlignment);
+    D2WinTextBox::SetText(pTextBox, pSecondLine, nLineStyle, false, nAlignment == 1 ? 2 : nAlignment);
+
+    Storm::Source::SMem::SMemFree(pFirstLine, ".\\Src\\D2WinTextBox.cpp", 0x4c4, 0);
+    Storm::Source::SMem::SMemFree(pSecondLine, ".\\Src\\D2WinTextBox.cpp", 0x4c5, 0);
+    return TRUE;
 }
 
 // 1.14d mac: 0004e105

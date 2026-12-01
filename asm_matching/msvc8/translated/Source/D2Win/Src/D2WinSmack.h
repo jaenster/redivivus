@@ -39,7 +39,7 @@ BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // Sets the smacker control's position: nPosX/nPosY go to the control header's dwPosX/dwPosY (+0x0C/+0x10) and to the smacker frame's draw position (+0x148/+0x14C). The size is not touched. Validates form type is FORM_Smack.
 BOOL __stdcall D2WINSMACK_SetPosition(::D2WinSmack * pSmack, int32_t nPosX, int32_t nPosY);
-void __fastcall FORMS_DestroyD2WinSmack(::D2WinSmack * pSmack);
+BOOL __fastcall FORMS_DestroyD2WinSmack(::D2WinSmack * pSmack);
 void __stdcall D2WINSMACK_SetKeepTempFile();
 #endif // D2_MODULE_D2Win
 

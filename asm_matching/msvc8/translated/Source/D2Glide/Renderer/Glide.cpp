@@ -1019,18 +1019,21 @@ static int32_t __stdcall RENDERER_GLIDE_DrawDebugChar(int32_t nPosX, int32_t nPo
     if (nPosX < 0) {
       return gaGlideDebugFontCharWidths[byChar];
     }
-    if ((uint8_t)(byChar - 0x20U) <= 0x5f) {
+    if ((uint8_t)(byChar - 0x20) <= 0x5f) {
+      const int nRight = nPosX + 8;
+      const int nBottom = nPosY + 0x10;
       gaGlideDebugFontVertices[0].fX = (float)nPosX;
       gaGlideDebugFontVertices[0].fY = (float)nPosY;
-      gaGlideDebugFontVertices[1].fY = (float)(nPosY + 0x10);
-      gaGlideDebugFontVertices[2].fX = (float)(nPosX + 8);
-      gaGlideDebugFontVertices[1].fX = gaGlideDebugFontVertices[0].fX;
-      gaGlideDebugFontVertices[2].fY = gaGlideDebugFontVertices[1].fY;
-      gaGlideDebugFontVertices[3].fX = gaGlideDebugFontVertices[2].fX;
-      gaGlideDebugFontVertices[3].fY = gaGlideDebugFontVertices[0].fY;
-      (*GLIDEDLL_grTexSource_16)(gnGlideDebugFontTMU, gaGlideDebugFontTexStartAddrs[(char)(byChar - 0x20)], 3, &gTexInfoDebugFontGlide);
-      (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideDebugFontVertices, 0x1c);
-      return gaGlideDebugFontCharWidths[(char)(byChar - 0x20)];
+      gaGlideDebugFontVertices[1].fX = (float)nPosX;
+      gaGlideDebugFontVertices[1].fY = (float)nBottom;
+      gaGlideDebugFontVertices[2].fX = (float)nRight;
+      gaGlideDebugFontVertices[2].fY = (float)nBottom;
+      gaGlideDebugFontVertices[3].fX = (float)nRight;
+      gaGlideDebugFontVertices[3].fY = (float)nPosY;
+      byChar -= 0x20;
+      (*GLIDEDLL_grTexSource_16)(gnGlideDebugFontTMU, gaGlideDebugFontTexStartAddrs[byChar], 3, &gTexInfoDebugFontGlide);
+      (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideDebugFontVertices, sizeof(D2GlideVertexStrc));
+      return gaGlideDebugFontCharWidths[byChar];
     }
 
     return gaGlideDebugFontCharWidths[0];

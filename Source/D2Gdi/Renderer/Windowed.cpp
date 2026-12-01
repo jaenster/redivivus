@@ -535,61 +535,52 @@ void __fastcall RENDERER_WINDOWED_DrawPixel(int nPosX, int nPosY, BYTE byColor) 
 }
 
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha) {
-    int nSteps;
-    int nDy = nXEnd - nXStart;
-    int nError = nYEnd - nYStart;
-    if (nDy < 0) {
-      nXEnd = -1;
-      nDy = -nDy;
+    int nX = nXStart;
+    int nY = nYStart;
+    int nDeltaX = nXEnd - nXStart;
+    int nDeltaY = nYEnd - nYStart;
+    int nStepX;
+    int nStepY;
+    if (nDeltaX < 0) {
+      nStepX = -1;
+      nDeltaX = -nDeltaX;
     } else {
-      nXEnd = 1;
+      nStepX = 1;
     }
-    if (nError < 0) {
-      nError = -nError;
-      nYEnd = -1;
+    if (nDeltaY < 0) {
+      nStepY = -1;
+      nDeltaY = -nDeltaY;
     } else {
-      nYEnd = 1;
+      nStepY = 1;
     }
     if (nXStart >= 0 && nXStart < RENDERER_nWindowWidth && nYStart >= 0 && nYStart < RENDERER_nWindowHeight) {
-      gpRenderBackBufferBits[nXStart + RENDERER_nWindowWidth * nYStart] = dwColor;
-    }
+          gpRenderBackBufferBits[RENDERER_nWindowWidth * nYStart + nXStart] = dwColor;
+        }
 
-    int nDx = 0;
-    if (nDy < nError) {
-      nSteps = nError;
-      if (nError > 0) {
-        do {
-          nYStart += nYEnd;
-          nDx += nDy;
-          if (nDx > nError) {
-            nXStart += nXEnd;
-            nDx -= nError;
-          }
-          if (nXStart >= 0 && nXStart < RENDERER_nWindowWidth && nYStart >= 0 && nYStart < RENDERER_nWindowHeight) {
-            gpRenderBackBufferBits[nXStart + RENDERER_nWindowWidth * nYStart] = dwColor;
-          }
-
-          nSteps--;
-        } while (nSteps);
-
-        return;
+    int nError = 0;
+    if (nDeltaX < nDeltaY) {
+      for (int i = 0; i < nDeltaY; ++i) {
+        nY += nStepY;
+        nError += nDeltaX;
+        if (nError > nDeltaY) {
+          nX += nStepX;
+          nError -= nDeltaY;
+        }
+        if (nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight) {
+          gpRenderBackBufferBits[RENDERER_nWindowWidth * nY + nX] = dwColor;
+        }
       }
     } else {
-      nSteps = nDy;
-      if (nDy > 0) {
-        do {
-          nXStart += nXEnd;
-          nDx += nError;
-          if (nDx > nDy) {
-            nYStart += nYEnd;
-            nDx -= nDy;
-          }
-          if (nXStart >= 0 && nXStart < RENDERER_nWindowWidth && nYStart >= 0 && nYStart < RENDERER_nWindowHeight) {
-            gpRenderBackBufferBits[nXStart + RENDERER_nWindowWidth * nYStart] = dwColor;
-          }
-
-          nSteps--;
-        } while (nSteps);
+      for (int i = 0; i < nDeltaX; ++i) {
+        nX += nStepX;
+        nError += nDeltaY;
+        if (nError > nDeltaX) {
+          nY += nStepY;
+          nError -= nDeltaX;
+        }
+        if (nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight) {
+          gpRenderBackBufferBits[RENDERER_nWindowWidth * nY + nX] = dwColor;
+        }
       }
     }
 }
