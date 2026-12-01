@@ -697,14 +697,14 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
 
     RENDERER_D3D_CalculateTextureSize(&aSpriteInfo);
     uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
-    int32_t nUploadMode = 2;
-    if (nDrawMode != 7) {
-      nUploadMode = 1;
-    }
-
-    int32_t bUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, pPalette, 0, nUploadMode);
-    if (bUploaded) {
-      RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
+    if (nDrawMode == 7) {
+      if (RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, pPalette, 0, 2)) {
+        RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
+      }
+    } else {
+      if (RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, pPalette, 0, 1)) {
+        RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
+      }
     }
 
     return 1;
