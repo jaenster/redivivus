@@ -15821,7 +15821,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "SMEM_ComputePageSize": EngineFunction<(this: void) => void>;
     readonly "SMEM_DestroyHeap": EngineFunction<(this: void, ppHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMEM_FatalError": EngineFunction<(this: void, nErrorCode: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => void>;
-    readonly "SMEM_FillBlockHeaderAndSignatures": EngineFunction<(this: void, byFlags: number, nExtraBytes: number, nHeap: P<T, "D2FogHeapDescStrc"> | undefined, pwHeader: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nBlockSize: number) => void>;
+    readonly "SMEM_FillBlockHeaderAndSignatures": EngineFunction<(this: void, nHeap: P<T, "D2FogHeapDescStrc"> | undefined, pwHeader: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nBlockSize: number, nExtraBytes: number, byFlags: number) => void>;
     readonly "SMEM_FreeEmptyHeaps": EngineFunction<(this: void) => void>;
     readonly "SMEM_FreeHeap": EngineFunction<(this: void, ppListHead: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_FreeHeapBlock": EngineFunction<(this: void, pwBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
@@ -15836,7 +15836,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "SMemAlloc": EngineFunction<(this: void, nSize: number, szFile: P<T, "char"> | undefined, nLine: number, nFlags: number) => P<T, "void"> | undefined>;
     readonly "SMemCalculateAllocationLayout": EngineFunction<(this: void, nSize: number, pnOutProtected: P<T, "int"> | undefined, pnOutTotalSize: P<T, "int"> | undefined, pnOutPadding: P<T, "int"> | undefined, pnOutDebug: P<T, "int"> | undefined) => void>;
     readonly "SMemCmp": EngineFunction<(this: void, pLeft: P<T, "uint8_t"> | undefined, pRight: P<T, "uint8_t"> | undefined, nLength: number) => number>;
-    readonly "SMemCoalesceFreeBlocks": EngineFunction<(this: void, pnUsedSize: P<T, "int"> | undefined, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, pnFreeTotal: P<T, "int"> | undefined) => void>;
+    readonly "SMemCoalesceFreeBlocks": EngineFunction<(this: void, pnFreeTotal: P<T, "int"> | undefined, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, pnUsedSize: P<T, "int"> | undefined) => void>;
     readonly "SMemCopy": EngineFunction<(this: void, _Dst: P<T, "void"> | undefined, _Src: P<T, "void"> | undefined, _Size: number) => void>;
     readonly "SMemDestroy": EngineFunction<(this: void) => number>;
     readonly "SMemDumpState": EngineFunction<(this: void, pfnCallback: P<T, "pfnSMemDumpCallback"> | undefined, dwCallbackArg: number) => number>;

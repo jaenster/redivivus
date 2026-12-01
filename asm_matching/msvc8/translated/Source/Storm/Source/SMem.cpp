@@ -313,7 +313,7 @@ void __stdcall SMEM_ComputePageSize() {
     }
 }
 
-static void __stdcall SMEM_FillBlockHeaderAndSignatures(uint8_t byFlags, int32_t nExtraBytes, D2FogHeapDescStrc * nHeap, D2FogHeapBlockHdrStrc * pwHeader, int32_t nBlockSize) {
+static void __stdcall SMEM_FillBlockHeaderAndSignatures(D2FogHeapDescStrc * nHeap, D2FogHeapBlockHdrStrc * pwHeader, int32_t nBlockSize, int32_t nExtraBytes, uint8_t byFlags) {
     pwHeader->wBlockSize = (uint16_t)nBlockSize;
     pwHeader->byPadding = (uint8_t)nExtraBytes;
     pwHeader->byFlags = byFlags;
@@ -441,7 +441,7 @@ static void __stdcall SMEM_SatisfyFreeRequest(void * pObject, D2FogHeapDescStrc 
     SMEM_FreeHeapBlock(pBlock, pHeap);
 }
 
-static void __stdcall SMemCoalesceFreeBlocks(int * pnUsedSize, D2FogHeapBlockHdrStrc * pBlock, D2FogHeapDescStrc * pHeap, int * pnFreeTotal) {
+static void __stdcall SMemCoalesceFreeBlocks(int * pnFreeTotal, D2FogHeapDescStrc * pHeap, D2FogHeapBlockHdrStrc * pBlock, int * pnUsedSize) {
     int nUsedSizeSnap = *pnUsedSize;
     D2FogHeapBlockHdrStrc* nBlockEnd = (D2FogHeapBlockHdrStrc*)((intptr_t)&pBlock->wBlockSize + (uint32_t)pBlock->wBlockSize);
     uint32_t nFreeSize = (uint32_t)pBlock->wBlockSize - nUsedSizeSnap;
@@ -658,90 +658,61 @@ void __stdcall SMEM_FreeEmptyHeaps() {
 
 // Grow, shrink or merge a heap block in place. The heap descriptor arrives in EAX.
 static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int32_t nOldSize, uint32_t nNewSize, D2FogHeapDescStrc * pHeap) {
-    D2FogHeapDescStrc* pHeapSplitVarnode = pHeap; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-    BOOL BVar1;
-    D2FogHeapBlockHdrStrc* pNextBlock;
-    int nDelta;
-    uint32_t nAccum;
     int nLayoutFlag;
-    uint32_t nMergedSize;
-    SMemReallocInPlace_Slotm10 uSlot10;
+    int nLayoutHigh;
     uint32_t nTotalSize;
     int nUsedSize;
-    SMemCalculateAllocationLayout(nNewSize, &uSlot10.nLayoutHigh, (int*)&nTotalSize, &nUsedSize, &nLayoutFlag);
-    if (nTotalSize > 0xffff) {
+    SMemCalculateAllocationLayout(nNewSize, &nLayoutHigh, (int*)&nTotalSize, &nUsedSize, &nLayoutFlag);
+    if (nTotalSize > 0xffff || nLayoutHigh) {
       return 0;
     }
-    if (uSlot10.nLayoutHigh) {
-      return 0;
-    }
-
-    uint32_t nCurSize = (uint32_t)pBlock->wBlockSize;
-    if (nTotalSize <= nCurSize) {
-      nDelta = nCurSize - nTotalSize;
-      nTotalSize += nDelta;
-      nUsedSize += nDelta;
+    if (nTotalSize <= pBlock->wBlockSize) {
+      uint32_t nExtra = pBlock->wBlockSize - nTotalSize;
+      nTotalSize += nExtra;
+      nUsedSize += nExtra;
     } else {
-      uint32_t nNeeded;
-      nNeeded = nTotalSize - nCurSize;
-      uSlot10.pGrowEndBlock = (D2FogHeapBlockHdrStrc*)((intptr_t)&pBlock->wBlockSize + nTotalSize);
-      nAccum = 0;
-      pNextBlock = (D2FogHeapBlockHdrStrc*)((intptr_t)&pBlock->wBlockSize + nCurSize);
-      if (!nNeeded) {
-        nMergedSize = nNeeded;
-      } else {
-        do {
-          if ((void*)pNextBlock == pHeap->pWriteCursor) {
-            break;
-          }
-          if (!(pNextBlock->byFlags & 2)) {
-            return 0;
-          }
-
-          nAccum += pNextBlock->wBlockSize;
-          pNextBlock = (D2FogHeapBlockHdrStrc*)((intptr_t)&pNextBlock->wBlockSize + (uint32_t)pNextBlock->wBlockSize);
-        } while (nAccum < nNeeded);
-
-        nMergedSize = nAccum;
-        if (nAccum <= nNeeded) {
-          nMergedSize = nNeeded;
+      uint32_t nNeeded = nTotalSize - pBlock->wBlockSize;
+      D2FogHeapBlockHdrStrc* pGrowEnd = (D2FogHeapBlockHdrStrc*)((char*)pBlock + nTotalSize);
+      uint32_t nFound = 0;
+      D2FogHeapBlockHdrStrc* pNextBlock = (D2FogHeapBlockHdrStrc*)((char*)pBlock + pBlock->wBlockSize);
+      while (nFound < nNeeded) {
+        if ((void*)pNextBlock == pHeap->pWriteCursor) {
+          break;
         }
+        if (!(pNextBlock->byFlags & 2)) {
+          return 0;
+        }
+        nFound += pNextBlock->wBlockSize;
+        pNextBlock = (D2FogHeapBlockHdrStrc*)((char*)pNextBlock + pNextBlock->wBlockSize);
       }
-
-      nMergedSize = nCurSize + nMergedSize;
+      uint32_t nMergedSize = pBlock->wBlockSize + (nFound > nNeeded ? nFound : nNeeded);
       if (nMergedSize > 0xffff) {
         return 0;
       }
-      if (nAccum < nNeeded) {
-        nCurSize = (uint32_t)((intptr_t)uSlot10.pGrowEndBlock - (intptr_t)pHeap);
-        if (nCurSize > pHeap->nCommitted) {
-          if (nCurSize > pHeap->nReserved) {
+      if (nFound < nNeeded) {
+        uint32_t nEnd = (uint32_t)((char*)pGrowEnd - (char*)pHeap);
+        if (nEnd > pHeap->nCommitted) {
+          if (nEnd > pHeap->nReserved) {
             return 0;
           }
-
-          BVar1 = SMEM_GrowCommitSize(nCurSize, pHeap);
-          if (!BVar1) {
+          if (!SMEM_GrowCommitSize(nEnd, pHeap)) {
             return 0;
           }
         }
-
-        pHeap->pWriteCursor = uSlot10.pGrowEndBlock;
+        pHeap->pWriteCursor = pGrowEnd;
       }
-
       pBlock->wBlockSize = (uint16_t)nMergedSize;
-      SMemCoalesceFreeBlocks((int*)&nTotalSize, pBlock, pHeap, &nUsedSize);
+      SMemCoalesceFreeBlocks(&nUsedSize, pHeap, pBlock, (int*)&nTotalSize);
       pBlock->wBlockSize = (uint16_t)nTotalSize;
-      if ((void*)uSlot10.pGrowEndBlock != pHeap->pWriteCursor) {
-        uSlot10.pGrowEndBlock->byFlags &= 0xef;
-        if (uSlot10.pGrowEndBlock->byFlags & 2 && pHeap->nFragCount) {
+      if ((void*)pGrowEnd != pHeap->pWriteCursor) {
+        pGrowEnd->byFlags &= 0xef;
+        if (pGrowEnd->byFlags & 2 && pHeap->nFragCount) {
           pHeap->nFragCount--;
         }
       }
-
       SMEM_CombineFreeBlocks(pHeap);
     }
-
-    SMEM_FillBlockHeaderAndSignatures(pBlock->byFlags & 0xfe | nLayoutFlag != 0, nUsedSize, pHeap, pBlock, nTotalSize);
+    SMEM_FillBlockHeaderAndSignatures(pHeap, pBlock, nTotalSize, nUsedSize, pBlock->byFlags & 0xfe | nLayoutFlag != 0);
     pHeap->nBytesInUse += nNewSize - nOldSize;
     return 1;
 }
@@ -753,8 +724,8 @@ static void __stdcall SMemShrinkBlock(D2FogHeapBlockHdrStrc * pBlock, int32_t nO
     int32_t nUsedSize;
     SMemCalculateAllocationLayout(nNewSize, &nLayoutHigh, &nTotalSize, &nUsedSize, &nLayoutFlag);
     uint8_t byHeaderFlags = pBlock->byFlags & 0xfe | nLayoutFlag != 0;
-    SMemCoalesceFreeBlocks(&nTotalSize, pBlock, pHeap, &nUsedSize);
-    SMEM_FillBlockHeaderAndSignatures(byHeaderFlags, nUsedSize, pHeap, pBlock, nTotalSize);
+    SMemCoalesceFreeBlocks(&nUsedSize, pHeap, pBlock, &nTotalSize);
+    SMEM_FillBlockHeaderAndSignatures(pHeap, pBlock, nTotalSize, nUsedSize, byHeaderFlags);
     pHeap->nBytesInUse += nNewSize - nOldSize;
 }
 
@@ -1359,7 +1330,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFla
         pHeap->nFragCount--;
       }
 
-      SMemCoalesceFreeBlocks((int*)&nTotalSize, pAllocBlock, pHeap, &nUsedSize);
+      SMemCoalesceFreeBlocks(&nUsedSize, pHeap, pAllocBlock, (int*)&nTotalSize);
     } else {
       void** ppWriteCursor = &pHeap->pWriteCursor;
       uint32_t nNeededTotal = (char*)*ppWriteCursor - (char*)pHeap + nTotalSize;
@@ -1386,7 +1357,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFla
 
     pHeap->nBytesInUse += nSize;
     pHeap->nAllocCount++;
-    SMEM_FillBlockHeaderAndSignatures((bPrevFree ? 0x10U : 0) | (nIsLargeAlloc ? 4U : 0) | (nLayoutHigh != 0) | byFlags, nUsedSize, pHeap, pAllocBlock, nTotalSize);
+    SMEM_FillBlockHeaderAndSignatures(pHeap, pAllocBlock, nTotalSize, nUsedSize, (bPrevFree ? 0x10U : 0) | (nIsLargeAlloc ? 4U : 0) | (nLayoutHigh != 0) | byFlags);
     if (nIsLargeAlloc) {
       uint32_t nPageSize = g_SMemPageSize;
       *(D2FogLargeBlockHdrStrc**)(pAllocBlock + 1) = nullptr;
