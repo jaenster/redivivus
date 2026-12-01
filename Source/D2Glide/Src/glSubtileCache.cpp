@@ -86,6 +86,18 @@ static void GLSUBTILE_AppendNodeToTail(GlSubtileCacheStrc * pCache, GlSubtileCac
     pCache->pActiveTail = pNode;
 }
 
+// Appends a node to the tail of the free list. Unreferenced in 1.14d.
+static void GLSUBTILE_AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
+    if (!pCache->pFreeHead) {
+      pCache->pFreeHead = pNode;
+    } else {
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+    }
+
+    pCache->pFreeTail = pNode;
+}
+
 // Removes and returns the head node from active LRU list (least-recently-used).
 GlSubtileCacheNodeStrc * __fastcall GLSUBTILE_RemoveNodeFromHead(GlSubtileCacheNodeStrc * dwParam, GlSubtileCacheStrc * pCache) {
     GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
@@ -104,6 +116,26 @@ GlSubtileCacheNodeStrc * __fastcall GLSUBTILE_RemoveNodeFromHead(GlSubtileCacheN
     pHeadNode->pNext = 0;
     pHeadNode->pPrev = 0;
     return pHeadNode;
+}
+
+// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
+static GlSubtileCacheNodeStrc * GLSUBTILE_PopFreeHead(GlSubtileCacheStrc * pCache) {
+    GlSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return nullptr;
+    }
+
+    GlSubtileCacheNodeStrc* pNext = pNode->pNext;
+    pCache->pFreeHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pCache->pFreeTail = nullptr;
+    }
+
+    pNode->pNext = nullptr;
+    pNode->pPrev = nullptr;
+    return pNode;
 }
 
 // Removes a subtile cache node from the active LRU list by index. Returns pointer to removed node.
@@ -300,4 +332,6 @@ int __fastcall GLSUBTILE_EnsureCapacity(GlSubtileCacheStrc * pCache) {
     return nNodeIndex;
 }
 
+static void * keep_0050ef60 = (0 ? (GLSUBTILE_AppendNodeToFreeTail(*(GlSubtileCacheStrc * *)0, *(GlSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050efb0 = (0 ? (GLSUBTILE_PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glSubtileCache

@@ -95,6 +95,18 @@ static void __fastcall D3DSUBTILE_InsertNodeAtTail(D3DSubtileCacheNodeStrc * pNo
     pCache->pUsedTail = pNode;
 }
 
+// Appends a node to the tail of the free list. Unreferenced in 1.14d.
+static void D3DSUBTILE_AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSubtileCacheNodeStrc * pNode) {
+    if (!pCache->pFreeHead) {
+      pCache->pFreeHead = pNode;
+    } else {
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+    }
+
+    pCache->pFreeTail = pNode;
+}
+
 D3DSubtileCacheNodeStrc * __fastcall D3DSUBTILE_RemoveNodeByIndex(D3DSubtileCacheStrc * pCache, int nIndex) {
     D3DSubtileCacheNodeStrc* pNextNode;
     D3DSubtileCacheNodeStrc* pUsedHead = pCache->pUsedHead;
@@ -357,4 +369,5 @@ int32_t __fastcall D3DSUBTILE_EnsureAvailableNode(D3DSubtileCacheStrc * pCache) 
     return nAllocResult;
 }
 
+static void * keep_006bab50 = (0 ? (D3DSUBTILE_AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dSubtileCache

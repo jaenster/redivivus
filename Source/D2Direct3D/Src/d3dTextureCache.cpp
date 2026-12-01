@@ -94,6 +94,38 @@ static void __fastcall D3DTEXCACHE_InsertNodeAtTail(D3DTextureCacheNodeStrc * pN
     pCache->pUsedTail = pNode;
 }
 
+// Appends a node to the tail of the free list. Unreferenced in 1.14d.
+static void D3DTEXCACHE_AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNodeStrc * pNode) {
+    if (!pCache->pFreeHead) {
+      pCache->pFreeHead = pNode;
+    } else {
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+    }
+
+    pCache->pFreeTail = pNode;
+}
+
+// Unlinks and returns the head of the used list, or NULL when it is empty. Unreferenced in 1.14d.
+static D3DTextureCacheNodeStrc * D3DTEXCACHE_PopUsedHead(D3DTextureCacheStrc * pCache) {
+    D3DTextureCacheNodeStrc* pNode = pCache->pUsedHead;
+    if (!pNode) {
+      return nullptr;
+    }
+
+    D3DTextureCacheNodeStrc* pNext = pNode->pNext;
+    pCache->pUsedHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pCache->pUsedTail = nullptr;
+    }
+
+    pNode->pNext = nullptr;
+    pNode->pPrev = nullptr;
+    return pNode;
+}
+
 D3DTextureCacheNodeStrc * __fastcall D3DTEXCACHE_RemoveNodeByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
     D3DTextureCacheNodeStrc* pNextNode;
     D3DTextureCacheNodeStrc* pUsedHead = pCache->pUsedHead;
@@ -318,4 +350,6 @@ int32_t __fastcall D3DTEXCACHE_EnsureAvailableNode(D3DTextureCacheStrc * pCache)
     return bAllocated;
 }
 
+static void * keep_006ba5e0 = (0 ? (D3DTEXCACHE_AppendNodeToFreeTail(*(D3DTextureCacheStrc * *)0, *(D3DTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006ba600 = (0 ? (D3DTEXCACHE_PopUsedHead(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dTextureCache
