@@ -62,190 +62,155 @@ static BOOL __fastcall SBMP_DecodeTGAPalette(D2TgaHeaderStrc * pHeader, uint8_t 
 }
 
 // Decodes TGA pixel data into output buffer. Handles both uncompressed (type 1/2) and RLE-compressed (type 9/10) formats. Supports horizontal/vertical flipping via image descriptor flags. Processes raw runs and repeat runs for RLE.
-static BOOL __fastcall SBMP_DecodeTGAPixels(uint8_t * pSrcData, uint8_t * pTgaHeader, int nSrcDataSize, uint8_t * pDstPixels, int nMaxBytes) {
-    int nPixelCount;
-    uint8_t* pSrcEnd;
-    int nRunCount;
-    uint8_t* nColRemaining;
-    int32_t pRLECur;
-    int nRowStride;
-    uint8_t byPacketHeader;
-    int nPixelsLeftInRow;
-    uint8_t* pSrcDataEnd;
-    int32_t nWidth = (int32_t)((D2TgaHeaderStrc*)pTgaHeader)->wWidth;
-    int nBytesPerPixelStored = (int)(pTgaHeader[0x10] + 7) >> 3;
-    size_t nTotalPixelBytes = nBytesPerPixelStored * (uint32_t)((D2TgaHeaderStrc*)pTgaHeader)->wHeight * nWidth;
-    size_t nBytesToProcess = nMaxBytes;
-    if (nMaxBytes >= (int)nTotalPixelBytes) {
-      nBytesToProcess = nTotalPixelBytes;
+static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t * pSrcData, int nSrcDataSize, uint8_t * pDstPixels, int nMaxBytes) {
+    int nWidth = pHeader->wWidth;
+    int nBytesPerPixel = (pHeader->byPixelDepth + 7) / 8;
+    int nImageSize = nBytesPerPixel * pHeader->wHeight * nWidth;
+    int nSize = nMaxBytes;
+    if (nSize >= nImageSize) {
+      nSize = nImageSize;
     }
 
-    uint8_t byDescriptor = pTgaHeader[0x11] >> 4;
-    uint8_t bFlipH = byDescriptor & 1;
-    bFlipH = byDescriptor & 1;
-    int nHStep = nBytesPerPixelStored;
-    if (bFlipH) {
-      nHStep = -nBytesPerPixelStored;
+    uint8_t byDescriptor = pHeader->byImageDescriptor;
+    int nStepX = nBytesPerPixel;
+    uint8_t bRightToLeft = (byDescriptor >> 4) & 1;
+    if (bRightToLeft) {
+      nStepX = -nStepX;
     }
 
-    uint8_t bFlipV = pTgaHeader[0x11] >> 5 & 1;
-    if (bFlipV) {
-      nRowStride = (nBytesPerPixelStored - nHStep) * nWidth;
+    uint8_t bTopToBottom = (byDescriptor >> 5) & 1;
+    int nRowStep;
+    if (bTopToBottom) {
+      nRowStep = (nBytesPerPixel - nStepX) * nWidth;
     } else {
-      nRowStride = -((nHStep + nBytesPerPixelStored) * nWidth);
-    }
-    if (bFlipH) {
-      pDstPixels += (nWidth - 1) * nBytesPerPixelStored;
-    }
-    if (!bFlipV) {
-      pDstPixels += (((D2TgaHeaderStrc*)pTgaHeader)->wHeight - 1) * nBytesPerPixelStored * nWidth;
+      nRowStep = -((nStepX + nBytesPerPixel) * nWidth);
     }
 
-    switch (pTgaHeader[2]) {
+    uint8_t* pOut = pDstPixels;
+    if (bRightToLeft) {
+      pOut = pDstPixels + (nWidth - 1) * nBytesPerPixel;
+    }
+    if (!bTopToBottom) {
+      pOut += (pHeader->wHeight - 1) * nBytesPerPixel * nWidth;
+    }
+
+    switch (pHeader->byImageType) {
       case 1:
-
-      case 2:
-        if (nSrcDataSize >= (int)nBytesToProcess) {
-          if (!bFlipH && bFlipV) {
-            SMem::SMemCopy(pDstPixels, pSrcData, nBytesToProcess);
-            return 1;
-          }
-
-          nPixelCount = (int)nBytesToProcess / nBytesPerPixelStored;
-          pRLECur = nWidth;
-          if (!nPixelCount) {
-            return 1;
-          }
-
-          do {
-            nPixelCount--;
-            switch (nBytesPerPixelStored) {
-              case 4:
-                *(uint32_t*)pDstPixels = *(uint32_t*)pSrcData;
-              break;
-              case 3:
-                pDstPixels[2] = pSrcData[2];
-              case 2:
-                pDstPixels[1] = pSrcData[1];
-              case 1:
-                *pDstPixels = *pSrcData;
-              break;
-            }
-
-            pDstPixels += nHStep;
-            nRunCount = pRLECur - 1;
-            if (!(pRLECur - 1)) {
-              pDstPixels += nRowStride;
-              nRunCount = nWidth;
-            }
-
-            pSrcData += nBytesPerPixelStored;
-            pRLECur = nRunCount;
-          } while (nPixelCount);
-
-          return 1;
-        }
-      break;
-      case 9:
-
-      case 10:
-        nPixelCount = (int)nBytesToProcess / nBytesPerPixelStored;
-      pSrcDataEnd = pSrcData + nSrcDataSize;
-      nPixelsLeftInRow = nWidth;
-      do {
-        while (true) {
-          pSrcEnd = pSrcData;
-          if (!nPixelCount || pSrcEnd >= pSrcDataEnd) {
-            return 1;
-          }
-
-          byPacketHeader = *pSrcEnd;
-          nColRemaining = pSrcEnd + 1;
-          if (byPacketHeader & 0x80) {
-            break;
-          }
-
-          nRunCount = byPacketHeader + 1;
-          if (nRunCount >= nPixelCount) {
-            nRunCount = nPixelCount;
-          }
-
-          nPixelCount -= nRunCount;
-          if (nColRemaining + nRunCount * nBytesPerPixelStored > pSrcDataEnd) {
-            return 0;
-          }
-
-          while (true) {
-            pSrcData = nColRemaining;
-            if (!nRunCount) {
-              break;
-            }
-
-            nRunCount--;
-            switch (nBytesPerPixelStored) {
-              case 4:
-                *(uint32_t*)pDstPixels = *(uint32_t*)nColRemaining;
-              break;
-              case 3:
-                pDstPixels[2] = nColRemaining[2];
-              case 2:
-                pDstPixels[1] = nColRemaining[1];
-              case 1:
-                *pDstPixels = *nColRemaining;
-              break;
-            }
-
-            pSrcEnd = pDstPixels + nHStep;
-            int nNextLeft = nPixelsLeftInRow - 1;
-            if (!nNextLeft) {
-              pSrcEnd += nRowStride;
-              nNextLeft = nWidth;
-            }
-
-            nColRemaining += nBytesPerPixelStored;
-            nPixelsLeftInRow = nNextLeft;
-            pDstPixels = pSrcEnd;
-          }
-        }
-
-        nRunCount = (byPacketHeader & 0x7f) + 1;
-        if (nRunCount >= nPixelCount) {
-          nRunCount = nPixelCount;
-        }
-
-        nPixelCount -= nRunCount;
-        if (nColRemaining + nBytesPerPixelStored > pSrcDataEnd) {
+      case 2: {
+        if (nSrcDataSize < nSize) {
           return 0;
         }
+        if (!bRightToLeft && bTopToBottom) {
+          SMem::SMemCopy(pOut, pSrcData, nSize);
+          return 1;
+        }
 
-        while (true) {
-          pSrcData = nColRemaining + nBytesPerPixelStored;
-          if (!nRunCount) {
-            break;
-          }
-
-          nRunCount--;
-          switch (nBytesPerPixelStored) {
+        int nCount = nSize / nBytesPerPixel;
+        int nColumn = nWidth;
+        while (nCount--) {
+          switch (nBytesPerPixel) {
             case 4:
-              *(uint32_t*)pDstPixels = *(uint32_t*)nColRemaining;
-            break;
+              *(uint32_t*)pOut = *(uint32_t*)pSrcData;
+              break;
             case 3:
-              pDstPixels[2] = pSrcEnd[3];
+              pOut[2] = pSrcData[2];
             case 2:
-              pDstPixels[1] = pSrcEnd[2];
+              pOut[1] = pSrcData[1];
             case 1:
-              *pDstPixels = *nColRemaining;
-            break;
+              pOut[0] = pSrcData[0];
           }
 
-          pDstPixels += nHStep;
-          nPixelsLeftInRow--;
-          if (!nPixelsLeftInRow) {
-            pDstPixels += nRowStride;
-            nPixelsLeftInRow = nWidth;
+          pOut += nStepX;
+          if (!--nColumn) {
+            nColumn = nWidth;
+            pOut += nRowStep;
+          }
+
+          pSrcData += nBytesPerPixel;
+        }
+
+        return 1;
+      }
+      case 9:
+      case 10: {
+        int nPixels = nSize / nBytesPerPixel;
+        int nColumn = nWidth;
+        uint8_t* pSrcEnd = pSrcData + nSrcDataSize;
+        while (nPixels) {
+          if (pSrcData >= pSrcEnd) {
+            return 1;
+          }
+
+          int nRun = *pSrcData++;
+          if (nRun & 0x80) {
+            nRun = (nRun & 0x7f) + 1;
+            if (nRun >= nPixels) {
+              nRun = nPixels;
+            }
+
+            nPixels -= nRun;
+            if (pSrcData + nBytesPerPixel > pSrcEnd) {
+              return 0;
+            }
+
+            while (nRun--) {
+              switch (nBytesPerPixel) {
+                case 4:
+                  *(uint32_t*)pOut = *(uint32_t*)pSrcData;
+                  break;
+                case 3:
+                  pOut[2] = pSrcData[2];
+                case 2:
+                  pOut[1] = pSrcData[1];
+                case 1:
+                  pOut[0] = pSrcData[0];
+              }
+
+              pOut += nStepX;
+              if (!--nColumn) {
+                nColumn = nWidth;
+                pOut += nRowStep;
+              }
+            }
+
+            pSrcData += nBytesPerPixel;
+          } else {
+            nRun = nRun + 1;
+            if (nRun >= nPixels) {
+              nRun = nPixels;
+            }
+
+            nPixels -= nRun;
+            if (pSrcData + nRun * nBytesPerPixel > pSrcEnd) {
+              return 0;
+            }
+
+            while (nRun--) {
+              switch (nBytesPerPixel) {
+                case 4:
+                  *(uint32_t*)pOut = *(uint32_t*)pSrcData;
+                  break;
+                case 3:
+                  pOut[2] = pSrcData[2];
+                case 2:
+                  pOut[1] = pSrcData[1];
+                case 1:
+                  pOut[0] = pSrcData[0];
+              }
+
+              pOut += nStepX;
+              if (!--nColumn) {
+                nColumn = nWidth;
+                pOut += nRowStep;
+              }
+
+              pSrcData += nBytesPerPixel;
+            }
           }
         }
-      } while (true);
+
+        return 1;
+      }
     }
 
     return 0;
@@ -314,7 +279,7 @@ static int __fastcall SBMP_DecodeTgaFile(D2MPQFileStrc * hFile, uint32_t * pWidt
         nPaletteDataSize = dwFileSize + (-0x12 - (uint32_t)sTgaHeader.byIdLength - nPaletteDataSize);
         pSrcData = (uint8_t*)SMem::SMemAlloc(nPaletteDataSize, ".\\SOURCE\\SBMP.CPP", 0x116, 0);
         SFile::SFileReadFile(hFile, pSrcData, nPaletteDataSize, nullptr, (LPOVERLAPPED)0x0);
-        BVar1 = SBMP_DecodeTGAPixels(pSrcData, &sTgaHeader.byIdLength, nPaletteDataSize, pPixelsOut, nMaxPixelBytes);
+        BVar1 = SBMP_DecodeTGAPixels(&sTgaHeader, pSrcData, nPaletteDataSize, pPixelsOut, nMaxPixelBytes);
         if (!BVar1) {
           SMem::SMemFree(pSrcData, ".\\SOURCE\\SBMP.CPP", 0x11d, 0);
           return 0;
@@ -376,7 +341,7 @@ static int __stdcall SBMP_LoadFromMemory(uint8_t * pData, uint32_t dataSize, uin
       return 1;
     }
 
-    bPaletteDecoded = SBMP_DecodeTGAPixels(pData + (uint32_t)*pData + nColorMapSize + 0x12, pData, (int)(pData - (pData + (uint32_t)*pData + nColorMapSize + 0x12) + dataSize), pixels, nMaxPixelBytes);
+    bPaletteDecoded = SBMP_DecodeTGAPixels((D2TgaHeaderStrc*)pData, pData + (uint32_t)*pData + nColorMapSize + 0x12, (int)(pData - (pData + (uint32_t)*pData + nColorMapSize + 0x12) + dataSize), pixels, nMaxPixelBytes);
     if (bPaletteDecoded) {
       return 1;
     }
