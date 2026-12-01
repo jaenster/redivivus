@@ -38,7 +38,7 @@ export default defineMod({
                 log(`raw-inspect: unit type ${unit.eUnitType} class ${unit.nClassId} id ${unit.nUnitGUID} act ${unit.nAct} ${where}, `
                     + `casting skill ${skill} level ${level}; its ${levels.length} skills' hard points: ${levels.join(" ")}`);
             }
-            next(game, unit, skill, level);
+            return next(game, unit, skill, level);
         });
         log("raw-inspect: CalculateManaUse overridden in the raw tier");
     },

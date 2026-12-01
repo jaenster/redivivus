@@ -17,13 +17,14 @@ export default defineMod({
         engine.D2Game.SKILLS.SkillsServer.CalculateManaUse.override((next, game, unit, skill, level) => {
             if (unit === undefined || !unit.valid) return next(game, unit, skill, level);
             const before = unit.getStat(StatId.Mana);
-            next(game, unit, skill, level);
+            const paid = next(game, unit, skill, level);
             const spent = before - unit.getStat(StatId.Mana);
             if (spent > 0) unit.addStat(StatId.Mana, spent / 2);
             if (logged < LOG_CASTS) {
                 logged++;
                 log(`cheap-mana: skill ${skill} level ${level} took ${spent} mana, ${spent / 2} given back`);
             }
+            return paid;
         });
         log("cheap-mana: CalculateManaUse overridden");
     },
