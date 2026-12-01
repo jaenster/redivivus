@@ -243,8 +243,16 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -3227,53 +3235,31 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 
 // 1.14d mac: 000f5938
 int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
-    uint32_t bCanInteract;
-    int32_t nMaxHp;
-    bool bIsInteractable;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return 0;
-    }
-
-    int nHpPercent;
-    nHpPercent = UNIT::CUnit::IsActive(pUnit);
-    if (nHpPercent) {
-      return 0;
-    }
-    if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit)) {
-      D2UnitStrc* pPlayerUnit_lcl;
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      bCanInteract = UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pUnit);
-      if (bCanInteract) {
-        bIsInteractable = true;
-        goto compute_hp_bar_value;
-      }
-    }
-
-    bIsInteractable = false;
-    compute_hp_bar_value:
-    nMaxHp = GAME::RosterPets::GetRosterPerHPPercent(pUnit->nUnitGUID);
-    if (bIsInteractable || nMaxHp <= 0) {
-      nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-      if (!nMaxHp) {
-        return 0x80;
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
+      BOOL bInteractable;
+      if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnit_UI(), pUnit)) {
+        bInteractable = TRUE;
+      } else {
+        bInteractable = FALSE;
       }
 
-      nHpPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-      nHpPercent = (nHpPercent << 7) / nMaxHp;
-    } else {
-      nHpPercent = (nMaxHp << 7) / 100;
-    }
-    if (nHpPercent <= 2) {
-      return 2;
-    }
-    if (nHpPercent >= 0x80) {
-      return 0x80;
-    }
-    if (nHpPercent > 2) {
-      return nHpPercent;
+      const int32_t nPetHpPercent = GAME::RosterPets::GetRosterPerHPPercent(pUnit->nUnitGUID);
+      int32_t nBarValue;
+      if (!bInteractable && nPetHpPercent > 0) {
+        nBarValue = min(max((nPetHpPercent << 7) / 100, 2), 0x80);
+      } else {
+        const int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+        if (!nMaxHp) {
+          nBarValue = 0x80;
+        } else {
+          const int32_t nHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+          nBarValue = min(max((nHp << 7) / nMaxHp, 2), 0x80);
+        }
+      }
+      return nBarValue;
     }
 
-    return 2;
+    return 0;
 }
 
 // @sourcefile .\UI\ui.cpp
@@ -3673,54 +3659,47 @@ void __stdcall UI_DrawMercenaryHealthBar() {
 }
 
 void __fastcall DRAW_Direct_RectFrame(RECT * pRect) {
+    int nWidth = pRect->right - pRect->left;
+    int nLeft = pRect->left;
+    int nRight = nLeft + nWidth + 1;
+    int nHeight = pRect->bottom - pRect->top;
+    int nTop = pRect->top;
+    int nBottom = nTop + nHeight + 1;
     D2GfxDataStrc sGfxData;
-    int nPositionX = pRect->left;
-    int nRightX = pRect->right - nPositionX + 1 + nPositionX;
-    int nRectTop = pRect->top;
-    int nRightEdge = pRect->bottom - nRectTop + 1 + nRectTop;
-    int nFrameCounter = 0;
+    int nPiece = 0;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    int nLimit = nRightX - 0xd;
-    sGfxData.nDirection = 0;
     sGfxData.pDC6 = pDC6_Frame;
-    int nBottomEdge = nPositionX;
-    while ((nBottomEdge += 0xc) < nLimit) {
-      nFrameCounter++;
-      sGfxData.nFrameNumber = nFrameCounter % 6 + 2;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nBottomEdge, nRectTop + 0xc, -1, DRAW_SOLID, nullptr);
+    sGfxData.nDirection = 0;
+
+    const int nRightCorner = nRight - 0xc;
+    const int nHorizontalStart = nLeft + 0xc;
+    for (int nX = nHorizontalStart; nX < nRightCorner - 1; nX += 0xc) {
+      sGfxData.nFrameNumber = ++nPiece % 6 + 2;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nX, nTop + 0xc, -1, DRAW_SOLID, nullptr);
+    }
+    for (int nX = nHorizontalStart + 1; nX < nRightCorner - 1; nX += 0xc) {
+      sGfxData.nFrameNumber = ++nPiece % 6 + 0x10;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nX, nBottom + 10, -1, DRAW_SOLID, nullptr);
     }
 
-    nBottomEdge = nPositionX + 0xd;
-    while (nBottomEdge < nLimit) {
-      nFrameCounter++;
-      sGfxData.nFrameNumber = nFrameCounter % 6 + 0x10;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nBottomEdge, nRightEdge + 10, -1, DRAW_SOLID, nullptr);
-      nBottomEdge += 0xc;
+    const int nVerticalStart = nTop + 0xc;
+    for (int nY = nVerticalStart + 10; nY < nBottom - 1; nY += 0xc) {
+      sGfxData.nFrameNumber = ++nPiece % 3 + 10;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft - 4, nY, -1, DRAW_SOLID, nullptr);
     }
-
-    nLimit = nRightEdge - 1;
-    for (nBottomEdge = nRectTop + 0x16; nBottomEdge < nLimit; nBottomEdge += 0xc) {
-      nFrameCounter++;
-      sGfxData.nFrameNumber = nFrameCounter % 3 + 10;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX - 4, nBottomEdge, -1, DRAW_SOLID, nullptr);
-    }
-
-    nBottomEdge = nRectTop + 0x18;
-    while (nBottomEdge < nLimit) {
-      nFrameCounter++;
-      sGfxData.nFrameNumber = nFrameCounter % 3 + 0xd;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightX - 7, nBottomEdge, -1, DRAW_SOLID, nullptr);
-      nBottomEdge += 0xc;
+    for (int nY = nVerticalStart + 0xc; nY < nBottom - 1; nY += 0xc) {
+      sGfxData.nFrameNumber = ++nPiece % 3 + 0xd;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRight - 7, nY, -1, DRAW_SOLID, nullptr);
     }
 
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nRectTop + 0xc, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nVerticalStart, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightX - 0xc, nRectTop + 0xc, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightCorner, nVerticalStart, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 8;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nRightEdge + 1, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nBottom + 1, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 9;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightX - 0xc, nRightEdge + 1, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightCorner, nBottom + 1, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000f7403
@@ -7747,32 +7726,25 @@ void __stdcall INPUT_ConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000ce482
 void __stdcall INPUT_ConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
-    BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
-    D2UIMouseMsgStrc* pUnderMouseOrig = pMsg;
-    if (bExitFlag) {
+    if (GAME::Game::GAMEDATA_GetExitFlag3()) {
       pMsg->bHandled = 0;
       return;
     }
 
-    int nScrollTicks = (int)*(short int*)((intptr_t)&pMsg->nWParam + 2);
-    int nSignMask = nScrollTicks >> 0x1f;
-    nScrollTicks = nScrollTicks / 0x78 + nSignMask;
-    if (nScrollTicks != nSignMask) {
-      pMsg = 0;
-      bExitFlag = CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nScrollTicks - nSignMask < 0 ? 0x104 : 0x103, (uint16_t*)&pMsg);
-      if (bExitFlag) {
+    int nScrollTicks = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam) / WHEEL_DELTA;
+    if (nScrollTicks) {
+      int nPendingKeyStrId = 0;
+      if (CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nScrollTicks < 0 ? 0x104 : 0x103, (uint16_t*)&nPendingKeyStrId)) {
         UI_ConfigKeyBindModeDisable(1);
-      } else {
-        if ((short int)(uintptr_t)pMsg) {
-          *(uint16_t*)(char*)&gnUICtrlConfigPendingKeyStrId = (short int)(uintptr_t)pMsg;
-          gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
-        }
+      } else if ((uint16_t)nPendingKeyStrId) {
+        *(uint16_t*)(char*)&gnUICtrlConfigPendingKeyStrId = (uint16_t)nPendingKeyStrId;
+        gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
       }
     }
 
-    pUnderMouseOrig->bHandled = 1;
-    pUnderMouseOrig->dwResult = 0;
-    Storm::SMsgBreakHandlerChain(pUnderMouseOrig);
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000bf3a7
@@ -7875,20 +7847,18 @@ int __stdcall UI_GetNewStatPointsCount() {
 
 // 1.14d mac: 000bf5f9
 BOOL __fastcall UI_IsMouseOnSkillButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY) {
-    int nButtonBaseX = ScreenSizeX;
     switch (nPanelMode) {
       case 1:
-        {
-          nButtonBaseX = ScreenSizeX - ScreenSizeX / 2;
-          break;
+        if (nMouseX > (ScreenSizeX - ScreenSizeX / 2) - 0x49 && nMouseX < (ScreenSizeX - ScreenSizeX / 2) - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
+          return 1;
         }
+        return 0;
+      default:
+        if (nMouseX > ScreenSizeX - 0x49 && nMouseX < ScreenSizeX - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
+          return 1;
+        }
+        return 0;
     }
-
-    if (nMouseX > nButtonBaseX - 0x49 && nMouseX < nButtonBaseX - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
-      return 1;
-    }
-
-    return 0;
 }
 
 // 1.14d mac: 000bf662

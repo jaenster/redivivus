@@ -19,6 +19,14 @@
 #include "Source/D2Client/UI/SkillDesc.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
+
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -311,56 +319,32 @@ int32_t __stdcall SKILLDESC_GetAuraBonusDamage() {
 
 // 1.14d mac: 000e8367
 int __stdcall SKILLDESC_AccumulateAuraBonusDmg(D2UnitStrc * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, uint32_t * pdwElemColorOut) {
-    D2StatListExStrc* pStatList;
-    eD2Skills eSkill;
-    int nSkillLevel;
-    int nAuraStatValue;
-    D2SkillDescTxt* pSkillDesc;
-    int32_t nCalcMin;
-    uint32_t nCalcResult;
-    int nStateIdx;
-    uint8_t byElemType;
-    short int nAuraStat;
-    D2SkillsTxt* pSkillsTxt;
-    for (nStateIdx = 0; nStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x04Size; nStateIdx++) {
-      BOOL eState;
-      eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
-      if (eState) {
-        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
+    for (int nStateIdx = 0; nStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x04Size; nStateIdx++) {
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId)) {
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
-          eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-            pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills;
-            if (pSkillsTxt + eSkill) {
-              nSkillLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+          int nSkillId = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+          if (nSkillId > 0) {
+            eD2Skills eSkill = (eD2Skills)nSkillId;
+            D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+            if (pSkillsTxt) {
+              int nSkillLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
               if (nSkillLevel > 0) {
-                nAuraStat = pSkillsTxt[eSkill].aurastat[0];
-                if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                  nAuraStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)nAuraStat, 0);
+                short int nAuraStat = pSkillsTxt->aurastat[0];
+                if (nAuraStat >= 0 && nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+                  int nAuraStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, nAuraStat, 0);
                   if (nAuraStatValue > 0) {
-                    pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);
+                    D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);
                     if (!pSkillDesc) {
-                      nCalcMin = D2Common::Skills::SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1);
-                      *pnMinDmgAcc += nCalcMin >> 8;
-                      nCalcMin = D2Common::Skills::SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1);
-                      *pnMaxDmgAcc += nCalcMin >> 8;
+                      *pnMinDmgAcc += D2Common::Skills::SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+                      *pnMaxDmgAcc += D2Common::Skills::SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
                     } else {
-                      if (nAuraStatValue > 1) {
-                        if (nAuraStatValue >= 3) {
-                          nAuraStatValue = 3;
-                        }
-                      } else {
-                        nAuraStatValue = 1;
-                      }
-
-                      nCalcResult = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, *(uint32_t*)(pSkillDesc->dmelem + nAuraStatValue * 4), eSkill, nSkillLevel);
-                      *pnMinDmgAcc += nCalcResult;
-                      nCalcResult = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDesc->dmmin[nAuraStatValue + 2], eSkill, nSkillLevel);
-                      *pnMaxDmgAcc += nCalcResult;
-                      byElemType = pSkillDesc->dmelem[nAuraStatValue - 1];
-                      if (byElemType > 0 && byElemType < 0xd) {
-                        nCalcResult = SKILLDESC_ElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)byElemType);
-                        *pdwElemColorOut = nCalcResult;
+                      const int nIndex = min(max(nAuraStatValue, 1), 3);
+                      *pnMinDmgAcc += D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDesc->dmmin[nIndex - 1], eSkill, nSkillLevel);
+                      *pnMaxDmgAcc += D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDesc->dmmax[nIndex - 1], eSkill, nSkillLevel);
+                      const uint8_t* pElemTypes = pSkillDesc->dmelem;
+                      if (pElemTypes[nIndex - 1] > 0 && pElemTypes[nIndex - 1] < 0xd) {
+                        *pdwElemColorOut = SKILLDESC_ElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pElemTypes[nIndex - 1]);
                       }
                     }
                   }
@@ -3720,45 +3704,20 @@ int __stdcall SKILLDESC_HasAnyClassSkill(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gnCachedClassSkillResult; D2_STATIC_GUARD_BSS(gnCachedClassSkillResult, "D2Client::UI::SkillDesc::SKILLDESC_HasAnyClassSkill::gnCachedClassSkillResult");
 
-    int32_t nClassId;
-    D2SkillStrc* pSkill;
-    D2SkillsTxt* pSkillTxt;
     if (gnCachedClassSkillResult) {
       return 1;
     }
 
-    int nSkillCount = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
-    if (nSkillCount <= 0) {
-      return 0;
-    }
-
-    int nSkillTxtOffset = 0;
-    eD2Skills eSkill = SKILL_Attack;
-    D2DataTableTxtStrc* pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-    do {
-      if ((int)eSkill >= 0 && (int)eSkill < nSkillCount) {
-        pSkillTxt = &pDataTable->pTxtSkills[nSkillTxtOffset];
-        if (pSkillTxt) {
-          nClassId = D2Common::Units::GetClassId(pUnit);
-          if (pSkillTxt->charclass == (char)nClassId) {
-            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-            pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-            if (pSkill) {
-              nSkillCount = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-              pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-              if (nSkillCount) {
-                gnCachedClassSkillResult = 1;
-                return 1;
-              }
-            }
-          }
+    for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount; nSkillId++) {
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+      if (pSkillTxt && pSkillTxt->charclass == (char)D2Common::Units::GetClassId(pUnit)) {
+        D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, -1);
+        if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
+          gnCachedClassSkillResult = 1;
+          return 1;
         }
       }
-
-      nSkillCount = pDataTable->nTxtSkillsCount;
-      nSkillTxtOffset++;
-      eSkill += SKILL_Kick;
-    } while ((int)eSkill < nSkillCount);
+    }
 
     return 0;
 }

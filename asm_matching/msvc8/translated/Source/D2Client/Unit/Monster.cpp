@@ -569,63 +569,29 @@ static void MONSTER_InitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
 // Returns the catapult's facing direction if pUnit2 is a Catapult (BaseId 0x12a), is within collision distance 2 of pUnit, and pUnit is positioned exactly 3*composite-sprite-dims ahead in the catapult's facing direction. Returns 0 if any condition fails, indicating pUnit is not at the valid firing position.
 // 1.14d mac: 00118b32
 uint32_t __fastcall MONSTER_CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwParam1, uint32_t dwParam2) {
-    uint32_t _byDirIndex;
-    uint8_t byDirTable[8];
-    int nDimY;
-    int nDimX;
-    uint32_t uStack_b;
-    if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
 
-    int nBaseClassId = pUnit2->nClassId;
-    if (nBaseClassId < 0) {
+    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit2->nClassId);
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitFleshSpawner1) {
       return 0;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = nBaseClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseClassId : nullptr;
-    if (pMonStatsTxt) {
-      nBaseClassId = (int)pMonStatsTxt->BaseId;
-    }
-    if (nBaseClassId < 0) {
-      return 0;
-    }
-    if (!(nBaseClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return 0;
-    }
-    if (nBaseClassId != 0x12a) {
-      return 0;
-    }
-
-    D2UnitStrc* pAttacker = pUnit;
-    int32_t nCollisionDist = D2Common::Collision::GetCollisionDistance(pUnit, pUnit2);
-    if (nCollisionDist > 1) {
+    if (D2Common::Collision::GetCollisionDistance(pUnit, pUnit2) > 1) {
       return 0;
     }
 
     uint8_t byDirection = D2Common::PATH::DynamicPath::GetDirection(pUnit2->pPath.pDynamicPath);
-    byDirTable[0] = 6;
-    byDirTable[1] = 7;
-    byDirTable[2] = 0;
-    byDirTable[3] = 1;
-    byDirTable[4] = 2;
-    byDirTable[5] = 3;
-    byDirTable[6] = 4;
-    byDirTable[7] = 5;
-    uint8_t byDirIndex = byDirection;
-    uint8_t bVar1 = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(byDirection);
-    _byDirIndex = (uint32_t)((uint32_t)((uint32_t)uStack_b & 0xffffffu) << 8 | (uint32_t)(uint8_t)byDirTable[bVar1]);
-    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(byDirTable[bVar1], &nDimX, &nDimY);
-    nCollisionDist = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2);
-    int32_t nCatapultPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2);
-    int32_t nAttackerPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker);
-    if (nCollisionDist + nDimX * 3 != nAttackerPosX) {
-      return 0;
-    }
-
-    nCollisionDist = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
-    if (nCatapultPosY + nDimY * 3 == nCollisionDist) {
-      return (uint32_t)byDirection;
+    uint8_t byDirTable[8] = { 6, 7, 0, 1, 2, 3, 4, 5 };
+    uint8_t byFacing = byDirTable[D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(byDirection)];
+    int nDimX;
+    int nDimY;
+    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(byFacing, &nDimX, &nDimY);
+    int32_t nFiringX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2) + 3 * nDimX;
+    int32_t nFiringY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2) + 3 * nDimY;
+    if (nFiringX == D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) && nFiringY == D2Common::Units::GetYPosFromDynamicPathUnit(pUnit)) {
+      return byDirection;
     }
 
     return 0;

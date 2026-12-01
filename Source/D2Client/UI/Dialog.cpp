@@ -164,36 +164,19 @@ static void UI_ScrollNpcMenuList(int32_t nScrollDelta, D2DialogStrc * pDialog) {
 
 // 1.14d mac: 000a4aa2
 static int32_t DIALOG_HandleMouseUpEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pMsg) {
-    int nEntryY;
-    if (!pDialog) {
-      return -1;
-    }
-
-    int32_t uMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int nItemIndex = 0;
-    int nScrollOffset = 0;
-    if (pDialog->nSubCounter <= 0) {
-      return -1;
-    }
-
-    D2DialogStringData* pEntry = &pDialog->aStringData[0];
-    do {
-      if (pEntry->nCallbackParam == 1) {
-        nEntryY = pDialog->pCoords2.x;
-        if ((int)nMouseX > nEntryY + 0xf && (int)nMouseX < pDialog->nBackgroundWidth - 0xf + nEntryY) {
-          nEntryY = pDialog->pCoords2.y + pEntry->nYPos + nScrollOffset;
-          if (uMouseY > nEntryY - 0xb && uMouseY < nEntryY + 4) {
-            return nItemIndex;
-          }
+    if (pDialog) {
+      const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+      const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+      int nScrollOffset = 0;
+      for (int i = 0; i < pDialog->nSubCounter; i++) {
+        if (pDialog->aStringData[i].nCallbackParam == 1 && nMouseX > pDialog->pCoords2.x + 0xf && nMouseX < pDialog->pCoords2.x + pDialog->nBackgroundWidth - 0xf
+          && nMouseY > pDialog->pCoords2.y + pDialog->aStringData[i].nYPos + nScrollOffset - 0xb
+          && nMouseY < pDialog->pCoords2.y + pDialog->aStringData[i].nYPos + nScrollOffset + 4) {
+          return i;
         }
+        nScrollOffset += pDialog->aStringData[i].nYPos;
       }
-
-      nScrollOffset += pEntry->nYPos;
-      nItemIndex++;
-      pEntry++;
-    } while (nItemIndex < pDialog->nSubCounter);
-
+    }
     return -1;
 }
 
@@ -1080,38 +1063,29 @@ void __fastcall DIALOG_SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
       exit(-1);
     }
-
-    {
-      int iSubIndex;
-      if (!(nSubIndex < pDialog->nSubCounter)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
-        exit(-1);
-      }
-      if (nSubIndex == -1) {
-        pDialog->nSelectedLine = -1;
-        return;
-      }
-
-      iSubIndex = 0;
-      if (pDialog->nSubCounter > 0) {
-        do {
-          if (nSubIndex == iSubIndex) {
-            if (!pDialog->aStringData[iSubIndex].nCallbackParam) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
-              exit(-1);
-            }
-
-            pDialog->nSelectedLine = nSubIndex;
-            return;
-          }
-
-          iSubIndex++;
-        } while (iSubIndex < pDialog->nSubCounter);
-      }
-
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x513);
+    if (!(nSubIndex < pDialog->nSubCounter)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
+    if (nSubIndex == -1) {
+      pDialog->nSelectedLine = nSubIndex;
+      return;
+    }
+
+    for (int32_t iSubIndex = 0; iSubIndex < pDialog->nSubCounter; iSubIndex++) {
+      const int32_t* pnCallbackParam = &pDialog->aStringData[iSubIndex].nCallbackParam;
+      if (nSubIndex == iSubIndex) {
+        if (*pnCallbackParam) {
+          pDialog->nSelectedLine = nSubIndex;
+          return;
+        }
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
+        exit(-1);
+      }
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x513);
+    exit(-1);
 }
 
 // Sets D2DialogStrc::nHighlightStyle (0x5C): 1=text highlight color, 2=animated cursor icons flanking selected line

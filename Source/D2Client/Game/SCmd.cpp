@@ -228,6 +228,7 @@
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Seed.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
@@ -1257,6 +1258,89 @@ static void DownloadSave(char * pBytes) {
     }
 }
 
+// Maps the server's connection-refused reason (0xB4 packet, dword at +1) to the client error code.
+static void CLIENT_HandleConnectionRefusedPacket(uint8_t * pBytes) {
+    switch (*(uint32_t*)(pBytes + 1)) {
+      case 1:
+        Game::CLIENT_ConnectionRefused(0);
+        return;
+      case 2:
+        Game::CLIENT_ConnectionRefused(1);
+        return;
+      case 3:
+        Game::CLIENT_ConnectionRefused(2);
+        return;
+      case 4:
+        Game::CLIENT_ConnectionRefused(3);
+        return;
+      case 5:
+        Game::CLIENT_ConnectionRefused(4);
+        return;
+      case 6:
+        Game::CLIENT_ConnectionRefused(5);
+        return;
+      case 7:
+        Game::CLIENT_ConnectionRefused(10);
+        return;
+      case 8:
+        Game::CLIENT_ConnectionRefused(0xb);
+        return;
+      case 9:
+        Game::CLIENT_ConnectionRefused(0xc);
+        return;
+      case 10:
+        Game::CLIENT_ConnectionRefused(0xd);
+        return;
+      case 0xb:
+        Game::CLIENT_ConnectionRefused(0xe);
+        return;
+      case 0xc:
+        Game::CLIENT_ConnectionRefused(0xf);
+        return;
+      case 0xd:
+        Game::CLIENT_ConnectionRefused(0x10);
+        return;
+      case 0xe:
+        Game::CLIENT_ConnectionRefused(0x11);
+        return;
+      case 0xf:
+        Game::CLIENT_ConnectionRefused(0x12);
+        return;
+      case 0x10:
+        Game::CLIENT_ConnectionRefused(0x13);
+        return;
+      case 0x11:
+        Game::CLIENT_ConnectionRefused(0x14);
+        return;
+      case 0x12:
+        Game::CLIENT_ConnectionRefused(0x15);
+        return;
+      case 0x13:
+        Game::CLIENT_ConnectionRefused(0x16);
+        return;
+      case 0x14:
+        Game::CLIENT_ConnectionRefused(0x17);
+        return;
+      case 0x15:
+        Game::CLIENT_ConnectionRefused(0x18);
+        return;
+      case 0x18:
+        Game::CLIENT_ConnectionRefused(0x1a);
+        return;
+      case 0x17:
+        Game::CLIENT_ConnectionRefused(0x19);
+        return;
+      case 0x1a:
+        Game::CLIENT_ConnectionRefused(0x1c);
+        return;
+      case 0x19:
+        Game::CLIENT_ConnectionRefused(0x1b);
+        return;
+    }
+
+    Game::CLIENT_ConnectionRefused(9);
+}
+
 // CLIENT CONNECTION PACKET HANDLER (0xAF-0xB4)
 //   0xAF: Connection established (D2GS_Connected = 1)
 //   0xB0: Connection terminated (D2GS_Connected = 0)
@@ -1264,102 +1348,23 @@ static void DownloadSave(char * pBytes) {
 //   0xB4: Connection refused (maps server reason 1-0x1A to client error codes)
 // 1.14d mac: 00076b70
 void __fastcall NET_D2GS_CLIENT_PacketHandle_from0xAF(uint8_t * pBytes, uint32_t nSize) {
-    if (!(nSize != -1 && true)) {
+    if (nSize == -1) {
       return;
     }
 
     switch (*pBytes) {
       case 0xaf:
         D2GS_Connected = 1;
-      break;
+        return;
       case 0xb0:
         D2GS_Connected = 0;
-      return;
+        return;
       case 0xb3:
         DownloadSave((char*)pBytes);
-      return;
+        return;
       case 0xb4:
-        {
-          switch (*(uint32_t*)(pBytes + 1)) {
-            case 1:
-              Game::CLIENT_ConnectionRefused(0);
-            return;
-            case 2:
-              Game::CLIENT_ConnectionRefused(1);
-            return;
-            case 3:
-              Game::CLIENT_ConnectionRefused(2);
-            return;
-            case 4:
-              Game::CLIENT_ConnectionRefused(3);
-            return;
-            case 5:
-              Game::CLIENT_ConnectionRefused(4);
-            return;
-            case 6:
-              Game::CLIENT_ConnectionRefused(5);
-            return;
-            case 7:
-              Game::CLIENT_ConnectionRefused(10);
-            return;
-            case 8:
-              Game::CLIENT_ConnectionRefused(0xb);
-            return;
-            case 9:
-              Game::CLIENT_ConnectionRefused(0xc);
-            return;
-            case 10:
-              Game::CLIENT_ConnectionRefused(0xd);
-            return;
-            case 0xb:
-              Game::CLIENT_ConnectionRefused(0xe);
-            return;
-            case 0xc:
-              Game::CLIENT_ConnectionRefused(0xf);
-            return;
-            case 0xd:
-              Game::CLIENT_ConnectionRefused(0x10);
-            return;
-            case 0xe:
-              Game::CLIENT_ConnectionRefused(0x11);
-            return;
-            case 0xf:
-              Game::CLIENT_ConnectionRefused(0x12);
-            return;
-            case 0x10:
-              Game::CLIENT_ConnectionRefused(0x13);
-            return;
-            case 0x11:
-              Game::CLIENT_ConnectionRefused(0x14);
-            return;
-            case 0x12:
-              Game::CLIENT_ConnectionRefused(0x15);
-            return;
-            case 0x13:
-              Game::CLIENT_ConnectionRefused(0x16);
-            return;
-            case 0x14:
-              Game::CLIENT_ConnectionRefused(0x17);
-            return;
-            case 0x15:
-              Game::CLIENT_ConnectionRefused(0x18);
-            return;
-            case 0x18:
-              Game::CLIENT_ConnectionRefused(0x1a);
-            return;
-            case 0x17:
-              Game::CLIENT_ConnectionRefused(0x19);
-            return;
-            case 0x1a:
-              Game::CLIENT_ConnectionRefused(0x1c);
-            return;
-            case 0x19:
-              Game::CLIENT_ConnectionRefused(0x1b);
-            return;
-          }
-        }
-      Game::CLIENT_ConnectionRefused(9);
-      return;
+        CLIENT_HandleConnectionRefusedPacket(pBytes);
+        return;
     }
 }
 
@@ -2071,7 +2076,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xA3_PROGRESSIVE_SKILL(D2GSPacketSrv0xA3
     const int nTargetY = pBytes->dwValue4;
     const short nSkillId = (short)pBytes->wSkillId;
     const short nSkillLevel = (short)pBytes->wSkillLevel;
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(nSkillId);
     if (!pSkillsTxt) {
       return;
     }

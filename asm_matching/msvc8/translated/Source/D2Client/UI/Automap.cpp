@@ -698,58 +698,33 @@ int32_t __fastcall AUTOMAP_InsertCellIntoTree(D2AutomapCellStrc * pAutomapCell1,
 // @sourcefile .\UI\automap.cpp
 // 1.14d mac: 00097d3a
 D2AutomapCellStrc * __stdcall AUTOMAP_AllocCell() {
-    D2AutomapStrc* pPrevBlock;
-    D2AutomapStrc* pNewListHead;
-    D2AutomapStrc** ppListHead;
-    D2AutomapCellStrc* pCell;
-    int nBlockCount;
-    nBlockCount = nAutomapCellListSize + ((int)nAutomapCellListSize >> 0x1f & 0x1ffU);
-    uint32_t nSlotIndex;
-    nSlotIndex = (int)nAutomapCellListSize % 512;
-    int nBlockIndex;
-    nBlockIndex = 0;
+    D2AutomapStrc* pBlock = sgpAutomapCellList;
+    D2AutomapStrc* pPrevBlock = nullptr;
+    int nBlockIndex = nAutomapCellListSize / 512;
+    int nSlotIndex = nAutomapCellListSize % 512;
+    int i = 0;
     nAutomapCellListSize++;
-    D2AutomapStrc* pDVar2;
-    pDVar2 = 0;
-    D2AutomapStrc* pAutomap;
-    pAutomap = sgpAutomapCellList;
-    do {
-      if (!pAutomap) {
-        alloc_new_block:
-        pAutomap = D2_NEW_AT(D2AutomapStrc, ".\\UI\\automap.cpp", 0x35d);
-        memset(pAutomap, 0, sizeof(*pAutomap));
-        pNewListHead = pAutomap;
-        if (pDVar2) {
-          pDVar2->pNext = pAutomap;
-          pNewListHead = sgpAutomapCellList;
-        }
-
-        break;
+    if (sgpAutomapCellList) {
+      for (; pBlock && i < nBlockIndex; i++) {
+        pPrevBlock = pBlock;
+        pBlock = pBlock->pNext;
       }
-      if (nBlockIndex >= nBlockCount >> 9) {
-        pNewListHead = sgpAutomapCellList;
-        if (pAutomap) {
-          break;
-        }
-
-        goto alloc_new_block;
+    } else {
+      pBlock = nullptr;
+    }
+    if (!pBlock) {
+      pBlock = D2_NEW_AT(D2AutomapStrc, ".\\UI\\automap.cpp", 0x35d);
+      memset(pBlock, 0, sizeof(*pBlock));
+      if (pPrevBlock) {
+        pPrevBlock->pNext = pBlock;
+      } else {
+        sgpAutomapCellList = pBlock;
       }
+    }
 
-      nBlockIndex++;
-      pDVar2 = pAutomap;
-      pAutomap = pAutomap->pNext;
-    } while (true);
-
-    sgpAutomapCellList = pNewListHead;
-    D2AutomapCellStrc* pDVar1 = pAutomap->pAutomapCellList + nSlotIndex;
-    *(uint32_t*)pDVar1 = 0;
-    pDVar1->nCellNo = 0;
-    pDVar1->xPixel = 0;
-    pDVar1->yPixel = 0;
-    pDVar1->wWeight = 0;
-    pDVar1->pLess = 0;
-    pDVar1->pMore = 0;
-    return pDVar1;
+    D2AutomapCellStrc* pCell = &pBlock->pAutomapCellList[nSlotIndex];
+    memset(pCell, 0, sizeof(*pCell));
+    return pCell;
 }
 
 // AUTOMAP_RevealTile - Reveals a single tile on the automap.

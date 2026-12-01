@@ -921,7 +921,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
 }
 
 // Validates whether a command can be bound to mouse buttons (0x103-0x104). Returns false if command handler exists and button is left/right click, true otherwise. Used during key binding setup to prevent invalid mouse button assignments.
-static inline BOOL CMD_ValidateMouseButtonBinding(uint16_t nMouseButton, int32_t nCmdIndex, uint16_t * pErrorCode) {
+static inline BOOL CMD_ValidateMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseButton, uint16_t * pErrorCode) {
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
@@ -967,7 +967,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
       if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
         switch (g_KeyBindingsTable[i].wKeyCode) {
           case 0x100:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnMouseLeftButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseLeftButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -975,7 +975,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x101:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnMouseMiddleButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseRightButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -983,7 +983,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x102:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnMouseRightButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseMiddleButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -991,14 +991,14 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x103:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnScrollUpButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x104:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnScrollDownButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
@@ -1365,9 +1365,7 @@ BOOL __fastcall CMD_IsBindableKey(uint16_t wKeyCode) {
 
 // 1.14d mac: 000a1da8
 BOOL __fastcall CMD_SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCode, uint16_t * pErrorCode) {
-    PD2KeyBindSlot pBinding2;
-    int nIndex;
-    int nClearedIndex;
+    const uint16_t wKeyCode = (uint16_t)nKeyCode;
     if (pErrorCode) {
       *pErrorCode = 0;
     }
@@ -1375,49 +1373,37 @@ BOOL __fastcall CMD_SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKe
       return 0;
     }
 
-    uint16_t wKeyCode = (uint16_t)nKeyCode;
-    BOOL nResult = CMD_IsBindableKey(wKeyCode);
-    if (nResult) {
-      nResult = CMD_ValidateMouseButtonBinding(wKeyCode, nCmdIndex, pErrorCode);
-      if (!nResult) {
+    BOOL bError = TRUE;
+    if (CMD_IsBindableKey(wKeyCode)) {
+      if (!CMD_ValidateMouseButtonBinding(nCmdIndex, wKeyCode, pErrorCode)) {
         return 0;
       }
-      if (wKeyCode != 0x2c || !gaCmdBindings[nCmdIndex].pfnHandler) {
-        nClearedIndex = 0x72;
-        nIndex = 0;
-        do {
-          if (g_KeyBindingsTable[nIndex].wKeyCode == wKeyCode) {
-            g_KeyBindingsTable[nIndex].wKeyCode = 0xffff;
-            nClearedIndex = nIndex;
-            break;
-          }
+      bError = wKeyCode == 0x2c && gaCmdBindings[nCmdIndex].pfnHandler;
+    }
+    if (bError) {
+      if (pErrorCode) {
+        *pErrorCode = 0xf8b;
+      }
+      return 0;
+    }
 
-          nIndex++;
-        } while ((intptr_t)&g_KeyBindingsTable[nIndex].wKeyCode < (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 4));
-
-        nIndex = 0;
-        pBinding2 = &g_KeyBindingsTable[0].nSlot;
-        while (((D2KeyBindStrc*)((char*)pBinding2 - 0x6))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding2 - 0x6))->nSlot != nSlot) {
-          pBinding2 = (PD2KeyBindSlot)((char*)pBinding2 + 10);
-          nIndex++;
-          if ((intptr_t)pBinding2 >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
-            if (nClearedIndex == 0x72) {
-              return 0;
-            }
-
-            g_KeyBindingsTable[nClearedIndex].wKeyCode = wKeyCode;
-            return 0;
-          }
-        }
-
-        g_KeyBindingsTable[nIndex].wKeyCode = wKeyCode;
+    int nClearedIndex = (int)_countof(g_KeyBindingsTable);
+    for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
+      if (g_KeyBindingsTable[i].wKeyCode == wKeyCode) {
+        g_KeyBindingsTable[i].wKeyCode = 0xffff;
+        nClearedIndex = i;
+        break;
+      }
+    }
+    for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
+      if (g_KeyBindingsTable[i].nCmdIndex == nCmdIndex && g_KeyBindingsTable[i].nSlot == nSlot) {
+        g_KeyBindingsTable[i].wKeyCode = wKeyCode;
         return 1;
       }
     }
-    if (pErrorCode) {
-      *pErrorCode = 0xf8b;
+    if (nClearedIndex != (int)_countof(g_KeyBindingsTable)) {
+      g_KeyBindingsTable[nClearedIndex].wKeyCode = wKeyCode;
     }
-
     return 0;
 }
 

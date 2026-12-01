@@ -110,42 +110,22 @@ void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY) {
 }
 
 void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
-    int32_t nCoord;
-    int nYStart;
-    int nYEnd;
-    uint32_t i;
-    int nScreenX;
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
-    DWORD nColor_lcl;
-    DWORD nLineAlpha;
-    D2GfxInfoStrc* pGfxInfo;
-    D2UnitStrc* pUnit;
-    D2RoomStrc* pRoomSaved = pRoom;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-    for (i = 0; i < nRoomCount; i++) {
-      for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        nScreenX = D2Common::Units::GetScreenX(pUnit);
-        nScreenX -= MouseXOffset;
-        nCoord = D2Common::Units::GetScreenY(pUnit);
-        D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nScreenX, nCoord - MouseYOffset, nScreenX + 4, nCoord - MouseYOffset + 4, 0xff, DRAW_SOLID);
+    for (uint32_t i = 0; i < nRoomCount; i++) {
+      for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
+        const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
+        D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
         if (pUnit && pUnit->eUnitType == UNIT_WARP) {
           // The walk reads the dword at 0x20 as the next node, but 0x20..0x27 are the flags of
           // components 16..19 (Gfx.cpp sets 0x14 of them); AllocGfxInfo zeroes them, so the walk
           // stops after the first node. It reads 4 bytes, as the 32-bit pointer did.
-          for (pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
-            nYEnd = *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset;
-            nScreenX = *(int*)pGfxInfo->nComponentFlags - MouseXOffset;
-            nLineAlpha = 0xff;
-            nColor_lcl = 0xff;
-            nYStart = D2Common::Units::GetScreenY(pUnit);
-            nYStart -= MouseYOffset;
-            nCoord = D2Common::Units::GetScreenX(pUnit);
-            D2gfx::D2GFX::D2GFX_DrawLine(nCoord - MouseXOffset, nYStart, nScreenX, nYEnd, nColor_lcl, nLineAlpha);
+          for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
+            D2gfx::D2GFX::D2GFX_DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
           }
         }
-
-        pRoom = pRoomSaved;
       }
     }
 }

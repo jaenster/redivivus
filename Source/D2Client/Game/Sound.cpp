@@ -78,38 +78,30 @@ void __fastcall SOUND_SetEaxEnvironment(int32_t nEnvId) {
     // Static local variables (originally global data)
     static uint32_t gnCurrentEaxEnvironmentId = -0x1; D2_STATIC_GUARD(gnCurrentEaxEnvironmentId, "D2Client::GAME::Sound::SOUND_SetEaxEnvironment::gnCurrentEaxEnvironmentId");
 
-    int32_t nNewEnvId;
-    DWORD bHas3D;
-    D2SoundEaxEnvironStrc sEnviron;
-    int iVar1 = gnCurrentEaxEnvironmentId;
-    if (nEnvId != gnCurrentEaxEnvironmentId) {
-      D2SoundEnvironTxt* pEnvTxt;
-      pEnvTxt = D2Client::Sound::SoundHdr::GetSoundEnvironLine(nEnvId);
-      nNewEnvId = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-      if (nNewEnvId == 2 || (iVar1 = nEnvId , !nEnvId)) {
-        bHas3D = D2Sound::SOUND_GetSound3DFlag();
-        iVar1 = nEnvId;
-        if (bHas3D) {
-          sEnviron.nRoom = pEnvTxt->EAX_Room_Vol;
-          sEnviron.nEnvironment = pEnvTxt->EAX_Environ;
-          sEnviron.nRoomHF = pEnvTxt->EAX_Room_HF;
-          sEnviron.fEnvSize = (float)pEnvTxt->EAX_Env_Size / 1000.0;
-          sEnviron.nReverb = pEnvTxt->EAX_Reverb;
-          sEnviron.nReflections = pEnvTxt->EAX_Reflect;
-          sEnviron.fEnvDiffusion = (float)pEnvTxt->EAX_Env_Diff / 1000.0;
-          sEnviron.fDecayTime = (float)pEnvTxt->EAX_Decay_Time / 1000.0;
-          sEnviron.fDecayHFRatio = (float)pEnvTxt->EAX_Decay_HF / 1000.0;
-          sEnviron.fReflectionsDelay = (float)pEnvTxt->EAX_Reflect_Delay / 1000.0;
-          sEnviron.fReverbDelay = (float)pEnvTxt->EAX_Rev_Delay / 1000.0;
-          sEnviron.fRoomRolloff = (float)pEnvTxt->EAX_Room_Roll / 1000.0;
-          sEnviron.fAirAbsorptionHF = (float)pEnvTxt->EAX_Air_Absorb / 1000.0;
-          D2Sound::Sound::SOUND_ApplyEAXEnvironment(&sEnviron);
-          iVar1 = nEnvId;
-        }
-      }
+    if (nEnvId == gnCurrentEaxEnvironmentId) {
+      return;
     }
 
-    gnCurrentEaxEnvironmentId = iVar1;
+    D2SoundEnvironTxt* pEnvTxt = D2Client::Sound::SoundHdr::GetSoundEnvironLine(nEnvId);
+    if ((D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer() == 2 || !nEnvId) && D2Sound::SOUND_GetSound3DFlag()) {
+      D2SoundEaxEnvironStrc sEnviron;
+      sEnviron.nEnvironment = pEnvTxt->EAX_Environ;
+      sEnviron.fEnvSize = pEnvTxt->EAX_Env_Size / 1000.0;
+      sEnviron.fEnvDiffusion = pEnvTxt->EAX_Env_Diff / 1000.0;
+      sEnviron.nRoom = pEnvTxt->EAX_Room_Vol;
+      sEnviron.nRoomHF = pEnvTxt->EAX_Room_HF;
+      sEnviron.fDecayTime = pEnvTxt->EAX_Decay_Time / 1000.0;
+      sEnviron.fDecayHFRatio = pEnvTxt->EAX_Decay_HF / 1000.0;
+      sEnviron.nReflections = pEnvTxt->EAX_Reflect;
+      sEnviron.fReflectionsDelay = pEnvTxt->EAX_Reflect_Delay / 1000.0;
+      sEnviron.nReverb = pEnvTxt->EAX_Reverb;
+      sEnviron.fReverbDelay = pEnvTxt->EAX_Rev_Delay / 1000.0;
+      sEnviron.fRoomRolloff = pEnvTxt->EAX_Room_Roll / 1000.0;
+      sEnviron.fAirAbsorptionHF = pEnvTxt->EAX_Air_Absorb / 1000.0;
+      D2Sound::Sound::SOUND_ApplyEAXEnvironment(&sEnviron);
+    }
+
+    gnCurrentEaxEnvironmentId = nEnvId;
 }
 
 uint32_t __thiscall SOUND_MatchesSoundId(intptr_t pSoundEntry, int32_t nSoundId) {
@@ -524,68 +516,39 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
     pSoundChannel->dwLastEaxObstruction = nSoundDescSaved->fUnitDistance;
 }
 
-// 1.14d mac: 0009440b D2Client::GAME::Sound::SOUND_SetSoundMixer
-BOOL __fastcall SOUND_SetSoundMixer(int32_t nMixer) {
-    DWORD dwInitFlag;
-    if (nMixer == 1) {
-      dwInitFlag = D2Sound::SOUND_GetPrimaryBufferModeFlag();
-      if (!dwInitFlag) {
-        return 0;
-      }
-    } else if (nMixer == 2 && (dwInitFlag = D2Sound::SOUND_GetSound3DFlag() , !dwInitFlag)) {
+static inline BOOL SOUND_SetSoundMixerInline(int32_t nMixer) {
+    if (nMixer == 1 && !D2Sound::SOUND_GetPrimaryBufferModeFlag()) {
+      return 0;
+    }
+
+    if (nMixer == 2 && !D2Sound::SOUND_GetSound3DFlag()) {
       return 0;
     }
 
     SOUND_ShutdownAudio();
-    BOOL nCurMixer = SOUND_InitStreamChannels(nMixer);
-    if (!nCurMixer) {
+    if (!SOUND_InitStreamChannels(nMixer)) {
       return 0;
     }
 
-    int32_t nActiveMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-    if (nActiveMixer != nMixer) {
+    if (D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer() != nMixer) {
       D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer(nMixer);
     }
 
     return 1;
 }
 
+// 1.14d mac: 0009440b D2Client::GAME::Sound::SOUND_SetSoundMixer
+BOOL __fastcall SOUND_SetSoundMixer(int32_t nMixer) {
+    return SOUND_SetSoundMixerInline(nMixer);
+}
+
 // Sets the global BackgroundSoundsActive flag then reinitializes the audio stream channels to apply the change. Queries the current mixer mode (DirectSound=1 or Sound3D=2), checks whether the corresponding subsystem is initialized, and calls SOUND_ShutdownAudio + SOUND_InitStreamChannels. Falls back to mixer mode 0 on init failure and adjusts the stored mixer setting accordingly.
 // 1.14d mac: 0009458b
 void __fastcall SOUND_SetBackgroundSoundsActive(BOOL bActive) {
     BackgroundSoundsActive = bActive;
-    int32_t nMixerMode = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-    if (nMixerMode == 1) {
-      if (!D2Sound::SOUND_GetPrimaryBufferModeFlag()) {
-      fall_back_to_mixer0:
-        SOUND_ShutdownAudio();
-        if (!SOUND_InitStreamChannels(0)) {
-          return;
-        }
-
-        if (!D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer()) {
-          return;
-        }
-
-        D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer(0);
-        return;
-      }
-    } else if (nMixerMode == 2) {
-      if (!D2Sound::SOUND_GetSound3DFlag()) {
-        goto fall_back_to_mixer0;
-      }
+    if (!SOUND_SetSoundMixerInline(D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer())) {
+      SOUND_SetSoundMixerInline(0);
     }
-
-    SOUND_ShutdownAudio();
-    if (!SOUND_InitStreamChannels(nMixerMode)) {
-      goto fall_back_to_mixer0;
-    }
-
-    if (D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer() == nMixerMode) {
-      return;
-    }
-
-    D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer(nMixerMode);
 }
 
 // JMP thunk

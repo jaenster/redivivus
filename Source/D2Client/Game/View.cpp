@@ -155,33 +155,19 @@ void __fastcall Unreferenced_00475c30(LPVOID pMemory) {
 uint8_t * * __stdcall VIEW_AllocPalettePointerTable(uint32_t nDim, uint32_t nSteps) {
     uint8_t** pTable = (uint8_t**)D2Hell::D2MEM_VirtualAlloc((nSteps + 1) * nDim * nDim * sizeof(uint8_t*));
     uint8_t** pWrite = pTable;
-    uint32_t nOuter = 0;
-    if (nDim > 0) {
-      int nOuterScaled = 0;
-      uint32_t nPaletteIdx = nSteps >> 0x18;
-      do {
-        int nBase = nOuter << 0x10;
-        int nMidScaled = nOuterScaled;
-        uint32_t nMidLeft = nDim;
-        do {
-          int nAccum = nBase;
-          int nStep = nMidScaled / (int)nSteps;
-          for (uint32_t nInnerLeft = nSteps; nInnerLeft > 0; nInnerLeft--) {
-            nPaletteIdx = nAccum / 65536;
-            *pWrite = gPaletteTransitionTable + ((uint32_t)(uint8_t)nPaletteIdx << 8);
-            pWrite++;
-            nAccum += nStep;
-          }
+    uint8_t nPaletteIdx;
+    for (int nFrom = 0; nFrom < nDim; ++nFrom) {
+      for (int nTo = 0; nTo < nDim; ++nTo) {
+        const int nStep = ((nTo - nFrom) << 16) / (int)nSteps;
+        int nAccum = nFrom << 16;
+        for (uint32_t nStepIdx = 0; nStepIdx < nSteps; ++nStepIdx) {
+          nPaletteIdx = nAccum / 65536;
+          *pWrite++ = &gPaletteTransitionTable[nPaletteIdx << 8];
+          nAccum += nStep;
+        }
 
-          nMidScaled += 0x10000;
-          *pWrite = gPaletteTransitionTable + ((uint32_t)(uint8_t)nPaletteIdx << 8);
-          pWrite++;
-          nMidLeft--;
-        } while (nMidLeft);
-
-        nOuterScaled -= 0x10000;
-        nOuter++;
-      } while (nOuter < nDim);
+        *pWrite++ = &gPaletteTransitionTable[nPaletteIdx << 8];
+      }
     }
 
     return pTable;

@@ -212,7 +212,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1083, "D2Client.Engine.Gfx.GFX_FreePlayerCofCache", ::D2Client::Engine::Gfx::d2lua_ov_1083, 4, "vn", ""),
     D2LUA_OV(1084, "D2Client.Engine.Gfx.GFX_FreeMonsterCofCache", ::D2Client::Engine::Gfx::d2lua_ov_1084, 4, "v", ""),
     D2LUA_OV(1085, "D2Client.Engine.Gfx.GFX_BuildMonsterCofPath", ::D2Client::Engine::Gfx::d2lua_ov_1085, 4, "vnppn", "LPSTR|int"),
-    D2LUA_OV(1086, "D2Client.Engine.Gfx.GFX_PrecacheMonsterCofSprites", ::D2Client::Engine::Gfx::d2lua_ov_1086, 4, "vpnnp", "D2MonStatsTxt|short"),
+    D2LUA_OV(1086, "D2Client.Engine.Gfx.GFX_PrecacheMonsterCofSprites", ::D2Client::Engine::Gfx::d2lua_ov_1086, 4, "vpnnp", "D2MonStatsTxt|D2MonCofComponentTableStrc"),
     D2LUA_OV(1087, "D2Client.Engine.Gfx.GFX_PrecacheMonsterAllModes", ::D2Client::Engine::Gfx::d2lua_ov_1087, 4, "vnn", ""),
     D2LUA_OV(1088, "D2Client.Units.IfPlayer", ::D2Client::Units::d2lua_ov_1088, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(1089, "D2Client.Engine.Gfx.GFX_GetGfxMemory", ::D2Client::Engine::Gfx::d2lua_ov_1089, 4, "n", ""),
