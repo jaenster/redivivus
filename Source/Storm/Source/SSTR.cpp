@@ -1729,118 +1729,56 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
 // Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless bCaseSensitive); qwSeed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
 // Provenance: 1.14d asm 00413dc0-00413f2c (SUB/SBB [c*8+0x6cee70]/[+0x6cee74], __allmul by 0x21, RET 0x10).
 ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed) {
-    // Static local variables (originally global data)
-    static D2HashSeedPairStrc gaHashSeedTable[16] = {
-    {
-        /* .dwHashLow = */ 0xdcaa16b3,
-        /* .nHashHigh = */ 0x486e26ee
-    },
-    {
-        /* .dwHashLow = */ 0x202dafdb,
-        /* .nHashHigh = */ -0x1e6e7111
-    },
-    {
-        /* .dwHashLow = */ 0x1c365303,
-        /* .nHashHigh = */ 0x341c7dc7
-    },
-    {
-        /* .dwHashLow = */ 0x65fd5e49,
-        /* .nHashHigh = */ 0x40ef2d37
-    },
-    {
-        /* .dwHashLow = */ 0x904ece93,
-        /* .nHashHigh = */ -0x29fa8e89
-    },
-    {
-        /* .dwHashLow = */ 0x98fd323b,
-        /* .nHashHigh = */ 0x1c38024f
-    },
-    {
-        /* .dwHashLow = */ 0xa39b0fa1,
-        /* .nHashHigh = */ -0x1cf9e519
-    },
-    {
-        /* .dwHashLow = */ 0xe4444563,
-        /* .nHashHigh = */ -0x68680da1
-    },
-    {
-        /* .dwHashLow = */ 0x8dc1b898,
-        /* .nHashHigh = */ -0x32d13df4
-    },
-    {
-        /* .dwHashLow = */ 0x799a306d,
-        /* .nHashHigh = */ 0x31759633
-    },
-    {
-        /* .dwHashLow = */ 0x2e6e9627,
-        /* .nHashHigh = */ -0x73df9c7b
-    },
-    {
-        /* .dwHashLow = */ 0x73922c66,
-        /* .nHashHigh = */ 0x79237d99
-    },
-    {
-        /* .dwHashLow = */ 0x28628824,
-        /* .nHashHigh = */ -0x78d79d73
-    },
-    {
-        /* .dwHashLow = */ 0x25887795,
-        /* .nHashHigh = */ -0x70e0816a
-    },
-    {
-        /* .dwHashLow = */ 0x389c0d60,
-        /* .nHashHigh = */ 0x296e3281
-    },
-    {
-        /* .dwHashLow = */ 0x61636542,
-        /* .nHashHigh = */ 0x6f4893ca
-    }
-}; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
+    static uint64_t gaHashSeedTable[16] = {
+        0x486e26eedcaa16b3,
+        0xe1918eef202dafdb,
+        0x341c7dc71c365303,
+        0x40ef2d3765fd5e49,
+        0xd6057177904ece93,
+        0x1c38024f98fd323b,
+        0xe3061ae7a39b0fa1,
+        0x9797f25fe4444563,
+        0xcd2ec20c8dc1b898,
+        0x31759633799a306d,
+        0x8c2063852e6e9627,
+        0x79237d9973922c66,
+        0x8728628d28628824,
+        0x8f1f7e9625887795,
+        0x296e3281389c0d60,
+        0x6f4893ca61636542,
+    }; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
 
-    uint32_t nChar;
-    int64_t nAccum64;
     D2_CHECKS_BEGIN;
     D2_CHECK(pszText);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    ULONGLONG UVar1;
-    UVar1 = qwSeed;
-    if (!qwSeed) {
-      UVar1 = 0x7fed7fed7fed7fed;
-    }
 
-    nChar = (uint32_t)*pszText;
-    qwSeed = 0xeeeeeeeeeeeeeeee;
+    uint64_t qwResult = qwSeed ? qwSeed : 0x7fed7fed7fed7fed;
+    uint64_t qwAdjust = 0xeeeeeeeeeeeeeeee;
+    uint32_t nChar;
     if (bCaseSensitive & 1) {
-      while (nChar) {
+      while ((nChar = *pszText) != 0) {
         pszText++;
-        nAccum64 = UVar1 + qwSeed;
-        UVar1 = (uint64_t)((uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].nHashHigh - gaHashSeedTable[nChar & 0xf].nHashHigh - (uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow < gaHashSeedTable[nChar & 0xf].dwHashLow) ^ (uint32_t)((uint64_t)nAccum64 >> 0x20)) << 32 | (uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow - gaHashSeedTable[nChar & 0xf].dwHashLow ^ (uint32_t)nAccum64));
-        nAccum64 = (int64_t)qwSeed * 0x21;
-        qwSeed = nAccum64 + (uint64_t)nChar + UVar1 + 3;
-        nChar = (uint32_t)*pszText;
+        qwResult = (gaHashSeedTable[nChar >> 4] - gaHashSeedTable[nChar & 0xf]) ^ (qwAdjust + qwResult);
+        qwAdjust = qwAdjust * 0x21 + nChar + qwResult + 3;
       }
     } else {
-      while (nChar) {
+      while ((nChar = *pszText) != 0) {
         pszText++;
-        if (nChar >= 0x61 && nChar <= 0x7a) {
+        if (nChar >= 'a' && nChar <= 'z') {
           nChar -= 0x20;
         }
-        if (nChar == 0x2f) {
-          nChar = 0x5c;
+        if (nChar == '/') {
+          nChar = '\\';
         }
-
-        nAccum64 = UVar1 + qwSeed;
-        UVar1 = (uint64_t)((uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].nHashHigh - gaHashSeedTable[nChar & 0xf].nHashHigh - (uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow < gaHashSeedTable[nChar & 0xf].dwHashLow) ^ (uint32_t)((uint64_t)nAccum64 >> 0x20)) << 32 | (uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow - gaHashSeedTable[nChar & 0xf].dwHashLow ^ (uint32_t)nAccum64));
-        nAccum64 = (int64_t)qwSeed * 0x21;
-        qwSeed = nAccum64 + (uint64_t)nChar + UVar1 + 3;
-        nChar = (uint32_t)*pszText;
+        qwResult = (gaHashSeedTable[nChar >> 4] - gaHashSeedTable[nChar & 0xf]) ^ (qwAdjust + qwResult);
+        qwAdjust = qwAdjust * 0x21 + nChar + qwResult + 3;
       }
     }
-    if (!UVar1) {
-      UVar1 = 1;
-    }
 
-    return UVar1;
+    if (!qwResult) {
+      qwResult = 1;
+    }
+    return qwResult;
 }
 
 // Bob Jenkins hash over a byte buffer.
