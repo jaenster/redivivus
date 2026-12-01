@@ -47,8 +47,8 @@ namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8425 = &AI_Pet_EvaluateM
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8426 = &AI_Pet_ThinkCombatAndFollow; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8427 = &AITHINK4_PetThinkCastSkillAndFollow; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8428 = &AITHINK_Fn1_NecroPet; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8429 = &AI_Hireling_SelectAndCastSkill; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8430 = &HirelingCombatThink; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8429 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int32_t, int, D2UnitStrc *, D2SeedStrc *)>(&AI_Hireling_SelectAndCastSkill); }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8430 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int32_t, D2UnitStrc *, D2UnitStrc *, D2SeedStrc *, D2AiParamStrc *)>(&HirelingCombatThink); }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8431 = &NihlathakMercAi_ClearInfernoState; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8432 = &AITHINK_Fn1_Hireable; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8433 = &AI_Function0_AttachedCasterInit; }
@@ -368,8 +368,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8426, "D2Game.Monster.AI.AI_Pet_ThinkCombatAndFollow", ::D2Game::Monster::AI::d2lua_ov_8426, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8427, "D2Game.Monster.AI.AITHINK4_PetThinkCastSkillAndFollow", ::D2Game::Monster::AI::d2lua_ov_8427, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8428, "D2Game.Monster.AI.AITHINK_Fn1_NecroPet", ::D2Game::Monster::AI::d2lua_ov_8428, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8429, "D2Game.Monster.AI.AI_Hireling_SelectAndCastSkill", ::D2Game::Monster::AI::d2lua_ov_8429, 2, "vpwnnwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|uint32_t"),
-    D2LUA_OV(8430, "D2Game.Monster.AI.HirelingCombatThink", ::D2Game::Monster::AI::d2lua_ov_8430, 2, "vpwnwwpp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc|uint32_t|D2AiParamStrc"),
+    D2LUA_OV(8429, "D2Game.Monster.AI.AI_Hireling_SelectAndCastSkill", ::D2Game::Monster::AI::d2lua_ov_8429, 2, "vpwnnwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2SeedStrc"),
+    D2LUA_OV(8430, "D2Game.Monster.AI.HirelingCombatThink", ::D2Game::Monster::AI::d2lua_ov_8430, 2, "vpwnwwpp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc|D2SeedStrc|D2AiParamStrc"),
     D2LUA_OV(8431, "D2Game.Monster.AI.NihlathakMercAi_ClearInfernoState", ::D2Game::Monster::AI::d2lua_ov_8431, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8432, "D2Game.Monster.AI.AITHINK_Fn1_Hireable", ::D2Game::Monster::AI::d2lua_ov_8432, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8433, "D2Game.Monster.AI.AI_Function0_AttachedCasterInit", ::D2Game::Monster::AI::d2lua_ov_8433, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),

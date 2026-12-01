@@ -6435,44 +6435,6 @@
       ]
     },
     {
-      "name": "CrcBuffer",
-      "address": "0041d810",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0041d810"
-        }
-      ],
-      "namespace": "Storm::Source::SFile",
-      "calledFunctions": [
-        "CrcBuffer"
-      ],
-      "usedTypes": [
-        "int32_t",
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "080df563",
-      "paramStorage": [
-        [
-          "pbData",
-          "ECX:4"
-        ],
-        [
-          "nLength",
-          "EDX:4"
-        ],
-        [
-          "pdwCrc",
-          "Stack[0x4]:4"
-        ],
-        [
-          "byFlags",
-          "Stack[0x8]:1"
-        ]
-      ]
-    },
-    {
       "name": "_unwindfunclet$??1AUDIOSTREAM@@QAE@XZ$0",
       "address": "006c9e90",
       "lines": [
