@@ -32,13 +32,10 @@ extern int gnTileClipYMin;
 extern int gnTileInnerClipYMax;
 extern int gnTileInnerClipXMin;
 extern int gnMinTileScreenY;
-extern int gnTileClipLeft;
 extern int gnTileInnerClipYMinRow;
 extern int gnTileInnerClipYMin;
 extern int gnTileInnerClipXMax_b;
 extern int gnMinTileDrawY;
-extern int gnMinTileScreenY_b;
-extern int gnTileClipRight;
 extern BYTE * * gpPaletteBlendLookupTable;
 } // namespace D2gfx
 namespace D2gfx { namespace D2GFX {

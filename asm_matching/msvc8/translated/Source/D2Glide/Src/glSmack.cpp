@@ -293,49 +293,27 @@ void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
     pContext->eMode = '\0';
 }
 
-void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette) {
-    uint8_t* pTex0Dst;
-    uint8_t* pTex1Dst;
-    int nInnerLoop;
-    uint8_t* pRgbEntry;
-    uint8_t* pSrcRow = *gpGlideSmackerTexBuf2 + 0x100;
-    int nOuterLoop = 0x40;
-    uint8_t* pTex0Base = *gpGlideSmackerTexBuf0;
-    uint8_t* pTex1Base = *gpGlideSmackerTexBuf1;
-    do {
-      uint8_t* pPalIdx;
-      pTex1Dst = pTex0Base + 6;
-      pTex0Dst = pTex1Base + 2;
-      nInnerLoop = 0x40;
-      pPalIdx = pSrcRow;
-      do {
-        pRgbEntry = pRgbPalette + (uint32_t)(*(uint8_t (*)[32768])(pPalIdx - 0x100))[0] * 3;
-        *(uint16_t*)*(uint8_t (*)[32768])(pTex1Dst - 6) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)*pPalIdx * 3;
-        *(uint16_t*)*(uint8_t (*)[32768])(pTex0Dst - 2) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[-0xff] * 3;
-        *(uint16_t*)(pTex0Dst + ((intptr_t)pTex0Base - (intptr_t)pTex1Base)) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[1] * 3;
-        *(uint16_t*)pTex0Dst = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[-0xfe] * 3;
-        *(uint16_t*)(pTex1Dst - 2) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[2] * 3;
-        *(uint16_t*)(pTex0Dst + 2) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[-0xfd] * 3;
-        *(uint16_t*)pTex1Dst = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[3] * 3;
-        *(uint16_t*)(pTex0Dst + 4) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pPalIdx += 4;
-        pTex0Dst += 8;
-        pTex1Dst += 8;
-        nInnerLoop--;
-      } while (nInnerLoop);
+// 8-bit RGB to the 5:6:5 texel the Smacker textures upload.
+static inline uint16_t GLSMACK_PackRgb565(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+    return (uint16_t)((((nRed & 0xf8) << 5 | (nGreen & 0xfc)) << 3) | (nBlue >> 3));
+}
 
-      pSrcRow += 0x200;
-      pTex0Base += 0x200;
-      pTex1Base += 0x200;
-      nOuterLoop--;
-    } while (nOuterLoop);
+void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette) {
+    uint8_t* pbSrc = *gpGlideSmackerTexBuf2;
+    uint16_t* pwLeft = (uint16_t*)*gpGlideSmackerTexBuf0;
+    uint16_t* pwRight = (uint16_t*)*gpGlideSmackerTexBuf1;
+    for (int nRow = 0; nRow < 64; nRow++) {
+      for (int nCol = 0; nCol < 256; nCol++) {
+        int nLeftIndex = pbSrc[nCol];
+        pwLeft[nCol] = GLSMACK_PackRgb565(pRgbPalette[nLeftIndex * 3], pRgbPalette[nLeftIndex * 3 + 1], pRgbPalette[nLeftIndex * 3 + 2]);
+        int nRightIndex = pbSrc[nCol + 256];
+        pwRight[nCol] = GLSMACK_PackRgb565(pRgbPalette[nRightIndex * 3], pRgbPalette[nRightIndex * 3 + 1], pRgbPalette[nRightIndex * 3 + 2]);
+      }
+
+      pbSrc += 512;
+      pwLeft += 256;
+      pwRight += 256;
+    }
 }
 
 void __stdcall GLSMACK_UploadTextures() {
@@ -343,66 +321,69 @@ void __stdcall GLSMACK_UploadTextures() {
     (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUHandle, gnGlideSmackTex2StartAddr, 3, &gTexInfoBlocks1Glide);
 }
 
-static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerData, int32_t nOffsetY, int32_t nAlpha) {
+static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerData, int32_t nHeight, int32_t nWidth) {
     RENDERER_GLIDE_SetColorCombine(1);
     RENDERER_GLIDE_SetAlphaBlendMode(1);
     RENDERER_GLIDE_SetTextureFiltering(2);
     RENDERER_GLIDE_SetTextureMode(gnGlideTMUHandle);
     (*GLIDEDLL_grChromakeyMode_4)(0);
-    int nSmackHeight = pSmackerData->nY;
+    int nTop = pSmackerData->nY - nHeight;
+    int nBottom = pSmackerData->nY;
     (*GLIDEDLL_grTexSource_16)(gnGlideTMUHandle, gnGlideSmackTex1StartAddr, 3, &gTexInfoBlocks0Glide);
-    int nSmackWidth = pSmackerData->nX;
-    int nAlphaClamped = 0x100;
-    if (nAlpha <= 0x100) {
-      nAlphaClamped = nAlpha;
+    int nLeft = pSmackerData->nX;
+    int nRight = nLeft + 0x100;
+    int nTexWidth = 0x100;
+    if (nWidth <= 0x100) {
+      nTexWidth = nWidth;
     }
 
-    gaGlideSmackerVertices[0].fX = (float)nSmackWidth;
-    float fSmackTop = (float)(nSmackHeight - nOffsetY);
-    gaGlideSmackerVertices[0].fOOW = 1.0;
-    gaGlideSmackerVertices[0].fS = 0.0;
-    gaGlideSmackerVertices[0].fT = 0.0;
-    float fSmackBottom = (float)nSmackHeight;
-    gaGlideSmackerVertices[1].fOOW = 1.0;
-    gaGlideSmackerVertices[1].fS = 0.0;
-    float fSmackLeft = (float)nOffsetY;
-    gaGlideSmackerVertices[2].fX = (float)(nSmackWidth + 0x100);
-    gaGlideSmackerVertices[2].fOOW = 1.0;
-    gaGlideSmackerVertices[2].fS = (float)nAlphaClamped;
-    gaGlideSmackerVertices[3].fOOW = 1.0;
-    gaGlideSmackerVertices[3].fT = 0.0;
-    gaGlideSmackerVertices[0].fY = fSmackTop;
-    gaGlideSmackerVertices[1].fX = gaGlideSmackerVertices[0].fX;
-    gaGlideSmackerVertices[1].fY = fSmackBottom;
-    gaGlideSmackerVertices[1].fT = fSmackLeft;
-    gaGlideSmackerVertices[2].fY = fSmackBottom;
-    gaGlideSmackerVertices[2].fT = fSmackLeft;
-    gaGlideSmackerVertices[3].fX = gaGlideSmackerVertices[2].fX;
-    gaGlideSmackerVertices[3].fY = fSmackTop;
-    gaGlideSmackerVertices[3].fS = gaGlideSmackerVertices[2].fS;
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, 0x1c);
+    gaGlideSmackerVertices[0].fX = (float)nLeft;
+    gaGlideSmackerVertices[0].fY = (float)nTop;
+    gaGlideSmackerVertices[0].fOOW = 1.0f;
+    gaGlideSmackerVertices[0].fS = 0.0f;
+    gaGlideSmackerVertices[0].fT = 0.0f;
+    gaGlideSmackerVertices[1].fX = (float)nLeft;
+    gaGlideSmackerVertices[1].fY = (float)nBottom;
+    gaGlideSmackerVertices[1].fOOW = 1.0f;
+    gaGlideSmackerVertices[1].fS = 0.0f;
+    gaGlideSmackerVertices[1].fT = (float)nHeight;
+    gaGlideSmackerVertices[2].fX = (float)nRight;
+    gaGlideSmackerVertices[2].fY = (float)nBottom;
+    gaGlideSmackerVertices[2].fOOW = 1.0f;
+    gaGlideSmackerVertices[2].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[2].fT = (float)nHeight;
+    gaGlideSmackerVertices[3].fX = (float)nRight;
+    gaGlideSmackerVertices[3].fY = (float)nTop;
+    gaGlideSmackerVertices[3].fOOW = 1.0f;
+    gaGlideSmackerVertices[3].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[3].fT = 0.0f;
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, sizeof(gaGlideSmackerVertices[0]));
+
     (*GLIDEDLL_grTexSource_16)(gnGlideTMUHandle, gnGlideSmackTex2StartAddr, 3, &gTexInfoBlocks1Glide);
-    gaGlideSmackerVertices[0].fX = (float)(nSmackWidth + 0x100);
-    gaGlideSmackerVertices[0].fOOW = 1.0;
-    gaGlideSmackerVertices[0].fS = 0.0;
-    gaGlideSmackerVertices[0].fT = 0.0;
-    gaGlideSmackerVertices[1].fOOW = 1.0;
-    gaGlideSmackerVertices[1].fS = 0.0;
-    gaGlideSmackerVertices[2].fX = (float)(nSmackWidth + nAlpha);
-    gaGlideSmackerVertices[2].fOOW = 1.0;
-    gaGlideSmackerVertices[2].fS = (float)(nAlpha - 0x100);
-    gaGlideSmackerVertices[3].fOOW = 1.0;
-    gaGlideSmackerVertices[3].fT = 0.0;
-    gaGlideSmackerVertices[0].fY = fSmackTop;
-    gaGlideSmackerVertices[1].fX = gaGlideSmackerVertices[0].fX;
-    gaGlideSmackerVertices[1].fY = fSmackBottom;
-    gaGlideSmackerVertices[1].fT = fSmackLeft;
-    gaGlideSmackerVertices[2].fY = fSmackBottom;
-    gaGlideSmackerVertices[2].fT = fSmackLeft;
-    gaGlideSmackerVertices[3].fX = gaGlideSmackerVertices[2].fX;
-    gaGlideSmackerVertices[3].fY = fSmackTop;
-    gaGlideSmackerVertices[3].fS = gaGlideSmackerVertices[2].fS;
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, 0x1c);
+    nLeft = nRight;
+    nRight = nLeft + nWidth - 0x100;
+    nTexWidth = nWidth - 0x100;
+    gaGlideSmackerVertices[0].fX = (float)nLeft;
+    gaGlideSmackerVertices[0].fY = (float)nTop;
+    gaGlideSmackerVertices[0].fOOW = 1.0f;
+    gaGlideSmackerVertices[0].fS = 0.0f;
+    gaGlideSmackerVertices[0].fT = 0.0f;
+    gaGlideSmackerVertices[1].fX = (float)nLeft;
+    gaGlideSmackerVertices[1].fY = (float)nBottom;
+    gaGlideSmackerVertices[1].fOOW = 1.0f;
+    gaGlideSmackerVertices[1].fS = 0.0f;
+    gaGlideSmackerVertices[1].fT = (float)nHeight;
+    gaGlideSmackerVertices[2].fX = (float)nRight;
+    gaGlideSmackerVertices[2].fY = (float)nBottom;
+    gaGlideSmackerVertices[2].fOOW = 1.0f;
+    gaGlideSmackerVertices[2].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[2].fT = (float)nHeight;
+    gaGlideSmackerVertices[3].fX = (float)nRight;
+    gaGlideSmackerVertices[3].fY = (float)nTop;
+    gaGlideSmackerVertices[3].fOOW = 1.0f;
+    gaGlideSmackerVertices[3].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[3].fT = 0.0f;
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, sizeof(gaGlideSmackerVertices[0]));
     (*GLIDEDLL_grChromakeyMode_4)(1);
 }
 

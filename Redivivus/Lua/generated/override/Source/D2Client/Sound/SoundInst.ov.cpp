@@ -93,7 +93,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2245, "D2Client.Sound.SOUND_CalculateDistance", ::D2Client::Sound::d2lua_ov_2245, 4, "pnp", "D2SoundChannelStrc|D2SoundChannelStrc"),
     D2LUA_OV(2246, "D2Client.Sound.SOUND_CalculateUnitDirection", ::D2Client::Sound::d2lua_ov_2246, 4, "vwnp", "D2UnitStrc|float"),
     D2LUA_OV(2247, "D2Client.Sound.SOUND_CalculateUnitDistance", ::D2Client::Sound::d2lua_ov_2247, 4, "nnw", "D2UnitStrc"),
-    D2LUA_OV(2248, "D2Client.Sound.SOUND_Calculate3DPosition", ::D2Client::Sound::d2lua_ov_2248, 4, "vpp", "float|D2SoundChannelStrc"),
+    D2LUA_OV(2248, "D2Client.Sound.SOUND_Calculate3DPosition", ::D2Client::Sound::d2lua_ov_2248, 4, "vpp", "D2SoundChannelStrc|float"),
     D2LUA_OV(2249, "D2Client.Sound.SOUND_PlayEnvironmentSound", ::D2Client::Sound::d2lua_ov_2249, 4, "vnnnn", ""),
     D2LUA_OV(2250, "D2Client.Sound.SOUND_PlaySound", ::D2Client::Sound::d2lua_ov_2250, 4, "nnwnnn", "D2UnitStrc"),
     D2LUA_OV(2251, "D2Client.Sound.SOUND_SetMasterVolume", ::D2Client::Sound::d2lua_ov_2251, 4, "nn", ""),
