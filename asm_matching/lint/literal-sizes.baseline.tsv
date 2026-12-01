@@ -162,7 +162,7 @@
 7	Source/D2Win/Src/D2WinPalette.cpp
 1	Source/D2Win/Src/D2WinPopup.cpp
 4	Source/D2Win/Src/D2WinTextBox.cpp
-5	Source/D2gfx/D2GfxHelperStrc.cpp
+1	Source/D2gfx/Src/D2GFX.cpp
 12	Source/Fog/Debug.cpp
 1	Source/Fog/Skills.cpp
 1	Source/Fog/Source/SSComp.cpp
