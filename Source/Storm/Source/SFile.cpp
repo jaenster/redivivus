@@ -3995,18 +3995,11 @@ D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord4(int * * ppArchive, int32_t n
 }
 
 // @blizzard IssueRequest (SFILE.CPP)
-static D2StormAsyncOpStrc * __stdcall SFILE_IssueRequest(uint32_t nFileOffset, void * pChunkWritePtr, void * pReadBufferBase, IDirectSoundBuffer * pStream, uint32_t pUserCtx2, D2StormAudioStreamRec * pParentStream, uint32_t nChunkSize, int32_t nTimeoutMs, uint32_t bUrgent, HANDLE hCompletionEvent, uint32_t bQueueImmediately, int32_t bIsLastChunk, D2StormAsyncCompletionStrc * pCompletion, D2MPQFileStrc * pMPQFile) {
-    int bArgsValid;
-    D2StormAsyncOpStrc* pRequest = 0;
-    if (!pChunkWritePtr && !pStream) {
-      bArgsValid = 0;
-    } else {
-      bArgsValid = -1;
-    }
-    if (!bArgsValid) {
-      SErr::SErrSetLastError(0x57);
-      return nullptr;
-    }
+static D2StormAsyncOpStrc * __stdcall SFILE_IssueRequest(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, void * pChunkWritePtr, void * pReadBufferBase, IDirectSoundBuffer * pStream, uint32_t pUserCtx2, D2StormAudioStreamRec * pParentStream, uint32_t nChunkSize, int32_t nTimeoutMs, uint32_t bUrgent, HANDLE hCompletionEvent, uint32_t bQueueImmediately, int32_t bIsLastChunk, D2StormAsyncCompletionStrc * pCompletion) {
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pChunkWritePtr || pStream);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    D2StormAsyncOpStrc* pRequest;
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
     D2StormAsyncOpStrc* pNewNode = (D2StormAsyncOpStrc*)SMem::SMemAlloc(sizeof(D2StormAsyncOpStrc), sRTTI_REQUEST_AllocTag, -2, 8);
@@ -4015,6 +4008,7 @@ static D2StormAsyncOpStrc * __stdcall SFILE_IssueRequest(uint32_t nFileOffset, v
       pNewNode->pNext = 0;
       pRequest = pNewNode;
     } else {
+      pRequest = 0;
       pNewNode = (D2StormAsyncOpStrc*)&gSFileAsyncReqQueue.head;
     }
 
@@ -4028,9 +4022,10 @@ static D2StormAsyncOpStrc * __stdcall SFILE_IssueRequest(uint32_t nFileOffset, v
       pNewNode->pNext = 0;
     }
 
-    pNewNode->pPrevLink = gSFileAsyncReqQueue.head.pPrevLink;
-    pNewNode->pNext = (D2StormAsyncOpStrc*)gSFileAsyncReqQueue.head.pPrevLink->pNext;
-    gSFileAsyncReqQueue.head.pPrevLink->pNext = (intptr_t)pRequest;
+    StormLinkStrc* pTail = gSFileAsyncReqQueue.head.pPrevLink;
+    pNewNode->pPrevLink = pTail;
+    pNewNode->pNext = (D2StormAsyncOpStrc*)pTail->pNext;
+    pTail->pNext = (intptr_t)pRequest;
     gSFileAsyncReqQueue.head.pPrevLink = (StormLinkStrc*)pNewNode;
     pRequest->hCompletionEvent = hCompletionEvent;
     pRequest->pFile = pMPQFile;
@@ -4042,15 +4037,15 @@ static D2StormAsyncOpStrc * __stdcall SFILE_IssueRequest(uint32_t nFileOffset, v
     pRequest->nSeekFilePos = nFileOffset;
     DWORD dwTickNow = GetTickCount();
     pRequest->dwDueTick = dwTickNow + nTimeoutMs;
-    pRequest->pReadBufferBase = pReadBufferBase;
     pRequest->bUrgent = bUrgent;
     pRequest->pChunkWritePtr = pChunkWritePtr;
-    pRequest->nBytesToRead = nChunkSize;
+    pRequest->pReadBufferBase = pReadBufferBase;
     pRequest->pStream = pStream;
     pRequest->nStreamPos = pUserCtx2;
-    pRequest->pCompletion = pCompletion;
     pRequest->pParentStream = pParentStream;
+    pRequest->nBytesToRead = nChunkSize;
     pRequest->bAutoFree = bQueueImmediately;
+    pRequest->pCompletion = pCompletion;
     pMPQFile->nRefCount++;
     if (pParentStream) {
       pParentStream->nRefCount++;
@@ -4302,7 +4297,7 @@ void __stdcall SFILE_CheckAudioStreams() {
               }
             }
 
-            SFILE_IssueRequest(nReadOffset, nullptr, nullptr, pRequest->pStream, pRequest->nWritePos, pRequest, nChunkSize, 0, 0, (HANDLE)0x0, 1, 0, nullptr, pFileCtx);
+            SFILE_IssueRequest(pFileCtx, nReadOffset, nullptr, nullptr, pRequest->pStream, pRequest->nWritePos, pRequest, nChunkSize, 0, 0, (HANDLE)0x0, 1, 0, nullptr);
             pFilePosRef = &pRequest->pMpqFile->nFilePos;
             *pFilePosRef += nChunkSize;
             nChunkSize = gnSFileWaveStreamBufferSize;
@@ -4332,7 +4327,7 @@ void __stdcall SFILE_CheckAudioStreams() {
               nAlignRemainder -= nChunkSize;
             }
 
-            SFILE_IssueRequest(pFileCtx->nFilePos, nullptr, nullptr, pRequest->pStream, 0, pRequest, nAlignRemainder, 0, 0, (HANDLE)0x0, 1, 0, nullptr, pFileCtx);
+            SFILE_IssueRequest(pFileCtx, pFileCtx->nFilePos, nullptr, nullptr, pRequest->pStream, 0, pRequest, nAlignRemainder, 0, 0, (HANDLE)0x0, 1, 0, nullptr);
             pFilePosRef = &pRequest->pMpqFile->nFilePos;
             *pFilePosRef += nAlignRemainder;
             uSlotC.nRequestOrdinal = 1;
@@ -4345,7 +4340,7 @@ void __stdcall SFILE_CheckAudioStreams() {
               nThisChunk = nBytesToRead - nAlignRemainder;
             }
 
-            SFILE_IssueRequest(pRequest->pMpqFile->nFilePos, nullptr, nullptr, pRequest->pStream, nAlignRemainder, pRequest, nThisChunk, uSlotC.nRequestOrdinal, 0, (HANDLE)0x0, 1, 0, nullptr, pRequest->pMpqFile);
+            SFILE_IssueRequest(pRequest->pMpqFile, pRequest->pMpqFile->nFilePos, nullptr, nullptr, pRequest->pStream, nAlignRemainder, pRequest, nThisChunk, uSlotC.nRequestOrdinal, 0, (HANDLE)0x0, 1, 0, nullptr);
             nChunkSize = gnSFileWaveStreamBufferSize;
             uSlotC.nRequestOrdinal++;
             pFilePosRef = &pRequest->pMpqFile->nFilePos;
@@ -5094,7 +5089,7 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
               nSectorRemainder = 1;
             }
 
-            pAsyncRequest = SFILE_IssueRequest(nReadFilePos + nChunkOffset, pTargetBuffer + (nReadFilePos + nChunkOffset - nReadFilePos), pTargetBuffer, nullptr, 0, nullptr, nThisChunkSize, 0x7fffffff, (uint32_t)bChecksumMatch, bIsLastChunk2 ? hAsyncIOEvent : nullptr, nSectorRemainder, bIsLastChunk2, bIsLastChunk2 ? (D2StormAsyncCompletionStrc*)pCompletion : nullptr, pValidatedFile);
+            pAsyncRequest = SFILE_IssueRequest(pValidatedFile, nReadFilePos + nChunkOffset, pTargetBuffer + (nReadFilePos + nChunkOffset - nReadFilePos), pTargetBuffer, nullptr, 0, nullptr, nThisChunkSize, 0x7fffffff, (uint32_t)bChecksumMatch, bIsLastChunk2 ? hAsyncIOEvent : nullptr, nSectorRemainder, bIsLastChunk2, bIsLastChunk2 ? (D2StormAsyncCompletionStrc*)pCompletion : nullptr);
             if (!bIsLastChunk2) {
               nCursor += nThisChunkSize;
             }
@@ -5632,6 +5627,7 @@ BOOL __stdcall SFileDdaBegin(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint
 }
 
 // @sourcefile .\SOURCE\SFILE.CPP
+// @blizzard SFileOpenArchive (SFILE.CPP)
 int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t nFlags, D2ArchiveStrc * * ppArchive) {
     BOOL bIsCdrom;
     HANDLE hFile;
