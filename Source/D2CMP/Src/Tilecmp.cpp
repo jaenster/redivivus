@@ -783,75 +783,44 @@ void __thiscall TILECMP_DeserializeAndFixup(int32_t pThis, D2TileLibraryHeaderSt
 }
 
 void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
-    int nCurTilePixelTotal;
-    uint8_t* pTileSetData;
-    int nTileSetByteOffset;
-    int iTileSetIter;
-    int iTileSet;
-    char byStrChar;
-    int nNodePixelOffset;
-    int* pNodePixelPtr;
     if (pTileCmpHdr->nVersion != 7) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
       exit(-1);
     }
 
-    {
-      uint8_t* pBVar1;
-      if (!(pTileCmpHdr->dwFlags & 3)) {
-        return;
-      }
+    if (!(pTileCmpHdr->dwFlags & 3)) {
+      return;
+    }
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-      // The whole-image form keeps every subtile block inline behind 32-bit records; only the
-      // minimal form (TILECMP_FixupMinimalPointers, used by TileProjects::Alloc) is widened.
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
-      exit(-1);
+    // The whole-image form keeps every subtile block inline behind 32-bit records; only the
+    // minimal form (TILECMP_FixupMinimalPointers, used by TileProjects::Alloc) is widened.
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+    exit(-1);
 #elif D2_ARCH_X86
-      pTileCmpHdr->pTiles = (D2TileLibraryEntryStrc*)(pTileCmpHdr->szLibraryName + (intptr_t)(pTileCmpHdr->pTiles->abSubTileFlags - 0x30));
-      if (szText) {
-        char* pszDst = pTileCmpHdr->szLibraryName;
-        do {
-          byStrChar = *szText;
-          *pszDst = byStrChar;
-          szText++;
-          pszDst++;
-        } while (byStrChar != '\0');
-      }
-
-      pTileSetData = (uint8_t*)(pTileCmpHdr[1].szLibraryName + (pTileCmpHdr->nTiles * 0x60 - 8));
-      iTileSet = 0;
-      if (pTileCmpHdr->nTiles > 0) {
-        szText = 0;
-        do {
-          pBVar1 = pTileCmpHdr->pTiles->abSubTileFlags;
-          *(char**)(szText + (intptr_t)(pBVar1 + 0x30)) = pTileCmpHdr->szLibraryName;
-          *(char**)(szText + (intptr_t)(pBVar1 + 0x2c)) = pTileCmpHdr->szLibraryName + (*(int*)(szText + (intptr_t)(pBVar1 + 0x20)) - 8);
-          nCurTilePixelTotal = *(int*)(szText + (intptr_t)(pBVar1 + 0x28)) * 0x14;
-          nTileSetByteOffset = 0;
-          if (*(int*)(szText + (intptr_t)(pBVar1 + 0x28)) > 0) {
-            iTileSetIter = 0;
-            do {
-              nNodePixelOffset = *(int*)(szText + (intptr_t)(pBVar1 + 0x2c));
-              pNodePixelPtr = (int*)(nNodePixelOffset + 0x10 + iTileSetIter);
-              *pNodePixelPtr = (int)(pTileSetData + *pNodePixelPtr);
-              nTileSetByteOffset++;
-              nCurTilePixelTotal += (uint32_t)*(uint16_t*)(nNodePixelOffset + iTileSetIter + 10);
-              iTileSetIter += 0x14;
-            } while (nTileSetByteOffset < *(int*)(szText + (intptr_t)(pBVar1 + 0x28)));
-          }
-
-          szText += 0x60;
-          iTileSet++;
-          pTileSetData += nCurTilePixelTotal;
-        } while (iTileSet < pTileCmpHdr->nTiles);
-      }
-
-      pTileCmpHdr->dwFlags = pTileCmpHdr->dwFlags & 0xfffffffdU | 4;
-      *ppTileCmpHdrOut = pTileCmpHdr;
-      return;
-#endif
+    pTileCmpHdr->pTiles = (D2TileLibraryEntryStrc*)((char*)pTileCmpHdr + (intptr_t)pTileCmpHdr->pTiles);
+    if (szText) {
+      strcpy(pTileCmpHdr->szLibraryName, szText);
     }
+
+    uint8_t* pBlockData = (uint8_t*)pTileCmpHdr + sizeof(D2TileLibraryHeaderStrc) + pTileCmpHdr->nTiles * sizeof(D2TileLibraryEntryStrc);
+    for (int iTile = 0; iTile < pTileCmpHdr->nTiles; iTile++) {
+      D2TileLibraryEntryStrc* pTile = &pTileCmpHdr->pTiles[iTile];
+      pTile->szFilePath = pTileCmpHdr->szLibraryName;
+      pTile->pSubTiles = (D2GroundSubTileStrc*)((char*)pTileCmpHdr + pTile->dwBlockDataOffset);
+      int nTileDataSize = pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
+      for (int iSubTile = 0; iSubTile < pTile->nSubTiles; iSubTile++) {
+        D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[iSubTile];
+        pSubTile->pPixelData += (intptr_t)pBlockData;
+        nTileDataSize += pSubTile->wDataLength;
+      }
+
+      pBlockData += nTileDataSize;
+    }
+
+    pTileCmpHdr->dwFlags = (pTileCmpHdr->dwFlags & ~2) | 4;
+    *ppTileCmpHdrOut = pTileCmpHdr;
+#endif
 }
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
