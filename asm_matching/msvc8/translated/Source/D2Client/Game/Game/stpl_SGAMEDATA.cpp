@@ -161,7 +161,7 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Reserve(
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> that no member owns
 // JMP thunk
 void __fastcall Destructor_UnwindThunk(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pThis, int) {
-    pThis->Destructor();
+    pThis->~TSGrowableArray();
 }
 
 template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>::ScalarDeletingDestructor(uint32_t dwFlags) {
@@ -265,7 +265,7 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::NewNode(uint32_t
 }
 
 template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
-    this->Destructor();
+    this->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }
@@ -274,7 +274,7 @@ template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * TSGrowableAr
 }
 
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Clear() {
-    this->Destructor();
+    this->~TSGrowableArray();
     this->m_alloc = 0;
     this->m_count = 0;
     this->m_data = 0;
