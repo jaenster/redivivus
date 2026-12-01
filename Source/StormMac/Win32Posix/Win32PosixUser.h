@@ -116,6 +116,8 @@ HANDLE GetClipboardData(UINT uFormat);
 HANDLE SetClipboardData(UINT uFormat, HANDLE hMem);
 
 // ---- the input method (imm.h): no POSIX IME, so no context and no candidates ----
+#define GCS_COMPSTR 0x0008
+#define GCS_RESULTSTR 0x0800
 HKL GetKeyboardLayout(DWORD idThread);
 HIMC ImmGetContext(HWND hWnd);
 BOOL ImmReleaseContext(HWND hWnd, HIMC hIMC);
