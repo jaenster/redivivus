@@ -592,6 +592,8 @@ void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX
     Engine::CLIENT_PreloadMonsterCofsInAdjacentRooms();
 }
 
+static inline void PLAYER_FreeUnitLightMap(D2UnitStrc * pUnit);
+
 void __fastcall CLIENT_FreePlayerUnit(D2UnitStrc * pUnit) {
     Source::ClientEngine::CLIENT_UnregisterActiveUnitFromSlot(pUnit);
     Engine::Gfx::FreeGfxInfo(pUnit);
@@ -605,10 +607,7 @@ void __fastcall CLIENT_FreePlayerUnit(D2UnitStrc * pUnit) {
     CUnit::CleanupInventory(pUnit, 0);
     D2Common::INVENTORY::Inventory::STRUCT_FreeInventory(pUnit->pInventory);
     pUnit->pInventory = 0;
-    D2LightMapStrc* pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
-    if (pLightMap) {
-      Draw::LightMap::FreeLightMap(pLightMap);
-    }
+    PLAYER_FreeUnitLightMap(pUnit);
 
     CUnit::FreeLightMap(pUnit);
     D2UnitStrc* pPlayerUnit_lcl = GetPlayerUnit_UI();
@@ -702,6 +701,14 @@ static void CLIENT_ResolvePlayerCollision(D2UnitStrc * pUnit) {
 
             break;
           }
+    }
+}
+
+// Detaches the unit's light map and frees it.
+static inline void PLAYER_FreeUnitLightMap(D2UnitStrc * pUnit) {
+    D2LightMapStrc* pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
+    if (pLightMap) {
+      Draw::LightMap::FreeLightMap(pLightMap);
     }
 }
 
@@ -852,11 +859,7 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Server
     uint32_t bSkillValid;
     uint32_t dwMouseButtonState;
     eD2PlayerAnimMode eAnimMode;
-    D2LightMapStrc* pLightMap;
-    pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
-    if (pLightMap) {
-      Draw::LightMap::FreeLightMap(pLightMap);
-    }
+    PLAYER_FreeUnitLightMap(pUnit);
 
     D2UnitStrc* pPlayerUnit_lcl;
     pPlayerUnit_lcl = GetPlayerUnit_UI();
@@ -2507,10 +2510,7 @@ static void CLIENT_CancelRunAndWalk(D2UnitStrc * pUnit) {
 
     nStaminaOrDestX.nSkillId = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
     nStaminaOrDestX.nItemId = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    D2LightMapStrc* pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
-    if (pLightMap) {
-      Draw::LightMap::FreeLightMap(pLightMap);
-    }
+    PLAYER_FreeUnitLightMap(pUnit);
 
     pPlayerUnit_lcl = GetPlayerUnit_UI();
     PLAYER_ApplyCurrentSkillFlags((uint32_t)(pUnit == pPlayerUnit_lcl), pUnit);
@@ -2656,7 +2656,6 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     uint32_t dwSkillFlags;
     uint32_t bResult;
     int32_t nPosX;
-    D2LightMapStrc* pLightMap;
     D2RoomStrc* pRoom;
     bool bStepDone;
     bool bHasPathTarget;
@@ -2762,10 +2761,7 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
 
         D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
-        pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
-        if (pLightMap) {
-          Draw::LightMap::FreeLightMap(pLightMap);
-        }
+        PLAYER_FreeUnitLightMap(pUnit);
 
         pPlayerUnit_lcl = GetPlayerUnit_UI();
         PLAYER_ApplyCurrentSkillFlags((uint32_t)(pUnit == pPlayerUnit_lcl), pUnit);
@@ -2784,10 +2780,7 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
       } else if (pUnit->eUnitType == UNIT_PLAYER && (pPlayerData = pUnit->pUnitData.pUnitDataPlayer , pPlayerData != 0) && pPlayerData->eQueuedSkillId) {
         pPlayerData->bHasPendingInteract = 1;
       } else {
-        pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
-        if (pLightMap) {
-          Draw::LightMap::FreeLightMap(pLightMap);
-        }
+        PLAYER_FreeUnitLightMap(pUnit);
 
         pPlayerUnit_lcl = GetPlayerUnit_UI();
         PLAYER_ApplyCurrentSkillFlags((uint32_t)(pUnit == pPlayerUnit_lcl), pUnit);
@@ -2830,5 +2823,7 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     CLIENT_ResolvePlayerCollision(pUnit);
 }
 
+
+static void * keep_00460ff0 = (0 ? (PLAYER_FreeUnitLightMap(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Player

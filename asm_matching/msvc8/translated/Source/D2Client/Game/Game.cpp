@@ -454,6 +454,26 @@ void __stdcall INPUT_HandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
     ProcessPrimaryClickImmediate();
 }
 
+// The point lies on the open left panel (the border type says one is open), above the control panel.
+static inline BOOL INPUT_IsPointInLeftPanel(int32_t nX, int32_t nY) {
+    BOOL bInPanel = FALSE;
+    if (UI::Path::DRAW_GetTypeOfBorder() == 2 && nX > 0 && nX < UI::ui::ScreenSizeX / 2 && nY > 0 && nY < UI::Inv::ScreenSizeY - 0x2f) {
+      bInPanel = TRUE;
+    }
+
+    return bInPanel;
+}
+
+// The point lies on the open right panel.
+static inline BOOL INPUT_IsPointInRightPanel(int32_t nX, int32_t nY) {
+    BOOL bInPanel = FALSE;
+    if (UI::Path::DRAW_GetTypeOfBorder() == 1 && nX > UI::ui::ScreenSizeX / 2 && nX < UI::ui::ScreenSizeX && nY > 0 && nY < UI::ui::WindowSizeY) {
+      bInPanel = TRUE;
+    }
+
+    return bInPanel;
+}
+
 // The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnit_UI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
 void __stdcall INPUT_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     gnMouseButtonEventState = 4;
@@ -465,16 +485,8 @@ void __stdcall INPUT_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
 
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t bInLeftPanel = 0;
-    if (UI::Path::DRAW_GetTypeOfBorder() == 2 && nMouseX > 0 && nMouseX < UI::ui::ScreenSizeX / 2 && nMouseY > 0 && nMouseY < UI::Inv::ScreenSizeY - 0x2f) {
-      bInLeftPanel = 1;
-    }
-
-    int32_t bInRightPanel = 0;
-    if (UI::Path::DRAW_GetTypeOfBorder() == 1 && nMouseX > UI::ui::ScreenSizeX / 2 && nMouseX < UI::ui::ScreenSizeX && nMouseY > 0 && nMouseY < UI::ui::WindowSizeY) {
-      bInRightPanel = 1;
-    }
-
+    BOOL bInLeftPanel = INPUT_IsPointInLeftPanel(nMouseX, nMouseY);
+    BOOL bInRightPanel = INPUT_IsPointInRightPanel(nMouseX, nMouseY);
     if (bInLeftPanel || bInRightPanel) {
       pMsg->bHandled = 0;
       pMsg->dwResult = 0;
@@ -3117,6 +3129,8 @@ void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_006c4140(StormLinkedLis
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
+static void * keep_0044c100 = (0 ? (INPUT_IsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0044c140 = (0 ? (INPUT_IsPointInRightPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0044d320 = (0 ? (GAMEDATA_IsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Game
