@@ -118,6 +118,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Objects/Objects.h"
@@ -218,56 +219,40 @@ void __fastcall thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo(::SGAMEDATA * pG
 
 // Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates UNITSTAT_level and UNITSTAT_nextexp, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
 void __fastcall PLAYERSTATS_LevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2CharStatsTxt* pCharStats;
-    int nCharClassId = !pUnit ? -1 : pUnit->nClassId;
-    int32_t nCurrentStat = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-    uint32_t nExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    int nNewLevel = D2Common::DATATBLS::DataTbls::DATATBLS_GetLevelFromExperience(nCharClassId, nExperience);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, nNewLevel, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nCharClassId, nNewLevel), 0);
-    int nLevelDelta = nNewLevel - nCurrentStat;
-    if (nLevelDelta <= 0) {
-      return;
-    }
-    if (nCharClassId < 0 || nCharClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
-      pCharStats = 0;
-    } else {
-      pCharStats = D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClassId;
-    }
+    const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const int32_t nPreviousLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const int nLevel = D2Common::DATATBLS::DataTbls::DATATBLS_GetLevelFromExperience(nClassId, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0));
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nLevel), 0);
+    const int nGained = nLevel - nPreviousLevel;
+    if (nGained > 0) {
+      D2CharStatsTxt* pCharStats = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline(nClassId);
+      const int nMaxHp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxhp, 0) + (pCharStats->LifePerLevel * nGained << 6);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, nMaxHp, 0);
+      const int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+      if ((int)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) > 0) {
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxLife, 0);
+      }
 
-    nCurrentStat = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxhp, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, nCurrentStat + (pCharStats->LifePerLevel * nLevelDelta << 6), 0);
-    nCurrentStat = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-    int nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    if (nCurHp > 0) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nCurrentStat, 0);
+      const int nMaxMana = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxmana, 0) + (pCharStats->ManaPerLevel * nGained << 6);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxmana, nMaxMana, 0);
+      const int nMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nMana, 0);
+      const int nMaxStamina = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxstamina, 0) + (pCharStats->StaminaPerLevel * nGained << 6);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxstamina, nMaxStamina, 0);
+      const int nStamina = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pUnit);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nStamina, 0);
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, pCharStats->StatPerLevel * nGained, 0);
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, nGained, 0);
+      sunitproxy::SUNITPROXY_RefreshGambleForAllNpcs(pGame, pUnit, nLevel);
+      SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
+      SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo, pUnit);
+      ITEMS::ItemMode::ITEMMODE_RecalcAllEquippedStats(pGame, pUnit);
+      ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
+      if (BattleNetServerService && BattleNetServerService->fpUpdateGameInformation) {
+        BattleNetServerService->fpUpdateGameInformation(pGame->nServerToken, D2Common::Units::GetPlayerName(pUnit), nClassId, nLevel);
+      }
     }
-
-    nCurrentStat = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxmana, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxmana, nCurrentStat + (pCharStats->ManaPerLevel * nLevelDelta << 6), 0);
-    nCurrentStat = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nCurrentStat, 0);
-    nCurrentStat = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxstamina, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxstamina, nCurrentStat + (pCharStats->StaminaPerLevel * nLevelDelta << 6), 0);
-    nCurrentStat = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pUnit);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nCurrentStat, 0);
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, pCharStats->StatPerLevel * nLevelDelta, 0);
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, nLevelDelta, 0);
-    sunitproxy::SUNITPROXY_RefreshGambleForAllNpcs(pGame, pUnit, nNewLevel);
-    SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
-    SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo, pUnit);
-    ITEMS::ItemMode::ITEMMODE_RecalcAllEquippedStats(pGame, pUnit);
-    ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
-    if (!BattleNetServerService) {
-      return;
-    }
-
-    fnUpdateGameInformation* ppfnUpdateGameInfo = &BattleNetServerService->fpUpdateGameInformation;
-    if (!*ppfnUpdateGameInfo) {
-      return;
-    }
-
-    (**ppfnUpdateGameInfo)(pGame->nServerToken, D2Common::Units::GetPlayerName(pUnit), nCharClassId, nNewLevel);
 }
 
 // 1.14d mac: 001fb1e6
