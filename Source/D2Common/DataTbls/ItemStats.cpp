@@ -67,6 +67,11 @@ uint32_t __stdcall GetStateGfxFlag(D2UnitStrc * pUnit, eD2States eState) {
     return 0;
 }
 
+// The number of 32-bit words a unit's state flag arrays hold, one bit per States.txt row.
+inline int STATES_GetFlagWordCount() {
+    return (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
+}
+
 void __stdcall STATES_ClearGfxFlags(D2UnitStrc * pUnit) {
     int* pGfxFlags = Stats::StatsEx::STATLIST_GetUnitGfxFlags(pUnit);
     if (!pGfxFlags) {
@@ -84,7 +89,7 @@ BOOL __stdcall STATES_HasAnyGfxFlag(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    for (int i = 0; i < (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32; i++) {
+    for (int i = 0; i < STATES_GetFlagWordCount(); i++) {
       if (pGfxFlags[i]) {
         return 1;
       }
@@ -112,7 +117,7 @@ void __stdcall STATES_FilterStatesByContext(D2UnitStrc * pUnit, int32_t bIsBoss)
       return;
     }
 
-    const int nDwordCount = (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
+    const int nDwordCount = STATES_GetFlagWordCount();
     if (bIsBoss) {
       for (int i = 0; i < nDwordCount; ++i) {
         pGfxFlags[i] |= ~ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xf]->nStateBitmask[i] & pStateFlags[i];
@@ -149,7 +154,7 @@ static BOOL STATES_HasMatchingStateFlag(D2UnitStrc * pUnit, D2StatesDataTbls * p
       return 0;
     }
 
-    for (i = 0; i < (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32; i++) {
+    for (i = 0; i < STATES_GetFlagWordCount(); i++) {
       if (pStatesData->nStateBitmask[i] & nStateFlags[i]) {
         return 1;
       }
@@ -166,7 +171,7 @@ void __stdcall STATES_MoveToGfxFlags(D2UnitStrc * pUnit, uint32_t * pMaskWords) 
       return;
     }
 
-    for (i = 0; i < (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32; i++) {
+    for (i = 0; i < STATES_GetFlagWordCount(); i++) {
       ((uint32_t*)pGfxFlags)[i] |= pMaskWords[i] & ((uint32_t*)nStateOffset)[i];
       ((uint32_t*)nStateOffset)[i] &= ~pMaskWords[i];
     }
@@ -420,5 +425,7 @@ BOOL __stdcall ITEMSTATS_CheckUnitHasStateFlagIndex(D2UnitStrc * pUnit, uint32_t
 
     return 0;
 }
+
+static void * keep_0063a110 = (0 ? (STATES_GetFlagWordCount(), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::ItemStats
