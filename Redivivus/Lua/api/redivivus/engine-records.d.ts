@@ -2002,7 +2002,7 @@ export interface D2CrashDumpRecordStrc {
     nDwordCount: number;
     aData: CArray<number>;
 }
-/** struct D2CrashDumpRequestStrc (Source/Fog/CrashDumpRequest.h). */
+/** struct D2CrashDumpRequestStrc (Source/Fog/Debug.h). */
 export interface D2CrashDumpRequestStrc {
     hFile: Pointer<"void">;
     pExceptionPointers: Pointer<"_EXCEPTION_POINTERS">;
