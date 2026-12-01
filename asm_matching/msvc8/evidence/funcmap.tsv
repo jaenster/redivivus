@@ -14228,6 +14228,7 @@ start	end	name	tu	symbol	method	detail
 006bf320	006bf36e	Fog::Src::FreeIpRateList	Source/Fog/Src/QServer/QServer	?FreeIpRateList@Src@Fog@@YAXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf370	006bf4d2	Fog::Src::QSERVER_EnqueueClientPacket	Source/Fog/Src/QServer/QServer	?QSERVER_EnqueueClientPacket@Src@Fog@@YGHPAUD2QServerStrc@@PADHH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf4e0	006bf4f3	Fog::Src::SetHackMode	Source/Fog/Src/QServer/QServer	?SetHackMode@Src@Fog@@YGXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf500	006bf520	Fog::Src::SendToClient	Source/Fog/Src/QServer/QServer	?SendToClient@Src@Fog@@YAHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map
 006bf520	006bf576	Fog::Src::Listen98Nt	Source/Fog/Src/QServer/QServer	?Listen98Nt@Src@Fog@@YAXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf580	006bf5e5	Fog::Src::CountAllQueuedPackets	Source/Fog/Src/QServer/QServer	?CountAllQueuedPackets@Src@Fog@@YGHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf5f0	006bf5f3	Fog::Src::_NullSubRet4	Source/Fog/Src/QServer/QServer	?_NullSubRet4@Src@Fog@@YGXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14245,6 +14246,7 @@ start	end	name	tu	symbol	method	detail
 006bfea0	006bff9c	Fog::Src::BanIpAddress	Source/Fog/Src/QServer/QServer	?BanIpAddress@Src@Fog@@YIXPAUD2QServerStrc@@PADIH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bffa0	006c0094	Fog::Src::CheckIpConnectionRate	Source/Fog/Src/QServer/QServer	?CheckIpConnectionRate@Src@Fog@@YIHPAUD2QServerStrc@@PAUin_addr@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c00a0	006c0139	Fog::Src::QSSpamCheck	Source/Fog/Src/QServer/QServer	?QSSpamCheck@Src@Fog@@YGHPAUD2QServerClientConnectionStrc@@PAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0140	006c016f	Fog::Src::SendToClientById	Source/Fog/Src/QServer/QServer	?SendToClientById@Src@Fog@@YAHPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map
 006c0170	006c0354	Fog::Src::Shutdown	Source/Fog/Src/QServer/QServer	?Shutdown@Src@Fog@@YGHPAUD2QServerStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c0360	006c03a0	Fog::Src::RemoveClientAndClearLog	Source/Fog/Src/QServer/QServer	?RemoveClientAndClearLog@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c03a0	006c0415	Fog::Src::SendPacketByClientId	Source/Fog/Src/QServer/QServer	?SendPacketByClientId@Src@Fog@@YGHPAUD2QServerStrc@@HPADI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)

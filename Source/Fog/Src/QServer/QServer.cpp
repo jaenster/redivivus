@@ -946,6 +946,18 @@ void __stdcall SetHackMode(D2QServerStrc * pQServer, BOOL bUseQServerHack) {
     pQServer->bUseQServerHack = bUseQServerHack;
 }
 
+// Sends to pQServerClient (EDX) through the NT or the 98 path unless it is closing. Nothing in 1.14d calls it.
+static BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize) {
+    if (!pQServerClient || pQServerClient->bClosePending) {
+      return 0;
+    }
+    if (pQServer->bUseNtLocalMode) {
+      return QServer::QServerNT::SendToClientLocal(pQServer, pQServerClient, pBytes, nSize);
+    }
+
+    return QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
+}
+
 static void Listen98Nt(D2QServerStrc * pQServer, int pPort) {
     WSADATA wsaData;
     int nResult = WSAStartup(0x101, &wsaData);
@@ -1436,6 +1448,24 @@ static BOOL __stdcall QSSpamCheck(D2QServerClientConnectionStrc * pQServerClient
     return 1;
 }
 
+// SendPacketByClientId without the single-player hook: looks nClientId up and sends to it. Nothing in 1.14d calls it.
+static BOOL SendToClientById(D2QServerStrc * pQServer, int nClientId, char * pBytes, int nSize) {
+    if (!pQServer) {
+      return 0;
+    }
+
+    D2QServerClientConnectionStrc* pQServerClient = FindClientByClientId(pQServer, nClientId);
+    if (pQServerClient && !pQServerClient->bClosePending) {
+      if (pQServer->bUseNtLocalMode) {
+        return QServer::QServerNT::SendToClientLocal(pQServer, pQServerClient, pBytes, nSize);
+      }
+
+      return QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
+    }
+
+    return 0;
+}
+
 // Shuts down and frees QServer structure. Optionally broadcasts final packet to all clients before cleanup. Closes all worker threads, frees hash-map buckets, deletes critical sections, closes sockets, and invokes WSACleanup. Iterates through mode packet free list and hacklist free list to release all pooled allocations.
 // @sourcefile .\Src\QServer\QServer.cpp
 int __stdcall Shutdown(D2QServerStrc * pQServer, char * pBytes, int nSize) {
@@ -1826,5 +1856,7 @@ void __fastcall RecvForClient(D2QServerStrc * pQServer, D2QServerClientConnectio
 }
 
 static void * keep_006bf520 = (0 ? (Listen98Nt(*(D2QServerStrc * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_006bf500 = (0 ? (SendToClient(*(D2QServerStrc * *)0, *(D2QServerClientConnectionStrc * *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_006c0140 = (0 ? (SendToClientById(*(D2QServerStrc * *)0, *(int *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src
