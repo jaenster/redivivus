@@ -4,177 +4,177 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12807 = &D2WINMAIN_ClearCurrentRenderedFunctions; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12808 = &D2WINMAIN_SetBackgroundDC6; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12809 = &D2WINMAIN_SetCursorDC6; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12810 = &D2WINMAIN_SetExitCallback; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12811 = &D2WINMAIN_ClearMessageLoopFlag; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12812 = &D2WINMAIN_SetControlField4; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12813 = &D2WINMAIN_SetFocusedControl; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12814 = &FORMS_GetFormTextAndEditBox; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12815 = &FORMS_AddControlToGlobalList; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12816 = &FORMS_AppendFormToDestroyQueue; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12817 = &D2WINMAIN_FreeLeadingFormControls; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12818 = &FORMS_DestroyControl; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12819 = &FORMS_CreateAnyForm; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12820 = &FORMS_DestroyAnyForm; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12821 = &D2WINMAIN_SetControlVisible; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12822 = &D2WINMAIN_GetControlVisible; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12823 = &D2WINMAIN_SetControlActive; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12824 = &D2WINMAIN_IsControlActive; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12825 = &D2WINMAIN_TestMouseInRect; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12826 = &FORMS_GetFormTextAndEditBox_Unref_004f97d0; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12827 = &DrawCursorOOG; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12828 = &DRAW_UI_Sprites; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12829 = &RENDERER_DrawOutOfGameScene; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12830 = &WndProc; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12831 = &Unreferenced_004f9b30; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12832 = &INPUT_FormKeyHandler; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12833 = &INPUT_FormKeyDownHandler; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12834 = &INPUT_CtrlKeyDown; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12835 = &INPUT_CtrlKeyUp; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12811 = &D2WINMAIN_ClearCurrentRenderedFunctions; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12812 = &D2WINMAIN_SetBackgroundDC6; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12813 = &D2WINMAIN_SetCursorDC6; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12814 = &D2WINMAIN_SetExitCallback; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12815 = &D2WINMAIN_ClearMessageLoopFlag; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12816 = &D2WINMAIN_SetControlField4; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12817 = &D2WINMAIN_SetFocusedControl; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12818 = &FORMS_GetFormTextAndEditBox; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12819 = &FORMS_AddControlToGlobalList; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12820 = &FORMS_AppendFormToDestroyQueue; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12821 = &D2WINMAIN_FreeLeadingFormControls; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12822 = &FORMS_DestroyControl; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12823 = &FORMS_CreateAnyForm; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12824 = &FORMS_DestroyAnyForm; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12825 = &D2WINMAIN_SetControlVisible; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12826 = &D2WINMAIN_GetControlVisible; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12827 = &D2WINMAIN_SetControlActive; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12828 = &D2WINMAIN_IsControlActive; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12829 = &D2WINMAIN_TestMouseInRect; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12830 = &FORMS_GetFormTextAndEditBox_Unref_004f97d0; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12831 = &DrawCursorOOG; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12832 = &DRAW_UI_Sprites; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12833 = &RENDERER_DrawOutOfGameScene; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12834 = &WndProc; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12835 = &Unreferenced_004f9b30; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12836 = &INPUT_FormKeyHandler; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12837 = &INPUT_FormKeyDownHandler; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12838 = &INPUT_CtrlKeyDown; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12839 = &INPUT_CtrlKeyUp; }
 #if D2_MAC_CARBON
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12836 = &D2WIN_HandleSystemCommand; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12840 = &D2WIN_HandleSystemCommand; }
 #endif
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12837 = &D2WIN_HandleActivation; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12838 = &D2WIN_SaveScreenshotToFile; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12839 = &D2WIN_TakeThrottledScreenshot; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12840 = &D2WIN_ToggleMusicOptions; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12841 = &Unreferenced_004fa1b0; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12842 = &D2WIN_FindClosestControlToMouse; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12843 = &INPUT_FormMouseWheel; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12844 = &D2WINMAIN_SetCursorVisible; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12845 = &SetUnsetFlag0x08; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12846 = &CONTROL_SetEscapeButton; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12847 = &D2WINMAIN_IsMouseButtonDown; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12848 = &FORMS_SetGlobalFormImage; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12849 = &CONTROL_GetType; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12850 = &D2WINMAIN_GetFormImage; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12851 = &D2WIN_HandleCursorHide; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12852 = &D2WIN_HandleMouseLeave; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12853 = &D2GFX_PreSetupBeforeCreatingWindow; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12854 = &FreeInGameGFX; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12855 = &MessagePump; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12856 = &MOUSE_CaptureMousePosition; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12857 = &INPUT_FormEscapeKey; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12858 = &TakeScreenshot; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12859 = &D2WIN_TakeScreenshotMsgHandler; }
-namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12860 = &INPUT_FormMouseHandler; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12841 = &D2WIN_HandleActivation; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12842 = &D2WIN_SaveScreenshotToFile; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12843 = &D2WIN_TakeThrottledScreenshot; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12844 = &D2WIN_ToggleMusicOptions; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12845 = &Unreferenced_004fa1b0; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12846 = &D2WIN_FindClosestControlToMouse; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12847 = &INPUT_FormMouseWheel; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12848 = &D2WINMAIN_SetCursorVisible; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12849 = &SetUnsetFlag0x08; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12850 = &CONTROL_SetEscapeButton; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12851 = &D2WINMAIN_IsMouseButtonDown; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12852 = &FORMS_SetGlobalFormImage; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12853 = &CONTROL_GetType; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12854 = &D2WINMAIN_GetFormImage; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12855 = &D2WIN_HandleCursorHide; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12856 = &D2WIN_HandleMouseLeave; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12857 = &D2GFX_PreSetupBeforeCreatingWindow; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12858 = &FreeInGameGFX; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12859 = &MessagePump; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12860 = &MOUSE_CaptureMousePosition; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12861 = &INPUT_FormEscapeKey; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12862 = &TakeScreenshot; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12863 = &D2WIN_TakeScreenshotMsgHandler; }
+namespace D2Win::Src::D2WinMain { constexpr auto d2lua_ov_12864 = &INPUT_FormMouseHandler; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_ClearCurrentRenderedFunctions", ::D2Win::Src::D2WinMain::d2lua_ov_12807, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetBackgroundDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12808, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetCursorDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12809, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetExitCallback", ::D2Win::Src::D2WinMain::d2lua_ov_12810, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_ClearMessageLoopFlag", ::D2Win::Src::D2WinMain::d2lua_ov_12811, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetControlField4", ::D2Win::Src::D2WinMain::d2lua_ov_12812, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetFocusedControl", ::D2Win::Src::D2WinMain::d2lua_ov_12813, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox", ::D2Win::Src::D2WinMain::d2lua_ov_12814, "p");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_AddControlToGlobalList", ::D2Win::Src::D2WinMain::d2lua_ov_12815, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_AppendFormToDestroyQueue", ::D2Win::Src::D2WinMain::d2lua_ov_12816, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_FreeLeadingFormControls", ::D2Win::Src::D2WinMain::d2lua_ov_12817, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_DestroyControl", ::D2Win::Src::D2WinMain::d2lua_ov_12818, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_CreateAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12819, "pp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_DestroyAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12820, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12821, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_GetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12822, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12823, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_IsControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12824, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_TestMouseInRect", ::D2Win::Src::D2WinMain::d2lua_ov_12825, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox_Unref_004f97d0", ::D2Win::Src::D2WinMain::d2lua_ov_12826, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.DrawCursorOOG", ::D2Win::Src::D2WinMain::d2lua_ov_12827, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.DRAW_UI_Sprites", ::D2Win::Src::D2WinMain::d2lua_ov_12828, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.RENDERER_DrawOutOfGameScene", ::D2Win::Src::D2WinMain::d2lua_ov_12829, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.WndProc", ::D2Win::Src::D2WinMain::d2lua_ov_12830, "npnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.Unreferenced_004f9b30", ::D2Win::Src::D2WinMain::d2lua_ov_12831, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormKeyHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12832, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormKeyDownHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12833, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_CtrlKeyDown", ::D2Win::Src::D2WinMain::d2lua_ov_12834, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_CtrlKeyUp", ::D2Win::Src::D2WinMain::d2lua_ov_12835, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_ClearCurrentRenderedFunctions", ::D2Win::Src::D2WinMain::d2lua_ov_12811, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetBackgroundDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12812, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetCursorDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12813, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetExitCallback", ::D2Win::Src::D2WinMain::d2lua_ov_12814, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_ClearMessageLoopFlag", ::D2Win::Src::D2WinMain::d2lua_ov_12815, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetControlField4", ::D2Win::Src::D2WinMain::d2lua_ov_12816, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetFocusedControl", ::D2Win::Src::D2WinMain::d2lua_ov_12817, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox", ::D2Win::Src::D2WinMain::d2lua_ov_12818, "p");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_AddControlToGlobalList", ::D2Win::Src::D2WinMain::d2lua_ov_12819, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_AppendFormToDestroyQueue", ::D2Win::Src::D2WinMain::d2lua_ov_12820, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_FreeLeadingFormControls", ::D2Win::Src::D2WinMain::d2lua_ov_12821, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_DestroyControl", ::D2Win::Src::D2WinMain::d2lua_ov_12822, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_CreateAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12823, "pp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_DestroyAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12824, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12825, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_GetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12826, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12827, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_IsControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12828, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_TestMouseInRect", ::D2Win::Src::D2WinMain::d2lua_ov_12829, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox_Unref_004f97d0", ::D2Win::Src::D2WinMain::d2lua_ov_12830, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.DrawCursorOOG", ::D2Win::Src::D2WinMain::d2lua_ov_12831, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.DRAW_UI_Sprites", ::D2Win::Src::D2WinMain::d2lua_ov_12832, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.RENDERER_DrawOutOfGameScene", ::D2Win::Src::D2WinMain::d2lua_ov_12833, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.WndProc", ::D2Win::Src::D2WinMain::d2lua_ov_12834, "npnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.Unreferenced_004f9b30", ::D2Win::Src::D2WinMain::d2lua_ov_12835, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormKeyHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12836, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormKeyDownHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12837, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_CtrlKeyDown", ::D2Win::Src::D2WinMain::d2lua_ov_12838, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_CtrlKeyUp", ::D2Win::Src::D2WinMain::d2lua_ov_12839, "vp");
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleSystemCommand", ::D2Win::Src::D2WinMain::d2lua_ov_12836, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleSystemCommand", ::D2Win::Src::D2WinMain::d2lua_ov_12840, "vp");
 #endif
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleActivation", ::D2Win::Src::D2WinMain::d2lua_ov_12837, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_SaveScreenshotToFile", ::D2Win::Src::D2WinMain::d2lua_ov_12838, "vppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_TakeThrottledScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12839, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_ToggleMusicOptions", ::D2Win::Src::D2WinMain::d2lua_ov_12840, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.Unreferenced_004fa1b0", ::D2Win::Src::D2WinMain::d2lua_ov_12841, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_FindClosestControlToMouse", ::D2Win::Src::D2WinMain::d2lua_ov_12842, "ppp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormMouseWheel", ::D2Win::Src::D2WinMain::d2lua_ov_12843, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetCursorVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12844, "vn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.SetUnsetFlag0x08", ::D2Win::Src::D2WinMain::d2lua_ov_12845, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.CONTROL_SetEscapeButton", ::D2Win::Src::D2WinMain::d2lua_ov_12846, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_IsMouseButtonDown", ::D2Win::Src::D2WinMain::d2lua_ov_12847, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_SetGlobalFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12848, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.CONTROL_GetType", ::D2Win::Src::D2WinMain::d2lua_ov_12849, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_GetFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12850, "p");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleCursorHide", ::D2Win::Src::D2WinMain::d2lua_ov_12851, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleMouseLeave", ::D2Win::Src::D2WinMain::d2lua_ov_12852, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2GFX_PreSetupBeforeCreatingWindow", ::D2Win::Src::D2WinMain::d2lua_ov_12853, "npnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FreeInGameGFX", ::D2Win::Src::D2WinMain::d2lua_ov_12854, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.MessagePump", ::D2Win::Src::D2WinMain::d2lua_ov_12855, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.MOUSE_CaptureMousePosition", ::D2Win::Src::D2WinMain::d2lua_ov_12856, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormEscapeKey", ::D2Win::Src::D2WinMain::d2lua_ov_12857, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.TakeScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12858, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_TakeScreenshotMsgHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12859, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormMouseHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12860, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleActivation", ::D2Win::Src::D2WinMain::d2lua_ov_12841, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_SaveScreenshotToFile", ::D2Win::Src::D2WinMain::d2lua_ov_12842, "vppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_TakeThrottledScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12843, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_ToggleMusicOptions", ::D2Win::Src::D2WinMain::d2lua_ov_12844, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.Unreferenced_004fa1b0", ::D2Win::Src::D2WinMain::d2lua_ov_12845, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_FindClosestControlToMouse", ::D2Win::Src::D2WinMain::d2lua_ov_12846, "ppp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormMouseWheel", ::D2Win::Src::D2WinMain::d2lua_ov_12847, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_SetCursorVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12848, "vn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.SetUnsetFlag0x08", ::D2Win::Src::D2WinMain::d2lua_ov_12849, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.CONTROL_SetEscapeButton", ::D2Win::Src::D2WinMain::d2lua_ov_12850, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_IsMouseButtonDown", ::D2Win::Src::D2WinMain::d2lua_ov_12851, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FORMS_SetGlobalFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12852, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.CONTROL_GetType", ::D2Win::Src::D2WinMain::d2lua_ov_12853, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WINMAIN_GetFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12854, "p");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleCursorHide", ::D2Win::Src::D2WinMain::d2lua_ov_12855, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_HandleMouseLeave", ::D2Win::Src::D2WinMain::d2lua_ov_12856, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2GFX_PreSetupBeforeCreatingWindow", ::D2Win::Src::D2WinMain::d2lua_ov_12857, "npnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.FreeInGameGFX", ::D2Win::Src::D2WinMain::d2lua_ov_12858, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.MessagePump", ::D2Win::Src::D2WinMain::d2lua_ov_12859, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.MOUSE_CaptureMousePosition", ::D2Win::Src::D2WinMain::d2lua_ov_12860, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormEscapeKey", ::D2Win::Src::D2WinMain::d2lua_ov_12861, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.TakeScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12862, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.D2WIN_TakeScreenshotMsgHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12863, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinMain.INPUT_FormMouseHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12864, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12807, "D2Win.Src.D2WinMain.D2WINMAIN_ClearCurrentRenderedFunctions", ::D2Win::Src::D2WinMain::d2lua_ov_12807, 4, "n", ""),
-    D2LUA_OV(12808, "D2Win.Src.D2WinMain.D2WINMAIN_SetBackgroundDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12808, 4, "np", "DC6"),
-    D2LUA_OV(12809, "D2Win.Src.D2WinMain.D2WINMAIN_SetCursorDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12809, 4, "np", "DC6"),
-    D2LUA_OV(12810, "D2Win.Src.D2WinMain.D2WINMAIN_SetExitCallback", ::D2Win::Src::D2WinMain::d2lua_ov_12810, 4, "vp", "pfnVoidNoArgCallback"),
-    D2LUA_OV(12811, "D2Win.Src.D2WinMain.D2WINMAIN_ClearMessageLoopFlag", ::D2Win::Src::D2WinMain::d2lua_ov_12811, 4, "n", ""),
-    D2LUA_OV(12812, "D2Win.Src.D2WinMain.D2WINMAIN_SetControlField4", ::D2Win::Src::D2WinMain::d2lua_ov_12812, 4, "npp", "D2ControlStrc|DC6"),
-    D2LUA_OV(12813, "D2Win.Src.D2WinMain.D2WINMAIN_SetFocusedControl", ::D2Win::Src::D2WinMain::d2lua_ov_12813, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12814, "D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox", ::D2Win::Src::D2WinMain::d2lua_ov_12814, 4, "p", "D2WinEditBox"),
-    D2LUA_OV(12815, "D2Win.Src.D2WinMain.FORMS_AddControlToGlobalList", ::D2Win::Src::D2WinMain::d2lua_ov_12815, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12816, "D2Win.Src.D2WinMain.FORMS_AppendFormToDestroyQueue", ::D2Win::Src::D2WinMain::d2lua_ov_12816, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12817, "D2Win.Src.D2WinMain.D2WINMAIN_FreeLeadingFormControls", ::D2Win::Src::D2WinMain::d2lua_ov_12817, 4, "n", ""),
-    D2LUA_OV(12818, "D2Win.Src.D2WinMain.FORMS_DestroyControl", ::D2Win::Src::D2WinMain::d2lua_ov_12818, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12819, "D2Win.Src.D2WinMain.FORMS_CreateAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12819, 4, "pp", "D2ControlStrc|FORMS_PredefinedFormStrc"),
-    D2LUA_OV(12820, "D2Win.Src.D2WinMain.FORMS_DestroyAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12820, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12821, "D2Win.Src.D2WinMain.D2WINMAIN_SetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12821, 4, "vpn", "D2ControlStrc"),
-    D2LUA_OV(12822, "D2Win.Src.D2WinMain.D2WINMAIN_GetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12822, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12823, "D2Win.Src.D2WinMain.D2WINMAIN_SetControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12823, 4, "vpn", "D2ControlStrc"),
-    D2LUA_OV(12824, "D2Win.Src.D2WinMain.D2WINMAIN_IsControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12824, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12825, "D2Win.Src.D2WinMain.D2WINMAIN_TestMouseInRect", ::D2Win::Src::D2WinMain::d2lua_ov_12825, 4, "np", "RECT"),
-    D2LUA_OV(12826, "D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox_Unref_004f97d0", ::D2Win::Src::D2WinMain::d2lua_ov_12826, 4, "n", ""),
-    D2LUA_OV(12827, "D2Win.Src.D2WinMain.DrawCursorOOG", ::D2Win::Src::D2WinMain::d2lua_ov_12827, 4, "v", ""),
-    D2LUA_OV(12828, "D2Win.Src.D2WinMain.DRAW_UI_Sprites", ::D2Win::Src::D2WinMain::d2lua_ov_12828, 4, "v", ""),
-    D2LUA_OV(12829, "D2Win.Src.D2WinMain.RENDERER_DrawOutOfGameScene", ::D2Win::Src::D2WinMain::d2lua_ov_12829, 4, "v", ""),
-    D2LUA_OV(12830, "D2Win.Src.D2WinMain.WndProc", ::D2Win::Src::D2WinMain::d2lua_ov_12830, 4, "npnnn", "HWND"),
-    D2LUA_OV(12831, "D2Win.Src.D2WinMain.Unreferenced_004f9b30", ::D2Win::Src::D2WinMain::d2lua_ov_12831, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12832, "D2Win.Src.D2WinMain.INPUT_FormKeyHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12832, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12833, "D2Win.Src.D2WinMain.INPUT_FormKeyDownHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12833, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12834, "D2Win.Src.D2WinMain.INPUT_CtrlKeyDown", ::D2Win::Src::D2WinMain::d2lua_ov_12834, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12835, "D2Win.Src.D2WinMain.INPUT_CtrlKeyUp", ::D2Win::Src::D2WinMain::d2lua_ov_12835, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12811, "D2Win.Src.D2WinMain.D2WINMAIN_ClearCurrentRenderedFunctions", ::D2Win::Src::D2WinMain::d2lua_ov_12811, 4, "n", ""),
+    D2LUA_OV(12812, "D2Win.Src.D2WinMain.D2WINMAIN_SetBackgroundDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12812, 4, "np", "DC6"),
+    D2LUA_OV(12813, "D2Win.Src.D2WinMain.D2WINMAIN_SetCursorDC6", ::D2Win::Src::D2WinMain::d2lua_ov_12813, 4, "np", "DC6"),
+    D2LUA_OV(12814, "D2Win.Src.D2WinMain.D2WINMAIN_SetExitCallback", ::D2Win::Src::D2WinMain::d2lua_ov_12814, 4, "vp", "pfnVoidNoArgCallback"),
+    D2LUA_OV(12815, "D2Win.Src.D2WinMain.D2WINMAIN_ClearMessageLoopFlag", ::D2Win::Src::D2WinMain::d2lua_ov_12815, 4, "n", ""),
+    D2LUA_OV(12816, "D2Win.Src.D2WinMain.D2WINMAIN_SetControlField4", ::D2Win::Src::D2WinMain::d2lua_ov_12816, 4, "npp", "D2ControlStrc|DC6"),
+    D2LUA_OV(12817, "D2Win.Src.D2WinMain.D2WINMAIN_SetFocusedControl", ::D2Win::Src::D2WinMain::d2lua_ov_12817, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12818, "D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox", ::D2Win::Src::D2WinMain::d2lua_ov_12818, 4, "p", "D2WinEditBox"),
+    D2LUA_OV(12819, "D2Win.Src.D2WinMain.FORMS_AddControlToGlobalList", ::D2Win::Src::D2WinMain::d2lua_ov_12819, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12820, "D2Win.Src.D2WinMain.FORMS_AppendFormToDestroyQueue", ::D2Win::Src::D2WinMain::d2lua_ov_12820, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12821, "D2Win.Src.D2WinMain.D2WINMAIN_FreeLeadingFormControls", ::D2Win::Src::D2WinMain::d2lua_ov_12821, 4, "n", ""),
+    D2LUA_OV(12822, "D2Win.Src.D2WinMain.FORMS_DestroyControl", ::D2Win::Src::D2WinMain::d2lua_ov_12822, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12823, "D2Win.Src.D2WinMain.FORMS_CreateAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12823, 4, "pp", "D2ControlStrc|FORMS_PredefinedFormStrc"),
+    D2LUA_OV(12824, "D2Win.Src.D2WinMain.FORMS_DestroyAnyForm", ::D2Win::Src::D2WinMain::d2lua_ov_12824, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12825, "D2Win.Src.D2WinMain.D2WINMAIN_SetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12825, 4, "vpn", "D2ControlStrc"),
+    D2LUA_OV(12826, "D2Win.Src.D2WinMain.D2WINMAIN_GetControlVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12826, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12827, "D2Win.Src.D2WinMain.D2WINMAIN_SetControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12827, 4, "vpn", "D2ControlStrc"),
+    D2LUA_OV(12828, "D2Win.Src.D2WinMain.D2WINMAIN_IsControlActive", ::D2Win::Src::D2WinMain::d2lua_ov_12828, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12829, "D2Win.Src.D2WinMain.D2WINMAIN_TestMouseInRect", ::D2Win::Src::D2WinMain::d2lua_ov_12829, 4, "np", "RECT"),
+    D2LUA_OV(12830, "D2Win.Src.D2WinMain.FORMS_GetFormTextAndEditBox_Unref_004f97d0", ::D2Win::Src::D2WinMain::d2lua_ov_12830, 4, "n", ""),
+    D2LUA_OV(12831, "D2Win.Src.D2WinMain.DrawCursorOOG", ::D2Win::Src::D2WinMain::d2lua_ov_12831, 4, "v", ""),
+    D2LUA_OV(12832, "D2Win.Src.D2WinMain.DRAW_UI_Sprites", ::D2Win::Src::D2WinMain::d2lua_ov_12832, 4, "v", ""),
+    D2LUA_OV(12833, "D2Win.Src.D2WinMain.RENDERER_DrawOutOfGameScene", ::D2Win::Src::D2WinMain::d2lua_ov_12833, 4, "v", ""),
+    D2LUA_OV(12834, "D2Win.Src.D2WinMain.WndProc", ::D2Win::Src::D2WinMain::d2lua_ov_12834, 4, "npnnn", "HWND"),
+    D2LUA_OV(12835, "D2Win.Src.D2WinMain.Unreferenced_004f9b30", ::D2Win::Src::D2WinMain::d2lua_ov_12835, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12836, "D2Win.Src.D2WinMain.INPUT_FormKeyHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12836, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12837, "D2Win.Src.D2WinMain.INPUT_FormKeyDownHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12837, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12838, "D2Win.Src.D2WinMain.INPUT_CtrlKeyDown", ::D2Win::Src::D2WinMain::d2lua_ov_12838, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12839, "D2Win.Src.D2WinMain.INPUT_CtrlKeyUp", ::D2Win::Src::D2WinMain::d2lua_ov_12839, 4, "vp", "D2UIMouseMsgStrc"),
 #if D2_MAC_CARBON
-    D2LUA_OV(12836, "D2Win.Src.D2WinMain.D2WIN_HandleSystemCommand", ::D2Win::Src::D2WinMain::d2lua_ov_12836, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12840, "D2Win.Src.D2WinMain.D2WIN_HandleSystemCommand", ::D2Win::Src::D2WinMain::d2lua_ov_12840, 4, "vp", "D2UIMouseMsgStrc"),
 #endif
-    D2LUA_OV(12837, "D2Win.Src.D2WinMain.D2WIN_HandleActivation", ::D2Win::Src::D2WinMain::d2lua_ov_12837, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12838, "D2Win.Src.D2WinMain.D2WIN_SaveScreenshotToFile", ::D2Win::Src::D2WinMain::d2lua_ov_12838, 4, "vppnn", "uint8_t|LPCSTR"),
-    D2LUA_OV(12839, "D2Win.Src.D2WinMain.D2WIN_TakeThrottledScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12839, 4, "vp", "LPCSTR"),
-    D2LUA_OV(12840, "D2Win.Src.D2WinMain.D2WIN_ToggleMusicOptions", ::D2Win::Src::D2WinMain::d2lua_ov_12840, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12841, "D2Win.Src.D2WinMain.Unreferenced_004fa1b0", ::D2Win::Src::D2WinMain::d2lua_ov_12841, 4, "npp", "POINT|D2ControlStrc"),
-    D2LUA_OV(12842, "D2Win.Src.D2WinMain.D2WIN_FindClosestControlToMouse", ::D2Win::Src::D2WinMain::d2lua_ov_12842, 4, "ppp", "D2ControlStrc|D2ControlStrc|D2ControlStrc"),
-    D2LUA_OV(12843, "D2Win.Src.D2WinMain.INPUT_FormMouseWheel", ::D2Win::Src::D2WinMain::d2lua_ov_12843, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12844, "D2Win.Src.D2WinMain.D2WINMAIN_SetCursorVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12844, 4, "vn", ""),
-    D2LUA_OV(12845, "D2Win.Src.D2WinMain.SetUnsetFlag0x08", ::D2Win::Src::D2WinMain::d2lua_ov_12845, 4, "vpn", "D2ControlStrc"),
-    D2LUA_OV(12846, "D2Win.Src.D2WinMain.CONTROL_SetEscapeButton", ::D2Win::Src::D2WinMain::d2lua_ov_12846, 4, "vp", "D2ControlStrc"),
-    D2LUA_OV(12847, "D2Win.Src.D2WinMain.D2WINMAIN_IsMouseButtonDown", ::D2Win::Src::D2WinMain::d2lua_ov_12847, 4, "n", ""),
-    D2LUA_OV(12848, "D2Win.Src.D2WinMain.FORMS_SetGlobalFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12848, 4, "npn", "D2ControlStrc"),
-    D2LUA_OV(12849, "D2Win.Src.D2WinMain.CONTROL_GetType", ::D2Win::Src::D2WinMain::d2lua_ov_12849, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12850, "D2Win.Src.D2WinMain.D2WINMAIN_GetFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12850, 4, "p", "D2ControlStrc"),
-    D2LUA_OV(12851, "D2Win.Src.D2WinMain.D2WIN_HandleCursorHide", ::D2Win::Src::D2WinMain::d2lua_ov_12851, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12852, "D2Win.Src.D2WinMain.D2WIN_HandleMouseLeave", ::D2Win::Src::D2WinMain::d2lua_ov_12852, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12853, "D2Win.Src.D2WinMain.D2GFX_PreSetupBeforeCreatingWindow", ::D2Win::Src::D2WinMain::d2lua_ov_12853, 4, "npnnn", "HINSTANCE"),
-    D2LUA_OV(12854, "D2Win.Src.D2WinMain.FreeInGameGFX", ::D2Win::Src::D2WinMain::d2lua_ov_12854, 4, "n", ""),
-    D2LUA_OV(12855, "D2Win.Src.D2WinMain.MessagePump", ::D2Win::Src::D2WinMain::d2lua_ov_12855, 4, "np", "pfnFramePump"),
-    D2LUA_OV(12856, "D2Win.Src.D2WinMain.MOUSE_CaptureMousePosition", ::D2Win::Src::D2WinMain::d2lua_ov_12856, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12857, "D2Win.Src.D2WinMain.INPUT_FormEscapeKey", ::D2Win::Src::D2WinMain::d2lua_ov_12857, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12858, "D2Win.Src.D2WinMain.TakeScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12858, 4, "v", ""),
-    D2LUA_OV(12859, "D2Win.Src.D2WinMain.D2WIN_TakeScreenshotMsgHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12859, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(12860, "D2Win.Src.D2WinMain.INPUT_FormMouseHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12860, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12841, "D2Win.Src.D2WinMain.D2WIN_HandleActivation", ::D2Win::Src::D2WinMain::d2lua_ov_12841, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12842, "D2Win.Src.D2WinMain.D2WIN_SaveScreenshotToFile", ::D2Win::Src::D2WinMain::d2lua_ov_12842, 4, "vppnn", "uint8_t|LPCSTR"),
+    D2LUA_OV(12843, "D2Win.Src.D2WinMain.D2WIN_TakeThrottledScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12843, 4, "vp", "LPCSTR"),
+    D2LUA_OV(12844, "D2Win.Src.D2WinMain.D2WIN_ToggleMusicOptions", ::D2Win::Src::D2WinMain::d2lua_ov_12844, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12845, "D2Win.Src.D2WinMain.Unreferenced_004fa1b0", ::D2Win::Src::D2WinMain::d2lua_ov_12845, 4, "npp", "POINT|D2ControlStrc"),
+    D2LUA_OV(12846, "D2Win.Src.D2WinMain.D2WIN_FindClosestControlToMouse", ::D2Win::Src::D2WinMain::d2lua_ov_12846, 4, "ppp", "D2ControlStrc|D2ControlStrc|D2ControlStrc"),
+    D2LUA_OV(12847, "D2Win.Src.D2WinMain.INPUT_FormMouseWheel", ::D2Win::Src::D2WinMain::d2lua_ov_12847, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12848, "D2Win.Src.D2WinMain.D2WINMAIN_SetCursorVisible", ::D2Win::Src::D2WinMain::d2lua_ov_12848, 4, "vn", ""),
+    D2LUA_OV(12849, "D2Win.Src.D2WinMain.SetUnsetFlag0x08", ::D2Win::Src::D2WinMain::d2lua_ov_12849, 4, "vpn", "D2ControlStrc"),
+    D2LUA_OV(12850, "D2Win.Src.D2WinMain.CONTROL_SetEscapeButton", ::D2Win::Src::D2WinMain::d2lua_ov_12850, 4, "vp", "D2ControlStrc"),
+    D2LUA_OV(12851, "D2Win.Src.D2WinMain.D2WINMAIN_IsMouseButtonDown", ::D2Win::Src::D2WinMain::d2lua_ov_12851, 4, "n", ""),
+    D2LUA_OV(12852, "D2Win.Src.D2WinMain.FORMS_SetGlobalFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12852, 4, "npn", "D2ControlStrc"),
+    D2LUA_OV(12853, "D2Win.Src.D2WinMain.CONTROL_GetType", ::D2Win::Src::D2WinMain::d2lua_ov_12853, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12854, "D2Win.Src.D2WinMain.D2WINMAIN_GetFormImage", ::D2Win::Src::D2WinMain::d2lua_ov_12854, 4, "p", "D2ControlStrc"),
+    D2LUA_OV(12855, "D2Win.Src.D2WinMain.D2WIN_HandleCursorHide", ::D2Win::Src::D2WinMain::d2lua_ov_12855, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12856, "D2Win.Src.D2WinMain.D2WIN_HandleMouseLeave", ::D2Win::Src::D2WinMain::d2lua_ov_12856, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12857, "D2Win.Src.D2WinMain.D2GFX_PreSetupBeforeCreatingWindow", ::D2Win::Src::D2WinMain::d2lua_ov_12857, 4, "npnnn", "HINSTANCE"),
+    D2LUA_OV(12858, "D2Win.Src.D2WinMain.FreeInGameGFX", ::D2Win::Src::D2WinMain::d2lua_ov_12858, 4, "n", ""),
+    D2LUA_OV(12859, "D2Win.Src.D2WinMain.MessagePump", ::D2Win::Src::D2WinMain::d2lua_ov_12859, 4, "np", "pfnFramePump"),
+    D2LUA_OV(12860, "D2Win.Src.D2WinMain.MOUSE_CaptureMousePosition", ::D2Win::Src::D2WinMain::d2lua_ov_12860, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12861, "D2Win.Src.D2WinMain.INPUT_FormEscapeKey", ::D2Win::Src::D2WinMain::d2lua_ov_12861, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12862, "D2Win.Src.D2WinMain.TakeScreenshot", ::D2Win::Src::D2WinMain::d2lua_ov_12862, 4, "v", ""),
+    D2LUA_OV(12863, "D2Win.Src.D2WinMain.D2WIN_TakeScreenshotMsgHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12863, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(12864, "D2Win.Src.D2WinMain.INPUT_FormMouseHandler", ::D2Win::Src::D2WinMain::d2lua_ov_12864, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinMain = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

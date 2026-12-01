@@ -4,278 +4,278 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4593 = &IGNORELIST_Initialize_Unref_005fe0e0; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4594 = &IGNORELIST_Initialize_Unref_005fe0f0; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4595 = &IGNORELIST_Initialize_Unref_005fe110; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4596 = &IGNORELIST_Initialize_Unref_005ff390; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4597 = &IGNORELIST_Initialize_Unref_00601b50; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4598 = &Unreferenced_00601b70; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4599 = &IGNORELIST_Initialize_Unref_0060ac50; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4600 = &IGNORELIST_Shutdown; }
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4601 = &CloseAppendFile; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4602 = &IGNORELIST_ExtractPrefix; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4603 = &IGNORELIST_ExtractSuffix; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4604 = &IGNORELIST_ParsePattern; }
-constexpr auto d2lua_ov_4605 = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear);
-constexpr auto d2lua_ov_4606 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(::StringEntryNode *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode);
-constexpr auto d2lua_ov_4607 = static_cast<void (TSExplicitList<StringEntryNode, -572662307>::*)()>(&TSExplicitList<StringEntryNode, -572662307>::Destructor);
-constexpr auto d2lua_ov_4608 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(int32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear);
-constexpr auto d2lua_ov_4609 = static_cast<void (__thiscall *)(TSExplicitList<::MappingEntryNode, -572662307>*)>(&Destructor_Unreferenced);
-constexpr auto d2lua_ov_4610 = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)(int32_t)>(&TSExplicitList<MappingEntryNode, -572662307>::ChangeLinkOffset);
-constexpr auto d2lua_ov_4611 = static_cast<::MappingEntryNode * (TSExplicitList<MappingEntryNode, -572662307>::*)(::MappingEntryNode *)>(&TSExplicitList<MappingEntryNode, -572662307>::DeleteNode);
-constexpr auto d2lua_ov_4612 = static_cast<TSExplicitList<::StringEntryNode, -572662307>* (TSExplicitList<StringEntryNode, -572662307>::*)(uint32_t)>(&TSExplicitList<StringEntryNode, -572662307>::ScalarDeletingDestructor);
-constexpr auto d2lua_ov_4613 = static_cast<void (TSExplicitList<StringEntryNode, -572662307>::*)()>(&TSExplicitList<StringEntryNode, -572662307>::Unreferenced_0060f020);
-constexpr auto d2lua_ov_4614 = static_cast<TSExplicitList<::MappingEntryNode, -572662307>* (__thiscall *)(TSExplicitList<::MappingEntryNode, -572662307>*, TSExplicitList<::MappingEntryNode, -572662307>*)>(&CopyConstructor_Unreferenced);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4615 = static_cast<int32_t (__thiscall *)(::IgnoreList *)>(&SaveToFile); }
-constexpr auto d2lua_ov_4616 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear);
-constexpr auto d2lua_ov_4617 = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)()>(&TSExplicitList<MappingEntryNode, -572662307>::Destructor);
-constexpr auto d2lua_ov_4618 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr);
-constexpr auto d2lua_ov_4619 = static_cast<::StringEntryNode * (TSExplicitList<StringEntryNode, -572662307>::*)(::StringEntryNode *)>(&TSExplicitList<StringEntryNode, -572662307>::DeleteNode);
-constexpr auto d2lua_ov_4620 = static_cast<void (__thiscall *)(TSExplicitList<::StringEntryNode, -572662307>*)>(&Destructor_UnreferencedCopy);
-constexpr auto d2lua_ov_4621 = static_cast<TSExplicitList<::MappingEntryNode, -572662307>* (TSExplicitList<MappingEntryNode, -572662307>::*)(uint32_t)>(&TSExplicitList<MappingEntryNode, -572662307>::ScalarDeletingDestructor);
-constexpr auto d2lua_ov_4622 = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)()>(&TSExplicitList<MappingEntryNode, -572662307>::Unreferenced_0060f360);
-constexpr auto d2lua_ov_4623 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4624 = &ClearAccountMappings; }
-constexpr auto d2lua_ov_4625 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(char *)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr);
-constexpr auto d2lua_ov_4626 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr);
-constexpr auto d2lua_ov_4627 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor);
-constexpr auto d2lua_ov_4628 = static_cast<void (__thiscall *)(TSExplicitList<::MappingEntryNode, -572662307>*)>(&Destructor_UnreferencedCopy);
-constexpr auto d2lua_ov_4629 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t, int32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Reserve);
-constexpr auto d2lua_ov_4630 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4631 = &GetMappedValue; }
-constexpr auto d2lua_ov_4632 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(char *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr);
-constexpr auto d2lua_ov_4633 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> *)>(&thunk_Destructor);
-constexpr auto d2lua_ov_4634 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor);
-constexpr auto d2lua_ov_4635 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount);
-constexpr auto d2lua_ov_4636 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t, int32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Reserve);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4637 = &RemoveByPattern; }
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4638 = &RemoveByAccountName; }
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4639 = &CheckAccountNameIgnored; }
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4640 = &CheckCharNameIgnored; }
-constexpr auto d2lua_ov_4641 = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Destructor);
-constexpr auto d2lua_ov_4642 = static_cast<::StringEntryNode * (TSExplicitList<StringEntryNode, -572662307>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<StringEntryNode, -572662307>::NewNode);
-constexpr auto d2lua_ov_4643 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew;
-constexpr auto d2lua_ov_4644 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete;
-constexpr auto d2lua_ov_4645 = static_cast<TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ScalarDeletingDestructor);
-constexpr auto d2lua_ov_4646 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Clear);
-constexpr auto d2lua_ov_4647 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy;
-constexpr auto d2lua_ov_4648 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor;
-constexpr auto d2lua_ov_4649 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> *)>(&thunk_Destructor);
-constexpr auto d2lua_ov_4650 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> *, uint32_t)>(&SetCount_Unreferenced);
-constexpr auto d2lua_ov_4651 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount);
-constexpr auto d2lua_ov_4652 = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4653 = &CheckIgnored; }
-constexpr auto d2lua_ov_4654 = static_cast<TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Constructor);
-constexpr auto d2lua_ov_4655 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destructor);
-constexpr auto d2lua_ov_4656 = static_cast<::MappingEntryNode * (TSExplicitList<MappingEntryNode, -572662307>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<MappingEntryNode, -572662307>::NewNode);
-constexpr auto d2lua_ov_4657 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete;
-constexpr auto d2lua_ov_4658 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew;
-constexpr auto d2lua_ov_4659 = static_cast<TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ScalarDeletingDestructor);
-constexpr auto d2lua_ov_4660 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Clear);
-constexpr auto d2lua_ov_4661 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy;
-constexpr auto d2lua_ov_4662 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor;
-constexpr auto d2lua_ov_4663 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> *, uint32_t)>(&SetCount_Unreferenced);
-constexpr auto d2lua_ov_4664 = static_cast<int32_t (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness);
-constexpr auto d2lua_ov_4665 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray);
-constexpr auto d2lua_ov_4666 = static_cast<TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Constructor);
-constexpr auto d2lua_ov_4667 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *, uint32_t, uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::New);
-constexpr auto d2lua_ov_4668 = static_cast<int32_t (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4669 = static_cast<::IgnoreList * (__thiscall *)(::IgnoreList *, uint32_t)>(&ScalarDeletingDestructor); }
-constexpr auto d2lua_ov_4670 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(char *, uint32_t, uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::New);
-constexpr auto d2lua_ov_4671 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *, uint32_t, uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::New);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4672 = &AddByPattern; }
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4673 = &AddByAccountName; }
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4674 = &LoadFromFile; }
-constexpr auto d2lua_ov_4675 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(char *, uint32_t, uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::New);
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4676 = &AddAccountMapping; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4677 = &MISC_InitIgnorelist; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4678 = &MISC_GetIgnorelist; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4679 = &IGNORELIST_Initialize; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4680 = &IGNORELIST_Initialize_Unref_0063a800; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4681 = &IGNORELIST_Initialize_Unref_0063b9c0; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4595 = &IGNORELIST_Initialize_Unref_005fe0e0; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4596 = &IGNORELIST_Initialize_Unref_005fe0f0; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4597 = &IGNORELIST_Initialize_Unref_005fe110; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4598 = &IGNORELIST_Initialize_Unref_005ff390; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4599 = &IGNORELIST_Initialize_Unref_00601b50; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4600 = &Unreferenced_00601b70; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4601 = &IGNORELIST_Initialize_Unref_0060ac50; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4602 = &IGNORELIST_Shutdown; }
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4603 = &CloseAppendFile; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4604 = &IGNORELIST_ExtractPrefix; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4605 = &IGNORELIST_ExtractSuffix; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4606 = &IGNORELIST_ParsePattern; }
+constexpr auto d2lua_ov_4607 = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear);
+constexpr auto d2lua_ov_4608 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(::StringEntryNode *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode);
+constexpr auto d2lua_ov_4609 = static_cast<void (TSExplicitList<StringEntryNode, -572662307>::*)()>(&TSExplicitList<StringEntryNode, -572662307>::Destructor);
+constexpr auto d2lua_ov_4610 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(int32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear);
+constexpr auto d2lua_ov_4611 = static_cast<void (__thiscall *)(TSExplicitList<::MappingEntryNode, -572662307>*)>(&Destructor_Unreferenced);
+constexpr auto d2lua_ov_4612 = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)(int32_t)>(&TSExplicitList<MappingEntryNode, -572662307>::ChangeLinkOffset);
+constexpr auto d2lua_ov_4613 = static_cast<::MappingEntryNode * (TSExplicitList<MappingEntryNode, -572662307>::*)(::MappingEntryNode *)>(&TSExplicitList<MappingEntryNode, -572662307>::DeleteNode);
+constexpr auto d2lua_ov_4614 = static_cast<TSExplicitList<::StringEntryNode, -572662307>* (TSExplicitList<StringEntryNode, -572662307>::*)(uint32_t)>(&TSExplicitList<StringEntryNode, -572662307>::ScalarDeletingDestructor);
+constexpr auto d2lua_ov_4615 = static_cast<void (TSExplicitList<StringEntryNode, -572662307>::*)()>(&TSExplicitList<StringEntryNode, -572662307>::Unreferenced_0060f020);
+constexpr auto d2lua_ov_4616 = static_cast<TSExplicitList<::MappingEntryNode, -572662307>* (__thiscall *)(TSExplicitList<::MappingEntryNode, -572662307>*, TSExplicitList<::MappingEntryNode, -572662307>*)>(&CopyConstructor_Unreferenced);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4617 = static_cast<int32_t (__thiscall *)(::IgnoreList *)>(&SaveToFile); }
+constexpr auto d2lua_ov_4618 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear);
+constexpr auto d2lua_ov_4619 = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)()>(&TSExplicitList<MappingEntryNode, -572662307>::Destructor);
+constexpr auto d2lua_ov_4620 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr);
+constexpr auto d2lua_ov_4621 = static_cast<::StringEntryNode * (TSExplicitList<StringEntryNode, -572662307>::*)(::StringEntryNode *)>(&TSExplicitList<StringEntryNode, -572662307>::DeleteNode);
+constexpr auto d2lua_ov_4622 = static_cast<void (__thiscall *)(TSExplicitList<::StringEntryNode, -572662307>*)>(&Destructor_UnreferencedCopy);
+constexpr auto d2lua_ov_4623 = static_cast<TSExplicitList<::MappingEntryNode, -572662307>* (TSExplicitList<MappingEntryNode, -572662307>::*)(uint32_t)>(&TSExplicitList<MappingEntryNode, -572662307>::ScalarDeletingDestructor);
+constexpr auto d2lua_ov_4624 = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)()>(&TSExplicitList<MappingEntryNode, -572662307>::Unreferenced_0060f360);
+constexpr auto d2lua_ov_4625 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4626 = &ClearAccountMappings; }
+constexpr auto d2lua_ov_4627 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(char *)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr);
+constexpr auto d2lua_ov_4628 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr);
+constexpr auto d2lua_ov_4629 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor);
+constexpr auto d2lua_ov_4630 = static_cast<void (__thiscall *)(TSExplicitList<::MappingEntryNode, -572662307>*)>(&Destructor_UnreferencedCopy);
+constexpr auto d2lua_ov_4631 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t, int32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Reserve);
+constexpr auto d2lua_ov_4632 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4633 = &GetMappedValue; }
+constexpr auto d2lua_ov_4634 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(char *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr);
+constexpr auto d2lua_ov_4635 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> *)>(&thunk_Destructor);
+constexpr auto d2lua_ov_4636 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor);
+constexpr auto d2lua_ov_4637 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount);
+constexpr auto d2lua_ov_4638 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t, int32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Reserve);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4639 = &RemoveByPattern; }
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4640 = &RemoveByAccountName; }
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4641 = &CheckAccountNameIgnored; }
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4642 = &CheckCharNameIgnored; }
+constexpr auto d2lua_ov_4643 = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Destructor);
+constexpr auto d2lua_ov_4644 = static_cast<::StringEntryNode * (TSExplicitList<StringEntryNode, -572662307>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<StringEntryNode, -572662307>::NewNode);
+constexpr auto d2lua_ov_4645 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew;
+constexpr auto d2lua_ov_4646 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete;
+constexpr auto d2lua_ov_4647 = static_cast<TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ScalarDeletingDestructor);
+constexpr auto d2lua_ov_4648 = static_cast<void (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Clear);
+constexpr auto d2lua_ov_4649 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy;
+constexpr auto d2lua_ov_4650 = &TSHashTable<StringEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor;
+constexpr auto d2lua_ov_4651 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> *)>(&thunk_Destructor);
+constexpr auto d2lua_ov_4652 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> *, uint32_t)>(&SetCount_Unreferenced);
+constexpr auto d2lua_ov_4653 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount);
+constexpr auto d2lua_ov_4654 = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4655 = &CheckIgnored; }
+constexpr auto d2lua_ov_4656 = static_cast<TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Constructor);
+constexpr auto d2lua_ov_4657 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destructor);
+constexpr auto d2lua_ov_4658 = static_cast<::MappingEntryNode * (TSExplicitList<MappingEntryNode, -572662307>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<MappingEntryNode, -572662307>::NewNode);
+constexpr auto d2lua_ov_4659 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete;
+constexpr auto d2lua_ov_4660 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew;
+constexpr auto d2lua_ov_4661 = static_cast<TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ScalarDeletingDestructor);
+constexpr auto d2lua_ov_4662 = static_cast<void (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Clear);
+constexpr auto d2lua_ov_4663 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy;
+constexpr auto d2lua_ov_4664 = &TSHashTable<MappingEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor;
+constexpr auto d2lua_ov_4665 = static_cast<void (__thiscall *)(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> *, uint32_t)>(&SetCount_Unreferenced);
+constexpr auto d2lua_ov_4666 = static_cast<int32_t (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness);
+constexpr auto d2lua_ov_4667 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray);
+constexpr auto d2lua_ov_4668 = static_cast<TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Constructor);
+constexpr auto d2lua_ov_4669 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *, uint32_t, uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::New);
+constexpr auto d2lua_ov_4670 = static_cast<int32_t (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4671 = static_cast<::IgnoreList * (__thiscall *)(::IgnoreList *, uint32_t)>(&ScalarDeletingDestructor); }
+constexpr auto d2lua_ov_4672 = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(char *, uint32_t, uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::New);
+constexpr auto d2lua_ov_4673 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t, ::HASHKEY_STRI *, uint32_t, uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::New);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4674 = &AddByPattern; }
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4675 = &AddByAccountName; }
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4676 = &LoadFromFile; }
+constexpr auto d2lua_ov_4677 = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(char *, uint32_t, uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::New);
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4678 = &AddAccountMapping; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4679 = &MISC_InitIgnorelist; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4680 = &MISC_GetIgnorelist; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4681 = &IGNORELIST_Initialize; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4682 = &IGNORELIST_Initialize_Unref_0063a800; }
+namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_4683 = &IGNORELIST_Initialize_Unref_0063b9c0; }
 
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0e0", ::D2Common::Chat::Ignorelist::d2lua_ov_4593, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0f0", ::D2Common::Chat::Ignorelist::d2lua_ov_4594, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe110", ::D2Common::Chat::Ignorelist::d2lua_ov_4595, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005ff390", ::D2Common::Chat::Ignorelist::d2lua_ov_4596, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_00601b50", ::D2Common::Chat::Ignorelist::d2lua_ov_4597, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.Unreferenced_00601b70", ::D2Common::Chat::Ignorelist::d2lua_ov_4598, "np");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0060ac50", ::D2Common::Chat::Ignorelist::d2lua_ov_4599, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Shutdown", ::D2Common::Chat::Ignorelist::d2lua_ov_4600, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CloseAppendFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4601, "vp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ExtractPrefix", ::D2Common::Chat::Ignorelist::d2lua_ov_4602, "vpppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ExtractSuffix", ::D2Common::Chat::Ignorelist::d2lua_ov_4603, "vpppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ParsePattern", ::D2Common::Chat::Ignorelist::d2lua_ov_4604, "npppn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4605, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.DeleteNode", ::d2lua_ov_4606, "ppp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4607, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalClear", ::d2lua_ov_4608, "vpn");
-D2LUA_OV_CHECK("D2Common.Destructor_Unreferenced_0060eef0", ::d2lua_ov_4609, "vp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.ChangeLinkOffset", ::d2lua_ov_4610, "vpn");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.DeleteNode", ::d2lua_ov_4611, "ppp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4612, "ppn");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.Unreferenced_0060f020", ::d2lua_ov_4613, "vp");
-D2LUA_OV_CHECK("D2Common.CopyConstructor_Unreferenced_0060f070", ::d2lua_ov_4614, "ppp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.SaveToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4615, "np");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4616, "vp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4617, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f1d0", ::d2lua_ov_4618, "ppnp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.DeleteNode", ::d2lua_ov_4619, "ppp");
-D2LUA_OV_CHECK("D2Common.Destructor_UnreferencedCopy_0060f2c0", ::d2lua_ov_4620, "vp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4621, "ppn");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.Unreferenced_0060f360", ::d2lua_ov_4622, "vp");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ReallocData", ::d2lua_ov_4623, "vpn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.ClearAccountMappings", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4624, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f510", ::d2lua_ov_4625, "ppp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f590", ::d2lua_ov_4626, "ppnp");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4627, "vp");
-D2LUA_OV_CHECK("D2Common.Destructor_UnreferencedCopy_0060f690", ::d2lua_ov_4628, "vp");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Reserve", ::d2lua_ov_4629, "vpnn");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ReallocData", ::d2lua_ov_4630, "vpn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.GetMappedValue", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4631, "npppn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f8b0", ::d2lua_ov_4632, "ppp");
-D2LUA_OV_CHECK("D2Common.thunk_Destructor_0060f930", ::d2lua_ov_4633, "vp");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4634, "vp");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.SetCount", ::d2lua_ov_4635, "vpn");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Reserve", ::d2lua_ov_4636, "vpnn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.RemoveByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4637, "npp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.RemoveByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4638, "npp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CheckAccountNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4639, "npp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CheckCharNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4640, "npp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4641, "vp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.NewNode", ::d2lua_ov_4642, "ppnnn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4643, "pppnn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4644, "vpp");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4645, "ppn");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Clear", ::d2lua_ov_4646, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4647, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4648, "ppn");
-D2LUA_OV_CHECK("D2Common.thunk_Destructor_00610080", ::d2lua_ov_4649, "vp");
-D2LUA_OV_CHECK("D2Common.SetCount_Unreferenced_00610090", ::d2lua_ov_4650, "vpn");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.SetCount", ::d2lua_ov_4651, "vpn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4652, "vp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CheckIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4653, "npp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4654, "pp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4655, "vp");
-D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.NewNode", ::d2lua_ov_4656, "ppnnn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4657, "vpp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4658, "pppnn");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4659, "ppn");
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Clear", ::d2lua_ov_4660, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4661, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4662, "ppn");
-D2LUA_OV_CHECK("D2Common.SetCount_Unreferenced_00610830", ::d2lua_ov_4663, "vpn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4664, "npn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4665, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4666, "pp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610be0", ::d2lua_ov_4667, "ppnpnn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4668, "npn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4669, "ppn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610d60", ::d2lua_ov_4670, "pppnn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00610df0", ::d2lua_ov_4671, "ppnpnn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AddByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4672, "npp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AddByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4673, "npp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.LoadFromFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4674, "vp");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00611170", ::d2lua_ov_4675, "pppnn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.AddAccountMapping", ::D2Common::Chat::Ignorelist::d2lua_ov_4676, "nppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MISC_InitIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4677, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MISC_GetIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4678, "p");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize", ::D2Common::Chat::Ignorelist::d2lua_ov_4679, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063a800", ::D2Common::Chat::Ignorelist::d2lua_ov_4680, "v");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063b9c0", ::D2Common::Chat::Ignorelist::d2lua_ov_4681, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0e0", ::D2Common::Chat::Ignorelist::d2lua_ov_4595, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0f0", ::D2Common::Chat::Ignorelist::d2lua_ov_4596, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe110", ::D2Common::Chat::Ignorelist::d2lua_ov_4597, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005ff390", ::D2Common::Chat::Ignorelist::d2lua_ov_4598, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_00601b50", ::D2Common::Chat::Ignorelist::d2lua_ov_4599, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.Unreferenced_00601b70", ::D2Common::Chat::Ignorelist::d2lua_ov_4600, "np");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0060ac50", ::D2Common::Chat::Ignorelist::d2lua_ov_4601, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Shutdown", ::D2Common::Chat::Ignorelist::d2lua_ov_4602, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CloseAppendFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4603, "vp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ExtractPrefix", ::D2Common::Chat::Ignorelist::d2lua_ov_4604, "vpppn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ExtractSuffix", ::D2Common::Chat::Ignorelist::d2lua_ov_4605, "vpppn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ParsePattern", ::D2Common::Chat::Ignorelist::d2lua_ov_4606, "npppn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4607, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.DeleteNode", ::d2lua_ov_4608, "ppp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4609, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalClear", ::d2lua_ov_4610, "vpn");
+D2LUA_OV_CHECK("D2Common.Destructor_Unreferenced_0060eef0", ::d2lua_ov_4611, "vp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.ChangeLinkOffset", ::d2lua_ov_4612, "vpn");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.DeleteNode", ::d2lua_ov_4613, "ppp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4614, "ppn");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.Unreferenced_0060f020", ::d2lua_ov_4615, "vp");
+D2LUA_OV_CHECK("D2Common.CopyConstructor_Unreferenced_0060f070", ::d2lua_ov_4616, "ppp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.SaveToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4617, "np");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4618, "vp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4619, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f1d0", ::d2lua_ov_4620, "ppnp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.DeleteNode", ::d2lua_ov_4621, "ppp");
+D2LUA_OV_CHECK("D2Common.Destructor_UnreferencedCopy_0060f2c0", ::d2lua_ov_4622, "vp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4623, "ppn");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.Unreferenced_0060f360", ::d2lua_ov_4624, "vp");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ReallocData", ::d2lua_ov_4625, "vpn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.ClearAccountMappings", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4626, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f510", ::d2lua_ov_4627, "ppp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f590", ::d2lua_ov_4628, "ppnp");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4629, "vp");
+D2LUA_OV_CHECK("D2Common.Destructor_UnreferencedCopy_0060f690", ::d2lua_ov_4630, "vp");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Reserve", ::d2lua_ov_4631, "vpnn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ReallocData", ::d2lua_ov_4632, "vpn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.GetMappedValue", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4633, "npppn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f8b0", ::d2lua_ov_4634, "ppp");
+D2LUA_OV_CHECK("D2Common.thunk_Destructor_0060f930", ::d2lua_ov_4635, "vp");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4636, "vp");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.SetCount", ::d2lua_ov_4637, "vpn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Reserve", ::d2lua_ov_4638, "vpnn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.RemoveByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4639, "npp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.RemoveByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4640, "npp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CheckAccountNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4641, "npp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CheckCharNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4642, "npp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4643, "vp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_StringEntryNode_572662307.NewNode", ::d2lua_ov_4644, "ppnnn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4645, "pppnn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4646, "vpp");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4647, "ppn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Clear", ::d2lua_ov_4648, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4649, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4650, "ppn");
+D2LUA_OV_CHECK("D2Common.thunk_Destructor_00610080", ::d2lua_ov_4651, "vp");
+D2LUA_OV_CHECK("D2Common.SetCount_Unreferenced_00610090", ::d2lua_ov_4652, "vpn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.SetCount", ::d2lua_ov_4653, "vpn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4654, "vp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CheckIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4655, "npp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4656, "pp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4657, "vp");
+D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.NewNode", ::d2lua_ov_4658, "ppnnn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4659, "vpp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4660, "pppnn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4661, "ppn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Clear", ::d2lua_ov_4662, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4663, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4664, "ppn");
+D2LUA_OV_CHECK("D2Common.SetCount_Unreferenced_00610830", ::d2lua_ov_4665, "vpn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4666, "npn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4667, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4668, "pp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610be0", ::d2lua_ov_4669, "ppnpnn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4670, "npn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4671, "ppn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610d60", ::d2lua_ov_4672, "pppnn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00610df0", ::d2lua_ov_4673, "ppnpnn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AddByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4674, "npp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AddByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4675, "npp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.LoadFromFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4676, "vp");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00611170", ::d2lua_ov_4677, "pppnn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.AddAccountMapping", ::D2Common::Chat::Ignorelist::d2lua_ov_4678, "nppn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MISC_InitIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4679, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MISC_GetIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4680, "p");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize", ::D2Common::Chat::Ignorelist::d2lua_ov_4681, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063a800", ::D2Common::Chat::Ignorelist::d2lua_ov_4682, "v");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063b9c0", ::D2Common::Chat::Ignorelist::d2lua_ov_4683, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4593, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0e0", ::D2Common::Chat::Ignorelist::d2lua_ov_4593, 6, "v", ""),
-    D2LUA_OV(4594, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0f0", ::D2Common::Chat::Ignorelist::d2lua_ov_4594, 6, "v", ""),
-    D2LUA_OV(4595, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe110", ::D2Common::Chat::Ignorelist::d2lua_ov_4595, 6, "v", ""),
-    D2LUA_OV(4596, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005ff390", ::D2Common::Chat::Ignorelist::d2lua_ov_4596, 6, "v", ""),
-    D2LUA_OV(4597, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_00601b50", ::D2Common::Chat::Ignorelist::d2lua_ov_4597, 6, "v", ""),
-    D2LUA_OV(4598, "D2Common.Chat.Ignorelist.Unreferenced_00601b70", ::D2Common::Chat::Ignorelist::d2lua_ov_4598, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(4599, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0060ac50", ::D2Common::Chat::Ignorelist::d2lua_ov_4599, 6, "v", ""),
-    D2LUA_OV(4600, "D2Common.Chat.Ignorelist.IGNORELIST_Shutdown", ::D2Common::Chat::Ignorelist::d2lua_ov_4600, 6, "v", ""),
-    D2LUA_OV(4601, "D2Common.Chat.Ignorelist.IgnoreList.CloseAppendFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4601, 6, "vp", "IgnoreList"),
-    D2LUA_OV(4602, "D2Common.Chat.Ignorelist.IGNORELIST_ExtractPrefix", ::D2Common::Chat::Ignorelist::d2lua_ov_4602, 6, "vpppn", "IgnoreList|char|char"),
-    D2LUA_OV(4603, "D2Common.Chat.Ignorelist.IGNORELIST_ExtractSuffix", ::D2Common::Chat::Ignorelist::d2lua_ov_4603, 6, "vpppn", "IgnoreList|char|char"),
-    D2LUA_OV(4604, "D2Common.Chat.Ignorelist.IGNORELIST_ParsePattern", ::D2Common::Chat::Ignorelist::d2lua_ov_4604, 6, "npppn", "IgnoreList|char|char"),
-    D2LUA_OV(4605, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4605, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4606, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.DeleteNode", ::d2lua_ov_4606, 6, "ppp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|StringEntryNode"),
-    D2LUA_OV(4607, "D2Common.TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4607, 6, "vp", "TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4608, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalClear", ::d2lua_ov_4608, 6, "vpn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4609, "D2Common.Destructor_Unreferenced_0060eef0", ::d2lua_ov_4609, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4610, "D2Common.TSExplicitList_MappingEntryNode_572662307.ChangeLinkOffset", ::d2lua_ov_4610, 6, "vpn", "TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4611, "D2Common.TSExplicitList_MappingEntryNode_572662307.DeleteNode", ::d2lua_ov_4611, 6, "ppp", "MappingEntryNode|TSExplicitList_MappingEntryNode_572662307|MappingEntryNode"),
-    D2LUA_OV(4612, "D2Common.TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4612, 6, "ppn", "TSExplicitList_StringEntryNode_572662307|TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4613, "D2Common.TSExplicitList_StringEntryNode_572662307.Unreferenced_0060f020", ::d2lua_ov_4613, 6, "vp", "TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4614, "D2Common.CopyConstructor_Unreferenced_0060f070", ::d2lua_ov_4614, 6, "ppp", "TSExplicitList_MappingEntryNode_572662307|TSExplicitList_MappingEntryNode_572662307|TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4615, "D2Common.Chat.Ignorelist.IgnoreList.SaveToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4615, 6, "np", "IgnoreList"),
-    D2LUA_OV(4616, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4616, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4617, "D2Common.TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4617, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4618, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f1d0", ::d2lua_ov_4618, 6, "ppnp", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
-    D2LUA_OV(4619, "D2Common.TSExplicitList_StringEntryNode_572662307.DeleteNode", ::d2lua_ov_4619, 6, "ppp", "StringEntryNode|TSExplicitList_StringEntryNode_572662307|StringEntryNode"),
-    D2LUA_OV(4620, "D2Common.Destructor_UnreferencedCopy_0060f2c0", ::d2lua_ov_4620, 6, "vp", "TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4621, "D2Common.TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4621, 6, "ppn", "TSExplicitList_MappingEntryNode_572662307|TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4622, "D2Common.TSExplicitList_MappingEntryNode_572662307.Unreferenced_0060f360", ::d2lua_ov_4622, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4623, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ReallocData", ::d2lua_ov_4623, 6, "vpn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4624, "D2Common.Chat.Ignorelist.IgnoreList.ClearAccountMappings", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4624, 6, "vp", "IgnoreList"),
-    D2LUA_OV(4625, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f510", ::d2lua_ov_4625, 6, "ppp", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|char"),
-    D2LUA_OV(4626, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f590", ::d2lua_ov_4626, 6, "ppnp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
-    D2LUA_OV(4627, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4627, 6, "vp", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4628, "D2Common.Destructor_UnreferencedCopy_0060f690", ::d2lua_ov_4628, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4629, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Reserve", ::d2lua_ov_4629, 6, "vpnn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4630, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ReallocData", ::d2lua_ov_4630, 6, "vpn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4631, "D2Common.Chat.Ignorelist.IgnoreList.GetMappedValue", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4631, 6, "npppn", "IgnoreList|char|char"),
-    D2LUA_OV(4632, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f8b0", ::d2lua_ov_4632, 6, "ppp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|char"),
-    D2LUA_OV(4633, "D2Common.thunk_Destructor_0060f930", ::d2lua_ov_4633, 6, "vp", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4634, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4634, 6, "vp", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4635, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.SetCount", ::d2lua_ov_4635, 6, "vpn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4636, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Reserve", ::d2lua_ov_4636, 6, "vpnn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4637, "D2Common.Chat.Ignorelist.IgnoreList.RemoveByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4637, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4638, "D2Common.Chat.Ignorelist.IgnoreList.RemoveByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4638, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4639, "D2Common.Chat.Ignorelist.IgnoreList.CheckAccountNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4639, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4640, "D2Common.Chat.Ignorelist.IgnoreList.CheckCharNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4640, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4641, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4641, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4642, "D2Common.TSExplicitList_StringEntryNode_572662307.NewNode", ::d2lua_ov_4642, 6, "ppnnn", "StringEntryNode|TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4643, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4643, 6, "pppnn", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4644, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4644, 6, "vpp", "TSHashTable_StringEntryNode_HASHKEY_STRI|StringEntryNode"),
-    D2LUA_OV(4645, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4645, 6, "ppn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307|TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4646, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Clear", ::d2lua_ov_4646, 6, "vp", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4647, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4647, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4648, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4648, 6, "ppn", "TSHashTable_StringEntryNode_HASHKEY_STRI|TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4649, "D2Common.thunk_Destructor_00610080", ::d2lua_ov_4649, 6, "vp", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4650, "D2Common.SetCount_Unreferenced_00610090", ::d2lua_ov_4650, 6, "vpn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
-    D2LUA_OV(4651, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.SetCount", ::d2lua_ov_4651, 6, "vpn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4652, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4652, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4653, "D2Common.Chat.Ignorelist.IgnoreList.CheckIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4653, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4654, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4654, 6, "pp", "TSHashTable_StringEntryNode_HASHKEY_STRI|TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4655, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4655, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4656, "D2Common.TSExplicitList_MappingEntryNode_572662307.NewNode", ::d2lua_ov_4656, 6, "ppnnn", "MappingEntryNode|TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4657, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4657, 6, "vpp", "TSHashTable_MappingEntryNode_HASHKEY_STRI|MappingEntryNode"),
-    D2LUA_OV(4658, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4658, 6, "pppnn", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4659, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4659, 6, "ppn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307|TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4660, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Clear", ::d2lua_ov_4660, 6, "vp", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4661, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4661, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4662, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4662, 6, "ppn", "TSHashTable_MappingEntryNode_HASHKEY_STRI|TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4663, "D2Common.SetCount_Unreferenced_00610830", ::d2lua_ov_4663, 6, "vpn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4664, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4664, 6, "npn", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4665, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4665, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4666, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4666, 6, "pp", "TSHashTable_MappingEntryNode_HASHKEY_STRI|TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4667, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610be0", ::d2lua_ov_4667, 6, "ppnpnn", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
-    D2LUA_OV(4668, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4668, 6, "npn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(4669, "D2Common.Chat.Ignorelist.IgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4669, 6, "ppn", "IgnoreList|IgnoreList"),
-    D2LUA_OV(4670, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610d60", ::d2lua_ov_4670, 6, "pppnn", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|char"),
-    D2LUA_OV(4671, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00610df0", ::d2lua_ov_4671, 6, "ppnpnn", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
-    D2LUA_OV(4672, "D2Common.Chat.Ignorelist.IgnoreList.AddByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4672, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4673, "D2Common.Chat.Ignorelist.IgnoreList.AddByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4673, 6, "npp", "IgnoreList|char"),
-    D2LUA_OV(4674, "D2Common.Chat.Ignorelist.IgnoreList.LoadFromFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4674, 6, "vp", "IgnoreList"),
-    D2LUA_OV(4675, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00611170", ::d2lua_ov_4675, 6, "pppnn", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|char"),
-    D2LUA_OV(4676, "D2Common.Chat.Ignorelist.AddAccountMapping", ::D2Common::Chat::Ignorelist::d2lua_ov_4676, 6, "nppn", "IgnoreList|char"),
-    D2LUA_OV(4677, "D2Common.Chat.Ignorelist.MISC_InitIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4677, 6, "v", ""),
-    D2LUA_OV(4678, "D2Common.Chat.Ignorelist.MISC_GetIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4678, 6, "p", "IgnoreList"),
-    D2LUA_OV(4679, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize", ::D2Common::Chat::Ignorelist::d2lua_ov_4679, 6, "v", ""),
-    D2LUA_OV(4680, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063a800", ::D2Common::Chat::Ignorelist::d2lua_ov_4680, 6, "v", ""),
-    D2LUA_OV(4681, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063b9c0", ::D2Common::Chat::Ignorelist::d2lua_ov_4681, 6, "v", ""),
-    D2LUA_OV_REFUSED(14662, "D2Common.IgnoreListImpl.Destructor", nullptr, 6, "vp", 9),
-    D2LUA_OV_REFUSED(14663, "D2Common.IgnoreListImpl.Constructor", nullptr, 6, "vp", 9),
+    D2LUA_OV(4595, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0e0", ::D2Common::Chat::Ignorelist::d2lua_ov_4595, 6, "v", ""),
+    D2LUA_OV(4596, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe0f0", ::D2Common::Chat::Ignorelist::d2lua_ov_4596, 6, "v", ""),
+    D2LUA_OV(4597, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005fe110", ::D2Common::Chat::Ignorelist::d2lua_ov_4597, 6, "v", ""),
+    D2LUA_OV(4598, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_005ff390", ::D2Common::Chat::Ignorelist::d2lua_ov_4598, 6, "v", ""),
+    D2LUA_OV(4599, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_00601b50", ::D2Common::Chat::Ignorelist::d2lua_ov_4599, 6, "v", ""),
+    D2LUA_OV(4600, "D2Common.Chat.Ignorelist.Unreferenced_00601b70", ::D2Common::Chat::Ignorelist::d2lua_ov_4600, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(4601, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0060ac50", ::D2Common::Chat::Ignorelist::d2lua_ov_4601, 6, "v", ""),
+    D2LUA_OV(4602, "D2Common.Chat.Ignorelist.IGNORELIST_Shutdown", ::D2Common::Chat::Ignorelist::d2lua_ov_4602, 6, "v", ""),
+    D2LUA_OV(4603, "D2Common.Chat.Ignorelist.IgnoreList.CloseAppendFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4603, 6, "vp", "IgnoreList"),
+    D2LUA_OV(4604, "D2Common.Chat.Ignorelist.IGNORELIST_ExtractPrefix", ::D2Common::Chat::Ignorelist::d2lua_ov_4604, 6, "vpppn", "IgnoreList|char|char"),
+    D2LUA_OV(4605, "D2Common.Chat.Ignorelist.IGNORELIST_ExtractSuffix", ::D2Common::Chat::Ignorelist::d2lua_ov_4605, 6, "vpppn", "IgnoreList|char|char"),
+    D2LUA_OV(4606, "D2Common.Chat.Ignorelist.IGNORELIST_ParsePattern", ::D2Common::Chat::Ignorelist::d2lua_ov_4606, 6, "npppn", "IgnoreList|char|char"),
+    D2LUA_OV(4607, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4607, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4608, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.DeleteNode", ::d2lua_ov_4608, 6, "ppp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|StringEntryNode"),
+    D2LUA_OV(4609, "D2Common.TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4609, 6, "vp", "TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4610, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalClear", ::d2lua_ov_4610, 6, "vpn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4611, "D2Common.Destructor_Unreferenced_0060eef0", ::d2lua_ov_4611, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4612, "D2Common.TSExplicitList_MappingEntryNode_572662307.ChangeLinkOffset", ::d2lua_ov_4612, 6, "vpn", "TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4613, "D2Common.TSExplicitList_MappingEntryNode_572662307.DeleteNode", ::d2lua_ov_4613, 6, "ppp", "MappingEntryNode|TSExplicitList_MappingEntryNode_572662307|MappingEntryNode"),
+    D2LUA_OV(4614, "D2Common.TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4614, 6, "ppn", "TSExplicitList_StringEntryNode_572662307|TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4615, "D2Common.TSExplicitList_StringEntryNode_572662307.Unreferenced_0060f020", ::d2lua_ov_4615, 6, "vp", "TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4616, "D2Common.CopyConstructor_Unreferenced_0060f070", ::d2lua_ov_4616, 6, "ppp", "TSExplicitList_MappingEntryNode_572662307|TSExplicitList_MappingEntryNode_572662307|TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4617, "D2Common.Chat.Ignorelist.IgnoreList.SaveToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4617, 6, "np", "IgnoreList"),
+    D2LUA_OV(4618, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_4618, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4619, "D2Common.TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4619, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4620, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f1d0", ::d2lua_ov_4620, 6, "ppnp", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(4621, "D2Common.TSExplicitList_StringEntryNode_572662307.DeleteNode", ::d2lua_ov_4621, 6, "ppp", "StringEntryNode|TSExplicitList_StringEntryNode_572662307|StringEntryNode"),
+    D2LUA_OV(4622, "D2Common.Destructor_UnreferencedCopy_0060f2c0", ::d2lua_ov_4622, 6, "vp", "TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4623, "D2Common.TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4623, 6, "ppn", "TSExplicitList_MappingEntryNode_572662307|TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4624, "D2Common.TSExplicitList_MappingEntryNode_572662307.Unreferenced_0060f360", ::d2lua_ov_4624, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4625, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ReallocData", ::d2lua_ov_4625, 6, "vpn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4626, "D2Common.Chat.Ignorelist.IgnoreList.ClearAccountMappings", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4626, 6, "vp", "IgnoreList"),
+    D2LUA_OV(4627, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Ptr_0060f510", ::d2lua_ov_4627, 6, "ppp", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|char"),
+    D2LUA_OV(4628, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f590", ::d2lua_ov_4628, 6, "ppnp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(4629, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Destructor", ::d2lua_ov_4629, 6, "vp", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4630, "D2Common.Destructor_UnreferencedCopy_0060f690", ::d2lua_ov_4630, 6, "vp", "TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4631, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Reserve", ::d2lua_ov_4631, 6, "vpnn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4632, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ReallocData", ::d2lua_ov_4632, 6, "vpn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4633, "D2Common.Chat.Ignorelist.IgnoreList.GetMappedValue", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4633, 6, "npppn", "IgnoreList|char|char"),
+    D2LUA_OV(4634, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Ptr_0060f8b0", ::d2lua_ov_4634, 6, "ppp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|char"),
+    D2LUA_OV(4635, "D2Common.thunk_Destructor_0060f930", ::d2lua_ov_4635, 6, "vp", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4636, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Destructor", ::d2lua_ov_4636, 6, "vp", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4637, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.SetCount", ::d2lua_ov_4637, 6, "vpn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4638, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Reserve", ::d2lua_ov_4638, 6, "vpnn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4639, "D2Common.Chat.Ignorelist.IgnoreList.RemoveByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4639, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4640, "D2Common.Chat.Ignorelist.IgnoreList.RemoveByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4640, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4641, "D2Common.Chat.Ignorelist.IgnoreList.CheckAccountNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4641, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4642, "D2Common.Chat.Ignorelist.IgnoreList.CheckCharNameIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4642, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4643, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4643, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4644, "D2Common.TSExplicitList_StringEntryNode_572662307.NewNode", ::d2lua_ov_4644, 6, "ppnnn", "StringEntryNode|TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4645, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4645, 6, "pppnn", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4646, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4646, 6, "vpp", "TSHashTable_StringEntryNode_HASHKEY_STRI|StringEntryNode"),
+    D2LUA_OV(4647, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4647, 6, "ppn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307|TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4648, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.Clear", ::d2lua_ov_4648, 6, "vp", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4649, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4649, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4650, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4650, 6, "ppn", "TSHashTable_StringEntryNode_HASHKEY_STRI|TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4651, "D2Common.thunk_Destructor_00610080", ::d2lua_ov_4651, 6, "vp", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4652, "D2Common.SetCount_Unreferenced_00610090", ::d2lua_ov_4652, 6, "vpn", "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
+    D2LUA_OV(4653, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.SetCount", ::d2lua_ov_4653, 6, "vpn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4654, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4654, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4655, "D2Common.Chat.Ignorelist.IgnoreList.CheckIgnored", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4655, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4656, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4656, 6, "pp", "TSHashTable_StringEntryNode_HASHKEY_STRI|TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4657, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_4657, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4658, "D2Common.TSExplicitList_MappingEntryNode_572662307.NewNode", ::d2lua_ov_4658, 6, "ppnnn", "MappingEntryNode|TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4659, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalDelete", ::d2lua_ov_4659, 6, "vpp", "TSHashTable_MappingEntryNode_HASHKEY_STRI|MappingEntryNode"),
+    D2LUA_OV(4660, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalNew", ::d2lua_ov_4660, 6, "pppnn", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4661, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.ScalarDeletingDestructor", ::d2lua_ov_4661, 6, "ppn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307|TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4662, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.Clear", ::d2lua_ov_4662, 6, "vp", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4663, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Destroy", ::d2lua_ov_4663, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4664, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ScalarDeletingDestructor", ::d2lua_ov_4664, 6, "ppn", "TSHashTable_MappingEntryNode_HASHKEY_STRI|TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4665, "D2Common.SetCount_Unreferenced_00610830", ::d2lua_ov_4665, 6, "vpn", "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4666, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4666, 6, "npn", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4667, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.GrowListArray", ::d2lua_ov_4667, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4668, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Constructor", ::d2lua_ov_4668, 6, "pp", "TSHashTable_MappingEntryNode_HASHKEY_STRI|TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4669, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610be0", ::d2lua_ov_4669, 6, "ppnpnn", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(4670, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.MonitorFullness", ::d2lua_ov_4670, 6, "npn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4671, "D2Common.Chat.Ignorelist.IgnoreList.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4671, 6, "ppn", "IgnoreList|IgnoreList"),
+    D2LUA_OV(4672, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.New_00610d60", ::d2lua_ov_4672, 6, "pppnn", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|char"),
+    D2LUA_OV(4673, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00610df0", ::d2lua_ov_4673, 6, "ppnpnn", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(4674, "D2Common.Chat.Ignorelist.IgnoreList.AddByPattern", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4674, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4675, "D2Common.Chat.Ignorelist.IgnoreList.AddByAccountName", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4675, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV(4676, "D2Common.Chat.Ignorelist.IgnoreList.LoadFromFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4676, 6, "vp", "IgnoreList"),
+    D2LUA_OV(4677, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.New_00611170", ::d2lua_ov_4677, 6, "pppnn", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|char"),
+    D2LUA_OV(4678, "D2Common.Chat.Ignorelist.AddAccountMapping", ::D2Common::Chat::Ignorelist::d2lua_ov_4678, 6, "nppn", "IgnoreList|char"),
+    D2LUA_OV(4679, "D2Common.Chat.Ignorelist.MISC_InitIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4679, 6, "v", ""),
+    D2LUA_OV(4680, "D2Common.Chat.Ignorelist.MISC_GetIgnorelist", ::D2Common::Chat::Ignorelist::d2lua_ov_4680, 6, "p", "IgnoreList"),
+    D2LUA_OV(4681, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize", ::D2Common::Chat::Ignorelist::d2lua_ov_4681, 6, "v", ""),
+    D2LUA_OV(4682, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063a800", ::D2Common::Chat::Ignorelist::d2lua_ov_4682, 6, "v", ""),
+    D2LUA_OV(4683, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063b9c0", ::D2Common::Chat::Ignorelist::d2lua_ov_4683, 6, "v", ""),
+    D2LUA_OV_REFUSED(14666, "D2Common.IgnoreListImpl.Destructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14667, "D2Common.IgnoreListImpl.Constructor", nullptr, 6, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

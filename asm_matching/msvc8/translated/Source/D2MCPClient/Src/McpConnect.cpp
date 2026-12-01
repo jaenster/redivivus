@@ -27,7 +27,7 @@ typedef BOOL (__fastcall *D2NET_CLIENT_MCPtoCLT)(char * pBytes, uint32_t nSize);
 #endif
 #ifndef RECON_FPTD_pfnMCPGameListEntry
 #define RECON_FPTD_pfnMCPGameListEntry
-typedef void (__fastcall *pfnMCPGameListEntry)(uint32_t nEntryField0, uint32_t nEntryCount, uint32_t nEntryField2, uint32_t nListFlag, void * pEntryData);
+typedef void (__fastcall *pfnMCPGameListEntry)(uint32_t nEntryField0, uint32_t nEntryCount, uint32_t nEntryField2, uint8_t nListFlag, void * pEntryData);
 #endif
 #ifndef RECON_FPTD_pfnVoidNoArgCallback
 #define RECON_FPTD_pfnVoidNoArgCallback
@@ -1014,66 +1014,65 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x11(char * pBytes, uint32_t nSize) {
     static int gnMCPGameListWriteOffset; D2_STATIC_GUARD_BSS(gnMCPGameListWriteOffset, "D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11::gnMCPGameListWriteOffset");
     static int gnMCPGameListBufferSize; D2_STATIC_GUARD_BSS(gnMCPGameListBufferSize, "D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11::gnMCPGameListBufferSize");
 
-    uint32_t nEntryField2;
-    uint32_t dwListFlag;
-    uint32_t* pnEntry = (uint32_t*)gMCPGameListBuffer;
+    uint8_t* pEntry = gMCPGameListBuffer;
     if (nSize < 8) {
-      return 0;
+      return FALSE;
     }
 
+    uint8_t nListFlag = pBytes[1];
     uint16_t wChunkLen = *(uint16_t*)(pBytes + 4);
-    dwListFlag = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&dwListFlag + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)pBytes[1]);
-    uint16_t nTotalSizeRaw = *(uint16_t*)(pBytes + 2);
-    uint32_t nTotalSize = (uint32_t)nTotalSizeRaw;
-    if (!nTotalSizeRaw && !wChunkLen && !*(uint16_t*)(pBytes + 6)) {
-      (*g_pfnMCPGameListCallback)(0, 0, 0, 0, nullptr);
+    uint16_t wTotalSize = *(uint16_t*)(pBytes + 2);
+    uint16_t wChunkOffset = *(uint16_t*)(pBytes + 6);
+    if (!wTotalSize && !wChunkLen && !wChunkOffset) {
+      g_pfnMCPGameListCallback(0, 0, 0, 0, nullptr);
       gnMCPGameListBufferSize = 0;
       gnMCPGameListWriteOffset = 0;
-      return 1;
+      return TRUE;
     }
-    if (nTotalSizeRaw < 0xc) {
-      return 0;
+    if (wTotalSize < 0xc) {
+      return FALSE;
     }
-    if (nTotalSize != gnMCPGameListBufferSize) {
-      gnMCPGameListBufferSize = nTotalSize;
-    }
-
-    int nRemaining = gnMCPGameListBufferSize;
-    gnMCPGameListWriteOffset = (int)*(uint16_t*)(pBytes + 6);
-    uint32_t nWriteEndOffset = (uint32_t)wChunkLen + gnMCPGameListWriteOffset;
-    if (nWriteEndOffset > nTotalSize) {
-      return 0;
+    if (wTotalSize != gnMCPGameListBufferSize) {
+      gnMCPGameListBufferSize = wTotalSize;
     }
 
-    memcpy(gMCPGameListBuffer + gnMCPGameListWriteOffset, pBytes + 8, (uint32_t)wChunkLen);
-    gnMCPGameListWriteOffset = nWriteEndOffset;
-    if ((int)nWriteEndOffset < nRemaining) {
-      return 1;
-    }
-    if (g_pfnMCPGameListCompleteCallback) {
-      (*g_pfnMCPGameListCompleteCallback)();
-      nRemaining = gnMCPGameListBufferSize;
+    gnMCPGameListWriteOffset = wChunkOffset;
+    int nWriteEnd = gnMCPGameListWriteOffset + wChunkLen;
+    if (nWriteEnd > wTotalSize) {
+      return FALSE;
     }
 
-    do {
-      uint32_t nEntryCount;
-      nEntryCount = pnEntry[1];
-      nEntryField2 = pnEntry[2];
-      gnMCPGameListBufferSize = nRemaining - 0xc;
-      nTotalSize = (nEntryField2 + 0xc) * nEntryCount;
-      if ((int)nEntryCount < 0 || (int)nEntryField2 < 0 || (int)nEntryCount > 0x100 || (int)nEntryField2 > 0x10 || nTotalSize - gnMCPGameListBufferSize && gnMCPGameListBufferSize <= (int)nTotalSize || (int)*pnEntry > 2000) {
-        break;
-      }
-      if (g_pfnMCPGameListCallback) {
-        (*g_pfnMCPGameListCallback)(*pnEntry, nEntryCount, nEntryField2, dwListFlag, pnEntry + 3);
+    memcpy(gMCPGameListBuffer + wChunkOffset, pBytes + 8, wChunkLen);
+    gnMCPGameListWriteOffset = nWriteEnd;
+    if (nWriteEnd >= gnMCPGameListBufferSize) {
+      if (g_pfnMCPGameListCompleteCallback) {
+        g_pfnMCPGameListCompleteCallback();
       }
 
-      nRemaining = gnMCPGameListBufferSize - (uint32_t)(uint16_t)nTotalSize;
-      pnEntry = (uint32_t*)((char*)(pnEntry + 3) + nTotalSize);
-    } while (nRemaining > 0);
+      do {
+        int nEntryId = *(int*)pEntry;
+        pEntry += sizeof(int);
+        int nEntryCount = *(int*)pEntry;
+        pEntry += sizeof(int);
+        int nEntryField2 = *(int*)pEntry;
+        pEntry += sizeof(int);
+        int nEntryBytes = (nEntryField2 + 0xc) * nEntryCount;
+        gnMCPGameListBufferSize -= 0xc;
+        if (nEntryCount < 0 || nEntryField2 < 0 || nEntryCount > 0x100 || nEntryField2 > 0x10 || nEntryBytes > gnMCPGameListBufferSize || nEntryId > 2000) {
+          break;
+        }
+        if (g_pfnMCPGameListCallback) {
+          g_pfnMCPGameListCallback(nEntryId, nEntryCount, nEntryField2, nListFlag, pEntry);
+        }
 
-    gnMCPGameListBufferSize = 0;
-    return 1;
+        gnMCPGameListBufferSize -= (uint16_t)nEntryBytes;
+        pEntry += nEntryBytes;
+      } while (gnMCPGameListBufferSize > 0);
+
+      gnMCPGameListBufferSize = 0;
+    }
+
+    return TRUE;
 }
 
 // 1.14d mac: 002cc664

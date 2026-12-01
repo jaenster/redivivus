@@ -6163,6 +6163,7 @@ start	end	name	tu	symbol	method	detail
 00503220	00503244	D2Win::Src::D2Comp::D2COMP_AssertNotNull	Source/D2Win/Src/D2Comp	?D2COMP_AssertNotNull@D2Comp@Src@D2Win@@YAPAXPAX@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503250	005032a1	D2Win::Src::D2Comp::D2COMP_LoadAndValidateCOFFile	Source/D2Win/Src/D2Comp	?D2COMP_LoadAndValidateCOFFile@D2Comp@Src@D2Win@@YGPAEPADPAI@Z	sourcemap	sourcemap D2Comp.cpp.map
 005032b0	00503304	D2Win::Src::D2Comp::D2COMP_ValidateCOFLayerData	Source/D2Win/Src/D2Comp	?D2COMP_ValidateCOFLayerData@D2Comp@Src@D2Win@@YGPAEHHPAE@Z	sourcemap	sourcemap D2Comp.cpp.map
+00503310	0050333d	D2Win::Src::D2Comp::D2COMP_FindCOFCacheEntry	Source/D2Win/Src/D2Comp	?D2COMP_FindCOFCacheEntry@D2Comp@Src@D2Win@@YAPAUD2CompCofCacheEntryStrc@@HHI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503340	00503404	D2Win::Src::D2Comp::D2COMP_FindOrAllocCOFCacheEntry	Source/D2Win/Src/D2Comp	?D2COMP_FindOrAllocCOFCacheEntry@D2Comp@Src@D2Win@@YGPAUD2CompCofCacheEntryStrc@@HHIPAD@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503410	005034ac	D2Win::Src::D2Comp::D2COMP_ReleaseCOFCacheEntry	Source/D2Win/Src/D2Comp	?D2COMP_ReleaseCOFCacheEntry@D2Comp@Src@D2Win@@YGXHPAUD2CompCofCacheEntryStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
 005034b0	005035ea	D2Win::Src::D2Comp::D2COMP_BuildCOFFilePath	Source/D2Win/Src/D2Comp	?D2COMP_BuildCOFFilePath@D2Comp@Src@D2Win@@YGXHHIPAD@Z	sourcemap	sourcemap D2Comp.cpp.map
@@ -6176,6 +6177,7 @@ start	end	name	tu	symbol	method	detail
 00503a50	00503b9d	D2Win::Src::D2Comp::D2COMP_DrawUnitShadow	Source/D2Win/Src/D2Comp	?D2COMP_DrawUnitShadow@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503ba0	00503eb5	D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit	Source/D2Win/Src/D2Comp	?D2COMP_DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503ec0	00503f6e	D2Win::Src::D2Comp::D2COMP_TruncateStringToFitWidth	Source/D2Win/Src/D2Comp	?D2COMP_TruncateStringToFitWidth@D2Comp@Src@D2Win@@YGHPAGH@Z	sourcemap	sourcemap D2Comp.cpp.map
+00503f70	00503f9e	D2Win::Src::D2Comp::D2COMP_IsMaleTitleClass	Source/D2Win/Src/D2Comp	?D2COMP_IsMaleTitleClass@D2Comp@Src@D2Win@@YAHI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503fa0	00504020	D2Win::Src::D2Comp::D2COMP_AddTextLineToLayout	Source/D2Win/Src/D2Comp	?D2COMP_AddTextLineToLayout@D2Comp@Src@D2Win@@YGXPAGPAEPAH22@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504020	00504032	D2Win::Src::D2Comp::D2COMP_ZeroBuffer512	Source/D2Win/Src/D2Comp	?D2COMP_ZeroBuffer512@D2Comp@Src@D2Win@@YIPAXPAX@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504040	00504100	D2Win::Src::D2Comp::D2COMP_ValidateAndLoadCOFForUnit	Source/D2Win/Src/D2Comp	?D2COMP_ValidateAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
@@ -11563,12 +11565,14 @@ start	end	name	tu	symbol	method	detail
 00609980	00609a9d	D2CMP::SRC::Tilecmp::TILECMP_ExtractIsometricSubTile	Source/D2CMP/Src/Tilecmp	?TILECMP_ExtractIsometricSubTile@Tilecmp@SRC@D2CMP@@YGXPAUD2TileCmpTileNodeStrc@@PAXUD2PaletteEntryStrc@@IH@Z	sourcemap	sourcemap Tilecmp.cpp.map
 00609aa0	00609b90	D2CMP::SRC::Tilecmp::TILECMP_Generate25SubTiles	Source/D2CMP/Src/Tilecmp	?TILECMP_Generate25SubTiles@Tilecmp@SRC@D2CMP@@YAXPAUD2TileCmpTileSetStrc@@PAX@Z	sourcemap	sourcemap Tilecmp.cpp.map
 00609b90	00609bef	D2CMP::SRC::Tilecmp::TILECMP_InitTileSetFromDT1	Source/D2CMP/Src/Tilecmp	?TILECMP_InitTileSetFromDT1@Tilecmp@SRC@D2CMP@@YGXPAUD2TileCmpTileSetStrc@@PAX@Z	sourcemap	sourcemap Tilecmp.cpp.map
+00609bf0	00609c2a	D2CMP::SRC::Tilecmp::TILECMP_MoveNodeToSubTile	Source/D2CMP/Src/Tilecmp	?TILECMP_MoveNodeToSubTile@Tilecmp@SRC@D2CMP@@YAXPAUD2GroundSubTileStrc@@PAUD2TileCmpTileNodeStrc@@@Z	sourcemap	sourcemap Tilecmp.cpp.map
 00609c30	00609d58	D2CMP::SRC::Tilecmp::TILECMP_SerializeTileSet	Source/D2CMP/Src/Tilecmp	?TILECMP_SerializeTileSet@Tilecmp@SRC@D2CMP@@YGXPAUD2TileCmpTileSetStrc@@PAUD2TileLibraryEntryStrc@@I@Z	sourcemap	sourcemap Tilecmp.cpp.map
 00609d60	00609e83	D2CMP::SRC::Tilecmp::TILECMP_ExportCacheToBuffer	Source/D2CMP/Src/Tilecmp	?TILECMP_ExportCacheToBuffer@Tilecmp@SRC@D2CMP@@YGIPAUD2TileCmpTileSetListStrc@@PAPAUD2TileLibraryHeaderStrc@@K@Z	sourcemap	sourcemap Tilecmp.cpp.map
 00609e90	00609fc8	D2CMP::SRC::Tilecmp::TILECMP_FreeTileCache	Source/D2CMP/Src/Tilecmp	?TILECMP_FreeTileCache@Tilecmp@SRC@D2CMP@@YGXPAUD2TileLibraryHeaderStrc@@H@Z	sourcemap	sourcemap Tilecmp.cpp.map
 00609fd0	0060a041	D2CMP::SRC::Tilecmp::TILECMP_CalculateCacheSize	Source/D2CMP/Src/Tilecmp	?TILECMP_CalculateCacheSize@Tilecmp@SRC@D2CMP@@YIHPAUD2TileLibraryHeaderStrc@@@Z	sourcemap	sourcemap Tilecmp.cpp.map
 0060a050	0060a0e5	D2CMP::SRC::Tilecmp::TILECMP_CopyTileNodes	Source/D2CMP/Src/Tilecmp	?TILECMP_CopyTileNodes@Tilecmp@SRC@D2CMP@@YAIPAXPAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap Tilecmp.cpp.map
 0060a0f0	0060a254	D2CMP::SRC::Tilecmp::TILECMP_DeserializeAndFixup	Source/D2CMP/Src/Tilecmp	?TILECMP_DeserializeAndFixup@Tilecmp@SRC@D2CMP@@YIXHHPAUD2TileLibraryHeaderStrc@@PAPAXPAI@Z	sourcemap	sourcemap Tilecmp.cpp.map
+0060a260	0060a28f	D2CMP::SRC::Tilecmp::TILECMP_RelocateBlockPixelData	Source/D2CMP/Src/Tilecmp	?TILECMP_RelocateBlockPixelData@Tilecmp@SRC@D2CMP@@YAHPAUD2TileLibraryEntryStrc@@PAE@Z	sourcemap	sourcemap Tilecmp.cpp.map
 0060a290	0060a38e	D2CMP::SRC::Tilecmp::TILECMP_FixupPointersInPlace	Source/D2CMP/Src/Tilecmp	?TILECMP_FixupPointersInPlace@Tilecmp@SRC@D2CMP@@YGXPAUD2TileLibraryHeaderStrc@@PAPAU4@PAD@Z	sourcemap	sourcemap Tilecmp.cpp.map
 0060a390	0060a440	D2CMP::SRC::Tilecmp::TILECMP_FixupMinimalPointers	Source/D2CMP/Src/Tilecmp	?TILECMP_FixupMinimalPointers@Tilecmp@SRC@D2CMP@@YGXPAUD2TileLibraryHeaderStrc@@PAPAU4@PAD@Z	sourcemap	sourcemap Tilecmp.cpp.map
 0060a440	0060a4b7	D2CMP::SRC::Tilecmp::TILECMP_RegisterTilesForLookup	Source/D2CMP/Src/Tilecmp	?TILECMP_RegisterTilesForLookup@Tilecmp@SRC@D2CMP@@YIPAUD2TileLibraryHashStrc@@PAUD2TileLibraryHeaderStrc@@@Z	sourcemap	sourcemap Tilecmp.cpp.map

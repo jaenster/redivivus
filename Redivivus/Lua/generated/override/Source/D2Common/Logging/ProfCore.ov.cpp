@@ -9,27 +9,27 @@ template <> struct D2LuaOv::Record<::LARGE_INTEGER> {
     template <class V> static void Each(::LARGE_INTEGER& r, V&& v) { v("QuadPart", r.QuadPart); }
 };
 
-namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6290 = &CloseProfCore; }
-namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6291 = &PROFCORE_RegisterSlot; }
-namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6292 = &Unreferenced_00611650; }
-namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6293 = &PROFCORE_AccumulateTime; }
-namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6294 = &D2ProfileDump; }
-namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6295 = &TXT_FreeParsedTC_Thunk; }
+namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6292 = &CloseProfCore; }
+namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6293 = &PROFCORE_RegisterSlot; }
+namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6294 = &Unreferenced_00611650; }
+namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6295 = &PROFCORE_AccumulateTime; }
+namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6296 = &D2ProfileDump; }
+namespace D2Common::Logging::ProfCore { constexpr auto d2lua_ov_6297 = &TXT_FreeParsedTC_Thunk; }
 
-D2LUA_OV_CHECK("D2Common.Logging.ProfCore.CloseProfCore", ::D2Common::Logging::ProfCore::d2lua_ov_6290, "v");
-D2LUA_OV_CHECK("D2Common.Logging.ProfCore.PROFCORE_RegisterSlot", ::D2Common::Logging::ProfCore::d2lua_ov_6291, "vnpn");
-D2LUA_OV_CHECK("D2Common.Logging.ProfCore.Unreferenced_00611650", ::D2Common::Logging::ProfCore::d2lua_ov_6292, "n");
-D2LUA_OV_CHECK("D2Common.Logging.ProfCore.PROFCORE_AccumulateTime", ::D2Common::Logging::ProfCore::d2lua_ov_6293, "vnc");
-D2LUA_OV_CHECK("D2Common.Logging.ProfCore.D2ProfileDump", ::D2Common::Logging::ProfCore::d2lua_ov_6294, "v");
-D2LUA_OV_CHECK("D2Common.Logging.ProfCore.TXT_FreeParsedTC_Thunk", ::D2Common::Logging::ProfCore::d2lua_ov_6295, "v");
+D2LUA_OV_CHECK("D2Common.Logging.ProfCore.CloseProfCore", ::D2Common::Logging::ProfCore::d2lua_ov_6292, "v");
+D2LUA_OV_CHECK("D2Common.Logging.ProfCore.PROFCORE_RegisterSlot", ::D2Common::Logging::ProfCore::d2lua_ov_6293, "vnpn");
+D2LUA_OV_CHECK("D2Common.Logging.ProfCore.Unreferenced_00611650", ::D2Common::Logging::ProfCore::d2lua_ov_6294, "n");
+D2LUA_OV_CHECK("D2Common.Logging.ProfCore.PROFCORE_AccumulateTime", ::D2Common::Logging::ProfCore::d2lua_ov_6295, "vnc");
+D2LUA_OV_CHECK("D2Common.Logging.ProfCore.D2ProfileDump", ::D2Common::Logging::ProfCore::d2lua_ov_6296, "v");
+D2LUA_OV_CHECK("D2Common.Logging.ProfCore.TXT_FreeParsedTC_Thunk", ::D2Common::Logging::ProfCore::d2lua_ov_6297, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6290, "D2Common.Logging.ProfCore.CloseProfCore", ::D2Common::Logging::ProfCore::d2lua_ov_6290, 6, "v", ""),
-    D2LUA_OV(6291, "D2Common.Logging.ProfCore.PROFCORE_RegisterSlot", ::D2Common::Logging::ProfCore::d2lua_ov_6291, 6, "vnpn", "uint8_t"),
-    D2LUA_OV(6292, "D2Common.Logging.ProfCore.Unreferenced_00611650", ::D2Common::Logging::ProfCore::d2lua_ov_6292, 6, "n", ""),
-    D2LUA_OV(6293, "D2Common.Logging.ProfCore.PROFCORE_AccumulateTime", ::D2Common::Logging::ProfCore::d2lua_ov_6293, 6, "vnc", ""),
-    D2LUA_OV(6294, "D2Common.Logging.ProfCore.D2ProfileDump", ::D2Common::Logging::ProfCore::d2lua_ov_6294, 6, "v", ""),
-    D2LUA_OV(6295, "D2Common.Logging.ProfCore.TXT_FreeParsedTC_Thunk", ::D2Common::Logging::ProfCore::d2lua_ov_6295, 6, "v", ""),
+    D2LUA_OV(6292, "D2Common.Logging.ProfCore.CloseProfCore", ::D2Common::Logging::ProfCore::d2lua_ov_6292, 6, "v", ""),
+    D2LUA_OV(6293, "D2Common.Logging.ProfCore.PROFCORE_RegisterSlot", ::D2Common::Logging::ProfCore::d2lua_ov_6293, 6, "vnpn", "uint8_t"),
+    D2LUA_OV(6294, "D2Common.Logging.ProfCore.Unreferenced_00611650", ::D2Common::Logging::ProfCore::d2lua_ov_6294, 6, "n", ""),
+    D2LUA_OV(6295, "D2Common.Logging.ProfCore.PROFCORE_AccumulateTime", ::D2Common::Logging::ProfCore::d2lua_ov_6295, 6, "vnc", ""),
+    D2LUA_OV(6296, "D2Common.Logging.ProfCore.D2ProfileDump", ::D2Common::Logging::ProfCore::d2lua_ov_6296, 6, "v", ""),
+    D2LUA_OV(6297, "D2Common.Logging.ProfCore.TXT_FreeParsedTC_Thunk", ::D2Common::Logging::ProfCore::d2lua_ov_6297, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Logging_ProfCore = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11622 = &RENDERER_GLIDE_AllocLightingTable; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11623 = &RENDERER_GLIDE_FreeLightingTable; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11624 = &RENDERER_GLIDE_BuildLightingTable; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11625 = &SetGlobalLight; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11626 = &RENDERER_GLIDE_ApplyShadowLighting; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11627 = &RENDERER_GLIDE_ApplyColorLighting; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11624 = &RENDERER_GLIDE_AllocLightingTable; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11625 = &RENDERER_GLIDE_FreeLightingTable; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11626 = &RENDERER_GLIDE_BuildLightingTable; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11627 = &SetGlobalLight; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11628 = &RENDERER_GLIDE_ApplyShadowLighting; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11629 = &RENDERER_GLIDE_ApplyColorLighting; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11622, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11623, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11624, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetGlobalLight", ::D2Glide::Renderer::Glide::d2lua_ov_11625, "vnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyShadowLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11626, "vpn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyColorLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11627, "vpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11624, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11625, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11626, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetGlobalLight", ::D2Glide::Renderer::Glide::d2lua_ov_11627, "vnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyShadowLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11628, "vpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyColorLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11629, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11622, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11622, 4, "v", ""),
-    D2LUA_OV(11623, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11623, 4, "v", ""),
-    D2LUA_OV(11624, "D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11624, 4, "v", ""),
-    D2LUA_OV(11625, "D2Glide.Renderer.Glide.SetGlobalLight", ::D2Glide::Renderer::Glide::d2lua_ov_11625, 4, "vnnn", ""),
-    D2LUA_OV(11626, "D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyShadowLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11626, 4, "vpn", "D2GlideVertexStrc"),
-    D2LUA_OV(11627, "D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyColorLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11627, 4, "vpn", "D2GlideVertexStrc"),
+    D2LUA_OV(11624, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11624, 4, "v", ""),
+    D2LUA_OV(11625, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11625, 4, "v", ""),
+    D2LUA_OV(11626, "D2Glide.Renderer.Glide.RENDERER_GLIDE_BuildLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11626, 4, "v", ""),
+    D2LUA_OV(11627, "D2Glide.Renderer.Glide.SetGlobalLight", ::D2Glide::Renderer::Glide::d2lua_ov_11627, 4, "vnnn", ""),
+    D2LUA_OV(11628, "D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyShadowLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11628, 4, "vpn", "D2GlideVertexStrc"),
+    D2LUA_OV(11629, "D2Glide.Renderer.Glide.RENDERER_GLIDE_ApplyColorLighting", ::D2Glide::Renderer::Glide::d2lua_ov_11629, 4, "vpn", "D2GlideVertexStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glVertex = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

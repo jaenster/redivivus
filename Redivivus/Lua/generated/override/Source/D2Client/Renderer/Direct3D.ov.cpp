@@ -4,20 +4,20 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Renderer { constexpr auto d2lua_ov_1949 = &RENDERER_D3D_CopyPixelsWithStride; }
+namespace D2Client::Renderer { constexpr auto d2lua_ov_1951 = &RENDERER_D3D_CopyPixelsWithStride; }
 #if !(!defined(_WIN32))
-namespace D2Client::Renderer { constexpr auto d2lua_ov_1950 = &RENDERER_D3D_CloseRegistryKey; }
+namespace D2Client::Renderer { constexpr auto d2lua_ov_1952 = &RENDERER_D3D_CloseRegistryKey; }
 #endif
 
-D2LUA_OV_CHECK("D2Client.Renderer.RENDERER_D3D_CopyPixelsWithStride", ::D2Client::Renderer::d2lua_ov_1949, "vppnnnn");
+D2LUA_OV_CHECK("D2Client.Renderer.RENDERER_D3D_CopyPixelsWithStride", ::D2Client::Renderer::d2lua_ov_1951, "vppnnnn");
 #if !(!defined(_WIN32))
-D2LUA_OV_CHECK("D2Client.Renderer.RENDERER_D3D_CloseRegistryKey", ::D2Client::Renderer::d2lua_ov_1950, "vp");
+D2LUA_OV_CHECK("D2Client.Renderer.RENDERER_D3D_CloseRegistryKey", ::D2Client::Renderer::d2lua_ov_1952, "vp");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1949, "D2Client.Renderer.RENDERER_D3D_CopyPixelsWithStride", ::D2Client::Renderer::d2lua_ov_1949, 4, "vppnnnn", "uint8_t|uint8_t"),
+    D2LUA_OV(1951, "D2Client.Renderer.RENDERER_D3D_CopyPixelsWithStride", ::D2Client::Renderer::d2lua_ov_1951, 4, "vppnnnn", "uint8_t|uint8_t"),
 #if !(!defined(_WIN32))
-    D2LUA_OV(1950, "D2Client.Renderer.RENDERER_D3D_CloseRegistryKey", ::D2Client::Renderer::d2lua_ov_1950, 4, "vp", "HKEY"),
+    D2LUA_OV(1952, "D2Client.Renderer.RENDERER_D3D_CloseRegistryKey", ::D2Client::Renderer::d2lua_ov_1952, 4, "vp", "HKEY"),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

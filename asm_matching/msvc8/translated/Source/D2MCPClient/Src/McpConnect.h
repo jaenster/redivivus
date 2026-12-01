@@ -20,7 +20,7 @@ struct MCPPacketSrv0x04;
 struct mcp0x03data;
 #ifndef RECON_FPTD_pfnMCPGameListEntry
 #define RECON_FPTD_pfnMCPGameListEntry
-typedef void (__fastcall *pfnMCPGameListEntry)(uint32_t nEntryField0, uint32_t nEntryCount, uint32_t nEntryField2, uint32_t nListFlag, void * pEntryData);
+typedef void (__fastcall *pfnMCPGameListEntry)(uint32_t nEntryField0, uint32_t nEntryCount, uint32_t nEntryField2, uint8_t nListFlag, void * pEntryData);
 #endif
 #ifndef RECON_FPTD_pfnMCPMessage
 #define RECON_FPTD_pfnMCPMessage

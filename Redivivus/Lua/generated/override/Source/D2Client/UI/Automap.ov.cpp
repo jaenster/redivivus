@@ -4,213 +4,213 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2375 = &MoveY16Plus; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2376 = &MoveY16Minus; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2377 = &MoveX16Plus; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2378 = &MoveX16Minus; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2379 = &AUTOMAP_OnKeyDownEnd_NoOp; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2380 = &AUTOMAP_SetupPosition; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2381 = &AUTOMAP_CenterOnPlayer; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2382 = &AUTOMAP_GetFade; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2383 = &AUTOMAP_SetFade; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2384 = &AUTOMAP_GetCenters; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2385 = &AUTOMAP_SetCenters; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2386 = &AUTOMAP_GetLeft; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2387 = &AUTOMAP_SetLeft; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2388 = &AUTOMAP_GetParty; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2389 = &AUTOMAP_SetParty; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2390 = &AUTOMAP_GetPartyNames; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2391 = &AUTOMAP_SetPartyNames; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2392 = &AUTOMAP_SubtractScroll; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2393 = &AUTOMAP_RotateCellRight; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2394 = &AUTOMAP_RotateCellLeft; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2395 = &AUTOMAP_RebalanceTreeRight; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2396 = &AUTOMAP_RebalanceTreeLeft; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2397 = &Unreferenced_00457ac0; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2398 = &AUTOMAP_InsertCellIntoTree; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2399 = &AUTOMAP_AllocCell; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2400 = &AUTOMAP_RevealTile; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2401 = &AUTOMAP_AddCellByCoords; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2402 = &AUTOMAP_AddCellForUnit; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2403 = &AUTOMAP_GetMapFileHandle; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2404 = &AUTOMAP_SaveLayerToFile; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2405 = &AUTOMAP_CalcCellTreeSize; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2406 = &AUTOMAP_SerializeCellTree; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2407 = &AUTOMAP_SaveCurrentLayer; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2408 = &AUTOMAP_FreeCurrentLayerCells; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2409 = &AUTOMAP_InvalidateLayerEntry; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2410 = &AUTOMAP_LoadLayerFromFile; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2411 = &AUTOMAP_SwitchLayer; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2412 = &AUTOMAP_AllocLayer; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2413 = &AUTOMAP_AddLayer; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2414 = &AUTOMAP_RevealUnitsInRoom; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2415 = &AUTOMAP_RevealRoom; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2416 = &AUTOMAP_Update; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2417 = &AUTOMAP_SetRefreshDelay; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2418 = &AUTOMAP_RevealRoomCallback; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2419 = &AUTOMAP_RevealTownCallback; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2420 = &AUTOMAP_DrawCellTree; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2421 = &AUTOMAP_DrawMap; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2422 = &AUTOMAP_GetUnitColor; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2423 = &AUTOMAP_DrawGamePassword; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2424 = &AUTOMAP_DrawExpansionTag; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2425 = &AUTOMAP_DrawLevelName; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2426 = &AUTOMAP_DrawVersion; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2427 = &AUTOMAP_DrawServerIP; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2428 = &AUTOMAP_DrawDifficulty; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2429 = &Unreferenced_0045a280; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2430 = &AUTOMAP_LoadDC6Sprites; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2431 = &AUTOMAP_Init; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2432 = &AUTOMAP_Free; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2433 = &AUTOMAP_InitPaletteColors; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2434 = &AUTOMAP_GetMiniMapType; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2435 = &AUTOMAP_SetMiniMapType; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2436 = &AUTOMAP_DrawTextCentered; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2437 = &AUTOMAP_DrawXMarker; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2438 = &AUTOMAP_DrawUnitMarker; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2439 = &AUTOMAP_DrawPartyMember; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2440 = &AUTOMAP_DrawPlayersAndParty; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2441 = &AUTOMAP_Draw; }
-namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2442 = &AUTOMAP_GetParty_ForEscMenuItem; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2377 = &MoveY16Plus; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2378 = &MoveY16Minus; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2379 = &MoveX16Plus; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2380 = &MoveX16Minus; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2381 = &AUTOMAP_OnKeyDownEnd_NoOp; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2382 = &AUTOMAP_SetupPosition; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2383 = &AUTOMAP_CenterOnPlayer; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2384 = &AUTOMAP_GetFade; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2385 = &AUTOMAP_SetFade; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2386 = &AUTOMAP_GetCenters; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2387 = &AUTOMAP_SetCenters; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2388 = &AUTOMAP_GetLeft; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2389 = &AUTOMAP_SetLeft; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2390 = &AUTOMAP_GetParty; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2391 = &AUTOMAP_SetParty; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2392 = &AUTOMAP_GetPartyNames; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2393 = &AUTOMAP_SetPartyNames; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2394 = &AUTOMAP_SubtractScroll; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2395 = &AUTOMAP_RotateCellRight; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2396 = &AUTOMAP_RotateCellLeft; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2397 = &AUTOMAP_RebalanceTreeRight; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2398 = &AUTOMAP_RebalanceTreeLeft; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2399 = &Unreferenced_00457ac0; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2400 = &AUTOMAP_InsertCellIntoTree; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2401 = &AUTOMAP_AllocCell; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2402 = &AUTOMAP_RevealTile; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2403 = &AUTOMAP_AddCellByCoords; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2404 = &AUTOMAP_AddCellForUnit; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2405 = &AUTOMAP_GetMapFileHandle; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2406 = &AUTOMAP_SaveLayerToFile; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2407 = &AUTOMAP_CalcCellTreeSize; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2408 = &AUTOMAP_SerializeCellTree; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2409 = &AUTOMAP_SaveCurrentLayer; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2410 = &AUTOMAP_FreeCurrentLayerCells; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2411 = &AUTOMAP_InvalidateLayerEntry; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2412 = &AUTOMAP_LoadLayerFromFile; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2413 = &AUTOMAP_SwitchLayer; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2414 = &AUTOMAP_AllocLayer; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2415 = &AUTOMAP_AddLayer; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2416 = &AUTOMAP_RevealUnitsInRoom; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2417 = &AUTOMAP_RevealRoom; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2418 = &AUTOMAP_Update; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2419 = &AUTOMAP_SetRefreshDelay; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2420 = &AUTOMAP_RevealRoomCallback; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2421 = &AUTOMAP_RevealTownCallback; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2422 = &AUTOMAP_DrawCellTree; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2423 = &AUTOMAP_DrawMap; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2424 = &AUTOMAP_GetUnitColor; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2425 = &AUTOMAP_DrawGamePassword; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2426 = &AUTOMAP_DrawExpansionTag; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2427 = &AUTOMAP_DrawLevelName; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2428 = &AUTOMAP_DrawVersion; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2429 = &AUTOMAP_DrawServerIP; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2430 = &AUTOMAP_DrawDifficulty; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2431 = &Unreferenced_0045a280; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2432 = &AUTOMAP_LoadDC6Sprites; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2433 = &AUTOMAP_Init; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2434 = &AUTOMAP_Free; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2435 = &AUTOMAP_InitPaletteColors; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2436 = &AUTOMAP_GetMiniMapType; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2437 = &AUTOMAP_SetMiniMapType; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2438 = &AUTOMAP_DrawTextCentered; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2439 = &AUTOMAP_DrawXMarker; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2440 = &AUTOMAP_DrawUnitMarker; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2441 = &AUTOMAP_DrawPartyMember; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2442 = &AUTOMAP_DrawPlayersAndParty; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2443 = &AUTOMAP_Draw; }
+namespace D2Client::UI::Automap { constexpr auto d2lua_ov_2444 = &AUTOMAP_GetParty_ForEscMenuItem; }
 
-D2LUA_OV_CHECK("D2Client.UI.Automap.MoveY16Plus", ::D2Client::UI::Automap::d2lua_ov_2375, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.MoveY16Minus", ::D2Client::UI::Automap::d2lua_ov_2376, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.MoveX16Plus", ::D2Client::UI::Automap::d2lua_ov_2377, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.MoveX16Minus", ::D2Client::UI::Automap::d2lua_ov_2378, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_OnKeyDownEnd_NoOp", ::D2Client::UI::Automap::d2lua_ov_2379, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetupPosition", ::D2Client::UI::Automap::d2lua_ov_2380, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_CenterOnPlayer", ::D2Client::UI::Automap::d2lua_ov_2381, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetFade", ::D2Client::UI::Automap::d2lua_ov_2382, "n");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetFade", ::D2Client::UI::Automap::d2lua_ov_2383, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetCenters", ::D2Client::UI::Automap::d2lua_ov_2384, "n");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetCenters", ::D2Client::UI::Automap::d2lua_ov_2385, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetLeft", ::D2Client::UI::Automap::d2lua_ov_2386, "n");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetLeft", ::D2Client::UI::Automap::d2lua_ov_2387, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetParty", ::D2Client::UI::Automap::d2lua_ov_2388, "n");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetParty", ::D2Client::UI::Automap::d2lua_ov_2389, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2390, "n");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2391, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SubtractScroll", ::D2Client::UI::Automap::d2lua_ov_2392, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RotateCellRight", ::D2Client::UI::Automap::d2lua_ov_2393, "vnp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RotateCellLeft", ::D2Client::UI::Automap::d2lua_ov_2394, "vnp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RebalanceTreeRight", ::D2Client::UI::Automap::d2lua_ov_2395, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RebalanceTreeLeft", ::D2Client::UI::Automap::d2lua_ov_2396, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.Unreferenced_00457ac0", ::D2Client::UI::Automap::d2lua_ov_2397, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InsertCellIntoTree", ::D2Client::UI::Automap::d2lua_ov_2398, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AllocCell", ::D2Client::UI::Automap::d2lua_ov_2399, "p");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealTile", ::D2Client::UI::Automap::d2lua_ov_2400, "vppp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2401, "vnnnpp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellForUnit", ::D2Client::UI::Automap::d2lua_ov_2402, "vnpw");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetMapFileHandle", ::D2Client::UI::Automap::d2lua_ov_2403, "p");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SaveLayerToFile", ::D2Client::UI::Automap::d2lua_ov_2404, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_CalcCellTreeSize", ::D2Client::UI::Automap::d2lua_ov_2405, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SerializeCellTree", ::D2Client::UI::Automap::d2lua_ov_2406, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SaveCurrentLayer", ::D2Client::UI::Automap::d2lua_ov_2407, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_FreeCurrentLayerCells", ::D2Client::UI::Automap::d2lua_ov_2408, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InvalidateLayerEntry", ::D2Client::UI::Automap::d2lua_ov_2409, "vnpp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_LoadLayerFromFile", ::D2Client::UI::Automap::d2lua_ov_2410, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SwitchLayer", ::D2Client::UI::Automap::d2lua_ov_2411, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AllocLayer", ::D2Client::UI::Automap::d2lua_ov_2412, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddLayer", ::D2Client::UI::Automap::d2lua_ov_2413, "pn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealUnitsInRoom", ::D2Client::UI::Automap::d2lua_ov_2414, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealRoom", ::D2Client::UI::Automap::d2lua_ov_2415, "vpnp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Update", ::D2Client::UI::Automap::d2lua_ov_2416, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetRefreshDelay", ::D2Client::UI::Automap::d2lua_ov_2417, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealRoomCallback", ::D2Client::UI::Automap::d2lua_ov_2418, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealTownCallback", ::D2Client::UI::Automap::d2lua_ov_2419, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawCellTree", ::D2Client::UI::Automap::d2lua_ov_2420, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawMap", ::D2Client::UI::Automap::d2lua_ov_2421, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetUnitColor", ::D2Client::UI::Automap::d2lua_ov_2422, "nwp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawGamePassword", ::D2Client::UI::Automap::d2lua_ov_2423, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawExpansionTag", ::D2Client::UI::Automap::d2lua_ov_2424, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawLevelName", ::D2Client::UI::Automap::d2lua_ov_2425, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawVersion", ::D2Client::UI::Automap::d2lua_ov_2426, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawServerIP", ::D2Client::UI::Automap::d2lua_ov_2427, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawDifficulty", ::D2Client::UI::Automap::d2lua_ov_2428, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.Unreferenced_0045a280", ::D2Client::UI::Automap::d2lua_ov_2429, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_LoadDC6Sprites", ::D2Client::UI::Automap::d2lua_ov_2430, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Init", ::D2Client::UI::Automap::d2lua_ov_2431, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Free", ::D2Client::UI::Automap::d2lua_ov_2432, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InitPaletteColors", ::D2Client::UI::Automap::d2lua_ov_2433, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2434, "n");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2435, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawTextCentered", ::D2Client::UI::Automap::d2lua_ov_2436, "vnpnn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawXMarker", ::D2Client::UI::Automap::d2lua_ov_2437, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawUnitMarker", ::D2Client::UI::Automap::d2lua_ov_2438, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawPartyMember", ::D2Client::UI::Automap::d2lua_ov_2439, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawPlayersAndParty", ::D2Client::UI::Automap::d2lua_ov_2440, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Draw", ::D2Client::UI::Automap::d2lua_ov_2441, "v");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetParty_ForEscMenuItem", ::D2Client::UI::Automap::d2lua_ov_2442, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.MoveY16Plus", ::D2Client::UI::Automap::d2lua_ov_2377, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.MoveY16Minus", ::D2Client::UI::Automap::d2lua_ov_2378, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.MoveX16Plus", ::D2Client::UI::Automap::d2lua_ov_2379, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.MoveX16Minus", ::D2Client::UI::Automap::d2lua_ov_2380, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_OnKeyDownEnd_NoOp", ::D2Client::UI::Automap::d2lua_ov_2381, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetupPosition", ::D2Client::UI::Automap::d2lua_ov_2382, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_CenterOnPlayer", ::D2Client::UI::Automap::d2lua_ov_2383, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetFade", ::D2Client::UI::Automap::d2lua_ov_2384, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetFade", ::D2Client::UI::Automap::d2lua_ov_2385, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetCenters", ::D2Client::UI::Automap::d2lua_ov_2386, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetCenters", ::D2Client::UI::Automap::d2lua_ov_2387, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetLeft", ::D2Client::UI::Automap::d2lua_ov_2388, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetLeft", ::D2Client::UI::Automap::d2lua_ov_2389, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetParty", ::D2Client::UI::Automap::d2lua_ov_2390, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetParty", ::D2Client::UI::Automap::d2lua_ov_2391, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2392, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2393, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SubtractScroll", ::D2Client::UI::Automap::d2lua_ov_2394, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RotateCellRight", ::D2Client::UI::Automap::d2lua_ov_2395, "vnp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RotateCellLeft", ::D2Client::UI::Automap::d2lua_ov_2396, "vnp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RebalanceTreeRight", ::D2Client::UI::Automap::d2lua_ov_2397, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RebalanceTreeLeft", ::D2Client::UI::Automap::d2lua_ov_2398, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.Unreferenced_00457ac0", ::D2Client::UI::Automap::d2lua_ov_2399, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InsertCellIntoTree", ::D2Client::UI::Automap::d2lua_ov_2400, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AllocCell", ::D2Client::UI::Automap::d2lua_ov_2401, "p");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealTile", ::D2Client::UI::Automap::d2lua_ov_2402, "vppp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2403, "vnnnpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellForUnit", ::D2Client::UI::Automap::d2lua_ov_2404, "vnpw");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetMapFileHandle", ::D2Client::UI::Automap::d2lua_ov_2405, "p");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SaveLayerToFile", ::D2Client::UI::Automap::d2lua_ov_2406, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_CalcCellTreeSize", ::D2Client::UI::Automap::d2lua_ov_2407, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SerializeCellTree", ::D2Client::UI::Automap::d2lua_ov_2408, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SaveCurrentLayer", ::D2Client::UI::Automap::d2lua_ov_2409, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_FreeCurrentLayerCells", ::D2Client::UI::Automap::d2lua_ov_2410, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InvalidateLayerEntry", ::D2Client::UI::Automap::d2lua_ov_2411, "vnpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_LoadLayerFromFile", ::D2Client::UI::Automap::d2lua_ov_2412, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SwitchLayer", ::D2Client::UI::Automap::d2lua_ov_2413, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AllocLayer", ::D2Client::UI::Automap::d2lua_ov_2414, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddLayer", ::D2Client::UI::Automap::d2lua_ov_2415, "pn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealUnitsInRoom", ::D2Client::UI::Automap::d2lua_ov_2416, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealRoom", ::D2Client::UI::Automap::d2lua_ov_2417, "vpnp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Update", ::D2Client::UI::Automap::d2lua_ov_2418, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetRefreshDelay", ::D2Client::UI::Automap::d2lua_ov_2419, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealRoomCallback", ::D2Client::UI::Automap::d2lua_ov_2420, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealTownCallback", ::D2Client::UI::Automap::d2lua_ov_2421, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawCellTree", ::D2Client::UI::Automap::d2lua_ov_2422, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawMap", ::D2Client::UI::Automap::d2lua_ov_2423, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetUnitColor", ::D2Client::UI::Automap::d2lua_ov_2424, "nwp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawGamePassword", ::D2Client::UI::Automap::d2lua_ov_2425, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawExpansionTag", ::D2Client::UI::Automap::d2lua_ov_2426, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawLevelName", ::D2Client::UI::Automap::d2lua_ov_2427, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawVersion", ::D2Client::UI::Automap::d2lua_ov_2428, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawServerIP", ::D2Client::UI::Automap::d2lua_ov_2429, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawDifficulty", ::D2Client::UI::Automap::d2lua_ov_2430, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.Unreferenced_0045a280", ::D2Client::UI::Automap::d2lua_ov_2431, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_LoadDC6Sprites", ::D2Client::UI::Automap::d2lua_ov_2432, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Init", ::D2Client::UI::Automap::d2lua_ov_2433, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Free", ::D2Client::UI::Automap::d2lua_ov_2434, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InitPaletteColors", ::D2Client::UI::Automap::d2lua_ov_2435, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2436, "n");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2437, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawTextCentered", ::D2Client::UI::Automap::d2lua_ov_2438, "vnpnn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawXMarker", ::D2Client::UI::Automap::d2lua_ov_2439, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawUnitMarker", ::D2Client::UI::Automap::d2lua_ov_2440, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawPartyMember", ::D2Client::UI::Automap::d2lua_ov_2441, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_DrawPlayersAndParty", ::D2Client::UI::Automap::d2lua_ov_2442, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_Draw", ::D2Client::UI::Automap::d2lua_ov_2443, "v");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetParty_ForEscMenuItem", ::D2Client::UI::Automap::d2lua_ov_2444, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2375, "D2Client.UI.Automap.MoveY16Plus", ::D2Client::UI::Automap::d2lua_ov_2375, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2376, "D2Client.UI.Automap.MoveY16Minus", ::D2Client::UI::Automap::d2lua_ov_2376, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2377, "D2Client.UI.Automap.MoveX16Plus", ::D2Client::UI::Automap::d2lua_ov_2377, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2378, "D2Client.UI.Automap.MoveX16Minus", ::D2Client::UI::Automap::d2lua_ov_2378, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2379, "D2Client.UI.Automap.AUTOMAP_OnKeyDownEnd_NoOp", ::D2Client::UI::Automap::d2lua_ov_2379, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2380, "D2Client.UI.Automap.AUTOMAP_SetupPosition", ::D2Client::UI::Automap::d2lua_ov_2380, 4, "v", ""),
-    D2LUA_OV(2381, "D2Client.UI.Automap.AUTOMAP_CenterOnPlayer", ::D2Client::UI::Automap::d2lua_ov_2381, 4, "vn", ""),
-    D2LUA_OV(2382, "D2Client.UI.Automap.AUTOMAP_GetFade", ::D2Client::UI::Automap::d2lua_ov_2382, 4, "n", ""),
-    D2LUA_OV(2383, "D2Client.UI.Automap.AUTOMAP_SetFade", ::D2Client::UI::Automap::d2lua_ov_2383, 4, "nn", ""),
-    D2LUA_OV(2384, "D2Client.UI.Automap.AUTOMAP_GetCenters", ::D2Client::UI::Automap::d2lua_ov_2384, 4, "n", ""),
-    D2LUA_OV(2385, "D2Client.UI.Automap.AUTOMAP_SetCenters", ::D2Client::UI::Automap::d2lua_ov_2385, 4, "nn", ""),
-    D2LUA_OV(2386, "D2Client.UI.Automap.AUTOMAP_GetLeft", ::D2Client::UI::Automap::d2lua_ov_2386, 4, "n", ""),
-    D2LUA_OV(2387, "D2Client.UI.Automap.AUTOMAP_SetLeft", ::D2Client::UI::Automap::d2lua_ov_2387, 4, "nn", ""),
-    D2LUA_OV(2388, "D2Client.UI.Automap.AUTOMAP_GetParty", ::D2Client::UI::Automap::d2lua_ov_2388, 4, "n", ""),
-    D2LUA_OV(2389, "D2Client.UI.Automap.AUTOMAP_SetParty", ::D2Client::UI::Automap::d2lua_ov_2389, 4, "nn", ""),
-    D2LUA_OV(2390, "D2Client.UI.Automap.AUTOMAP_GetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2390, 4, "n", ""),
-    D2LUA_OV(2391, "D2Client.UI.Automap.AUTOMAP_SetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2391, 4, "nn", ""),
-    D2LUA_OV(2392, "D2Client.UI.Automap.AUTOMAP_SubtractScroll", ::D2Client::UI::Automap::d2lua_ov_2392, 4, "vpp", "int|int"),
-    D2LUA_OV(2393, "D2Client.UI.Automap.AUTOMAP_RotateCellRight", ::D2Client::UI::Automap::d2lua_ov_2393, 4, "vnp", "D2AutomapCellStrc"),
-    D2LUA_OV(2394, "D2Client.UI.Automap.AUTOMAP_RotateCellLeft", ::D2Client::UI::Automap::d2lua_ov_2394, 4, "vnp", "D2AutomapCellStrc"),
-    D2LUA_OV(2395, "D2Client.UI.Automap.AUTOMAP_RebalanceTreeRight", ::D2Client::UI::Automap::d2lua_ov_2395, 4, "vp", "D2AutomapCellStrc"),
-    D2LUA_OV(2396, "D2Client.UI.Automap.AUTOMAP_RebalanceTreeLeft", ::D2Client::UI::Automap::d2lua_ov_2396, 4, "vp", "D2AutomapCellStrc"),
-    D2LUA_OV(2397, "D2Client.UI.Automap.Unreferenced_00457ac0", ::D2Client::UI::Automap::d2lua_ov_2397, 4, "npp", "D2AutomapCellStrc|D2AutomapCellStrc"),
-    D2LUA_OV(2398, "D2Client.UI.Automap.AUTOMAP_InsertCellIntoTree", ::D2Client::UI::Automap::d2lua_ov_2398, 4, "npp", "D2AutomapCellStrc|D2AutomapCellStrc"),
-    D2LUA_OV(2399, "D2Client.UI.Automap.AUTOMAP_AllocCell", ::D2Client::UI::Automap::d2lua_ov_2399, 4, "p", "D2AutomapCellStrc"),
-    D2LUA_OV(2400, "D2Client.UI.Automap.AUTOMAP_RevealTile", ::D2Client::UI::Automap::d2lua_ov_2400, 4, "vppp", "D2DrlgTileDataStrc|D2RoomExStrc|D2AutomapCellStrc"),
-    D2LUA_OV(2401, "D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2401, 4, "vnnnpp", "D2AutomapCellStrc|D2AutomapCellStrc"),
-    D2LUA_OV(2402, "D2Client.UI.Automap.AUTOMAP_AddCellForUnit", ::D2Client::UI::Automap::d2lua_ov_2402, 4, "vnpw", "D2AutomapCellStrc|D2UnitStrc"),
-    D2LUA_OV(2403, "D2Client.UI.Automap.AUTOMAP_GetMapFileHandle", ::D2Client::UI::Automap::d2lua_ov_2403, 4, "p", "HANDLE"),
-    D2LUA_OV(2404, "D2Client.UI.Automap.AUTOMAP_SaveLayerToFile", ::D2Client::UI::Automap::d2lua_ov_2404, 4, "vp", "D2AutomapFileEntryStrc"),
-    D2LUA_OV(2405, "D2Client.UI.Automap.AUTOMAP_CalcCellTreeSize", ::D2Client::UI::Automap::d2lua_ov_2405, 4, "vpp", "D2AutomapCellStrc|uint32_t"),
-    D2LUA_OV(2406, "D2Client.UI.Automap.AUTOMAP_SerializeCellTree", ::D2Client::UI::Automap::d2lua_ov_2406, 4, "vp", "D2AutomapCellStrc"),
-    D2LUA_OV(2407, "D2Client.UI.Automap.AUTOMAP_SaveCurrentLayer", ::D2Client::UI::Automap::d2lua_ov_2407, 4, "v", ""),
-    D2LUA_OV(2408, "D2Client.UI.Automap.AUTOMAP_FreeCurrentLayerCells", ::D2Client::UI::Automap::d2lua_ov_2408, 4, "v", ""),
-    D2LUA_OV(2409, "D2Client.UI.Automap.AUTOMAP_InvalidateLayerEntry", ::D2Client::UI::Automap::d2lua_ov_2409, 4, "vnpp", "HANDLE|uint32_t"),
-    D2LUA_OV(2410, "D2Client.UI.Automap.AUTOMAP_LoadLayerFromFile", ::D2Client::UI::Automap::d2lua_ov_2410, 4, "v", ""),
-    D2LUA_OV(2411, "D2Client.UI.Automap.AUTOMAP_SwitchLayer", ::D2Client::UI::Automap::d2lua_ov_2411, 4, "vp", "D2AutomapLayerStrc"),
-    D2LUA_OV(2412, "D2Client.UI.Automap.AUTOMAP_AllocLayer", ::D2Client::UI::Automap::d2lua_ov_2412, 4, "vn", ""),
-    D2LUA_OV(2413, "D2Client.UI.Automap.AUTOMAP_AddLayer", ::D2Client::UI::Automap::d2lua_ov_2413, 4, "pn", "D2AutomapLayerStrc"),
-    D2LUA_OV(2414, "D2Client.UI.Automap.AUTOMAP_RevealUnitsInRoom", ::D2Client::UI::Automap::d2lua_ov_2414, 4, "vpp", "D2RoomStrc|D2AutomapCellStrc"),
-    D2LUA_OV(2415, "D2Client.UI.Automap.AUTOMAP_RevealRoom", ::D2Client::UI::Automap::d2lua_ov_2415, 4, "vpnp", "D2RoomStrc|D2AutomapLayerStrc"),
-    D2LUA_OV(2416, "D2Client.UI.Automap.AUTOMAP_Update", ::D2Client::UI::Automap::d2lua_ov_2416, 4, "v", ""),
-    D2LUA_OV(2417, "D2Client.UI.Automap.AUTOMAP_SetRefreshDelay", ::D2Client::UI::Automap::d2lua_ov_2417, 4, "v", ""),
-    D2LUA_OV(2418, "D2Client.UI.Automap.AUTOMAP_RevealRoomCallback", ::D2Client::UI::Automap::d2lua_ov_2418, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(2419, "D2Client.UI.Automap.AUTOMAP_RevealTownCallback", ::D2Client::UI::Automap::d2lua_ov_2419, 4, "vnnnn", ""),
-    D2LUA_OV(2420, "D2Client.UI.Automap.AUTOMAP_DrawCellTree", ::D2Client::UI::Automap::d2lua_ov_2420, 4, "vpp", "D2AutomapCellStrc|D2AutomapDrawCtxStrc"),
-    D2LUA_OV(2421, "D2Client.UI.Automap.AUTOMAP_DrawMap", ::D2Client::UI::Automap::d2lua_ov_2421, 4, "v", ""),
-    D2LUA_OV(2422, "D2Client.UI.Automap.AUTOMAP_GetUnitColor", ::D2Client::UI::Automap::d2lua_ov_2422, 4, "nwp", "D2UnitStrc|uint8_t"),
-    D2LUA_OV(2423, "D2Client.UI.Automap.AUTOMAP_DrawGamePassword", ::D2Client::UI::Automap::d2lua_ov_2423, 4, "v", ""),
-    D2LUA_OV(2424, "D2Client.UI.Automap.AUTOMAP_DrawExpansionTag", ::D2Client::UI::Automap::d2lua_ov_2424, 4, "v", ""),
-    D2LUA_OV(2425, "D2Client.UI.Automap.AUTOMAP_DrawLevelName", ::D2Client::UI::Automap::d2lua_ov_2425, 4, "v", ""),
-    D2LUA_OV(2426, "D2Client.UI.Automap.AUTOMAP_DrawVersion", ::D2Client::UI::Automap::d2lua_ov_2426, 4, "v", ""),
-    D2LUA_OV(2427, "D2Client.UI.Automap.AUTOMAP_DrawServerIP", ::D2Client::UI::Automap::d2lua_ov_2427, 4, "v", ""),
-    D2LUA_OV(2428, "D2Client.UI.Automap.AUTOMAP_DrawDifficulty", ::D2Client::UI::Automap::d2lua_ov_2428, 4, "v", ""),
-    D2LUA_OV(2429, "D2Client.UI.Automap.Unreferenced_0045a280", ::D2Client::UI::Automap::d2lua_ov_2429, 4, "v", ""),
-    D2LUA_OV(2430, "D2Client.UI.Automap.AUTOMAP_LoadDC6Sprites", ::D2Client::UI::Automap::d2lua_ov_2430, 4, "v", ""),
-    D2LUA_OV(2431, "D2Client.UI.Automap.AUTOMAP_Init", ::D2Client::UI::Automap::d2lua_ov_2431, 4, "v", ""),
-    D2LUA_OV(2432, "D2Client.UI.Automap.AUTOMAP_Free", ::D2Client::UI::Automap::d2lua_ov_2432, 4, "v", ""),
-    D2LUA_OV(2433, "D2Client.UI.Automap.AUTOMAP_InitPaletteColors", ::D2Client::UI::Automap::d2lua_ov_2433, 4, "v", ""),
-    D2LUA_OV(2434, "D2Client.UI.Automap.AUTOMAP_GetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2434, 4, "n", ""),
-    D2LUA_OV(2435, "D2Client.UI.Automap.AUTOMAP_SetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2435, 4, "vn", ""),
-    D2LUA_OV(2436, "D2Client.UI.Automap.AUTOMAP_DrawTextCentered", ::D2Client::UI::Automap::d2lua_ov_2436, 4, "vnpnn", "char"),
-    D2LUA_OV(2437, "D2Client.UI.Automap.AUTOMAP_DrawXMarker", ::D2Client::UI::Automap::d2lua_ov_2437, 4, "vnnn", ""),
-    D2LUA_OV(2438, "D2Client.UI.Automap.AUTOMAP_DrawUnitMarker", ::D2Client::UI::Automap::d2lua_ov_2438, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2439, "D2Client.UI.Automap.AUTOMAP_DrawPartyMember", ::D2Client::UI::Automap::d2lua_ov_2439, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(2440, "D2Client.UI.Automap.AUTOMAP_DrawPlayersAndParty", ::D2Client::UI::Automap::d2lua_ov_2440, 4, "v", ""),
-    D2LUA_OV(2441, "D2Client.UI.Automap.AUTOMAP_Draw", ::D2Client::UI::Automap::d2lua_ov_2441, 4, "v", ""),
-    D2LUA_OV(2442, "D2Client.UI.Automap.AUTOMAP_GetParty_ForEscMenuItem", ::D2Client::UI::Automap::d2lua_ov_2442, 4, "n", ""),
+    D2LUA_OV(2377, "D2Client.UI.Automap.MoveY16Plus", ::D2Client::UI::Automap::d2lua_ov_2377, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2378, "D2Client.UI.Automap.MoveY16Minus", ::D2Client::UI::Automap::d2lua_ov_2378, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2379, "D2Client.UI.Automap.MoveX16Plus", ::D2Client::UI::Automap::d2lua_ov_2379, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2380, "D2Client.UI.Automap.MoveX16Minus", ::D2Client::UI::Automap::d2lua_ov_2380, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2381, "D2Client.UI.Automap.AUTOMAP_OnKeyDownEnd_NoOp", ::D2Client::UI::Automap::d2lua_ov_2381, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2382, "D2Client.UI.Automap.AUTOMAP_SetupPosition", ::D2Client::UI::Automap::d2lua_ov_2382, 4, "v", ""),
+    D2LUA_OV(2383, "D2Client.UI.Automap.AUTOMAP_CenterOnPlayer", ::D2Client::UI::Automap::d2lua_ov_2383, 4, "vn", ""),
+    D2LUA_OV(2384, "D2Client.UI.Automap.AUTOMAP_GetFade", ::D2Client::UI::Automap::d2lua_ov_2384, 4, "n", ""),
+    D2LUA_OV(2385, "D2Client.UI.Automap.AUTOMAP_SetFade", ::D2Client::UI::Automap::d2lua_ov_2385, 4, "nn", ""),
+    D2LUA_OV(2386, "D2Client.UI.Automap.AUTOMAP_GetCenters", ::D2Client::UI::Automap::d2lua_ov_2386, 4, "n", ""),
+    D2LUA_OV(2387, "D2Client.UI.Automap.AUTOMAP_SetCenters", ::D2Client::UI::Automap::d2lua_ov_2387, 4, "nn", ""),
+    D2LUA_OV(2388, "D2Client.UI.Automap.AUTOMAP_GetLeft", ::D2Client::UI::Automap::d2lua_ov_2388, 4, "n", ""),
+    D2LUA_OV(2389, "D2Client.UI.Automap.AUTOMAP_SetLeft", ::D2Client::UI::Automap::d2lua_ov_2389, 4, "nn", ""),
+    D2LUA_OV(2390, "D2Client.UI.Automap.AUTOMAP_GetParty", ::D2Client::UI::Automap::d2lua_ov_2390, 4, "n", ""),
+    D2LUA_OV(2391, "D2Client.UI.Automap.AUTOMAP_SetParty", ::D2Client::UI::Automap::d2lua_ov_2391, 4, "nn", ""),
+    D2LUA_OV(2392, "D2Client.UI.Automap.AUTOMAP_GetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2392, 4, "n", ""),
+    D2LUA_OV(2393, "D2Client.UI.Automap.AUTOMAP_SetPartyNames", ::D2Client::UI::Automap::d2lua_ov_2393, 4, "nn", ""),
+    D2LUA_OV(2394, "D2Client.UI.Automap.AUTOMAP_SubtractScroll", ::D2Client::UI::Automap::d2lua_ov_2394, 4, "vpp", "int|int"),
+    D2LUA_OV(2395, "D2Client.UI.Automap.AUTOMAP_RotateCellRight", ::D2Client::UI::Automap::d2lua_ov_2395, 4, "vnp", "D2AutomapCellStrc"),
+    D2LUA_OV(2396, "D2Client.UI.Automap.AUTOMAP_RotateCellLeft", ::D2Client::UI::Automap::d2lua_ov_2396, 4, "vnp", "D2AutomapCellStrc"),
+    D2LUA_OV(2397, "D2Client.UI.Automap.AUTOMAP_RebalanceTreeRight", ::D2Client::UI::Automap::d2lua_ov_2397, 4, "vp", "D2AutomapCellStrc"),
+    D2LUA_OV(2398, "D2Client.UI.Automap.AUTOMAP_RebalanceTreeLeft", ::D2Client::UI::Automap::d2lua_ov_2398, 4, "vp", "D2AutomapCellStrc"),
+    D2LUA_OV(2399, "D2Client.UI.Automap.Unreferenced_00457ac0", ::D2Client::UI::Automap::d2lua_ov_2399, 4, "npp", "D2AutomapCellStrc|D2AutomapCellStrc"),
+    D2LUA_OV(2400, "D2Client.UI.Automap.AUTOMAP_InsertCellIntoTree", ::D2Client::UI::Automap::d2lua_ov_2400, 4, "npp", "D2AutomapCellStrc|D2AutomapCellStrc"),
+    D2LUA_OV(2401, "D2Client.UI.Automap.AUTOMAP_AllocCell", ::D2Client::UI::Automap::d2lua_ov_2401, 4, "p", "D2AutomapCellStrc"),
+    D2LUA_OV(2402, "D2Client.UI.Automap.AUTOMAP_RevealTile", ::D2Client::UI::Automap::d2lua_ov_2402, 4, "vppp", "D2DrlgTileDataStrc|D2RoomExStrc|D2AutomapCellStrc"),
+    D2LUA_OV(2403, "D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2403, 4, "vnnnpp", "D2AutomapCellStrc|D2AutomapCellStrc"),
+    D2LUA_OV(2404, "D2Client.UI.Automap.AUTOMAP_AddCellForUnit", ::D2Client::UI::Automap::d2lua_ov_2404, 4, "vnpw", "D2AutomapCellStrc|D2UnitStrc"),
+    D2LUA_OV(2405, "D2Client.UI.Automap.AUTOMAP_GetMapFileHandle", ::D2Client::UI::Automap::d2lua_ov_2405, 4, "p", "HANDLE"),
+    D2LUA_OV(2406, "D2Client.UI.Automap.AUTOMAP_SaveLayerToFile", ::D2Client::UI::Automap::d2lua_ov_2406, 4, "vp", "D2AutomapFileEntryStrc"),
+    D2LUA_OV(2407, "D2Client.UI.Automap.AUTOMAP_CalcCellTreeSize", ::D2Client::UI::Automap::d2lua_ov_2407, 4, "vpp", "D2AutomapCellStrc|uint32_t"),
+    D2LUA_OV(2408, "D2Client.UI.Automap.AUTOMAP_SerializeCellTree", ::D2Client::UI::Automap::d2lua_ov_2408, 4, "vp", "D2AutomapCellStrc"),
+    D2LUA_OV(2409, "D2Client.UI.Automap.AUTOMAP_SaveCurrentLayer", ::D2Client::UI::Automap::d2lua_ov_2409, 4, "v", ""),
+    D2LUA_OV(2410, "D2Client.UI.Automap.AUTOMAP_FreeCurrentLayerCells", ::D2Client::UI::Automap::d2lua_ov_2410, 4, "v", ""),
+    D2LUA_OV(2411, "D2Client.UI.Automap.AUTOMAP_InvalidateLayerEntry", ::D2Client::UI::Automap::d2lua_ov_2411, 4, "vnpp", "HANDLE|uint32_t"),
+    D2LUA_OV(2412, "D2Client.UI.Automap.AUTOMAP_LoadLayerFromFile", ::D2Client::UI::Automap::d2lua_ov_2412, 4, "v", ""),
+    D2LUA_OV(2413, "D2Client.UI.Automap.AUTOMAP_SwitchLayer", ::D2Client::UI::Automap::d2lua_ov_2413, 4, "vp", "D2AutomapLayerStrc"),
+    D2LUA_OV(2414, "D2Client.UI.Automap.AUTOMAP_AllocLayer", ::D2Client::UI::Automap::d2lua_ov_2414, 4, "vn", ""),
+    D2LUA_OV(2415, "D2Client.UI.Automap.AUTOMAP_AddLayer", ::D2Client::UI::Automap::d2lua_ov_2415, 4, "pn", "D2AutomapLayerStrc"),
+    D2LUA_OV(2416, "D2Client.UI.Automap.AUTOMAP_RevealUnitsInRoom", ::D2Client::UI::Automap::d2lua_ov_2416, 4, "vpp", "D2RoomStrc|D2AutomapCellStrc"),
+    D2LUA_OV(2417, "D2Client.UI.Automap.AUTOMAP_RevealRoom", ::D2Client::UI::Automap::d2lua_ov_2417, 4, "vpnp", "D2RoomStrc|D2AutomapLayerStrc"),
+    D2LUA_OV(2418, "D2Client.UI.Automap.AUTOMAP_Update", ::D2Client::UI::Automap::d2lua_ov_2418, 4, "v", ""),
+    D2LUA_OV(2419, "D2Client.UI.Automap.AUTOMAP_SetRefreshDelay", ::D2Client::UI::Automap::d2lua_ov_2419, 4, "v", ""),
+    D2LUA_OV(2420, "D2Client.UI.Automap.AUTOMAP_RevealRoomCallback", ::D2Client::UI::Automap::d2lua_ov_2420, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(2421, "D2Client.UI.Automap.AUTOMAP_RevealTownCallback", ::D2Client::UI::Automap::d2lua_ov_2421, 4, "vnnnn", ""),
+    D2LUA_OV(2422, "D2Client.UI.Automap.AUTOMAP_DrawCellTree", ::D2Client::UI::Automap::d2lua_ov_2422, 4, "vpp", "D2AutomapCellStrc|D2AutomapDrawCtxStrc"),
+    D2LUA_OV(2423, "D2Client.UI.Automap.AUTOMAP_DrawMap", ::D2Client::UI::Automap::d2lua_ov_2423, 4, "v", ""),
+    D2LUA_OV(2424, "D2Client.UI.Automap.AUTOMAP_GetUnitColor", ::D2Client::UI::Automap::d2lua_ov_2424, 4, "nwp", "D2UnitStrc|uint8_t"),
+    D2LUA_OV(2425, "D2Client.UI.Automap.AUTOMAP_DrawGamePassword", ::D2Client::UI::Automap::d2lua_ov_2425, 4, "v", ""),
+    D2LUA_OV(2426, "D2Client.UI.Automap.AUTOMAP_DrawExpansionTag", ::D2Client::UI::Automap::d2lua_ov_2426, 4, "v", ""),
+    D2LUA_OV(2427, "D2Client.UI.Automap.AUTOMAP_DrawLevelName", ::D2Client::UI::Automap::d2lua_ov_2427, 4, "v", ""),
+    D2LUA_OV(2428, "D2Client.UI.Automap.AUTOMAP_DrawVersion", ::D2Client::UI::Automap::d2lua_ov_2428, 4, "v", ""),
+    D2LUA_OV(2429, "D2Client.UI.Automap.AUTOMAP_DrawServerIP", ::D2Client::UI::Automap::d2lua_ov_2429, 4, "v", ""),
+    D2LUA_OV(2430, "D2Client.UI.Automap.AUTOMAP_DrawDifficulty", ::D2Client::UI::Automap::d2lua_ov_2430, 4, "v", ""),
+    D2LUA_OV(2431, "D2Client.UI.Automap.Unreferenced_0045a280", ::D2Client::UI::Automap::d2lua_ov_2431, 4, "v", ""),
+    D2LUA_OV(2432, "D2Client.UI.Automap.AUTOMAP_LoadDC6Sprites", ::D2Client::UI::Automap::d2lua_ov_2432, 4, "v", ""),
+    D2LUA_OV(2433, "D2Client.UI.Automap.AUTOMAP_Init", ::D2Client::UI::Automap::d2lua_ov_2433, 4, "v", ""),
+    D2LUA_OV(2434, "D2Client.UI.Automap.AUTOMAP_Free", ::D2Client::UI::Automap::d2lua_ov_2434, 4, "v", ""),
+    D2LUA_OV(2435, "D2Client.UI.Automap.AUTOMAP_InitPaletteColors", ::D2Client::UI::Automap::d2lua_ov_2435, 4, "v", ""),
+    D2LUA_OV(2436, "D2Client.UI.Automap.AUTOMAP_GetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2436, 4, "n", ""),
+    D2LUA_OV(2437, "D2Client.UI.Automap.AUTOMAP_SetMiniMapType", ::D2Client::UI::Automap::d2lua_ov_2437, 4, "vn", ""),
+    D2LUA_OV(2438, "D2Client.UI.Automap.AUTOMAP_DrawTextCentered", ::D2Client::UI::Automap::d2lua_ov_2438, 4, "vnpnn", "char"),
+    D2LUA_OV(2439, "D2Client.UI.Automap.AUTOMAP_DrawXMarker", ::D2Client::UI::Automap::d2lua_ov_2439, 4, "vnnn", ""),
+    D2LUA_OV(2440, "D2Client.UI.Automap.AUTOMAP_DrawUnitMarker", ::D2Client::UI::Automap::d2lua_ov_2440, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2441, "D2Client.UI.Automap.AUTOMAP_DrawPartyMember", ::D2Client::UI::Automap::d2lua_ov_2441, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(2442, "D2Client.UI.Automap.AUTOMAP_DrawPlayersAndParty", ::D2Client::UI::Automap::d2lua_ov_2442, 4, "v", ""),
+    D2LUA_OV(2443, "D2Client.UI.Automap.AUTOMAP_Draw", ::D2Client::UI::Automap::d2lua_ov_2443, 4, "v", ""),
+    D2LUA_OV(2444, "D2Client.UI.Automap.AUTOMAP_GetParty_ForEscMenuItem", ::D2Client::UI::Automap::d2lua_ov_2444, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Automap = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

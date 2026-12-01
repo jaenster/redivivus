@@ -471,6 +471,31 @@
       ]
     },
     {
+      "name": "TILECMP_MoveNodeToSubTile",
+      "address": "00609bf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00609bf0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Tilecmp",
+      "calledFunctions": [
+        "TILECMP_MoveNodeToSubTile"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pDstSubTile",
+          "ECX:4"
+        ],
+        [
+          "pSrcNode",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "TILECMP_SerializeTileSet",
       "address": "00609c30",
       "lines": [
@@ -692,6 +717,31 @@
         [
           "pSizeOut",
           "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "TILECMP_RelocateBlockPixelData",
+      "address": "0060a260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060a260"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Tilecmp",
+      "calledFunctions": [
+        "TILECMP_RelocateBlockPixelData"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pTile",
+          "ESI:4"
+        ],
+        [
+          "pBlockData",
+          "EBX:4"
         ]
       ]
     },

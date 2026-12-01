@@ -128,6 +128,35 @@
       ]
     },
     {
+      "name": "D2COMP_FindCOFCacheEntry",
+      "address": "00503310",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00503310"
+        }
+      ],
+      "namespace": "D2Win::Src::D2Comp",
+      "calledFunctions": [
+        "D2COMP_FindCOFCacheEntry"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nAnimMode",
+          "EDX:4"
+        ],
+        [
+          "nPlayerClassId",
+          "ESI:4"
+        ],
+        [
+          "dwWeaponClassToken",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "D2COMP_FindOrAllocCOFCacheEntry",
       "address": "00503340",
       "lines": [
@@ -650,6 +679,27 @@
         [
           "nMaxWidth",
           "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "D2COMP_IsMaleTitleClass",
+      "address": "00503f70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00503f70"
+        }
+      ],
+      "namespace": "D2Win::Src::D2Comp",
+      "calledFunctions": [
+        "D2COMP_IsMaleTitleClass"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nCharClass",
+          "EAX:4"
         ]
       ]
     },

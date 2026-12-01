@@ -4,57 +4,57 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_774 = &AppModeClientInit; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_775 = &AppModeClientShutdown; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_776 = &fAPPMODE_client_ReturnAppMode_Caller; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_777 = &CLIENT_SetScreenResolution; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_778 = &CLIENTMODE_WaitForQServerConnection; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_779 = &Unreferenced_0044bb70; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_780 = &FreeQServer; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_781 = &CLIENTMODE_InitializeCallback; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_782 = &GameLoopFuncInitGame; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_783 = &Unreferenced_0044bc10; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_784 = &NET_QServer_StartServer; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_785 = &CLIENTMODE_WaitForServerShutdown; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_786 = &NET_QServer_ShutdownServer; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_787 = &StaticInit_gpszDiabloIICaptionCopy; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_788 = &QSERVER_InitGlobalGameState; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_789 = &QSERVER_DestroyGlobalGameState; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_776 = &AppModeClientInit; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_777 = &AppModeClientShutdown; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_778 = &fAPPMODE_client_ReturnAppMode_Caller; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_779 = &CLIENT_SetScreenResolution; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_780 = &CLIENTMODE_WaitForQServerConnection; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_781 = &Unreferenced_0044bb70; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_782 = &FreeQServer; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_783 = &CLIENTMODE_InitializeCallback; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_784 = &GameLoopFuncInitGame; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_785 = &Unreferenced_0044bc10; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_786 = &NET_QServer_StartServer; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_787 = &CLIENTMODE_WaitForServerShutdown; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_788 = &NET_QServer_ShutdownServer; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_789 = &StaticInit_gpszDiabloIICaptionCopy; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_790 = &QSERVER_InitGlobalGameState; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_791 = &QSERVER_DestroyGlobalGameState; }
 
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.AppModeClientInit", ::D2Client::ClientModeInGame::d2lua_ov_774, "pp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.AppModeClientShutdown", ::D2Client::ClientModeInGame::d2lua_ov_775, "v");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode_Caller", ::D2Client::ClientModeInGame::d2lua_ov_776, "np");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENT_SetScreenResolution", ::D2Client::ClientModeInGame::d2lua_ov_777, "vn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_WaitForQServerConnection", ::D2Client::ClientModeInGame::d2lua_ov_778, "nn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.Unreferenced_0044bb70", ::D2Client::ClientModeInGame::d2lua_ov_779, "v");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.FreeQServer", ::D2Client::ClientModeInGame::d2lua_ov_780, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_InitializeCallback", ::D2Client::ClientModeInGame::d2lua_ov_781, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.GameLoopFuncInitGame", ::D2Client::ClientModeInGame::d2lua_ov_782, "nn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.Unreferenced_0044bc10", ::D2Client::ClientModeInGame::d2lua_ov_783, "nnp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.NET_QServer_StartServer", ::D2Client::ClientModeInGame::d2lua_ov_784, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_WaitForServerShutdown", ::D2Client::ClientModeInGame::d2lua_ov_785, "nn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.NET_QServer_ShutdownServer", ::D2Client::ClientModeInGame::d2lua_ov_786, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.StaticInit_gpszDiabloIICaptionCopy", ::D2Client::ClientModeInGame::d2lua_ov_787, "v");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.QSERVER_InitGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_788, "v");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.QSERVER_DestroyGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_789, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.AppModeClientInit", ::D2Client::ClientModeInGame::d2lua_ov_776, "pp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.AppModeClientShutdown", ::D2Client::ClientModeInGame::d2lua_ov_777, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode_Caller", ::D2Client::ClientModeInGame::d2lua_ov_778, "np");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENT_SetScreenResolution", ::D2Client::ClientModeInGame::d2lua_ov_779, "vn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_WaitForQServerConnection", ::D2Client::ClientModeInGame::d2lua_ov_780, "nn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.Unreferenced_0044bb70", ::D2Client::ClientModeInGame::d2lua_ov_781, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.FreeQServer", ::D2Client::ClientModeInGame::d2lua_ov_782, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_InitializeCallback", ::D2Client::ClientModeInGame::d2lua_ov_783, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.GameLoopFuncInitGame", ::D2Client::ClientModeInGame::d2lua_ov_784, "nn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.Unreferenced_0044bc10", ::D2Client::ClientModeInGame::d2lua_ov_785, "nnp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.NET_QServer_StartServer", ::D2Client::ClientModeInGame::d2lua_ov_786, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_WaitForServerShutdown", ::D2Client::ClientModeInGame::d2lua_ov_787, "nn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.NET_QServer_ShutdownServer", ::D2Client::ClientModeInGame::d2lua_ov_788, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.StaticInit_gpszDiabloIICaptionCopy", ::D2Client::ClientModeInGame::d2lua_ov_789, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.QSERVER_InitGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_790, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.QSERVER_DestroyGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_791, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(774, "D2Client.ClientModeInGame.AppModeClientInit", ::D2Client::ClientModeInGame::d2lua_ov_774, 4, "pp", "fnAppModeRun|HMODULE"),
-    D2LUA_OV(775, "D2Client.ClientModeInGame.AppModeClientShutdown", ::D2Client::ClientModeInGame::d2lua_ov_775, 4, "v", ""),
-    D2LUA_OV(776, "D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode_Caller", ::D2Client::ClientModeInGame::d2lua_ov_776, 4, "np", "D2IniConfigStrc"),
-    D2LUA_OV(777, "D2Client.ClientModeInGame.CLIENT_SetScreenResolution", ::D2Client::ClientModeInGame::d2lua_ov_777, 4, "vn", ""),
-    D2LUA_OV(778, "D2Client.ClientModeInGame.CLIENTMODE_WaitForQServerConnection", ::D2Client::ClientModeInGame::d2lua_ov_778, 4, "nn", ""),
-    D2LUA_OV(779, "D2Client.ClientModeInGame.Unreferenced_0044bb70", ::D2Client::ClientModeInGame::d2lua_ov_779, 4, "v", ""),
-    D2LUA_OV(780, "D2Client.ClientModeInGame.FreeQServer", ::D2Client::ClientModeInGame::d2lua_ov_780, 4, "n", ""),
-    D2LUA_OV(781, "D2Client.ClientModeInGame.CLIENTMODE_InitializeCallback", ::D2Client::ClientModeInGame::d2lua_ov_781, 4, "n", ""),
-    D2LUA_OV(782, "D2Client.ClientModeInGame.GameLoopFuncInitGame", ::D2Client::ClientModeInGame::d2lua_ov_782, 4, "nn", ""),
-    D2LUA_OV(783, "D2Client.ClientModeInGame.Unreferenced_0044bc10", ::D2Client::ClientModeInGame::d2lua_ov_783, 4, "nnp", "char"),
-    D2LUA_OV(784, "D2Client.ClientModeInGame.NET_QServer_StartServer", ::D2Client::ClientModeInGame::d2lua_ov_784, 4, "n", ""),
-    D2LUA_OV(785, "D2Client.ClientModeInGame.CLIENTMODE_WaitForServerShutdown", ::D2Client::ClientModeInGame::d2lua_ov_785, 4, "nn", ""),
-    D2LUA_OV(786, "D2Client.ClientModeInGame.NET_QServer_ShutdownServer", ::D2Client::ClientModeInGame::d2lua_ov_786, 4, "n", ""),
-    D2LUA_OV(787, "D2Client.ClientModeInGame.StaticInit_gpszDiabloIICaptionCopy", ::D2Client::ClientModeInGame::d2lua_ov_787, 4, "v", ""),
-    D2LUA_OV(788, "D2Client.ClientModeInGame.QSERVER_InitGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_788, 4, "v", ""),
-    D2LUA_OV(789, "D2Client.ClientModeInGame.QSERVER_DestroyGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_789, 4, "v", ""),
+    D2LUA_OV(776, "D2Client.ClientModeInGame.AppModeClientInit", ::D2Client::ClientModeInGame::d2lua_ov_776, 4, "pp", "fnAppModeRun|HMODULE"),
+    D2LUA_OV(777, "D2Client.ClientModeInGame.AppModeClientShutdown", ::D2Client::ClientModeInGame::d2lua_ov_777, 4, "v", ""),
+    D2LUA_OV(778, "D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode_Caller", ::D2Client::ClientModeInGame::d2lua_ov_778, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(779, "D2Client.ClientModeInGame.CLIENT_SetScreenResolution", ::D2Client::ClientModeInGame::d2lua_ov_779, 4, "vn", ""),
+    D2LUA_OV(780, "D2Client.ClientModeInGame.CLIENTMODE_WaitForQServerConnection", ::D2Client::ClientModeInGame::d2lua_ov_780, 4, "nn", ""),
+    D2LUA_OV(781, "D2Client.ClientModeInGame.Unreferenced_0044bb70", ::D2Client::ClientModeInGame::d2lua_ov_781, 4, "v", ""),
+    D2LUA_OV(782, "D2Client.ClientModeInGame.FreeQServer", ::D2Client::ClientModeInGame::d2lua_ov_782, 4, "n", ""),
+    D2LUA_OV(783, "D2Client.ClientModeInGame.CLIENTMODE_InitializeCallback", ::D2Client::ClientModeInGame::d2lua_ov_783, 4, "n", ""),
+    D2LUA_OV(784, "D2Client.ClientModeInGame.GameLoopFuncInitGame", ::D2Client::ClientModeInGame::d2lua_ov_784, 4, "nn", ""),
+    D2LUA_OV(785, "D2Client.ClientModeInGame.Unreferenced_0044bc10", ::D2Client::ClientModeInGame::d2lua_ov_785, 4, "nnp", "char"),
+    D2LUA_OV(786, "D2Client.ClientModeInGame.NET_QServer_StartServer", ::D2Client::ClientModeInGame::d2lua_ov_786, 4, "n", ""),
+    D2LUA_OV(787, "D2Client.ClientModeInGame.CLIENTMODE_WaitForServerShutdown", ::D2Client::ClientModeInGame::d2lua_ov_787, 4, "nn", ""),
+    D2LUA_OV(788, "D2Client.ClientModeInGame.NET_QServer_ShutdownServer", ::D2Client::ClientModeInGame::d2lua_ov_788, 4, "n", ""),
+    D2LUA_OV(789, "D2Client.ClientModeInGame.StaticInit_gpszDiabloIICaptionCopy", ::D2Client::ClientModeInGame::d2lua_ov_789, 4, "v", ""),
+    D2LUA_OV(790, "D2Client.ClientModeInGame.QSERVER_InitGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_790, 4, "v", ""),
+    D2LUA_OV(791, "D2Client.ClientModeInGame.QSERVER_DestroyGlobalGameState", ::D2Client::ClientModeInGame::d2lua_ov_791, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_ClientModeInGame = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -32,7 +32,7 @@ D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_GetNewsEntryByIndex", ::Bnclient::BnSend:
 D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_RoundToPowerOfTwo", ::Bnclient::BnSend::d2lua_ov_2, "npn");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_RoundUpToMultiple", ::Bnclient::BnSend::d2lua_ov_3, "nnn");
 D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d350", ::Bnclient::BnSend::d2lua_ov_4, "vpp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_5, "v");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_5, "n");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_InvokeCallbacks", ::Bnclient::BnSend::d2lua_ov_6, "v");
 D2LUA_OV_CHECK("Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d570", ::Bnclient::BnSend::d2lua_ov_7, "vp");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DestroyNewsTable", ::Bnclient::BnSend::d2lua_ov_8, "ppn");
@@ -56,7 +56,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2, "Bnclient.BnSend.BNNEWS_RoundToPowerOfTwo", ::Bnclient::BnSend::d2lua_ov_2, 4, "npn", "D2BnNewsTableStrc"),
     D2LUA_OV(3, "Bnclient.BnSend.BNNEWS_RoundUpToMultiple", ::Bnclient::BnSend::d2lua_ov_3, 4, "nnn", ""),
     D2LUA_OV(4, "Bnclient.BnSend.Unreferenced_0051d350", ::Bnclient::BnSend::d2lua_ov_4, 4, "vpp", "uint32_t|uint32_t"),
-    D2LUA_OV(5, "Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_5, 4, "v", ""),
+    D2LUA_OV(5, "Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_5, 4, "n", ""),
     D2LUA_OV(6, "Bnclient.BnSend.BNNEWS_InvokeCallbacks", ::Bnclient::BnSend::d2lua_ov_6, 4, "v", ""),
     D2LUA_OV(7, "Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d570", ::Bnclient::BnSend::d2lua_ov_7, 4, "vp", "void"),
     D2LUA_OV(8, "Bnclient.BnSend.BNNEWS_DestroyNewsTable", ::Bnclient::BnSend::d2lua_ov_8, 4, "ppn", "void|D2BnNewsTableStrc"),
