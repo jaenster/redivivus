@@ -569,45 +569,29 @@ void __stdcall LogCpuInfo() {
     // Static local variables (originally global data)
     static char * gaCpuVendorNames[5] = { (char*)"Unknown", (char*)"Intel", (char*)"AMD", (char*)"Cyrix", nullptr }; D2_STATIC_GUARD(gaCpuVendorNames, "Fog::Src::LogManager::LogCpuInfo::gaCpuVendorNames");
 
-    int nVendorIndex;
-    uint32_t nVersionLow;
-    uint32_t nModel;
-    uint32_t nBrandId;
-    uint32_t nType;
-    uint32_t nFamily;
-    uint64_t uVar1;
     char szModelName[256];
-    char* Format;
     switch (gSystemInfo.sWinSystemInfo.wProcessorLevel) {
       case 3:
-        {
-          Format = "Intel 386";
-          break;
-        }
+        LOGFILE_WriteStringToFile("Intel 386");
+        break;
       case 4:
-        {
-          Format = "Intel 486";
-          break;
-        }
+        LOGFILE_WriteStringToFile("Intel 486");
+        break;
       default:
         {
-          nVendorIndex = DetectCpuVendor();
-          uVar1 = GetCpuVersionInfo();
-          nVersionLow = (uint32_t)uVar1;
-          nModel = nVersionLow >> 4 & 0xf;
-          nType = nVersionLow >> 0xc & 3;
-          nFamily = nVersionLow >> 8 & 0xf;
-          nBrandId = GetCpuBrandId();
-          DecodeCpuModelName(nModel, nBrandId & 0xff, szModelName, nVendorIndex, nFamily, nType);
+          int nVendorIndex = DetectCpuVendor();
+          uint32_t nVersionInfo = (uint32_t)GetCpuVersionInfo();
+          uint32_t nType = nVersionInfo >> 12 & 3;
+          uint32_t nFamily = nVersionInfo >> 8 & 0xf;
+          uint32_t nModel = nVersionInfo >> 4 & 0xf;
+          uint32_t nBrandId = GetCpuBrandId() & 0xff;
+          DecodeCpuModelName(nModel, nBrandId, szModelName, nVendorIndex, nFamily, nType);
           LOGFILE_WriteStringToFile("Vendor:  %s", gaCpuVendorNames[nVendorIndex]);
-          LOGFILE_WriteStringToFile("Version: %s (Type %X, Family %X, Model %X, Stepping %X, Brand %X)", szModelName, nType, nFamily, nModel, nVersionLow & 0xf, nBrandId & 0xff);
-          nBrandId = BenchmarkCpuSpeed();
-          LOGFILE_WriteStringToFile("Speed: Approx. %d MHz", nBrandId);
-          return;
+          LOGFILE_WriteStringToFile("Version: %s (Type %X, Family %X, Model %X, Stepping %X, Brand %X)", szModelName, nType, nFamily, nModel, nVersionInfo & 0xf, nBrandId);
+          LOGFILE_WriteStringToFile("Speed: Approx. %d MHz", BenchmarkCpuSpeed());
+          break;
         }
     }
-
-    LOGFILE_WriteStringToFile(Format);
 }
 #endif
 
@@ -713,130 +697,86 @@ void __fastcall WriteRealmStartupHeader(FILE * pFile) {
 // Returns the open log file for a name, opening it in a free slot and writing its header when it is new.
 // 1.14d mac: 002f0a6e
 FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotIndex) {
-    uint32_t pNameEnd;
-    uint8_t* pSearchName;
-    FILE* pOpenedFile;
-    int nSlotOffset;
-    char* pStoredName;
-    char* pSlotNameBase;
-    _SYSTEMTIME localTime;
-    int nIsNewFile;
-    uint8_t byChar;
-    uint32_t nFreeHandleSlotTmp;
-    uint32_t* pnSlotIndexOut;
-    pnSlotIndexOut = pnSlotIndex;
-    uint8_t* pSavedFileName;
-    pSavedFileName = szFileName;
-    uint32_t dwNow;
-    dwNow = GetTickCount();
-    int nEmptySlot;
-    nEmptySlot = -1;
-    uint32_t nFreeHandleSlot;
-    nFreeHandleSlot = -1;
-    uint32_t nLruSlot;
+    DWORD dwNow = GetTickCount();
+    int nEmptySlot = -1;
+    int nFreeHandleSlot = -1;
+    int nLruSlot;
+    int nSlot = -1;
+    FILE* pLogFile;
+
+    int nScan = szFileName[0] != '\0';
     nLruSlot = 1;
-    uint32_t nSlot;
-    nSlot = (uint32_t)(*szFileName != 0);
-    if ((*szFileName != 0) < 0x14) {
-      int nCmpResult;
-      nSlotOffset = nSlot * 4;
-      nIsNewFile = 4;
-      pStoredName = gLogFileNameArray[nSlot];
-      pSearchName = pSavedFileName;
-      pSlotNameBase = pStoredName;
-      do {
-        nCmpResult = strcmp(pStoredName, (char*)pSearchName);
-        szFileName = pSavedFileName;
-        if (!nCmpResult) {
-          pOpenedFile = globalOpenFileHandleArray[nSlot];
-          if (pOpenedFile) {
-            goto report_slot;
-          }
-          if ((int)nSlot >= 0) {
-            goto open_in_slot;
-          }
-
-          break;
+    for (; nScan < 20; nScan++) {
+      if (!strcmp(gLogFileNameArray[nScan], (char*)szFileName)) {
+        nSlot = nScan;
+        pLogFile = globalOpenFileHandleArray[nScan];
+        if (pLogFile) {
+          goto report_slot;
         }
 
-        nFreeHandleSlotTmp = nFreeHandleSlot;
-        if (!*pSlotNameBase) {
-          if (nEmptySlot < 0) {
-            nEmptySlot = nSlot;
-          }
-        } else if (!*(FILE**)((char*)globalOpenFileHandleArray + nSlotOffset * (sizeof(FILE*) / sizeof(int)))) {
-          nFreeHandleSlotTmp = nSlot;
-          if ((int)nFreeHandleSlot >= 0) {
-            nFreeHandleSlotTmp = nFreeHandleSlot;
-            if (dwNow - *(int*)((char*)gLogFileLastAccessTimeArray + nSlotOffset) > gLogFileLastAccessTimeArray[nFreeHandleSlot]) {
-              nFreeHandleSlotTmp = nSlot;
-            }
-          }
-        } else if (dwNow - *(int*)((char*)gLogFileLastAccessTimeArray + nSlotOffset) > dwNow - *(int*)((char*)gLogFileLastAccessTimeArray + nIsNewFile)) {
-          nIsNewFile = nSlotOffset;
-          nLruSlot = nSlot;
+        break;
+      }
+
+      if (!gLogFileNameArray[nScan][0]) {
+        if (nEmptySlot < 0) {
+          nEmptySlot = nScan;
         }
+      } else if (!globalOpenFileHandleArray[nScan]) {
+        if (nFreeHandleSlot < 0) {
+          nFreeHandleSlot = nScan;
+        } else if (dwNow - gLogFileLastAccessTimeArray[nScan] > gLogFileLastAccessTimeArray[nFreeHandleSlot]) {
+          nFreeHandleSlot = nScan;
+        }
+      } else if (dwNow - gLogFileLastAccessTimeArray[nScan] > dwNow - gLogFileLastAccessTimeArray[nLruSlot]) {
+        nLruSlot = nScan;
+      }
+    }
 
-        nFreeHandleSlot = nFreeHandleSlotTmp;
-        pStoredName = pSlotNameBase + 0x10;
-        nSlot++;
-        nSlotOffset += 4;
-        pSearchName = pSavedFileName;
-        pSlotNameBase = pStoredName;
-      } while ((intptr_t)pStoredName < (intptr_t)((char*)&gLogFileNameArray + sizeof(gLogFileNameArray)));
-
-      nSlot = nEmptySlot;
+    if (nSlot < 0) {
       if (nEmptySlot >= 0) {
-        goto open_in_slot;
+        nSlot = nEmptySlot;
+      } else {
+        if (nFreeHandleSlot >= 0) {
+          nLruSlot = nFreeHandleSlot;
+        }
+        if (globalOpenFileHandleArray[nLruSlot]) {
+          fclose(globalOpenFileHandleArray[nLruSlot]);
+          globalOpenFileHandleArray[nLruSlot] = nullptr;
+        }
+
+        nSlot = nLruSlot;
       }
-      if ((int)nFreeHandleSlot >= 0) {
-        nLruSlot = nFreeHandleSlot;
+    }
+
+    {
+      if (Storm::Source::SSTR::SStrLen((char*)szFileName) >= 0x10) {
+        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x34c);
+        exit(-1);
       }
-    }
 
-    nSlot = nLruSlot;
-    if (globalOpenFileHandleArray[nLruSlot]) {
-      fclose(globalOpenFileHandleArray[nLruSlot]);
-      globalOpenFileHandleArray[nLruSlot] = 0;
-      nSlot = nLruSlot;
-    }
-
-    open_in_slot:
-    pNameEnd = Storm::Source::SSTR::SStrLen((char*)szFileName);
-    if (pNameEnd >= 0x10) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x34c);
-      exit(-1);
-    }
-
-    pSearchName = szFileName;
-    do {
-      byChar = *pSearchName;
-      pSearchName[(intptr_t)gLogFileNameArray + ((nSlot << 4) - (intptr_t)szFileName)] = byChar;
-      pSearchName++;
-    } while (byChar);
-
-    pOpenedFile = OpenLogFileWithTimestamp((char*)szFileName, &localTime, "a", &nIsNewFile, gLogFilePathArray[nSlot], 0x104);
-    globalOpenFileHandleArray[nSlot] = pOpenedFile;
-    gLogFileLastWriteTimeArray[nSlot] = dwNow;
-    gLogFileLastAccessTimeArray[nSlot] = dwNow;
-    if (!gLogFileSlotMutex[nSlot] || !pOpenedFile) {
-      if (nIsNewFile) {
+      strcpy(gLogFileNameArray[nSlot], (char*)szFileName);
+      _SYSTEMTIME localTime;
+      int bIsNewFile;
+      FILE* pOpenedFile = OpenLogFileWithTimestamp((char*)szFileName, &localTime, "a", &bIsNewFile, gLogFilePathArray[nSlot], 0x104);
+      globalOpenFileHandleArray[nSlot] = pOpenedFile;
+      gLogFileLastWriteTimeArray[nSlot] = dwNow;
+      gLogFileLastAccessTimeArray[nSlot] = dwNow;
+      if (gLogFileSlotMutex[nSlot] && pOpenedFile) {
+        WriteRealmStartupHeader(pOpenedFile);
+        gLogFileSlotMutex[nSlot] = 0;
+      } else if (bIsNewFile) {
         WriteLogFileHeader(pOpenedFile, &localTime);
       }
-    } else {
-      WriteRealmStartupHeader(pOpenedFile);
-      gLogFileSlotMutex[nSlot] = 0;
     }
 
-    pOpenedFile = globalOpenFileHandleArray[nSlot];
-    if (pOpenedFile) {
-      report_slot:
-      if (pnSlotIndexOut) {
-        *pnSlotIndexOut = nSlot;
-      }
+    pLogFile = globalOpenFileHandleArray[nSlot];
+
+    report_slot:
+    if (pLogFile && pnSlotIndex) {
+      *pnSlotIndex = nSlot;
     }
 
-    return pOpenedFile;
+    return pLogFile;
 }
 
 #if !(D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
@@ -867,127 +807,73 @@ void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGame
 // Writes a log record whose body is a hex dump to its log file, one formatted line at a time.
 // 1.14d mac: 002f048f
 void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * pLogRecord) {
-    // Frame slots -352..-8 are ONE object: &local_160 is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t local_160;
-      FILE* pLogFile;
-      uint8_t* pDumpHeaderSaved;
-      uint8_t* pDumpData;
-      uint8_t* pChunkStart;
-      uint32_t nBytesRemaining;
-      char szLineBuf[256];
-      char szContPrefix[32];
-      char szTimePrefix[32];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 344, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2LogRecordStrc* szFileName;
-    uint32_t pData;
-    int iVar1;
-    BOOL bBadPtr;
-    uint8_t byAsciiChar;
-    char* pLineCursor;
-    uint32_t nColumn;
-    uint8_t* pDumpHeader;
-    uint8_t* lp;
-    uint32_t nChunkLen;
-    char cScanChar;
+    SYSTEMTIME* pTime = &pLogRecord->tTime;
     if (pLogRecord->nType != 2) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x389);
       exit(-1);
     }
 
-    szFileName = pLogRecord + 1;
-    pData = Storm::Source::SSTR::SStrLen((char*)szFileName);
-    pDumpHeader = (uint8_t*)((intptr_t)&szFileName->tLink.pPrevLink + (pData + 1));
-    __frame0.pDumpHeaderSaved = pDumpHeader;
-    if (((D2LogDumpHeaderStrc*)((intptr_t)szFileName + (pData + 1)))->bSkipData) {
-      __frame0.pDumpData = (uint8_t*)((D2LogDumpHeaderStrc*)pDumpHeader)->pData;
+    char* szFileName = pLogRecord->szFileName;
+    D2LogDumpHeaderStrc* pDump = (D2LogDumpHeaderStrc*)(szFileName + Storm::Source::SSTR::SStrLen(szFileName) + 1);
+    uint8_t* pData;
+    char* szLabel = (char*)(pDump + 1);
+    if (pDump->bSkipData) {
+      pData = (uint8_t*)pDump->pData;
     } else {
-      pData = Storm::Source::SSTR::SStrLen((char*)(pDumpHeader + sizeof(D2LogDumpHeaderStrc)));
-      __frame0.pDumpData = pDumpHeader + (pData + sizeof(D2LogDumpHeaderStrc) + 1);
+      pData = (uint8_t*)(szLabel + Storm::Source::SSTR::SStrLen(szLabel) + 1);
     }
 
-    __frame0.pLogFile = FindOrOpenLogFileSlot((uint8_t*)szFileName, &__frame0.local_160);
-    if (__frame0.pLogFile) {
-      Storm::Source::SSTR::SStrPrintf(__frame0.szTimePrefix, 0x20, "%02d:%02d:%02d.%03d  ", (uint32_t)pLogRecord->tTime.wHour, (uint32_t)pLogRecord->tTime.wMinute, (uint32_t)pLogRecord->tTime.wSecond, (uint32_t)pLogRecord->tTime.wMilliseconds);
-      Storm::Source::SSTR::SStrCopy(__frame0.szContPrefix, "              ", 0x20);
-      __frame0.nBytesRemaining = ((D2LogDumpHeaderStrc*)pDumpHeader)->nDataLen;
-      nChunkLen = 1;
-      lp = __frame0.pDumpData;
-      while (true) {
-        __frame0.pChunkStart = lp;
-        if (__frame0.nBytesRemaining <= 0) {
-          break;
+    uint32_t nSlotIndex;
+    FILE* pLogFile = FindOrOpenLogFileSlot((uint8_t*)szFileName, &nSlotIndex);
+    if (!pLogFile) {
+      return;
+    }
+
+    char szTimePrefix[32];
+    Storm::Source::SSTR::SStrPrintf(szTimePrefix, sizeof(szTimePrefix), "%02d:%02d:%02d.%03d  ", pTime->wHour, pTime->wMinute, pTime->wSecond, pTime->wMilliseconds);
+    char szContPrefix[32];
+    Storm::Source::SSTR::SStrCopy(szContPrefix, "              ", sizeof(szContPrefix));
+
+    uint8_t* pCur = pData;
+    uint32_t nBytesRemaining = pDump->nDataLen;
+    BOOL bFirstLine = TRUE;
+    while (nBytesRemaining > 0) {
+      uint32_t nOffset = (uint32_t)(pCur - pData);
+      fprintf(pLogFile, pDump->pCategory ? "%s%s%04X:" : "%s%s%08X:", bFirstLine ? szTimePrefix : szContPrefix, szLabel, pDump->pCategory ? nOffset : (uint32_t)(uintptr_t)pDump->pData + nOffset);
+      bFirstLine = FALSE;
+      uint32_t nChunkLen = nBytesRemaining < 16 ? nBytesRemaining : 16;
+
+      char szLineBuf[256];
+      szLineBuf[0] = '\0';
+      if (IsBadReadPtr(pCur, nChunkLen)) {
+        Storm::Source::SSTR::SStrCopy(szLineBuf, "<unreadable>", 0x7fffffff);
+      } else {
+        uint32_t nColumn;
+        for (nColumn = 0; nColumn < nChunkLen; nColumn++) {
+          uint32_t nLen = strlen(szLineBuf);
+          Storm::Source::SSTR::SStrPrintf(&szLineBuf[nLen], sizeof(szLineBuf) - nLen, (nColumn & 3) ? "%02X" : " %02X", pCur[nColumn]);
         }
 
-        iVar1 = (int)(lp - __frame0.pDumpData);
-        if (!((D2LogDumpHeaderStrc*)pDumpHeader)->pCategory) {
-          iVar1 = (int)(intptr_t)((D2LogDumpHeaderStrc*)pDumpHeader)->pData + iVar1;
-        }
+        if (pDump->bAsciiColumn) {
+          for (nColumn = (16 - nChunkLen) * 9 / 4 + 2; nColumn; nColumn--) {
+            Storm::Source::SSTR::SStrPack(szLineBuf, " ", sizeof(szLineBuf));
+          }
 
-        pLineCursor = __frame0.szTimePrefix;
-        if (!nChunkLen) {
-          pLineCursor = __frame0.szContPrefix;
-        }
-
-        fprintf(__frame0.pLogFile, ((D2LogDumpHeaderStrc*)pDumpHeader)->pCategory ? (char*)"%s%s%04X:" : (char*)"%s%s%08X:", pLineCursor, pDumpHeader + sizeof(D2LogDumpHeaderStrc), iVar1);
-        __frame0.local_160 = 0;
-        nChunkLen = __frame0.nBytesRemaining;
-        if (__frame0.nBytesRemaining >= 0x10) {
-          nChunkLen = 0x10;
-        }
-
-        /* UINT_PTR ucb for IsBadReadPtr */ /* void * lp for IsBadReadPtr */ __frame0.szLineBuf[0] = '\0';
-        bBadPtr = IsBadReadPtr(lp, nChunkLen);
-        if (bBadPtr) {
-          Storm::Source::SSTR::SStrCopy(__frame0.szLineBuf, "<unreadable>", 0x7fffffff);
-        } else {
+          int nLen = strlen(szLineBuf);
+          int nOut = nLen;
           for (nColumn = 0; nColumn < nChunkLen; nColumn++) {
-            pLineCursor = __frame0.szLineBuf;
-            pLineCursor = pLineCursor + strlen(pLineCursor) + 1;
-            Storm::Source::SSTR::SStrPrintf(__frame0.szLineBuf + ((intptr_t)pLineCursor - (intptr_t)(__frame0.szLineBuf + 1)), (uint32_t)(0x100 - ((intptr_t)pLineCursor - (intptr_t)(__frame0.szLineBuf + 1))), nColumn & 3 ? (char*)"%02X" : (char*)" %02X", (uint32_t)lp[nColumn]);
+            uint8_t byChar = pCur[nColumn];
+            szLineBuf[nOut++] = (byChar & 0x7f) < 0x20 ? '.' : byChar;
           }
 
-          pDumpHeader = __frame0.pDumpHeaderSaved;
-          if (((D2LogDumpHeaderStrc*)__frame0.pDumpHeaderSaved)->bAsciiColumn) {
-            lp = __frame0.pChunkStart;
-            for (iVar1 = ((0x10 - nChunkLen) * 9 >> 2) + 2; __frame0.pChunkStart = lp , iVar1 != 0; iVar1--) {
-              Storm::Source::SSTR::SStrPack(__frame0.szLineBuf, " ", 0x100);
-              lp = __frame0.pChunkStart;
-            }
-
-            pLineCursor = __frame0.szLineBuf;
-            pLineCursor = pLineCursor + strlen(pLineCursor) + 1;
-            nColumn = 0;
-            if (nChunkLen > 0) {
-              pDumpHeader = (uint8_t*)(pLineCursor + (int)(__frame0.szLineBuf - (__frame0.szLineBuf + 1)));
-              do {
-                byAsciiChar = lp[nColumn];
-                if ((byAsciiChar & 0x7f) < 0x20) {
-                  byAsciiChar = 0x2e;
-                }
-
-                *pDumpHeader = byAsciiChar;
-                nColumn++;
-                pDumpHeader++;
-              } while (nColumn < nChunkLen);
-            }
-
-            pLineCursor[(int)(__frame0.szLineBuf - (__frame0.szLineBuf + 1) + nColumn)] = '\0';
-            pDumpHeader = __frame0.pDumpHeaderSaved;
-          }
+          szLineBuf[nLen + nColumn] = '\0';
         }
-
-        fprintf(__frame0.pLogFile, "%s\n", __frame0.szLineBuf);
-        lp += nChunkLen;
-        __frame0.nBytesRemaining -= nChunkLen;
-        nChunkLen = __frame0.local_160;
       }
-    }
 
-    return;
+      fprintf(pLogFile, "%s\n", szLineBuf);
+      pCur += nChunkLen;
+      nBytesRemaining -= nChunkLen;
+    }
 }
 
 void __stdcall CloseStaleLogFileHandles() {
