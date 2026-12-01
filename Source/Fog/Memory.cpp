@@ -175,72 +175,59 @@ static int32_t FindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {
     0xffffffff
 }; D2_STATIC_GUARD(gdwFogMemoryAllocFlags, "Fog::Memory::FindFreeSlotInBitmap::gdwFogMemoryAllocFlags");
 
-    int nWordCount;
-    nWordCount = (int)nTotalBits >> 5;
-    int nBaseOffset;
-    nBaseOffset = 0;
-    int32_t nFreeSlot;
-    nFreeSlot = -1;
+    int nWordCount = (int)nTotalBits >> 5;
+    int nBaseOffset = 0;
     while (true) {
       switch (nWordCount) {
-        case 0:
-          goto test_tail_word_or_advance;
-        case 1:
-          break;
         default:
-          if (pnBitmap[7] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[7]);
-            return nFreeSlot + 0xe0 + nBaseOffset;
+          if (pnBitmap[7] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[7]) + nBaseOffset + 0xe0;
           }
         case 7:
-          if (pnBitmap[6] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[6]);
-            return nFreeSlot + 0xc0 + nBaseOffset;
+          if (pnBitmap[6] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[6]) + nBaseOffset + 0xc0;
           }
         case 6:
-          if (pnBitmap[5] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[5]);
-            return nFreeSlot + 0xa0 + nBaseOffset;
+          if (pnBitmap[5] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[5]) + nBaseOffset + 0xa0;
           }
         case 5:
-          if (pnBitmap[4] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[4]);
-            return nFreeSlot + 0x80 + nBaseOffset;
+          if (pnBitmap[4] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[4]) + nBaseOffset + 0x80;
           }
         case 4:
-          if (pnBitmap[3] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[3]);
-            return nFreeSlot + 0x60 + nBaseOffset;
+          if (pnBitmap[3] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[3]) + nBaseOffset + 0x60;
           }
         case 3:
-          if (pnBitmap[2] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[2]);
-            return nFreeSlot + 0x40 + nBaseOffset;
+          if (pnBitmap[2] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[2]) + nBaseOffset + 0x40;
           }
         case 2:
-          if (pnBitmap[1] != -1) {
-            nFreeSlot = FindFirstFreeBit(pnBitmap[1]);
-            return nFreeSlot + 0x20 + nBaseOffset;
+          if (pnBitmap[1] != 0xffffffff) {
+            return FindFirstFreeBit(pnBitmap[1]) + nBaseOffset + 0x20;
           }
+        case 1:
+          if (*pnBitmap != 0xffffffff) {
+            return FindFirstFreeBit(*pnBitmap) + nBaseOffset;
+          }
+        case 0:
+          break;
       }
 
-      if (*pnBitmap != -1) {
-        nFreeSlot = FindFirstFreeBit(*pnBitmap);
-        return nFreeSlot + nBaseOffset;
-      }
-
-      test_tail_word_or_advance:
       if (nWordCount <= 8) {
-        if (nTotalBits & 0x1f && pnBitmap[nWordCount] != gdwFogMemoryAllocFlags[nTotalBits & 0x1f]) {
-          return nWordCount * 0x20 + (FindFirstFreeBit(pnBitmap[nWordCount]) + nBaseOffset);
-        }
-
-        return nFreeSlot;
+        break;
       }
-      nWordCount += -8;
+      nWordCount -= 8;
       pnBitmap += 8;
       nBaseOffset += 0x100;
     }
+
+    if (nTotalBits & 0x1f && pnBitmap[nWordCount] != gdwFogMemoryAllocFlags[nTotalBits & 0x1f]) {
+      return FindFirstFreeBit(pnBitmap[nWordCount]) + nBaseOffset + nWordCount * 0x20;
+    }
+
+    return -1;
 }
 
 static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
