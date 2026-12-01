@@ -2138,10 +2138,13 @@ BOOL __stdcall ITEM_CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
     return ITEM_CheckIfItemIsNotBrokenAndNotDisabledInline(pUnit);
 }
 
+// CheckItemFlag as the game inlines it at its call sites (ITEM_CanBeRepaired 0062e660).
 static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-        return pUnit->pUnitData.pUnitDataItem->dwItemFlags & eItemFlag;
+    D2UnitDataItemStrc* pItemData = GetTypeInline(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+    if (pItemData) {
+      return pItemData->dwItemFlags & eItemFlag;
     }
+
     return 0;
 }
 
@@ -3103,19 +3106,24 @@ int __stdcall ITEM_GetSpellIcon(D2UnitStrc * pUnit) {
     return nSpellIcon;
 }
 
-// 1.14d mac: 0017411b
-int32_t __stdcall ITEM_GetTxtItemTypes_staffmods(D2UnitStrc * pUnit) {
+// ITEM_GetTxtItemTypes_staffmods as the game inlines it at its call sites (ITEMS_CalcStaffModsPriceModifier 0062edd0).
+static inline int32_t ITEM_GetTxtItemTypes_staffmodsInline(D2UnitStrc * pUnit) {
     if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
-      return 7;
+      return CLASS_COUNT;
     }
 
     eD2ItemTypes eItemType = ITEM_GetItemData_wType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
-      return (uint32_t)pItemTypesTxt->staffmods;
+      return pItemTypesTxt->staffmods;
     }
 
-    return 7;
+    return CLASS_COUNT;
+}
+
+// 1.14d mac: 0017411b
+int32_t __stdcall ITEM_GetTxtItemTypes_staffmods(D2UnitStrc * pUnit) {
+    return ITEM_GetTxtItemTypes_staffmodsInline(pUnit);
 }
 
 // TXT_Items_GetGemSockets as its callers inlined it: the byte, or 0 without a record.
@@ -3586,54 +3594,35 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_25(D2UnitStrc * p
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017533c
 BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
-    eD2ItemTypes eItemType;
-    D2ItemsTxt* pItemsTxt;
-    uint32_t dwItemCode;
-    BOOL bSocketFlagged;
-    int nQuality;
-    int32_t nErrLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
     }
-    if (pUnit->eUnitType == UNIT_ITEM) {
-      eItemType = TXT_Items_GetType(pUnit->nClassId);
-      if (eItemType == ITEMTYPE_Gold) {
+
+    if (!(GetTypeInline(pUnit) == UNIT_ITEM && TXT_Items_GetType(pUnit->nClassId) == ITEMTYPE_Gold) && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
+      const int nClassId = pUnit->nClassId;
+      if (!TXT_Items_GetBitFieldAnd0x01(nClassId)) {
         return 0;
       }
-    }
-    if (pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem && (pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_MONSTER) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      return 0;
-    }
-
-    uint32_t nClassId = pUnit->nClassId;
-    uint32_t bEquippable = TXT_Items_GetBitFieldAnd0x01(nClassId);
-    if (bEquippable) {
-      if (!FlagBit_D2UnitStrc_eUnitFlagsEx_25(pUnit)) {
-        nErrLine = ITEM_GetTxtItemTypes_throwable(pUnit);
-        if (nErrLine) {
-          return 0;
-        }
+      if (!FlagBit_D2UnitStrc_eUnitFlagsEx_25(pUnit) && ITEM_GetTxtItemTypes_throwable(pUnit)) {
+        return 0;
+      }
+      if (DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId)->bQuest && ITEM_GetItemsTxt_szCode(pUnit) != 0x2067656c) {
+        return 0;
+      }
+      if (ITEMS_HasSocketedItems(pUnit)) {
+        return 0;
+      }
+      if (CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x12c7, ".\\ITEMS\\Items.cpp")) {
+        return 0;
       }
 
-      pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (pItemsTxt->bQuest != '\0') {
-        dwItemCode = ITEM_GetItemsTxt_szCode(pUnit);
-        if (dwItemCode != 0x2067656c) {
-          return 0;
-        }
+      const int nQuality = GetItemQuality(pUnit);
+      if (nQuality == QUALITY_SET || nQuality == QUALITY_MAGIC || nQuality == QUALITY_RARE || nQuality == QUALITY_CRAFTED || nQuality == QUALITY_UNIQUE || nQuality == QUALITY_TAMPERED) {
+        return 0;
       }
 
-      bSocketFlagged = ITEMS_HasSocketedItems(pUnit);
-      if (!bSocketFlagged) {
-        bSocketFlagged = CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x12c7, ".\\ITEMS\\Items.cpp");
-        if (!bSocketFlagged) {
-          nQuality = GetItemQuality(pUnit);
-          if (nQuality != 5 && nQuality != 4 && nQuality != 6 && nQuality != 8 && nQuality != 7 && nQuality != 9) {
-            return 1;
-          }
-        }
-      }
+      return 1;
     }
 
     return 0;
@@ -4799,44 +4788,25 @@ static BOOL ITEM_IsReplenishable(D2UnitStrc * pUnit) {
 // Returns 1 if the item unit can be repaired at an NPC. Checks: must be an identified, non-ethereal item whose ItemTypesTxt entry has the repair flag, is not replenishable, and has durability. Also passes if the item's charged skills are not fully charged.
 // 1.14d mac: 0016fe00
 uint32_t __stdcall ITEM_CanBeRepaired(D2UnitStrc * pUnit) {
-    D2UnitStrc* pItemUnit = pUnit;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
-      return 0;
-    }
-
-    D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-    if (!pItemData) {
-      return 0;
-    }
-    if ((pItemData->dwItemFlags & ITEMFLAG_IDENTIFIED) == ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      return 0;
-    }
-    if (pItemData && (pItemData->dwItemFlags & ITEMFLAG_ETHEREAL) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
+    if (!CheckItemFlagInline(pUnit, ITEMFLAG_IDENTIFIED) || CheckItemFlagInline(pUnit, ITEMFLAG_ETHEREAL)) {
       return 0;
     }
 
     BOOL bFullyCharged;
-    BOOL nCheckResult = ITEMS_CheckChargedSkillFullyCharged(pUnit, &bFullyCharged);
-    if (!(!nCheckResult || bFullyCharged)) {
+    if (ITEMS_CheckChargedSkillFullyCharged(pUnit, &bFullyCharged) && !bFullyCharged) {
       return 1;
     }
 
-    eD2ItemTypes eItemType = ITEM_GetItemData_wType(pItemUnit);
-    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLine(eItemType);
-    if (!pItemTypesTxt) {
-      return 0;
-    }
-    if (pItemTypesTxt->repair == '\0') {
+    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLine(ITEM_GetItemData_wType(pUnit));
+    if (!pItemTypesTxt || !pItemTypesTxt->repair) {
       return 0;
     }
 
-    nCheckResult = ITEM_IsReplenishable(pItemUnit);
-    if (nCheckResult) {
+    if (ITEM_IsReplenishable(pUnit)) {
       return 1;
     }
 
-    uint32_t bHasDurabilityFlag = ITEM_CheckIfItemHasDurability(pItemUnit);
-    return (uint32_t)(bHasDurabilityFlag != 0);
+    return ITEM_CheckIfItemHasDurability(pUnit) != 0;
 }
 
 // 1.14d mac: 001700a3
@@ -5037,17 +5007,8 @@ void __stdcall ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(D2UnitStrc * pUnit, eD2B
 // Checks whether pCharUnit meets the strength/dexterity/level/class requirements to equip item pUnit. Reads Items.txt reqstr/reqdex, applies the item_req_percent stat modifier and the -10 ethereal reduction, compares against the character's strength/dexterity (optionally subtracting socketed-item contributions when bIncludeSocketedStats) and required level (ITEM_CalcRequiredLevel vs unit level). Optional out-params pnStrength/pnDexterity/pnLevel each receive the per-requirement pass flag (1/0). Also enforces class restriction (item type class vs char class, with Assassin/Druid hand-to-hand and Barbarian exceptions) and book-quantity. Returns 1 if fully equippable, else 0.
 // 1.14d mac: 0017093c
 BOOL __stdcall ITEM_CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel) {
-    int _bStrOk;
-    int _bDexOk;
-    D2UnitStrc* pOwner;
-    eD2ItemTypes eItemType;
-    eD2PlayerClassIDDWORD eVar2;
-    int nSocketedStrSum;
-    eD2ItemFlag eItemFlags;
-    bool bDexOk;
-    bool bStrOk;
-    eD2UnitType eUnitType;
-    int32_t nStrAdjust = 0;
+    int bIdentified;
+
     if (pnStrength) {
       *pnStrength = 0;
     }
@@ -5057,93 +5018,111 @@ BOOL __stdcall ITEM_CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCha
     if (pnLevel) {
       *pnLevel = 0;
     }
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
-      return 0;
-    }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+    D2ItemsTxt* pItemsTxt = GetTypeInline(pUnit) == UNIT_ITEM ? DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId) : nullptr;
     if (!pItemsTxt) {
       return 0;
     }
 
-    _bStrOk = 1;
-    _bDexOk = 1;
+    BOOL bStrOk = 1;
+    BOOL bDexOk = 1;
     BOOL bLevelOk = 1;
     if (pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      eItemFlags = pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_IDENTIFIED;
+      bIdentified = pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_IDENTIFIED;
     } else {
-      eItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
+      bIdentified = 0;
     }
 
-    uint32_t wReqStr = (uint32_t)pItemsTxt->nReqStr;
-    uint32_t wReqDex = (uint32_t)pItemsTxt->wReqDex;
+    const int nBaseReqStr = pItemsTxt->nReqStr;
+    const int nBaseReqDex = pItemsTxt->wReqDex;
+    int nStrAdjust = 0;
     int nDexAdjust = 0;
-    int32_t nReqPercentMod = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_req_percent, 0);
-    if (nReqPercentMod) {
-      nStrAdjust = DATATBLS::DataTbls::D2ApplyPercent(wReqStr, nReqPercentMod, 100);
-      nDexAdjust = DATATBLS::DataTbls::D2ApplyPercent(wReqDex, nReqPercentMod, 100);
-    }
-    if (pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem && (pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_ETHEREAL) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      nStrAdjust += -10;
-      nDexAdjust += -10;
+    if (const int nReqPercent = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_req_percent, 0)) {
+      nStrAdjust = DATATBLS::DataTbls::D2ApplyPercent(nBaseReqStr, nReqPercent, 100);
+      nDexAdjust = DATATBLS::DataTbls::D2ApplyPercent(nBaseReqDex, nReqPercent, 100);
     }
 
-    int nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pCharUnit, UNITSTAT_strength, 0);
-    if (nStatValue <= 0) {
-      _bStrOk = 0;
-    } else if (nStatValue < (int)(wReqStr + nStrAdjust)) {
-      _bStrOk = 0;
-    } else if (bIncludeSocketedStats && (pOwner = Stats::StatsEx::SEVER_ITEM_GetOwner(pUnit, nullptr) , pOwner != 0)) {
-      nSocketedStrSum = 0;
-      ITEMS_SumSocketedItemStats(UNITSTAT_strength, &nSocketedStrSum, pUnit);
-      if (nStatValue - nSocketedStrSum <= 0 || nStatValue - nSocketedStrSum < (int)(wReqStr + nStrAdjust)) {
-        _bStrOk = 0;
-      }
+    if (CheckItemFlagInline(pUnit, ITEMFLAG_ETHEREAL)) {
+      nStrAdjust -= 10;
+      nDexAdjust -= 10;
     }
 
-    nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pCharUnit, UNITSTAT_dexterity, 0);
-    if (nStatValue <= 0) {
-      _bDexOk = 0;
+    const int nStrength = Stats::StatsEx::STATSEX_GetCurrentStat(pCharUnit, UNITSTAT_strength, 0);
+    if (nStrength <= 0) {
+      bStrOk = 0;
     } else {
-      int iVar1;
-      iVar1 = nDexAdjust + wReqDex;
-      if (nStatValue < iVar1) {
-        _bDexOk = 0;
-      } else if (bIncludeSocketedStats) {
-        bIncludeSocketedStats = 0;
-        ITEMS_SumSocketedItemStats(UNITSTAT_dexterity, &bIncludeSocketedStats, pUnit);
-        if (nStatValue - bIncludeSocketedStats <= 0) {
-          _bDexOk = 0;
-        }
-        if (nStatValue - bIncludeSocketedStats < iVar1) {
-          _bDexOk = 0;
+      const int nReqStr = nBaseReqStr + nStrAdjust;
+      if (nStrength < nReqStr) {
+        bStrOk = 0;
+      } else if (bIncludeSocketedStats && Stats::StatsEx::SEVER_ITEM_GetOwner(pUnit, nullptr)) {
+        int nSocketedStr = 0;
+        ITEMS_SumSocketedItemStats(UNITSTAT_strength, &nSocketedStr, pUnit);
+        const int nOwnStrength = nStrength - nSocketedStr;
+        if (nOwnStrength <= 0) {
+          bStrOk = 0;
+        } else if (nOwnStrength < nReqStr) {
+          bStrOk = 0;
         }
       }
     }
 
-    uint32_t nReqLevel = ITEM_CalcRequiredLevel(pUnit, pCharUnit);
-    if (nReqLevel != -1) {
-      nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pCharUnit, UNITSTAT_level, 0);
-      if (nStatValue < (int)nReqLevel) {
-        bLevelOk = 0;
+    const int nDexterity = Stats::StatsEx::STATSEX_GetCurrentStat(pCharUnit, UNITSTAT_dexterity, 0);
+    if (nDexterity <= 0) {
+      bDexOk = 0;
+    } else {
+      const int nReqDex = nBaseReqDex + nDexAdjust;
+      if (nDexterity < nReqDex) {
+        bDexOk = 0;
+      } else if (bIncludeSocketedStats) {
+        int nSocketedDex = 0;
+        ITEMS_SumSocketedItemStats(UNITSTAT_dexterity, &nSocketedDex, pUnit);
+        const int nOwnDexterity = nDexterity - nSocketedDex;
+        if (nOwnDexterity <= 0) {
+          bDexOk = 0;
+        }
+        if (nOwnDexterity < nReqDex) {
+          bDexOk = 0;
+        }
       }
     }
+
+    const int nReqLevel = ITEM_CalcRequiredLevel(pUnit, pCharUnit);
+    if (nReqLevel != -1 && Stats::StatsEx::STATSEX_GetCurrentStat(pCharUnit, UNITSTAT_level, 0) < nReqLevel) {
+      bLevelOk = 0;
+    }
+
     if (pnStrength) {
-      *pnStrength = _bStrOk;
+      *pnStrength = bStrOk;
     }
     if (pnDexterity) {
-      *pnDexterity = _bDexOk;
+      *pnDexterity = bDexOk;
     }
     if (pnLevel) {
       *pnLevel = bLevelOk;
     }
-    if (_bStrOk && _bDexOk && bLevelOk && eItemFlags != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      eItemType = ITEM_GetItemData_wType(pUnit);
-      if (eItemType != ITEMTYPE_Book || (nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0) , nStatValue > 0)) {
-        eVar2 = TXT_ItemTypes_GetClass(pUnit);
-        if (eVar2 == CLASS_COUNT || pCharUnit && ((eUnitType = pCharUnit->eUnitType , eUnitType == UNIT_MONSTER && eVar2 == CLASS_BARBARIAN) && (nReqPercentMod = DATATBLS::MonsterTbls::ValidateClassId(pCharUnit->nClassId) , nReqPercentMod - 0x230U < 2) || eUnitType == UNIT_PLAYER && eVar2 == pCharUnit->nClassId)) {
+
+    if (bStrOk && bDexOk && bLevelOk && bIdentified) {
+      if (ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Book && Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
+        return 0;
+      }
+
+      const eD2PlayerClassIDDWORD eClass = TXT_ItemTypes_GetClass(pUnit);
+      if (eClass == CLASS_COUNT) {
+        return 1;
+      }
+      if (!pCharUnit) {
+        return 0;
+      }
+
+      const eD2UnitType eUnitType = pCharUnit->eUnitType;
+      if (pCharUnit->eUnitType == UNIT_MONSTER && eClass == CLASS_BARBARIAN) {
+        const int nBaseId = DATATBLS::MonsterTbls::ValidateClassId(pCharUnit->nClassId);
+        if (nBaseId >= MonsterUnitHs1 && nBaseId <= MonsterUnitH2) {
           return 1;
         }
+      }
+      if (eUnitType == UNIT_PLAYER && eClass == pCharUnit->nClassId) {
+        return 1;
       }
     }
 
@@ -5169,55 +5148,35 @@ int32_t __stdcall ITEMS_CheckBodyLocationFit(D2UnitStrc * pItem, uint32_t eBodyL
 
 // Adjusts buy/sell/repair prices in-place for items whose type has a staffmods class restriction. Iterates the item's skill-bonus stat list (stat 0x6b), and for each qualifying skill entry scales the price deltas using the skill's costmult/costadd fields and the skill level (2*lvl-1). The accumulated deltas are divided by nDivisor before being added to *pBuy, *pSell, and *pRepair. No-ops if pItem is null, not an item unit, or the item type has no staffmods class.
 // 1.14d mac: 00173a13
-static void __stdcall ITEMS_CalcStaffModsPriceModifier(int * pBuy, int * pSell, int * pRepair, uint32_t nDivisor, D2UnitStrc * pItem) {
-    D2SkillsTxt* pSkillTxt;
-    int nCostMult;
-    D2StatStrc aSkillBonusBuf[64];
-    int i;
-    int nCostAdd;
-    int nSkillCostMult;
-    int nSkillLvlMult;
-    if (!(pItem && pItem->eUnitType == UNIT_ITEM)) {
-      return;
-    }
-
-    eD2ItemTypes eItemType = ITEM_GetItemData_wType(pItem);
-    D2ItemTypesTxt* pItemTypesTxt;
-    if (!((pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr) && pItemTypesTxt->staffmods != '\a')) {
-      return;
-    }
-
-    uint32_t nBuyDelta = 0;
-    uint32_t nSellDeltaAccum = 0;
-    uint32_t nRepairDeltaAccum = 0;
-    int32_t iVar1 = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, 0x6b, aSkillBonusBuf, 0x40);
-    for (i = 0; i < iVar1; i++) {
-      uint32_t uVar2;
-      uVar2 = (uint32_t)(uint16_t)aSkillBonusBuf[i].uKey.sKey.wSubIndex;
-      pSkillTxt = (int)uVar2 < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + uVar2 : nullptr;
-      if (pSkillTxt) {
-        nSkillLvlMult = aSkillBonusBuf[i].nStatValue * 2 - 1;
-        if (*pBuy <= 0xffff || !pSkillTxt->costmult) {
-          nSkillCostMult = pSkillTxt->costmult;
-          nCostAdd = pSkillTxt->costadd;
-          nCostMult = nSkillCostMult * *pBuy;
-          nBuyDelta += (nCostMult / 1024 + nCostAdd) * nSkillLvlMult;
-          nSellDeltaAccum += (*pSell * nSkillCostMult / 4096 + nCostAdd) * nSkillLvlMult;
-          nRepairDeltaAccum += (*pRepair * nSkillCostMult / 1024 + nCostAdd) * nSkillLvlMult;
-        } else {
-          nSkillCostMult = pSkillTxt->costmult;
-          nCostAdd = pSkillTxt->costadd;
-          nCostMult = nSkillCostMult / 1024;
-          nBuyDelta += (nCostMult * *pBuy + nCostAdd) * nSkillLvlMult;
-          nSellDeltaAccum += (nSkillCostMult / 4096 * *pSell + nCostAdd) * nSkillLvlMult;
-          nRepairDeltaAccum += (*pRepair * nCostMult + nCostAdd) * nSkillLvlMult;
+static void __stdcall ITEMS_CalcStaffModsPriceModifier(D2UnitStrc * pItem, int * pSellPrice, int * pBuyPrice, int * pRepairPrice, uint32_t nDivisor) {
+    D2StatStrc aStats[64];
+    if (ITEM_GetTxtItemTypes_staffmodsInline(pItem) != CLASS_COUNT) {
+      uint32_t nSellDelta = 0;
+      uint32_t nBuyDelta = 0;
+      uint32_t nRepairDelta = 0;
+      const int nStats = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, UNITSTAT_item_singleskill, aStats, _countof(aStats));
+      for (int i = 0; i < nStats; i++) {
+        const int nSkillId = (uint16_t)aStats[i].uKey.sKey.wSubIndex;
+        const int nSkillLevel = aStats[i].nStatValue;
+        D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(nSkillId);
+        if (pSkillsTxt) {
+          const int nFactor = 2 * nSkillLevel - 1;
+          if (*pSellPrice > 0xffff && pSkillsTxt->costmult) {
+            nSellDelta += nFactor * (pSkillsTxt->costadd + *pSellPrice * (pSkillsTxt->costmult / 1024));
+            nBuyDelta += nFactor * (pSkillsTxt->costadd + *pBuyPrice * (pSkillsTxt->costmult / 4096));
+            nRepairDelta += nFactor * (pSkillsTxt->costadd + *pRepairPrice * (pSkillsTxt->costmult / 1024));
+          } else {
+            nSellDelta += nFactor * (pSkillsTxt->costadd + pSkillsTxt->costmult * *pSellPrice / 1024);
+            nBuyDelta += nFactor * (pSkillsTxt->costadd + pSkillsTxt->costmult * *pBuyPrice / 4096);
+            nRepairDelta += nFactor * (pSkillsTxt->costadd + pSkillsTxt->costmult * *pRepairPrice / 1024);
+          }
         }
       }
-    }
 
-    *pBuy += nBuyDelta / nDivisor;
-    *pSell += nSellDeltaAccum / nDivisor;
-    *pRepair += nRepairDeltaAccum / nDivisor;
+      *pSellPrice += nSellDelta / nDivisor;
+      *pBuyPrice += nBuyDelta / nDivisor;
+      *pRepairPrice += nRepairDelta / nDivisor;
+    }
 }
 
 // Calculate NPC transaction cost (buy/sell/repair/gamble). Applies base cost, quality multipliers (magic/rare/set/unique), stack multipliers, discount (if any), NPC profit margin, quest completion discounts, and difficulty scaling.
@@ -5388,7 +5347,7 @@ int32_t __fastcall ITEMS_CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pI
     eD2ItemQuality eItemQuality;
     eItemQuality = GetItemQuality(pItem);
     if (!nResult) {
-      ITEMS_CalcStaffModsPriceModifier(&__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack, pItem);
+      ITEMS_CalcStaffModsPriceModifier(pItem, &__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack);
       nPrice = __frame0.nSellPrice;
     }
     if (bIsStackable) {
@@ -5576,7 +5535,7 @@ int32_t __fastcall ITEMS_CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pI
       __frame0.nBuyPrice += iVar3 / nMaxStack;
       __frame0.nRepairPrice += __frame0.nQualityMod / nMaxStack;
       if (nResult) {
-        ITEMS_CalcStaffModsPriceModifier(&__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack, pItem);
+        ITEMS_CalcStaffModsPriceModifier(pItem, &__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack);
       }
     }
 

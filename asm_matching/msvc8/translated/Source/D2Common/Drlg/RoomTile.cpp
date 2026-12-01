@@ -592,14 +592,12 @@ static void __stdcall DRLGROOMTILE_InitWarpCacheTiles(uint32_t nPackedTileFlags,
 }
 
 // Searches a room's tile links for a tile at the given X/Y position matching the specified floor/wall type and orientation flags.
-static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_FindTileAtPosition(int nFlags, D2RoomExStrc * pRoomEx, int bFloor, int32_t nX, int nY) {
+static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_FindTileAtPosition(D2RoomExStrc * pRoomEx, int bFloor, int32_t nX, int nY, uint32_t nFlags) {
     if (!pRoomEx->pRoomTiles) {
       return nullptr;
     }
 
-    uint32_t bInside;
-    bInside = DrlgRoom::DRLGCOORDS_IsPointInside(&pRoomEx->sCoords, nX, nY);
-    if (!bInside) {
+    if (!DrlgRoom::DRLGCOORDS_IsPointInside(&pRoomEx->sCoords, nX, nY)) {
       return nullptr;
     }
 
@@ -616,7 +614,7 @@ static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_FindTileAtPosition(int nFlags
       for (; pTileData; pTileData = pTileData->pNext) {
         if (pRoomEx->sCoords.WorldPosition.x + pTileData->nPosX == nX && pRoomEx->sCoords.WorldPosition.y + pTileData->nPosY == nY) {
           if (pTileData->nTileType != 4 && (pTileData->nTileType == 0xd || !(nFlags & 0x8000000U))) {
-            if (!(pTileData->nFlags & 0x1c000U) || ((uint32_t)pTileData->nFlags >> 0xe & 7) - 1 == ((uint32_t)nFlags >> 0x12 & 3)) {
+            if (!(pTileData->nFlags & 0x1c000U) || (((uint32_t)pTileData->nFlags >> 0xe) & 7) - 1 == ((nFlags >> 0x12) & 3)) {
               return pTileData;
             }
           }
@@ -633,7 +631,7 @@ static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_FindTileInNearRooms(int nFlag
     int nIndex;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
       if (pRoomEx->ppDrlgRoomsExNear[nIndex] != pRoomEx) {
-        pFoundTile = DRLGROOMTILE_FindTileAtPosition(nFlags, pRoomEx->ppDrlgRoomsExNear[nIndex], bFloor, nX, nY);
+        pFoundTile = DRLGROOMTILE_FindTileAtPosition(pRoomEx->ppDrlgRoomsExNear[nIndex], bFloor, nX, nY, nFlags);
         if (pFoundTile) {
           *ppFoundRoomEx = pRoomEx->ppDrlgRoomsExNear[nIndex];
           return pFoundTile;

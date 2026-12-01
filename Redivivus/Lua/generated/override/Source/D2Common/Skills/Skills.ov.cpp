@@ -225,7 +225,7 @@ D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam3", ::D2Common::Skills::d2lua_ov_6
 D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam4", ::D2Common::Skills::d2lua_ov_6499, "vpn");
 D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetFlags", ::D2Common::Skills::d2lua_ov_6500, "vpn");
 D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetFlags", ::D2Common::Skills::d2lua_ov_6501, "np");
-D2LUA_OV_CHECK("D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6502, "npw");
+D2LUA_OV_CHECK("D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6502, "nwp");
 D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetReqLevel", ::D2Common::Skills::d2lua_ov_6503, "nn");
 D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetRequiredLevel", ::D2Common::Skills::d2lua_ov_6504, "nwn");
 D2LUA_OV_CHECK("D2Common.Skills.GetSkillLevelById", ::D2Common::Skills::d2lua_ov_6505, "nwn");
@@ -376,7 +376,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6499, "D2Common.Skills.SKILL_SetParam4", ::D2Common::Skills::d2lua_ov_6499, 6, "vpn", "D2SkillStrc"),
     D2LUA_OV(6500, "D2Common.Skills.SKILL_SetFlags", ::D2Common::Skills::d2lua_ov_6500, 6, "vpn", "D2SkillStrc"),
     D2LUA_OV(6501, "D2Common.Skills.SKILL_GetFlags", ::D2Common::Skills::d2lua_ov_6501, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6502, "D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6502, 6, "npw", "D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(6502, "D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6502, 6, "nwp", "D2UnitStrc|D2SkillsTxt"),
     D2LUA_OV(6503, "D2Common.Skills.TXT_Skills_GetReqLevel", ::D2Common::Skills::d2lua_ov_6503, 6, "nn", ""),
     D2LUA_OV(6504, "D2Common.Skills.SKILL_GetRequiredLevel", ::D2Common::Skills::d2lua_ov_6504, 6, "nwn", "D2UnitStrc"),
     D2LUA_OV(6505, "D2Common.Skills.GetSkillLevelById", ::D2Common::Skills::d2lua_ov_6505, 6, "nwn", "D2UnitStrc"),

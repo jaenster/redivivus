@@ -6321,7 +6321,13 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_AdvancePathNodeChain": EngineFunction<(this: void, pAStarCtx: P<T, "D2DrlgAStarContextStrc"> | undefined, pNode: P<T, "D2DrlgRoomAStarNodeStrc"> | undefined) => P<T, "D2DrlgRoomAStarNodeStrc"> | undefined>;
     readonly "DRLGPATH_AllocPathNode": EngineFunction<(this: void, nPathCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
     readonly "DRLGPATH_ApplyMissileOffset": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
-    readonly "DRLGPATH_BuildBresenhamPointList": EngineFunction<(this: void, nSrcPacked: number, nDstPacked: number, nMaxSteps: number, pnInitDir: P<T, "uint32_t"> | undefined, pwPointsBuf: P<T, "D2PathPointStrc"> | undefined) => number>;
+    readonly "DRLGPATH_BuildBresenhamPointList": EngineFunction<(this: void, tStart: {
+        nX: number;
+        nY: number;
+    }, tTarget: {
+        nX: number;
+        nY: number;
+    }, nMaxSteps: number, pnInitDir: P<T, "uint32_t"> | undefined, pPoints: P<T, "D2PathPointStrc"> | undefined) => number>;
     readonly "DRLGPATH_BuildCircularPathPoints": EngineFunction<(this: void, pStaticPath: P<T, "D2DynamicPathStrc"> | undefined, pSeed: P<T, "D2SeedStrc"> | undefined) => number>;
     readonly "DRLGPATH_BuildRandomizedPathPoints": EngineFunction<(this: void, pPathStrc: P<T, "D2DynamicPathStrc"> | undefined, pDynamicPath: P<T, "D2SeedStrc"> | undefined) => void>;
     readonly "DRLGPATH_CheckRayCollisionToTarget": EngineFunction<(this: void, tStartCoord: {
@@ -6344,7 +6350,10 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
         nX: number;
         nY: number;
     }) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
-    readonly "DRLGPATH_FindNonBlockedDirectionFromTriplet": EngineFunction<(this: void, nPackedPos: number, pnDirTriplet: P<T, "int"> | undefined, pnChosenDir: P<T, "int"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
+    readonly "DRLGPATH_FindNonBlockedDirectionFromTriplet": EngineFunction<(this: void, tPoint: {
+        nX: number;
+        nY: number;
+    }, pnDirTriplet: P<T, "int"> | undefined, pnChosenDir: P<T, "int"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_FindPathAStar": EngineFunction<(this: void, pRoomCoords: P<T, "D2DrlgRoomCoordsStrc"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_FindPathDualScan": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPoints: P<T, "D2PathPointStrc"> | undefined, tStartPos: {
         nX: number;
@@ -6375,7 +6384,10 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_NormalizeFixedPointPair": EngineFunction<(this: void, pnStepX: P<T, "int"> | undefined, pnStepY: P<T, "int"> | undefined) => void>;
     readonly "DRLGPATH_PopBestNodeFromOpenList": EngineFunction<(this: void, nOpenListBase: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => P<T, "int32_t"> | undefined>;
     readonly "DRLGPATH_PropagateNodeCosts": EngineFunction<(this: void, pStartNode: P<T, "D2DrlgPathNodeStrc"> | undefined, pSearchCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => void>;
-    readonly "DRLGPATH_RaycastBresenhamLine": EngineFunction<(this: void, nPackedSrc: number, pnPackedDst: P<T, "D2PathPointStrc"> | undefined, pPathArg: P<T, "D2DynamicPathStrc"> | undefined) => number>;
+    readonly "DRLGPATH_RaycastBresenhamLine": EngineFunction<(this: void, tStartCoord: {
+        nX: number;
+        nY: number;
+    }, pTargetPos: P<T, "D2PathPointStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_RaycastCollisionLine": EngineFunction<(this: void, pPathArg: P<T, "D2DynamicPathStrc"> | undefined, pVelocity: P<T, "POINT"> | undefined, tStartCoord: {
         nX: number;
         nY: number;
@@ -6434,7 +6446,7 @@ export interface NS_D2Common_Drlg_Preset<T extends Tier> {
     readonly "DRLGPRESET_ReleaseDrlgFile": EngineFunction<(this: void, ppDrlgFile: P<T, "D2DrlgFileStrc"> | undefined) => void>;
     readonly "DRLGPRESET_SetPickedFileInDrlgMap": EngineFunction<(this: void, pDrlgMap: P<T, "D2DrlgMapStrc"> | undefined, nPickedFile: number) => number>;
     readonly "DRLGPRESET_TransferMapAI": EngineFunction<(this: void, ppSrcMapAI: P<T, "D2MapAIStrc"> | undefined, ppDstMapAI: P<T, "D2MapAIStrc"> | undefined) => P<T, "D2MapAIStrc"> | undefined>;
-    readonly "DRLGPRESET_UpdatePopTiles": EngineFunction<(this: void, nTickCount: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pPopLocation: P<T, "D2DrlgCoordsStrc"> | undefined, nMatchTileLibIndex: number, bFadeIn: number) => void>;
+    readonly "DRLGPRESET_UpdatePopTiles": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nMatchTileLibIndex: number, pPopLocation: P<T, "D2DrlgCoordsStrc"> | undefined, nTickCount: number, bFadeIn: number) => void>;
     readonly "DRLGROOMEX_AllocRoomExDataPresetArea": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_AllocRoomExTypePreset": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pDrlgMap: P<T, "D2DrlgMapStrc"> | undefined, pCoord: P<T, "D2DrlgCoordStrc"> | undefined, nDT1Mask: number, dwRoomExFlags: number, nPickedFile: number, pParentDrlgMap: P<T, "D2DrlgMapStrc"> | undefined) => P<T, "D2RoomExStrc"> | undefined>;
@@ -6468,7 +6480,7 @@ export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
     readonly "DRLGROOMTILE_CreateShadowTileFromGrid": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nPosX: number, nPosY: number, nGridFlags: number) => void>;
     readonly "DRLGROOMTILE_CreateWallTileData": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, ppTileHead: P<T, "D2DrlgTileDataStrc"> | undefined, nPosX: number, nPosY: number, nGridFlags: number, pTileLibEntry: P<T, "D2TileLibraryEntryStrc"> | undefined, nTileType: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "DRLGROOMTILE_FillTileData": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nPosX: number, nPosY: number, nGridFlags: number, pTileLibEntry: P<T, "D2TileLibraryEntryStrc"> | undefined) => void>;
-    readonly "DRLGROOMTILE_FindTileAtPosition": EngineFunction<(this: void, nFlags: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, bFloor: number, nX: number, nY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
+    readonly "DRLGROOMTILE_FindTileAtPosition": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, bFloor: number, nX: number, nY: number, nFlags: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "DRLGROOMTILE_FindTileInNearRooms": EngineFunction<(this: void, nFlags: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, bFloor: number, nX: number, nY: number, ppFoundRoomEx: P<T, "D2RoomExStrc"> | undefined) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "DRLGROOMTILE_FreeRoomTilesAll": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMTILE_FreeTileArrays": EngineFunction<(this: void, pLevelCtx: P<T, "D2RoomExStrc"> | undefined, pPoolManagerStrc: P<T, "D2PoolManagerStrc"> | undefined) => void>;
@@ -6557,7 +6569,7 @@ export interface NS_D2Common_INVENTORY_Inventory<T extends Tier> {
     readonly "INVENTORY_AddCorpse": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nUnitGUID: number, dwFlags: number, eUnitType: number) => void>;
     readonly "INVENTORY_AppendItemToList": EngineFunction<(this: void, pItem: U<T> | undefined, pInventoryStrc: P<T, "D2InventoryStrc"> | undefined) => void>;
     readonly "INVENTORY_AutoPlaceItemInGrid": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, eInvPage: number, nGridX: number, nPage: number, szFile: P<T, "char"> | undefined, nLine: number) => number>;
-    readonly "INVENTORY_CalcGridPlacementScore": EngineFunction<(this: void, byItemHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nStartCol: number, byItemWidth: number, nStartRow: number) => number>;
+    readonly "INVENTORY_CalcGridPlacementScore": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nX: number, byWidth: number, byHeight: number, nY: number) => number>;
     readonly "INVENTORY_CalculateSwapActionCode": EngineFunction<(this: void, nParam1: number, nParam2: number) => number>;
     readonly "INVENTORY_CanAutoBeltItem": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pItem: U<T> | undefined) => number>;
     readonly "INVENTORY_CanDualWieldItems": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem1: U<T> | undefined, pCharUnit: U<T> | undefined) => number>;
@@ -6570,25 +6582,25 @@ export interface NS_D2Common_INVENTORY_Inventory<T extends Tier> {
     readonly "INVENTORY_CheckGridCollisions": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, nGridX: number, nGridY: number, eInvPage: number, ppCollidedItemOut: P<T, "D2UnitStrc"> | undefined, pnCollidingItemCount: P<T, "int"> | undefined, nPage: number) => number>;
     readonly "INVENTORY_CheckGridOccupancy": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, nGridX: number, nGridY: number, eInvPage: number, pnOutItem: P<T, "D2UnitStrc"> | undefined, nPageByte: number, bCheckBox: number) => number>;
     readonly "INVENTORY_CheckHasArmorEquipped": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
-    readonly "INVENTORY_CheckItemFitsInGrid": EngineFunction<(this: void, dwUnused: number, nGridCol: number, nY: number, nX: number, byItemHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
+    readonly "INVENTORY_CheckItemFitsInGrid": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nX: number, nY: number, byWidth: number, byHeight: number) => number>;
     readonly "INVENTORY_CountEquippedSetItems": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nItemFileIndex: number) => number>;
-    readonly "INVENTORY_FillGridRect": EngineFunction<(this: void, nWidth: number, nStartCol: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, byHeight: number, pFillItem: U<T> | undefined, nStartRow: number) => void>;
+    readonly "INVENTORY_FillGridRect": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nStartCol: number, nStartRow: number, byWidth: number, byHeight: number, pFillItem: U<T> | undefined) => void>;
     readonly "INVENTORY_FindBackpackItemForStack": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit1: U<T> | undefined, pUnit2: U<T> | undefined) => U<T> | undefined>;
     readonly "INVENTORY_FindBeltSlotForPotion": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, pnOutSlotIndex: P<T, "int"> | undefined) => number>;
-    readonly "INVENTORY_FindBestGridPosition": EngineFunction<(this: void, ppnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byItemWidth: number, byItemHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
-    readonly "INVENTORY_FindBestGridPositionNonPlayer": EngineFunction<(this: void, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byItemWidth: number, byItemHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
-    readonly "INVENTORY_FindBestPlacementWithScore": EngineFunction<(this: void, ppnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byItemWidth: number, byItemHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
+    readonly "INVENTORY_FindBestGridPosition": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
+    readonly "INVENTORY_FindBestGridPositionNonPlayer": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
+    readonly "INVENTORY_FindBestPlacementWithScore": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
     readonly "INVENTORY_FindEquippedItemForStack": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit1: U<T> | undefined, pUnit2: U<T> | undefined) => U<T> | undefined>;
-    readonly "INVENTORY_FindFirstEmptySlot": EngineFunction<(this: void, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byItemWidth: number, byItemHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
-    readonly "INVENTORY_FindGridPositionByOwner": EngineFunction<(this: void, byItemHeight: number, byItemWidth: number, pInventory: P<T, "D2InventoryStrc"> | undefined, pnOutY: P<T, "int"> | undefined, ppnOutX: P<T, "int"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
-    readonly "INVENTORY_FindGridPositionByOwner2": EngineFunction<(this: void, byItemHeight: number, byItemWidth: number, pInventory: P<T, "D2InventoryStrc"> | undefined, pnOutY: P<T, "int"> | undefined, ppnOutX: P<T, "int"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
-    readonly "INVENTORY_FindGridPositionByOwner3": EngineFunction<(this: void, byItemHeight: number, byItemWidth: number, pInventory: P<T, "D2InventoryStrc"> | undefined, ppnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
+    readonly "INVENTORY_FindFirstEmptySlot": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
+    readonly "INVENTORY_FindGridPositionByOwner": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
+    readonly "INVENTORY_FindGridPositionByOwner2": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
+    readonly "INVENTORY_FindGridPositionByOwner3": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
     readonly "INVENTORY_FindItemByCodeInMain": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nItemCode: number, pAfterItem: U<T> | undefined) => U<T> | undefined>;
     readonly "INVENTORY_FindItemByCodeInStash": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nItemCode: number, pAfterItem: U<T> | undefined) => U<T> | undefined>;
     readonly "INVENTORY_FindItemByType": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nItemType: number, pAfterItem: U<T> | undefined) => U<T> | undefined>;
     readonly "INVENTORY_FindItemGridPosition": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, eInvPage: number, ppnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byPage: number) => number>;
     readonly "INVENTORY_FindMatchingScrollBook": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pScrollItem: U<T> | undefined, pStartAfterItem: U<T> | undefined) => U<T> | undefined>;
-    readonly "INVENTORY_FindPlacementSlot": EngineFunction<(this: void, byItemHeight: number, byItemWidth: number, pInventory: P<T, "D2InventoryStrc"> | undefined, pnOutY: P<T, "int"> | undefined, ppnOutX: P<T, "int"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => number>;
+    readonly "INVENTORY_FindPlacementSlot": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
     readonly "INVENTORY_FindWornItemByType": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nItemType: number) => U<T> | undefined>;
     readonly "INVENTORY_FreeNotifications": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => void>;
     readonly "INVENTORY_GetAlternateGfxIndex": EngineFunction<(this: void, dwItemCode: number, dwAltGfxCode: number) => number>;
@@ -6614,13 +6626,13 @@ export interface NS_D2Common_INVENTORY_Inventory<T extends Tier> {
     readonly "INVENTORY_HasEquippedWeaponClass": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, ConfirmWClass: number) => number>;
     readonly "INVENTORY_InitializeItemTypeTable": EngineFunction<(this: void) => void>;
     readonly "INVENTORY_InsertItemInPageList": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pItem: U<T> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined) => void>;
-    readonly "INVENTORY_IsGridRectEmpty": EngineFunction<(this: void, byWidth: number, nStartCol: number, byHeight: number, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nStartRow: number) => number>;
+    readonly "INVENTORY_IsGridRectEmpty": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nStartCol: number, nStartRow: number, byWidth: number, byHeight: number) => number>;
     readonly "INVENTORY_IsItemLocationValid": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pItem: U<T> | undefined) => number>;
     readonly "INVENTORY_IsItemOwnedBy": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined) => U<T> | undefined>;
     readonly "INVENTORY_OnBeltChanged_NoOp": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, dwParam2: number) => void>;
     readonly "INVENTORY_PlaceItemAtCoords": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, nGridX: number, nGridY: number, eInvPage: number, nUnused: number, bGridIndex: number) => number>;
     readonly "INVENTORY_PlaceItemInBeltSlot": EngineFunction<(this: void, pnBeltType: P<T, "int"> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, nBeltSlot: number) => number>;
-    readonly "INVENTORY_PlaceItemInGrid": EngineFunction<(this: void, nnX: number, nnY: number, nInventoryGrid: number, nInventoryPage: number, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
+    readonly "INVENTORY_PlaceItemInGrid": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, nX: number, nY: number, nInventoryGrid: number, nInventoryPage: number) => number>;
     readonly "INVENTORY_PlacePotionInBelt": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "INVENTORY_RemoveAllItems": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => void>;
     readonly "INVENTORY_RemoveCorpse": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nGUID: number, eUnitType: number) => number>;
@@ -6774,7 +6786,7 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "ITEMS_AddInventoryValueToTotal": EngineFunction<(this: void, pTotal1: P<T, "int"> | undefined, pTotal2: P<T, "int"> | undefined, pTotal3: P<T, "int"> | undefined, pOwnerUnit: U<T> | undefined) => void>;
     readonly "ITEMS_AreStackablesEqual": EngineFunction<(this: void, pItem1: U<T> | undefined, pItem2: U<T> | undefined) => number>;
     readonly "ITEMS_CalcChargedSkillPriceModifier": EngineFunction<(this: void, pUnit: U<T> | undefined, nMultiplier: number) => number>;
-    readonly "ITEMS_CalcStaffModsPriceModifier": EngineFunction<(this: void, pBuy: P<T, "int"> | undefined, pSell: P<T, "int"> | undefined, pRepair: P<T, "int"> | undefined, nDivisor: number, pItem: U<T> | undefined) => void>;
+    readonly "ITEMS_CalcStaffModsPriceModifier": EngineFunction<(this: void, pItem: U<T> | undefined, pSellPrice: P<T, "int"> | undefined, pBuyPrice: P<T, "int"> | undefined, pRepairPrice: P<T, "int"> | undefined, nDivisor: number) => void>;
     readonly "ITEMS_CalcTransactionCost": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, nDifficulty: number, pQuestBitBuffer: P<T, "D2BitBufferStrc"> | undefined, nNpcId: number, nTransactionType: number) => number>;
     readonly "ITEMS_CalculateGamblePrice": EngineFunction<(this: void, nLevel: number, pItem: U<T> | undefined) => number>;
     readonly "ITEMS_CalculateRepairAllCost": EngineFunction<(this: void, unk: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, nNpcId: number, nDifficulty: number, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pfnCallback: P<T, "pfnItemTransactionCb"> | undefined) => number>;
@@ -7339,7 +7351,7 @@ export interface NS_D2Common_Skills<T extends Tier> {
     readonly "TXT_Skills_GetPassiveState": EngineFunction<(this: void, nSkillId: number) => number>;
     readonly "TXT_Skills_GetReqLevel": EngineFunction<(this: void, eSkill: number) => number>;
     readonly "TXT_Skills_GetSkillRange": EngineFunction<(this: void, eSkill: number, pnSkillLevel: number) => number>;
-    readonly "UNIT_GetSkillBySkillId": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, pUnit: U<T> | undefined) => number>;
+    readonly "UNIT_GetSkillBySkillId": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => number>;
     readonly "Unreferenced_006435c0": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_006435d0": EngineFunction<(this: void, nIndex: number) => number>;
     readonly "Unreferenced_006460b0": EngineFunction<(this: void, nUnused1: number, nUnused2: number, nUnused3: number) => void>;
@@ -9895,7 +9907,7 @@ export interface NS_D2Game_Objects<T extends Tier> {
     readonly "OBJECT_FreeObjectData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "OBJECT_GetDefaultSize": EngineFunction<(this: void) => number>;
     readonly "OBJECT_GetDoubledTxtSize": EngineFunction<(this: void, pObjectsTxt: P<T, "D2ObjectsTxt"> | undefined) => number>;
-    readonly "OBJECT_InitializeObject": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nAnimModeOrGUID: number, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => void>;
+    readonly "OBJECT_InitializeObject": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nUnitGUID: number, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => void>;
     readonly "OBJECT_PlaceAtBiasedPosition": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nClassId: number, nSizeX: number, nSizeY: number, pRoom: P<T, "D2RoomStrc"> | undefined, nBiasMode: number, dwCallbackArg: number, pfnProc: P<T, "pfnObjectPlaceTestCallback"> | undefined) => U<T> | undefined>;
     readonly "OBJECT_PlaceAtRandomPosition": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nObjClassId: number, nXMargin: number, nYMargin: number, pRoom: P<T, "D2RoomStrc"> | undefined) => U<T> | undefined>;
     readonly "OBJECT_PlaceWithCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nObjClassId: number, nSizeX: number, nSizeY: number, pRoom: P<T, "D2RoomStrc"> | undefined, nUnused: number, pfnProc: P<T, "pfnObjectPlaceTestCallback"> | undefined) => U<T> | undefined>;
@@ -12306,7 +12318,7 @@ export interface NS_D2Game_UNIT_SUNITNPC<T extends Tier> {
     readonly "HireMercFromNpc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, nNpcClassId: number) => void>;
     readonly "NPC_ProcessMercHire": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pNPC: U<T> | undefined, nMarcNameId: number) => void>;
     readonly "NPC_ValidateAndProcessMercHire": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nNpcGUID: number, nMercNameId: number) => void>;
-    readonly "ResetNpcHireListIfEmpty": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nNpcClassId: number, nFilledSlots: P<T, "D2GameNpcStrc"> | undefined) => void>;
+    readonly "ResetNpcHireListIfEmpty": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nNpcClassId: number, pNpcData: P<T, "D2GameNpcStrc"> | undefined) => void>;
     readonly "SUNITNPC_ApplyScrollSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nQuantityUsed: number) => void>;
     readonly "SUNITNPC_BuyItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pNpc: U<T> | undefined, nItemGUID: number, nClientGUID: number, nBuyMode: number, nCursorItemGUID: number, bStackBuy: number) => number>;
     readonly "SUNITNPC_CheckCanIdentify": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number) => void>;

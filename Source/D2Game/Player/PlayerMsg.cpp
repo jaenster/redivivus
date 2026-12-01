@@ -818,10 +818,10 @@ void __fastcall SendPlayerMove(::SGAMEDATA * pGame, D2UnitStrc * pUnitRaw, D2Cli
 
 // 1.14d mac: 00206726
 void __fastcall SendPlayerStop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, eD2MonsterAnimMode eAnimMode) {
-    int32_t dwMoveMode = gaPlayerModeNetMsgTable[eAnimMode].nMoveModeByte; // steer-ok: the original loads it before the life-percentage call; folded, 00548350 goes from INSN_COUNT_MATCH to OUR-2 (measured)
+    int32_t nMoveMode = gaPlayerModeNetMsgTable[eAnimMode].nMoveModeByte;
     uint8_t nLastHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t nLifePct = (uint8_t)D2Common::Units::GetCurrentLifePercentage(pUnit);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, '\r', '\0', pUnit->nUnitGUID, (uint8_t)dwMoveMode, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), nLastHitClass, nLifePct);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, '\r', '\0', D2Common::Units::GetGUIDInline(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), nLastHitClass, nLifePct);
 }
 
 // 1.14d mac: 00206421
@@ -4906,63 +4906,51 @@ eD2ServerIncomingStatus __fastcall PLRMSG_Cmd0x66_WardenResponse_ReturnOk(::SGAM
 // Dead-only: opcode 0x41 (Resurrect) checks for dead state
 // Validates fpHandler with IsBadCodePtr before call.
 eD2ServerIncomingStatus __fastcall NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * pBytes, uint32_t nSize) {
-    bool bModeCancelled;
-    bool bHandlerInvalid;
-    uint32_t nHighResTime;
-    bool bAliveCheckPassed;
-    int nCancelResult;
-    uint8_t nOpcode;
-    nOpcode = *pBytes;
+    uint8_t nOpcode = *pBytes;
     if (!nOpcode || nOpcode >= 0x67) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-
-    uint32_t nOpcodeIndex;
-    nOpcodeIndex = (uint32_t)nOpcode;
-    if (!NET_D2GS_SERVER_INCOMING[nOpcodeIndex].fpHandler) {
+    if (!NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    switch (nOpcodeIndex) {
+    BOOL bIgnore;
+    switch (nOpcode) {
       case 0x14:
-
       case 0x15:
-
       case 0x3c:
-
       case 0x43:
-
       case 0x66:
-        goto call_handler;
+        bIgnore = FALSE;
+        break;
+      case 0x20:
+      case 0x26:
+        bIgnore = !PlayerModes::PLRMODES_TryCancelModeAndMoveToLocation(pGame, pUnit, 1, 0, nullptr);
+        break;
       case 0x41:
-        if (!pUnit) {
-          return SERVERSTATUS_OK;
+        bIgnore = TRUE;
+        if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+          bIgnore = FALSE;
         }
-      bAliveCheckPassed = pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead;
-      break;
+        break;
       default:
-        nCancelResult = PlayerModes::PLRMODES_TryCancelModeAndMoveToLocation(pGame, pUnit, 1, 0, nullptr);
-      bAliveCheckPassed = nCancelResult != 0;
-      break;
+        bIgnore = !PlayerModes::PLRMODES_TryCancelModeAndMoveToLocation(pGame, pUnit, 1, 0, nullptr);
+        break;
     }
 
-    if (!bAliveCheckPassed) {
-      return SERVERSTATUS_OK;
+    if (!bIgnore) {
+      if (pGame->dwLastActivityTime > 1) {
+        pGame->dwLastActivityTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+      }
+      if (IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);
+        exit(-1);
+      }
+
+      return NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler(pGame, pUnit, pBytes, nSize);
     }
 
-    call_handler:
-    if (pGame->dwLastActivityTime > 1) {
-      nHighResTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
-      pGame->dwLastActivityTime = nHighResTime;
-    }
-    BOOL bAliveCheck = IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[nOpcodeIndex].fpHandler);
-    if (bAliveCheck) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);
-      exit(-1);
-    }
-
-    eD2ServerIncomingStatus eStatus = NET_D2GS_SERVER_INCOMING[nOpcodeIndex].fpHandler(pGame, pUnit, pBytes, nSize);
-    return eStatus;
+    return SERVERSTATUS_OK;
 }
 
 // Broadcasts a PvP kill-message (opcode 0x5a) to the game when a player is killed. Resolves the killer: if a monster, walks up to its owner player. Copies victim and killer names into fixed-length buffers (16 chars each); for monster killers it stores the boss number instead of a name. For player killers it encodes the killer's char name. Calls BroadcastEventMessage to send the assembled packet to all clients. Halts with an internal error if pVictim is not a player unit.

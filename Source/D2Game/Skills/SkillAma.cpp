@@ -22,8 +22,17 @@
 #include "Source/D2Game/Unit/SUnitDmg.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
+
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -177,13 +186,7 @@ BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Server state-start function for the Amazon Strafe skill (SrvStFunc index 8). Checks throwable ammo availability; if present, computes aura range, finds or area-sweeps for a target, clamps the hit count to calc[0]/calc[2] bounds, stores the result and target identity in skill params 1-3, and consumes one ammo unit. If no ammo, triggers weapon durability/break checks and returns FALSE.
 // 1.14d mac: 00246364
 BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTarget;
-    int32_t nCalcMax;
-    int32_t nCalcMin;
-    int32_t nHitCount;
-    int nPar3;
-    int32_t nAreaHitCount;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -193,47 +196,37 @@ BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    BOOL bHasAmmo = SkillsServer::SKILLS_CheckThrowableAmmo(pUnit);
-    if (!bHasAmmo) {
+    if (!SkillsServer::SKILLS_CheckThrowableAmmo(pUnit)) {
       PLAYER::PlayerModes::PLRMODES_CheckWeaponQuantityAndDurability(pGame, pUnit);
       PLAYER::PlayerModes::PLRMODES_BreakZeroDurabilityWeapons(pGame, pUnit);
       return 0;
     }
 
-    int32_t nAuraRange;
-    nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
-    pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    nAreaHitCount = 0;
+    const int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    int32_t nTargetCount = 0;
     if (!pTarget) {
-      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAuraRange, 3, -1, &nAreaHitCount);
+      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAuraRange, 3, -1, &nTargetCount);
     } else {
-      nAreaHitCount = SkillsServer::SKILLS_ApplyAreaHitAtPos(pGame, pUnit, 0, 0, nAuraRange, 3);
+      nTargetCount = SkillsServer::SKILLS_ApplyAreaHitAtPos(pGame, pUnit, 0, 0, nAuraRange, 3);
     }
 
-    nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
-    nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-    if (nCalcMax > nCalcMin) {
-      nCalcMax = nCalcMin;
+    int32_t nMinShots = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
+    const int32_t nMaxShots = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+    if (nMinShots > nMaxShots) {
+      nMinShots = nMaxShots;
     }
 
-    nHitCount = nAreaHitCount;
-    if (nAreaHitCount <= nCalcMax) {
-      nHitCount = nCalcMax;
-    }
-    if (nHitCount >= nCalcMin || (nCalcMin = nCalcMax , nAreaHitCount <= nCalcMax)) {
-      nAreaHitCount = nCalcMin;
-    }
-
-    D2Common::Skills::SKILL_SetParam1(pSkill, nAreaHitCount);
+    nTargetCount = min(max(nTargetCount, nMinShots), nMaxShots);
+    D2Common::Skills::SKILL_SetParam1(pSkill, nTargetCount);
     if (pTarget) {
-      D2Common::Skills::SKILL_SetParam2(pSkill, pTarget->eUnitType);
-      nPar3 = pTarget->nUnitGUID;
+      D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetTypeInline(pTarget));
+      D2Common::Skills::SKILL_SetParam3(pSkill, D2Common::Units::GetGUIDInline(pTarget));
     } else {
       D2Common::Skills::SKILL_SetParam2(pSkill, 1);
-      nPar3 = -1;
+      D2Common::Skills::SKILL_SetParam3(pSkill, -1);
     }
 
-    D2Common::Skills::SKILL_SetParam3(pSkill, nPar3);
     SkillsServer::RemoveQuanityOnUse(pGame, pUnit);
     return 1;
 }
@@ -694,48 +687,45 @@ BOOL __fastcall Skills_SrvDoFunc_011_ChargedStrike(::SGAMEDATA * pGame, D2UnitSt
 // Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (param1), and picks the next target via SKILLS_FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
 // 1.14d mac: 0024769d
 BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    ::SGAMEDATA* pGameSave = pGame;
-    D2SkillStrc* pActiveSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (!pActiveSkill) {
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    if (!pSkill) {
       return 0;
     }
 
-    int32_t nStrafeRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-    int32_t nArrowsLeft = D2Common::Skills::SKILL_GetParam1(pActiveSkill);
+    const int32_t nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    int32_t nArrowsLeft = D2Common::Skills::SKILL_GetParam1(pSkill);
     if (!nArrowsLeft) {
       return 0;
     }
 
-    uint32_t nTargetGUID = D2Common::Skills::SKILL_GetParam3(pActiveSkill);
-    eMissilesId eMissileId = nTargetGUID;
-    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGameSave, D2Common::Skills::SKILL_GetParam2(pActiveSkill), nTargetGUID);
+    const uint32_t nTargetGUID = D2Common::Skills::SKILL_GetParam3(pSkill);
+    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam2(pSkill), nTargetGUID);
     if (!pTarget) {
-      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGameSave, pUnit, 0, 0, nStrafeRadius, 3, eMissileId, nullptr);
+      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, nTargetGUID, nullptr);
       if (!pTarget) {
         return 1;
       }
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
-    uint32_t nCursorX = 0;
-    uint32_t nCursorY = 0;
-    SkillsServer::SKILLS_GetTargetOrCursorPos(pGameSave, pUnit, &nCursorX, &nCursorY);
-    eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
-    nTargetGUID = D2Common::Units::GetWeaponClass(pUnit);
-    if (nTargetGUID != 1 && pSkillTxt->srvmissile[2] >= 0) {
+    uint32_t nTargetX = 0;
+    uint32_t nTargetY = 0;
+    SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
+    eMissilesId eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
+    if (D2Common::Units::GetWeaponClass(pUnit) != 1 && pSkillTxt->srvmissile[2] >= 0) {
       eMissileId = (eMissilesId)pSkillTxt->srvmissile[2];
     }
-    if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
+    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
 
-    int32_t pDmgPctMissile = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
+    const int32_t nDamagePercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
@@ -743,29 +733,23 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
-    sSkillArg.nUnitX = nCursorX;
-    sSkillArg.nUnitY = nCursorY;
     sSkillArg.nMissileTxtNo = eMissileId;
+    sSkillArg.nUnitX = nTargetX;
+    sSkillArg.nUnitY = nTargetY;
     sSkillArg.fpFunction = SKILLS_AmazonDamagePercentCallback;
-    sSkillArg.nFunctionParam = pDmgPctMissile;
-    MISSILES::Missiles::CreatingMissile(pGameSave, &sSkillArg);
-    D2Common::Skills::SKILL_SetParam1(pActiveSkill, nArrowsLeft - 1);
-    if (!(nArrowsLeft - 1 > 0)) {
+    sSkillArg.nFunctionParam = nDamagePercent;
+    MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    --nArrowsLeft;
+    D2Common::Skills::SKILL_SetParam1(pSkill, nArrowsLeft);
+    if (nArrowsLeft <= 0) {
       return 0;
     }
-    if (!pTarget) {
-      nTargetGUID = -1;
-    } else {
-      nTargetGUID = pTarget->nUnitGUID;
-    }
 
-    D2UnitStrc* pNextTargetUnit = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGameSave, pUnit, 0, 0, nStrafeRadius, 3, nTargetGUID, nullptr);
-    if (pNextTargetUnit) {
-      D2SkillStrc* pSkill = pActiveSkill;
-      D2Common::Skills::SKILL_SetParam2(pSkill, pNextTargetUnit->eUnitType);
-      D2Common::Skills::SKILL_SetParam3(pSkill, pNextTargetUnit->nUnitGUID);
-      nStrafeRadius = D2Common::Skills::GetTxtSkillParam5(eSkill);
-      SkillsServer::SKILLS_SetupAnimTimerPercent(pUnit, nStrafeRadius);
+    D2UnitStrc* pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    if (pNextTarget) {
+      D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetTypeInline(pNextTarget));
+      D2Common::Skills::SKILL_SetParam3(pSkill, D2Common::Units::GetGUIDInline(pNextTarget));
+      SkillsServer::SKILLS_SetupAnimTimerPercent(pUnit, D2Common::Skills::GetTxtSkillParam5(eSkill));
     }
 
     return 1;

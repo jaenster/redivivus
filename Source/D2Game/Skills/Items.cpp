@@ -1386,90 +1386,59 @@ static BOOL __stdcall ITEMMOD_GenerateSetItem(D2ItemGenContextStrc * pItemGenCon
 // Retired notes from 'ITEMMOD_GenerateUniqueItemInternal':
 // Server-side: attempts to convert an item into a random Set item. Doubles the item's durability/maxdurability (clamped to 255), counts eligible set entries from sgptDataTable->pTxtSets (version<100), then uses the item's RNG seed to pick a set index. Iterates the set's items to find one whose base-item code matches this unit, sets that file index, marks it IDENTIFIED, and applies rune/gem stats. Restores the original seed (low=saved, high=0x29a) on failure. Returns 1 if an item was assigned, 0 otherwise.
 BOOL __stdcall ITEMMOD_GenerateLegacySetItem(D2UnitStrc * pItem) {
-    uint32_t nItemClassId;
-    int32_t nResult;
-    D2SetItemsTxt** ppDVar5;
-    uint32_t nStartSetIdx;
-    uint32_t nSetIdx;
-    int nSetItemIdx;
-    if (!pItem) {
-      nItemClassId = -1;
-    } else {
-      nItemClassId = pItem->nClassId;
-    }
-
-    D2ItemsTxt* pDVar1 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pDVar1) {
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pItem));
+    if (!pItemsTxt) {
       return 0;
     }
 
-    D2SeedStrc* pDVar4 = D2Common::ITEMS::Items::GetItemSeed(pItem);
-    uint32_t nInitSeed = D2Common::Seed::GetSeed_nSeedLow(pDVar4);
-    uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem);
-    int nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
-    int32_t nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pItem, UNITSTAT_maxdurability, 0);
-    int nNewDurability = nDurability * 2;
+    const uint32_t nSavedSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(pItem));
+    const uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem);
+    const int nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
+    const int nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pItem, UNITSTAT_maxdurability, 0);
+    int nNewDurability = 2 * nDurability;
     if (nNewDurability >= 0xff) {
       nNewDurability = 0xff;
     }
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, nNewDurability, 0);
-    int nNewMaxDurability = nMaxDurability * 2;
+    int nNewMaxDurability = 2 * nMaxDurability;
     if (nNewMaxDurability >= 0xff) {
       nNewMaxDurability = 0xff;
     }
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_maxdurability, nNewMaxDurability, 0);
-    D2SetsTxt* pDVar2 = D2Common::ITEMS::Items::sgptDataTable->pTxtSets;
-    uint32_t nSetCount = 0;
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtSetsSize > 0) {
-      D2SetsTxt* pSet = pDVar2;
-      do {
-        if ((uint16_t)pSet->version >= 100) {
-          break;
-        }
-
-        nSetCount++;
-        pSet++;
-      } while ((int)nSetCount < D2Common::ITEMS::Items::sgptDataTable->nTxtSetsSize);
-    }
-
-    pDVar4 = D2Common::ITEMS::Items::GetItemSeed(pItem);
-    nStartSetIdx = D2_SeedRollLimited(pDVar4, nSetCount);
-    DWORD DStack_14 = -1;
-    int nSetTry = 0;
-    if ((int)nSetCount > 0) {
-      do {
-        nSetIdx = (nSetTry + nStartSetIdx) % nSetCount;
-        if ((uint16_t)pDVar2[nSetIdx].version < 100 || 99 < wItemVersion) {
-          nSetItemIdx = 0;
-          if (pDVar2[nSetIdx].nTxtSetItemsCount > 0) {
-            ppDVar5 = pDVar2[nSetIdx].pTxtSetItems;
-            do {
-              if (pDVar1->dwCode == (*ppDVar5)->dwItemCode) {
-                DStack_14 = (DWORD)pDVar2[nSetIdx].pTxtSetItems[nSetItemIdx]->nId;
-                break;
-              }
-
-              nSetItemIdx++;
-              ppDVar5++;
-            } while (nSetItemIdx < pDVar2[nSetIdx].nTxtSetItemsCount);
-          }
-        }
-
-        nSetTry++;
-      } while (nSetTry < (int)nSetCount);
-
-      if (DStack_14 != -1) {
-        D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pItem, DStack_14);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(4, nullptr, pItem, nullptr, 0, 0);
-        return 1;
+    D2SetsTxt* pSetsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSets;
+    int nSet = 0;
+    for (; nSet < D2Common::ITEMS::Items::sgptDataTable->nTxtSetsSize; nSet++) {
+      if ((uint16_t)pSetsTxt[nSet].version >= 100) {
+        break;
       }
     }
 
-    pDVar4 = D2Common::ITEMS::Items::GetItemSeed(pItem);
-    D2Common::Seed::InitSeed_Param_666(pDVar4, nInitSeed);
+    const int nSetCount = nSet;
+
+    const uint32_t nStartSet = D2_SeedRollLimited(D2Common::ITEMS::Items::GetItemSeed(pItem), nSetCount);
+    int nFileIndex = -1;
+    for (nSet = 0; nSet < nSetCount; nSet++) {
+      D2SetsTxt* pSet = &pSetsTxt[(nSet + nStartSet) % nSetCount];
+      if ((uint16_t)pSet->version < 100 || wItemVersion >= 100) {
+        for (int nSetItem = 0; nSetItem < pSet->nTxtSetItemsCount; nSetItem++) {
+          if (pItemsTxt->dwCode == pSet->pTxtSetItems[nSetItem]->dwItemCode) {
+            nFileIndex = pSet->pTxtSetItems[nSetItem]->nId;
+            break;
+          }
+        }
+      }
+    }
+
+    if (nFileIndex != -1) {
+      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pItem, nFileIndex);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
+      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(4, nullptr, pItem, nullptr, 0, 0);
+      return 1;
+    }
+
+    D2Common::Seed::InitSeed_Param_666(D2Common::ITEMS::Items::GetItemSeed(pItem), nSavedSeed);
     return 0;
 }
 

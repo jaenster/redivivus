@@ -176,6 +176,9 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Game/Ai/AiGeneral.inline.h"
+#include "Source/D2Game/Monster/MonsterMode.inline.h"
+#include "Source/D2Game/Monster/MonsterRegion.inline.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Seed.inline.h"
@@ -1800,64 +1803,29 @@ uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // Called every frame by MONSTER_EndOfFrameAiDispatch for active monsters
 // 1.14d mac: 001a5023
 void __fastcall MONSTERAI_ExecuteAiFunction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    int nClassId;
-    BOOL bNoTarget;
-    uint32_t nTargetResult;
-    BOOL bIsBadCode;
-    D2AiParamStrc pAiParam;
-    pAiParam.fpAiFunction = 0;
-    pAiParam.pTarget = 0;
-    pAiParam.field_0xC = 0;
-    pAiParam.nVelocity = 0;
-    pAiParam.nDistanceToTarget = 0;
-    pAiParam.bEngagedInCombat = 0;
-    D2AiGeneralStrc* pMonsterAiGeneralValue;
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
-      pMonsterAiGeneralValue = 0;
-    } else {
-      pMonsterAiGeneralValue = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiParamStrc aiParam;
+    memset(&aiParam, 0, sizeof(aiParam));
+    aiParam.pMonsterAiGeneral = Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit);
+    aiParam.pMonStats = MonsterMode::GetMonStatsTxtFromUnitInline(pUnit);
+    aiParam.pMonStats2 = MonsterRegion::GetMonStats2TxtFromUnitInline(pUnit);
+    if (!aiParam.pMonStats || !aiParam.pMonStats2) {
+      return;
+    }
+    if (CheckStunnedOpenDoorAndParent(pGame, pUnit, &aiParam)) {
+      return;
+    }
+    if (AiDecideTarget(pGame, pUnit, &aiParam)) {
+      return;
+    }
+    if (DistanceAndCollisionChecks(pGame, pUnit, &aiParam)) {
+      return;
+    }
+    if (IsBadCodePtr((FARPROC)aiParam.pMonsterAiGeneral->fpFunction)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
+      exit(-1);
     }
 
-    pAiParam.pMonsterAiGeneral = pMonsterAiGeneralValue;
-    D2MonStatsTxt* pMonStatsValue;
-    if (!pUnit || (nClassId = pUnit->nClassId , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      pMonStatsValue = 0;
-    } else {
-      pMonStatsValue = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
-    }
-
-    pAiParam.pMonStats = pMonStatsValue;
-    if (pUnit) {
-      nClassId = pUnit->nClassId;
-      if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        nClassId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-        if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-          pAiParam.pMonStats2 = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nClassId;
-          goto run_ai_pipeline;
-        }
-      }
-    }
-
-    pAiParam.pMonStats2 = 0;
-    run_ai_pipeline:
-    if (pAiParam.pMonStats && pAiParam.pMonStats2) {
-      bNoTarget = CheckStunnedOpenDoorAndParent(pGame, pUnit, &pAiParam);
-      if (!bNoTarget) {
-        nTargetResult = AiDecideTarget(pGame, pUnit, &pAiParam);
-        if (!nTargetResult) {
-          bNoTarget = DistanceAndCollisionChecks(pGame, pUnit, &pAiParam);
-          if (!bNoTarget) {
-            /* FARPROC lpfn for IsBadCodePtr */ bIsBadCode = IsBadCodePtr((FARPROC)pAiParam.pMonsterAiGeneral->fpFunction);
-            if (bIsBadCode) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
-              exit(-1);
-            }
-
-            pAiParam.pMonsterAiGeneral->fpFunction(pGame, pUnit, &pAiParam);
-          }
-        }
-      }
-    }
+    aiParam.pMonsterAiGeneral->fpFunction(pGame, pUnit, &aiParam);
 }
 
 void __fastcall AI_Fn1_None_Unref_005b72a0(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {

@@ -1255,151 +1255,102 @@ void __fastcall GetTombStoneTileCoords(D2RoomExStrc * pRoomEx, D2CoordStrc * * p
 // Initializes the tile data for a preset-area (LvlPrest) DRLG room. Allocates the room tile grid, reads Animate/FillBlanks/KillEdge flags from the LvlPrest txt row, and computes KillEdgeX/Y when the room sits on the map border. For Burial-Grounds-style presets (nLevelPrest 1 or 0x6c) builds two scratch grids. Two passes over the floor layers, wall layers and the cell grid: first DRLGROOMTILE_CountTilesFromGrid/CountWallTilesFromGrid (plus anim counts) to size the arrays, then AllocTileDataArrays, then InitRoomTiles to populate them. Allocates anim tiles if Animate set, fixes up the room's max wall/floor/roof tile counts, and builds the room coordinate list (BuildRoomCoordList if Logicals else AllocDrlgCoordList). Special-cases level 0x11 (Burial Grounds world points). Side effects: heavy server-pool allocation, fully populates pRoomEx tile/collision data. Server-side D2Common DRLG preset rooms.
 // 1.14d mac: 0015f7e6
 void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
-    uint32_t _bKillEdgeX;
-    uint32_t _bKillEdgeY;
-    int _bIsFillBlanks;
-    int _bFillBlanks;
-    bool bFillBlanks;
-    bool bIsFillBlanks;
-    bool bKillEdgeX;
-    bool bKillEdgeY;
-    int gridCells1[1024];
-    int rowOffsets1[256];
-    int gridCells2[1024];
-    int rowOffsets2[256];
-    D2DrlgGridStrc pGrid;
-    D2DrlgGridStrc pOtherGrid;
-    DRLGROOMEX_InitializePresetRoom_Slotm10 uSlot10;
-    D2DrlgGridStrc* pGridIter;
     RoomTile::DRLGROOMTILE_AllocRoomTileGrid(pRoomEx);
+
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
-    D2DrlgPresetRoomStrc* pDrlgRoomExDataPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
-    D2DrlgMapStrc* pMap = pDrlgRoomExDataPreset->pMap;
-    D2LvlPrestTxt* pPresetTxt = pMap->pTxtLevelPrest;
-    int nAnimate = pPresetTxt->Animate;
-    int nFillBlanks = pPresetTxt->FillBlanks;
-    _bKillEdgeX = 0;
-    _bKillEdgeY = 0;
-    D2DrlgPresetRoomStrc* pPresetRoom = pDrlgRoomExDataPreset;
-    if (pPresetTxt->KillEdge) {
-      _bKillEdgeX = (uint32_t)(pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x == pMap->nSizeX + pMap->nRealOffsetX);
-      _bKillEdgeY = (uint32_t)(pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y == pMap->nSizeY + pMap->nRealOffsetY);
-      pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
+    D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
+    D2DrlgMapStrc* pMap = pPresetRoom->pMap;
+    const int bAnimate = pMap->pTxtLevelPrest->Animate;
+    const int bFillBlanks = pMap->pTxtLevelPrest->FillBlanks;
+
+    int bKillEdgeX = 0;
+    int bKillEdgeY = 0;
+    if (pMap->pTxtLevelPrest->KillEdge) {
+      bKillEdgeX = pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.WorldSize.x == pMap->nRealOffsetX + pMap->nSizeX;
+      bKillEdgeY = pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y == pMap->nRealOffsetY + pMap->nSizeY;
     }
 
-    BOOL bIsBurialGrounds = 0;
-    switch (pPresetRoom->nLevelPrest) {
-      case 1:
-        case 0x6c:
-          {
-            bIsBurialGrounds = 1;
-            DrlgGrid::FillGrid(&pGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, gridCells2, rowOffsets1);
-            DrlgGrid::FillGrid(&pOtherGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, gridCells1, rowOffsets2);
-            pPresetRoom = pDrlgRoomExDataPreset;
-            break;
-          }
+    D2DrlgGridStrc tTileTypeGrid;
+    D2DrlgGridStrc tTileInfoGrid;
+    int aTileTypeCells[1024];
+    int aTileTypeRows[256];
+    int aTileInfoCells[1024];
+    int aTileInfoRows[256];
+    int bTownOrGraveyard = 0;
+    switch (pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest) {
+      case LVLPREST_ACT_1_TOWN_1:
+      case LVLPREST_ACT_1_GRAVEYARD:
+        bTownOrGraveyard = 1;
+        DrlgGrid::FillGrid(&tTileTypeGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, aTileTypeCells, aTileTypeRows);
+        DrlgGrid::FillGrid(&tTileInfoGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1, aTileInfoCells, aTileInfoRows);
+        break;
     }
 
-    D2DrlgFileStrc* pDrlgFile = pPresetRoom->pMap->pDrlgFile;
-    int nWallLayers = pDrlgFile->nWallLayers;
-    int nFloorLayers = pDrlgFile->nFloorLayers;
-    if (nFloorLayers > 0) {
-      int nGridIter2 = 0x0;
-      do {
-        if (!nGridIter2 && nFillBlanks) {
-          _bIsFillBlanks = 1;
-        } else {
-          _bIsFillBlanks = 0;
-        }
+    const int nWallLayers = pPresetRoom->pMap->pDrlgFile->nWallLayers;
+    const int nFloorLayers = pPresetRoom->pMap->pDrlgFile->nFloorLayers;
 
-        uSlot10.pCurrentGrid = pPresetRoom->pFloorGrid + nGridIter2;
-        RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, uSlot10.pCurrentGrid, _bIsFillBlanks, _bKillEdgeX, _bKillEdgeY);
-        if (nAnimate) {
-          DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, uSlot10.pCurrentGrid, nullptr, 0, _bKillEdgeX, _bKillEdgeY);
-        }
-
-        nGridIter2++;
-        pPresetRoom = pDrlgRoomExDataPreset;
-      } while (nGridIter2 < nFloorLayers);
-    }
-    if (nWallLayers > 0) {
-      pGridIter = pPresetRoom->pWallGrid;
-      uSlot10.nWallLayersLeft = nWallLayers;
-      do {
-        RoomTile::DRLGROOMTILE_CountWallTilesFromGrid(pRoomEx, pGridIter, pGridIter + 4, _bKillEdgeX, _bKillEdgeY);
-        RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, pGridIter, 0, _bKillEdgeX, _bKillEdgeY);
-        if (nAnimate) {
-          DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, pGridIter, pGridIter + 4, 0, _bKillEdgeX, _bKillEdgeY);
-        }
-
-        pGridIter++;
-        uSlot10.nWallLayersLeft--;
-      } while (uSlot10.nWallLayersLeft);
-
-      uSlot10.nWallLayersLeft = 0;
-      pPresetRoom = pDrlgRoomExDataPreset;
+    for (int i = 0; i < nFloorLayers; ++i) {
+      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pFloorGrid[i], i == 0 && bFillBlanks, bKillEdgeX, bKillEdgeY);
+      if (bAnimate) {
+        DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pFloorGrid[i], nullptr, 0, bKillEdgeX, bKillEdgeY);
+      }
     }
 
-    RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, 0, _bKillEdgeX, _bKillEdgeY);
-    if (nAnimate) {
-      DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pDrlgRoomExDataPreset->pCellGrid, nullptr, 0xd, _bKillEdgeX, _bKillEdgeY);
+    for (int i = 0; i < nWallLayers; ++i) {
+      RoomTile::DRLGROOMTILE_CountWallTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], bKillEdgeX, bKillEdgeY);
+      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], 0, bKillEdgeX, bKillEdgeY);
+      if (bAnimate) {
+        DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], 0, bKillEdgeX, bKillEdgeY);
+      }
     }
-    if (bIsBurialGrounds) {
-      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pOtherGrid, 0, _bKillEdgeX, _bKillEdgeY);
+
+    RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, 0, bKillEdgeX, bKillEdgeY);
+    if (bAnimate) {
+      DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, nullptr, 0xd, bKillEdgeX, bKillEdgeY);
+    }
+
+    if (bTownOrGraveyard) {
+      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &tTileInfoGrid, 0, bKillEdgeX, bKillEdgeY);
     }
 
     RoomTile::DRLGROOMTILE_AllocTileDataArrays(pRoomEx);
-    int nGridIter = 0x0;
-    if (nFloorLayers > 0) {
-      do {
-        if (!nGridIter && nFillBlanks) {
-          _bFillBlanks = 1;
-        } else {
-          _bFillBlanks = 0;
-        }
 
-        RoomTile::InitRoomTiles(pRoomEx, pDrlgRoomExDataPreset->pFloorGrid + nGridIter, nullptr, _bFillBlanks, _bKillEdgeX, _bKillEdgeY);
-        nGridIter++;
-      } while (nGridIter < nFloorLayers);
-    }
-    if (nWallLayers > 0) {
-      pGridIter = pDrlgRoomExDataPreset->pWallGrid;
-      nFillBlanks = nWallLayers;
-      do {
-        RoomTile::InitRoomTiles(pRoomEx, pGridIter, pGridIter + 4, 0, _bKillEdgeX, _bKillEdgeY);
-        pGridIter++;
-        nFillBlanks--;
-      } while (nFillBlanks);
+    for (int i = 0; i < nFloorLayers; ++i) {
+      RoomTile::InitRoomTiles(pRoomEx, &pPresetRoom->pFloorGrid[i], nullptr, i == 0 && bFillBlanks, bKillEdgeX, bKillEdgeY);
     }
 
-    RoomTile::InitRoomTiles(pRoomEx, &pDrlgRoomExDataPreset->pCellGrid, nullptr, 0, _bKillEdgeX, _bKillEdgeY);
-    if (bIsBurialGrounds) {
-      RoomTile::InitRoomTiles(pRoomEx, &pOtherGrid, &pGrid, 0, _bKillEdgeX, _bKillEdgeY);
+    for (int i = 0; i < nWallLayers; ++i) {
+      RoomTile::InitRoomTiles(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], 0, bKillEdgeX, bKillEdgeY);
     }
 
-    pPresetRoom = pDrlgRoomExDataPreset;
-    if (nAnimate) {
-      DrlgAnim::DRLGROOMTILE_AllocAnimTiles(pRoomEx, pDrlgRoomExDataPreset->pMap->pTxtLevelPrest->nFrameStep, pDrlgRoomExDataPreset->pWallGrid, nWallLayers, pDrlgRoomExDataPreset->pFloorGrid, nFloorLayers, &pDrlgRoomExDataPreset->pCellGrid);
+    RoomTile::InitRoomTiles(pRoomEx, &pPresetRoom->pCellGrid, nullptr, 0, bKillEdgeX, bKillEdgeY);
+    if (bTownOrGraveyard) {
+      RoomTile::InitRoomTiles(pRoomEx, &tTileInfoGrid, &tTileTypeGrid, 0, bKillEdgeX, bKillEdgeY);
+    }
+
+    if (bAnimate) {
+      DrlgAnim::DRLGROOMTILE_AllocAnimTiles(pRoomEx, pPresetRoom->pMap->pTxtLevelPrest->nFrameStep, pPresetRoom->pWallGrid, nWallLayers, pPresetRoom->pFloorGrid, nFloorLayers, &pPresetRoom->pCellGrid);
     }
 
     D2DrlgTileGridStrc* pRoomTiles = pRoomEx->pRoomTiles;
     pRoomTiles->sRoomTiles.nWallTilesCount = pRoomTiles->nWalls;
     pRoomTiles->sRoomTiles.nFloorTilesCount = pRoomTiles->nFloors;
     pRoomTiles->sRoomTiles.nRoofTilesCount = pRoomTiles->nShadows;
+
     if (pPresetRoom->pMap->pTxtLevelPrest->Logicals) {
       DrlgLogic::DRLGLOGIC_BuildRoomCoordList(pRoomEx, pPresetRoom->pOrientationGrid, pPresetRoom->pFloorGrid, pPresetRoom->pWallGrid);
     } else {
       DrlgLogic::AllocDrlgCoordList(pRoomEx);
     }
-    if (bIsBurialGrounds) {
-      DrlgGrid::ResetGrid(&pGrid);
-      DrlgGrid::ResetGrid(&pOtherGrid);
-    }
-    if (pRoomEx->pLevel->eD2LevelId != 0x11) {
-      return;
+
+    if (bTownOrGraveyard) {
+      DrlgGrid::ResetGrid(&tTileTypeGrid);
+      DrlgGrid::ResetGrid(&tTileInfoGrid);
     }
 
-    DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds(pMemory, pRoomEx);
+    if (pRoomEx->pLevel->eD2LevelId == LEVEL_BurialGrounds) {
+      DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds(pMemory, pRoomEx);
+    }
 }
 
 // DRLGPRESET_InitDrlgMapPopLocations
@@ -1549,7 +1500,7 @@ static inline BOOL DRLGPRESET_IsTileInsideCoords(D2DrlgCoordsStrc * pCoords, D2R
 
 // Already documented — existing description is accurate and meaningful.
 // 1.14d mac: 00160da8
-static void __stdcall DRLGPRESET_UpdatePopTiles(int nTickCount, D2RoomExStrc * pRoomEx, D2DrlgCoordsStrc * pPopLocation, uint32_t nMatchTileLibIndex, uint32_t bFadeIn) {
+static void __stdcall DRLGPRESET_UpdatePopTiles(D2RoomExStrc * pRoomEx, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
     if (!pRoomEx->pRoomTiles) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 2619);
       exit(-1);
@@ -1629,15 +1580,15 @@ void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL 
         for (j = 0; j < pNearMap->nPops; ++j) {
           nOrientation = pNearMap->pPopsOrientation[j];
           if ((pNearMap != pDrlgMap || pNearMap->pPopsIndex[j] != nPopIndex) && nOrientation) {
-            DRLGPRESET_UpdatePopTiles(nTick, pNearRoomEx, (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], pNearMap->pPopsSubIndex[j], 1);
+            DRLGPRESET_UpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nTick, 1);
             bUpdate = TRUE;
           }
           if (pNearMap == pDrlgMap && pNearMap->pPopsIndex[j] == nPopIndex) {
             if (!nOrientation) {
-              DRLGPRESET_UpdatePopTiles(nTick, pNearRoomEx, (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], pNearMap->pPopsSubIndex[j], 0);
+              DRLGPRESET_UpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nTick, 0);
               bUpdate = TRUE;
             } else if (bOtherRoom) {
-              DRLGPRESET_UpdatePopTiles(nOrientation, pNearRoomEx, (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], pNearMap->pPopsSubIndex[j], 0);
+              DRLGPRESET_UpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nOrientation, 0);
               bUpdate = TRUE;
             }
           }
@@ -2060,100 +2011,70 @@ static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2Drl
 // Returns last allocated RoomEx (or NULL).
 // 1.14d mac: 0015fe70
 D2RoomExStrc * __fastcall BuildArea(D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pDrlgMap, int32_t nFlags, BOOL bSingleRoom) {
-    D2DrlgPresetRoomStrc* pDVar1;
-    int xRemaining;
-    int nCellFlags;
-    int nMapGridFlags;
-    int y;
-    int yEnd;
-    int x;
     int gridCellBuf[1024];
     int gridLinkBuf[256];
     D2DrlgGridStrc tmpGrid;
-    D2DrlgLevelStrc* pLevelSaved;
-    int nChunkWidth;
-    int nChunkHeight;
-    int nChunkOffsetX;
-    int nChunkOffsetY;
-    int nXRemaining;
-    int nGridRow;
+
+    const int nGridWidth = pDrlgMap->nSizeX / 8 + 1;
+    const int nGridHeight = pDrlgMap->nSizeY / 8 + 1;
     if (pDrlgMap->pTxtLevelPrest->Outdoors) {
       nFlags |= 0x80000;
     }
 
-    DrlgGrid::FillGrid(&tmpGrid, pDrlgMap->nSizeX / 8 + 1, pDrlgMap->nSizeY / 8 + 1, gridCellBuf, gridLinkBuf);
+    DrlgGrid::FillGrid(&tmpGrid, nGridWidth, nGridHeight, gridCellBuf, gridLinkBuf);
     DRLGPRESET_BuildPresetArea(pDrlgMap, pLevel, &tmpGrid, nFlags, bSingleRoom);
-    int dt1Mask = pDrlgMap->pTxtLevelPrest->Dt1Mask;
-    D2RoomExStrc* pLastRoomEx = 0;
+
+    const int nDT1Mask = pDrlgMap->pTxtLevelPrest->Dt1Mask;
+    D2RoomExStrc* pLastRoomEx = nullptr;
     if (bSingleRoom) {
-      uint32_t nGridFlags = DrlgGrid::GetGridFlags(&tmpGrid, 0, 0);
+      const uint32_t nGridFlags = DrlgGrid::GetGridFlags(&tmpGrid, 0, 0);
       D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 2);
+      pRoomEx->nDT1Mask = nDT1Mask;
       pRoomEx->eRoomExFlags |= nGridFlags;
-      pRoomEx->nDT1Mask = dt1Mask;
       pRoomEx->sCoords.WorldPosition.x = pDrlgMap->nRealOffsetX;
       pRoomEx->sCoords.WorldPosition.y = pDrlgMap->nRealOffsetY;
       pRoomEx->sCoords.WorldSize.x = pDrlgMap->nSizeX;
       pRoomEx->sCoords.WorldSize.y = pDrlgMap->nSizeY;
-      pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
-      pDVar1->pMap = pDrlgMap;
-      pDVar1->nLevelPrest = pDrlgMap->pTxtLevelPrest->Def;
-      pDVar1->nFlags = 1;
-      pDVar1->pMazeGrid = 0;
+
+      D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
+      pPresetRoom->pMap = pDrlgMap;
+      pPresetRoom->nLevelPrest = pDrlgMap->pTxtLevelPrest->Def;
+      pPresetRoom->nFlags = 1;
+      pPresetRoom->pMazeGrid = nullptr;
       if (!pDrlgMap->pTxtLevelPrest->Populate) {
         pRoomEx->eRoomExFlags |= 0x800000;
       }
 
       DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
-      DrlgGrid::ResetGrid(&tmpGrid);
-      return pRoomEx;
-    }
+      pLastRoomEx = pRoomEx;
+    } else {
+      const int nXEnd = pDrlgMap->nSizeX + pDrlgMap->nRealOffsetX;
+      const int nYEnd = pDrlgMap->nRealOffsetY + pDrlgMap->nSizeY;
+      D2DrlgCoordStrc sTileCoord = { 0, 0, 0, 0 };
+      for (int nY = pDrlgMap->nRealOffsetY, nGridY = 0; nY < nYEnd; nY += 8, ++nGridY) {
+        for (int nX = pDrlgMap->nRealOffsetX, nGridX = 0; nX < nXEnd; nX += 8, ++nGridX) {
+          const int nDeltaToEndX = nXEnd - nX;
+          const int nDeltaToEndY = nYEnd - nY;
+          sTileCoord.nPosX = nX;
+          sTileCoord.nPosY = nY;
+          if (nDeltaToEndX < 8) {
+            sTileCoord.nWidth = nDeltaToEndX;
+          } else {
+            sTileCoord.nWidth = 8;
+          }
 
-    int xEnd;
-    y = pDrlgMap->nRealOffsetY;
-    xEnd = pDrlgMap->nSizeX + pDrlgMap->nRealOffsetX;
-    yEnd = pDrlgMap->nSizeY + y;
-    D2DrlgCoordStrc sTileCoord = {0};
-    nGridRow = 0;
-    if (y < yEnd) {
-      bSingleRoom = yEnd - y;
-      do {
-        x = pDrlgMap->nRealOffsetX;
-        nFlags = 0;
-        if (x < xEnd) {
-          xRemaining = xEnd - x;
-          sTileCoord.nPosY = y;
-          do {
-            sTileCoord.nWidth = xRemaining;
-            if (7 < xRemaining) {
-              sTileCoord.nWidth = 8;
-            }
+          sTileCoord.nHeight = nDeltaToEndY;
+          if (nDeltaToEndY >= 8) {
+            sTileCoord.nHeight = 8;
+          }
 
-            sTileCoord.nHeight = bSingleRoom;
-            if (7 < bSingleRoom) {
-              sTileCoord.nHeight = 8;
-            }
-
-            sTileCoord.nPosX = x;
-            nCellFlags = DrlgGrid::GetGridFlags(&tmpGrid, nFlags, nGridRow);
-            if (pDrlgMap->pVertices) {
-              nMapGridFlags = DrlgGrid::GetGridFlags(&pDrlgMap->pMapGrid, nFlags, nGridRow);
-            } else {
-              nMapGridFlags = 0;
-            }
-            if (sTileCoord.nWidth && sTileCoord.nHeight) {
-              pLastRoomEx = DRLGROOMEX_AllocRoomExTypePreset(pLevel, pDrlgMap, &sTileCoord, dt1Mask, nCellFlags, 0, (D2DrlgMapStrc*)nMapGridFlags);
-            }
-
-            xRemaining += -8;
-            nFlags++;
-            x += 8;
-          } while (x < xEnd);
+          const int nCellFlags = DrlgGrid::GetGridFlags(&tmpGrid, nGridX, nGridY);
+          const int nMapGridFlags = pDrlgMap->pVertices ? DrlgGrid::GetGridFlags(&pDrlgMap->pMapGrid, nGridX, nGridY) : 0;
+          if (sTileCoord.nWidth && sTileCoord.nHeight) {
+            pLastRoomEx = DRLGROOMEX_AllocRoomExTypePreset(pLevel, pDrlgMap, &sTileCoord, nDT1Mask, nCellFlags, 0, (D2DrlgMapStrc*)nMapGridFlags);
+          }
         }
-
-        bSingleRoom += -8;
-        nGridRow++;
-        y += 8;
-      } while (y < yEnd);
+      }
     }
 
     DrlgGrid::ResetGrid(&tmpGrid);

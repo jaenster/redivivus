@@ -16,23 +16,15 @@ static_assert(sizeof(void*) != 4 || sizeof(D2DrlgPathNodeStrc) == 0x38, "D2DrlgP
 
 // Direction from a point to one of its 8 neighbours, laid out [dy + 1][dx + 1]; -1 at the centre.
 
-static int gPathDirectionOffsetsX[16] = {
-    0x1,
-    0x0,
-    0x1,
-    0x1,
-    0x0,
-    0x1,
-    -0x1,
-    0x1,
-    -0x1,
-    0x0,
-    -0x1,
-    -0x1,
-    0x0,
-    -0x1,
-    0x1,
-    -0x1
+static POINT gPathDirectionOffsetsX[8] = {
+    { 0x1, 0x0 },
+    { 0x1, 0x1 },
+    { 0x0, 0x1 },
+    { -0x1, 0x1 },
+    { -0x1, 0x0 },
+    { -0x1, -0x1 },
+    { 0x0, -0x1 },
+    { 0x1, -0x1 }
 }; D2_STATIC_GUARD(gPathDirectionOffsetsX, "gPathDirectionOffsetsX");
 
 
@@ -331,43 +323,31 @@ int32_t __stdcall DRLGPATH_GetWeightedDistancePacked(uint32_t nPackedPos1, uint3
 
 // Given a triplet of candidate directions (from GetPathDirectionTriplet), checks each against collision and returns the first non-blocked direction. Used by path smoothing and movement.
 // 1.14d mac: 001815fb
-static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(uint32_t nPackedPos, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
-    int32_t iVar2;
-    int32_t iVar3;
-    eCollisionFlags eCollisionFlag;
-    D2RoomStrc* pRoom;
-    D2UnitStrc* pDVar1 = pPathTypeArg->pDynamicPath->pOwner;
-    if (!pDVar1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
-      exit(-1);
-    }
-    if (!(pDVar1->eUnitType == UNIT_PLAYER || pDVar1 && pDVar1->eUnitType == UNIT_MONSTER)) {
+static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
+    if (!(Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
 
-    eD2CollisionShapeType nType;
-    iVar3 = pPathTypeArg->nCollisionMask;
-    pRoom = pPathTypeArg->pRoom;
-    nType = pPathTypeArg->nCollisionPattern;
-    iVar2 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)((short int)gPathDirectionOffsetsX[*pnDirTriplet * 2] + (short int)nPackedPos), (uint32_t)(uint16_t)((short int)gPathDirectionOffsetsX[*pnDirTriplet * 2 + 1] + *(uint16_t*)((char*)&nPackedPos + 2)), nType, iVar3);
-    if (!iVar2) {
-      *pnChosenDir = *pnDirTriplet;
+    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
+    const int nCollisionMask = pPathTypeArg->nCollisionMask;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y), nCollisionPattern, nCollisionMask)) {
+      *pnChosenDir = pnDirTriplet[0];
       return 1;
     }
 
-    iVar2 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)((short int)gPathDirectionOffsetsX[pnDirTriplet[1] * 2] + (short int)nPackedPos), (uint32_t)(uint16_t)((short int)gPathDirectionOffsetsX[pnDirTriplet[1] * 2 + 1] + *(uint16_t*)((char*)&nPackedPos + 2)), nType, iVar3);
-    if (!iVar2) {
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y), nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[1];
       return 1;
     }
+
     if (pnDirTriplet[2] == 0xff) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c);
       exit(-1);
     }
 
-    iVar3 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)((short int)gPathDirectionOffsetsX[pnDirTriplet[2] * 2] + (short int)nPackedPos), (uint32_t)(uint16_t)((short int)gPathDirectionOffsetsX[pnDirTriplet[2] * 2 + 1] + *(uint16_t*)((char*)&nPackedPos + 2)), nType, iVar3);
-    if (!iVar3) {
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y), nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[2];
       return 1;
     }
@@ -444,166 +424,109 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
 
 // Performs a Bresenham line raycast between two packed positions, checking collision at each step. Handles all octant cases (X-major, Y-major, diagonal). Returns 0 if blocked, 1 if path is clear.
 // 1.14d mac: 00181dfb
-static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(uint32_t nPackedSrc, D2PathPointStrc * pnPackedDst, D2DynamicPathStrc * pPathArg) {
-    int32_t iVar1;
-    D2PathPointStrc sDst;
-    uint32_t nPackedPrev;
-    eCollisionFlags eCollisionFlag;
-    uint32_t nPackedPrevDiag = nPackedSrc;
-    D2RoomStrc* pRoom = pPathArg->pRoom;
-    int32_t nUnitWidth = pPathArg->nCollisionPattern;
-    int32_t eCollisionFlag_00 = pPathArg->nMoveTestCollisionMask;
-    uint32_t nPackedDst = *pnPackedDst;
-    int nDeltaX = (uint16_t)nPackedDst - (uint16_t)nPackedSrc;
-    int nDeltaY = (nPackedDst >> 0x10) - (nPackedSrc >> 0x10);
-    uint32_t nPackedCur = nPackedSrc;
-    int nStepsX = nDeltaX;
-    if (nDeltaX < 0) {
-      nStepsX = -nDeltaX;
-    }
+static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
+    D2RoomStrc* pRoom = pDynamicPath->pRoom;
+    eD2CollisionShapeType nCollisionPattern = pDynamicPath->nCollisionPattern;
+    int32_t nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
+    const D2PathPointStrc tTargetPoint = *pTargetPos;
+    D2PathPointStrc tLastFree = tStartCoord;
+    D2PathPointStrc tCurPoint = tStartCoord;
+    const int nDeltaX = tTargetPoint.nX - tStartCoord.nX;
+    const int nDeltaY = tTargetPoint.nY - tStartCoord.nY;
+    const int nPointsX = (nDeltaX < 0 ? -nDeltaX : nDeltaX) + 1;
+    const int nPointsY = (nDeltaY < 0 ? -nDeltaY : nDeltaY) + 1;
+    int nStepX;
+    int nStepY;
 
-    nStepsX++;
-    int nStepsY = nDeltaY;
-    if (nDeltaY < 0) {
-      nStepsY = -nDeltaY;
-    }
-
-    nStepsY++;
-    uint16_t nCurY = (uint16_t)(nPackedSrc >> 0x10);
-    uint16_t nCurX = (uint16_t)nPackedSrc;
-    sDst.nX = (uint16_t)nPackedDst;
-    uint16_t nDstY = (uint16_t)(nPackedDst >> 0x10);
-    uint16_t nIterCoord = nDstY;
-    if (nStepsX > nStepsY) {
-      if (!nDeltaX) {
-        if (nCurY != nDstY) {
-          while (true) {
-            nPackedPrev = nPackedCur;
-            nCurY = nCurY + (uint16_t)(nDeltaY >= 0) * 2 - 1;
-            nPackedCur = (uint32_t)((uint32_t)(uint16_t)nCurY << 16 | (uint32_t)(uint16_t)(short int)nPackedCur);
-            iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)nPackedSrc, (uint32_t)nCurY, nUnitWidth, eCollisionFlag_00);
-            if (iVar1) {
-              break;
-            }
-            if (nCurY == nDstY) {
-              return 1;
-            }
+    if (nPointsX > nPointsY) {
+      if (nDeltaX == 0) {
+        nStepY = nDeltaY >= 0 ? 1 : -1;
+        while (tLastFree.nY != tTargetPoint.nY) {
+          tCurPoint.nY += nStepY;
+          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tStartCoord.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+            *pTargetPos = tLastFree;
+            return 0;
           }
+          tLastFree = tCurPoint;
+        }
+        return 1;
+      }
 
-          *pnPackedDst = nPackedPrev;
+      nStepX = nDeltaX >= 0 ? 1 : -1;
+      nStepY = nDeltaY >= 0 ? 1 : -1;
+      int nError = nPointsY;
+      while (tLastFree.nX != tTargetPoint.nX) {
+        tCurPoint.nX += nStepX;
+        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+          *pTargetPos = tLastFree;
           return 0;
         }
-      } else {
-        nDstY = (uint16_t)(nDeltaX >= 0) * 2 - 1;
-        *(uint16_t*)(char*)&nPackedSrc = (uint16_t)(nDeltaY >= 0) * 2 - 1;
-        nDeltaX = nStepsY;
-        if (nCurX != sDst.nX) {
-          do {
-            nPackedPrev = nPackedCur;
-            nIterCoord = (short int)nPackedCur + nDstY;
-            nPackedCur = (uint32_t)((uint32_t)(uint16_t)((uint32_t)nPackedCur >> 16) << 16 | (uint32_t)(uint16_t)nIterCoord);
-            iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)nIterCoord, (uint32_t)nCurY, nUnitWidth, eCollisionFlag_00);
-            if (iVar1) {
-              *pnPackedDst = nPackedPrev;
+        nError += nPointsY;
+        if (nError >= nPointsX) {
+          nError -= nPointsX;
+          tCurPoint.nY += nStepY;
+          if (nError > 0) {
+            if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+              *pTargetPos = tLastFree;
               return 0;
             }
-
-            nDeltaX += nStepsY;
-            if (nDeltaX >= nStepsX) {
-              nCurY += (short int)nPackedSrc;
-              nDeltaX -= nStepsX;
-              nPackedCur = (uint32_t)((uint32_t)(uint16_t)nCurY << 16 | (uint32_t)(uint16_t)nIterCoord);
-              if (nDeltaX > 0) {
-                iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)nIterCoord, (uint32_t)nCurY, nUnitWidth, eCollisionFlag_00);
-                if (iVar1) {
-                  *pnPackedDst = nPackedPrev;
-                  return 0;
-                }
-              }
-            }
-            if ((uint16_t)nPackedCur == sDst.nX) {
-              return 1;
-            }
-          } while (true);
-        }
-      }
-    } else {
-      bool bNotAtDst;
-      if (nStepsY <= nStepsX) {
-        *(uint16_t*)(char*)&nPackedSrc = (uint16_t)(nDeltaY >= 0) * 2 - 1;
-        do {
-          nPackedPrev = nPackedPrevDiag;
-          if (nCurX == sDst.nX) {
-            return 1;
           }
-
-          nIterCoord = (short int)(nPackedPrev >> 0x10) + (short int)nPackedSrc;
-          nCurX = (short int)nPackedPrev + (uint16_t)(nDeltaX >= 0) * 2 - 1;
-          nPackedCur = (uint32_t)((uint32_t)(uint16_t)nIterCoord << 16 | (uint32_t)(uint16_t)nCurX);
-          iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)nCurX, (uint32_t)nIterCoord, nUnitWidth, eCollisionFlag_00);
-          nPackedPrevDiag = nPackedCur;
-        } while (!iVar1);
-
-        *pnPackedDst = nPackedPrev;
-        return 0;
-      }
-      if (!nDeltaY) {
-        if (nCurX != sDst.nX) {
-          while (true) {
-            nPackedPrev = nPackedCur;
-            nCurX = nCurX + (uint16_t)(nDeltaX >= 0) * 2 - 1;
-            nPackedCur = (uint32_t)((uint32_t)(uint16_t)((uint32_t)nPackedCur >> 16) << 16 | (uint32_t)(uint16_t)nCurX);
-            iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)nCurX, (uint32_t)nCurY, nUnitWidth, eCollisionFlag_00);
-            if (iVar1) {
-              break;
-            }
-            if (nCurX == sDst.nX) {
-              return 1;
-            }
-          }
-
-          *pnPackedDst = nPackedPrev;
-          return 0;
         }
-      } else {
-        bNotAtDst = nCurY != nDstY;
-        nDstY = (uint16_t)(nDeltaX >= 0) * 2 - 1;
-        *(uint16_t*)(char*)&nPackedSrc = (uint16_t)(nDeltaY >= 0) * 2 - 1;
-        nDeltaX = nStepsX;
-        if (bNotAtDst) {
-          while (true) {
-            nPackedPrev = nPackedCur;
-            nCurY = (uint16_t)((uint32_t)nPackedCur >> 16) + (short int)nPackedSrc;
-            nPackedCur = (uint32_t)((uint32_t)(uint16_t)nCurY << 16 | (uint32_t)(uint16_t)(short int)nPackedCur);
-            iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)nCurX, (uint32_t)nCurY, nUnitWidth, eCollisionFlag_00);
-            if (iVar1) {
-              break;
-            }
-
-            nDeltaX += nStepsX;
-            if (nDeltaX >= nStepsY) {
-              nCurX += nDstY;
-              nDeltaX -= nStepsY;
-              nPackedCur = (uint32_t)((uint32_t)(uint16_t)nCurY << 16 | (uint32_t)(uint16_t)nCurX);
-              if (nDeltaX > 0) {
-                iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)nCurX, (uint32_t)nCurY, nUnitWidth, eCollisionFlag_00);
-                if (iVar1) {
-                  *pnPackedDst = nPackedPrev;
-                  return 0;
-                }
-              }
-            }
-            if ((uint16_t)(nPackedCur >> 0x10) == nIterCoord) {
-              return 1;
-            }
-          }
-
-          *pnPackedDst = nPackedPrev;
-          return 0;
-        }
+        tLastFree = tCurPoint;
       }
+      return 1;
     }
 
+    if (nPointsX < nPointsY) {
+      if (nDeltaY == 0) {
+        nStepX = nDeltaX >= 0 ? 1 : -1;
+        while (tLastFree.nX != tTargetPoint.nX) {
+          tCurPoint.nX += nStepX;
+          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tStartCoord.nY, nCollisionPattern, nCollisionMask)) {
+            *pTargetPos = tLastFree;
+            return 0;
+          }
+          tLastFree = tCurPoint;
+        }
+        return 1;
+      }
+
+      nStepX = nDeltaX >= 0 ? 1 : -1;
+      nStepY = nDeltaY >= 0 ? 1 : -1;
+      int nError = nPointsX;
+      while (tLastFree.nY != tTargetPoint.nY) {
+        tCurPoint.nY += nStepY;
+        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+          *pTargetPos = tLastFree;
+          return 0;
+        }
+        nError += nPointsX;
+        if (nError >= nPointsY) {
+          nError -= nPointsY;
+          tCurPoint.nX += nStepX;
+          if (nError > 0) {
+            if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+              *pTargetPos = tLastFree;
+              return 0;
+            }
+          }
+        }
+        tLastFree = tCurPoint;
+      }
+      return 1;
+    }
+
+    nStepX = nDeltaX >= 0 ? 1 : -1;
+    nStepY = nDeltaY >= 0 ? 1 : -1;
+    while (tLastFree.nX != tTargetPoint.nX) {
+      tCurPoint.nX += nStepX;
+      tCurPoint.nY += nStepY;
+      if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+        *pTargetPos = tLastFree;
+        return 0;
+      }
+      tLastFree = tCurPoint;
+    }
     return 1;
 }
 
@@ -678,8 +601,8 @@ int32_t __fastcall DRLGPATH_SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
         break;
       }
 
-      tCur.nX += gPathDirectionOffsetsX[nDir * 2];
-      tCur.nY += gPathDirectionOffsetsX[nDir * 2 + 1];
+      tCur.nX += gPathDirectionOffsetsX[nDir].x;
+      tCur.nY += gPathDirectionOffsetsX[nDir].y;
       if (nDir != nPrevDir) {
         pDynamicPath->PathPoints[nPathPoints] = tSegmentEnd;
         ++nPathPoints;
@@ -776,8 +699,8 @@ int32_t __fastcall PATH_FindPathToward(D2PathTypeArg * pPathTypeArg) {
           goto append_end_point;
         }
 
-        ptSrc.nY += (short int)gPathDirectionOffsetsX[nChosenDir * 2 + 1];
-        ptSrc.nX += (short int)gPathDirectionOffsetsX[nChosenDir * 2];
+        ptSrc.nY += (short int)gPathDirectionOffsetsX[nChosenDir].y;
+        ptSrc.nX += (short int)gPathDirectionOffsetsX[nChosenDir].x;
         if (nChosenDir != nPrevDir) {
           if (nStepPosX != pPathTypeArgLocal->tStartCoord.nX || nStepPosY != pPathTypeArgLocal->tStartCoord.nY) {
             nWaypointCount++;
@@ -979,41 +902,28 @@ int32_t __fastcall PATH_FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
 // 1.14d mac: 00182162
 int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2SeedStrc * pSeed) {
-    uint16_t nNewX;
-    uint32_t nPackedCurX;
-    float fVar1;
-    int nSinOffset;
-    uint32_t nBaseX = pStaticPath->Coords.tFixed.x;
-    uint32_t nOriginY = pStaticPath->Coords.tFixed.y;
-    uint32_t nAngleIdx = 0;
-    uint16_t* pWaypointOut = &pStaticPath->PathPoints[0].nY;
+    const POINT tCenter = pStaticPath->Coords.tFixed;
+    POINT tPrev = tCenter;
+    int nAngle = 0;
     int nRadius = 0;
-    int nWaypointIdx = 0;
-    uint32_t nPackedLastX = nBaseX;
-    uint32_t nPrevY = nOriginY;
+    int nPoints = 0;
     do {
-      uint32_t nNewY;
       nRadius += 0x2580;
-      nAngleIdx += 0x10;
-      fVar1 = Fog::MATH_sinTable_f32_LookupOffset(nAngleIdx);
-      nSinOffset = (int)(int64_t)(fVar1 * (float)nRadius);
-      nPackedCurX = nSinOffset + nBaseX;
-      fVar1 = Fog::MATH_sinTable_f32_Lookup(nAngleIdx);
-      nSinOffset = (int)(int64_t)(fVar1 * (float)nRadius);
-      nNewY = nSinOffset + nOriginY;
-      nNewX = (uint16_t)(nPackedCurX >> 0x10);
-      if (nNewX != (uint16_t)(nPackedLastX >> 0x10) || nNewY >> 0x10 != nPrevY >> 0x10) {
-        nWaypointIdx++;
-        ((D2PathPointStrc*)(pWaypointOut - 1))->nX = nNewX;
-        *pWaypointOut = (uint16_t)(nNewY >> 0x10);
-        pWaypointOut += 2;
-        nPackedLastX = nPackedCurX;
-        nPrevY = nNewY;
+      nAngle += 16;
+      const float fRadius = (float)nRadius;
+      const uint32_t nX = (uint32_t)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fRadius) + tCenter.x;
+      const uint32_t nY = (uint32_t)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fRadius) + tCenter.y;
+      if ((uint16_t)(nX >> 16) != (uint16_t)((uint32_t)tPrev.x >> 16) || (nY >> 16) != (uint16_t)((uint32_t)tPrev.y >> 16)) {
+        tPrev.x = nX;
+        tPrev.y = nY;
+        pStaticPath->PathPoints[nPoints].nX = (uint16_t)(nX >> 16);
+        pStaticPath->PathPoints[nPoints].nY = (uint16_t)(nY >> 16);
+        ++nPoints;
       }
-    } while (nWaypointIdx < 0x4d);
+    } while (nPoints < 77);
 
-    pStaticPath->dwPathPoints = nWaypointIdx;
-    return nWaypointIdx;
+    pStaticPath->dwPathPoints = nPoints;
+    return nPoints;
 }
 
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
@@ -1073,7 +983,7 @@ void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc
         nChosenDir = nDirOffsetTmp + aDirTriplet[0] & 7;
         pWaypointOut->nX = (short int)nPackedPos;
         pWaypointOut->nY = (uint16_t)((uint32_t)nPackedPos >> 16);
-        nPackedPos = (uint32_t)((uint32_t)(uint16_t)((uint16_t)((uint32_t)nPackedPos >> 16) + (short int)gPathDirectionOffsetsX[nChosenDir * 2 + 1] * 2) << 16 | (uint32_t)(uint16_t)((short int)nPackedPos + (short int)gPathDirectionOffsetsX[nChosenDir * 2] * 2));
+        nPackedPos = (uint32_t)((uint32_t)(uint16_t)((uint16_t)((uint32_t)nPackedPos >> 16) + (short int)gPathDirectionOffsetsX[nChosenDir].y * 2) << 16 | (uint32_t)(uint16_t)((short int)nPackedPos + (short int)gPathDirectionOffsetsX[nChosenDir].x * 2));
         pWaypointOut++;
         nStepsRemain--;
         pPathStrc = pPathStrcSave;

@@ -491,104 +491,79 @@ void __fastcall MISSILE_SetDamage(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Un
 // Server-side: computes one missile's damage component and writes it into pMissileDamageData, dispatched on the missile's elemental type (from GetElemTypeFromMissileId of pUnit->nClassId). NONE=physical: rolls min/max, applies damage% plus demon/undead bonuses vs pTarget (floored at -90%), and deadly-strike (sets flag bit 0x2000, doubles max). FIRE/LIGHT/MAGIC/COLD/POISON/BURNING/FREEZE roll element damage with the matching mastery stat and store min/max + length/count fields. LIFEDRAIN/MANADRAIN/STAMDRAIN/STUN pull the corresponding drain/stun stat. Returns the computed damage value (poison/burning return min*25). Field naming in the struct appears offset/reused across cases (noted).
 // 1.14d mac: 001cb9df
 int32_t __fastcall MISSILES_CalculateElementalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
-    uint32_t bIsDemon;
-    int nBonus;
-    BOOL BVar1;
-    int32_t nDamage;
-    int nTmp;
     if (!pUnit) {
       return 0;
     }
 
-    eD2ElementalDamageType byElemType = D2Common::Units::Missile::GetElemTypeFromMissileId(pUnit->nClassId);
-    switch (byElemType) {
-      case ELEMENTAL_NONE:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_mindamage, ~UNITSTAT_strength, UNITSTAT_maxdamage);
-      pDamage->dwPhysDamage = nDamage;
-      if (pTarget) {
-        nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-        bIsDemon = D2Common::Monsters::MONSTERS::IsDemon(pTarget);
-        if (bIsDemon) {
-          nBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_demondamage_percent, 0);
-          nTmp += nBonus;
+    switch (D2Common::Units::Missile::GetElemTypeFromMissileId(D2Common::Units::GetClassIdInline(pUnit))) {
+      case ELEMENTAL_NONE: {
+        pDamage->dwPhysDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_mindamage, ~UNITSTAT_strength, UNITSTAT_maxdamage);
+        if (pTarget) {
+          int nDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+          if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
+            nDamagePercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_demondamage_percent, 0);
+          }
+          if (D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pTarget)) {
+            nDamagePercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
+          }
+          if (nDamagePercent <= -90) {
+            nDamagePercent = -90;
+          }
+
+          const int nPhysDamage = pDamage->dwPhysDamage;
+          pDamage->dwPhysDamage = nPhysDamage * nDamagePercent / 100 + nPhysDamage;
         }
 
-        BVar1 = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pTarget);
-        if (BVar1) {
-          nBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
-          nTmp += nBonus;
-        }
-        if (nTmp <= -0x5a) {
-          nTmp = -0x5a;
+        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_deadlystrike, 0)) {
+          pDamage->dwPhysDamage *= 2;
+          pDamage->wResultFlags |= 0x2000;
         }
 
-        pDamage->dwPhysDamage = pDamage->dwPhysDamage * nTmp / 100 + pDamage->dwPhysDamage;
+        return pDamage->dwPhysDamage;
       }
-
-      nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_deadlystrike, 0);
-      if (nTmp) {
-        pDamage->wResultFlags |= 0x2000;
-        pDamage->dwPhysDamage *= 2;
-      }
-
-      return pDamage->dwPhysDamage;
       case ELEMENTAL_FIRE:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_firemindam, UNITSTAT_passive_fire_mastery, UNITSTAT_firemaxdam);
-      pDamage->dwFireDmg = nDamage;
-      return nDamage;
+        pDamage->dwFireDmg = MISSILE_RollElementalDamage(pUnit, UNITSTAT_firemindam, UNITSTAT_passive_fire_mastery, UNITSTAT_firemaxdam);
+        return pDamage->dwFireDmg;
       case ELEMENTAL_LIGHTNING:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_lightmindam, UNITSTAT_passive_ltng_mastery, UNITSTAT_lightmaxdam);
-      pDamage->dwLtngDamage = nDamage;
-      return nDamage;
+        pDamage->dwLtngDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_lightmindam, UNITSTAT_passive_ltng_mastery, UNITSTAT_lightmaxdam);
+        return pDamage->dwLtngDamage;
       case ELEMENTAL_MAGIC:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, UNITSTAT_magicmaxdam);
-      pDamage->dwMagDamage = nDamage;
-      return nDamage;
+        pDamage->dwMagDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, UNITSTAT_magicmaxdam);
+        return pDamage->dwMagDamage;
       case ELEMENTAL_COLD:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, UNITSTAT_coldmaxdam);
-      pDamage->dwColdDmg = nDamage;
-      nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0);
-      pDamage->dwColdLength = nTmp;
-      return pDamage->dwColdDmg;
-      case ELEMENTAL_POISON:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_poisonmindam, UNITSTAT_passive_pois_mastery, UNITSTAT_poisonmaxdam);
-      pDamage->dwPoisDamage = nDamage;
-      nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
-      pDamage->dwPoisLength = nTmp;
-      nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
-      if (nTmp > 1) {
-        pDamage->dwPoisLength /= nTmp;
-      }
+        pDamage->dwColdDmg = MISSILE_RollElementalDamage(pUnit, UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, UNITSTAT_coldmaxdam);
+        pDamage->dwColdLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0);
+        return pDamage->dwColdDmg;
+      case ELEMENTAL_POISON: {
+        pDamage->dwPoisDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_poisonmindam, UNITSTAT_passive_pois_mastery, UNITSTAT_poisonmaxdam);
+        pDamage->dwPoisLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
+        const int nPoisonCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+        if (nPoisonCount > 1) {
+          pDamage->dwPoisLength /= nPoisonCount;
+        }
 
-      return pDamage->dwPoisDamage * 0x19;
+        return 25 * pDamage->dwPoisDamage;
+      }
       case ELEMENTAL_LIFEDRAIN:
-        nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lifedrainmindam, 0);
-      pDamage->dwLifeLeech = nTmp;
-      break;
+        pDamage->dwLifeLeech = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lifedrainmindam, 0);
+        return 0;
       case ELEMENTAL_MANADRAIN:
-        nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manadrainmindam, 0);
-      pDamage->dwManaLeech = nTmp;
-      return 0;
+        pDamage->dwManaLeech = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manadrainmindam, 0);
+        return 0;
       case ELEMENTAL_STAMDRAIN:
-        nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamdrainmindam, 0);
-      pDamage->dwStamLeech = nTmp;
-      return 0;
+        pDamage->dwStamLeech = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamdrainmindam, 0);
+        return 0;
       case ELEMENTAL_STUN:
-        nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stunlength, 0);
-      pDamage->dwStunLen = nTmp;
-      return 0;
+        pDamage->dwStunLen = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stunlength, 0);
+        return 0;
       case ELEMENTAL_BURNING:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_burningmin, UNITSTAT_passive_fire_mastery, UNITSTAT_burningmax);
-      pDamage->dwBurnDmg = nDamage;
-      nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_firelength, 0);
-      pDamage->dwBurnLen = nTmp;
-      return pDamage->dwBurnDmg * 0x19;
+        pDamage->dwBurnDmg = MISSILE_RollElementalDamage(pUnit, UNITSTAT_burningmin, UNITSTAT_passive_fire_mastery, UNITSTAT_burningmax);
+        pDamage->dwBurnLen = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_firelength, 0);
+        return 25 * pDamage->dwBurnDmg;
       case ELEMENTAL_FREEZE:
-        nDamage = MISSILE_RollElementalDamage(pUnit, UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, UNITSTAT_coldmaxdam);
-      pDamage->dwColdDmg = nDamage;
-      nTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0);
-      pDamage->dwFrzLength = nTmp;
-      return pDamage->dwColdDmg;
+        pDamage->dwColdDmg = MISSILE_RollElementalDamage(pUnit, UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, UNITSTAT_coldmaxdam);
+        pDamage->dwFrzLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0);
+        return pDamage->dwColdDmg;
     }
 
     return 0;
@@ -1721,60 +1696,59 @@ BOOL __fastcall Missiles_SrvHitFunc_PierceOrExplodeOnWall(::SGAMEDATA * pGame, D
 // Server hit function for chain/pierce missiles with bounce (e.g. Chain Lightning). On hit: if TargetX (remaining chain count) &gt; 1, reads missile position, determines chain radius from MissileTxt.sHitPar1 (or from skill aurarangecalc if &lt; 1), finds a new target via SKILLS_FindNextUnitInAreaByGUID (excluding original pTarget). If a distinct chain target is found, spawns a new missile via CreatingMissile with same skill/level, setting TargetX = chainCount - 1. Always returns 3 (pierce/continue). Returns 1 if missile class is out of bounds. Returns 3 immediately if owner or target is null.
 // 1.14d mac: 001d1500
 BOOL __fastcall Missiles_SrvHitFunc_ChainPierceWithBounce(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nSkillLvl;
-    D2SkillsTxt* pSkillTxt;
-    D2SkillArgStrc sSkillArg;
-    int nMissileClassId;
     D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
 
-    D2UnitStrc* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!(pOwnerUnit && pTarget)) {
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (!pOwner || !pTarget) {
       return 3;
     }
 
-    int32_t nChainCount = D2Common::Units::Missile::GetTargetX(pUnit);
+    const int32_t nChainCount = D2Common::Units::Missile::GetTargetX(pUnit);
     if (nChainCount <= 1) {
       return 3;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    nMissileClassId = pMissileTxt->sHitPar1;
-    if (nMissileClassId <= 0) {
-      eD2Skills eSkill;
-      eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+    const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int nRange = pMissileTxt->sHitPar1;
+    if (nRange <= 0) {
+      const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+      const int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
       if (!pSkillTxt) {
         return 3;
       }
 
-      nMissileClassId = D2Common::Skills::D2GetSkillCalc(pOwnerUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-      if (nMissileClassId < 1) {
-        nMissileClassId = 1;
+      nRange = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+      if (nRange < 1) {
+        nRange = 1;
       }
     }
 
-    D2UnitStrc* pChainTarget = SKILLS::SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pOwnerUnit, nX, nY, nMissileClassId, 0x88583, pTarget->nUnitGUID, nullptr);
-    if (pChainTarget && pChainTarget != pTarget) {
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nMissileTxtNo = pUnit->nClassId;
-      sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pOwnerUnit;
-      sSkillArg.pTarget = pChainTarget;
-      sSkillArg.nX = nX;
-      sSkillArg.nY = nY;
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pChainTarget);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pChainTarget);
-      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pOwnerUnit = Missiles::CreatingMissile(pGame, &sSkillArg);
-      if (pOwnerUnit) {
-        D2Common::Units::Missile::SetTargetX(pOwnerUnit, nChainCount - 1);
-      }
+    D2UnitStrc* pPrevTarget = pTarget;
+    pTarget = SKILLS::SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pOwner, nX, nY, nRange, 0x88583, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    if (!pTarget || pTarget == pPrevTarget) {
+      return 3;
+    }
+
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 0x21;
+    sSkillArg.pOwner = pOwner;
+    sSkillArg.pTarget = pTarget;
+    sSkillArg.nMissileTxtNo = pUnit->nClassId;
+    sSkillArg.nX = nX;
+    sSkillArg.nY = nY;
+    sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+    sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    D2UnitStrc* pChainMissile = Missiles::CreatingMissile(pGame, &sSkillArg);
+    if (pChainMissile) {
+      D2Common::Units::Missile::SetTargetX(pChainMissile, nChainCount - 1);
     }
 
     return 3;
@@ -2271,44 +2245,42 @@ BOOL __fastcall Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea(::SGAMEDATA * p
 // Server hit callback: like ApplyTimedAuraState but first applies an aurafilter target-flag check (mask 0xA783 if aurafilter is set). Only applies the auratargetstate if the target passes SKILLS_CheckTargetFlags. Uses SetStateWithExpiryTime helper and D2SetAurastatsFromSkills. Returns 0 on success, 1 on bad owner/target/skill/state or filter failure.
 // 1.14d mac: 001d2b34
 BOOL __fastcall Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!pUnit_00 || !pTarget) {
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (!pOwner || !pTarget) {
       return 1;
     }
 
-    eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+    const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+    const int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
     D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
-    if (!(pSkillTxt && pSkillTxt->auratargetstate >= 0 && (int)pSkillTxt->auratargetstate <= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!pSkillTxt || pSkillTxt->auratargetstate < 0 || (int)pSkillTxt->auratargetstate > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 1;
     }
 
-    uint32_t uTargetFlags = pSkillTxt->aurafilter;
-    if (uTargetFlags) {
-      uTargetFlags = 0xa783;
+    uint32_t nAuraFilter = pSkillTxt->aurafilter;
+    if (nAuraFilter) {
+      nAuraFilter = 0xa783;
     }
 
-    uTargetFlags = SKILLS::SkillsServer::SKILLS_CheckTargetFlags(pUnit_00, pTarget, uTargetFlags);
-    if (uTargetFlags) {
-      D2StatListExStrc* pStatList;
-      D2StateExArgStrc sStateArgs;
-      memset(&sStateArgs, 0, sizeof(sStateArgs));
-      sStateArgs.pUnit = pUnit_00;
-      sStateArgs.pTarget = pTarget;
-      sStateArgs.eSkill = eSkill;
-      sStateArgs.nSkillLvl = nSkillLvl;
-      sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit_00, pSkillTxt->auralencalc, eSkill, nSkillLvl);
-      sStateArgs.eAuraState = (eD2States)pSkillTxt->auratargetstate;
-      sStateArgs.pFunction = 0;
-      pStatList = SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArgs);
-      if (pStatList) {
-        SKILLS::SkillDruid::D2SetAurastatsFromSkills(pTarget, pStatList, pSkillTxt, eSkill, nSkillLvl);
-      }
-
-      return 0;
+    if (!SKILLS::SkillsServer::SKILLS_CheckTargetFlags(pOwner, pTarget, nAuraFilter)) {
+      return 1;
     }
 
-    return 1;
+    D2StateExArgStrc sStateArgs;
+    memset(&sStateArgs, 0, sizeof(sStateArgs));
+    sStateArgs.pUnit = pOwner;
+    sStateArgs.pTarget = pTarget;
+    sStateArgs.eSkill = eSkill;
+    sStateArgs.nSkillLvl = nSkillLvl;
+    sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->auralencalc, eSkill, nSkillLvl);
+    sStateArgs.eAuraState = (eD2States)pSkillTxt->auratargetstate;
+    sStateArgs.pFunction = 0;
+    D2StatListExStrc* pStatList = SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArgs);
+    if (pStatList) {
+      SKILLS::SkillDruid::D2SetAurastatsFromSkills(pTarget, pStatList, pSkillTxt, eSkill, nSkillLvl);
+    }
+
+    return 0;
 }
 
 // 1.14d mac: 001d306f
