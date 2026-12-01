@@ -565,122 +565,141 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(GlideTexInfoStrc * 
 }
 
 static void __stdcall RENDERER_GLIDE_DrawShadowQuad(int32_t nPosX, int32_t nPosY, GlideTexInfoStrc * pTexInfo) {
-    int32_t nTexWidth;
-    int32_t nFullTexHeight;
-    int nTexHeight;
-    int nScreenXBase;
-    int nScreenXCenter;
-    float fTexS0 = (float)gaPerspectiveImageSizeTable[pTexInfo->nAspect * 2 + 6] * pTexInfo->fScale0;
-    float fTexS1 = (float)gaPerspectiveImageSizeTable[pTexInfo->nAspect * 2 + 6] * pTexInfo->fTexS0;
-    float fTexT0 = (float)gaPerspectiveImageSizeTable[pTexInfo->nAspect * 2 + 7] * pTexInfo->fTexT0;
-    float fTexT1 = (float)gaPerspectiveImageSizeTable[pTexInfo->nAspect * 2 + 7] * pTexInfo->fTexS1;
+    int nDimIndex = pTexInfo->nAspect + 3;
+    int nTexWidth = gaPerspectiveImageSizeTable[nDimIndex].nWidth;
+    int nTexHeight = gaPerspectiveImageSizeTable[nDimIndex].nHeight;
+    float fTexS0 = pTexInfo->fScale0 * nTexWidth;
+    float fTexS1 = pTexInfo->fTexS0 * nTexWidth;
+    float fTexT0 = pTexInfo->fTexT0 * nTexHeight;
+    float fTexT1 = pTexInfo->fTexS1 * nTexHeight;
+
     BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
+    int nWidth;
+    int nHeight;
     if (!bPerspectiveEnabled) {
-      nTexWidth = pTexInfo->nWidth;
-      nFullTexHeight = pTexInfo->nHeight;
+        nWidth = pTexInfo->nWidth;
+        nHeight = pTexInfo->nHeight;
     } else {
-      nTexWidth = pTexInfo->nTexWidth;
-      nFullTexHeight = pTexInfo->nTexHeight;
+        nWidth = pTexInfo->nTexWidth;
+        nHeight = pTexInfo->nTexHeight;
     }
 
     pTexInfo->nTop >>= 1;
-    nTexHeight = nFullTexHeight >> 1;
-    nScreenXCenter = pTexInfo->nLeft + pTexInfo->nTop;
-    nScreenXBase = pTexInfo->nTop - nTexHeight;
+    nHeight >>= 1;
+    int nLeft = pTexInfo->nLeft + pTexInfo->nTop;
+    int nTop = pTexInfo->nTop - nHeight;
     if (bPerspectiveEnabled && gnGlidePerspectiveScale != 0x100) {
-      nScreenXCenter = gnGlidePerspectiveScale * nScreenXCenter / 256;
-      nScreenXBase = gnGlidePerspectiveScale * nScreenXBase / 256;
-      nTexWidth = gnGlidePerspectiveScale * nTexWidth / 256;
-      nTexHeight = gnGlidePerspectiveScale * nTexHeight / 256;
+        nLeft = nLeft * gnGlidePerspectiveScale / 0x100;
+        nTop = nTop * gnGlidePerspectiveScale / 0x100;
+        nWidth = nWidth * gnGlidePerspectiveScale / 0x100;
+        nHeight = nHeight * gnGlidePerspectiveScale / 0x100;
     }
 
-    gGlideVertex0.aVertex[0].fY = (float)(nScreenXBase + nPosY);
-    nScreenXCenter = nPosX + nScreenXCenter;
-    gGlideVertex0.aVertex[1].fY = (float)(nScreenXBase + nPosY + nTexHeight);
-    gGlideVertex0.aVertex[0].fX = (float)(nScreenXCenter - nTexHeight);
-    gGlideVertex0.aVertex[0].fOOW = 1.0;
+    int nX0 = nPosX + nLeft;
+    int nY0 = nPosY + nTop;
+    float fXA = (float)(nX0 - nHeight);
+    float fY0 = (float)nY0;
+    float fXB = (float)nX0;
+    float fY1 = (float)(nY0 + nHeight);
+    float fXC = (float)(nX0 + nWidth);
+    float fXD = (float)(nX0 - nHeight + nWidth);
+
+    gGlideVertex0.aVertex[0].fX = fXA;
+    gGlideVertex0.aVertex[0].fY = fY0;
+    gGlideVertex0.aVertex[0].fOOW = 1.0f;
+    gGlideVertex0.aVertex[0].fS = fTexS0;
+    gGlideVertex0.aVertex[0].fT = fTexT0;
+    gGlideVertex0.aVertex[1].fX = fXB;
+    gGlideVertex0.aVertex[1].fY = fY1;
+    gGlideVertex0.aVertex[1].fOOW = 1.0f;
+    gGlideVertex0.aVertex[1].fS = fTexS0;
+    gGlideVertex0.aVertex[1].fT = fTexT1;
+    gGlideVertex0.aVertex[2].fX = fXC;
+    gGlideVertex0.aVertex[2].fY = fY1;
+    gGlideVertex0.aVertex[2].fOOW = 1.0f;
+    gGlideVertex0.aVertex[2].fS = fTexS1;
+    gGlideVertex0.aVertex[2].fT = fTexT1;
+    gGlideVertex0.aVertex[3].fX = fXD;
+    gGlideVertex0.aVertex[3].fY = fY0;
+    gGlideVertex0.aVertex[3].fOOW = 1.0f;
+    gGlideVertex0.aVertex[3].fS = fTexS1;
+    gGlideVertex0.aVertex[3].fT = fTexT0;
     gGlideVertex0.aVertex[0].dwColor = 0;
     gGlideVertex0.aVertex[1].dwColor = 0;
     gGlideVertex0.aVertex[2].dwColor = 0;
     gGlideVertex0.aVertex[3].dwColor = 0;
-    gGlideVertex0.aVertex[1].fX = (float)nScreenXCenter;
-    gGlideVertex0.aVertex[1].fOOW = 1.0;
-    gGlideVertex0.aVertex[2].fX = (float)(nScreenXCenter + nTexWidth);
-    gGlideVertex0.aVertex[2].fOOW = 1.0;
-    gGlideVertex0.aVertex[3].fX = (float)(nScreenXCenter - nTexHeight + nTexWidth);
-    gGlideVertex0.aVertex[3].fOOW = 1.0;
-    gGlideVertex0.aVertex[0].fS = fTexS0;
-    gGlideVertex0.aVertex[0].fT = fTexT0;
-    gGlideVertex0.aVertex[1].fS = fTexS0;
-    gGlideVertex0.aVertex[1].fT = fTexT1;
-    gGlideVertex0.aVertex[2].fY = gGlideVertex0.aVertex[1].fY;
-    gGlideVertex0.aVertex[2].fS = fTexS1;
-    gGlideVertex0.aVertex[2].fT = fTexT1;
-    gGlideVertex0.aVertex[3].fY = gGlideVertex0.aVertex[0].fY;
-    gGlideVertex0.aVertex[3].fS = fTexS1;
-    gGlideVertex0.aVertex[3].fT = fTexT0;
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, &gGlideVertex0, 0x1c);
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, &gGlideVertex0, sizeof(gGlideVertex0.aVertex[0]));
 }
 
 // Glide renderer: draws a textured quad using the palette table at gpPaletteTable+0x114. Applies viewport scaling, handles palette color lookup, and submits a 4-vertex triangle fan via grDrawVertexArrayContiguous.
-static void __stdcall RENDERER_GLIDE_DrawPalettedQuad(GlideTexInfoStrc * pGlideQuad, int32_t nPosX, int32_t nPosY, uint32_t dwColor, int32_t nParam3, int32_t nPaletteIndex) {
-    int32_t nTexHeight;
+static void __stdcall RENDERER_GLIDE_DrawPalettedQuad(int32_t nPosX, int32_t nPosY, uint32_t dwColor, BOOL bTinted, GlideTexInfoStrc * pGlideQuad, int32_t nPaletteIndex) {
     RENDERER_GLIDE_SetColorCombine(1);
     RENDERER_GLIDE_SetTextureFiltering(1);
-    if (!nPaletteIndex && !nParam3) {
-      RENDERER_GLIDE_ApplyColorLighting(gGlideVertex0.aVertex, dwColor);
+    if (!nPaletteIndex && !bTinted) {
+        RENDERER_GLIDE_ApplyColorLighting(gGlideVertex0.aVertex, dwColor);
     } else {
-      uint8_t* pbyPaletteEntry;
-      pbyPaletteEntry = gpPaletteTable[0x45] + nPaletteIndex * 3;
-      gGlideVertex0.aVertex[0].dwColor = ((*pbyPaletteEntry | -256) << 8 | (uint32_t)pbyPaletteEntry[1]) << 8 | (uint32_t)pbyPaletteEntry[2];
+        gGlideVertex0.aVertex[0].dwColor = ((gpPaletteTable[0x45][nPaletteIndex * 3] | 0xffffff00) << 8 | gpPaletteTable[0x45][nPaletteIndex * 3 + 1]) << 8 | gpPaletteTable[0x45][nPaletteIndex * 3 + 2];
     }
-
-    float fTexS0 = (float)gaPerspectiveImageSizeTable[pGlideQuad->nAspect * 2 + 6] * pGlideQuad->fScale0;
-    float fTexS1 = (float)gaPerspectiveImageSizeTable[pGlideQuad->nAspect * 2 + 6] * pGlideQuad->fTexS0;
-    float fTexT0 = (float)gaPerspectiveImageSizeTable[(pGlideQuad->nAspect + 3) * 2 + 1] * pGlideQuad->fTexT0;
-    float fTexT1 = (float)gaPerspectiveImageSizeTable[(pGlideQuad->nAspect + 3) * 2 + 1] * pGlideQuad->fTexS1;
-    gGlideVertex0.aVertex[1].dwColor = gGlideVertex0.aVertex[0].dwColor;
-    gGlideVertex0.aVertex[2].dwColor = gGlideVertex0.aVertex[0].dwColor;
     gGlideVertex0.aVertex[3].dwColor = gGlideVertex0.aVertex[0].dwColor;
+    gGlideVertex0.aVertex[2].dwColor = gGlideVertex0.aVertex[0].dwColor;
+    gGlideVertex0.aVertex[1].dwColor = gGlideVertex0.aVertex[0].dwColor;
+
+    int nDimIndex = pGlideQuad->nAspect + 3;
+    int nTexWidth = gaPerspectiveImageSizeTable[nDimIndex].nWidth;
+    int nTexHeight = gaPerspectiveImageSizeTable[nDimIndex].nHeight;
+    float fTexS0 = pGlideQuad->fScale0 * nTexWidth;
+    float fTexS1 = pGlideQuad->fTexS0 * nTexWidth;
+    float fTexT0 = pGlideQuad->fTexT0 * nTexHeight;
+    float fTexT1 = pGlideQuad->fTexS1 * nTexHeight;
+
     BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
+    int nWidth;
+    int nHeight;
     if (!bPerspectiveEnabled) {
-      nParam3 = pGlideQuad->nWidth;
-      nTexHeight = pGlideQuad->nHeight;
+        nWidth = pGlideQuad->nWidth;
+        nHeight = pGlideQuad->nHeight;
     } else {
-      nParam3 = pGlideQuad->nTexWidth;
-      nTexHeight = pGlideQuad->nTexHeight;
+        nWidth = pGlideQuad->nTexWidth;
+        nHeight = pGlideQuad->nTexHeight;
     }
 
-    int nQuadLeft = pGlideQuad->nLeft;
-    int nQuadTop = pGlideQuad->nTop - nTexHeight;
+    int nLeft = pGlideQuad->nLeft;
+    int nTop = pGlideQuad->nTop - nHeight;
     if (bPerspectiveEnabled && gnGlidePerspectiveScale != 0x100) {
-      nQuadLeft = gnGlidePerspectiveScale * nQuadLeft / 256;
-      nQuadTop = gnGlidePerspectiveScale * nQuadTop / 256;
-      nParam3 = gnGlidePerspectiveScale * nParam3 / 256;
-      nTexHeight = gnGlidePerspectiveScale * nTexHeight / 256;
+        nLeft = nLeft * gnGlidePerspectiveScale / 0x100;
+        nTop = nTop * gnGlidePerspectiveScale / 0x100;
+        nWidth = nWidth * gnGlidePerspectiveScale / 0x100;
+        nHeight = nHeight * gnGlidePerspectiveScale / 0x100;
     }
 
-    gGlideVertex0.aVertex[0].fX = (float)(nQuadLeft + nPosX);
-    gGlideVertex0.aVertex[2].fX = (float)(nQuadLeft + nPosX + nParam3);
-    gGlideVertex0.aVertex[0].fY = (float)(nQuadTop + nPosY);
-    gGlideVertex0.aVertex[1].fY = (float)(nQuadTop + nPosY + nTexHeight);
-    gGlideVertex0.aVertex[0].fOOW = 1.0;
-    gGlideVertex0.aVertex[1].fOOW = 1.0;
-    gGlideVertex0.aVertex[2].fOOW = 1.0;
-    gGlideVertex0.aVertex[3].fOOW = 1.0;
+    int nX0 = nPosX + nLeft;
+    float fX0 = (float)nX0;
+    float fX1 = (float)(nX0 + nWidth);
+    int nY0 = nPosY + nTop;
+    float fY0 = (float)nY0;
+    float fY1 = (float)(nY0 + nHeight);
+
+    gGlideVertex0.aVertex[0].fX = fX0;
+    gGlideVertex0.aVertex[0].fY = fY0;
+    gGlideVertex0.aVertex[0].fOOW = 1.0f;
     gGlideVertex0.aVertex[0].fS = fTexS0;
     gGlideVertex0.aVertex[0].fT = fTexT0;
-    gGlideVertex0.aVertex[1].fX = gGlideVertex0.aVertex[0].fX;
+    gGlideVertex0.aVertex[1].fX = fX0;
+    gGlideVertex0.aVertex[1].fY = fY1;
+    gGlideVertex0.aVertex[1].fOOW = 1.0f;
     gGlideVertex0.aVertex[1].fS = fTexS0;
     gGlideVertex0.aVertex[1].fT = fTexT1;
-    gGlideVertex0.aVertex[2].fY = gGlideVertex0.aVertex[1].fY;
+    gGlideVertex0.aVertex[2].fX = fX1;
+    gGlideVertex0.aVertex[2].fY = fY1;
+    gGlideVertex0.aVertex[2].fOOW = 1.0f;
     gGlideVertex0.aVertex[2].fS = fTexS1;
     gGlideVertex0.aVertex[2].fT = fTexT1;
-    gGlideVertex0.aVertex[3].fX = gGlideVertex0.aVertex[2].fX;
-    gGlideVertex0.aVertex[3].fY = gGlideVertex0.aVertex[0].fY;
+    gGlideVertex0.aVertex[3].fX = fX1;
+    gGlideVertex0.aVertex[3].fY = fY0;
+    gGlideVertex0.aVertex[3].fOOW = 1.0f;
     gGlideVertex0.aVertex[3].fS = fTexS1;
     gGlideVertex0.aVertex[3].fT = fTexT0;
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, &gGlideVertex0, 0x1c);
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, &gGlideVertex0, sizeof(gGlideVertex0.aVertex[0]));
     (*GLIDEDLL_grDitherMode_4)(2);
 }
 
@@ -738,10 +757,10 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
     }
 
     RENDERER_GLIDE_CalculateTextureSize(&textureSize);
-    float fTexS0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect * 2 + 6] * textureSize.fScale0;
-    float fTexT1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect * 2 + 6] * textureSize.fTexS0;
-    float fTexT0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect * 2 + 7] * textureSize.fTexT0;
-    float fTexS1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect * 2 + 7] * textureSize.fTexS1;
+    float fTexS0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth * textureSize.fScale0;
+    float fTexT1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth * textureSize.fTexS0;
+    float fTexT0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight * textureSize.fTexT0;
+    float fTexS1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight * textureSize.fTexS1;
     BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
     if (!bPerspectiveEnabled) {
       textureSize.nTexWidth = textureSize.nWidth;
@@ -847,7 +866,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, D
     }
 
     RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    RENDERER_GLIDE_DrawPalettedQuad(&texInfo, nPosXSaved, nPosY, dwGamma, 0, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosXSaved, nPosY, dwGamma, 0, &texInfo, 0);
     return 1;
 }
 
@@ -866,7 +885,7 @@ void __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
     }
 
     RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    RENDERER_GLIDE_DrawPalettedQuad(&texSizeBuf, nPosXSaved, nPosY, dwGamma, 0, nGlobalPaletteShift);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosXSaved, nPosY, dwGamma, 0, &texSizeBuf, nGlobalPaletteShift);
 }
 
 void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, int32_t nSkipLines, int32_t nDrawLines, int32_t nDrawMode) {
@@ -939,7 +958,7 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int3
       texSizeBuf.nTexHeight = nDrawLines;
     }
 
-    RENDERER_GLIDE_DrawPalettedQuad(&texSizeBuf, nPosXSaved, nPosY, -1, 0, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosXSaved, nPosY, -1, 0, &texSizeBuf, 0);
 }
 
 static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * nScreenX, int32_t nScreenY, int32_t nPosY, uint32_t * pnClipBounds, D2RenderClipOutStrc * pnOutRect) {
@@ -1062,7 +1081,7 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
       texSizeBuf.nTexWidth = sClip.nDrawWidth;
     }
 
-    RENDERER_GLIDE_DrawPalettedQuad(&texSizeBuf, nPosX, nPosY, -1, 0, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texSizeBuf, 0);
 }
 
 void __fastcall DrawShadow(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY) {
@@ -1110,7 +1129,7 @@ void __fastcall DrawImageFast(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPos
       return;
     }
 
-    RENDERER_GLIDE_DrawPalettedQuad(&texSizeBuf, nPosX - 1, nPosY + 1, -1, 1, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosX - 1, nPosY + 1, -1, 1, &texSizeBuf, 0);
 }
 
 void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {

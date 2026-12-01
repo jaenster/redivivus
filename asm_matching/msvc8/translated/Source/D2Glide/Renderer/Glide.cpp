@@ -238,21 +238,14 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 static uint8_t gnFontKerningTracking = 0x0; D2_STATIC_GUARD(gnFontKerningTracking, "gnFontKerningTracking");
 uint64_t gaEnvironmentConstantData1 = 0x4060000000000000; D2_GLOBAL_GUARD(gaEnvironmentConstantData1, "gaEnvironmentConstantData1");
 uint32_t gnGlideTextureMode = -0x1; D2_GLOBAL_GUARD(gnGlideTextureMode, "gnGlideTextureMode");
-int gaPerspectiveImageSizeTable[14] = {
-    0x20,
-    0x100,
-    0x40,
-    0x100,
-    0x80,
-    0x100,
-    0x100,
-    0x100,
-    0x100,
-    0x80,
-    0x100,
-    0x40,
-    0x100,
-    0x20
+D2GlideAspectDimStrc gaPerspectiveImageSizeTable[7] = {
+    { 0x20, 0x100 },
+    { 0x40, 0x100 },
+    { 0x80, 0x100 },
+    { 0x100, 0x100 },
+    { 0x100, 0x80 },
+    { 0x100, 0x40 },
+    { 0x100, 0x20 }
 }; D2_GLOBAL_GUARD(gaPerspectiveImageSizeTable, "gaPerspectiveImageSizeTable");
 GrTexInfo gTexInfoDebugFontGlide = {
     /* .smallLodLog2 = */ 0x4,
