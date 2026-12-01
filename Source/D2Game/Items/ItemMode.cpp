@@ -1427,79 +1427,74 @@ void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 // Server-side: tries to merge the source stackable item (pUnit2) into an existing compatible stack already held by player pUnit's inventory. Repeatedly finds a stackable/quiver target in the main grid then stash; transfers quantity (respecting ITEM_GetMaxStack), keeps the better durability, and for spellbooks updates skill quantity. On full merge, deletes the now-empty source unit (removes from room, clears targetable flag, refreshes inventory) and returns 1; returns 0 if nothing stacked. Sends 0x3E item-stat updates to the client; halts via Fog ErrorManager on impossible quantity states.
 // @sourcefile .\ITEMS\ItemMode.cpp
 static BOOL __stdcall ITEMMODE_AutoStackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    int32_t bIsQuiver;
-    BOOL bCanStack;
-    int nDstQty;
-    int nMaxStack;
-    eD2ItemTypes eItemType;
-    uint32_t nSrcDura;
-    D2RoomStrc* pRoom;
-    eD2UnitType eUnitType;
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2UnitStrc* pDstStackItem = 0;
+    D2UnitStrc* pDstStackItem = nullptr;
     int nStackAttempts = 0;
-    int nSrcQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
-    if (nSrcQty <= 0) {
-      return 0;
-    }
-
-    do {
-      uint32_t bAutostack;
+    while (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0) > 0) {
       nStackAttempts++;
-      bAutostack = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_autostack(pUnit2);
-      if (!bAutostack) {
-        if (!pDstStackItem) {
-          return 0;
-        }
-      } else {
-        bIsQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2);
-        if (!bIsQuiver || (pDstStackItem = D2Common::INVENTORY::Inventory::INVENTORY_FindEquippedItemForStack(pInventory, pUnit2, pDstStackItem) , !pDstStackItem)) {
-          pDstStackItem = D2Common::INVENTORY::Inventory::INVENTORY_FindBackpackItemForStack(pInventory, pUnit2, pDstStackItem);
+      if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_autostack(pUnit2)) {
+        if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2)) {
+          pDstStackItem = D2Common::INVENTORY::Inventory::INVENTORY_FindEquippedItemForStack(pInventory, pUnit2, pDstStackItem);
           if (!pDstStackItem) {
-            return 0;
+            pDstStackItem = D2Common::INVENTORY::Inventory::INVENTORY_FindBackpackItemForStack(pInventory, pUnit2, pDstStackItem);
           }
+        } else {
+          pDstStackItem = D2Common::INVENTORY::Inventory::INVENTORY_FindBackpackItemForStack(pInventory, pUnit2, pDstStackItem);
         }
       }
+      if (!pDstStackItem) {
+        return 0;
+      }
 
-      bCanStack = D2Common::ITEMS::Items::ITEMS_AreStackablesEqual(pUnit2, pDstStackItem);
-      if (bCanStack) {
-        nDstQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
-        nSrcQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDstStackItem, UNITSTAT_quantity, 0);
-        nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pDstStackItem);
-        if (nSrcQty + nDstQty <= nMaxStack) {
-          bAutostack = nSrcQty + nDstQty;
-          if (!((int)bAutostack >= 0)) {
+      if (D2Common::ITEMS::Items::ITEMS_AreStackablesEqual(pUnit2, pDstStackItem)) {
+        int nSrcQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
+        int nDstQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDstStackItem, UNITSTAT_quantity, 0);
+        int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pDstStackItem);
+        if (nSrcQty + nDstQty > nMaxStack) {
+          int nNewDstQty = D2Common::ITEMS::Items::ITEM_GetMaxStack(pDstStackItem);
+          if (nNewDstQty < 0) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c7);
+            exit(-1);
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pDstStackItem, UNITSTAT_quantity, nNewDstQty, 0);
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ca), pDstStackItem, '\x01', 0x46, nNewDstQty, 0);
+          int nRemainingQty = (nDstQty - nNewDstQty) + nSrcQty;
+          if (nRemainingQty < 0) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cc);
+            exit(-1);
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_quantity, nRemainingQty, 0);
+          if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_Book && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pDstStackItem) == ITEMTYPE_Book) {
+            ITEMMODE_UpdateBookSkillQuantity(D2Common::ITEMS::Items::ITEM_GetMaxStack(pDstStackItem) - nDstQty, pUnit, pDstStackItem);
+          }
+        } else {
+          int nTotalQty = nDstQty + nSrcQty;
+          if (nTotalQty < 0) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
             exit(-1);
           }
 
-          nSrcDura = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit2);
-          if (nSrcDura) {
-            nSrcDura = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_durability, 0);
-            nSrcQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDstStackItem, UNITSTAT_durability, 0);
-            if ((int)nSrcDura < nSrcQty) {
+          if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit2)) {
+            int nSrcDura = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_durability, 0);
+            int nDstDura = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDstStackItem, UNITSTAT_durability, 0);
+            if (nSrcDura < nDstDura) {
               D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pDstStackItem, UNITSTAT_durability, nSrcDura, 0);
               GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5e4), pDstStackItem, '\x01', 0x48, nSrcDura, 0);
             }
           }
 
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pDstStackItem, UNITSTAT_quantity, bAutostack, 0);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pDstStackItem, UNITSTAT_quantity, nTotalQty, 0);
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_quantity, 0, 0);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ed), pDstStackItem, '\x01', 0x46, bAutostack, 0);
-          eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
-          if (eItemType == ITEMTYPE_Book) {
-            eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pDstStackItem);
-            if (eItemType == ITEMTYPE_Book) {
-              ITEMMODE_UpdateBookSkillQuantity(nDstQty, pUnit, pDstStackItem);
-            }
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ed), pDstStackItem, '\x01', 0x46, nTotalQty, 0);
+          if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_Book && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pDstStackItem) == ITEMTYPE_Book) {
+            ITEMMODE_UpdateBookSkillQuantity(nSrcQty, pUnit, pDstStackItem);
           }
 
-          pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
+          D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
           if (pRoom) {
-            bIsQuiver = !pUnit2 ? -1 : pUnit2->nUnitGUID;
-            eUnitType = !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType;
-
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, eUnitType, bIsQuiver);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType, !pUnit2 ? -1 : pUnit2->nUnitGUID);
             D2Common::Units::RemoveCollision_Vector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }
@@ -1511,41 +1506,15 @@ static BOOL __stdcall ITEMMODE_AutoStackItem(::SGAMEDATA * pGame, D2UnitStrc * p
           D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
           return 1;
         }
-
-        bAutostack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pDstStackItem);
-        if ((int)bAutostack < 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c7);
-          exit(-1);
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pDstStackItem, UNITSTAT_quantity, bAutostack, 0);
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ca), pDstStackItem, '\x01', 0x46, bAutostack, 0);
-        nDstQty = nSrcQty - bAutostack + nDstQty;
-        if (nDstQty < 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cc);
-          exit(-1);
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_quantity, nDstQty, 0);
-        eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
-        if (eItemType == ITEMTYPE_Book) {
-          eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pDstStackItem);
-          if (eItemType == ITEMTYPE_Book) {
-            nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pDstStackItem);
-            ITEMMODE_UpdateBookSkillQuantity(nMaxStack - nSrcQty, pUnit, pDstStackItem);
-          }
-        }
       }
-
-      nSrcQty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
-    } while (nSrcQty > 0);
-
-    if (nStackAttempts) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x606);
-      exit(-1);
     }
 
-    return 0;
+    if (!nStackAttempts) {
+      return 0;
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x606);
+    exit(-1);
 }
 
 // Server-side auto-stacking of a stackable item (pUnit2) into a matching tome/book in the player (pUnit) inventory. Finds the matching scroll-book via INVENTORY_FindMatchingScrollBook, reads both quantity stats and the book's max stack. If the combined quantity exceeds max, fills the book to max and leaves the remainder on the source item, sending 0x3E item-stat updates for both. If it fits entirely, adds the full amount to the book, then removes the now-empty source item from its room, clears its targetable flag and deletes/frees the unit (CopyInventoryOfPlayerOrFree). Updates the book's tome skill quantity. Returns 1 on a successful stack, 0 when no matching book exists; halts via ErrorManager on invalid quantities/max-stack.
