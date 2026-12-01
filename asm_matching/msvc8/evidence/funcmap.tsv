@@ -976,7 +976,7 @@ start	end	name	tu	symbol	method	detail
 00421070	00421071	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_00421070	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_00421070@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
 00421080	00421081	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_00421080	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_00421080@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
 00421090	00421099	Storm::Source::SBig::Unreferenced_00421090	Source/Storm/Source/SBig	?Unreferenced_00421090@SBig@Source@Storm@@YIXPAE0@Z	sourcemap	sourcemap SBig.cpp.map
-004210a0	004210d9	Storm::Source::SBig::TSGrowableArray_Ui_CalcChunkSize	Source/Storm/Source/SBig	?TSGrowableArray_Ui_CalcChunkSize@SBig@Source@Storm@@YIIPAUBigBuffer@@HI@Z	sourcemap	sourcemap SBig.cpp.map
+004210a0	004210d9	Storm::Source::SBig::TSGrowableArray<>::CalcChunkSize	Source/Storm/Source/SBig	?CalcChunkSize@?$TSGrowableArray@I@SBig@Source@Storm@@QAEII@Z	sourcemap	sourcemap SBig.cpp.map
 004210e0	004210ff	Storm::Source::SBig::TSGrowableArray_Ui_RoundToChunk	Source/Storm/Source/SBig	?TSGrowableArray_Ui_RoundToChunk@SBig@Source@Storm@@YGIII@Z	sourcemap	sourcemap SBig.cpp.map
 00421100	00421103	D2Client::UI::ui::MoveArgumentToEAX_Unref_00421100	Source/D2Client/UI/ui	?MoveArgumentToEAX_Unref_00421100@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
 00421110	00421142	Storm::Source::SBig::SBIG_DynArray_Resize	Source/Storm/Source/SBig	?SBIG_DynArray_Resize@SBig@Source@Storm@@YIXPAUTSGrowableArray_Ui@@HH@Z	sourcemap	sourcemap SBig.cpp.map

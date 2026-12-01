@@ -154,8 +154,22 @@ void __fastcall Unreferenced_00421090(uint8_t * pDst, uint8_t * pSrc) {
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED, and verified by hand this pass against the oracle's .CalcChunkSize__34TSGrowableArray<3RGN,10TSCD<3RGN>>FUi @10041a10, which is: when n is at least K, store K into this[0xc] and return K; otherwise repeatedly clear the lowest set bit of n while any bit remains, and return 1 if n reached zero. This function is that, with K = 0x40. The store of the cap into this[0xc] is the decisive tell and is present in both. Note the old name was wrong in DIRECTION as well as module: the loop that clears the lowest set bit rounds DOWN to a power of two, it does not round up. K = 256/sizeof(T) - 0x40 here for 4-byte elements, 8 in the oracle's RGN instantiation whose elements are 32 bytes.
 // @struct The container header is +0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk. BigBuffer extends it with +0x10 m_offset, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-uint32_t __thiscall TSGrowableArray_Ui_CalcChunkSize(BigBuffer * pThis, uint32_t nValue) {
-    if (nValue < 0x40) {
+// Storm's TSGrowableArray<T>, the growable half of its array templates. CalcChunkSize is a member
+// of the template, so SBig.cpp compiles it as an instantiation its callers cannot see into: they keep
+// nothing in a scratch register across the call. The chunk is capped at 256 bytes of elements.
+template<class T>
+struct TSGrowableArray {
+    uint32_t nCapacity;
+    uint32_t nLen;
+    T * pData;
+    uint32_t nGrowStep;
+
+    uint32_t CalcChunkSize(uint32_t nValue);
+};
+
+template<class T>
+uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
+    if (nValue < 0x100 / sizeof(T)) {
       while (nValue & nValue - 1) {
         nValue &= nValue - 1;
       }
@@ -164,8 +178,8 @@ uint32_t __thiscall TSGrowableArray_Ui_CalcChunkSize(BigBuffer * pThis, uint32_t
         return 1;
       }
     } else {
-      pThis->nGrowStep = 0x40;
-      nValue = 0x40;
+      nGrowStep = 0x100 / sizeof(T);
+      nValue = 0x100 / sizeof(T);
     }
 
     return nValue;
@@ -206,7 +220,7 @@ static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
 static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
     nAdditional += pBig->nCount;
     if (nAdditional > pBig->nCapacity) {
-      uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : TSGrowableArray_Ui_CalcChunkSize(pBig, nAdditional);
+      uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nAdditional);
       TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nAdditional, nChunk));
     }
 }
@@ -884,7 +898,7 @@ void __thiscall TSGrowableArray_Ui_Reserve(uint32_t * pArray, uint32_t nAddition
       uint32_t nGranularity;
       nGranularity = pArray[3];
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize((BigBuffer*)pArray, nAdditional);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pArray)->CalcChunkSize(nAdditional);
       }
 
       nAdditional = D2_RoundUp(nAdditional, nGranularity);
@@ -1087,7 +1101,7 @@ void __thiscall SBIG_EnsureCapacity(BigBuffer * pDwordArray, uint32_t nIndex, in
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDwordArray, nValue);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nValue);
       }
 
       nNewCapacity = nValue;
@@ -1114,7 +1128,7 @@ void __thiscall TSGrowableArray_Ui_SetCount(BigBuffer * pDwordArray, uint32_t nN
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDwordArray, nNewLen);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nNewLen);
       }
 
       nNewCapacity = nNewLen;
@@ -1169,7 +1183,7 @@ void __thiscall SBIG_GrowToIndex(BigBuffer * pDwordArray, int32_t nIndex) {
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDwordArray, nNewLen);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nNewLen);
       }
 
       nNewCapacity = nNewLen;
@@ -1196,7 +1210,7 @@ void __fastcall SBIG_TrimToOffset(BigBuffer * pDwordArray) {
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDwordArray, nNewLen);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nNewLen);
       }
 
       nNewCapacity = nNewLen;
@@ -1217,7 +1231,7 @@ void __thiscall SBIG_GrowToIndexNoZero(BigBuffer * pDwordArray, int32_t nIndex) 
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDwordArray, nNewLen);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nNewLen);
       }
 
       nNewCapacity = nNewLen;
@@ -1250,7 +1264,7 @@ void __fastcall SBIG_TrimLeadingZeros(BigBuffer * pDwordArray) {
       if (nNewLen > pDwordArray->nCount && nNewLen > pDwordArray->nCapacity) {
         uint32_t nGranularity = pDwordArray->nGrowStep;
         if (!nGranularity) {
-          nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDwordArray, nNewLen);
+          nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nNewLen);
         }
 
         uint32_t nNewCapacity = nNewLen;
@@ -1322,7 +1336,7 @@ static void __stdcall BigBuffer_Add(BigBuffer * pSourceA, BigBuffer * pSourceB, 
         if (nWordB > pDest->nCapacity) {
           nGranularity = pDest->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDest, nWordB);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nWordB);
           }
 
           nNewCapacity = nWordB;
@@ -1344,7 +1358,7 @@ static void __stdcall BigBuffer_Add(BigBuffer * pSourceA, BigBuffer * pSourceB, 
     if (nDestIndex > pDest->nCount && nDestIndex > pDest->nCapacity) {
       nWordB = pDest->nGrowStep;
       if (!nWordB) {
-        nWordB = TSGrowableArray_Ui_CalcChunkSize(pDest, nDestIndex);
+        nWordB = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nDestIndex);
       }
 
       nGranularity = nDestIndex;
@@ -1374,7 +1388,7 @@ static void __stdcall BigBuffer_And(BigBuffer * pSourceA, BigBuffer * pSourceB, 
         if (nNewLen > pDest->nCapacity) {
           uint32_t nGranularity = pDest->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDest, nNewLen);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nNewLen);
           }
 
           uint32_t nNewCapacity = nNewLen;
@@ -1396,7 +1410,7 @@ static void __stdcall BigBuffer_And(BigBuffer * pSourceA, BigBuffer * pSourceB, 
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDest, nNewCount);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -1430,55 +1444,15 @@ static int32_t __stdcall BigBuffer_Compare_Ui(uint32_t nValue, BigBuffer * pBigI
 // @renamed-from SBIG_DivModValue64 (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Div__FR9BigBufferPUiRC9BigBufferUx @1009fdd0 -- scalar divide with a uint* remainder out-param and a 64-bit divisor; called by .ToStr, .IsPrime and .Div in the PPC exactly where 1.14d ToStr/IsPrime/Div call this. Was SBIG_DivModValue64.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-static void __stdcall BigBuffer_Div_Ux(BigBuffer * pQuotient, uint32_t * pRemainderOut, BigBuffer * pDividend, uint64_t nDivisor) {
-    uint32_t nNewCount = (int)pQuotient->nStartWord - (int)pDividend->nStartWord + pDividend->nCount;
-    if (nNewCount > pQuotient->nCount && nNewCount > pQuotient->nCapacity) {
-      uint32_t nChunkSize = pQuotient->nGrowStep;
-      if (!nChunkSize) {
-        nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pQuotient, nNewCount);
-      }
-
-      uint32_t nAlignedCount = nNewCount;
-      uint32_t nRem = nNewCount % nChunkSize;
-      if (nRem) {
-        nAlignedCount = nNewCount + (nChunkSize - nRem);
-      }
-
-      TSFixedArray_Ui_ReallocData(pQuotient, nAlignedCount);
-    }
-
-    pQuotient->nCount = nNewCount;
+static void __stdcall BigBuffer_Div_Ux(uint32_t * pRemainderOut, BigBuffer * pDividend, uint64_t nDivisor, BigBuffer * pQuotient) {
+    BigBuffer_SetLength(pQuotient, (int)pQuotient->nStartWord - (int)pDividend->nStartWord + pDividend->nCount);
     uint64_t nRem = 0;
-    uint32_t nWordIndex = pDividend->nCount - pDividend->nStartWord;
+    uint32_t nWordIndex = BigBuffer_Count(pDividend);
     while (nWordIndex) {
       nWordIndex--;
-      uint32_t nSrcIndex = pDividend->nStartWord + nWordIndex;
-      uint32_t nWordValue = nSrcIndex < pDividend->nCount ? pDividend->pData[nSrcIndex] : 0;
-      uint64_t nNumerator = nRem * 0x100000000ULL + nWordValue;
-      uint32_t nDstIndex = pQuotient->nStartWord + nWordIndex;
-      if (nDstIndex >= pQuotient->nCount) {
-        uint32_t nGrowCount = nDstIndex + 1;
-        if (nGrowCount > pQuotient->nCapacity) {
-          uint32_t nChunkSize = pQuotient->nGrowStep;
-          if (!nChunkSize) {
-            nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pQuotient, nGrowCount);
-          }
-
-          uint32_t nAlignedCount = nGrowCount;
-          uint32_t nChunkRem = nGrowCount % nChunkSize;
-          if (nChunkRem) {
-            nAlignedCount = nGrowCount + (nChunkSize - nChunkRem);
-          }
-
-          TSFixedArray_Ui_ReallocData(pQuotient, nAlignedCount);
-        }
-
-        SMem::SMemZero(pQuotient->pData + pQuotient->nCount, (nDstIndex - pQuotient->nCount) * 4 + 4);
-        pQuotient->nCount = nGrowCount;
-      }
-
-      pQuotient->pData[pQuotient->nStartWord + nWordIndex] = (uint32_t)(nNumerator / nDivisor);
-      nRem = nNumerator % nDivisor;
+      nRem = nRem * 0x100000000ULL + BigBuffer_Get(pDividend, nWordIndex);
+      *BigBuffer_At(pQuotient, nWordIndex) = (uint32_t)(nRem / nDivisor);
+      nRem %= nDivisor;
     }
 
     SBIG_TrimLeadingZeros(pQuotient);
@@ -1553,7 +1527,7 @@ static void __stdcall BigBuffer_Not(BigBuffer * pSource, BigBuffer * pDest) {
         if (nNewLen > pDest->nCapacity) {
           uint32_t nGranularity = pDest->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDest, nNewLen);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nNewLen);
           }
 
           uint32_t nNewCapacity = nNewLen;
@@ -1575,7 +1549,7 @@ static void __stdcall BigBuffer_Not(BigBuffer * pSource, BigBuffer * pDest) {
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDest, nNewCount);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -1605,7 +1579,7 @@ static void __stdcall BigBuffer_Or(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer
         if (nNewLen > pResult->nCapacity) {
           uint32_t nGranularity = pResult->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewLen);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewLen);
           }
 
           uint32_t nNewCapacity = nNewLen;
@@ -1627,7 +1601,7 @@ static void __stdcall BigBuffer_Or(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewCount);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -1653,7 +1627,7 @@ static void __stdcall BigBuffer_Set2Exp(uint32_t nBitPos, BigBuffer * pResult) {
         if (nNewLen > pResult->nCapacity) {
           uint32_t nGranularity = pResult->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewLen);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewLen);
           }
 
           uint32_t nNewCapacity = nNewLen;
@@ -1677,7 +1651,7 @@ static void __stdcall BigBuffer_Set2Exp(uint32_t nBitPos, BigBuffer * pResult) {
       if (nNewLen > pResult->nCapacity) {
         uint32_t nGranularity = pResult->nGrowStep;
         if (!nGranularity) {
-          nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewLen);
+          nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewLen);
         }
 
         uint32_t nNewCapacity = nNewLen;
@@ -1697,7 +1671,7 @@ static void __stdcall BigBuffer_Set2Exp(uint32_t nBitPos, BigBuffer * pResult) {
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewCount);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -1721,7 +1695,7 @@ static void BigBuffer_SetOne(BigBuffer * pResult) {
       uint32_t nChunkSize;
       nChunkSize = pResult->nGrowStep;
       if (!nChunkSize) {
-        nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nNeededCount);
+        nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNeededCount);
       }
 
       nAlignedCount = nNeededCount;
@@ -1747,7 +1721,7 @@ static void BigBuffer_SetZero(BigBuffer * pResult) {
       uint32_t nChunkSize;
       nChunkSize = pResult->nGrowStep;
       if (!nChunkSize) {
-        nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nValue);
+        nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nValue);
       }
 
       nAlignedCount = nValue;
@@ -1825,7 +1799,7 @@ static void __stdcall BigBuffer_Sub_Ui(BigBuffer * pResult, BigBuffer * pSrc, ui
         if (nNewCount > pResult->nCapacity) {
           uint32_t nChunkSize = pResult->nGrowStep;
           if (!nChunkSize) {
-            nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewCount);
+            nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewCount);
           }
 
           uint32_t nAlignedCount = nNewCount;
@@ -1849,7 +1823,7 @@ static void __stdcall BigBuffer_Sub_Ui(BigBuffer * pResult, BigBuffer * pSrc, ui
     if (nEnd > pResult->nCount && nEnd > pResult->nCapacity) {
       uint32_t nChunkSize = pResult->nGrowStep;
       if (!nChunkSize) {
-        nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nEnd);
+        nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nEnd);
       }
 
       uint32_t nAlignedCount = nEnd;
@@ -1903,7 +1877,7 @@ static void __stdcall BigBuffer_Sub(BigBuffer * pResult, BigBuffer * pLhs, BigBu
         if (dwRhsWord > pResult->nCapacity) {
           nChunkSize = pResult->nGrowStep;
           if (!nChunkSize) {
-            nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, dwRhsWord);
+            nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(dwRhsWord);
           }
 
           nAlignedCount = dwRhsWord;
@@ -1925,7 +1899,7 @@ static void __stdcall BigBuffer_Sub(BigBuffer * pResult, BigBuffer * pLhs, BigBu
     if (dwLhsWord > pResult->nCount && dwLhsWord > pResult->nCapacity) {
       dwRhsWord = pResult->nGrowStep;
       if (!dwRhsWord) {
-        dwRhsWord = TSGrowableArray_Ui_CalcChunkSize(pResult, dwLhsWord);
+        dwRhsWord = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(dwLhsWord);
       }
 
       nChunkSize = dwLhsWord;
@@ -1955,7 +1929,7 @@ static void __stdcall BigBuffer_Xor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffe
         if (nNewLen > pResult->nCapacity) {
           uint32_t nGranularity = pResult->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewLen);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewLen);
           }
 
           uint32_t nNewCapacity = nNewLen;
@@ -1977,7 +1951,7 @@ static void __stdcall BigBuffer_Xor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffe
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewCount);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -1999,7 +1973,7 @@ static void __stdcall BigBuffer_FromBinary(void * pSrcBytes, uint32_t nByteCount
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
-        nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewCount);
+        nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -2029,7 +2003,7 @@ static void __stdcall BigBuffer_FromBinary(void * pSrcBytes, uint32_t nByteCount
         if (nNewLen > pResult->nCapacity) {
           uint32_t nGranularity = pResult->nGrowStep;
           if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pResult, nNewLen);
+            nGranularity = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNewLen);
           }
 
           uint32_t nNewCapacity = nNewLen;
@@ -2090,7 +2064,7 @@ static void __stdcall BigBuffer_FromUnsigned(uint32_t dwValue, BigBuffer * pResu
       if (nNeededCount > pResult->nCapacity) {
         nChunkSize = pResult->nGrowStep;
         if (!nChunkSize) {
-          nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nNeededCount);
+          nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nNeededCount);
         }
 
         nAlignedCount = nNeededCount;
@@ -2110,7 +2084,7 @@ static void __stdcall BigBuffer_FromUnsigned(uint32_t dwValue, BigBuffer * pResu
     if (nIndex > pResult->nCount && nIndex > pResult->nCapacity) {
       nNeededCount = pResult->nGrowStep;
       if (!nNeededCount) {
-        nNeededCount = TSGrowableArray_Ui_CalcChunkSize(pResult, nIndex);
+        nNeededCount = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(nIndex);
       }
 
       nChunkSize = nIndex;
@@ -2149,7 +2123,7 @@ static void __stdcall BigBuffer_ToStr(BigStack * pStack, BigBuffer * pValue, TSG
     BigBuffer_Assign(pDividend, pValue);
     pOutBuffer->nLen = 0;
     do {
-      BigBuffer_Div_Ux(pDividend, &nDigit, pDividend, 10);
+      BigBuffer_Div_Ux(&nDigit, pDividend, 10, pDividend);
       cDigitChar = (char)nDigit + '0';
       nNeededLen = pOutBuffer->nLen + 1;
       if (nNeededLen > pOutBuffer->nCapacity) {
@@ -2711,7 +2685,7 @@ static void __stdcall BigBuffer_Div(BigBuffer * pQuotient, BigBuffer * pRemainde
     }
 
     SBIG_GrowToIndex(pRemainder, 0);
-    BigBuffer_Div_Ux(pQuotient, pRemainder->pData + pRemainder->nStartWord, pDividend, nShift);
+    BigBuffer_Div_Ux(pRemainder->pData + pRemainder->nStartWord, pDividend, nShift, pQuotient);
     SBIG_GrowToIndexNoZero(pRemainder, 1);
 }
 
@@ -2761,7 +2735,7 @@ void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * 
     if (uLen > pnAcc->nCount && uLen > pnAcc->nCapacity) {
       uGrowStep = pnAcc->nGrowStep;
       if (!uGrowStep) {
-        uGrowStep = TSGrowableArray_Ui_CalcChunkSize(pnAcc, uLen);
+        uGrowStep = ((TSGrowableArray<uint32_t>*)pnAcc)->CalcChunkSize(uLen);
       }
 
       uAlignedCap = uLen;
@@ -2987,7 +2961,7 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
     if (uNewLen > uNeededCount && uNewLen > pnWork->nCapacity) {
       uBitIter = pnWork->nGrowStep;
       if (!uBitIter) {
-        uBitIter = TSGrowableArray_Ui_CalcChunkSize(pnWork, uNewLen);
+        uBitIter = ((TSGrowableArray<uint32_t>*)pnWork)->CalcChunkSize(uNewLen);
       }
 
       uAlignedCap = uNewLen;
@@ -3015,7 +2989,7 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
     if (uNeededCount > self->nCount && uNeededCount > self->nCapacity) {
       uGrowStep = self->nGrowStep;
       if (!uGrowStep) {
-        uGrowStep = TSGrowableArray_Ui_CalcChunkSize(self, uNeededCount);
+        uGrowStep = ((TSGrowableArray<uint32_t>*)self)->CalcChunkSize(uNeededCount);
       }
 
       uAlignedCap = uNeededCount;
@@ -3177,7 +3151,7 @@ void __stdcall BigBuffer_Square(BigBuffer * pnResult, BigBuffer * pnInput, BigSt
     if (uNewCapacity > pnAcc->nCount && uNewCapacity > pnAcc->nCapacity) {
       uGrowStep = pnAcc->nGrowStep;
       if (!uGrowStep) {
-        uGrowStep = TSGrowableArray_Ui_CalcChunkSize(pnAcc, uNewCapacity);
+        uGrowStep = ((TSGrowableArray<uint32_t>*)pnAcc)->CalcChunkSize(uNewCapacity);
       }
 
       uBitIter = uNewCapacity;
@@ -3700,7 +3674,7 @@ static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCand
       uint64_t nPrime = gaSBigSmallPrimesTable[i];
       if (nPrime < 0x100000000ULL) {
         uint32_t nRemainder;
-        BigBuffer_Div_Ux(pnWork, &nRemainder, pnCandidate, nPrime);
+        BigBuffer_Div_Ux(&nRemainder, pnCandidate, nPrime, pnWork);
         if (!nRemainder && !BigBuffer_IsOne(pnWork)) {
           bIsProbablePrime = 0;
         }

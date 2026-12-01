@@ -346,7 +346,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Ui_CalcChunkSize",
+      "name": "CalcChunkSize",
       "address": "004210a0",
       "lines": [
         {
@@ -354,7 +354,7 @@
           "address": "004210a0"
         }
       ],
-      "namespace": "Storm::Source::SBig",
+      "namespace": "Storm::Source::SBig::TSGrowableArray<>",
       "calledFunctions": [
         "TSGrowableArray_Ui_CalcChunkSize"
       ],
