@@ -1255,7 +1255,7 @@ export interface NS_D2Client_Draw_LightMap<T extends Tier> {
     readonly "LIGHTMAP_BuildCollisionFlags": EngineFunction<(this: void) => void>;
     readonly "LIGHTMAP_ClearToBlack": EngineFunction<(this: void) => void>;
     readonly "LIGHTMAP_ComputeInterpolationDir": EngineFunction<(this: void, nSrcX: number, nSrcY: number, pLightMap: P<T, "D2LightMapStrc"> | undefined) => void>;
-    readonly "LIGHTMAP_FillGridRect": EngineFunction<(this: void, nYStart: number, nColorARGB: number, nXStart: number, nYEnd: number, nXEnd: number) => void>;
+    readonly "LIGHTMAP_FillGridRect": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nColorARGB: number, nYEnd: number) => void>;
     readonly "LIGHTMAP_FreeAll": EngineFunction<(this: void) => void>;
     readonly "LIGHTMAP_GetQualityLevel": EngineFunction<(this: void) => number>;
     readonly "LIGHTMAP_InitFromPlayerAndRooms": EngineFunction<(this: void, bForceBlack: number) => void>;
