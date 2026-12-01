@@ -1611,5 +1611,5 @@ int32_t __stdcall GetGridIndex(D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
 
 }}} // namespace D2Common::DUNGEON::Dungeon
 
-static_assert(sizeof(void*) != 4 || offsetof(::D2DrlgRoomAStarNodeStrc, nX) == 0x8, "D2DrlgRoomAStarNodeStrc::nX is at 0x8 on x86");
+static_assert(sizeof(void*) != 4 || offsetof(::D2DrlgRoomAStarNodeStrc, tCoord) == 0x8, "D2DrlgRoomAStarNodeStrc::tCoord is at 0x8 on x86");
 static_assert(sizeof(void*) != 4 || sizeof(D2PathPointStrc) == 0x4, "D2PathPointStrc is 0x4 bytes on x86");

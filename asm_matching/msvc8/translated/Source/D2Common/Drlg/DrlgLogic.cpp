@@ -202,7 +202,8 @@ static void __stdcall DRLGLOGIC_SetGridDoorFlags(D2DrlgGridStrc * pGrid, D2RoomE
     }
 }
 
-int __fastcall Unreferenced_0066c840(D2DrlgTileDataStrc * pTileData) {
+// The wall-tile test as the original expands it in DRLGLOGIC_SetGridWallFlags.
+static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData) {
     if ((pTileData->nFlags & 0x1c000U) != 0x4000) {
       return 0;
     }
@@ -213,35 +214,31 @@ int __fastcall Unreferenced_0066c840(D2DrlgTileDataStrc * pTileData) {
     return ~((uint32_t)pTileData->nFlags >> 0xb) & 1;
 }
 
+int __fastcall Unreferenced_0066c840(D2DrlgTileDataStrc * pTileData) {
+    return DRLGLOGIC_IsPlainWallTileInline(pTileData);
+}
+
 // Two-pass wall flagging for DRLG layout grids. First pass: iterates pRoomEx's own wall tile array and calls AlterGridFlag for tiles that are standard left-side wall type (nFlags bits 0x1c000==0x4000, tileType!=15, non-special). Second pass: checks neighbouring rooms' map-link tile chains for matching wall tiles that project into pRoomEx bounds, flagging them with coordinate-transformed positions.
 void __stdcall DRLGLOGIC_SetGridWallFlags(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid) {
-    uint32_t bIsInsideRoom;
-    int nTileByteOffset;
-    int nWorldX;
-    uint32_t nNearIndex;
-    D2DrlgTileLinkStrc* pMapLink;
-    D2RoomExStrc* pNearRoomEx;
-    D2DrlgTileDataStrc* pTileEntry;
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
     for (uint32_t nTileIndex = 0; nTileIndex < (uint32_t)pRoomTiles->nWallTilesCount; nTileIndex++) {
-      pTileEntry = &pRoomTiles->pWallTiles[nTileIndex];
-      if ((pTileEntry->nFlags & 0x1c000U) == 0x4000 && pTileEntry->nTileType != 0xf && ~((uint32_t)pTileEntry->nFlags >> 0xb) & 1) {
-        DrlgGrid::AlterGridFlag(pGrid, pTileEntry->nPosX, pTileEntry->nPosY, 1, 0);
+      D2DrlgTileDataStrc* pWallTile = &pRoomTiles->pWallTiles[nTileIndex];
+      if (DRLGLOGIC_IsPlainWallTileInline(pWallTile)) {
+        DrlgGrid::AlterGridFlag(pGrid, pWallTile->nPosX, pWallTile->nPosY, 1, 0);
       }
     }
 
-    for (nNearIndex = 0; nNearIndex < (uint32_t)pRoomEx->nDrlgRoomsExNearCount; nNearIndex++) {
-      pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[nNearIndex];
+    for (uint32_t nNearIndex = 0; nNearIndex < (uint32_t)pRoomEx->nDrlgRoomsExNearCount; nNearIndex++) {
+      D2RoomExStrc* pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[nNearIndex];
       if (pNearRoomEx != pRoomEx && pNearRoomEx->pRoomTiles) {
-        for (pMapLink = pNearRoomEx->pRoomTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
+        for (D2DrlgTileLinkStrc* pMapLink = pNearRoomEx->pRoomTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
           if (!*(int*)pMapLink) {
-            for (pTileEntry = pMapLink->pTileData; pTileEntry; pTileEntry = pTileEntry->pNext) {
-              if ((pTileEntry->nFlags & 0x1c000U) == 0x4000 && pTileEntry->nTileType != 0xf && ~((uint32_t)pTileEntry->nFlags >> 0xb) & 1) {
-                nWorldX = pNearRoomEx->sCoords.WorldPosition.x + pTileEntry->nPosX;
-                nTileByteOffset = pNearRoomEx->sCoords.WorldPosition.y + pTileEntry->nPosY;
-                bIsInsideRoom = DrlgRoom::DRLGCOORDS_IsPointInside(&pRoomEx->sCoords, nWorldX, nTileByteOffset);
-                if (bIsInsideRoom) {
-                  DrlgGrid::AlterGridFlag(pGrid, nWorldX - pRoomEx->sCoords.WorldPosition.x, nTileByteOffset - pRoomEx->sCoords.WorldPosition.y, 1, 0);
+            for (D2DrlgTileDataStrc* pTileData = pMapLink->pTileData; pTileData; pTileData = pTileData->pNext) {
+              if (DRLGLOGIC_IsPlainWallTileInline(pTileData)) {
+                int nX = pNearRoomEx->sCoords.WorldPosition.x + pTileData->nPosX;
+                int nY = pNearRoomEx->sCoords.WorldPosition.y + pTileData->nPosY;
+                if (DrlgRoom::DRLGCOORDS_IsPointInside(&pRoomEx->sCoords, nX, nY)) {
+                  DrlgGrid::AlterGridFlag(pGrid, nX - pRoomEx->sCoords.WorldPosition.x, nY - pRoomEx->sCoords.WorldPosition.y, 1, 0);
                 }
               }
             }

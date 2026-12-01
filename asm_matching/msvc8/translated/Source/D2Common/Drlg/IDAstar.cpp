@@ -246,7 +246,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
       while (true) {
         sTarget.nX = nPackedTo.nX;
         sTarget.nY = nPackedTo.nY;
-        if ((uint16_t)pCurNode->nX == sTarget.nX && (uint16_t)pCurNode->nY == sTarget.nY) {
+        if ((uint16_t)pCurNode->tCoord.nX == sTarget.nX && (uint16_t)pCurNode->tCoord.nY == sTarget.nY) {
           return pCurNode;
         }
 
@@ -255,8 +255,8 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
           return nullptr;
         }
 
-        nDirDelta = pCurNode->nX;
-        nParam2Packed = pCurNode->nY;
+        nDirDelta = pCurNode->tCoord.nX;
+        nParam2Packed = pCurNode->tCoord.nY;
         if ((uint16_t)nDirDelta < pAStarCtx->nMinX) {
           return pCurNode;
         }
@@ -270,8 +270,8 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
           return pCurNode;
         }
 
-        nNeighborY = (short int)gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21] + pCurNode->nY;
-        nNeighborXw = (short int)gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20] + pCurNode->nX;
+        nNeighborY = (short int)gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21] + pCurNode->tCoord.nY;
+        nNeighborXw = (short int)gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20] + pCurNode->tCoord.nX;
         nNeighborXu = (uint32_t)nNeighborXw;
         nNeighborX = (uint32_t)nNeighborY;
         nHashIdx = (pAStarCtx->nGridOffsetY + nNeighborX) * pAStarCtx->nGridStride + pAStarCtx->nGridOffsetX + nNeighborXu;
@@ -294,7 +294,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
         }
       }
 
-      if ((uint16_t)pCurNode->nX == nNeighborXw || (nGCost = 3 , (uint16_t)pCurNode->nY == nNeighborY)) {
+      if ((uint16_t)pCurNode->tCoord.nX == nNeighborXw || (nGCost = 3 , (uint16_t)pCurNode->tCoord.nY == nNeighborY)) {
         nGCost = 2;
       }
 
@@ -362,8 +362,8 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
         pCurNode->nDirection = pCurNode->pParent->nDirection + gnDrlgLevelSeed[(nDirIndex - nHashIdx & 7U) * 8] & 7;
       }
 
-      pCurNode->nX = nNeighborXw;
-      pCurNode->nY = nNeighborY;
+      pCurNode->tCoord.nX = nNeighborXw;
+      pCurNode->tCoord.nY = nNeighborY;
       if (pCurNode->nHCost < (short int)(uint16_t)pPathTypeArg->nIdaStarVariable) {
         return pCurNode;
       }
@@ -372,46 +372,32 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
 
 // Extracts a path from an A* search result by walking parent pointers from the destination node back to the source. Stores the packed coordinates as waypoints (up to 77). Returns the number of waypoints.
 static int32_t DRLGPATH_ExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarNodeStrc * nCurNode) {
-    int nDX;
-    int nDY;
-    uint32_t aWaypointStack[78];
-    D2DrlgRoomAStarNodeStrc* pParentNode;
-    D2PathPointStrc* pWaypointDst = nPathCtx->pDynamicPath->PathPoints;
-    int nWaypointCount = 0;
-    int nPrevDX = -2;
-    int nPrevDY = -2;
-    if (!nCurNode) {
-      return 0;
-    }
-
-    uint32_t* pWaypointStack = aWaypointStack + 0x4d;
-    do {
-      if (nWaypointCount >= 0x4e) {
-        break;
-      }
-
-      pParentNode = nCurNode->pParent;
-      if (pParentNode) {
-        nDX = (uint32_t)(uint16_t)nCurNode->nX - (uint32_t)(uint16_t)pParentNode->nX;
-        nDY = (uint32_t)(uint16_t)nCurNode->nY - (uint32_t)(uint16_t)pParentNode->nY;
-        if (nDX != nPrevDX || nDY != nPrevDY) {
-          *pWaypointStack = *(uint32_t*)&nCurNode->nX;
-          nWaypointCount++;
-          pWaypointStack--;
-          nPrevDX = nDX;
-          nPrevDY = nDY;
+    D2PathPointStrc* pPathPoints = nPathCtx->pDynamicPath->PathPoints;
+    D2PathPointStrc aPathPoints[78];
+    int nPointCount = 0;
+    int nPrevDeltaX = -2;
+    int nPrevDeltaY = -2;
+    while (nCurNode && nPointCount < 78) {
+      if (nCurNode->pParent) {
+        int nDeltaX = nCurNode->tCoord.nX - nCurNode->pParent->tCoord.nX;
+        int nDeltaY = nCurNode->tCoord.nY - nCurNode->pParent->tCoord.nY;
+        if (nDeltaX != nPrevDeltaX || nDeltaY != nPrevDeltaY) {
+          aPathPoints[77 - nPointCount] = nCurNode->tCoord;
+          ++nPointCount;
+          nPrevDeltaX = nDeltaX;
+          nPrevDeltaY = nDeltaY;
         }
       }
 
-      nCurNode = pParentNode;
-    } while (pParentNode);
-
-    if (nWaypointCount >= 0x2 && nWaypointCount <= 0x4d) {
-      memcpy(pWaypointDst, (D2PathPointStrc*)(aWaypointStack + 78) - nWaypointCount, nWaypointCount * sizeof(D2PathPointStrc));
-      return nWaypointCount;
+      nCurNode = nCurNode->pParent;
     }
 
-    return 0;
+    if (nPointCount <= 1 || nPointCount >= 78) {
+      return 0;
+    }
+
+    memcpy(pPathPoints, &aPathPoints[78 - nPointCount], sizeof(D2PathPointStrc) * nPointCount);
+    return nPointCount;
 }
 
 // Top-level A* pathfinding function for PathTypeFunc_00. Initializes the search grid, computes initial heuristic, then iteratively expands the search with increasing cost limits. Extracts and returns the found path length (0 if no path found).
@@ -443,14 +429,14 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
       sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->pOwner->sSeed;
     }
 
-    *(uint32_t*)&sStartNode.nX = pPathTypeArg->tStartCoord;
+    *(uint32_t*)&sStartNode.tCoord.nX = pPathTypeArg->tStartCoord;
     D2PathPointStrc nPackedTo = pPathTypeArg->tTargetCoord;
-    int nPathLength = (uint16_t)(uint32_t)d2_bits_of(nPackedTo) - (uint16_t)*(uint32_t*)&sStartNode.nX;
+    int nPathLength = (uint16_t)(uint32_t)d2_bits_of(nPackedTo) - (uint16_t)*(uint32_t*)&sStartNode.tCoord.nX;
     if (nPathLength < 0) {
       nPathLength = -nPathLength;
     }
 
-    int nAbsDX = ((uint32_t)d2_bits_of(nPackedTo) >> 0x10) - ((uint32_t)*(uint32_t*)&sStartNode.nX >> 0x10);
+    int nAbsDX = ((uint32_t)d2_bits_of(nPackedTo) >> 0x10) - ((uint32_t)*(uint32_t*)&sStartNode.tCoord.nX >> 0x10);
     if (nAbsDX < 0) {
       nAbsDX = -nAbsDX;
     }
@@ -465,7 +451,7 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
     sStartNode.nHCost = wInitialHCost;
     sStartNode.nFCost = wInitialHCost;
     sStartNode.nFlags = -3;
-    uint32_t nCostLimit = DRLGPATH_GetPathDirectionPacked(*(uint32_t*)&sStartNode.nX, (uint32_t)d2_bits_of(nPackedTo));
+    uint32_t nCostLimit = DRLGPATH_GetPathDirectionPacked(*(uint32_t*)&sStartNode.tCoord.nX, (uint32_t)d2_bits_of(nPackedTo));
     sStartNode.nDirection = nCostLimit & 7;
     sStartNode.pNext = 0;
     sStartNode.pParent = 0;
