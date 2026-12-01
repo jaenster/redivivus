@@ -804,7 +804,7 @@ start	end	name	tu	symbol	method	detail
 0041d590	0041d6cc	Storm::Source::SSignature::SSignatureGenerate	Source/Storm/Source/SSignature	?SSignatureGenerate@SSignature@Source@Storm@@YIHPAEPAIPAXH2I2I@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d6d0	0041d7c7	Storm::Source::SSignature::SSignatureVerifyStream_Finish	Source/Storm/Source/SSignature	?SSignatureVerifyStream_Finish@SSignature@Source@Storm@@YIHPAUD2SsigContextStrc@@PAX1@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d7d0	0041d809	Storm::Source::SSignature::SSignatureVerify	Source/Storm/Source/SSignature	?SSignatureVerify@SSignature@Source@Storm@@YIHPAEIPAXI1I@Z	sourcemap	sourcemap SSignature.cpp.map
-0041d810	0041d873	Storm::Source::SFile::CrcBuffer	Source/Storm/Source/SFile	?CrcBuffer@SFile@Source@Storm@@YIXPAEHPAIE@Z	sourcemap	sourcemap SFile.cpp.map
+0041d810	0041d873	Storm::Source::SFile::CrcBuffer	Source/Storm/Source/SSignature	?CrcBuffer@SFile@Source@Storm@@YIXPAEHPAIE@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d880	0041d89f	Storm::Source::SComp::LINKEDLIST_Unlink	Source/Storm/Source/SComp	?LINKEDLIST_Unlink@SComp@Source@Storm@@YIPAUD2BitStreamReaderStrc@@PAU4@HPAI@Z	sourcemap	sourcemap SComp.cpp.map
 0041d8a0	0041d8c9	Storm::Source::SComp::Unreferenced_0041d8a0	Source/Storm/Source/SComp	?Unreferenced_0041d8a0@SComp@Source@Storm@@YIHPAUD2BitStreamReader32Strc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041d8d0	0041d8fe	Storm::Source::SComp::BITBUFFER_PeekBits	Source/Storm/Source/SComp	?BITBUFFER_PeekBits@SComp@Source@Storm@@YIIPAUD2BitStreamReaderStrc@@HII@Z	sourcemap	sourcemap SComp.cpp.map
