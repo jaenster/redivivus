@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_3627 = static_cast<void (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_004545a0);
+constexpr auto d2lua_ov_3626 = static_cast<void (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_004545a0);
 
-D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_004545a0", ::d2lua_ov_3627, "vp");
+D2LUA_OV_CHECK("D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_004545a0", ::d2lua_ov_3626, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3627, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_004545a0", ::d2lua_ov_3627, 4, "vp", "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
+    D2LUA_OV(3626, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_004545a0", ::d2lua_ov_3626, 4, "vp", "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_stpl_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

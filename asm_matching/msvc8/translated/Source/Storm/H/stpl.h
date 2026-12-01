@@ -283,7 +283,11 @@ public:
       bWrapped = 0;
     }
 
-    void Delete(T* pNode);
+    void Delete(T* pNode) {
+      this->Unlink(pNode);
+      this->InternalDelete(pNode);
+    }
+
     T* Ptr(uint32_t nHandle);
     uint32_t GenerateUniqueHandle();
     T* New(uint32_t* pHandle);
@@ -438,14 +442,12 @@ template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::
 template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSExportTableSimple<CELLIST, HCELLIST__*, 0>
-template<> void TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Delete(::CELLIST * pNode);
 template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Ptr(uint32_t nHandle);
 template<> __declspec(noinline) inline uint32_t TSExportTableSimple<CELLIST, HCELLIST__*, 0>::GenerateUniqueHandle();
 // Allocate the next available hash key from the CEL hash table and insert the new CEL list entry
 template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::New(uint32_t * pHandle);
 
 // TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>
-template<> void TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete(::SGAMEDATA * pNode);
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(uint32_t nHandle);
 // Generates a unique 32-bit game token by incrementing nNextGameToken monotonic counter. If counter wraps to zero, sets nTokenCounterWrapped flag and validates uniqueness via hash-map lookup. Returns token only when confirmed not to collide with any existing game in the hash map.

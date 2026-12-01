@@ -4,123 +4,123 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Engine { constexpr auto d2lua_ov_962 = &LOADER_SetScreenResolutionTableIndex; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_963 = &LOADER_SetScreenResolutionMode; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_964 = &UI_IsMouseInRect; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_965 = &DrawPopupOk; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_966 = &LOADER_CheckForInsertedDiscs; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_967 = &DrawOkCancel; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_968 = &LOADER_DrawInsertDiscMessage; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_969 = &LOADER_DrawInsertDiscScreen; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_970 = &INPUT_CharScreenOkDown; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_971 = &INPUT_CharScreenOkUp; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_972 = &INPUT_CharScreenOkForce; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_973 = &INPUT_CharScreenOkCancel; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_974 = &LOADER_DrawConnectionLostMessage; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_975 = &LOADER_DrawOkCancelButtons; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_976 = &DRAW_UI_OkCancel; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_977 = &Unreferenced_00460170; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_978 = &LOADER_DrawConnectionLostScreen; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_979 = &INPUT_CharScreenDualButtonDown; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_980 = &INPUT_CharScreenDualButtonUp; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_981 = &INPUT_CharScreenDualButtonForce; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_982 = &INPUT_CharScreenDualButtonCancel; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_983 = &LOADER_FreePopupImages; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_984 = &LOADER_SetConnectionLostFlag; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_961 = &LOADER_SetScreenResolutionTableIndex; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_962 = &LOADER_SetScreenResolutionMode; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_963 = &UI_IsMouseInRect; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_964 = &DrawPopupOk; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_965 = &LOADER_CheckForInsertedDiscs; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_966 = &DrawOkCancel; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_967 = &LOADER_DrawInsertDiscMessage; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_968 = &LOADER_DrawInsertDiscScreen; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_969 = &INPUT_CharScreenOkDown; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_970 = &INPUT_CharScreenOkUp; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_971 = &INPUT_CharScreenOkForce; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_972 = &INPUT_CharScreenOkCancel; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_973 = &LOADER_DrawConnectionLostMessage; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_974 = &LOADER_DrawOkCancelButtons; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_975 = &DRAW_UI_OkCancel; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_976 = &Unreferenced_00460170; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_977 = &LOADER_DrawConnectionLostScreen; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_978 = &INPUT_CharScreenDualButtonDown; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_979 = &INPUT_CharScreenDualButtonUp; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_980 = &INPUT_CharScreenDualButtonForce; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_981 = &INPUT_CharScreenDualButtonCancel; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_982 = &LOADER_FreePopupImages; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_983 = &LOADER_SetConnectionLostFlag; }
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace D2Client::Engine { constexpr auto d2lua_ov_985 = &fpGameLoopFunction; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_984 = &fpGameLoopFunction; }
 #endif
-namespace D2Client::Engine { constexpr auto d2lua_ov_986 = &fpRequiredUserAction; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_987 = &ENGINE_RunDrawModeGameLoop; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_988 = &ENGINE_RunDrawModeGameLoopAlt; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_989 = &CLIENT_SetUnitFlag; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_990 = &Unreferenced_00460760; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_991 = &Unreferenced_004607d0; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_992 = &Unreferenced_004607f0; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_993 = &Unreferenced_00460810; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_994 = &CLIENT_PreloadMonsterCofsInAdjacentRooms; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_995 = &CLIENT_UpdateUnitLightRadius; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_996 = &CLIENT_SetUnitLightColor; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_997 = &CURSOR_SetInitialized; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_985 = &fpRequiredUserAction; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_986 = &ENGINE_RunDrawModeGameLoop; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_987 = &ENGINE_RunDrawModeGameLoopAlt; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_988 = &CLIENT_SetUnitFlag; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_989 = &Unreferenced_00460760; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_990 = &Unreferenced_004607d0; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_991 = &Unreferenced_004607f0; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_992 = &Unreferenced_00460810; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_993 = &CLIENT_PreloadMonsterCofsInAdjacentRooms; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_994 = &CLIENT_UpdateUnitLightRadius; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_995 = &CLIENT_SetUnitLightColor; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_996 = &CURSOR_SetInitialized; }
 
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetScreenResolutionTableIndex", ::D2Client::Engine::d2lua_ov_962, "vn");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetScreenResolutionMode", ::D2Client::Engine::d2lua_ov_963, "vn");
-D2LUA_OV_CHECK("D2Client.Engine.UI_IsMouseInRect", ::D2Client::Engine::d2lua_ov_964, "nnnnn");
-D2LUA_OV_CHECK("D2Client.Engine.DrawPopupOk", ::D2Client::Engine::d2lua_ov_965, "vn");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_CheckForInsertedDiscs", ::D2Client::Engine::d2lua_ov_966, "v");
-D2LUA_OV_CHECK("D2Client.Engine.DrawOkCancel", ::D2Client::Engine::d2lua_ov_967, "vn");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawInsertDiscMessage", ::D2Client::Engine::d2lua_ov_968, "v");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawInsertDiscScreen", ::D2Client::Engine::d2lua_ov_969, "vn");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkDown", ::D2Client::Engine::d2lua_ov_970, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkUp", ::D2Client::Engine::d2lua_ov_971, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkForce", ::D2Client::Engine::d2lua_ov_972, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkCancel", ::D2Client::Engine::d2lua_ov_973, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawConnectionLostMessage", ::D2Client::Engine::d2lua_ov_974, "v");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawOkCancelButtons", ::D2Client::Engine::d2lua_ov_975, "vnn");
-D2LUA_OV_CHECK("D2Client.Engine.DRAW_UI_OkCancel", ::D2Client::Engine::d2lua_ov_976, "v");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460170", ::D2Client::Engine::d2lua_ov_977, "n");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawConnectionLostScreen", ::D2Client::Engine::d2lua_ov_978, "vn");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonDown", ::D2Client::Engine::d2lua_ov_979, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonUp", ::D2Client::Engine::d2lua_ov_980, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonForce", ::D2Client::Engine::d2lua_ov_981, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonCancel", ::D2Client::Engine::d2lua_ov_982, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_FreePopupImages", ::D2Client::Engine::d2lua_ov_983, "v");
-D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetConnectionLostFlag", ::D2Client::Engine::d2lua_ov_984, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetScreenResolutionTableIndex", ::D2Client::Engine::d2lua_ov_961, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetScreenResolutionMode", ::D2Client::Engine::d2lua_ov_962, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.UI_IsMouseInRect", ::D2Client::Engine::d2lua_ov_963, "nnnnn");
+D2LUA_OV_CHECK("D2Client.Engine.DrawPopupOk", ::D2Client::Engine::d2lua_ov_964, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_CheckForInsertedDiscs", ::D2Client::Engine::d2lua_ov_965, "v");
+D2LUA_OV_CHECK("D2Client.Engine.DrawOkCancel", ::D2Client::Engine::d2lua_ov_966, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawInsertDiscMessage", ::D2Client::Engine::d2lua_ov_967, "v");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawInsertDiscScreen", ::D2Client::Engine::d2lua_ov_968, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkDown", ::D2Client::Engine::d2lua_ov_969, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkUp", ::D2Client::Engine::d2lua_ov_970, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkForce", ::D2Client::Engine::d2lua_ov_971, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenOkCancel", ::D2Client::Engine::d2lua_ov_972, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawConnectionLostMessage", ::D2Client::Engine::d2lua_ov_973, "v");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawOkCancelButtons", ::D2Client::Engine::d2lua_ov_974, "vnn");
+D2LUA_OV_CHECK("D2Client.Engine.DRAW_UI_OkCancel", ::D2Client::Engine::d2lua_ov_975, "v");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460170", ::D2Client::Engine::d2lua_ov_976, "n");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_DrawConnectionLostScreen", ::D2Client::Engine::d2lua_ov_977, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonDown", ::D2Client::Engine::d2lua_ov_978, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonUp", ::D2Client::Engine::d2lua_ov_979, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonForce", ::D2Client::Engine::d2lua_ov_980, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.INPUT_CharScreenDualButtonCancel", ::D2Client::Engine::d2lua_ov_981, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_FreePopupImages", ::D2Client::Engine::d2lua_ov_982, "v");
+D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetConnectionLostFlag", ::D2Client::Engine::d2lua_ov_983, "vn");
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Client.Engine.fpGameLoopFunction", ::D2Client::Engine::d2lua_ov_985, "nn");
+D2LUA_OV_CHECK("D2Client.Engine.fpGameLoopFunction", ::D2Client::Engine::d2lua_ov_984, "nn");
 #endif
-D2LUA_OV_CHECK("D2Client.Engine.fpRequiredUserAction", ::D2Client::Engine::d2lua_ov_986, "n");
-D2LUA_OV_CHECK("D2Client.Engine.ENGINE_RunDrawModeGameLoop", ::D2Client::Engine::d2lua_ov_987, "nn");
-D2LUA_OV_CHECK("D2Client.Engine.ENGINE_RunDrawModeGameLoopAlt", ::D2Client::Engine::d2lua_ov_988, "nnn");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitFlag", ::D2Client::Engine::d2lua_ov_989, "vwnn");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460760", ::D2Client::Engine::d2lua_ov_990, "vwn");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607d0", ::D2Client::Engine::d2lua_ov_991, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_992, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_993, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_994, "v");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_995, "vwn");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_996, "vwn");
-D2LUA_OV_CHECK("D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_997, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.fpRequiredUserAction", ::D2Client::Engine::d2lua_ov_985, "n");
+D2LUA_OV_CHECK("D2Client.Engine.ENGINE_RunDrawModeGameLoop", ::D2Client::Engine::d2lua_ov_986, "nn");
+D2LUA_OV_CHECK("D2Client.Engine.ENGINE_RunDrawModeGameLoopAlt", ::D2Client::Engine::d2lua_ov_987, "nnn");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitFlag", ::D2Client::Engine::d2lua_ov_988, "vwnn");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460760", ::D2Client::Engine::d2lua_ov_989, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607d0", ::D2Client::Engine::d2lua_ov_990, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_991, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_992, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_993, "v");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_994, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_995, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_996, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(962, "D2Client.Engine.LOADER_SetScreenResolutionTableIndex", ::D2Client::Engine::d2lua_ov_962, 4, "vn", ""),
-    D2LUA_OV(963, "D2Client.Engine.LOADER_SetScreenResolutionMode", ::D2Client::Engine::d2lua_ov_963, 4, "vn", ""),
-    D2LUA_OV(964, "D2Client.Engine.UI_IsMouseInRect", ::D2Client::Engine::d2lua_ov_964, 4, "nnnnn", ""),
-    D2LUA_OV(965, "D2Client.Engine.DrawPopupOk", ::D2Client::Engine::d2lua_ov_965, 4, "vn", ""),
-    D2LUA_OV(966, "D2Client.Engine.LOADER_CheckForInsertedDiscs", ::D2Client::Engine::d2lua_ov_966, 4, "v", ""),
-    D2LUA_OV(967, "D2Client.Engine.DrawOkCancel", ::D2Client::Engine::d2lua_ov_967, 4, "vn", ""),
-    D2LUA_OV(968, "D2Client.Engine.LOADER_DrawInsertDiscMessage", ::D2Client::Engine::d2lua_ov_968, 4, "v", ""),
-    D2LUA_OV(969, "D2Client.Engine.LOADER_DrawInsertDiscScreen", ::D2Client::Engine::d2lua_ov_969, 4, "vn", ""),
-    D2LUA_OV(970, "D2Client.Engine.INPUT_CharScreenOkDown", ::D2Client::Engine::d2lua_ov_970, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(971, "D2Client.Engine.INPUT_CharScreenOkUp", ::D2Client::Engine::d2lua_ov_971, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(972, "D2Client.Engine.INPUT_CharScreenOkForce", ::D2Client::Engine::d2lua_ov_972, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(973, "D2Client.Engine.INPUT_CharScreenOkCancel", ::D2Client::Engine::d2lua_ov_973, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(974, "D2Client.Engine.LOADER_DrawConnectionLostMessage", ::D2Client::Engine::d2lua_ov_974, 4, "v", ""),
-    D2LUA_OV(975, "D2Client.Engine.LOADER_DrawOkCancelButtons", ::D2Client::Engine::d2lua_ov_975, 4, "vnn", ""),
-    D2LUA_OV(976, "D2Client.Engine.DRAW_UI_OkCancel", ::D2Client::Engine::d2lua_ov_976, 4, "v", ""),
-    D2LUA_OV(977, "D2Client.Engine.Unreferenced_00460170", ::D2Client::Engine::d2lua_ov_977, 4, "n", ""),
-    D2LUA_OV(978, "D2Client.Engine.LOADER_DrawConnectionLostScreen", ::D2Client::Engine::d2lua_ov_978, 4, "vn", ""),
-    D2LUA_OV(979, "D2Client.Engine.INPUT_CharScreenDualButtonDown", ::D2Client::Engine::d2lua_ov_979, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(980, "D2Client.Engine.INPUT_CharScreenDualButtonUp", ::D2Client::Engine::d2lua_ov_980, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(981, "D2Client.Engine.INPUT_CharScreenDualButtonForce", ::D2Client::Engine::d2lua_ov_981, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(982, "D2Client.Engine.INPUT_CharScreenDualButtonCancel", ::D2Client::Engine::d2lua_ov_982, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(983, "D2Client.Engine.LOADER_FreePopupImages", ::D2Client::Engine::d2lua_ov_983, 4, "v", ""),
-    D2LUA_OV(984, "D2Client.Engine.LOADER_SetConnectionLostFlag", ::D2Client::Engine::d2lua_ov_984, 4, "vn", ""),
+    D2LUA_OV(961, "D2Client.Engine.LOADER_SetScreenResolutionTableIndex", ::D2Client::Engine::d2lua_ov_961, 4, "vn", ""),
+    D2LUA_OV(962, "D2Client.Engine.LOADER_SetScreenResolutionMode", ::D2Client::Engine::d2lua_ov_962, 4, "vn", ""),
+    D2LUA_OV(963, "D2Client.Engine.UI_IsMouseInRect", ::D2Client::Engine::d2lua_ov_963, 4, "nnnnn", ""),
+    D2LUA_OV(964, "D2Client.Engine.DrawPopupOk", ::D2Client::Engine::d2lua_ov_964, 4, "vn", ""),
+    D2LUA_OV(965, "D2Client.Engine.LOADER_CheckForInsertedDiscs", ::D2Client::Engine::d2lua_ov_965, 4, "v", ""),
+    D2LUA_OV(966, "D2Client.Engine.DrawOkCancel", ::D2Client::Engine::d2lua_ov_966, 4, "vn", ""),
+    D2LUA_OV(967, "D2Client.Engine.LOADER_DrawInsertDiscMessage", ::D2Client::Engine::d2lua_ov_967, 4, "v", ""),
+    D2LUA_OV(968, "D2Client.Engine.LOADER_DrawInsertDiscScreen", ::D2Client::Engine::d2lua_ov_968, 4, "vn", ""),
+    D2LUA_OV(969, "D2Client.Engine.INPUT_CharScreenOkDown", ::D2Client::Engine::d2lua_ov_969, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(970, "D2Client.Engine.INPUT_CharScreenOkUp", ::D2Client::Engine::d2lua_ov_970, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(971, "D2Client.Engine.INPUT_CharScreenOkForce", ::D2Client::Engine::d2lua_ov_971, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(972, "D2Client.Engine.INPUT_CharScreenOkCancel", ::D2Client::Engine::d2lua_ov_972, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(973, "D2Client.Engine.LOADER_DrawConnectionLostMessage", ::D2Client::Engine::d2lua_ov_973, 4, "v", ""),
+    D2LUA_OV(974, "D2Client.Engine.LOADER_DrawOkCancelButtons", ::D2Client::Engine::d2lua_ov_974, 4, "vnn", ""),
+    D2LUA_OV(975, "D2Client.Engine.DRAW_UI_OkCancel", ::D2Client::Engine::d2lua_ov_975, 4, "v", ""),
+    D2LUA_OV(976, "D2Client.Engine.Unreferenced_00460170", ::D2Client::Engine::d2lua_ov_976, 4, "n", ""),
+    D2LUA_OV(977, "D2Client.Engine.LOADER_DrawConnectionLostScreen", ::D2Client::Engine::d2lua_ov_977, 4, "vn", ""),
+    D2LUA_OV(978, "D2Client.Engine.INPUT_CharScreenDualButtonDown", ::D2Client::Engine::d2lua_ov_978, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(979, "D2Client.Engine.INPUT_CharScreenDualButtonUp", ::D2Client::Engine::d2lua_ov_979, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(980, "D2Client.Engine.INPUT_CharScreenDualButtonForce", ::D2Client::Engine::d2lua_ov_980, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(981, "D2Client.Engine.INPUT_CharScreenDualButtonCancel", ::D2Client::Engine::d2lua_ov_981, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(982, "D2Client.Engine.LOADER_FreePopupImages", ::D2Client::Engine::d2lua_ov_982, 4, "v", ""),
+    D2LUA_OV(983, "D2Client.Engine.LOADER_SetConnectionLostFlag", ::D2Client::Engine::d2lua_ov_983, 4, "vn", ""),
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(985, "D2Client.Engine.fpGameLoopFunction", ::D2Client::Engine::d2lua_ov_985, 4, "nn", ""),
+    D2LUA_OV(984, "D2Client.Engine.fpGameLoopFunction", ::D2Client::Engine::d2lua_ov_984, 4, "nn", ""),
 #endif
-    D2LUA_OV(986, "D2Client.Engine.fpRequiredUserAction", ::D2Client::Engine::d2lua_ov_986, 4, "n", ""),
-    D2LUA_OV(987, "D2Client.Engine.ENGINE_RunDrawModeGameLoop", ::D2Client::Engine::d2lua_ov_987, 4, "nn", ""),
-    D2LUA_OV(988, "D2Client.Engine.ENGINE_RunDrawModeGameLoopAlt", ::D2Client::Engine::d2lua_ov_988, 4, "nnn", ""),
-    D2LUA_OV(989, "D2Client.Engine.CLIENT_SetUnitFlag", ::D2Client::Engine::d2lua_ov_989, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(990, "D2Client.Engine.Unreferenced_00460760", ::D2Client::Engine::d2lua_ov_990, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(991, "D2Client.Engine.Unreferenced_004607d0", ::D2Client::Engine::d2lua_ov_991, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(992, "D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_992, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(993, "D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_993, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(994, "D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_994, 4, "v", ""),
-    D2LUA_OV(995, "D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_995, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(996, "D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_996, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(997, "D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_997, 4, "vn", ""),
+    D2LUA_OV(985, "D2Client.Engine.fpRequiredUserAction", ::D2Client::Engine::d2lua_ov_985, 4, "n", ""),
+    D2LUA_OV(986, "D2Client.Engine.ENGINE_RunDrawModeGameLoop", ::D2Client::Engine::d2lua_ov_986, 4, "nn", ""),
+    D2LUA_OV(987, "D2Client.Engine.ENGINE_RunDrawModeGameLoopAlt", ::D2Client::Engine::d2lua_ov_987, 4, "nnn", ""),
+    D2LUA_OV(988, "D2Client.Engine.CLIENT_SetUnitFlag", ::D2Client::Engine::d2lua_ov_988, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(989, "D2Client.Engine.Unreferenced_00460760", ::D2Client::Engine::d2lua_ov_989, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(990, "D2Client.Engine.Unreferenced_004607d0", ::D2Client::Engine::d2lua_ov_990, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(991, "D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_991, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(992, "D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_992, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(993, "D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_993, 4, "v", ""),
+    D2LUA_OV(994, "D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_994, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(995, "D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_995, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(996, "D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_996, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Engine = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,48 +4,48 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1475 = &SetupGamma; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1476 = &SetCurrentEngineToOne; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1477 = &RENDERER_Set3DFX; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1478 = &RENDERER_SetOpenGL; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1479 = &RENDERER_SetMode6; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1480 = &RENDERER_SetMode7; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1481 = &GetCurrentEngine; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1482 = &RENDERING_GetCurrentEngineIndex; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1483 = &IsWindowMode; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1484 = &DrawRenderStats; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1485 = &DRAW_UI_FPSStats; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1486 = &ResetStats; }
-namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1487 = &STATLIST_ResetIfNotUpdating; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1474 = &SetupGamma; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1475 = &SetCurrentEngineToOne; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1476 = &RENDERER_Set3DFX; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1477 = &RENDERER_SetOpenGL; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1478 = &RENDERER_SetMode6; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1479 = &RENDERER_SetMode7; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1480 = &GetCurrentEngine; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1481 = &RENDERING_GetCurrentEngineIndex; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1482 = &IsWindowMode; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1483 = &DrawRenderStats; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1484 = &DRAW_UI_FPSStats; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1485 = &ResetStats; }
+namespace D2Client::GAME::Rendering { constexpr auto d2lua_ov_1486 = &STATLIST_ResetIfNotUpdating; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.SetupGamma", ::D2Client::GAME::Rendering::d2lua_ov_1475, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.SetCurrentEngineToOne", ::D2Client::GAME::Rendering::d2lua_ov_1476, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_Set3DFX", ::D2Client::GAME::Rendering::d2lua_ov_1477, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_SetOpenGL", ::D2Client::GAME::Rendering::d2lua_ov_1478, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_SetMode6", ::D2Client::GAME::Rendering::d2lua_ov_1479, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_SetMode7", ::D2Client::GAME::Rendering::d2lua_ov_1480, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.GetCurrentEngine", ::D2Client::GAME::Rendering::d2lua_ov_1481, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERING_GetCurrentEngineIndex", ::D2Client::GAME::Rendering::d2lua_ov_1482, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.IsWindowMode", ::D2Client::GAME::Rendering::d2lua_ov_1483, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.DrawRenderStats", ::D2Client::GAME::Rendering::d2lua_ov_1484, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.DRAW_UI_FPSStats", ::D2Client::GAME::Rendering::d2lua_ov_1485, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.ResetStats", ::D2Client::GAME::Rendering::d2lua_ov_1486, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Rendering.STATLIST_ResetIfNotUpdating", ::D2Client::GAME::Rendering::d2lua_ov_1487, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.SetupGamma", ::D2Client::GAME::Rendering::d2lua_ov_1474, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.SetCurrentEngineToOne", ::D2Client::GAME::Rendering::d2lua_ov_1475, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_Set3DFX", ::D2Client::GAME::Rendering::d2lua_ov_1476, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_SetOpenGL", ::D2Client::GAME::Rendering::d2lua_ov_1477, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_SetMode6", ::D2Client::GAME::Rendering::d2lua_ov_1478, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERER_SetMode7", ::D2Client::GAME::Rendering::d2lua_ov_1479, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.GetCurrentEngine", ::D2Client::GAME::Rendering::d2lua_ov_1480, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.RENDERING_GetCurrentEngineIndex", ::D2Client::GAME::Rendering::d2lua_ov_1481, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.IsWindowMode", ::D2Client::GAME::Rendering::d2lua_ov_1482, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.DrawRenderStats", ::D2Client::GAME::Rendering::d2lua_ov_1483, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.DRAW_UI_FPSStats", ::D2Client::GAME::Rendering::d2lua_ov_1484, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.ResetStats", ::D2Client::GAME::Rendering::d2lua_ov_1485, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Rendering.STATLIST_ResetIfNotUpdating", ::D2Client::GAME::Rendering::d2lua_ov_1486, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1475, "D2Client.GAME.Rendering.SetupGamma", ::D2Client::GAME::Rendering::d2lua_ov_1475, 4, "vn", ""),
-    D2LUA_OV(1476, "D2Client.GAME.Rendering.SetCurrentEngineToOne", ::D2Client::GAME::Rendering::d2lua_ov_1476, 4, "v", ""),
-    D2LUA_OV(1477, "D2Client.GAME.Rendering.RENDERER_Set3DFX", ::D2Client::GAME::Rendering::d2lua_ov_1477, 4, "v", ""),
-    D2LUA_OV(1478, "D2Client.GAME.Rendering.RENDERER_SetOpenGL", ::D2Client::GAME::Rendering::d2lua_ov_1478, 4, "v", ""),
-    D2LUA_OV(1479, "D2Client.GAME.Rendering.RENDERER_SetMode6", ::D2Client::GAME::Rendering::d2lua_ov_1479, 4, "v", ""),
-    D2LUA_OV(1480, "D2Client.GAME.Rendering.RENDERER_SetMode7", ::D2Client::GAME::Rendering::d2lua_ov_1480, 4, "v", ""),
-    D2LUA_OV(1481, "D2Client.GAME.Rendering.GetCurrentEngine", ::D2Client::GAME::Rendering::d2lua_ov_1481, 4, "n", ""),
-    D2LUA_OV(1482, "D2Client.GAME.Rendering.RENDERING_GetCurrentEngineIndex", ::D2Client::GAME::Rendering::d2lua_ov_1482, 4, "n", ""),
-    D2LUA_OV(1483, "D2Client.GAME.Rendering.IsWindowMode", ::D2Client::GAME::Rendering::d2lua_ov_1483, 4, "n", ""),
-    D2LUA_OV(1484, "D2Client.GAME.Rendering.DrawRenderStats", ::D2Client::GAME::Rendering::d2lua_ov_1484, 4, "v", ""),
-    D2LUA_OV(1485, "D2Client.GAME.Rendering.DRAW_UI_FPSStats", ::D2Client::GAME::Rendering::d2lua_ov_1485, 4, "v", ""),
-    D2LUA_OV(1486, "D2Client.GAME.Rendering.ResetStats", ::D2Client::GAME::Rendering::d2lua_ov_1486, 4, "v", ""),
-    D2LUA_OV(1487, "D2Client.GAME.Rendering.STATLIST_ResetIfNotUpdating", ::D2Client::GAME::Rendering::d2lua_ov_1487, 4, "v", ""),
+    D2LUA_OV(1474, "D2Client.GAME.Rendering.SetupGamma", ::D2Client::GAME::Rendering::d2lua_ov_1474, 4, "vn", ""),
+    D2LUA_OV(1475, "D2Client.GAME.Rendering.SetCurrentEngineToOne", ::D2Client::GAME::Rendering::d2lua_ov_1475, 4, "v", ""),
+    D2LUA_OV(1476, "D2Client.GAME.Rendering.RENDERER_Set3DFX", ::D2Client::GAME::Rendering::d2lua_ov_1476, 4, "v", ""),
+    D2LUA_OV(1477, "D2Client.GAME.Rendering.RENDERER_SetOpenGL", ::D2Client::GAME::Rendering::d2lua_ov_1477, 4, "v", ""),
+    D2LUA_OV(1478, "D2Client.GAME.Rendering.RENDERER_SetMode6", ::D2Client::GAME::Rendering::d2lua_ov_1478, 4, "v", ""),
+    D2LUA_OV(1479, "D2Client.GAME.Rendering.RENDERER_SetMode7", ::D2Client::GAME::Rendering::d2lua_ov_1479, 4, "v", ""),
+    D2LUA_OV(1480, "D2Client.GAME.Rendering.GetCurrentEngine", ::D2Client::GAME::Rendering::d2lua_ov_1480, 4, "n", ""),
+    D2LUA_OV(1481, "D2Client.GAME.Rendering.RENDERING_GetCurrentEngineIndex", ::D2Client::GAME::Rendering::d2lua_ov_1481, 4, "n", ""),
+    D2LUA_OV(1482, "D2Client.GAME.Rendering.IsWindowMode", ::D2Client::GAME::Rendering::d2lua_ov_1482, 4, "n", ""),
+    D2LUA_OV(1483, "D2Client.GAME.Rendering.DrawRenderStats", ::D2Client::GAME::Rendering::d2lua_ov_1483, 4, "v", ""),
+    D2LUA_OV(1484, "D2Client.GAME.Rendering.DRAW_UI_FPSStats", ::D2Client::GAME::Rendering::d2lua_ov_1484, 4, "v", ""),
+    D2LUA_OV(1485, "D2Client.GAME.Rendering.ResetStats", ::D2Client::GAME::Rendering::d2lua_ov_1485, 4, "v", ""),
+    D2LUA_OV(1486, "D2Client.GAME.Rendering.STATLIST_ResetIfNotUpdating", ::D2Client::GAME::Rendering::d2lua_ov_1486, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Rendering = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

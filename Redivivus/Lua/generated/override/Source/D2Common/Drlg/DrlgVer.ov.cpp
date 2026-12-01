@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5324 = &DRLGVER_AllocVertex; }
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5325 = &DRLGVER_SetVertexFlags; }
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5326 = &DRLGVER_CreateVerticesFromEdges; }
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5327 = &DRLGVER_CreateRoomVertices; }
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5328 = &DRLGVER_FreeVertices; }
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5329 = &Unreferenced_0067d250; }
-namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5330 = &GetCoordDiff; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5323 = &DRLGVER_AllocVertex; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5324 = &DRLGVER_SetVertexFlags; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5325 = &DRLGVER_CreateVerticesFromEdges; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5326 = &DRLGVER_CreateRoomVertices; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5327 = &DRLGVER_FreeVertices; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5328 = &Unreferenced_0067d250; }
+namespace D2Common::Drlg::DrlgVer { constexpr auto d2lua_ov_5329 = &GetCoordDiff; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_AllocVertex", ::D2Common::Drlg::DrlgVer::d2lua_ov_5324, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_SetVertexFlags", ::D2Common::Drlg::DrlgVer::d2lua_ov_5325, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_CreateVerticesFromEdges", ::D2Common::Drlg::DrlgVer::d2lua_ov_5326, "ppppnp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_CreateRoomVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5327, "vpppnp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_FreeVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5328, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.Unreferenced_0067d250", ::D2Common::Drlg::DrlgVer::d2lua_ov_5329, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.GetCoordDiff", ::D2Common::Drlg::DrlgVer::d2lua_ov_5330, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_AllocVertex", ::D2Common::Drlg::DrlgVer::d2lua_ov_5323, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_SetVertexFlags", ::D2Common::Drlg::DrlgVer::d2lua_ov_5324, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_CreateVerticesFromEdges", ::D2Common::Drlg::DrlgVer::d2lua_ov_5325, "ppppnp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_CreateRoomVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5326, "vpppnp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.DRLGVER_FreeVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5327, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.Unreferenced_0067d250", ::D2Common::Drlg::DrlgVer::d2lua_ov_5328, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgVer.GetCoordDiff", ::D2Common::Drlg::DrlgVer::d2lua_ov_5329, "vppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5324, "D2Common.Drlg.DrlgVer.DRLGVER_AllocVertex", ::D2Common::Drlg::DrlgVer::d2lua_ov_5324, 6, "ppn", "D2DrlgVertexStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5325, "D2Common.Drlg.DrlgVer.DRLGVER_SetVertexFlags", ::D2Common::Drlg::DrlgVer::d2lua_ov_5325, 6, "vpn", "D2DrlgVertexStrc"),
-    D2LUA_OV(5326, "D2Common.Drlg.DrlgVer.DRLGVER_CreateVerticesFromEdges", ::D2Common::Drlg::DrlgVer::d2lua_ov_5326, 6, "ppppnp", "D2DrlgVertexStrc|D2PoolManagerStrc|D2DrlgVertexStrc|D2DrlgCoordStrc|D2DrlgOrthStrc"),
-    D2LUA_OV(5327, "D2Common.Drlg.DrlgVer.DRLGVER_CreateRoomVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5327, 6, "vpppnp", "D2PoolManagerStrc|D2DrlgVertexStrc|D2DrlgCoordStrc|D2DrlgOrthStrc"),
-    D2LUA_OV(5328, "D2Common.Drlg.DrlgVer.DRLGVER_FreeVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5328, 6, "vpp", "D2PoolManagerStrc|D2DrlgVertexStrc"),
-    D2LUA_OV(5329, "D2Common.Drlg.DrlgVer.Unreferenced_0067d250", ::D2Common::Drlg::DrlgVer::d2lua_ov_5329, 6, "vp", "D2DrlgVertexStrc"),
-    D2LUA_OV(5330, "D2Common.Drlg.DrlgVer.GetCoordDiff", ::D2Common::Drlg::DrlgVer::d2lua_ov_5330, 6, "vppp", "D2DrlgVertexStrc|int|int"),
+    D2LUA_OV(5323, "D2Common.Drlg.DrlgVer.DRLGVER_AllocVertex", ::D2Common::Drlg::DrlgVer::d2lua_ov_5323, 6, "ppn", "D2DrlgVertexStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5324, "D2Common.Drlg.DrlgVer.DRLGVER_SetVertexFlags", ::D2Common::Drlg::DrlgVer::d2lua_ov_5324, 6, "vpn", "D2DrlgVertexStrc"),
+    D2LUA_OV(5325, "D2Common.Drlg.DrlgVer.DRLGVER_CreateVerticesFromEdges", ::D2Common::Drlg::DrlgVer::d2lua_ov_5325, 6, "ppppnp", "D2DrlgVertexStrc|D2PoolManagerStrc|D2DrlgVertexStrc|D2DrlgCoordStrc|D2DrlgOrthStrc"),
+    D2LUA_OV(5326, "D2Common.Drlg.DrlgVer.DRLGVER_CreateRoomVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5326, 6, "vpppnp", "D2PoolManagerStrc|D2DrlgVertexStrc|D2DrlgCoordStrc|D2DrlgOrthStrc"),
+    D2LUA_OV(5327, "D2Common.Drlg.DrlgVer.DRLGVER_FreeVertices", ::D2Common::Drlg::DrlgVer::d2lua_ov_5327, 6, "vpp", "D2PoolManagerStrc|D2DrlgVertexStrc"),
+    D2LUA_OV(5328, "D2Common.Drlg.DrlgVer.Unreferenced_0067d250", ::D2Common::Drlg::DrlgVer::d2lua_ov_5328, 6, "vp", "D2DrlgVertexStrc"),
+    D2LUA_OV(5329, "D2Common.Drlg.DrlgVer.GetCoordDiff", ::D2Common::Drlg::DrlgVer::d2lua_ov_5329, 6, "vppp", "D2DrlgVertexStrc|int|int"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_DrlgVer = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

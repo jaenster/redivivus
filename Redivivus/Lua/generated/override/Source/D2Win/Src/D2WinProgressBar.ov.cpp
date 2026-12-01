@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12731 = &FORMS_DestroyD2WinProgressBar; }
-namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12732 = static_cast<BOOL (__fastcall *)(::D2WinProgressBar *)>(&Draw); }
-namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12733 = &D2WinProgressBar; }
+namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12729 = &FORMS_DestroyD2WinProgressBar; }
+namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12730 = static_cast<BOOL (__fastcall *)(::D2WinProgressBar *)>(&Draw); }
+namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12731 = &D2WinProgressBar; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12731, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.Draw", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12732, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.D2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12733, "pnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12729, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.Draw", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12730, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.D2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12731, "pnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12731, "D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12731, 4, "vp", "D2WinProgressBar"),
-    D2LUA_OV(12732, "D2Win.Src.D2WinProgressBar.Draw", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12732, 4, "np", "D2WinProgressBar"),
-    D2LUA_OV(12733, "D2Win.Src.D2WinProgressBar.D2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12733, 4, "pnnnn", "D2WinProgressBar"),
+    D2LUA_OV(12729, "D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12729, 4, "vp", "D2WinProgressBar"),
+    D2LUA_OV(12730, "D2Win.Src.D2WinProgressBar.Draw", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12730, 4, "np", "D2WinProgressBar"),
+    D2LUA_OV(12731, "D2Win.Src.D2WinProgressBar.D2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12731, 4, "pnnnn", "D2WinProgressBar"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinProgressBar = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

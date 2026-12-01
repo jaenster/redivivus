@@ -4,23 +4,23 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_4600 = static_cast<int32_t (IgnoreList::*)()>(&IgnoreList::GetPersistentSetting);
-constexpr auto d2lua_ov_4601 = static_cast<void (IgnoreList::*)(int32_t)>(&IgnoreList::SavePersistentSetting);
-namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4602 = &AppendLineToFile; }
-struct D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4600 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4600)> {
+constexpr auto d2lua_ov_4599 = static_cast<int32_t (IgnoreList::*)()>(&IgnoreList::GetPersistentSetting);
+constexpr auto d2lua_ov_4600 = static_cast<void (IgnoreList::*)(int32_t)>(&IgnoreList::SavePersistentSetting);
+namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4601 = &AppendLineToFile; }
+struct D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4599 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4599)> {
     virtual void D2LuaOvKey();
 };
-void D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4600::D2LuaOvKey() {}
-extern const void* const d2lua_ovvt_4600[] __asm__(D2LUA_OV_SYMBOL("_ZTV53D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4600"));
+void D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4599::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_4599[] __asm__(D2LUA_OV_SYMBOL("_ZTV53D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4599"));
 
-D2LUA_OV_CHECK("D2Common.IgnoreList.GetPersistentSetting", ::d2lua_ov_4600, "np");
-D2LUA_OV_CHECK("D2Common.IgnoreList.SavePersistentSetting", ::d2lua_ov_4601, "vpn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AppendLineToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4602, "npp");
+D2LUA_OV_CHECK("D2Common.IgnoreList.GetPersistentSetting", ::d2lua_ov_4599, "np");
+D2LUA_OV_CHECK("D2Common.IgnoreList.SavePersistentSetting", ::d2lua_ov_4600, "vpn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AppendLineToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4601, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV_V(4600, "D2Common.IgnoreList.GetPersistentSetting", ::d2lua_ov_4600, d2lua_ovvt_4600, 6, "np", "IgnoreList"),
-    D2LUA_OV_V(4601, "D2Common.IgnoreList.SavePersistentSetting", ::d2lua_ov_4601, d2lua_ovvt_4600, 6, "vpn", "IgnoreList"),
-    D2LUA_OV(4602, "D2Common.Chat.Ignorelist.IgnoreList.AppendLineToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4602, 6, "npp", "IgnoreList|char"),
+    D2LUA_OV_V(4599, "D2Common.IgnoreList.GetPersistentSetting", ::d2lua_ov_4599, d2lua_ovvt_4599, 6, "np", "IgnoreList"),
+    D2LUA_OV_V(4600, "D2Common.IgnoreList.SavePersistentSetting", ::d2lua_ov_4600, d2lua_ovvt_4599, 6, "vpn", "IgnoreList"),
+    D2LUA_OV(4601, "D2Common.Chat.Ignorelist.IgnoreList.AppendLineToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4601, 6, "npp", "IgnoreList|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist_IgnoreList = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

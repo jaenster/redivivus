@@ -4,69 +4,69 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13155 = &STRUCT_AllocAsyncData; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13156 = &STRUCT_FreeAsyncData; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13157 = &ASYNCDATA_CancelAndCleanup; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13158 = &ASYNCDATA_AllocSlot; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13159 = &STRUCT_AllocAsyncData_Line0x128; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13160 = &ASYNCDATA_IsComplete; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13153 = &STRUCT_AllocAsyncData; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13154 = &STRUCT_FreeAsyncData; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13155 = &ASYNCDATA_CancelAndCleanup; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13156 = &ASYNCDATA_AllocSlot; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13157 = &STRUCT_AllocAsyncData_Line0x128; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13158 = &ASYNCDATA_IsComplete; }
 #if !D2_MAC_CARBON
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13161 = &ASYNCDATA_SetPriority; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13159 = &ASYNCDATA_SetPriority; }
 #endif
 #if !D2_MAC_CARBON
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13162 = &ASYNCDATA_HaltSetPriorityAtLine; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13160 = &ASYNCDATA_HaltSetPriorityAtLine; }
 #endif
 #if !D2_MAC_CARBON
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13163 = &ASYNCDATA_DeferPriorityUpdates; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13161 = &ASYNCDATA_DeferPriorityUpdates; }
 #endif
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13164 = &ASYNCDATA_WaitForCompletion; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13165 = &ASYNCDATA_GetResult; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13166 = &ASYNCDATA_GetReadSize; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13167 = &ASYNCDATA_SetResult; }
-namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13168 = &ASYNCDATA_Free; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13162 = &ASYNCDATA_WaitForCompletion; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13163 = &ASYNCDATA_GetResult; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13164 = &ASYNCDATA_GetReadSize; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13165 = &ASYNCDATA_SetResult; }
+namespace Fog::Src::AsyncData { constexpr auto d2lua_ov_13166 = &ASYNCDATA_Free; }
 
-D2LUA_OV_CHECK("Fog.Src.AsyncData.STRUCT_AllocAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13155, "vnn");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.STRUCT_FreeAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13156, "v");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_CancelAndCleanup", ::Fog::Src::AsyncData::d2lua_ov_13157, "vp");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_AllocSlot", ::Fog::Src::AsyncData::d2lua_ov_13158, "p");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.STRUCT_AllocAsyncData_Line0x128", ::Fog::Src::AsyncData::d2lua_ov_13159, "pppnnnppnpn");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_IsComplete", ::Fog::Src::AsyncData::d2lua_ov_13160, "np");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.STRUCT_AllocAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13153, "vnn");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.STRUCT_FreeAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13154, "v");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_CancelAndCleanup", ::Fog::Src::AsyncData::d2lua_ov_13155, "vp");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_AllocSlot", ::Fog::Src::AsyncData::d2lua_ov_13156, "p");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.STRUCT_AllocAsyncData_Line0x128", ::Fog::Src::AsyncData::d2lua_ov_13157, "pppnnnppnpn");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_IsComplete", ::Fog::Src::AsyncData::d2lua_ov_13158, "np");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_SetPriority", ::Fog::Src::AsyncData::d2lua_ov_13161, "vpn");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_SetPriority", ::Fog::Src::AsyncData::d2lua_ov_13159, "vpn");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_HaltSetPriorityAtLine", ::Fog::Src::AsyncData::d2lua_ov_13162, "vn");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_HaltSetPriorityAtLine", ::Fog::Src::AsyncData::d2lua_ov_13160, "vn");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_DeferPriorityUpdates", ::Fog::Src::AsyncData::d2lua_ov_13163, "vn");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_DeferPriorityUpdates", ::Fog::Src::AsyncData::d2lua_ov_13161, "vn");
 #endif
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_WaitForCompletion", ::Fog::Src::AsyncData::d2lua_ov_13164, "vp");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_GetResult", ::Fog::Src::AsyncData::d2lua_ov_13165, "pp");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_GetReadSize", ::Fog::Src::AsyncData::d2lua_ov_13166, "np");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_SetResult", ::Fog::Src::AsyncData::d2lua_ov_13167, "vppn");
-D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_Free", ::Fog::Src::AsyncData::d2lua_ov_13168, "vp");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_WaitForCompletion", ::Fog::Src::AsyncData::d2lua_ov_13162, "vp");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_GetResult", ::Fog::Src::AsyncData::d2lua_ov_13163, "pp");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_GetReadSize", ::Fog::Src::AsyncData::d2lua_ov_13164, "np");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_SetResult", ::Fog::Src::AsyncData::d2lua_ov_13165, "vppn");
+D2LUA_OV_CHECK("Fog.Src.AsyncData.ASYNCDATA_Free", ::Fog::Src::AsyncData::d2lua_ov_13166, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13155, "Fog.Src.AsyncData.STRUCT_AllocAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13155, 6, "vnn", ""),
-    D2LUA_OV(13156, "Fog.Src.AsyncData.STRUCT_FreeAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13156, 6, "v", ""),
-    D2LUA_OV(13157, "Fog.Src.AsyncData.ASYNCDATA_CancelAndCleanup", ::Fog::Src::AsyncData::d2lua_ov_13157, 6, "vp", "D2AsyncData_Line0x128"),
-    D2LUA_OV(13158, "Fog.Src.AsyncData.ASYNCDATA_AllocSlot", ::Fog::Src::AsyncData::d2lua_ov_13158, 6, "p", "D2AsyncDataSlotStrc"),
-    D2LUA_OV(13159, "Fog.Src.AsyncData.STRUCT_AllocAsyncData_Line0x128", ::Fog::Src::AsyncData::d2lua_ov_13159, 6, "pppnnnppnpn", "D2AsyncData_Line0x128|D2PoolManagerStrc|char|void|D2AsyncDataCallbackStrc|char"),
-    D2LUA_OV(13160, "Fog.Src.AsyncData.ASYNCDATA_IsComplete", ::Fog::Src::AsyncData::d2lua_ov_13160, 6, "np", "D2AsyncData_Line0x128"),
+    D2LUA_OV(13153, "Fog.Src.AsyncData.STRUCT_AllocAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13153, 6, "vnn", ""),
+    D2LUA_OV(13154, "Fog.Src.AsyncData.STRUCT_FreeAsyncData", ::Fog::Src::AsyncData::d2lua_ov_13154, 6, "v", ""),
+    D2LUA_OV(13155, "Fog.Src.AsyncData.ASYNCDATA_CancelAndCleanup", ::Fog::Src::AsyncData::d2lua_ov_13155, 6, "vp", "D2AsyncData_Line0x128"),
+    D2LUA_OV(13156, "Fog.Src.AsyncData.ASYNCDATA_AllocSlot", ::Fog::Src::AsyncData::d2lua_ov_13156, 6, "p", "D2AsyncDataSlotStrc"),
+    D2LUA_OV(13157, "Fog.Src.AsyncData.STRUCT_AllocAsyncData_Line0x128", ::Fog::Src::AsyncData::d2lua_ov_13157, 6, "pppnnnppnpn", "D2AsyncData_Line0x128|D2PoolManagerStrc|char|void|D2AsyncDataCallbackStrc|char"),
+    D2LUA_OV(13158, "Fog.Src.AsyncData.ASYNCDATA_IsComplete", ::Fog::Src::AsyncData::d2lua_ov_13158, 6, "np", "D2AsyncData_Line0x128"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(13161, "Fog.Src.AsyncData.ASYNCDATA_SetPriority", ::Fog::Src::AsyncData::d2lua_ov_13161, 6, "vpn", "D2AsyncData_Line0x128"),
+    D2LUA_OV(13159, "Fog.Src.AsyncData.ASYNCDATA_SetPriority", ::Fog::Src::AsyncData::d2lua_ov_13159, 6, "vpn", "D2AsyncData_Line0x128"),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(13162, "Fog.Src.AsyncData.ASYNCDATA_HaltSetPriorityAtLine", ::Fog::Src::AsyncData::d2lua_ov_13162, 6, "vn", ""),
+    D2LUA_OV(13160, "Fog.Src.AsyncData.ASYNCDATA_HaltSetPriorityAtLine", ::Fog::Src::AsyncData::d2lua_ov_13160, 6, "vn", ""),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(13163, "Fog.Src.AsyncData.ASYNCDATA_DeferPriorityUpdates", ::Fog::Src::AsyncData::d2lua_ov_13163, 6, "vn", ""),
+    D2LUA_OV(13161, "Fog.Src.AsyncData.ASYNCDATA_DeferPriorityUpdates", ::Fog::Src::AsyncData::d2lua_ov_13161, 6, "vn", ""),
 #endif
-    D2LUA_OV(13164, "Fog.Src.AsyncData.ASYNCDATA_WaitForCompletion", ::Fog::Src::AsyncData::d2lua_ov_13164, 6, "vp", "D2AsyncData_Line0x128"),
-    D2LUA_OV(13165, "Fog.Src.AsyncData.ASYNCDATA_GetResult", ::Fog::Src::AsyncData::d2lua_ov_13165, 6, "pp", "void|D2AsyncData_Line0x128"),
-    D2LUA_OV(13166, "Fog.Src.AsyncData.ASYNCDATA_GetReadSize", ::Fog::Src::AsyncData::d2lua_ov_13166, 6, "np", "D2AsyncData_Line0x128"),
-    D2LUA_OV(13167, "Fog.Src.AsyncData.ASYNCDATA_SetResult", ::Fog::Src::AsyncData::d2lua_ov_13167, 6, "vppn", "D2AsyncData_Line0x128|void"),
-    D2LUA_OV(13168, "Fog.Src.AsyncData.ASYNCDATA_Free", ::Fog::Src::AsyncData::d2lua_ov_13168, 6, "vp", "D2AsyncData_Line0x128"),
+    D2LUA_OV(13162, "Fog.Src.AsyncData.ASYNCDATA_WaitForCompletion", ::Fog::Src::AsyncData::d2lua_ov_13162, 6, "vp", "D2AsyncData_Line0x128"),
+    D2LUA_OV(13163, "Fog.Src.AsyncData.ASYNCDATA_GetResult", ::Fog::Src::AsyncData::d2lua_ov_13163, 6, "pp", "void|D2AsyncData_Line0x128"),
+    D2LUA_OV(13164, "Fog.Src.AsyncData.ASYNCDATA_GetReadSize", ::Fog::Src::AsyncData::d2lua_ov_13164, 6, "np", "D2AsyncData_Line0x128"),
+    D2LUA_OV(13165, "Fog.Src.AsyncData.ASYNCDATA_SetResult", ::Fog::Src::AsyncData::d2lua_ov_13165, 6, "vppn", "D2AsyncData_Line0x128|void"),
+    D2LUA_OV(13166, "Fog.Src.AsyncData.ASYNCDATA_Free", ::Fog::Src::AsyncData::d2lua_ov_13166, 6, "vp", "D2AsyncData_Line0x128"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_AsyncData = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

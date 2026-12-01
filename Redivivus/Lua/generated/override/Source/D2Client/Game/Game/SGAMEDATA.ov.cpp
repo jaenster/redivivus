@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Game { constexpr auto d2lua_ov_1394 = static_cast<::SGAMEDATA * (__thiscall *)(::SGAMEDATA *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::GAME::Game { constexpr auto d2lua_ov_1395 = static_cast<::SGAMEDATA * (__thiscall *)(::SGAMEDATA *, ::SGAMEDATA *)>(&CopyConstructor); }
+namespace D2Client::GAME::Game { constexpr auto d2lua_ov_1393 = static_cast<::SGAMEDATA * (__thiscall *)(::SGAMEDATA *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::GAME::Game { constexpr auto d2lua_ov_1394 = static_cast<::SGAMEDATA * (__thiscall *)(::SGAMEDATA *, ::SGAMEDATA *)>(&CopyConstructor); }
 
-D2LUA_OV_CHECK("D2Client.GAME.Game.ScalarDeletingDestructor", ::D2Client::GAME::Game::d2lua_ov_1394, "ppn");
-D2LUA_OV_CHECK("D2Client.GAME.Game.CopyConstructor", ::D2Client::GAME::Game::d2lua_ov_1395, "ppp");
+D2LUA_OV_CHECK("D2Client.GAME.Game.ScalarDeletingDestructor", ::D2Client::GAME::Game::d2lua_ov_1393, "ppn");
+D2LUA_OV_CHECK("D2Client.GAME.Game.CopyConstructor", ::D2Client::GAME::Game::d2lua_ov_1394, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1394, "D2Client.GAME.Game.ScalarDeletingDestructor", ::D2Client::GAME::Game::d2lua_ov_1394, 4, "ppn", "SGAMEDATA|SGAMEDATA"),
-    D2LUA_OV(1395, "D2Client.GAME.Game.CopyConstructor", ::D2Client::GAME::Game::d2lua_ov_1395, 4, "ppp", "SGAMEDATA|SGAMEDATA|SGAMEDATA"),
+    D2LUA_OV(1393, "D2Client.GAME.Game.ScalarDeletingDestructor", ::D2Client::GAME::Game::d2lua_ov_1393, 4, "ppn", "SGAMEDATA|SGAMEDATA"),
+    D2LUA_OV(1394, "D2Client.GAME.Game.CopyConstructor", ::D2Client::GAME::Game::d2lua_ov_1394, 4, "ppp", "SGAMEDATA|SGAMEDATA|SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Game_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

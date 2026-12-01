@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4706 = &TXT_LoadArenaTxt; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4707 = &GetArenaTxtRecord; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4708 = &FreeArenaTxt; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4709 = &TXT_BuildCharTemplateLevelIndex; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4710 = &TXT_LoadCharTemplateTxt; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4711 = &FreeCharTemplateTxt; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4712 = &TXT_CharTemplate_GetLine; }
-namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4713 = &GetClassFromCharTemplateTxt; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4705 = &TXT_LoadArenaTxt; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4706 = &GetArenaTxtRecord; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4707 = &FreeArenaTxt; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4708 = &TXT_BuildCharTemplateLevelIndex; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4709 = &TXT_LoadCharTemplateTxt; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4710 = &FreeCharTemplateTxt; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4711 = &TXT_CharTemplate_GetLine; }
+namespace D2Common::DATATBLS::ArenaTbls { constexpr auto d2lua_ov_4712 = &GetClassFromCharTemplateTxt; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_LoadArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4706, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.GetArenaTxtRecord", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4707, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.FreeArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4708, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_BuildCharTemplateLevelIndex", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4709, "vpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_LoadCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4710, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.FreeCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4711, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_CharTemplate_GetLine", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4712, "pnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.GetClassFromCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4713, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_LoadArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4705, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.GetArenaTxtRecord", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4706, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.FreeArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4707, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_BuildCharTemplateLevelIndex", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4708, "vpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_LoadCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4709, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.FreeCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4710, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.TXT_CharTemplate_GetLine", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4711, "pnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ArenaTbls.GetClassFromCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4712, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4706, "D2Common.DATATBLS.ArenaTbls.TXT_LoadArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4706, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4707, "D2Common.DATATBLS.ArenaTbls.GetArenaTxtRecord", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4707, 6, "pn", "D2ArenaTxt"),
-    D2LUA_OV(4708, "D2Common.DATATBLS.ArenaTbls.FreeArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4708, 6, "v", ""),
-    D2LUA_OV(4709, "D2Common.DATATBLS.ArenaTbls.TXT_BuildCharTemplateLevelIndex", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4709, 6, "vpn", "D2CharTemplateTxt"),
-    D2LUA_OV(4710, "D2Common.DATATBLS.ArenaTbls.TXT_LoadCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4710, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4711, "D2Common.DATATBLS.ArenaTbls.FreeCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4711, 6, "v", ""),
-    D2LUA_OV(4712, "D2Common.DATATBLS.ArenaTbls.TXT_CharTemplate_GetLine", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4712, 6, "pnn", "D2CharTemplateTxt"),
-    D2LUA_OV(4713, "D2Common.DATATBLS.ArenaTbls.GetClassFromCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4713, 6, "nnn", ""),
+    D2LUA_OV(4705, "D2Common.DATATBLS.ArenaTbls.TXT_LoadArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4705, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4706, "D2Common.DATATBLS.ArenaTbls.GetArenaTxtRecord", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4706, 6, "pn", "D2ArenaTxt"),
+    D2LUA_OV(4707, "D2Common.DATATBLS.ArenaTbls.FreeArenaTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4707, 6, "v", ""),
+    D2LUA_OV(4708, "D2Common.DATATBLS.ArenaTbls.TXT_BuildCharTemplateLevelIndex", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4708, 6, "vpn", "D2CharTemplateTxt"),
+    D2LUA_OV(4709, "D2Common.DATATBLS.ArenaTbls.TXT_LoadCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4709, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4710, "D2Common.DATATBLS.ArenaTbls.FreeCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4710, 6, "v", ""),
+    D2LUA_OV(4711, "D2Common.DATATBLS.ArenaTbls.TXT_CharTemplate_GetLine", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4711, 6, "pnn", "D2CharTemplateTxt"),
+    D2LUA_OV(4712, "D2Common.DATATBLS.ArenaTbls.GetClassFromCharTemplateTxt", ::D2Common::DATATBLS::ArenaTbls::d2lua_ov_4712, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_Arena = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -70,15 +70,9 @@ template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Delete(::SGAMEDATA * pNode
     this->InternalDelete(pNode);
 }
 
-template<> void TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete(::SGAMEDATA * pNode) {
-    this->Unlink(pNode);
-    this->InternalDelete(pNode);
-}
-
 // 1.14d mac: 001af08a
 template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::DeleteUnlock(::SGAMEDATA * pNode, int32_t nLockedHandle) {
-    this->Unlink(pNode);
-    this->InternalDelete(pNode);
+    this->Delete(pNode);
     if (!nLockedHandle) {
       return;
     }

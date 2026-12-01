@@ -421,11 +421,6 @@ template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_Unlin
     pNode->pNext = 0;
 }
 
-template<> void TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Delete(::CELLIST * pNode) {
-    this->Unlink(pNode);
-    this->InternalDelete(pNode);
-}
-
 // 1.14d mac: 0012c3fc TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly) {
     this->nFullnessIndicator = 0;
@@ -511,8 +506,7 @@ template<> void TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950() {
 }
 
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::DeleteUnlock(::CELLIST * pNode, int32_t nLockedHandle) {
-    this->Unlink(pNode);
-    this->InternalDelete(pNode);
+    this->Delete(pNode);
     if (!nLockedHandle) {
       return;
     }

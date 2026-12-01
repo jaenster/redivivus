@@ -4,435 +4,435 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8025 = &MISSILE_RollAttackHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8026 = &MISSILE_RollElementalDamage; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8027 = &MISSILE_SetDamage; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8028 = &MISSILES_CalculateElementalDamage; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8029 = &MISSILES_SetDamageByElementType; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8030 = &MISSILESMODE_SetElementalDamageField; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8031 = &MISSILESMODE_GetElementalDamageField; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8032 = &MISSILES_ClearDamageStruct; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8033 = &MISSILES_AddElementalDamageBonus; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8034 = &MISSILES_SpawnRadialPattern; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8035 = &MISSILESMODE_CheckCollisionAtOffset; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8036 = &MISSILES_SpawnAreaPattern; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8037 = &MISSILES_SpawnSubMissileAlongPath; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8038 = &MISSILES_SpawnPeriodicRandom; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8039 = &SpawnPortal; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8040 = &MISSILES_UpdatePathToOwner; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8041 = &Missiles_SrvHitFunc_AreaElementalDamageExplosion; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8042 = &Missiles_SrvHitFunc_AreaPhysicalDamageExplosion; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8043 = &Missiles_SrvHitFunc_SpawnRadialSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8044 = &Missiles_SrvHitFunc_AreaSplashDamage; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8045 = &Missiles_SrvHitFunc_WallHitDelegateToAreaDamage; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8046 = &Missiles_SrvHitFunc_HealTarget; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8047 = &Missiles_SrvHitFunc_BlockSelfHitByState; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8048 = &Missiles_SrvHitFunc_SpawnMonsterAtHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8049 = &Missiles_SrvHitFunc_AreaDamageWithSpawnPattern; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8050 = &MISSILE_SetupTargetAndRange; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8051 = &MISSILES_ApplyAreaHitEffect; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8052 = &Missiles_SrvHitFunc_PierceOrExplodeOnWall; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8053 = &Missiles_SrvHitFunc_ChainPierceWithBounce; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8054 = &Missiles_SrvHitFunc_AreaDamageWithDurationMod; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8055 = &MISSILES_SpawnRadialPattern18; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8056 = &Missiles_SrvHitFunc_AreaDamageAndRadialBurst; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8057 = &Missiles_SrvHitFunc_SpawnStationarySubMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8058 = &Missiles_SrvHitFunc_ApplyAuraStateToTarget; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8059 = &Missiles_SrvHitFunc_ApplyTerrorToMonster; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8060 = &Missiles_SrvHitFunc_ApplyWarCryBuff; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8061 = &Missiles_SrvHitFunc_ApplyTimedAuraState; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8062 = &MISSMODE_CreateSubMissileAtFrame; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8063 = &Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8064 = &Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8065 = &MISSMODE_CreateSubMissileInvertFrame; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8066 = &MISSMODE_CreateDirectionalMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8067 = &Missiles_SrvHitFunc_SpawnDirectionalSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8068 = &Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8069 = &Missiles_SrvHitFunc_NoOp; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8070 = &Missiles_SrvHitFunc_ApplyTerrorNearMinion; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8071 = &Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8072 = &Missiles_SrvHitFunc_SpawnSpreadSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8073 = &Missiles_SrvHitFunc_LeechHpToOwner; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8074 = &Missiles_SrvHitFunc_SpawnPortalOnWallHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8075 = &Missiles_SrvHitFunc_SetRoomPortalFlag; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8076 = &Missiles_SrvHitFunc_ActivateObjectOnWallHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8077 = &Missiles_SrvHitFunc_SpawnSubMissileAtWallHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8078 = &Missiles_SrvHitFunc_AlwaysPierce; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8079 = &MISSILES_SetPathFromTotalFramesCallback; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8080 = &Missiles_SrvHitFunc_SpawnMissileStarPattern; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8081 = &Missiles_SrvHitFunc_SpawnRandomMonsterAtHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8082 = &Missiles_SrvHitFunc_CastScatterMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8083 = &Missiles_SrvHitFunc_HealTargetRandom; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8084 = &Missiles_SrvHitFunc_SpawnFixedMissileStar; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8085 = &Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8086 = &Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8087 = &Missiles_SrvHitFunc_BlockHitUntilFrame; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8088 = &Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8089 = &Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8090 = &Missiles_SrvHitFunc_ApplyDruidAuraWithMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8091 = &Missiles_SrvHitFunc_SpawnMonsterFromSkillParam; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8092 = &Missiles_SrvHitFunc_DrainTargetManaPercent; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8093 = &Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8094 = &Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8095 = &Missiles_SrvHitFunc_SpawnDualRadialSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8096 = &Missiles_SrvHitFunc_DispatchSrvDoFunc; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8097 = &Missiles_SrvDmgFunc_PhysToElementalByCalc1; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8098 = &Missiles_SrvDmgFunc_RecalcElementalWithClear; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8099 = &Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8100 = &Missiles_SrvDmgFunc_RollChanceFlagBlessedAim; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8101 = &Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8102 = &Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8103 = &Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8104 = &Missiles_SrvDmgFunc_SetTargetNotControlled; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8105 = &Missiles_SrvDmgFunc_SetStunLengthFromParam1; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8106 = &Missiles_SrvDmgFunc_ApplyProgOverlayToTarget; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8107 = &Missiles_SrvDmgFunc_SetStunLengthFromSkillParam; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8108 = &Missiles_SrvDmgFunc_SynergyCappedPoisonLength; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8109 = &Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8110 = &Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8111 = &MISSMODE_ApplyMissileHitDamage; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8112 = &MISSMODE_RedemptionHitNoMana; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8113 = &MISSMODE_RedemptionHitWithMana; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8114 = &MISSMODE_PortalArrival; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8115 = &Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8116 = &MISSMODE_ExpireAndFree; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8117 = &MISSMODE_CheckCollisionMode; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8118 = &getDamageTarget; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8119 = &MISSILESMODE_StatExpireCallback_ClearState; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8120 = &MISSMODE_ApplyNextHitState; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8121 = &MissileSrvDo; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8122 = &MISSILEEVENT_DefaultCallback; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8123 = &MISSMODE_HitWithArmorReduction; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8124 = &Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8125 = &Hits; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8126 = &MISSMODE_SrvDoFn01_BasicMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8127 = &MISSMODE_SrvDoFn02_PoisonTrail; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8128 = &MISSMODE_SrvDoFn03_StationaryCloud; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8129 = &MISSMODE_SrvDoFn05_FireWall; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8130 = &MISSMODE_SrvDoFn06_FireWallMaker; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8131 = &MISSMODE_SrvDoFn07_GuidedMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8132 = &MISSMODE_SrvDoFn08_MonBlizzCenter; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8133 = &MISSMODE_SrvDoFn09_BatLightningBolt; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8134 = &MISSMODE_SrvDoFn10_BlizzardCenter; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8135 = &MISSMODE_SrvDoFn11_FingerMageSpider; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8136 = &MISSMODE_SrvDoFn12_DiabWallMaker; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8137 = &MISSILESMODE_SrvDoFn13_BoneWallMaker; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8138 = &MISSILESMODE_SrvDoFn14_GrimWard; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8139 = &MISSMODE_SrvDoFn15_FrozenOrb; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8140 = &MISSMODE_SrvDoFn16_FrozenOrbNova; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8141 = &MISSMODE_SrvDoFn17_CairnStones; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8142 = &MISSMODE_SrvDoFn18_TowerChestSpawner; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8143 = &MISSILESMODE_SrvDoFn20_BladeCreeper; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8144 = &MISSILESMODE_SrvDoFn21_Distraction; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8145 = &MISSILESMODE_SrvDoFn22_LightningTrailingJavelin; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8146 = &MISSILESMODE_SrvDoFn23_SubMissileTrail; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8147 = &MISSILESMODE_SrvDoFn25_EruptionCenter; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8148 = &MISSILESMODE_SrvDoFn26_Vines; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8149 = &MISSILESMODE_SrvDoFn27_Tornado; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8150 = &MISSILESMODE_SrvDoFn28_Volcano; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8151 = &MISSILESMODE_SrvDoFn29_RecyclerDelay; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8152 = &MISSILESMODE_SrvDoFn33_VineRecyclerDelay; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8153 = &MISSILESMODE_SrvDoFn30_RabiesPlague; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8154 = &MISSILESMODE_SrvDoFn31_TwinWaveMaker; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8155 = &MISSILESMODE_SrvDoFn32_TigerFury; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8156 = &MISSILESMODE_SrvDoFn34_BaalTauntControl; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8157 = &MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8158 = &Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8159 = &Missiles_SrvHitFunc_SpawnHitSubMissiles; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8160 = &MISSILESMODE_SrvDoFn19_RadamentDeath; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8161 = &MISSILESMODE_SrvDoFn36_BaalFxControl; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8162 = &MISSILESMODE_SrvDoFn37_Unused; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8163 = &thunk_MISSILESMODE_SrvDoFn01_BasicMissile; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8164 = &Missiles_SrvHitFunc_NoOp_Unref_00643880; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8165 = &Missiles_SrvHitFunc_NoOp_Unref_00646260; }
-namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8166 = &Missiles_SrvHitFunc_NoOp_Unref_00646270; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8023 = &MISSILE_RollAttackHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8024 = &MISSILE_RollElementalDamage; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8025 = &MISSILE_SetDamage; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8026 = &MISSILES_CalculateElementalDamage; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8027 = &MISSILES_SetDamageByElementType; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8028 = &MISSILESMODE_SetElementalDamageField; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8029 = &MISSILESMODE_GetElementalDamageField; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8030 = &MISSILES_ClearDamageStruct; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8031 = &MISSILES_AddElementalDamageBonus; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8032 = &MISSILES_SpawnRadialPattern; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8033 = &MISSILESMODE_CheckCollisionAtOffset; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8034 = &MISSILES_SpawnAreaPattern; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8035 = &MISSILES_SpawnSubMissileAlongPath; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8036 = &MISSILES_SpawnPeriodicRandom; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8037 = &SpawnPortal; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8038 = &MISSILES_UpdatePathToOwner; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8039 = &Missiles_SrvHitFunc_AreaElementalDamageExplosion; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8040 = &Missiles_SrvHitFunc_AreaPhysicalDamageExplosion; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8041 = &Missiles_SrvHitFunc_SpawnRadialSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8042 = &Missiles_SrvHitFunc_AreaSplashDamage; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8043 = &Missiles_SrvHitFunc_WallHitDelegateToAreaDamage; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8044 = &Missiles_SrvHitFunc_HealTarget; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8045 = &Missiles_SrvHitFunc_BlockSelfHitByState; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8046 = &Missiles_SrvHitFunc_SpawnMonsterAtHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8047 = &Missiles_SrvHitFunc_AreaDamageWithSpawnPattern; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8048 = &MISSILE_SetupTargetAndRange; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8049 = &MISSILES_ApplyAreaHitEffect; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8050 = &Missiles_SrvHitFunc_PierceOrExplodeOnWall; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8051 = &Missiles_SrvHitFunc_ChainPierceWithBounce; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8052 = &Missiles_SrvHitFunc_AreaDamageWithDurationMod; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8053 = &MISSILES_SpawnRadialPattern18; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8054 = &Missiles_SrvHitFunc_AreaDamageAndRadialBurst; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8055 = &Missiles_SrvHitFunc_SpawnStationarySubMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8056 = &Missiles_SrvHitFunc_ApplyAuraStateToTarget; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8057 = &Missiles_SrvHitFunc_ApplyTerrorToMonster; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8058 = &Missiles_SrvHitFunc_ApplyWarCryBuff; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8059 = &Missiles_SrvHitFunc_ApplyTimedAuraState; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8060 = &MISSMODE_CreateSubMissileAtFrame; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8061 = &Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8062 = &Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8063 = &MISSMODE_CreateSubMissileInvertFrame; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8064 = &MISSMODE_CreateDirectionalMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8065 = &Missiles_SrvHitFunc_SpawnDirectionalSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8066 = &Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8067 = &Missiles_SrvHitFunc_NoOp; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8068 = &Missiles_SrvHitFunc_ApplyTerrorNearMinion; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8069 = &Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8070 = &Missiles_SrvHitFunc_SpawnSpreadSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8071 = &Missiles_SrvHitFunc_LeechHpToOwner; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8072 = &Missiles_SrvHitFunc_SpawnPortalOnWallHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8073 = &Missiles_SrvHitFunc_SetRoomPortalFlag; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8074 = &Missiles_SrvHitFunc_ActivateObjectOnWallHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8075 = &Missiles_SrvHitFunc_SpawnSubMissileAtWallHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8076 = &Missiles_SrvHitFunc_AlwaysPierce; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8077 = &MISSILES_SetPathFromTotalFramesCallback; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8078 = &Missiles_SrvHitFunc_SpawnMissileStarPattern; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8079 = &Missiles_SrvHitFunc_SpawnRandomMonsterAtHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8080 = &Missiles_SrvHitFunc_CastScatterMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8081 = &Missiles_SrvHitFunc_HealTargetRandom; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8082 = &Missiles_SrvHitFunc_SpawnFixedMissileStar; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8083 = &Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8084 = &Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8085 = &Missiles_SrvHitFunc_BlockHitUntilFrame; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8086 = &Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8087 = &Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8088 = &Missiles_SrvHitFunc_ApplyDruidAuraWithMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8089 = &Missiles_SrvHitFunc_SpawnMonsterFromSkillParam; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8090 = &Missiles_SrvHitFunc_DrainTargetManaPercent; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8091 = &Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8092 = &Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8093 = &Missiles_SrvHitFunc_SpawnDualRadialSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8094 = &Missiles_SrvHitFunc_DispatchSrvDoFunc; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8095 = &Missiles_SrvDmgFunc_PhysToElementalByCalc1; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8096 = &Missiles_SrvDmgFunc_RecalcElementalWithClear; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8097 = &Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8098 = &Missiles_SrvDmgFunc_RollChanceFlagBlessedAim; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8099 = &Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8100 = &Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8101 = &Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8102 = &Missiles_SrvDmgFunc_SetTargetNotControlled; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8103 = &Missiles_SrvDmgFunc_SetStunLengthFromParam1; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8104 = &Missiles_SrvDmgFunc_ApplyProgOverlayToTarget; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8105 = &Missiles_SrvDmgFunc_SetStunLengthFromSkillParam; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8106 = &Missiles_SrvDmgFunc_SynergyCappedPoisonLength; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8107 = &Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8108 = &Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8109 = &MISSMODE_ApplyMissileHitDamage; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8110 = &MISSMODE_RedemptionHitNoMana; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8111 = &MISSMODE_RedemptionHitWithMana; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8112 = &MISSMODE_PortalArrival; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8113 = &Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8114 = &MISSMODE_ExpireAndFree; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8115 = &MISSMODE_CheckCollisionMode; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8116 = &getDamageTarget; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8117 = &MISSILESMODE_StatExpireCallback_ClearState; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8118 = &MISSMODE_ApplyNextHitState; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8119 = &MissileSrvDo; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8120 = &MISSILEEVENT_DefaultCallback; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8121 = &MISSMODE_HitWithArmorReduction; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8122 = &Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8123 = &Hits; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8124 = &MISSMODE_SrvDoFn01_BasicMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8125 = &MISSMODE_SrvDoFn02_PoisonTrail; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8126 = &MISSMODE_SrvDoFn03_StationaryCloud; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8127 = &MISSMODE_SrvDoFn05_FireWall; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8128 = &MISSMODE_SrvDoFn06_FireWallMaker; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8129 = &MISSMODE_SrvDoFn07_GuidedMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8130 = &MISSMODE_SrvDoFn08_MonBlizzCenter; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8131 = &MISSMODE_SrvDoFn09_BatLightningBolt; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8132 = &MISSMODE_SrvDoFn10_BlizzardCenter; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8133 = &MISSMODE_SrvDoFn11_FingerMageSpider; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8134 = &MISSMODE_SrvDoFn12_DiabWallMaker; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8135 = &MISSILESMODE_SrvDoFn13_BoneWallMaker; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8136 = &MISSILESMODE_SrvDoFn14_GrimWard; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8137 = &MISSMODE_SrvDoFn15_FrozenOrb; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8138 = &MISSMODE_SrvDoFn16_FrozenOrbNova; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8139 = &MISSMODE_SrvDoFn17_CairnStones; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8140 = &MISSMODE_SrvDoFn18_TowerChestSpawner; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8141 = &MISSILESMODE_SrvDoFn20_BladeCreeper; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8142 = &MISSILESMODE_SrvDoFn21_Distraction; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8143 = &MISSILESMODE_SrvDoFn22_LightningTrailingJavelin; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8144 = &MISSILESMODE_SrvDoFn23_SubMissileTrail; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8145 = &MISSILESMODE_SrvDoFn25_EruptionCenter; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8146 = &MISSILESMODE_SrvDoFn26_Vines; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8147 = &MISSILESMODE_SrvDoFn27_Tornado; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8148 = &MISSILESMODE_SrvDoFn28_Volcano; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8149 = &MISSILESMODE_SrvDoFn29_RecyclerDelay; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8150 = &MISSILESMODE_SrvDoFn33_VineRecyclerDelay; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8151 = &MISSILESMODE_SrvDoFn30_RabiesPlague; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8152 = &MISSILESMODE_SrvDoFn31_TwinWaveMaker; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8153 = &MISSILESMODE_SrvDoFn32_TigerFury; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8154 = &MISSILESMODE_SrvDoFn34_BaalTauntControl; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8155 = &MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8156 = &Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8157 = &Missiles_SrvHitFunc_SpawnHitSubMissiles; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8158 = &MISSILESMODE_SrvDoFn19_RadamentDeath; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8159 = &MISSILESMODE_SrvDoFn36_BaalFxControl; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8160 = &MISSILESMODE_SrvDoFn37_Unused; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8161 = &thunk_MISSILESMODE_SrvDoFn01_BasicMissile; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8162 = &Missiles_SrvHitFunc_NoOp_Unref_00643880; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8163 = &Missiles_SrvHitFunc_NoOp_Unref_00646260; }
+namespace D2Game::MISSILES::MissilesMode { constexpr auto d2lua_ov_8164 = &Missiles_SrvHitFunc_NoOp_Unref_00646270; }
 
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_RollAttackHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8025, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_RollElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8026, "nwnnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_SetDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8027, "vpwwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_CalculateElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8028, "npwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SetDamageByElementType", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8029, "vpwwpn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8030, "vnwnpn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_GetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8031, "nnwnpn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_ClearDamageStruct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8032, "vpwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_AddElementalDamageBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8033, "vpwwpn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8034, "npwwnnnnnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8035, "nnnnpnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnAreaPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8036, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnSubMissileAlongPath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8037, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnPeriodicRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8038, "wpnnnnw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SpawnPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8039, "vpwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_UpdatePathToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8040, "vpw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaElementalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8041, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaPhysicalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8042, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8043, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaSplashDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8044, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_WallHitDelegateToAreaDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8045, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8046, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockSelfHitByState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8047, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8048, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithSpawnPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8049, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_SetupTargetAndRange", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8050, "vww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_ApplyAreaHitEffect", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8051, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_PierceOrExplodeOnWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8052, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ChainPierceWithBounce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8053, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithDurationMod", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8054, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern18", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8055, "vpnnnw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8056, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8057, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyAuraStateToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8058, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorToMonster", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8059, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyWarCryBuff", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8060, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8061, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileAtFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8062, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8063, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8064, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileInvertFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8065, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CreateDirectionalMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8066, "npwwnnnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDirectionalSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8067, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8068, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8069, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorNearMinion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8070, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8071, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8072, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_LeechHpToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8073, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnPortalOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8074, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SetRoomPortalFlag", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8075, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ActivateObjectOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8076, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8077, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AlwaysPierce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8078, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SetPathFromTotalFramesCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8079, "vwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMissileStarPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8080, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8081, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_CastScatterMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8082, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTargetRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8083, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnFixedMissileStar", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8084, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8085, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8086, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockHitUntilFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8087, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8088, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8089, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyDruidAuraWithMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8090, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8091, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DrainTargetManaPercent", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8092, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8093, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8094, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDualRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8095, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DispatchSrvDoFunc", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8096, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_PhysToElementalByCalc1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RecalcElementalWithClear", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8098, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8099, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollChanceFlagBlessedAim", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8100, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8101, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8102, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8103, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetTargetNotControlled", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8104, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromParam1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8105, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ApplyProgOverlayToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8106, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8107, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SynergyCappedPoisonLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8108, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8109, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8110, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_ApplyMissileHitDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8111, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitNoMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8112, "npwwnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitWithMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8113, "npwwnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_PortalArrival", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8114, "vpw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8115, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_ExpireAndFree", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8116, "vpwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CheckCollisionMode", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8117, "nnw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.getDamageTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8118, "nw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_StatExpireCallback_ClearState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8119, "vwnp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_ApplyNextHitState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8120, "vww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MissileSrvDo", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8121, "vpw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILEEVENT_DefaultCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8122, "vpwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_HitWithArmorReduction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8123, "vpwwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8124, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Hits", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8125, "npwwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8126, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn02_PoisonTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8127, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn03_StationaryCloud", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8128, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn05_FireWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8129, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn06_FireWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8130, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn07_GuidedMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8131, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn08_MonBlizzCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8132, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn09_BatLightningBolt", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8133, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn10_BlizzardCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8134, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn11_FingerMageSpider", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8135, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn12_DiabWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8136, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn13_BoneWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8137, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn14_GrimWard", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8138, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn15_FrozenOrb", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8139, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn16_FrozenOrbNova", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8140, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn17_CairnStones", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8141, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn18_TowerChestSpawner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8142, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn20_BladeCreeper", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8143, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn21_Distraction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8144, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn22_LightningTrailingJavelin", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8145, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn23_SubMissileTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8146, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn25_EruptionCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8147, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn26_Vines", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8148, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn27_Tornado", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8149, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn28_Volcano", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8150, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn29_RecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8151, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn33_VineRecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8152, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn30_RabiesPlague", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8153, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn31_TwinWaveMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8154, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn32_TigerFury", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8155, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn34_BaalTauntControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8156, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8157, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8158, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8159, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn19_RadamentDeath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8160, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn36_BaalFxControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8161, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn37_Unused", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8162, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.thunk_MISSILESMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8163, "npw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00643880", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8164, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646260", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8165, "npww");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646270", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8166, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_RollAttackHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8023, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_RollElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8024, "nwnnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_SetDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8025, "vpwwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_CalculateElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8026, "npwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SetDamageByElementType", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8027, "vpwwpn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8028, "vnwnpn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_GetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8029, "nnwnpn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_ClearDamageStruct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8030, "vpwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_AddElementalDamageBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8031, "vpwwpn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8032, "npwwnnnnnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8033, "nnnnpnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnAreaPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8034, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnSubMissileAlongPath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8035, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnPeriodicRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8036, "wpnnnnw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SpawnPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8037, "vpwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_UpdatePathToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8038, "vpw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaElementalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8039, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaPhysicalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8040, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8041, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaSplashDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8042, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_WallHitDelegateToAreaDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8043, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8044, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockSelfHitByState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8045, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8046, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithSpawnPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8047, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILE_SetupTargetAndRange", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8048, "vww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_ApplyAreaHitEffect", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8049, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_PierceOrExplodeOnWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8050, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ChainPierceWithBounce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8051, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithDurationMod", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8052, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern18", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8053, "vpnnnw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8054, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8055, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyAuraStateToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8056, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorToMonster", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8057, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyWarCryBuff", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8058, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8059, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileAtFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8060, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8061, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8062, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileInvertFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8063, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CreateDirectionalMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8064, "npwwnnnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDirectionalSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8065, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8066, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8067, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorNearMinion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8068, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8069, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8070, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_LeechHpToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8071, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnPortalOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8072, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SetRoomPortalFlag", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8073, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ActivateObjectOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8074, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8075, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AlwaysPierce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8076, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SetPathFromTotalFramesCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8077, "vwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMissileStarPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8078, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8079, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_CastScatterMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8080, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTargetRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8081, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnFixedMissileStar", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8082, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8083, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8084, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockHitUntilFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8085, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8086, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8087, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyDruidAuraWithMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8088, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8089, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DrainTargetManaPercent", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8090, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8091, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8092, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDualRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8093, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DispatchSrvDoFunc", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8094, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_PhysToElementalByCalc1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8095, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RecalcElementalWithClear", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8096, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollChanceFlagBlessedAim", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8098, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8099, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8100, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8101, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetTargetNotControlled", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8102, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromParam1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8103, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ApplyProgOverlayToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8104, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8105, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SynergyCappedPoisonLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8106, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8107, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8108, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_ApplyMissileHitDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8109, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitNoMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8110, "npwwnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitWithMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8111, "npwwnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_PortalArrival", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8112, "vpw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8113, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_ExpireAndFree", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8114, "vpwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_CheckCollisionMode", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8115, "nnw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.getDamageTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8116, "nw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_StatExpireCallback_ClearState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8117, "vwnp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_ApplyNextHitState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8118, "vww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MissileSrvDo", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8119, "vpw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILEEVENT_DefaultCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8120, "vpwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_HitWithArmorReduction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8121, "vpwwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8122, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Hits", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8123, "npwwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8124, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn02_PoisonTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8125, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn03_StationaryCloud", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8126, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn05_FireWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8127, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn06_FireWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8128, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn07_GuidedMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8129, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn08_MonBlizzCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8130, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn09_BatLightningBolt", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8131, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn10_BlizzardCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8132, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn11_FingerMageSpider", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8133, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn12_DiabWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8134, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn13_BoneWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8135, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn14_GrimWard", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8136, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn15_FrozenOrb", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8137, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn16_FrozenOrbNova", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8138, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn17_CairnStones", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8139, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn18_TowerChestSpawner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8140, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn20_BladeCreeper", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8141, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn21_Distraction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8142, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn22_LightningTrailingJavelin", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8143, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn23_SubMissileTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8144, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn25_EruptionCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8145, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn26_Vines", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8146, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn27_Tornado", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8147, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn28_Volcano", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8148, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn29_RecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8149, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn33_VineRecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8150, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn30_RabiesPlague", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8151, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn31_TwinWaveMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8152, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn32_TigerFury", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8153, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn34_BaalTauntControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8154, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8155, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8156, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8157, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn19_RadamentDeath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8158, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn36_BaalFxControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8159, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn37_Unused", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8160, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.thunk_MISSILESMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8161, "npw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00643880", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8162, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646260", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8163, "npww");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646270", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8164, "npww");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8025, "D2Game.MISSILES.MissilesMode.MISSILE_RollAttackHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8025, 2, "npww", "void|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8026, "D2Game.MISSILES.MissilesMode.MISSILE_RollElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8026, 2, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(8027, "D2Game.MISSILES.MissilesMode.MISSILE_SetDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8027, 2, "vpwwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8028, "D2Game.MISSILES.MissilesMode.MISSILES_CalculateElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8028, 2, "npwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8029, "D2Game.MISSILES.MissilesMode.MISSILES_SetDamageByElementType", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8029, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8030, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8030, 2, "vnwnpn", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8031, "D2Game.MISSILES.MissilesMode.MISSILESMODE_GetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8031, 2, "nnwnpn", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8032, "D2Game.MISSILES.MissilesMode.MISSILES_ClearDamageStruct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8032, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8033, "D2Game.MISSILES.MissilesMode.MISSILES_AddElementalDamageBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8033, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8034, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8034, 2, "npwwnnnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8035, "D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8035, 2, "nnnnpnn", "D2RoomStrc"),
-    D2LUA_OV(8036, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnAreaPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8036, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8037, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnSubMissileAlongPath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8037, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8038, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnPeriodicRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8038, 2, "wpnnnnw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8039, "D2Game.MISSILES.MissilesMode.SpawnPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8039, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8040, "D2Game.MISSILES.MissilesMode.MISSILES_UpdatePathToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8040, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8041, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaElementalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8041, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8042, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaPhysicalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8042, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8043, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8043, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8044, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaSplashDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8044, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8045, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_WallHitDelegateToAreaDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8045, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8046, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8046, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8047, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockSelfHitByState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8047, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8048, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8048, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8049, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithSpawnPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8049, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8050, "D2Game.MISSILES.MissilesMode.MISSILE_SetupTargetAndRange", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8050, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8051, "D2Game.MISSILES.MissilesMode.MISSILES_ApplyAreaHitEffect", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8051, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8052, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_PierceOrExplodeOnWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8052, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8053, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ChainPierceWithBounce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8053, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8054, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithDurationMod", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8054, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8055, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern18", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8055, 2, "vpnnnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8056, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8056, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8057, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8057, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8058, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyAuraStateToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8058, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8059, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorToMonster", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8059, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8060, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyWarCryBuff", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8060, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8061, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8061, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8062, "D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileAtFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8062, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(8063, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8063, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8064, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8064, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8065, "D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileInvertFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8065, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(8066, "D2Game.MISSILES.MissilesMode.MISSMODE_CreateDirectionalMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8066, 2, "npwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8067, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDirectionalSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8067, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8068, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8068, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8069, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8069, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8070, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorNearMinion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8070, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8071, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8071, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8072, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8072, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8073, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_LeechHpToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8073, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8074, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnPortalOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8074, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8075, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SetRoomPortalFlag", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8075, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8076, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ActivateObjectOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8076, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8077, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8077, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8078, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AlwaysPierce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8078, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8079, "D2Game.MISSILES.MissilesMode.MISSILES_SetPathFromTotalFramesCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8079, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8080, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMissileStarPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8080, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8081, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8081, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8082, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_CastScatterMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8082, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8083, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTargetRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8083, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8084, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnFixedMissileStar", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8084, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8085, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8085, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8086, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8086, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8087, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockHitUntilFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8087, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8088, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8088, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8089, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8089, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8090, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyDruidAuraWithMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8090, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8091, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8091, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8092, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DrainTargetManaPercent", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8092, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8093, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8093, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8094, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8094, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8095, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDualRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8095, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8096, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DispatchSrvDoFunc", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8096, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8097, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_PhysToElementalByCalc1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8098, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RecalcElementalWithClear", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8098, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8099, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8099, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8100, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollChanceFlagBlessedAim", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8100, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8101, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8101, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8102, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8102, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8103, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8103, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8104, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetTargetNotControlled", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8104, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8105, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromParam1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8105, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8106, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ApplyProgOverlayToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8106, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8107, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8107, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8108, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SynergyCappedPoisonLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8108, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8109, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8109, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8110, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8110, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8111, "D2Game.MISSILES.MissilesMode.MISSMODE_ApplyMissileHitDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8111, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8112, "D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitNoMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8112, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8113, "D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitWithMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8113, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8114, "D2Game.MISSILES.MissilesMode.MISSMODE_PortalArrival", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8114, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8115, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8115, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8116, "D2Game.MISSILES.MissilesMode.MISSMODE_ExpireAndFree", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8116, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8117, "D2Game.MISSILES.MissilesMode.MISSMODE_CheckCollisionMode", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8117, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(8118, "D2Game.MISSILES.MissilesMode.getDamageTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8118, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8119, "D2Game.MISSILES.MissilesMode.MISSILESMODE_StatExpireCallback_ClearState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8119, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(8120, "D2Game.MISSILES.MissilesMode.MISSMODE_ApplyNextHitState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8120, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8121, "D2Game.MISSILES.MissilesMode.MissileSrvDo", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8121, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8122, "D2Game.MISSILES.MissilesMode.MISSILEEVENT_DefaultCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8122, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8123, "D2Game.MISSILES.MissilesMode.MISSMODE_HitWithArmorReduction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8123, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8124, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8124, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8125, "D2Game.MISSILES.MissilesMode.Hits", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8125, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8126, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8126, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8127, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn02_PoisonTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8127, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8128, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn03_StationaryCloud", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8128, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8129, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn05_FireWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8129, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8130, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn06_FireWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8130, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8131, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn07_GuidedMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8131, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8132, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn08_MonBlizzCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8132, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8133, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn09_BatLightningBolt", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8133, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8134, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn10_BlizzardCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8134, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8135, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn11_FingerMageSpider", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8135, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8136, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn12_DiabWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8136, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8137, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn13_BoneWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8137, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8138, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn14_GrimWard", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8138, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8139, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn15_FrozenOrb", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8139, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8140, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn16_FrozenOrbNova", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8140, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8141, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn17_CairnStones", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8141, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8142, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn18_TowerChestSpawner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8142, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8143, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn20_BladeCreeper", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8143, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8144, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn21_Distraction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8144, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8145, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn22_LightningTrailingJavelin", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8145, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8146, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn23_SubMissileTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8146, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8147, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn25_EruptionCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8147, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8148, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn26_Vines", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8148, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8149, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn27_Tornado", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8149, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8150, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn28_Volcano", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8150, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8151, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn29_RecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8151, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8152, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn33_VineRecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8152, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8153, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn30_RabiesPlague", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8153, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8154, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn31_TwinWaveMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8154, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8155, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn32_TigerFury", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8155, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8156, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn34_BaalTauntControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8156, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8157, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8157, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8158, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8158, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8159, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8159, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8160, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn19_RadamentDeath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8160, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8161, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn36_BaalFxControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8161, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8162, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn37_Unused", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8162, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8163, "D2Game.MISSILES.MissilesMode.thunk_MISSILESMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8163, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8164, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00643880", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8164, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8165, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646260", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8165, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8166, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646270", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8166, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8023, "D2Game.MISSILES.MissilesMode.MISSILE_RollAttackHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8023, 2, "npww", "void|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8024, "D2Game.MISSILES.MissilesMode.MISSILE_RollElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8024, 2, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(8025, "D2Game.MISSILES.MissilesMode.MISSILE_SetDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8025, 2, "vpwwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8026, "D2Game.MISSILES.MissilesMode.MISSILES_CalculateElementalDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8026, 2, "npwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8027, "D2Game.MISSILES.MissilesMode.MISSILES_SetDamageByElementType", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8027, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8028, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8028, 2, "vnwnpn", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8029, "D2Game.MISSILES.MissilesMode.MISSILESMODE_GetElementalDamageField", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8029, 2, "nnwnpn", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8030, "D2Game.MISSILES.MissilesMode.MISSILES_ClearDamageStruct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8030, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8031, "D2Game.MISSILES.MissilesMode.MISSILES_AddElementalDamageBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8031, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8032, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8032, 2, "npwwnnnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8033, "D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8033, 2, "nnnnpnn", "D2RoomStrc"),
+    D2LUA_OV(8034, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnAreaPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8034, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8035, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnSubMissileAlongPath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8035, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8036, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnPeriodicRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8036, 2, "wpnnnnw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8037, "D2Game.MISSILES.MissilesMode.SpawnPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8037, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8038, "D2Game.MISSILES.MissilesMode.MISSILES_UpdatePathToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8038, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8039, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaElementalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8039, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8040, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaPhysicalDamageExplosion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8040, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8041, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8041, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8042, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaSplashDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8042, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8043, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_WallHitDelegateToAreaDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8043, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8044, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8044, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8045, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockSelfHitByState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8045, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8046, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8046, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8047, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithSpawnPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8047, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8048, "D2Game.MISSILES.MissilesMode.MISSILE_SetupTargetAndRange", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8048, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8049, "D2Game.MISSILES.MissilesMode.MISSILES_ApplyAreaHitEffect", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8049, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8050, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_PierceOrExplodeOnWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8050, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8051, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ChainPierceWithBounce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8051, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8052, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageWithDurationMod", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8052, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8053, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern18", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8053, 2, "vpnnnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8054, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8054, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8055, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8055, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8056, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyAuraStateToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8056, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8057, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorToMonster", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8057, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8058, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyWarCryBuff", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8058, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8059, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8059, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8060, "D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileAtFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8060, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(8061, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8061, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8062, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8062, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8063, "D2Game.MISSILES.MissilesMode.MISSMODE_CreateSubMissileInvertFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8063, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(8064, "D2Game.MISSILES.MissilesMode.MISSMODE_CreateDirectionalMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8064, 2, "npwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8065, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDirectionalSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8065, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8066, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8066, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8067, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8067, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8068, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyTerrorNearMinion", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8068, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8069, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8069, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8070, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSpreadSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8070, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8071, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_LeechHpToOwner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8071, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8072, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnPortalOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8072, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8073, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SetRoomPortalFlag", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8073, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8074, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ActivateObjectOnWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8074, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8075, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtWallHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8075, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8076, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AlwaysPierce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8076, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8077, "D2Game.MISSILES.MissilesMode.MISSILES_SetPathFromTotalFramesCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8077, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8078, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMissileStarPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8078, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8079, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomMonsterAtHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8079, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8080, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_CastScatterMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8080, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8081, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_HealTargetRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8081, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8082, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnFixedMissileStar", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8082, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8083, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8083, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8084, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8084, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8085, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_BlockHitUntilFrame", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8085, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8086, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8086, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8087, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8087, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8088, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_ApplyDruidAuraWithMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8088, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8089, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnMonsterFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8089, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8090, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DrainTargetManaPercent", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8090, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8091, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8091, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8092, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8092, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8093, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnDualRadialSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8093, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8094, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_DispatchSrvDoFunc", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8094, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8095, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_PhysToElementalByCalc1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8095, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8096, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RecalcElementalWithClear", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8096, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8097, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8098, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollChanceFlagBlessedAim", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8098, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8099, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8099, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8100, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8100, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8101, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8101, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8102, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetTargetNotControlled", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8102, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8103, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromParam1", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8103, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8104, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ApplyProgOverlayToTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8104, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8105, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SetStunLengthFromSkillParam", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8105, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8106, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_SynergyCappedPoisonLength", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8106, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8107, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8107, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8108, "D2Game.MISSILES.MissilesMode.Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8108, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8109, "D2Game.MISSILES.MissilesMode.MISSMODE_ApplyMissileHitDamage", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8109, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8110, "D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitNoMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8110, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8111, "D2Game.MISSILES.MissilesMode.MISSMODE_RedemptionHitWithMana", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8111, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8112, "D2Game.MISSILES.MissilesMode.MISSMODE_PortalArrival", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8112, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8113, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8113, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8114, "D2Game.MISSILES.MissilesMode.MISSMODE_ExpireAndFree", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8114, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8115, "D2Game.MISSILES.MissilesMode.MISSMODE_CheckCollisionMode", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8115, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(8116, "D2Game.MISSILES.MissilesMode.getDamageTarget", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8116, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8117, "D2Game.MISSILES.MissilesMode.MISSILESMODE_StatExpireCallback_ClearState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8117, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(8118, "D2Game.MISSILES.MissilesMode.MISSMODE_ApplyNextHitState", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8118, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8119, "D2Game.MISSILES.MissilesMode.MissileSrvDo", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8119, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8120, "D2Game.MISSILES.MissilesMode.MISSILEEVENT_DefaultCallback", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8120, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8121, "D2Game.MISSILES.MissilesMode.MISSMODE_HitWithArmorReduction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8121, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8122, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8122, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8123, "D2Game.MISSILES.MissilesMode.Hits", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8123, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8124, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8124, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8125, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn02_PoisonTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8125, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8126, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn03_StationaryCloud", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8126, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8127, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn05_FireWall", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8127, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8128, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn06_FireWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8128, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8129, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn07_GuidedMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8129, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8130, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn08_MonBlizzCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8130, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8131, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn09_BatLightningBolt", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8131, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8132, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn10_BlizzardCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8132, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8133, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn11_FingerMageSpider", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8133, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8134, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn12_DiabWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8134, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8135, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn13_BoneWallMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8135, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8136, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn14_GrimWard", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8136, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8137, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn15_FrozenOrb", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8137, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8138, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn16_FrozenOrbNova", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8138, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8139, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn17_CairnStones", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8139, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8140, "D2Game.MISSILES.MissilesMode.MISSMODE_SrvDoFn18_TowerChestSpawner", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8140, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8141, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn20_BladeCreeper", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8141, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8142, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn21_Distraction", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8142, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8143, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn22_LightningTrailingJavelin", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8143, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8144, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn23_SubMissileTrail", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8144, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8145, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn25_EruptionCenter", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8145, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8146, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn26_Vines", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8146, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8147, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn27_Tornado", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8147, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8148, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn28_Volcano", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8148, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8149, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn29_RecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8149, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8150, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn33_VineRecyclerDelay", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8150, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8151, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn30_RabiesPlague", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8151, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8152, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn31_TwinWaveMaker", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8152, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8153, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn32_TigerFury", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8153, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8154, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn34_BaalTauntControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8154, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8155, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8155, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8156, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8156, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8157, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_SpawnHitSubMissiles", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8157, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8158, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn19_RadamentDeath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8158, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8159, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn36_BaalFxControl", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8159, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8160, "D2Game.MISSILES.MissilesMode.MISSILESMODE_SrvDoFn37_Unused", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8160, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8161, "D2Game.MISSILES.MissilesMode.thunk_MISSILESMODE_SrvDoFn01_BasicMissile", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8161, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8162, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00643880", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8162, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8163, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646260", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8163, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8164, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646270", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8164, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Missiles_MissilesMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

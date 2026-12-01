@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::_SkillHelpers { constexpr auto d2lua_ov_1931 = &INV_SkipColorCodeSuffix; }
-namespace D2Client::_SkillHelpers { constexpr auto d2lua_ov_1932 = &INV_SubstituteFormatToken; }
+namespace D2Client::_SkillHelpers { constexpr auto d2lua_ov_1930 = &INV_SkipColorCodeSuffix; }
+namespace D2Client::_SkillHelpers { constexpr auto d2lua_ov_1931 = &INV_SubstituteFormatToken; }
 
-D2LUA_OV_CHECK("D2Client._SkillHelpers.INV_SkipColorCodeSuffix", ::D2Client::_SkillHelpers::d2lua_ov_1931, "pp");
-D2LUA_OV_CHECK("D2Client._SkillHelpers.INV_SubstituteFormatToken", ::D2Client::_SkillHelpers::d2lua_ov_1932, "vpnp");
+D2LUA_OV_CHECK("D2Client._SkillHelpers.INV_SkipColorCodeSuffix", ::D2Client::_SkillHelpers::d2lua_ov_1930, "pp");
+D2LUA_OV_CHECK("D2Client._SkillHelpers.INV_SubstituteFormatToken", ::D2Client::_SkillHelpers::d2lua_ov_1931, "vpnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1931, "D2Client._SkillHelpers.INV_SkipColorCodeSuffix", ::D2Client::_SkillHelpers::d2lua_ov_1931, 4, "pp", "uint16_t|uint16_t"),
-    D2LUA_OV(1932, "D2Client._SkillHelpers.INV_SubstituteFormatToken", ::D2Client::_SkillHelpers::d2lua_ov_1932, 4, "vpnp", "uint16_t|uint16_t"),
+    D2LUA_OV(1930, "D2Client._SkillHelpers.INV_SkipColorCodeSuffix", ::D2Client::_SkillHelpers::d2lua_ov_1930, 4, "pp", "uint16_t|uint16_t"),
+    D2LUA_OV(1931, "D2Client._SkillHelpers.INV_SubstituteFormatToken", ::D2Client::_SkillHelpers::d2lua_ov_1931, 4, "vpnp", "uint16_t|uint16_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_SkillHelpers = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

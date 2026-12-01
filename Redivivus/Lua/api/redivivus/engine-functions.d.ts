@@ -855,7 +855,6 @@ export interface NS_D2CMP_TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_
     readonly "Unreferenced_00603f70": EngineFunction<(this: void, param_1: P<T, "void"> | undefined, param_2: number, param_3: number) => P<T, "void"> | undefined>;
 }
 export interface NS_D2CMP_TSExportTableSimple_CELLIST_HCELLIST___0<T extends Tier> {
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">, pNode: P<T, "CELLIST"> | undefined) => void>;
     readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">) => number>;
     readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">, pHandle: P<T, "uint32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
     readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">, nHandle: number) => P<T, "CELLIST"> | undefined>;
@@ -12161,7 +12160,6 @@ export interface NS_D2Game_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
     readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Game_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T extends Tier> {
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">) => number>;
     readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, pHandle: P<T, "uint32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
     readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, nHandle: number) => P<T, "SGAMEDATA"> | undefined>;
