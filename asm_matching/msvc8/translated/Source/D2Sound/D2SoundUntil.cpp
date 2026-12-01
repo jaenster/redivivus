@@ -205,7 +205,7 @@ BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBuffer
     return bSuccess;
 }
 
-static inline uint32_t SOUNDUTIL_GetVersionResourceSizeInline(LPCSTR szText) {
+inline uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText) {
     uint32_t nResourceSize = 0;
     if (!SOUNDUTIL_ReadVersionResource(szText, &nResourceSize, nullptr) && GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
       SetLastError(0);
@@ -215,26 +215,18 @@ static inline uint32_t SOUNDUTIL_GetVersionResourceSizeInline(LPCSTR szText) {
     return 0;
 }
 
-static inline BOOL SOUNDUTIL_ReadVersionResourceToBufferInline(LPCSTR szText, uint32_t nBufferSize, void * pBuffer) {
+inline BOOL __fastcall SOUNDUTIL_ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSize, void * pBuffer) {
     return SOUNDUTIL_ReadVersionResource(szText, &nBufferSize, pBuffer);
 }
 
-uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText) {
-    return SOUNDUTIL_GetVersionResourceSizeInline(szText);
-}
-
-void __fastcall SOUNDUTIL_ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSizeIn, void * pBuffer) {
-    SOUNDUTIL_ReadVersionResourceToBufferInline(szText, nBufferSizeIn, pBuffer);
-}
-
 BOOL __fastcall SOUNDUTIL_GetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVerProduct, uint32_t * pnFileVerMS, uint32_t * pnFileVerLS) {
-    uint32_t nResourceSize = SOUNDUTIL_GetVersionResourceSizeInline(szText);
+    uint32_t nResourceSize = SOUNDUTIL_GetVersionResourceSize(szText);
     if (!nResourceSize) {
       return 0;
     }
 
     void* pBlock = D2_ALLOC_AT(nResourceSize, ".\\Src\\D2SoundUtil.cpp", 0x21c);
-    if (!SOUNDUTIL_ReadVersionResourceToBufferInline(szText, nResourceSize, pBlock)) {
+    if (!SOUNDUTIL_ReadVersionResourceToBuffer(szText, nResourceSize, pBlock)) {
       D2_FREE_AT(pBlock, ".\\Src\\D2SoundUtil.cpp", 0x221);
       return 0;
     }

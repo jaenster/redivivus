@@ -13806,7 +13806,7 @@ export interface NS_D2Sound_D2SoundUntil<T extends Tier> {
     readonly "SOUNDUTIL_GetFileVersionInfo": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, pnFileVerProduct: P<T, "uint32_t"> | undefined, pnFileVerMS: P<T, "uint32_t"> | undefined, pnFileVerLS: P<T, "uint32_t"> | undefined) => number>;
     readonly "SOUNDUTIL_GetVersionResourceSize": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined) => number>;
     readonly "SOUNDUTIL_ReadVersionResource": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, pnBufferSize: P<T, "uint32_t"> | undefined, pBuffer: P<T, "void"> | undefined) => number>;
-    readonly "SOUNDUTIL_ReadVersionResourceToBuffer": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nBufferSizeIn: number, pBuffer: P<T, "void"> | undefined) => void>;
+    readonly "SOUNDUTIL_ReadVersionResourceToBuffer": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nBufferSize: number, pBuffer: P<T, "void"> | undefined) => number>;
     readonly "SOUND_sD2SoundSmp_Alloc": EngineFunction<(this: void, pListHead: P<T, "void"> | undefined, pItem: number) => void>;
     readonly "SOUND_sD2SoundSmp_Free": EngineFunction<(this: void, ppListHead: P<T, "D2SoundListNodeStrc"> | undefined, nSearchValue: number) => void>;
     readonly "Unreferenced_005169f0": EngineFunction<(this: void, pList: P<T, "D2SoundListNodeStrc"> | undefined) => number>;
