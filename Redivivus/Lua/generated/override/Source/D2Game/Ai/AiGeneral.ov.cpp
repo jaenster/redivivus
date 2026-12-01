@@ -73,7 +73,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7307, "D2Game.Ai.AiGeneral.GetAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7307, 2, "pw", "D2MonsterAiCmdStrc|D2UnitStrc"),
     D2LUA_OV(7308, "D2Game.Ai.AiGeneral.AI_SetCurrentAiCommand", ::D2Game::Ai::AiGeneral::d2lua_ov_7308, 2, "vwnp", "D2UnitStrc|D2MonsterAiCmdStrc"),
     D2LUA_OV(7309, "D2Game.Ai.AiGeneral.FindMonsterAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7309, 2, "pwnn", "D2MonsterAiCmdStrc|D2UnitStrc"),
-    D2LUA_OV(7310, "D2Game.Ai.AiGeneral.CreateAiCmdAndFill", ::D2Game::Ai::AiGeneral::d2lua_ov_7310, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiCmdArgumentsStrc"),
+    D2LUA_OV(7310, "D2Game.Ai.AiGeneral.CreateAiCmdAndFill", ::D2Game::Ai::AiGeneral::d2lua_ov_7310, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MonsterAiCmdStrc"),
     D2LUA_OV(7311, "D2Game.Ai.AiGeneral.AI_CreateCmdIfNotExists", ::D2Game::Ai::AiGeneral::d2lua_ov_7311, 2, "ppwnn", "D2MonsterAiCmdStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7312, "D2Game.Ai.AiGeneral.GetMonsterMapAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7312, 2, "pw", "D2MapAIStrc|D2UnitStrc"),
     D2LUA_OV(7313, "D2Game.Ai.AiGeneral.AssignMinionOwner", ::D2Game::Ai::AiGeneral::d2lua_ov_7313, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
@@ -89,7 +89,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7323, "D2Game.Ai.AiGeneral.AddMinionToAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7323, 2, "vwp", "D2UnitStrc|D2AiGeneralStrc"),
     D2LUA_OV(7324, "D2Game.Ai.AiGeneral.RemoveMinionsFromAiIfFlag1Set2Not", ::D2Game::Ai::AiGeneral::d2lua_ov_7324, 2, "vw", "D2UnitStrc"),
     D2LUA_OV(7325, "D2Game.Ai.AiGeneral.MONSTER_GetUnitData_AiGeneral_Offset0x3C", ::D2Game::Ai::AiGeneral::d2lua_ov_7325, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(7326, "D2Game.Ai.AiGeneral.CreateMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7326, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiCmdArgumentsStrc"),
+    D2LUA_OV(7326, "D2Game.Ai.AiGeneral.CreateMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7326, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MonsterAiCmdStrc"),
     D2LUA_OV(7327, "D2Game.Ai.AiGeneral.FreeMonsterAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7327, 2, "vpp", "SGAMEDATA|D2AiGeneralStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

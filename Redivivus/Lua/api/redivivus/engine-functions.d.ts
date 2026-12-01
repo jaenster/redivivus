@@ -8304,9 +8304,9 @@ export interface NS_D2Game_Ai_AiGeneral<T extends Tier> {
     readonly "AssignMinionOwner": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nOwnerGUID: number, eOwnerType: number, nParam: number, bTransferBoss: number) => void>;
     readonly "CallForEachMinion": EngineFunction<(this: void, pUnit: U<T> | undefined, pContext: P<T, "void"> | undefined, pArgument: P<T, "void"> | undefined, pfnProc: P<T, "pfnMinionForEachCallback"> | undefined) => void>;
     readonly "ClearMinionList": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pMinionList: P<T, "D2MonsterDataMinionList"> | undefined) => void>;
-    readonly "CreateAiCmdAndFill": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pmonster: U<T> | undefined, pArgs: P<T, "D2AiCmdArgumentsStrc"> | undefined) => void>;
+    readonly "CreateAiCmdAndFill": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pmonster: U<T> | undefined, pArgs: P<T, "D2MonsterAiCmdStrc"> | undefined) => void>;
     readonly "CreateAiCmdStrc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pMonster: U<T> | undefined) => P<T, "D2MonsterAiCmdStrc"> | undefined>;
-    readonly "CreateMinion": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pOwner: U<T> | undefined, pAiArguments: P<T, "D2AiCmdArgumentsStrc"> | undefined) => void>;
+    readonly "CreateMinion": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pOwner: U<T> | undefined, pAiArguments: P<T, "D2MonsterAiCmdStrc"> | undefined) => void>;
     readonly "FindMonsterAiCmd": EngineFunction<(this: void, pUnit: U<T> | undefined, nCmdArg0: number, bSetCurrent: number) => P<T, "D2MonsterAiCmdStrc"> | undefined>;
     readonly "FreeAi": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "FreeAiCmds": EngineFunction<(this: void, pAiGeneral: P<T, "D2AiGeneralStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;

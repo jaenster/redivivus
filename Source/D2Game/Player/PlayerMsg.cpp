@@ -4023,7 +4023,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x45_Unused(::SGAMEDATA * pGame, D2UnitS
 
 // 1.14d mac: 00205629
 static eD2ServerIncomingStatus __stdcall CanInteractWithMerc(int32_t nCmdArg1, int32_t nCmdArg2, int32_t nCmdId, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint32_t nMercGUID) {
-    D2AiCmdArgumentsStrc sAiCmdArgs;
+    D2MonsterAiCmdStrc sAiCmdArgs;
     D2UnitStrc* pMercUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nMercGUID);
     if (!pMercUnit) {
       return SERVERSTATUS_BAD_TARGET;
@@ -4035,9 +4035,9 @@ static eD2ServerIncomingStatus __stdcall CanInteractWithMerc(int32_t nCmdArg1, i
     }
 
     Ai::AiGeneral::ResetAiGeneralStrc(pGame, pMercUnit);
-    sAiCmdArgs.nCmdId = nCmdId;
-    sAiCmdArgs.nCmdArg1 = nCmdArg1;
-    sAiCmdArgs.nCmdArg2 = nCmdArg2;
+    sAiCmdArgs.nCmdArg[0] = nCmdId;
+    sAiCmdArgs.nCmdArg[1] = nCmdArg1;
+    sAiCmdArgs.nCmdArg[2] = nCmdArg2;
     Ai::AiGeneral::CreateAiCmdAndFill(pGame, pMercUnit, &sAiCmdArgs);
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pMercUnit, UNITEVENTCALLBACK_COUNT, pUnit);
     return SERVERSTATUS_OK;
