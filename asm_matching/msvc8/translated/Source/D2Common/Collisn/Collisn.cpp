@@ -577,86 +577,74 @@ D2BoundingBoxStrc * __fastcall BoundingBox(D2BoundingBoxStrc * pBox, int32_t nX,
 
 // ORs the collision flags of the center cell plus its four cardinal neighbours (N/S/E/W) at (nX,nY) in the room collision grid, masked by eCollisionFlag. Handles edge/boundary cases by fetching adjacent-room flags via CheckCollision_BlockPlayerMissile_Internal1 when any neighbour lies outside the current room grid. Returns the combined masked flags, or eCollisionFlag if the room/grid is missing.
 // 1.14d mac: 001365d8
-static uint32_t __stdcall CheckCollision_Cross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    eCollisionFlags eAdjacentResult2;
-    eCollisionFlags eAdjacentFlags1;
-    eCollisionFlags eAdjacentFlags2;
-    D2RoomCollisionGridStrc* pCollisionGrid;
-    int nYp1;
-    uint8_t byEdgeMask;
-    int nEdgeCase;
-    int nGridStride;
-    int nXStart;
-    int nXp1;
-    int nYStart;
-    eCollisionFlags* pCellBase;
+static eCollisionFlags __stdcall CheckCollision_Cross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag)
+{
+    eCollisionFlags eCollisionMask = (eCollisionFlags)eCollisionFlag;
     pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    eCollisionFlags eFlagMask = (eCollisionFlags)eCollisionFlag;
-    eCollisionFlags eAdjacentResult;
-    pCollisionGrid = pRoom ? DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom) : 0;
-    if (!pCollisionGrid) {
-      return eFlagMask;
-    }
-    if (!pCollisionGrid->pMapStart) {
-      return eFlagMask;
+    if (pRoom) {
+      D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+      if (pCollisionGrid) {
+        eCollisionFlags* pMapStart = pCollisionGrid->pMapStart;
+        if (pMapStart) {
+          int nEdgeCase = 0;
+          if (pCollisionGrid->sCoords.dwXStart >= nX) {
+            nEdgeCase = 1;
+          }
+
+          if (pCollisionGrid->sCoords.dwYStart >= nY) {
+            nEdgeCase += 2;
+          }
+
+          if (pCollisionGrid->sCoords.dwXStart + pCollisionGrid->sCoords.dwXSize <= nX + 1) {
+            nEdgeCase += 4;
+          }
+
+          if (pCollisionGrid->sCoords.dwYStart + pCollisionGrid->sCoords.dwYSize <= nY + 1) {
+            nEdgeCase += 8;
+          }
+
+          int nStride = pCollisionGrid->sCoords.dwXSize;
+          eCollisionFlags* pCell = &pMapStart[(nY - pCollisionGrid->sCoords.dwYStart) * nStride - pCollisionGrid->sCoords.dwXStart + nX];
+          int nResult;
+          switch (nEdgeCase) {
+            case 0:
+              nResult = (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[-nStride] | pCell[nStride]));
+              break;
+            case 1:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-nStride] | pCell[nStride]));
+              break;
+            case 2:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[nStride]));
+              break;
+            case 3:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[nStride]));
+              break;
+            case 4:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[-nStride] | pCell[nStride]));
+              break;
+            case 6:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[nStride]));
+              break;
+            case 8:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[-nStride]));
+              break;
+            case 9:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-nStride]));
+              break;
+            case 12:
+              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[-nStride]));
+              break;
+            default:
+              nResult = eCollisionMask;
+              break;
+          }
+
+          return nResult;
+        }
+      }
     }
 
-    nXStart = pCollisionGrid->sCoords.dwXStart;
-    nEdgeCase = 0;
-    if (nXStart >= nX) {
-      nEdgeCase = 1;
-    }
-    if (pCollisionGrid->sCoords.dwYStart >= nY) {
-      nEdgeCase += 2;
-    }
-
-    nGridStride = pCollisionGrid->sCoords.dwXSize;
-    nXp1 = nX + 1;
-    if (nXStart + nGridStride <= nXp1) {
-      nEdgeCase += 4;
-    }
-
-    nYStart = pCollisionGrid->sCoords.dwYStart;
-    nYp1 = nY + 1;
-    if (pCollisionGrid->sCoords.dwYSize + nYStart <= nYp1) {
-      nEdgeCase += 8;
-    }
-
-    pCellBase = pCollisionGrid->pMapStart + ((nY - nYStart) * nGridStride - nXStart + nX);
-    switch (nEdgeCase) {
-      case 0:
-        return (pCellBase[nGridStride] | pCellBase[-nGridStride] | pCellBase[-1] | pCellBase[1] | *pCellBase) & eFlagMask;
-      case 1:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag);
-      return eAdjacentResult | (pCellBase[nGridStride] | pCellBase[-nGridStride] | pCellBase[1] | *pCellBase) & eFlagMask;
-      case 2:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag);
-      return eAdjacentResult | (pCellBase[nGridStride] | pCellBase[-1] | pCellBase[1] | *pCellBase) & eFlagMask;
-      case 3:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag);
-      eAdjacentResult2 = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag);
-      return eAdjacentResult2 | (pCellBase[nGridStride] | pCellBase[1] | *pCellBase) & eFlagMask | eAdjacentResult;
-      case 4:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nXp1, nY, eCollisionFlag);
-      return eAdjacentResult | (pCellBase[nGridStride] | pCellBase[-nGridStride] | pCellBase[-1] | *pCellBase) & eFlagMask;
-      case 6:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag);
-      eAdjacentResult2 = COLLISN_CheckCellMask_RegArgs(pRoom, nXp1, nY, eCollisionFlag);
-      return eAdjacentResult2 | (pCellBase[nGridStride] | pCellBase[-1] | *pCellBase) & eFlagMask | eAdjacentResult;
-      case 8:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nYp1, eCollisionFlag);
-      return eAdjacentResult | (pCellBase[-nGridStride] | pCellBase[-1] | pCellBase[1] | *pCellBase) & eFlagMask;
-      case 9:
-        eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nYp1, eCollisionFlag);
-      eAdjacentResult2 = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag);
-      return eAdjacentResult2 | (pCellBase[-nGridStride] | pCellBase[1] | *pCellBase) & eFlagMask | eAdjacentResult;
-      case 12:
-        eAdjacentFlags1 = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nYp1, eCollisionFlag);
-      eAdjacentFlags2 = COLLISN_CheckCellMask_RegArgs(pRoom, nXp1, nY, eCollisionFlag);
-      return eAdjacentFlags2 | (pCellBase[-nGridStride] | pCellBase[-1] | *pCellBase) & eFlagMask | eAdjacentFlags1;
-    }
-
-    return eFlagMask;
+    return eCollisionMask;
 }
 
 // Both early-outs share the epilogue at 0064d48f (MOV EAX,0x27 / POP ESI / POP EBP / RET 4); the success path reaches 0064d488 (MOVZX EAX,AX). The return really is EAX:4, and 0x27 is COLLISION_INVALID - the "no room, no collision grid" answer. Without explicit return storage the decompiler dropped the constant and fabricated a never-assigned local for both early exits.
@@ -677,211 +665,143 @@ static eCollisionFlags __stdcall CheckCollision_BoundingBox1(D2RoomStrc * pRoom,
 // Tests player collision in a plus/cross pattern (center + 4 orthogonal neighbors) at tile (nX,nY) against eCollisionFlag in the room's collision grid. Resolves the owning room via DRLGROOM_FindBetterNearbyRoom and the grid via DRLGROOM_GetCollisionGridFromRoom; returns COLLIDE_BLOCK_PLAYER if the room/grid is missing. Builds an edge-case mask (cEdgeCase bits) for cells that fall outside the current room's bounds and recurses into the neighbor room via CheckCollision_BlockPlayerMissile_Internal1 for those. Returns COLLIDE_NONE only if all sampled cells are clear, else COLLIDE_BLOCK_PLAYER. Uses custom register args (eCollisionFlag in SI).
 // 1.14d mac: 00136a94
 static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    eCollisionFlags eNeighborCollision;
-    eCollisionFlags eAdjacentResult;
     pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
     if (!pRoom) {
       return 1;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid;
-    pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
-    if (!pCollisionGrid) {
-      return 1;
-    }
-    if (!pCollisionGrid->pMapStart) {
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+    if (!pCollisionGrid || !pCollisionGrid->pMapStart) {
       return 1;
     }
 
-    int nXStart;
-    nXStart = pCollisionGrid->sCoords.dwXStart;
-    char cEdgeCase;
-    cEdgeCase = 0;
-    if (nXStart >= nX) {
-      cEdgeCase = 1;
+    int nEdgeCase = 0;
+    if (pCollisionGrid->sCoords.dwXStart >= nX) {
+      nEdgeCase = 1;
     }
 
-    int nYStart;
-    nYStart = pCollisionGrid->sCoords.dwYStart;
-    if (nYStart >= nY) {
-      cEdgeCase += '\x02';
+    if (pCollisionGrid->sCoords.dwYStart >= nY) {
+      nEdgeCase += 2;
     }
 
-    int nGridStride;
-    nGridStride = pCollisionGrid->sCoords.dwXSize;
-    int32_t nXp1;
-    nXp1 = nX + 1;
-    if (nGridStride + nXStart <= nXp1) {
-      cEdgeCase += '\x04';
+    if (pCollisionGrid->sCoords.dwXStart + pCollisionGrid->sCoords.dwXSize <= nX + 1) {
+      nEdgeCase += 4;
     }
 
-    int nYp1;
-    nYp1 = nY + 1;
-    if (pCollisionGrid->sCoords.dwYSize + nYStart <= nYp1) {
-      cEdgeCase += '\b';
+    if (pCollisionGrid->sCoords.dwYStart + pCollisionGrid->sCoords.dwYSize <= nY + 1) {
+      nEdgeCase += 8;
     }
 
-    eCollisionFlags* pCell;
-    pCell = pCollisionGrid->pMapStart + ((nY - nYStart) * nGridStride - nXStart + nX);
-    eCollisionFlags eCollisionMask;
-    eCollisionMask = (eCollisionFlags)eCollisionFlag;
-    switch (cEdgeCase) {
-      case '\0':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+    int nStride = pCollisionGrid->sCoords.dwXSize;
+    eCollisionFlags eCollisionMask = (eCollisionFlags)eCollisionFlag;
+    eCollisionFlags* pCell = &pCollisionGrid->pMapStart[(nY - pCollisionGrid->sCoords.dwYStart) * nStride - pCollisionGrid->sCoords.dwXStart + nX];
+    int32_t nResult;
+    switch (nEdgeCase) {
+      case 0:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[-1])
+            || (eCollisionMask & pCell[1])
+            || (eCollisionMask & pCell[-nStride])
+            || (eCollisionMask & pCell[nStride])) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[-1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[-nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      return 0;
-      case '\x01':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 1:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[1])
+            || (eCollisionMask & pCell[-nStride])
+            || (eCollisionMask & pCell[nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[-nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      nX--;
-      break;
-      case '\x02':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 2:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[-1])
+            || (eCollisionMask & pCell[1])
+            || (eCollisionMask & pCell[nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[-1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      nY--;
-      break;
-      case '\x03':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 3:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[1])
+            || (eCollisionMask & pCell[nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag)
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      eNeighborCollision = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag);
-      if (eNeighborCollision != COLLIDE_NONE) {
-        return 1;
-      }
-
-      nX--;
-      break;
-      case '\x04':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 4:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[-1])
+            || (eCollisionMask & pCell[-nStride])
+            || (eCollisionMask & pCell[nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[-1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[-nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      eAdjacentResult = pCell[nGridStride] & eCollisionMask;
-      nX = nXp1;
-      goto check_neighbor_result;
-      case '\x06':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 6:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[-1])
+            || (eCollisionMask & pCell[nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag)
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[-1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      eNeighborCollision = COLLISN_CheckCellMask_RegArgs(pRoom, nXp1, nY, eCollisionFlag);
-      if (eNeighborCollision != COLLIDE_NONE) {
-        return 1;
-      }
-
-      nY--;
-      break;
-      case '\b':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 8:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[-1])
+            || (eCollisionMask & pCell[1])
+            || (eCollisionMask & pCell[-nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[-1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      eAdjacentResult = pCell[-nGridStride] & eCollisionMask;
-      nY = nYp1;
-      goto check_neighbor_result;
-      case '\t':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 9:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[1])
+            || (eCollisionMask & pCell[-nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag)
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[-nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      nXp1 = nX - 1;
-      goto check_x_neighbor_off_grid;
-      case '\f':
-        if ((*pCell & eCollisionMask) != COLBIT_NONE) {
-          return 1;
+        break;
+      case 12:
+        if ((eCollisionMask & *pCell)
+            || (eCollisionMask & pCell[-1])
+            || (eCollisionMask & pCell[-nStride])
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag)
+            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
+          nResult = 1;
+        } else {
+          nResult = 0;
         }
-      if ((pCell[-1] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-      if ((pCell[-nGridStride] & eCollisionMask) != COLBIT_NONE) {
-        return 1;
-      }
-
-      check_x_neighbor_off_grid:
-      eAdjacentResult = COLLISN_CheckCellMask_RegArgs(pRoom, nXp1, nY, eCollisionFlag);
-      nY = nYp1;
-      check_neighbor_result:
-      if (eAdjacentResult != COLBIT_NONE) {
-        return 1;
-      }
-      break;
+        break;
       default:
-        return 1;
+        nResult = 1;
+        break;
     }
 
-    eCollisionFlags eCollisionResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY, eCollisionFlag);
-    if (eCollisionResult != COLBIT_NONE) {
-      return 1;
-    }
-
-    return 0;
+    return nResult;
 }
 
 static int32_t __stdcall CheckCollision_BlockPlayer_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
