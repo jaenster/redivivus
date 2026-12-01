@@ -2059,7 +2059,7 @@ uint32_t __stdcall ITEMS_GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc 
     if (!pUnit || !pItem) {
       return 0;
     }
-    if ((GetTypeInline(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem ? pItem->pUnitData.pUnitDataItem->eQuality : 0) != QUALITY_SET) {
+    if (GetItemQualityInline(pItem) != QUALITY_SET) {
       return 0;
     }
     D2InventoryStrc* pUnitInventory = pUnit->pInventory;

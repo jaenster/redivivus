@@ -1306,7 +1306,7 @@ void __stdcall NET_SID_CLIENT_FreeSRP() {
 }
 
 #if defined(_WIN32)
-int Unreferenced_00521ba0() {
+inline int Unreferenced_00521ba0() {
     uint16_t uVar3;
     HMODULE hModule = LoadLibraryA("kernel32.dll");
     if (hModule) {
@@ -1370,25 +1370,11 @@ int __stdcall NET_SID_CLIENT_Send_0x50_AuthInfo() {
     SystemTimeToFileTime(&stLocalTime, &ftLocal);
     sAuthInfoPacket.nTzBias = (int)((*(int64_t*)&ftUtc - *(int64_t*)&ftLocal) / 600000000);
     sAuthInfoPacket.dwLocaleId = GetUserDefaultLCID();
-    uint32_t dwLangId;
 #if defined(_WIN32)
-    HMODULE hKernel32 = LoadLibraryA("kernel32.dll");
-    if (hKernel32) {
-      pfnGetSystemDefaultUILanguage pfnGetUILanguage = (pfnGetSystemDefaultUILanguage)GetProcAddress(hKernel32, "GetSystemDefaultUILanguage");
-      if (pfnGetUILanguage) {
-        LANGID wLangId = (LANGID)(*pfnGetUILanguage)();
-        FreeLibrary(hKernel32);
-        dwLangId = wLangId;
-        goto add_country_and_send;
-      }
-
-      FreeLibrary(hKernel32);
-    }
+    sAuthInfoPacket.dwLanguageId = Unreferenced_00521ba0();
+#else
+    sAuthInfoPacket.dwLanguageId = GetSystemDefaultLangID();
 #endif
-
-    dwLangId = GetSystemDefaultLangID();
-    add_country_and_send:
-    sAuthInfoPacket.dwLanguageId = dwLangId;
     GetLocaleInfoA(0x400, 7, szCountryAbbrev, 0x40);
     szCountryAbbrev[3] = '\0';
     sAuthInfoPacket.dwCountryAbbrev = *(uint32_t*)szCountryAbbrev;
