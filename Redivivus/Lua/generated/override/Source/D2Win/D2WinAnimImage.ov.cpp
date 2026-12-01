@@ -14,7 +14,7 @@ namespace D2Win { constexpr auto d2lua_ov_12488 = &Push; }
 namespace D2Win { constexpr auto d2lua_ov_12489 = &D2WINANIMIMAGE_SetAnimate; }
 namespace D2Win { constexpr auto d2lua_ov_12490 = &D2WinAnimImage; }
 
-D2LUA_OV_CHECK("D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12482, "vp");
+D2LUA_OV_CHECK("D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12482, "np");
 D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_GetCurrentState", ::D2Win::d2lua_ov_12483, "np");
 D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_TryAdvanceToPlaying", ::D2Win::d2lua_ov_12484, "np");
 D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_HitTest", ::D2Win::d2lua_ov_12485, "np");
@@ -25,7 +25,7 @@ D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_SetAnimate", ::D2Win::d2lua_ov_12489, "npn"
 D2LUA_OV_CHECK("D2Win.D2WinAnimImage", ::D2Win::d2lua_ov_12490, "pnnnnpnppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12482, "D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12482, 4, "vp", "D2WinAnimImage"),
+    D2LUA_OV(12482, "D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12482, 4, "np", "D2WinAnimImage"),
     D2LUA_OV(12483, "D2Win.D2WINANIMIMAGE_GetCurrentState", ::D2Win::d2lua_ov_12483, 4, "np", "D2WinAnimImage"),
     D2LUA_OV(12484, "D2Win.D2WINANIMIMAGE_TryAdvanceToPlaying", ::D2Win::d2lua_ov_12484, 4, "np", "D2WinAnimImage"),
     D2LUA_OV(12485, "D2Win.D2WINANIMIMAGE_HitTest", ::D2Win::d2lua_ov_12485, 4, "np", "D2WinAnimImage"),

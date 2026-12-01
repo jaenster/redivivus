@@ -42,8 +42,8 @@ D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_WriteTGA", ::Storm::Source::SBMP::d2lua_o
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FlipImage", ::Storm::Source::SBMP::d2lua_ov_13626, "vppnnnn");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FlushPacket", ::Storm::Source::SBMP::d2lua_ov_13627, "vpp");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_Output", ::Storm::Source::SBMP::d2lua_ov_13628, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13629, "vnpp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13630, "nnnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13629, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13630, "npppnn");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_UncompressPcxImage", ::Storm::Source::SBMP::d2lua_ov_13631, "vppnnnnn");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FindExtension", ::Storm::Source::SBMP::d2lua_ov_13632, "pp");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DetermineImageType", ::Storm::Source::SBMP::d2lua_ov_13633, "nn");
@@ -72,8 +72,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13626, "Storm.Source.SBMP.SBMP_FlipImage", ::Storm::Source::SBMP::d2lua_ov_13626, 6, "vppnnnn", "void|uint8_t"),
     D2LUA_OV(13627, "Storm.Source.SBMP.SBMP_FlushPacket", ::Storm::Source::SBMP::d2lua_ov_13627, 6, "vpp", "D2GifLzwEncoderStrc|uint8_t"),
     D2LUA_OV(13628, "Storm.Source.SBMP.SBMP_Output", ::Storm::Source::SBMP::d2lua_ov_13628, 6, "vppn", "D2GifLzwEncoderStrc|uint8_t"),
-    D2LUA_OV(13629, "Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13629, 6, "vnpp", "uint8_t|uint8_t"),
-    D2LUA_OV(13630, "Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13630, 6, "nnnppp", "HANDLE|uint8_t|void"),
+    D2LUA_OV(13629, "Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13629, 6, "vppn", "uint8_t|uint8_t"),
+    D2LUA_OV(13630, "Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13630, 6, "npppnn", "HANDLE|PALETTEENTRY|uint8_t"),
     D2LUA_OV(13631, "Storm.Source.SBMP.SBMP_UncompressPcxImage", ::Storm::Source::SBMP::d2lua_ov_13631, 6, "vppnnnnn", "uint8_t|uint8_t"),
     D2LUA_OV(13632, "Storm.Source.SBMP.SBMP_FindExtension", ::Storm::Source::SBMP::d2lua_ov_13632, 6, "pp", "char|char"),
     D2LUA_OV(13633, "Storm.Source.SBMP.SBMP_DetermineImageType", ::Storm::Source::SBMP::d2lua_ov_13633, 6, "nn", ""),

@@ -23795,27 +23795,6 @@ export interface D2PathUnion {
     pStaticPath: Pointer<"D2StaticPathStrc">;
     pDynamicPath: Pointer<"D2DynamicPathStrc">;
 }
-/** struct D2PcxHeaderStrc (Source/Storm/Source/SBMP.h). */
-export interface D2PcxHeaderStrc {
-    byManufacturer: number;
-    byVersion: number;
-    byEncoding: number;
-    byBitsPerPixel: number;
-    wXMin: number;
-    wYMin: number;
-    wXMax: number;
-    wYMax: number;
-    wHDpi: number;
-    wVDpi: number;
-    abColorMap: CArray<number>;
-    byReserved: number;
-    byPlanes: number;
-    wBytesPerLine: number;
-    wPaletteInfo: number;
-    wHScreenSize: number;
-    wVScreenSize: number;
-    abFiller: CArray<number>;
-}
 /** struct D2PcxRgbStrc (Source/D2CMP/Draw.h). */
 export interface D2PcxRgbStrc {
     r: number;
@@ -30641,7 +30620,6 @@ export interface EngineRecords {
     D2PathPosStrc: D2PathPosStrc;
     D2PathTypeArg: D2PathTypeArg;
     D2PathUnion: D2PathUnion;
-    D2PcxHeaderStrc: D2PcxHeaderStrc;
     D2PcxRgbStrc: D2PcxRgbStrc;
     D2PetArgStrc: D2PetArgStrc;
     D2PetArguments: D2PetArguments;

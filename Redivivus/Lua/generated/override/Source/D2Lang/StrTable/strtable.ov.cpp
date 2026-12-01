@@ -57,7 +57,7 @@ D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatNumber", ::D2Lang::StrTa
 #if !D2_MAC_CARBON
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatInt64", ::D2Lang::StrTable::strtable::d2lua_ov_11597, "vpnn");
 #endif
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11598, "vpnnn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11598, "vpnn");
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11599, "v");
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11600, "pp");
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11601, "nppn");
@@ -87,7 +87,7 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if !D2_MAC_CARBON
     D2LUA_OV(11597, "D2Lang.StrTable.strtable.STRTABLE_FormatInt64", ::D2Lang::StrTable::strtable::d2lua_ov_11597, 6, "vpnn", "uint16_t"),
 #endif
-    D2LUA_OV(11598, "D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11598, 6, "vpnnn", "uint16_t"),
+    D2LUA_OV(11598, "D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11598, 6, "vpnn", "uint16_t"),
     D2LUA_OV(11599, "D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11599, 6, "v", ""),
     D2LUA_OV(11600, "D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11600, 6, "pp", "uint16_t|char"),
     D2LUA_OV(11601, "D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11601, 6, "nppn", "D2PoolManagerStrc|char"),
