@@ -108,6 +108,20 @@
       ]
     },
     {
+      "name": "DRAW_SetFloorLightGridFullBright",
+      "address": "004ddec0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ddec0"
+        }
+      ],
+      "namespace": "D2Client::GAME::Draw",
+      "calledFunctions": [
+        "DRAW_SetFloorLightGridFullBright"
+      ]
+    },
+    {
       "name": "GetIntensityFlagsForTile",
       "address": "004ddef0",
       "lines": [

@@ -53,6 +53,20 @@
       ]
     },
     {
+      "name": "PLAYERLIST_FindEntry",
+      "address": "004dc2f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004dc2f0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::PlayerList",
+      "calledFunctions": [
+        "PLAYERLIST_FindEntry"
+      ]
+    },
+    {
       "name": "AllocPlayerListSub",
       "address": "004dc320",
       "lines": [

@@ -52,6 +52,20 @@
       ]
     },
     {
+      "name": "DIALOG_SelectFirstClickableLine",
+      "address": "004b7150",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b7150"
+        }
+      ],
+      "namespace": "D2Client::UI::Dialog",
+      "calledFunctions": [
+        "DIALOG_SelectFirstClickableLine"
+      ]
+    },
+    {
       "name": "DIALOG_HandleMouseUpEvent",
       "address": "004b7180",
       "lines": [

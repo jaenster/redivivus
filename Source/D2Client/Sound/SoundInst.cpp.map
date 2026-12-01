@@ -48,6 +48,20 @@
       ]
     },
     {
+      "name": "SOUND_FreeChannelUnitList",
+      "address": "004b9470",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b9470"
+        }
+      ],
+      "namespace": "D2Client::Sound",
+      "calledFunctions": [
+        "SOUND_FreeChannelUnitList"
+      ]
+    },
+    {
       "name": "SOUNDINST_StopChannel",
       "address": "004b94a0",
       "lines": [

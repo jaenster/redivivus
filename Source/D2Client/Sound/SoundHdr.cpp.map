@@ -827,6 +827,20 @@
       "dh": "010a3144"
     },
     {
+      "name": "SOUNDHDR_GetVersionFlag",
+      "address": "00482c70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00482c70"
+        }
+      ],
+      "namespace": "D2Client::Sound::SoundHdr",
+      "calledFunctions": [
+        "SOUNDHDR_GetVersionFlag"
+      ]
+    },
+    {
       "name": "SOUNDHDR_UpdateRegistryVersion",
       "address": "00482ca0",
       "lines": [
