@@ -266,11 +266,10 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
 }
 
 // Length of the NUL-terminated string at szText including its terminator, scanning at most
-// nSize bytes and never more than 128; 0 when no terminator is found in that range.
-static inline uint32_t NET_SID_CLIENT_GetTerminatedLength(const char* szText, uint32_t nSize) {
-    uint32_t nMax = 0x80;
+// nSize bytes and never more than nMax; 0 when no terminator is found in that range.
+static inline uint32_t NET_SID_CLIENT_GetTerminatedLength(const char* szText, uint32_t nSize, uint32_t nMax) {
     uint32_t nLength = 0;
-    if (nSize <= nMax) {
+    if (nMax >= nSize) {
       nMax = nSize;
     }
 
@@ -304,7 +303,7 @@ static int32_t NET_SID_CLIENT_DecodeAndValidateBuffer(int * pnData, uint32_t nDa
 
     ((char*)pnData)[nDecodedLen] = '\0';
     ++nDecodedLen;
-    if (!NET_SID_CLIENT_GetTerminatedLength((const char*)pnData, nDecodedLen)) {
+    if (!NET_SID_CLIENT_GetTerminatedLength((const char*)pnData, nDecodedLen, 0x80)) {
       return 0;
     }
 
