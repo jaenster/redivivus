@@ -1088,72 +1088,54 @@ void __fastcall SUNITPROXY_ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pN
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028cd04
 void __stdcall SUNITPROXY_BuildNpcItemTables(int32_t nNpcIndex) {
-    char* pItemRow;
-    int nRowsLeft;
     D2ItemsTableStrc* pItemTblSize = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
     if (gbaNpcItemTableBuilt[nNpcIndex]) {
       return;
     }
 
-    int nTradeCount = 0;
     gbaNpcItemTableBuilt[nNpcIndex] = 1;
-    int nTradeCountTmp = 0;
+    int nTradeCount = 0;
     int nQuestCount = 0;
-    if (pItemTblSize->nSize > 0) {
-      pItemRow = &pItemTblSize->pItems->bAkaraMagicMax + nNpcIndex;
-      nRowsLeft = pItemTblSize->nSize;
-      do {
-        if (pItemRow[-0x46 - nNpcIndex] != '\0' && (pItemRow[-0x22] != '\0' || *pItemRow != '\0')) {
-          if (pItemRow[0x2b - nNpcIndex] == '\0') {
-            nTradeCount++;
-          } else {
-            nQuestCount++;
-          }
-        }
-
-        pItemRow += sizeof(D2ItemsTxt);
-        nRowsLeft = nRowsLeft - 1;
-        nTradeCountTmp = nTradeCount;
-      } while (nRowsLeft);
-    }
-
-    uint8_t* pAllocBuf = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nTradeCountTmp * sizeof(D2NpcTradeItemStrc), ".\\UNIT\\sunitproxy.cpp", 0x523);
-    gaNpcItemTables[nNpcIndex].pTradeItems = pAllocBuf;
-    memset(pAllocBuf, 0, nTradeCountTmp * sizeof(D2NpcTradeItemStrc));
-    gaNpcItemTables[nNpcIndex].nTradeCount = nTradeCountTmp;
-    void* _Dst = D2_ALLOC_POOL_AT(nullptr, nQuestCount * sizeof(uint32_t), ".\\UNIT\\sunitproxy.cpp", 0x528);
-    gaNpcItemTables[nNpcIndex].pQuestItems = _Dst;
-    memset(_Dst, 0, nQuestCount * sizeof(uint32_t));
-    gaNpcItemTables[nNpcIndex].nQuestCount = nQuestCount;
-    int nItemIdx = 0;
-    if (pItemTblSize->nSize <= 0) {
-      return;
-    }
-
-    nTradeCountTmp = 0;
-    nTradeCount = 0;
-    nQuestCount = 0;
-    do {
-      D2ItemsTxt* pDVar1;
-      pDVar1 = pItemTblSize->pItems;
-      if ((&pDVar1->bSpawnable)[nTradeCount] != '\0' && ((&pDVar1->bAkaraMax)[nNpcIndex + nTradeCount] != '\0' || (&pDVar1->bAkaraMagicMax)[nNpcIndex + nTradeCount] != '\0')) {
-        if ((&pDVar1->bPermStoreItem)[nTradeCount] == '\0') {
-          gaNpcItemTables[nNpcIndex].pTradeItems[nQuestCount] = (&pItemTblSize->pItems->bAkaraMin)[nNpcIndex + nTradeCount];
-          gaNpcItemTables[nNpcIndex].pTradeItems[nQuestCount + 1] = (&pItemTblSize->pItems->bAkaraMax)[nTradeCount + nNpcIndex];
-          gaNpcItemTables[nNpcIndex].pTradeItems[nQuestCount + 2] = (&pItemTblSize->pItems->bAkaraMagicMin)[nTradeCount + nNpcIndex];
-          gaNpcItemTables[nNpcIndex].pTradeItems[nQuestCount + 3] = (&pItemTblSize->pItems->bAkaraMagicMax)[nTradeCount + nNpcIndex];
-          gaNpcItemTables[nNpcIndex].pTradeItems[nQuestCount + 8] = (&pItemTblSize->pItems->bAkaraMagicLvl)[nTradeCount + nNpcIndex];
-          *(uint32_t*)(gaNpcItemTables[nNpcIndex].pTradeItems + (nQuestCount + 4)) = *(uint32_t*)(pItemTblSize->pItems->szSetInvFile + (nTradeCount + 0x20));
-          nQuestCount += 0xc;
+    for (int i = 0; i < pItemTblSize->nSize; i++) {
+      if (pItemTblSize->pItems[i].bSpawnable &&
+          ((&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex])) {
+        if (!pItemTblSize->pItems[i].bPermStoreItem) {
+          nTradeCount++;
         } else {
-          *(uint32_t*)(nTradeCountTmp + (char*)gaNpcItemTables[nNpcIndex].pQuestItems) = *(uint32_t*)(pDVar1->szSetInvFile + (nTradeCount + 0x20));
-          nTradeCountTmp += 4;
+          nQuestCount++;
         }
       }
+    }
 
-      nItemIdx++;
-      nTradeCount += 0x1a8;
-    } while (nItemIdx < pItemTblSize->nSize);
+    uint8_t* pAllocBuf = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nTradeCount * sizeof(D2NpcTradeItemStrc), ".\\UNIT\\sunitproxy.cpp", 0x523);
+    gaNpcItemTables[nNpcIndex].pTradeItems = pAllocBuf;
+    memset(pAllocBuf, 0, nTradeCount * sizeof(D2NpcTradeItemStrc));
+    gaNpcItemTables[nNpcIndex].nTradeCount = nTradeCount;
+
+    void* pQuestBuf = D2_ALLOC_POOL_AT(nullptr, nQuestCount * sizeof(uint32_t), ".\\UNIT\\sunitproxy.cpp", 0x528);
+    gaNpcItemTables[nNpcIndex].pQuestItems = pQuestBuf;
+    memset(pQuestBuf, 0, nQuestCount * sizeof(uint32_t));
+    gaNpcItemTables[nNpcIndex].nQuestCount = nQuestCount;
+
+    int nTradeIdx = 0;
+    int nQuestIdx = 0;
+    for (int i = 0; i < pItemTblSize->nSize; i++) {
+      if (pItemTblSize->pItems[i].bSpawnable &&
+          ((&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex])) {
+        if (!pItemTblSize->pItems[i].bPermStoreItem) {
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMin = (&pItemTblSize->pItems[i].bAkaraMin)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMax = (&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMin = (&pItemTblSize->pItems[i].bAkaraMagicMin)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMax = (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicLvl = (&pItemTblSize->pItems[i].bAkaraMagicLvl)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].dwItemCode = pItemTblSize->pItems[i].dwCode;
+          nTradeIdx++;
+        } else {
+          ((uint32_t*)gaNpcItemTables[nNpcIndex].pQuestItems)[nQuestIdx] = pItemTblSize->pItems[i].dwCode;
+          nQuestIdx++;
+        }
+      }
+    }
 }
 
 // One-time startup initializer that walks the full monster stats table and calls SUNITPROXY_BuildNpcItemTables for every monster flagged as interactive (interact != 0). Maps well-known NPC monster IDs (Akara, Charsi, Gheed, Drognan, etc. through Act 5 vendors) to their fixed NPC item table indices (0..0x10). NPCs without a recognised ID are silently skipped.
