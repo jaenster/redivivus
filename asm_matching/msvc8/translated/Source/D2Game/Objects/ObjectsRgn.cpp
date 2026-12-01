@@ -44,18 +44,6 @@ namespace D2Game { namespace Objects { namespace ObjectsRgn {
 // @sourcefile .\OBJECTS\objrgn.cpp
 // 1.14d mac: 001f556c
 int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
-    D2ObjectRngStrc* pLevelObjRng;
-    D2ShrinesTxt* pShrinesTxt;
-    int* pShrineClassRng;
-    int aShrineClassCounts[10];
-    AllocObjectControl_Slotmc uSlotC;
-    AllocObjectControl_Slotm8 uSlot8;
-    int32_t nShrinesCount;
-    uint8_t byEffectClass;
-    size_t nAllocSize;
-    int32_t* pnShrineClassCount;
-    D2LevelsTxt* pLevelsTxt;
-    uSlotC.pGameSaved = pGame;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
       exit(-1);
@@ -64,91 +52,49 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
     D2ObjectControlStrc* pObjectControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlStrc, ".\\OBJECTS\\objrgn.cpp", 0x2a);
     pGame->pObjectControl = pObjectControl;
     D2Common::Seed::SEED_InitDefault(&pObjectControl->sSeed);
-    D2SeedStrc sSeedNext = D2_SEED_NEXT(pGame->pGameSeed);
-    aShrineClassCounts[8] = sSeedNext.nSeedLow;
-    pGame->pGameSeed = sSeedNext;
-    D2Common::Seed::InitSeed_Param_666(&pObjectControl->sSeed, aShrineClassCounts[8]);
+    int32_t nSeed = D2_SeedRoll(&pGame->pGameSeed);
+    D2Common::Seed::InitSeed_Param_666(&pObjectControl->sSeed, nSeed);
     pObjectControl->aLevelsRng[0] = 0;
     pObjectControl->pSub0x1110 = 0;
-    eD2LevelId eLevel = LEVEL_RogueEncampment;
-    if (1 < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
-      uSlot8.ppLevelRngIter = pObjectControl->aLevelsRng + 1;
-      do {
-        pLevelObjRng = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectRngStrc, ".\\OBJECTS\\objrgn.cpp", 0x36);
-        pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
-        memset(pLevelObjRng, 0, sizeof(*pLevelObjRng));
-        pLevelObjRng->nMonClassId = -1;
-        pLevelObjRng->nAct = pLevelsTxt->Act;
-        pLevelObjRng->nLevelRooms = 0x7fffffff;
-        *uSlot8.ppLevelRngIter = pLevelObjRng;
-        uSlot8.ppLevelRngIter++;
-        eLevel += LEVEL_RogueEncampment;
-        pGame = uSlotC.pGameSaved;
-      } while ((int)eLevel < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize);
+    for (int nLevel = 1; nLevel < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize; nLevel++) {
+      D2ObjectRngStrc* pLevelObjRng = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectRngStrc, ".\\OBJECTS\\objrgn.cpp", 0x36);
+      D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(nLevel);
+      memset(pLevelObjRng, 0, sizeof(*pLevelObjRng));
+      pLevelObjRng->nMonClassId = -1;
+      pLevelObjRng->nAct = pLevelsTxt->Act;
+      pLevelObjRng->nLevelRooms = 0x7fffffff;
+      pObjectControl->aLevelsRng[nLevel] = pLevelObjRng;
     }
 
     int32_t nShrinesTxtCount = D2Common::DATATBLS::ObjectTbls::GetShrinesSize();
-    int iShrineIdx = 0;
-    memset(aShrineClassCounts, 0, 8 * sizeof(aShrineClassCounts[0]));
-    for (; iShrineIdx < nShrinesTxtCount; iShrineIdx++) {
-      pShrinesTxt = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(iShrineIdx);
-      if (pShrinesTxt->nEffectClass < 8) {
-        aShrineClassCounts[pShrinesTxt->nEffectClass]++;
+    int32_t aShrineClassCounts[8];
+    memset(aShrineClassCounts, 0, sizeof(aShrineClassCounts));
+    for (int nShrine = 0; nShrine < nShrinesTxtCount; nShrine++) {
+      uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(nShrine)->nEffectClass;
+      if (nEffectClass < (int)_countof(aShrineClassCounts)) {
+        ++aShrineClassCounts[nEffectClass];
       }
     }
 
     memset(pObjectControl->aObjectTypeCount, 0, sizeof(pObjectControl->aObjectTypeCount));
     memset(pObjectControl->sShrinesRng.aShrinesRng, 0, sizeof(pObjectControl->sShrinesRng.aShrinesRng));
-#if D2_ARCH_X86
-    uSlotC.nShrineClassIdxLoop = 0;
-    uSlot8.pShrinesRngIter = &pObjectControl->sShrinesRng;
-    do {
-      if (aShrineClassCounts[uSlotC.nShrineClassIdxLoop] > 0) {
-        nAllocSize = aShrineClassCounts[uSlotC.nShrineClassIdxLoop] * 4;
-        pShrineClassRng = (int*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, nAllocSize, ".\\OBJECTS\\objrgn.cpp", 0x54);
-        uSlot8.pShrinesRngIter->aShrinesRng[0] = (uint8_t*)pShrineClassRng;
-        memset(pShrineClassRng, 0, nAllocSize);
+    for (int nClass = 0; nClass < (int)_countof(aShrineClassCounts); nClass++) {
+      if (aShrineClassCounts[nClass] > 0) {
+        pObjectControl->sShrinesRng.aShrinesRng[nClass] = D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(int32_t) * aShrineClassCounts[nClass], ".\\OBJECTS\\objrgn.cpp", 0x54);
+        memset(pObjectControl->sShrinesRng.aShrinesRng[nClass], 0, sizeof(int32_t) * aShrineClassCounts[nClass]);
       }
-
-      nShrinesCount = nShrinesTxtCount;
-      uSlotC.nShrineClassIdxLoop++;
-      uSlot8.pShrinesRngIter->nShrinesCount[0] = 0;
-      uSlot8.pShrinesRngIter = (D2ObjectRngShrines*)(uSlot8.pShrinesRngIter->nShrinesCount + 1);
-    } while (uSlotC.nShrineClassIdxLoop < 8);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-    uSlotC.nShrineClassIdxLoop = 0;
-    // The x86 body walks a D2ObjectRngShrines* one dword per class, so ->aShrinesRng[0] and
-    // ->nShrinesCount[0] land on the class's entries; the pointer array is wider on x64.
-    do {
-      if (aShrineClassCounts[uSlotC.nShrineClassIdxLoop] > 0) {
-        nAllocSize = aShrineClassCounts[uSlotC.nShrineClassIdxLoop] * 4;
-        pShrineClassRng = (int*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, nAllocSize, ".\\OBJECTS\\objrgn.cpp", 0x54);
-        pObjectControl->sShrinesRng.aShrinesRng[uSlotC.nShrineClassIdxLoop] = (uint8_t*)pShrineClassRng;
-        memset(pShrineClassRng, 0, nAllocSize);
-      }
-
-      nShrinesCount = nShrinesTxtCount;
-      pObjectControl->sShrinesRng.nShrinesCount[uSlotC.nShrineClassIdxLoop] = 0;
-      uSlotC.nShrineClassIdxLoop++;
-    } while (uSlotC.nShrineClassIdxLoop < 8);
-#endif
-
-    iShrineIdx = 0;
-    if (nShrinesTxtCount > 0) {
-      do {
-        pShrinesTxt = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(iShrineIdx);
-        byEffectClass = pShrinesTxt->nEffectClass;
-        if (byEffectClass < 8) {
-          *(int*)((uint8_t*)pObjectControl->sShrinesRng.aShrinesRng[byEffectClass] + pObjectControl->sShrinesRng.nShrinesCount[byEffectClass] * 4) = iShrineIdx;
-          pnShrineClassCount = pObjectControl->sShrinesRng.nShrinesCount + byEffectClass;
-          (*pnShrineClassCount)++;
-        }
-
-        iShrineIdx++;
-      } while (iShrineIdx < nShrinesCount);
+      pObjectControl->sShrinesRng.nShrinesCount[nClass] = 0;
     }
 
-    return aShrineClassCounts[8];
+    for (int nShrine = 0; nShrine < nShrinesTxtCount; nShrine++) {
+      uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(nShrine)->nEffectClass;
+      if (nEffectClass < (int)_countof(aShrineClassCounts)) {
+        ((int32_t*)pObjectControl->sShrinesRng.aShrinesRng[nEffectClass])[pObjectControl->sShrinesRng.nShrinesCount[nEffectClass]] = nShrine;
+        pObjectControl->sShrinesRng.nShrinesCount[nEffectClass] += 1;
+      }
+    }
+
+    return nSeed;
 }
 
 // Tears down and frees the game's D2ObjectControlStrc. Walks and frees the pSub0x1110 linked list (arena-allocated sub-records), then frees every per-level D2ObjectRngStrc in aLevelsRng (indices 1..nTxtLevelsSize-1), then frees all 8 shrine RNG arrays in sShrinesRng.aShrinesRng, and finally frees the control block itself from the game memory pool. Halts with an internal error if pGame is NULL.

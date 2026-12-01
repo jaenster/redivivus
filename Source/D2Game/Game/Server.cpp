@@ -3353,31 +3353,34 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
       return;
     }
 
-    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* self = gpQServerGameState;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gpQServerGameState->tSync.m_critsect);
-    uint32_t dwGameToken = self->GenerateUniqueHandle();
-    ::SGAMEDATA* pGame = self->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(dwGameToken, &self->tKey, 0, 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
+    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pGameState = gpQServerGameState;
+    EnterCriticalSection(&pGameState->tSync.m_critsect);
+    uint32_t dwGameToken = pGameState->GenerateUniqueHandle();
+    ::SGAMEDATA* pGame = pGameState->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(dwGameToken, &pGameState->tKey, 0, 0);
+    LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
     if (!pGame) {
       return;
     }
 
-    LPCRITICAL_SECTION lpCriticalSection = (LPCRITICAL_SECTION)D2_ALLOC_POOL_AT(nullptr, sizeof(CRITICAL_SECTION), ".\\GAME\\Game.cpp", 0x4d9);
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ pGame->lpCriticalSection = lpCriticalSection;
-    InitializeCriticalSection(lpCriticalSection);
+    pGame->lpCriticalSection = (LPCRITICAL_SECTION)D2_ALLOC_POOL_AT(nullptr, sizeof(CRITICAL_SECTION), ".\\GAME\\Game.cpp", 0x4d9);
+    InitializeCriticalSection(pGame->lpCriticalSection);
     pGame->pMemoryPool = 0;
-    memset(pGame->pUnitList, 0, sizeof(*pGame->pUnitList));
-    memset(pGame->pUnitList + 1, 0, sizeof(*(pGame->pUnitList + 1)));
-    memset(pGame->pUnitList + 2, 0, sizeof(*(pGame->pUnitList + 2)));
-    memset(pGame->pUnitList + 3, 0, sizeof(*(pGame->pUnitList + 3)));
-    memset(pGame->pUnitList + 4, 0, sizeof(*(pGame->pUnitList + 4)));
+    memset(pGame->pUnitList[0], 0, sizeof(pGame->pUnitList[0]));
+    memset(pGame->pUnitList[1], 0, sizeof(pGame->pUnitList[1]));
+    memset(pGame->pUnitList[2], 0, sizeof(pGame->pUnitList[2]));
+    memset(pGame->pUnitList[3], 0, sizeof(pGame->pUnitList[3]));
+    memset(pGame->pUnitList[4], 0, sizeof(pGame->pUnitList[4]));
     memset(pGame->fUniqueSpawn, 0, sizeof(pGame->fUniqueSpawn));
     pGame->bGameIsSetup = 1;
-    uint16_t uVar1 = QSERVER_GenerateToken();
-    pGame->nServerToken = uVar1;
+    pGame->nServerToken = QSERVER_GenerateToken();
     SetGameName(pGame, szGameName, nClientId);
     pGame->nGameType = neD2HostGameType;
-    memset(pGame->anUnitGuidCounters, 0, sizeof(pGame->anUnitGuidCounters));
+    pGame->anUnitGuidCounters[0] = 0;
+    pGame->anUnitGuidCounters[1] = 0;
+    pGame->anUnitGuidCounters[2] = 0;
+    pGame->anUnitGuidCounters[3] = 0;
+    pGame->anUnitGuidCounters[4] = 0;
+    pGame->anUnitGuidCounters[5] = 0;
     pGame->nDifficulty = nDifficulty;
     pGame->nTemplateLevel = nTemplate;
     if (eArenaFlags & ARENAFLAG_Expansion) {
@@ -3387,42 +3390,40 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
     }
 
     pGame->wItemFormat = pGame->bExpansion ? 0x65 : 0x2;
-    pGame->eGameType = eArenaFlags >> 0x15 & GAMETYPE_SINGLEPLAYER_UNCAPPED;
+    pGame->eGameType = (eArenaFlags & ARENAFLAG_Ladder) != 0;
     Server::RollSeed(pGame);
     Event::EVENT_AllocTimerQueue(pGame);
     Arena::AllocArenaControl(pGame, nArena, eArenaFlags, nTemplate);
     Clients::SetGameDataHook(pGame);
-    D2ClientStrc* pClientCreated = Clients::CreateClient(pGame, nClientId, ePlayerClass, szCharName, "", 0, nLanguageCode, arg11, arg12);
+    D2ClientStrc* pClient = Clients::CreateClient(pGame, nClientId, ePlayerClass, szCharName, "", 0, nLanguageCode, arg11, arg12);
     D2Net::Game::Server::AssignClientToToken(nClientId, dwGameToken);
     if (pGame->nGameType == SGAMETYPE_OBNET_HOST) {
-      Clients::GAMECLIENT_SetFlags0x20(pClientCreated);
+      Clients::GAMECLIENT_SetFlags0x20(pClient);
     }
 
     UNIT::Party::AllocPartyControl(pGame);
     Monster::MonsterRegion::AllocMonsterRegionForGame(pGame);
-    uint32_t nObjectSeed = Objects::ObjectsRgn::AllocObjectControl(pGame);
-    pGame->pInitSeed.nSeedHigh = nObjectSeed;
+    pGame->pInitSeed.nSeedHigh = Objects::ObjectsRgn::AllocObjectControl(pGame);
     UNIT::sunitproxy::SUNITPROXY_AllocNpcControl(pGame);
     Quests::QUESTS::AllocQuestControl(pGame);
     QSERVER_PutNewGameOnTokenList(dwGameToken, pGame->nServerToken);
-    SCmd::NET_D2GS_SERVER_Send_0x01_NEWGAME(pClientCreated, 1, pGame);
-    SCmd::NET_D2GS_SERVER_SendStateCommand(pClientCreated, 0);
-    Clients::CLIENT_SetConnectionState(pClientCreated, 1);
-    Clients::CLIENT_SetAct(pClientCreated, (uint8_t)StartingAct);
-    uint32_t nHighResTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
-    pGame->dwLastActivityTime = nHighResTime;
-    if (nHighResTime <= 1) {
+    SCmd::NET_D2GS_SERVER_Send_0x01_NEWGAME(pClient, 1, pGame);
+    SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 0);
+    Clients::CLIENT_SetConnectionState(pClient, 1);
+    Clients::CLIENT_SetAct(pClient, StartingAct);
+    pGame->dwLastActivityTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+    if (pGame->dwLastActivityTime <= 1) {
       pGame->dwLastActivityTime = 2;
     }
 
-    D2TaskNodeStrc* pTaskData = D2_NEW_AT(D2TaskNodeStrc, ".\\GAME\\Game.cpp", 0x55b);
-    Task::TASK_EnqueueGameTask(pTaskData, 0, dwGameToken);
+    D2TaskNodeStrc* pTask = D2_NEW_AT(D2TaskNodeStrc, ".\\GAME\\Game.cpp", 0x55b);
+    Task::TASK_EnqueueGameTask(pTask, 0, dwGameToken);
     if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
       exit(-1);
     }
 
-    SCmd::NET_D2GS_SERVER_SendStateCommand(pClientCreated, 2);
+    SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 2);
 }
 
 void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {

@@ -1731,10 +1731,6 @@ void __fastcall UNITS_PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY
 // Teleports any unit type (player/monster/object/missile/item/warp) to position (nX,nY) in pRoom, updating nAct, pDrlgAct, and rebuilding path/collision state appropriate to the unit type. Players and monsters get a new dynamic path; dead units are set to COLLIDE_CORPSE width 5; items in Run mode get a despawn timer; objects/warps get a static path with collision block. Finalises by linking the unit to the room update list and calling ChangeAnimMode(1).
 // 1.14d mac: 00279340
 void __fastcall UNITS_RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
-    BOOL bIsMonsterDead;
-    D2ObjectsTxt* pObjTxt;
-    int32_t iVar1;
-    D2RoomStrc* pUnitRoom;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45c);
       exit(-1);
@@ -1744,82 +1740,72 @@ void __fastcall UNITS_RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       exit(-1);
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    pUnit->nAct = neAct;
-    D2DrlgActStrc* pDrlgAct = pGame->pAct[neAct];
+    pUnit->nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    pUnit->pDrlgAct = pGame->pAct[pUnit->nAct];
     pUnit->eUnitFlagsEx &= ~UNITFLAGEX_HASBEENDELETED;
-    pUnit->pDrlgAct = pDrlgAct;
     switch (pUnit->eUnitType) {
       case UNIT_PLAYER:
         D2Common::PATH::DynamicPath::STRUCT_FreePath(pGame->pMemoryPool, pUnit->pPath.pStaticPath);
-      pUnit->pPath.pStaticPath = 0;
-      D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
-      PLAYER::Player::PLAYER_MoveToLocationWithTimeout(pGame, pUnit, nX, nY);
-      if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) {
-        D2Common::PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit, 1);
-        D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pUnit, 5);
-        D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x8000);
-      }
-
-      break;
+        pUnit->pPath.pStaticPath = nullptr;
+        D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
+        PLAYER::Player::PLAYER_MoveToLocationWithTimeout(pGame, pUnit, nX, nY);
+        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Death) {
+          D2Common::PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit, 1);
+          D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
+          D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, COLLIDE_CORPSE);
+        }
+        break;
       case UNIT_MONSTER:
         D2Common::PATH::DynamicPath::STRUCT_FreePath(pGame->pMemoryPool, pUnit->pPath.pStaticPath);
-      pUnit->pPath.pStaticPath = 0;
-      D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
-      D2Game::Monster::MONSTER_SetVelocityAndTransition(pGame, pUnit, nX, nY, 0);
-      iVar1 = IsRoomOccupied(pUnit);
-      if (iVar1) {
-        D2Game::Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
-      } else {
-        UNITS_ClearUpdateData(pGame, pUnit);
-      }
+        pUnit->pPath.pStaticPath = nullptr;
+        D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
+        D2Game::Monster::MONSTER_SetVelocityAndTransition(pGame, pUnit, nX, nY, 0);
+        if (IsRoomOccupied(pUnit)) {
+          D2Game::Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
+        } else {
+          UNITS_ClearUpdateData(pGame, pUnit);
+        }
 
-      bIsMonsterDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
-      if (bIsMonsterDead) {
-        D2Common::PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit, 1);
-        D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pUnit, 5);
-        D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x8000);
-      }
+        if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit)) {
+          D2Common::PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit, 1);
+          D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
+          D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, COLLIDE_CORPSE);
+        }
+        break;
+      case UNIT_OBJECT: {
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+        D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
+        if (pObjectsTxt->HasCollision[pUnit->eAnimMode.eObjectMode]) {
+          D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
+        }
 
-      break;
-      case UNIT_OBJECT:
-        pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-      D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
-      if (pObjTxt->HasCollision[pUnit->eAnimMode.ePlayerMode]) {
-        D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
         D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
         break;
       }
-
-      D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
-      break;
       case UNIT_ITEM:
-        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
+        if (pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Ground) {
           D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
           D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
           D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
-          iVar1 = ITEMS::Items::Drop::ITEM_CalculateDespawnTimer(pGame, pUnit);
-          pUnit->pUnitData.pUnitDataItem->nActionStamp = iVar1;
+          pUnit->pUnitData.pUnitDataItem->nActionStamp = ITEMS::Items::Drop::ITEM_CalculateDespawnTimer(pGame, pUnit);
         }
-      break;
+        break;
       case UNIT_MISSILE:
         D2Common::PATH::DynamicPath::STRUCT_FreePath(pGame->pMemoryPool, pUnit->pPath.pStaticPath);
-      pUnit->pPath.pStaticPath = 0;
-      D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
-      break;
+        pUnit->pPath.pStaticPath = nullptr;
+        D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
+        break;
       case UNIT_WARP:
         D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
-      D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
-      D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
-      break;
+        D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
+        D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
+        break;
       default:
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4aa);
-      exit(-1);
+        exit(-1);
     }
 
-    pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (pUnitRoom) {
+    if (D2Common::Units::UNITS_GetRoom(pUnit)) {
       D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
     }
 

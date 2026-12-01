@@ -1278,92 +1278,51 @@ BOOL __fastcall SKILLASS_SrvStFn24_DragonTalon(::SGAMEDATA * pGame, D2UnitStrc *
 // Server DoFunc for the Assassin Dragon Talon skill (skill srvdofunc 42). Validates the Skills.txt row, resolves the attack target, releases any charge-up attack and processes the combat queue. Decrements the skill's Param1 (remaining kick count); while kicks remain it keeps the SKSRVDOFUNC flag and re-arms the anim timer. On the final kick it rolls a knockback chance from skill calc[1..3] (selected by target being player/merc, boss, or a specific monster type) against the unit seed, then applies kick damage via D2CalcKickDamage and reprocesses the combat queue. Returns TRUE on success.
 // 1.14d mac: 0024ac9e
 BOOL __fastcall Skills_SrvDoFunc_042_DragonTalon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nLvlDiffClamped;
-    uint32_t nRandRoll;
-    int nSkillLvl_00;
-    int nKnockPct;
-    D2SkillsTxt* pSkillTxt;
-    pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (!pTarget) {
       return 0;
     }
 
-    D2DamageStrc* pCombatEntry;
-    pCombatEntry = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pUnit_00);
-    SKILLASS_ReleaseChargeUpAttack(pGame, pUnit, pCombatEntry);
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pUnit_00, 0);
-    D2SkillStrc* pSkill;
-    pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    SKILLASS_ReleaseChargeUpAttack(pGame, pUnit, UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTarget));
+    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
-    int32_t nParam1Raw;
-    nParam1Raw = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int nPar1;
-    nPar1 = nParam1Raw - 1;
-    if (nPar1 < 0) {
+    int32_t nKicksLeft = D2Common::Skills::SKILL_GetParam1(pSkill) - 1;
+    if (nKicksLeft < 0) {
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nPar1);
-    BOOL bKnockback;
-    bKnockback = 0;
-    if (nPar1 <= 0) {
-      int nLvlDiff;
-      nKnockPct = 100;
-      nLvlDiff = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_level, 0);
-      nLvlDiffClamped = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_level, 0);
-      nLvlDiffClamped = nLvlDiff + nSkillLvl - nLvlDiffClamped;
-      nLvlDiff = nLvlDiffClamped;
-      if (nLvlDiffClamped <= 1) {
-        nLvlDiff = 1;
+    D2Common::Skills::SKILL_SetParam1(pSkill, nKicksLeft);
+    BOOL bKnockback = FALSE;
+    if (nKicksLeft <= 0) {
+      int32_t nChance = 100;
+      int32_t nTargetLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
+      int32_t nLevel = nSkillLvl + nTargetLevel - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
+      nLevel = (nLevel > 1 ? nLevel : 1) < nSkillLvl ? (nLevel > 1 ? nLevel : 1) : nSkillLvl;
+      if (pTarget->eUnitType == UNIT_PLAYER || D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget)) {
+        nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[3], eSkill, nLevel);
+      } else if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pTarget)) {
+        nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nLevel);
+      } else if (Monsters::CheckMonsterType(pTarget, 8)) {
+        nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nLevel);
       }
 
-      nSkillLvl_00 = nSkillLvl;
-      if (nLvlDiff < nSkillLvl) {
-        nSkillLvl_00 = nLvlDiffClamped;
-        if (nLvlDiffClamped <= 1) {
-          nSkillLvl_00 = 1;
-        }
-      }
-      if (pUnit_00->eUnitType == UNIT_PLAYER || (nRandRoll = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit_00) , nRandRoll != 0)) {
-        nParam1Raw = pSkillTxt->calc[3];
-        get_knockback_chance:
-        nKnockPct = D2Common::Skills::D2GetSkillCalc(pUnit, nParam1Raw, eSkill, nSkillLvl_00);
-        if (nKnockPct <= 0) {
-          goto deal_kick_damage;
-        }
-      } else {
-        nRandRoll = D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pUnit_00);
-        if (nRandRoll) {
-          nParam1Raw = pSkillTxt->calc[2];
-          goto get_knockback_chance;
-        }
-
-        nRandRoll = Monsters::CheckMonsterType(pUnit_00, 8);
-        if (nRandRoll) {
-          nParam1Raw = pSkillTxt->calc[1];
-          goto get_knockback_chance;
-        }
-      }
-
-      nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)nRandRoll < nKnockPct) {
-        bKnockback = 1;
+      if (nChance > 0 && (int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < nChance) {
+        bKnockback = TRUE;
       }
     }
 
-    deal_kick_damage:
-    D2CalcKickDamage(pGame, pUnit_00, pSkillTxt, nSkillLvl, bKnockback, pUnit, eSkill);
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pUnit_00, 0);
-    if (nPar1 > 0) {
+    D2CalcKickDamage(pGame, pTarget, pSkillTxt, nSkillLvl, bKnockback, pUnit, eSkill);
+    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+    if (nKicksLeft > 0) {
       if (pUnit) {
         pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
       }

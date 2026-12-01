@@ -776,10 +776,6 @@ void __fastcall Q04_Callback06_Unused(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021a374
 void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
-    int nRandomStoneSlot;
-    int aStoneClassIds[5];
-    char szDebugBuf[80];
-    uint32_t sNextSeed;
     // The stone order (aStones, nStoneIndex, the stone GUIDs at 0x10) sits in the first 0x24 bytes
     // of the A1Q4 object, which the A1Q4 struct does not describe; that range has no pointer, so the
     // sub-struct view at the object base is the same on every arch. Every field past it is read
@@ -787,21 +783,22 @@ void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
     D2QuestDataA1Q4SubStrc* pSubData = (D2QuestDataA1Q4SubStrc*)((D2QuestDataStrc*)pQuestSpecificData)->pQuestSpecificData.pA1Q4;
     memset(pSubData->aStones, 0, sizeof(pSubData->aStones));
     pSubData->nStoneIndex = 0;
+    int aStoneClassIds[5];
     aStoneClassIds[0] = 0x11;
     aStoneClassIds[1] = 0x12;
     aStoneClassIds[2] = 0x13;
     aStoneClassIds[3] = 0x14;
     aStoneClassIds[4] = 0x15;
     int nStonesPlaced = 0;
-    D2QuestDataA1Q4Strc* pQuestSpecificDataCopy = pQuestSpecificData;
+    int nStoneSlots = 5;
     D2SeedStrc* pSeed = GetQuestControlSeed(pQuestSpecificData->pGame);
     do {
-      sNextSeed = D2_SeedRoll(pSeed);
-      nRandomStoneSlot = (int)(sNextSeed % 5);
-      if (!pSubData->aStones[nRandomStoneSlot]) {
-        sprintf(szDebugBuf, "stone %d is class %d", nRandomStoneSlot, aStoneClassIds[nStonesPlaced]);
-        QUEST_DebugPrint(pQuestSpecificDataCopy->pGame, szDebugBuf, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x531);
-        pSubData->aStones[nRandomStoneSlot] = (int16_t)aStoneClassIds[nStonesPlaced];
+      uint32_t nSlot = D2_SeedRoll(pSeed) % nStoneSlots;
+      if (!pSubData->aStones[nSlot]) {
+        char szDebugBuf[80];
+        sprintf(szDebugBuf, "stone %d is class %d", nSlot, aStoneClassIds[nStonesPlaced]);
+        QUEST_DebugPrint(pQuestSpecificData->pGame, szDebugBuf, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x531);
+        pSubData->aStones[nSlot] = (int16_t)aStoneClassIds[nStonesPlaced];
         nStonesPlaced++;
       }
     } while (nStonesPlaced < 5);

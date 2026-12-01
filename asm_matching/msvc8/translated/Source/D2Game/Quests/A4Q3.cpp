@@ -831,99 +831,57 @@ void __fastcall Q28_TimerCallback_DropForgeRunes(D2QuestDataStrc * pQuestData, D
     static uint32_t Q28_aForgeRuneCodesAct2[7] = { 0x20767a67, 0x20726c67, 0x20626c67, 0x20796c67, 0x20676c67, 0x20776c67, 0x206c6b73 }; D2_STATIC_GUARD(Q28_aForgeRuneCodesAct2, "D2Game::Quests::QUESTS::A4Q3::Q28_TimerCallback_DropForgeRunes::Q28_aForgeRuneCodesAct2");
     static uint32_t Q28_aForgeRuneCodesAct3[7] = { 0x20767367, 0x20727367, 0x20627367, 0x20797367, 0x20677367, 0x20777367, 0x20756b73 }; D2_STATIC_GUARD(Q28_aForgeRuneCodesAct3, "D2Game::Quests::QUESTS::A4Q3::Q28_TimerCallback_DropForgeRunes::Q28_aForgeRuneCodesAct3");
 
-    D2SeedStrc* pSeed;
-    uint32_t aRuneCode;
-    uint32_t nRuneIdx;
-    int nRngMod;
-    uint32_t* pRuneTable;
-    char aGemItemCode[4];
-    ::SGAMEDATA* pGame;
-    uint32_t sSeedNext;
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
     if (pQuestSpecificData->bSetupUpdateFlag) {
-      D2Common::Units::ChangeAnimMode(pUnit, 4);
+      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special2);
     }
-    if (!pQuestSpecificData->bDropActive) {
-      return;
-    }
-
-    aGemItemCode[0] = '2';
-    aGemItemCode[1] = '\0';
-    aGemItemCode[2] = '\0';
-    aGemItemCode[3] = '\0';
-    int nDropsSucceeded = 0;
-    int iDropPass = 0;
-    if (pQuestSpecificData->nItemsToDrop <= 0) {
-      return;
-    }
-
-    do {
-      D2UnitStrc* pDroppedGem;
-      switch (pQuestSpecificData->nGemQuality) {
-        case 4:
-          pSeed = GetQuestControlSeed(pQuestData->pGame);
-        sSeedNext = D2_SeedRoll(pSeed);
-        nRngMod = (int)((uint64_t)sSeedNext * 0x24924925 >> 0x20);
-        aRuneCode = Q28_aForgeRuneCodesAct1[((sSeedNext - nRngMod >> 1) + nRngMod >> 2) * -7 + sSeedNext];
-        break;
-        default:
-          return;
-        case 2:
-
-        case 3:
-          pSeed = GetQuestControlSeed(pQuestData->pGame);
-        sSeedNext = D2_SeedRoll(pSeed);
-        nRngMod = (int)((uint64_t)sSeedNext * 0x24924925 >> 0x20);
-        aRuneCode = Q28_aForgeRuneCodesAct2[((sSeedNext - nRngMod >> 1) + nRngMod >> 2) * -7 + sSeedNext];
-        break;
-        case 1:
-          pSeed = GetQuestControlSeed(pQuestData->pGame);
-        sSeedNext = D2_SeedRoll(pSeed);
-        nRngMod = (int)((uint64_t)sSeedNext * 0x24924925 >> 0x20);
-        aRuneCode = Q28_aForgeRuneCodesAct3[((sSeedNext - nRngMod >> 1) + nRngMod >> 2) * -7 + sSeedNext];
-        break;
-      }
-
-      pUnit->dwDropItemCode = aRuneCode;
-      pDroppedGem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, (int32_t*)aGemItemCode, nullptr, -1, 0);
-      if (pDroppedGem) {
-        nDropsSucceeded++;
-      }
-
-      iDropPass++;
-    } while (iDropPass < pQuestSpecificData->nItemsToDrop);
-
-    if (!nDropsSucceeded) {
-      return;
-    }
-
-    pQuestSpecificData->nGemQuality--;
-    if (pQuestSpecificData->nGemQuality <= 0) {
-      pQuestSpecificData->bDropActive = 0;
-      pGame = pQuestData->pGame;
-      if (pGame->bExpansion) {
-        pRuneTable = aRunesListNomal;
-        switch (pGame->nDifficulty) {
-          case 1:
-            {
-              pRuneTable = aRunesListNightmare;
-              break;
-            }
+    if (pQuestSpecificData->bDropActive) {
+      int32_t nItemLevel = 50;
+      int nDropsSucceeded = 0;
+      for (int nDrop = 0; nDrop < pQuestSpecificData->nItemsToDrop; nDrop++) {
+        switch (pQuestSpecificData->nGemQuality) {
+          case 4:
+            pUnit->dwDropItemCode = Q28_aForgeRuneCodesAct1[D2_SeedRoll(GetQuestControlSeed(pQuestData->pGame)) % 7];
+            break;
           case 2:
-            {
-              pRuneTable = aRunesListHell;
-              break;
-            }
+          case 3:
+            pUnit->dwDropItemCode = Q28_aForgeRuneCodesAct2[D2_SeedRoll(GetQuestControlSeed(pQuestData->pGame)) % 7];
+            break;
+          case 1:
+            pUnit->dwDropItemCode = Q28_aForgeRuneCodesAct3[D2_SeedRoll(GetQuestControlSeed(pQuestData->pGame)) % 7];
+            break;
+          default:
+            return;
         }
+        if (ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0)) {
+          nDropsSucceeded++;
+        }
+      }
 
-        pSeed = GetQuestControlSeed(pGame);
-        nRuneIdx = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 0xb);
-        pUnit->dwDropItemCode = pRuneTable[nRuneIdx];
-        ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, (int32_t*)aGemItemCode, nullptr, -1, 0);
+      if (!nDropsSucceeded) {
         return;
       }
-    } else {
-      GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x14, 0, 0);
+
+      pQuestSpecificData->nGemQuality--;
+      if (pQuestSpecificData->nGemQuality <= 0) {
+        pQuestSpecificData->bDropActive = 0;
+        if (pQuestData->pGame->bExpansion) {
+          uint32_t* pRuneTable = aRunesListNomal;
+          switch (pQuestData->pGame->nDifficulty) {
+            case 1:
+              pRuneTable = aRunesListNightmare;
+              break;
+            case 2:
+              pRuneTable = aRunesListHell;
+              break;
+          }
+
+          pUnit->dwDropItemCode = pRuneTable[D2Common::Seed::UNIT_GetModuloFromSeed(GetQuestControlSeed(pQuestData->pGame), 11)];
+          ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0);
+        }
+      } else {
+        GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 20, 0, 0);
+      }
     }
 }
 

@@ -933,53 +933,24 @@ void __fastcall UnitQueuePacket0xAB(D2UnitStrc * pUnit, uint8_t nHpPercent128) {
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284fa1
 void __fastcall SERVER_SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t wArg1, uint16_t wArg2, uint32_t dwParam1, uint32_t dwParam2, uint8_t byParam) {
-    int32_t nUnitGUID;
-    D2PoolManagerStrc* pMemPool = 0;
-    if (pUnit) {
-      pMemPool = pUnit->pMemory;
-    }
-
-    D2SUnitMsgStrc* pMsg = D2_NEW_POOL_AT(pMemPool, D2SUnitMsgStrc, ".\\UNIT\\SUnitMsg.cpp", 0x2ea);
-    pMsg->nOpcode = '\0';
-    pMsg->pad_0x5[0] = '\0';
-    pMsg->pad_0x5[1] = '\0';
-    pMsg->pad_0x5[2] = '\0';
-    *(uint8_t*)&pMsg->uArgs = '\0';
-    pMsg->uArgs.sA3.field_0x1 = 0;
-    pMsg->uArgs.sA3.nSkillId = 0;
-    *(uint32_t*)&pMsg->uArgs.sA3.nSkillLevel = 0;
-    pMsg->uArgs.sA3.eUnitType = UNIT_PLAYER;
-    pMsg->uArgs.sA3.nUnitGUID = 0;
-    pMsg->uArgs.sA3.eTargetType = UNIT_PLAYER;
-    pMsg->uArgs.sA3.nTargetGUID = 0;
-    pMsg->uArgs.sA3.dwParam1 = 0;
-    pMsg->uArgs.sA3.dwParam2 = 0;
-    pMsg->pNext = 0;
-    pMsg->uArgs.sA3.field_0x0 = byParam;
-    pMsg->uArgs.sA3.nSkillLevel = wArg2;
+    D2SUnitMsgStrc* pMsg = D2_NEW_POOL_AT(!pUnit ? nullptr : pUnit->pMemory, D2SUnitMsgStrc, ".\\UNIT\\SUnitMsg.cpp", 0x2ea);
+    memset(pMsg, 0, sizeof(*pMsg));
+    pMsg->pNext = nullptr;
     pMsg->nOpcode = 0xa3;
+    pMsg->uArgs.sA3.field_0x0 = byParam;
     pMsg->uArgs.sA3.nSkillId = wArg1;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-    }
-
-    pMsg->uArgs.sA3.eUnitType = eUnitType;
-    if (!pUnit) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-    }
-
-    pMsg->uArgs.sA3.nUnitGUID = nUnitGUID;
+    pMsg->uArgs.sA3.nSkillLevel = wArg2;
+    pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
     pMsg->uArgs.sA3.dwParam1 = dwParam1;
     pMsg->uArgs.sA3.dwParam2 = dwParam2;
     if (pTarget) {
-      pMsg->uArgs.sA3.eTargetType = pTarget->eUnitType;
-      pMsg->uArgs.sA3.nTargetGUID = pTarget->nUnitGUID;
+      pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetTypeInline(pTarget);
+      pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUIDInline(pTarget);
     } else {
       pMsg->uArgs.sA3.nTargetGUID = -1;
     }
+
     if (!pUnit->pMsgFirst) {
       pUnit->pMsgFirst = pMsg;
     }

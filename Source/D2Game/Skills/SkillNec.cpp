@@ -663,21 +663,17 @@ BOOL __fastcall Skills_SrvDoFunc_059_CastCorpseSkill(::SGAMEDATA * pGame, D2Unit
     const int32_t nRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
     int32_t nLength = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
     nLength = SKILLNEC_ApplyCurseDifficultyDivisor(pGame->nDifficulty, nLength);
-    int nUnitType = UNIT_COUNT;
-    if (pCorpse) {
-      nUnitType = pCorpse->eUnitType;
-    }
-
     D2CorpseSkillEventArgStrc sCorpseEventArg;
     sCorpseEventArg.pGame = pGame;
     sCorpseEventArg.pUnit = pUnit;
     sCorpseEventArg.eSkill = eSkill;
     sCorpseEventArg.nSkillLvl = nSkillLvl;
     sCorpseEventArg.nDuration = nLength;
-    sCorpseEventArg.nCorpseUnitType = nUnitType;
-    sCorpseEventArg.nCorpseGUID = !pCorpse ? -1 : pCorpse->nUnitGUID;
+    sCorpseEventArg.nCorpseUnitType = D2Common::Units::GetTypeInline(pCorpse);
+    sCorpseEventArg.nCorpseGUID = D2Common::Units::GetGUIDInline(pCorpse);
     SkillsServer::SKILLS_ApplyEffectToUnitsInRange(pGame, pSkillsTxt->aurafilter, pUnit, nRadius, (pfnSkillRangeCb)SKILLNEC_CorpseTarget_ValidateAndScheduleEvent, &sCorpseEventArg);
-    D2StateExArgStrc sStateExArg = {};
+    D2StateExArgStrc sStateExArg;
+    memset(&sStateExArg, 0, sizeof(sStateExArg));
     sStateExArg.pUnit = pUnit;
     sStateExArg.pTarget = pCorpse;
     sStateExArg.eSkill = eSkill;
