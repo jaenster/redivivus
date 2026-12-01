@@ -217,6 +217,17 @@
       ]
     },
     {
+      "name": "TSLink_Next_0041c370",
+      "address": "0041c370",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041c370"
+        }
+      ],
+      "namespace": "Storm::Source::SSystem"
+    },
+    {
       "name": "Unreferenced_0041c380",
       "address": "0041c380",
       "lines": [

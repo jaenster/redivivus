@@ -164,6 +164,10 @@ void __stdcall SSYSTEM_SetShutdownFlag(BOOL bShutdown) {
     gbSSystemShutdownInProgress = bShutdown;
 }
 
+uintptr_t __fastcall TSLink_Next_0041c370(StormLinkStrc * pLink) {
+    return (intptr_t)pLink->pNext > 0 ? pLink->pNext : 0;
+}
+
 uintptr_t __fastcall Unreferenced_0041c380(StormLinkStrc * pLink) {
     return pLink->pNext;
 }

@@ -61,6 +61,28 @@
       ]
     },
     {
+      "name": "SMEM_BlockFromObject",
+      "address": "00411640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00411640"
+        }
+      ],
+      "namespace": "Storm::Source::SMem"
+    },
+    {
+      "name": "SMEM_HeapHashFromBlock",
+      "address": "00411660",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00411660"
+        }
+      ],
+      "namespace": "Storm::Source::SMem"
+    },
+    {
       "name": "SMEM_GetHandleByCaller",
       "address": "00411670",
       "lines": [
@@ -348,6 +370,17 @@
           "EDI:4"
         ]
       ]
+    },
+    {
+      "name": "SMEM_FreeBinIndex",
+      "address": "004119a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004119a0"
+        }
+      ],
+      "namespace": "Storm::Source::SMem"
     },
     {
       "name": "SMemCalculateAllocationLayout",
