@@ -523,6 +523,28 @@
       ]
     },
     {
+      "name": "SFILE_AddRefFileRecord",
+      "address": "00415740",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00415740"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
+    },
+    {
+      "name": "SFILE_AddRefAudioStream",
+      "address": "00415750",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00415750"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
+    },
+    {
       "name": "SFILE_GetStreamPosition",
       "address": "00415760",
       "lines": [
@@ -3614,6 +3636,17 @@
       ]
     },
     {
+      "name": "TSList_Construct_00418640",
+      "address": "00418640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00418640"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
+    },
+    {
       "name": "TSList_UnlinkNode_00418660",
       "address": "00418660",
       "lines": [
@@ -3643,6 +3676,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "TSList_Construct_004186b0",
+      "address": "004186b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004186b0"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
     },
     {
       "name": "TSList_RawNext_004186d0",
@@ -3734,6 +3778,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "TSLink_Construct_00418760",
+      "address": "00418760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00418760"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
     },
     {
       "name": "Unreferenced_00418770",
@@ -4240,6 +4295,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "TSList_Construct_00418ca0",
+      "address": "00418ca0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00418ca0"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
     },
     {
       "name": "SFILE_CloseStream2",
@@ -5018,6 +5084,17 @@
           "Stack[0xc]:4"
         ]
       ]
+    },
+    {
+      "name": "SFILE_ReleaseFileRecord",
+      "address": "00419760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00419760"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
     },
     {
       "name": "SFILE_IssueRequest",

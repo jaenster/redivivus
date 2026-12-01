@@ -514,6 +514,8 @@ start	end	name	tu	symbol	method	detail
 004155d0	0041569f	Storm::Source::SFile::SFILE_SearchHashTable	Source/Storm/Source/SFile	?SFILE_SearchHashTable@SFile@Source@Storm@@YGIPAUD2ArchiveStrc@@FDPAD@Z	sourcemap	sourcemap SFile.cpp.map
 004156a0	00415729	Storm::Source::SFile::SFILE_ShiftSectorTable	Source/Storm/Source/SFile	?SFILE_ShiftSectorTable@SFile@Source@Storm@@YIXPAUD2MPQBlockEntryStrc@@HI@Z	sourcemap	sourcemap SFile.cpp.map
 00415730	0041573c	Storm::Source::SFile::Unreferenced_00415730	Source/Storm/Source/SFile	?Unreferenced_00415730@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00415740	0041574c	Storm::Source::SFile::SFILE_AddRefFileRecord	Source/Storm/Source/SFile	?SFILE_AddRefFileRecord@SFile@Source@Storm@@YAXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00415750	00415759	Storm::Source::SFile::SFILE_AddRefAudioStream	Source/Storm/Source/SFile	?SFILE_AddRefAudioStream@SFile@Source@Storm@@YAXPAUD2StormAudioStreamRec@@@Z	sourcemap	sourcemap SFile.cpp.map
 00415760	004157bd	Storm::Source::SFile::SFILE_GetStreamPosition	Source/Storm/Source/SFile	?SFILE_GetStreamPosition@SFile@Source@Storm@@YAHPAUD2StormAudioStreamRec@@@Z	sourcemap	sourcemap SFile.cpp.map
 004157c0	004158db	Storm::Source::SFile::SFILE_HandleAsyncReadError	Source/Storm/Source/SFile	?SFILE_HandleAsyncReadError@SFile@Source@Storm@@YAXPAUD2StormAsyncOpStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004158e0	00415921	Storm::Source::SFile::SFILE_BuildDefaultBasePath	Source/Storm/Source/SFile	?SFILE_BuildDefaultBasePath@SFile@Source@Storm@@YGXXZ	sourcemap	sourcemap SFile.cpp.map
@@ -646,10 +648,13 @@ start	end	name	tu	symbol	method	detail
 004185b0	004185c9	Storm::Source::SFile::Unreferenced_004185b0	Source/Storm/Source/SFile	?Unreferenced_004185b0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004185d0	004185e8	Storm::Source::SFile::TSList_RawNext_004185d0	Source/Storm/Source/SFile	?TSList_RawNext_004185d0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004185f0	00418632	Storm::Source::SFile::TSList_UnlinkNode_004185f0	Source/Storm/Source/SFile	?TSList_UnlinkNode_004185f0@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418640	00418660	Storm::Source::SFile::TSList_Construct_00418640	Source/Storm/Source/SFile	?TSList_Construct_00418640@SFile@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418660	004186a2	Storm::Source::SFile::TSList_UnlinkNode_00418660	Source/Storm/Source/SFile	?TSList_UnlinkNode_00418660@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+004186b0	004186d0	Storm::Source::SFile::TSList_Construct_004186b0	Source/Storm/Source/SFile	?TSList_Construct_004186b0@SFile@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 004186d0	004186e8	Storm::Source::SFile::TSList_RawNext_004186d0	Source/Storm/Source/SFile	?TSList_RawNext_004186d0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004186f0	00418708	Storm::Source::SFile::TSList_RawNext_004186f0	Source/Storm/Source/SFile	?TSList_RawNext_004186f0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418710	00418752	Storm::Source::SFile::TSList_UnlinkNode_00418710	Source/Storm/Source/SFile	?TSList_UnlinkNode_00418710@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418760	00418770	Storm::Source::SFile::TSLink_Construct_00418760	Source/Storm/Source/SFile	?TSLink_Construct_00418760@SFile@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418770	00418780	Storm::Source::SFile::Unreferenced_00418770	Source/Storm/Source/SFile	?Unreferenced_00418770@SFile@Source@Storm@@YIPAIPAI@Z	sourcemap	sourcemap SFile.cpp.map
 00418780	004187b2	Storm::Source::SFile::LINKEDLIST_UnlinkSelf_Unref_00418780	Source/Storm/Source/SFile	?LINKEDLIST_UnlinkSelf_Unref_00418780@SFile@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004187c0	004187f2	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_004187c0	Source/Storm/Source/SFile	?SFILE_CloseAllOpenFiles1_Unref_004187c0@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -671,6 +676,7 @@ start	end	name	tu	symbol	method	detail
 00418be0	00418c12	TSLinkedNode<>::~TSLinkedNode<>	Source/Storm/Source/SFile	??1?$TSLinkedNode@UAUDIOSTREAM@@@@QAE@XZ	calls	called from _unwindfunclet$??1AUDIOSTREAM@@QAE@XZ$0
 00418c20	00418c52	TSLinkedNode<>::~TSLinkedNode<>	Source/Storm/Source/SFile	??1?$TSLinkedNode@UREQUEST@@@@QAE@XZ	calls	called from _unwindfunclet$??1REQUEST@@QAE@XZ$0
 00418c60	00418c9c	Storm::Source::SFile::SFILE_CloseStream1	Source/Storm/Source/SFile	?SFILE_CloseStream1@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418ca0	00418cc0	Storm::Source::SFile::TSList_Construct_00418ca0	Source/Storm/Source/SFile	?TSList_Construct_00418ca0@SFile@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418cc0	00418cfc	Storm::Source::SFile::SFILE_CloseStream2	Source/Storm/Source/SFile	?SFILE_CloseStream2@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418d00	00418d3c	Storm::Source::SFile::SFILE_CloseStream3	Source/Storm/Source/SFile	?SFILE_CloseStream3@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418d40	00418d7c	Storm::Source::SFile::SFILE_CloseStream4	Source/Storm/Source/SFile	?SFILE_CloseStream4@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -696,6 +702,7 @@ start	end	name	tu	symbol	method	detail
 00419630	00419682	Storm::Source::SFile::SFILE_AllocFileRecord3	Source/Storm/Source/SFile	?SFILE_AllocFileRecord3@SFile@Source@Storm@@YIPAPAUD2MPQFileStrc@@PAPAHHHHI@Z	sourcemap	sourcemap SFile.cpp.map
 00419690	004196fa	Storm::Source::SFile::SFILE_RemoveAsyncRequestFromQueue	Source/Storm/Source/SFile	?SFILE_RemoveAsyncRequestFromQueue@SFile@Source@Storm@@YIPAUStormEventRecStrc@@PAXHPAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00419700	00419752	Storm::Source::SFile::SFILE_AllocFileRecord4	Source/Storm/Source/SFile	?SFILE_AllocFileRecord4@SFile@Source@Storm@@YIPAPAUD2MPQFileStrc@@PAPAHHHHI@Z	sourcemap	sourcemap SFile.cpp.map
+00419760	00419784	Storm::Source::SFile::SFILE_ReleaseFileRecord	Source/Storm/Source/SFile	?SFILE_ReleaseFileRecord@SFile@Source@Storm@@YAXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00419790	004198cb	Storm::Source::SFile::SFILE_IssueRequest	Source/Storm/Source/SFile	?SFILE_IssueRequest@SFile@Source@Storm@@YGPAUD2StormAsyncOpStrc@@IPAX0PAUIDirectSoundBuffer@@IPAUD2StormAudioStreamRec@@IHI0IHPAUD2StormAsyncCompletionStrc@@PAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004198d0	00419976	Storm::Source::SFile::SFileCloseFile	Source/Storm/Source/SFile	?SFileCloseFile@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00419980	0041999c	Storm::Source::SFile::SFileOpenFile	Source/Storm/Source/SFile	?SFileOpenFile@SFile@Source@Storm@@YGHPADPAPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
