@@ -143,48 +143,25 @@ BOOL __fastcall DrawEx(::D2WinPopup * pPopup) {
 }
 
 BOOL __fastcall Draw(::D2WinPopup * pPopup) {
-    int nMsgIdx;
-    D2WinPopupEntry* wMessage;
-    int nMsgCount;
-    RECT sPopupRect;
-    DWORD dwFillColor;
     if (pPopup->sControl.neD2FormType != FORM_Popup) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
       exit(-1);
     }
 
-    uint32_t uVar1 = pPopup->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
-      uint8_t bVar2;
-      bVar2 = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x3f, 0x3f, 0x3f);
-      dwFillColor = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&dwFillColor + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)bVar2);
-      sPopupRect.right = pPopup->sControl.dwPosX;
-      sPopupRect.left = sPopupRect.right - 5;
-      nMsgIdx = pPopup->sControl.dwPosY;
-      sPopupRect.top = nMsgIdx - pPopup->sControl.dwSizeY - 5;
-      sPopupRect.bottom = nMsgIdx + 5;
-      sPopupRect.right = pPopup->sControl.dwSizeX + 5 + sPopupRect.right;
-      D2gfx::D2GFX::D2GFX_DrawRectEx(&sPopupRect, 0xff);
-      D2gfx::D2GFX::D2GFX_DrawSolidRectEx(sPopupRect.left, sPopupRect.bottom, sPopupRect.right, sPopupRect.top, dwFillColor, DRAW_LESSTRANSPARENT);
-      D2WinFont::SetAndReturnLastFont(1);
-      nMsgIdx = pPopup->nMessageCount;
-      if (nMsgIdx <= 0) {
-        return 1;
-      }
-
-      wMessage = pPopup->wszMessages;
-      nMsgCount = 0;
-      do {
-        D2WinFont::DRAW_text(wMessage->wszText, pPopup->sControl.dwPosX, pPopup->sControl.dwPosY + (nMsgCount - nMsgIdx + 1) * 0x14, nMsgCount == pPopup->bCentered ? 0x3 : 0, 0);
-        nMsgIdx = pPopup->nMessageCount;
-        nMsgCount++;
-        wMessage++;
-      } while (nMsgCount < nMsgIdx);
-
-      return 1;
+    if (!(pPopup->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pPopup->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+      return 0;
     }
 
-    return 0;
+    const uint8_t nFillColor = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x3f, 0x3f, 0x3f);
+    RECT sPopupRect = { pPopup->sControl.dwPosX - 5, pPopup->sControl.dwPosY - pPopup->sControl.dwSizeY - 5, pPopup->sControl.dwPosX + pPopup->sControl.dwSizeX + 5, pPopup->sControl.dwPosY + 5 };
+    D2gfx::D2GFX::D2GFX_DrawRectEx(&sPopupRect, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(sPopupRect.left, sPopupRect.bottom, sPopupRect.right, sPopupRect.top, nFillColor, DRAW_LESSTRANSPARENT);
+    D2WinFont::SetAndReturnLastFont(1);
+    for (int nMsg = 0; nMsg < pPopup->nMessageCount; ++nMsg) {
+      D2WinFont::DRAW_text(pPopup->wszMessages[nMsg].wszText, pPopup->sControl.dwPosX, pPopup->sControl.dwPosY + 20 * (nMsg - pPopup->nMessageCount + 1), nMsg == pPopup->bCentered ? 3 : 0, 0);
+    }
+
+    return 1;
 }
 
 void __stdcall D2WinPopup() {

@@ -4284,14 +4284,10 @@ int __fastcall Unreferenced_0042e630(uint16_t * pChar) {
     return 0;
 }
 
-void __thiscall CRYPTO_ByteSwap64Array(uint16_t * pwIn, uint16_t * pwOut) {
+uint16_t * __thiscall CRYPTO_ByteSwap64Array(uint16_t * pwIn, uint16_t * pwOut) {
     uint16_t wValue = *pwIn;
-    if (wValue < 0x100) {
-      *pwOut = D2Lang::Unicode::UNISYS::CharacterLookupTable[wValue];
-      return;
-    }
-
-    *pwOut = wValue;
+    *pwOut = wValue < 0x100 ? D2Lang::Unicode::UNISYS::CharacterLookupTable[wValue] : wValue;
+    return pwOut;
 }
 
 // 1.14d mac: 002c4086

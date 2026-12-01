@@ -208,208 +208,142 @@ static BOOL D2WINBUTTON_IsPointInside(::D2WinButton * pButton, int32_t nX, int32
 
 // Renders button text with centering and optional dual-label display. Handles hotkey text (flag 0x40), text offset when images loaded, font selection (field 0x60), and color (field 0x264). Draws main label plus optional secondary string (field 0x270).
 static void __stdcall D2WINBUTTON_DrawText(::D2WinButton * pButton, int nOffsetY) {
-    GLOBALPALLETE eGlobalPalette;
-    int32_t nSecondaryXCenter;
-    DRAWMODE eDrawMode;
-    int nPosY;
-    int nSizeY;
     D2WinFont::SetAndReturnLastFont(pButton->nFontId);
-    uint32_t nFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
-    uint16_t* wszText = pButton->wszLabel;
-    int32_t nPrimaryXCenter = D2WinFont::DRAW_text0(wszText);
-    int nSecondLabelY = (pButton->sControl.dwSizeX - nPrimaryXCenter) / 2;
-    if (nSecondLabelY < 0) {
-      nSecondLabelY = 0;
+    const int nFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
+    int nCenterOffsetX = (pButton->sControl.dwSizeX - D2WinFont::DRAW_text0(pButton->wszLabel)) / 2;
+    if (nCenterOffsetX < 0) {
+      nCenterOffsetX = 0;
     }
 
-    nPrimaryXCenter = pButton->sControl.dwPosX + nSecondLabelY;
-    int32_t nDrawY = pButton->sControl.dwPosY - (int)(pButton->sControl.dwSizeY - nFontHeight) / 2 + nOffsetY;
+    int nX = pButton->sControl.dwPosX + nCenterOffsetX;
+    int nY = pButton->sControl.dwPosY - (pButton->sControl.dwSizeY - nFontHeight) / 2 + nOffsetY;
     if (pButton->bPressed && pButton->bPressedInside || pButton->nClickAnimState) {
-      nPrimaryXCenter += -2;
-      nDrawY += 2;
+      nX -= 2;
+      nY += 2;
     }
+
     if (pButton->nButtonFlags & 0x40) {
-      uint16_t* nSecondaryTextWidth;
-      nPrimaryXCenter = D2WinFont::DRAW_text0(wszText);
-      nSecondLabelY = (pButton->sControl.dwSizeX - nPrimaryXCenter) / 2;
-      if (nSecondLabelY < 0) {
-        nSecondLabelY = 0;
+      nCenterOffsetX = (pButton->sControl.dwSizeX - D2WinFont::DRAW_text0(pButton->wszLabel)) / 2;
+      if (nCenterOffsetX < 0) {
+        nCenterOffsetX = 0;
       }
 
-      nSizeY = pButton->sControl.dwSizeY;
-      nPosY = pButton->sControl.dwPosY;
-      nPrimaryXCenter = pButton->sControl.dwPosX + nSecondLabelY;
-      nSecondaryTextWidth = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pButton->nHotkeyStringId);
-      nDrawY = D2WinFont::DRAW_text0(nSecondaryTextWidth);
-      nSecondaryXCenter = (pButton->sControl.dwSizeX - nDrawY) / 2;
-      if (nSecondaryXCenter < 0) {
-        nSecondaryXCenter = 0;
+      nX = pButton->sControl.dwPosX + nCenterOffsetX;
+      nY = pButton->sControl.dwPosY - 2 * ((pButton->sControl.dwSizeY - nFontHeight) / 3);
+      int nHotkeyOffsetX = (pButton->sControl.dwSizeX - D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pButton->nHotkeyStringId))) / 2;
+      if (nHotkeyOffsetX < 0) {
+        nHotkeyOffsetX = 0;
       }
 
-      nDrawY = nPosY + (int)(nSizeY - nFontHeight) / 3 * -2 + nOffsetY;
-      nSecondaryXCenter = pButton->sControl.dwPosX + nSecondaryXCenter;
-      nSecondLabelY = pButton->sControl.dwPosY - (int)(pButton->sControl.dwSizeY - nFontHeight) / 3 + nOffsetY;
+      int nHotkeyX = pButton->sControl.dwPosX + nHotkeyOffsetX;
+      nY += nOffsetY;
+      int nHotkeyY = pButton->sControl.dwPosY - (pButton->sControl.dwSizeY - nFontHeight) / 3 + nOffsetY;
       if (pButton->bPressed && pButton->bPressedInside || pButton->nClickAnimState) {
-        nSecondaryXCenter += -2;
-        nPrimaryXCenter += -2;
-        nDrawY += 2;
-        nSecondLabelY += 2;
+        nHotkeyX -= 2;
+        nX -= 2;
+        nY += 2;
+        nHotkeyY += 2;
       }
 
-      eGlobalPalette = pButton->nTextColor;
-      eDrawMode = DRAW_DARKTRANSPARENT;
-      D2WinFont::D2WINFONT_DrawTextWithOptionalBackground(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pButton->nHotkeyStringId), nSecondaryXCenter, nSecondLabelY, eGlobalPalette, 0, eDrawMode);
+      D2WinFont::D2WINFONT_DrawTextWithOptionalBackground(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pButton->nHotkeyStringId), nHotkeyX, nHotkeyY, pButton->nTextColor, 0, DRAW_DARKTRANSPARENT);
     }
 
-    D2WinFont::D2WINFONT_DrawTextWithOptionalBackground(wszText, nPrimaryXCenter, nDrawY, pButton->nTextColor, 0, DRAW_DARKTRANSPARENT);
+    D2WinFont::D2WINFONT_DrawTextWithOptionalBackground(pButton->wszLabel, nX, nY, pButton->nTextColor, 0, DRAW_DARKTRANSPARENT);
 }
 
 // 1.14d mac: 00042fc3 D2Win::Src::D2WinButton::Draw
 BOOL __fastcall Draw(::D2WinButton * pButton) {
-    BOOL bIsPointInside;
-    int nLastTileRow;
-    D2ControlStrc* pActiveFormImage;
-    int nFrameOffset;
-    int nTileCols;
-    D2ControlMsg sHoverMsg;
-    D2GfxDataStrc sGfxData;
-    int nTileX;
-    DRAWMODE eDrawMode;
-    int nTileY;
-    int nTileRows;
-    int nRowFrame;
-    int nPosY;
-    int nTileRowCount;
     if (pButton->sControl.neD2FormType != FORM_Button) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14d);
       exit(-1);
     }
 
-    uint32_t dwState;
-    dwState = pButton->sControl.dwState;
-    int nFrameBase;
-    nFrameBase = pButton->nCurrentImageIndex;
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & dwState) || !(Fog::BitBuffer::gadwBitMasks[0] & dwState)) {
-      nFrameOffset = pButton->nFrameOffsetDisabled;
+    int nFrameBase = pButton->nCurrentImageIndex;
+    if (!(pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+      nFrameBase += pButton->nFrameOffsetDisabled;
     } else {
-      nFrameOffset = pButton->bPressed;
-      if (!nFrameOffset) {
-        not_hovered:
-        if (!pButton->nClickAnimState) {
-          goto draw_button;
-        }
-      } else {
+      if (pButton->bPressed) {
         if (pButton->nButtonFlags & 3) {
           pButton->bPressedInside = 1;
         } else {
-          bIsPointInside = D2WINBUTTON_IsPointInside(pButton, D2WinMain::gptMouse.x, D2WinMain::gptMouse.y);
-          nFrameOffset = pButton->bPressed;
-          dwState = pButton->sControl.dwState;
-          pButton->bPressedInside = bIsPointInside;
-        }
-        if (!nFrameOffset || !pButton->bPressedInside) {
-          goto not_hovered;
+          pButton->bPressedInside = D2WINBUTTON_IsPointInside(pButton, D2WinMain::gptMouse.x, D2WinMain::gptMouse.y);
         }
       }
 
-      nFrameOffset = pButton->nFrameOffsetSecondary;
+      if (pButton->bPressed && pButton->bPressedInside || pButton->nClickAnimState) {
+        nFrameBase += pButton->nFrameOffsetSecondary;
+      }
     }
 
-    nFrameBase += nFrameOffset;
-    draw_button:
-    if (pButton->sControl.pDC6 && Fog::BitBuffer::gadwBitMasks[2] & dwState) {
-      if (Fog::BitBuffer::gadwBitMasks[0] & dwState || (eDrawMode = DRAW_TRANSPARENT , (pButton->nButtonFlags & 0x20) != 0)) {
+    if (pButton->sControl.pDC6 && pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) {
+      DRAWMODE eDrawMode;
+      if (pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0] || pButton->nButtonFlags & 0x20) {
         eDrawMode = DRAW_SOLID;
+      } else {
+        eDrawMode = DRAW_TRANSPARENT;
       }
 
-      nFrameOffset = pButton->sControl.dwSizeY;
-      nPosY = pButton->sControl.dwPosY;
-      nTileRowCount = pButton->sControl.dwPosX;
-      nLastTileRow = (nFrameOffset + 0xff >> 8) - 1;
-      nTileCols = pButton->sControl.dwSizeX + 0xff >> 8;
+      const int nPosX = pButton->sControl.dwPosX;
+      const int nBaseY = pButton->sControl.dwPosY - pButton->sControl.dwSizeY + 1;
+      const int nLastTileRow = (pButton->sControl.dwSizeY + 0xff >> 8) - 1;
+      const int nTileCols = pButton->sControl.dwSizeX + 0xff >> 8;
+      D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pButton->sControl.pDC6;
       sGfxData.nDirection = 0;
-      if (nLastTileRow > 0) {
-        nTileY = nPosY - nFrameOffset + 0x101;
-        nRowFrame = nFrameBase;
-        nTileRows = nLastTileRow;
-        do {
-          nFrameOffset = 0;
-          nTileX = nTileRowCount;
-          if (nTileCols > 0) {
-            do {
-              sGfxData.nFrameNumber = nRowFrame + nFrameOffset;
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nTileX, nTileY, -1, eDrawMode, nullptr);
-              nFrameOffset++;
-              nTileX += 0x100;
-            } while (nFrameOffset < nTileCols);
-          }
-
-          nTileY += 0x100;
-          nRowFrame += 4;
-          nTileRows--;
-        } while (nTileRows);
+      for (int nRow = 0; nRow < nLastTileRow; ++nRow) {
+        for (int nCol = 0; nCol < nTileCols; ++nCol) {
+          sGfxData.nFrameNumber = nFrameBase + nCol + 4 * nRow;
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 0x100 * nCol, nBaseY + 0x100 * (nRow + 1), -1, eDrawMode, nullptr);
+        }
       }
+
       if (nLastTileRow >= 0) {
-        nFrameOffset = 0;
-        if (nTileCols > 0) {
-          nRowFrame = nTileRowCount;
-          do {
-            sGfxData.nFrameNumber = nFrameBase + nLastTileRow * 4 + nFrameOffset;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRowFrame, pButton->sControl.dwPosY, -1, eDrawMode, nullptr);
-            nRowFrame += 0x100;
-            nFrameOffset++;
-          } while (nFrameOffset < nTileCols);
+        for (int nCol = 0; nCol < nTileCols; ++nCol) {
+          sGfxData.nFrameNumber = nFrameBase + nCol + 4 * nLastTileRow;
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 0x100 * nCol, pButton->sControl.dwPosY, -1, eDrawMode, nullptr);
         }
       }
 
-      nFrameOffset = pButton->sControl.dwSizeY;
       pButton->nFontId = 10;
-      if (nFrameOffset >= 0x23) {
+      int nOffsetY;
+      if (pButton->sControl.dwSizeY >= 0x23) {
         pButton->nFontId = 9;
-        nFrameOffset = 4;
+        nOffsetY = 4;
+      } else if (pButton->sControl.dwSizeY == 0x20) {
+        nOffsetY = 3;
       } else {
-        if (nFrameOffset == 0x20) {
-          nFrameOffset = 3;
-        } else {
-          nFrameOffset = nFrameOffset > 0x14 ? 2 : 1;
-        }
+        nOffsetY = pButton->sControl.dwSizeY > 0x14 ? 2 : 1;
       }
 
       pButton->nTextColor = 0;
-      if (pButton->wszLabel[0] != L'\0') {
-        D2WINBUTTON_DrawText(pButton, nFrameOffset);
+      if (pButton->wszLabel[0]) {
+        D2WINBUTTON_DrawText(pButton, nOffsetY);
       }
     }
-    nFrameOffset = pButton->nClickAnimState;
-    if (nFrameOffset == 2) {
+
+    if (pButton->nClickAnimState == 2) {
       pButton->nClickAnimState = 0;
       pButton->bPressedInside = 1;
-    } else if (nFrameOffset) {
-      pButton->nClickAnimState = nFrameOffset + 1;
+    } else if (pButton->nClickAnimState) {
+      ++pButton->nClickAnimState;
     }
+
     if (pButton->fpHoverCallback) {
-      pActiveFormImage = D2WinMain::D2WINMAIN_GetFormImage();
-      if (pActiveFormImage) {
+      if (D2WinMain::D2WINMAIN_GetFormImage()) {
         pButton->bMouseOver = 0;
       } else {
-        nFrameOffset = pButton->sControl.dwPosX;
-        nPosY = pButton->sControl.dwPosY;
-        if (D2WinMain::gptMouse.x < nFrameOffset || D2WinMain::gptMouse.y < nPosY - pButton->sControl.dwSizeY || D2WinMain::gptMouse.x >= pButton->sControl.dwSizeX + nFrameOffset || D2WinMain::gptMouse.y >= nPosY) {
-          nFrameOffset = 0;
-        } else {
-          nFrameOffset = 1;
-        }
-
-        pButton->bMouseOver = nFrameOffset;
+        const int nPosX = pButton->sControl.dwPosX;
+        const int nPosY = pButton->sControl.dwPosY;
+        pButton->bMouseOver = D2WinMain::gptMouse.x >= nPosX && D2WinMain::gptMouse.y >= nPosY - pButton->sControl.dwSizeY && D2WinMain::gptMouse.x < nPosX + pButton->sControl.dwSizeX && D2WinMain::gptMouse.y < nPosY;
       }
 
-      sHoverMsg.uLParam = d2_bits_as<D2UIMsgLParamUnion>(pButton->bMouseOver);
-      gnFormControlCount++;
+      D2ControlMsg sHoverMsg;
       sHoverMsg.pControl = &pButton->sControl;
+      sHoverMsg.uLParam = d2_bits_as<D2UIMsgLParamUnion>(pButton->bMouseOver);
+      ++gnFormControlCount;
       pButton->fpHoverCallback(&sHoverMsg);
-      gnFormControlCount--;
+      --gnFormControlCount;
     }
 
     return 1;

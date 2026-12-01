@@ -131,7 +131,7 @@ uint16_t * __fastcall CRYPTO_ByteSwap32Array(uint16_t * pwOut, int, uint16_t wVa
 uint16_t __fastcall Unreferenced_0042e610(uint16_t * pCharacter);
 int __fastcall Unreferenced_0042e620(uint16_t * pChar);
 int __fastcall Unreferenced_0042e630(uint16_t * pChar);
-void __fastcall CRYPTO_ByteSwap64Array(uint16_t * pwIn, int, uint16_t * pwOut);
+uint16_t * __fastcall CRYPTO_ByteSwap64Array(uint16_t * pwIn, int, uint16_t * pwOut);
 void __fastcall MAINMENU_SetGlobalValue1(pfnUIMenuInstance pfnMenuInstance);
 void __fastcall MAINMENU_SetGlobalFlag(int32_t nValue);
 BOOL __stdcall MAINMENU_GetMainMenuUIActive();

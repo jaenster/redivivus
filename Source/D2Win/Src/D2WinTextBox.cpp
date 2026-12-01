@@ -1092,15 +1092,10 @@ int __fastcall D2WINTEXTBOX_GetScrollbarStyle(::D2WinTextBox * pTextBox) {
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004d2a0
 ::D2WinTextBox * __fastcall D2WinTextBox(int32_t nPosX, int32_t nPosY, int32_t nWidth, int32_t nHeight, int32_t nFormType, int32_t pStyleDC6, DC6 * pDC6, OnPress pOnPress, uint32_t dwStyleFlags, int * pnScrollSize, int * pnScrollbarRect) {
-    uint32_t dwState;
-    ::D2WinScrollbar* pScrollbar;
-    int32_t nScrollPageSize;
-    int nScrollbarPosX;
-    int nScrollbarPosY;
     ::D2WinTextBox* pNew = D2_NEW_AT(::D2WinTextBox, ".\\Src\\D2WinTextBox.cpp", 99);
     memset(pNew, 0, sizeof(*pNew));
     if (dwStyleFlags & 4 && !pnScrollbarRect) {
-      nWidth += -0x1a;
+      nWidth -= 0x1a;
     }
     if (dwStyleFlags & 1) {
       dwStyleFlags |= 0x20;
@@ -1108,22 +1103,25 @@ int __fastcall D2WINTEXTBOX_GetScrollbarStyle(::D2WinTextBox * pTextBox) {
 
     pNew->sControl.neD2FormType = FORM_TextBox;
     pNew->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNew->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
-    pNew->sControl.dwPosX = nPosX;
-    pNew->sControl.dwSizeY = nHeight;
-    pNew->sControl.dwState = dwState;
-    pNew->sControl.dwPosY = nPosY;
+    pNew->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pNew->sControl.pDC6 = pDC6;
-    pNew->sListState.nTextOffsetX = nFormType;
+    pNew->sControl.dwPosX = nPosX;
+    pNew->sControl.dwPosY = nPosY;
     pNew->sControl.dwSizeX = nWidth;
-    pNew->sControl.fpOnPress = pOnPress;
-    pNew->sListState.nTextOffsetY = pStyleDC6;
+    pNew->sControl.dwSizeY = nHeight;
     pNew->sListState.dwStyleFlags = dwStyleFlags;
+    pNew->sListState.nTextOffsetX = nFormType;
+    pNew->sListState.nTextOffsetY = pStyleDC6;
     pNew->sControl.fpDraw = (::Draw)(BOOL (__fastcall *)(::D2WinTextBox*))D2WinTextBox::Draw;
     pNew->sControl.fpPush = D2WinTextBox::Push;
     pNew->sControl.fpMouse = 0;
     pNew->sControl.fpListCheck = 0;
-    pNew->sControl.fpKey = dwStyleFlags & 1 ? (::Key)D2WinTextBox::Key : nullptr;
+    if (dwStyleFlags & 1) {
+      pNew->sControl.fpKey = (::Key)D2WinTextBox::Key;
+    } else {
+      pNew->sControl.fpKey = nullptr;
+    }
+    pNew->sControl.fpOnPress = pOnPress;
     pNew->sListState.nSelectedLine = -1;
     pNew->sControl.pNext = 0;
     pNew->sListState.pTopLine = 0;
@@ -1143,23 +1141,21 @@ int __fastcall D2WINTEXTBOX_GetScrollbarStyle(::D2WinTextBox * pTextBox) {
     D2WINTEXTBOX_ComputeLineSpacingForLanguage(pNew->nScrollWidth);
     pNew->pLineSpacingGlobal = gnTextBoxLineSpacing;
     if (dwStyleFlags & 4) {
-      int nVisLineCount;
       pNew->sControl.pDC6 = 0;
+      int nScrollbarPosX;
       if (pnScrollbarRect) {
         nScrollbarPosX = *pnScrollbarRect;
-        nScrollbarPosY = pnScrollbarRect[1];
-        nVisLineCount = pnScrollbarRect[2];
+        nPosY = pnScrollbarRect[1];
+        nHeight = pnScrollbarRect[2];
       } else {
-        nScrollbarPosY = nPosY - 2;
-        nVisLineCount = nHeight - 0x10;
-        nScrollbarPosX = nPosX + 8 + nWidth;
+        nScrollbarPosX = nPosX + nWidth + 8;
+        nPosY -= 2;
+        nHeight -= 0x10;
       }
 
-      pScrollbar = D2WinScrollbar::D2WinScrollbar(nScrollbarPosX, nScrollbarPosY, 10, nVisLineCount, pDC6, nullptr);
-      pNew->pScrollbar = pScrollbar;
-      D2WinScrollbar::D2WINSCROLLBAR_SetLinkedTextBox(pScrollbar, pNew);
-      nScrollPageSize = D2WINTEXTBOX_GetVisibleLineCount(pNew);
-      nScrollPageSize--;
+      pNew->pScrollbar = D2WinScrollbar::D2WinScrollbar(nScrollbarPosX, nPosY, 10, nHeight, pDC6, nullptr);
+      D2WinScrollbar::D2WINSCROLLBAR_SetLinkedTextBox(pNew->pScrollbar, pNew);
+      int32_t nScrollPageSize = D2WINTEXTBOX_GetVisibleLineCount(pNew) - 1;
       if (nScrollPageSize <= 0) {
         nScrollPageSize = 1;
       }
