@@ -321,66 +321,69 @@ void __stdcall GLSMACK_UploadTextures() {
     (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUHandle, gnGlideSmackTex2StartAddr, 3, &gTexInfoBlocks1Glide);
 }
 
-static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerData, int32_t nOffsetY, int32_t nAlpha) {
+static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerData, int32_t nHeight, int32_t nWidth) {
     RENDERER_GLIDE_SetColorCombine(1);
     RENDERER_GLIDE_SetAlphaBlendMode(1);
     RENDERER_GLIDE_SetTextureFiltering(2);
     RENDERER_GLIDE_SetTextureMode(gnGlideTMUHandle);
     (*GLIDEDLL_grChromakeyMode_4)(0);
-    int nSmackHeight = pSmackerData->nY;
+    int nTop = pSmackerData->nY - nHeight;
+    int nBottom = pSmackerData->nY;
     (*GLIDEDLL_grTexSource_16)(gnGlideTMUHandle, gnGlideSmackTex1StartAddr, 3, &gTexInfoBlocks0Glide);
-    int nSmackWidth = pSmackerData->nX;
-    int nAlphaClamped = 0x100;
-    if (nAlpha <= 0x100) {
-      nAlphaClamped = nAlpha;
+    int nLeft = pSmackerData->nX;
+    int nRight = nLeft + 0x100;
+    int nTexWidth = 0x100;
+    if (nWidth <= 0x100) {
+      nTexWidth = nWidth;
     }
 
-    gaGlideSmackerVertices[0].fX = (float)nSmackWidth;
-    float fSmackTop = (float)(nSmackHeight - nOffsetY);
-    gaGlideSmackerVertices[0].fOOW = 1.0;
-    gaGlideSmackerVertices[0].fS = 0.0;
-    gaGlideSmackerVertices[0].fT = 0.0;
-    float fSmackBottom = (float)nSmackHeight;
-    gaGlideSmackerVertices[1].fOOW = 1.0;
-    gaGlideSmackerVertices[1].fS = 0.0;
-    float fSmackLeft = (float)nOffsetY;
-    gaGlideSmackerVertices[2].fX = (float)(nSmackWidth + 0x100);
-    gaGlideSmackerVertices[2].fOOW = 1.0;
-    gaGlideSmackerVertices[2].fS = (float)nAlphaClamped;
-    gaGlideSmackerVertices[3].fOOW = 1.0;
-    gaGlideSmackerVertices[3].fT = 0.0;
-    gaGlideSmackerVertices[0].fY = fSmackTop;
-    gaGlideSmackerVertices[1].fX = gaGlideSmackerVertices[0].fX;
-    gaGlideSmackerVertices[1].fY = fSmackBottom;
-    gaGlideSmackerVertices[1].fT = fSmackLeft;
-    gaGlideSmackerVertices[2].fY = fSmackBottom;
-    gaGlideSmackerVertices[2].fT = fSmackLeft;
-    gaGlideSmackerVertices[3].fX = gaGlideSmackerVertices[2].fX;
-    gaGlideSmackerVertices[3].fY = fSmackTop;
-    gaGlideSmackerVertices[3].fS = gaGlideSmackerVertices[2].fS;
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, 0x1c);
+    gaGlideSmackerVertices[0].fX = (float)nLeft;
+    gaGlideSmackerVertices[0].fY = (float)nTop;
+    gaGlideSmackerVertices[0].fOOW = 1.0f;
+    gaGlideSmackerVertices[0].fS = 0.0f;
+    gaGlideSmackerVertices[0].fT = 0.0f;
+    gaGlideSmackerVertices[1].fX = (float)nLeft;
+    gaGlideSmackerVertices[1].fY = (float)nBottom;
+    gaGlideSmackerVertices[1].fOOW = 1.0f;
+    gaGlideSmackerVertices[1].fS = 0.0f;
+    gaGlideSmackerVertices[1].fT = (float)nHeight;
+    gaGlideSmackerVertices[2].fX = (float)nRight;
+    gaGlideSmackerVertices[2].fY = (float)nBottom;
+    gaGlideSmackerVertices[2].fOOW = 1.0f;
+    gaGlideSmackerVertices[2].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[2].fT = (float)nHeight;
+    gaGlideSmackerVertices[3].fX = (float)nRight;
+    gaGlideSmackerVertices[3].fY = (float)nTop;
+    gaGlideSmackerVertices[3].fOOW = 1.0f;
+    gaGlideSmackerVertices[3].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[3].fT = 0.0f;
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, sizeof(gaGlideSmackerVertices[0]));
+
     (*GLIDEDLL_grTexSource_16)(gnGlideTMUHandle, gnGlideSmackTex2StartAddr, 3, &gTexInfoBlocks1Glide);
-    gaGlideSmackerVertices[0].fX = (float)(nSmackWidth + 0x100);
-    gaGlideSmackerVertices[0].fOOW = 1.0;
-    gaGlideSmackerVertices[0].fS = 0.0;
-    gaGlideSmackerVertices[0].fT = 0.0;
-    gaGlideSmackerVertices[1].fOOW = 1.0;
-    gaGlideSmackerVertices[1].fS = 0.0;
-    gaGlideSmackerVertices[2].fX = (float)(nSmackWidth + nAlpha);
-    gaGlideSmackerVertices[2].fOOW = 1.0;
-    gaGlideSmackerVertices[2].fS = (float)(nAlpha - 0x100);
-    gaGlideSmackerVertices[3].fOOW = 1.0;
-    gaGlideSmackerVertices[3].fT = 0.0;
-    gaGlideSmackerVertices[0].fY = fSmackTop;
-    gaGlideSmackerVertices[1].fX = gaGlideSmackerVertices[0].fX;
-    gaGlideSmackerVertices[1].fY = fSmackBottom;
-    gaGlideSmackerVertices[1].fT = fSmackLeft;
-    gaGlideSmackerVertices[2].fY = fSmackBottom;
-    gaGlideSmackerVertices[2].fT = fSmackLeft;
-    gaGlideSmackerVertices[3].fX = gaGlideSmackerVertices[2].fX;
-    gaGlideSmackerVertices[3].fY = fSmackTop;
-    gaGlideSmackerVertices[3].fS = gaGlideSmackerVertices[2].fS;
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, 0x1c);
+    nLeft = nRight;
+    nRight = nLeft + nWidth - 0x100;
+    nTexWidth = nWidth - 0x100;
+    gaGlideSmackerVertices[0].fX = (float)nLeft;
+    gaGlideSmackerVertices[0].fY = (float)nTop;
+    gaGlideSmackerVertices[0].fOOW = 1.0f;
+    gaGlideSmackerVertices[0].fS = 0.0f;
+    gaGlideSmackerVertices[0].fT = 0.0f;
+    gaGlideSmackerVertices[1].fX = (float)nLeft;
+    gaGlideSmackerVertices[1].fY = (float)nBottom;
+    gaGlideSmackerVertices[1].fOOW = 1.0f;
+    gaGlideSmackerVertices[1].fS = 0.0f;
+    gaGlideSmackerVertices[1].fT = (float)nHeight;
+    gaGlideSmackerVertices[2].fX = (float)nRight;
+    gaGlideSmackerVertices[2].fY = (float)nBottom;
+    gaGlideSmackerVertices[2].fOOW = 1.0f;
+    gaGlideSmackerVertices[2].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[2].fT = (float)nHeight;
+    gaGlideSmackerVertices[3].fX = (float)nRight;
+    gaGlideSmackerVertices[3].fY = (float)nTop;
+    gaGlideSmackerVertices[3].fOOW = 1.0f;
+    gaGlideSmackerVertices[3].fS = (float)nTexWidth;
+    gaGlideSmackerVertices[3].fT = 0.0f;
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideSmackerVertices, sizeof(gaGlideSmackerVertices[0]));
     (*GLIDEDLL_grChromakeyMode_4)(1);
 }
 
