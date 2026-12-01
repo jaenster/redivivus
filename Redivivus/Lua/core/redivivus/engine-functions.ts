@@ -1255,7 +1255,7 @@ export interface NS_D2Client_Draw_LightMap<T extends Tier> {
     readonly "LIGHTMAP_BuildCollisionFlags": EngineFunction<(this: void) => void>;
     readonly "LIGHTMAP_ClearToBlack": EngineFunction<(this: void) => void>;
     readonly "LIGHTMAP_ComputeInterpolationDir": EngineFunction<(this: void, nSrcX: number, nSrcY: number, pLightMap: P<T, "D2LightMapStrc"> | undefined) => void>;
-    readonly "LIGHTMAP_FillGridRect": EngineFunction<(this: void, nYStart: number, nColorARGB: number, nXStart: number, nYEnd: number, nXEnd: number) => void>;
+    readonly "LIGHTMAP_FillGridRect": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nColorARGB: number, nYEnd: number) => void>;
     readonly "LIGHTMAP_FreeAll": EngineFunction<(this: void) => void>;
     readonly "LIGHTMAP_GetQualityLevel": EngineFunction<(this: void) => number>;
     readonly "LIGHTMAP_InitFromPlayerAndRooms": EngineFunction<(this: void, bForceBlack: number) => void>;
@@ -2334,7 +2334,7 @@ export interface NS_D2Client_SKILLS_SkillsAss<T extends Tier> {
 export interface NS_D2Client_SKILLS_SkillsBar<T extends Tier> {
     readonly "CLIENT_PlaySkillSound": EngineFunction<(this: void, pSkill: P<T, "D2SkillStrc"> | undefined, bAddDust: number, pUnit: U<T> | undefined) => number>;
     readonly "CLIENT_UpdateSkillMissilePosition": EngineFunction<(this: void, pSkill: P<T, "D2SkillStrc"> | undefined, nDestX: number, nDestY: number, pUnit: U<T> | undefined) => void>;
-    readonly "PATH_ResetCollisionOnLanding": EngineFunction<(this: void, nY: number, nX: number, pUnit: U<T> | undefined) => void>;
+    readonly "PATH_ResetCollisionOnLanding": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => void>;
     readonly "SKILL_CanUseAtLocation": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number, eSkill: number) => number>;
     readonly "SKILL_CreateLeapArcParticle": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => void>;
     readonly "SKILL_DrawUnitAtRotatedAngle": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, bHalfRotation: number) => void>;
@@ -3472,7 +3472,7 @@ export interface NS_D2Client_UI_Panel<T extends Tier> {
     readonly "DRAW_UI_BorderRight": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_BordersAndOrbsAndFillers": EngineFunction<(this: void) => void>;
     readonly "Draw_EquipmentNeedToRepairBody": EngineFunction<(this: void) => void>;
-    readonly "Draw_EquipmentNeedToRepairBody_1": EngineFunction<(this: void, bIsLeftSide: number, nSlotVariant: number, eEquipSlot: number, nRowBase: number) => void>;
+    readonly "Draw_EquipmentNeedToRepairBody_1": EngineFunction<(this: void, nRepairState: number, bIsShield: number, bIsQuiver: number, eEquipSlot: number) => void>;
     readonly "FreePanelImages": EngineFunction<(this: void) => void>;
     readonly "INPUT_PanelLeftClickDown": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_PanelLeftClickUp": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -3887,7 +3887,7 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_CloseNpcDialog": EngineFunction<(this: void) => void>;
     readonly "TEXT_CloseNpcInteraction": EngineFunction<(this: void) => void>;
     readonly "TEXT_CloseScrollingText": EngineFunction<(this: void) => void>;
-    readonly "TEXT_ConvertCharToWideWithLanguage": EngineFunction<(this: void, dwUnused: number, szText: P<T, "char"> | undefined, nLanguage: number, pwszDest: P<T, "uint16_t"> | undefined) => number>;
+    readonly "TEXT_ConvertCharToWideWithLanguage": EngineFunction<(this: void, nLanguage: number, pwszDest: P<T, "uint16_t"> | undefined, szText: P<T, "char"> | undefined) => boolean>;
     readonly "TEXT_DestroyMessageLogDialog": EngineFunction<(this: void) => void>;
     readonly "TEXT_DrawAllMessageLog": EngineFunction<(this: void) => void>;
     readonly "TEXT_DrawChatMessages": EngineFunction<(this: void) => void>;
@@ -3901,8 +3901,8 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_DrawScrollingTextBox": EngineFunction<(this: void, ppwszText: P<T, "D2TextBoxStrc"> | undefined) => number>;
     readonly "TEXT_DrawTextBoxAtPosition": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, nScreenX: number, nScreenY: number) => void>;
     readonly "TEXT_DrawTextBoxWithBorderCheck": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, pnPosition: P<T, "int"> | undefined) => number>;
-    readonly "TEXT_DrawUnitOverheadText": EngineFunction<(this: void, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pScreenPos: P<T, "int"> | undefined, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
-    readonly "TEXT_FindNonOverlappingRect": EngineFunction<(this: void, nExistingRectCount: number, pRect: P<T, "RECT"> | undefined, nDefaultResult: number) => number>;
+    readonly "TEXT_DrawUnitOverheadText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pScreenPos: P<T, "int"> | undefined) => void>;
+    readonly "TEXT_FindNonOverlappingRect": EngineFunction<(this: void, nRectCount: number, pRect: P<T, "RECT"> | undefined) => boolean>;
     readonly "TEXT_FormatEventMessage": EngineFunction<(this: void, pEventData: P<T, "D2Packet0x5aEventStructure"> | undefined, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "TEXT_FreeAllScreenMessages": EngineFunction<(this: void, pList: P<T, "D2ScreenMessageListStrc"> | undefined) => void>;
     readonly "TEXT_FreeChatAndLogMessages": EngineFunction<(this: void) => void>;
@@ -4273,7 +4273,7 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "UI_DrawTextCentered": EngineFunction<(this: void, nPositionXStart: number, nPositionY: number, nPositionXEnd: number, wszMessage: P<T, "uint16_t"> | undefined, dwColor: number) => void>;
     readonly "UI_DropCursorItemOnGround": EngineFunction<(this: void) => void>;
     readonly "UI_FormatItemNameWithQuality": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nMaxLength: number) => void>;
-    readonly "UI_FormatPlayerNameAndStatus": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nFormatMode: number, pbIsPartied: P<T, "BOOL"> | undefined, pnHpBarValue: P<T, "int"> | undefined) => void>;
+    readonly "UI_FormatPlayerNameAndStatus": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nFormatMode: number, pnHpBarValue: P<T, "int"> | undefined, pbIsPartied: P<T, "BOOL"> | undefined) => void>;
     readonly "UI_FreeAllPanelAssets": EngineFunction<(this: void) => void>;
     readonly "UI_FreeHoradricCubeAssets": EngineFunction<(this: void) => void>;
     readonly "UI_FreeLevelUpPanelImages": EngineFunction<(this: void) => void>;

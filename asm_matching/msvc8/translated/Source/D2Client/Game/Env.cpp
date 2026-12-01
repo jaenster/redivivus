@@ -285,15 +285,6 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
     static uint32_t gnWeatherSplashMaxCount; D2_STATIC_GUARD_BSS(gnWeatherSplashMaxCount, "D2Client::Draw::Weather::MISC_PrepareWeatherOverlay::gnWeatherSplashMaxCount");
     static int gbWeatherInitialized; D2_STATIC_GUARD_BSS(gbWeatherInitialized, "D2Client::Draw::Weather::MISC_PrepareWeatherOverlay::gbWeatherInitialized");
 
-    uint32_t _byTintComp;
-    int32_t nFrameCount;
-    uint8_t nRed;
-    char szPath[260];
-    uint32_t nDC6Size;
-    uint8_t byTintComp;
-    uint32_t uStack_7;
-    char cDayStep;
-    char cRainStep;
     WEATHER_UpdateStateAct5(1);
     if (!gbWeatherInitialized) {
       WEATHER_InitializeRngParams();
@@ -304,91 +295,63 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
     gnWeatherRainParticleTimingMs[1] = 0xfa;
     gnWeatherSplashSpawnIntervalMs = 3000;
     gnWeatherSplashMaxCount = 0x7d;
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eActNo == ACT_III) {
+    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_III) {
+      gnWeatherSplashSpawnIntervalMs *= 3;
+    }
+    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_V) {
       gnWeatherSplashSpawnIntervalMs *= 3;
     }
 
-    eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eActNo == ACT_V) {
-      gnWeatherSplashSpawnIntervalMs *= 3;
-    }
-
-    gnWeatherRainTimingMin[2] = 3000;
-    int nRainGradient = 0;
     gnWeatherRainTimingMin[0] = 0x1d4c;
     gnWeatherRainTimingMin[1] = 0xfa;
+    gnWeatherRainTimingMin[2] = 3000;
     gnWeatherRainTimingMin[3] = 0x32;
+
+    uint8_t nColor;
     int nGradientIndex = 0;
     int nDayGradient = 0;
     int nMudGradient = 0;
-    do {
-      uint8_t byColorComp;
-      cDayStep = (char)(nDayGradient / 0xc);
-      byColorComp = -cDayStep + 0x62;
-      byTintComp = byColorComp;
-      byColorComp = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(byColorComp, -cDayStep + 0x7b, byColorComp);
-      gWeatherPaletteDayColors[nGradientIndex] = byColorComp;
-      cRainStep = -(char)(nRainGradient / 0xc);
-      byTintComp = cRainStep + 0x2d;
-      byColorComp = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(byTintComp, cRainStep + 0x37, byTintComp);
-      gWeatherPaletteRain1Colors[nGradientIndex] = byColorComp;
-      cRainStep = -(char)(nMudGradient / 0xc);
-      byTintComp = cRainStep + 0x19;
-      byColorComp = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(byTintComp, cRainStep + 0x1e, byTintComp);
-      byTintComp = cDayStep + 0x78;
-      gWeatherPaletteMudDuskColors[nGradientIndex] = byColorComp;
-      byColorComp = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(byTintComp, byTintComp, byTintComp);
-      nRed = cDayStep + 0xaa;
-      gWeatherPaletteLightingNightColors[nGradientIndex] = byColorComp;
-      _byTintComp = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)nRed);
-      byColorComp = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nRed, nRed, nRed);
-      nMudGradient += 0x18;
-      nDayGradient += 0x50;
-      gWeatherPaletteLightingSoftwareColors[nGradientIndex] = byColorComp;
-      nRainGradient += 0x28;
-      nGradientIndex++;
-    } while (nRainGradient < 0x1e0);
+    for (; nGradientIndex < 12; ++nGradientIndex) {
+      int nDayStep = nDayGradient / 12;
+      nColor = 0x62 - nDayStep;
+      gWeatherPaletteDayColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor + 0x19, nColor);
+      nColor = 0x2d - nGradientIndex * 40 / 12;
+      gWeatherPaletteRain1Colors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor + 10, nColor);
+      nColor = 0x19 - nMudGradient / 12;
+      gWeatherPaletteMudDuskColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor + 5, nColor);
+      nColor = nDayStep + 0x78;
+      gWeatherPaletteLightingNightColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor, nColor);
+      nColor = nDayStep + 0xaa;
+      gWeatherPaletteLightingSoftwareColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor, nColor);
+      nMudGradient += 24;
+      nDayGradient += 80;
+    }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\Rain1", "DATA\\GLOBAL");
+    char szPath[MAX_PATH];
+    uint32_t nDC6Size;
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain1", "DATA\\GLOBAL");
     DC6_UncompOverlays_Rain[0] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\Rain2", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain2", "DATA\\GLOBAL");
     DC6_UncompOverlays_Rain[1] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\Rain3", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain3", "DATA\\GLOBAL");
     DC6_UncompOverlays_Rain[2] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", "DATA\\GLOBAL");
     DC6_UncompOverlays_Rain[3] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    nGradientIndex = 0;
-    do {
-#if D2_ARCH_X86
-      nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(*(DC6**)((char*)DC6_UncompOverlays_Rain + nGradientIndex));
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      // nGradientIndex is the x86 byte offset (4 per entry) into both arrays; the DC6 array is pointer-sized on x64.
-      nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(DC6_UncompOverlays_Rain[nGradientIndex / 4]);
-#endif
-      *(int32_t*)((char*)DC6_UncompOverlays_Rain_FrameCount + nGradientIndex) = nFrameCount;
-      nGradientIndex += 4;
-    } while (nGradientIndex < 0x10);
+    for (int i = 0; i < 4; ++i) {
+      DC6_UncompOverlays_Rain_FrameCount[i] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(DC6_UncompOverlays_Rain[i]);
+    }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\bubble1", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble1", "DATA\\GLOBAL");
     DC6_UncompOverlays_bubble[0] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\bubble2", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble2", "DATA\\GLOBAL");
     DC6_UncompOverlays_bubble[1] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\bubble3", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble3", "DATA\\GLOBAL");
     DC6_UncompOverlays_bubble[2] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", "DATA\\GLOBAL");
+    wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", "DATA\\GLOBAL");
     DC6_UncompOverlays_bubble[3] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    nGradientIndex = 0;
-    do {
-#if D2_ARCH_X86
-      nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(*(DC6**)((char*)DC6_UncompOverlays_bubble + nGradientIndex));
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      // nGradientIndex is the x86 byte offset (4 per entry) into both arrays; the DC6 array is pointer-sized on x64.
-      nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(DC6_UncompOverlays_bubble[nGradientIndex / 4]);
-#endif
-      *(int32_t*)((char*)DC6_UncompOverlays_bubble_FrameCount + nGradientIndex) = nFrameCount;
-      nGradientIndex += 4;
-    } while (nGradientIndex < 0x10);
+    for (int i = 0; i < 4; ++i) {
+      DC6_UncompOverlays_bubble_FrameCount[i] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(DC6_UncompOverlays_bubble[i]);
+    }
 
     gnWeatherTransitionInitialized = 0.0;
 }
@@ -1093,68 +1056,54 @@ void __stdcall DRAW_Overlay_Weather() {
 
 // 1.14d mac: 0006de11
 void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
-    BOOL nDrawResult;
-    int nPositionX;
-    D2GfxDataStrc sGfxData;
-    int nScreenY;
-    int nScreenX;
-    D2DataArrayStrc* pBubbleArraySaved = pBubbleArray;
     uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    int nScreenWidth = UI::ui::ScreenSizeX;
     int nXOffset = 0;
     int nMinX = 0;
     int nMaxX = UI::ui::ScreenSizeX;
-    uint32_t eBorderType = UI::Path::DRAW_GetTypeOfBorder();
-    switch (eBorderType) {
-      case 1:
-        {
-          nPositionX = UI::ui::ScreenSizeX / 4;
-          nXOffset = -nPositionX;
-          nMaxX = nScreenWidth + nPositionX * -2;
-          break;
-        }
+    int nMaxY = UI::Inv::ScreenSizeY - 0x2f;
+    switch (UI::Path::DRAW_GetTypeOfBorder()) {
+      case 1: {
+        int nQuarterWidth = UI::ui::ScreenSizeX / 4;
+        nXOffset = -nQuarterWidth;
+        nMaxX -= nQuarterWidth * 2;
+        break;
+      }
       case 2:
-        {
-          nXOffset = UI::ui::ScreenSizeX / 4;
-          nMinX = nXOffset * 2;
-          break;
-        }
+        nXOffset = UI::ui::ScreenSizeX / 4;
+        nMinX = UI::ui::ScreenSizeX / 4 * 2;
+        break;
     }
 
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    D2WeatherBubbleStrc* pEntry = (D2WeatherBubbleStrc*)pBubbleArraySaved->pData;
-    int nIndex = 0;
-    if (pBubbleArraySaved->nHighestUsedIndex < 0) {
-      return;
-    }
+    D2WeatherBubbleStrc* pEntry = (D2WeatherBubbleStrc*)pBubbleArray->pData;
+    for (int nIndex = 0; nIndex <= pBubbleArray->nHighestUsedIndex; ++nIndex, ++pEntry) {
+      if (!pEntry->nFlags) {
+        continue;
+      }
 
-    for (; nIndex <= pBubbleArraySaved->nHighestUsedIndex; nIndex++ , pEntry++) {
-      int nMaxY = UI::Inv::ScreenSizeY - 0x2f;
-      if (pEntry->nFlags) {
-        if (bPerspective) {
-          eBorderType = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(pEntry->nPosX, pEntry->nPosY);
-          if (eBorderType) {
-            D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(pEntry->nPosX, pEntry->nPosY, 0, &nScreenX, &nScreenY);
-            nScreenX += nXOffset;
-            if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
-              sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
-              sGfxData.nFrameNumber = pEntry->nFrameNumber;
-              nDrawResult = D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
-              if (nDrawResult) {
-                continue;
-              }
-            }
-          }
-
-          Fog::Src::DataArrays::FOG_ArrayFreeAtIndex(pBubbleArraySaved, nIndex << 0x10);
-        } else {
-          nScreenWidth = pEntry->nPosY;
-          nPositionX = pEntry->nPosX + nXOffset;
-          if (nPositionX >= nMinX && nPositionX < nMaxX && nScreenWidth >= 0 && nScreenWidth < nMaxY) {
+      if (bPerspective) {
+        if (D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(pEntry->nPosX, pEntry->nPosY)) {
+          int nScreenX;
+          int nScreenY;
+          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(pEntry->nPosX, pEntry->nPosY, 0, &nScreenX, &nScreenY);
+          nScreenX += nXOffset;
+          if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
             sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
             sGfxData.nFrameNumber = pEntry->nFrameNumber;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nScreenWidth, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+            if (D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr)) {
+              continue;
+            }
           }
+        }
+        Fog::Src::DataArrays::FOG_ArrayFreeAtIndex(pBubbleArray, nIndex << 0x10);
+      } else {
+        int nScreenX = pEntry->nPosX + nXOffset;
+        int nScreenY = pEntry->nPosY;
+        if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
+          sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
+          sGfxData.nFrameNumber = pEntry->nFrameNumber;
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
       }
     }

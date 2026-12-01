@@ -28835,40 +28835,6 @@ export interface LLDVRM_RESULT {
     qwQuotient: CInt64;
     qwRemainder: CInt64;
 }
-/** struct ListBoxImplementation (Source/D2Client/D2Client.h). */
-export interface ListBoxImplementation {
-    pVtable: Pointer<"ListBoxImplementationVtable">;
-    pfnCharFilter: Pointer<"void">;
-    aItems: CArray<D2ListBoxItemStrc>;
-    nPosX: number;
-    nPosY: number;
-    nWidth: number;
-    nHeight: number;
-    nScrollTrackSegments: number;
-    bMouseDown: number;
-    bScrollUpPressed: number;
-    bScrollDownPressed: number;
-    bScrollTrackPressed: number;
-    nTrackPressMouseY: number;
-    nFirstVisibleIndex: number;
-    nPressedItemIndex: number;
-    nSelectedIndex: number;
-    nTotalLineCount: number;
-    nDefaultTextColor: number;
-    nDefaultFont: number;
-    nItemCount: number;
-    pfnOnItemActivated: Pointer<"void">;
-    nVisibleRows: number;
-    nThumbStartSegment: number;
-    nThumbEndSegment: number;
-    nScrollBarX: number;
-    nScrollBarY: number;
-    nScrollBarTileCount: number;
-    nLineHeight: number;
-    nItemSpacing: number;
-    nScrollRepeatCount: number;
-    nDrawCount: number;
-}
 /** struct ListBoxImplementationVtable (Source/D2Client/D2Client.h). */
 export interface ListBoxImplementationVtable {
     ScalarDeletingDestructor: Pointer<"void">;
@@ -31054,7 +31020,6 @@ export interface EngineRecords {
     LIGHTMAP_ApplyStaticLightWithShadow_Slotm24: LIGHTMAP_ApplyStaticLightWithShadow_Slotm24;
     LIGHTMAP_ApplyStaticLightWithShadow_Slotm28: LIGHTMAP_ApplyStaticLightWithShadow_Slotm28;
     LLDVRM_RESULT: LLDVRM_RESULT;
-    ListBoxImplementation: ListBoxImplementation;
     ListBoxImplementationVtable: ListBoxImplementationVtable;
     ListBoxWrapper: ListBoxWrapper;
     ListBoxWrapperVtable: ListBoxWrapperVtable;

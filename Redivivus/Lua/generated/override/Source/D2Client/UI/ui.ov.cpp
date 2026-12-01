@@ -433,7 +433,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3678, "D2Client.UI.ui.UI_GetMonsterHpBarValue", ::D2Client::UI::ui::d2lua_ov_3678, 4, "nw", "D2UnitStrc"),
     D2LUA_OV(3679, "D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_3679, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(3680, "D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3680, 4, "vwpn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3681, "D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3681, 4, "vwpnpp", "D2UnitStrc|uint16_t|BOOL|int"),
+    D2LUA_OV(3681, "D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3681, 4, "vwpnpp", "D2UnitStrc|uint16_t|int|BOOL"),
     D2LUA_OV(3682, "D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3682, 4, "vnw", "D2UnitStrc"),
     D2LUA_OV(3683, "D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3683, 4, "npppw", "uint16_t|int|int32_t|D2UnitStrc"),
     D2LUA_OV(3684, "D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3684, 4, "v", ""),

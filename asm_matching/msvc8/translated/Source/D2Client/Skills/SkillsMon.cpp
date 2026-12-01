@@ -12,6 +12,9 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -285,20 +288,13 @@ BOOL __fastcall Skills_CltDoFunc_Mon_CompositeDirMissile(D2UnitStrc * pUnit, eD2
 }; D2_STATIC_GUARD(gaSkillCompositeDirectionalMissileConst, "D2Client::SKILLS::SkillsMon::Skills_CltDoFunc_Mon_CompositeDirMissile::gaSkillCompositeDirectionalMissileConst");
     static uint8_t gaSkillCompositeDirMissileData[8] = { 0x1d, 0x1c, 0x1b, 0x1a, 0x19, 0x18, 0x1f, 0x1e }; D2_STATIC_GUARD(gaSkillCompositeDirMissileData, "D2Client::SKILLS::SkillsMon::Skills_CltDoFunc_Mon_CompositeDirMissile::gaSkillCompositeDirMissileData");
 
-    uint32_t _byDirIdx;
-    BOOL bGotCoords;
-    int nTotalFrames;
-    uint32_t uStack_1b;
-    int nOffsetY;
-    int nOffsetX;
-    uint32_t nAdjFrame;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->cltmissile[1];
-    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    int32_t nMissile = pSkillsTxt->cltmissile[1];
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
 
@@ -308,34 +304,34 @@ BOOL __fastcall Skills_CltDoFunc_Mon_CompositeDirMissile(D2UnitStrc * pUnit, eD2
     }
 
     int nTargetX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int32_t nTargetY = D2Common::Skills::SKILL_GetParam2(pSkill);
-    if (!(nTargetX && nTargetY || (bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY) , bGotCoords != 0))) {
+    int nTargetY = D2Common::Skills::SKILL_GetParam2(pSkill);
+    if ((!nTargetX || !nTargetY) && !Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
 
-    int nDir = D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY);
-    uint8_t byDirIdx = (uint8_t)nDir;
-    uint8_t byCompositeFrame = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2((uint8_t)nDir);
+    uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY);
+    uint8_t nIndex = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection) & 7;
     nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(gaSkillCompositeDirMissileData[byCompositeFrame & 7], &nOffsetX, &nOffsetY);
+    int nOffsetX;
+    int nOffsetY;
+    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(gaSkillCompositeDirMissileData[nIndex], &nOffsetX, &nOffsetY);
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, (int*)&nAdjFrame, &nTotalFrames);
-    nAdjFrame = (int)(nAdjFrame - 4) <= 0 ? 0 : nAdjFrame - 4;
-    if ((int)nAdjFrame >= 8) {
-      nAdjFrame = 8;
-    }
-
-    byCompositeFrame = gaSkillCompositeDirectionalMissileConst[byCompositeFrame & 7][nAdjFrame];
-    _byDirIdx = (uint32_t)((uint32_t)((uint32_t)uStack_1b & 0xffffffu) << 8 | (uint32_t)(uint8_t)byCompositeFrame);
-    if (byCompositeFrame != 99) {
-      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(byCompositeFrame, &nOffsetX, &nOffsetY);
+    int nFrame;
+    int nTotalFrames;
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nTotalFrames);
+    nFrame -= 4;
+    int nClamped = nFrame > 0 ? nFrame : 0;
+    nFrame = nClamped < 8 ? nClamped : 8;
+    uint8_t nFrameDir = gaSkillCompositeDirectionalMissileConst[nIndex][nFrame];
+    if (nFrameDir != 99) {
+      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(nFrameDir, &nOffsetX, &nOffsetY);
       nTargetX += nOffsetX;
       nTargetY += nOffsetY;
     }
 
-    UNIT::Missile::MakeMissileAtXY(pUnit, eMissileId, nTargetX, nTargetY, eSkill, nSkillLvl);
+    UNIT::Missile::MakeMissileAtXY(pUnit, (eMissilesId)nMissile, nTargetX, nTargetY, eSkill, nSkillLvl);
     return 1;
 }
 
@@ -874,18 +870,18 @@ BOOL __fastcall Skills_CltDoFunc_Mon_RingMissileSpray(D2UnitStrc * pUnit, eD2Ski
     -0x1
 }; D2_STATIC_GUARD(gaSkillRingMissileSpreadConstY, "D2Client::SKILLS::SkillsMon::Skills_CltDoFunc_Mon_RingMissileSpray::gaSkillRingMissileSpreadConstY");
 
-    D2MissilesTxt* pMissileTxt;
-    int nSpreadOffset;
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
-    pMissileTxt = (int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileId : nullptr;
+    int32_t nMissile = pSkillTxt->cltmissile[1];
+    D2MissilesTxt* pMissileTxt = nullptr;
+    if (nMissile >= 0 && nMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      pMissileTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[nMissile];
+    }
     if (pMissileTxt) {
-      int32_t nNumRings;
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
@@ -894,38 +890,31 @@ BOOL __fastcall Skills_CltDoFunc_Mon_RingMissileSpray(D2UnitStrc * pUnit, eD2Ski
       sSkillArg.nFlags = 0x1f;
       sSkillArg.pOwner = pUnit;
       sSkillArg.pMissile = pUnit;
-      sSkillArg.nMissileTxtNo = eMissileId;
+      sSkillArg.nMissileTxtNo = nMissile;
       sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
       sSkillArg.nVelocityOverride = pMissileTxt->Param1 << 6;
-      nNumRings = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
-      if (nNumRings < 1) {
-        nNumRings = 1;
+      int32_t nStep = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
+      if (nStep < 1) {
+        nStep = 1;
       }
 
-      nSpreadOffset = 0;
-      do {
-        sSkillArg.nUnitX = *(int*)((char*)gaSkillRingMissileSpreadConstY + nSpreadOffset);
-        sSkillArg.nUnitY = *(int*)((char*)gaSkillRingMissileSpreadConstZ + nSpreadOffset);
+      for (int i = 0; i < 16; i += 2) {
+        sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i];
+        sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i];
         UNIT::Missile::MakeMissile(&sSkillArg);
-        nSpreadOffset += 8;
-      } while (nSpreadOffset < 0x40);
+      }
 
       sSkillArg.nVelocityOverride = pMissileTxt->Param2 << 6;
-      if (nNumRings <= 1) {
-        return 1;
+      if (nStep > 1) {
+        for (int i = 0; i < 15; i += nStep) {
+          sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i + 1];
+          sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i + 1];
+          UNIT::Missile::MakeMissile(&sSkillArg);
+        }
       }
-
-      const uint32_t nByteStride = (uint32_t)nNumRings * 4;
-      nSpreadOffset = 0;
-      do {
-        sSkillArg.nUnitX = *(int*)((char*)gaSkillRingMissileSpreadConstY + (nSpreadOffset + 4));
-        sSkillArg.nUnitY = *(int*)((char*)gaSkillRingMissileSpreadConstZ + (nSpreadOffset + 4));
-        UNIT::Missile::MakeMissile(&sSkillArg);
-        nSpreadOffset += nByteStride;
-      } while (nSpreadOffset < 0x3c);
 
       return 1;
     }
@@ -1045,58 +1034,52 @@ BOOL __fastcall Skills_CltDoFunc_Mon_PeriodicMissile(D2UnitStrc * pUnit, eD2Skil
 // Client-side skill-do function for monster directional-beam attacks. Validates the skill and its cltmissilea missile entry, sets UNITFLAG_SKSRVDOFUNC on the caster, builds a D2SkillArgStrc with origin coords and calc[0] as sub-loop multiplier, then aims at the confirmed target unit (or SP1 vector if no target) and spawns the missile via MakeMissile. Sets target X on the resulting missile. Returns 1 on success, 0 if skill/missile is invalid.
 // 1.14d mac: 0008e0f0
 BOOL __fastcall Skills_CltDoFunc_Mon_DirectionalBeam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int32_t nSrcY;
-    int32_t nTargetX;
-    uint32_t nSP1Coord;
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
-    D2MissilesTxt* pMissilesTxt = (int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileId : nullptr;
-    if (pMissilesTxt) {
-      D2UnitStrc* pTarget;
-      if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-      }
-
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nMissileTxtNo = eMissileId;
-      sSkillArg.nFlags = 3;
-      sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
-      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      sSkillArg.eSkillNo = eSkill;
-      sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-      pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-      if (pTarget) {
-        D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0);
-        nSrcY = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-        nSrcY -= D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        sSkillArg.nUnitX = nSrcY;
-        nSP1Coord = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      } else {
-        nSP1Coord = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-        nSP1Coord -= D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        sSkillArg.nUnitX = nSP1Coord;
-        nSP1Coord = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-      }
-
-      nSP1Coord -= D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nUnitY = nSP1Coord;
-      pTarget = UNIT::Missile::MakeMissile(&sSkillArg);
-      if (pTarget) {
-        D2Common::Units::Missile::SetTargetX(pTarget, nSkillLvl);
-      }
-
-      return 1;
+    int32_t nMissile = pSkillTxt->cltmissile[1];
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return 0;
     }
 
-    return 0;
+    D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(nMissile);
+    if (!pMissilesTxt) {
+      return 0;
+    }
+
+    if (pUnit) {
+      pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+    }
+
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
+    sSkillArg.nFlags = 3;
+    sSkillArg.pOwner = pUnit;
+    sSkillArg.pMissile = pUnit;
+    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (pTarget) {
+      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0);
+      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    } else {
+      sSkillArg.nUnitX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath) - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nUnitY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath) - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    }
+
+    D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+    if (pMissile) {
+      D2Common::Units::Missile::SetTargetX(pMissile, nSkillLvl);
+    }
+
+    return 1;
 }
 
 // 1.14d mac: 0008e55c
@@ -1256,121 +1239,76 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ChargeAnim(D2UnitStrc * pUnit, eD2Skills eS
 // Monster client-side skill DoFunc (eSkill, nSkillLvl) firing a line/spread of missiles. Validates the skill index and its cltmissilea against the data-table bounds, sets UNITFLAG_SKSRVDOFUNC on pUnit, and gets the target coords. Computes the cast direction (relative to the unit's tile) into 8-way step deltas (nStepX/nStepY), uses skill calc[0] as the missile count N, then walks an N-step line perpendicular to the aim direction, calling MakeMissile for each via a D2SkillArgStrc (flags=3, owner=pUnit, per-step x/y). Returns TRUE if missiles were spawned, FALSE on bad skill/missile id or no direction.
 // 1.14d mac: 0008e91b
 BOOL __fastcall Skills_CltDoFunc_Mon_LineMissileSpread(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int32_t nOriginY;
-    int nStepX;
-    int nDirY;
-    int nMissileCount;
-    D2SkillArgStrc sSkillArg;
-    int nRelY;
-    int nRelX;
-    int nStepY;
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillTxt;
-    pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId;
-    eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
-    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    int32_t nMissile = pSkillTxt->cltmissile[1];
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    eD2Skills nMissileCountDown;
-    nMissileCountDown = eSkill;
-    D2UnitStrc* pUnitOrig;
-    pUnitOrig = pUnit;
-    BOOL bGotCoords;
-    bGotCoords = Skills::GetCooordinates(pUnit, &nRelX, &nRelY);
-    if (!bGotCoords) {
+    int32_t nTargetX;
+    int32_t nTargetY;
+    if (!Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
 
-    int32_t nSrcX;
-    nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nSrcY;
-    nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    nRelX -= nSrcX;
-    nStepX = 0;
-    nRelY -= nSrcY;
+    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nRelX = nTargetX - nSrcX;
+    int32_t nRelY = nTargetY - nSrcY;
     if (!nRelX && !nRelY) {
       return 0;
     }
 
-    nStepY = 0;
+    int32_t nStepX = 0;
+    int32_t nStepY = 0;
     if (nRelX < 0 && nRelY < 0) {
+      nStepX = 2;
+      nStepY = -2;
+    } else if (nRelX == 0 && nRelY < 0) {
+      nStepX = 2;
+    } else if (nRelX > 0 && nRelY < 0) {
+      nStepX = 2;
       nStepY = 2;
-    } else {
-      if (!nRelX) {
-        if (nRelY < 0) {
-          nStepY = 2;
-        } else if (0 < nRelY) {
-          nStepY = -2;
-        }
-
-        goto spawn_missile_line;
-      }
-      if (nRelX > 0) {
-        if (nRelY < 0) {
-          nStepX = 2;
-          nStepY = 2;
-          goto spawn_missile_line;
-        }
-        if (!nRelY) {
-          nStepX = 2;
-          goto spawn_missile_line;
-        }
-        if (nRelY > 0) {
-          nStepY = -2;
-          nStepX = 2;
-          goto spawn_missile_line;
-        }
-      }
-      if (nRelX >= 0) {
-        goto spawn_missile_line;
-      }
-      if (nRelY > 0) {
-        nStepX = -2;
-        nStepY = -2;
-        goto spawn_missile_line;
-      }
-      if (nRelY) {
-        goto spawn_missile_line;
-      }
+    } else if (nRelX > 0 && nRelY == 0) {
+      nStepY = 2;
+    } else if (nRelX > 0 && nRelY > 0) {
+      nStepX = -2;
+      nStepY = 2;
+    } else if (nRelX == 0 && nRelY > 0) {
+      nStepX = -2;
+    } else if (nRelX < 0 && nRelY > 0) {
+      nStepX = -2;
+      nStepY = -2;
+    } else if (nRelX < 0 && nRelY == 0) {
+      nStepY = -2;
     }
 
-    nStepX = -2;
-    spawn_missile_line:
-    nOriginY = D2Common::Skills::D2GetSkillCalc(pUnitOrig, pSkillTxt->calc[0], nMissileCountDown, nSkillLvl);
-    nMissileCount = nRelX - nOriginY / 2 * nStepY;
-    nDirY = nRelY - nOriginY / 2 * nStepX;
+    int32_t nCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
+    nRelX -= nCount / 2 * nStepX;
+    nRelY -= nCount / 2 * nStepY;
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 3;
-    nMissileCountDown = nOriginY;
-    if (nOriginY <= 0) {
-      return 1;
-    }
-
-    do {
-      sSkillArg.pOwner = pUnitOrig;
-      sSkillArg.nX = nMissileCount / 6 + nSrcX;
+    for (int32_t i = 0; i < nCount; ++i) {
+      sSkillArg.pOwner = pUnit;
+      sSkillArg.nX = nSrcX + nRelX / 6;
+      sSkillArg.nUnitX = nRelX;
+      sSkillArg.nUnitY = nRelY;
+      sSkillArg.nY = nSrcY + nRelY / 6;
       sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nUnitX = nMissileCount;
-      sSkillArg.nUnitY = nDirY;
-      sSkillArg.nY = nDirY / 6 + nSrcY;
-      sSkillArg.nMissileTxtNo = eMissileId;
+      sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
       UNIT::Missile::MakeMissile(&sSkillArg);
-      nMissileCount += nStepY;
-      nDirY += nStepX;
-      nMissileCountDown--;
-    } while (nMissileCountDown);
+      nRelX += nStepX;
+      nRelY += nStepY;
+    }
 
     return 1;
 }
@@ -1566,16 +1504,13 @@ BOOL __fastcall Skills_CltDoFunc_Mon_RadialMissileExplosion(D2UnitStrc * pUnit, 
 // Client start-func that seeds a deterministic RNG from (pUnit->GUID + target->GUID), picks a random value in [calc[0], calc[1]), and writes it into skill Param1 (clamped to min 1). Also stores target GUID in Param2 and target unit type in Param3. Used to synchronize a pseudo-random parameter between client and server via the unit-pair seed.
 // 1.14d mac: 0008eddf
 BOOL __fastcall Skills_CltStFunc_SetRandomParamFromCalcRange(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nUnitGUID;
-    D2SeedStrc sSeed;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eD2Skills eSkillSaved = eSkill;
-    D2SkillStrc* pCurrentSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (!pCurrentSkill) {
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    if (!pSkill) {
       return 0;
     }
 
@@ -1584,27 +1519,19 @@ BOOL __fastcall Skills_CltStFunc_SetRandomParamFromCalcRange(D2UnitStrc * pUnit,
       return 0;
     }
 
+    D2SeedStrc sSeed;
     D2Common::Seed::SEED_InitDefault(&sSeed);
-    if (!pUnit) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-    }
-
-    D2Common::Seed::InitSeed_Param_666(&sSeed, pTarget->nUnitGUID + nUnitGUID);
+    D2Common::Seed::InitSeed_Param_666(&sSeed, D2Common::Units::GetGUIDInline(pUnit) + D2Common::Units::GetGUIDInline(pTarget));
     int32_t nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkillSaved, nSkillLvl);
-    uint32_t nRandOffset = D2Common::Seed::RANDOM_RandomNumberSelector(&sSeed, nCalcMax - nCalcMin);
-    D2SkillStrc* pCurrentSkillForParam = pCurrentSkill;
-    nCalcMin = nRandOffset + nCalcMin;
-    if (nCalcMin < 1) {
-      nCalcMin = 1;
+    int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
+    int32_t nValue = D2Common::Seed::RANDOM_RandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
+    if (nValue < 1) {
+      nValue = 1;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pCurrentSkill, nCalcMin);
-    D2UnitStrc* pTargetForParam3 = pTarget;
-    D2Common::Skills::SKILL_SetParam2(pCurrentSkillForParam, pTarget->nUnitGUID);
-    D2Common::Skills::SKILL_SetParam3(pCurrentSkillForParam, pTargetForParam3->eUnitType);
+    D2Common::Skills::SKILL_SetParam1(pSkill, nValue);
+    D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Skills::SKILL_SetParam3(pSkill, pTarget->eUnitType);
     return 1;
 }
 
@@ -1961,117 +1888,82 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ComponentOffset_Missile_B(D2UnitStrc * pUni
 
 // 1.14d mac: 0008fa3a
 BOOL __fastcall Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    eMissilesId eMissileId = D2Common::Skills::SKILL_GetArrowModifierSkill(pUnit, &nSkillLvl);
-    D2MissilesTxt* pMissilesTxt;
-    if (eMissileId == MISSILE_Arrow || eMissileId == MISSILE_Bolt) {
-      D2MissilesTxt* pMissileTxt;
-      eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
-      if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(eMissileId);
-        if (pMissileTxt) {
-          if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-            UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, eMissileId, 0, 0, 0, 0, eSkill, nSkillLvl, 0);
-            return 1;
-          }
-
-          Skills::MakeMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
-          return 1;
-        }
+    eMissilesId eArrowMissile = D2Common::Skills::SKILL_GetArrowModifierSkill(pUnit, &nSkillLvl);
+    if (eArrowMissile != MISSILE_Arrow && eArrowMissile != MISSILE_Bolt) {
+      if (D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(eArrowMissile)) {
+        Skills::MakeMissileAtSkillTarget(pUnit, eArrowMissile, eSkill, nSkillLvl);
+        return 1;
       }
-    } else if (pMissilesTxt = (int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileId : nullptr) {
-      Skills::MakeMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
-      return 1;
+
+      return 0;
     }
 
-    return 0;
+    int32_t nCltMissile = pSkillTxt->cltmissile[1];
+    if (nCltMissile < 0 || nCltMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || !D2Common::DATATBLS::MissileTbls::GetMissleById(nCltMissile)) {
+      return 0;
+    }
+
+    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, (eMissilesId)nCltMissile, 0, 0, 0, 0, eSkill, nSkillLvl, 0);
+    } else {
+      Skills::MakeMissileAtSkillTarget(pUnit, (eMissilesId)nCltMissile, eSkill, nSkillLvl);
+    }
+
+    return 1;
 }
 
 // Client-side handler that spawns a Spider Lay (web) missile for a spider monster. Requires a valid dynamic path with non-zero 8-flags (direction). Reads the unit's SpiderLay skill level, determines the unit's facing direction via UpdateDirection+MONSTERS_GetGfxOffsetTable2, looks up a fixed per-direction offset table to offset the spawn point, rejects town rooms, then fires MISSILE_Spidergoolay via MakeMissile with nFlags=0x25, playing SOUND_SORCERESS_ENERGYSHIELD_HIT_3 on success.
 // 1.14d mac: 0008fb8d
 D2UnitStrc * __fastcall SKILLSMON_CltCreateSpiderLay(D2UnitStrc * pUnit) {
-    int nUnitX;
-    int nUnitY;
-    D2RoomStrc* pRoom;
-    BOOL bHasRoom;
-    D2UnitStrc* pMissile;
-    D2SkillArgStrc sSkillArg;
-    uint8_t nDirOffset[8];
-    int nSkillLevel;
-    D2RoomStrc* pStartRoom;
-    int nOffsetY;
-    int nOffsetX;
-    eD2UnitType eUnitType;
-    D2DynamicPathStrc* nCompositeDir = pUnit->pPath.pDynamicPath;
-    if (!nCompositeDir) {
-      return nullptr;
-    }
-
-    uint32_t nDirRaw = D2Common::PATH::Path::Get8FlagsFromDynamicPath(nCompositeDir);
-    if (nDirRaw) {
-      uint8_t byDir;
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
-      pStartRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nUnitX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitX = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nUnitY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitY = 0;
-      }
-
+    D2UnitStrc* pMissile = nullptr;
+    D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+    if (pPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pPath)) {
+      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      uint8_t nDirOffset[8];
       nDirOffset[0] = 10;
       nDirOffset[1] = 8;
-      nDirOffset[2] = 0x16;
-      nDirOffset[3] = 0x14;
-      nDirOffset[4] = 0x12;
-      nDirOffset[5] = 0x10;
-      nDirOffset[6] = 0xe;
-      nDirOffset[7] = 0xc;
-      byDir = D2Common::PATH::DynamicPath::UpdateDirection(nCompositeDir);
-      byDir = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(byDir);
-      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(nDirOffset[byDir], &nOffsetX, &nOffsetY);
-      nUnitX += nOffsetX;
-      nUnitY += nOffsetY;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pStartRoom, nUnitX, nUnitY);
-      bHasRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-      if (!bHasRoom) {
+      nDirOffset[2] = 22;
+      nDirOffset[3] = 20;
+      nDirOffset[4] = 18;
+      nDirOffset[5] = 16;
+      nDirOffset[6] = 14;
+      nDirOffset[7] = 12;
+      uint8_t nDirection = nDirOffset[D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pPath))];
+      int nOffsetX;
+      int nOffsetY;
+      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(nDirection, &nOffsetX, &nOffsetY);
+      int32_t nSpawnX = nUnitX + nOffsetX;
+      int32_t nSpawnY = nUnitY + nOffsetY;
+      if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nSpawnY))) {
+        D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
-        sSkillArg.nUnitX = nUnitX + nOffsetX * 2;
-        sSkillArg.nUnitY = nUnitY + nOffsetY * 2;
         sSkillArg.nFlags = 0x25;
+        sSkillArg.pOwner = pUnit;
+        sSkillArg.nX = nSpawnX;
+        sSkillArg.nY = nSpawnY;
+        sSkillArg.nUnitX = nSpawnX + nOffsetX * 2;
+        sSkillArg.nUnitY = nSpawnY + nOffsetY * 2;
         sSkillArg.nVelocityOverride = 3;
         sSkillArg.nSkillLevel = nSkillLevel;
         sSkillArg.nMissileTxtNo = MISSILE_Spidergoolay;
-        sSkillArg.pOwner = pUnit;
-        sSkillArg.nX = nUnitX;
-        sSkillArg.nY = nUnitY;
         pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
         Sound::SOUND_PlaySound(SOUND_SORCERESS_ENERGYSHIELD_HIT_3, pUnit, 0, 0, 0);
-        return pMissile;
       }
-
-      return nullptr;
     }
 
-    return nullptr;
+    return pMissile;
 }
 
 // 1.14d mac: 00091feb

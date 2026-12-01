@@ -63,99 +63,81 @@ void __thiscall Clear(::ListBoxImplementation * pThis) {
 
 // 1.14d mac: 000c05c2
 void __thiscall DrawScrollbar(::ListBoxImplementation * pThis) {
-    D2GfxDataStrc sGfxData;
-    int nThumbSegCount;
-    int nScrollStart;
-    int nFirstVisible = pThis->nFirstVisibleIndex;
-    uint32_t nItemCount = (uint32_t)pThis->nItemCount;
-    int nVisibleCount = 0;
+    int nItemCount = pThis->nItemCount;
+    int nVisibleHeight = 0;
     pThis->nThumbStartSegment = 0;
     pThis->nThumbEndSegment = 0;
     pThis->nVisibleRows = 0;
-    if (nFirstVisible < (int)nItemCount) {
-      uint16_t (*pItemEntry)[1024];
-      pItemEntry = pThis->aItems[nFirstVisible].wszText + 1;
-      do {
-        if (((D2ListBoxItemStrc*)(pItemEntry - 1))->wszText[0][0] != L'\0') {
-          nVisibleCount += pThis->nLineHeight;
-        }
-        if ((*pItemEntry)[0] != L'\0') {
-          nVisibleCount += pThis->nLineHeight;
-        }
-        if (pItemEntry[1][0] != L'\0') {
-          nVisibleCount += pThis->nLineHeight;
-        }
-        if (pItemEntry[2][0] != L'\0') {
-          nVisibleCount += pThis->nLineHeight;
-        }
-        if (pItemEntry[3][0] != L'\0') {
-          nVisibleCount += pThis->nLineHeight;
-        }
-        if (pItemEntry[4][0] != L'\0') {
-          nVisibleCount += pThis->nLineHeight;
-        }
+    for (int i = pThis->nFirstVisibleIndex; i < pThis->nItemCount; ++i) {
+      if (pThis->aItems[i].wszText[0][0]) {
+        nVisibleHeight += pThis->nLineHeight;
+      }
 
-        nVisibleCount += pThis->nItemSpacing;
-        if (nVisibleCount < pThis->nHeight - 0x14) {
-          pThis->nVisibleRows++;
-        }
+      if (pThis->aItems[i].wszText[1][0]) {
+        nVisibleHeight += pThis->nLineHeight;
+      }
 
-        nFirstVisible++;
-        pItemEntry = (uint16_t (*)[1024])((char*)pItemEntry + sizeof(D2ListBoxItemStrc));
-      } while (nFirstVisible < (int)(uint32_t)pThis->nItemCount);
-    }
+      if (pThis->aItems[i].wszText[2][0]) {
+        nVisibleHeight += pThis->nLineHeight;
+      }
 
-    nFirstVisible = pThis->nVisibleRows;
-    if ((int)nItemCount <= nFirstVisible) {
-      return;
-    }
+      if (pThis->aItems[i].wszText[3][0]) {
+        nVisibleHeight += pThis->nLineHeight;
+      }
 
-    int nThumbRatio = (nFirstVisible << 7) / (int)nItemCount;
-    nVisibleCount = pThis->nFirstVisibleIndex;
-    if (!nVisibleCount) {
-      nItemCount = 0;
-      nScrollStart = pThis->nScrollTrackSegments * nThumbRatio >> 7;
-    } else {
-      nScrollStart = pThis->nScrollTrackSegments;
-      if (!(nVisibleCount < (int)(nItemCount - nFirstVisible))) {
-        nItemCount = nScrollStart - ((uint32_t)(nScrollStart * nThumbRatio) >> 7);
-        if (nScrollStart < (int)nItemCount) {
-          nItemCount = nScrollStart;
-        }
-      } else {
-        nItemCount = nScrollStart * nVisibleCount / (int)nItemCount;
-        nItemCount = (int)nItemCount < 0 ? 0 : nItemCount;
-        nFirstVisible = ((uint32_t)(nScrollStart * nThumbRatio) >> 7) + nItemCount;
-        if (nScrollStart >= nFirstVisible) {
-          nScrollStart = nFirstVisible;
-        }
+      if (pThis->aItems[i].wszText[4][0]) {
+        nVisibleHeight += pThis->nLineHeight;
+      }
+
+      if (pThis->aItems[i].wszText[5][0]) {
+        nVisibleHeight += pThis->nLineHeight;
+      }
+
+      nVisibleHeight += pThis->nItemSpacing;
+      if (nVisibleHeight < pThis->nHeight - 20) {
+        ++pThis->nVisibleRows;
       }
     }
 
-    nFirstVisible = pThis->nScrollBarY + 0xd;
-    nVisibleCount = pThis->nScrollBarX - 1;
-    memset(&sGfxData, 0, sizeof(sGfxData));
-    int nThumbTop = nFirstVisible + nItemCount * 0xc;
-    sGfxData.pDC6 = UNIT::Object::gpMessageLogDC6;
-    sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0x10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nVisibleCount, nThumbTop, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 0xe;
-    uint32_t nThumbEnd = nItemCount;
-    if ((int)nItemCount < nScrollStart) {
-      nThumbSegCount = nScrollStart - nItemCount;
-      nThumbEnd = nThumbSegCount + nItemCount;
-      do {
-        nThumbTop += 0xc;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nVisibleCount, nThumbTop, -1, DRAW_SOLID, nullptr);
-        nThumbSegCount--;
-      } while (nThumbSegCount);
+    if (nItemCount <= pThis->nVisibleRows) {
+      return;
     }
 
-    sGfxData.nFrameNumber = 0xf;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nVisibleCount, nFirstVisible + (nThumbEnd * 3 + 3) * 4, -1, DRAW_SOLID, nullptr);
-    pThis->nThumbStartSegment = nItemCount;
-    pThis->nThumbEndSegment = nScrollStart;
+    int nThumbRatio = (pThis->nVisibleRows << 7) / nItemCount;
+    int nThumbStart;
+    int nThumbEnd;
+    if (!pThis->nFirstVisibleIndex) {
+      nThumbStart = 0;
+      nThumbEnd = (uint32_t)(pThis->nScrollTrackSegments * nThumbRatio) >> 7;
+    } else if (pThis->nFirstVisibleIndex >= nItemCount - pThis->nVisibleRows) {
+      nThumbStart = pThis->nScrollTrackSegments - ((uint32_t)(pThis->nScrollTrackSegments * nThumbRatio) >> 7);
+      nThumbStart = pThis->nScrollTrackSegments < nThumbStart ? pThis->nScrollTrackSegments : nThumbStart;
+      nThumbEnd = pThis->nScrollTrackSegments;
+    } else {
+      int nThumbLength = (uint32_t)(pThis->nScrollTrackSegments * nThumbRatio) >> 7;
+      nThumbStart = pThis->nScrollTrackSegments * pThis->nFirstVisibleIndex / nItemCount;
+      nThumbStart = nThumbStart < 0 ? 0 : nThumbStart;
+      nThumbEnd = pThis->nScrollTrackSegments < nThumbLength + nThumbStart ? pThis->nScrollTrackSegments : nThumbLength + nThumbStart;
+    }
+
+    int nTop = pThis->nScrollBarY + 13;
+    int nLeft = pThis->nScrollBarX - 1;
+    D2GfxDataStrc sGfxData;
+    memset(&sGfxData, 0, sizeof(sGfxData));
+    sGfxData.pDC6 = UNIT::Object::gpMessageLogDC6;
+    sGfxData.nDirection = 0;
+    sGfxData.nFrameNumber = 16;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nTop + 12 * nThumbStart, -1, DRAW_SOLID, nullptr);
+    sGfxData.nFrameNumber = 14;
+    int nRow = nThumbStart;
+    for (; nRow < nThumbEnd; ++nRow) {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nTop + 12 * (nRow + 1), -1, DRAW_SOLID, nullptr);
+    }
+
+    sGfxData.nFrameNumber = 15;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nTop + 12 * (nRow + 1), -1, DRAW_SOLID, nullptr);
+    pThis->nThumbStartSegment = nThumbStart;
+    pThis->nThumbEndSegment = nThumbEnd;
 }
 
 // 1.14d mac: 000c084a
@@ -592,41 +574,39 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
 
 // 1.14d mac: 000c1334
 int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nPageSize;
-    int32_t uMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t uVisibleCount = (uint32_t)pThis->nItemCount;
-    int nNewScrollPos = pThis->nScrollBarY;
-    if (pThis->nItemCount) {
-      uint32_t uScrollTop;
-      nPageSize = pThis->nVisibleRows;
-      if (nPageSize <= (int)uVisibleCount && uMouseY != nNewScrollPos && -1 < uMouseY - nNewScrollPos) {
-        if (pThis->nThumbStartSegment == pThis->nThumbEndSegment) {
-          return 0;
-        }
-        if (uMouseY < (int)(nNewScrollPos + 0xd + pThis->nThumbStartSegment * 0xc)) {
-          uScrollTop = pThis->nSelectedIndex - nPageSize;
-          pThis->nSelectedIndex = (int)uScrollTop <= 0 ? 0 : uScrollTop;
+    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    uint16_t nItemCount = pThis->nItemCount;
+    int32_t nTop = pThis->nScrollBarY;
+    if (nItemCount && pThis->nVisibleRows <= nItemCount && nMouseY - nTop > 0) {
+      if (pThis->nThumbStartSegment != pThis->nThumbEndSegment) {
+        if (nMouseY < nTop + 12 * pThis->nThumbStartSegment + 13) {
+          if (pThis->nSelectedIndex - pThis->nVisibleRows > 0) {
+            pThis->nSelectedIndex = pThis->nSelectedIndex - pThis->nVisibleRows;
+          } else {
+            pThis->nSelectedIndex = 0;
+          }
         } else {
-          if (uMouseY <= (int)(pThis->nScrollBarY + 0xd + pThis->nThumbEndSegment * 0xc)) {
+          if (nMouseY <= pThis->nScrollBarY + 12 * pThis->nThumbEndSegment + 13) {
             return 0;
           }
 
-          nNewScrollPos = pThis->nSelectedIndex + nPageSize;
-          if (nNewScrollPos >= (int)uVisibleCount) {
-            nNewScrollPos = uVisibleCount - 1;
+          if (pThis->nSelectedIndex + pThis->nVisibleRows >= nItemCount) {
+            pThis->nSelectedIndex = nItemCount - 1;
+          } else {
+            pThis->nSelectedIndex = pThis->nSelectedIndex + pThis->nVisibleRows;
           }
 
-          pThis->nSelectedIndex = nNewScrollPos;
-          if ((int)(uVisibleCount - pThis->nSelectedIndex) < nPageSize) {
-            if (!((int)uVisibleCount < nPageSize)) {
-              pThis->nSelectedIndex = uVisibleCount - nPageSize;
+          if (nItemCount - pThis->nSelectedIndex < pThis->nVisibleRows) {
+            if (nItemCount >= pThis->nVisibleRows) {
+              pThis->nSelectedIndex = nItemCount - pThis->nVisibleRows;
             } else {
               pThis->nSelectedIndex = 0;
             }
           }
         }
+
         if (pThis->nSelectedIndex >= 0x80) {
-          pThis->nSelectedIndex = (int)(uVisibleCount - 1) < 0 ? 0 : uVisibleCount - 1;
+          pThis->nSelectedIndex = nItemCount - 1 < 0 ? 0 : nItemCount - 1;
         }
 
         pThis->nFirstVisibleIndex = pThis->nSelectedIndex;
@@ -634,6 +614,8 @@ int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, D2UIMouse
         EnsureSelectionVisible(pThis);
         return 1;
       }
+
+      return 0;
     }
 
     return 0;

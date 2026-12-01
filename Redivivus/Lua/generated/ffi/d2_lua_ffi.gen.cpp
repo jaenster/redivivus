@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1394 records, arm64: 1369 records; none on any other target.
+// i686: 1393 records, arm64: 1368 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -29766,39 +29766,6 @@ static const char kPart12[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    "struct __attribute__((packed)) ListBoxImplementation {\n"
-    "struct ListBoxImplementationVtable *pVtable;\n"
-    "void *pfnCharFilter;\n"
-    "struct D2ListBoxItemStrc aItems[128];\n"
-    "int nPosX;\n"
-    "int nPosY;\n"
-    "int nWidth;\n"
-    "int nHeight;\n"
-    "uint32_t nScrollTrackSegments;\n"
-    "uint32_t bMouseDown;\n"
-    "uint32_t bScrollUpPressed;\n"
-    "uint32_t bScrollDownPressed;\n"
-    "uint32_t bScrollTrackPressed;\n"
-    "uint32_t nTrackPressMouseY;\n"
-    "int32_t nFirstVisibleIndex;\n"
-    "int nPressedItemIndex;\n"
-    "int nSelectedIndex;\n"
-    "uint32_t nTotalLineCount;\n"
-    "uint32_t nDefaultTextColor;\n"
-    "uint32_t nDefaultFont;\n"
-    "uint16_t nItemCount;\n"
-    "void *pfnOnItemActivated;\n"
-    "int nVisibleRows;\n"
-    "uint32_t nThumbStartSegment;\n"
-    "uint32_t nThumbEndSegment;\n"
-    "int nScrollBarX;\n"
-    "int nScrollBarY;\n"
-    "uint32_t nScrollBarTileCount;\n"
-    "int nLineHeight;\n"
-    "int nItemSpacing;\n"
-    "uint32_t nScrollRepeatCount;\n"
-    "uint32_t nDrawCount;\n"
-    "};\n"
     "struct ListBoxImplementationVtable {\n"
     "void *ScalarDeletingDestructor;\n"
     "void *Draw;\n"
@@ -30782,7 +30749,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1394;
+static const int kRecords = 1393;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -60183,39 +60150,6 @@ static const char kPart11[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    "struct __attribute__((packed)) ListBoxImplementation {\n"
-    "struct ListBoxImplementationVtable *pVtable;\n"
-    "void *pfnCharFilter;\n"
-    "struct D2ListBoxItemStrc aItems[128];\n"
-    "int nPosX;\n"
-    "int nPosY;\n"
-    "int nWidth;\n"
-    "int nHeight;\n"
-    "uint32_t nScrollTrackSegments;\n"
-    "uint32_t bMouseDown;\n"
-    "uint32_t bScrollUpPressed;\n"
-    "uint32_t bScrollDownPressed;\n"
-    "uint32_t bScrollTrackPressed;\n"
-    "uint32_t nTrackPressMouseY;\n"
-    "int32_t nFirstVisibleIndex;\n"
-    "int nPressedItemIndex;\n"
-    "int nSelectedIndex;\n"
-    "uint32_t nTotalLineCount;\n"
-    "uint32_t nDefaultTextColor;\n"
-    "uint32_t nDefaultFont;\n"
-    "uint16_t nItemCount;\n"
-    "void *pfnOnItemActivated;\n"
-    "int nVisibleRows;\n"
-    "uint32_t nThumbStartSegment;\n"
-    "uint32_t nThumbEndSegment;\n"
-    "int nScrollBarX;\n"
-    "int nScrollBarY;\n"
-    "uint32_t nScrollBarTileCount;\n"
-    "int nLineHeight;\n"
-    "int nItemSpacing;\n"
-    "uint32_t nScrollRepeatCount;\n"
-    "uint32_t nDrawCount;\n"
-    "};\n"
     "struct ListBoxImplementationVtable {\n"
     "void *ScalarDeletingDestructor;\n"
     "void *Draw;\n"
@@ -60440,9 +60374,6 @@ static const char kPart11[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -60485,6 +60416,9 @@ static const char kPart12[] =
     "uint32_t dwUserLangId;\n"
     "char szStrings[256];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct __attribute__((packed)) SID_C2S_LogonResponse {\n"
     "uint32_t dwClientToken;\n"
     "uint32_t dwServerToken;\n"
@@ -61169,7 +61103,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1368;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

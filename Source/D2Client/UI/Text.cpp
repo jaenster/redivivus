@@ -2239,7 +2239,7 @@ uint32_t gnTextOverheadCounter = 0; D2_GLOBAL_GUARD(gnTextOverheadCounter, "D2Cl
 } // namespace D2Client::UI::Text
 static uint16_t gnTextScrollBoxWidth = 0; D2_STATIC_GUARD(gnTextScrollBoxWidth, "gnTextScrollBoxWidth");
 static RECT lprcTextOverheadRect = {}; D2_STATIC_GUARD(lprcTextOverheadRect, "lprcTextOverheadRect");
-static uint32_t gbTextOverheadActive = 0; D2_STATIC_GUARD(gbTextOverheadActive, "gbTextOverheadActive");
+static int32_t gbTextOverheadActive = 0; D2_STATIC_GUARD(gbTextOverheadActive, "gbTextOverheadActive");
 static D2ItemsTxt * gpQuestScrollTextBlock = 0; D2_STATIC_GUARD(gpQuestScrollTextBlock, "gpQuestScrollTextBlock");
 static unsigned int gbTextNpcMenuActive = {}; D2_STATIC_GUARD(gbTextNpcMenuActive, "gbTextNpcMenuActive");
 static uint32_t gpTextScrollBoxImage = 0; D2_STATIC_GUARD(gpTextScrollBoxImage, "gpTextScrollBoxImage");
@@ -2762,207 +2762,92 @@ void __fastcall TEXT_InsertScreenMessage(ScreenMessage_t * ppwszText) {
 }
 
 void __stdcall TEXT_DrawChatMessages() {
-    D2TextLineStrc* pWrapNode;
-    int32_t nPixelWidth;
-    int nScreenY;
-    uint16_t* pwszClear;
-    int nWrapLineCount;
-    uint16_t* pwszLine;
-    D2TextLineStrc* pTextLine;
-    int nPrevMessage;
-    int nListHead;
     if (!ScreenMessagesMaybe.nCount) {
       return;
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     ScreenMessage_t* pMessage = ScreenMessagesMaybe.pHead;
-    ScreenMessage_t* pMessageHead = ScreenMessagesMaybe.pHead;
-    int nBaseY = 0x14;
-    BOOL bHasHireables = ui::GetUIFlag(UI_HIREABLES);
-    if (bHasHireables) {
+    int32_t nBaseY = 0x14;
+    if (ui::GetUIFlag(UI_HIREABLES)) {
       nBaseY = 0x5f;
     }
 
-    int nScreenX = 0xf;
-    int nLineIdx = 0;
-    int bWordWrap = 0;
-    uint32_t nBorderType = Path::DRAW_GetTypeOfBorder();
-    ScreenMessage_t* pListHead = ScreenMessagesMaybe.pHead;
-    if (nBorderType != 1) {
-      if (nBorderType == 2) {
+    int32_t nScreenX = 0xf;
+    int32_t nLineIdx = 0;
+    int32_t bWordWrap = 0;
+    switch (Path::DRAW_GetTypeOfBorder()) {
+      case 1:
+        bWordWrap = 1;
+        break;
+      case 2:
         nScreenX = ui::ScreenSizeX / 2 + 0xf;
         bWordWrap = 1;
-      }
-    } else {
-      bWordWrap = 1;
-    }
-
-    while (true) {
-      uint16_t awszBuffer[400];
-      ScreenMessagesMaybe.pHead = pListHead;
-      if (!pMessage) {
         break;
-      }
-
-      nPrevMessage = 0x0;
-      do {
-        nListHead = nPrevMessage;
-        pwszLine = pMessage->apwszLines[nPrevMessage];
-        if (pwszLine) {
-          if (bWordWrap) {
-            for (nScreenY = 0; nScreenY < 400; nScreenY++) {
-              awszBuffer[nScreenY] = L'\0';
-            }
-
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(awszBuffer, pwszLine);
-            pWrapNode = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(awszBuffer, &nWrapLineCount, 300);
-            pMessage = pMessageHead;
-            if (pWrapNode) {
-              nScreenY = nLineIdx * 0xf + nBaseY;
-              do {
-                pTextLine = pWrapNode->pNext;
-                nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pWrapNode->wszLine);
-                nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)pWrapNode->wszLine, nPixelWidth);
-                if (nPixelWidth) {
-                  Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, nScreenY - 0xe, nPixelWidth + 10, 0x10, 0, DRAW_TRANSPARENT);
-                  D2Win::Src::D2WinFont::DRAW_text(pWrapNode->wszLine, nScreenX, nScreenY, pMessageHead->color, 0);
-                  nLineIdx++;
-                  nScreenY += 0xf;
-                }
-
-                D2_FREE_AT(pWrapNode->wszLine, ".\\UI\\text.cpp", 0xa47);
-                D2_FREE_AT(pWrapNode, ".\\UI\\text.cpp", 0xa48);
-                pWrapNode = pTextLine;
-                pMessage = pMessageHead;
-              } while (pTextLine);
-            }
-          } else {
-            nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszLine);
-            nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)pMessage->apwszLines[nListHead], nPixelWidth);
-            if (nPixelWidth) {
-              nScreenY = nLineIdx * 0xf + nBaseY;
-              Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 4, nScreenY - 0xe, nPixelWidth + 8, 0x10, 0, DRAW_TRANSPARENT);
-              D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[nPrevMessage], nScreenX, nScreenY, pMessage->color, 0);
-              nLineIdx++;
-            }
-          }
-        }
-
-        nPrevMessage++;
-      } while (nPrevMessage < 6);
-
-      pMessage = pMessage->pNext;
-      pListHead = ScreenMessagesMaybe.pHead;
-      pMessageHead = pMessage;
     }
 
-    ScreenMessage_t* pPrevMessage = 0;
-    uint32_t pWrapNext = GetTickCount();
-    while (pMessage = pListHead) {
-      if (pMessage->dwMessageExpiration < pWrapNext) {
-        ScreenMessagesMaybe.nCount--;
-        pListHead = pMessage->pNext;
-        if (ScreenMessagesMaybe.pHead == pMessage) {
-          ScreenMessagesMaybe.pHead = pListHead;
+    for (; pMessage; pMessage = pMessage->pNext) {
+      for (int32_t i = 0; i < 6; ++i) {
+        if (!pMessage->apwszLines[i]) {
+          continue;
         }
 
-        nScreenX = 0;
-        do {
-          if (pMessage->apwszLines[nScreenX]) {
-            D2_FREE_AT(pMessage->apwszLines[nScreenX], ".\\UI\\text.cpp", 0x6b3);
+        if (bWordWrap) {
+          uint16_t awszBuffer[400];
+          for (size_t k = 0; k < _countof(awszBuffer); ++k) {
+            awszBuffer[k] = 0;
           }
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(awszBuffer, pMessage->apwszLines[i]);
+          int nWrapLineCount;
+          D2TextLineStrc* pWrapNode = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(awszBuffer, &nWrapLineCount, 300);
+          if (pWrapNode) {
+            int32_t nScreenY = 15 * nLineIdx + nBaseY;
+            do {
+              D2TextLineStrc* pNextNode = pWrapNode->pNext;
+              int32_t nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pWrapNode->wszLine, D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pWrapNode->wszLine));
+              if (nPixelWidth) {
+                Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, nScreenY - 0xe, nPixelWidth + 10, 0x10, 0, DRAW_TRANSPARENT);
+                D2Win::Src::D2WinFont::DRAW_text(pWrapNode->wszLine, nScreenX, nScreenY, pMessage->color, 0);
+                ++nLineIdx;
+                nScreenY += 15;
+              }
 
-          nScreenX++;
-        } while (nScreenX < 6);
-
-        D2_FREE_AT(pMessage, ".\\UI\\text.cpp", 0x6b6);
-        if (pPrevMessage) {
-          pPrevMessage->pNext = pListHead;
+              D2_FREE_AT(pWrapNode->wszLine, ".\\UI\\text.cpp", 0xa47);
+              D2_FREE_AT(pWrapNode, ".\\UI\\text.cpp", 0xa48);
+              pWrapNode = pNextNode;
+            } while (pWrapNode);
+          }
+        } else {
+          int32_t nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pMessage->apwszLines[i]));
+          if (nPixelWidth) {
+            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 4, 15 * nLineIdx + nBaseY - 0xe, nPixelWidth + 8, 0x10, 0, DRAW_TRANSPARENT);
+            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[i], nScreenX, 15 * nLineIdx + nBaseY, pMessage->color, 0);
+            ++nLineIdx;
+          }
         }
-      } else {
-        pListHead = pMessage->pNext;
-        pPrevMessage = pMessage;
       }
     }
 
-    D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-}
-
-void __stdcall TEXT_DrawPartyMessages() {
-    int nLineY;
-    int nRowY;
-    DRAWMODE eDrawMode;
-    int32_t nRectColor;
-    int32_t nRectH;
-    ScreenMessage_t* pNext;
-    int nPrevMessage;
-    if (!ScreenPartyMessages.nCount) {
-      return;
-    }
-
-    int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    ScreenMessage_t* pMessage = ScreenPartyMessages.pHead;
-    ScreenMessage_t* pMessageHead = ScreenPartyMessages.pHead;
-    int nScreenX = 0xf;
-    BOOL bUIOpen = ui::GetUIFlag(UI_NEWSTATS);
-    if (bUIOpen || (bUIOpen = ui::GetUIFlag(UI_QUESTLOG) , bUIOpen != 0)) {
-      nScreenX = 100;
-    }
-    if (pMessage) {
-      int32_t nPixelWidth;
-      nPrevMessage = 0x0;
-      nRowY = 0;
-      do {
-        nLineY = 0;
-        pMessage = pMessageHead;
-        do {
-          if (pMessage->apwszLines[0]) {
-            eDrawMode = DRAW_TRANSPARENT;
-            nRectColor = 0;
-            nRectH = 0x10;
-            nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pMessage->apwszLines[0]);
-            nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)pMessage->apwszLines[0], nPixelWidth);
-            nPixelWidth += 10;
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, nRowY - nLineY / 2 - 0x81 + Inv::ScreenSizeY, nPixelWidth, nRectH, nRectColor, eDrawMode);
-            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[0], nScreenX, nPrevMessage - nLineY / 2 - 0x73 + Inv::ScreenSizeY, pMessageHead->color, 0);
-          }
-
-          nLineY += 0x19;
-          pMessage = (ScreenMessage_t*)(pMessage->apwszLines + 1);
-        } while (nLineY < 0x96);
-
-        pMessageHead = pMessageHead->pNext;
-        nRowY += -0x19;
-        nPrevMessage += -0x19;
-      } while (pMessageHead);
-    }
-
-    pMessage = ScreenPartyMessages.pHead;
-    ScreenMessage_t* pPrevMessage = 0;
-    DWORD dwNow = GetTickCount();
+    pMessage = ScreenMessagesMaybe.pHead;
+    ScreenMessage_t* pPrevMessage = nullptr;
+    const DWORD dwTick = GetTickCount();
     while (pMessage) {
-      if (pMessage->dwMessageExpiration < dwNow) {
-        ScreenPartyMessages.nCount--;
-        pNext = pMessage->pNext;
-        if (ScreenPartyMessages.pHead == pMessage) {
-          ScreenPartyMessages.pHead = pNext;
+      if (pMessage->dwMessageExpiration < dwTick) {
+        --ScreenMessagesMaybe.nCount;
+        ScreenMessage_t* pNext = pMessage->pNext;
+        if (ScreenMessagesMaybe.pHead == pMessage) {
+          ScreenMessagesMaybe.pHead = pNext;
         }
-
-        nLineY = 0;
-        do {
-          if (pMessage->apwszLines[nLineY]) {
-            D2_FREE_AT(pMessage->apwszLines[nLineY], ".\\UI\\text.cpp", 0x6b3);
+        for (int32_t j = 0; j < 6; ++j) {
+          if (pMessage->apwszLines[j]) {
+            D2_FREE_AT(pMessage->apwszLines[j], ".\\UI\\text.cpp", 0x6b3);
           }
-
-          nLineY++;
-        } while (nLineY < 6);
-
+        }
         D2_FREE_AT(pMessage, ".\\UI\\text.cpp", 0x6b6);
-        pMessage = pNext;
         if (pPrevMessage) {
           pPrevMessage->pNext = pNext;
         }
+        pMessage = pNext;
       } else {
         pPrevMessage = pMessage;
         pMessage = pMessage->pNext;
@@ -2972,137 +2857,147 @@ void __stdcall TEXT_DrawPartyMessages() {
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
-static uint8_t __stdcall TEXT_FindNonOverlappingRect(int32_t nExistingRectCount, RECT * pRect, uint32_t nDefaultResult) {
+void __stdcall TEXT_DrawPartyMessages() {
+    if (!ScreenPartyMessages.nCount) {
+      return;
+    }
+
+    int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
+    ScreenMessage_t* pMessage = ScreenPartyMessages.pHead;
+    int32_t nScreenX = 15;
+    if (ui::GetUIFlag(UI_NEWSTATS) || ui::GetUIFlag(UI_QUESTLOG)) {
+      nScreenX = 100;
+    }
+
+    if (pMessage) {
+      int32_t nBoxRow = 0;
+      int32_t nTextRow = 0;
+      do {
+        for (int32_t i = 0; i < 6; ++i) {
+          if (pMessage->apwszLines[i]) {
+            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, Inv::ScreenSizeY - 25 * nBoxRow - i * 25 / 2 - 0x81, D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pMessage->apwszLines[i])) + 10, 0x10, 0, DRAW_TRANSPARENT);
+            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[i], nScreenX, Inv::ScreenSizeY + 25 * nTextRow - i * 25 / 2 - 0x73, pMessage->color, 0);
+          }
+        }
+        pMessage = pMessage->pNext;
+        ++nBoxRow;
+        --nTextRow;
+      } while (pMessage);
+    }
+
+    pMessage = ScreenPartyMessages.pHead;
+    ScreenMessage_t* pPrevMessage = nullptr;
+    const DWORD dwNow = GetTickCount();
+    while (pMessage) {
+      if (pMessage->dwMessageExpiration < dwNow) {
+        --ScreenPartyMessages.nCount;
+        ScreenMessage_t* pNext = pMessage->pNext;
+        if (ScreenPartyMessages.pHead == pMessage) {
+          ScreenPartyMessages.pHead = pNext;
+        }
+        for (int32_t j = 0; j < 6; ++j) {
+          if (pMessage->apwszLines[j]) {
+            D2_FREE_AT(pMessage->apwszLines[j], ".\\UI\\text.cpp", 0x6b3);
+          }
+        }
+        D2_FREE_AT(pMessage, ".\\UI\\text.cpp", 0x6b6);
+        if (pPrevMessage) {
+          pPrevMessage->pNext = pNext;
+        }
+        pMessage = pNext;
+      } else {
+        pPrevMessage = pMessage;
+        pMessage = pMessage->pNext;
+      }
+    }
+
+    D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
+}
+
+static bool __stdcall TEXT_FindNonOverlappingRect(int32_t nRectCount, RECT * pRect) {
     // Static local variables (originally global data)
     static uint32_t gaTextNonOverlapRects[8] = { 0x1, 0x1, 0xffffffff, 0x1, 0x1, 0xffffffff, 0xffffffff, 0xffffffff }; D2_STATIC_GUARD(gaTextNonOverlapRects, "D2Client::UI::Text::TEXT_FindNonOverlappingRect::gaTextNonOverlapRects");
     static int gnTextNonOverlapRectCount = 0x8; D2_STATIC_GUARD(gnTextNonOverlapRectCount, "D2Client::UI::Text::TEXT_FindNonOverlappingRect::gnTextNonOverlapRectCount");
 
-    int i;
-    int32_t nRemaining;
-    RECT* pCheckRect;
-    tagRECT rcIntersect2;
-    tagRECT rcCandidate;
-    int nDirIdx;
-    int nDistX;
-    TEXT_FindNonOverlappingRect_Slotmc uSlotC;
-    char bOverlaps;
-    if (nExistingRectCount >= 0x10) {
-      return 0;
+    if (nRectCount >= 16) {
+      return false;
     }
-    if (!nExistingRectCount) {
-      gnTextBoxExclusionLeft[0].left = pRect->left;
-      gnTextBoxExclusionLeft[0].top = pRect->top;
-      gnTextBoxExclusionLeft[0].right = pRect->right;
-      gnTextBoxExclusionLeft[0].bottom = pRect->bottom;
-      return 1;
+    if (!nRectCount) {
+      gnTextBoxExclusionLeft[0] = *pRect;
+      return true;
     }
 
-    BOOL bIntersects;
-    i = 0;
-    if (nExistingRectCount > 0) {
-      uSlotC.pExistingRect = gnTextBoxExclusionLeft;
-      do {
-        /* RECT * lprcSrc2 for IntersectRect */ /* RECT * lprcSrc1 for IntersectRect */ /* LPRECT lprcDst for IntersectRect */ bIntersects = IntersectRect(&rcCandidate, uSlotC.pExistingRect, pRect);
-        if (bIntersects) {
-          nDistX = 0x32;
-          do {
-            uSlotC.nDistY = 0x23;
-            do {
-              for (nDirIdx = 0; nDirIdx < gnTextNonOverlapRectCount; nDirIdx++) {
-                rcCandidate.left = pRect->left + gaTextNonOverlapRects[nDirIdx] * nDistX;
-                rcCandidate.top = pRect->top + gaTextNonOverlapRects[nDirIdx] * uSlotC.nDistY;
-                rcCandidate.right = rcCandidate.left + 400;
-                rcCandidate.bottom = rcCandidate.top + 0x118;
-                if (rcCandidate.left >= 0 && rcCandidate.right <= ui::ScreenSizeX && rcCandidate.top >= 0 && rcCandidate.bottom <= Inv::ScreenSizeY) {
-                  bOverlaps = '\0';
-                  pCheckRect = gnTextBoxExclusionLeft;
-                  nRemaining = nExistingRectCount;
-                  do {
-                    /* RECT * lprcSrc2 for IntersectRect */ /* RECT * lprcSrc1 for IntersectRect */ /* LPRECT lprcDst for IntersectRect */ bIntersects = IntersectRect(&rcIntersect2, pCheckRect, &rcCandidate);
-                    if (bIntersects) {
-                      bOverlaps = '\x01';
-                    }
-
-                    pCheckRect++;
-                    nRemaining--;
-                  } while (nRemaining);
-
-                  if (bOverlaps == '\0') {
-                    gnTextBoxExclusionLeft[nExistingRectCount].left = rcCandidate.left;
-                    gnTextBoxExclusionLeft[nExistingRectCount].top = rcCandidate.top;
-                    gnTextBoxExclusionLeft[nExistingRectCount].right = rcCandidate.right;
-                    gnTextBoxExclusionLeft[nExistingRectCount].bottom = rcCandidate.bottom;
-                    pRect->left = rcCandidate.left;
-                    pRect->top = rcCandidate.top;
-                    pRect->right = rcCandidate.right;
-                    pRect->bottom = rcCandidate.bottom;
-                    return 1;
-                  }
-                }
-              }
-
-              uSlotC.nDistY += 0x23;
-            } while (uSlotC.nDistY < 0x118);
-
-            nDistX += 0x32;
-            if (nDistX >= 400) {
-              return 0;
-            }
-          } while (true);
+    for (int32_t i = 0; i < nRectCount; ++i) {
+      {
+        RECT rcIntersect;
+        if (!IntersectRect(&rcIntersect, &gnTextBoxExclusionLeft[i], pRect)) {
+          continue;
         }
+      }
+      for (int32_t nDistX = 50; nDistX < 400; nDistX += 50) {
+        for (int32_t nDistY = 35; nDistY < 280; nDistY += 35) {
+          for (int32_t nDirIdx = 0; nDirIdx < gnTextNonOverlapRectCount; ++nDirIdx) {
+            RECT rcCandidate = *pRect;
+            rcCandidate.left += gaTextNonOverlapRects[nDirIdx] * nDistX;
+            rcCandidate.right = rcCandidate.left + 400;
+            rcCandidate.top += gaTextNonOverlapRects[nDirIdx] * nDistY;
+            rcCandidate.bottom = rcCandidate.top + 280;
+            if (rcCandidate.left < 0 || rcCandidate.right > ui::ScreenSizeX || rcCandidate.top < 0 || rcCandidate.bottom > Inv::ScreenSizeY) {
+              continue;
+            }
 
-        uSlotC.pExistingRect++;
-        i++;
-      } while (i < nExistingRectCount);
+            bool bOverlaps = false;
+            for (int32_t j = 0; j < nRectCount; ++j) {
+              RECT rcTest;
+              if (IntersectRect(&rcTest, &gnTextBoxExclusionLeft[j], &rcCandidate)) {
+                bOverlaps = true;
+              }
+            }
+            if (!bOverlaps) {
+              gnTextBoxExclusionLeft[nRectCount] = rcCandidate;
+              *pRect = rcCandidate;
+              return true;
+            }
+          }
+        }
+      }
+      return false;
     }
 
-    gnTextBoxExclusionLeft[nExistingRectCount].left = pRect->left;
-    gnTextBoxExclusionLeft[nExistingRectCount].top = pRect->top;
-    gnTextBoxExclusionLeft[nExistingRectCount].right = pRect->right;
-    gnTextBoxExclusionLeft[nExistingRectCount].bottom = pRect->bottom;
-    return 1;
+    gnTextBoxExclusionLeft[nRectCount] = *pRect;
+    return true;
 }
 
 // 1.14d mac: 000efda3
-static uint8_t TEXT_ConvertCharToWideWithLanguage(uint32_t dwUnused, char * szText, uint32_t nLanguage, uint16_t * pwszDest) {
-    uint32_t nCurLanguage;
-    if (nLanguage == 7 || nLanguage == 0xc || nLanguage == 6 || nLanguage == 9) {
-      uint16_t uVar1;
-      /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ 
-#if !defined(_WIN32) && D2_MAC_CARBON
-      MAC_ConvertTextToUnicode(szText, (char*)pwszDest, strlen(szText), 0x200, -0x80);
-#else
-      MultiByteToWideChar(0, 1, szText, 0x100, (LPWSTR)pwszDest, 0x100);
-#endif
-      nCurLanguage = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
-      if (nCurLanguage != nLanguage) {
-        if (nCurLanguage == 7) {
-          if (nLanguage == 0xc) {
-            return 1;
-          }
-        } else if (nCurLanguage == 0xc && nLanguage == 7) {
-          return 1;
-        }
-
-        uVar1 = *pwszDest;
-        if (uVar1) {
-          do {
-            if (uVar1 >= 0x80) {
-              return 0;
-            }
-
-            uVar1 = pwszDest[1];
-            pwszDest++;
-          } while (uVar1);
-
-          return 1;
-        }
-      }
-    } else {
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize((uint16_t*)pwszDest, szText, 0x100);
+static bool TEXT_ConvertCharToWideWithLanguage(uint32_t nLanguage, uint16_t * pwszDest, char * szText) {
+    if (nLanguage != 7 && nLanguage != 0xc && nLanguage != 6 && nLanguage != 9) {
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszDest, szText, 0x100);
+      return true;
     }
 
-    return 1;
+#if !defined(_WIN32) && D2_MAC_CARBON
+    MAC_ConvertTextToUnicode(szText, (char*)pwszDest, strlen(szText), 0x200, -0x80);
+#else
+    MultiByteToWideChar(0, 1, szText, 0x100, (LPWSTR)pwszDest, 0x100);
+#endif
+    const uint32_t nCurLanguage = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    if (nCurLanguage == nLanguage) {
+      return true;
+    }
+    if (nCurLanguage == 7) {
+      if (nLanguage == 0xc) {
+        return true;
+      }
+    } else if (nCurLanguage == 0xc && nLanguage == 7) {
+      return true;
+    }
+
+    for (; *pwszDest; ++pwszDest) {
+      if (*pwszDest >= 0x80) {
+        return false;
+      }
+    }
+    return true;
 }
 
 void __stdcall TEXT_FreeStaticTextBox() {
@@ -3737,7 +3632,7 @@ void __fastcall TEXT_ProcessChatMessage(MessageStrc * pMessage) {
     }
 
     pszName = pMessage->message;
-    uint8_t byMsgType = TEXT_ConvertCharToWideWithLanguage(0, pszName, (uint32_t)pMessage->language, (uint16_t*)wszMessage);
+    uint8_t byMsgType = TEXT_ConvertCharToWideWithLanguage(pMessage->language, (uint16_t*)wszMessage, pszName);
     if (!byMsgType) {
       return;
     }
@@ -6090,30 +5985,20 @@ void __stdcall TEXT_DrawQuestScrollAnimation(int32_t bDraw) {
 }; D2_STATIC_GUARD(gaTextAnimBounds, "D2Client::UI::Text::TEXT_DrawQuestScrollAnimation::gaTextAnimBounds");
     static uint32_t gaQuestScrollFrameDelay[5] = { 0x0, 0xc, 0x18, 0x24, 0x30 }; D2_STATIC_GUARD(gaQuestScrollFrameDelay, "D2Client::UI::Text::TEXT_DrawQuestScrollAnimation::gaQuestScrollFrameDelay");
 
-    DRAWMODE eDrawMode;
-    uint32_t nLineIdx;
-    uint32_t nElapsed;
-    char szImagePath[260];
-    D2GfxDataStrc sGfxData2;
-    D2GfxDataStrc sGfxData;
-    uint16_t nLineValue;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    if (!pPlayer) {
+    if (!UNIT::Player::GetPlayerUnit_UI()) {
       return;
     }
 
-    int nFrameIdx = 0;
-    memset(&sGfxData2, 0, sizeof(sGfxData2));
+    D2GfxDataStrc sGfxData;
+    memset(&sGfxData, 0, sizeof(sGfxData));
     TEXT_DrawScrollBackground();
     if (!gpQuestScrollImageBottom) {
-      szImagePath[0] = '\0';
-      memset(szImagePath + 1, 0, 0x103);
+      char szImagePath[260] = { 0 };
       sprintf(szImagePath, "%s\\%s", "DATA\\GLOBAL", "UI\\menu\\scroin2");
       gpQuestScrollImageBottom = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
     }
     if (!gpQuestScrollImageTop) {
-      szImagePath[0] = '\0';
-      memset(szImagePath + 1, 0, 0x103);
+      char szImagePath[260] = { 0 };
       sprintf(szImagePath, "%s\\%s", "DATA\\GLOBAL", "UI\\menu\\scroin3");
       gpQuestScrollImageTop = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
     }
@@ -6122,55 +6007,47 @@ void __stdcall TEXT_DrawQuestScrollAnimation(int32_t bDraw) {
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(5);
-    sGfxData2.pDC6 = gpQuestScrollImageBottom;
+    sGfxData.pDC6 = gpQuestScrollImageBottom;
     if (!gnQuestScrollAnimFrame) {
       gnQuestScrollAnimFrame = GetTickCount();
       gnQuestScrollAnimMaxFrame = 0;
-      nFrameIdx = 0;
-    } else {
-      DWORD dwTick;
-      dwTick = GetTickCount();
-      if (gnQuestScrollAnimFrame + 0x32 < dwTick) {
-        gnQuestScrollAnimFrame = GetTickCount();
-        gnQuestScrollAnimMaxFrame++;
-        nFrameIdx = 0;
-      }
+    } else if (gnQuestScrollAnimFrame + 50 < GetTickCount()) {
+      gnQuestScrollAnimFrame = GetTickCount();
+      ++gnQuestScrollAnimMaxFrame;
     }
 
-    do {
+    for (int32_t nFrameIdx = 0; nFrameIdx < 5; ++nFrameIdx) {
       if (gnQuestScrollAnimMaxFrame > gaQuestScrollFrameDelay[nFrameIdx]) {
-        nElapsed = gnQuestScrollAnimMaxFrame - gaQuestScrollFrameDelay[nFrameIdx];
-        eDrawMode = DRAW_SOLID;
-        sGfxData2.nFrameNumber = nFrameIdx;
+        int32_t nElapsed = gnQuestScrollAnimMaxFrame - gaQuestScrollFrameDelay[nFrameIdx];
+        sGfxData.nFrameNumber = nFrameIdx;
+        DRAWMODE eDrawMode = DRAW_SOLID;
         if (nElapsed == 1) {
           Sound::SOUND_PlaySound(SOUND_AKARA_ACT1_Q4_EARLY_SCROLL, nullptr, 0, 0, 0);
+        }
+        if (nElapsed < 5) {
           eDrawMode = DRAW_VERYTRANSPARENT;
-        } else if ((int)nElapsed < 5) {
-          eDrawMode = DRAW_VERYTRANSPARENT;
-        } else if ((int)nElapsed < 10) {
+        } else if (nElapsed < 10) {
           eDrawMode = DRAW_TRANSPARENT;
-        } else if ((int)nElapsed < 0xf) {
+        } else if (nElapsed < 15) {
           eDrawMode = DRAW_LESSTRANSPARENT;
         }
 
-        nLineValue = gnQuestScrollLine[nFrameIdx];
+        uint16_t nLineValue = gnQuestScrollLine[nFrameIdx];
         if (nLineValue < 6) {
           if (nLineValue >= 5) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1673);
             exit(-1);
           }
 
-          nLineIdx = (uint32_t)nLineValue;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData2, gaTextDrawAnimPos[nLineIdx * 2] + Inv::gnPanelOffsetX, gaTextDrawAnimPos[nLineIdx * 2 + 1] - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
-          memset(&sGfxData, 0, sizeof(sGfxData));
-          sGfxData.pDC6 = gpQuestScrollImageTop;
-          sGfxData.nFrameNumber = (int)nElapsed >= 0x15 ? 0 : nElapsed;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaTextAnimBounds[nLineIdx * 2] + Inv::gnPanelOffsetX, gaTextAnimBounds[nLineIdx * 2 + 1] - Inv::gnPanelOffsetY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaTextDrawAnimPos[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextDrawAnimPos[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
+          D2GfxDataStrc sOverlay;
+          memset(&sOverlay, 0, sizeof(sOverlay));
+          sOverlay.pDC6 = gpQuestScrollImageTop;
+          sOverlay.nFrameNumber = nElapsed >= 21 ? 0 : nElapsed;
+          D2gfx::D2GFX::D2GFX_DrawImage(&sOverlay, gaTextAnimBounds[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextAnimBounds[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
       }
-
-      nFrameIdx++;
-    } while (nFrameIdx < 5);
+    }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
@@ -6758,190 +6635,160 @@ int __stdcall TEXT_HandleEscapeKey() {
 }
 
 // 1.14d mac: 000efb06
-static void __stdcall TEXT_DrawUnitOverheadText(D2HoverTextStrc * pHoverText, int * pScreenPos, D2UnitStrc * pUnit, uint16_t * wszText) {
-    RECT rcBox;
-    uint32_t nExpireFrame = D2Common::Chat::GetExpireFrame(pHoverText);
-    if (gnTextOverheadCounter > nExpireFrame) {
+static void __stdcall TEXT_DrawUnitOverheadText(uint16_t * wszText, D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText, int * pScreenPos) {
+    if (gnTextOverheadCounter > D2Common::Chat::GetExpireFrame(pHoverText)) {
       D2Common::Chat::Free(nullptr, pHoverText);
       if (pUnit) {
-        pUnit->pHoverText = 0;
+        pUnit->pHoverText = nullptr;
       }
     }
 
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    D2TextBoxStrc* pMemoryToFree = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
-    D2TextLineStrc* pWrappedText = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszText, &pMemoryToFree->nLineCount, 0xb4);
-    pMemoryToFree->pLineList = pWrappedText;
-    TEXT_RecalcTextBoxDimensions(pMemoryToFree);
-    uint16_t nBoxWidth = pMemoryToFree->nWidth;
-    pScreenPos[1] += -0x32;
-    *pScreenPos -= (uint32_t)(nBoxWidth >> 1);
-    rcBox.top = pScreenPos[1] + pMemoryToFree->nLineCount * -0xf - 3;
-    pScreenPos[1] = rcBox.top;
-    rcBox.left = *pScreenPos;
-    rcBox.bottom = (uint32_t)pMemoryToFree->nHeight + pScreenPos[1];
-    rcBox.right = (uint32_t)pMemoryToFree->nWidth + rcBox.left;
-    if (gbTextOverheadActive < 0x10) {
-      uint8_t bVar1;
-      bVar1 = TEXT_FindNonOverlappingRect(gbTextOverheadActive, &rcBox, gbTextOverheadActive);
-      if (!bVar1) {
-        TEXT_FreeTextLineList(pMemoryToFree->pLineList);
-        D2_FREE_AT(pMemoryToFree, ".\\UI\\text.cpp", 0x68e);
-        return;
-      }
+    D2TextBoxStrc* pTextBox = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
+    pTextBox->pLineList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszText, &pTextBox->nLineCount, 0xb4);
+    TEXT_RecalcTextBoxDimensions(pTextBox);
+    pScreenPos[0] -= pTextBox->nWidth >> 1;
+    pScreenPos[1] -= 50;
+    pScreenPos[1] = pScreenPos[1] - pTextBox->nLineCount * 15 - 3;
+
+    RECT rcBox;
+    rcBox.top = pScreenPos[1];
+    rcBox.left = pScreenPos[0];
+    rcBox.bottom = pTextBox->nHeight + pScreenPos[1];
+    rcBox.right = pTextBox->nWidth + pScreenPos[0];
+    if (gbTextOverheadActive < 16 && !TEXT_FindNonOverlappingRect(gbTextOverheadActive, &rcBox)) {
+      TEXT_FreeTextLineList(pTextBox->pLineList);
+      D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+      return;
     }
 
-    gbTextOverheadActive++;
-    TEXT_DrawTextBoxWithBorderCheck(pMemoryToFree, (int*)&rcBox.left);
-    TEXT_FreeTextLineList(pMemoryToFree->pLineList);
-    D2_FREE_AT(pMemoryToFree, ".\\UI\\text.cpp", 0x68e);
+    ++gbTextOverheadActive;
+    TEXT_DrawTextBoxWithBorderCheck(pTextBox, (int*)&rcBox.left);
+    TEXT_FreeTextLineList(pTextBox->pLineList);
+    D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
 }
 
 // 1.14d mac: 000ef8ce
 void __fastcall TEXT_DrawMonsterHoverText(D2UnitStrc * pUnit) {
-    uint32_t nBorderType;
-    int nXOffset;
-    long int nStringId;
-    uint16_t* wszString;
-    size_t nSizeMaybe;
-    uint32_t nConvertedLen;
-    uint16_t wszConverted[256];
-    uint16_t wszLocaleString[200];
-    char szMessage[260];
-    POINT ptScreenPos2;
-    uint8_t bConverted;
-    uint8_t byLanguageCode;
     if (!pUnit) {
       return;
     }
 
-    D2HoverTextStrc* pHover;
-    pHover = pUnit->pHoverText;
+    D2HoverTextStrc* pHover = pUnit->pHoverText;
     if (!pHover) {
       return;
     }
 
-    D2Common::Units::GetScreenCoords(pUnit, &ptScreenPos2);
-    ptScreenPos2.x -= lprcTextOverheadRect.left;
-    ptScreenPos2.y += -0x1e - lprcTextOverheadRect.top;
-    nBorderType = Path::DRAW_GetTypeOfBorder();
-    switch (nBorderType) {
+    POINT ptScreenPos;
+    D2Common::Units::GetScreenCoords(pUnit, &ptScreenPos);
+    ptScreenPos.y += -30 - lprcTextOverheadRect.top;
+    ptScreenPos.x -= lprcTextOverheadRect.left;
+    switch (Path::DRAW_GetTypeOfBorder()) {
       case 1:
-        {
-          nXOffset = -(ui::ScreenSizeX / 4);
-          break;
-        }
-      case 3:
-        {
-          return;
-        }
-      default:
-        {
-          goto draw_if_on_screen;
-        }
+        ptScreenPos.x -= ui::ScreenSizeX / 4;
+        break;
       case 2:
-        {
-          nXOffset = ui::ScreenSizeX / 4;
-          break;
-        }
+        ptScreenPos.x += ui::ScreenSizeX / 4;
+        break;
+      case 3:
+        return;
     }
 
-    ptScreenPos2.x += nXOffset;
-    draw_if_on_screen:
-    if (ptScreenPos2.y > 0 && ptScreenPos2.y < Inv::ScreenSizeY && ptScreenPos2.x > -100 && ptScreenPos2.x < ui::ScreenSizeX + 100) {
-      D2Common::Chat::TEXT_CopyHoverMessageString(pHover, szMessage);
-      if (szMessage[0] == -1 && szMessage[1] == -1 && ((nStringId = atoi(szMessage + 2) , nStringId >= 0x42d && nStringId <= 0x50f) || nStringId >= 0x5587 && nStringId <= 0x5615 || nStringId == 0x2aa4 || nStringId == 0x5586)) {
-        wszString = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nStringId);
+    if (ptScreenPos.y <= 0 || ptScreenPos.y >= Inv::ScreenSizeY) {
+      return;
+    }
+    if (ptScreenPos.x <= -100 || ptScreenPos.x >= ui::ScreenSizeX + 100) {
+      return;
+    }
+
+    char szMessage[260];
+    D2Common::Chat::TEXT_CopyHoverMessageString(pHover, szMessage);
+    if (szMessage[0] == -1 && szMessage[1] == -1) {
+      const int32_t nStringId = atoi(&szMessage[2]);
+      if (nStringId >= 0x42d && nStringId <= 0x50f || nStringId >= 0x5587 && nStringId <= 0x5615 || nStringId == 0x2aa4 || nStringId == 0x5586) {
+        uint16_t* wszString = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
         if (wszString) {
+          uint16_t wszLocaleString[200];
           Fog::File::CONTAINER_InitializeBuffer(wszLocaleString, 2, 200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          memset(wszLocaleString, 0, 400);
-          nSizeMaybe = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
-          if ((int)nSizeMaybe >= 200) {
-            nSizeMaybe = 199;
+          memset(wszLocaleString, 0, sizeof(wszLocaleString));
+          int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
+          if (nLength >= 200) {
+            nLength = 199;
           }
 
-          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLocaleString, wszString, nSizeMaybe);
-          TEXT_DrawUnitOverheadText(pHover, (int*)&ptScreenPos2.x, pUnit, wszLocaleString);
+          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLocaleString, wszString, nLength);
+          TEXT_DrawUnitOverheadText(wszLocaleString, pUnit, pHover, (int*)&ptScreenPos.x);
           return;
         }
       }
-
-      Fog::File::CONTAINER_InitializeBuffer(wszConverted, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      byLanguageCode = D2Common::Chat::GetLanguageCode(pHover);
-      bConverted = TEXT_ConvertCharToWideWithLanguage(nConvertedLen, szMessage, (uint32_t)byLanguageCode, (uint16_t*)wszConverted);
-      if (bConverted) {
-        wszConverted[0xff] = L'\0';
-        TEXT_DrawUnitOverheadText(pHover, (int*)&ptScreenPos2.x, pUnit, wszConverted);
-      }
     }
+
+    uint16_t wszConverted[256];
+    Fog::File::CONTAINER_InitializeBuffer(wszConverted, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+    if (!TEXT_ConvertCharToWideWithLanguage(D2Common::Chat::GetLanguageCode(pHover), wszConverted, szMessage)) {
+      return;
+    }
+
+    wszConverted[0xff] = L'\0';
+    TEXT_DrawUnitOverheadText(wszConverted, pUnit, pHover, (int*)&ptScreenPos.x);
 }
 
 // 1.14d mac: 000efe06
 void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc * pUnit) {
-    uint32_t nBorderType;
-    int nXOffset;
-    long int nStringId;
-    uint16_t* wszString;
-    size_t nSizeMaybe;
-    char szMessage[256];
-    uint16_t wszLocaleString[200];
-    POINT ptScreenPos;
     if (!pUnit) {
       return;
     }
 
-    D2HoverTextStrc* pHoverText;
-    pHoverText = pUnit->pHoverText;
+    D2HoverTextStrc* pHoverText = pUnit->pHoverText;
     if (!pHoverText) {
       return;
     }
 
+    POINT ptScreenPos;
     D2Common::Units::GetScreenCoords(pUnit, &ptScreenPos);
-    ptScreenPos.x -= lprcTextOverheadRect.left;
     ptScreenPos.y += -10 - lprcTextOverheadRect.top;
-    nBorderType = Path::DRAW_GetTypeOfBorder();
-    switch (nBorderType) {
+    ptScreenPos.x -= lprcTextOverheadRect.left;
+    switch (Path::DRAW_GetTypeOfBorder()) {
       case 1:
-        {
-          nXOffset = -(ui::ScreenSizeX / 4);
-          break;
-        }
-      case 3:
-        {
-          return;
-        }
-      default:
-        {
-          goto draw_if_on_screen;
-        }
+        ptScreenPos.x -= ui::ScreenSizeX / 4;
+        break;
       case 2:
-        {
-          nXOffset = ui::ScreenSizeX / 4;
-          break;
-        }
+        ptScreenPos.x += ui::ScreenSizeX / 4;
+        break;
+      case 3:
+        return;
     }
 
-    ptScreenPos.x += nXOffset;
-    draw_if_on_screen:
-    if (ptScreenPos.y > 0 && ptScreenPos.y < Inv::ScreenSizeY && ptScreenPos.x > -100 && ptScreenPos.x < ui::ScreenSizeX + 100) {
-      D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, szMessage);
-      nStringId = atoi(szMessage);
-      if (nStringId >= 0x1 && nStringId <= 0xfffe) {
-        wszString = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nStringId);
-        if (wszString) {
-          Fog::File::CONTAINER_InitializeBuffer(wszLocaleString, 2, 200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          memset(wszLocaleString, 0, 400);
-          nSizeMaybe = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
-          if ((int)nSizeMaybe >= 200) {
-            nSizeMaybe = 199;
-          }
-
-          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLocaleString, wszString, nSizeMaybe);
-          TEXT_DrawUnitOverheadText(pHoverText, (int*)&ptScreenPos.x, pUnit, wszLocaleString);
-        }
-      }
+    if (ptScreenPos.y <= 0 || ptScreenPos.y >= Inv::ScreenSizeY) {
+      return;
     }
+    if (ptScreenPos.x <= -100 || ptScreenPos.x >= ui::ScreenSizeX + 100) {
+      return;
+    }
+
+    char szMessage[256];
+    D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, szMessage);
+    const int32_t nStringId = atoi(szMessage);
+    if (nStringId < 1 || nStringId > 0xfffe) {
+      return;
+    }
+
+    uint16_t* wszString = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+    if (!wszString) {
+      return;
+    }
+
+    uint16_t wszLocaleString[200];
+    Fog::File::CONTAINER_InitializeBuffer(wszLocaleString, 2, 200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+    memset(wszLocaleString, 0, sizeof(wszLocaleString));
+    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
+    if (nLength >= 200) {
+      nLength = 199;
+    }
+
+    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLocaleString, wszString, nLength);
+    TEXT_DrawUnitOverheadText(wszLocaleString, pUnit, pHoverText, (int*)&ptScreenPos.x);
 }
 
 // 1.14d mac: 000effb9
@@ -6968,7 +6815,7 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
       gnTextBoxExclusionLeft[0].bottom = gnScrollingTextBoxTopY + 0x70;
     }
 
-    gbTextOverheadActive = (uint32_t)(gbTextScrollBoxActive == 1);
+    gbTextOverheadActive = gbTextScrollBoxActive == 1;
     UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)TEXT_DrawMonsterHoverText);
     UNIT::CUnit::CUNIT_IterateMissilesWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
     UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);

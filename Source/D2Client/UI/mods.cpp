@@ -18,6 +18,7 @@
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Client/UI/SkillDesc.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -979,42 +980,24 @@ static int32_t __stdcall SKILLDESC_CalcStatGroupValue(int32_t nStatValue, D2Item
 }
 
 BOOL __stdcall SKILLDESC_CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
-    int nIterStatValue;
-    int32_t nCalcGroupValue;
     if (!pItemStatCostTxt->dgrp) {
       return 0;
     }
 
-    int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize - 1;
-    if (nStatId < 0) {
-      return 1;
-    }
-
-    int nStatCostByteOffset = nStatId * 0x144;
-    D2DataTableTxtStrc* pDataTableLocal = D2Common::ITEMS::Items::sgptDataTable;
-    do {
-      D2ItemStatCostTxt* pStatCostEntry;
-      if (nStatId >= pDataTableLocal->nTxtItemStatCostSize) {
-        return 0;
-      }
-
-      pStatCostEntry = (D2ItemStatCostTxt*)(pDataTableLocal->pTxtItemStatCost->saveBits + (nStatCostByteOffset - 0x19));
+    for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize - 1; nStatId >= 0; --nStatId) {
+      D2ItemStatCostTxt* pStatCostEntry = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
       if (!pStatCostEntry) {
         return 0;
       }
+
       if (pItemStatCostTxt->dgrp == pStatCostEntry->dgrp) {
-        *pbIsFirstInGroup = (uint32_t)(nStatId == eUnitStat);
-        nIterStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, nStatId, 0);
-        nCalcGroupValue = SKILLDESC_CalcStatGroupValue(nIterStatValue, pStatCostEntry, pUnit, nStatId);
-        pDataTableLocal = D2Common::ITEMS::Items::sgptDataTable;
-        if (nGroupValue != nCalcGroupValue) {
+        *pbIsFirstInGroup = nStatId == eUnitStat;
+        const int32_t nStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, nStatId, 0);
+        if (nGroupValue != SKILLDESC_CalcStatGroupValue(nStatValue, pStatCostEntry, pUnit, nStatId)) {
           return 0;
         }
       }
-
-      nStatId -= UNITSTAT_energy;
-      nStatCostByteOffset += -0x144;
-    } while (nStatId >= 0);
+    }
 
     return 1;
 }
@@ -2033,55 +2016,50 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 
 // 1.14d mac: 000c210d
 void __fastcall SKILLDESC_AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
-    uint16_t* wszNewline;
-    uint16_t* wszComma;
-    int nInitCount;
-    uint16_t* pInitDst;
     uint16_t wszStatBuffer[1024];
-    for (nInitCount = 0; nInitCount < 0x400; nInitCount++) {
-      wszStatBuffer[nInitCount] = L'\0';
+    for (size_t i = 0; i < _countof(wszStatBuffer); ++i) {
+      wszStatBuffer[i] = 0;
     }
 
-    wszStatBuffer[0] = L'\0';
-    SKILLDESC_BuildStatBuffDesc(pUnit, wszStatBuffer, 0x400, 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
-    if (wszPrefixText) {
-      int32_t nStatBufferLen;
-      nStatBufferLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszStatBuffer);
-      if (nStatBufferLen) {
-        nInitCount = nStatBufferLen - 2;
-        if (nInitCount > 0) {
-          while (wszStatBuffer[nInitCount] != L'\n') {
-            nInitCount--;
-            if (nInitCount <= 0) {
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
-              return;
-            }
-          }
+    wszStatBuffer[0] = 0;
+    SKILLDESC_BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
+    if (!wszPrefixText) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+      return;
+    }
 
-          if (nInitCount > 0) {
-            /* \n */ wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-            /* , */ wszComma = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
-            wszStatBuffer[nInitCount] = L'\0';
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
-            if (wszStatBuffer[nStatBufferLen - 1] == L'\n') {
-              wszStatBuffer[nStatBufferLen - 1] = L'\0';
-            }
+    const int32_t nStatBufferLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszStatBuffer);
+    if (!nStatBufferLen) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+      return;
+    }
 
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer + (nInitCount + 1));
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszComma);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
-            return;
-          }
-        }
-
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
+    int32_t nLineBreak = nStatBufferLen - 2;
+    while (nLineBreak > 0) {
+      if (wszStatBuffer[nLineBreak] == L'\n') {
+        break;
       }
+      --nLineBreak;
     }
 
+    if (nLineBreak <= 0) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+      return;
+    }
+
+    uint16_t* wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    uint16_t* wszComma = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+    wszStatBuffer[nLineBreak] = 0;
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
+    if (wszStatBuffer[nStatBufferLen - 1] == L'\n') {
+      wszStatBuffer[nStatBufferLen - 1] = 0;
+    }
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, &wszStatBuffer[nLineBreak + 1]);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszComma);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
 }
 
 // 1.14d mac: 000c4f44
