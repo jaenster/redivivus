@@ -407,15 +407,15 @@ static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
     }
 
     if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
-      pTexInfo->fScale0 = 0.0;
-      pTexInfo->fTexS0 = (float)pTexInfo->nWidth / (float)pTexInfo->nTexWidth;
-      pTexInfo->fTexT0 = 1.0 - (float)pTexInfo->nHeight / (float)pTexInfo->nTexHeight;
-      pTexInfo->fTexS1 = 1.0;
+      pTexInfo->fS0 = 0.0;
+      pTexInfo->fS1 = (float)pTexInfo->nWidth / (float)pTexInfo->nTexWidth;
+      pTexInfo->fT0 = 1.0 - (float)pTexInfo->nHeight / (float)pTexInfo->nTexHeight;
+      pTexInfo->fT1 = 1.0;
     } else {
-      pTexInfo->fScale0 = 0.0;
-      pTexInfo->fTexS0 = 1.0;
-      pTexInfo->fTexS1 = 1.0;
-      pTexInfo->fTexT0 = 0.0;
+      pTexInfo->fS0 = 0.0;
+      pTexInfo->fS1 = 1.0;
+      pTexInfo->fT1 = 1.0;
+      pTexInfo->fT0 = 0.0;
     }
 
     pTexInfo->nTexArea = pTexInfo->nTexHeight * pTexInfo->nTexWidth;
@@ -546,10 +546,10 @@ static void __stdcall RENDERER_GLIDE_DrawShadowQuad(int32_t nPosX, int32_t nPosY
     int nDimIndex = pTexInfo->nAspect + 3;
     int nTexWidth = gaPerspectiveImageSizeTable[nDimIndex].nWidth;
     int nTexHeight = gaPerspectiveImageSizeTable[nDimIndex].nHeight;
-    float fTexS0 = pTexInfo->fScale0 * nTexWidth;
-    float fTexS1 = pTexInfo->fTexS0 * nTexWidth;
-    float fTexT0 = pTexInfo->fTexT0 * nTexHeight;
-    float fTexT1 = pTexInfo->fTexS1 * nTexHeight;
+    float fTexS0 = pTexInfo->fS0 * nTexWidth;
+    float fTexS1 = pTexInfo->fS1 * nTexWidth;
+    float fTexT0 = pTexInfo->fT0 * nTexHeight;
+    float fTexT1 = pTexInfo->fT1 * nTexHeight;
 
     BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
     int nWidth;
@@ -625,10 +625,10 @@ static void __stdcall RENDERER_GLIDE_DrawPalettedQuad(int32_t nPosX, int32_t nPo
     int nDimIndex = pGlideQuad->nAspect + 3;
     int nTexWidth = gaPerspectiveImageSizeTable[nDimIndex].nWidth;
     int nTexHeight = gaPerspectiveImageSizeTable[nDimIndex].nHeight;
-    float fTexS0 = pGlideQuad->fScale0 * nTexWidth;
-    float fTexS1 = pGlideQuad->fTexS0 * nTexWidth;
-    float fTexT0 = pGlideQuad->fTexT0 * nTexHeight;
-    float fTexT1 = pGlideQuad->fTexS1 * nTexHeight;
+    float fTexS0 = pGlideQuad->fS0 * nTexWidth;
+    float fTexS1 = pGlideQuad->fS1 * nTexWidth;
+    float fTexT0 = pGlideQuad->fT0 * nTexHeight;
+    float fTexT1 = pGlideQuad->fT1 * nTexHeight;
 
     BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
     int nWidth;
@@ -735,10 +735,10 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
     }
 
     RENDERER_GLIDE_CalculateTextureSize(&textureSize);
-    float fTexS0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth * textureSize.fScale0;
-    float fTexT1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth * textureSize.fTexS0;
-    float fTexT0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight * textureSize.fTexT0;
-    float fTexS1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight * textureSize.fTexS1;
+    float fTexS0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth * textureSize.fS0;
+    float fTexT1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth * textureSize.fS1;
+    float fTexT0Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight * textureSize.fT0;
+    float fTexS1Scaled = (float)gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight * textureSize.fT1;
     BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
     if (!bPerspectiveEnabled) {
       textureSize.nTexWidth = textureSize.nWidth;
@@ -890,20 +890,20 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int3
     if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
         if (nSkipLines) {
             nPosY -= nSkipLines;
-            texInfo.fTexT0 += (texInfo.nHeight - nSkipLines - nDrawLines) * fRowScale;
-            texInfo.fTexS1 -= nSkipLines * fRowScale;
+            texInfo.fT0 += (texInfo.nHeight - nSkipLines - nDrawLines) * fRowScale;
+            texInfo.fT1 -= nSkipLines * fRowScale;
         } else {
-            texInfo.fTexT0 += (texInfo.nHeight - nDrawLines) * fRowScale;
+            texInfo.fT0 += (texInfo.nHeight - nDrawLines) * fRowScale;
         }
         texInfo.nHeight = nDrawLines;
     } else {
         if (nSkipLines) {
             nPosY -= nSkipLines;
             uint32_t nRestLines = texInfo.nTexHeight - nSkipLines;
-            texInfo.fTexT0 = (nRestLines - nDrawLines) * fRowScale;
-            texInfo.fTexS1 = nRestLines * fRowScale;
+            texInfo.fT0 = (nRestLines - nDrawLines) * fRowScale;
+            texInfo.fT1 = nRestLines * fRowScale;
         } else {
-            texInfo.fTexT0 = (texInfo.nTexHeight - nDrawLines) * fRowScale;
+            texInfo.fT0 = (texInfo.nTexHeight - nDrawLines) * fRowScale;
         }
         texInfo.nTexHeight = nDrawLines;
     }
@@ -911,127 +911,122 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int3
     RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
 }
 
-static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * nScreenX, int32_t nScreenY, int32_t nPosY, uint32_t * pnClipBounds, D2RenderClipOutStrc * pnOutRect) {
-    int nScreenBottom = nScreenY + nScreenX->nLeft;
-    int nSpriteWidth = nScreenX->nWidth;
-    int nScreenRight = nPosY + nScreenX->nTop;
-    int nSpriteHeightTmp = nScreenX->nHeight;
-    pnOutRect->nDrawHeight = nSpriteHeightTmp;
-    pnOutRect->nSkipLeft = 0;
-    pnOutRect->nDrawWidth = nSpriteWidth;
-    pnOutRect->nSkipTop = 0;
-    uint32_t nClipLeft = (int)*pnClipBounds <= 0 ? 0 : *pnClipBounds;
-    uint32_t nClampedRight = RENDERER_nWindowWidth;
-    if ((int)pnClipBounds[1] < RENDERER_nWindowWidth) {
-      nClampedRight = pnClipBounds[1];
-    }
-    if (!((int)nClipLeft <= (int)nClampedRight && nScreenBottom < (int)nClampedRight && nSpriteWidth + nScreenBottom >= (int)nClipLeft)) {
-      return 1;
+// The crop rectangle DrawClippedImage receives from D2gfx.
+struct D2GlideCropRectStrc {
+    /* 0x00 */ int32_t nLeft;
+    /* 0x04 */ int32_t nRight;
+    /* 0x08 */ int32_t nTop;
+    /* 0x0C */ int32_t nBottom;
+};
+
+static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GlideCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
+    nPosX += pTexInfo->nLeft;
+    int nWidth = pTexInfo->nWidth;
+    int nHeight = pTexInfo->nHeight;
+    nPosY += pTexInfo->nTop;
+
+    pClip->nSkipLeft = 0;
+    pClip->nDrawWidth = nWidth;
+    pClip->nSkipTop = 0;
+    pClip->nDrawHeight = nHeight;
+
+    int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
+    int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
+    if (nLeft > nRight || nPosX >= nRight || nPosX + nWidth < nLeft) {
+        return TRUE;
     }
 
-    uint32_t nClipTop = (int)(pnClipBounds[2] + 2) <= 0 ? 0 : pnClipBounds[2] + 2;
-    uint32_t nClampedBottom = RENDERER_nWindowHeight;
-    if ((int)pnClipBounds[3] < RENDERER_nWindowHeight) {
-      nClampedBottom = pnClipBounds[3];
-    }
-    if (!((int)nClipTop <= (int)nClampedBottom && nScreenRight >= (int)nClipTop && nScreenRight - nSpriteHeightTmp <= (int)nClampedBottom)) {
-      return 1;
-    }
-    if (!(nScreenBottom < (int)nClipLeft)) {
-      pnOutRect->nSkipLeft = 0;
-    } else {
-      pnOutRect->nSkipLeft = nClipLeft - nScreenBottom;
-    }
-    if (nSpriteWidth + nScreenBottom < (int)nClampedRight) {
-      pnOutRect->nDrawWidth = nSpriteWidth - pnOutRect->nSkipLeft;
-    } else {
-      pnOutRect->nDrawWidth = nClampedRight - pnOutRect->nSkipLeft - nScreenBottom;
-    }
-    if (!(nScreenRight > (int)nClampedBottom)) {
-      pnOutRect->nSkipTop = 0;
-    } else {
-      pnOutRect->nSkipTop = nScreenRight - nClampedBottom - 1;
-    }
-    if (!(nScreenRight - nSpriteHeightTmp < (int)nClipTop)) {
-      pnOutRect->nDrawHeight = nSpriteHeightTmp - pnOutRect->nSkipTop;
-    } else {
-      pnOutRect->nDrawHeight = nScreenRight - pnOutRect->nSkipTop - nClipTop + 1;
-    }
-    if (!(pnOutRect->nDrawHeight > 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x424);
-      exit(-1);
+    int nTop = pCropRect->nTop + 2 > 0 ? pCropRect->nTop + 2 : 0;
+    int nBottom = pCropRect->nBottom < RENDERER_nWindowHeight ? pCropRect->nBottom : RENDERER_nWindowHeight;
+    if (nTop > nBottom || nPosY < nTop || nPosY - nHeight > nBottom) {
+        return TRUE;
     }
 
-    return 0;
-    return 1;
+    if (nPosX >= nLeft) {
+        pClip->nSkipLeft = 0;
+    } else {
+        pClip->nSkipLeft = nLeft - nPosX;
+    }
+
+    if (nPosX + nWidth < nRight) {
+        pClip->nDrawWidth = nWidth - pClip->nSkipLeft;
+    } else {
+        pClip->nDrawWidth = nRight - pClip->nSkipLeft - nPosX;
+    }
+
+    if (nPosY <= nBottom) {
+        pClip->nSkipTop = 0;
+    } else {
+        pClip->nSkipTop = nPosY - nBottom - 1;
+    }
+
+    if (nPosY - nHeight >= nTop) {
+        pClip->nDrawHeight = nHeight - pClip->nSkipTop;
+    } else {
+        pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
+    }
+
+    if (pClip->nDrawHeight <= 0) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x424);
+        exit(-1);
+    }
+    return FALSE;
 }
 
 void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, void * pCropRect, int32_t nDrawMode) {
-    GlideTexInfoStrc texSizeBuf;
-    D2RenderClipOutStrc sClip;
     RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    int nTmp = RENDERER_GLIDE_GetSpriteMetadata(pData, &texSizeBuf);
-    if (!nTmp) {
-      return;
+    GlideTexInfoStrc texInfo;
+    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+        return;
+    }
+    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
+    if (!RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texInfo)) {
+        return;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    int32_t nClipResult = RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texSizeBuf);
-    if (!nClipResult) {
-      return;
+    D2RenderClipOutStrc sClip;
+    if (RENDERER_GLIDE_CalculateClipRect(&texInfo, nPosY, (const D2GlideCropRectStrc*)pCropRect, nPosX, &sClip)) {
+        return;
     }
 
-    BOOL bPerspective = RENDERER_GLIDE_CalculateClipRect(&texSizeBuf, nPosX, nPosY, (uint32_t*)pCropRect, &sClip);
-    if (bPerspective) {
-      return;
-    }
-
-    float fInvSpriteHeight = 1.0 / (float)texSizeBuf.nTexHeight;
-    float fInvTexWidth = 1.0 / (float)texSizeBuf.nTexWidth;
-    bPerspective = RENDERER_GLIDE_IsPerspectiveEnabled();
-    if (!bPerspective) {
-      if (sClip.nSkipTop) {
-        nPosY -= sClip.nSkipTop;
-        nTmp = texSizeBuf.nHeight - sClip.nDrawHeight - sClip.nSkipTop;
-        texSizeBuf.fTexS1 -= (float)sClip.nSkipTop * fInvSpriteHeight;
-      } else {
-        nTmp = texSizeBuf.nHeight - sClip.nDrawHeight;
-      }
-
-      texSizeBuf.fTexT0 += fInvSpriteHeight * (float)nTmp;
-      texSizeBuf.nHeight = sClip.nDrawHeight;
-      if (sClip.nSkipLeft) {
-        nPosX += sClip.nSkipLeft;
-        texSizeBuf.fScale0 = fInvTexWidth * (float)sClip.nSkipLeft;
-        texSizeBuf.nWidth = sClip.nDrawWidth;
-        texSizeBuf.fTexS0 = fInvTexWidth * (float)(sClip.nDrawWidth + sClip.nSkipLeft);
-      } else {
-        texSizeBuf.nWidth = sClip.nDrawWidth;
-        texSizeBuf.fTexS0 = (float)sClip.nDrawWidth * fInvTexWidth;
-      }
+    float fRowScale = 1.0f / texInfo.nTexHeight;
+    float fColumnScale = 1.0f / texInfo.nTexWidth;
+    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
+        if (sClip.nSkipTop) {
+            nPosY -= sClip.nSkipTop;
+            texInfo.fT0 += (texInfo.nHeight - sClip.nDrawHeight - sClip.nSkipTop) * fRowScale;
+            texInfo.fT1 -= sClip.nSkipTop * fRowScale;
+        } else {
+            texInfo.fT0 += (texInfo.nHeight - sClip.nDrawHeight) * fRowScale;
+        }
+        texInfo.nHeight = sClip.nDrawHeight;
+        if (sClip.nSkipLeft) {
+            nPosX += sClip.nSkipLeft;
+            texInfo.fS0 = sClip.nSkipLeft * fColumnScale;
+            texInfo.fS1 = (sClip.nDrawWidth + sClip.nSkipLeft) * fColumnScale;
+        } else {
+            texInfo.fS1 = sClip.nDrawWidth * fColumnScale;
+        }
+        texInfo.nWidth = sClip.nDrawWidth;
     } else {
-      if (sClip.nSkipTop) {
-        nTmp = texSizeBuf.nTexHeight - sClip.nDrawHeight - sClip.nSkipTop;
-        nPosY -= sClip.nSkipTop;
-        texSizeBuf.fTexS1 = fInvSpriteHeight * (float)(texSizeBuf.nTexHeight - sClip.nSkipTop);
-      } else {
-        nTmp = texSizeBuf.nTexHeight - sClip.nDrawHeight;
-      }
-
-      texSizeBuf.fTexT0 = fInvSpriteHeight * (float)nTmp;
-      texSizeBuf.nTexHeight = sClip.nDrawHeight;
-      nTmp = sClip.nDrawWidth;
-      if (sClip.nSkipLeft) {
-        nPosX += sClip.nSkipLeft;
-        texSizeBuf.fScale0 = fInvTexWidth * (float)sClip.nSkipLeft;
-        nTmp = sClip.nDrawWidth + sClip.nSkipLeft;
-      }
-
-      texSizeBuf.fTexS0 = fInvTexWidth * (float)nTmp;
-      texSizeBuf.nTexWidth = sClip.nDrawWidth;
+        if (sClip.nSkipTop) {
+            nPosY -= sClip.nSkipTop;
+            texInfo.fT0 = (texInfo.nTexHeight - sClip.nDrawHeight - sClip.nSkipTop) * fRowScale;
+            texInfo.fT1 = (texInfo.nTexHeight - sClip.nSkipTop) * fRowScale;
+        } else {
+            texInfo.fT0 = (texInfo.nTexHeight - sClip.nDrawHeight) * fRowScale;
+        }
+        texInfo.nTexHeight = sClip.nDrawHeight;
+        if (sClip.nSkipLeft) {
+            nPosX += sClip.nSkipLeft;
+            texInfo.fS0 = sClip.nSkipLeft * fColumnScale;
+            texInfo.fS1 = (sClip.nDrawWidth + sClip.nSkipLeft) * fColumnScale;
+        } else {
+            texInfo.fS1 = sClip.nDrawWidth * fColumnScale;
+        }
+        texInfo.nTexWidth = sClip.nDrawWidth;
     }
-
-    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texSizeBuf, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
 }
 
 void __fastcall DrawShadow(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY) {

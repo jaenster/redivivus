@@ -79,10 +79,10 @@ struct GlideTexInfoStrc {
     /* 0x14 */ int32_t nTexWidth; // Rounded-up texture width (pow2)
     /* 0x18 */ int32_t nTexHeight; // Rounded-up texture height (pow2)
     /* 0x1C */ int32_t nTexArea; // nTexWidth * nTexHeight
-    /* 0x20 */ float fScale0; // 0.0 or 1.0 perspective scale S factor
-    /* 0x24 */ float fTexS0; // Texture S coordinate start
-    /* 0x28 */ float fTexT0; // Texture T coordinate start
-    /* 0x2C */ float fTexS1; // Texture S coordinate end (1.0 non-perspective)
+    /* 0x20 */ float fS0; // Texture S at the first column (fraction of the texture width)
+    /* 0x24 */ float fS1; // Texture S past the last column
+    /* 0x28 */ float fT0; // Texture T at the first row (fraction of the texture height)
+    /* 0x2C */ float fT1; // Texture T past the last row
     /* 0x30 */ int32_t nLodLevel; // Glide LOD level index
     /* 0x34 */ int32_t nAspect; // Aspect ratio index into gnGlideCacheSizeA/B
 };
