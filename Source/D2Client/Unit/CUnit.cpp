@@ -306,64 +306,63 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 
 // Inserts pUnit into the appropriate global unit hash table (server-side or client-side, selected by UNITFLAG bit 0x21). Computes bucket from nUnitGUID &amp; 0x7f and inserts in ascending GUID order. Halts (ERROR_UnrecoverableInternalError_Halt) if the unit already exists in the table. Returns 1 on successful insert, 0 if the unit was already present (duplicate path).
 static uint32_t InsertIntoHashTable(D2UnitStrc * pUnit) {
-    D2UnitStrc* pPrevUnit;
-    uint32_t nHashBucket;
-    D2UnitStrc* pCurUnit;
-    D2UnitStrc* pNextUnit;
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
-      pPrevUnit = FindUnit(ServerSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID);
-      if (!pPrevUnit) {
-        pPrevUnit = FindUnit(ServerSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID);
-        if (pPrevUnit) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
-          exit(-1);
-        }
+    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+      if (FindUnit(ClientSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID)) {
+        return 0;
+      }
 
-        goto insert_sorted;
+      if (FindUnit(ClientSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c);
+        exit(-1);
       }
     } else {
-      D2UnitStrc* (*papDVar1)[128];
-      pPrevUnit = FindUnit(ClientSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID);
-      if (!pPrevUnit) {
-        pPrevUnit = FindUnit(ClientSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID);
-        if (!pPrevUnit) {
-          insert_sorted:
-          UnitSnd::MuteOrUnmuteUnitSounds(pUnit, 1);
-          nHashBucket = pUnit->nUnitGUID & 0x7f;
-          if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
-            papDVar1 = ClientSideUnitHashTables;
-          } else {
-            papDVar1 = ServerSideUnitHashTables;
-          }
+      if (FindUnit(ServerSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID)) {
+        return 0;
+      }
 
-          pNextUnit = papDVar1[pUnit->eUnitType][nHashBucket];
-          pPrevUnit = 0;
-          while (true) {
-            pCurUnit = pNextUnit;
-            if (!(pCurUnit && (uint32_t)pCurUnit->nUnitGUID > (uint32_t)pUnit->nUnitGUID)) {
-              break;
-            }
-
-            pPrevUnit = pCurUnit;
-            pNextUnit = pCurUnit->pListNext;
-          }
-
-          pUnit->pListNext = pCurUnit;
-          if (pPrevUnit) {
-            pPrevUnit->pListNext = pUnit;
-            return 1;
-          }
-
-          papDVar1[pUnit->eUnitType][nHashBucket] = pUnit;
-          return 1;
-        }
-
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c);
+      if (FindUnit(ServerSideUnitHashTables[pUnit->eUnitType], pUnit->nUnitGUID & 0x7f, pUnit->eUnitType, pUnit->nUnitGUID)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
         exit(-1);
       }
     }
 
-    return 0;
+    UnitSnd::MuteOrUnmuteUnitSounds(pUnit, 1);
+    uint32_t nUnitGUID = pUnit->nUnitGUID;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    D2UnitStrc** ppHashTable;
+    uint32_t nHashBucket;
+    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+      nHashBucket = nUnitGUID & 0x7f;
+      ppHashTable = ClientSideUnitHashTables[eUnitType];
+    } else {
+      nHashBucket = nUnitGUID & 0x7f;
+      ppHashTable = ServerSideUnitHashTables[eUnitType];
+    }
+
+    D2UnitStrc* pNextUnit = ppHashTable[nHashBucket];
+    D2UnitStrc* pPrevUnit = nullptr;
+    while (true) {
+      if (!pNextUnit) {
+        pUnit->pListNext = pNextUnit;
+        break;
+      }
+
+      if ((uint32_t)pNextUnit->nUnitGUID <= nUnitGUID) {
+        pUnit->pListNext = pNextUnit;
+        break;
+      }
+
+      pPrevUnit = pNextUnit;
+      pNextUnit = pNextUnit->pListNext;
+    }
+
+    if (pPrevUnit) {
+      pPrevUnit->pListNext = pUnit;
+    } else {
+      ppHashTable[nHashBucket] = pUnit;
+    }
+
+    return 1;
 }
 
 static void CLIENT_SendIdlePlayerMessage(D2UnitStrc * pUnit) {
@@ -1085,100 +1084,76 @@ uint16_t * __fastcall ROOM_GetWarpDestinationName(D2RoomStrc * pRoom, D2UnitStrc
 // Returns the localized display name (WCHAR*) of a unit by its type. Monsters: returns the player-owner override name if set, else the monstats NameStr locale string. Items: the items.txt wNameStr locale string. Objects: for open-warp objects walks the current and adjacent rooms to find the linked warp unit and returns its destination name; for shrines returns the shrine name string, for lockable/locked objects a generic locked string, doors map their anim mode to closed/open/destroyed strings, otherwise the objects.txt NameWideString. Halts (unrecoverable error) if pUnit is NULL; returns NULL for unknown unit types.
 // [override: patch]
 uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
-    uint16_t nStrId;
     D2RoomStrc* pRoom;
     D2UnitStrc* pWarpUnit;
-    BOOL bIsShrine;
-    D2MonStatsTxt* pMonStatsTxt;
-    D2ItemsTxt* pItemsTxt;
-    uint16_t* pwszName;
-    uint32_t nIdx;
-    uint32_t nAdjRoomIdx;
-    uint32_t nAdjRoomCount;
     D2RoomStrc** pAdjacentRooms;
     uint32_t nAdjacentCount;
-    eD2PlayerAnimMode eAnimMode;
-    D2ObjectsTxt* pObjectsTxt;
-    int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99d);
       exit(-1);
     }
 
     switch (pUnit->eUnitType) {
-      case UNIT_OBJECT:
-        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->OpenWarp && pUnit->eAnimMode.ePlayerMode == Walk) {
+      case UNIT_OBJECT: {
+        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->OpenWarp && pUnit->eAnimMode.eObjectMode == eD2ObjectAnimMode_ns::Opened) {
           pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
           pWarpUnit = CUNIT_IterateUntilWarp((int*)pRoom->pUnitList);
           if (pWarpUnit) {
-            pwszName = ROOM_GetWarpDestinationName(pRoom, pWarpUnit);
-            return pwszName;
+            return ROOM_GetWarpDestinationName(pRoom, pWarpUnit);
           }
 
           D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
-          nIdx = 0;
-          if (nAdjacentCount) {
-            do {
-              if (pAdjacentRooms[nIdx] != pRoom) {
-                pWarpUnit = CUNIT_IterateUntilWarp((int*)pAdjacentRooms[nIdx]->pUnitList);
-                (void)0;
-                nAdjacentCount;
-                if (pWarpUnit) {
-                  pwszName = ROOM_GetWarpDestinationName(pAdjacentRooms[nIdx], pWarpUnit);
-                  return pwszName;
-                }
+          for (uint32_t nIdx = 0; nIdx < nAdjacentCount; nIdx++) {
+            if (pAdjacentRooms[nIdx] != pRoom) {
+              pWarpUnit = CUNIT_IterateUntilWarp((int*)pAdjacentRooms[nIdx]->pUnitList);
+              if (pWarpUnit) {
+                return ROOM_GetWarpDestinationName(pAdjacentRooms[nIdx], pWarpUnit);
               }
-
-              nIdx++;
-            } while (nIdx < nAdjacentCount);
+            }
           }
         }
-      if (!pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
-        bIsShrine = D2Common::Units::IsShrine(pUnit);
-        if (bIsShrine) {
-          pwszName = D2Lang::StrTable::strtable::GetLocaleString(pUnit->pUnitData.pUnitDataObject->nShrineId + 0x2a39);
-          return pwszName;
+
+        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
+          eD2ObjectAnimMode eMode = pUnit->eAnimMode.eObjectMode;
+          uint16_t nStrId = 0xc9b;
+          if (eMode == eD2ObjectAnimMode_ns::Special3 || eMode == eD2ObjectAnimMode_ns::Special2) {
+            nStrId = 0xc9c;
+          } else if (eMode == eD2ObjectAnimMode_ns::Neutral) {
+            nStrId = 0xc99;
+          } else if (eMode == eD2ObjectAnimMode_ns::Special4) {
+            nStrId = 0xc9d;
+          }
+
+          return D2Lang::StrTable::strtable::GetLocaleString(nStrId);
         }
 
-        pObjectsTxt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
-        if (pObjectsTxt->Lockable && pUnit->pUnitData.pUnitDataObject->nShrineId & 0x80) {
-          pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xcbe);
-          return pwszName;
+        if (D2Common::Units::IsShrine(pUnit)) {
+          return D2Lang::StrTable::strtable::GetLocaleString(pUnit->pUnitData.pUnitDataObject->nShrineId + 0x2a39);
         }
 
-        return pObjectsTxt->NameWideString;
+        D2UnitDataObjectStrc* pObjectData = pUnit->pUnitData.pUnitDataObject;
+        if (pObjectData->pTxtObjectsLine->Lockable && pObjectData->nShrineId & 0x80) {
+          return D2Lang::StrTable::strtable::GetLocaleString(0xcbe);
+        }
+
+        return pObjectData->pTxtObjectsLine->NameWideString;
       }
-
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
-      nStrId = 0xc9b;
-      if (eAnimMode != TownNeutral && eAnimMode != eD2PlayerAnimMode_ns::GetHit) {
-        if (eAnimMode == Death) {
-          nStrId = 0xc99;
-        } else if (eAnimMode == TownWalk) {
-          pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xc9d);
-          return pwszName;
+      case UNIT_MONSTER: {
+        uint16_t* pwszName = Player::PLAYER_GetMonsterOwnerId(pUnit);
+        if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszName)) {
+          return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId)->NameStr);
         }
 
-        pwszName = D2Lang::StrTable::strtable::GetLocaleString(nStrId);
         return pwszName;
       }
-
-      pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xc9c);
-      return pwszName;
-      case UNIT_MONSTER:
-        pwszName = Player::PLAYER_GetMonsterOwnerId(pUnit);
-      nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszName);
-      if (nLine) {
-        return pwszName;
+      case UNIT_PLAYER:
+      case UNIT_MISSILE:
+      case UNIT_WARP:
+        return nullptr;
+      case UNIT_ITEM: {
+        int32_t nClassId = pUnit->nClassId;
+        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId)->wNameStr);
       }
-
-      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
-      pwszName = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
-      return pwszName;
-      case UNIT_ITEM:
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-      pwszName = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-      return pwszName;
     }
 
     return nullptr;
