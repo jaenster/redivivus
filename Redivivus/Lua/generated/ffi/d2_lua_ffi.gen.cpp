@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1396 records, arm64: 1368 records; none on any other target.
+// i686: 1396 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -32268,6 +32268,7 @@ static const char kPart0[] =
     "struct UIWidgetBase;\n"
     "struct UIWidgetVtable;\n"
     "union UI_ShowGoldTransactionDialog_Slotm14;\n"
+    "struct UnicodeChar;\n"
     "union UpdateGatewaysFromIni_Slotm1c;\n"
     "struct VS_FIXEDFILEINFO;\n"
     "struct WAVEFORMATEX;\n"
@@ -59742,6 +59743,11 @@ static const char kPart11[] =
     "uint8_t bl_order[19];\n"
     "uint8_t pad;\n"
     "};\n"
+    "struct D2fpSkillFuncArg {\n"
+    "struct D2UnitStrc *pUnit;\n"
+    "int32_t nSize;\n"
+    "struct D2fpSkillFuncSub *pSub;\n"
+    "};\n"
     "struct __attribute__((packed)) D2fpSkillFuncSub {\n"
     "struct D2UnitStrc *pOwner;\n"
     "struct D2UnitStrc *pMissile;\n"
@@ -60450,6 +60456,9 @@ static const char kPart11[] =
     "char szComputerName[1];\n"
     "char szUserName[1023];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_DisplayAd {\n"
     "uint32_t dwPlatformId;\n"
     "uint32_t dwProductId;\n"
@@ -60457,9 +60466,6 @@ static const char kPart11[] =
     "char szFilename[1];\n"
     "char szUrl[1279];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ExtraWork {\n"
     "uint16_t wGameType;\n"
     "uint16_t wLength;\n"
@@ -60871,6 +60877,9 @@ static const char kPart12[] =
     "int32_t nTransactionTypeSaved;\n"
     "void *pAllocCtx;\n"
     "};\n"
+    "struct UnicodeChar {\n"
+    "uint16_t wChar;\n"
+    "};\n"
     "union UpdateGatewaysFromIni_Slotm1c {\n"
     "int nFieldLen;\n"
     "char *nTmp1;\n"
@@ -61170,7 +61179,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
