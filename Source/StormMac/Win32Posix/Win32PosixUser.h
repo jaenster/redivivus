@@ -18,6 +18,7 @@
 #define MAKELPARAM(l, h) ((LPARAM)(DWORD)MAKELONG(l, h))
 #endif
 #ifndef GET_WHEEL_DELTA_WPARAM
+#define WHEEL_DELTA 120
 #define GET_WHEEL_DELTA_WPARAM(wParam) ((short)HIWORD(wParam))
 #endif
 #ifndef CONTAINING_RECORD
