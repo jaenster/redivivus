@@ -2495,7 +2495,7 @@ void __fastcall PLRTRADE_ProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc *
     uint32_t nTradeCopy;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     eD2TradeState nTradeState = pPlayerData->dwTradeState;
-    if ((int)nTradeState <= 4) {
+    if (nTradeState <= TRADESTATE_PLAYER_ACCEPTED) {
       return;
     }
     if (nTradeState == TRADESTATE_LOCK_BEGIN) {
