@@ -683,6 +683,27 @@
       ]
     },
     {
+      "name": "D2COMP_IsMaleTitleClass",
+      "address": "00503f70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00503f70"
+        }
+      ],
+      "namespace": "D2Win::Src::D2Comp",
+      "calledFunctions": [
+        "D2COMP_IsMaleTitleClass"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nCharClass",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "D2COMP_AddTextLineToLayout",
       "address": "00503fa0",
       "lines": [

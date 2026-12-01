@@ -6096,6 +6096,7 @@ start	end	name	tu	symbol	method	detail
 00503a50	00503b9d	D2Win::Src::D2Comp::D2COMP_DrawUnitShadow	Source/D2Win/Src/D2Comp	?D2COMP_DrawUnitShadow@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503ba0	00503eb5	D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit	Source/D2Win/Src/D2Comp	?D2COMP_DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503ec0	00503f6e	D2Win::Src::D2Comp::D2COMP_TruncateStringToFitWidth	Source/D2Win/Src/D2Comp	?D2COMP_TruncateStringToFitWidth@D2Comp@Src@D2Win@@YGHPAGH@Z	sourcemap	sourcemap D2Comp.cpp.map
+00503f70	00503f9e	D2Win::Src::D2Comp::D2COMP_IsMaleTitleClass	Source/D2Win/Src/D2Comp	?D2COMP_IsMaleTitleClass@D2Comp@Src@D2Win@@YAHI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503fa0	00504020	D2Win::Src::D2Comp::D2COMP_AddTextLineToLayout	Source/D2Win/Src/D2Comp	?D2COMP_AddTextLineToLayout@D2Comp@Src@D2Win@@YGXPAGPAEPAH22@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504020	00504032	D2Win::Src::D2Comp::D2COMP_ZeroBuffer512	Source/D2Win/Src/D2Comp	?D2COMP_ZeroBuffer512@D2Comp@Src@D2Win@@YIPAXPAX@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504040	00504100	D2Win::Src::D2Comp::D2COMP_ValidateAndLoadCOFForUnit	Source/D2Win/Src/D2Comp	?D2COMP_ValidateAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map

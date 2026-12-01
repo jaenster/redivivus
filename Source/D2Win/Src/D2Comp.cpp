@@ -3697,22 +3697,25 @@ void __stdcall D2COMP_InitEmblemColorTables() {
     }
 }
 
+// Whether the class takes the male form of the hardcore and expansion titles: every class but the
+// Amazon, the Sorceress, the Assassin and class 9. Expanded inline by D2COMP_GetTitlePrefix; 1.14d
+// also keeps an unreferenced out-of-line copy (keep_ below).
+static inline BOOL D2COMP_IsMaleTitleClass(uint32_t nCharClass) {
+    switch (nCharClass) {
+      case CLASS_AMAZON:
+      case CLASS_SORCERESS:
+      case CLASS_ASSASSIN:
+      case 9:
+        return FALSE;
+      default:
+        return TRUE;
+    }
+}
+
 // 1.14d mac: 0003fe26
 char * __stdcall D2COMP_GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion) {
     if (bExpansion) {
-      bool bFemale;
-      switch (nCharClass) {
-        case 0:
-        case 1:
-        case 6:
-        case 9:
-          bFemale = true;
-          break;
-        default:
-          bFemale = false;
-          break;
-      }
-      if (!bFemale) {
+      if (D2COMP_IsMaleTitleClass(nCharClass)) {
         switch (nTitleRank) {
           case 1:
             return "Slayer ";
@@ -3748,19 +3751,7 @@ char * __stdcall D2COMP_GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank,
         }
       }
     } else {
-      bool bFemale;
-      switch (nCharClass) {
-        case 0:
-        case 1:
-        case 6:
-        case 9:
-          bFemale = true;
-          break;
-        default:
-          bFemale = false;
-          break;
-      }
-      if (!bFemale) {
+      if (D2COMP_IsMaleTitleClass(nCharClass)) {
         switch (nTitleRank) {
           case 1:
             return "Sir ";
@@ -4265,5 +4256,6 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
 }
 
 static void * keep_00503310 = (0 ? (D2COMP_FindCOFCacheEntry(*(int32_t *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00503f70 = (0 ? (D2COMP_IsMaleTitleClass(*(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Win::Src::D2Comp
 
