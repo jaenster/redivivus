@@ -1026,135 +1026,97 @@ void __stdcall CHAT_ClearInput() {
 // Routes incoming BNet chat packet by type - handles whispers, emotes, broadcasts, system messages
 // 1.14d mac: 0009fdb6
 BOOL __stdcall CHAT_ProcessBattleNetMessage() {
-    uint8_t* pbyWhisperTarget;
-    uint8_t* pbyPrefixScan;
-    char* szWhisperTarget;
-    uint16_t* pwszFormat;
-    uint16_t* pWVar1;
-    uint16_t wszFormatted[340];
-    char szSenderLabel[340];
-    char szWhisperPrefix[340];
-    D2BNetChatEventStrc sChatEvent;
-    uint16_t wszMessageW[340];
-    uint16_t wszPrefixW[340];
-    char aHeaderBuffer[14];
-    int nMessageType;
-    char cScanChar;
-    uint16_t* pwszSenderLine;
-    D2BNetClientCallbacksStrc* pCallbacks;
-    pCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
+    D2BNetClientCallbacksStrc* pCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
     if (!pCallbacks) {
       return 0;
     }
 
-    int nResult;
-    nResult = pCallbacks->pfnDequeueMessage(&nMessageType, &sChatEvent);
-    if (!nResult) {
+    int nMessageType;
+    D2BNetChatEventStrc sChatEvent;
+    if (!pCallbacks->pfnDequeueMessage(&nMessageType, &sChatEvent)) {
       return 0;
     }
-    if (nMessageType) {
-      return 1;
-    }
 
-    Fog::File::CONTAINER_InitializeBuffer(wszPrefixW, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    Fog::File::CONTAINER_InitializeBuffer(wszMessageW, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    Fog::File::CONTAINER_InitializeBuffer(wszFormatted, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    char* pszMessageText;
-    pszMessageText = sChatEvent.szUserAndText;
-    pszMessageText = pszMessageText + strlen(pszMessageText) + 1;
-    ::IgnoreList* pIgnoreList;
-    pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    int bIgnored1;
-    bIgnored1 = vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, sChatEvent.szUserAndText);
-    if (bIgnored1) {
-      return 1;
-    }
+    if (!nMessageType) {
+      uint16_t wszPrefixW[340];
+      uint16_t wszMessageW[340];
+      uint16_t wszFormatted[340];
+      Fog::File::CONTAINER_InitializeBuffer(wszPrefixW, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszMessageW, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszFormatted, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      int nEventId = sChatEvent.nEventId;
+      char* szSender = sChatEvent.szUserAndText;
+      char* szText = szSender + strlen(szSender) + 1;
+      ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+      if (vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szSender)) {
+        return 1;
+      }
 
-    pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    int bIgnored2;
-    bIgnored2 = vc8_thiscall(pIgnoreList->_vfptr->CheckAccountNameIgnored)(pIgnoreList, pszMessageText);
-    if (bIgnored2) {
-      return 1;
-    }
+      ::IgnoreList* pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+      if (vc8_thiscall(pAccountIgnoreList->_vfptr->CheckAccountNameIgnored)(pAccountIgnoreList, szText)) {
+        return 1;
+      }
 
-    switch (sChatEvent.nEventId) {
-      case 4:
-
-      case 6:
-
-      case 10:
-        {
-          CHAT_ExtractWhisperPrefix(sChatEvent.szUserAndText, szWhisperPrefix);
-          if (szWhisperPrefix[0] != '\0') {
-            if (szWhisperPrefix[0] == '*') {
-              pbyWhisperTarget = (uint8_t*)CHAT_ExtractWhisperTarget(sChatEvent.szUserAndText);
-              pbyPrefixScan = (uint8_t*)CHAT_ExtractWhisperTarget(szWhisperPrefix);
-              nResult = strcmp((char*)pbyPrefixScan, (char*)pbyWhisperTarget);
-              if (!nResult) {
-                goto sender_label_plain;
-              }
-            }
-
-            szWhisperTarget = CHAT_ExtractWhisperTarget(sChatEvent.szUserAndText);
-            sprintf(szSenderLabel, "%s (*%s)", szWhisperPrefix, szWhisperTarget);
+      switch (nEventId) {
+        case 4:
+        case 6:
+        case 10: {
+          char szWhisperPrefix[340];
+          char szSenderLabel[340];
+          CHAT_ExtractWhisperPrefix(szSender, szWhisperPrefix);
+          if (szWhisperPrefix[0] && (szWhisperPrefix[0] != '*' || strcmp(CHAT_ExtractWhisperTarget(szWhisperPrefix), CHAT_ExtractWhisperTarget(szSender)))) {
+            sprintf(szSenderLabel, "%s (*%s)", szWhisperPrefix, CHAT_ExtractWhisperTarget(szSender));
           } else {
-            sender_label_plain:
             sprintf(szSenderLabel, "%s", szWhisperPrefix);
           }
 
           D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszPrefixW, szSenderLabel, 0x154);
-          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszMessageW, pszMessageText, 0x154);
-          pWVar1 = wszMessageW;
-          pwszSenderLine = wszPrefixW;
+          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszMessageW, szText, 0x154);
           wszPrefixW[0x153] = L'\0';
           wszMessageW[0x153] = L'\0';
-          pwszFormat = D2Lang::StrTable::strtable::GetLocaleString(sChatEvent.nEventId != 10 ? 0x14d4 : 0x14d5);
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x153, wszFormatted, pwszFormat, pwszSenderLine, pWVar1);
+          if (nEventId == 10) {
+            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d5), wszPrefixW, wszMessageW);
+          } else {
+            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d4), wszPrefixW, wszMessageW);
+          }
           wszFormatted[0x153] = L'\0';
           Text::TEXT_PrintGameString(wszFormatted, 2);
-          return 1;
+          break;
         }
-      default:
-        break;
-      case 1:
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+        case 7:
+        case 9:
+        case 0x15:
+        case 0x16:
+        case 0x17:
+          break;
+        default: {
+          char szHeader[20];
+          strcpy(szHeader, "<BattleNet>: ");
+          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszPrefixW, szHeader, 0x154);
+          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszMessageW, szText, 0x154);
+          wszPrefixW[0x153] = L'\0';
+          wszMessageW[0x153] = L'\0';
+          if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszMessageW) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPrefixW) >= 0x154) {
+            int nPrefixLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPrefixW);
+            if (nPrefixLength < 0x153) {
+              wszMessageW[0x153 - nPrefixLength] = L'\0';
+            } else {
+              wszMessageW[0] = L'\0';
+            }
+          }
 
-      case 2:
-
-      case 3:
-
-      case 5:
-
-      case 7:
-
-      case 9:
-
-      case 0x15:
-
-      case 0x16:
-
-      case 0x17:
-        return 1;
-    }
-
-    memcpy(aHeaderBuffer, "<BattleNet>: ", 0xe);
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszPrefixW, aHeaderBuffer, 0x154);
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszMessageW, pszMessageText, 0x154);
-    wszPrefixW[0x153] = L'\0';
-    wszMessageW[0x153] = L'\0';
-    int32_t nLenMessage = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszMessageW);
-    int32_t nLenPrefix = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPrefixW);
-    if (nLenMessage + nLenPrefix >= 0x154) {
-      nLenMessage = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPrefixW);
-      if (nLenMessage < 0x153) {
-        wszMessageW[0x153 - nLenMessage] = L'\0';
-      } else {
-        wszMessageW[0] = L'\0';
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszPrefixW, wszMessageW);
+          wszPrefixW[0x153] = L'\0';
+          Text::TEXT_PrintGameString(wszPrefixW, 3);
+          break;
+        }
       }
     }
 
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszPrefixW, wszMessageW);
-    wszPrefixW[0x153] = L'\0';
-    Text::TEXT_PrintGameString(wszPrefixW, 3);
     return 1;
 }
 
