@@ -27,6 +27,14 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 static_assert(sizeof(void*) != 4 || sizeof(D2UniqueItemsTxt) == 0x14c, "uniqueitems.txt rows are 0x14c bytes");
 
 static_assert(sizeof(void*) != 4 || sizeof(D2ItemGenContextStrc) == 0x84, "the item drop paths copy a 0x84-byte D2ItemGenContextStrc");
