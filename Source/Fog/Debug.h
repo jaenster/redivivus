@@ -74,17 +74,7 @@ struct D2CrashDumpRecordStrc {
 };
 
 #endif // D2_MODULE_Fog
-#ifndef D2_DEFINED_D2CrashDumpRequestStrc
-#define D2_DEFINED_D2CrashDumpRequestStrc
-struct D2CrashDumpRequestStrc {
-    /* 0x00 */ HANDLE hFile;
-    /* 0x04 */ struct _EXCEPTION_POINTERS * pExceptionPointers;
-    /* 0x08 */ DWORD dwThreadId;
-    /* 0x0C */ char * szComment;
-    /* 0x10 */ bool bSuccess;
-};
-
-#endif // D2_DEFINED_D2CrashDumpRequestStrc
+#include "Source/Fog/CrashDumpRequest.h"
 #ifndef D2_DEFINED_D2CrashFrameStrc
 #define D2_DEFINED_D2CrashFrameStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CrashFrameStrc {

@@ -511,6 +511,7 @@ C	D2CorpseExplosionArgStrc	0	struct
 C	D2CorpseSkillEventArgStrc	0	struct
 C	D2CorpseStrc	0	struct
 C	D2CrashDumpRecordStrc	0	struct
+C	D2CrashDumpRequestStrc	0	struct
 C	D2CrashFrameStrc	0	struct
 C	D2CrashReportStrc	0	struct
 C	D2CreateMonsterUnitStrc	0	struct
@@ -1886,6 +1887,7 @@ V	D2CorpseExplosionArgStrc	53116e65bee7df71	ok
 V	D2CorpseSkillEventArgStrc	88baa40211d4674b	ok
 V	D2CorpseStrc	a2c06ba67feac8f6	ok
 V	D2CrashDumpRecordStrc	abedf8657689f7d5	ok
+V	D2CrashDumpRequestStrc	cb9e403e75922d55	ok
 V	D2CrashFrameStrc	63ed0c00f13bdfe5	ok
 V	D2CrashReportStrc	c9ac340df0c4e20d	ok
 V	D2CreateMonsterUnitStrc	a0a296f167e69cbd	ok

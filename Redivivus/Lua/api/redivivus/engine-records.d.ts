@@ -2002,6 +2002,15 @@ export interface D2CrashDumpRecordStrc {
     nDwordCount: number;
     aData: CArray<number>;
 }
+/** struct D2CrashDumpRequestStrc (Source/Fog/CrashDumpRequest.h). */
+export interface D2CrashDumpRequestStrc {
+    hFile: Pointer<"void">;
+    pExceptionPointers: Pointer<"_EXCEPTION_POINTERS">;
+    dwThreadId: number;
+    szComment: Pointer<"char">;
+    bSuccess: boolean;
+    field_0x11: CArray<number>;
+}
 /** struct D2CrashFrameStrc (Source/Fog/Debug.h). */
 export interface D2CrashFrameStrc {
     dwReturnAddr: number | CInt64;
@@ -28733,6 +28742,19 @@ export interface FORMS_PredefinedFormStrc {
     pTypeArg2: Pointer<"void">;
     nFlagsOrType: number;
 }
+/** struct FPO_DATA_WORD (Source/Fog/Debug.h). */
+export interface FPO_DATA_WORD {
+    ulOffStart: number;
+    cbProcSize: number;
+    cdwLocals: number;
+    cdwParams: number;
+    cbProlog: number;
+    cbRegs: number;
+    fHasSEH: number;
+    fUseBP: number;
+    reserved: number;
+    cbFrame: number;
+}
 /** struct FogCritSectLockStrc (Source/Fog/Src/QServer/QServer.h). */
 export interface FogCritSectLockStrc {
     pCriticalSection: Pointer<"void">;
@@ -30075,6 +30097,7 @@ export interface EngineRecords {
     D2CorpseSkillEventArgStrc: D2CorpseSkillEventArgStrc;
     D2CorpseStrc: D2CorpseStrc;
     D2CrashDumpRecordStrc: D2CrashDumpRecordStrc;
+    D2CrashDumpRequestStrc: D2CrashDumpRequestStrc;
     D2CrashFrameStrc: D2CrashFrameStrc;
     D2CrashReportStrc: D2CrashReportStrc;
     D2CreateMonsterUnitStrc: D2CreateMonsterUnitStrc;
@@ -31087,6 +31110,7 @@ export interface EngineRecords {
     EditBoxWrapperVtable: EditBoxWrapperVtable;
     FORMS_AnimFrameStrc: FORMS_AnimFrameStrc;
     FORMS_PredefinedFormStrc: FORMS_PredefinedFormStrc;
+    FPO_DATA_WORD: FPO_DATA_WORD;
     FogCritSectLockStrc: FogCritSectLockStrc;
     GFXUTIL_BuildCofParams_Slotmc: GFXUTIL_BuildCofParams_Slotmc;
     GrLfbInfo_t: GrLfbInfo_t;

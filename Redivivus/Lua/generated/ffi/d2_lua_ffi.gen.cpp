@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1400 records, arm64: 1369 records; none on any other target.
+// i686: 1402 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3398,6 +3398,14 @@ static const char kPart1[] =
     "uint32_t dwRecordType;\n"
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
+    "};\n"
+    "struct __attribute__((packed)) D2CrashDumpRequestStrc {\n"
+    "HANDLE hFile;\n"
+    "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
+    "DWORD dwThreadId;\n"
+    "char *szComment;\n"
+    "bool bSuccess;\n"
+    "uint8_t field_0x11[3];\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
@@ -29597,6 +29605,18 @@ static const char kPart11[] =
     "void *pTypeArg2;\n"
     "uint32_t nFlagsOrType;\n"
     "};\n"
+    "struct __attribute__((packed)) FPO_DATA_WORD {\n"
+    "DWORD ulOffStart;\n"
+    "DWORD cbProcSize;\n"
+    "DWORD cdwLocals;\n"
+    "WORD cdwParams;\n"
+    "WORD cbProlog : 8;\n"
+    "WORD cbRegs : 3;\n"
+    "WORD fHasSEH : 1;\n"
+    "WORD fUseBP : 1;\n"
+    "WORD reserved : 1;\n"
+    "WORD cbFrame : 2;\n"
+    "};\n"
     "struct FogCritSectLockStrc {\n"
     "LPCRITICAL_SECTION pCriticalSection;\n"
     "};\n"
@@ -29747,6 +29767,9 @@ static const char kPart11[] =
     "struct D2UnitStrc *pNpcUnit;\n"
     "int32_t nSelectedShopTab;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "union INV_DrawHirelingStats_Slotm10 {\n"
     "int nMaxDamage;\n"
     "eD2UnitStat *pDmgTypeStatArray;\n"
@@ -29755,9 +29778,6 @@ static const char kPart11[] =
     "int32_t nAdjReqDexValue;\n"
     "struct D2SetItemsTxt **ppSetItemsTxtEntry;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct IgnoreListVtable {\n"
     "void *AddByPattern;\n"
     "void *RemoveByPattern;\n"
@@ -30844,7 +30864,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1400;
+static const int kRecords = 1402;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -31161,6 +31181,7 @@ static const char kPart0[] =
     "struct D2CorpseSkillEventArgStrc;\n"
     "struct D2CorpseStrc;\n"
     "struct D2CrashDumpRecordStrc;\n"
+    "struct D2CrashDumpRequestStrc;\n"
     "struct D2CrashFrameStrc;\n"
     "struct D2CrashReportStrc;\n"
     "struct D2CreateMonsterUnitStrc;\n"
@@ -34206,6 +34227,14 @@ static const char kPart1[] =
     "uint32_t dwRecordType;\n"
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
+    "};\n"
+    "struct __attribute__((packed)) D2CrashDumpRequestStrc {\n"
+    "HANDLE hFile;\n"
+    "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
+    "DWORD dwThreadId;\n"
+    "char *szComment;\n"
+    "bool bSuccess;\n"
+    "uint8_t field_0x11[3];\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
@@ -61230,7 +61259,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
