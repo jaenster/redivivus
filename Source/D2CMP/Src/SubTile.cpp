@@ -268,89 +268,68 @@ static BOOL SUBTILE_CheckIfIsometricEmpty(uint8_t * pSubTileData) {
 }
 
 static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubTileEntry, char * pPixelData) {
-    int nNonZeroLen;
-    uint8_t* pFinalBuf;
-    char* pSrc;
-    char* pRowEnd;
-    char* pDst;
-    size_t nAllocSize;
-    char cZeroCount;
-    uint32_t bExactMatch;
-    int bAtEnd;
-    uint32_t iRow;
-    char* pWorkPtr;
-    char* pWorkBuf;
-    pWorkBuf = (char*)D2_ALLOC_AT(0x5af, ".\\SRC\\SubTile.cpp", 0x128);
+    char* pWorkBuf = (char*)D2_ALLOC_AT(0x5af, ".\\SRC\\SubTile.cpp", 0x128);
     if (!pWorkBuf) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
       exit(-1);
-    } else {
-      int nZeroRunLen;
-      memset(pWorkBuf, 0, 0x5af);
-      pWorkPtr = pPixelData + 0x20;
-      iRow = 0;
-      pSrc = pWorkPtr;
-      pDst = pWorkBuf;
-      do {
-        nZeroRunLen = SubTile::SUBTILE_CountRunLength('\0', pPixelData, pWorkPtr, 0x7f, &bAtEnd, &bExactMatch);
-        pPixelData += nZeroRunLen;
-        if (!bAtEnd && !bExactMatch) {
-          pRowEnd = pSrc;
-          if (nZeroRunLen == 0x7f) {
-            *pDst = '\x7f';
-            pDst++;
-          } else {
-            nNonZeroLen = SUBTILE_CountRunLengthForByte(pPixelData, pWorkPtr, '\0', 0x7f, &bAtEnd, &bExactMatch);
-            cZeroCount = (char)nZeroRunLen;
-            *pDst = cZeroCount;
-            pDst[1] = (char)nNonZeroLen;
-            pDst += 2;
-            if (nNonZeroLen > 0) {
-              do {
-                *pDst = *pPixelData;
-                pDst++;
-                pPixelData++;
-                nNonZeroLen--;
-              } while (nNonZeroLen);
-            }
-            if (bAtEnd || bExactMatch) {
-              goto end_row;
-            }
-          }
-        } else {
-          end_row:
-          pWorkPtr += 0x20;
-          *pDst = '\0';
-          pDst[1] = '\0';
-          pDst += 2;
-          pRowEnd = pSrc + 0x20;
-          iRow++;
-          pPixelData = pSrc;
+    }
+
+    memset(pWorkBuf, 0, 0x5af);
+    char* pDst = pWorkBuf;
+    uint32_t iRow = 0;
+    char* pNextRowStart = pPixelData + 0x20;
+    char* pRowEnd = pPixelData + 0x20;
+    int bAtEnd;
+    uint32_t bExactMatch;
+    while (iRow < 0xf) {
+      int nZeroRun = SubTile::SUBTILE_CountRunLength('\0', pPixelData, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
+      pPixelData += nZeroRun;
+      if (bAtEnd || bExactMatch) {
+        *pDst++ = '\0';
+        *pDst++ = '\0';
+        pPixelData = pNextRowStart;
+        pNextRowStart += 0x20;
+        pRowEnd += 0x20;
+        ++iRow;
+      } else if (nZeroRun == 0x7f) {
+        *pDst++ = (char)nZeroRun;
+      } else {
+        int nLiteralCount = SUBTILE_CountRunLengthForByte(pPixelData, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
+        *pDst++ = (char)nZeroRun;
+        *pDst++ = (char)nLiteralCount;
+        for (int i = 0; i < nLiteralCount; ++i) {
+          *pDst++ = *pPixelData++;
         }
 
-        pSrc = pRowEnd;
-      } while (iRow < 0xf);
-
-      nAllocSize = (intptr_t)pDst - (intptr_t)pWorkBuf;
-      if (!((int)nAllocSize < 0x10000)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
-        exit(-1);
+        if (bAtEnd || bExactMatch) {
+          *pDst++ = '\0';
+          *pDst++ = '\0';
+          pPixelData = pNextRowStart;
+          pNextRowStart += 0x20;
+          pRowEnd += 0x20;
+          ++iRow;
+        }
       }
-
-      pFinalBuf = (uint8_t*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\SubTile.cpp", 0x169);
-      if (!pFinalBuf) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16a);
-        exit(-1);
-      }
-
-      memset(pFinalBuf, 0, nAllocSize);
-      memcpy(pFinalBuf, pWorkBuf, nAllocSize);
-      pSubTileEntry->wFormat |= 5;
-      pSubTileEntry->pPixelData = pFinalBuf;
-      pSubTileEntry->wDataLength = (uint16_t)nAllocSize;
-      D2_FREE_AT(pWorkBuf, ".\\SRC\\SubTile.cpp", 0x176);
-      return;
     }
+
+    int nPackedSize = pDst - pWorkBuf;
+    if (nPackedSize >= 0x10000) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
+      exit(-1);
+    }
+
+    uint8_t* pPackedData = (uint8_t*)D2_ALLOC_AT(nPackedSize, ".\\SRC\\SubTile.cpp", 0x169);
+    if (!pPackedData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16a);
+      exit(-1);
+    }
+
+    memset(pPackedData, 0, nPackedSize);
+    memcpy(pPackedData, pWorkBuf, nPackedSize);
+    pSubTileEntry->pPixelData = pPackedData;
+    pSubTileEntry->wDataLength = (uint16_t)nPackedSize;
+    pSubTileEntry->wFormat |= 5;
+    D2_FREE_AT(pWorkBuf, ".\\SRC\\SubTile.cpp", 0x176);
 }
 
 void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData) {

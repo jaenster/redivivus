@@ -692,28 +692,18 @@ static int32_t __fastcall TILECMP_CalculateCacheSize(D2TileLibraryHeaderStrc * p
     return nTotalBytes;
 }
 
-static uint32_t TILECMP_CopyTileNodes(void * pDstBuf, D2TileLibraryEntryStrc * pTileSetEntry) {
-    uint32_t nNodeSize;
-    int* pFixupPtr;
-    uint32_t nCumSize = pTileSetEntry->nSubTiles * 0x14;
+static uint32_t TILECMP_CopyTileNodes(uint8_t * pDstBuf, D2TileLibraryEntryStrc * pTileSetEntry) {
+    uint8_t* pBase = pDstBuf;
+    uint32_t nCumSize = pTileSetEntry->nSubTiles * sizeof(D2GroundSubTileStrc);
     memcpy(pDstBuf, pTileSetEntry->pSubTiles, nCumSize);
-    uint8_t* pWritePtr = (uint8_t*)((char*)pDstBuf + nCumSize);
-    int iNode = 0;
-    if (pTileSetEntry->nSubTiles > 0) {
-      D2GroundSubTileStrc* pDVar1;
-      pFixupPtr = (int*)((char*)pDstBuf + 0x10);
-      do {
-        pDVar1 = pTileSetEntry->pSubTiles;
-        memcpy(pWritePtr, (void*)pDVar1[iNode].pPixelData, (uint32_t)pDVar1[iNode].wDataLength);
-        *pFixupPtr = (int)((intptr_t)pWritePtr - (intptr_t)pDstBuf);
-        nNodeSize = (uint32_t)pDVar1[iNode].wDataLength;
-        nCumSize += nNodeSize;
-        pWritePtr += nNodeSize;
-        iNode++;
-        pFixupPtr += 5;
-      } while (iNode < pTileSetEntry->nSubTiles);
-
-      return nCumSize;
+    D2GroundSubTileStrc* pDstSubTile = (D2GroundSubTileStrc*)pDstBuf;
+    pDstBuf += nCumSize;
+    for (int iNode = 0; iNode < pTileSetEntry->nSubTiles; iNode++) {
+      D2GroundSubTileStrc* pSrcSubTile = &pTileSetEntry->pSubTiles[iNode];
+      memcpy(pDstBuf, pSrcSubTile->pPixelData, pSrcSubTile->wDataLength);
+      pDstSubTile[iNode].pPixelData = (uint8_t*)(pDstBuf - pBase);
+      nCumSize += pSrcSubTile->wDataLength;
+      pDstBuf += pSrcSubTile->wDataLength;
     }
 
     return nCumSize;
