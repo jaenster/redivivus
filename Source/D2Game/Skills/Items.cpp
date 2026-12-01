@@ -9,6 +9,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Seed.inline.h"
+#include "Source/D2Game/Skills/Items.inline.h"
 
 using ::D2Common::Units::GetClassIdInline;
 
@@ -776,143 +777,86 @@ uint16_t __fastcall ITEMMOD_SelectMagicAffixVersioned(D2UnitStrc * pUnit, int32_
 
 // Generates and applies the rare-quality affixes for an item on pUnit. Rolls the rare prefix/suffix name groups (classic vs expansion via ITEM_GetItemData_wItemVersion), stores them, then rolls a count of magic affixes (jewels: 2-3; otherwise from gnSkillItemAffixPropertyBySkill keyed by the item seed) and alternately rolls up to 3 prefixes and 3 suffixes with ITEMMOD_RollMagicAffixClassic, passing the forced ids in pItemGenContext->nForcePrefix[]/nForceSuffix[]. On success clears the identified flag, applies each rolled magicaffixes line's stats via ApplyRuneAndGemStats, runs StaffMod, and returns 1; returns 0 if no name group rolled. Halts via Fog ErrorManager if a slot index exceeds 3. Register arguments: pUnit in ESI; pItemGenContext on the stack.
 static BOOL __stdcall ITEMMOD_GenerateRareAffixes(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * pUnit) {
-    // Static local variables (originally global data)
     static int gnSkillItemAffixPropertyBySkill[8] = { 0x3, 0x4, 0x4, 0x5, 0x5, 0x5, 0x6, 0x6 }; D2_STATIC_GUARD(gnSkillItemAffixPropertyBySkill, "D2Game::SKILLS::Items::ITEMMOD_GenerateRareAffixes::gnSkillItemAffixPropertyBySkill");
 
-    uint16_t nRarePrefixGroup;
-    uint16_t uVar1;
-    int nAffixRollCount;
-    uint32_t seedState;
-    BOOL bSuffixExhausted;
-    bSuffixExhausted = FALSE;
-    BOOL bPrefixExhausted;
-    bPrefixExhausted = FALSE;
-    uint16_t wItemVersion;
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (wItemVersion >= 1) {
-      nRarePrefixGroup = GetMaxToRoll(1, pUnit);
+    BOOL bSuffixesDone = FALSE;
+    BOOL bPrefixesDone = FALSE;
+    const uint16_t nRarePrefix = ITEMMOD_GetMaxAffixGroupVersionedInline(1, pUnit);
+    const uint16_t nRareSuffix = ITEMMOD_GetMaxAffixGroupVersionedInline(0, pUnit);
+    if (!nRarePrefix || !nRareSuffix) {
+      return FALSE;
+    }
+
+    D2Common::ITEMS::Items::SetRarePrefix(pUnit, nRarePrefix);
+    D2Common::ITEMS::Items::SetRareSuffix(pUnit, nRareSuffix);
+    int nPrefixes = 0;
+    int nSuffixes = 0;
+    D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
+    int nAffixCount;
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Jewel) {
+      nAffixCount = Seed::RollBetweenMinAndMax(pSeed, 3, 2);
     } else {
-      nRarePrefixGroup = ITEMMOD_GetMaxAffixGroupClassic(1, pUnit);
+      nAffixCount = gnSkillItemAffixPropertyBySkill[D2_SeedRollLimited(pSeed, 8)];
     }
 
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (wItemVersion >= 1) {
-      uVar1 = GetMaxToRoll(0, pUnit);
-    } else {
-      uVar1 = ITEMMOD_GetMaxAffixGroupClassic(0, pUnit);
-    }
-    if (!(nRarePrefixGroup && uVar1)) {
-      return 0;
-    }
+    for (int nRoll = 0; nRoll < nAffixCount; ++nRoll) {
+      if (bPrefixesDone && bSuffixesDone) {
+        break;
+      }
 
-    D2Common::ITEMS::Items::SetRarePrefix(pUnit, nRarePrefixGroup);
-    D2Common::ITEMS::Items::SetRareSuffix(pUnit, uVar1);
-    int nPrefixCount;
-    nPrefixCount = 0;
-    int nSuffixCount;
-    nSuffixCount = 0;
-    D2SeedStrc* pSeed;
-    pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_Jewel) {
-      nAffixRollCount = Seed::RollBetweenMinAndMax(pSeed, 3, 2);
-    } else {
-      seedState = D2_SeedRoll(pSeed);
-      nAffixRollCount = gnSkillItemAffixPropertyBySkill[seedState & 7];
-    }
+      BOOL bSuffix;
+      if (bPrefixesDone) {
+        bSuffix = TRUE;
+      } else if (bSuffixesDone) {
+        bSuffix = FALSE;
+      } else {
+        bSuffix = D2_SeedRoll(pSeed) & 1;
+      }
 
-    int nPrefixSlot2;
-    nPrefixSlot2 = 0;
-    int nRollIdx;
-    nRollIdx = 0;
-    if (nAffixRollCount <= 0) {
-      return 0;
-    }
-
-    int* pSuffixTablePtr;
-    pSuffixTablePtr = pItemGenContext->nForceSuffix;
-    int* pPrefixTablePtr;
-    pPrefixTablePtr = pItemGenContext->nForcePrefix;
-    do {
-      if (!bPrefixExhausted) {
-        if (!bSuffixExhausted) {
-          seedState = D2_SeedRoll(pSeed);
-          nPrefixSlot2 = nPrefixCount;
-          if (seedState & 1) {
-            goto roll_suffix;
-          }
-        }
-        if (nPrefixSlot2 >= 3) {
+      if (!bSuffix) {
+        if (nPrefixes >= 3) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31d);
           exit(-1);
         }
 
-        uVar1 = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 1, *pPrefixTablePtr, 0);
-        if (uVar1 > 0) {
-          D2Common::ITEMS::Items::SetMagixPrefix(pUnit, uVar1, nPrefixSlot2);
-          pPrefixTablePtr++;
-          nPrefixSlot2++;
-          nPrefixCount = nPrefixSlot2;
-          if (nPrefixSlot2 >= 3) {
-            bPrefixExhausted = TRUE;
+        const uint16_t nPrefix = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 1, pItemGenContext->nForcePrefix[nPrefixes], 0);
+        if (nPrefix > 0) {
+          D2Common::ITEMS::Items::SetMagixPrefix(pUnit, nPrefix, nPrefixes);
+          ++nPrefixes;
+          if (nPrefixes >= 3) {
+            bPrefixesDone = TRUE;
           }
         } else {
-          bPrefixExhausted = TRUE;
-          nRollIdx--;
+          bPrefixesDone = TRUE;
+          --nRoll;
         }
       } else {
-        if (bSuffixExhausted) {
-          break;
-        }
-
-        roll_suffix:
-        if (nSuffixCount >= 3) {
+        if (nSuffixes >= 3) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32e);
           exit(-1);
         }
-        uVar1 = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 0, *pSuffixTablePtr, 0);
-        if (uVar1 > 0) {
-          D2Common::ITEMS::Items::SetMagicSuffix(pUnit, uVar1, nSuffixCount);
-          pSuffixTablePtr++;
-          nSuffixCount++;
-          if (nSuffixCount >= 3) {
-            bSuffixExhausted = TRUE;
+
+        const uint16_t nSuffix = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 0, pItemGenContext->nForceSuffix[nSuffixes], 0);
+        if (nSuffix > 0) {
+          D2Common::ITEMS::Items::SetMagicSuffix(pUnit, nSuffix, nSuffixes);
+          ++nSuffixes;
+          if (nSuffixes >= 3) {
+            bSuffixesDone = TRUE;
           }
         } else {
-          bSuffixExhausted = TRUE;
-          nRollIdx--;
+          bSuffixesDone = TRUE;
+          --nRoll;
         }
       }
-
-      nRollIdx++;
-    } while (nRollIdx < nAffixRollCount);
-
-    if (!(nPrefixSlot2 || nSuffixCount)) {
-      return 0;
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
-    nPrefixSlot2 = 0;
-    do {
-      D2MagicAffixTxt* pDVar11;
-      wItemVersion = D2Common::ITEMS::Items::GetMagicPrefix(pUnit, nPrefixSlot2);
-      pDVar11 = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wItemVersion);
-      if (pDVar11) {
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pDVar11, 0, 0);
-      }
+    if (!nPrefixes && !nSuffixes) {
+      return FALSE;
+    }
 
-      wItemVersion = D2Common::ITEMS::Items::GetMagicSuffix(pUnit, nPrefixSlot2);
-      pDVar11 = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wItemVersion);
-      if (pDVar11) {
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pDVar11, 0, 0);
-      }
-
-      nPrefixSlot2++;
-    } while (nPrefixSlot2 < 3);
-
+    ITEMMOD_ApplyMagicAffixStatsInline(pUnit);
     StaffMod(pUnit, pItemGenContext);
-    return 1;
+    return TRUE;
 }
 
 // Rolls rare-quality affixes (prefixes/suffixes) onto an item. Picks 3-6 affixes (2-3 for jewels) via the item seed, alternating prefix/suffix slots, rejecting duplicates and same-group collisions (up to 3 existing slots, 251 reroll attempts). Stores chosen affixes into the unit's magic-prefix/suffix arrays, marks the item identified, applies each affix's stat mods, then runs StaffMod. Returns 1 on success, 0 if max-affix counts are zero or nothing rolled. Classic vs expansion item versions use different roll/max helpers.
