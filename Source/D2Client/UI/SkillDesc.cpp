@@ -3704,45 +3704,20 @@ int __stdcall SKILLDESC_HasAnyClassSkill(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gnCachedClassSkillResult; D2_STATIC_GUARD_BSS(gnCachedClassSkillResult, "D2Client::UI::SkillDesc::SKILLDESC_HasAnyClassSkill::gnCachedClassSkillResult");
 
-    int32_t nClassId;
-    D2SkillStrc* pSkill;
-    D2SkillsTxt* pSkillTxt;
     if (gnCachedClassSkillResult) {
       return 1;
     }
 
-    int nSkillCount = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
-    if (nSkillCount <= 0) {
-      return 0;
-    }
-
-    int nSkillTxtOffset = 0;
-    eD2Skills eSkill = SKILL_Attack;
-    D2DataTableTxtStrc* pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-    do {
-      if ((int)eSkill >= 0 && (int)eSkill < nSkillCount) {
-        pSkillTxt = &pDataTable->pTxtSkills[nSkillTxtOffset];
-        if (pSkillTxt) {
-          nClassId = D2Common::Units::GetClassId(pUnit);
-          if (pSkillTxt->charclass == (char)nClassId) {
-            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-            pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-            if (pSkill) {
-              nSkillCount = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-              pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-              if (nSkillCount) {
-                gnCachedClassSkillResult = 1;
-                return 1;
-              }
-            }
-          }
+    for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount; nSkillId++) {
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+      if (pSkillTxt && pSkillTxt->charclass == (char)D2Common::Units::GetClassId(pUnit)) {
+        D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, -1);
+        if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
+          gnCachedClassSkillResult = 1;
+          return 1;
         }
       }
-
-      nSkillCount = pDataTable->nTxtSkillsCount;
-      nSkillTxtOffset++;
-      eSkill += SKILL_Kick;
-    } while ((int)eSkill < nSkillCount);
+    }
 
     return 0;
 }
