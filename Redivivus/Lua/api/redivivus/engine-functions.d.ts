@@ -2347,7 +2347,7 @@ export interface NS_D2Client_SKILLS_SkillsAss<T extends Tier> {
 export interface NS_D2Client_SKILLS_SkillsBar<T extends Tier> {
     readonly "CLIENT_PlaySkillSound": EngineFunction<(this: void, pSkill: P<T, "D2SkillStrc"> | undefined, bAddDust: number, pUnit: U<T> | undefined) => number>;
     readonly "CLIENT_UpdateSkillMissilePosition": EngineFunction<(this: void, pSkill: P<T, "D2SkillStrc"> | undefined, nDestX: number, nDestY: number, pUnit: U<T> | undefined) => void>;
-    readonly "PATH_ResetCollisionOnLanding": EngineFunction<(this: void, nY: number, nX: number, pUnit: U<T> | undefined) => void>;
+    readonly "PATH_ResetCollisionOnLanding": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => void>;
     readonly "SKILL_CanUseAtLocation": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number, eSkill: number) => number>;
     readonly "SKILL_CreateLeapArcParticle": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => void>;
     readonly "SKILL_DrawUnitAtRotatedAngle": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, bHalfRotation: number) => void>;
