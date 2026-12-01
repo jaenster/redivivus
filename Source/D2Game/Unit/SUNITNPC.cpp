@@ -158,6 +158,7 @@
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/Fog/Src/Safesock.h"
 #include "Source/D2Headers/D2Arch.h"
+#include "Source/D2Game/Unit/SUNITNPC.inline.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2MercForHire) == 0x10, "the NPC hireling slots are 0x10 bytes each");
 static_assert(sizeof(void*) != 4 || sizeof(D2NpcProxyInventoryStrc) == 0xc, "D2_ALLOC_POOL_AT(sizeof(D2NpcProxyInventoryStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates");
@@ -514,56 +515,43 @@ void __fastcall SUNITNPC_RemoveStoreItem(D2UnitStrc * pNpc, D2UnitStrc * pItem, 
 
 // Server-side handler that sends the mercenary-for-hire list to a client when they interact with an NPC hireling vendor (Kashya, Greiz, Farah, Meshif). Validates the NPC class ID, initialises the NPC inventory on first interaction, then iterates the available hire slots and sends a 0x4E packet for each available (unsold, unstocked) mercenary entry. Calls ERROR_Halt on bad NPC or name-range data.
 void __fastcall SendMercForHireList(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * pNpcUnit, BOOL bFirstInteraction) {
-    int nNameCount;
-    D2GSPacketSrv0x4E sMercHirePacket;
-    D2UnitStrc* pUnit = pNpcUnit;
-    if (!(pNpcUnit && ((nNameCount = pNpcUnit->nClassId , nNameCount == 0x96 || nNameCount == 0xc6) || nNameCount == 0x203 || nNameCount == 0xfc))) {
+    if (!pNpcUnit) {
+      return;
+    }
+    if (pNpcUnit->nClassId != 0x96 && pNpcUnit->nClassId != 0xc6 && pNpcUnit->nClassId != 0x203 && pNpcUnit->nClassId != 0xfc) {
       return;
     }
 
     GAME::SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 0x4f);
-    D2UnitStrc** pNpcUnitRef = &pNpcUnit;
-    D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(GAME::Clients::CLIENT_GetGame(pClient), pUnit, (int*)pNpcUnitRef);
-    if (!pGameNpc) {
+
+    int nNpcIndex;
+    D2GameNpcStrc* pNpcData = sunitproxy::GetGameNpcByUnit(GAME::Clients::CLIENT_GetGame(pClient), pNpcUnit, &nNpcIndex);
+    if (!pNpcData) {
       return;
     }
 
-    int32_t nLine = pUnit->nClassId;
-    if (!pGameNpc->sTrade.bHirelingsInitialized) {
-      SUNITNPC_InitNpcInventory(GAME::Clients::CLIENT_GetGame(pClient), nLine, pGameNpc);
+    const int32_t nNpcClassId = pNpcUnit->nClassId;
+    if (!pNpcData->sTrade.bHirelingsInitialized) {
+      SUNITNPC_InitNpcInventory(GAME::Clients::CLIENT_GetGame(pClient), nNpcClassId, pNpcData);
     }
 
-    D2MercForHire* pDVar1 = pGameNpc->pHirelingSlots;
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nLine, 0, nullptr);
-    if (!pHirelingTxt) {
-      *(volatile uint8_t*)0x0 = 0;
+    D2MercForHire* pHirelingSlots = pNpcData->pHirelingSlots;
+    int nNameFirst;
+    int nNameLast;
+    const int32_t nCount = GetHirelingNamesAndSizeInline(pGame, nNpcClassId, &nNameFirst, &nNameLast, nullptr);
+    if (nCount == -1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);
       exit(-1);
-    } else {
-      int* pSlotEntry;
-      nNameCount = (uint32_t)pHirelingTxt->nNameLast - (uint32_t)pHirelingTxt->nNameFirst + 1;
-      if (nNameCount == -1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
-        exit(-1);
+    }
+
+    for (int nSlot = 0; nSlot < nCount; ++nSlot) {
+      if (pHirelingSlots[nSlot].field5_0xc && !pHirelingSlots[nSlot].bActive) {
+        D2GSPacketSrv0x4E sMercHirePacket;
+        sMercHirePacket.nPacketId = 0x4e;
+        sMercHirePacket.nNameStringID = pHirelingSlots[nSlot].nNameStringId;
+        sMercHirePacket.nSeed = pHirelingSlots[nSlot].nSeed;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x4E_ADDTOMERCENARYLIST(pClient, &sMercHirePacket);
       }
-      if (nNameCount <= 0) {
-        return;
-      }
-
-      pSlotEntry = &pDVar1->bActive;
-      do {
-        if (pSlotEntry[1] && !*pSlotEntry) {
-          sMercHirePacket.nNameStringID = ((D2MercForHire*)(pSlotEntry - 2))->nNameStringId;
-          sMercHirePacket.nSeed = pSlotEntry[-1];
-          sMercHirePacket.nPacketId = 0x4e;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x4E_ADDTOMERCENARYLIST(pClient, &sMercHirePacket);
-        }
-
-        pSlotEntry += 4;
-        nNameCount--;
-      } while (nNameCount);
-
-      return;
     }
 }
 
@@ -976,44 +964,28 @@ void __fastcall SUNITNPC_RemovePurchasedItemFromStore(::SGAMEDATA * pGame, D2Uni
 // Checks the hireling slot array for an NPC (indexed by nNpcClassId via D2HirelingTxt name range). If all slots with valid entries are unfilled (count==0), frees the slot array, clears the pointer and a flags byte, then re-initialises the NPC's hireling inventory via SUNITNPC_InitNpcInventory. Halts if the hireling entry or name range is invalid.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 002873b7
-void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId, D2GameNpcStrc * nFilledSlots) {
-    int nNameRange;
-    D2GameNpcStrc* pNpcData = nFilledSlots;
-    D2MercForHire* pHireSlotArray = nFilledSlots->pHirelingSlots;
-    int32_t nFilledCount = 0;
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, 0, nullptr);
-    if (!pHirelingTxt) {
-      *(volatile uint8_t*)0x0 = 0;
+void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId, D2GameNpcStrc * pNpcData) {
+    D2MercForHire* pHirelingSlots = pNpcData->pHirelingSlots;
+    int nAvailable = 0;
+    int nNameFirst;
+    int nNameLast;
+    const int32_t nCount = GetHirelingNamesAndSizeInline(pGame, nNpcClassId, &nNameFirst, &nNameLast, nullptr);
+    if (nCount == -1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
       exit(-1);
-    } else {
-      int* pSlotEntry;
-      nNameRange = (uint32_t)pHirelingTxt->nNameLast - (uint32_t)pHirelingTxt->nNameFirst + 1;
-      if (nNameRange == -1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
-        exit(-1);
+    }
+
+    for (int nSlot = 0; nSlot < nCount; ++nSlot) {
+      if (pHirelingSlots[nSlot].field5_0xc && !pHirelingSlots[nSlot].bActive) {
+        ++nAvailable;
       }
-      if (nNameRange > 0) {
-        pSlotEntry = &pHireSlotArray->bActive;
-        do {
-          if (pSlotEntry[1] && !*pSlotEntry) {
-            nFilledCount = nFilledCount + 1;
-          }
+    }
 
-          pSlotEntry += 4;
-          nNameRange--;
-        } while (nNameRange);
-
-        if (nFilledCount) {
-          return;
-        }
-      }
-
+    if (!nAvailable) {
       D2_FREE_POOL_AT(pGame->pMemoryPool, pNpcData->pHirelingSlots, ".\\UNIT\\SUNITNPC.CPP", 0x63d);
-      pNpcData->pHirelingSlots = 0;
+      pNpcData->pHirelingSlots = nullptr;
       pNpcData->sTrade.bHirelingsInitialized = 0;
       SUNITNPC_InitNpcInventory(pGame, nNpcClassId, pNpcData);
-      return;
     }
 }
 
@@ -2407,93 +2379,72 @@ void __fastcall SUNITNPC_CloseNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * p
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028b5dd
 void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcClassId) {
-    D2UnitStrc* pExistingMerc;
-    D2HirelingTxt* pHirelingTxt;
-    int iHireSlot;
-    D2ClientStrc* pClient;
-    int* pSlotInUse;
-    int* pSlotAvail;
-    int nNpcDataIdx;
-    int nNameLast;
-    int nNameRange;
-    D2MercForHire* pHireList;
-    int nMercClassId;
-    int nNameFirst;
-    D2GSPacketSrv0x50 sPacket;
-    D2GameNpcStrc* pNpcData;
-    pNpcData = sunitproxy::GetGameNpcbyClassId(pGame, nNpcClassId, &nNpcDataIdx);
-    D2GameNpcStrc* pNpcDataSaved;
-    pNpcDataSaved = pNpcData;
-    if (!pNpcData || (pHireList = pNpcData->pHirelingSlots , !pHireList)) {
+    int nNpcIndex;
+    D2GameNpcStrc* pNpcData = sunitproxy::GetGameNpcbyClassId(pGame, nNpcClassId, &nNpcIndex);
+    if (!pNpcData) {
       return;
     }
-    if (pGame->bExpansion) {
-      pExistingMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 1);
-      if (!pExistingMerc) {
-        if (!pGame->bExpansion) {
-          goto require_no_merc;
+
+    D2MercForHire* pHirelingSlots = pNpcData->pHirelingSlots;
+    if (!pHirelingSlots) {
+      return;
+    }
+
+    if (pGame->bExpansion && PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 1)) {
+      ResetNpcHireListIfEmpty(pGame, nNpcClassId, pNpcData);
+      return;
+    }
+
+    if (!pGame->bExpansion && PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0)) {
+      return;
+    }
+
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, pGame->nDifficulty, nullptr);
+    if (!pHirelingTxt) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa2);
+      exit(-1);
+    }
+
+    const int nNameLast = pHirelingTxt->nNameLast;
+    const int nNameFirst = pHirelingTxt->nNameFirst;
+    const int nMercClassId = pHirelingTxt->classId;
+    const int nCount = nNameLast - nNameFirst + 1;
+    int nName = nNameFirst;
+    while (nName <= nNameLast) {
+      const int nSlot = nName - nNameFirst;
+      if (nSlot >= nCount) {
+        break;
+      }
+
+      if (pHirelingSlots[nSlot].bActive == 1) {
+        ++nName;
+        continue;
+      }
+
+      if (pHirelingSlots[nSlot].field5_0xc == 1) {
+        D2GSPacketSrv0x50 sPacket;
+        sPacket.nPacketId = 0x50;
+        sPacket.nMessageType = 2;
+        sPacket.aPayload[0] = pHirelingSlots[nSlot].nNameStringId;
+        pHirelingSlots[nSlot].bActive = 1;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xfc7), &sPacket);
+
+        D2UnitStrc* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+        if (!pMerc) {
+          pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 6, 0);
+          if (!pMerc) {
+            pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 0xc, 0);
+            if (!pMerc) {
+              return;
+            }
+          }
         }
 
-        goto hire_first_available;
-      }
-    } else {
-      D2MercForHire* pHireInfo;
-      require_no_merc:
-      pExistingMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
-      if (pExistingMerc) {
-        return;
+        D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pPlayer, pMerc, -1, &pHirelingSlots[nSlot], 0);
+        break;
       }
 
-      hire_first_available:
-      pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, (uint32_t)pGame->nDifficulty, nullptr);
-      if (!pHirelingTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa2);
-        exit(-1);
-      }
-
-      nNameLast = (int)pHirelingTxt->nNameLast;
-      nNameFirst = (int)pHirelingTxt->nNameFirst;
-      nMercClassId = pHirelingTxt->classId;
-      nNameRange = nNameLast - nNameFirst + 1;
-      pNpcData = pNpcDataSaved;
-      if ((uint32_t)nNameFirst <= (uint32_t)nNameLast) {
-        iHireSlot = 0;
-        pSlotAvail = &pHireList->field5_0xc;
-        pSlotInUse = &pHireList->bActive;
-        do {
-          if (iHireSlot >= nNameRange) {
-            break;
-          }
-          if (*pSlotInUse != 1 && *pSlotAvail == 1) {
-            sPacket.aPayload[0] = pHireList[iHireSlot].nNameStringId;
-            pHireInfo = pHireList + iHireSlot;
-            sPacket.nPacketId = 'P';
-            sPacket.nMessageType = 2;
-            pHireInfo->bActive = 1;
-            pClient = SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xfc7);
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClient, &sPacket);
-            pExistingMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
-            if (!pExistingMerc) {
-              pExistingMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 6, 0);
-              if (!pExistingMerc) {
-                pExistingMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, eD2MonsterAnimMode_ns::Neutral, 0xc, 0);
-                if (!pExistingMerc) {
-                  return;
-                }
-              }
-            }
-
-            D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pPlayer, pExistingMerc, -1, pHireInfo, 0);
-            pNpcData = pNpcDataSaved;
-            break;
-          }
-
-          nNameFirst++;
-          pSlotInUse += 4;
-          pSlotAvail += 4;
-          iHireSlot++;
-        } while (nNameFirst <= nNameLast);
-      }
+      ++nName;
     }
 
     ResetNpcHireListIfEmpty(pGame, nNpcClassId, pNpcData);

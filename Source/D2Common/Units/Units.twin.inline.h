@@ -68,7 +68,7 @@ static inline uint32_t CheckFlagsInline(D2UnitStrc * pUnit, eD2UnitFlags nFlags)
 }
 
 // GetGUID as the game inlines it at its call sites.
-static inline int32_t GetGUIDInline(D2UnitStrc * pUnit) {
+static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return -1;
     }

@@ -177,7 +177,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5949, "D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5949, 6, "npnnn", "D2MagicAffixTxt"),
     D2LUA_OV(5950, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5950, 6, "vnpp", "uint32_t|uint32_t"),
     D2LUA_OV(5951, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5951, 6, "vnpppp", "uint32_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(5952, "D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5952, 6, "nwnnpp", "D2UnitStrc|uint32_t|D2StatListExStrc"),
+    D2LUA_OV(5952, "D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5952, 6, "nwnnpp", "D2UnitStrc|int32_t|D2StatListExStrc"),
     D2LUA_OV(5953, "D2Common.ITEMS.ItemMods.ITEMMOD_SetChargedSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5953, 6, "nwnnn", "D2UnitStrc"),
     D2LUA_OV(5954, "D2Common.ITEMS.ItemMods.ITEMMODS_GetByTimeAdjustment", ::D2Common::ITEMS::ItemMods::d2lua_ov_5954, 6, "nnnnppp", "uint32_t|int|int"),
     D2LUA_OV(5955, "D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5955, 6, "nnn", ""),

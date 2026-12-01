@@ -50,7 +50,7 @@ BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
 ::D2WinList * __fastcall D2WinList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int * pnItemArray, int * pnFontType);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-void __fastcall FORMS_DestroyD2WinList(::D2WinList * pList);
+BOOL __fastcall FORMS_DestroyD2WinList(::D2WinList * pList);
 // Adds item to D2WinList control. Allocates 0x224 byte entry, copies text (max 256 chars), calculates text width, updates max list width. Appends to linked list or prepends based on bPrepend flag. Updates item count and optional selection index.
 void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect);
 // Returns the position of pSelectedEntry in the entry chain (pNext), or -1 when nothing is selected; halts (D2WinList.cpp line 210, ptListData->eType == D2WIN_LIST) on a non-list control.

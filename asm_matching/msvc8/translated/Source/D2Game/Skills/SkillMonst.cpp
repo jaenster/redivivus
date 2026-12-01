@@ -1675,90 +1675,72 @@ BOOL __fastcall SKILLMONST_SrvStFn54_DiabRun(::SGAMEDATA * pGame, D2UnitStrc * p
 // Server-side skill DoFunc 103: per-frame state machine for a charge-then-melee-strike skill. Reads the unit's current skill; on skill flag bit 2 it resets and jumps the animation to Param[0]/Param[1]. Otherwise it inspects the shifted sequence frame: on Param[2] it sets up the charge by computing a velocity (D2GetSkillCalc * velocitypercent), assigning it to the dynamic path, switching path type and recalculating the path (flag 1). On Param[3] it advances the animation to Param[4]/Param[5]. On the action frame it resolves the stored target GUID; if in melee range it rolls to-hit, builds the damage (HitFlags/HitClass + random skill damage), applies it (DAMAGE_ApplyDamageToUnit) and computes the hit result. Returns TRUE while active, FALSE on invalid skill/state.
 // 1.14d mac: 00260729
 BOOL __fastcall Skills_SrvDoFunc_103_ChargeAndMeleeStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nCalcOrHp;
-    D2UnitStrc* pTarget;
-    BOOL bInMeleeRange;
-    D2DamageStrc sDamage;
-    int nSeqFrame2;
-    int nSeqFrame1;
-    char* pVelFileRef;
-    int32_t nVelLineRef;
-    ::SGAMEDATA* pGameApplyDmg;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    ::SGAMEDATA* pGameSaved = pGame;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
-    D2SkillStrc* pSkillSaved = pSkill;
-    uint32_t dwSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
-    if (dwSkillFlags & 2) {
+    if (D2Common::Skills::SKILL_GetFlags(pSkill) & 2) {
       D2Common::Skills::SKILL_SetFlags(pSkill, 0);
       pUnit->nFrameCount = pSkillsTxt->Param[0] << 8;
       D2Common::Units::SetSequenceFrame(pUnit, pSkillsTxt->Param[1]);
       return 1;
     }
 
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nSeqFrame1, &nSeqFrame2);
-    if (nSeqFrame1 == pSkillsTxt->Param[2]) {
+    int nFrame;
+    int nFrameCount;
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
+    if (nFrame == pSkillsTxt->Param[2]) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
       if (!pDynamicPath) {
         return 0;
       }
 
-      int32_t nVelocity = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-      nVelocity *= 0x100;
+      int32_t nVelocity = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl) << 8;
       if (nVelocity <= 0x100) {
         nVelocity = 0x100;
       }
 
-      nCalcOrHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
-      nVelLineRef = 0x731;
-      pVelFileRef = ".\\SKILLS\\SkillMonst.cpp";
-      D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nCalcOrHp, 100), pVelFileRef, nVelLineRef);
-      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 1);
+      const int32_t nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+      D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nVelocityPct, 100), ".\\SKILLS\\SkillMonst.cpp", 0x731);
+      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, PATHTYPE_ASTAR_ALT);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-      D2Common::Skills::SKILL_SetFlags(pSkillSaved, 1);
+      D2Common::Skills::SKILL_SetFlags(pSkill, 1);
       return 1;
     }
 
-    uint32_t dwFindGUID;
-    if (nSeqFrame1 == pSkillsTxt->Param[3]) {
+    if (nFrame == pSkillsTxt->Param[3]) {
       pUnit->nFrameCount = pSkillsTxt->Param[4] << 8;
       D2Common::Units::SetSequenceFrame(pUnit, pSkillsTxt->Param[5]);
       return 1;
     }
+
     if (pUnit->nActionFrame == 1) {
-      dwFindGUID = D2Common::Skills::SKILL_GetParam1(pSkill);
-      pTarget = UNIT::SUnit::FindUnitFromTable(pGameSaved, D2Common::Skills::SKILL_GetParam2(pSkill), dwFindGUID);
-      if (pTarget) {
-        bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
-        if (bInMeleeRange) {
-          pUnit->nActionFrame = 0;
-          memset(&sDamage, 0, sizeof(sDamage));
-          SkillsServer::SKILLS_CalcToHitAndApply(pGameSaved, pUnit, pTarget, pSkillsTxt, eSkill, nSkillLvl, &sDamage, 0);
-          if (sDamage.wResultFlags & 1U) {
-            sDamage.dwHitFlags = pSkillsTxt->HitFlags | 0x20;
-            if (pSkillsTxt->HitClass) {
-              sDamage.dwHitClass = pSkillsTxt->HitClass;
-            }
-
-            SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
-            SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
-            pGameApplyDmg = pGameSaved;
-            UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGameSaved, pUnit, pTarget, 1, &sDamage);
-            nCalcOrHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
-            if (!nCalcOrHp) {
-              sDamage.wResultFlags |= 2;
-            }
-
-            UNIT::SUnitDmg::SERVER_GetHitCalculation(pGameApplyDmg, pUnit, pTarget, &sDamage);
+      D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam2(pSkill), D2Common::Skills::SKILL_GetParam1(pSkill));
+      if (pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
+        D2DamageStrc sDamage;
+        pUnit->nActionFrame = 0;
+        memset(&sDamage, 0, sizeof(sDamage));
+        SkillsServer::SKILLS_CalcToHitAndApply(pGame, pUnit, pTarget, pSkillsTxt, eSkill, nSkillLvl, &sDamage, 0);
+        if (sDamage.wResultFlags & 1U) {
+          sDamage.dwHitFlags = pSkillsTxt->HitFlags | 0x20;
+          if (pSkillsTxt->HitClass) {
+            sDamage.dwHitClass = pSkillsTxt->HitClass;
           }
+
+          SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
+          SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
+          UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
+          if (!D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0)) {
+            sDamage.wResultFlags |= 2;
+          }
+
+          UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pUnit, pTarget, &sDamage);
         }
       }
     }

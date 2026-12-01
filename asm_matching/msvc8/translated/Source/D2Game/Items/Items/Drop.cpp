@@ -27,6 +27,14 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 static_assert(sizeof(void*) != 4 || sizeof(D2UniqueItemsTxt) == 0x14c, "uniqueitems.txt rows are 0x14c bytes");
 
 static_assert(sizeof(void*) != 4 || sizeof(D2ItemGenContextStrc) == 0x84, "the item drop paths copy a 0x84-byte D2ItemGenContextStrc");
@@ -716,7 +724,7 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_SOCKETED, 1);
     int nSockets;
     if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
-      nSockets = (uint32_t)D2Common::ITEMS::Items::GetModSeed(pUnit) % nMaxSockCount + 1;
+      nSockets = D2Common::ITEMS::Items::GetModSeed(pUnit) % nMaxSockCount + 1;
     } else {
       if (nMaxSockCount > 3) {
         nMaxSockCount = 3;
@@ -2290,49 +2298,29 @@ D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc 
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 001c4169
 D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, int32_t bFromCustomData) {
-    uint8_t byMaxSocksCheck;
-    D2ItemsTxt* pItemsTxtLine;
-    D2SeedStrc* pModSeed;
-    uint32_t bFlagSet;
-    uint32_t bHasFlag;
-    uint32_t nModSeed;
-    eD2ItemTypes eItemType;
-    uint32_t nValue;
-    D2UnitDataPlayerStrc* pPlayerData;
-    D2ClientStrc* pClient;
-    char* szCustomName;
-    D2SeedStrc* pModSeedUnused;
-    uint32_t nErrorLine;
-    eD2ItemFlag eFlagToCheck;
-    D2UnitStrc* pUnit;
     if (!pGame->bExpansion) {
-      nErrorLine = 0x558dae;
-      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItemGenCtx->nItemClassid);
-      if (!pItemsTxtLine) {
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItemGenCtx->nItemClassid);
+      if (!pItemsTxt) {
         return nullptr;
       }
-      if ((uint16_t)pItemsTxtLine->wVersion >= 100) {
+      if ((uint16_t)pItemsTxt->wVersion >= 100) {
         return nullptr;
       }
     }
 
-    D2ItemsTableStrc* pnItemsTableSize;
-    pnItemsTableSize = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
-    if (!pnItemsTableSize) {
+    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    if (!pItemsTable) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f0);
       exit(-1);
     }
 
-    int bInitBaseStatsOk;
-    bInitBaseStatsOk = pItemGenCtx->nItemClassid;
-    if (bInitBaseStatsOk < 0 || bInitBaseStatsOk >= pnItemsTableSize->nSize) {
+    const int nItemClassId = pItemGenCtx->nItemClassid;
+    if (nItemClassId < 0 || nItemClassId >= pItemsTable->nSize) {
       return nullptr;
     }
 
-    D2UnitStrc* pItem;
-    pItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, bInitBaseStatsOk, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, (uint8_t)pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
-    D2UnitStrc* nItemPtr;
-    nItemPtr = pItem;
+    D2UnitStrc* pItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, nItemClassId, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
+    D2UnitStrc* pInitItem = pItem;
     if (!pItem) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x809);
       exit(-1);
@@ -2344,8 +2332,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
       pItem->nInitSeed = pItemGenCtx->nInitSeed;
       D2Common::Seed::InitSeed_Param_666(&pItem->sSeed, pItemGenCtx->nInitSeed);
       D2Common::ITEMS::Items::SetModSeed(pItem, pItemGenCtx->nModSeed);
-      pModSeed = D2Common::ITEMS::Items::GetItemSeed(pItem);
-      D2Common::Seed::InitSeed_Param_666(pModSeed, pItemGenCtx->nModSeed);
+      D2Common::Seed::InitSeed_Param_666(D2Common::ITEMS::Items::GetItemSeed(pItem), pItemGenCtx->nModSeed);
     }
     if (pItemGenCtx->nItemLevel <= 0) {
       pItemGenCtx->nItemLevel = 1;
@@ -2357,109 +2344,75 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
     }
 
     D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
-    bInitBaseStatsOk = ITEM_InitItemBaseStats(pGame, &nItemPtr, pItemGenCtx, 1);
-    if (!bInitBaseStatsOk) {
+    if (!ITEM_InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
       UNIT::SUnit::FreeServerUnit(pGame, pItem);
       return nullptr;
     }
+
     if (pItemGenCtx->bFromCustomData) {
-      int16_t wItemVersion;
-      bFlagSet = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_IDENTIFIED);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, bFlagSet);
-      bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_MONSTER);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_MONSTER, bHasFlag);
-      wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem);
-      if (!wItemVersion) {
-        bHasFlag = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Armor);
-        if (!bHasFlag) {
-          bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED);
-          if (bHasFlag) {
-            eFlagToCheck = ITEMFLAG_SOCKETED;
-            bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), eFlagToCheck);
-            if (!bHasFlag) {
-              byMaxSocksCheck = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem);
-              if (byMaxSocksCheck) {
-                byMaxSocksCheck = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem);
-                nModSeed = D2Common::ITEMS::Items::GetModSeed(pItem);
-                D2Common::ITEMS::Items::ITEM_RollSocketCount(pItem, nModSeed % (uint32_t)byMaxSocksCheck + 1);
-              } else {
-                D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, 0);
-              }
-            }
-          }
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_IDENTIFIED));
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_MONSTER, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_MONSTER));
+      if (!D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem) && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED) && !D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), ITEMFLAG_SOCKETED)) {
+        if (D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem)) {
+          D2Common::ITEMS::Items::ITEM_RollSocketCount(pItem, D2Common::ITEMS::Items::GetModSeed(pItem) % D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem) + 1);
+        } else {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, 0);
         }
       }
 
-      bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, bHasFlag);
-      bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BROKEN);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BROKEN, bHasFlag);
-      bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BEGINNER);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BEGINNER, bHasFlag);
-      eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-      if (eItemType == ITEMTYPE_Gold) {
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED));
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BROKEN, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BROKEN));
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BEGINNER, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BEGINNER));
+      if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Gold) {
         GAME::Server::SetStat(pItem, UNITSTAT_gold, pItemGenCtx->nQuantity);
       } else {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, pItemGenCtx->nQuantity, 0);
       }
 
-      nValue = pItemGenCtx->maxDurability;
-      if (nValue >= 0xff) {
-        nValue = 0xff;
-      }
-
-      pItemGenCtx->maxDurability = nValue;
-      if ((uint32_t)pItemGenCtx->durability < nValue) {
-        nValue = pItemGenCtx->durability;
-      }
-
-      pItemGenCtx->durability = nValue;
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, nValue, 0);
+      pItemGenCtx->maxDurability = min(pItemGenCtx->maxDurability, 0xff);
+      pItemGenCtx->durability = min(pItemGenCtx->durability, pItemGenCtx->maxDurability);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, pItemGenCtx->durability, 0);
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_maxdurability, pItemGenCtx->maxDurability, 0);
     }
 
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-    if (eItemType == ITEMTYPE_PlayerBodyPart) {
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_PlayerBodyPart) {
       if (pItemGenCtx->bFromCustomData) {
         D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pItemGenCtx->szCustomName);
         D2Common::ITEMS::Items::ITEM_SetItemData_nEarLevel(pItem, pItemGenCtx->bGrade);
-        bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_HARDCORE);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_HARDCORE, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_HARDCORE));
       } else {
-        pUnit = pItemGenCtx->pUnit;
-        if (!pUnit || pUnit->eUnitType != UNIT_PLAYER || (pPlayerData = D2Common::Units::GetPlayerData(pUnit) , !pPlayerData)) {
+        if (!pItemGenCtx->pUnit || pItemGenCtx->pUnit->eUnitType != UNIT_PLAYER) {
+          UNIT::SUnit::FreeServerUnit(pGame, pItem);
+          return nullptr;
+        }
+
+        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
+        if (!pPlayerData) {
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
           return nullptr;
         }
 
         D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pPlayerData->szCharName);
-        bInitBaseStatsOk = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_nEarLevel(pItem, (uint8_t)bInitBaseStatsOk);
-        pClient = UNIT::SUnit::SUNIT_GetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
-        if (!pClient) {
-          goto apply_player_name_and_refresh;
+        D2Common::ITEMS::Items::ITEM_SetItemData_nEarLevel(pItem, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
+        D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
+        if (pClient) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_HARDCORE, GAME::Clients::CLIENT_TestFileFlags(pClient, 4));
         }
-
-        bHasFlag = GAME::Clients::CLIENT_TestFileFlags(pClient, 4);
       }
-
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_HARDCORE, bHasFlag);
     }
 
-    apply_player_name_and_refresh:
-    eFlagToCheck = ITEMFLAG_PLAYERNAME;
-    bHasFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), eFlagToCheck);
-    if (bHasFlag) {
+    if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), ITEMFLAG_PLAYERNAME)) {
       if (pItemGenCtx->bFromCustomData) {
-        szCustomName = pItemGenCtx->szCustomName;
+        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pItemGenCtx->szCustomName);
       } else {
-        szCustomName = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit)->szCharName;
-        if (!szCustomName) {
+        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
+        if (!pPlayerData) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x892);
           exit(-1);
         }
-      }
 
-      D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, szCustomName);
+        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pPlayerData->szCharName);
+      }
     }
 
     RefreshDurability(pGame, pItem);

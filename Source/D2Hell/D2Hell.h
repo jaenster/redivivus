@@ -40,7 +40,7 @@ BOOL __fastcall CheckIfFileExists(struct D2PoolManagerStrc * pMemory, char * szF
 // Closes an open Storm file (ERRORMANAGER_FCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
 // Provenance: 1.14d asm 00516e84..00516ea6.
 void __fastcall D2FILE_CloseFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile);
-void __fastcall D2FILE_SeekFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);
+DWORD __fastcall D2FILE_SeekFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);
 // Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FILE_ReadFile_HaltTail at 00516faa.
 void __fastcall D2FILE_ReadFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead);
 // @sourcefile .\SRC\Archive.cpp

@@ -776,61 +776,50 @@ static D2CelFileCacheEntryStrc * __stdcall SPRITECACHE_LoadDCC(char * szText, ch
 // from pDecodeState->aDirOffsets, then walks the frame blocks (each 0x23 + [+0x14] + [+0x1c] bytes) validating
 // width/height <= 0x100; NULL on any bad header.
 static DC6Block * __stdcall SPRITECACHE_FindFrameBlock(D2GfxDataStrc * pGfxData, uint8_t * pFrameData, D2CelDecodeStateStrc * pDecodeState) {
-    uint32_t nDirIdx;
-    int nFrameOffset;
-    int nFrameIdx;
-    uint8_t byDirectionsPlus1;
-    if (!pFrameData || !pDecodeState || (uint32_t)pGfxData->nFrameNumber >= (uint32_t)pDecodeState->nFramesPerDir) {
+    if (!pFrameData) {
+      return nullptr;
+    }
+    if (!pDecodeState) {
+      return nullptr;
+    }
+    if ((uint32_t)pGfxData->nFrameNumber >= (uint32_t)pDecodeState->nFramesPerDir) {
       return nullptr;
     }
 
-    eD2UnitType eUnitType;
-    eUnitType = pGfxData->eUnitType;
-    if (eUnitType == UNIT_COUNT && pGfxData->dwFlags & 2) {
-      byDirectionsPlus1 = pDecodeState->nDirectionsPlus1;
-      nFrameOffset = pGfxData->nDirection;
-    } else {
-      switch (eUnitType) {
-        case UNIT_OBJECT:
-          {
-            nDirIdx = 0;
-            goto find_frame_in_direction;
-          }
-        case UNIT_ITEM:
-          {
-            nDirIdx = pGfxData->nDirection;
-            goto find_frame_in_direction;
-          }
-      }
-
-      byDirectionsPlus1 = pDecodeState->nDirectionsPlus1;
-      nFrameOffset = pGfxData->nDirection;
-    }
-
-    nDirIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(nFrameOffset, byDirectionsPlus1 - 1);
-    find_frame_in_direction:
-    if ((int)nDirIdx >= (int)(pDecodeState->nDirectionsPlus1 - 1) || (nFrameOffset = pDecodeState->aDirOffsets[nDirIdx] , nFrameOffset < 0)) {
-      return nullptr;
-    }
+    int nDirIdx;
     DC6Block* pFrameBlock = (DC6Block*)pFrameData;
-    for (nFrameIdx = 0; nFrameIdx <= pGfxData->nFrameNumber; nFrameIdx++) {
-      pFrameBlock = (DC6Block*)(pFrameData + nFrameOffset);
-      if (*(int*)(pFrameData + nFrameOffset)) {
-        return nullptr;
-      }
-      if (0x100 < (uint32_t)pFrameBlock->nWidth) {
-        return nullptr;
-      }
-      if (0x100 < (uint32_t)pFrameBlock->nHeight) {
-        return nullptr;
-      }
+    if (pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2)) {
+      nDirIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->nDirectionsPlus1 - 1);
+    } else if (pGfxData->eUnitType == UNIT_OBJECT) {
+      nDirIdx = 0;
+    } else if (pGfxData->eUnitType == UNIT_ITEM) {
+      nDirIdx = pGfxData->nDirection;
+    } else {
+      nDirIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->nDirectionsPlus1 - 1);
+    }
 
-#if D2_ARCH_X86
-      nFrameOffset = nFrameOffset + 0x23 + pFrameBlock->nLength + pFrameBlock->nAllocSize;
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      // Decoded frames carry the native block header (pointer-sized nNextBlock), then the RLE data and 3 bytes.
-      nFrameOffset = nFrameOffset + (int)sizeof(DC6Block) + 3 + pFrameBlock->nLength + pFrameBlock->nAllocSize;
-#endif
+    if (nDirIdx >= pDecodeState->nDirectionsPlus1 - 1) {
+      return nullptr;
+    }
+
+    int nFrameOffset = pDecodeState->aDirOffsets[nDirIdx];
+    if (nFrameOffset < 0) {
+      return nullptr;
+    }
+
+    for (int nFrameIdx = 0; nFrameIdx <= pGfxData->nFrameNumber; ++nFrameIdx) {
+      pFrameBlock = (DC6Block*)(pFrameData + nFrameOffset);
+      if (pFrameBlock->nFlip) {
+        return nullptr;
+      }
+      if ((uint32_t)pFrameBlock->nWidth > 0x100) {
+        return nullptr;
+      }
+      if ((uint32_t)pFrameBlock->nHeight > 0x100) {
+        return nullptr;
+      }
+      // the block header, then the RLE data and 3 bytes of padding
+      nFrameOffset += pFrameBlock->nLength + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3;
       if (nFrameOffset < 0) {
         return nullptr;
       }

@@ -137,60 +137,44 @@ void __stdcall ITEMMODS_UnpackChargedSkill(uint32_t nPackedValue, uint32_t * pnS
 
 // Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nParam1 (skill ID) and nParam2 (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnParam and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
 // 1.14d mac: 0016abb2
-int __stdcall ITEMMOD_FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, uint32_t * pnCharges, D2StatListExStrc * * ppStatList) {
-    uint32_t nChargedSkillVal;
-    D2UnitStrc* pUnit_00;
-    D2UnitStrc* pUnit_01;
+int __stdcall ITEMMOD_FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, D2StatListExStrc * * ppStatList) {
     if (pnCharges) {
       *pnCharges = 0;
     }
     if (ppStatList) {
-      *ppStatList = 0;
+      *ppStatList = nullptr;
     }
     if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
-    if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount || nSkillLevel - 1U > 0x3e) {
+    if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount || nSkillLevel <= 0 || nSkillLevel > 63) {
       return 0;
     }
 
-    int nStatCostShift = Items::sgptDataTable->nChargedSkillLevelBits;
-    uint32_t uStatCostMask = Items::sgptDataTable->dwChargedSkillLevelMask;
-    D2StatListExStrc* pStatList = Stats::StatsEx::GetStatsByFlags(pUnit, 0x40);
-    while (true) {
-      if (!pStatList) {
-        if (!pUnit->pInventory) {
-          return 0;
+    const int32_t nLayer = (nSkillId << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (nSkillLevel & Items::sgptDataTable->dwChargedSkillLevelMask);
+    for (D2StatListExStrc* pStatList = Stats::StatsEx::GetStatsByFlags(pUnit, 0x40); pStatList; pStatList = Stats::StatsEx::STATLIST_FindStatListWithFlags(pStatList, 0x40)) {
+      const int32_t nValue = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_item_charged_skill, nLayer);
+      if (nValue) {
+        if (pnCharges) {
+          *pnCharges = nValue & 0xff;
         }
-
-        for (pUnit_00 = INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pUnit_00; pUnit_00 = INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit_00)) {
-          pUnit_01 = INVENTORY::Inventory::GetCarriedItem(pUnit_00);
-          nStatCostShift = ITEMMOD_FindChargedSkill(pUnit_01, nSkillId, nSkillLevel, pnCharges, ppStatList);
-          if (nStatCostShift) {
-            return 1;
-          }
+        if (ppStatList) {
+          *ppStatList = pStatList;
         }
-
-        return 0;
+        return 1;
       }
+    }
 
-      nChargedSkillVal = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_item_charged_skill, (nSkillId << D2_SHIFT_COUNT(nStatCostShift)) + (uStatCostMask & nSkillLevel));
-      if (nChargedSkillVal) {
-        break;
+    if (pUnit->pInventory) {
+      for (D2UnitStrc* pItem = INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
+        D2UnitStrc* pSocketed = INVENTORY::Inventory::GetCarriedItem(pItem);
+        if (ITEMMOD_FindChargedSkill(pSocketed, nSkillId, nSkillLevel, pnCharges, ppStatList)) {
+          return 1;
+        }
       }
-
-      pStatList = Stats::StatsEx::STATLIST_FindStatListWithFlags(pStatList, 0x40);
     }
 
-    if (pnCharges) {
-      *pnCharges = nChargedSkillVal & 0xff;
-    }
-    if (!ppStatList) {
-      return 1;
-    }
-
-    *ppStatList = pStatList;
-    return 1;
+    return 0;
 }
 
 // Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via STATLIST_SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.

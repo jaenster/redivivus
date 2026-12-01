@@ -178,22 +178,21 @@ DWORD __fastcall D2FILE_GetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc *
 }
 
 // 1.14d mac: 002b66d5
-void __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
-    DWORD nSeekResult;
+DWORD __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
     char szArchivePath[260];
     if (!pFile) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
       exit(-1);
-    } else {
-      nSeekResult = Fog::Source::SFile::SFILE_SetFilePointerThunk(pFile, nDistanceToMove, pnNewPos, dwMoveMethod);
-      if (nSeekResult != -1) {
-        return;
-      }
-
-      Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
-      exit(-1);
     }
+
+    DWORD nNewPos = Fog::Source::SFile::SFILE_SetFilePointerThunk(pFile, nDistanceToMove, pnNewPos, dwMoveMethod);
+    if (nNewPos != -1) {
+      return nNewPos;
+    }
+
+    Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
+    exit(-1);
 }
 
 // Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FILE_ReadFile_HaltTail at 00516faa.
@@ -493,9 +492,13 @@ void __fastcall TSLink_TMESSAGESOURCE_Unlink(StormLinkStrc * pLink) {
     pLink->pNext = 0;
 }
 
+// TSList::Link: the link of pItem, or the terminator for null. FAULT_LookupErrorString expands it inline.
+static inline StormLinkStrc * LINKEDLIST_GetOffsetInline(StormLinkedListStrc * pList, void * pItem) {
+    return pItem ? (StormLinkStrc*)(pList->nLinkOffset + (char*)pItem) : &pList->head;
+}
+
 StormLinkStrc * __fastcall LINKEDLIST_GetOffset(StormLinkedListStrc * pList, int, void * pItem) {
-    StormLinkStrc* pOffsetResult = pItem ? (StormLinkStrc*)(pList->nLinkOffset + (char*)pItem) : &pList->head;
-    return pOffsetResult;
+    return LINKEDLIST_GetOffsetInline(pList, pItem);
 }
 
 void __fastcall LINKEDLIST_SetNodeValue(StormLinkedListStrc * pNode, int, int32_t dwValue) {
@@ -666,25 +669,16 @@ void __fastcall FAULT_RegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
 
 // 1.14d mac: 002b6f56
 void __fastcall FAULT_LookupErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen) {
-    StormFaultHandlerNode* pErrorHandler;
     if (gbFaultHandlerListInitialized) {
-      BOOL bHandled;
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gcsErrorHandlerList);
-      pErrorHandler = (StormFaultHandlerNode*)gFaultHandlerList.head.pNext;
-      if (gFaultHandlerList.head.pNext > 0) {
-        goto try_handler;
-      }
-
-      for (pErrorHandler = 0; (intptr_t)pErrorHandler > 0; pErrorHandler = *(StormFaultHandlerNode**)((intptr_t)&pErrorHandler->pNext + gFaultHandlerList.nLinkOffset)) {
-        try_handler:
-        bHandled = pErrorHandler->pfnHandler(nErrorCode, szText, nMaxLen);
-        if (bHandled) {
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gcsErrorHandlerList);
+      EnterCriticalSection(&gcsErrorHandlerList);
+      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)LINKEDLIST_GetOffsetInline(&gFaultHandlerList, pErrorHandler)->pNext) {
+        if (pErrorHandler->pfnHandler(nErrorCode, szText, nMaxLen)) {
+          LeaveCriticalSection(&gcsErrorHandlerList);
           return;
         }
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gcsErrorHandlerList);
+      LeaveCriticalSection(&gcsErrorHandlerList);
     }
 
     Storm::Source::SSTR::SStrCopy(szText, "D2Hell Fault.cpp error.", nMaxLen);

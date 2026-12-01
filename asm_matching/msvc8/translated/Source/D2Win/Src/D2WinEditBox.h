@@ -67,7 +67,7 @@ void __fastcall D2WINEDITBOX_SetTextFromAnsi(::D2WinEditBox * pEditBox, char * s
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 uint32_t __fastcall D2WINEDITBOX_GetTextLength(uint16_t * pwChar);
-void __fastcall FORMS_DestroyD2WinEditBox(::D2WinEditBox * pWinEditBox);
+BOOL __fastcall FORMS_DestroyD2WinEditBox(::D2WinEditBox * pWinEditBox);
 char * __stdcall D2WINEDITBOX_GetClipboardText();
 BOOL __fastcall D2WINEDITBOX_SetClipboardText(char * szText);
 #if !defined(_WIN32) && D2_OS_MAC

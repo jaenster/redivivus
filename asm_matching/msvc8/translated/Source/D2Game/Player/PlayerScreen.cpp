@@ -14,6 +14,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -407,38 +408,25 @@ static void __stdcall PARTYSCREEN_SetHostileWithParty(::SGAMEDATA * pGame, D2Uni
 // @sourcefile .\PLAYER\PartyScreen.cpp
 // 1.14d mac: 001f6113
 void __fastcall PARTYSCREEN_ToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t bWantHostile, int * pnError) {
-    BOOL bIsInTown;
-    int32_t nLevel;
-    int nTargetLevel;
-    DWORD dwHostileDelay;
-    DWORD dwNow;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , !bIsInTown) || (nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0) , nLevel < 9) || (nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pTarget, UNITSTAT_level, 0) , nLevel < 9)) {
+    if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0) < 9 || D2Common::Stats::StatsEx::SERVER_GetUnitStat(pTarget, UNITSTAT_level, 0) < 9) {
       *pnError = 1;
       return;
     }
 
     UNIT::PlayerList::PLAYERLIST_AddPlayerEntry(pGame, pUnit, pTarget);
     UNIT::PlayerList::PLAYERLIST_AddPlayerEntry(pGame, pTarget, pUnit);
-    uint32_t bIsHostile = UNIT::PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8);
-    if (bIsHostile == bWantHostile) {
+    if (UNIT::PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8) == bWantHostile) {
       UNIT::PlayerList::PARTY_SendRelationshipForPlayer(pGame, pUnit, pTarget);
       UNIT::PlayerList::PARTY_SendRelationshipForPlayer(pGame, pTarget, pUnit);
       return;
     }
-
-    uint16_t nTargetPartyIdShort;
-    bIsHostile = UNIT::PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8);
-    if (!bIsHostile) {
-      nTargetLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
-      if (nTargetLevel < 9) {
-        return;
-      }
+    if (!UNIT::PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8) && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0) < 9) {
+      return;
     }
+
     if (bWantHostile) {
-      dwHostileDelay = UNIT::PlayerList::GetHostileDelay(pUnit, pTarget);
-      dwNow = GetTickCount();
-      if (!(dwHostileDelay <= dwNow)) {
+      if (UNIT::PlayerList::GetHostileDelay(pUnit, pTarget) > GetTickCount()) {
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
         PlayerTrade::SendEventMsg(pUnit, '\x10', nullptr);
         UNIT::PlayerList::PARTY_SendRelationshipForPlayer(pGame, pUnit, pTarget);
@@ -446,35 +434,19 @@ void __fastcall PARTYSCREEN_ToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUni
         return;
       }
 
-      dwHostileDelay = GetTickCount();
-      dwHostileDelay += 60000;
-      UNIT::PlayerList::PLAYERLIST_SetHostileDelay(pUnit, pTarget, dwHostileDelay);
+      UNIT::PlayerList::PLAYERLIST_SetHostileDelay(pUnit, pTarget, GetTickCount() + 60000);
       PARTYSCREEN_SetHostileWithParty(pGame, pTarget, pUnit);
       Player::PLAYER_DestroyPortalPair(pGame, pUnit);
-      nTargetPartyIdShort = UNIT::SUnit::GetPartyId(pUnit);
-      bWantHostile = (uint32_t)nTargetPartyIdShort;
-      if (nTargetPartyIdShort == 0xffff) {
-        return;
+      int nError;
+      uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
+      if (nPartyId != 0xffff && nPartyId == UNIT::SUnit::GetPartyId(pTarget)) {
+        PARTYSCREEN_LeaveParty(pGame, pUnit, nullptr, 0, &nError);
       }
-
-      nTargetPartyIdShort = UNIT::SUnit::GetPartyId(pTarget);
-      if ((uint16_t)bWantHostile != nTargetPartyIdShort) {
-        return;
-      }
-
-      PARTYSCREEN_LeaveParty(pGame, pUnit, nullptr, 0, (int*)&bWantHostile);
       return;
     }
 
     PARTYSCREEN_ClearHostileRelation(pGame, pUnit, pTarget);
-    if (!pUnit) {
-      bIsHostile = -1;
-    } else {
-      bIsHostile = pUnit->nUnitGUID;
-    }
-
-    vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), bIsHostile, '\x04');
-    return;
+    vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
 }
 
 // 1.14d mac: 001f5e74

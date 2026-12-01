@@ -85,11 +85,11 @@ uint16_t * __fastcall STRTABLE_GetStringByKey(uint8_t * szKey);
 // @sourcefile .\StrTable\strtable.cpp
 void __stdcall STRINGTABLE_FreeStringTables();
 // @sourcefile .\StrTable\strtable.cpp
-uint32_t __stdcall MISC_GetLanguageCode();
+int32_t __stdcall MISC_GetLanguageCode();
 uint32_t __stdcall STRTABLE_GetRegistryLanguage();
 void __stdcall TABLES_GetLangAbbreviation(char * szOutAbbrev, int32_t nFormat);
 void __stdcall STRTABLE_FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen);
-void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint32_t dwValueLo, uint32_t dwValueHi, int32_t nMaxLen);
+void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen);
 // @sourcefile .\StrTable\strtable.cpp
 int __fastcall TABLES_LoadStrings(struct D2PoolManagerStrc * pPoolManager, char * szText, int32_t isXpac);
 } // namespace D2Lang::StrTable::strtable

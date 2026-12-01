@@ -2093,9 +2093,9 @@ BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUn
 }
 
 // 1.14d mac: 001960cc
-void __stdcall D2AddStatToStatsListEx(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, int32_t nValue, uint32_t nLayer) {
+void __stdcall D2AddStatToStatsListEx(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nLayer) {
     if (pStatsEx) {
-      STATLIST_SetStatValue(pStatsEx, eUnitStat, nValue, (uint16_t)nLayer);
+      STATLIST_SetStatValue(pStatsEx, eUnitStat, nValue, nLayer);
     }
 }
 

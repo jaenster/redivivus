@@ -38,7 +38,7 @@ BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar);
 ::D2WinScrollbar * __fastcall D2WinScrollbar(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-void __fastcall FORMS_DestroyD2WinScrollbar(::D2WinScrollbar * pScrollbar);
+BOOL __fastcall FORMS_DestroyD2WinScrollbar(::D2WinScrollbar * pScrollbar);
 // Returns scrollbar maximum value (field 0x12). Validates form type FORM_Scrollbar (5).
 int32_t __fastcall D2WINSCROLLBAR_GetMaxValue(::D2WinScrollbar * pScrollbar);
 // Sets scrollbar maximum value (field 0x12). Clamps to non-negative. Validates form type FORM_Scrollbar (5).
