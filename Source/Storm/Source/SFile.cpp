@@ -4259,143 +4259,107 @@ static void __stdcall SFILE_ReleaseAudioStream(D2StormAudioStreamRec * pAudioStr
 // CD-thread pass that issues refill requests for playing audio streams from their buffer position.
 // Name from the PowerPC 1.13c Storm traceback table (static CheckAudioStreams @1001fdd0).
 void __stdcall SFILE_CheckAudioStreams() {
-    HRESULT nStreamWriteResult;
-    int32_t nStreamPos;
-    uint32_t nAlignRemainder;
-    D2StormAudioStreamRec* pRequest;
-    uint32_t nThisChunk;
-    SFILE_CheckAudioStreams_Slotmc uSlotC;
-    DWORD nBytesToRead;
-    uint32_t nReadOffset;
-    D2MPQFileStrc* pFileCtx;
-    uint32_t* pFilePosRef;
     if (gbSFileAsyncIOShutdown) {
       return;
     }
 
-    uint32_t nChunkSize;
-    nChunkSize = gnSFileWaveStreamBufferSize;
-    for (pRequest = (D2StormAudioStreamRec*)(gSFileStreamRecordList.head.pNext <= 0 ? 0 : gSFileStreamRecordList.head.pNext); (intptr_t)pRequest > 0; pRequest = pRequest->pNext) {
-      if (pRequest->nStreamType == 3 || pRequest->nStreamType == 2 && pRequest->pMpqFile->nFilePos >= pRequest->nDataChunkSize + pRequest->nDataChunkOffset) {
+    D2StormAudioStreamRec* pRequest;
+    D2StormAudioStreamRec* iterate_delete;
+    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
+    for (pRequest = (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
+      if (pRequest->nStreamType == 3 || (pRequest->nStreamType == 2 && pRequest->pMpqFile->nFilePos >= pRequest->nDataChunkSize + pRequest->nDataChunkOffset)) {
         if (pRequest->nNoCleanupFlag) {
           pRequest->pMpqFile->nFilePos = pRequest->nDataChunkOffset;
           pRequest->nBytePos = 0;
           pRequest->nBytesPastEnd = 0;
-          goto service_stream;
+        } else {
+          int32_t nStreamPos = SFILE_GetStreamPosition(pRequest);
+          if (nStreamPos == -1) {
+            continue;
+          }
+          if (pRequest->nCurrentPos >= pRequest->nDataChunkSize) {
+            pRequest->pStream->Stop();
+            pRequest->nStreamType = 4;
+            continue;
+          }
+
+          if ((uint32_t)(nStreamPos - pRequest->nWritePos) % pRequest->nBufferSize >= gnSFileWaveStreamBufferSize) {
+            uint32_t nBytesToLock = gnSFileWaveStreamBufferSize < (pRequest->nBufferSize - pRequest->nWritePos) ? gnSFileWaveStreamBufferSize : (pRequest->nBufferSize - pRequest->nWritePos);
+            DWORD nLockedBytes = nBytesToLock;
+            void* pChunkBuffer = nullptr;
+            if (pRequest->pStream->Lock(pRequest->nWritePos, nBytesToLock, &pChunkBuffer, &nLockedBytes, nullptr, nullptr, 0) >= 0) {
+              SMem::SMemFill(pChunkBuffer, nLockedBytes, pRequest->bIs16Bit);
+              pRequest->pStream->Unlock(pChunkBuffer, nLockedBytes, nullptr, 0);
+              pRequest->nBytePos += nLockedBytes;
+              pRequest->nBytesPastEnd += nLockedBytes;
+              pRequest->nWritePos += nLockedBytes;
+              if ((uint32_t)pRequest->nWritePos >= pRequest->nBufferSize) {
+                pRequest->nWritePos -= pRequest->nBufferSize;
+              }
+            }
+          }
+
+          pRequest->nStreamType = 3;
         }
+      }
 
-        nStreamPos = SFILE_GetStreamPosition(pRequest);
-        nChunkSize = gnSFileWaveStreamBufferSize;
-        if (nStreamPos != -1) {
-          if (pRequest->nCurrentPos < pRequest->nDataChunkSize) {
-            if ((uint32_t)(nStreamPos - pRequest->nWritePos) % pRequest->nBufferSize >= gnSFileWaveStreamBufferSize) {
-              nChunkSize = pRequest->nBufferSize - pRequest->nWritePos;
-              nBytesToRead = gnSFileWaveStreamBufferSize;
-              if (gnSFileWaveStreamBufferSize >= nChunkSize) {
-                nBytesToRead = nChunkSize;
-              }
-
-              uSlotC.pChunkBuffer = 0;
-              nStreamWriteResult = pRequest->pStream->Lock(pRequest->nWritePos, nBytesToRead, (void**)&uSlotC, (DWORD*)&nBytesToRead, nullptr, nullptr, 0);
-              if (nStreamWriteResult >= 0) {
-                SMem::SMemFill(uSlotC.pChunkBuffer, nBytesToRead, pRequest->bIs16Bit);
-                pRequest->pStream->Unlock(uSlotC.pChunkBuffer, nBytesToRead, nullptr, 0);
-                pRequest->nBytePos += nBytesToRead;
-                pRequest->nBytesPastEnd += nBytesToRead;
-                pRequest->nWritePos += nBytesToRead;
-                if ((uint32_t)pRequest->nWritePos >= pRequest->nBufferSize) {
-                  pRequest->nWritePos -= pRequest->nBufferSize;
-                }
-              }
-            }
-
+      if (pRequest->nStreamType == 2) {
+        int32_t nStreamPos = SFILE_GetStreamPosition(pRequest);
+        if (nStreamPos != -1 && (uint32_t)(nStreamPos - pRequest->nWritePos) % pRequest->nBufferSize >= gnSFileWaveStreamBufferSize) {
+          uint32_t nChunkSize = pRequest->nBufferSize - pRequest->nWritePos;
+          if (gnSFileWaveStreamBufferSize < nChunkSize) {
             nChunkSize = gnSFileWaveStreamBufferSize;
-            pRequest->nStreamType = 3;
-            goto service_stream;
           }
 
-          pRequest->pStream->Stop();
-          pRequest->nStreamType = 4;
-          nChunkSize = gnSFileWaveStreamBufferSize;
-        }
-      } else {
-        service_stream:
-        if (pRequest->nStreamType == 2) {
-          nStreamPos = SFILE_GetStreamPosition(pRequest);
-          nChunkSize = gnSFileWaveStreamBufferSize;
-          if (nStreamPos != -1 && (uint32_t)(nStreamPos - pRequest->nWritePos) % pRequest->nBufferSize >= gnSFileWaveStreamBufferSize) {
-            nChunkSize = pRequest->nBufferSize - pRequest->nWritePos;
-            if (gnSFileWaveStreamBufferSize < nChunkSize) {
-              nChunkSize = gnSFileWaveStreamBufferSize;
-            }
-
-            pFileCtx = pRequest->pMpqFile;
-            nReadOffset = pFileCtx->nFilePos;
-            nAlignRemainder = pRequest->nDataChunkSize + pRequest->nDataChunkOffset - nReadOffset;
-            if (nChunkSize >= nAlignRemainder) {
-              nChunkSize = nAlignRemainder;
-            }
-            if (gnSSystemAsyncReadSize) {
-              nAlignRemainder = pFileCtx->pArchive->nSectorSize - 1 & nReadOffset + nChunkSize;
-              if (nAlignRemainder && nAlignRemainder < nChunkSize) {
-                nChunkSize -= nAlignRemainder;
-              }
-            }
-
-            SFILE_IssueRequest(pFileCtx, nReadOffset, nullptr, nullptr, pRequest->pStream, pRequest->nWritePos, pRequest, nChunkSize, 0, 0, (HANDLE)0x0, 1, 0, nullptr);
-            pFilePosRef = &pRequest->pMpqFile->nFilePos;
-            *pFilePosRef += nChunkSize;
-            nChunkSize = gnSFileWaveStreamBufferSize;
-            pRequest->nWritePos += gnSFileWaveStreamBufferSize;
-            if ((uint32_t)pRequest->nWritePos >= pRequest->nBufferSize) {
-              pRequest->nWritePos -= pRequest->nBufferSize;
-            }
+          D2MPQFileStrc* pFileCtx = pRequest->pMpqFile;
+          uint32_t nReadOffset = pFileCtx->nFilePos;
+          uint32_t nAlignRemainder = pRequest->nDataChunkSize + pRequest->nDataChunkOffset - nReadOffset;
+          if (nChunkSize >= nAlignRemainder) {
+            nChunkSize = nAlignRemainder;
           }
-        } else if (!pRequest->nStreamType) {
-          nBytesToRead = pRequest->nDataChunkSize - pRequest->nInitialPos;
-          nAlignRemainder = 0;
-          if (pRequest->nBufferSize < nBytesToRead) {
-            nBytesToRead = pRequest->nBufferSize;
-          }
-
-          pRequest->pMpqFile->nFilePos = pRequest->nDataChunkOffset + pRequest->nInitialPos;
-          uSlotC.nRequestOrdinal = 0;
           if (gnSSystemAsyncReadSize) {
-            nAlignRemainder = nChunkSize;
-            if (nChunkSize >= nBytesToRead) {
-              nAlignRemainder = nBytesToRead;
+            nAlignRemainder = (pFileCtx->pArchive->nSectorSize - 1) & (nReadOffset + nChunkSize);
+            if (nAlignRemainder && nAlignRemainder < nChunkSize) {
+              nChunkSize -= nAlignRemainder;
             }
-
-            pFileCtx = pRequest->pMpqFile;
-            nChunkSize = pFileCtx->pArchive->nSectorSize - 1 & pFileCtx->nFilePos + nAlignRemainder;
-            if (nChunkSize && nChunkSize < nAlignRemainder) {
-              nAlignRemainder -= nChunkSize;
-            }
-
-            SFILE_IssueRequest(pFileCtx, pFileCtx->nFilePos, nullptr, nullptr, pRequest->pStream, 0, pRequest, nAlignRemainder, 0, 0, (HANDLE)0x0, 1, 0, nullptr);
-            pFilePosRef = &pRequest->pMpqFile->nFilePos;
-            *pFilePosRef += nAlignRemainder;
-            uSlotC.nRequestOrdinal = 1;
-            nChunkSize = gnSFileWaveStreamBufferSize;
           }
 
-          while (nAlignRemainder < nBytesToRead) {
-            nThisChunk = nChunkSize;
-            if (nChunkSize >= nBytesToRead - nAlignRemainder) {
-              nThisChunk = nBytesToRead - nAlignRemainder;
-            }
-
-            SFILE_IssueRequest(pRequest->pMpqFile, pRequest->pMpqFile->nFilePos, nullptr, nullptr, pRequest->pStream, nAlignRemainder, pRequest, nThisChunk, uSlotC.nRequestOrdinal, 0, (HANDLE)0x0, 1, 0, nullptr);
-            nChunkSize = gnSFileWaveStreamBufferSize;
-            uSlotC.nRequestOrdinal++;
-            pFilePosRef = &pRequest->pMpqFile->nFilePos;
-            *pFilePosRef += nThisChunk;
-            nAlignRemainder += nChunkSize;
+          SFILE_IssueRequest(pFileCtx, nReadOffset, nullptr, nullptr, pRequest->pStream, pRequest->nWritePos, pRequest, nChunkSize, 0, 0, (HANDLE)0x0, 1, 0, nullptr);
+          pRequest->pMpqFile->nFilePos += nChunkSize;
+          pRequest->nWritePos += gnSFileWaveStreamBufferSize;
+          if ((uint32_t)pRequest->nWritePos >= pRequest->nBufferSize) {
+            pRequest->nWritePos -= pRequest->nBufferSize;
           }
-
-          pRequest->nStreamType = 1;
-          pRequest->nWritePos = nAlignRemainder % pRequest->nBufferSize;
         }
+      } else if (!pRequest->nStreamType) {
+        uint32_t nWritten = 0;
+        uint32_t nBytesToRead = (pRequest->nBufferSize < pRequest->nDataChunkSize - pRequest->nInitialPos) ? pRequest->nBufferSize : (pRequest->nDataChunkSize - pRequest->nInitialPos);
+
+        pRequest->pMpqFile->nFilePos = pRequest->nDataChunkOffset + pRequest->nInitialPos;
+        uint32_t nRequestOrdinal = 0;
+        if (gnSSystemAsyncReadSize) {
+          nWritten = gnSFileWaveStreamBufferSize < nBytesToRead ? gnSFileWaveStreamBufferSize : nBytesToRead;
+          D2MPQFileStrc* pFileCtx = pRequest->pMpqFile;
+          uint32_t nMisalign = (pFileCtx->pArchive->nSectorSize - 1) & (pFileCtx->nFilePos + nWritten);
+          if (nMisalign && nMisalign < nWritten) {
+            nWritten -= nMisalign;
+          }
+
+          SFILE_IssueRequest(pFileCtx, pFileCtx->nFilePos, nullptr, nullptr, pRequest->pStream, 0, pRequest, nWritten, 0, 0, (HANDLE)0x0, 1, 0, nullptr);
+          pRequest->pMpqFile->nFilePos += nWritten;
+          nRequestOrdinal = 1;
+        }
+
+        while (nWritten < nBytesToRead) {
+          uint32_t nThisChunk = gnSFileWaveStreamBufferSize < (nBytesToRead - nWritten) ? gnSFileWaveStreamBufferSize : (nBytesToRead - nWritten);
+          SFILE_IssueRequest(pRequest->pMpqFile, pRequest->pMpqFile->nFilePos, nullptr, nullptr, pRequest->pStream, nWritten, pRequest, nThisChunk, nRequestOrdinal, 0, (HANDLE)0x0, 1, 0, nullptr);
+          nRequestOrdinal++;
+          pRequest->pMpqFile->nFilePos += nThisChunk;
+          nWritten += gnSFileWaveStreamBufferSize;
+        }
+
+        pRequest->nStreamType = 1;
+        pRequest->nWritePos = nWritten % pRequest->nBufferSize;
       }
     }
 }
