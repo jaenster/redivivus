@@ -689,6 +689,22 @@ void __fastcall MONSTER_SetMonsterDataField0x26(D2UnitStrc * pUnit, int16_t nBos
     pUnit->pUnitData.pUnitDataMonster->nBossNo = nBossNo;
 }
 
+static int __fastcall MONSTER_GetDurielUnk(D2UnitStrc * pUnit) {
+    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+      return 0;
+    }
+
+    return pUnit->pUnitData.pUnitDataMonster->nDurielUnk;
+}
+
+static void __fastcall MONSTER_SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
+    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+      return;
+    }
+
+    pUnit->pUnitData.pUnitDataMonster->nDurielUnk = nValue;
+}
+
 int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
     int nCount = 0;
     do {
@@ -701,6 +717,34 @@ int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
     } while (nCount < 9);
 
     return 9;
+}
+
+int32_t __fastcall MONSTER_GetChampionUMod(D2UnitStrc * pUnit) {
+    if (!(::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr)) {
+      return 0;
+    }
+
+    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    if (!(pMonData->eMonsterType & MONTYPE_CHAMPION)) {
+      return 0;
+    }
+
+    for (int nSlot = 0; nSlot < (int)_countof(pMonData->MonUModList); nSlot++) {
+      if (!pMonData->MonUModList[nSlot]) {
+        return 0;
+      }
+
+      D2MonUModTxt* pMonUModTxt = pMonData->MonUModList[nSlot] < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[pMonData->MonUModList[nSlot]] : nullptr;
+      if (!pMonUModTxt) {
+        return 0;
+      }
+
+      if (pMonUModTxt->champion) {
+        return pMonData->MonUModList[nSlot];
+      }
+    }
+
+    return 0;
 }
 
 static void __stdcall MONSTER_AddEnchantmentToList(uint8_t byEnchantId, D2UnitStrc * pUnit) {
@@ -1221,6 +1265,9 @@ static void __stdcall MONSTER_SpawnMinionsForBoss(D2RoomCoordListStrc * pCoordLi
       }
     }
 }
+
+static void * keep_005a0220 = (0 ? (MONSTER_GetDurielUnk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005a0240 = (0 ? (MONSTER_SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters
 
