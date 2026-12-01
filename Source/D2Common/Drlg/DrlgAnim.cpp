@@ -147,136 +147,89 @@ void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
 // @sourcefile .\DRLG\DrlgAnim.cpp
 // 1.14d mac: 0014da2a
 void __fastcall DRLGANIM_AllocAnimatedTiles(D2DrlgGridStrc * pGrids, D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount) {
-    int nTileType;
-    uint32_t nMatchCount;
-    uint32_t nIndex;
-    D2DrlgAnimTileGridStrc* pAnimTileGrid;
-    D2DrlgTileDataStrc** pAllocated;
-    int nLibEntry;
-    uint32_t nFrameIndex;
-    D2DrlgTileDataStrc* pTileCreated;
-    uint8_t nOrientation;
-    D2DrlgTileDataStrc* pTileIter;
-    D2TileLibraryEntryStrc* aTileResults[40];
-    int i;
-    uint32_t nFrameIter;
-    int nWorldPosY;
-    uint32_t nCellGridFlags;
-    int nWorldPosX;
-    D2TileLibraryEntryStrc** pTileEntryPtr;
-    D2RoomExStrc* pRoomExIter;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
-    D2DrlgGridStrc* pGridsCtx = pGrids;
-    D2RoomExStrc* pRoomExCtx = pRoomEx;
-    if (pTiles) {
-      if (!nFrameStep) {
-        nFrameStep = 0x50;
-      }
+    if (!pTiles) {
+      return;
+    }
 
-      i = 0;
-      if (nTileCount > 0) {
-        pTileIter = pTiles;
-        do {
-          pRoomExIter = pRoomExCtx;
-          if (pTileIter->pTileLibraryEntry) {
-            pTileEntryPtr = &pTileIter->pTileLibraryEntry;
-            nMatchCount = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTileIter->pTileLibraryEntry);
-            if (nMatchCount & 0x100) {
-              nCellGridFlags = DrlgGrid::GetGridFlags(pGridsCtx + ((int)((uint32_t)pTileIter->nFlags >> 0xe & 7) - 1), pTileIter->nPosX, pTileIter->nPosY);
-              if (nCellGridFlags) {
-                nOrientation = (uint8_t)(nCellGridFlags >> 0x14) & 0x3f;
-                nIndex = nCellGridFlags >> 8;
-              } else {
-                nOrientation = 0;
-                nIndex = 0;
-              }
+    if (!nFrameStep) {
+      nFrameStep = 0x50;
+    }
 
-              nMatchCount = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomExIter->apTiles, pTileIter->nTileType, (uint32_t)nOrientation, (uint8_t)nIndex, aTileResults, 0x28);
-              pAnimTileGrid = D2_NEW_POOL_AT(pMemory, D2DrlgAnimTileGridStrc, ".\\DRLG\\DrlgAnim.cpp", 0x9b);
-              pAnimTileGrid->ppTileData = 0;
-              pAnimTileGrid->nFrameStep = 0;
-              pAnimTileGrid->pNext = 0;
-              pAnimTileGrid->nFrames = nMatchCount;
-              pAnimTileGrid->nCurrentFrame = 0;
-              pAllocated = (D2DrlgTileDataStrc**)D2_ALLOC_POOL_AT(pMemory, nMatchCount * sizeof(D2DrlgTileDataStrc*), ".\\DRLG\\DrlgAnim.cpp", 0xa1);
-              pAnimTileGrid->ppTileData = pAllocated;
-              memset(pAllocated, 0, nMatchCount * sizeof(D2DrlgTileDataStrc*));
-              pAnimTileGrid->nFrameStep = nFrameStep;
-              pAnimTileGrid->pNext = pRoomExCtx->pRoomTiles->pAnimTiles;
-              nIndex = 0;
-              pRoomExCtx->pRoomTiles->pAnimTiles = pAnimTileGrid;
-              if (nMatchCount <= 0) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
-                exit(-1);
-              }
+    D2TileLibraryEntryStrc* aTileResults[40];
+    for (int i = 0; i < nTileCount; ++i) {
+      D2DrlgTileDataStrc* pTile = &pTiles[i];
+      if (pTile->pTileLibraryEntry && (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTile->pTileLibraryEntry) & 0x100)) {
+        const int nGridIndex = ((uint32_t)pTile->nFlags >> 0xe & 7) - 1;
+        const uint32_t nCellGridFlags = DrlgGrid::GetGridFlags(&pGrids[nGridIndex], pTile->nPosX, pTile->nPosY);
+        uint8_t nStyle;
+        uint8_t nSequence;
+        if (nCellGridFlags) {
+          nStyle = (uint8_t)(nCellGridFlags >> 0x14) & 0x3f;
+          nSequence = (uint8_t)(nCellGridFlags >> 8);
+        } else {
+          nStyle = 0;
+          nSequence = 0;
+        }
 
-              while (true) {
-                nLibEntry = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nIndex]);
-                if (!nLibEntry) {
-                  break;
-                }
+        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, pTile->nTileType, nStyle, nSequence, aTileResults, 40);
+        D2DrlgAnimTileGridStrc* pAnimTileGrid = D2_NEW_POOL_AT(pMemory, D2DrlgAnimTileGridStrc, ".\\DRLG\\DrlgAnim.cpp", 0x9b);
+        memset(pAnimTileGrid, 0, sizeof(D2DrlgAnimTileGridStrc));
+        pAnimTileGrid->nFrames = nFrames;
+        pAnimTileGrid->nCurrentFrame = 0;
+        pAnimTileGrid->ppTileData = (D2DrlgTileDataStrc**)D2_ALLOC_POOL_AT(pMemory, nFrames * sizeof(D2DrlgTileDataStrc*), ".\\DRLG\\DrlgAnim.cpp", 0xa1);
+        memset(pAnimTileGrid->ppTileData, 0, nFrames * sizeof(D2DrlgTileDataStrc*));
+        pAnimTileGrid->nFrameStep = nFrameStep;
+        pAnimTileGrid->pNext = pRoomEx->pRoomTiles->pAnimTiles;
+        pRoomEx->pRoomTiles->pAnimTiles = pAnimTileGrid;
 
-                nIndex++;
-                if (nIndex >= nMatchCount) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
-                  exit(-1);
-                }
-              }
+        uint32_t nEntryIndex;
+        for (nEntryIndex = 0; nEntryIndex < nFrames; ++nEntryIndex) {
+          if (!D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nEntryIndex])) {
+            break;
+          }
+        }
 
-              if (nIndex >= nMatchCount) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
-                exit(-1);
-              }
+        // The assert message buffer: the release build drops the message, but the buffer gives the
+        // original its /GS cookie and its 0xc8 frame.
+        char szMessage[100] = {};
+        if (!(nEntryIndex < nFrames)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
+          exit(-1);
+        }
 
-              *pTileEntryPtr = aTileResults[nIndex];
-              *pAnimTileGrid->ppTileData = pTileIter;
-              nFrameIter = 1;
-              nWorldPosX = pTileIter->nPosX + pRoomExCtx->sCoords.WorldPosition.x;
-              nWorldPosY = pTileIter->nPosY + pRoomExCtx->sCoords.WorldPosition.y;
-              if (nMatchCount > 1) {
-                do {
-                  nIndex = 0;
-                  while (true) {
-                    nFrameIndex = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nIndex]);
-                    if (nFrameIndex == nFrameIter) {
-                      break;
-                    }
+        pTile->pTileLibraryEntry = aTileResults[nEntryIndex];
+        pAnimTileGrid->ppTileData[0] = pTile;
 
-                    nIndex++;
-                    if (nIndex >= nMatchCount) {
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
-                      exit(-1);
-                    }
-                  }
-
-                  if (nIndex >= nMatchCount) {
-                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
-                    exit(-1);
-                  }
-
-                  nTileType = pTileIter->nTileType;
-                  if (nTileType) {
-                    if (nTileType != 0xd) {
-                      pTileCreated = RoomTile::DRLGROOMTILE_CreateWallTileData(pRoomExCtx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nIndex], nTileType);
-                    } else {
-                      pTileCreated = RoomTile::DRLGROOMTILE_CreateShadowTileData(pRoomExCtx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nIndex]);
-                    }
-                  } else {
-                    pTileCreated = RoomTile::DRLGROOMTILE_CreateFloorTileData(pRoomExCtx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nIndex]);
-                  }
-
-                  pAnimTileGrid->ppTileData[nFrameIter] = pTileCreated;
-                  pTileCreated->nFlags |= 8;
-                  nFrameIter++;
-                } while (nFrameIter < nMatchCount);
-              }
+        const int nWorldPosX = pRoomEx->sCoords.WorldPosition.x + pTile->nPosX;
+        const int nWorldPosY = pRoomEx->sCoords.WorldPosition.y + pTile->nPosY;
+        for (uint32_t nRarity = 1; nRarity < nFrames; ++nRarity) {
+          uint32_t nEntry;
+          for (nEntry = 0; nEntry < nFrames; ++nEntry) {
+            if (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nEntry]) == nRarity) {
+              break;
             }
           }
 
-          i++;
-          pTileIter++;
-          pTileEntryPtr = &pTileIter->pTileLibraryEntry;
-        } while (i < nTileCount);
+          if (!(nEntry < nFrames)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
+            exit(-1);
+          }
+
+          D2DrlgTileDataStrc* pTileCreated;
+          if (pTile->nTileType) {
+            if (pTile->nTileType != 0xd) {
+              pTileCreated = RoomTile::DRLGROOMTILE_CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->nTileType);
+            } else {
+              pTileCreated = RoomTile::DRLGROOMTILE_CreateShadowTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
+            }
+          } else {
+            pTileCreated = RoomTile::DRLGROOMTILE_CreateFloorTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
+          }
+
+          pAnimTileGrid->ppTileData[nRarity] = pTileCreated;
+          pTileCreated->nFlags |= 8;
+        }
       }
     }
 }
