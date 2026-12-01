@@ -150,10 +150,7 @@ uint32_t __stdcall COMPOSIT_ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnit
     D2UnitStrc* pRightArmItem;
     D2UnitStrc* pLeftArmItem;
     uint32_t bIsWeapon;
-    int nHandedness;
     D2CharStatsTxt* pCharStatsTxt;
-    uint32_t nWClassCode2H;
-    uint32_t nWClassCode1H;
     D2UnitStrc* pEquippedItem;
     uint8_t bHasComponent;
     bHasComponent = '\0';
@@ -195,8 +192,7 @@ uint32_t __stdcall COMPOSIT_ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnit
             pCharStatsTxt = ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIndex;
           }
           if (!nMode || nMode == 0x11 || !pEquippedItem || bHasComponent != '\x05' && bHasComponent != '\x06') {
-            nHandedness = COMPOSIT_GetItemTypeIndex(*(int32_t*)pCharStatsTxt->basewclass);
-            *pnWeaponClassIndex = nHandedness;
+            *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(*(int32_t*)pCharStatsTxt->basewclass);
             return *(uint32_t*)pCharStatsTxt->basewclass;
           }
 
@@ -224,71 +220,67 @@ uint32_t __stdcall COMPOSIT_ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnit
 
                 nRightAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pEquippedItem);
                 if (pRightArmItem == pEquippedItem) {
-                  pRightArmItem = pLeftArmItem;
+                  nLeftAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pLeftArmItem);
+                } else {
+                  nLeftAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pRightArmItem);
                 }
-
-                nLeftAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pRightArmItem);
                 if (nRightAnimClass == 2) {
-                  if (nLeftAnimClass != 2 && nLeftAnimClass == 3) {
-                    nHandedness = COMPOSIT_GetItemTypeIndex(0x20736a31);
-                    *pnWeaponClassIndex = nHandedness;
+                  if (nLeftAnimClass == 2) {
+                    *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20737331);
+                    return 0x20737331;
+                  }
+                  if (nLeftAnimClass == 3) {
+                    *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20736a31);
                     return 0x20736a31;
                   }
                 } else if (nRightAnimClass == 3) {
                   if (nLeftAnimClass == 3) {
-                    nHandedness = COMPOSIT_GetItemTypeIndex(0x20746a31);
-                    *pnWeaponClassIndex = nHandedness;
+                    *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20746a31);
                     return 0x20746a31;
                   }
                   if (nLeftAnimClass == 2) {
-                    nHandedness = COMPOSIT_GetItemTypeIndex(0x20747331);
-                    *pnWeaponClassIndex = nHandedness;
+                    *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20747331);
                     return 0x20747331;
                   }
                 }
 
-                nHandedness = COMPOSIT_GetItemTypeIndex(0x20737331);
-                *pnWeaponClassIndex = nHandedness;
+                *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20737331);
                 return 0x20737331;
               }
             }
           } else if (nClassIndex == 6 && (bIsWeapon = ITEMS::Items::ITEMS_IsA(pRightArmItem, ITEMTYPE_Weapon) , bIsWeapon != 0) && (bIsWeapon = ITEMS::Items::ITEMS_IsA(pLeftArmItem, ITEMTYPE_Weapon) , bIsWeapon != 0)) {
-            nHandedness = COMPOSIT_GetItemTypeIndex(0x20327468);
-            *pnWeaponClassIndex = nHandedness;
+            *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20327468);
             return 0x20327468;
           }
 
-          nHandedness = INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory);
-          if (nHandedness == 2) {
-            bIsWeapon = ITEMS::Items::ITEM_GetItemsTxt_dw2HandedWClass(pEquippedItem);
-            nHandedness = COMPOSIT_GetItemTypeIndex(bIsWeapon);
-            *pnWeaponClassIndex = nHandedness;
-            return bIsWeapon;
+          uint32_t nWeaponClassCode;
+          if (INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory) == 2) {
+            nWeaponClassCode = ITEMS::Items::ITEM_GetItemsTxt_dw2HandedWClass(pEquippedItem);
+          } else {
+            nWeaponClassCode = ITEMS::Items::ITEM_GetItemsTxt_dwWClass(pEquippedItem);
           }
 
-          bIsWeapon = ITEMS::Items::ITEM_GetItemsTxt_dwWClass(pEquippedItem);
-          nHandedness = COMPOSIT_GetItemTypeIndex(bIsWeapon);
-          *pnWeaponClassIndex = nHandedness;
-          return bIsWeapon;
+          *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(nWeaponClassCode);
+          return nWeaponClassCode;
         }
       case 1:
         {
           pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassIndex);
           if (!pMonStats2) {
-            nHandedness = COMPOSIT_GetItemTypeIndex(0x20687468);
-            *pnWeaponClassIndex = nHandedness;
+            *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20687468);
             return 0x20687468;
           }
-          if (nMode && nMode != 0xc || pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-            nHandedness = COMPOSIT_GetItemTypeIndex(pMonStats2->BaseW);
-            *pnWeaponClassIndex = nHandedness;
-            return pMonStats2->BaseW;
+          if ((!nMode || nMode == 0xc) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+            *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20687468);
+            return 0x20687468;
           }
+
+          *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(pMonStats2->BaseW);
+          return pMonStats2->BaseW;
         }
       case 2:
         {
-          nHandedness = COMPOSIT_GetItemTypeIndex(0x20687468);
-          *pnWeaponClassIndex = nHandedness;
+          *pnWeaponClassIndex = COMPOSIT_GetItemTypeIndex(0x20687468);
           return 0x20687468;
         }
       default:
