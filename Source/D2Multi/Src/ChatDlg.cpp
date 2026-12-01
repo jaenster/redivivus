@@ -2855,7 +2855,7 @@ static BOOL CHATDLG_HandleNotifyCommand(char * szCommand, char * szInput) {
     return 0;
 }
 
-static BOOL __stdcall CHATDLG_FindSubstringMatch(int32_t nTargetHash, int32_t nWordLen, char * szText) {
+static BOOL __stdcall CHATDLG_FindSubstringMatch(char * szText, int32_t nTargetHash, int32_t nWordLen) {
     if (!nWordLen) {
       return 0;
     }
@@ -3405,44 +3405,32 @@ uint32_t __fastcall CHATDLG_SendProfileData(char * szAccount, char * szSex, char
     return nResult;
 }
 
+// Shows a line in the lobby chat text box, when it exists.
+static inline void CHATDLG_PrintChatText(uint16_t* pwszText, int nColor) {
+    if (gpChatMessagesTextBox) {
+      D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, pwszText, nColor, false, 1);
+    }
+}
+
 // 1.14d mac: 002cdfdf
 BOOL __stdcall CHATDLG_ToggleLadderNews(D2ControlMsg * pControlMsg) {
-    uint16_t nStringId;
-    uint16_t awszMessage[20];
     if (gbLadderNewsExpanded) {
       D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex(gpCtlLobbyLadderNewsToggle, 0);
       gbLadderNewsExpanded = 0;
-      nStringId = 0x14d7;
+      CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d7), 0xb);
     } else {
-      int nRand;
       D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
       gbLadderNewsExpanded = 1;
-      nRand = rand();
-      if (!(nRand % 1000)) {
-        nStringId = 0x14d8;
+      if (rand() % 1000 == 0) {
+        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d8), 0xb);
+      } else if (rand() % 1000 == 0 && rand() % 1000 == 0) {
+        uint16_t awszMessage[20];
+        Fog::File::CONTAINER_InitializeBuffer(awszMessage, 2, 0x14, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::UTF8_ConvertToWideChar(awszMessage, "Moooooooo!", 0xc);
+        CHATDLG_PrintChatText(awszMessage, 9);
       } else {
-        nRand = rand();
-        if (!(nRand % 1000)) {
-          nRand = rand();
-          if (!(nRand % 1000)) {
-            Fog::File::CONTAINER_InitializeBuffer(awszMessage, 2, 0x14, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            D2Lang::UTF8_ConvertToWideChar(awszMessage, "Moooooooo!", 0xc);
-            if (!gpChatMessagesTextBox) {
-              return 1;
-            }
-
-            D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, awszMessage, 9, false, 1);
-            return 1;
-          }
-        }
-
-        nStringId = 0x14d6;
+        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d6), 0xb);
       }
-    }
-
-    uint16_t* szText = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
-    if (gpChatMessagesTextBox) {
-      D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, szText, 0xb, false, 1);
     }
 
     return 1;
@@ -4517,32 +4505,38 @@ int __stdcall OOGUTIL_JoinDefaultChannel(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+static int32_t gaOOGUtilChannelListLangNames = -0x2; D2_STATIC_GUARD(gaOOGUtilChannelListLangNames, "gaOOGUtilChannelListLangNames");
+static unsigned int gdwLastChannelListClickTick; D2_STATIC_GUARD_BSS(gdwLastChannelListClickTick, "gdwLastChannelListClickTick");
+
+// Whether this click on channel list line nSelectedLine completes a double click (same line within
+// 500 ms); otherwise remembers the line and the time.
+static inline BOOL OOGUTIL_IsChannelListDoubleClick(int32_t nSelectedLine) {
+    DWORD dwTickNow = GetTickCount();
+    if (nSelectedLine == gaOOGUtilChannelListLangNames && dwTickNow - gdwLastChannelListClickTick <= 500) {
+      return 1;
+    }
+
+    gaOOGUtilChannelListLangNames = nSelectedLine;
+    gdwLastChannelListClickTick = dwTickNow;
+    return 0;
+}
+
 // 1.14d mac: 002ce27c
 int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
-    // Static local variables (originally global data)
-    static int32_t gaOOGUtilChannelListLangNames = -0x2; D2_STATIC_GUARD(gaOOGUtilChannelListLangNames, "D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick::gaOOGUtilChannelListLangNames");
-    static unsigned int gdwLastChannelListClickTick; D2_STATIC_GUARD_BSS(gdwLastChannelListClickTick, "D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick::gdwLastChannelListClickTick");
-
     int32_t nSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpCtlChannelList);
     if (nSelectedLine == -1) {
       return 0;
     }
 
-    if (pControlMsg->uMsg == 0x201) {
-      DWORD dwTickNow = GetTickCount();
-      if (nSelectedLine == gaOOGUtilChannelListLangNames && dwTickNow - gdwLastChannelListClickTick <= 500) {
-        uint16_t* pwszChannelName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
-        if (pwszChannelName) {
-          char szChannelName[256];
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
-          OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
-        }
-
-        return 0;
+    if (pControlMsg->uMsg == 0x201 && OOGUTIL_IsChannelListDoubleClick(nSelectedLine)) {
+      uint16_t* pwszChannelName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+      if (pwszChannelName) {
+        char szChannelName[256];
+        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
+        OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
       }
 
-      gaOOGUtilChannelListLangNames = nSelectedLine;
-      gdwLastChannelListClickTick = dwTickNow;
+      return 0;
     }
 
     uint16_t* pwszLineText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpCtlChannelList);
@@ -5468,7 +5462,7 @@ int __fastcall OOGUTIL_SendChatMessage(char * szText, int32_t bUseChannelPrefix)
       strcpy(OOGUtilities::gszOogChatInputBuffer, szText);
     }
 
-    if (CHATDLG_FindSubstringMatch(*(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4), szText)) {
+    if (CHATDLG_FindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4))) {
       UIMENU_DrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
