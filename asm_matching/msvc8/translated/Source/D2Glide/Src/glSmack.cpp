@@ -408,19 +408,6 @@ static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerDat
 
 // @sourcefile .\Src\glSmack.cpp
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int32_t nVersion) {
-    void* nSmackHandle;
-    uint8_t* pPalDst;
-    int nRowIdx;
-    uint8_t abPalBuf[768];
-    uint8_t abImgBuf[1024];
-    uint32_t nImgBpp;
-    uint32_t nImgHeight;
-    uint32_t nImgWidth;
-    DWORD dwFileSize;
-    int bDecoded;
-    int nPalIdx;
-    int nRowOffset;
-    void* pVersion;
     if (!gpGlideSmackerTexBuf2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
       exit(-1);
@@ -434,55 +421,57 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
     }
 
     pBuffer->eMode = (char)nVersion;
-    if ((char)nVersion != 'p') {
-      if ((char)nVersion != 's') {
-        return;
-      }
-      if (pBuffer->hSmack) {
-        return;
-      }
-
-      nSmackHandle = (void*)SmackOpen(szSmacker, 0xfe000, -1);
-      pBuffer->hSmack = nSmackHandle;
-      if (nSmackHandle) {
-        SmackToBuffer(nSmackHandle, 0, 0, 0x200, 0x40, gpGlideSmackerTexBuf2, 0);
-        return;
-      }
-    } else {
-      uint32_t bFileLoadOk;
-      pVersion = 0;
-      dwFileSize = 0;
-      bFileLoadOk = Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, &pVersion, &dwFileSize, 0, 3, (LPOVERLAPPED)0x0);
-      if (bFileLoadOk && pVersion) {
-        bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pVersion, dwFileSize, abImgBuf, *gpGlideSmackerTexBuf2, 0x6db0, &nImgWidth, &nImgHeight, &nImgBpp);
-        Storm::Source::SMem::SMemFree(pVersion, ".\\Src\\glSmack.cpp", 0xdb, 0);
-        bFileLoadOk = nImgWidth;
-        if (bDecoded && nImgWidth == 0x1d4 && nImgHeight == 0x3c && nImgBpp == 8) {
-          nPalIdx = 0;
-          pPalDst = abPalBuf + 1;
-          do {
-            pPalDst[-1] = abImgBuf[nPalIdx * 4];
-            *pPalDst = abImgBuf[nPalIdx * 4 + 1];
-            pPalDst[1] = abImgBuf[nPalIdx * 4 + 2];
-            nPalIdx++;
-            pPalDst += 3;
-          } while (nPalIdx < 0x100);
-
-          nRowIdx = 0x3b;
-          nRowOffset = 0x7600;
-          do {
-            memmove(*gpGlideSmackerTexBuf2 + nRowOffset, *gpGlideSmackerTexBuf2 + nRowIdx * bFileLoadOk, bFileLoadOk);
-            nRowOffset += -0x200;
-            nRowIdx--;
-            bFileLoadOk = nImgWidth;
-          } while (nRowOffset > 0);
-
-          GLSMACK_ConvertPaletteToRGB565(abPalBuf);
-          GLSMACK_UploadTextures();
+    switch ((char)nVersion) {
+      case 's':
+        if (pBuffer->hSmack) {
           return;
         }
+
+        pBuffer->hSmack = (void*)SmackOpen(szSmacker, 0xfe000, -1);
+        if (!pBuffer->hSmack) {
+          break;
+        }
+
+        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x200, 0x40, gpGlideSmackerTexBuf2, 0);
+        return;
+
+      case 'p': {
+        void* pFileData = nullptr;
+        DWORD dwFileSize = 0;
+        if (!Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, &pFileData, &dwFileSize, 0, 3, (LPOVERLAPPED)0x0) || !pFileData) {
+          break;
+        }
+
+        uint8_t abImgPalette[1024];
+        uint32_t nImgWidth;
+        uint32_t nImgHeight;
+        uint32_t nImgBpp;
+        const int bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pFileData, dwFileSize, abImgPalette, *gpGlideSmackerTexBuf2, 0x6db0, &nImgWidth, &nImgHeight, &nImgBpp);
+        Storm::Source::SMem::SMemFree(pFileData, ".\\Src\\glSmack.cpp", 0xdb, 0);
+        if (!bDecoded || nImgWidth != 468 || nImgHeight != 60 || nImgBpp != 8) {
+          break;
+        }
+
+        uint8_t abPalBuf[768];
+        for (int i = 0; i < 256; ++i) {
+          abPalBuf[i * 3] = abImgPalette[i * 4];
+          abPalBuf[i * 3 + 1] = abImgPalette[i * 4 + 1];
+          abPalBuf[i * 3 + 2] = abImgPalette[i * 4 + 2];
+        }
+
+        for (int y = 59; y > 0; --y) {
+          memmove(*gpGlideSmackerTexBuf2 + y * 0x200, *gpGlideSmackerTexBuf2 + y * nImgWidth, nImgWidth);
+        }
+
+        GLSMACK_ConvertPaletteToRGB565(abPalBuf);
+        GLSMACK_UploadTextures();
+        return;
       }
+
+      default:
+        return;
     }
+
     if (pBuffer->eMode == 's' && pBuffer->hSmack) {
       SmackClose(pBuffer->hSmack);
       pBuffer->hSmack = 0;

@@ -2300,41 +2300,48 @@ void __stdcall CELCMP_DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDr
     }
 }
 
-uint32_t __stdcall CELCMP_ValidateGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
-    DC6* pDVar1 = pGfxData->pDC6;
-    if (!pDVar1) {
+// The validity test 0x601840 expands in place; the export at 0x601810 is its out-of-line copy.
+static inline uint32_t CELCMP_ValidateGfxDataIndexInRangeInline(D2GfxDataStrc * pGfxData) {
+    DC6* pDC6 = pGfxData->pDC6;
+    if (!pDC6) {
       return 0;
     }
-    if (pDVar1->nVersion != 6) {
+
+    if (pDC6->nVersion != 6) {
       return 0;
     }
+
     if ((uint32_t)pGfxData->nDirection >= 0x40) {
       return 0;
     }
 
-    return (uint32_t)((uint32_t)pGfxData->nFrameNumber <= (uint32_t)pDVar1->nFrames);
+    if ((uint32_t)pGfxData->nFrameNumber > (uint32_t)pDC6->nFrames) {
+      return 0;
+    }
+
+    return 1;
+}
+
+uint32_t __stdcall CELCMP_ValidateGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
+    return CELCMP_ValidateGfxDataIndexInRangeInline(pGfxData);
 }
 
 DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
-    int32_t nLine;
-    uint32_t nViewportIndex;
     if (!pGfxData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x566);
       exit(-1);
-    } else {
-      DC6* pDVar1;
-      pDVar1 = pGfxData->pDC6;
-      if (pDVar1 && pDVar1->nVersion == 6) {
-        nViewportIndex = pGfxData->nDirection;
-        if (nViewportIndex < 0x40 && (uint32_t)pGfxData->nFrameNumber <= (uint32_t)pDVar1->nFrames) {
-          nLine = D2Hell::D2MEM_FindLowestSetBit(pDVar1->nDirections);
-          return pDVar1->pBlocks[pDVar1->nFrames * gaCelCmpDirectionLookupByDirectionAndFrame[nLine * 0x40 + nViewportIndex] + pGfxData->nFrameNumber];
-        }
-      }
+    }
 
+    if (!CELCMP_ValidateGfxDataIndexInRangeInline(pGfxData)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x567);
       exit(-1);
     }
+
+    DC6* pDC6 = pGfxData->pDC6;
+    uint32_t nDirection = pGfxData->nDirection;
+    uint32_t nDirections = pDC6->nDirections;
+    int nDirectionIndex = gaCelCmpDirectionLookupByDirectionAndFrame[D2Hell::D2MEM_FindLowestSetBit(nDirections) * 0x40 + nDirection];
+    return pDC6->pBlocks[nDirectionIndex * pDC6->nFrames + pGfxData->nFrameNumber];
 }
 
 int32_t __stdcall GetDC6Width(DC6Block * pDC6Block) {

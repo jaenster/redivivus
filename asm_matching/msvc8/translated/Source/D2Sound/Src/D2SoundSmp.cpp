@@ -1131,7 +1131,7 @@ float __stdcall SOUNDSMP_ClampAttenuation(float fMillibels) {
     return (float)fLinearGain;
 }
 
-static int * __stdcall SOUNDSMP_FindWavChunk(uint32_t * pRemainingSize, uint32_t * pChunkSize, int32_t nChunkId, int * pChunkHeader) {
+static int * __stdcall SOUNDSMP_FindWavChunk(int * pChunkHeader, uint32_t * pRemainingSize, int32_t nChunkId, uint32_t * pChunkSize) {
     while (*pRemainingSize >= 8) {
       *pRemainingSize -= 8;
       uint32_t dwRemainingSize = *pRemainingSize;
@@ -1165,36 +1165,41 @@ void __fastcall SOUNDSMP_InitWaveFormat(WAVEFORMATEX * pWaveFormat, WORD nChanne
 }
 
 int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat) {
-    WORD* pChunkData;
-    int* pDataChunk;
-    uint32_t nChunkSize;
     if (*pDataSize < 0x20) {
       return nullptr;
     }
 
     *pDataSize -= 0xc;
-    if (!(*pWavData == 0x46464952 && pWavData[2] == 0x45564157)) {
+    if (pWavData[0] != 0x46464952 || pWavData[2] != 0x45564157) {
       return nullptr;
     }
 
-    nChunkSize = 0;
-    pChunkData = (WORD*)SOUNDSMP_FindWavChunk(pDataSize, &nChunkSize, 0x20746d66, pWavData + 3);
-    if (!(pChunkData && nChunkSize >= 0x10 && *pDataSize >= nChunkSize)) {
+    uint32_t nChunkSize = 0;
+    int* pChunk = SOUNDSMP_FindWavChunk(pWavData + 3, pDataSize, 0x20746d66, &nChunkSize);
+    if (!pChunk) {
+      return nullptr;
+    }
+    if (nChunkSize < 0x10) {
+      return nullptr;
+    }
+    if (*pDataSize < nChunkSize) {
       return nullptr;
     }
 
+    WAVEFORMATEX* pChunkFormat = (WAVEFORMATEX*)pChunk;
     *pDataSize -= nChunkSize;
-    pWavFormat->wFormatTag = *pChunkData;
-    pWavFormat->nChannels = pChunkData[1];
-    pWavFormat->nSamplesPerSec = *(DWORD*)(pChunkData + 2);
-    pWavFormat->nAvgBytesPerSec = *(DWORD*)(pChunkData + 4);
-    pWavFormat->nBlockAlign = pChunkData[6];
-    pWavFormat->wBitsPerSample = pChunkData[7];
+    pChunk = (int*)((char*)pChunk + nChunkSize);
+    pWavFormat->wFormatTag = pChunkFormat->wFormatTag;
+    pWavFormat->nChannels = pChunkFormat->nChannels;
+    pWavFormat->nSamplesPerSec = pChunkFormat->nSamplesPerSec;
+    pWavFormat->nAvgBytesPerSec = pChunkFormat->nAvgBytesPerSec;
+    pWavFormat->nBlockAlign = pChunkFormat->nBlockAlign;
+    pWavFormat->wBitsPerSample = pChunkFormat->wBitsPerSample;
     pWavFormat->cbSize = 0;
-    pDataChunk = SOUNDSMP_FindWavChunk(pDataSize, &nChunkSize, 0x61746164, (int*)((char*)pChunkData + nChunkSize));
-    if (pDataChunk && *pDataSize >= nChunkSize) {
+    pChunk = SOUNDSMP_FindWavChunk(pChunk, pDataSize, 0x61746164, &nChunkSize);
+    if (pChunk && *pDataSize >= nChunkSize) {
       *pDataSize = nChunkSize;
-      return pDataChunk;
+      return pChunk;
     }
 
     return nullptr;

@@ -596,95 +596,78 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
 
 // Bresenham line drawing with 16-bit fixed-point sub-pixel tracking. Calculates delta vector and integer distance via crude integer square root. Steps along line with nDeltaX/nDeltaY accumulators (±0xFFFF threshold triggers pixel advance). Aggressively clips during iteration - exits early if coordinates leave window bounds. Plots pixel via direct ppvBits_007c9154 write at (nX + nY*RENDERER_nWindowWidth).
 void __fastcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnEndPoint, POINT * pnStartPoint, BYTE byColorParam) {
-    int nAccumY;
-    int nX = pnStartPoint->x;
-    int nStartY = pnStartPoint->y;
-    int nDistSq = pnEndPoint->x - nX;
-    int nStepX = pnEndPoint->y - nStartY;
-    if (!(nDistSq || nStepX)) {
+    const int nStartX = pnStartPoint->x;
+    const int nStartY = pnStartPoint->y;
+    int nDeltaX = pnEndPoint->x - nStartX;
+    int nDeltaY = pnEndPoint->y - nStartY;
+    if (!nDeltaX && !nDeltaY) {
       return;
     }
 
-    int nAccumX = nStepX * nStepX + nDistSq * nDistSq;
-    int nSqrtIter = 0;
-    int nDistance = 0;
-    if (nAccumX > 0) {
-      do {
-        nSqrtIter++;
-        nDistance = nSqrtIter;
-      } while (nSqrtIter * nSqrtIter < nAccumX);
+    const int nLengthSq = nDeltaX * nDeltaX + nDeltaY * nDeltaY;
+    int nLineLength = 0;
+    while (nLineLength * nLineLength < nLengthSq) {
+      ++nLineLength;
     }
 
-    nDistSq = nDistSq * 0x10000 / nDistance;
-    nStepX = nStepX * 0x10000 / nDistance;
-    nAccumX = 0;
-    nSqrtIter = 0;
-    int nStepCount = 0;
-    int nY = nStartY;
-    while (nStartY < 0 || nStartY >= RENDERER_nWindowHeight || nX < 0 || nX >= RENDERER_nWindowWidth) {
-      nSqrtIter += nDistSq;
-      if (nSqrtIter >= 0x10000 || nSqrtIter <= -0x10000) {
-        nStartY = nSqrtIter / 65536;
-        nX += nStartY;
-        nSqrtIter += nStartY * -0x10000;
-        nStartY = nY;
+    const int nStepX = (nDeltaX << 16) / nLineLength;
+    const int nStepY = (nDeltaY << 16) / nLineLength;
+    int nAccumulatorX = 0;
+    int nCurrentX = nStartX;
+    int nAccumulatorY = 0;
+    int nCurrentY = nStartY;
+    int nPixelsDrawn = 0;
+
+    while (!(nCurrentY >= 0 && nCurrentY < RENDERER_nWindowHeight && nCurrentX >= 0 && nCurrentX < RENDERER_nWindowWidth)) {
+      nAccumulatorX += nStepX;
+      if (nAccumulatorX >= 0x10000 || nAccumulatorX <= -0x10000) {
+        const int nStep = nAccumulatorX / 0x10000;
+        nCurrentX += nStep;
+        nAccumulatorX -= nStep * 0x10000;
       }
 
-      nAccumX += nStepX;
-      if (nAccumX >= 0x10000 || nAccumX <= -0x10000) {
-        nAccumY = nAccumX / 65536;
-        nStartY = nY + nAccumY;
-        nAccumX += nAccumY * -0x10000;
-        nY = nStartY;
+      nAccumulatorY += nStepY;
+      if (nAccumulatorY >= 0x10000 || nAccumulatorY <= -0x10000) {
+        const int nStep = nAccumulatorY / 0x10000;
+        nCurrentY += nStep;
+        nAccumulatorY -= nStep * 0x10000;
       }
-      if (nStepCount >= nDistance) {
+
+      if (nPixelsDrawn >= nLineLength) {
         return;
       }
-
-      nStepCount++;
+      ++nPixelsDrawn;
     }
 
-    uint8_t* pbCurrent = gpRenderBackBufferBits + (nX + RENDERER_nWindowWidth * nStartY);
-    *pbCurrent = byColorParam;
-    nStepCount++;
-    if (nStepCount >= nDistance) {
-      return;
-    }
+    uint8_t* pPixelDst = gpRenderBackBufferBits + nCurrentY * RENDERER_nWindowWidth + nCurrentX;
+    *pPixelDst = byColorParam;
 
-    while (true) {
-      nSqrtIter += nDistSq;
-      if (nSqrtIter >= 0x10000 || nSqrtIter <= -0x10000) {
-        nStartY = nSqrtIter / 65536;
-        nX += nStartY;
-        pbCurrent += nStartY;
-        nSqrtIter += nStartY * -0x10000;
+    for (++nPixelsDrawn; nPixelsDrawn < nLineLength; ++nPixelsDrawn) {
+      nAccumulatorX += nStepX;
+      if (nAccumulatorX >= 0x10000 || nAccumulatorX <= -0x10000) {
+        const int nStep = nAccumulatorX / 0x10000;
+        nCurrentX += nStep;
+        pPixelDst += nStep;
+        nAccumulatorX -= nStep * 0x10000;
       }
-      if (nX < 0) {
-        return;
-      }
-      if (nX >= RENDERER_nWindowWidth) {
+
+      if (nCurrentX < 0 || nCurrentX >= RENDERER_nWindowWidth) {
         return;
       }
 
-      nAccumX += nStepX;
-      if (nAccumX >= 0x10000 || nAccumX <= -0x10000) {
-        nStartY = nAccumX / 65536;
-        nY += nStartY;
-        pbCurrent += RENDERER_nWindowWidth * nStartY;
-        nAccumX += nStartY * -0x10000;
+      nAccumulatorY += nStepY;
+      if (nAccumulatorY >= 0x10000 || nAccumulatorY <= -0x10000) {
+        const int nStep = nAccumulatorY / 0x10000;
+        nCurrentY += nStep;
+        pPixelDst += nStep * RENDERER_nWindowWidth;
+        nAccumulatorY -= nStep * 0x10000;
       }
-      if (nY < 0) {
-        break;
-      }
-      if (nY >= RENDERER_nWindowHeight) {
+
+      if (nCurrentY < 0 || nCurrentY >= RENDERER_nWindowHeight) {
         return;
       }
 
-      nStepCount++;
-      *pbCurrent = byColorParam;
-      if (nStepCount >= nDistance) {
-        return;
-      }
+      *pPixelDst = byColorParam;
     }
 }
 
