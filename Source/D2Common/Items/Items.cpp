@@ -1233,66 +1233,61 @@ static void __stdcall ITEMS_AddInventoryValueToTotal(int * pTotal1, int * pTotal
 
 // Computes the gold cost to gamble an item at a vendor. Resolves the item's normal-quality base via normcode, then looks up uber and ultra upgrade tiers. Weights each tier by how many levels above its minimum level requirement the player is (clamped to 0). Combines a level-scaled base formula with a weighted average of base/uber/ultra costs and stack size. Ring and amulet items ("rin " / "amu " codes) bypass the calculation and return the fixed GambleCost field directly.
 static int32_t __stdcall ITEMS_CalculateGamblePrice(int32_t nLevel, D2UnitStrc * pItem) {
-    int nAvgStack;
-    D2ItemsTxt* pUberItemsTxt;
-    int nBaseCost;
-    uint8_t nBaseLevel;
-    uint32_t nWeightedBaseCost;
-    uint32_t nItemClassId = IITEM_GetItemsTxt_dwNormCode(pItem);
-    nItemClassId = DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(nItemClassId);
-    D2ItemsTxt* pNormItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    int nUltraWeight = 0;
-    if (!pNormItemsTxt) {
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(IITEM_GetItemsTxt_dwNormCode(pItem)));
+    if (!pItemsTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb1a);
       exit(-1);
     }
 
-    uint32_t szUltraCode = pNormItemsTxt->dwUltraCode;
-    int nUltraClassId = 0;
-    int nUberClassId = 0;
-    int nUberWeight = 0;
-    int nUberCost = 0;
-    int nUltraCost = 0;
-    if (pNormItemsTxt->dwCode != 0x206e6972 && pNormItemsTxt->dwCode != 0x20756d61) {
-      nAvgStack = (pNormItemsTxt->dwMaxStack + pNormItemsTxt->dwMinStack) / 2;
-      if (nAvgStack < 1) {
-        nAvgStack = 1;
-      }
+    uint32_t dwUberCode = pItemsTxt->dwUberCode;
+    uint32_t dwUltraCode = pItemsTxt->dwUltraCode;
+    int32_t nUberClassId = 0;
+    int32_t nUltraClassId = 0;
+    int32_t nUberChance = 0;
+    int32_t nUltraChance = 0;
+    int32_t nUberCost = 0;
+    int32_t nUltraCost = 0;
 
-      nBaseCost = pNormItemsTxt->dwCost;
-      nBaseLevel = pNormItemsTxt->nLevel;
-      if (pNormItemsTxt->dwUberCode && pNormItemsTxt->dwUberCode != 0x20202030) {
-        pUberItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pNormItemsTxt->dwUberCode, &nUltraClassId);
-        if (pUberItemsTxt) {
-          nUberWeight = (int)((nLevel - (uint32_t)(uint8_t)pUberItemsTxt->nLevel) * 100) / 2 + 1;
-          if (nUberWeight < 0) {
-            nUberWeight = 0;
-          }
-
-          nUberCost = pUberItemsTxt->dwCost;
-        }
-      }
-      if (szUltraCode && pNormItemsTxt->dwUltraCode != 0x20202030) {
-        pNormItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(szUltraCode, &nUberClassId);
-        if (pNormItemsTxt) {
-          nUltraWeight = (nLevel - (uint32_t)(uint8_t)pNormItemsTxt->nLevel) * 100;
-          nUltraWeight = nUltraWeight / 4 + 1;
-          if (nUltraWeight < 0) {
-            nUltraWeight = 0;
-          }
-
-          nUltraCost = pNormItemsTxt->dwCost;
-        }
-      }
-      if (nLevel <= 5) {
-        nLevel = 5;
-      }
-
-      nWeightedBaseCost = nBaseLevel - 0x2d;
-      return ((int)((((int)nWeightedBaseCost < 0 ? 0 : nWeightedBaseCost) - nBaseLevel / 2 + nLevel) * 0xfa) / 3 + ((10000 - nUltraWeight - nUberWeight) * nBaseCost * nAvgStack + nUltraCost * nUltraWeight + nUberCost * nUberWeight) / 10000) * ((nLevel * 2 + 1) / 3 + 0x14) / 0xf;
+    if (pItemsTxt->dwCode == 0x206e6972 || pItemsTxt->dwCode == 0x20756d61) {
+      return pItemsTxt->dwGambleCost;
     }
 
-    return pNormItemsTxt->dwGambleCost;
+    int32_t nCount = (pItemsTxt->dwMaxStack + pItemsTxt->dwMinStack) / 2;
+    if (nCount < 1) {
+      nCount = 1;
+    }
+
+    int32_t nBaseCost = nCount * pItemsTxt->dwCost;
+    int32_t nItemLevel = pItemsTxt->nLevel;
+
+    if (dwUberCode && pItemsTxt->dwUberCode != 0x20202030) {
+      D2ItemsTxt* pUberItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwUberCode, &nUberClassId);
+      if (pUberItemsTxt) {
+        nUberChance = 100 * (nLevel - pUberItemsTxt->nLevel) / 2 + 1;
+        if (nUberChance < 0) {
+          nUberChance = 0;
+        }
+        nUberCost = pUberItemsTxt->dwCost;
+      }
+    }
+
+    if (dwUltraCode && pItemsTxt->dwUltraCode != 0x20202030) {
+      D2ItemsTxt* pUltraItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwUltraCode, &nUltraClassId);
+      if (pUltraItemsTxt) {
+        nUltraChance = 100 * (nLevel - pUltraItemsTxt->nLevel) / 4 + 1;
+        if (nUltraChance < 0) {
+          nUltraChance = 0;
+        }
+        nUltraCost = pUltraItemsTxt->dwCost;
+      }
+    }
+
+    int32_t nBase = (nUberChance * nUberCost + nUltraChance * nUltraCost + nBaseCost * (10000 - nUltraChance - nUberChance)) / 10000;
+    if (nLevel <= 5) {
+      nLevel = 5;
+    }
+
+    return ((2 * nLevel + 1) / 3 + 20) * (nBase + 250 * (nLevel + (nItemLevel - 45 < 0 ? 0 : nItemLevel - 45) - nItemLevel / 2) / 3) / 15;
 }
 
 int32_t __stdcall TXT_Items_GetMaxStack(uint32_t nItemClassId) {
@@ -1817,7 +1812,7 @@ BOOL __stdcall TXT_Items_CheckIfHasClass(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 00174b55
-int16_t __stdcall ITEM_GetWeaponAnimClass(D2UnitStrc * pUnit) {
+uint16_t __stdcall ITEM_GetWeaponAnimClass(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static D2ItemWeaponClassCodeStrc gaItemWeaponClassCodes[8] = {
     {

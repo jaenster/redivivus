@@ -1497,10 +1497,10 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
 // Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via ITEM_GetItemsTxt_bComponent against nItemType. Returns the first matching D2UnitStrc* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
 // 1.14d mac: 00168759
 D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory, uint32_t nItemType) {
-    uint8_t bMatchesType;
-    int32_t nAnimClass;
-    bool bVar1;
-    if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
+    if (!pInventory) {
+      return nullptr;
+    }
+    if (pInventory->nSignatureMagic != 0x1020304) {
       return nullptr;
     }
 
@@ -1509,35 +1509,24 @@ D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory
       return nullptr;
     }
 
-    D2UnitStrc* pItem = GetEquipedWeapon(pInventory);
-    int nSlotOffset = 0;
-    do {
-      D2UnitStrc* pWornItem;
-      pWornItem = pGridInfo->pGridCells[nSlotOffset];
-      if (pWornItem) {
-        nAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pWornItem);
+    D2UnitStrc* pEquipedWeapon = GetEquipedWeapon(pInventory);
+    for (int32_t nSlot = 0; nSlot < 11; ++nSlot) {
+      D2UnitStrc* pItem = pGridInfo->pGridCells[nSlot];
+      if (pItem) {
+        int32_t nAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pItem);
         if (nAnimClass == 2 || nAnimClass == 3 || nAnimClass == 0xc) {
           if (nItemType == 6) {
-            if (pWornItem != pItem) {
-              return pWornItem;
+            if (pItem != pEquipedWeapon) {
+              return pItem;
             }
-          } else if (nItemType == 5) {
-            bVar1 = pWornItem == pItem;
-            if (bVar1) {
-              return pWornItem;
-            }
+          } else if (nItemType == 5 && pItem == pEquipedWeapon) {
+            return pItem;
           }
-        } else {
-          bMatchesType = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pWornItem);
-          bVar1 = bMatchesType == nItemType;
-          if (bVar1) {
-            return pWornItem;
-          }
+        } else if (ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem) == nItemType) {
+          return pItem;
         }
       }
-
-      nSlotOffset++;
-    } while (nSlotOffset < 11);
+    }
 
     return nullptr;
 }
