@@ -192,64 +192,69 @@ void __stdcall RENDERER_D3D_ResetSmackerSurfaces() {
 }
 
 // Blits decoded Smacker video frame to screen. Renders two textured quads: top 256x256 section uses first texture pair (gpD3DSmackerVideoTexture0), bottom section (256 to nHeight) uses second pair (gpD3DSmackerVideoTexture1). Texture V coordinate for bottom quad calculated as (nHeight-256)/256 for proper scaling. Sets blend mode 1, enables lighting and texture stage 0 before rendering.
-static void __thiscall RENDERER_D3D_BlitSmackerFrame(int nHeight, D2SmackerContextStrc * pSurface, int nOffset) {
-    int nSurfaceY = pSurface->nY;
+static void __stdcall RENDERER_D3D_BlitSmackerFrame(D2SmackerContextStrc * pSurface, int nWidth, int nHeight) {
+    const int nTop = pSurface->nY - nHeight;
+    const int nBottom = pSurface->nY;
     RENDERER_D3D_SetBlendMode(1);
     SetBlendMode(1);
     RENDERER_D3D_SetTextureFilterMode(1);
-    int nSurfaceX = pSurface->nX;
-    gaD3DSmackerVertices[0].fX = (float)nSurfaceX;
-    float fVertexTopY = (float)(nSurfaceY - nOffset);
+
+    int nLeft = pSurface->nX;
+    int nRight = nLeft + 256;
+    gaD3DSmackerVertices[0].fX = (float)nLeft;
+    gaD3DSmackerVertices[0].fY = (float)nTop;
     gaD3DSmackerVertices[0].fZ = 0.5;
     gaD3DSmackerVertices[0].fRHW = 1.0;
     gaD3DSmackerVertices[0].fU = 0.0;
     gaD3DSmackerVertices[0].fV = 0.0;
-    float fVertexBottomY = (float)nSurfaceY;
+    gaD3DSmackerVertices[1].fX = (float)nLeft;
+    gaD3DSmackerVertices[1].fY = (float)nBottom;
     gaD3DSmackerVertices[1].fZ = 0.5;
     gaD3DSmackerVertices[1].fRHW = 1.0;
-    gaD3DSmackerVertices[1].fV = 1.0;
     gaD3DSmackerVertices[1].fU = 0.0;
-    gaD3DSmackerVertices[2].fX = (float)(nSurfaceX + 0x100);
+    gaD3DSmackerVertices[1].fV = 1.0;
+    gaD3DSmackerVertices[2].fX = (float)nRight;
+    gaD3DSmackerVertices[2].fY = (float)nBottom;
     gaD3DSmackerVertices[2].fZ = 0.5;
-    gaD3DSmackerVertices[3].fZ = 0.5;
     gaD3DSmackerVertices[2].fRHW = 1.0;
     gaD3DSmackerVertices[2].fU = 1.0;
     gaD3DSmackerVertices[2].fV = 1.0;
+    gaD3DSmackerVertices[3].fX = (float)nRight;
+    gaD3DSmackerVertices[3].fY = (float)nTop;
+    gaD3DSmackerVertices[3].fZ = 0.5;
     gaD3DSmackerVertices[3].fRHW = 1.0;
     gaD3DSmackerVertices[3].fU = 1.0;
     gaD3DSmackerVertices[3].fV = 0.0;
-    gaD3DSmackerVertices[0].fY = fVertexTopY;
-    gaD3DSmackerVertices[1].fX = gaD3DSmackerVertices[0].fX;
-    gaD3DSmackerVertices[1].fY = fVertexBottomY;
-    gaD3DSmackerVertices[2].fY = fVertexBottomY;
-    gaD3DSmackerVertices[3].fX = gaD3DSmackerVertices[2].fX;
-    gaD3DSmackerVertices[3].fY = fVertexTopY;
     g_pD3DDevice->SetTexture(0, gpD3DSmackerVideoTexture0[0]);
     g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
-    gaD3DSmackerVertices[2].fU = (float)(nHeight - 0x100) * 0.00390625;
-    gaD3DSmackerVertices[0].fX = (float)(nSurfaceX + 0x100);
+
+    nLeft += 256;
+    nRight = nLeft + nWidth - 256;
+    const float fRightU = (float)((nWidth - 256) * (1.0 / 256.0));
+    gaD3DSmackerVertices[0].fX = (float)nLeft;
+    gaD3DSmackerVertices[0].fY = (float)nTop;
     gaD3DSmackerVertices[0].fZ = 0.5;
     gaD3DSmackerVertices[0].fRHW = 1.0;
     gaD3DSmackerVertices[0].fU = 0.0;
     gaD3DSmackerVertices[0].fV = 0.0;
+    gaD3DSmackerVertices[1].fX = (float)nLeft;
+    gaD3DSmackerVertices[1].fY = (float)nBottom;
     gaD3DSmackerVertices[1].fZ = 0.5;
     gaD3DSmackerVertices[1].fRHW = 1.0;
-    gaD3DSmackerVertices[1].fV = 1.0;
     gaD3DSmackerVertices[1].fU = 0.0;
-    gaD3DSmackerVertices[2].fX = (float)(nSurfaceX + nHeight);
+    gaD3DSmackerVertices[1].fV = 1.0;
+    gaD3DSmackerVertices[2].fX = (float)nRight;
+    gaD3DSmackerVertices[2].fY = (float)nBottom;
     gaD3DSmackerVertices[2].fZ = 0.5;
     gaD3DSmackerVertices[2].fRHW = 1.0;
+    gaD3DSmackerVertices[2].fU = fRightU;
     gaD3DSmackerVertices[2].fV = 1.0;
-    gaD3DSmackerVertices[3].fRHW = 1.0;
+    gaD3DSmackerVertices[3].fX = (float)nRight;
+    gaD3DSmackerVertices[3].fY = (float)nTop;
     gaD3DSmackerVertices[3].fZ = 0.5;
+    gaD3DSmackerVertices[3].fRHW = 1.0;
+    gaD3DSmackerVertices[3].fU = fRightU;
     gaD3DSmackerVertices[3].fV = 0.0;
-    gaD3DSmackerVertices[0].fY = fVertexTopY;
-    gaD3DSmackerVertices[1].fX = gaD3DSmackerVertices[0].fX;
-    gaD3DSmackerVertices[1].fY = fVertexBottomY;
-    gaD3DSmackerVertices[2].fY = fVertexBottomY;
-    gaD3DSmackerVertices[3].fX = gaD3DSmackerVertices[2].fX;
-    gaD3DSmackerVertices[3].fY = fVertexTopY;
-    gaD3DSmackerVertices[3].fU = gaD3DSmackerVertices[2].fU;
     g_pD3DDevice->SetTexture(0, gpD3DSmackerVideoTexture0[1]);
     g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
 }
@@ -375,48 +380,44 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
 }
 
 void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
-    int nWaitStatus;
-    Smack* pSmackHandle;
     switch (pContext->eMode) {
-      case 'p':
-        {
-          if (!gnRenderState) {
-            RENDERER_D3D_BlitSmackerFrame(0x1d4, pContext, 0x3c);
+      case 's': {
+        Smack* pSmackHandle = (Smack*)pContext->hSmack;
+        if (!pSmackHandle) {
+          return;
+        }
+
+        if (!SmackWait(pSmackHandle)) {
+          if (!gnGlideWindowHandle) {
             return;
           }
 
-          break;
-        }
-      case 's':
-        {
-          pSmackHandle = (Smack*)pContext->hSmack;
-          if (pSmackHandle) {
-            nWaitStatus = SmackWait(pSmackHandle);
-            if (!nWaitStatus) {
-              if (!gnGlideWindowHandle) {
-                return;
-              }
-
-              SmackDoFrame(pSmackHandle);
-              RENDERER_D3D_PresentSmackerFrame();
-              if (pSmackHandle->FrameNum == pSmackHandle->Frames) {
-                Renderer::CloseSmacker(pContext);
-              } else {
-                SmackNextFrame(pSmackHandle);
-              }
-              if (gnRenderState) {
-                return;
-              }
-
-              RENDERER_D3D_ResetSmackerSurfaces();
-            }
-            if (!gnRenderState) {
-              RENDERER_D3D_BlitSmackerFrame(pSmackHandle->Width, pContext, pSmackHandle->Height);
-            }
+          SmackDoFrame(pSmackHandle);
+          RENDERER_D3D_PresentSmackerFrame();
+          if (pSmackHandle->FrameNum == pSmackHandle->Frames) {
+            Renderer::CloseSmacker(pContext);
+          } else {
+            SmackNextFrame(pSmackHandle);
           }
 
-          break;
+          if (gnRenderState) {
+            return;
+          }
+
+          RENDERER_D3D_ResetSmackerSurfaces();
         }
+
+        if (!gnRenderState) {
+          RENDERER_D3D_BlitSmackerFrame(pContext, pSmackHandle->Width, pSmackHandle->Height);
+        }
+        break;
+      }
+
+      case 'p':
+        if (!gnRenderState) {
+          RENDERER_D3D_BlitSmackerFrame(pContext, 468, 60);
+        }
+        break;
     }
 }
 
