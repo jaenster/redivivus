@@ -78,25 +78,21 @@ void __stdcall GLBLOCKS_FreeBlockBuffers() {
 }
 
 static void GLBLOCKS_DecodeRLEBlock(uint8_t * pbSrc, uint8_t * pbDstRow) {
-    uint8_t bySkip;
     int nRowsLeft = 0x20;
-    memset(pbDstRow, 0, 0x400);
+    uint8_t* pbRow = pbDstRow;
     uint8_t* pbDst = pbDstRow;
+    memset(pbDstRow, 0, 0x400);
     do {
-      uint8_t byRunLen;
-      bySkip = *pbSrc;
-      byRunLen = pbSrc[1];
-      pbSrc += 2;
-      if (!bySkip && !byRunLen) {
-        nRowsLeft--;
-        pbDstRow += 0x20;
-        pbDst = pbDstRow;
+      const uint8_t nSkip = *pbSrc++;
+      uint8_t nCount = *pbSrc++;
+      if (!nSkip && !nCount) {
+        --nRowsLeft;
+        pbRow += 0x20;
+        pbDst = pbRow;
       } else {
-        pbDst += bySkip;
-        for (; byRunLen; byRunLen--) {
-          *pbDst = *pbSrc;
-          pbDst++;
-          pbSrc++;
+        pbDst += nSkip;
+        while (nCount--) {
+          *pbDst++ = *pbSrc++;
         }
       }
     } while (nRowsLeft);

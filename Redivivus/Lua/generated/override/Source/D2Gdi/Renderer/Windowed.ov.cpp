@@ -132,7 +132,7 @@ D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawWallTile", ::D2Gdi::Renderer::Window
 D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor_Unref_006c95c0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11350, "v");
 D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawGroundTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11351, "nppnnnnnnp");
 D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CloseSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11352, "vp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11353, "vpnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11353, "vnpn");
 D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DecodeSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11354, "vppn");
 D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PlayerSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11355, "vp");
 
@@ -199,7 +199,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11350, "D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor_Unref_006c95c0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11350, 4, "v", ""),
     D2LUA_OV(11351, "D2Gdi.Renderer.Windowed.DrawGroundTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11351, 4, "nppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
     D2LUA_OV(11352, "D2Gdi.Renderer.Windowed.CloseSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11352, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(11353, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11353, 4, "vpnn", "D2SmackerContextStrc"),
+    D2LUA_OV(11353, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11353, 4, "vnpn", "D2SmackerContextStrc"),
     D2LUA_OV(11354, "D2Gdi.Renderer.Windowed.DecodeSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11354, 4, "vppn", "char|D2SmackerContextStrc"),
     D2LUA_OV(11355, "D2Gdi.Renderer.Windowed.PlayerSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11355, 4, "vp", "D2SmackerContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),

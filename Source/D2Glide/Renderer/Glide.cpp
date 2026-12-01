@@ -1127,30 +1127,22 @@ void __stdcall RENDERER_GLIDE_DrawLightGradient() {
 }
 
 void __stdcall RENDERER_GLIDE_DrawLightMap() {
-    uint8_t* puVar1;
-    GrColor_t nLightColor;
-    uint32_t nAlpha;
     (*GLIDEDLL_grColorCombine_20)(1, 0, 1, 2, 0);
     (*GLIDEDLL_grChromakeyMode_4)(0);
-    int nCol = 0;
-    do {
-      int nRow;
-      nRow = 0;
-      do {
-        if (nCol == 0x18 && nRow == 0x18) {
-          nLightColor = 0;
+    for (int nCol = 0; nCol < 0x30; nCol++) {
+      for (int nRow = 0; nRow < 0x30; nRow++) {
+        const int nPosX = nRow * 2 + 100 - (nCol << 1);
+        const int nPosY = (nCol + nRow + 0x32) * 2;
+        if (nCol == 0x18 && nRow == nCol) {
+          RENDERER_GLIDE_DrawLightRadialPoints(nPosX, 0, nPosY);
         } else {
-          puVar1 = gpnLightmapRowPointers[nCol];
-          nAlpha = (uint32_t)puVar1[nRow * 8 + 4];
-          nLightColor = (((puVar1[nRow * 8 + 5] * nAlpha & -256) + (puVar1[nRow * 8 + 6] * nAlpha >> 8)) * 0x100 + (puVar1[nRow * 8 + 7] * nAlpha >> 8)) * 0x100;
+          const uint8_t* pCell = &gpnLightmapRowPointers[nCol][nRow * 8];
+          const uint32_t nAlpha = pCell[4];
+          const GrColor_t nLightColor = ((pCell[5] * nAlpha / 256 * 256 + pCell[6] * nAlpha / 256) * 256 + pCell[7] * nAlpha / 256) * 256;
+          RENDERER_GLIDE_DrawLightRadialPoints(nPosX, nLightColor, nPosY);
         }
-
-        RENDERER_GLIDE_DrawLightRadialPoints(nRow * 2 + 100 + nCol * -2, nLightColor, (nCol + 0x32 + nRow) * 2);
-        nRow++;
-      } while (nRow < 0x30);
-
-      nCol++;
-    } while (nCol < 0x30);
+      }
+    }
 
     (*GLIDEDLL_grColorCombine_20)(3, 1, 0, 1, 0);
     (*GLIDEDLL_grChromakeyMode_4)(1);
@@ -1185,7 +1177,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
 }
 
-static void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode, RECT * pnBounds, int32_t nScreenPanels, int * pnXOffset) {
+static void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
     if (!pnBounds) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
         exit(-1);
@@ -1326,7 +1318,7 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTilePerspective(D2TileLibraryEntryStrc 
     BOOL bAnyDrawn = 0;
     int nScreenXOffset = 0;
     D2TileLibraryEntryStrc* pTileStrc = pTile;
-    RENDERER_GLIDE_CalculateScreenBounds(1, &nScreenXMax, nScreenPanels, &nScreenXOffset);
+    RENDERER_GLIDE_CalculateScreenBounds(1, nScreenPanels, &nScreenXMax, &nScreenXOffset);
     int nCornerFixedY = nPosY * 0x2000;
     int nWorldXFixed = nPosX * 0x2000;
     int nSubtileIdx = 0;
@@ -1471,7 +1463,7 @@ static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEnt
     int32_t bDrawn = FALSE;
     int nScreenXOffset = 0;
     RECT tBounds;
-    RENDERER_GLIDE_CalculateScreenBounds(1, &tBounds, nScreenPanels, &nScreenXOffset);
+    RENDERER_GLIDE_CalculateScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
 
     nPosY <<= 13;
     nPosX <<= 13;

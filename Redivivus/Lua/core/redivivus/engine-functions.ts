@@ -8069,7 +8069,7 @@ export interface NS_D2Direct3D_d3dFloorCache<T extends Tier> {
     readonly "D3DFLOOR_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, nIndex: number) => P<T, "D3DFloorCacheNodeStrc"> | undefined>;
     readonly "D3DFLOOR_SetPalette": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, pPalette: P<T, "void"> | undefined) => void>;
     readonly "D3D_CreateSystemMemoryTexturesForTiles": EngineFunction<(this: void) => void>;
-    readonly "D3D_DecompressRLESubtileToBuffer": EngineFunction<(this: void, pDest: P<T, "uint8_t"> | undefined, pSrc: P<T, "uint8_t"> | undefined) => void>;
+    readonly "D3D_DecompressRLESubtileToBuffer": EngineFunction<(this: void, pSrc: P<T, "uint8_t"> | undefined, pDest: P<T, "uint8_t"> | undefined) => void>;
     readonly "D3D_FreeSystemMemoryTexturesForTiles": EngineFunction<(this: void) => void>;
     readonly "D3D_InvalidateTileCachesForEntry": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined) => void>;
     readonly "D3D_PlayBinkVideo": EngineFunction<(this: void, szVideoPath: P<T, "char"> | undefined, nAudioMode: number, pfnCallback: P<T, "fnBinkFrameCallback"> | undefined) => void>;
@@ -12585,7 +12585,7 @@ export interface NS_D2Gdi_Renderer_Windowed<T extends Tier> {
     readonly "PlayCutScene": EngineFunction<(this: void, szFile: P<T, "char"> | undefined, nResolutionMode: number, fpFrame: P<T, "void"> | undefined) => void>;
     readonly "PlayerSmacker": EngineFunction<(this: void, pContext: P<T, "D2SmackerContextStrc"> | undefined) => void>;
     readonly "RENDERER_WINDOWED_AllocateDIBSection": EngineFunction<(this: void, nResolutionMode: number) => void>;
-    readonly "RENDERER_WINDOWED_BlitSmackerFrame": EngineFunction<(this: void, pSmacker: P<T, "D2SmackerContextStrc"> | undefined, nHeight: number, nWidth: number) => void>;
+    readonly "RENDERER_WINDOWED_BlitSmackerFrame": EngineFunction<(this: void, nWidth: number, pSmacker: P<T, "D2SmackerContextStrc"> | undefined, nHeight: number) => void>;
     readonly "RENDERER_WINDOWED_CalculateCropRect": EngineFunction<(this: void, pDC6Block: P<T, "DC6Block"> | undefined, nPosY: number, nPosX: number, pOutput: P<T, "uint32_t"> | undefined, pCropRect: P<T, "uint32_t"> | undefined) => number>;
     readonly "RENDERER_WINDOWED_CheckBlendedShadowsEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_WINDOWED_ClearFramebuffer": EngineFunction<(this: void, bPartial: number) => void>;
@@ -12687,7 +12687,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_BuildLightingTable": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_BuildPerspectiveLUT": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_CalculateClipRect": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined, nPosY: number, pCropRect: P<T, "D2GfxCropRectStrc"> | undefined, nPosX: number, pClip: P<T, "D2RenderClipOutStrc"> | undefined) => number>;
-    readonly "RENDERER_GLIDE_CalculateScreenBounds": EngineFunction<(this: void, nViewportMode: number, pnBounds: P<T, "RECT"> | undefined, nScreenPanels: number, pnXOffset: P<T, "int"> | undefined) => void>;
+    readonly "RENDERER_GLIDE_CalculateScreenBounds": EngineFunction<(this: void, nViewportMode: number, nScreenPanels: number, pnBounds: P<T, "RECT"> | undefined, pnXOffset: P<T, "int"> | undefined) => void>;
     readonly "RENDERER_GLIDE_CalculateTextureSize": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined) => void>;
     readonly "RENDERER_GLIDE_DestroyWindow": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_DrawDebugChar": EngineFunction<(this: void, nPosX: number, nPosY: number, byChar: number) => number>;
