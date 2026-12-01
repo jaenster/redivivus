@@ -132,19 +132,6 @@ struct D2AiClassCountScanStrc {
 };
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2AiCmdArgumentsStrc
-#define D2_DEFINED_D2AiCmdArgumentsStrc
-struct D2AiCmdArgumentsStrc {
-    /* 0x00 */ int nUnused0;
-    /* 0x04 */ int nUnused1;
-    /* 0x08 */ int nCmdId;
-    /* 0x0C */ int nCmdArg1;
-    /* 0x10 */ int nCmdArg2;
-    /* 0x14 */ int nCmdArg3;
-    /* 0x18 */ int nCmdArg4;
-};
-
-#endif // D2_DEFINED_D2AiCmdArgumentsStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2AiCorpseScanStrc {
     /* 0x00 */ struct D2UnitStrc * pCorpse;

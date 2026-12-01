@@ -133,18 +133,6 @@ typedef int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitStrc *);
 #endif
 
 // Data types
-#ifndef D2_DEFINED_D2AiCmdArgumentsStrc
-#define D2_DEFINED_D2AiCmdArgumentsStrc
-struct D2AiCmdArgumentsStrc {
-    /* 0x00 */ int nUnused0;
-    /* 0x04 */ int nUnused1;
-    /* 0x08 */ int nCmdId;
-    /* 0x0C */ int nCmdArg1;
-    /* 0x10 */ int nCmdArg2;
-    /* 0x14 */ int nCmdArg3;
-    /* 0x18 */ int nCmdArg4;
-};
-#endif // D2_DEFINED_D2AiCmdArgumentsStrc
 #ifndef D2_DEFINED_D2AiGeneralStrc
 #define D2_DEFINED_D2AiGeneralStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2AiGeneralStrc {

@@ -360,16 +360,6 @@ export interface D2AiClassCountScanStrc {
     nUnused20: number;
     nUnused24: number;
 }
-/** struct D2AiCmdArgumentsStrc (Source/D2Game/D2Game.h). */
-export interface D2AiCmdArgumentsStrc {
-    nUnused0: number;
-    nUnused1: number;
-    nCmdId: number;
-    nCmdArg1: number;
-    nCmdArg2: number;
-    nCmdArg3: number;
-    nCmdArg4: number;
-}
 /** struct D2AiCorpseScanStrc (Source/D2Game/Monster/Ai/AI.h). */
 export interface D2AiCorpseScanStrc {
     pCorpse: Pointer<"D2UnitStrc">;
@@ -29935,7 +29925,6 @@ export interface EngineRecords {
     D2AiAllyHealScanStrc: D2AiAllyHealScanStrc;
     D2AiBloodLordScanStrc: D2AiBloodLordScanStrc;
     D2AiClassCountScanStrc: D2AiClassCountScanStrc;
-    D2AiCmdArgumentsStrc: D2AiCmdArgumentsStrc;
     D2AiCorpseScanStrc: D2AiCorpseScanStrc;
     D2AiGeneralStrc: D2AiGeneralStrc;
     D2AiImpScanStrc: D2AiImpScanStrc;

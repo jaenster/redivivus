@@ -289,7 +289,7 @@ using ::D2Common::Units::GetTypeInline;
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
 // 1.14d mac: 002567c6
 BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2AiCmdArgumentsStrc sAiCmd;
+    D2MonsterAiCmdStrc sAiCmd;
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return 0;
@@ -304,15 +304,15 @@ BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, D2
       return 0;
     }
 
-    sAiCmd.nCmdId = 1;
-    sAiCmd.nCmdArg1 = pTargetUnit->eUnitType;
-    sAiCmd.nCmdArg2 = pTargetUnit->nUnitGUID;
+    sAiCmd.nCmdArg[0] = 1;
+    sAiCmd.nCmdArg[1] = pTargetUnit->eUnitType;
+    sAiCmd.nCmdArg[2] = pTargetUnit->nUnitGUID;
     int nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
     if (nDuration < 1) {
       nDuration = 1;
     }
 
-    sAiCmd.nCmdArg3 = pGame->dwGameFrame + nDuration;
+    sAiCmd.nCmdArg[3] = pGame->dwGameFrame + nDuration;
     Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmd);
     short int nOverlayId = pSkillRecord->srvoverlay;
     if (nOverlayId > 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {

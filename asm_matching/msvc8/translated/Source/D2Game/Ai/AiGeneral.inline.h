@@ -12,7 +12,7 @@ namespace D2Game { namespace Ai { namespace AiGeneral {
 
 // A monster's AI-general block; null for no unit, a non-monster, or a monster without data.
 static inline D2AiGeneralStrc * GetAiGeneralFromUnitInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
