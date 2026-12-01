@@ -1966,70 +1966,15 @@ double __fastcall _Pow_int(uint32_t nValue, double dBase) {
 
 // Scales dBase by a power of ten. Returns a double in ST(0), not through a hidden return pointer, so dBase sits at Stack[0x4] and nExp at Stack[0xc]. An 80-bit x87 return type would make Ghidra add a __return_storage_ptr__ at Stack[0x4] and shift every argument by four bytes.
 double SSTR_PowDoubleInt(double dBase, int nExp) {
-    double dPower = dBase; // steer-ok: the original loads the base onto the FPU stack before the exponent sign test
-    uint32_t nAbsExp;
-    if (nExp >= 0) {
-      nAbsExp = nExp;
-    } else {
-      nAbsExp = -nExp;
-    }
-
-    for (double dResult = 1.0;; dPower *= dPower) {
-      if (nAbsExp & 1) {
-        dResult *= dPower;
-      }
-
-      nAbsExp >>= 1;
-      if (!nAbsExp) {
-        return nExp < 0 ? 1.0 / dResult : dResult;
-      }
-    }
+    return pow(dBase, nExp);
 }
 
 void __stdcall SSTR_InitializeFloatDigits() {
-    uint32_t nAbsExp;
-    int nMantissa;
-    double dBase;
-    double dPow;
-    double* pdTableRow = gdPow10Table;
-    uint32_t nExp = -1;
-    do {
-      double* pdEntry;
-      nMantissa = 0;
-      pdEntry = pdTableRow;
-      do {
-        nAbsExp = nExp;
-        dBase = 10.0;
-        dPow = 1.0;
-        if ((int)nExp < 0) {
-          nAbsExp = -nExp;
-        }
-
-        while (true) {
-          if (nAbsExp & 1) {
-            dPow *= dBase;
-          }
-          if (!(nAbsExp >> 1)) {
-            break;
-          }
-
-          nAbsExp >>= 1;
-          dBase *= dBase;
-        }
-
-        if ((int)nExp < 0) {
-          dPow = 1.0 / dPow;
-        }
-
-        dBase = (double)nMantissa;
-        nMantissa++;
-        pdTableRow = pdEntry + 1;
-        *pdEntry = dPow * dBase;
-        pdEntry = pdTableRow;
-      } while (nMantissa < 10);
-
-      nExp--;
-    } while ((int)nExp > -0x15);
+    for (int nExp = 0; nExp < 20; nExp++) {
+      for (int nDigit = 0; nDigit < 10; nDigit++) {
+        gdPow10Table[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
+      }
+    }
 }
 
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -2366,18 +2311,6 @@ double __stdcall SStrToDouble(char * pStr) {
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
 float __stdcall SStrToFloat(char * pStr) {
-    uint32_t nAbsExp;
-    uint32_t fExpScratch;
-    int nTmp;
-    char* pCursor;
-    char* pNext;
-    int nFracDigits;
-    long double fParsedValue;
-    long double fScale;
-    long double fFracTerm;
-    long double fPowBase;
-    double dPow;
-    double dScale;
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
@@ -2385,177 +2318,61 @@ float __stdcall SStrToFloat(char * pStr) {
       SStrInitialize();
     }
 
-    char cFirstChar;
-    cFirstChar = *pStr;
-    if (cFirstChar == '-') {
+    BOOL bNegative = *pStr == '-';
+    if (bNegative) {
       pStr++;
     }
 
-    double dAccum;
-    dAccum = 0.0;
-    int nCurDigit;
-    nCurDigit = *pStr - 0x30;
-    if ((uint32_t)nCurDigit < 10) {
-      pCursor = pStr + 1;
-      fExpScratch = (int)pStr[1] - 0x30;
-      if (fExpScratch < 10) {
-        do {
-          nCurDigit = fExpScratch + nCurDigit * 10;
-          pCursor++;
-          if ((uint32_t)nCurDigit >= 0x19999999) {
-            nAbsExp = (uint32_t)(pCursor - pStr);
-            fExpScratch = nAbsExp;
-            dScale = 1.0;
-            dPow = 10.0;
-            if ((int)nAbsExp < 0) {
-              fExpScratch = -nAbsExp;
-            }
-
-            while (true) {
-              if (fExpScratch & 1) {
-                dScale *= dPow;
-              }
-              if (!(fExpScratch >> 1)) {
-                break;
-              }
-
-              fExpScratch >>= 1;
-              dPow *= dPow;
-            }
-
-            if ((int)nAbsExp < 0) {
-              dScale = 1.0 / dScale;
-            }
-
-            dPow = (double)nCurDigit;
-            if (nCurDigit < 0) {
-              dPow += 4294967296.0;
-            }
-
-            dAccum = dPow + dScale * dAccum;
-            nCurDigit = 0;
-            pStr = pCursor;
-          }
-
-          fExpScratch = (int)*pCursor - 0x30;
-        } while (fExpScratch < 10);
-
-        if (dAccum != 0.0) {
-          dScale = SSTR_PowDoubleInt(10.0, (int)(pCursor - pStr));
-          fParsedValue = (long double)nCurDigit;
-          if (nCurDigit < 0) {
-            fParsedValue += (long double)4294967296.0;
-          }
-
-          fParsedValue += (long double)dScale * (long double)dAccum;
-          goto parse_fraction;
+    double dResult = 0.0;
+    uint32_t nAccum = *pStr - '0';
+    char* pStart = pStr;
+    if (nAccum < 10) {
+      pStr++;
+      uint32_t nDigit;
+      while ((nDigit = *pStr - '0') < 10) {
+        nAccum = nAccum * 10 + nDigit;
+        pStr++;
+        if (nAccum >= 0x19999999) {
+          dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+          nAccum = 0;
+          pStart = pStr;
         }
       }
     } else {
-      nCurDigit = 0;
-      pCursor = pStr;
+      nAccum = 0;
     }
 
-    fParsedValue = (long double)nCurDigit;
-    if (nCurDigit < 0) {
-      fParsedValue += (long double)4294967296.0;
+    if (dResult != 0.0) {
+      dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+    } else {
+      dResult = nAccum;
     }
 
-    parse_fraction:
-    fPowBase = (long double)1;
-    if (*pCursor == '.') {
-      uint32_t nTmp2;
-      pNext = pCursor + 1;
-      pCursor++;
-      fExpScratch = (int)*pNext - 0x30;
-      nFracDigits = 0;
-      if (fExpScratch < 10) {
-        nTmp = 0;
-        nAbsExp = -1;
-        do {
-          pCursor++;
-          if (nFracDigits >= 0x14) {
-            nTmp2 = nAbsExp;
-            fScale = fPowBase;
-            fFracTerm = (long double)10.0;
-            if ((int)nAbsExp < 0) {
-              nTmp2 = -nAbsExp;
-            }
-
-            while (true) {
-              if (nTmp2 & 1) {
-                fScale *= fFracTerm;
-              }
-              if (!(nTmp2 >> 1)) {
-                break;
-              }
-
-              nTmp2 >>= 1;
-              fFracTerm *= fFracTerm;
-            }
-
-            if ((int)nAbsExp < 0) {
-              fScale = fPowBase / fScale;
-            }
-
-            fFracTerm = (long double)(int)fExpScratch;
-            if ((int)fExpScratch < 0) {
-              fFracTerm += (long double)4294967296.0;
-            }
-
-            fFracTerm *= fScale;
-          } else {
-            fFracTerm = (long double)gdPow10Table[nTmp + fExpScratch];
-          }
-
-          fParsedValue = fFracTerm + fParsedValue;
-          fExpScratch = (int)*pCursor - 0x30;
-          nFracDigits++;
-          nAbsExp--;
-          nTmp += 10;
-        } while (fExpScratch < 10);
-      }
-    }
-
-    double dAccumSlot = (double)fParsedValue;
-    if (*pCursor == 'e' || *pCursor == 'E') {
-      pNext = pCursor + 1;
-      if (*pNext == '+') {
-        pNext = pCursor + 2;
-      }
-
-      nAbsExp = SStrToInt(pNext);
-      fPowBase = (long double)10.0;
-      fExpScratch = nAbsExp;
-      if ((int)nAbsExp < 0) {
-        fExpScratch = -nAbsExp;
-      }
-
-      fParsedValue = (long double)1;
-      while (true) {
-        if (fExpScratch & 1) {
-          fParsedValue *= fPowBase;
+    if (*pStr == '.') {
+      pStr++;
+      uint32_t nDigit;
+      for (int nFracDigit = 0; (nDigit = *pStr - '0') < 10; nFracDigit++) {
+        pStr++;
+        if (nFracDigit >= 20) {
+          dResult += pow(10.0, -1 - nFracDigit) * nDigit;
+        } else {
+          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
         }
-
-        fExpScratch >>= 1;
-        if (!fExpScratch) {
-          break;
-        }
-
-        fPowBase *= fPowBase;
       }
-
-      if ((int)nAbsExp < 0) {
-        fParsedValue = (long double)1 / fParsedValue;
-      }
-
-      fParsedValue *= (long double)dAccumSlot;
-    }
-    if (cFirstChar == '-') {
-      return (float)-fParsedValue;
     }
 
-    return (float)fParsedValue;
+    if (*pStr == 'e' || *pStr == 'E') {
+      pStr++;
+      if (*pStr == '+') {
+        pStr++;
+      }
+      dResult *= pow(10.0, SStrToInt(pStr));
+    }
+
+    if (bNegative) {
+      return (float)-dResult;
+    }
+    return (float)dResult;
 }
 
 int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead) {
