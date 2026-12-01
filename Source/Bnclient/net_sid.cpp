@@ -1618,15 +1618,26 @@ void __stdcall NET_SID_ClearSrpPassword() {
     Storm::Source::SMem::SMemZero(g_srpCredentials.szPassword, sizeof(g_srpCredentials.szPassword));
 }
 
+// Nibble nNibbleIndex of a 128-bit big-endian word array; expanded inline in
+// NET_SID_CLIENT_SubstitutionBoxShuffle, the out-of-line copies below call the same twins.
+static inline uint32_t NET_SID_CLIENT_GetCDKeyNibbleInline(uint32_t * pCdKeyData, uint32_t nNibbleIndex) {
+    int nShift = (nNibbleIndex & 7) * 4;
+    uint32_t nWordIndex = 3 - (nNibbleIndex >> 3);
+    return (pCdKeyData[nWordIndex] & (0xf << nShift)) >> nShift;
+}
+
+static inline void NET_SID_CLIENT_SetCDKeyNibbleInline(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
+    int nShift = (nNibbleIndex & 7) * 4;
+    uint32_t nWordIndex = 3 - (nNibbleIndex >> 3);
+    pCdKeyData[nWordIndex] = (pCdKeyData[nWordIndex] & ~(0xf << nShift)) | ((nNibbleValue & 0xf) << nShift);
+}
+
 uint32_t __fastcall NET_SID_CLIENT_ExtractCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex) {
-    int32_t nNibbleShift = (nNibbleIndex & 7) * 4;
-    return (pCdKeyData[3 - (nNibbleIndex >> 3)] & 0xf << nNibbleShift) >> nNibbleShift;
+    return NET_SID_CLIENT_GetCDKeyNibbleInline(pCdKeyData, nNibbleIndex);
 }
 
 void __fastcall NET_SID_CLIENT_SetCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
-    int32_t nBitShift = (nNibbleIndex & 7) * 4;
-    int nWordIndex = 3 - (nNibbleIndex >> 3);
-    pCdKeyData[nWordIndex] = ~(0xf << nBitShift) & pCdKeyData[nWordIndex] | (nNibbleValue & 0xf) << nBitShift;
+    NET_SID_CLIENT_SetCDKeyNibbleInline(pCdKeyData, nNibbleIndex, nNibbleValue);
 }
 
 // Bit nBitIndex of a 128-bit big-endian word array (word 3 holds bits 0..31). The original expands
@@ -1961,41 +1972,19 @@ static void __fastcall NET_SID_CLIENT_PermuteBitsLFSR(uint32_t * pToken) {
 }
 
 void __stdcall NET_SID_CLIENT_SubstitutionBoxShuffle(uint32_t * pToken) {
-    uint32_t accumulator;
-    int8_t bitShift;
-    int8_t innerBitShift;
-    uint32_t innerNibbleIdx;
-    int outWordIdx;
-    uint32_t innerLoopCounter;
-    int sboxLookupIdx;
-    uint32_t nibbleIdx = 0x1d;
-    int sboxTableOffset = 0x1d0;
-    do {
-      uint32_t wordIdx;
-      wordIdx = nibbleIdx >> 3;
-      bitShift = ((uint8_t)nibbleIdx & 7) * '\x04';
-      accumulator = (pToken[3 - wordIdx] & 0xf << bitShift) >> bitShift;
-      innerLoopCounter = 0x1d;
-      if ((int)nibbleIdx < 0x1d) {
-        do {
-          innerNibbleIdx = innerLoopCounter >> 3;
-          innerBitShift = ((uint8_t)innerLoopCounter & 7) * '\x04';
-          innerLoopCounter--;
-          accumulator = (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + ((uint8_t)((pToken[3 - innerNibbleIdx] & 0xf << innerBitShift) >> innerBitShift) ^ (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + (uint32_t)(uint8_t)accumulator])];
-        } while ((int)innerLoopCounter > (int)nibbleIdx);
+    // The box is 30 rows of 16 entries, one row per nibble position.
+    for (int nNibble = 29; nNibble >= 0; nNibble--) {
+      uint8_t nValue = (uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nNibble);
+      for (int nOther = 29; nOther > nNibble; nOther--) {
+        nValue = gaNetSidSubstitutionBox[nNibble * 16 + ((uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nOther) ^ gaNetSidSubstitutionBox[nNibble * 16 + nValue])];
       }
 
-      nibbleIdx--;
-      for (innerNibbleIdx = nibbleIdx; (int)innerNibbleIdx >= 0; innerNibbleIdx--) {
-        innerBitShift = ((uint8_t)innerNibbleIdx & 7) * '\x04';
-        accumulator = (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + ((uint8_t)((pToken[3 - (innerNibbleIdx >> 3)] & 0xf << innerBitShift) >> innerBitShift) ^ (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + (uint32_t)(uint8_t)accumulator])];
+      for (int nOther = nNibble - 1; nOther >= 0; nOther--) {
+        nValue = gaNetSidSubstitutionBox[nNibble * 16 + ((uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nOther) ^ gaNetSidSubstitutionBox[nNibble * 16 + nValue])];
       }
 
-      sboxLookupIdx = sboxTableOffset + (uint32_t)(uint8_t)accumulator;
-      outWordIdx = 3 - wordIdx;
-      sboxTableOffset += -0x10;
-      pToken[outWordIdx] = (gaNetSidSubstitutionBox[sboxLookupIdx] & 0xf) << bitShift | ~(0xf << bitShift) & pToken[outWordIdx];
-    } while (sboxTableOffset >= 0);
+      NET_SID_CLIENT_SetCDKeyNibbleInline(pToken, nNibble, gaNetSidSubstitutionBox[nNibble * 16 + nValue]);
+    }
 }
 
 // 1.14d mac: 0005cc8d
