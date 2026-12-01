@@ -5498,8 +5498,11 @@ start	end	name	tu	symbol	method	detail
 004e6c70	004e6c9b	D2Common::DATATBLS::DataTbls::GetSkillParam4	Source/D2Game/Missiles/MissilesMode	?GetSkillParam4@DataTbls@DATATBLS@D2Common@@YIHI@Z	sourcemap	sourcemap DataTbls.cpp.map (the copy the link keeps, Source/D2Game/Missiles/MissilesMode)
 004e6ca0	004e6cd9	D2Common::Skills::TXT_Skills_GetSkillRange	Source/D2Client/UI/SkillDesc	?TXT_Skills_GetSkillRange@Skills@D2Common@@YIHIH@Z	sourcemap	sourcemap Skills.cpp.map (the copy the link keeps, Source/D2Client/UI/SkillDesc)
 004e6ce0	004e6d31	D2Client::UI::SkillDesc::SKILLDESC_GetStatNameString	Source/D2Client/UI/SkillDesc	?SKILLDESC_GetStatNameString@SkillDesc@UI@D2Client@@YIGHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e6d40	004e6d8d	D2Client::UI::SkillDesc::GetSkillNameDescription	Source/D2Client/UI/SkillDesc	?GetSkillNameDescription@SkillDesc@UI@D2Client@@YAGI@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e6d90	004e6ddd	D2Client::UI::SkillDesc::GetSkillShortDescription	Source/D2Client/UI/SkillDesc	?GetSkillShortDescription@SkillDesc@UI@D2Client@@YAFI@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e6de0	004e6e2d	D2Client::UI::SkillDesc::GetSkillLongDescription	Source/D2Client/UI/SkillDesc	?GetSkillLongDescription@SkillDesc@UI@D2Client@@YAFI@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e6e30	004e6e7d	D2Client::UI::SkillDesc::GetAltSkillDescription	Source/D2Client/UI/SkillDesc	?GetAltSkillDescription@SkillDesc@UI@D2Client@@YAFI@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e6e80	004e6e9b	D2Client::UI::SkillDesc::SKILLDESC_ApplyAiCurseDivisor	Source/D2Client/UI/SkillDesc	?SKILLDESC_ApplyAiCurseDivisor@SkillDesc@UI@D2Client@@YAHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e6ea0	004e6efa	D2Client::UI::SkillDesc::ApplyPassiveFireMasteryDamage	Source/D2Client/UI/SkillDesc	?ApplyPassiveFireMasteryDamage@SkillDesc@UI@D2Client@@YGXPAUD2SkillsTxt@@PAH1@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e6f00	004e6f5a	D2Client::UI::SkillDesc::ApplyPassiveLightningMasteryDamage	Source/D2Client/UI/SkillDesc	?ApplyPassiveLightningMasteryDamage@SkillDesc@UI@D2Client@@YGXPAUD2SkillsTxt@@PAH1@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e6f60	004e6fac	D2Client::UI::SkillDesc::GetDamageTypeLocale	Source/D2Client/UI/SkillDesc	?GetDamageTypeLocale@SkillDesc@UI@D2Client@@YGGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
@@ -5515,6 +5518,7 @@ start	end	name	tu	symbol	method	detail
 004e7610	004e7650	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalRange	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDecimalRange@SkillDesc@UI@D2Client@@YGXPAGHHHHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7650	004e7795	D2Client::UI::SkillDesc::SKILLDESC_FormatRangeWithStrings	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatRangeWithStrings@SkillDesc@UI@D2Client@@YGHHPAGGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e77a0	004e78f9	D2Client::UI::SkillDesc::SKILLDESC_FormatRangeDivided	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatRangeDivided@SkillDesc@UI@D2Client@@YGHPAGGGIIH@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e7900	004e7927	D2Client::UI::SkillDesc::SKILLDESC_AppendStringLine	Source/D2Client/UI/SkillDesc	?SKILLDESC_AppendStringLine@SkillDesc@UI@D2Client@@YAHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7930	004e79d1	D2Client::UI::SkillDesc::SKILLDESC_FormatStringWithCalc	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatStringWithCalc@SkillDesc@UI@D2Client@@YGHIGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e79e0	004e7a90	D2Client::UI::SkillDesc::SKILLDESC_FormatSignedValue	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatSignedValue@SkillDesc@UI@D2Client@@YGHHGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7a90	004e7b86	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalWithStrings	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDecimalWithStrings@SkillDesc@UI@D2Client@@YGHGGHIPAGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
@@ -5528,6 +5532,7 @@ start	end	name	tu	symbol	method	detail
 004e80f0	004e81c0	D2Client::UI::SkillDesc::SKILLDESC_FormatDamageMinMax	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDamageMinMax@SkillDesc@UI@D2Client@@YGHHHPAGHGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e81c0	004e8292	D2Client::UI::SkillDesc::SKILLDESC_FormatThreeValues	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatThreeValues@SkillDesc@UI@D2Client@@YGHHGGGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e82a0	004e83ad	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalSigned	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDecimalSigned@SkillDesc@UI@D2Client@@YGHHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e83b0	004e83de	D2Client::UI::SkillDesc::SKILLDESC_AppendLongDescription	Source/D2Client/UI/SkillDesc	?SKILLDESC_AppendLongDescription@SkillDesc@UI@D2Client@@YAHIPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e83e0	004e84eb	D2Client::UI::SkillDesc::DistanceToYardsText	Source/D2Client/UI/SkillDesc	?DistanceToYardsText@SkillDesc@UI@D2Client@@YGHGPAGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e84f0	004e85b7	D2Client::UI::SkillDesc::SKILLDESC_FormatSkillCalcValue	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatSkillCalcValue@SkillDesc@UI@D2Client@@YGHHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e85c0	004e86e2	D2Client::UI::SkillDesc::SKILLDESC_DescLine1_SkillParams	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine1_SkillParams@SkillDesc@UI@D2Client@@YGHPAUD2SkillsTxt@@PAGHHHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
@@ -5599,10 +5604,12 @@ start	end	name	tu	symbol	method	detail
 004ed150	004ed3e7	D2Client::UI::SkillDesc::SKILLDESC_DescLine22_SkillSynergies	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine22_SkillSynergies@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAGIPAUD2SkillsTxt@@H@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ed3f0	004ed47e	D2Client::UI::SkillDesc::SKILLDESC_DescLine35_BonusList	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine35_BonusList@SkillDesc@UI@D2Client@@YGXHG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ed480	004ed527	D2Client::UI::SkillDesc::SKILLDESC_HasAnyClassSkill	Source/D2Client/UI/SkillDesc	?SKILLDESC_HasAnyClassSkill@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004ed530	004ed565	D2Client::UI::SkillDesc::SKILLDESC_IsSkillGrantedOnly	Source/D2Client/UI/SkillDesc	?SKILLDESC_IsSkillGrantedOnly@SkillDesc@UI@D2Client@@YAHPAUD2UnitStrc@@I@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ed570	004eda15	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillInfo	Source/D2Client/UI/SkillDesc	?SKILLDESC_DrawSkillInfo@SkillDesc@UI@D2Client@@YIXPAUD2UnitStrc@@PAUD2SkillStrc@@H@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004eda20	004eda7d	D2Client::UI::SkillDesc::DRAW_UI_STAT_Damage	Source/D2Client/UI/SkillDesc	?DRAW_UI_STAT_Damage@SkillDesc@UI@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004eda80	004edb2b	D2Client::UI::SkillDesc::SKILLDESC_GetSkillBonusText	Source/D2Client/UI/SkillDesc	?SKILLDESC_GetSkillBonusText@SkillDesc@UI@D2Client@@YIHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004edb30	004edc2c	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithSign	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValueWithSign@SkillDesc@UI@D2Client@@YGIHGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004edc30	004edc39	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithPlusSign	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValueWithPlusSign@SkillDesc@UI@D2Client@@YAIHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004edc40	004edc9b	D2Client::UI::SkillDesc::SKILLDESC_DescLineB_SignedFormat	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLineB_SignedFormat@SkillDesc@UI@D2Client@@YIIHHPAUD2UnitStrc@@PAGPAUD2SkillsTxt@@@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004edca0	004eddc1	D2Client::UI::SkillDesc::SKILLDESC_DescLineE_PerLevelBonus	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLineE_PerLevelBonus@SkillDesc@UI@D2Client@@YGHHPAUD2UnitStrc@@PAGHPAUD2SkillsTxt@@@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004eddd0	004ede93	D2Client::UI::SkillDesc::SKILLDESC_DescLine30_DamageMinMax	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine30_DamageMinMax@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAGHPAUD2SkillsTxt@@H@Z	sourcemap	sourcemap SkillDesc.cpp.map
