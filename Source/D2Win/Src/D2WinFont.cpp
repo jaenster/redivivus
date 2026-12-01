@@ -287,7 +287,7 @@ static int32_t TEXT_CalculateTextWidth(uint16_t * szBuffer) {
       const int bColorCode = wCharCode < 0x100 ? wCharCode == 0xff : 0;
       if (bColorCode) {
         szBuffer++;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase(szBuffer, gnFontTableCharWidthCache, 1)) {
+        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase((const UnicodeChar*)szBuffer, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
           nLineWidth += (*gpfnFontGetCharWidth)(*(const int*)gnFontTableCharWidthCache)->abUnverified[1];
         }
 
@@ -325,7 +325,7 @@ static int32_t D2WINFONT_GetFirstLinePixelWidth(uint16_t * pwszString) {
       const int bColorCode = wCharCode < 0x100 ? wCharCode == 0xff : 0;
       if (bColorCode) {
         pwszString++;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase(pwszString, gnFontTableCharWidthCache, 1)) {
+        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase((const UnicodeChar*)pwszString, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
           nPixelWidth += (*gpfnFontGetCharWidth)(*(const int*)gnFontTableCharWidthCache)->abUnverified[1];
         }
 

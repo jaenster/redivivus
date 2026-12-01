@@ -12969,7 +12969,7 @@ export interface NS_D2Lang_Unicode_UNISYS<T extends Tier> {
     readonly "UNICODE_CheckTrailingPunctuation": EngineFunction<(this: void, szSourceFile: P<T, "char"> | undefined, pwChar: P<T, "uint16_t"> | undefined) => boolean>;
     readonly "UNICODE_CompareKamapEntry": EngineFunction<(this: void, pKey: P<T, "LPCVOID"> | undefined, pEntry: P<T, "LPCVOID"> | undefined) => number>;
     readonly "UNICODE_CompareWideStringsN": EngineFunction<(this: void, wszFirst: P<T, "uint16_t"> | undefined, wszSecond: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
-    readonly "UNICODE_CompareWideStringsNNoCase": EngineFunction<(this: void, pwszText1: P<T, "uint16_t"> | undefined, pwszText2: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
+    readonly "UNICODE_CompareWideStringsNNoCase": EngineFunction<(this: void, pwszText1: P<T, "UnicodeChar"> | undefined, pwszText2: P<T, "UnicodeChar"> | undefined, nMaxChars: number) => number>;
     readonly "UNICODE_CompareWideStringsNoCase": EngineFunction<(this: void, pwszText1: P<T, "uint16_t"> | undefined, pwszText2: P<T, "uint16_t"> | undefined) => number>;
     readonly "UNICODE_ConvertMultiByteToWide": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, szSource: P<T, "uint8_t"> | undefined, nSize: number) => P<T, "uint16_t"> | undefined>;
     readonly "UNICODE_ConvertWideToMultiByte": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, wszSource: P<T, "uint16_t"> | undefined, nSize: number) => P<T, "char"> | undefined>;
