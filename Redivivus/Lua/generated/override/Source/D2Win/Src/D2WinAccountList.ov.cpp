@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12677 = &D2WINACCOUNTLIST_FreeAllEntries; }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12678 = &D2WINACCOUNTLIST_AddAccount; }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12679 = &D2WINACCOUNTLIST_RemoveAccount; }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12680 = &D2WINACCOUNTLIST_GetSelectedAccountName; }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12681 = &Push; }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12682 = &FORMS_DestroyD2WinAccountList; }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12683 = static_cast<BOOL (__fastcall *)(::D2WinAccountList *)>(&Draw); }
-namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12684 = &D2WinAccountList; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12637 = &D2WINACCOUNTLIST_FreeAllEntries; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12638 = &D2WINACCOUNTLIST_AddAccount; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12639 = &D2WINACCOUNTLIST_RemoveAccount; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12640 = &D2WINACCOUNTLIST_GetSelectedAccountName; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12641 = &Push; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12642 = &FORMS_DestroyD2WinAccountList; }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12643 = static_cast<BOOL (__fastcall *)(::D2WinAccountList *)>(&Draw); }
+namespace D2Win::Src::D2WinAccountList { constexpr auto d2lua_ov_12644 = &D2WinAccountList; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_FreeAllEntries", ::D2Win::Src::D2WinAccountList::d2lua_ov_12677, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_AddAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12678, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_RemoveAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12679, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_GetSelectedAccountName", ::D2Win::Src::D2WinAccountList::d2lua_ov_12680, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.Push", ::D2Win::Src::D2WinAccountList::d2lua_ov_12681, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.FORMS_DestroyD2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12682, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.Draw", ::D2Win::Src::D2WinAccountList::d2lua_ov_12683, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12684, "pnnnnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_FreeAllEntries", ::D2Win::Src::D2WinAccountList::d2lua_ov_12637, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_AddAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12638, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_RemoveAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12639, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_GetSelectedAccountName", ::D2Win::Src::D2WinAccountList::d2lua_ov_12640, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.Push", ::D2Win::Src::D2WinAccountList::d2lua_ov_12641, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.FORMS_DestroyD2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12642, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.Draw", ::D2Win::Src::D2WinAccountList::d2lua_ov_12643, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinAccountList.D2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12644, "pnnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12677, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_FreeAllEntries", ::D2Win::Src::D2WinAccountList::d2lua_ov_12677, 4, "vp", "D2WinAccountList"),
-    D2LUA_OV(12678, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_AddAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12678, 4, "vpp", "D2WinAccountList|char"),
-    D2LUA_OV(12679, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_RemoveAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12679, 4, "npp", "D2WinAccountList|char"),
-    D2LUA_OV(12680, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_GetSelectedAccountName", ::D2Win::Src::D2WinAccountList::d2lua_ov_12680, 4, "npp", "D2WinAccountList|char"),
-    D2LUA_OV(12681, "D2Win.Src.D2WinAccountList.Push", ::D2Win::Src::D2WinAccountList::d2lua_ov_12681, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12682, "D2Win.Src.D2WinAccountList.FORMS_DestroyD2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12682, 4, "np", "D2WinAccountList"),
-    D2LUA_OV(12683, "D2Win.Src.D2WinAccountList.Draw", ::D2Win::Src::D2WinAccountList::d2lua_ov_12683, 4, "np", "D2WinAccountList"),
-    D2LUA_OV(12684, "D2Win.Src.D2WinAccountList.D2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12684, 4, "pnnnnnp", "D2WinAccountList|uint32_t"),
+    D2LUA_OV(12637, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_FreeAllEntries", ::D2Win::Src::D2WinAccountList::d2lua_ov_12637, 4, "vp", "D2WinAccountList"),
+    D2LUA_OV(12638, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_AddAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12638, 4, "vpp", "D2WinAccountList|char"),
+    D2LUA_OV(12639, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_RemoveAccount", ::D2Win::Src::D2WinAccountList::d2lua_ov_12639, 4, "npp", "D2WinAccountList|char"),
+    D2LUA_OV(12640, "D2Win.Src.D2WinAccountList.D2WINACCOUNTLIST_GetSelectedAccountName", ::D2Win::Src::D2WinAccountList::d2lua_ov_12640, 4, "npp", "D2WinAccountList|char"),
+    D2LUA_OV(12641, "D2Win.Src.D2WinAccountList.Push", ::D2Win::Src::D2WinAccountList::d2lua_ov_12641, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12642, "D2Win.Src.D2WinAccountList.FORMS_DestroyD2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12642, 4, "np", "D2WinAccountList"),
+    D2LUA_OV(12643, "D2Win.Src.D2WinAccountList.Draw", ::D2Win::Src::D2WinAccountList::d2lua_ov_12643, 4, "np", "D2WinAccountList"),
+    D2LUA_OV(12644, "D2Win.Src.D2WinAccountList.D2WinAccountList", ::D2Win::Src::D2WinAccountList::d2lua_ov_12644, 4, "pnnnnnp", "D2WinAccountList|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinAccountList = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

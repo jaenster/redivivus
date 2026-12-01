@@ -364,8 +364,6 @@ C	ChatCommandProcessor_Slotm580_At208	0	struct
 C	ChatCommandProcessor_Slotm990	0	union
 C	ChatCommandProcessor_Slotm990_At208	0	struct
 C	ChatCommandProcessor_Slotm990_At30c	0	struct
-C	ChatIgnoreList	0	struct
-C	ChatIgnoreListVtable	0	struct
 C	CreateItemIronGolemItem_Slotm10	0	union
 C	D2Act5SpecialPresetStrc	0	struct
 C	D2AdjacentUnitCheckArgStrc	0	struct
@@ -1593,7 +1591,6 @@ C	IMAGEHLP_MODULE64	0	struct
 C	INPUT_InventoryLeftClick_Slotm8	0	union
 C	INV_DrawHirelingStats_Slotm10	0	union
 C	ITEM_BuildSetItemTooltip_Slotm8	0	union
-C	IgnoreListVtable	0	struct
 C	Item	0	struct
 C	JPEG_CORE_PROPERTIES	0	struct
 C	KDHELP	0	struct
@@ -1772,8 +1769,6 @@ V	ChatCommandProcessor_Slotm580_At208	cb0e3ec2e17e3b9b	ok
 V	ChatCommandProcessor_Slotm990	20b9535b75cf4831	ok
 V	ChatCommandProcessor_Slotm990_At208	c0c85dfa2ad812fc	ok
 V	ChatCommandProcessor_Slotm990_At30c	7d82134c08ed39e7	ok
-V	ChatIgnoreList	996f5bfabb5c59c6	ok
-V	ChatIgnoreListVtable	9be347a7dc182498	ok
 V	CreateItemIronGolemItem_Slotm10	fb9e3ef0425e6b90	ok
 V	D2Act5SpecialPresetStrc	180fe1b83c70082a	ok
 V	D2AdjacentUnitCheckArgStrc	47084bfd4d7d2c6b	ok
@@ -3001,7 +2996,6 @@ V	IMAGEHLP_MODULE64	9f1d42a4e615bf16	ok
 V	INPUT_InventoryLeftClick_Slotm8	8da37c1a4b3c5bb4	ok
 V	INV_DrawHirelingStats_Slotm10	77e6a3fd137d58ee	ok
 V	ITEM_BuildSetItemTooltip_Slotm8	7bb58ab2a9eab4f3	ok
-V	IgnoreListVtable	ecb8e62beef7c072	ok
 V	Item	ae996dbb4fe8de71	ok
 V	JPEG_CORE_PROPERTIES	2cc97b832a543364	ok
 V	KDHELP	512bda156aa22419	ok

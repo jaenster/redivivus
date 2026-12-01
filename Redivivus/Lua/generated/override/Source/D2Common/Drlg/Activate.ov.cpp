@@ -4,111 +4,111 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5162 = &DRLGROOMEX_InitRoomExData; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5163 = &DRLGROOMEX_MoveToActivationList; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5164 = &DRLGROOMEX_SetPriority0; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5165 = &DRLGROOMEX_SetPriority1; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5166 = &DRLGROOMEX_SetPriority3; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5167 = &DUNGEON_ActivationHandler0_SetRoomExPriority0; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5168 = &DRLGROOMEX_ActivateRoomEx; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5169 = &DRLGROOMEX_InitTileDataAndPresets; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5170 = &InitNearRooms; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5171 = &AddRoomDataActual; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5172 = &DRLGROOMEX_RecalcPriority; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5173 = &DRLGROOMEX_RecalcPriority_Case4; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5174 = &DRLGROOMEX_RecalcPriority_Case5; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5175 = &DRLGROOMEX_RecalcPriority_Case6; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5176 = &ClearRoomExIfFlag0x01; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5177 = &DRLGROOMEX_PropagateDecRefCount; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5178 = &AddRoomDataPrepare; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5179 = &DRLGROOMEX_RemoveRoomDataPrepare; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5180 = &DRLGROOMEX_SwapActiveRoomEx; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5181 = &InitRoomEx; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5182 = &DRLGROOMEX_GetRoomByCoords; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5183 = &DRLGACTMISC_InitializeSubA0; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5184 = &DRLGROOMEX_GetCurrentSubA0; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5185 = &DRLGROOMEX_GetSubA0ForRoom; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5186 = &DRLGROOM_GetActMiscCacheInfo; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5187 = &DRLGROOMEX_UpdateClientRoomExActivation; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5188 = &LEVEL_IsNotTownAndNotArreatSummit; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5189 = &DRLGROOMEX_TestCanUntile; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5190 = &ToggleHasPortalFlag; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5191 = &Get0x44FromRoomEx; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5192 = &DRLGROOMEX_DemoteAndActivate; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5193 = &DRLGROOMEX_DemoteIfReady; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5194 = &thunk_DRLGROOMEX_ActivateRoomEx; }
-namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5195 = &DRLGROOM_SetArreatSummitColors; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5155 = &DRLGROOMEX_InitRoomExData; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5156 = &DRLGROOMEX_MoveToActivationList; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5157 = &DRLGROOMEX_SetPriority0; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5158 = &DRLGROOMEX_SetPriority1; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5159 = &DRLGROOMEX_SetPriority3; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5160 = &DUNGEON_ActivationHandler0_SetRoomExPriority0; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5161 = &DRLGROOMEX_ActivateRoomEx; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5162 = &DRLGROOMEX_InitTileDataAndPresets; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5163 = &InitNearRooms; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5164 = &AddRoomDataActual; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5165 = &DRLGROOMEX_RecalcPriority; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5166 = &DRLGROOMEX_RecalcPriority_Case4; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5167 = &DRLGROOMEX_RecalcPriority_Case5; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5168 = &DRLGROOMEX_RecalcPriority_Case6; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5169 = &ClearRoomExIfFlag0x01; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5170 = &DRLGROOMEX_PropagateDecRefCount; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5171 = &AddRoomDataPrepare; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5172 = &DRLGROOMEX_RemoveRoomDataPrepare; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5173 = &DRLGROOMEX_SwapActiveRoomEx; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5174 = &InitRoomEx; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5175 = &DRLGROOMEX_GetRoomByCoords; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5176 = &DRLGACTMISC_InitializeSubA0; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5177 = &DRLGROOMEX_GetCurrentSubA0; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5178 = &DRLGROOMEX_GetSubA0ForRoom; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5179 = &DRLGROOM_GetActMiscCacheInfo; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5180 = &DRLGROOMEX_UpdateClientRoomExActivation; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5181 = &LEVEL_IsNotTownAndNotArreatSummit; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5182 = &DRLGROOMEX_TestCanUntile; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5183 = &ToggleHasPortalFlag; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5184 = &Get0x44FromRoomEx; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5185 = &DRLGROOMEX_DemoteAndActivate; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5186 = &DRLGROOMEX_DemoteIfReady; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5187 = &thunk_DRLGROOMEX_ActivateRoomEx; }
+namespace D2Common::DUNGEON::Dungeon { constexpr auto d2lua_ov_5188 = &DRLGROOM_SetArreatSummitColors; }
 
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitRoomExData", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5162, "vpp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_MoveToActivationList", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5163, "ppn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5164, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority1", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5165, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority3", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5166, "pp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DUNGEON_ActivationHandler0_SetRoomExPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5167, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5168, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitTileDataAndPresets", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5169, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.InitNearRooms", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5170, "vppn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.AddRoomDataActual", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5171, "vpn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5172, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case4", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5173, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case5", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5174, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case6", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5175, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.ClearRoomExIfFlag0x01", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5176, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_PropagateDecRefCount", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5177, "vpn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.AddRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5178, "vpnnnp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RemoveRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5179, "vpnnnp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SwapActiveRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5180, "vpp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.InitRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5181, "pp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetRoomByCoords", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5182, "ppnn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGACTMISC_InitializeSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5183, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetCurrentSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5184, "pp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetSubA0ForRoom", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5185, "ppp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOM_GetActMiscCacheInfo", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5186, "vpppp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_UpdateClientRoomExActivation", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5187, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.LEVEL_IsNotTownAndNotArreatSummit", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5188, "nn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_TestCanUntile", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5189, "np");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.ToggleHasPortalFlag", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5190, "vpn");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.Get0x44FromRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5191, "np");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteAndActivate", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5192, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteIfReady", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5193, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.thunk_DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5194, "vp");
-D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOM_SetArreatSummitColors", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5195, "vpn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitRoomExData", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5155, "vpp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_MoveToActivationList", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5156, "ppn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5157, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority1", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5158, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority3", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5159, "pp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DUNGEON_ActivationHandler0_SetRoomExPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5160, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5161, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitTileDataAndPresets", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5162, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.InitNearRooms", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5163, "vppn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.AddRoomDataActual", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5164, "vpn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5165, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case4", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5166, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case5", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5167, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case6", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5168, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.ClearRoomExIfFlag0x01", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5169, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_PropagateDecRefCount", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5170, "vpn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.AddRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5171, "vpnnnp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_RemoveRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5172, "vpnnnp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_SwapActiveRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5173, "vpp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.InitRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5174, "pp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetRoomByCoords", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5175, "ppnn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGACTMISC_InitializeSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5176, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetCurrentSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5177, "pp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetSubA0ForRoom", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5178, "ppp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOM_GetActMiscCacheInfo", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5179, "vpppp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_UpdateClientRoomExActivation", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5180, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.LEVEL_IsNotTownAndNotArreatSummit", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5181, "nn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_TestCanUntile", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5182, "np");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.ToggleHasPortalFlag", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5183, "vpn");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.Get0x44FromRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5184, "np");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteAndActivate", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5185, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteIfReady", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5186, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.thunk_DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5187, "vp");
+D2LUA_OV_CHECK("D2Common.DUNGEON.Dungeon.DRLGROOM_SetArreatSummitColors", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5188, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5162, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitRoomExData", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5162, 6, "vpp", "D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5163, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_MoveToActivationList", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5163, 6, "ppn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5164, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5164, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5165, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority1", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5165, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5166, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority3", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5166, 6, "pp", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5167, "D2Common.DUNGEON.Dungeon.DUNGEON_ActivationHandler0_SetRoomExPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5167, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5168, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5168, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5169, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitTileDataAndPresets", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5169, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5170, "D2Common.DUNGEON.Dungeon.InitNearRooms", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5170, 6, "vppn", "D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5171, "D2Common.DUNGEON.Dungeon.AddRoomDataActual", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5171, 6, "vpn", "D2RoomExStrc"),
-    D2LUA_OV(5172, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5172, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5173, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case4", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5173, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5174, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case5", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5174, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5175, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case6", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5175, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5176, "D2Common.DUNGEON.Dungeon.ClearRoomExIfFlag0x01", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5176, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5177, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_PropagateDecRefCount", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5177, 6, "vpn", "D2RoomExStrc"),
-    D2LUA_OV(5178, "D2Common.DUNGEON.Dungeon.AddRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5178, 6, "vpnnnp", "D2DrlgStrc|D2RoomExStrc"),
-    D2LUA_OV(5179, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RemoveRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5179, 6, "vpnnnp", "D2DrlgStrc|D2RoomExStrc"),
-    D2LUA_OV(5180, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SwapActiveRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5180, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5181, "D2Common.DUNGEON.Dungeon.InitRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5181, 6, "pp", "D2RoomStrc|D2RoomExStrc"),
-    D2LUA_OV(5182, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetRoomByCoords", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5182, 6, "ppnn", "D2RoomStrc|D2DrlgStrc"),
-    D2LUA_OV(5183, "D2Common.DUNGEON.Dungeon.DRLGACTMISC_InitializeSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5183, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5184, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetCurrentSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5184, 6, "pp", "D2RoomStrc|D2DrlgStrc"),
-    D2LUA_OV(5185, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetSubA0ForRoom", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5185, 6, "ppp", "D2RoomStrc|D2DrlgStrc|D2RoomExStrc"),
-    D2LUA_OV(5186, "D2Common.DUNGEON.Dungeon.DRLGROOM_GetActMiscCacheInfo", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5186, 6, "vpppp", "int32_t|int32_t|int32_t|int32_t"),
-    D2LUA_OV(5187, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_UpdateClientRoomExActivation", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5187, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5188, "D2Common.DUNGEON.Dungeon.LEVEL_IsNotTownAndNotArreatSummit", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5188, 6, "nn", ""),
-    D2LUA_OV(5189, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_TestCanUntile", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5189, 6, "np", "D2RoomExStrc"),
-    D2LUA_OV(5190, "D2Common.DUNGEON.Dungeon.ToggleHasPortalFlag", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5190, 6, "vpn", "D2RoomExStrc"),
-    D2LUA_OV(5191, "D2Common.DUNGEON.Dungeon.Get0x44FromRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5191, 6, "np", "D2RoomExStrc"),
-    D2LUA_OV(5192, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteAndActivate", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5192, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5193, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteIfReady", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5193, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5194, "D2Common.DUNGEON.Dungeon.thunk_DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5194, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5195, "D2Common.DUNGEON.Dungeon.DRLGROOM_SetArreatSummitColors", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5195, 6, "vpn", "D2DrlgEnvironmentStrc"),
+    D2LUA_OV(5155, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitRoomExData", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5155, 6, "vpp", "D2PoolManagerStrc|D2RoomExStrc"),
+    D2LUA_OV(5156, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_MoveToActivationList", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5156, 6, "ppn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5157, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5157, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5158, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority1", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5158, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5159, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SetPriority3", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5159, 6, "pp", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5160, "D2Common.DUNGEON.Dungeon.DUNGEON_ActivationHandler0_SetRoomExPriority0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5160, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5161, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5161, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5162, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_InitTileDataAndPresets", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5162, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5163, "D2Common.DUNGEON.Dungeon.InitNearRooms", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5163, 6, "vppn", "D2PoolManagerStrc|D2RoomExStrc"),
+    D2LUA_OV(5164, "D2Common.DUNGEON.Dungeon.AddRoomDataActual", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5164, 6, "vpn", "D2RoomExStrc"),
+    D2LUA_OV(5165, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5165, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5166, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case4", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5166, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5167, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case5", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5167, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5168, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RecalcPriority_Case6", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5168, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5169, "D2Common.DUNGEON.Dungeon.ClearRoomExIfFlag0x01", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5169, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5170, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_PropagateDecRefCount", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5170, 6, "vpn", "D2RoomExStrc"),
+    D2LUA_OV(5171, "D2Common.DUNGEON.Dungeon.AddRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5171, 6, "vpnnnp", "D2DrlgStrc|D2RoomExStrc"),
+    D2LUA_OV(5172, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_RemoveRoomDataPrepare", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5172, 6, "vpnnnp", "D2DrlgStrc|D2RoomExStrc"),
+    D2LUA_OV(5173, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_SwapActiveRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5173, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5174, "D2Common.DUNGEON.Dungeon.InitRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5174, 6, "pp", "D2RoomStrc|D2RoomExStrc"),
+    D2LUA_OV(5175, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetRoomByCoords", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5175, 6, "ppnn", "D2RoomStrc|D2DrlgStrc"),
+    D2LUA_OV(5176, "D2Common.DUNGEON.Dungeon.DRLGACTMISC_InitializeSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5176, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5177, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetCurrentSubA0", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5177, 6, "pp", "D2RoomStrc|D2DrlgStrc"),
+    D2LUA_OV(5178, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_GetSubA0ForRoom", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5178, 6, "ppp", "D2RoomStrc|D2DrlgStrc|D2RoomExStrc"),
+    D2LUA_OV(5179, "D2Common.DUNGEON.Dungeon.DRLGROOM_GetActMiscCacheInfo", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5179, 6, "vpppp", "int32_t|int32_t|int32_t|int32_t"),
+    D2LUA_OV(5180, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_UpdateClientRoomExActivation", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5180, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5181, "D2Common.DUNGEON.Dungeon.LEVEL_IsNotTownAndNotArreatSummit", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5181, 6, "nn", ""),
+    D2LUA_OV(5182, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_TestCanUntile", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5182, 6, "np", "D2RoomExStrc"),
+    D2LUA_OV(5183, "D2Common.DUNGEON.Dungeon.ToggleHasPortalFlag", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5183, 6, "vpn", "D2RoomExStrc"),
+    D2LUA_OV(5184, "D2Common.DUNGEON.Dungeon.Get0x44FromRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5184, 6, "np", "D2RoomExStrc"),
+    D2LUA_OV(5185, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteAndActivate", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5185, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5186, "D2Common.DUNGEON.Dungeon.DRLGROOMEX_DemoteIfReady", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5186, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5187, "D2Common.DUNGEON.Dungeon.thunk_DRLGROOMEX_ActivateRoomEx", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5187, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5188, "D2Common.DUNGEON.Dungeon.DRLGROOM_SetArreatSummitColors", ::D2Common::DUNGEON::Dungeon::d2lua_ov_5188, 6, "vpn", "D2DrlgEnvironmentStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Activate = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

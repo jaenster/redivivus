@@ -113,8 +113,7 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Client::ClientModeInGame::StaticInit_gpszCmdLineCaptionStr();
     D2Trace("staticinit[20] 006ca9b0");
     D2Client::ClientModeInGame::StaticInit_gpszDiabloIICaptionCopy();
-    D2Trace("staticinit[21] 006ca9c0");
-    D2Client::ClientModeInGame::QSERVER_InitGlobalGameState();
+    // [21] 006ca9c0 is gQServerGameState's dynamic initializer: the compiler runs it.
     D2Trace("staticinit[22] 006caa10");
     D2Client::UI::ui::StaticInit_6caa10();
     D2Trace("staticinit[23] 006caa30");
@@ -196,8 +195,7 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Game::GAME::Task::StaticInit_CriticalSection_0088caa8();
     D2Trace("staticinit[60] 006caf90");
     D2Game::GAME::Task::StaticInit_aTaskQueueCriticalSections();
-    D2Trace("staticinit[61] 006cafc0");
-    D2CMP::SRC::CelCmp::StaticInit_gCelCmpCacheHandler();
+    // [61] 006cafc0 is gCelCmpCacheHandler's dynamic initializer: the compiler runs it.
     D2Trace("staticinit[62] 006cb010");
     D2Common::Drlg::Preset::StaticInit_CriticalSection_0096d610();
     D2Trace("staticinit[63] 006cb030");

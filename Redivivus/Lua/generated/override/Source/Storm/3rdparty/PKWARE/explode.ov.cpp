@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13653 = &explode; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13654 = &Expand; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13655 = &DecodeLit; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13656 = &DecodeDist; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13657 = &WasteBits; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13658 = &GenDecodeTabs; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13659 = &GenAscTabs; }
-namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13660 = &lmemcpy; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13613 = &explode; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13614 = &Expand; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13615 = &DecodeLit; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13616 = &DecodeDist; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13617 = &WasteBits; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13618 = &GenDecodeTabs; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13619 = &GenAscTabs; }
+namespace Storm::_3rdparty::PKWARE::explode { constexpr auto d2lua_ov_13620 = &lmemcpy; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.explode", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13653, "npppp");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.Expand", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13654, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.DecodeLit", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13655, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.DecodeDist", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13656, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.WasteBits", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13657, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.GenDecodeTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13658, "vnppp");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.GenAscTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13659, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.lmemcpy", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13660, "vppn");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.explode", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13613, "npppp");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.Expand", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13614, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.DecodeLit", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13615, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.DecodeDist", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13616, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.WasteBits", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13617, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.GenDecodeTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13618, "vnppp");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.GenAscTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13619, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.PKWARE.explode.lmemcpy", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13620, "vppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13653, "Storm._3rdparty.PKWARE.explode.explode", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13653, 6, "npppp", "pfnPkwareRead|pfnPkwareWrite|TDcmpStruct|void"),
-    D2LUA_OV(13654, "Storm._3rdparty.PKWARE.explode.Expand", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13654, 6, "np", "TDcmpStruct"),
-    D2LUA_OV(13655, "Storm._3rdparty.PKWARE.explode.DecodeLit", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13655, 6, "np", "TDcmpStruct"),
-    D2LUA_OV(13656, "Storm._3rdparty.PKWARE.explode.DecodeDist", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13656, 6, "npn", "TDcmpStruct"),
-    D2LUA_OV(13657, "Storm._3rdparty.PKWARE.explode.WasteBits", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13657, 6, "npn", "TDcmpStruct"),
-    D2LUA_OV(13658, "Storm._3rdparty.PKWARE.explode.GenDecodeTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13658, 6, "vnppp", "uint8_t|uint8_t|char"),
-    D2LUA_OV(13659, "Storm._3rdparty.PKWARE.explode.GenAscTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13659, 6, "vp", "TDcmpStruct"),
-    D2LUA_OV(13660, "Storm._3rdparty.PKWARE.explode.lmemcpy", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13660, 6, "vppn", "uint32_t|uint32_t"),
+    D2LUA_OV(13613, "Storm._3rdparty.PKWARE.explode.explode", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13613, 6, "npppp", "pfnPkwareRead|pfnPkwareWrite|TDcmpStruct|void"),
+    D2LUA_OV(13614, "Storm._3rdparty.PKWARE.explode.Expand", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13614, 6, "np", "TDcmpStruct"),
+    D2LUA_OV(13615, "Storm._3rdparty.PKWARE.explode.DecodeLit", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13615, 6, "np", "TDcmpStruct"),
+    D2LUA_OV(13616, "Storm._3rdparty.PKWARE.explode.DecodeDist", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13616, 6, "npn", "TDcmpStruct"),
+    D2LUA_OV(13617, "Storm._3rdparty.PKWARE.explode.WasteBits", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13617, 6, "npn", "TDcmpStruct"),
+    D2LUA_OV(13618, "Storm._3rdparty.PKWARE.explode.GenDecodeTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13618, 6, "vnppp", "uint8_t|uint8_t|char"),
+    D2LUA_OV(13619, "Storm._3rdparty.PKWARE.explode.GenAscTabs", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13619, 6, "vp", "TDcmpStruct"),
+    D2LUA_OV(13620, "Storm._3rdparty.PKWARE.explode.lmemcpy", ::Storm::_3rdparty::PKWARE::explode::d2lua_ov_13620, 6, "vppn", "uint32_t|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_PKWARE_explode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

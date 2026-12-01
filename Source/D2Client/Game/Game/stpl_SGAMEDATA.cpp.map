@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTable<>",
       "address": "00450210",
       "lines": [
         {
@@ -698,37 +698,6 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
-      "address": "00450550",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00450550"
-        }
-      ],
-      "namespace": "TSHashTable<SGAMEDATA, HASHKEY_NONE>",
-      "calledFunctions": [
-        "ScalarDeletingDestructor",
-        "Destructor",
-        "SMemFree"
-      ],
-      "usedTypes": [
-        "TSHashTable<SGAMEDATA, HASHKEY_NONE>",
-        "uint32_t"
-      ],
-      "dh": "35630256",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4 (auto)"
-        ],
-        [
-          "dwFlags",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "Clear",
       "address": "00450580",
       "lines": [
@@ -803,7 +772,7 @@
       "dh": "7afee936"
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTable<>",
       "address": "004506b0",
       "lines": [
         {
@@ -826,7 +795,7 @@
       "dh": "78bc022f"
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTableReuse<>",
       "address": "00450760",
       "lines": [
         {

@@ -20,6 +20,14 @@
 class CCritSect {
 public:
     /* 0x00 */ CRITICAL_SECTION m_critsect;
+
+    CCritSect() {
+      InitializeCriticalSection(&m_critsect);
+    }
+
+    ~CCritSect() {
+      DeleteCriticalSection(&m_critsect);
+    }
 };
 
 #endif // D2_DEFINED_CCritSect

@@ -4,109 +4,109 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2909 = static_cast<void (__thiscall *)(::ListBoxImplementation *)>(&Destructor); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2910 = static_cast<int (__thiscall *)(::ListBoxImplementation *)>(&GetItemCount); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2911 = static_cast<void (__thiscall *)(::ListBoxImplementation *)>(&Clear); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2912 = &DrawScrollbar; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2913 = &GetVisibleItemCount; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2914 = &DrawTruncatedText; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2915 = static_cast<void (__thiscall *)(::ListBoxImplementation *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int)>(&AddItem); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2916 = &IsMouseOnScrollUp; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2917 = &IsMouseOnScrollDown; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2918 = &IsMouseOnScrollTrack; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2919 = static_cast<BOOL (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&IsMouseInBounds); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2920 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2921 = &EnsureSelectionVisible; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2922 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2923 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2924 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2925 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2926 = &HitTestItem; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2927 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2928 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2929 = static_cast<int (__thiscall *)(::ListBoxImplementation *)>(&GetValue); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2930 = static_cast<uint32_t (__thiscall *)(::ListBoxImplementation *, int)>(&GetItemUserData); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2931 = static_cast<void (__thiscall *)(::ListBoxImplementation *)>(&Draw); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2932 = &HandleScrollTrackClick; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2933 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2934 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2935 = static_cast<::ListBoxImplementation * (__thiscall *)(::ListBoxImplementation *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2936 = &OnRightArrow_Unref_0052e090; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2937 = &OnRightArrow_Unref_0063c4b0; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2938 = &OnRightArrow_Unref_0063e060; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2939 = &OnRightArrow_Unref_00645030; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2940 = &OnRightArrow_Unref_00645ff0; }
-namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2941 = &OnRightArrow_Unref_00646000; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2884 = static_cast<void (__thiscall *)(::ListBoxImplementation *)>(&Destructor); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2885 = static_cast<int (__thiscall *)(::ListBoxImplementation *)>(&GetItemCount); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2886 = static_cast<void (__thiscall *)(::ListBoxImplementation *)>(&Clear); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2887 = &DrawScrollbar; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2888 = &GetVisibleItemCount; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2889 = &DrawTruncatedText; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2890 = static_cast<void (__thiscall *)(::ListBoxImplementation *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int)>(&AddItem); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2891 = &IsMouseOnScrollUp; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2892 = &IsMouseOnScrollDown; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2893 = &IsMouseOnScrollTrack; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2894 = static_cast<BOOL (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&IsMouseInBounds); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2895 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2896 = &EnsureSelectionVisible; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2897 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2898 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2899 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2900 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2901 = &HitTestItem; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2902 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2903 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2904 = static_cast<int (__thiscall *)(::ListBoxImplementation *)>(&GetValue); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2905 = static_cast<uint32_t (__thiscall *)(::ListBoxImplementation *, int)>(&GetItemUserData); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2906 = static_cast<void (__thiscall *)(::ListBoxImplementation *)>(&Draw); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2907 = &HandleScrollTrackClick; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2908 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2909 = static_cast<int (__thiscall *)(::ListBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2910 = static_cast<::ListBoxImplementation * (__thiscall *)(::ListBoxImplementation *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2911 = &OnRightArrow_Unref_0052e090; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2912 = &OnRightArrow_Unref_0063c4b0; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2913 = &OnRightArrow_Unref_0063e060; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2914 = &OnRightArrow_Unref_00645030; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2915 = &OnRightArrow_Unref_00645ff0; }
+namespace D2Client::UI::ListBox::ListBoxImplementation { constexpr auto d2lua_ov_2916 = &OnRightArrow_Unref_00646000; }
 
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.Destructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2909, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2910, "np");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.Clear", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2911, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.DrawScrollbar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2912, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetVisibleItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2913, "np");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.DrawTruncatedText", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2914, "vppnnn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.AddItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2915, "vpppppppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2916, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2917, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollTrack", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2918, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseInBounds", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2919, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2920, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.EnsureSelectionVisible", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2921, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnUpArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2922, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnDownArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2923, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2924, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2925, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.HitTestItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2926, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseMove", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2927, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnChar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2928, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetValue", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2929, "np");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetItemUserData", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2930, "npn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.Draw", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2931, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.HandleScrollTrackClick", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2932, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2933, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2934, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2935, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0052e090", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2936, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063c4b0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2937, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063e060", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2938, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645030", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2939, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645ff0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2940, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00646000", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2941, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.Destructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2884, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2885, "np");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.Clear", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2886, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.DrawScrollbar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2887, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetVisibleItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2888, "np");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.DrawTruncatedText", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2889, "vppnnn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.AddItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2890, "vpppppppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2891, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2892, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollTrack", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2893, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.IsMouseInBounds", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2894, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2895, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.EnsureSelectionVisible", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2896, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnUpArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2897, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnDownArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2898, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2899, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2900, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.HitTestItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2901, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseMove", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2902, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnChar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2903, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetValue", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2904, "np");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.GetItemUserData", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2905, "npn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.Draw", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2906, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.HandleScrollTrackClick", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2907, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2908, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnMouseUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2909, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2910, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0052e090", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2911, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063c4b0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2912, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063e060", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2913, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645030", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2914, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645ff0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2915, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00646000", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2916, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2909, "D2Client.UI.ListBox.ListBoxImplementation.Destructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2909, 4, "vp", "ListBoxImplementation"),
-    D2LUA_OV(2910, "D2Client.UI.ListBox.ListBoxImplementation.GetItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2910, 4, "np", "ListBoxImplementation"),
-    D2LUA_OV(2911, "D2Client.UI.ListBox.ListBoxImplementation.Clear", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2911, 4, "vp", "ListBoxImplementation"),
-    D2LUA_OV(2912, "D2Client.UI.ListBox.ListBoxImplementation.DrawScrollbar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2912, 4, "vp", "ListBoxImplementation"),
-    D2LUA_OV(2913, "D2Client.UI.ListBox.ListBoxImplementation.GetVisibleItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2913, 4, "np", "ListBoxImplementation"),
-    D2LUA_OV(2914, "D2Client.UI.ListBox.ListBoxImplementation.DrawTruncatedText", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2914, 4, "vppnnn", "ListBoxImplementation|uint16_t"),
-    D2LUA_OV(2915, "D2Client.UI.ListBox.ListBoxImplementation.AddItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2915, 4, "vpppppppnnnn", "ListBoxImplementation|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(2916, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2916, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2917, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2917, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2918, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollTrack", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2918, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2919, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseInBounds", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2919, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2920, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2920, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2921, "D2Client.UI.ListBox.ListBoxImplementation.EnsureSelectionVisible", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2921, 4, "vp", "ListBoxImplementation"),
-    D2LUA_OV(2922, "D2Client.UI.ListBox.ListBoxImplementation.OnUpArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2922, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2923, "D2Client.UI.ListBox.ListBoxImplementation.OnDownArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2923, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2924, "D2Client.UI.ListBox.ListBoxImplementation.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2924, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2925, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2925, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2926, "D2Client.UI.ListBox.ListBoxImplementation.HitTestItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2926, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2927, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseMove", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2927, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2928, "D2Client.UI.ListBox.ListBoxImplementation.OnChar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2928, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2929, "D2Client.UI.ListBox.ListBoxImplementation.GetValue", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2929, 4, "np", "ListBoxImplementation"),
-    D2LUA_OV(2930, "D2Client.UI.ListBox.ListBoxImplementation.GetItemUserData", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2930, 4, "npn", "ListBoxImplementation"),
-    D2LUA_OV(2931, "D2Client.UI.ListBox.ListBoxImplementation.Draw", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2931, 4, "vp", "ListBoxImplementation"),
-    D2LUA_OV(2932, "D2Client.UI.ListBox.ListBoxImplementation.HandleScrollTrackClick", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2932, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2933, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2933, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2934, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2934, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2935, "D2Client.UI.ListBox.ListBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2935, 4, "ppn", "ListBoxImplementation|ListBoxImplementation"),
-    D2LUA_OV(2936, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0052e090", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2936, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2937, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063c4b0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2937, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2938, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063e060", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2938, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2939, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645030", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2939, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2940, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645ff0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2940, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2941, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00646000", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2941, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV_REFUSED(14659, "D2Client.ListBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
+    D2LUA_OV(2884, "D2Client.UI.ListBox.ListBoxImplementation.Destructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2884, 4, "vp", "ListBoxImplementation"),
+    D2LUA_OV(2885, "D2Client.UI.ListBox.ListBoxImplementation.GetItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2885, 4, "np", "ListBoxImplementation"),
+    D2LUA_OV(2886, "D2Client.UI.ListBox.ListBoxImplementation.Clear", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2886, 4, "vp", "ListBoxImplementation"),
+    D2LUA_OV(2887, "D2Client.UI.ListBox.ListBoxImplementation.DrawScrollbar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2887, 4, "vp", "ListBoxImplementation"),
+    D2LUA_OV(2888, "D2Client.UI.ListBox.ListBoxImplementation.GetVisibleItemCount", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2888, 4, "np", "ListBoxImplementation"),
+    D2LUA_OV(2889, "D2Client.UI.ListBox.ListBoxImplementation.DrawTruncatedText", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2889, 4, "vppnnn", "ListBoxImplementation|uint16_t"),
+    D2LUA_OV(2890, "D2Client.UI.ListBox.ListBoxImplementation.AddItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2890, 4, "vpppppppnnnn", "ListBoxImplementation|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(2891, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2891, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2892, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2892, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2893, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseOnScrollTrack", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2893, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2894, "D2Client.UI.ListBox.ListBoxImplementation.IsMouseInBounds", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2894, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2895, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2895, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2896, "D2Client.UI.ListBox.ListBoxImplementation.EnsureSelectionVisible", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2896, 4, "vp", "ListBoxImplementation"),
+    D2LUA_OV(2897, "D2Client.UI.ListBox.ListBoxImplementation.OnUpArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2897, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2898, "D2Client.UI.ListBox.ListBoxImplementation.OnDownArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2898, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2899, "D2Client.UI.ListBox.ListBoxImplementation.OnLeftArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2899, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2900, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2900, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2901, "D2Client.UI.ListBox.ListBoxImplementation.HitTestItem", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2901, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2902, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseMove", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2902, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2903, "D2Client.UI.ListBox.ListBoxImplementation.OnChar", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2903, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2904, "D2Client.UI.ListBox.ListBoxImplementation.GetValue", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2904, 4, "np", "ListBoxImplementation"),
+    D2LUA_OV(2905, "D2Client.UI.ListBox.ListBoxImplementation.GetItemUserData", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2905, 4, "npn", "ListBoxImplementation"),
+    D2LUA_OV(2906, "D2Client.UI.ListBox.ListBoxImplementation.Draw", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2906, 4, "vp", "ListBoxImplementation"),
+    D2LUA_OV(2907, "D2Client.UI.ListBox.ListBoxImplementation.HandleScrollTrackClick", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2907, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2908, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseDown", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2908, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2909, "D2Client.UI.ListBox.ListBoxImplementation.OnMouseUp", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2909, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2910, "D2Client.UI.ListBox.ListBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2910, 4, "ppn", "ListBoxImplementation|ListBoxImplementation"),
+    D2LUA_OV(2911, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0052e090", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2911, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2912, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063c4b0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2912, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2913, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_0063e060", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2913, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2914, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645030", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2914, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2915, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645ff0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2915, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2916, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00646000", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2916, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV_REFUSED(14619, "D2Client.ListBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ListBox_ListBoxImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -15,8 +15,7 @@
 #include "Source/Fog/Fog.h"
 
 // Forward declarations
-struct ChatIgnoreList;
-struct ChatIgnoreListVtable;
+class ChatIgnoreList;
 struct D2AiGeneralStrc;
 struct D2AllStatesDataTbl;
 struct D2AnimDataBucketStrc;
@@ -232,7 +231,7 @@ struct D2UnitQuestDataListStrc;
 struct D2UnitStrc;
 struct D2WaypointStrc;
 struct D2fpSkillFuncSub;
-struct IgnoreList;
+class IgnoreList;
 struct MappingEntryNode;
 struct SGAMEDATA;
 struct StringEntryNode;
@@ -291,29 +290,6 @@ typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, uint16_t 
 #endif
 
 // Data types
-#ifndef D2_DEFINED_ChatIgnoreList
-#define D2_DEFINED_ChatIgnoreList
-struct ChatIgnoreList {
-    /* 0x00 */ struct ChatIgnoreListVtable * _vfptr;
-};
-#endif // D2_DEFINED_ChatIgnoreList
-#ifndef D2_DEFINED_ChatIgnoreListVtable
-#define D2_DEFINED_ChatIgnoreListVtable
-struct ChatIgnoreListVtable {
-    /* 0x00 */ int32_t (__fastcall *AddByPattern)(::ChatIgnoreList *, int, char *);
-    /* 0x04 */ int32_t (__fastcall *RemoveByPattern)(::ChatIgnoreList *, int, char *);
-    /* 0x08 */ int32_t (__fastcall *CheckIgnored)(::ChatIgnoreList *, int, char *);
-    /* 0x0C */ int32_t (__fastcall *AddByAccountName)(::ChatIgnoreList *, int, char *);
-    /* 0x10 */ int32_t (__fastcall *RemoveByAccountName)(::ChatIgnoreList *, int, char *);
-    /* 0x14 */ int32_t (__fastcall *CheckAccountNameIgnored)(::ChatIgnoreList *, int, char *);
-    /* 0x18 */ void (__fastcall *AddAccountMapping)(::ChatIgnoreList *, int, char *, int32_t);
-    /* 0x1C */ int32_t (__fastcall *GetMappedValue)(::ChatIgnoreList *, int, char *, char *, int32_t);
-    /* 0x20 */ int32_t (__fastcall *GetPersistentSetting)(::ChatIgnoreList *, int);
-    /* 0x24 */ void (__fastcall *SavePersistentSetting)(::ChatIgnoreList *, int, int32_t);
-    /* 0x28 */ void (__fastcall *ClearAccountMappings)(::ChatIgnoreList *, int);
-    /* 0x2C */ ::ChatIgnoreList * (__fastcall *ScalarDeletingDestructor)(::ChatIgnoreList *, int, uint32_t);
-};
-#endif // D2_DEFINED_ChatIgnoreListVtable
 #ifndef D2_DEFINED_D2Act5SpecialPresetStrc
 #define D2_DEFINED_D2Act5SpecialPresetStrc
 struct D2Act5SpecialPresetStrc {
@@ -8108,23 +8084,6 @@ struct D2WaypointStrc {
     /* 0x02 */ uint16_t aWaypointBits[7];
 };
 #endif // D2_DEFINED_D2WaypointStrc
-#ifndef D2_DEFINED_IgnoreListVtable
-#define D2_DEFINED_IgnoreListVtable
-struct IgnoreListVtable {
-    /* 0x00 */ int32_t (__fastcall *AddByPattern)(::IgnoreList *, int, char *);
-    /* 0x04 */ int32_t (__fastcall *RemoveByPattern)(::IgnoreList *, int, char *);
-    /* 0x08 */ int32_t (__fastcall *CheckIgnored)(::IgnoreList *, int, char *);
-    /* 0x0C */ int32_t (__fastcall *AddByAccountName)(::IgnoreList *, int, char *);
-    /* 0x10 */ int32_t (__fastcall *RemoveByAccountName)(::IgnoreList *, int, char *);
-    /* 0x14 */ int32_t (__fastcall *CheckAccountNameIgnored)(::IgnoreList *, int, char *);
-    /* 0x18 */ void (__fastcall *AddAccountMapping)(::IgnoreList *, int, char *, int32_t);
-    /* 0x1C */ int32_t (__fastcall *GetMappedValue)(::IgnoreList *, int, char *, char *, int32_t);
-    /* 0x20 */ int32_t (__fastcall *GetPersistentSetting)(::IgnoreList *, int);
-    /* 0x24 */ void (__fastcall *SavePersistentSetting)(::IgnoreList *, int, int32_t);
-    /* 0x28 */ void (__fastcall *ClearAccountMappings)(::IgnoreList *, int);
-    /* 0x2C */ ::IgnoreList * (__fastcall *ScalarDeletingDestructor)(::IgnoreList *, int, uint32_t);
-};
-#endif // D2_DEFINED_IgnoreListVtable
 
 // Functions
 namespace D2Common {

@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct IgnoreList;
+class IgnoreList;
 struct StormLinkStrc;
 
 namespace D2Common::Chat::Ignorelist {

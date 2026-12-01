@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2181 = &Skills_CltDoFunc_Sor_LinearMissileCount; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2182 = &Skills_CltStFunc_ApplyInfernoState; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2183 = &SKILLSSOR_SetInfernoFrames; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2184 = &SKILLSSOR_CltCreateInfernoMissile; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2185 = &Skills_CltDoFunc_Sor_Inferno; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2186 = &Skills_CltStFunc_CheckTargetInAuraRange; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2187 = &Skills_CltDoFunc_Nova; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2188 = &Skills_CltDoFunc_Sor_FireWall; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2189 = &Skills_CltDoFunc_Sor_MissileWithChargeCount; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2190 = &Skills_CltDoFunc_Sor_OffsetMissileCount; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2191 = &Skills_CltDoFunc_Sor_CollisionCheckedMissile; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2192 = &Skills_CltStFunc_CheckCasterHasRoomNotInTown; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2193 = &Skills_CltDoFunc_Sor_SimpleMakeMissile; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2194 = &SKILLSSOR_CltCreateBlazeMissile; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2195 = &Skills_CltDoFunc_Sor_ThunderStormBolt; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2196 = &SKILLSSOR_StateCltEventFn01_ChillingArmor; }
-namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2197 = &Skills_CltDoFunc_Sor_RandomRadiusMissile; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2156 = &Skills_CltDoFunc_Sor_LinearMissileCount; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2157 = &Skills_CltStFunc_ApplyInfernoState; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2158 = &SKILLSSOR_SetInfernoFrames; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2159 = &SKILLSSOR_CltCreateInfernoMissile; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2160 = &Skills_CltDoFunc_Sor_Inferno; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2161 = &Skills_CltStFunc_CheckTargetInAuraRange; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2162 = &Skills_CltDoFunc_Nova; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2163 = &Skills_CltDoFunc_Sor_FireWall; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2164 = &Skills_CltDoFunc_Sor_MissileWithChargeCount; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2165 = &Skills_CltDoFunc_Sor_OffsetMissileCount; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2166 = &Skills_CltDoFunc_Sor_CollisionCheckedMissile; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2167 = &Skills_CltStFunc_CheckCasterHasRoomNotInTown; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2168 = &Skills_CltDoFunc_Sor_SimpleMakeMissile; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2169 = &SKILLSSOR_CltCreateBlazeMissile; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2170 = &Skills_CltDoFunc_Sor_ThunderStormBolt; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2171 = &SKILLSSOR_StateCltEventFn01_ChillingArmor; }
+namespace D2Client::SKILLS::SkillsSor { constexpr auto d2lua_ov_2172 = &Skills_CltDoFunc_Sor_RandomRadiusMissile; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_LinearMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2181, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltStFunc_ApplyInfernoState", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2182, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_SetInfernoFrames", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2183, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateInfernoMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2184, "wwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_Inferno", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2185, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckTargetInAuraRange", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2186, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Nova", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2187, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_FireWall", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2188, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_MissileWithChargeCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2189, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_OffsetMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2190, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_CollisionCheckedMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2191, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckCasterHasRoomNotInTown", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2192, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_SimpleMakeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2193, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateBlazeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2194, "vw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_ThunderStormBolt", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2195, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_StateCltEventFn01_ChillingArmor", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2196, "nnwwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_RandomRadiusMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2197, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_LinearMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2156, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltStFunc_ApplyInfernoState", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2157, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_SetInfernoFrames", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2158, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateInfernoMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2159, "wwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_Inferno", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2160, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckTargetInAuraRange", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2161, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Nova", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2162, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_FireWall", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2163, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_MissileWithChargeCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2164, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_OffsetMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2165, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_CollisionCheckedMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2166, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckCasterHasRoomNotInTown", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2167, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_SimpleMakeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2168, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateBlazeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2169, "vw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_ThunderStormBolt", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2170, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.SKILLSSOR_StateCltEventFn01_ChillingArmor", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2171, "nnwwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_RandomRadiusMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2172, "nwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2181, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_LinearMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2181, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2182, "D2Client.SKILLS.SkillsSor.Skills_CltStFunc_ApplyInfernoState", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2182, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2183, "D2Client.SKILLS.SkillsSor.SKILLSSOR_SetInfernoFrames", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2183, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2184, "D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateInfernoMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2184, 4, "wwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2185, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_Inferno", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2185, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2186, "D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckTargetInAuraRange", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2186, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2187, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Nova", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2187, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2188, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_FireWall", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2188, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2189, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_MissileWithChargeCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2189, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2190, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_OffsetMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2190, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2191, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_CollisionCheckedMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2191, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2192, "D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckCasterHasRoomNotInTown", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2192, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2193, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_SimpleMakeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2193, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2194, "D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateBlazeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2194, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2195, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_ThunderStormBolt", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2195, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2196, "D2Client.SKILLS.SkillsSor.SKILLSSOR_StateCltEventFn01_ChillingArmor", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2196, 4, "nnwwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2197, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_RandomRadiusMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2197, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2156, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_LinearMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2156, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2157, "D2Client.SKILLS.SkillsSor.Skills_CltStFunc_ApplyInfernoState", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2157, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2158, "D2Client.SKILLS.SkillsSor.SKILLSSOR_SetInfernoFrames", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2158, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2159, "D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateInfernoMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2159, 4, "wwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2160, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_Inferno", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2160, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2161, "D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckTargetInAuraRange", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2161, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2162, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Nova", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2162, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2163, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_FireWall", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2163, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2164, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_MissileWithChargeCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2164, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2165, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_OffsetMissileCount", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2165, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2166, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_CollisionCheckedMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2166, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2167, "D2Client.SKILLS.SkillsSor.Skills_CltStFunc_CheckCasterHasRoomNotInTown", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2167, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2168, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_SimpleMakeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2168, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2169, "D2Client.SKILLS.SkillsSor.SKILLSSOR_CltCreateBlazeMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2169, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2170, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_ThunderStormBolt", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2170, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2171, "D2Client.SKILLS.SkillsSor.SKILLSSOR_StateCltEventFn01_ChillingArmor", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2171, 4, "nnwwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2172, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_RandomRadiusMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2172, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsSor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

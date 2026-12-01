@@ -1092,6 +1092,261 @@
       "dh": "eceaa278"
     },
     {
+      "name": "SyncEnterLock",
+      "address": "00601b80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601b80"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "SyncEnterLock"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t"
+      ],
+      "dh": "f4cb3f24",
+      "paramStorage": [
+        [
+          "pLockedHandle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "bForWriting",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NextLink",
+      "address": "00601bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601bc0"
+        }
+      ],
+      "namespace": "TSLink<CELLIST>",
+      "calledFunctions": [
+        "NextLink"
+      ],
+      "usedTypes": [
+        "TSLink<CELLIST>",
+        "intptr_t"
+      ],
+      "dh": "d4c12c49",
+      "paramStorage": [
+        [
+          "nLinkOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NextLink_Unreferenced",
+      "address": "00601c30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601c30"
+        }
+      ],
+      "namespace": "TSLink<CELLIST>",
+      "calledFunctions": [
+        "NextLink_Unreferenced"
+      ],
+      "usedTypes": [
+        "TSLink<CELLIST>",
+        "intptr_t"
+      ],
+      "dh": "ac413fac",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nLinkOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_00601c70",
+      "address": "00601c70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601c70"
+        }
+      ],
+      "namespace": "TSLink<CELLIST>",
+      "calledFunctions": [
+        "LINKEDLIST_UnlinkSelf_Unref_00601c70"
+      ],
+      "usedTypes": [
+        "StormLinkStrc"
+      ],
+      "dh": "c296f613",
+      "paramStorage": [
+        [
+          "pNode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "IsForWriting",
+      "address": "00601cb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601cb0"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "IsForWriting"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t"
+      ],
+      "dh": "ffec2456",
+      "paramStorage": [
+        [
+          "nLockedHandle",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "OperatorIndex",
+      "address": "00601cc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601cc0"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "OperatorIndex"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "uint32_t"
+      ],
+      "dh": "de432c99",
+      "paramStorage": [
+        [
+          "nIndex",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00601cf0",
+      "address": "00601cf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601cf0"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Unreferenced_00601cf0"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
+      ],
+      "dh": "bf0ad071"
+    },
+    {
+      "name": "ComputeSlot",
+      "address": "00601d00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601d00"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "ComputeSlot"
+      ],
+      "usedTypes": [
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "uint32_t"
+      ],
+      "dh": "0530aec0",
+      "paramStorage": [
+        [
+          "dwHashVal",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NextLink_Unreferenced2",
+      "address": "00601d30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601d30"
+        }
+      ],
+      "namespace": "TSLink<CELLIST>",
+      "calledFunctions": [
+        "NextLink_Unreferenced2"
+      ],
+      "usedTypes": [
+        "TSLink<CELLIST>",
+        "intptr_t"
+      ],
+      "dh": "997fcf5c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nLinkOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CalcChunkSize",
+      "address": "00601e20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601e20"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "CalcChunkSize"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "uint32_t"
+      ],
+      "dh": "2ba45ecd",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "CELCMP_RoundUpToMultiple",
       "address": "00601e60",
       "lines": [
@@ -1116,6 +1371,31 @@
         [
           "nMultiple",
           "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Assign",
+      "address": "00601e80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601e80"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Assign"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>"
+      ],
+      "dh": "b4ec3eed",
+      "paramStorage": [
+        [
+          "pSource",
+          "Stack[0x4]:4"
         ]
       ]
     },
@@ -1145,6 +1425,1959 @@
       "paramStorage": [
         [
           "pDC6",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Link",
+      "address": "00601fa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601fa0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "Link"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSLink<TCELENTRY>",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>"
+      ],
+      "dh": "28768894",
+      "paramStorage": [
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LinkNode",
+      "address": "00601fc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00601fc0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "LinkNode"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "dfc87226",
+      "paramStorage": [
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nLinkType",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pExisting",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Next",
+      "address": "00602070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602070"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "Next"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "intptr_t"
+      ],
+      "dh": "930507e8",
+      "paramStorage": [
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unlock",
+      "address": "00602090",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602090"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "Unlock"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t"
+      ],
+      "dh": "e3e23a44",
+      "paramStorage": [
+        [
+          "nLockedHandle",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Link",
+      "address": "00602110",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602110"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Link"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>"
+      ],
+      "dh": "d8cbbb51",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_00602140",
+      "address": "00602140",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602140"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "LINKEDLIST_UnlinkSelf_Unref_00602140"
+      ],
+      "usedTypes": [
+        "StormLinkStrc"
+      ],
+      "dh": "2f1e22bf",
+      "paramStorage": [
+        [
+          "pNode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnlinkNode",
+      "address": "00602190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602190"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "UnlinkNode"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "uint32_t"
+      ],
+      "dh": "ce8e6d6b",
+      "paramStorage": [
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unlink",
+      "address": "006021e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006021e0"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Unlink"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t"
+      ],
+      "dh": "0cbb5d88",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "RawNext",
+      "address": "00602260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602260"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "RawNext"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>"
+      ],
+      "dh": "bf0560d8",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Link_Unreferenced",
+      "address": "00602280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602280"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Link_Unreferenced"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>"
+      ],
+      "dh": "b5fb469a",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnlinkNode",
+      "address": "006022a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006022a0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "UnlinkNode"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "f13182c9",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetLinkOffset",
+      "address": "006022f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006022f0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "SetLinkOffset"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "int32_t"
+      ],
+      "dh": "7b25c9bd",
+      "paramStorage": [
+        [
+          "nLinkOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Next",
+      "address": "00602310",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602310"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Next"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "uint32_t"
+      ],
+      "dh": "0d877e46",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetLinkOffset_Unreferenced",
+      "address": "00602350",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602350"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "SetLinkOffset_Unreferenced"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "int32_t"
+      ],
+      "dh": "538d9b68",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nLinkOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CopyConstructor",
+      "address": "006023b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006023b0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "CopyConstructor"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>"
+      ],
+      "dh": "ec95ad96",
+      "paramStorage": [
+        [
+          "pSource",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "RawNext",
+      "address": "006023e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006023e0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "RawNext"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>"
+      ],
+      "dh": "e3f20820",
+      "paramStorage": [
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SyncLeaveLock",
+      "address": "00602400",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602400"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "SyncLeaveLock"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t"
+      ],
+      "dh": "a873df1c",
+      "paramStorage": [
+        [
+          "nLockedHandle",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "00602430",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602430"
+        }
+      ],
+      "namespace": "TSHashObject<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSHashObject<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t"
+      ],
+      "dh": "53e1a6f8"
+    },
+    {
+      "name": "LinkNode",
+      "address": "006024e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006024e0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "LinkNode"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "ae362915",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nLinkType",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pExisting",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnlinkNode_Unreferenced",
+      "address": "00602590",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602590"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "UnlinkNode_Unreferenced"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "359ae186",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnlinkAll",
+      "address": "006025e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006025e0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "uint32_t"
+      ],
+      "dh": "01f43b96"
+    },
+    {
+      "name": "Delete",
+      "address": "00602620",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602620"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Delete",
+        "Unlink"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSHashTable<CELLIST, HASHKEY_NONE>"
+      ],
+      "dh": "49982347",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnlinkAll",
+      "address": "00602640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602640"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t"
+      ],
+      "dh": "f598a40f"
+    },
+    {
+      "name": "UnlinkAll",
+      "address": "00602690",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602690"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>> *",
+        "intptr_t"
+      ],
+      "dh": "423eecc9"
+    },
+    {
+      "name": "ChangeLinkOffset",
+      "address": "006026e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006026e0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "ChangeLinkOffset",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "int32_t"
+      ],
+      "dh": "e7cbb3cd",
+      "paramStorage": [
+        [
+          "nLinkOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00602730",
+      "address": "00602730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602730"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Unreferenced_00602730"
+      ],
+      "usedTypes": [
+        "StormLinkedListStrc"
+      ],
+      "dh": "9320ab54",
+      "paramStorage": [
+        [
+          "pList",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00602750",
+      "address": "00602750",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602750"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Unreferenced_00602750"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "38a4b96a",
+      "paramStorage": [
+        [
+          "pData",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_00602760",
+      "address": "00602760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602760"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "LINKEDLIST_UnlinkSelf_Unref_00602760"
+      ],
+      "usedTypes": [
+        "StormLinkStrc"
+      ],
+      "dh": "1c96e42c",
+      "paramStorage": [
+        [
+          "pNode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "006027a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006027a0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "Destructor",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "intptr_t"
+      ],
+      "dh": "64c42a1a"
+    },
+    {
+      "name": "Delete",
+      "address": "006027e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006027e0"
+        }
+      ],
+      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+      "calledFunctions": [
+        "Delete",
+        "Unlink"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>"
+      ],
+      "dh": "1f95531c",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "InternalClear",
+      "address": "00602800",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602800"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "InternalClear",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "int32_t",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "01f903e6",
+      "paramStorage": [
+        [
+          "bUnlinkOnly",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor_Unreferenced",
+      "address": "00602890",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602890"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Destructor_Unreferenced",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "bf6f6f1c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "006028d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006028d0"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "Destructor",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>> *",
+        "intptr_t"
+      ],
+      "dh": "a6269cd3"
+    },
+    {
+      "name": "Constructor",
+      "address": "00602930",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602930"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>"
+      ],
+      "dh": "e35bd970"
+    },
+    {
+      "name": "Unreferenced_00602950",
+      "address": "00602950",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602950"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Unreferenced_00602950"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>"
+      ],
+      "dh": "68121a70"
+    },
+    {
+      "name": "CopyConstructor",
+      "address": "00602980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602980"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "CopyConstructor"
+      ],
+      "usedTypes": [
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>"
+      ],
+      "dh": "7b4c0d11",
+      "paramStorage": [
+        [
+          "pSource",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NewNode",
+      "address": "006029b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006029b0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "NewNode",
+        "SMemAlloc",
+        "LinkNode"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "uint32_t"
+      ],
+      "dh": "a68dee2e",
+      "paramStorage": [
+        [
+          "nLinkType",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nExtraBytes",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DeleteUnlock",
+      "address": "00602a10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602a10"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "DeleteUnlock",
+        "Unlink"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t"
+      ],
+      "dh": "2bc9f2cd",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nLockedHandle",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ScalarDeletingDestructor",
+      "address": "00602a40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602a40"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::TCELENTRY",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "9550abf3",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "00602aa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602aa0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Destructor",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t"
+      ],
+      "dh": "90d973db"
+    },
+    {
+      "name": "Destructor_Unreferenced",
+      "address": "00602ae0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602ae0"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "Destructor_Unreferenced",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>> *",
+        "uint32_t"
+      ],
+      "dh": "e08b13fa",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "00602b20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602b20"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "calledFunctions": [
+        "Destructor",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "46eba190",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "ScalarDeletingDestructor",
+      "address": "00602b70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602b70"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "UnlinkAll",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "464732dd",
+      "paramStorage": [
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00602bd0",
+      "address": "00602bd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602bd0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "calledFunctions": [
+        "Unreferenced_00602bd0"
+      ],
+      "usedTypes": [
+        "StormLinkedListStrc",
+        "int32_t"
+      ],
+      "dh": "59b924d8",
+      "paramStorage": [
+        [
+          "pList",
+          "ECX:4"
+        ],
+        [
+          "pnLinkOffset",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Clear",
+      "address": "00602bf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602bf0"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "Clear",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "uint32_t"
+      ],
+      "dh": "cae2f5aa"
+    },
+    {
+      "name": "DeleteNode",
+      "address": "00602c40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602c40"
+        }
+      ],
+      "namespace": "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+      "calledFunctions": [
+        "DeleteNode",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TCELENTRY",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "TSList<TCELENTRY, TSGetLink<TCELENTRY>>",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "0b5af484",
+      "paramStorage": [
+        [
+          "ptr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ScalarDeletingDestructor",
+      "address": "00602cb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602cb0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "UnlinkAll",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "92cd4f27",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Clear",
+      "address": "00602d20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602d20"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Clear",
+        "UnlinkAll",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<TCELENTRY>",
+        "intptr_t"
+      ],
+      "dh": "8c3a34e9"
+    },
+    {
+      "name": "Destructor_Unreferenced2",
+      "address": "00602df0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602df0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Destructor_Unreferenced2",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "b66681fd",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DeleteNode",
+      "address": "00602e30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602e30"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "DeleteNode",
+        "UnlinkAll",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSLink<CELLIST>",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "f2e46025",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor_Unreferenced",
+      "address": "00602ec0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602ec0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "calledFunctions": [
+        "Destructor_Unreferenced",
+        "UnlinkAll",
+        "Destructor"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "2861e0f7",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "ReallocData",
+      "address": "00602f10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602f10"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "ReallocData",
+        "UnlinkAll",
+        "SMemReAlloc",
+        "SMemAlloc",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "19b26e01",
+      "paramStorage": [
+        [
+          "nAlloc",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "00603060",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603060"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Destructor",
+        "UnlinkAll",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "36ac55e4"
+    },
+    {
+      "name": "Ptr",
+      "address": "006030e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006030e0"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Ptr"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "HASHKEY_NONE",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "12b6c854",
+      "paramStorage": [
+        [
+          "dwHashVal",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pKey",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor",
+      "address": "00603140",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603140"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>",
+      "calledFunctions": [
+        "Destructor",
+        "UnlinkAll",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSGrowableArray<CELLIST>",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "1baf6439"
+    },
+    {
+      "name": "Reserve",
+      "address": "006031f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006031f0"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Reserve",
+        "CalcChunkSize",
+        "ReallocData"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "b81dd0af",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ],
+        [
+          "bRound",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor_UnwindThunk",
+      "address": "00603240",
+      "lines": [],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
+      ],
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Ptr",
+      "address": "00603250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603250"
+        }
+      ],
+      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+      "calledFunctions": [
+        "Ptr"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+        "uint32_t"
+      ],
+      "dh": "d02638f1",
+      "paramStorage": [
+        [
+          "nHandle",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor_UnwindThunk_Unref_00603270",
+      "address": "00603270",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603270"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Destructor_UnwindThunk_Unref_00603270",
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
+      ],
+      "dh": "c0354fac"
+    },
+    {
+      "name": "GenerateUniqueHandle",
+      "address": "00603280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603280"
+        }
+      ],
+      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+      "calledFunctions": [
+        "GenerateUniqueHandle",
+        "Ptr"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+        "uint32_t"
+      ],
+      "dh": "54f5aba7"
+    },
+    {
+      "name": "SetCount",
+      "address": "00603300",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603300"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "SetCount",
+        "CalcChunkSize",
+        "ReallocData",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "TSLink<CELLIST> *",
+        "uint32_t"
+      ],
+      "dh": "17a172e7",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Lock",
+      "address": "00603400",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603400"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "Lock",
+        "Ptr"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "10584e4c",
+      "paramStorage": [
+        [
+          "nHandle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pLockedHandle",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bForWriting",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "~TSHashTable<>",
+      "address": "00603460",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603460"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Destructor",
+        "InternalClear",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "intptr_t",
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "3ae18c40"
+    },
+    {
+      "name": "NewNode",
+      "address": "006035a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006035a0"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "NewNode",
+        "SMemAlloc",
+        "LinkNode"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "uint32_t"
+      ],
+      "dh": "797c538d",
+      "paramStorage": [
+        [
+          "nLocation",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nExtraBytes",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "InternalNew",
+      "address": "00603610",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603610"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "InternalNew",
+        "SMemAlloc"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "f761c273",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "pList",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nExtraBytes",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "InternalDelete",
+      "address": "006036d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006036d0"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "InternalDelete",
+        "UnlinkAll",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "2c38fdc1",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ScalarDeletingDestructor",
+      "address": "00603730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603730"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "uint32_t"
+      ],
+      "dh": "6476a682",
+      "paramStorage": [
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Clear",
+      "address": "00603760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603760"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Clear",
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
+      ],
+      "dh": "d5b4a672"
+    },
+    {
+      "name": "Destroy",
+      "address": "00603780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603780"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Destroy",
+        "InternalClear",
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSHashTable<CELLIST, HASHKEY_NONE>"
+      ],
+      "dh": "f0050322",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "006037b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006037b0"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "uint32_t"
+      ],
+      "dh": "8f7264e5",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ScalarDeletingDestructor",
+      "address": "006037e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006037e0"
+        }
+      ],
+      "namespace": "TSHashObjectChunk<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSHashObjectChunk<CELLIST, HASHKEY_NONE>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "d9ba96a9",
+      "paramStorage": [
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetCount_Unreferenced",
+      "address": "00603850",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603850"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "SetCount_Unreferenced",
+        "SetCount"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+        "uint32_t"
+      ],
+      "dh": "d80b8553",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nCount",
           "Stack[0x4]:4"
         ]
       ]
@@ -1278,6 +3511,155 @@
       ]
     },
     {
+      "name": "Clear",
+      "address": "00603b60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603b60"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "Clear",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+        "TSHashObjectChunk<CELLIST, HASHKEY_NONE>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "uint32_t"
+      ],
+      "dh": "2353b50b"
+    },
+    {
+      "name": "TSHashTable<>",
+      "address": "00603bd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603bd0"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "Constructor",
+        "UnlinkAll",
+        "SetCount"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "uint32_t"
+      ],
+      "dh": "62d40fa3"
+    },
+    {
+      "name": "GrowListArray",
+      "address": "00603c80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603c80"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "GrowListArray",
+        "UnlinkAll",
+        "SetCount"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "450abad6"
+    },
+    {
+      "name": "InternalDestroy",
+      "address": "00603e50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603e50"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "InternalDestroy",
+        "Clear"
+      ],
+      "usedTypes": [
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>"
+      ],
+      "dh": "1faaedd7"
+    },
+    {
+      "name": "TSHashTableReuse<>",
+      "address": "00603e70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603e70"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "Constructor",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>"
+      ],
+      "dh": "0d44a700"
+    },
+    {
+      "name": "Unreferenced_00603ed0",
+      "address": "00603ed0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603ed0"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "Unreferenced_00603ed0"
+      ],
+      "dh": "eb7cb826"
+    },
+    {
+      "name": "CalcChunkSize",
+      "address": "00603ee0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603ee0"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>",
+      "calledFunctions": [
+        "CalcChunkSize"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<CELLIST>",
+        "uint32_t"
+      ],
+      "dh": "3103b879",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "CELCMP_RoundUpToMultiple_Unreferenced",
       "address": "00603f20",
       "lines": [
@@ -1302,6 +3684,761 @@
         [
           "nMultiple",
           "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Assign",
+      "address": "00603f50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603f50"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "Assign"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>"
+      ],
+      "dh": "deabba2a",
+      "paramStorage": [
+        [
+          "pSource",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00603f70",
+      "address": "00603f70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603f70"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "Unreferenced_00603f70"
+      ],
+      "dh": "ccd222df",
+      "paramStorage": [
+        [
+          "param_1",
+          "ECX:4"
+        ],
+        [
+          "param_2",
+          "EDX:4"
+        ],
+        [
+          "param_3",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CopyConstructor",
+      "address": "00603f90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603f90"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "CopyConstructor"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>"
+      ],
+      "dh": "7238d67c",
+      "paramStorage": [
+        [
+          "pSource",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LinkNode",
+      "address": "00603fc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00603fc0"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "LinkNode"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+        "TSHashObjectChunk<CELLIST, HASHKEY_NONE>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "8c0b5c6b",
+      "paramStorage": [
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nLinkType",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pExisting",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Clear_Unref_00604070",
+      "address": "00604070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604070"
+        }
+      ],
+      "namespace": "TSHashTable<MappingEntryNode, HASHKEY_STRI>",
+      "calledFunctions": [
+        "Clear_Unref_00604070",
+        "InternalClear"
+      ],
+      "usedTypes": [
+        "TSHashTable<MappingEntryNode, HASHKEY_STRI>"
+      ],
+      "dh": "95da06ff"
+    },
+    {
+      "name": "CopyConstructor",
+      "address": "006040b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006040b0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "calledFunctions": [
+        "CopyConstructor"
+      ],
+      "usedTypes": [
+        "CELLIST"
+      ],
+      "dh": "9ce0dd8e",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "pSource",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "InternalDelete",
+      "address": "00604150",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604150"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "InternalDelete",
+        "UnlinkAll",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "6fa49bfa",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "pNode",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ReallocData",
+      "address": "006041b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006041b0"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>",
+      "calledFunctions": [
+        "ReallocData",
+        "UnlinkAll",
+        "Destructor",
+        "SMemReAlloc",
+        "SMemAlloc",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSGrowableArray<CELLIST>",
+        "TSLink<TCELENTRY>",
+        "TSLink<TCELENTRY> *",
+        "uint32_t"
+      ],
+      "dh": "7d70cfef",
+      "paramStorage": [
+        [
+          "nAlloc",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Reserve",
+      "address": "00604350",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604350"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>",
+      "calledFunctions": [
+        "Reserve",
+        "CalcChunkSize",
+        "ReallocData"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<CELLIST>",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "f6dd0517",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ],
+        [
+          "bRound",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "New",
+      "address": "006043b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006043b0"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>",
+      "calledFunctions": [
+        "New",
+        "CalcChunkSize",
+        "ReallocData"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSGrowableArray<CELLIST>",
+        "uint32_t"
+      ],
+      "dh": "37c2804c"
+    },
+    {
+      "name": "ReserveNoRound",
+      "address": "00604440",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604440"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>",
+      "calledFunctions": [
+        "ReserveNoRound",
+        "ReallocData"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<CELLIST>",
+        "uint32_t"
+      ],
+      "dh": "04f18b09",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor_UnwindThunk_Unref_00604460",
+      "address": "00604460",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604460"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Destructor_UnwindThunk_Unref_00604460",
+        "New"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
+      ],
+      "dh": "567130ca"
+    },
+    {
+      "name": "NewNode",
+      "address": "00604490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604490"
+        }
+      ],
+      "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+      "calledFunctions": [
+        "NewNode",
+        "SMemAlloc",
+        "LinkNode"
+      ],
+      "usedTypes": [
+        "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
+        "TSHashObjectChunk<CELLIST, HASHKEY_NONE>",
+        "uint32_t"
+      ],
+      "dh": "e893c0cb",
+      "paramStorage": [
+        [
+          "nLocation",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nExtraBytes",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "InternalNew",
+      "address": "006044f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006044f0"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "InternalNew",
+        "SMemAlloc"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "intptr_t",
+        "uint32_t"
+      ],
+      "dh": "d95f6372",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "pList",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nExtraBytes",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MonitorFullness",
+      "address": "006045b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006045b0"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "MonitorFullness",
+        "GrowListArray"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "46e7b6d5",
+      "paramStorage": [
+        [
+          "nSlot",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "~TSHashTableReuse<>",
+      "address": "00604640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604640"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "Destructor",
+        "Clear",
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>>",
+        "TSLink<TSHashObjectChunk<CELLIST, HASHKEY_NONE>> *",
+        "intptr_t"
+      ],
+      "dh": "0c3ae691"
+    },
+    {
+      "name": "Destroy",
+      "address": "006046e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006046e0"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "Destroy",
+        "InternalClear",
+        "Clear"
+      ],
+      "usedTypes": [
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>"
+      ],
+      "dh": "258e3e03",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "00604700",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604700"
+        }
+      ],
+      "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
+        "uint32_t"
+      ],
+      "dh": "f0becb2f",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "TSExportTableSimple<>",
+      "address": "00604730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604730"
+        }
+      ],
+      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>"
+      ],
+      "dh": "09f918f1"
+    },
+    {
+      "name": "New",
+      "address": "00604760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604760"
+        }
+      ],
+      "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
+      "calledFunctions": [
+        "New",
+        "MonitorFullness"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "HASHKEY_NONE",
+        "TSHashTable<CELLIST, HASHKEY_NONE>",
+        "TSLink<CELLIST>",
+        "TSLink<CELLIST> *",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "078ce7b4",
+      "paramStorage": [
+        [
+          "dwHashVal",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pKey",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nExtraBytes",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Destructor_UnwindThunk_Unref_00604800",
+      "address": "00604800",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604800"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
+      "calledFunctions": [
+        "Destructor_UnwindThunk_Unref_00604800",
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
+      ],
+      "dh": "9ca3208a"
+    },
+    {
+      "name": "TSExportTableSync<>",
+      "address": "00604810",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604810"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>"
+      ],
+      "dh": "c88c6aec"
+    },
+    {
+      "name": "New",
+      "address": "00604840",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604840"
+        }
+      ],
+      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+      "calledFunctions": [
+        "New",
+        "GenerateUniqueHandle"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+        "uint32_t"
+      ],
+      "dh": "22e55dd5",
+      "paramStorage": [
+        [
+          "pHandle",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "00604870",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604870"
+        }
+      ],
+      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
+        "uint32_t"
+      ],
+      "dh": "3157942e",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "~TSExportTableSync<>",
+      "address": "006048a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006048a0"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "Destructor"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>"
+      ],
+      "dh": "4b5f1e80"
+    },
+    {
+      "name": "NewLock",
+      "address": "006048c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006048c0"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "NewLock",
+        "GenerateUniqueHandle",
+        "New"
+      ],
+      "usedTypes": [
+        "CELLIST",
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "3f6e5bb1",
+      "paramStorage": [
+        [
+          "pHandle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pLockedHandle",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "00604900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604900"
+        }
+      ],
+      "namespace": "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>",
+        "uint32_t"
+      ],
+      "dh": "3d767b1c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
         ]
       ]
     },
@@ -1552,7 +4689,7 @@
       ]
     },
     {
-      "name": "StaticInit_gCelCmpCacheHandler",
+      "name": "operator?",
       "address": "006cafc0",
       "lines": [
         {
@@ -1560,7 +4697,7 @@
           "address": "006cafc0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp",
+      "namespace": "D2CMP::SRC::CelCmp::__EgCelCmpCacheHandler",
       "calledFunctions": [
         "StaticInit_gCelCmpCacheHandler",
         "Constructor",
@@ -1569,7 +4706,7 @@
       "dh": "f4d779bf"
     },
     {
-      "name": "StaticFini_gCelCmpCacheHandler",
+      "name": "operator?",
       "address": "006cb4c0",
       "lines": [
         {
@@ -1577,7 +4714,7 @@
           "address": "006cb4c0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp",
+      "namespace": "D2CMP::SRC::CelCmp::__FgCelCmpCacheHandler",
       "calledFunctions": [
         "StaticFini_gCelCmpCacheHandler",
         "Destructor"

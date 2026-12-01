@@ -1509,12 +1509,12 @@ BOOL __fastcall COMCALLBACK_HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwC
     char szFormattedSender[256];
     COMCALLBACK_FormatChatMessage(szUsername, szClanTag, szFormattedSender);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    if (pIgnoreList->_vfptr->CheckIgnored(pIgnoreList, szUsername)) {
+    if (pIgnoreList->CheckIgnored(szUsername)) {
       return 1;
     }
 
     pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    if (pIgnoreList->_vfptr->CheckAccountNameIgnored(pIgnoreList, szText)) {
+    if (pIgnoreList->CheckAccountNameIgnored(szText)) {
       return 1;
     }
 
@@ -1639,8 +1639,8 @@ BOOL __fastcall COMCALLBACK_ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dw
     COMCALLBACK_FormatChatMessage(szRawText, szWhisperTarget, szWhisperBody);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
     ::IgnoreList* pAccountIgnoreList;
-    if (pIgnoreList->_vfptr->CheckIgnored(pIgnoreList, szRawText)
-        || (pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist(), pAccountIgnoreList->_vfptr->CheckAccountNameIgnored(pAccountIgnoreList, szWhisperText))) {
+    if (pIgnoreList->CheckIgnored(szRawText)
+        || (pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist(), pAccountIgnoreList->CheckAccountNameIgnored(szWhisperText))) {
       return 1;
     }
 
@@ -1730,8 +1730,8 @@ BOOL __fastcall COMCALLBACK_HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbA
     COMCALLBACK_FormatChatMessage(szText, szWhisperTarget, szWhisperBody);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
     ::IgnoreList* pAccountIgnoreList;
-    if (pIgnoreList->_vfptr->CheckIgnored(pIgnoreList, szText)
-        || (pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist(), pAccountIgnoreList->_vfptr->CheckAccountNameIgnored(pAccountIgnoreList, szAccountName))) {
+    if (pIgnoreList->CheckIgnored(szText)
+        || (pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist(), pAccountIgnoreList->CheckAccountNameIgnored(szAccountName))) {
       return 1;
     }
 
@@ -1928,7 +1928,7 @@ BOOL __stdcall COMCALLBACK_HandleGameListError1(D2ControlMsg * pControlMsg) {
     int32_t nCmpResult = Storm::Source::SSTR::SStrCmpI(pchScan, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount, 0x7fffffff);
     if (nCmpResult) {
       pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      pIgnoreList->_vfptr->AddByPattern(pIgnoreList, szUsername);
+      pIgnoreList->AddByPattern(szUsername);
     }
 
     return 1;
@@ -1967,7 +1967,7 @@ BOOL __stdcall COMCALLBACK_HandleGameListError2(D2ControlMsg * pControlMsg) {
     pNetworkUnknown->pfnSendChatCommand(szSquelchCommand);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, nullptr);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    pIgnoreList->_vfptr->RemoveByPattern(pIgnoreList, szUsername);
+    pIgnoreList->RemoveByPattern(szUsername);
     return 1;
 }
 

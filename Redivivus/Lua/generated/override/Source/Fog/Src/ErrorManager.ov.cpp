@@ -4,187 +4,187 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13371 = &StubHook1_Unref_004016b0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13372 = &FOG_ReturnZeroCallback; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13373 = &StubHook1_Unref_00403f50; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13374 = &StubHook1_Unref_00405a50; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13375 = &StubHook1_Unref_00405a60; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13376 = &StubHook1_Unref_004072c0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13377 = &StubHook1_Unref_004072d0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13378 = &StubHook1_Unref_004072e0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13379 = &StubHook1_Unref_004072f0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13380 = &StubHook1_Unref_00407300; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13381 = &CrashGame; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13382 = &FILETOOLS_WriteOneStringToFile; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13331 = &StubHook1_Unref_004016b0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13332 = &FOG_ReturnZeroCallback; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13333 = &StubHook1_Unref_00403f50; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13334 = &StubHook1_Unref_00405a50; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13335 = &StubHook1_Unref_00405a60; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13336 = &StubHook1_Unref_004072c0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13337 = &StubHook1_Unref_004072d0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13338 = &StubHook1_Unref_004072e0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13339 = &StubHook1_Unref_004072f0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13340 = &StubHook1_Unref_00407300; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13341 = &CrashGame; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13342 = &FILETOOLS_WriteOneStringToFile; }
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13383 = &GetParentProcessId; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13343 = &GetParentProcessId; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13384 = &GetModuleFileNameForProcess; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13344 = &GetModuleFileNameForProcess; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13385 = &WriteCrashReportProcessInfo; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13345 = &WriteCrashReportProcessInfo; }
 #endif
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13386 = &Unreferenced_00407dd0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13346 = &Unreferenced_00407dd0; }
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13387 = &InitializeSystemInfo; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13347 = &InitializeSystemInfo; }
 #endif
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13388 = &EXIT_AtExit; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13389 = &ERRORMANAGER_TraceOutputLine; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13390 = &StubHook1; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13391 = &StubHook2; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13392 = &StubHook2_Unref_00407fa0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13393 = &StubHook2_Unref_00407fb0; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13394 = &LogStringConditional; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13395 = &GetErrorState; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13396 = &StripPathPrefixToRelative; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13397 = &StubHook2_Unref_00408050; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13398 = &StubHook2_Unref_00408060; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13399 = &StubHook2_Unref_00408070; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13400 = &StubHook2_Unref_00408080; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13401 = &GetInstructionPointer; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13402 = &FormatDebugOutput; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13348 = &EXIT_AtExit; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13349 = &ERRORMANAGER_TraceOutputLine; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13350 = &StubHook1; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13351 = &StubHook2; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13352 = &StubHook2_Unref_00407fa0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13353 = &StubHook2_Unref_00407fb0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13354 = &LogStringConditional; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13355 = &GetErrorState; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13356 = &StripPathPrefixToRelative; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13357 = &StubHook2_Unref_00408050; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13358 = &StubHook2_Unref_00408060; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13359 = &StubHook2_Unref_00408070; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13360 = &StubHook2_Unref_00408080; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13361 = &GetInstructionPointer; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13362 = &FormatDebugOutput; }
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13407 = &DumpLog; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13367 = &DumpLog; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13408 = &CRASH_FillupCrashTxt; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13368 = &CRASH_FillupCrashTxt; }
 #endif
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13409 = &CheckErrorDuringError; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13411 = &ERROR_UnrecoverableInternalError_AssertionFailure; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13412 = &ERROR_UnrecoverableInternalError_Halt; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13413 = &ERROR_UnrecoverableInternalError_Warning; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13414 = &ERROR_DeadlockedThread; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13415 = &ERROR_UnrecoverableInternalError_Any; }
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13416 = &ShowUnrecoverableErrorDialog; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13369 = &CheckErrorDuringError; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13371 = &ERROR_UnrecoverableInternalError_AssertionFailure; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13372 = &ERROR_UnrecoverableInternalError_Halt; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13373 = &ERROR_UnrecoverableInternalError_Warning; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13374 = &ERROR_DeadlockedThread; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13375 = &ERROR_UnrecoverableInternalError_Any; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13376 = &ShowUnrecoverableErrorDialog; }
 #if defined(_WIN32)
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13417 = &ERRORMANAGER_InitErrorManager; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13377 = &ERRORMANAGER_InitErrorManager; }
 #endif
-namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13418 = &StubHook2_Unref_004095d0; }
+namespace Fog::Src::ErrorManager { constexpr auto d2lua_ov_13378 = &StubHook2_Unref_004095d0; }
 
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004016b0", ::Fog::Src::ErrorManager::d2lua_ov_13371, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.FOG_ReturnZeroCallback", ::Fog::Src::ErrorManager::d2lua_ov_13372, "npp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00403f50", ::Fog::Src::ErrorManager::d2lua_ov_13373, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00405a50", ::Fog::Src::ErrorManager::d2lua_ov_13374, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00405a60", ::Fog::Src::ErrorManager::d2lua_ov_13375, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072c0", ::Fog::Src::ErrorManager::d2lua_ov_13376, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072d0", ::Fog::Src::ErrorManager::d2lua_ov_13377, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072e0", ::Fog::Src::ErrorManager::d2lua_ov_13378, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072f0", ::Fog::Src::ErrorManager::d2lua_ov_13379, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00407300", ::Fog::Src::ErrorManager::d2lua_ov_13380, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.CrashGame", ::Fog::Src::ErrorManager::d2lua_ov_13381, "v");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.FILETOOLS_WriteOneStringToFile", ::Fog::Src::ErrorManager::d2lua_ov_13382, "vpp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004016b0", ::Fog::Src::ErrorManager::d2lua_ov_13331, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.FOG_ReturnZeroCallback", ::Fog::Src::ErrorManager::d2lua_ov_13332, "npp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00403f50", ::Fog::Src::ErrorManager::d2lua_ov_13333, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00405a50", ::Fog::Src::ErrorManager::d2lua_ov_13334, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00405a60", ::Fog::Src::ErrorManager::d2lua_ov_13335, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072c0", ::Fog::Src::ErrorManager::d2lua_ov_13336, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072d0", ::Fog::Src::ErrorManager::d2lua_ov_13337, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072e0", ::Fog::Src::ErrorManager::d2lua_ov_13338, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_004072f0", ::Fog::Src::ErrorManager::d2lua_ov_13339, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1_Unref_00407300", ::Fog::Src::ErrorManager::d2lua_ov_13340, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.CrashGame", ::Fog::Src::ErrorManager::d2lua_ov_13341, "v");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.FILETOOLS_WriteOneStringToFile", ::Fog::Src::ErrorManager::d2lua_ov_13342, "vpp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetParentProcessId", ::Fog::Src::ErrorManager::d2lua_ov_13383, "nn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetParentProcessId", ::Fog::Src::ErrorManager::d2lua_ov_13343, "nn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetModuleFileNameForProcess", ::Fog::Src::ErrorManager::d2lua_ov_13384, "nnpn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetModuleFileNameForProcess", ::Fog::Src::ErrorManager::d2lua_ov_13344, "nnpn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.WriteCrashReportProcessInfo", ::Fog::Src::ErrorManager::d2lua_ov_13385, "bp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.WriteCrashReportProcessInfo", ::Fog::Src::ErrorManager::d2lua_ov_13345, "bp");
 #endif
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.Unreferenced_00407dd0", ::Fog::Src::ErrorManager::d2lua_ov_13386, "n");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.Unreferenced_00407dd0", ::Fog::Src::ErrorManager::d2lua_ov_13346, "n");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.InitializeSystemInfo", ::Fog::Src::ErrorManager::d2lua_ov_13387, "v");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.InitializeSystemInfo", ::Fog::Src::ErrorManager::d2lua_ov_13347, "v");
 #endif
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.EXIT_AtExit", ::Fog::Src::ErrorManager::d2lua_ov_13388, "v");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERRORMANAGER_TraceOutputLine", ::Fog::Src::ErrorManager::d2lua_ov_13389, "vpp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1", ::Fog::Src::ErrorManager::d2lua_ov_13390, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2", ::Fog::Src::ErrorManager::d2lua_ov_13391, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00407fa0", ::Fog::Src::ErrorManager::d2lua_ov_13392, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00407fb0", ::Fog::Src::ErrorManager::d2lua_ov_13393, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13394, "vnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetErrorState", ::Fog::Src::ErrorManager::d2lua_ov_13395, "n");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StripPathPrefixToRelative", ::Fog::Src::ErrorManager::d2lua_ov_13396, "pp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408050", ::Fog::Src::ErrorManager::d2lua_ov_13397, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408060", ::Fog::Src::ErrorManager::d2lua_ov_13398, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408070", ::Fog::Src::ErrorManager::d2lua_ov_13399, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408080", ::Fog::Src::ErrorManager::d2lua_ov_13400, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetInstructionPointer", ::Fog::Src::ErrorManager::d2lua_ov_13401, "p");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.FormatDebugOutput", ::Fog::Src::ErrorManager::d2lua_ov_13402, "vnpp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.EXIT_AtExit", ::Fog::Src::ErrorManager::d2lua_ov_13348, "v");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERRORMANAGER_TraceOutputLine", ::Fog::Src::ErrorManager::d2lua_ov_13349, "vpp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1", ::Fog::Src::ErrorManager::d2lua_ov_13350, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2", ::Fog::Src::ErrorManager::d2lua_ov_13351, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00407fa0", ::Fog::Src::ErrorManager::d2lua_ov_13352, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00407fb0", ::Fog::Src::ErrorManager::d2lua_ov_13353, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13354, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetErrorState", ::Fog::Src::ErrorManager::d2lua_ov_13355, "n");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StripPathPrefixToRelative", ::Fog::Src::ErrorManager::d2lua_ov_13356, "pp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408050", ::Fog::Src::ErrorManager::d2lua_ov_13357, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408060", ::Fog::Src::ErrorManager::d2lua_ov_13358, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408070", ::Fog::Src::ErrorManager::d2lua_ov_13359, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408080", ::Fog::Src::ErrorManager::d2lua_ov_13360, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetInstructionPointer", ::Fog::Src::ErrorManager::d2lua_ov_13361, "p");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.FormatDebugOutput", ::Fog::Src::ErrorManager::d2lua_ov_13362, "vnpp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.DumpLog", ::Fog::Src::ErrorManager::d2lua_ov_13407, "npp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.DumpLog", ::Fog::Src::ErrorManager::d2lua_ov_13367, "npp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.CRASH_FillupCrashTxt", ::Fog::Src::ErrorManager::d2lua_ov_13408, "vpppnnb");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.CRASH_FillupCrashTxt", ::Fog::Src::ErrorManager::d2lua_ov_13368, "vpppnnb");
 #endif
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.CheckErrorDuringError", ::Fog::Src::ErrorManager::d2lua_ov_13409, "npnp");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_AssertionFailure", ::Fog::Src::ErrorManager::d2lua_ov_13411, "vpnn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Halt", ::Fog::Src::ErrorManager::d2lua_ov_13412, "vppn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Warning", ::Fog::Src::ErrorManager::d2lua_ov_13413, "vpnn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_DeadlockedThread", ::Fog::Src::ErrorManager::d2lua_ov_13414, "vnn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Any", ::Fog::Src::ErrorManager::d2lua_ov_13415, "vnnnn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ShowUnrecoverableErrorDialog", ::Fog::Src::ErrorManager::d2lua_ov_13416, "vnpnpp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.CheckErrorDuringError", ::Fog::Src::ErrorManager::d2lua_ov_13369, "npnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_AssertionFailure", ::Fog::Src::ErrorManager::d2lua_ov_13371, "vpnn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Halt", ::Fog::Src::ErrorManager::d2lua_ov_13372, "vppn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Warning", ::Fog::Src::ErrorManager::d2lua_ov_13373, "vpnn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_DeadlockedThread", ::Fog::Src::ErrorManager::d2lua_ov_13374, "vnn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Any", ::Fog::Src::ErrorManager::d2lua_ov_13375, "vnnnn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ShowUnrecoverableErrorDialog", ::Fog::Src::ErrorManager::d2lua_ov_13376, "vnpnpp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERRORMANAGER_InitErrorManager", ::Fog::Src::ErrorManager::d2lua_ov_13417, "vppn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.ERRORMANAGER_InitErrorManager", ::Fog::Src::ErrorManager::d2lua_ov_13377, "vppn");
 #endif
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_004095d0", ::Fog::Src::ErrorManager::d2lua_ov_13418, "vn");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_004095d0", ::Fog::Src::ErrorManager::d2lua_ov_13378, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13371, "Fog.Src.ErrorManager.StubHook1_Unref_004016b0", ::Fog::Src::ErrorManager::d2lua_ov_13371, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13372, "Fog.Src.ErrorManager.FOG_ReturnZeroCallback", ::Fog::Src::ErrorManager::d2lua_ov_13372, 6, "npp", "char|void"),
-    D2LUA_OV(13373, "Fog.Src.ErrorManager.StubHook1_Unref_00403f50", ::Fog::Src::ErrorManager::d2lua_ov_13373, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13374, "Fog.Src.ErrorManager.StubHook1_Unref_00405a50", ::Fog::Src::ErrorManager::d2lua_ov_13374, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13375, "Fog.Src.ErrorManager.StubHook1_Unref_00405a60", ::Fog::Src::ErrorManager::d2lua_ov_13375, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13376, "Fog.Src.ErrorManager.StubHook1_Unref_004072c0", ::Fog::Src::ErrorManager::d2lua_ov_13376, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13377, "Fog.Src.ErrorManager.StubHook1_Unref_004072d0", ::Fog::Src::ErrorManager::d2lua_ov_13377, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13378, "Fog.Src.ErrorManager.StubHook1_Unref_004072e0", ::Fog::Src::ErrorManager::d2lua_ov_13378, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13379, "Fog.Src.ErrorManager.StubHook1_Unref_004072f0", ::Fog::Src::ErrorManager::d2lua_ov_13379, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13380, "Fog.Src.ErrorManager.StubHook1_Unref_00407300", ::Fog::Src::ErrorManager::d2lua_ov_13380, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13381, "Fog.Src.ErrorManager.CrashGame", ::Fog::Src::ErrorManager::d2lua_ov_13381, 6, "v", ""),
-    D2LUA_OV(13382, "Fog.Src.ErrorManager.FILETOOLS_WriteOneStringToFile", ::Fog::Src::ErrorManager::d2lua_ov_13382, 6, "vpp", "Report|char"),
+    D2LUA_OV(13331, "Fog.Src.ErrorManager.StubHook1_Unref_004016b0", ::Fog::Src::ErrorManager::d2lua_ov_13331, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13332, "Fog.Src.ErrorManager.FOG_ReturnZeroCallback", ::Fog::Src::ErrorManager::d2lua_ov_13332, 6, "npp", "char|void"),
+    D2LUA_OV(13333, "Fog.Src.ErrorManager.StubHook1_Unref_00403f50", ::Fog::Src::ErrorManager::d2lua_ov_13333, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13334, "Fog.Src.ErrorManager.StubHook1_Unref_00405a50", ::Fog::Src::ErrorManager::d2lua_ov_13334, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13335, "Fog.Src.ErrorManager.StubHook1_Unref_00405a60", ::Fog::Src::ErrorManager::d2lua_ov_13335, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13336, "Fog.Src.ErrorManager.StubHook1_Unref_004072c0", ::Fog::Src::ErrorManager::d2lua_ov_13336, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13337, "Fog.Src.ErrorManager.StubHook1_Unref_004072d0", ::Fog::Src::ErrorManager::d2lua_ov_13337, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13338, "Fog.Src.ErrorManager.StubHook1_Unref_004072e0", ::Fog::Src::ErrorManager::d2lua_ov_13338, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13339, "Fog.Src.ErrorManager.StubHook1_Unref_004072f0", ::Fog::Src::ErrorManager::d2lua_ov_13339, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13340, "Fog.Src.ErrorManager.StubHook1_Unref_00407300", ::Fog::Src::ErrorManager::d2lua_ov_13340, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13341, "Fog.Src.ErrorManager.CrashGame", ::Fog::Src::ErrorManager::d2lua_ov_13341, 6, "v", ""),
+    D2LUA_OV(13342, "Fog.Src.ErrorManager.FILETOOLS_WriteOneStringToFile", ::Fog::Src::ErrorManager::d2lua_ov_13342, 6, "vpp", "Report|char"),
 #if defined(_WIN32)
-    D2LUA_OV(13383, "Fog.Src.ErrorManager.GetParentProcessId", ::Fog::Src::ErrorManager::d2lua_ov_13383, 6, "nn", ""),
+    D2LUA_OV(13343, "Fog.Src.ErrorManager.GetParentProcessId", ::Fog::Src::ErrorManager::d2lua_ov_13343, 6, "nn", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13384, "Fog.Src.ErrorManager.GetModuleFileNameForProcess", ::Fog::Src::ErrorManager::d2lua_ov_13384, 6, "nnpn", "LPSTR"),
+    D2LUA_OV(13344, "Fog.Src.ErrorManager.GetModuleFileNameForProcess", ::Fog::Src::ErrorManager::d2lua_ov_13344, 6, "nnpn", "LPSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13385, "Fog.Src.ErrorManager.WriteCrashReportProcessInfo", ::Fog::Src::ErrorManager::d2lua_ov_13385, 6, "bp", "Report"),
+    D2LUA_OV(13345, "Fog.Src.ErrorManager.WriteCrashReportProcessInfo", ::Fog::Src::ErrorManager::d2lua_ov_13345, 6, "bp", "Report"),
 #endif
-    D2LUA_OV(13386, "Fog.Src.ErrorManager.Unreferenced_00407dd0", ::Fog::Src::ErrorManager::d2lua_ov_13386, 6, "n", ""),
+    D2LUA_OV(13346, "Fog.Src.ErrorManager.Unreferenced_00407dd0", ::Fog::Src::ErrorManager::d2lua_ov_13346, 6, "n", ""),
 #if defined(_WIN32)
-    D2LUA_OV(13387, "Fog.Src.ErrorManager.InitializeSystemInfo", ::Fog::Src::ErrorManager::d2lua_ov_13387, 6, "v", ""),
+    D2LUA_OV(13347, "Fog.Src.ErrorManager.InitializeSystemInfo", ::Fog::Src::ErrorManager::d2lua_ov_13347, 6, "v", ""),
 #endif
-    D2LUA_OV(13388, "Fog.Src.ErrorManager.EXIT_AtExit", ::Fog::Src::ErrorManager::d2lua_ov_13388, 6, "v", ""),
-    D2LUA_OV(13389, "Fog.Src.ErrorManager.ERRORMANAGER_TraceOutputLine", ::Fog::Src::ErrorManager::d2lua_ov_13389, 6, "vpp", "Report|char"),
-    D2LUA_OV(13390, "Fog.Src.ErrorManager.StubHook1", ::Fog::Src::ErrorManager::d2lua_ov_13390, 6, "vnp", "HANDLE"),
-    D2LUA_OV(13391, "Fog.Src.ErrorManager.StubHook2", ::Fog::Src::ErrorManager::d2lua_ov_13391, 6, "vn", ""),
-    D2LUA_OV(13392, "Fog.Src.ErrorManager.StubHook2_Unref_00407fa0", ::Fog::Src::ErrorManager::d2lua_ov_13392, 6, "vn", ""),
-    D2LUA_OV(13393, "Fog.Src.ErrorManager.StubHook2_Unref_00407fb0", ::Fog::Src::ErrorManager::d2lua_ov_13393, 6, "vn", ""),
-    D2LUA_OV(13394, "Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13394, 6, "vnp", "char"),
-    D2LUA_OV(13395, "Fog.Src.ErrorManager.GetErrorState", ::Fog::Src::ErrorManager::d2lua_ov_13395, 6, "n", ""),
-    D2LUA_OV(13396, "Fog.Src.ErrorManager.StripPathPrefixToRelative", ::Fog::Src::ErrorManager::d2lua_ov_13396, 6, "pp", "char|char"),
-    D2LUA_OV(13397, "Fog.Src.ErrorManager.StubHook2_Unref_00408050", ::Fog::Src::ErrorManager::d2lua_ov_13397, 6, "vn", ""),
-    D2LUA_OV(13398, "Fog.Src.ErrorManager.StubHook2_Unref_00408060", ::Fog::Src::ErrorManager::d2lua_ov_13398, 6, "vn", ""),
-    D2LUA_OV(13399, "Fog.Src.ErrorManager.StubHook2_Unref_00408070", ::Fog::Src::ErrorManager::d2lua_ov_13399, 6, "vn", ""),
-    D2LUA_OV(13400, "Fog.Src.ErrorManager.StubHook2_Unref_00408080", ::Fog::Src::ErrorManager::d2lua_ov_13400, 6, "vn", ""),
-    D2LUA_OV(13401, "Fog.Src.ErrorManager.GetInstructionPointer", ::Fog::Src::ErrorManager::d2lua_ov_13401, 6, "p", "void"),
-    D2LUA_OV(13402, "Fog.Src.ErrorManager.FormatDebugOutput", ::Fog::Src::ErrorManager::d2lua_ov_13402, 6, "vnpp", "char|va_list"),
-    D2LUA_OV_REFUSED(13403, "Fog.Src.ErrorManager.OutputDebugStringSimple", nullptr, 6, "vp", 1),
+    D2LUA_OV(13348, "Fog.Src.ErrorManager.EXIT_AtExit", ::Fog::Src::ErrorManager::d2lua_ov_13348, 6, "v", ""),
+    D2LUA_OV(13349, "Fog.Src.ErrorManager.ERRORMANAGER_TraceOutputLine", ::Fog::Src::ErrorManager::d2lua_ov_13349, 6, "vpp", "Report|char"),
+    D2LUA_OV(13350, "Fog.Src.ErrorManager.StubHook1", ::Fog::Src::ErrorManager::d2lua_ov_13350, 6, "vnp", "HANDLE"),
+    D2LUA_OV(13351, "Fog.Src.ErrorManager.StubHook2", ::Fog::Src::ErrorManager::d2lua_ov_13351, 6, "vn", ""),
+    D2LUA_OV(13352, "Fog.Src.ErrorManager.StubHook2_Unref_00407fa0", ::Fog::Src::ErrorManager::d2lua_ov_13352, 6, "vn", ""),
+    D2LUA_OV(13353, "Fog.Src.ErrorManager.StubHook2_Unref_00407fb0", ::Fog::Src::ErrorManager::d2lua_ov_13353, 6, "vn", ""),
+    D2LUA_OV(13354, "Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13354, 6, "vnp", "char"),
+    D2LUA_OV(13355, "Fog.Src.ErrorManager.GetErrorState", ::Fog::Src::ErrorManager::d2lua_ov_13355, 6, "n", ""),
+    D2LUA_OV(13356, "Fog.Src.ErrorManager.StripPathPrefixToRelative", ::Fog::Src::ErrorManager::d2lua_ov_13356, 6, "pp", "char|char"),
+    D2LUA_OV(13357, "Fog.Src.ErrorManager.StubHook2_Unref_00408050", ::Fog::Src::ErrorManager::d2lua_ov_13357, 6, "vn", ""),
+    D2LUA_OV(13358, "Fog.Src.ErrorManager.StubHook2_Unref_00408060", ::Fog::Src::ErrorManager::d2lua_ov_13358, 6, "vn", ""),
+    D2LUA_OV(13359, "Fog.Src.ErrorManager.StubHook2_Unref_00408070", ::Fog::Src::ErrorManager::d2lua_ov_13359, 6, "vn", ""),
+    D2LUA_OV(13360, "Fog.Src.ErrorManager.StubHook2_Unref_00408080", ::Fog::Src::ErrorManager::d2lua_ov_13360, 6, "vn", ""),
+    D2LUA_OV(13361, "Fog.Src.ErrorManager.GetInstructionPointer", ::Fog::Src::ErrorManager::d2lua_ov_13361, 6, "p", "void"),
+    D2LUA_OV(13362, "Fog.Src.ErrorManager.FormatDebugOutput", ::Fog::Src::ErrorManager::d2lua_ov_13362, 6, "vnpp", "char|va_list"),
+    D2LUA_OV_REFUSED(13363, "Fog.Src.ErrorManager.OutputDebugStringSimple", nullptr, 6, "vp", 1),
 #if !D2_MAC_CARBON
-    D2LUA_OV_REFUSED(13404, "Fog.Src.ErrorManager.OutputDebugStringIfCapsLock", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13364, "Fog.Src.ErrorManager.OutputDebugStringIfCapsLock", nullptr, 6, "vp", 1),
 #endif
-    D2LUA_OV_REFUSED(13405, "Fog.Src.ErrorManager.FormatDebugOutputVariadic", nullptr, 6, "vnp", 1),
-    D2LUA_OV_REFUSED(13406, "Fog.Src.ErrorManager.FormatDebugOutputLogOnly", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13365, "Fog.Src.ErrorManager.FormatDebugOutputVariadic", nullptr, 6, "vnp", 1),
+    D2LUA_OV_REFUSED(13366, "Fog.Src.ErrorManager.FormatDebugOutputLogOnly", nullptr, 6, "vp", 1),
 #if defined(_WIN32)
-    D2LUA_OV(13407, "Fog.Src.ErrorManager.DumpLog", ::Fog::Src::ErrorManager::d2lua_ov_13407, 6, "npp", "D2CrashReportStrc|void"),
+    D2LUA_OV(13367, "Fog.Src.ErrorManager.DumpLog", ::Fog::Src::ErrorManager::d2lua_ov_13367, 6, "npp", "D2CrashReportStrc|void"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13408, "Fog.Src.ErrorManager.CRASH_FillupCrashTxt", ::Fog::Src::ErrorManager::d2lua_ov_13408, 6, "vpppnnb", "char|char|char"),
+    D2LUA_OV(13368, "Fog.Src.ErrorManager.CRASH_FillupCrashTxt", ::Fog::Src::ErrorManager::d2lua_ov_13368, 6, "vpppnnb", "char|char|char"),
 #endif
-    D2LUA_OV(13409, "Fog.Src.ErrorManager.CheckErrorDuringError", ::Fog::Src::ErrorManager::d2lua_ov_13409, 6, "npnp", "char|char"),
-    D2LUA_OV_REFUSED(13410, "Fog.Src.ErrorManager.FOG_ErrorHandler", nullptr, 6, "vnpnp", 1),
-    D2LUA_OV(13411, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_AssertionFailure", ::Fog::Src::ErrorManager::d2lua_ov_13411, 6, "vpnn", "char"),
-    D2LUA_OV(13412, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Halt", ::Fog::Src::ErrorManager::d2lua_ov_13412, 6, "vppn", "char|void"),
-    D2LUA_OV(13413, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Warning", ::Fog::Src::ErrorManager::d2lua_ov_13413, 6, "vpnn", "char"),
-    D2LUA_OV(13414, "Fog.Src.ErrorManager.ERROR_DeadlockedThread", ::Fog::Src::ErrorManager::d2lua_ov_13414, 6, "vnn", ""),
-    D2LUA_OV(13415, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Any", ::Fog::Src::ErrorManager::d2lua_ov_13415, 6, "vnnnn", ""),
-    D2LUA_OV(13416, "Fog.Src.ErrorManager.ShowUnrecoverableErrorDialog", ::Fog::Src::ErrorManager::d2lua_ov_13416, 6, "vnpnpp", "char|char|va_list"),
+    D2LUA_OV(13369, "Fog.Src.ErrorManager.CheckErrorDuringError", ::Fog::Src::ErrorManager::d2lua_ov_13369, 6, "npnp", "char|char"),
+    D2LUA_OV_REFUSED(13370, "Fog.Src.ErrorManager.FOG_ErrorHandler", nullptr, 6, "vnpnp", 1),
+    D2LUA_OV(13371, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_AssertionFailure", ::Fog::Src::ErrorManager::d2lua_ov_13371, 6, "vpnn", "char"),
+    D2LUA_OV(13372, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Halt", ::Fog::Src::ErrorManager::d2lua_ov_13372, 6, "vppn", "char|void"),
+    D2LUA_OV(13373, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Warning", ::Fog::Src::ErrorManager::d2lua_ov_13373, 6, "vpnn", "char"),
+    D2LUA_OV(13374, "Fog.Src.ErrorManager.ERROR_DeadlockedThread", ::Fog::Src::ErrorManager::d2lua_ov_13374, 6, "vnn", ""),
+    D2LUA_OV(13375, "Fog.Src.ErrorManager.ERROR_UnrecoverableInternalError_Any", ::Fog::Src::ErrorManager::d2lua_ov_13375, 6, "vnnnn", ""),
+    D2LUA_OV(13376, "Fog.Src.ErrorManager.ShowUnrecoverableErrorDialog", ::Fog::Src::ErrorManager::d2lua_ov_13376, 6, "vnpnpp", "char|char|va_list"),
 #if defined(_WIN32)
-    D2LUA_OV(13417, "Fog.Src.ErrorManager.ERRORMANAGER_InitErrorManager", ::Fog::Src::ErrorManager::d2lua_ov_13417, 6, "vppn", "char|char"),
+    D2LUA_OV(13377, "Fog.Src.ErrorManager.ERRORMANAGER_InitErrorManager", ::Fog::Src::ErrorManager::d2lua_ov_13377, 6, "vppn", "char|char"),
 #endif
-    D2LUA_OV(13418, "Fog.Src.ErrorManager.StubHook2_Unref_004095d0", ::Fog::Src::ErrorManager::d2lua_ov_13418, 6, "vn", ""),
+    D2LUA_OV(13378, "Fog.Src.ErrorManager.StubHook2_Unref_004095d0", ::Fog::Src::ErrorManager::d2lua_ov_13378, 6, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_ErrorManager = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

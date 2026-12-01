@@ -20,6 +20,671 @@ static_assert(sizeof(void*) != 4 || sizeof(StringEntryNode) == 0x18, "StringEntr
 // The hash tables' slot lists, named so offsetof can take them (a template-id has a comma).
 typedef TSExplicitList<::StringEntryNode, -572662307> StringEntrySlotList;
 typedef TSExplicitList<::MappingEntryNode, -572662307> MappingEntrySlotList;
+// Destructor: SMemFree's the key string (stpl.h line 1508).
+// Called only from the unwind funclets 006ca2b0, 006ca2e0, 006ca3e0 and 006ca410.
+void HASHKEY_STRI::Destructor() {
+    if (!this->szString) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(this->szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+}
+
+
+#ifndef RECON_FPTD_pfnEHHandlerRoutine
+#define RECON_FPTD_pfnEHHandlerRoutine
+typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
+#endif
+
+
+// 1.14d mac: 00197e6c
+int32_t IgnoreList::GetPersistentSetting() {
+    return this->nPersistentIgnore;
+}
+
+
+// 1.14d mac: 00197e7a
+void IgnoreList::SavePersistentSetting(int32_t nPersistent) {
+    this->nPersistentIgnore = nPersistent;
+    Storm::Source::SReg::SRegSaveValue("Diablo II", "Persistent Ignore", 0, nPersistent);
+}
+
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
+
+
+// 1.14d mac: 0019814a
+int32_t __fastcall AppendLineToFile(::IgnoreList * pThis, int, char * szLine) {
+    int32_t bIsEnabled;
+    FILE* _File;
+    int nCloseResult;
+    uint32_t bSuccess;
+    char szPath[256];
+    if (szLine && *szLine != '\0') {
+      bIsEnabled = pThis->GetPersistentSetting();
+      if (bIsEnabled) {
+        bSuccess = 0;
+        Storm::Source::SSTR::SStrCopy(szPath, szLine, 0x100);
+        Storm::Source::SSTR::SStrPack(szPath, "\n", 0x100);
+        _File = fopen(pThis->szIgnoreFilePath, "at+");
+        pThis->pAppendFile = _File;
+        if (_File) {
+          fwrite(szPath, Storm::Source::SSTR::SStrLen(szPath), 1, _File);
+          nCloseResult = fclose(pThis->pAppendFile);
+          bSuccess = (uint32_t)!nCloseResult;
+        }
+
+        return bSuccess;
+      }
+    }
+
+    return 0;
+}
+
+}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
+
+
+// operator[]: address of element nIndex (stride 0xc).
+// Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0.
+template<> TSExplicitList<::StringEntryNode, -572662307>* TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::OperatorIndex(uint32_t nIndex) {
+    return this->m_data + nIndex;
+}
+
+// 1.14d mac: 0019983a TSLink<StringEntryNode>::NextLink
+template<> TSLink<::StringEntryNode>* TSLink<StringEntryNode>::NextLink(intptr_t nLinkOffset) {
+    intptr_t nNextOffset = this->m_next;
+    if (nNextOffset < 0) {
+      return (TSLink<::StringEntryNode>*)~nNextOffset;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)this - this->m_prevlink->m_next;
+    }
+
+    return (TSLink<::StringEntryNode>*)(nNextOffset + nLinkOffset);
+}
+
+template<> void TSLink<StringEntryNode>::Unreferenced_0060e1b0() {
+    this->m_prevlink = 0;
+    this->m_next = 0;
+}
+
+// Test a flag bit in nBucketMask field of the hash table
+template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal) {
+    return this->nSlotMask & dwHashVal;
+}
+
+// Static data members
+
+
+// operator[]: address of element nIndex (stride 0xc).
+// Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0.
+template<> TSExplicitList<::MappingEntryNode, -572662307>* TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::OperatorIndex(uint32_t nIndex) {
+    return this->m_data + nIndex;
+}
+
+// 1.14d mac: 00199282 TSLink<MappingEntryNode>::NextLink
+template<> TSLink<::MappingEntryNode>* TSLink<MappingEntryNode>::NextLink(intptr_t nLinkOffset) {
+    intptr_t nNextOffset = this->m_next;
+    if (nNextOffset < 0) {
+      return (TSLink<::MappingEntryNode>*)~nNextOffset;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)this - this->m_prevlink->m_next;
+    }
+
+    return (TSLink<::MappingEntryNode>*)(nNextOffset + nLinkOffset);
+}
+
+// Test a flag bit in nBucketMask field of the hash table (variant 2)
+template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal) {
+    return this->nSlotMask & dwHashVal;
+}
+
+
+::HASHKEY_STRI * HASHKEY_STRI::Assign(::HASHKEY_STRI * pSource) {
+    if (this->szString) {
+      Storm::Source::SMem::SMemFree(this->szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e9, 0);
+    }
+
+    char* pDupStr = Storm::Source::SSTR::SStrDup(pSource->szString);
+    this->szString = pDupStr;
+    return this;
+}
+
+
+template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
+    if (nValue % nMultiple) {
+      nValue += nMultiple - nValue % nMultiple;
+    }
+
+    return nValue;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::Assign(TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    TSLink<::StringEntryNode>* pNextPtr = &this->m_terminator;
+    pNextPtr->m_prevlink = pNextPtr;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
+}
+
+template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307>::Link(::StringEntryNode * pNode) {
+    if (pNode) {
+      return (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    }
+
+    return &this->m_terminator;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    TSLink<::StringEntryNode>* pNextPtr = &this->m_terminator;
+    pNextPtr->m_prevlink = pNextPtr;
+    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting) {
+    TSLink<::StringEntryNode>* pTVar1;
+    TSLink<::StringEntryNode>* pSrcSlot;
+    if (pNode) {
+      pSrcSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSrcSlot = &this->m_terminator;
+    }
+
+    TSLink<::StringEntryNode>* pDstSlot = pSrcSlot->m_prevlink;
+    if (pDstSlot) {
+      TSLink<::StringEntryNode>** pPrevLink;
+      pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pSrcSlot, -1);
+      *pPrevLink = pDstSlot;
+      pSrcSlot->m_prevlink->m_next = pSrcSlot->m_next;
+      pSrcSlot->m_prevlink = 0;
+      pSrcSlot->m_next = 0;
+    }
+    if (pExisting) {
+      pDstSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pExisting->m_hashval + this->m_linkoffset);
+    } else {
+      pDstSlot = &this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          pSrcSlot->m_prevlink = pDstSlot;
+          pSrcSlot->m_next = pDstSlot->m_next;
+          *(TSLink<::StringEntryNode>**)D2_StormNextLink(pDstSlot, this->m_linkoffset) = (TSLink<::StringEntryNode>*)pSrcSlot;
+          pDstSlot->m_next = (intptr_t)pNode;
+          return;
+        }
+      default:
+        {
+          pTVar1 = pDstSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pTVar1;
+          pSrcSlot->m_next = pTVar1->m_next;
+          pTVar1->m_next = (intptr_t)pNode;
+          pDstSlot->m_prevlink = pSrcSlot;
+          return;
+        }
+    }
+}
+
+template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
+    return (::StringEntryNode*)pLink->m_next;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pSlot;
+    TSLink<::StringEntryNode>** pPrevLink;
+    if (pNode) {
+      pSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSlot = &this->m_terminator;
+    }
+
+    TSLink<::StringEntryNode>* nHeadEntry = pSlot->m_prevlink;
+    if (!nHeadEntry) {
+      return;
+    }
+
+    pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pSlot, -1);
+    *pPrevLink = nHeadEntry;
+    pSlot->m_prevlink->m_next = pSlot->m_next;
+    pSlot->m_prevlink = 0;
+    pSlot->m_next = 0;
+}
+
+template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->m_linkoffset) - offsetof(::StringEntryNode, m_linktoslot)) : &this->m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+// 1.14d mac: 00198f16 TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink
+template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
+    if (pNode->m_linktoslot.m_next) {
+      TSLink<::StringEntryNode>* pLink = &pNode->m_linktoslot;
+      TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+
+      pLink = &pNode->m_linktofull;
+      pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Delete(::StringEntryNode * pNode) {
+    this->Unlink(pNode);
+    this->InternalDelete(pNode);
+}
+
+template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    TSLink<::StringEntryNode>* pSentinelHead = &this->m_terminator;
+    pSentinelHead->m_prevlink = 0;
+    pSentinelHead->m_next = 0;
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    pSentinelHead->m_prevlink = pSentinelHead;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
+    return this;
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
+TSExplicitList<::StringEntryNode, -572662307>* __fastcall CopyConstructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis, int, TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    TSLink<::StringEntryNode>* pSentinelHead = &pThis->m_terminator;
+    pSentinelHead->m_prevlink = 0;
+    pSentinelHead->m_next = 0;
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    pSentinelHead->m_prevlink = pSentinelHead;
+    pThis->m_linkoffset = dwCapacity;
+    pThis->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
+    return pThis;
+}
+
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Next(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->tFullList.m_linkoffset) - offsetof(::StringEntryNode, m_linktoslot)) : &this->tFullList.m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+template<> void TSHashObject<StringEntryNode, HASHKEY_STRI>::Destructor() {
+    char* pObject = this->m_key.szString;
+    if (pObject) {
+      Storm::Source::SMem::SMemFree(pObject, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+    }
+
+    TSLink<::StringEntryNode>* pFullLink = &this->m_linktofull;
+    TSLink<::StringEntryNode>* pPreviousLink = pFullLink->m_prevlink;
+    if (pPreviousLink) {
+      TSLink<::StringEntryNode>** pBackLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pFullLink, -1);
+      *pBackLink = pPreviousLink;
+      pFullLink->m_prevlink->m_next = pFullLink->m_next;
+      pFullLink->m_prevlink = 0;
+      pFullLink->m_next = 0;
+    }
+
+    TSLink<::StringEntryNode>* pSlotLink = &this->m_linktoslot;
+    pPreviousLink = pSlotLink->m_prevlink;
+    if (!pPreviousLink) {
+      return;
+    }
+
+    TSLink<::StringEntryNode>** pBackLink2 = (TSLink<::StringEntryNode>**)D2_StormNextLink(pSlotLink, -1);
+    *pBackLink2 = pPreviousLink;
+    pSlotLink->m_prevlink->m_next = pSlotLink->m_next;
+    pSlotLink->m_prevlink = 0;
+    pSlotLink->m_next = 0;
+}
+
+// 1.14d mac: 00199fe6 TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly) {
+    this->nFullnessIndicator = 0;
+    this->tFullList.UnlinkAll();
+    for (uint32_t i = 0; i < this->tSlotListArray.m_count; i++) {
+      while (true) {
+        TSExplicitList<::StringEntryNode, -572662307>* pList = &this->tSlotListArray.m_data[i];
+        ::StringEntryNode* pNode = pList->m_terminator.m_next > 0 ? (::StringEntryNode*)pList->m_terminator.m_next : nullptr;
+        if (!pNode) {
+          break;
+        }
+        if (bUnlinkOnly) {
+          TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)((intptr_t)pNode + pList->m_linkoffset);
+          TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
+          if (pPrevLink) {
+            TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+            *ppNextBack = pPrevLink;
+            pLink->m_prevlink->m_next = pLink->m_next;
+            pLink->m_prevlink = 0;
+            pLink->m_next = 0;
+          }
+        } else {
+          this->InternalDelete(pNode);
+        }
+      }
+    }
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
+void __fastcall Destructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis, int) {
+    TSLink<::StringEntryNode>** pPrevLink;
+    pThis->UnlinkAll();
+    TSLink<::StringEntryNode>* pTVar1 = &pThis->m_terminator;
+    TSLink<::StringEntryNode>* nHeadEntry = pTVar1->m_prevlink;
+    if (!nHeadEntry) {
+      return;
+    }
+
+    pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1);
+    *pPrevLink = nHeadEntry;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset) {
+    if (nLinkOffset == this->m_linkoffset) {
+      return;
+    }
+
+    this->UnlinkAll();
+    TSLink<::StringEntryNode>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = nLinkOffset;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+}
+
+
+template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
+    if (nValue % nMultiple) {
+      nValue += nMultiple - nValue % nMultiple;
+    }
+
+    return nValue;
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    TSLink<::MappingEntryNode>* pNextPtr = &this->m_terminator;
+    pNextPtr->m_prevlink = pNextPtr;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    TSLink<::MappingEntryNode>* pSentinelNext = &this->m_terminator;
+    pSentinelNext->m_prevlink = pSentinelNext;
+    this->m_terminator.m_next = ~(uintptr_t)pSentinelNext;
+}
+
+template<> TSLink<::MappingEntryNode>* TSExplicitList<MappingEntryNode, -572662307>::Link(::MappingEntryNode * pNode) {
+    if (pNode) {
+      return (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    }
+
+    return &this->m_terminator;
+}
+
+template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Next(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->m_linkoffset) - offsetof(::MappingEntryNode, m_linktoslot)) : &this->m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::MappingEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting) {
+    TSLink<::MappingEntryNode>* pTVar1;
+    TSLink<::MappingEntryNode>* pSrcSlot;
+    if (pNode) {
+      pSrcSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSrcSlot = &this->m_terminator;
+    }
+
+    TSLink<::MappingEntryNode>* pDestSlot = pSrcSlot->m_prevlink;
+    if (pDestSlot) {
+      TSLink<::MappingEntryNode>** pPrevLink;
+      pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pSrcSlot, -1);
+      *pPrevLink = pDestSlot;
+      pSrcSlot->m_prevlink->m_next = pSrcSlot->m_next;
+      pSrcSlot->m_prevlink = 0;
+      pSrcSlot->m_next = 0;
+    }
+    if (pExisting) {
+      pDestSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pExisting->m_hashval + this->m_linkoffset);
+    } else {
+      pDestSlot = &this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          pSrcSlot->m_prevlink = pDestSlot;
+          pSrcSlot->m_next = pDestSlot->m_next;
+          *(TSLink<::MappingEntryNode>**)D2_StormNextLink(pDestSlot, this->m_linkoffset) = (TSLink<::MappingEntryNode>*)pSrcSlot;
+          pDestSlot->m_next = (intptr_t)pNode;
+          return;
+        }
+      default:
+        {
+          pTVar1 = pDestSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pTVar1;
+          pSrcSlot->m_next = pTVar1->m_next;
+          pTVar1->m_next = (intptr_t)pNode;
+          pDestSlot->m_prevlink = pSrcSlot;
+          return;
+        }
+    }
+}
+
+template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::RawNext(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
+    return (::MappingEntryNode*)pLink->m_next;
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkNode(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pSlot;
+    TSLink<::MappingEntryNode>** pPrevLink;
+    if (pNode) {
+      pSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSlot = &this->m_terminator;
+    }
+
+    TSLink<::MappingEntryNode>* nHeadEntry = pSlot->m_prevlink;
+    if (!nHeadEntry) {
+      return;
+    }
+
+    pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pSlot, -1);
+    *pPrevLink = nHeadEntry;
+    pSlot->m_prevlink->m_next = pSlot->m_next;
+    pSlot->m_prevlink = 0;
+    pSlot->m_next = 0;
+}
+
+template<> void TSHashObject<MappingEntryNode, HASHKEY_STRI>::Destructor() {
+    char* pObject = this->m_key.szString;
+    if (pObject) {
+      Storm::Source::SMem::SMemFree(pObject, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+    }
+
+    TSLink<::MappingEntryNode>* pFullLink = &this->m_linktofull;
+    TSLink<::MappingEntryNode>* pPreviousLink = pFullLink->m_prevlink;
+    if (pPreviousLink) {
+      TSLink<::MappingEntryNode>** pBackLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pFullLink, -1);
+      *pBackLink = pPreviousLink;
+      pFullLink->m_prevlink->m_next = pFullLink->m_next;
+      pFullLink->m_prevlink = 0;
+      pFullLink->m_next = 0;
+    }
+
+    TSLink<::MappingEntryNode>* pSlotLink = &this->m_linktoslot;
+    pPreviousLink = pSlotLink->m_prevlink;
+    if (!pPreviousLink) {
+      return;
+    }
+
+    TSLink<::MappingEntryNode>** pBackLink2 = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pSlotLink, -1);
+    *pBackLink2 = pPreviousLink;
+    pSlotLink->m_prevlink->m_next = pSlotLink->m_next;
+    pSlotLink->m_prevlink = 0;
+    pSlotLink->m_next = 0;
+}
+
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Next(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->tFullList.m_linkoffset) - offsetof(::MappingEntryNode, m_linktoslot)) : &this->tFullList.m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::MappingEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::CopyConstructor(TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
+    TSLink<::MappingEntryNode>* pSentinelHead = &this->m_terminator;
+    pSentinelHead->m_prevlink = 0;
+    pSentinelHead->m_next = 0;
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    pSentinelHead->m_prevlink = pSentinelHead;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
+    return this;
+}
+
+
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace MappingEntryNode {
+
+// @sourcefile .\Chat\Ignorelist.cpp
+void __fastcall Destructor(::MappingEntryNode * pThis, int) {
+    if (pThis->szMappedValue) {
+      Storm::Source::SMem::SMemFree(pThis->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x11, 0);
+    }
+
+    pThis->Destructor();
+}
+
+// @sourcefile .\Chat\Ignorelist.cpp
+::MappingEntryNode * __fastcall ScalarDeletingDestructor(::MappingEntryNode * pThis, int, uint32_t dwFlags) {
+    if (pThis->szMappedValue) {
+      Storm::Source::SMem::SMemFree(pThis->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x11, 0);
+    }
+
+    pThis->Destructor();
+    if (dwFlags & 1) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
+}
+
+::MappingEntryNode * __fastcall Constructor(::MappingEntryNode * pThis, int, char * szMappedValue) {
+    pThis->m_linktoslot.m_prevlink = 0;
+    pThis->m_linktoslot.m_next = 0;
+    pThis->m_linktofull.m_prevlink = 0;
+    pThis->m_linktofull.m_next = 0;
+    pThis->m_key.szString = 0;
+    pThis->szMappedValue = szMappedValue;
+    return pThis;
+}
+
+}}}} // namespace D2Common::Chat::Ignorelist::MappingEntryNode
+
+
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace StringEntryNode {
+
+::StringEntryNode * __fastcall ScalarDeletingDestructor(::StringEntryNode * pThis, int, uint32_t dwFlags) {
+    pThis->Destructor();
+    if (dwFlags & 1 && pThis) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
+}
+
+}}}} // namespace D2Common::Chat::Ignorelist::StringEntryNode
+
+
+template<> uint32_t TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < 0x15) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 0x15;
+      nCount = 0x15;
+    }
+
+    return nCount;
+}
+
+template<> uint32_t TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < 0x15) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 0x15;
+      nCount = 0x15;
+    }
+
+    return nCount;
+}
+
+// 1.14d mac: 00199d26 TSExplicitList<StringEntryNode, -572662307>::UnlinkAll
+template<> __declspec(noinline) inline void TSExplicitList<StringEntryNode, -572662307>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)(this->m_linkoffset + nNode);
+      TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+// 1.14d mac: 001995f6 TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll
+template<> inline void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      TSLink<::MappingEntryNode>* pLink = (TSLink<::MappingEntryNode>*)(this->m_linkoffset + nNode);
+      TSLink<::MappingEntryNode>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::MappingEntryNode>** ppNextBack = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
 
 
 #ifndef RECON_FPTD_pfnEHHandlerRoutine
@@ -62,10 +727,7 @@ void __stdcall IGNORELIST_Initialize_Unref_0060ac50() {
 
 // 1.14d mac: 00197904
 void __stdcall IGNORELIST_Shutdown() {
-    if (gpIgnoreList) {
-      vc8_thiscall(gpIgnoreList->_vfptr->ScalarDeletingDestructor)(gpIgnoreList, 1);
-    }
-
+    delete gpIgnoreList;
     gpIgnoreList = 0;
 }
 
@@ -138,7 +800,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Delet
     TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->tFullList.m_linkoffset) : &this->tFullList.m_terminator;
     ::StringEntryNode* pNextNode = (::StringEntryNode*)(pLink->m_next <= 0 ? 0 : pLink->m_next);
     this->Unlink(pNode);
-    vc8_thiscall(this->pVtable->InternalDelete)(this, pNode);
+    this->InternalDelete(pNode);
     return pNextNode;
 }
 
@@ -179,7 +841,7 @@ template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKE
             pLink->m_next = 0;
           }
         } else {
-          vc8_thiscall(this->pVtable->InternalDelete)(this, pNode);
+          this->InternalDelete(pNode);
         }
       }
     }
@@ -480,14 +1142,12 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<Strin
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // 1.14d mac: 00198a88
-void __fastcall ClearAccountMappings(::IgnoreList * pThis, int) {
-    pThis->tAccountMappings.InternalClear(0);
+void IgnoreList::ClearAccountMappings() {
+    this->tAccountMappings.InternalClear(0);
 }
 
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
     char* pszText = szKey;
@@ -530,7 +1190,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(u
     return pEntry;
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
+template<> __declspec(noinline) inline TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::~TSGrowableArray() {
     TSExplicitList<::StringEntryNode, -572662307>* pBucket;
     TSLink<::StringEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
@@ -677,11 +1337,10 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<Mappi
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // 1.14d mac: 00198aaa
-int32_t __fastcall GetMappedValue(::IgnoreList * pThis, int, char * szKey, char * szOut, int32_t nOutSize) {
-    ::MappingEntryNode* pEntry = pThis->tAccountMappings.Ptr(szKey);
+int32_t IgnoreList::GetMappedValue(char * szKey, char * szOut, int32_t nOutSize) {
+    ::MappingEntryNode* pEntry = this->tAccountMappings.Ptr(szKey);
     if (pEntry) {
       Storm::Source::SSTR::SStrCopy(szOut, pEntry->szMappedValue, nOutSize);
       return 1;
@@ -690,7 +1349,6 @@ int32_t __fastcall GetMappedValue(::IgnoreList * pThis, int, char * szKey, char 
     return 0;
 }
 
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
     char* pszText = szKey;
@@ -715,10 +1373,10 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(c
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
 // JMP thunk
 void __fastcall thunk_Destructor(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * pThis, int) {
-    pThis->Destructor();
+    pThis->~TSGrowableArray();
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
+template<> __declspec(noinline) inline TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::~TSGrowableArray() {
     TSExplicitList<::MappingEntryNode, -572662307>* pBucket;
     TSLink<::MappingEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
@@ -828,23 +1486,22 @@ template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::R
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // 1.14d mac: 00198250
-int32_t __fastcall RemoveByPattern(::IgnoreList * pThis, int, char * szPattern) {
+int32_t IgnoreList::RemoveByPattern(char * szPattern) {
     int _bIsEnabled;
     bool bIsEnabled;
     if (szPattern && *szPattern != '\0') {
       ::StringEntryNode* pEntry;
-      _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
         char szParsed[256] = "";
-        vc8_thiscall(IGNORELIST_ParsePattern)(pThis, szPattern, szParsed, 0x100);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern)(this, szPattern, szParsed, 0x100);
         if (szParsed[0] != '\0') {
-          pEntry = pThis->tIgnoredPatterns.Ptr(szParsed);
+          pEntry = this->tIgnoredPatterns.Ptr(szParsed);
           if (pEntry) {
-            pThis->tIgnoredPatterns.Unlink(pEntry);
-            vc8_thiscall(IgnoreList::SaveToFile)(pThis);
+            this->tIgnoredPatterns.Unlink(pEntry);
+            vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::SaveToFile)(this);
             return 1;
           }
         }
@@ -854,21 +1511,22 @@ int32_t __fastcall RemoveByPattern(::IgnoreList * pThis, int, char * szPattern) 
     return 0;
 }
 
+
 // 1.14d mac: 001988d2
-int32_t __fastcall RemoveByAccountName(::IgnoreList * pThis, int, char * szAccountName) {
+int32_t IgnoreList::RemoveByAccountName(char * szAccountName) {
     int _bIsEnabled;
     bool bIsEnabled;
     if (!(szAccountName && *szAccountName != '\0')) {
       return 0;
     }
 
-    _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+    _bIsEnabled = this->GetPersistentSetting();
     if (_bIsEnabled) {
       ::StringEntryNode* pEntry;
-      pEntry = pThis->tIgnoredAccounts.Ptr(szAccountName);
+      pEntry = this->tIgnoredAccounts.Ptr(szAccountName);
       if (pEntry) {
-        pThis->tIgnoredAccounts.Unlink(pEntry);
-        vc8_thiscall(IgnoreList::SaveToFile)(pThis);
+        this->tIgnoredAccounts.Unlink(pEntry);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::SaveToFile)(this);
         return 1;
       }
 
@@ -878,9 +1536,10 @@ int32_t __fastcall RemoveByAccountName(::IgnoreList * pThis, int, char * szAccou
     return 0;
 }
 
+
 // Returns whether the account name is on the ignore list. It tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped every return value and callers tested an unassigned local.
 // 1.14d mac: 0019892c
-int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szAccountName) {
+int32_t IgnoreList::CheckAccountNameIgnored(char * szAccountName) {
     int _bIsEnabled;
     bool bIsEnabled;
     ::StringEntryNode* pCurEntry;
@@ -889,13 +1548,13 @@ int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szA
     intptr_t nFirstLink;
     if (szAccountName && *szAccountName != '\0') {
       char* pcMatch;
-      _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
-        pCurEntry = pThis->tIgnoredAccounts.Ptr(szAccountName);
+        pCurEntry = this->tIgnoredAccounts.Ptr(szAccountName);
         if (!pCurEntry) {
           Storm::Source::SSTR::SStrCopy(szAccountLower, szAccountName, 0x7fffffff);
           Storm::Source::SSTR::SStrLower(szAccountLower);
-          nFirstLink = pThis->tIgnoredAccounts.tFullList.m_terminator.m_next;
+          nFirstLink = this->tIgnoredAccounts.tFullList.m_terminator.m_next;
           pCurEntry = (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
           while (true) {
             if ((intptr_t)pCurEntry <= 0) {
@@ -909,7 +1568,7 @@ int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szA
               break;
             }
 
-            pCurEntry = pThis->tIgnoredAccounts.Next(pCurEntry);
+            pCurEntry = this->tIgnoredAccounts.Next(pCurEntry);
           }
         }
 
@@ -920,6 +1579,9 @@ int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szA
     return 0;
 }
 
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
+
+
 int32_t __fastcall CheckCharNameIgnored(::IgnoreList * pThis, int, char * szCharName) {
     int _bIsEnabled;
     bool bIsEnabled;
@@ -927,7 +1589,7 @@ int32_t __fastcall CheckCharNameIgnored(::IgnoreList * pThis, int, char * szChar
       return 0;
     }
 
-    _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+    _bIsEnabled = pThis->GetPersistentSetting();
     if (_bIsEnabled) {
       ::StringEntryNode* pEntry;
       pEntry = pThis->tIgnoredPatterns.Ptr(szCharName);
@@ -939,27 +1601,8 @@ int32_t __fastcall CheckCharNameIgnored(::IgnoreList * pThis, int, char * szChar
 
 }}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
-template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destructor() {
-    pfnEHHandlerRoutine pExHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca326;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    this->pVtable = (TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::vftable;
-    int32_t nExState = 1;
+template<> __declspec(noinline) inline TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable() {
     this->InternalClear(1);
-    this->tSlotListArray.Destructor();
-    this->tFullList.UnlinkAll();
-    TSLink<::StringEntryNode>* pHead = this->tFullList.m_terminator.m_prevlink;
-    TSLink<::StringEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    if (pHead) {
-      TSLink<::StringEntryNode>** pListHead;
-      pListHead = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1);
-      *pListHead = pHead;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    ExceptionList = pExSave;
 }
 
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -983,7 +1626,7 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewN
 }
 
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
-template<> ::StringEntryNode * __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int, TSExplicitList<::StringEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::StringEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
     ::StringEntryNode* pAlloc = (::StringEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(StringEntryNode), D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, dwFlags | 8);
     ::StringEntryNode* pNewEntry;
     if (pAlloc) {
@@ -1015,13 +1658,13 @@ template<> ::StringEntryNode * __fastcall TSHashTable<StringEntryNode, HASHKEY_S
 }
 
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int, ::StringEntryNode * pNode) {
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(::StringEntryNode * pNode) {
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, 0);
 }
 
 template<> TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
-    this->Destructor();
+    this->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }
@@ -1030,38 +1673,28 @@ template<> TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * TSGrow
 }
 
 template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Clear() {
-    this->Destructor();
+    this->~TSGrowableArray();
     this->m_alloc = 0;
     this->m_count = 0;
     this->m_data = 0;
 }
 
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::Destroy (STORM.H)
-template<> void __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int) {
-    pThis->InternalClear(1);
-    pThis->nFullnessIndicator = 0;
-    pThis->nSlotMask = 0;
-    TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>* pArray = &pThis->tSlotListArray;
-    pArray->Destructor();
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy() {
+    this->InternalClear(1);
+    this->nFullnessIndicator = 0;
+    this->nSlotMask = 0;
+    TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>* pArray = &this->tSlotListArray;
+    pArray->~TSGrowableArray();
     pArray->m_alloc = 0;
     pArray->m_count = 0;
     pArray->m_data = 0;
 }
 
-// @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI> scalar deleting destructor (STORM.H)
-template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int, uint32_t dwFlags) {
-    pThis->Destructor();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
-
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> that no member owns
 // JMP thunk
 void __fastcall thunk_Destructor(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * pThis, int) {
-    pThis->Destructor();
+    pThis->~TSGrowableArray();
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
@@ -1253,35 +1886,34 @@ template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-
 // Returns whether the player name is on the ignore list. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped it.
 // 1.14d mac: 001984e8
-int32_t __fastcall CheckIgnored(::IgnoreList * pThis, int, char * szPlayerName) {
+int32_t IgnoreList::CheckIgnored(char * szPlayerName) {
     int32_t _bIsEnabled;
     bool bIsEnabled;
     bool bFound;
     if (!(!szPlayerName || *szPlayerName == '\0')) {
-      _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
         char szSuffix[256] = "";
         char szPrefix[256] = "";
-        vc8_thiscall(IGNORELIST_ExtractPrefix)(pThis, szPlayerName, szPrefix, 0x100);
-        vc8_thiscall(pThis->_vfptr->GetMappedValue)(pThis, szPrefix, szSuffix, 0x100);
+
+        vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ExtractPrefix)(this, szPlayerName, szPrefix, 0x100);
+        this->GetMappedValue(szPrefix, szSuffix, 0x100);
         if (szSuffix[0] == '\0') {
-          vc8_thiscall(IGNORELIST_ExtractSuffix)(pThis, szPlayerName, szSuffix, 0x100);
+          vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ExtractSuffix)(this, szPlayerName, szSuffix, 0x100);
           if (szSuffix[0] != '\0') {
             goto check_alternate_name;
           }
         } else {
           check_alternate_name:
-          _bIsEnabled = vc8_thiscall(CheckCharNameIgnored)(pThis, szSuffix);
+          _bIsEnabled = vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored)(this, szSuffix);
           if (_bIsEnabled) {
             return 1;
           }
         }
         if (szPrefix[0] != '\0') {
-          _bIsEnabled = vc8_thiscall(CheckCharNameIgnored)(pThis, szPrefix);
+          _bIsEnabled = vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored)(this, szPrefix);
           if (_bIsEnabled) {
             return 1;
           }
@@ -1292,20 +1924,10 @@ int32_t __fastcall CheckIgnored(::IgnoreList * pThis, int, char * szPlayerName) 
     return 0;
 }
 
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
-template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* TSHashTable<StringEntryNode, HASHKEY_STRI>::Constructor() {
-    this->pVtable = (TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::vftable;
+template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::TSHashTable() {
     TSExplicitList<::StringEntryNode, -572662307>* pBucketEntry = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::StringEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    pBucketEntry->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    TSLink<::StringEntryNode>* pTVar1;
     this->nFullnessIndicator = 0;
     if (pBucketEntry->m_linkoffset != (int)offsetof(::StringEntryNode, m_linktofull)) {
       pBucketEntry->UnlinkAll();
@@ -1330,31 +1952,10 @@ template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* TSHashTable<StringEnt
 
       nBucketIter++;
     } while (nBucketIter <= this->nSlotMask);
-
-    return this;
 }
 
-template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destructor() {
-    pfnEHHandlerRoutine pExHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca366;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    this->pVtable = (TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::vftable;
-    int32_t nExState = 1;
+template<> __declspec(noinline) inline TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable() {
     this->InternalClear(1);
-    this->tSlotListArray.Destructor();
-    this->tFullList.UnlinkAll();
-    TSLink<::MappingEntryNode>* pHead = this->tFullList.m_terminator.m_prevlink;
-    TSLink<::MappingEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    if (pHead) {
-      TSLink<::MappingEntryNode>** pListHead;
-      pListHead = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTVar1, -1);
-      *pListHead = pHead;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    ExceptionList = pExSave;
 }
 
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -1380,7 +1981,7 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Ne
 
 // @sourcefile .\Chat\Ignorelist.cpp
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int, ::MappingEntryNode * pNode) {
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(::MappingEntryNode * pNode) {
     if (pNode->szMappedValue) {
       Storm::Source::SMem::SMemFree(pNode->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x11, 0);
     }
@@ -1390,7 +1991,7 @@ template<> void __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::Internal
 }
 
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
-template<> ::MappingEntryNode * __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int, TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
     TSLink<::MappingEntryNode>* pBucketHead;
     ::MappingEntryNode* pNode = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, dwFlags | 8);
     if (pNode) {
@@ -1436,7 +2037,7 @@ template<> ::MappingEntryNode * __fastcall TSHashTable<MappingEntryNode, HASHKEY
 }
 
 template<> TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
-    this->Destructor();
+    this->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }
@@ -1445,32 +2046,22 @@ template<> TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * TSGro
 }
 
 template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Clear() {
-    this->Destructor();
+    this->~TSGrowableArray();
     this->m_alloc = 0;
     this->m_count = 0;
     this->m_data = 0;
 }
 
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::Destroy (STORM.H)
-template<> void __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int) {
-    pThis->InternalClear(1);
-    pThis->nFullnessIndicator = 0;
-    pThis->nSlotMask = 0;
-    TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>* pArray = &pThis->tSlotListArray;
-    pArray->Destructor();
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy() {
+    this->InternalClear(1);
+    this->nFullnessIndicator = 0;
+    this->nSlotMask = 0;
+    TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>* pArray = &this->tSlotListArray;
+    pArray->~TSGrowableArray();
     pArray->m_alloc = 0;
     pArray->m_count = 0;
     pArray->m_data = 0;
-}
-
-// @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI> scalar deleting destructor (STORM.H)
-template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int, uint32_t dwFlags) {
-    pThis->Destructor();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> that no member owns
@@ -1639,66 +2230,14 @@ template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKE
 }
 
 
-// IgnoreList as the class it is: ChatIgnoreList's interface, then three TSHashTable members with
-// real constructors and destructors. The members are destroyed after the body and in reverse, so VC8
-// gives the constructor and destructor the C++ EH frames the original has. The interface is a
-// vtable pointer the derived constructor hands its base, so it is stored before the members are
-// built, as the compiler stores a real vfptr. Same layout as ::IgnoreList, which the rest of the
-// game uses.
-template<class T>
-struct IgnoreHashTable : TSHashTable<T, HASHKEY_STRI> {
-    IgnoreHashTable() {
-      this->Constructor();
-    }
-
-    ~IgnoreHashTable() {
-      this->Destructor();
-    }
-};
-
-struct ChatIgnoreListBase {
-    IgnoreListVtable* _vfptr;
-
-    explicit ChatIgnoreListBase(void** ppVtable) {
-      _vfptr = (IgnoreListVtable*)(void*)ppVtable;
-    }
-
-    ~ChatIgnoreListBase() {
-      _vfptr = (IgnoreListVtable*)(void*)D2Common::Chat::Ignorelist::ChatIgnoreList::vftable;
-    }
-};
-
-struct IgnoreListImpl : ChatIgnoreListBase {
-    IgnoreHashTable<::StringEntryNode> tIgnoredPatterns;
-    IgnoreHashTable<::StringEntryNode> tIgnoredAccounts;
-    IgnoreHashTable<::MappingEntryNode> tAccountMappings;
-    FILE* pAppendFile;
-    char szIgnoreFilePath[260];
-    int32_t nPersistentIgnore;
-
-    IgnoreListImpl();
-    ~IgnoreListImpl();
-};
-static_assert(sizeof(void*) != 4 || sizeof(IgnoreListImpl) == sizeof(::IgnoreList), "IgnoreListImpl is ::IgnoreList");
-
-IgnoreListImpl::~IgnoreListImpl() {
-    _vfptr = (IgnoreListVtable*)(void*)D2Common::Chat::Ignorelist::IgnoreList::vftable;
+IgnoreList::~IgnoreList() {
     tIgnoredPatterns.InternalClear(0);
     tAccountMappings.InternalClear(0);
 }
 
-template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* TSHashTable<MappingEntryNode, HASHKEY_STRI>::Constructor() {
-    this->pVtable = (TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::vftable;
+template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::TSHashTable() {
     TSExplicitList<::MappingEntryNode, -572662307>* pBucketNode = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::MappingEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    pBucketNode->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    TSLink<::MappingEntryNode>* pTVar1;
     this->nFullnessIndicator = 0;
     if (pBucketNode->m_linkoffset != (int)offsetof(::MappingEntryNode, m_linktofull)) {
       pBucketNode->UnlinkAll();
@@ -1723,8 +2262,6 @@ template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* TSHashTable<MappingE
 
       nBucketIter++;
     } while (nBucketIter <= this->nSlotMask);
-
-    return this;
 }
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -1736,7 +2273,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(u
     }
 
     TSExplicitList<::StringEntryNode, -572662307>* pSlotList = this->tSlotListArray.m_data + nBucketIdx; // steer-ok: the original computes the slot list argument before loading nExtraBytes and dwFlags (TSHashTable::New argument order)
-    ::StringEntryNode* pEntry = vc8_thiscall(this->pVtable->InternalNew)(this, pSlotList, nExtraBytes, dwFlags);
+    ::StringEntryNode* pEntry = this->InternalNew(pSlotList, nExtraBytes, dwFlags);
     if (pEntry) {
       pListNode = (TSLink<::StringEntryNode>*)((intptr_t)&pEntry->m_hashval + this->tFullList.m_linkoffset);
     } else {
@@ -1811,19 +2348,6 @@ template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HAS
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-
-::IgnoreList * __fastcall ScalarDeletingDestructor(::IgnoreList * pThis, int, uint32_t nFlags) {
-    ((IgnoreListImpl*)pThis)->~IgnoreListImpl();
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
-
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
-
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
     char* pszText = szKey;
     uint32_t nSehState = -1;
@@ -1855,7 +2379,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
     }
 
     TSExplicitList<::MappingEntryNode, -572662307>* pSlotList = this->tSlotListArray.m_data + nBucketIdx; // steer-ok: the original computes the slot list argument before loading nExtraBytes and dwFlags (TSHashTable::New argument order)
-    ::MappingEntryNode* pEntry = vc8_thiscall(this->pVtable->InternalNew)(this, pSlotList, nExtraBytes, dwFlags);
+    ::MappingEntryNode* pEntry = this->InternalNew(pSlotList, nExtraBytes, dwFlags);
     if (pEntry) {
       pListNode = (TSLink<::MappingEntryNode>*)((intptr_t)&pEntry->m_hashval + this->tFullList.m_linkoffset);
     } else {
@@ -1868,6 +2392,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
       intptr_t nUnlinkedNext = pListNode->m_next;
       pBackLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pListNode, -1);
       *pBackLink = pTVar1;
+
       pListNode->m_prevlink->m_next = pListNode->m_next;
       pListNode->m_prevlink = 0;
       pListNode->m_next = 0;
@@ -1890,23 +2415,21 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-
 // Adds a name pattern to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
 // 1.14d mac: 00197ebc
-int32_t __fastcall AddByPattern(::IgnoreList * pThis, int, char * szPattern) {
+int32_t IgnoreList::AddByPattern(char * szPattern) {
     ::StringEntryNode* pExistingEntry;
     if (szPattern && *szPattern != '\0') {
       int32_t bCanAdd;
-      bCanAdd = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      bCanAdd = this->GetPersistentSetting();
       if (bCanAdd) {
         char szParsedPattern[256] = "";
-        vc8_thiscall(IGNORELIST_ParsePattern)(pThis, szPattern, szParsedPattern, 0x100);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern)(this, szPattern, szParsedPattern, 0x100);
         if (szParsedPattern[0] != '\0') {
-          pExistingEntry = pThis->tIgnoredPatterns.Ptr(szParsedPattern);
+          pExistingEntry = this->tIgnoredPatterns.Ptr(szParsedPattern);
           if (!pExistingEntry) {
-            pThis->tIgnoredPatterns.New(szParsedPattern, 0, 0);
-            vc8_thiscall(AppendLineToFile)(pThis, szParsedPattern);
+            this->tIgnoredPatterns.New(szParsedPattern, 0, 0);
+            vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile)(this, szParsedPattern);
           }
 
           return 1;
@@ -1917,23 +2440,25 @@ int32_t __fastcall AddByPattern(::IgnoreList * pThis, int, char * szPattern) {
     return 0;
 }
 
+
 // Adds an account name to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
 // 1.14d mac: 00198768
-int32_t __fastcall AddByAccountName(::IgnoreList * pThis, int, char * szAccountName) {
+int32_t IgnoreList::AddByAccountName(char * szAccountName) {
     ::StringEntryNode* pExistingEntry;
     char cIgnorePrefix[256];
     if (szAccountName && *szAccountName != '\0') {
       int32_t bCanAdd;
-      bCanAdd = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      bCanAdd = this->GetPersistentSetting();
       if (bCanAdd && *szAccountName != '\0') {
-        pExistingEntry = pThis->tIgnoredAccounts.Ptr(szAccountName);
+        pExistingEntry = this->tIgnoredAccounts.Ptr(szAccountName);
         if (!pExistingEntry) {
-          pThis->tIgnoredAccounts.New(szAccountName, 0, 0);
+          this->tIgnoredAccounts.New(szAccountName, 0, 0);
           memset(cIgnorePrefix + 1, 0, sizeof(cIgnorePrefix) - sizeof(cIgnorePrefix[0]));
           cIgnorePrefix[0] = '!';
           Storm::Source::SSTR::SStrPack(cIgnorePrefix, szAccountName, 0x100);
-          vc8_thiscall(AppendLineToFile)(pThis, cIgnorePrefix);
+          vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile)(this, cIgnorePrefix);
         }
+
 
         return 1;
       }
@@ -1941,6 +2466,9 @@ int32_t __fastcall AddByAccountName(::IgnoreList * pThis, int, char * szAccountN
 
     return 0;
 }
+
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
+
 
 // 1.14d mac: 00197bdc
 void __fastcall LoadFromFile(::IgnoreList * pThis, int) {
@@ -2007,7 +2535,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
 }
 
 
-IgnoreListImpl::IgnoreListImpl() : ChatIgnoreListBase(D2Common::Chat::Ignorelist::IgnoreList::vftable) {
+IgnoreList::IgnoreList() {
     char szExePath[260];
     pAppendFile = 0;
     nPersistentIgnore = 1;
@@ -2023,14 +2551,13 @@ IgnoreListImpl::IgnoreListImpl() : ChatIgnoreListBase(D2Common::Chat::Ignorelist
     int32_t nPersistent = 1;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Persistent Ignore", 0, &nPersistent);
     nPersistentIgnore = nPersistent;
-    vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile)((::IgnoreList*)this);
+    vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile)(this);
 }
 
-namespace D2Common { namespace Chat { namespace Ignorelist {
 
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 00198af0
-BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32_t nRawLen) {
+BOOL IgnoreList::AddAccountMapping(char * szRaw, int32_t nRawLen) {
     int32_t bIsOnline;
     ::MappingEntryNode* pNameEntry;
     char* pszPatternDup;
@@ -2040,7 +2567,7 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
     char szCharName[256];
     char szAccountName[256];
     if (szRaw && *szRaw != '\0') {
-      bIsOnline = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      bIsOnline = this->GetPersistentSetting();
       if (bIsOnline) {
         Storm::Source::SMem::SMemZero(szCharName, sizeof(szCharName));
         Storm::Source::SMem::SMemZero(szAccountName, sizeof(szAccountName));
@@ -2058,9 +2585,9 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
           }
         }
         if (szAccountName[0] != '\0' && szCharName[0] != '\0') {
-          pNameEntry = pThis->tAccountMappings.Ptr(szAccountName);
+          pNameEntry = this->tAccountMappings.Ptr(szAccountName);
           if (!pNameEntry) {
-            pNameEntry = pThis->tAccountMappings.New(szAccountName, 0, 0);
+            pNameEntry = this->tAccountMappings.New(szAccountName, 0, 0);
           }
           if (pNameEntry->szMappedValue) {
             Storm::Source::SMem::SMemFree(pNameEntry->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x142, 0);
@@ -2080,17 +2607,13 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
     return FALSE;
 }
 
-
-
-
-
-
+namespace D2Common { namespace Chat { namespace Ignorelist {
 
 
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 0019784c
 void __stdcall MISC_InitIgnorelist() {
-    gpIgnoreList = (::IgnoreList*)new (Storm::Source::SMem::SMemAlloc(sizeof(IgnoreListImpl), ".\\Chat\\Ignorelist.cpp", 0x41, 0)) IgnoreListImpl;
+    gpIgnoreList = ::new (Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x41, 0)) ::IgnoreList;
 }
 
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null
@@ -2102,7 +2625,7 @@ void __stdcall MISC_InitIgnorelist() {
 // 1.14d mac: 001978a3
 ::IgnoreList * __stdcall MISC_GetIgnorelist() {
     if (!gpIgnoreList) {
-      gpIgnoreList = (::IgnoreList*)new (Storm::Source::SMem::SMemAlloc(sizeof(IgnoreListImpl), ".\\Chat\\Ignorelist.cpp", 0x48, 0)) IgnoreListImpl;
+      gpIgnoreList = ::new (Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x48, 0)) ::IgnoreList;
     }
 
     return gpIgnoreList;
@@ -2122,3 +2645,10 @@ void __stdcall IGNORELIST_Initialize_Unref_0063b9c0() {
 }
 
 }}} // namespace D2Common::Chat::Ignorelist
+
+
+
+
+
+
+

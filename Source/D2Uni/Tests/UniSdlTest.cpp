@@ -65,9 +65,21 @@ void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, in
 }
 } // namespace Fog::Src::ErrorManager
 
+// CelCmp's cel-list cache (gCelCmpCacheHandler) is built and torn down by its static
+// constructor and destructor; the tested paths never use it, so its base class's
+// constructor and destructor leave it as the zeroed storage it starts as.
+extern "C" void UniTestCacheTableCtor(void * pThis) __asm__("__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EEC2Ev");
+extern "C" void UniTestCacheTableCtor(void * pThis) {
+    (void)pThis;
+}
+extern "C" void UniTestCacheTableDtor(void * pThis) __asm__("__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EED2Ev");
+extern "C" void UniTestCacheTableDtor(void * pThis) {
+    (void)pThis;
+}
+
 // ---- the rest of what CelCmp, FastCmp and D2Uni reference: never reached by the tested paths ----
 // Named by their linker symbols, so the test links whole (a symbol left to dynamic lookup that is
-// taken by address fails at load). The four data symbols are zeroed storage.
+// taken by address fails at load). The two data symbols are zeroed storage.
 
 [[noreturn]] static void Unreached(const char * szSymbol) {
     fprintf(stderr, "unreached: %s\n", szSymbol);
@@ -85,8 +97,11 @@ void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, in
 
 UNI_TEST_UNREACHED(UniTestUnreached0, "__ZN11TSHashTableI7CELLIST12HASHKEY_NONEE3PtrEjPS1_")
 UNI_TEST_UNREACHED(UniTestUnreached1, "__ZN11TSHashTableI7CELLIST12HASHKEY_NONEE6UnlinkEPS0_")
-UNI_TEST_UNREACHED(UniTestUnreached2, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE10DestructorEv")
-UNI_TEST_UNREACHED(UniTestUnreached3, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE11ConstructorEv")
+UNI_TEST_UNREACHED(UniTestUnreached2, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE11InternalNewEP14TSExplicitListIS0_Lin572662307EEjj")
+UNI_TEST_UNREACHED(UniTestUnreached3, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE14InternalDeleteEPS0_")
+UNI_TEST_UNREACHED(UniTestUnreached35, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE7DestroyEv")
+UNI_TEST_UNREACHED(UniTestUnreached36, "_SMemAlloc")
+UNI_TEST_UNREACHED(UniTestUnreached37, "_SMemFree")
 UNI_TEST_UNREACHED(UniTestUnreached4, "__ZN3Fog6Memory16FreeClientMemoryEPvPcii")
 UNI_TEST_UNREACHED(UniTestUnreached5, "__ZN3Fog6Memory17AllocClientMemoryEmPcii")
 UNI_TEST_UNREACHED(UniTestUnreached6, "__ZN3Fog6Source5SFile19GetUseDirectCommandEv")
@@ -118,8 +133,6 @@ UNI_TEST_UNREACHED(UniTestUnreached31, "_SmackNextFrame")
 UNI_TEST_UNREACHED(UniTestUnreached32, "_SmackOpen")
 UNI_TEST_UNREACHED(UniTestUnreached33, "_SmackToBuffer")
 UNI_TEST_UNREACHED(UniTestUnreached34, "_SmackWait")
-UNI_TEST_DATA(gUniTestData0, "__ZN17TSExportTableSyncI7CELLISTP10HCELLIST__P16HLOCKEDCELLIST__9CCritSectLi0EE7vftableE")
-UNI_TEST_DATA(gUniTestData1, "__ZN5D2CMP3SRC6CelCmp19gCelCmpCacheHandlerE")
 UNI_TEST_DATA(gUniTestData2, "__ZN5D2CMP3SRC6CelCmp26lpCriticalSection_008f03ccE")
 UNI_TEST_DATA(gUniTestData3, "__ZN5D2CMP3SRC6CelCmp26s___AUTCELENTRY___00741f14E")
 

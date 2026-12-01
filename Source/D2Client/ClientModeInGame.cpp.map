@@ -318,6 +318,37 @@
       "dh": "afa0667c"
     },
     {
+      "name": "`scalar deleting dtor`",
+      "address": "00450550",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00450550"
+        }
+      ],
+      "namespace": "TSHashTable<SGAMEDATA, HASHKEY_NONE>",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "Destructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "TSHashTable<SGAMEDATA, HASHKEY_NONE>",
+        "uint32_t"
+      ],
+      "dh": "35630256",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "StaticInit_gpszDiabloIICaptionCopy",
       "address": "006ca9b0",
       "lines": [
@@ -333,7 +364,7 @@
       "dh": "c32ad462"
     },
     {
-      "name": "QSERVER_InitGlobalGameState",
+      "name": "operator?",
       "address": "006ca9c0",
       "lines": [
         {
@@ -341,7 +372,7 @@
           "address": "006ca9c0"
         }
       ],
-      "namespace": "D2Client::ClientModeInGame",
+      "namespace": "__EgQServerGameState",
       "calledFunctions": [
         "QSERVER_InitGlobalGameState",
         "Constructor",
@@ -350,7 +381,7 @@
       "dh": "7103fd0f"
     },
     {
-      "name": "QSERVER_DestroyGlobalGameState",
+      "name": "operator?",
       "address": "006cb3e0",
       "lines": [
         {
@@ -358,7 +389,7 @@
           "address": "006cb3e0"
         }
       ],
-      "namespace": "D2Client::ClientModeInGame",
+      "namespace": "__FgQServerGameState",
       "calledFunctions": [
         "QSERVER_DestroyGlobalGameState",
         "Destructor"

@@ -4,366 +4,366 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7935 = &GetSaveChecksum; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7936 = &SetSaveChecksum; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7937 = &ITEMMODE_NullSub_Unref_00558990; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7938 = &GetMonsterData; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7939 = &STATSLISTEX_FunctionCallback; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7940 = &SendDropItemPacket; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7941 = static_cast<void (__fastcall *)(D2UnitStrc *, D2ClientStrc *)>(&PacketUpdateForClient); }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7942 = &SERVER_ITEM_SendStackableUsagePackets; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7943 = &Unreferenced_0055bfe0; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7944 = &ITEMMODE_GetItemSkillId; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7945 = &ITEMMODE_UpdateBookSkillQuantity; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7946 = &ITEMMODE_UpdateItemSkill; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7947 = &ITEMMODE_ApplyItemToOwner; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7948 = &ITEMMODE_AddStatsList; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7949 = &ITEMMODE_AddStatsList_ForMercSwap; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7950 = &ITEMMODE_GetEquippedWeapons; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7951 = &ITEMMODE_IsSkillUsableCheck; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7952 = &ITEMMODE_ResetSkillToDefault; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7953 = &ITEMMODE_CanUseSkillWithWeapon; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7954 = &ITEMMODE_ValidateWeaponSkills; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7955 = &ITEMMODE_RemoveItemStates; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7956 = &ITEMMODE_UnequipItemStats; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7957 = &PickingGold; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7958 = &ITEMMODE_GetItemPageForUnit; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7959 = &ITEMMODE_CheckQuestItemCodePair; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7960 = &ITEMMODE_CheckDuplicateQuestItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7961 = &SERVER_CheckIfPickable; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7962 = &SERVER_PickToCursor; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7963 = &ITEMMODE_AutoStackItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7964 = &ITEMMODE_CheckAutoStack; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7965 = &ITEMMODE_GetItemTypeFlags; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7966 = &ITEMMODE_CheckItemTypeConflict; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7967 = &ITEMMODE_FindBestBodyLocForItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7968 = &ITEMMODE_NullSub_Unref_0055d920; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7969 = &ITEMMODE_ReturnOne; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7970 = &ITEMMODE_GetItemGoldValue; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7971 = &ITEMMODE_CheckCanPickup; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7972 = &ITEMMODE_ValidateItemForPlayer; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7973 = &ITEMMODE_RestoreSelectedSkills; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7974 = &ITEMMODE_CheckItemRequirements; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7975 = &Unreferenced_0055db80; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7976 = &ITEMS_RecalcEquippedItemStates; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7977 = &ITEMS_RecalcAndRefreshInventory; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7978 = &ITEMMODE_DeleteItemFromInventory; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7979 = &ITEMMODE_ConsumeItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7980 = &ITEMMODE_GetItemCastSkill; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7981 = &ITEMMODE_DecrementBookSkillQuantity; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7982 = &SpecialItemsBonuses; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7983 = &ITEMMODE_MergeStackableItems; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7984 = &StackItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7985 = &ITEMMODE_InitItemCreateContext; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7986 = &RemoveStackItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7987 = &ITEM_TryPlaceInBelt; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7988 = &SERVER_BeltSwapItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7989 = &ITEMMODE_RemoveInventoryItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7990 = &ITEMMODE_SortBeltColumn; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7991 = &ITEMMODE_RemoveItemIfOnCursor; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7992 = &ITEM_InsertScrollIntoBook; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7993 = &ITEMMODE_NullSub; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7994 = &ITEMMODE_RemoveExpiredStatLists; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7995 = &ITEMMODE_ConsumeKey; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7996 = &ITEMMODE_GetAlternateBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7997 = &ITEMMODE_CanEquipOnBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7998 = &ITEMMODE_ResolveEquipConflict; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7999 = &ITEMMODE_ReturnZero3; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8000 = &ITEMMODE_RecalcAllEquippedStats; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8001 = &ITEMMODE_HasSocketedItems; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8002 = &ITEMMODE_GetSocketCount; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8003 = &ITEMMODE_FindBookWithSpaceForScroll; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8004 = &ITEMMODE_AddItemQuantity; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8005 = &ITEMMODE_HandleItemDurability; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8006 = &ITEMMODE_BreakItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8007 = &ITEMMODE_ProcessItemFlags; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8008 = &ITEMMODE_ResetBookScrollSkillQuantity; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8009 = &ITEMMODE_RebuildBookScrollSkillQuantities; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8010 = &ITEMMODE_PutItemOnCursor; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8011 = &ITEMMODE_HandleItemPickup; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8012 = &ITEMMODE_RemoveEquippedItemsAndStats; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8013 = &UpdatePlayerItemState; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8014 = &ITEMMODE_SetItemIdentified; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8015 = &ITEMMODE_ApplyItemStats; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8016 = &ITEMMODE_RechargeItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8017 = &ITEMMODE_ValidateInventorySlot; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8018 = &ITEMMODE_CheckInventorySpace; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8019 = &ITEMMODE_PlaceItemInInventoryPage; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8020 = &SERVER_ItemToInventory; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8021 = &SERVER_TakeItemToCursor; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8022 = &SERVER_EquipItemToBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8023 = &ITEMMODE_RemoveItemFromBelt; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8024 = &ITEMMODE_TakeItemFromBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8025 = &SERVER_Swap2HandItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8026 = &ITEMMODE_EquipItemToBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8027 = &ITEMMODE_WeaponSwap; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8028 = &ITEMMODE_ExchangeInventoryItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8029 = &ITEMMODE_ConsumeItemAndRemove; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8030 = &ITEMMODE_UseItemOnItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8031 = &SERVER_BeltTakeItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8032 = &SERVER_UseItemAtCoords; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8033 = &ITEMMODE_IdentifyItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8034 = &PutItemInItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8035 = &ITEMMODE_PlaceItemInCube; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8036 = &ITEMMODE_EquipStoredItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8037 = &ITEMMODE_ReplenishItemStat; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8038 = &ITEMMODE_ReplenishItem; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8039 = &ITEMEVENT_DefaultCallback; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8040 = &ITEMMODE_EquipItemAtBestBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8041 = &ITEMMODE_EquipCorpseItems; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8042 = &ITEMMODE_ProcessCorpsePickup; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8043 = &ITEM_RemoveItemFromCurrentLocation; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8044 = &SERVER_PickToInventory; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8045 = &ITEMMODE_RemoveItemsFromCube; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8046 = &ITEMMODE_RemoveItemsFromCube_HaltTail; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8047 = &SERVER_DropItemFromPlayer; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8048 = &ITEMMODE_EquipItemToSwapBodyLoc; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8049 = &Transmorgify; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8050 = &Unreferenced_005641c0; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8051 = &ITEMMODE_ReturnZero3_Unref_00570690; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8052 = &ITEMMODE_IsSkillUsableCheck_Unref_00580260; }
-namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8053 = &RemoveStackItem_Unref_005e5270; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7895 = &GetSaveChecksum; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7896 = &SetSaveChecksum; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7897 = &ITEMMODE_NullSub_Unref_00558990; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7898 = &GetMonsterData; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7899 = &STATSLISTEX_FunctionCallback; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7900 = &SendDropItemPacket; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7901 = static_cast<void (__fastcall *)(D2UnitStrc *, D2ClientStrc *)>(&PacketUpdateForClient); }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7902 = &SERVER_ITEM_SendStackableUsagePackets; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7903 = &Unreferenced_0055bfe0; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7904 = &ITEMMODE_GetItemSkillId; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7905 = &ITEMMODE_UpdateBookSkillQuantity; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7906 = &ITEMMODE_UpdateItemSkill; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7907 = &ITEMMODE_ApplyItemToOwner; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7908 = &ITEMMODE_AddStatsList; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7909 = &ITEMMODE_AddStatsList_ForMercSwap; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7910 = &ITEMMODE_GetEquippedWeapons; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7911 = &ITEMMODE_IsSkillUsableCheck; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7912 = &ITEMMODE_ResetSkillToDefault; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7913 = &ITEMMODE_CanUseSkillWithWeapon; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7914 = &ITEMMODE_ValidateWeaponSkills; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7915 = &ITEMMODE_RemoveItemStates; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7916 = &ITEMMODE_UnequipItemStats; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7917 = &PickingGold; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7918 = &ITEMMODE_GetItemPageForUnit; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7919 = &ITEMMODE_CheckQuestItemCodePair; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7920 = &ITEMMODE_CheckDuplicateQuestItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7921 = &SERVER_CheckIfPickable; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7922 = &SERVER_PickToCursor; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7923 = &ITEMMODE_AutoStackItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7924 = &ITEMMODE_CheckAutoStack; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7925 = &ITEMMODE_GetItemTypeFlags; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7926 = &ITEMMODE_CheckItemTypeConflict; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7927 = &ITEMMODE_FindBestBodyLocForItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7928 = &ITEMMODE_NullSub_Unref_0055d920; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7929 = &ITEMMODE_ReturnOne; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7930 = &ITEMMODE_GetItemGoldValue; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7931 = &ITEMMODE_CheckCanPickup; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7932 = &ITEMMODE_ValidateItemForPlayer; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7933 = &ITEMMODE_RestoreSelectedSkills; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7934 = &ITEMMODE_CheckItemRequirements; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7935 = &Unreferenced_0055db80; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7936 = &ITEMS_RecalcEquippedItemStates; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7937 = &ITEMS_RecalcAndRefreshInventory; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7938 = &ITEMMODE_DeleteItemFromInventory; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7939 = &ITEMMODE_ConsumeItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7940 = &ITEMMODE_GetItemCastSkill; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7941 = &ITEMMODE_DecrementBookSkillQuantity; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7942 = &SpecialItemsBonuses; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7943 = &ITEMMODE_MergeStackableItems; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7944 = &StackItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7945 = &ITEMMODE_InitItemCreateContext; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7946 = &RemoveStackItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7947 = &ITEM_TryPlaceInBelt; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7948 = &SERVER_BeltSwapItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7949 = &ITEMMODE_RemoveInventoryItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7950 = &ITEMMODE_SortBeltColumn; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7951 = &ITEMMODE_RemoveItemIfOnCursor; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7952 = &ITEM_InsertScrollIntoBook; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7953 = &ITEMMODE_NullSub; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7954 = &ITEMMODE_RemoveExpiredStatLists; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7955 = &ITEMMODE_ConsumeKey; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7956 = &ITEMMODE_GetAlternateBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7957 = &ITEMMODE_CanEquipOnBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7958 = &ITEMMODE_ResolveEquipConflict; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7959 = &ITEMMODE_ReturnZero3; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7960 = &ITEMMODE_RecalcAllEquippedStats; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7961 = &ITEMMODE_HasSocketedItems; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7962 = &ITEMMODE_GetSocketCount; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7963 = &ITEMMODE_FindBookWithSpaceForScroll; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7964 = &ITEMMODE_AddItemQuantity; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7965 = &ITEMMODE_HandleItemDurability; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7966 = &ITEMMODE_BreakItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7967 = &ITEMMODE_ProcessItemFlags; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7968 = &ITEMMODE_ResetBookScrollSkillQuantity; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7969 = &ITEMMODE_RebuildBookScrollSkillQuantities; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7970 = &ITEMMODE_PutItemOnCursor; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7971 = &ITEMMODE_HandleItemPickup; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7972 = &ITEMMODE_RemoveEquippedItemsAndStats; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7973 = &UpdatePlayerItemState; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7974 = &ITEMMODE_SetItemIdentified; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7975 = &ITEMMODE_ApplyItemStats; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7976 = &ITEMMODE_RechargeItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7977 = &ITEMMODE_ValidateInventorySlot; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7978 = &ITEMMODE_CheckInventorySpace; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7979 = &ITEMMODE_PlaceItemInInventoryPage; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7980 = &SERVER_ItemToInventory; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7981 = &SERVER_TakeItemToCursor; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7982 = &SERVER_EquipItemToBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7983 = &ITEMMODE_RemoveItemFromBelt; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7984 = &ITEMMODE_TakeItemFromBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7985 = &SERVER_Swap2HandItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7986 = &ITEMMODE_EquipItemToBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7987 = &ITEMMODE_WeaponSwap; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7988 = &ITEMMODE_ExchangeInventoryItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7989 = &ITEMMODE_ConsumeItemAndRemove; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7990 = &ITEMMODE_UseItemOnItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7991 = &SERVER_BeltTakeItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7992 = &SERVER_UseItemAtCoords; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7993 = &ITEMMODE_IdentifyItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7994 = &PutItemInItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7995 = &ITEMMODE_PlaceItemInCube; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7996 = &ITEMMODE_EquipStoredItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7997 = &ITEMMODE_ReplenishItemStat; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7998 = &ITEMMODE_ReplenishItem; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_7999 = &ITEMEVENT_DefaultCallback; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8000 = &ITEMMODE_EquipItemAtBestBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8001 = &ITEMMODE_EquipCorpseItems; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8002 = &ITEMMODE_ProcessCorpsePickup; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8003 = &ITEM_RemoveItemFromCurrentLocation; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8004 = &SERVER_PickToInventory; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8005 = &ITEMMODE_RemoveItemsFromCube; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8006 = &ITEMMODE_RemoveItemsFromCube_HaltTail; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8007 = &SERVER_DropItemFromPlayer; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8008 = &ITEMMODE_EquipItemToSwapBodyLoc; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8009 = &Transmorgify; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8010 = &Unreferenced_005641c0; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8011 = &ITEMMODE_ReturnZero3_Unref_00570690; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8012 = &ITEMMODE_IsSkillUsableCheck_Unref_00580260; }
+namespace D2Game::ITEMS::ItemMode { constexpr auto d2lua_ov_8013 = &RemoveStackItem_Unref_005e5270; }
 
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.GetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7935, "np");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7936, "vpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_00558990", ::D2Game::ITEMS::ItemMode::d2lua_ov_7937, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.GetMonsterData", ::D2Game::ITEMS::ItemMode::d2lua_ov_7938, "pw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.STATSLISTEX_FunctionCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_7939, "vpwwnnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SendDropItemPacket", ::D2Game::ITEMS::ItemMode::d2lua_ov_7940, "vwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PacketUpdateForClient", ::D2Game::ITEMS::ItemMode::d2lua_ov_7941, "vwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_ITEM_SendStackableUsagePackets", ::D2Game::ITEMS::ItemMode::d2lua_ov_7942, "vwpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_0055bfe0", ::D2Game::ITEMS::ItemMode::d2lua_ov_7943, "vw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemSkillId", ::D2Game::ITEMS::ItemMode::d2lua_ov_7944, "nw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7945, "vnww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7946, "nnww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemToOwner", ::D2Game::ITEMS::ItemMode::d2lua_ov_7947, "vww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList", ::D2Game::ITEMS::ItemMode::d2lua_ov_7948, "vpwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList_ForMercSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7949, "vpwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetEquippedWeapons", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, "vppw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck", ::D2Game::ITEMS::ItemMode::d2lua_ov_7951, "nwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ResetSkillToDefault", ::D2Game::ITEMS::ItemMode::d2lua_ov_7952, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CanUseSkillWithWeapon", ::D2Game::ITEMS::ItemMode::d2lua_ov_7953, "nwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateWeaponSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7954, "vw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7955, "vww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UnequipItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7956, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PickingGold", ::D2Game::ITEMS::ItemMode::d2lua_ov_7957, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemPageForUnit", ::D2Game::ITEMS::ItemMode::d2lua_ov_7958, "vnww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckQuestItemCodePair", ::D2Game::ITEMS::ItemMode::d2lua_ov_7959, "nppnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7960, "nwwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_CheckIfPickable", ::D2Game::ITEMS::ItemMode::d2lua_ov_7961, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_PickToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7962, "vpwnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AutoStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7963, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckAutoStack", ::D2Game::ITEMS::ItemMode::d2lua_ov_7964, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemTypeFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_7965, "vwpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemTypeConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7966, "npp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_FindBestBodyLocForItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7967, "nwwpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_0055d920", ::D2Game::ITEMS::ItemMode::d2lua_ov_7968, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReturnOne", ::D2Game::ITEMS::ItemMode::d2lua_ov_7969, "vwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemGoldValue", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckCanPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_7971, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateItemForPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_7972, "vwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RestoreSelectedSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7973, "vwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemRequirements", ::D2Game::ITEMS::ItemMode::d2lua_ov_7974, "nww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_0055db80", ::D2Game::ITEMS::ItemMode::d2lua_ov_7975, "pw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMS_RecalcEquippedItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7976, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMS_RecalcAndRefreshInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7977, "vpwnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_DeleteItemFromInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7978, "vpwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7979, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemCastSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7980, "nw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_DecrementBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7981, "vnw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SpecialItemsBonuses", ::D2Game::ITEMS::ItemMode::d2lua_ov_7982, "npwnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_MergeStackableItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_7983, "vpwww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.StackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7984, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_InitItemCreateContext", ::D2Game::ITEMS::ItemMode::d2lua_ov_7985, "vnwpp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.RemoveStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7986, "npwnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEM_TryPlaceInBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_7987, "npwnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_BeltSwapItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7988, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7989, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_SortBeltColumn", ::D2Game::ITEMS::ItemMode::d2lua_ov_7990, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemIfOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7991, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEM_InsertScrollIntoBook", ::D2Game::ITEMS::ItemMode::d2lua_ov_7992, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_NullSub", ::D2Game::ITEMS::ItemMode::d2lua_ov_7993, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveExpiredStatLists", ::D2Game::ITEMS::ItemMode::d2lua_ov_7994, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeKey", ::D2Game::ITEMS::ItemMode::d2lua_ov_7995, "npw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetAlternateBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7996, "nn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CanEquipOnBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7997, "wpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ResolveEquipConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7998, "nwwppp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3", ::D2Game::ITEMS::ItemMode::d2lua_ov_7999, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RecalcAllEquippedStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_8000, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_HasSocketedItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_8001, "nwpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetSocketCount", ::D2Game::ITEMS::ItemMode::d2lua_ov_8002, "nww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_FindBookWithSpaceForScroll", ::D2Game::ITEMS::ItemMode::d2lua_ov_8003, "wpwwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddItemQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_8004, "vpwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemDurability", ::D2Game::ITEMS::ItemMode::d2lua_ov_8005, "wnwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_BreakItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8006, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ProcessItemFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_8007, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ResetBookScrollSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_8008, "vww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RebuildBookScrollSkillQuantities", ::D2Game::ITEMS::ItemMode::d2lua_ov_8009, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PutItemOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_8010, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_8011, "nppwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveEquippedItemsAndStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_8012, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.UpdatePlayerItemState", ::D2Game::ITEMS::ItemMode::d2lua_ov_8013, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_SetItemIdentified", ::D2Game::ITEMS::ItemMode::d2lua_ov_8014, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_8015, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8016, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateInventorySlot", ::D2Game::ITEMS::ItemMode::d2lua_ov_8017, "nwpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckInventorySpace", ::D2Game::ITEMS::ItemMode::d2lua_ov_8018, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInInventoryPage", ::D2Game::ITEMS::ItemMode::d2lua_ov_8019, "npnnwwpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_ItemToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_8020, "npnpwnnnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_TakeItemToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_8021, "npwnpnnpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8022, "npwnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemFromBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_8023, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_TakeItemFromBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8024, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_Swap2HandItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8025, "npwnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8026, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_WeaponSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_8027, "npwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ExchangeInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8028, "npwnnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItemAndRemove", ::D2Game::ITEMS::ItemMode::d2lua_ov_8029, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UseItemOnItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8030, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_BeltTakeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8031, "npwnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_UseItemAtCoords", ::D2Game::ITEMS::ItemMode::d2lua_ov_8032, "npwnnnpn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_IdentifyItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8033, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PutItemInItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8034, "npwnnpnnnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_8035, "npwnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipStoredItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8036, "npwnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItemStat", ::D2Game::ITEMS::ItemMode::d2lua_ov_8037, "npwnnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8038, "vpw");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMEVENT_DefaultCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_8039, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemAtBestBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8040, "npwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipCorpseItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_8041, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ProcessCorpsePickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_8042, "npwwwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEM_RemoveItemFromCurrentLocation", ::D2Game::ITEMS::ItemMode::d2lua_ov_8043, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_PickToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_8044, "npwnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_8045, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube_HaltTail", ::D2Game::ITEMS::ItemMode::d2lua_ov_8046, "vn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_DropItemFromPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_8047, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToSwapBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8048, "npwnnnp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Transmorgify", ::D2Game::ITEMS::ItemMode::d2lua_ov_8049, "npww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_005641c0", ::D2Game::ITEMS::ItemMode::d2lua_ov_8050, "vp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3_Unref_00570690", ::D2Game::ITEMS::ItemMode::d2lua_ov_8051, "vpwn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck_Unref_00580260", ::D2Game::ITEMS::ItemMode::d2lua_ov_8052, "nwp");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.RemoveStackItem_Unref_005e5270", ::D2Game::ITEMS::ItemMode::d2lua_ov_8053, "nnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.GetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7895, "np");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7896, "vpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_00558990", ::D2Game::ITEMS::ItemMode::d2lua_ov_7897, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.GetMonsterData", ::D2Game::ITEMS::ItemMode::d2lua_ov_7898, "pw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.STATSLISTEX_FunctionCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_7899, "vpwwnnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SendDropItemPacket", ::D2Game::ITEMS::ItemMode::d2lua_ov_7900, "vwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PacketUpdateForClient", ::D2Game::ITEMS::ItemMode::d2lua_ov_7901, "vwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_ITEM_SendStackableUsagePackets", ::D2Game::ITEMS::ItemMode::d2lua_ov_7902, "vwpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_0055bfe0", ::D2Game::ITEMS::ItemMode::d2lua_ov_7903, "vw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemSkillId", ::D2Game::ITEMS::ItemMode::d2lua_ov_7904, "nw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7905, "vnww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7906, "nnww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemToOwner", ::D2Game::ITEMS::ItemMode::d2lua_ov_7907, "vww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList", ::D2Game::ITEMS::ItemMode::d2lua_ov_7908, "vpwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList_ForMercSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7909, "vpwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetEquippedWeapons", ::D2Game::ITEMS::ItemMode::d2lua_ov_7910, "vppw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck", ::D2Game::ITEMS::ItemMode::d2lua_ov_7911, "nwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ResetSkillToDefault", ::D2Game::ITEMS::ItemMode::d2lua_ov_7912, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CanUseSkillWithWeapon", ::D2Game::ITEMS::ItemMode::d2lua_ov_7913, "nwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateWeaponSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7914, "vw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7915, "vww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UnequipItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7916, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PickingGold", ::D2Game::ITEMS::ItemMode::d2lua_ov_7917, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemPageForUnit", ::D2Game::ITEMS::ItemMode::d2lua_ov_7918, "vnww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckQuestItemCodePair", ::D2Game::ITEMS::ItemMode::d2lua_ov_7919, "nppnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7920, "nwwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_CheckIfPickable", ::D2Game::ITEMS::ItemMode::d2lua_ov_7921, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_PickToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7922, "vpwnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AutoStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7923, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckAutoStack", ::D2Game::ITEMS::ItemMode::d2lua_ov_7924, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemTypeFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_7925, "vwpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemTypeConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7926, "npp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_FindBestBodyLocForItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7927, "nwwpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_0055d920", ::D2Game::ITEMS::ItemMode::d2lua_ov_7928, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReturnOne", ::D2Game::ITEMS::ItemMode::d2lua_ov_7929, "vwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemGoldValue", ::D2Game::ITEMS::ItemMode::d2lua_ov_7930, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckCanPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_7931, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateItemForPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_7932, "vwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RestoreSelectedSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7933, "vwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemRequirements", ::D2Game::ITEMS::ItemMode::d2lua_ov_7934, "nww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_0055db80", ::D2Game::ITEMS::ItemMode::d2lua_ov_7935, "pw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMS_RecalcEquippedItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7936, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMS_RecalcAndRefreshInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7937, "vpwnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_DeleteItemFromInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7938, "vpwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7939, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemCastSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7940, "nw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_DecrementBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7941, "vnw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SpecialItemsBonuses", ::D2Game::ITEMS::ItemMode::d2lua_ov_7942, "npwnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_MergeStackableItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_7943, "vpwww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.StackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7944, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_InitItemCreateContext", ::D2Game::ITEMS::ItemMode::d2lua_ov_7945, "vnwpp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.RemoveStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7946, "npwnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEM_TryPlaceInBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_7947, "npwnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_BeltSwapItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7948, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7949, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_SortBeltColumn", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemIfOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7951, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEM_InsertScrollIntoBook", ::D2Game::ITEMS::ItemMode::d2lua_ov_7952, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_NullSub", ::D2Game::ITEMS::ItemMode::d2lua_ov_7953, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveExpiredStatLists", ::D2Game::ITEMS::ItemMode::d2lua_ov_7954, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeKey", ::D2Game::ITEMS::ItemMode::d2lua_ov_7955, "npw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetAlternateBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7956, "nn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CanEquipOnBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7957, "wpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ResolveEquipConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7958, "nwwppp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3", ::D2Game::ITEMS::ItemMode::d2lua_ov_7959, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RecalcAllEquippedStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7960, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_HasSocketedItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_7961, "nwpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetSocketCount", ::D2Game::ITEMS::ItemMode::d2lua_ov_7962, "nww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_FindBookWithSpaceForScroll", ::D2Game::ITEMS::ItemMode::d2lua_ov_7963, "wpwwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddItemQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7964, "vpwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemDurability", ::D2Game::ITEMS::ItemMode::d2lua_ov_7965, "wnwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_BreakItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7966, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ProcessItemFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_7967, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ResetBookScrollSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7968, "vww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RebuildBookScrollSkillQuantities", ::D2Game::ITEMS::ItemMode::d2lua_ov_7969, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PutItemOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_7971, "nppwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveEquippedItemsAndStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7972, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.UpdatePlayerItemState", ::D2Game::ITEMS::ItemMode::d2lua_ov_7973, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_SetItemIdentified", ::D2Game::ITEMS::ItemMode::d2lua_ov_7974, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7975, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7976, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateInventorySlot", ::D2Game::ITEMS::ItemMode::d2lua_ov_7977, "nwpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckInventorySpace", ::D2Game::ITEMS::ItemMode::d2lua_ov_7978, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInInventoryPage", ::D2Game::ITEMS::ItemMode::d2lua_ov_7979, "npnnwwpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_ItemToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7980, "npnpwnnnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_TakeItemToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7981, "npwnpnnpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7982, "npwnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemFromBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_7983, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_TakeItemFromBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7984, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_Swap2HandItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7985, "npwnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7986, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_WeaponSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7987, "npwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ExchangeInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7988, "npwnnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItemAndRemove", ::D2Game::ITEMS::ItemMode::d2lua_ov_7989, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UseItemOnItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7990, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_BeltTakeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7991, "npwnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_UseItemAtCoords", ::D2Game::ITEMS::ItemMode::d2lua_ov_7992, "npwnnnpn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_IdentifyItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7993, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PutItemInItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7994, "npwnnpnnnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_7995, "npwnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipStoredItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7996, "npwnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItemStat", ::D2Game::ITEMS::ItemMode::d2lua_ov_7997, "npwnnn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7998, "vpw");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMEVENT_DefaultCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_7999, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemAtBestBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8000, "npwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipCorpseItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_8001, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ProcessCorpsePickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_8002, "npwwwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEM_RemoveItemFromCurrentLocation", ::D2Game::ITEMS::ItemMode::d2lua_ov_8003, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_PickToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_8004, "npwnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_8005, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube_HaltTail", ::D2Game::ITEMS::ItemMode::d2lua_ov_8006, "vn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_DropItemFromPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_8007, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToSwapBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8008, "npwnnnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Transmorgify", ::D2Game::ITEMS::ItemMode::d2lua_ov_8009, "npww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_005641c0", ::D2Game::ITEMS::ItemMode::d2lua_ov_8010, "vp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3_Unref_00570690", ::D2Game::ITEMS::ItemMode::d2lua_ov_8011, "vpwn");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck_Unref_00580260", ::D2Game::ITEMS::ItemMode::d2lua_ov_8012, "nwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.RemoveStackItem_Unref_005e5270", ::D2Game::ITEMS::ItemMode::d2lua_ov_8013, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7935, "D2Game.ITEMS.ItemMode.GetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7935, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7936, "D2Game.ITEMS.ItemMode.SetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7936, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7937, "D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_00558990", ::D2Game::ITEMS::ItemMode::d2lua_ov_7937, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7938, "D2Game.ITEMS.ItemMode.GetMonsterData", ::D2Game::ITEMS::ItemMode::d2lua_ov_7938, 2, "pw", "D2MonStatsTxt|D2UnitStrc"),
-    D2LUA_OV(7939, "D2Game.ITEMS.ItemMode.STATSLISTEX_FunctionCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_7939, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7940, "D2Game.ITEMS.ItemMode.SendDropItemPacket", ::D2Game::ITEMS::ItemMode::d2lua_ov_7940, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(7941, "D2Game.ITEMS.ItemMode.PacketUpdateForClient", ::D2Game::ITEMS::ItemMode::d2lua_ov_7941, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(7942, "D2Game.ITEMS.ItemMode.SERVER_ITEM_SendStackableUsagePackets", ::D2Game::ITEMS::ItemMode::d2lua_ov_7942, 2, "vwpn", "D2UnitStrc|char"),
-    D2LUA_OV(7943, "D2Game.ITEMS.ItemMode.Unreferenced_0055bfe0", ::D2Game::ITEMS::ItemMode::d2lua_ov_7943, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7944, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemSkillId", ::D2Game::ITEMS::ItemMode::d2lua_ov_7944, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(7945, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7945, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7946, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7946, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7947, "D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemToOwner", ::D2Game::ITEMS::ItemMode::d2lua_ov_7947, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7948, "D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList", ::D2Game::ITEMS::ItemMode::d2lua_ov_7948, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7949, "D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList_ForMercSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7949, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7950, "D2Game.ITEMS.ItemMode.ITEMMODE_GetEquippedWeapons", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, 2, "vppw", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7951, "D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck", ::D2Game::ITEMS::ItemMode::d2lua_ov_7951, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(7952, "D2Game.ITEMS.ItemMode.ITEMMODE_ResetSkillToDefault", ::D2Game::ITEMS::ItemMode::d2lua_ov_7952, 2, "vpwn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(7953, "D2Game.ITEMS.ItemMode.ITEMMODE_CanUseSkillWithWeapon", ::D2Game::ITEMS::ItemMode::d2lua_ov_7953, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(7954, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateWeaponSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7954, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7955, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7955, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7956, "D2Game.ITEMS.ItemMode.ITEMMODE_UnequipItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7956, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7957, "D2Game.ITEMS.ItemMode.PickingGold", ::D2Game::ITEMS::ItemMode::d2lua_ov_7957, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7958, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemPageForUnit", ::D2Game::ITEMS::ItemMode::d2lua_ov_7958, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7959, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckQuestItemCodePair", ::D2Game::ITEMS::ItemMode::d2lua_ov_7959, 2, "nppnn", "D2ItemsTxt|D2ItemsTxt"),
-    D2LUA_OV(7960, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7960, 2, "nwwp", "D2UnitStrc|D2UnitStrc|D2ItemsTxt"),
-    D2LUA_OV(7961, "D2Game.ITEMS.ItemMode.SERVER_CheckIfPickable", ::D2Game::ITEMS::ItemMode::d2lua_ov_7961, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7962, "D2Game.ITEMS.ItemMode.SERVER_PickToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7962, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(7963, "D2Game.ITEMS.ItemMode.ITEMMODE_AutoStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7963, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7964, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckAutoStack", ::D2Game::ITEMS::ItemMode::d2lua_ov_7964, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7965, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemTypeFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_7965, 2, "vwpw", "D2UnitStrc|int32_t|D2UnitStrc"),
-    D2LUA_OV(7966, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemTypeConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7966, 2, "npp", "int|int"),
-    D2LUA_OV(7967, "D2Game.ITEMS.ItemMode.ITEMMODE_FindBestBodyLocForItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7967, 2, "nwwpn", "D2UnitStrc|D2UnitStrc|uint32_t"),
-    D2LUA_OV(7968, "D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_0055d920", ::D2Game::ITEMS::ItemMode::d2lua_ov_7968, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7969, "D2Game.ITEMS.ItemMode.ITEMMODE_ReturnOne", ::D2Game::ITEMS::ItemMode::d2lua_ov_7969, 2, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7970, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemGoldValue", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7971, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckCanPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_7971, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7972, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateItemForPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_7972, 2, "vwp", "D2UnitStrc|int"),
-    D2LUA_OV(7973, "D2Game.ITEMS.ItemMode.ITEMMODE_RestoreSelectedSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7973, 2, "vwp", "D2UnitStrc|int"),
-    D2LUA_OV(7974, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemRequirements", ::D2Game::ITEMS::ItemMode::d2lua_ov_7974, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7975, "D2Game.ITEMS.ItemMode.Unreferenced_0055db80", ::D2Game::ITEMS::ItemMode::d2lua_ov_7975, 2, "pw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(7976, "D2Game.ITEMS.ItemMode.ITEMS_RecalcEquippedItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7976, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7977, "D2Game.ITEMS.ItemMode.ITEMS_RecalcAndRefreshInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7977, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7978, "D2Game.ITEMS.ItemMode.ITEMMODE_DeleteItemFromInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7978, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7979, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7979, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7980, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemCastSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7980, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(7981, "D2Game.ITEMS.ItemMode.ITEMMODE_DecrementBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7981, 2, "vnw", "D2UnitStrc"),
-    D2LUA_OV(7982, "D2Game.ITEMS.ItemMode.SpecialItemsBonuses", ::D2Game::ITEMS::ItemMode::d2lua_ov_7982, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(7983, "D2Game.ITEMS.ItemMode.ITEMMODE_MergeStackableItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_7983, 2, "vpwww", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7984, "D2Game.ITEMS.ItemMode.StackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7984, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(7985, "D2Game.ITEMS.ItemMode.ITEMMODE_InitItemCreateContext", ::D2Game::ITEMS::ItemMode::d2lua_ov_7985, 2, "vnwpp", "D2UnitStrc|D2ItemGenContextStrc|SGAMEDATA"),
-    D2LUA_OV(7986, "D2Game.ITEMS.ItemMode.RemoveStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7986, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(7987, "D2Game.ITEMS.ItemMode.ITEM_TryPlaceInBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_7987, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(7988, "D2Game.ITEMS.ItemMode.SERVER_BeltSwapItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7988, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(7989, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7989, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7990, "D2Game.ITEMS.ItemMode.ITEMMODE_SortBeltColumn", ::D2Game::ITEMS::ItemMode::d2lua_ov_7990, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7991, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemIfOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7991, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7992, "D2Game.ITEMS.ItemMode.ITEM_InsertScrollIntoBook", ::D2Game::ITEMS::ItemMode::d2lua_ov_7992, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(7993, "D2Game.ITEMS.ItemMode.ITEMMODE_NullSub", ::D2Game::ITEMS::ItemMode::d2lua_ov_7993, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7994, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveExpiredStatLists", ::D2Game::ITEMS::ItemMode::d2lua_ov_7994, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7995, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeKey", ::D2Game::ITEMS::ItemMode::d2lua_ov_7995, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7996, "D2Game.ITEMS.ItemMode.ITEMMODE_GetAlternateBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7996, 2, "nn", ""),
-    D2LUA_OV(7997, "D2Game.ITEMS.ItemMode.ITEMMODE_CanEquipOnBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7997, 2, "wpwn", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(7998, "D2Game.ITEMS.ItemMode.ITEMMODE_ResolveEquipConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7998, 2, "nwwppp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|D2UnitStrc|eD2BodyLocDWORD"),
-    D2LUA_OV(7999, "D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3", ::D2Game::ITEMS::ItemMode::d2lua_ov_7999, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8000, "D2Game.ITEMS.ItemMode.ITEMMODE_RecalcAllEquippedStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_8000, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8001, "D2Game.ITEMS.ItemMode.ITEMMODE_HasSocketedItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_8001, 2, "nwpn", "D2UnitStrc|char"),
-    D2LUA_OV(8002, "D2Game.ITEMS.ItemMode.ITEMMODE_GetSocketCount", ::D2Game::ITEMS::ItemMode::d2lua_ov_8002, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8003, "D2Game.ITEMS.ItemMode.ITEMMODE_FindBookWithSpaceForScroll", ::D2Game::ITEMS::ItemMode::d2lua_ov_8003, 2, "wpwwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(8004, "D2Game.ITEMS.ItemMode.ITEMMODE_AddItemQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_8004, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8005, "D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemDurability", ::D2Game::ITEMS::ItemMode::d2lua_ov_8005, 2, "wnwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8006, "D2Game.ITEMS.ItemMode.ITEMMODE_BreakItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8006, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8007, "D2Game.ITEMS.ItemMode.ITEMMODE_ProcessItemFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_8007, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8008, "D2Game.ITEMS.ItemMode.ITEMMODE_ResetBookScrollSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_8008, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8009, "D2Game.ITEMS.ItemMode.ITEMMODE_RebuildBookScrollSkillQuantities", ::D2Game::ITEMS::ItemMode::d2lua_ov_8009, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8010, "D2Game.ITEMS.ItemMode.ITEMMODE_PutItemOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_8010, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8011, "D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_8011, 2, "nppwn", "SGAMEDATA|uint8_t|D2UnitStrc"),
-    D2LUA_OV(8012, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveEquippedItemsAndStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_8012, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8013, "D2Game.ITEMS.ItemMode.UpdatePlayerItemState", ::D2Game::ITEMS::ItemMode::d2lua_ov_8013, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8014, "D2Game.ITEMS.ItemMode.ITEMMODE_SetItemIdentified", ::D2Game::ITEMS::ItemMode::d2lua_ov_8014, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8015, "D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_8015, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8016, "D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8016, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8017, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateInventorySlot", ::D2Game::ITEMS::ItemMode::d2lua_ov_8017, 2, "nwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8018, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckInventorySpace", ::D2Game::ITEMS::ItemMode::d2lua_ov_8018, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8019, "D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInInventoryPage", ::D2Game::ITEMS::ItemMode::d2lua_ov_8019, 2, "npnnwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
-    D2LUA_OV(8020, "D2Game.ITEMS.ItemMode.SERVER_ItemToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_8020, 2, "npnpwnnnnnp", "char|SGAMEDATA|D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(8021, "D2Game.ITEMS.ItemMode.SERVER_TakeItemToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_8021, 2, "npwnpnnpn", "SGAMEDATA|D2UnitStrc|uint32_t|D2InventoryStrc"),
-    D2LUA_OV(8022, "D2Game.ITEMS.ItemMode.SERVER_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8022, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(8023, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemFromBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_8023, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8024, "D2Game.ITEMS.ItemMode.ITEMMODE_TakeItemFromBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8024, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(8025, "D2Game.ITEMS.ItemMode.SERVER_Swap2HandItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8025, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(8026, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8026, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(8027, "D2Game.ITEMS.ItemMode.ITEMMODE_WeaponSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_8027, 2, "npwp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(8028, "D2Game.ITEMS.ItemMode.ITEMMODE_ExchangeInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8028, 2, "npwnnnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(8029, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItemAndRemove", ::D2Game::ITEMS::ItemMode::d2lua_ov_8029, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8030, "D2Game.ITEMS.ItemMode.ITEMMODE_UseItemOnItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8030, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(8031, "D2Game.ITEMS.ItemMode.SERVER_BeltTakeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8031, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(8032, "D2Game.ITEMS.ItemMode.SERVER_UseItemAtCoords", ::D2Game::ITEMS::ItemMode::d2lua_ov_8032, 2, "npwnnnpn", "SGAMEDATA|D2UnitStrc|int32_t"),
-    D2LUA_OV(8033, "D2Game.ITEMS.ItemMode.ITEMMODE_IdentifyItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8033, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8034, "D2Game.ITEMS.ItemMode.PutItemInItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8034, 2, "npwnnpnnnn", "SGAMEDATA|D2UnitStrc|int32_t"),
-    D2LUA_OV(8035, "D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_8035, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(8036, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipStoredItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8036, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8037, "D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItemStat", ::D2Game::ITEMS::ItemMode::d2lua_ov_8037, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8038, "D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_8038, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8039, "D2Game.ITEMS.ItemMode.ITEMEVENT_DefaultCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_8039, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8040, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemAtBestBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8040, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8041, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipCorpseItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_8041, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8042, "D2Game.ITEMS.ItemMode.ITEMMODE_ProcessCorpsePickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_8042, 2, "npwwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8043, "D2Game.ITEMS.ItemMode.ITEM_RemoveItemFromCurrentLocation", ::D2Game::ITEMS::ItemMode::d2lua_ov_8043, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8044, "D2Game.ITEMS.ItemMode.SERVER_PickToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_8044, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
-    D2LUA_OV(8045, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_8045, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8046, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube_HaltTail", ::D2Game::ITEMS::ItemMode::d2lua_ov_8046, 2, "vn", ""),
-    D2LUA_OV(8047, "D2Game.ITEMS.ItemMode.SERVER_DropItemFromPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_8047, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8048, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToSwapBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8048, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
-    D2LUA_OV(8049, "D2Game.ITEMS.ItemMode.Transmorgify", ::D2Game::ITEMS::ItemMode::d2lua_ov_8049, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8050, "D2Game.ITEMS.ItemMode.Unreferenced_005641c0", ::D2Game::ITEMS::ItemMode::d2lua_ov_8050, 2, "vp", "void"),
-    D2LUA_OV(8051, "D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3_Unref_00570690", ::D2Game::ITEMS::ItemMode::d2lua_ov_8051, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8052, "D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck_Unref_00580260", ::D2Game::ITEMS::ItemMode::d2lua_ov_8052, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(8053, "D2Game.ITEMS.ItemMode.RemoveStackItem_Unref_005e5270", ::D2Game::ITEMS::ItemMode::d2lua_ov_8053, 2, "nnn", ""),
+    D2LUA_OV(7895, "D2Game.ITEMS.ItemMode.GetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7895, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7896, "D2Game.ITEMS.ItemMode.SetSaveChecksum", ::D2Game::ITEMS::ItemMode::d2lua_ov_7896, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7897, "D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_00558990", ::D2Game::ITEMS::ItemMode::d2lua_ov_7897, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7898, "D2Game.ITEMS.ItemMode.GetMonsterData", ::D2Game::ITEMS::ItemMode::d2lua_ov_7898, 2, "pw", "D2MonStatsTxt|D2UnitStrc"),
+    D2LUA_OV(7899, "D2Game.ITEMS.ItemMode.STATSLISTEX_FunctionCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_7899, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7900, "D2Game.ITEMS.ItemMode.SendDropItemPacket", ::D2Game::ITEMS::ItemMode::d2lua_ov_7900, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(7901, "D2Game.ITEMS.ItemMode.PacketUpdateForClient", ::D2Game::ITEMS::ItemMode::d2lua_ov_7901, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(7902, "D2Game.ITEMS.ItemMode.SERVER_ITEM_SendStackableUsagePackets", ::D2Game::ITEMS::ItemMode::d2lua_ov_7902, 2, "vwpn", "D2UnitStrc|char"),
+    D2LUA_OV(7903, "D2Game.ITEMS.ItemMode.Unreferenced_0055bfe0", ::D2Game::ITEMS::ItemMode::d2lua_ov_7903, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7904, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemSkillId", ::D2Game::ITEMS::ItemMode::d2lua_ov_7904, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(7905, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7905, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7906, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7906, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7907, "D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemToOwner", ::D2Game::ITEMS::ItemMode::d2lua_ov_7907, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7908, "D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList", ::D2Game::ITEMS::ItemMode::d2lua_ov_7908, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7909, "D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList_ForMercSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7909, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7910, "D2Game.ITEMS.ItemMode.ITEMMODE_GetEquippedWeapons", ::D2Game::ITEMS::ItemMode::d2lua_ov_7910, 2, "vppw", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7911, "D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck", ::D2Game::ITEMS::ItemMode::d2lua_ov_7911, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(7912, "D2Game.ITEMS.ItemMode.ITEMMODE_ResetSkillToDefault", ::D2Game::ITEMS::ItemMode::d2lua_ov_7912, 2, "vpwn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(7913, "D2Game.ITEMS.ItemMode.ITEMMODE_CanUseSkillWithWeapon", ::D2Game::ITEMS::ItemMode::d2lua_ov_7913, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(7914, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateWeaponSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7914, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7915, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7915, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7916, "D2Game.ITEMS.ItemMode.ITEMMODE_UnequipItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7916, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7917, "D2Game.ITEMS.ItemMode.PickingGold", ::D2Game::ITEMS::ItemMode::d2lua_ov_7917, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7918, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemPageForUnit", ::D2Game::ITEMS::ItemMode::d2lua_ov_7918, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7919, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckQuestItemCodePair", ::D2Game::ITEMS::ItemMode::d2lua_ov_7919, 2, "nppnn", "D2ItemsTxt|D2ItemsTxt"),
+    D2LUA_OV(7920, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7920, 2, "nwwp", "D2UnitStrc|D2UnitStrc|D2ItemsTxt"),
+    D2LUA_OV(7921, "D2Game.ITEMS.ItemMode.SERVER_CheckIfPickable", ::D2Game::ITEMS::ItemMode::d2lua_ov_7921, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7922, "D2Game.ITEMS.ItemMode.SERVER_PickToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7922, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7923, "D2Game.ITEMS.ItemMode.ITEMMODE_AutoStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7923, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7924, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckAutoStack", ::D2Game::ITEMS::ItemMode::d2lua_ov_7924, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7925, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemTypeFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_7925, 2, "vwpw", "D2UnitStrc|int32_t|D2UnitStrc"),
+    D2LUA_OV(7926, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemTypeConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7926, 2, "npp", "int|int"),
+    D2LUA_OV(7927, "D2Game.ITEMS.ItemMode.ITEMMODE_FindBestBodyLocForItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7927, 2, "nwwpn", "D2UnitStrc|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7928, "D2Game.ITEMS.ItemMode.ITEMMODE_NullSub_Unref_0055d920", ::D2Game::ITEMS::ItemMode::d2lua_ov_7928, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7929, "D2Game.ITEMS.ItemMode.ITEMMODE_ReturnOne", ::D2Game::ITEMS::ItemMode::d2lua_ov_7929, 2, "vwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7930, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemGoldValue", ::D2Game::ITEMS::ItemMode::d2lua_ov_7930, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7931, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckCanPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_7931, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7932, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateItemForPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_7932, 2, "vwp", "D2UnitStrc|int"),
+    D2LUA_OV(7933, "D2Game.ITEMS.ItemMode.ITEMMODE_RestoreSelectedSkills", ::D2Game::ITEMS::ItemMode::d2lua_ov_7933, 2, "vwp", "D2UnitStrc|int"),
+    D2LUA_OV(7934, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckItemRequirements", ::D2Game::ITEMS::ItemMode::d2lua_ov_7934, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7935, "D2Game.ITEMS.ItemMode.Unreferenced_0055db80", ::D2Game::ITEMS::ItemMode::d2lua_ov_7935, 2, "pw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(7936, "D2Game.ITEMS.ItemMode.ITEMS_RecalcEquippedItemStates", ::D2Game::ITEMS::ItemMode::d2lua_ov_7936, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7937, "D2Game.ITEMS.ItemMode.ITEMS_RecalcAndRefreshInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7937, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7938, "D2Game.ITEMS.ItemMode.ITEMMODE_DeleteItemFromInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7938, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7939, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7939, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7940, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemCastSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7940, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(7941, "D2Game.ITEMS.ItemMode.ITEMMODE_DecrementBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7941, 2, "vnw", "D2UnitStrc"),
+    D2LUA_OV(7942, "D2Game.ITEMS.ItemMode.SpecialItemsBonuses", ::D2Game::ITEMS::ItemMode::d2lua_ov_7942, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7943, "D2Game.ITEMS.ItemMode.ITEMMODE_MergeStackableItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_7943, 2, "vpwww", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7944, "D2Game.ITEMS.ItemMode.StackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7944, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7945, "D2Game.ITEMS.ItemMode.ITEMMODE_InitItemCreateContext", ::D2Game::ITEMS::ItemMode::d2lua_ov_7945, 2, "vnwpp", "D2UnitStrc|D2ItemGenContextStrc|SGAMEDATA"),
+    D2LUA_OV(7946, "D2Game.ITEMS.ItemMode.RemoveStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7946, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7947, "D2Game.ITEMS.ItemMode.ITEM_TryPlaceInBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_7947, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7948, "D2Game.ITEMS.ItemMode.SERVER_BeltSwapItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7948, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7949, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7949, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7950, "D2Game.ITEMS.ItemMode.ITEMMODE_SortBeltColumn", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7951, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemIfOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7951, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7952, "D2Game.ITEMS.ItemMode.ITEM_InsertScrollIntoBook", ::D2Game::ITEMS::ItemMode::d2lua_ov_7952, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7953, "D2Game.ITEMS.ItemMode.ITEMMODE_NullSub", ::D2Game::ITEMS::ItemMode::d2lua_ov_7953, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7954, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveExpiredStatLists", ::D2Game::ITEMS::ItemMode::d2lua_ov_7954, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7955, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeKey", ::D2Game::ITEMS::ItemMode::d2lua_ov_7955, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7956, "D2Game.ITEMS.ItemMode.ITEMMODE_GetAlternateBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7956, 2, "nn", ""),
+    D2LUA_OV(7957, "D2Game.ITEMS.ItemMode.ITEMMODE_CanEquipOnBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7957, 2, "wpwn", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(7958, "D2Game.ITEMS.ItemMode.ITEMMODE_ResolveEquipConflict", ::D2Game::ITEMS::ItemMode::d2lua_ov_7958, 2, "nwwppp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|D2UnitStrc|eD2BodyLocDWORD"),
+    D2LUA_OV(7959, "D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3", ::D2Game::ITEMS::ItemMode::d2lua_ov_7959, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7960, "D2Game.ITEMS.ItemMode.ITEMMODE_RecalcAllEquippedStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7960, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7961, "D2Game.ITEMS.ItemMode.ITEMMODE_HasSocketedItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_7961, 2, "nwpn", "D2UnitStrc|char"),
+    D2LUA_OV(7962, "D2Game.ITEMS.ItemMode.ITEMMODE_GetSocketCount", ::D2Game::ITEMS::ItemMode::d2lua_ov_7962, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7963, "D2Game.ITEMS.ItemMode.ITEMMODE_FindBookWithSpaceForScroll", ::D2Game::ITEMS::ItemMode::d2lua_ov_7963, 2, "wpwwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(7964, "D2Game.ITEMS.ItemMode.ITEMMODE_AddItemQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7964, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7965, "D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemDurability", ::D2Game::ITEMS::ItemMode::d2lua_ov_7965, 2, "wnwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7966, "D2Game.ITEMS.ItemMode.ITEMMODE_BreakItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7966, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7967, "D2Game.ITEMS.ItemMode.ITEMMODE_ProcessItemFlags", ::D2Game::ITEMS::ItemMode::d2lua_ov_7967, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7968, "D2Game.ITEMS.ItemMode.ITEMMODE_ResetBookScrollSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7968, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7969, "D2Game.ITEMS.ItemMode.ITEMMODE_RebuildBookScrollSkillQuantities", ::D2Game::ITEMS::ItemMode::d2lua_ov_7969, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7970, "D2Game.ITEMS.ItemMode.ITEMMODE_PutItemOnCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7971, "D2Game.ITEMS.ItemMode.ITEMMODE_HandleItemPickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_7971, 2, "nppwn", "SGAMEDATA|uint8_t|D2UnitStrc"),
+    D2LUA_OV(7972, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveEquippedItemsAndStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7972, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7973, "D2Game.ITEMS.ItemMode.UpdatePlayerItemState", ::D2Game::ITEMS::ItemMode::d2lua_ov_7973, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7974, "D2Game.ITEMS.ItemMode.ITEMMODE_SetItemIdentified", ::D2Game::ITEMS::ItemMode::d2lua_ov_7974, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7975, "D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7975, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7976, "D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7976, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7977, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateInventorySlot", ::D2Game::ITEMS::ItemMode::d2lua_ov_7977, 2, "nwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7978, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckInventorySpace", ::D2Game::ITEMS::ItemMode::d2lua_ov_7978, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7979, "D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInInventoryPage", ::D2Game::ITEMS::ItemMode::d2lua_ov_7979, 2, "npnnwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
+    D2LUA_OV(7980, "D2Game.ITEMS.ItemMode.SERVER_ItemToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_7980, 2, "npnpwnnnnnp", "char|SGAMEDATA|D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(7981, "D2Game.ITEMS.ItemMode.SERVER_TakeItemToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7981, 2, "npwnpnnpn", "SGAMEDATA|D2UnitStrc|uint32_t|D2InventoryStrc"),
+    D2LUA_OV(7982, "D2Game.ITEMS.ItemMode.SERVER_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7982, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7983, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemFromBelt", ::D2Game::ITEMS::ItemMode::d2lua_ov_7983, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7984, "D2Game.ITEMS.ItemMode.ITEMMODE_TakeItemFromBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7984, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7985, "D2Game.ITEMS.ItemMode.SERVER_Swap2HandItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7985, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7986, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7986, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(7987, "D2Game.ITEMS.ItemMode.ITEMMODE_WeaponSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7987, 2, "npwp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7988, "D2Game.ITEMS.ItemMode.ITEMMODE_ExchangeInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7988, 2, "npwnnnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7989, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItemAndRemove", ::D2Game::ITEMS::ItemMode::d2lua_ov_7989, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7990, "D2Game.ITEMS.ItemMode.ITEMMODE_UseItemOnItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7990, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(7991, "D2Game.ITEMS.ItemMode.SERVER_BeltTakeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7991, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7992, "D2Game.ITEMS.ItemMode.SERVER_UseItemAtCoords", ::D2Game::ITEMS::ItemMode::d2lua_ov_7992, 2, "npwnnnpn", "SGAMEDATA|D2UnitStrc|int32_t"),
+    D2LUA_OV(7993, "D2Game.ITEMS.ItemMode.ITEMMODE_IdentifyItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7993, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7994, "D2Game.ITEMS.ItemMode.PutItemInItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7994, 2, "npwnnpnnnn", "SGAMEDATA|D2UnitStrc|int32_t"),
+    D2LUA_OV(7995, "D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_7995, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(7996, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipStoredItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7996, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7997, "D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItemStat", ::D2Game::ITEMS::ItemMode::d2lua_ov_7997, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7998, "D2Game.ITEMS.ItemMode.ITEMMODE_ReplenishItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7998, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7999, "D2Game.ITEMS.ItemMode.ITEMEVENT_DefaultCallback", ::D2Game::ITEMS::ItemMode::d2lua_ov_7999, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8000, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemAtBestBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8000, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8001, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipCorpseItems", ::D2Game::ITEMS::ItemMode::d2lua_ov_8001, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8002, "D2Game.ITEMS.ItemMode.ITEMMODE_ProcessCorpsePickup", ::D2Game::ITEMS::ItemMode::d2lua_ov_8002, 2, "npwwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8003, "D2Game.ITEMS.ItemMode.ITEM_RemoveItemFromCurrentLocation", ::D2Game::ITEMS::ItemMode::d2lua_ov_8003, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8004, "D2Game.ITEMS.ItemMode.SERVER_PickToInventory", ::D2Game::ITEMS::ItemMode::d2lua_ov_8004, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
+    D2LUA_OV(8005, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube", ::D2Game::ITEMS::ItemMode::d2lua_ov_8005, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8006, "D2Game.ITEMS.ItemMode.ITEMMODE_RemoveItemsFromCube_HaltTail", ::D2Game::ITEMS::ItemMode::d2lua_ov_8006, 2, "vn", ""),
+    D2LUA_OV(8007, "D2Game.ITEMS.ItemMode.SERVER_DropItemFromPlayer", ::D2Game::ITEMS::ItemMode::d2lua_ov_8007, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8008, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToSwapBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_8008, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
+    D2LUA_OV(8009, "D2Game.ITEMS.ItemMode.Transmorgify", ::D2Game::ITEMS::ItemMode::d2lua_ov_8009, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8010, "D2Game.ITEMS.ItemMode.Unreferenced_005641c0", ::D2Game::ITEMS::ItemMode::d2lua_ov_8010, 2, "vp", "void"),
+    D2LUA_OV(8011, "D2Game.ITEMS.ItemMode.ITEMMODE_ReturnZero3_Unref_00570690", ::D2Game::ITEMS::ItemMode::d2lua_ov_8011, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8012, "D2Game.ITEMS.ItemMode.ITEMMODE_IsSkillUsableCheck_Unref_00580260", ::D2Game::ITEMS::ItemMode::d2lua_ov_8012, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(8013, "D2Game.ITEMS.ItemMode.RemoveStackItem_Unref_005e5270", ::D2Game::ITEMS::ItemMode::d2lua_ov_8013, 2, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Items_ItemMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

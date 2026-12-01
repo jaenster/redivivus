@@ -147,7 +147,6 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/3rdparty/PKWARE/explode.cpp  # 006b01b0, 1 run
     Source/Storm/3rdparty/PKWARE/implode.cpp  # 006b0870, 1 run
     Source/Storm/Source/SCMD.cpp  # 006c3cb0, 9 runs
-    Source/Storm/Source/stpl_CMDDEF.cpp  # 006c4040, 5 runs
     Source/Storm/Source/SBMP.cpp  # 006c50d0, 1 run
     Source/Storm/3rdparty/zlib/uncompr.cpp  # 006c79c0 (outside the module's runs), 1 run
 )
@@ -609,7 +608,6 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Archive.cpp  # 0045c370 (outside the module's runs), 1 run
     Source/D2Game/Game/Server.cpp  # 0052be20, 24 runs
     Source/D2Game/D2GameRoot.cpp  # 0052cbb0, 19 runs
-    Source/D2Game/Game/stpl_SGAMEDATA.cpp  # 0052e470, 4 runs
     Source/D2Game/Player/PlayerSave.cpp  # 00530f40, 2 runs
     Source/D2Game/Player/Player.cpp  # 00534800, 1 run
     Source/D2Game/Unit/sunitproxy.cpp  # 00535e80, 1 run
@@ -744,13 +742,6 @@ set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/Src/TileProjects.cpp  # 006006b0, 1 run
     Source/D2CMP/Pallete.cpp  # 006008d0, 1 run
     Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 12 runs
-    Source/D2CMP/Src/stpl_CELLIST.cpp  # 00601b80, 17 runs
-    Source/D2CMP/Src/stpl_TCELENTRY.cpp  # 00601fa0, 6 runs
-    Source/D2CMP/Src/CelCmp/TCELENTRY.cpp  # 00602a40, 1 run
-    Source/D2CMP/Src/CelCmp/stpl_CELLIST.cpp  # 00602aa0, 5 runs
-    Source/D2CMP/Src/CelCmp/CELLIST.cpp  # 00602b20, 4 runs
-    Source/D2CMP/Src/CelCmp/stpl_TCELENTRY.cpp  # 00602bf0, 1 run
-    Source/D2CMP/Src/stpl_MappingEntryNode.cpp  # 00604070, 1 run
     Source/D2CMP/Dungeon/Dungeon.cpp  # 00604a40, 1 run
     Source/D2CMP/Draw.cpp  # 00604df0, 1 run
     Source/D2CMP/Src/FastCmp.cpp  # 00606a10, 1 run
@@ -783,18 +774,8 @@ set(D2_MODULE_D2Common_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Common_UNITS
     Source/D2Common/stpl_HASHKEY_STRI.cpp  # 0060dc70, 2 runs
     Source/D2Common/Seed.cpp  # 0060dcf0, 3 runs
-    Source/D2Common/Chat/Ignorelist/ChatIgnoreList.cpp  # 0060dd50, 2 runs
-    Source/D2Common/Chat/Ignorelist/stpl_HASHKEY_STRI.cpp  # 0060dd90, 1 run
     Source/D2Common/Chat/Ignorelist.cpp  # 0060ddb0, 11 runs
-    Source/D2Common/Chat/Ignorelist/IgnoreList.cpp  # 0060dde0, 11 runs
-    Source/D2Common/Chat/stpl_StringEntryNode.cpp  # 0060e0e0, 3 runs
-    Source/D2Common/Chat/stpl_MappingEntryNode.cpp  # 0060e110, 3 runs
-    Source/D2Common/Chat/stpl_HASHKEY_STRI.cpp  # 0060e130, 1 run
     Source/D2Common/Drlg/DrlgGrid.cpp  # 0060e290, 20 runs
-    Source/D2Common/Drlg/stpl_StringEntryNode.cpp  # 0060e2a0, 10 runs
-    Source/D2Common/Drlg/stpl_MappingEntryNode.cpp  # 0060e300, 9 runs
-    Source/D2Common/Chat/Ignorelist/MappingEntryNode.cpp  # 0060ed30, 3 runs
-    Source/D2Common/Chat/Ignorelist/StringEntryNode.cpp  # 0060f160, 1 run
     Source/D2Common/Logging/ProfCore.cpp  # 00611600, 4 runs
     Source/D2Common/Inventory/Inventory.cpp  # 00611610, 11 runs
     Source/D2Common/DataTbls/DataTbls.cpp  # 00611760, 2 runs

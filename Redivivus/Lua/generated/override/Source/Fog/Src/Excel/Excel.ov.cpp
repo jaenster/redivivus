@@ -4,63 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13419 = &TXT_FreeBinFieldExcel; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13420 = &TXT_GetLinesCountFromBinFieldExcel; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13421 = &EXCEL_HashFieldName; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13422 = &FOG_ParseBinField; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13423 = &STRUCT_CreateTxtLinkStrc; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13424 = &STRUCT_FreeTxtLinkNode; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13425 = &STRUCT_FreeTxtLink; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13426 = &GetClassIdFromName; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13427 = &FOG_GetTxtLinkRecord; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13428 = &FOG_AddTxtLinkRecord; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13429 = &FOG_GetRecordField; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13430 = &FOG_ParseIntField; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13431 = &GetLinkNodeIndex; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13432 = &FOG_ValidateBytePtr; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13433 = &FOG_ParseStringField; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13434 = &FOG_ParseTxtLink; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13435 = &STRUCT_CreateBinFieldExcelAndFillData; }
-namespace Fog::Src::Excel { constexpr auto d2lua_ov_13436 = &TXT_ParseDataAndPutIntoStructure; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13379 = &TXT_FreeBinFieldExcel; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13380 = &TXT_GetLinesCountFromBinFieldExcel; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13381 = &EXCEL_HashFieldName; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13382 = &FOG_ParseBinField; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13383 = &STRUCT_CreateTxtLinkStrc; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13384 = &STRUCT_FreeTxtLinkNode; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13385 = &STRUCT_FreeTxtLink; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13386 = &GetClassIdFromName; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13387 = &FOG_GetTxtLinkRecord; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13388 = &FOG_AddTxtLinkRecord; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13389 = &FOG_GetRecordField; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13390 = &FOG_ParseIntField; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13391 = &GetLinkNodeIndex; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13392 = &FOG_ValidateBytePtr; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13393 = &FOG_ParseStringField; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13394 = &FOG_ParseTxtLink; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13395 = &STRUCT_CreateBinFieldExcelAndFillData; }
+namespace Fog::Src::Excel { constexpr auto d2lua_ov_13396 = &TXT_ParseDataAndPutIntoStructure; }
 
-D2LUA_OV_CHECK("Fog.Src.Excel.TXT_FreeBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13419, "vp");
-D2LUA_OV_CHECK("Fog.Src.Excel.TXT_GetLinesCountFromBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13420, "np");
-D2LUA_OV_CHECK("Fog.Src.Excel.EXCEL_HashFieldName", ::Fog::Src::Excel::d2lua_ov_13421, "np");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseBinField", ::Fog::Src::Excel::d2lua_ov_13422, "nppp");
-D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_CreateTxtLinkStrc", ::Fog::Src::Excel::d2lua_ov_13423, "ppn");
-D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_FreeTxtLinkNode", ::Fog::Src::Excel::d2lua_ov_13424, "vp");
-D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_FreeTxtLink", ::Fog::Src::Excel::d2lua_ov_13425, "vp");
-D2LUA_OV_CHECK("Fog.Src.Excel.GetClassIdFromName", ::Fog::Src::Excel::d2lua_ov_13426, "npnn");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_GetTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13427, "npnp");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_AddTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13428, "npn");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_GetRecordField", ::Fog::Src::Excel::d2lua_ov_13429, "ppn");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseIntField", ::Fog::Src::Excel::d2lua_ov_13430, "ppnn");
-D2LUA_OV_CHECK("Fog.Src.Excel.GetLinkNodeIndex", ::Fog::Src::Excel::d2lua_ov_13431, "nppn");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ValidateBytePtr", ::Fog::Src::Excel::d2lua_ov_13432, "vpp");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseStringField", ::Fog::Src::Excel::d2lua_ov_13433, "npp");
-D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseTxtLink", ::Fog::Src::Excel::d2lua_ov_13434, "npp");
-D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_CreateBinFieldExcelAndFillData", ::Fog::Src::Excel::d2lua_ov_13435, "ppn");
-D2LUA_OV_CHECK("Fog.Src.Excel.TXT_ParseDataAndPutIntoStructure", ::Fog::Src::Excel::d2lua_ov_13436, "vpppnn");
+D2LUA_OV_CHECK("Fog.Src.Excel.TXT_FreeBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13379, "vp");
+D2LUA_OV_CHECK("Fog.Src.Excel.TXT_GetLinesCountFromBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13380, "np");
+D2LUA_OV_CHECK("Fog.Src.Excel.EXCEL_HashFieldName", ::Fog::Src::Excel::d2lua_ov_13381, "np");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseBinField", ::Fog::Src::Excel::d2lua_ov_13382, "nppp");
+D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_CreateTxtLinkStrc", ::Fog::Src::Excel::d2lua_ov_13383, "ppn");
+D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_FreeTxtLinkNode", ::Fog::Src::Excel::d2lua_ov_13384, "vp");
+D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_FreeTxtLink", ::Fog::Src::Excel::d2lua_ov_13385, "vp");
+D2LUA_OV_CHECK("Fog.Src.Excel.GetClassIdFromName", ::Fog::Src::Excel::d2lua_ov_13386, "npnn");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_GetTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13387, "npnp");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_AddTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13388, "npn");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_GetRecordField", ::Fog::Src::Excel::d2lua_ov_13389, "ppn");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseIntField", ::Fog::Src::Excel::d2lua_ov_13390, "ppnn");
+D2LUA_OV_CHECK("Fog.Src.Excel.GetLinkNodeIndex", ::Fog::Src::Excel::d2lua_ov_13391, "nppn");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ValidateBytePtr", ::Fog::Src::Excel::d2lua_ov_13392, "vpp");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseStringField", ::Fog::Src::Excel::d2lua_ov_13393, "npp");
+D2LUA_OV_CHECK("Fog.Src.Excel.FOG_ParseTxtLink", ::Fog::Src::Excel::d2lua_ov_13394, "npp");
+D2LUA_OV_CHECK("Fog.Src.Excel.STRUCT_CreateBinFieldExcelAndFillData", ::Fog::Src::Excel::d2lua_ov_13395, "ppn");
+D2LUA_OV_CHECK("Fog.Src.Excel.TXT_ParseDataAndPutIntoStructure", ::Fog::Src::Excel::d2lua_ov_13396, "vpppnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13419, "Fog.Src.Excel.TXT_FreeBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13419, 6, "vp", "D2BinFieldExcelStrc"),
-    D2LUA_OV(13420, "Fog.Src.Excel.TXT_GetLinesCountFromBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13420, 6, "np", "D2BinFieldExcelStrc"),
-    D2LUA_OV(13421, "Fog.Src.Excel.EXCEL_HashFieldName", ::Fog::Src::Excel::d2lua_ov_13421, 6, "np", "char"),
-    D2LUA_OV(13422, "Fog.Src.Excel.FOG_ParseBinField", ::Fog::Src::Excel::d2lua_ov_13422, 6, "nppp", "short|D2BinFieldExcelStrc|D2BinFieldInputStrc"),
-    D2LUA_OV(13423, "Fog.Src.Excel.STRUCT_CreateTxtLinkStrc", ::Fog::Src::Excel::d2lua_ov_13423, 6, "ppn", "D2TxtLinkStrc|char"),
-    D2LUA_OV(13424, "Fog.Src.Excel.STRUCT_FreeTxtLinkNode", ::Fog::Src::Excel::d2lua_ov_13424, 6, "vp", "D2TxtLinkNodeStrc"),
-    D2LUA_OV(13425, "Fog.Src.Excel.STRUCT_FreeTxtLink", ::Fog::Src::Excel::d2lua_ov_13425, 6, "vp", "D2TxtLinkStrc"),
-    D2LUA_OV(13426, "Fog.Src.Excel.GetClassIdFromName", ::Fog::Src::Excel::d2lua_ov_13426, 6, "npnn", "D2TxtLinkStrc"),
-    D2LUA_OV(13427, "Fog.Src.Excel.FOG_GetTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13427, 6, "npnp", "D2TxtLinkStrc|char"),
-    D2LUA_OV(13428, "Fog.Src.Excel.FOG_AddTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13428, 6, "npn", "D2TxtLinkStrc"),
-    D2LUA_OV(13429, "Fog.Src.Excel.FOG_GetRecordField", ::Fog::Src::Excel::d2lua_ov_13429, 6, "ppn", "char|D2TxtLinkNodeStrc"),
-    D2LUA_OV(13430, "Fog.Src.Excel.FOG_ParseIntField", ::Fog::Src::Excel::d2lua_ov_13430, 6, "ppnn", "char|D2TxtLinkStrc"),
-    D2LUA_OV(13431, "Fog.Src.Excel.GetLinkNodeIndex", ::Fog::Src::Excel::d2lua_ov_13431, 6, "nppn", "D2TxtLinkStrc|char"),
-    D2LUA_OV(13432, "Fog.Src.Excel.FOG_ValidateBytePtr", ::Fog::Src::Excel::d2lua_ov_13432, 6, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(13433, "Fog.Src.Excel.FOG_ParseStringField", ::Fog::Src::Excel::d2lua_ov_13433, 6, "npp", "D2TxtLinkStrc|char"),
-    D2LUA_OV(13434, "Fog.Src.Excel.FOG_ParseTxtLink", ::Fog::Src::Excel::d2lua_ov_13434, 6, "npp", "D2TxtLinkStrc|char"),
-    D2LUA_OV(13435, "Fog.Src.Excel.STRUCT_CreateBinFieldExcelAndFillData", ::Fog::Src::Excel::d2lua_ov_13435, 6, "ppn", "D2BinFieldExcelStrc|char"),
-    D2LUA_OV(13436, "Fog.Src.Excel.TXT_ParseDataAndPutIntoStructure", ::Fog::Src::Excel::d2lua_ov_13436, 6, "vpppnn", "D2BinFieldExcelStrc|D2BinFieldInputStrc|char"),
+    D2LUA_OV(13379, "Fog.Src.Excel.TXT_FreeBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13379, 6, "vp", "D2BinFieldExcelStrc"),
+    D2LUA_OV(13380, "Fog.Src.Excel.TXT_GetLinesCountFromBinFieldExcel", ::Fog::Src::Excel::d2lua_ov_13380, 6, "np", "D2BinFieldExcelStrc"),
+    D2LUA_OV(13381, "Fog.Src.Excel.EXCEL_HashFieldName", ::Fog::Src::Excel::d2lua_ov_13381, 6, "np", "char"),
+    D2LUA_OV(13382, "Fog.Src.Excel.FOG_ParseBinField", ::Fog::Src::Excel::d2lua_ov_13382, 6, "nppp", "short|D2BinFieldExcelStrc|D2BinFieldInputStrc"),
+    D2LUA_OV(13383, "Fog.Src.Excel.STRUCT_CreateTxtLinkStrc", ::Fog::Src::Excel::d2lua_ov_13383, 6, "ppn", "D2TxtLinkStrc|char"),
+    D2LUA_OV(13384, "Fog.Src.Excel.STRUCT_FreeTxtLinkNode", ::Fog::Src::Excel::d2lua_ov_13384, 6, "vp", "D2TxtLinkNodeStrc"),
+    D2LUA_OV(13385, "Fog.Src.Excel.STRUCT_FreeTxtLink", ::Fog::Src::Excel::d2lua_ov_13385, 6, "vp", "D2TxtLinkStrc"),
+    D2LUA_OV(13386, "Fog.Src.Excel.GetClassIdFromName", ::Fog::Src::Excel::d2lua_ov_13386, 6, "npnn", "D2TxtLinkStrc"),
+    D2LUA_OV(13387, "Fog.Src.Excel.FOG_GetTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13387, 6, "npnp", "D2TxtLinkStrc|char"),
+    D2LUA_OV(13388, "Fog.Src.Excel.FOG_AddTxtLinkRecord", ::Fog::Src::Excel::d2lua_ov_13388, 6, "npn", "D2TxtLinkStrc"),
+    D2LUA_OV(13389, "Fog.Src.Excel.FOG_GetRecordField", ::Fog::Src::Excel::d2lua_ov_13389, 6, "ppn", "char|D2TxtLinkNodeStrc"),
+    D2LUA_OV(13390, "Fog.Src.Excel.FOG_ParseIntField", ::Fog::Src::Excel::d2lua_ov_13390, 6, "ppnn", "char|D2TxtLinkStrc"),
+    D2LUA_OV(13391, "Fog.Src.Excel.GetLinkNodeIndex", ::Fog::Src::Excel::d2lua_ov_13391, 6, "nppn", "D2TxtLinkStrc|char"),
+    D2LUA_OV(13392, "Fog.Src.Excel.FOG_ValidateBytePtr", ::Fog::Src::Excel::d2lua_ov_13392, 6, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(13393, "Fog.Src.Excel.FOG_ParseStringField", ::Fog::Src::Excel::d2lua_ov_13393, 6, "npp", "D2TxtLinkStrc|char"),
+    D2LUA_OV(13394, "Fog.Src.Excel.FOG_ParseTxtLink", ::Fog::Src::Excel::d2lua_ov_13394, 6, "npp", "D2TxtLinkStrc|char"),
+    D2LUA_OV(13395, "Fog.Src.Excel.STRUCT_CreateBinFieldExcelAndFillData", ::Fog::Src::Excel::d2lua_ov_13395, 6, "ppn", "D2BinFieldExcelStrc|char"),
+    D2LUA_OV(13396, "Fog.Src.Excel.TXT_ParseDataAndPutIntoStructure", ::Fog::Src::Excel::d2lua_ov_13396, 6, "vpppnn", "D2BinFieldExcelStrc|D2BinFieldInputStrc|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_Excel_Excel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

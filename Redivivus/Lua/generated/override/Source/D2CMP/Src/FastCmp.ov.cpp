@@ -4,81 +4,81 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_560 = &FASTCMP_CompressToRLE; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_561 = &FASTCMP_RemapFramePaletteIndices; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_562 = &FASTCMP_ConvertDCCWithPaletteRemap; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_563 = &FASTCMP_SkipRLERows; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_564 = &FASTCMP_DecompressRLE; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_565 = &FASTCMP_DecompressRLEWithClip; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_566 = &FASTCMP_DecompressRLEWithBlend; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_567 = &FASTCMP_DecompressRLEWithBlendAndClip; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_568 = &FASTCMP_DecompressRLEWithLookup2; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_569 = &FASTCMP_DecompressRLEWithLookup2AndClip; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_570 = &FASTCMP_DecompressRLEWithLookup1; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_571 = &FASTCMP_DecompressRLEWithLookup1AndClip; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_572 = &FASTCMP_DecompressRLEWithBlend2; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_573 = &FASTCMP_DecompressRLEWithBlend2AndClip; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_574 = &FASTCMP_DecompressRLEWithLookup1_v2; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_575 = &FASTCMP_DecompressRLEWithLookup1AndClip_v2; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_576 = &FASTCMP_DecompressRLEWithBlend3; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_577 = &FASTCMP_DecompressRLEWithBlend3AndClip; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_578 = &D2GFX_ToggleLowQuality_Unref_00608520; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_579 = &FASTCMP_DecompressRLEDispatcher; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_580 = &FASTCMP_DecompressRLEWithEffect; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_581 = &DRAW_DebugFillRect; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_582 = &FASTCMP_DecompressRLEWithAlpha; }
-namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_583 = &FASTCMP_DecompressRLEWithPaletteConversion; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_603 = &FASTCMP_CompressToRLE; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_604 = &FASTCMP_RemapFramePaletteIndices; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_605 = &FASTCMP_ConvertDCCWithPaletteRemap; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_606 = &FASTCMP_SkipRLERows; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_607 = &FASTCMP_DecompressRLE; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_608 = &FASTCMP_DecompressRLEWithClip; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_609 = &FASTCMP_DecompressRLEWithBlend; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_610 = &FASTCMP_DecompressRLEWithBlendAndClip; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_611 = &FASTCMP_DecompressRLEWithLookup2; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_612 = &FASTCMP_DecompressRLEWithLookup2AndClip; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_613 = &FASTCMP_DecompressRLEWithLookup1; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_614 = &FASTCMP_DecompressRLEWithLookup1AndClip; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_615 = &FASTCMP_DecompressRLEWithBlend2; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_616 = &FASTCMP_DecompressRLEWithBlend2AndClip; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_617 = &FASTCMP_DecompressRLEWithLookup1_v2; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_618 = &FASTCMP_DecompressRLEWithLookup1AndClip_v2; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_619 = &FASTCMP_DecompressRLEWithBlend3; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_620 = &FASTCMP_DecompressRLEWithBlend3AndClip; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_621 = &D2GFX_ToggleLowQuality_Unref_00608520; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_622 = &FASTCMP_DecompressRLEDispatcher; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_623 = &FASTCMP_DecompressRLEWithEffect; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_624 = &DRAW_DebugFillRect; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_625 = &FASTCMP_DecompressRLEWithAlpha; }
+namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_626 = &FASTCMP_DecompressRLEWithPaletteConversion; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_560, "vpnnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_RemapFramePaletteIndices", ::D2CMP::SRC::FastCmp::d2lua_ov_561, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_ConvertDCCWithPaletteRemap", ::D2CMP::SRC::FastCmp::d2lua_ov_562, "vpppn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_SkipRLERows", ::D2CMP::SRC::FastCmp::d2lua_ov_563, "ppn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_564, "vppnn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithClip", ::D2CMP::SRC::FastCmp::d2lua_ov_565, "vppnnnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend", ::D2CMP::SRC::FastCmp::d2lua_ov_566, "vppnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlendAndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_567, "vppnnnnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2", ::D2CMP::SRC::FastCmp::d2lua_ov_568, "vppnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_569, "vppnnnnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1", ::D2CMP::SRC::FastCmp::d2lua_ov_570, "vppnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_571, "vppnnnnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2", ::D2CMP::SRC::FastCmp::d2lua_ov_572, "vppnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_573, "vppnnnnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_574, "vppnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_575, "vppnnnnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3", ::D2CMP::SRC::FastCmp::d2lua_ov_576, "vppnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_577, "vppnnnnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.D2GFX_ToggleLowQuality_Unref_00608520", ::D2CMP::SRC::FastCmp::d2lua_ov_578, "n");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEDispatcher", ::D2CMP::SRC::FastCmp::d2lua_ov_579, "vppnnnnnnppp");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithEffect", ::D2CMP::SRC::FastCmp::d2lua_ov_580, "vn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.DRAW_DebugFillRect", ::D2CMP::SRC::FastCmp::d2lua_ov_581, "vpn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC::FastCmp::d2lua_ov_582, "vppnnnnnnpn");
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_583, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_603, "vpnnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_RemapFramePaletteIndices", ::D2CMP::SRC::FastCmp::d2lua_ov_604, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_ConvertDCCWithPaletteRemap", ::D2CMP::SRC::FastCmp::d2lua_ov_605, "vpppn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_SkipRLERows", ::D2CMP::SRC::FastCmp::d2lua_ov_606, "ppn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_607, "vppnn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithClip", ::D2CMP::SRC::FastCmp::d2lua_ov_608, "vppnnnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend", ::D2CMP::SRC::FastCmp::d2lua_ov_609, "vppnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlendAndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_610, "vppnnnnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2", ::D2CMP::SRC::FastCmp::d2lua_ov_611, "vppnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_612, "vppnnnnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1", ::D2CMP::SRC::FastCmp::d2lua_ov_613, "vppnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_614, "vppnnnnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2", ::D2CMP::SRC::FastCmp::d2lua_ov_615, "vppnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_616, "vppnnnnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_617, "vppnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_618, "vppnnnnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3", ::D2CMP::SRC::FastCmp::d2lua_ov_619, "vppnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_620, "vppnnnnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.D2GFX_ToggleLowQuality_Unref_00608520", ::D2CMP::SRC::FastCmp::d2lua_ov_621, "n");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEDispatcher", ::D2CMP::SRC::FastCmp::d2lua_ov_622, "vppnnnnnnppp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithEffect", ::D2CMP::SRC::FastCmp::d2lua_ov_623, "vn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.DRAW_DebugFillRect", ::D2CMP::SRC::FastCmp::d2lua_ov_624, "vpn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC::FastCmp::d2lua_ov_625, "vppnnnnnnpn");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_626, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(560, "D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_560, 6, "vpnnnpp", "uint8_t|uint8_t|uint32_t"),
-    D2LUA_OV(561, "D2CMP.SRC.FastCmp.FASTCMP_RemapFramePaletteIndices", ::D2CMP::SRC::FastCmp::d2lua_ov_561, 6, "vpp", "DC6Block|BYTE"),
-    D2LUA_OV(562, "D2CMP.SRC.FastCmp.FASTCMP_ConvertDCCWithPaletteRemap", ::D2CMP::SRC::FastCmp::d2lua_ov_562, 6, "vpppn", "DC6|DC6|pfnRGBToPaletteIndex"),
-    D2LUA_OV(563, "D2CMP.SRC.FastCmp.FASTCMP_SkipRLERows", ::D2CMP::SRC::FastCmp::d2lua_ov_563, 6, "ppn", "uint8_t|uint8_t"),
-    D2LUA_OV(564, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_564, 6, "vppnn", "uint8_t|uint8_t"),
-    D2LUA_OV(565, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithClip", ::D2CMP::SRC::FastCmp::d2lua_ov_565, 6, "vppnnnnn", "uint8_t|uint8_t"),
-    D2LUA_OV(566, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend", ::D2CMP::SRC::FastCmp::d2lua_ov_566, 6, "vppnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(567, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlendAndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_567, 6, "vppnnnnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(568, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2", ::D2CMP::SRC::FastCmp::d2lua_ov_568, 6, "vppnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(569, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_569, 6, "vppnnnnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(570, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1", ::D2CMP::SRC::FastCmp::d2lua_ov_570, 6, "vppnnp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(571, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_571, 6, "vppnnnnnp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(572, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2", ::D2CMP::SRC::FastCmp::d2lua_ov_572, 6, "vppnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(573, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_573, 6, "vppnnnnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(574, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_574, 6, "vppnnp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(575, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_575, 6, "vppnnnnnp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(576, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3", ::D2CMP::SRC::FastCmp::d2lua_ov_576, 6, "vppnnp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(577, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_577, 6, "vppnnnnnp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(578, "D2CMP.SRC.FastCmp.D2GFX_ToggleLowQuality_Unref_00608520", ::D2CMP::SRC::FastCmp::d2lua_ov_578, 6, "n", ""),
-    D2LUA_OV(579, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEDispatcher", ::D2CMP::SRC::FastCmp::d2lua_ov_579, 6, "vppnnnnnnppp", "uint8_t|uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(580, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithEffect", ::D2CMP::SRC::FastCmp::d2lua_ov_580, 6, "vn", ""),
-    D2LUA_OV(581, "D2CMP.SRC.FastCmp.DRAW_DebugFillRect", ::D2CMP::SRC::FastCmp::d2lua_ov_581, 6, "vpn", "uint8_t"),
-    D2LUA_OV(582, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC::FastCmp::d2lua_ov_582, 6, "vppnnnnnnpn", "DC6Block|BYTE|BYTE"),
-    D2LUA_OV(583, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_583, 6, "vpp", "CELLIST|DC6"),
+    D2LUA_OV(603, "D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_603, 6, "vpnnnpp", "uint8_t|uint8_t|uint32_t"),
+    D2LUA_OV(604, "D2CMP.SRC.FastCmp.FASTCMP_RemapFramePaletteIndices", ::D2CMP::SRC::FastCmp::d2lua_ov_604, 6, "vpp", "DC6Block|BYTE"),
+    D2LUA_OV(605, "D2CMP.SRC.FastCmp.FASTCMP_ConvertDCCWithPaletteRemap", ::D2CMP::SRC::FastCmp::d2lua_ov_605, 6, "vpppn", "DC6|DC6|pfnRGBToPaletteIndex"),
+    D2LUA_OV(606, "D2CMP.SRC.FastCmp.FASTCMP_SkipRLERows", ::D2CMP::SRC::FastCmp::d2lua_ov_606, 6, "ppn", "uint8_t|uint8_t"),
+    D2LUA_OV(607, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_607, 6, "vppnn", "uint8_t|uint8_t"),
+    D2LUA_OV(608, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithClip", ::D2CMP::SRC::FastCmp::d2lua_ov_608, 6, "vppnnnnn", "uint8_t|uint8_t"),
+    D2LUA_OV(609, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend", ::D2CMP::SRC::FastCmp::d2lua_ov_609, 6, "vppnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(610, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlendAndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_610, 6, "vppnnnnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(611, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2", ::D2CMP::SRC::FastCmp::d2lua_ov_611, 6, "vppnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(612, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_612, 6, "vppnnnnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(613, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1", ::D2CMP::SRC::FastCmp::d2lua_ov_613, 6, "vppnnp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(614, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_614, 6, "vppnnnnnp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(615, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2", ::D2CMP::SRC::FastCmp::d2lua_ov_615, 6, "vppnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(616, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend2AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_616, 6, "vppnnnnnpp", "uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(617, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_617, 6, "vppnnp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(618, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithLookup1AndClip_v2", ::D2CMP::SRC::FastCmp::d2lua_ov_618, 6, "vppnnnnnp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(619, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3", ::D2CMP::SRC::FastCmp::d2lua_ov_619, 6, "vppnnp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(620, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithBlend3AndClip", ::D2CMP::SRC::FastCmp::d2lua_ov_620, 6, "vppnnnnnp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(621, "D2CMP.SRC.FastCmp.D2GFX_ToggleLowQuality_Unref_00608520", ::D2CMP::SRC::FastCmp::d2lua_ov_621, 6, "n", ""),
+    D2LUA_OV(622, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEDispatcher", ::D2CMP::SRC::FastCmp::d2lua_ov_622, 6, "vppnnnnnnppp", "uint8_t|uint8_t|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(623, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithEffect", ::D2CMP::SRC::FastCmp::d2lua_ov_623, 6, "vn", ""),
+    D2LUA_OV(624, "D2CMP.SRC.FastCmp.DRAW_DebugFillRect", ::D2CMP::SRC::FastCmp::d2lua_ov_624, 6, "vpn", "uint8_t"),
+    D2LUA_OV(625, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC::FastCmp::d2lua_ov_625, 6, "vppnnnnnnpn", "DC6Block|BYTE|BYTE"),
+    D2LUA_OV(626, "D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_626, 6, "vpp", "CELLIST|DC6"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_FastCmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

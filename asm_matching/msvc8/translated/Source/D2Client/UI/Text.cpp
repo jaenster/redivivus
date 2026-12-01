@@ -3079,7 +3079,7 @@ void __fastcall TEXT_PrintGameString(uint16_t * wMessage, uint8_t nColor) {
       char szUtf8[256] = "";
       D2Lang::WideCharToUTF8(szUtf8, pNewMsg->apwszLines[0], 0x100);
       ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      vc8_thiscall(pIgnoreList->_vfptr->AddAccountMapping)(pIgnoreList, szUtf8, 0x100);
+      pIgnoreList->AddAccountMapping(szUtf8, 0x100);
     }
 
     TEXT_InsertScreenMessage(pNewMsg);
@@ -3620,13 +3620,13 @@ void __fastcall TEXT_ProcessChatMessage(MessageStrc * pMessage) {
 
       Storm::Source::SSTR::SStrCopy(szNameBuf, pszName, nMaxName);
       pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nMaxName = vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szNameBuf);
+      nMaxName = pIgnoreList->CheckIgnored(szNameBuf);
       if (nMaxName) {
         return;
       }
 
       pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nMaxName = vc8_thiscall(pIgnoreList->_vfptr->CheckAccountNameIgnored)(pIgnoreList, pMessage->message);
+      nMaxName = pIgnoreList->CheckAccountNameIgnored(pMessage->message);
       if (nMaxName) {
         return;
       }

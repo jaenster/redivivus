@@ -292,18 +292,4 @@ static LPCSTR gpszDiabloIICaptionCopy; D2_STATIC_GUARD_BSS(gpszDiabloIICaptionCo
     gpszDiabloIICaptionCopy = gpszDiabloIICaption;
 }
 
-void __stdcall QSERVER_InitGlobalGameState() {
-    gQServerGameState.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ gQServerGameState.nSequence = ~(uint32_t)(uintptr_t)&gQServerGameState & 0xfffffff;
-    gQServerGameState.bWrapped = 0;
-    gQServerGameState.pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::vftable;
-    InitializeCriticalSection(&gQServerGameState.tSync.m_critsect);
-    atexit(QSERVER_DestroyGlobalGameState);
-}
-
-void QSERVER_DestroyGlobalGameState() {
-    DeleteCriticalSection(&gQServerGameState.tSync.m_critsect);
-    gQServerGameState.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
-}
-
 }} // namespace D2Client::ClientModeInGame

@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7040 = &FindLevelIdByWaypointId; }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7041 = &FindWaypointIdByLevelId; }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7042 = &CheckWaypoint; }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7043 = &EnableWaypoint; }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7044 = static_cast<D2WaypointStrc * (__stdcall *)(D2PoolManagerStrc *)>(&Alloc); }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7045 = &WAYPOINT_UpgradeSignature; }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7046 = static_cast<void (__stdcall *)(D2PoolManagerStrc *, D2WaypointStrc *)>(&Free); }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7047 = &CopyWaypointBits; }
-namespace D2Common::Waypoints { constexpr auto d2lua_ov_7048 = &CopyWaypoint; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7001 = &FindLevelIdByWaypointId; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7002 = &FindWaypointIdByLevelId; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7003 = &CheckWaypoint; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7004 = &EnableWaypoint; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7005 = static_cast<D2WaypointStrc * (__stdcall *)(D2PoolManagerStrc *)>(&Alloc); }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7006 = &WAYPOINT_UpgradeSignature; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7007 = static_cast<void (__stdcall *)(D2PoolManagerStrc *, D2WaypointStrc *)>(&Free); }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7008 = &CopyWaypointBits; }
+namespace D2Common::Waypoints { constexpr auto d2lua_ov_7009 = &CopyWaypoint; }
 
-D2LUA_OV_CHECK("D2Common.Waypoints.FindLevelIdByWaypointId", ::D2Common::Waypoints::d2lua_ov_7040, "nnp");
-D2LUA_OV_CHECK("D2Common.Waypoints.FindWaypointIdByLevelId", ::D2Common::Waypoints::d2lua_ov_7041, "nnp");
-D2LUA_OV_CHECK("D2Common.Waypoints.CheckWaypoint", ::D2Common::Waypoints::d2lua_ov_7042, "npn");
-D2LUA_OV_CHECK("D2Common.Waypoints.EnableWaypoint", ::D2Common::Waypoints::d2lua_ov_7043, "vpn");
-D2LUA_OV_CHECK("D2Common.Waypoints.Alloc", ::D2Common::Waypoints::d2lua_ov_7044, "pp");
-D2LUA_OV_CHECK("D2Common.Waypoints.WAYPOINT_UpgradeSignature", ::D2Common::Waypoints::d2lua_ov_7045, "np");
-D2LUA_OV_CHECK("D2Common.Waypoints.Free", ::D2Common::Waypoints::d2lua_ov_7046, "vpp");
-D2LUA_OV_CHECK("D2Common.Waypoints.CopyWaypointBits", ::D2Common::Waypoints::d2lua_ov_7047, "vpp");
-D2LUA_OV_CHECK("D2Common.Waypoints.CopyWaypoint", ::D2Common::Waypoints::d2lua_ov_7048, "vpp");
+D2LUA_OV_CHECK("D2Common.Waypoints.FindLevelIdByWaypointId", ::D2Common::Waypoints::d2lua_ov_7001, "nnp");
+D2LUA_OV_CHECK("D2Common.Waypoints.FindWaypointIdByLevelId", ::D2Common::Waypoints::d2lua_ov_7002, "nnp");
+D2LUA_OV_CHECK("D2Common.Waypoints.CheckWaypoint", ::D2Common::Waypoints::d2lua_ov_7003, "npn");
+D2LUA_OV_CHECK("D2Common.Waypoints.EnableWaypoint", ::D2Common::Waypoints::d2lua_ov_7004, "vpn");
+D2LUA_OV_CHECK("D2Common.Waypoints.Alloc", ::D2Common::Waypoints::d2lua_ov_7005, "pp");
+D2LUA_OV_CHECK("D2Common.Waypoints.WAYPOINT_UpgradeSignature", ::D2Common::Waypoints::d2lua_ov_7006, "np");
+D2LUA_OV_CHECK("D2Common.Waypoints.Free", ::D2Common::Waypoints::d2lua_ov_7007, "vpp");
+D2LUA_OV_CHECK("D2Common.Waypoints.CopyWaypointBits", ::D2Common::Waypoints::d2lua_ov_7008, "vpp");
+D2LUA_OV_CHECK("D2Common.Waypoints.CopyWaypoint", ::D2Common::Waypoints::d2lua_ov_7009, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7040, "D2Common.Waypoints.FindLevelIdByWaypointId", ::D2Common::Waypoints::d2lua_ov_7040, 6, "nnp", "eD2LevelId"),
-    D2LUA_OV(7041, "D2Common.Waypoints.FindWaypointIdByLevelId", ::D2Common::Waypoints::d2lua_ov_7041, 6, "nnp", "int16_t"),
-    D2LUA_OV(7042, "D2Common.Waypoints.CheckWaypoint", ::D2Common::Waypoints::d2lua_ov_7042, 6, "npn", "D2WaypointStrc"),
-    D2LUA_OV(7043, "D2Common.Waypoints.EnableWaypoint", ::D2Common::Waypoints::d2lua_ov_7043, 6, "vpn", "D2WaypointStrc"),
-    D2LUA_OV(7044, "D2Common.Waypoints.Alloc", ::D2Common::Waypoints::d2lua_ov_7044, 6, "pp", "D2WaypointStrc|D2PoolManagerStrc"),
-    D2LUA_OV(7045, "D2Common.Waypoints.WAYPOINT_UpgradeSignature", ::D2Common::Waypoints::d2lua_ov_7045, 6, "np", "D2WaypointStrc"),
-    D2LUA_OV(7046, "D2Common.Waypoints.Free", ::D2Common::Waypoints::d2lua_ov_7046, 6, "vpp", "D2PoolManagerStrc|D2WaypointStrc"),
-    D2LUA_OV(7047, "D2Common.Waypoints.CopyWaypointBits", ::D2Common::Waypoints::d2lua_ov_7047, 6, "vpp", "D2WaypointStrc|uint8_t"),
-    D2LUA_OV(7048, "D2Common.Waypoints.CopyWaypoint", ::D2Common::Waypoints::d2lua_ov_7048, 6, "vpp", "D2WaypointStrc|D2WaypointStrc"),
+    D2LUA_OV(7001, "D2Common.Waypoints.FindLevelIdByWaypointId", ::D2Common::Waypoints::d2lua_ov_7001, 6, "nnp", "eD2LevelId"),
+    D2LUA_OV(7002, "D2Common.Waypoints.FindWaypointIdByLevelId", ::D2Common::Waypoints::d2lua_ov_7002, 6, "nnp", "int16_t"),
+    D2LUA_OV(7003, "D2Common.Waypoints.CheckWaypoint", ::D2Common::Waypoints::d2lua_ov_7003, 6, "npn", "D2WaypointStrc"),
+    D2LUA_OV(7004, "D2Common.Waypoints.EnableWaypoint", ::D2Common::Waypoints::d2lua_ov_7004, 6, "vpn", "D2WaypointStrc"),
+    D2LUA_OV(7005, "D2Common.Waypoints.Alloc", ::D2Common::Waypoints::d2lua_ov_7005, 6, "pp", "D2WaypointStrc|D2PoolManagerStrc"),
+    D2LUA_OV(7006, "D2Common.Waypoints.WAYPOINT_UpgradeSignature", ::D2Common::Waypoints::d2lua_ov_7006, 6, "np", "D2WaypointStrc"),
+    D2LUA_OV(7007, "D2Common.Waypoints.Free", ::D2Common::Waypoints::d2lua_ov_7007, 6, "vpp", "D2PoolManagerStrc|D2WaypointStrc"),
+    D2LUA_OV(7008, "D2Common.Waypoints.CopyWaypointBits", ::D2Common::Waypoints::d2lua_ov_7008, 6, "vpp", "D2WaypointStrc|uint8_t"),
+    D2LUA_OV(7009, "D2Common.Waypoints.CopyWaypoint", ::D2Common::Waypoints::d2lua_ov_7009, 6, "vpp", "D2WaypointStrc|D2WaypointStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Waypoint_Waypoint = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

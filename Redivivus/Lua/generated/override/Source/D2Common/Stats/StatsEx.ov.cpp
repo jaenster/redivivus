@@ -4,363 +4,363 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6645 = &SKILLS_ValidateSkillDescIndex; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6646 = &STATLIST_BinarySearchStatById; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6647 = &STATLIST_BinarySearchInsertPos; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6648 = &STATLIST_BinarySearchStatInfoArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6649 = &STATLIST_InsertStatIntoArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6650 = &STATLIST_RemoveStatFromArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6651 = &STATLIST_BinarySearchChangedInsertPos; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6652 = &STATLIST_TrackChangedStat; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6653 = &STATLIST_LookupBaseStatWithMinAccr; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6654 = &STATLIST_GetEffectiveStatsArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6655 = &STATLIST_GetStatValueByKey; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6656 = &STATLIST_CalcFullStatFromChildren; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6657 = &STATLIST_PropagateStatDelta; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6658 = &STATLIST_SetFullStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6659 = &AllocStatList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6660 = &GetOwnerType; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6661 = &STATLIST_GetStatCountFromStatList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6662 = &STATLIST_GetUnitTotalStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6663 = static_cast<int32_t (__stdcall *)(D2StatListExStrc *)>(&GetOwnerGUID); }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6664 = static_cast<void (__stdcall *)(D2StatListExStrc *, eD2States)>(&SetState); }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6665 = &GetState; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6666 = &SetTimeout_WithFlag; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6667 = &STATLIST_GetExpireFrame; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6668 = &STATLIST_GetStatFromBaseArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6669 = &SERVER_GetUnitStat; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6670 = &STATLIST_GetStatValueByIdAndLayer; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6671 = &STATSEX_GetCurrentStat; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6672 = &thunk_STATLIST_GetStatFromBaseArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6673 = &thunk_STATLIST_GetMinimalStatValueShifted; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6674 = &STATLIST_UnitGetStatValueUnchecked; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6675 = &STATLIST_GetStatBonusFromList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6676 = &STATLIST_GetStatBonusFromLists; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6677 = &STATLIST_CalcStatWithPercentBonus; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6678 = &UNITS_CalcUnitStatWithPercentBonus; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6679 = &STATLIST_GetStatValueByIndex; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6680 = &GetStatListByState; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6681 = &GetStatsByState; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6682 = &GetStatListByFlags; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6683 = &STATLIST_FindStatListWithFlags; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6684 = &GetStatsByFlags; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6685 = &GetStatListByStateOrFlagsIfNotExists; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6686 = &GetStatList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6687 = &SEVER_ITEM_GetOwner; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6688 = &STATLIST_DispatchUnchangedStatToCallback; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6689 = &STATLIST_IterateChangedStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6690 = &STATLIST_ClearChangedStatFlags; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6691 = &STATSEX_GetAlignment; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6692 = &STATLIST_SetOverlayPending; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6693 = &STATLIST_IsOverlayPending; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6694 = &STATLIST_GetStatByState; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6695 = &STATLIST_SetUnitState; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6696 = &GetStateBitFlag; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6697 = &GetStateFlags; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6698 = &STATLIST_GetUnitGfxFlags; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6699 = &STATLIST_CopyStatsToBuffer; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6700 = &CopyStatsToBuffer; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6701 = &STATLIST_SetExpireFunction; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6702 = &STATLIST_GetBaseStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6703 = &STATLIST_GetMaxLifeFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6704 = &STATLIST_GetMaxManaFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6705 = &STATLIST_GetMaxStaminaFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6706 = &STATLIST_GetMaxDurabilityFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6707 = &STATLIST_GetMaxDamageFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6708 = &STATLIST_GetMinDamageFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6709 = &STATLIST_GetMaxThrowDamageFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6710 = &STATLIST_GetMinThrowDamageFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6711 = &STATLIST_GetDefenseFromUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6712 = &STATLIST_GetStatForDamageCalc; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6713 = &STATLIST_GetFullListPtr; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6714 = &STATSEX_SetStatListTimeout; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6715 = &SetSkillId; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6716 = static_cast<eD2Skills (__stdcall *)(D2StatListExStrc *)>(&GetSkillId); }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6717 = &SetSkillLevel; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6718 = static_cast<int (__stdcall *)(D2StatListExStrc *)>(&GetSkillLevel); }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6719 = &STATLIST_CopyStatPairsByStatIndex; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6720 = &STATSEX_CopyStatPairsFromStatList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6721 = &STATLIST_GetItemStatBonusValues; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6722 = &STATLIST_CalcCombinedStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6723 = &STATLIST_ApplyComplexStatFormula; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6724 = &STATLIST_PropagateStatChange; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6725 = &STATLIST_DetachAndRecalc; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6726 = &FreeAnyStatList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6727 = &FreeStatList; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6728 = &Unreferenced_00626cf0; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6729 = &STATLIST_FreeStatListMemory; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6730 = &AllocStatListEx; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6731 = &STATLIST_AttachStatListToUnit; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6732 = &STATLIST_AddStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6733 = &STATLIST_SetStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6734 = &D2AddStatToStatsListEx; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6735 = &STATLIST_SetStatValueInBaseArray; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6736 = &STATLIST_SetStatValueInBaseArraySafe; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6737 = &thunk_STATLIST_SetStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6738 = &STATLIST_SetUnitStat; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6739 = &thunk_STATLIST_AddStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6740 = &STATLIST_AddUnitStat; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6741 = &STATLIST_MarkUnitStatsChanged; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6742 = &STATLIST_RemoveAllStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6743 = &STATLIST_RemoveAllStatsFromOverlay; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6744 = &RemoveStatListAfterTimeout; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6745 = &STATLIST_MergeBaseStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6746 = &STATLIST_RecalcAfterRemove; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6747 = &UpdateResourceStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6748 = &ItemUpdateStatsAfterSocketing; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6749 = &STATLIST_RemoveAndRecalc; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6750 = &STATLIST_RemoveFromOwnerAndRecalc; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6751 = &STATLIST_SetStatValueSimple; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6752 = &UNITS_CalcCombinedStatValue; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6753 = &STATLIST_ActivateItemStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6754 = &STATLIST_SetItemStatActive; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6755 = &STATLIST_ToggleStateDisabled; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6756 = &STATLIST_DeactivateItemStats; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6757 = &Unreferenced_00627b30; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6758 = static_cast<int (__fastcall *)(int32_t, void *)>(&nullsub); }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6759 = &MATH_Min; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6760 = &MATH_Max; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6761 = &MATH_RandomRange; }
-namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6762 = &UNITS_GetStatValueByType; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6606 = &SKILLS_ValidateSkillDescIndex; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6607 = &STATLIST_BinarySearchStatById; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6608 = &STATLIST_BinarySearchInsertPos; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6609 = &STATLIST_BinarySearchStatInfoArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6610 = &STATLIST_InsertStatIntoArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6611 = &STATLIST_RemoveStatFromArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6612 = &STATLIST_BinarySearchChangedInsertPos; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6613 = &STATLIST_TrackChangedStat; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6614 = &STATLIST_LookupBaseStatWithMinAccr; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6615 = &STATLIST_GetEffectiveStatsArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6616 = &STATLIST_GetStatValueByKey; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6617 = &STATLIST_CalcFullStatFromChildren; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6618 = &STATLIST_PropagateStatDelta; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6619 = &STATLIST_SetFullStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6620 = &AllocStatList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6621 = &GetOwnerType; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6622 = &STATLIST_GetStatCountFromStatList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6623 = &STATLIST_GetUnitTotalStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6624 = static_cast<int32_t (__stdcall *)(D2StatListExStrc *)>(&GetOwnerGUID); }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6625 = static_cast<void (__stdcall *)(D2StatListExStrc *, eD2States)>(&SetState); }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6626 = &GetState; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6627 = &SetTimeout_WithFlag; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6628 = &STATLIST_GetExpireFrame; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6629 = &STATLIST_GetStatFromBaseArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6630 = &SERVER_GetUnitStat; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6631 = &STATLIST_GetStatValueByIdAndLayer; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6632 = &STATSEX_GetCurrentStat; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6633 = &thunk_STATLIST_GetStatFromBaseArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6634 = &thunk_STATLIST_GetMinimalStatValueShifted; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6635 = &STATLIST_UnitGetStatValueUnchecked; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6636 = &STATLIST_GetStatBonusFromList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6637 = &STATLIST_GetStatBonusFromLists; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6638 = &STATLIST_CalcStatWithPercentBonus; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6639 = &UNITS_CalcUnitStatWithPercentBonus; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6640 = &STATLIST_GetStatValueByIndex; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6641 = &GetStatListByState; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6642 = &GetStatsByState; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6643 = &GetStatListByFlags; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6644 = &STATLIST_FindStatListWithFlags; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6645 = &GetStatsByFlags; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6646 = &GetStatListByStateOrFlagsIfNotExists; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6647 = &GetStatList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6648 = &SEVER_ITEM_GetOwner; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6649 = &STATLIST_DispatchUnchangedStatToCallback; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6650 = &STATLIST_IterateChangedStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6651 = &STATLIST_ClearChangedStatFlags; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6652 = &STATSEX_GetAlignment; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6653 = &STATLIST_SetOverlayPending; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6654 = &STATLIST_IsOverlayPending; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6655 = &STATLIST_GetStatByState; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6656 = &STATLIST_SetUnitState; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6657 = &GetStateBitFlag; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6658 = &GetStateFlags; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6659 = &STATLIST_GetUnitGfxFlags; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6660 = &STATLIST_CopyStatsToBuffer; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6661 = &CopyStatsToBuffer; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6662 = &STATLIST_SetExpireFunction; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6663 = &STATLIST_GetBaseStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6664 = &STATLIST_GetMaxLifeFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6665 = &STATLIST_GetMaxManaFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6666 = &STATLIST_GetMaxStaminaFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6667 = &STATLIST_GetMaxDurabilityFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6668 = &STATLIST_GetMaxDamageFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6669 = &STATLIST_GetMinDamageFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6670 = &STATLIST_GetMaxThrowDamageFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6671 = &STATLIST_GetMinThrowDamageFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6672 = &STATLIST_GetDefenseFromUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6673 = &STATLIST_GetStatForDamageCalc; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6674 = &STATLIST_GetFullListPtr; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6675 = &STATSEX_SetStatListTimeout; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6676 = &SetSkillId; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6677 = static_cast<eD2Skills (__stdcall *)(D2StatListExStrc *)>(&GetSkillId); }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6678 = &SetSkillLevel; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6679 = static_cast<int (__stdcall *)(D2StatListExStrc *)>(&GetSkillLevel); }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6680 = &STATLIST_CopyStatPairsByStatIndex; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6681 = &STATSEX_CopyStatPairsFromStatList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6682 = &STATLIST_GetItemStatBonusValues; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6683 = &STATLIST_CalcCombinedStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6684 = &STATLIST_ApplyComplexStatFormula; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6685 = &STATLIST_PropagateStatChange; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6686 = &STATLIST_DetachAndRecalc; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6687 = &FreeAnyStatList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6688 = &FreeStatList; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6689 = &Unreferenced_00626cf0; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6690 = &STATLIST_FreeStatListMemory; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6691 = &AllocStatListEx; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6692 = &STATLIST_AttachStatListToUnit; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6693 = &STATLIST_AddStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6694 = &STATLIST_SetStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6695 = &D2AddStatToStatsListEx; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6696 = &STATLIST_SetStatValueInBaseArray; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6697 = &STATLIST_SetStatValueInBaseArraySafe; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6698 = &thunk_STATLIST_SetStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6699 = &STATLIST_SetUnitStat; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6700 = &thunk_STATLIST_AddStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6701 = &STATLIST_AddUnitStat; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6702 = &STATLIST_MarkUnitStatsChanged; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6703 = &STATLIST_RemoveAllStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6704 = &STATLIST_RemoveAllStatsFromOverlay; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6705 = &RemoveStatListAfterTimeout; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6706 = &STATLIST_MergeBaseStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6707 = &STATLIST_RecalcAfterRemove; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6708 = &UpdateResourceStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6709 = &ItemUpdateStatsAfterSocketing; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6710 = &STATLIST_RemoveAndRecalc; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6711 = &STATLIST_RemoveFromOwnerAndRecalc; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6712 = &STATLIST_SetStatValueSimple; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6713 = &UNITS_CalcCombinedStatValue; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6714 = &STATLIST_ActivateItemStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6715 = &STATLIST_SetItemStatActive; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6716 = &STATLIST_ToggleStateDisabled; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6717 = &STATLIST_DeactivateItemStats; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6718 = &Unreferenced_00627b30; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6719 = static_cast<int (__fastcall *)(int32_t, void *)>(&nullsub); }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6720 = &MATH_Min; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6721 = &MATH_Max; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6722 = &MATH_RandomRange; }
+namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_6723 = &UNITS_GetStatValueByType; }
 
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SKILLS_ValidateSkillDescIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6645, "nn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_6646, "nnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6647, "nnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatInfoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6648, "nnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_InsertStatIntoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6649, "ppnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveStatFromArray", ::D2Common::Stats::StatsEx::d2lua_ov_6650, "vpppp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchChangedInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6651, "npn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_TrackChangedStat", ::D2Common::Stats::StatsEx::d2lua_ov_6652, "vnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_LookupBaseStatWithMinAccr", ::D2Common::Stats::StatsEx::d2lua_ov_6653, "npnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetEffectiveStatsArray", ::D2Common::Stats::StatsEx::d2lua_ov_6654, "pp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatValueByKey", ::D2Common::Stats::StatsEx::d2lua_ov_6655, "npnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CalcFullStatFromChildren", ::D2Common::Stats::StatsEx::d2lua_ov_6656, "nnpp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_PropagateStatDelta", ::D2Common::Stats::StatsEx::d2lua_ov_6657, "nnnpwp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetFullStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6658, "vnnpwp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.AllocStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6659, "ppnnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetOwnerType", ::D2Common::Stats::StatsEx::d2lua_ov_6660, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatCountFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6661, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetUnitTotalStats", ::D2Common::Stats::StatsEx::d2lua_ov_6662, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetOwnerGUID", ::D2Common::Stats::StatsEx::d2lua_ov_6663, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetState", ::D2Common::Stats::StatsEx::d2lua_ov_6664, "vpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetState", ::D2Common::Stats::StatsEx::d2lua_ov_6665, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetTimeout_WithFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6666, "vpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetExpireFrame", ::D2Common::Stats::StatsEx::d2lua_ov_6667, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6668, "npnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SERVER_GetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6669, "nwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatValueByIdAndLayer", ::D2Common::Stats::StatsEx::d2lua_ov_6670, "npnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_GetCurrentStat", ::D2Common::Stats::StatsEx::d2lua_ov_6671, "nwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6672, "npnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_GetMinimalStatValueShifted", ::D2Common::Stats::StatsEx::d2lua_ov_6673, "npnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_UnitGetStatValueUnchecked", ::D2Common::Stats::StatsEx::d2lua_ov_6674, "nwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromList", ::D2Common::Stats::StatsEx::d2lua_ov_6675, "npnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromLists", ::D2Common::Stats::StatsEx::d2lua_ov_6676, "nwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CalcStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6677, "npnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_CalcUnitStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6678, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatValueByIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6679, "npn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatListByState", ::D2Common::Stats::StatsEx::d2lua_ov_6680, "ppn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatsByState", ::D2Common::Stats::StatsEx::d2lua_ov_6681, "pwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatListByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6682, "ppn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_FindStatListWithFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6683, "ppn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatsByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6684, "pwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatListByStateOrFlagsIfNotExists", ::D2Common::Stats::StatsEx::d2lua_ov_6685, "pwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6686, "pwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SEVER_ITEM_GetOwner", ::D2Common::Stats::StatsEx::d2lua_ov_6687, "wwp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_DispatchUnchangedStatToCallback", ::D2Common::Stats::StatsEx::d2lua_ov_6688, "vwwnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_IterateChangedStats", ::D2Common::Stats::StatsEx::d2lua_ov_6689, "vwwp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ClearChangedStatFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6690, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_GetAlignment", ::D2Common::Stats::StatsEx::d2lua_ov_6691, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6692, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_IsOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6693, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatByState", ::D2Common::Stats::StatsEx::d2lua_ov_6694, "npn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetUnitState", ::D2Common::Stats::StatsEx::d2lua_ov_6695, "vwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStateBitFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6696, "nwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStateFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6697, "pw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetUnitGfxFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6698, "pw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6699, "nwpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6700, "nppn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetExpireFunction", ::D2Common::Stats::StatsEx::d2lua_ov_6701, "vpp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetBaseStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6702, "npnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxLifeFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6703, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxManaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6704, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxStaminaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6705, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxDurabilityFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6706, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6707, "nwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMinDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6708, "nwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6709, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMinThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6710, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetDefenseFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6711, "nw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatForDamageCalc", ::D2Common::Stats::StatsEx::d2lua_ov_6712, "nwwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetFullListPtr", ::D2Common::Stats::StatsEx::d2lua_ov_6713, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_SetStatListTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6714, "vpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6715, "vpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6716, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6717, "vpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6718, "np");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CopyStatPairsByStatIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6719, "npnnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_CopyStatPairsFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6720, "npnpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetItemStatBonusValues", ::D2Common::Stats::StatsEx::d2lua_ov_6721, "nwnpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6722, "npn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ApplyComplexStatFormula", ::D2Common::Stats::StatsEx::d2lua_ov_6723, "npnpw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_PropagateStatChange", ::D2Common::Stats::StatsEx::d2lua_ov_6724, "vpnnw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_DetachAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6725, "vp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.FreeAnyStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6726, "vp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.FreeStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6727, "vp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.Unreferenced_00626cf0", ::D2Common::Stats::StatsEx::d2lua_ov_6728, "vp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_FreeStatListMemory", ::D2Common::Stats::StatsEx::d2lua_ov_6729, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.AllocStatListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6730, "pwnpp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_AttachStatListToUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6731, "vwpn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6732, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6733, "npnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.D2AddStatToStatsListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6734, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6735, "npnnnw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArraySafe", ::D2Common::Stats::StatsEx::d2lua_ov_6736, "vpnnnw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6737, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6738, "vwnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6739, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_AddUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6740, "vwnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_MarkUnitStatsChanged", ::D2Common::Stats::StatsEx::d2lua_ov_6741, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveAllStats", ::D2Common::Stats::StatsEx::d2lua_ov_6742, "vp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveAllStatsFromOverlay", ::D2Common::Stats::StatsEx::d2lua_ov_6743, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.RemoveStatListAfterTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6744, "vwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_MergeBaseStats", ::D2Common::Stats::StatsEx::d2lua_ov_6745, "vpp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RecalcAfterRemove", ::D2Common::Stats::StatsEx::d2lua_ov_6746, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UpdateResourceStats", ::D2Common::Stats::StatsEx::d2lua_ov_6747, "vw");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.ItemUpdateStatsAfterSocketing", ::D2Common::Stats::StatsEx::d2lua_ov_6748, "vww");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6749, "vwp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveFromOwnerAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6750, "vww");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValueSimple", ::D2Common::Stats::StatsEx::d2lua_ov_6751, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6752, "nwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ActivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6753, "nww");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetItemStatActive", ::D2Common::Stats::StatsEx::d2lua_ov_6754, "vwwn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ToggleStateDisabled", ::D2Common::Stats::StatsEx::d2lua_ov_6755, "nwnn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_DeactivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6756, "nww");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.Unreferenced_00627b30", ::D2Common::Stats::StatsEx::d2lua_ov_6757, "n");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.nullsub", ::D2Common::Stats::StatsEx::d2lua_ov_6758, "nnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.MATH_Min", ::D2Common::Stats::StatsEx::d2lua_ov_6759, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.MATH_Max", ::D2Common::Stats::StatsEx::d2lua_ov_6760, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.MATH_RandomRange", ::D2Common::Stats::StatsEx::d2lua_ov_6761, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_GetStatValueByType", ::D2Common::Stats::StatsEx::d2lua_ov_6762, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SKILLS_ValidateSkillDescIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6606, "nn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_6607, "nnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6608, "nnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatInfoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6609, "nnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_InsertStatIntoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6610, "ppnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveStatFromArray", ::D2Common::Stats::StatsEx::d2lua_ov_6611, "vpppp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchChangedInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6612, "npn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_TrackChangedStat", ::D2Common::Stats::StatsEx::d2lua_ov_6613, "vnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_LookupBaseStatWithMinAccr", ::D2Common::Stats::StatsEx::d2lua_ov_6614, "npnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetEffectiveStatsArray", ::D2Common::Stats::StatsEx::d2lua_ov_6615, "pp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatValueByKey", ::D2Common::Stats::StatsEx::d2lua_ov_6616, "npnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CalcFullStatFromChildren", ::D2Common::Stats::StatsEx::d2lua_ov_6617, "nnpp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_PropagateStatDelta", ::D2Common::Stats::StatsEx::d2lua_ov_6618, "nnnpwp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetFullStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6619, "vnnpwp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.AllocStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6620, "ppnnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetOwnerType", ::D2Common::Stats::StatsEx::d2lua_ov_6621, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatCountFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6622, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetUnitTotalStats", ::D2Common::Stats::StatsEx::d2lua_ov_6623, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetOwnerGUID", ::D2Common::Stats::StatsEx::d2lua_ov_6624, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetState", ::D2Common::Stats::StatsEx::d2lua_ov_6625, "vpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetState", ::D2Common::Stats::StatsEx::d2lua_ov_6626, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetTimeout_WithFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6627, "vpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetExpireFrame", ::D2Common::Stats::StatsEx::d2lua_ov_6628, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6629, "npnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SERVER_GetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6630, "nwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatValueByIdAndLayer", ::D2Common::Stats::StatsEx::d2lua_ov_6631, "npnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_GetCurrentStat", ::D2Common::Stats::StatsEx::d2lua_ov_6632, "nwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6633, "npnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_GetMinimalStatValueShifted", ::D2Common::Stats::StatsEx::d2lua_ov_6634, "npnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_UnitGetStatValueUnchecked", ::D2Common::Stats::StatsEx::d2lua_ov_6635, "nwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromList", ::D2Common::Stats::StatsEx::d2lua_ov_6636, "npnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromLists", ::D2Common::Stats::StatsEx::d2lua_ov_6637, "nwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CalcStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6638, "npnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_CalcUnitStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6639, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatValueByIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6640, "npn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatListByState", ::D2Common::Stats::StatsEx::d2lua_ov_6641, "ppn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatsByState", ::D2Common::Stats::StatsEx::d2lua_ov_6642, "pwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatListByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6643, "ppn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_FindStatListWithFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6644, "ppn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatsByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6645, "pwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatListByStateOrFlagsIfNotExists", ::D2Common::Stats::StatsEx::d2lua_ov_6646, "pwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6647, "pwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SEVER_ITEM_GetOwner", ::D2Common::Stats::StatsEx::d2lua_ov_6648, "wwp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_DispatchUnchangedStatToCallback", ::D2Common::Stats::StatsEx::d2lua_ov_6649, "vwwnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_IterateChangedStats", ::D2Common::Stats::StatsEx::d2lua_ov_6650, "vwwp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ClearChangedStatFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6651, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_GetAlignment", ::D2Common::Stats::StatsEx::d2lua_ov_6652, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6653, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_IsOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6654, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatByState", ::D2Common::Stats::StatsEx::d2lua_ov_6655, "npn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetUnitState", ::D2Common::Stats::StatsEx::d2lua_ov_6656, "vwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStateBitFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6657, "nwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetStateFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6658, "pw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetUnitGfxFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6659, "pw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6660, "nwpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6661, "nppn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetExpireFunction", ::D2Common::Stats::StatsEx::d2lua_ov_6662, "vpp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetBaseStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6663, "npnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxLifeFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6664, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxManaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6665, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxStaminaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6666, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxDurabilityFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6667, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6668, "nwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMinDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6669, "nwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMaxThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6670, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetMinThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6671, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetDefenseFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6672, "nw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetStatForDamageCalc", ::D2Common::Stats::StatsEx::d2lua_ov_6673, "nwwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetFullListPtr", ::D2Common::Stats::StatsEx::d2lua_ov_6674, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_SetStatListTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6675, "vpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6676, "vpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6677, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6678, "vpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.GetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6679, "np");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CopyStatPairsByStatIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6680, "npnnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATSEX_CopyStatPairsFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6681, "npnpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_GetItemStatBonusValues", ::D2Common::Stats::StatsEx::d2lua_ov_6682, "nwnpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6683, "npn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ApplyComplexStatFormula", ::D2Common::Stats::StatsEx::d2lua_ov_6684, "npnpw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_PropagateStatChange", ::D2Common::Stats::StatsEx::d2lua_ov_6685, "vpnnw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_DetachAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6686, "vp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.FreeAnyStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6687, "vp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.FreeStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6688, "vp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.Unreferenced_00626cf0", ::D2Common::Stats::StatsEx::d2lua_ov_6689, "vp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_FreeStatListMemory", ::D2Common::Stats::StatsEx::d2lua_ov_6690, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.AllocStatListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6691, "pwnpp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_AttachStatListToUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6692, "vwpn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6693, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6694, "npnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.D2AddStatToStatsListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6695, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6696, "npnnnw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArraySafe", ::D2Common::Stats::StatsEx::d2lua_ov_6697, "vpnnnw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6698, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6699, "vwnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.thunk_STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6700, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_AddUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6701, "vwnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_MarkUnitStatsChanged", ::D2Common::Stats::StatsEx::d2lua_ov_6702, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveAllStats", ::D2Common::Stats::StatsEx::d2lua_ov_6703, "vp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveAllStatsFromOverlay", ::D2Common::Stats::StatsEx::d2lua_ov_6704, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.RemoveStatListAfterTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6705, "vwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_MergeBaseStats", ::D2Common::Stats::StatsEx::d2lua_ov_6706, "vpp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RecalcAfterRemove", ::D2Common::Stats::StatsEx::d2lua_ov_6707, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UpdateResourceStats", ::D2Common::Stats::StatsEx::d2lua_ov_6708, "vw");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.ItemUpdateStatsAfterSocketing", ::D2Common::Stats::StatsEx::d2lua_ov_6709, "vww");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6710, "vwp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_RemoveFromOwnerAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6711, "vww");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetStatValueSimple", ::D2Common::Stats::StatsEx::d2lua_ov_6712, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6713, "nwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ActivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6714, "nww");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_SetItemStatActive", ::D2Common::Stats::StatsEx::d2lua_ov_6715, "vwwn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_ToggleStateDisabled", ::D2Common::Stats::StatsEx::d2lua_ov_6716, "nwnn");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_DeactivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6717, "nww");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.Unreferenced_00627b30", ::D2Common::Stats::StatsEx::d2lua_ov_6718, "n");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.nullsub", ::D2Common::Stats::StatsEx::d2lua_ov_6719, "nnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.MATH_Min", ::D2Common::Stats::StatsEx::d2lua_ov_6720, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.MATH_Max", ::D2Common::Stats::StatsEx::d2lua_ov_6721, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.MATH_RandomRange", ::D2Common::Stats::StatsEx::d2lua_ov_6722, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_GetStatValueByType", ::D2Common::Stats::StatsEx::d2lua_ov_6723, "nnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6645, "D2Common.Stats.StatsEx.SKILLS_ValidateSkillDescIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6645, 6, "nn", ""),
-    D2LUA_OV(6646, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_6646, 6, "nnp", "D2StatInfoStrc"),
-    D2LUA_OV(6647, "D2Common.Stats.StatsEx.STATLIST_BinarySearchInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6647, 6, "nnp", "D2StatInfoStrc"),
-    D2LUA_OV(6648, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatInfoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6648, 6, "nnp", "D2StatInfoStrc"),
-    D2LUA_OV(6649, "D2Common.Stats.StatsEx.STATLIST_InsertStatIntoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6649, 6, "ppnp", "D2StatStrc|D2StatInfoStrc|D2PoolManagerStrc"),
-    D2LUA_OV(6650, "D2Common.Stats.StatsEx.STATLIST_RemoveStatFromArray", ::D2Common::Stats::StatsEx::d2lua_ov_6650, 6, "vpppp", "D2PoolManagerStrc|D2StatStrc|D2PoolManagerStrc|D2StatInfoStrc"),
-    D2LUA_OV(6651, "D2Common.Stats.StatsEx.STATLIST_BinarySearchChangedInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6651, 6, "npn", "D2ChangedStatArrayStrc"),
-    D2LUA_OV(6652, "D2Common.Stats.StatsEx.STATLIST_TrackChangedStat", ::D2Common::Stats::StatsEx::d2lua_ov_6652, 6, "vnp", "D2StatListExStrc"),
-    D2LUA_OV(6653, "D2Common.Stats.StatsEx.STATLIST_LookupBaseStatWithMinAccr", ::D2Common::Stats::StatsEx::d2lua_ov_6653, 6, "npnp", "D2StatListExStrc|D2ItemStatCostTxt"),
-    D2LUA_OV(6654, "D2Common.Stats.StatsEx.STATLIST_GetEffectiveStatsArray", ::D2Common::Stats::StatsEx::d2lua_ov_6654, 6, "pp", "D2StatInfoStrc|D2StatListExStrc"),
-    D2LUA_OV(6655, "D2Common.Stats.StatsEx.STATLIST_GetStatValueByKey", ::D2Common::Stats::StatsEx::d2lua_ov_6655, 6, "npnp", "D2StatListExStrc|D2ItemStatCostTxt"),
-    D2LUA_OV(6656, "D2Common.Stats.StatsEx.STATLIST_CalcFullStatFromChildren", ::D2Common::Stats::StatsEx::d2lua_ov_6656, 6, "nnpp", "D2ItemStatCostTxt|D2StatListExStrc"),
-    D2LUA_OV(6657, "D2Common.Stats.StatsEx.STATLIST_PropagateStatDelta", ::D2Common::Stats::StatsEx::d2lua_ov_6657, 6, "nnnpwp", "D2ItemStatCostTxt|D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(6658, "D2Common.Stats.StatsEx.STATLIST_SetFullStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6658, 6, "vnnpwp", "D2ItemStatCostTxt|D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(6659, "D2Common.Stats.StatsEx.AllocStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6659, 6, "ppnnnn", "D2StatListStrc|D2PoolManagerStrc"),
-    D2LUA_OV(6660, "D2Common.Stats.StatsEx.GetOwnerType", ::D2Common::Stats::StatsEx::d2lua_ov_6660, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6661, "D2Common.Stats.StatsEx.STATLIST_GetStatCountFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6661, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6662, "D2Common.Stats.StatsEx.STATLIST_GetUnitTotalStats", ::D2Common::Stats::StatsEx::d2lua_ov_6662, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6663, "D2Common.Stats.StatsEx.GetOwnerGUID", ::D2Common::Stats::StatsEx::d2lua_ov_6663, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6664, "D2Common.Stats.StatsEx.SetState", ::D2Common::Stats::StatsEx::d2lua_ov_6664, 6, "vpn", "D2StatListExStrc"),
-    D2LUA_OV(6665, "D2Common.Stats.StatsEx.GetState", ::D2Common::Stats::StatsEx::d2lua_ov_6665, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6666, "D2Common.Stats.StatsEx.SetTimeout_WithFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6666, 6, "vpn", "D2StatListExStrc"),
-    D2LUA_OV(6667, "D2Common.Stats.StatsEx.STATLIST_GetExpireFrame", ::D2Common::Stats::StatsEx::d2lua_ov_6667, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6668, "D2Common.Stats.StatsEx.STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6668, 6, "npnn", "D2StatListExStrc"),
-    D2LUA_OV(6669, "D2Common.Stats.StatsEx.SERVER_GetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6669, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6670, "D2Common.Stats.StatsEx.STATLIST_GetStatValueByIdAndLayer", ::D2Common::Stats::StatsEx::d2lua_ov_6670, 6, "npnn", "D2StatListExStrc"),
-    D2LUA_OV(6671, "D2Common.Stats.StatsEx.STATSEX_GetCurrentStat", ::D2Common::Stats::StatsEx::d2lua_ov_6671, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6672, "D2Common.Stats.StatsEx.thunk_STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6672, 6, "npnn", "D2StatListExStrc"),
-    D2LUA_OV(6673, "D2Common.Stats.StatsEx.thunk_STATLIST_GetMinimalStatValueShifted", ::D2Common::Stats::StatsEx::d2lua_ov_6673, 6, "npnn", "D2StatListExStrc"),
-    D2LUA_OV(6674, "D2Common.Stats.StatsEx.STATLIST_UnitGetStatValueUnchecked", ::D2Common::Stats::StatsEx::d2lua_ov_6674, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6675, "D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromList", ::D2Common::Stats::StatsEx::d2lua_ov_6675, 6, "npnn", "D2StatListExStrc"),
-    D2LUA_OV(6676, "D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromLists", ::D2Common::Stats::StatsEx::d2lua_ov_6676, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6677, "D2Common.Stats.StatsEx.STATLIST_CalcStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6677, 6, "npnnn", "D2StatListExStrc"),
-    D2LUA_OV(6678, "D2Common.Stats.StatsEx.UNITS_CalcUnitStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6678, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6679, "D2Common.Stats.StatsEx.STATLIST_GetStatValueByIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6679, 6, "npn", "D2StatListExStrc"),
-    D2LUA_OV(6680, "D2Common.Stats.StatsEx.GetStatListByState", ::D2Common::Stats::StatsEx::d2lua_ov_6680, 6, "ppn", "D2StatListExStrc|D2StatListExStrc"),
-    D2LUA_OV(6681, "D2Common.Stats.StatsEx.GetStatsByState", ::D2Common::Stats::StatsEx::d2lua_ov_6681, 6, "pwn", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6682, "D2Common.Stats.StatsEx.GetStatListByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6682, 6, "ppn", "D2StatListExStrc|D2StatListExStrc"),
-    D2LUA_OV(6683, "D2Common.Stats.StatsEx.STATLIST_FindStatListWithFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6683, 6, "ppn", "D2StatListExStrc|D2StatListExStrc"),
-    D2LUA_OV(6684, "D2Common.Stats.StatsEx.GetStatsByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6684, 6, "pwn", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6685, "D2Common.Stats.StatsEx.GetStatListByStateOrFlagsIfNotExists", ::D2Common::Stats::StatsEx::d2lua_ov_6685, 6, "pwnn", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6686, "D2Common.Stats.StatsEx.GetStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6686, 6, "pwnn", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6687, "D2Common.Stats.StatsEx.SEVER_ITEM_GetOwner", ::D2Common::Stats::StatsEx::d2lua_ov_6687, 6, "wwp", "D2UnitStrc|D2UnitStrc|uint32_t"),
-    D2LUA_OV(6688, "D2Common.Stats.StatsEx.STATLIST_DispatchUnchangedStatToCallback", ::D2Common::Stats::StatsEx::d2lua_ov_6688, 6, "vwwnp", "D2UnitStrc|D2UnitStrc|pfnStatChangedCb"),
-    D2LUA_OV(6689, "D2Common.Stats.StatsEx.STATLIST_IterateChangedStats", ::D2Common::Stats::StatsEx::d2lua_ov_6689, 6, "vwwp", "D2UnitStrc|D2UnitStrc|pfnStatChangedCb"),
-    D2LUA_OV(6690, "D2Common.Stats.StatsEx.STATLIST_ClearChangedStatFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6690, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6691, "D2Common.Stats.StatsEx.STATSEX_GetAlignment", ::D2Common::Stats::StatsEx::d2lua_ov_6691, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6692, "D2Common.Stats.StatsEx.STATLIST_SetOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6692, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6693, "D2Common.Stats.StatsEx.STATLIST_IsOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6693, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6694, "D2Common.Stats.StatsEx.STATLIST_GetStatByState", ::D2Common::Stats::StatsEx::d2lua_ov_6694, 6, "npn", "D2StatListExStrc"),
-    D2LUA_OV(6695, "D2Common.Stats.StatsEx.STATLIST_SetUnitState", ::D2Common::Stats::StatsEx::d2lua_ov_6695, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6696, "D2Common.Stats.StatsEx.GetStateBitFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6696, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6697, "D2Common.Stats.StatsEx.GetStateFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6697, 6, "pw", "int|D2UnitStrc"),
-    D2LUA_OV(6698, "D2Common.Stats.StatsEx.STATLIST_GetUnitGfxFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6698, 6, "pw", "int|D2UnitStrc"),
-    D2LUA_OV(6699, "D2Common.Stats.StatsEx.STATLIST_CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6699, 6, "nwpn", "D2UnitStrc|D2StatStrc"),
-    D2LUA_OV(6700, "D2Common.Stats.StatsEx.CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6700, 6, "nppn", "D2StatListExStrc|D2StatStrc"),
-    D2LUA_OV(6701, "D2Common.Stats.StatsEx.STATLIST_SetExpireFunction", ::D2Common::Stats::StatsEx::d2lua_ov_6701, 6, "vpp", "D2StatListExStrc|PFN_StatExpireCallback"),
-    D2LUA_OV(6702, "D2Common.Stats.StatsEx.STATLIST_GetBaseStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6702, 6, "npnn", "D2StatListExStrc"),
-    D2LUA_OV(6703, "D2Common.Stats.StatsEx.STATLIST_GetMaxLifeFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6703, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6704, "D2Common.Stats.StatsEx.STATLIST_GetMaxManaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6704, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6705, "D2Common.Stats.StatsEx.STATLIST_GetMaxStaminaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6705, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6706, "D2Common.Stats.StatsEx.STATLIST_GetMaxDurabilityFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6706, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6707, "D2Common.Stats.StatsEx.STATLIST_GetMaxDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6707, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6708, "D2Common.Stats.StatsEx.STATLIST_GetMinDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6708, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6709, "D2Common.Stats.StatsEx.STATLIST_GetMaxThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6709, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6710, "D2Common.Stats.StatsEx.STATLIST_GetMinThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6710, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6711, "D2Common.Stats.StatsEx.STATLIST_GetDefenseFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6711, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6712, "D2Common.Stats.StatsEx.STATLIST_GetStatForDamageCalc", ::D2Common::Stats::StatsEx::d2lua_ov_6712, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6713, "D2Common.Stats.StatsEx.STATLIST_GetFullListPtr", ::D2Common::Stats::StatsEx::d2lua_ov_6713, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6714, "D2Common.Stats.StatsEx.STATSEX_SetStatListTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6714, 6, "vpn", "D2StatListExStrc"),
-    D2LUA_OV(6715, "D2Common.Stats.StatsEx.SetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6715, 6, "vpn", "D2StatListExStrc"),
-    D2LUA_OV(6716, "D2Common.Stats.StatsEx.GetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6716, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6717, "D2Common.Stats.StatsEx.SetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6717, 6, "vpn", "D2StatListExStrc"),
-    D2LUA_OV(6718, "D2Common.Stats.StatsEx.GetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6718, 6, "np", "D2StatListExStrc"),
-    D2LUA_OV(6719, "D2Common.Stats.StatsEx.STATLIST_CopyStatPairsByStatIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6719, 6, "npnnp", "D2StatStrc|D2StatListExStrc"),
-    D2LUA_OV(6720, "D2Common.Stats.StatsEx.STATSEX_CopyStatPairsFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6720, 6, "npnpn", "D2StatListExStrc|D2StatStrc"),
-    D2LUA_OV(6721, "D2Common.Stats.StatsEx.STATLIST_GetItemStatBonusValues", ::D2Common::Stats::StatsEx::d2lua_ov_6721, 6, "nwnpn", "D2UnitStrc|D2StatStrc"),
-    D2LUA_OV(6722, "D2Common.Stats.StatsEx.STATLIST_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6722, 6, "npn", "D2StatListExStrc"),
-    D2LUA_OV(6723, "D2Common.Stats.StatsEx.STATLIST_ApplyComplexStatFormula", ::D2Common::Stats::StatsEx::d2lua_ov_6723, 6, "npnpw", "D2StatListExStrc|D2ItemStatCostTxt|D2UnitStrc"),
-    D2LUA_OV(6724, "D2Common.Stats.StatsEx.STATLIST_PropagateStatChange", ::D2Common::Stats::StatsEx::d2lua_ov_6724, 6, "vpnnw", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6725, "D2Common.Stats.StatsEx.STATLIST_DetachAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6725, 6, "vp", "D2StatListExStrc"),
-    D2LUA_OV(6726, "D2Common.Stats.StatsEx.FreeAnyStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6726, 6, "vp", "D2StatListExStrc"),
-    D2LUA_OV(6727, "D2Common.Stats.StatsEx.FreeStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6727, 6, "vp", "D2StatListStrc"),
-    D2LUA_OV(6728, "D2Common.Stats.StatsEx.Unreferenced_00626cf0", ::D2Common::Stats::StatsEx::d2lua_ov_6728, 6, "vp", "D2StatListExStrc"),
-    D2LUA_OV(6729, "D2Common.Stats.StatsEx.STATLIST_FreeStatListMemory", ::D2Common::Stats::StatsEx::d2lua_ov_6729, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6730, "D2Common.Stats.StatsEx.AllocStatListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6730, 6, "pwnpp", "D2StatListExStrc|D2UnitStrc|fpStatListExChangeCb|SGAMEDATA"),
-    D2LUA_OV(6731, "D2Common.Stats.StatsEx.STATLIST_AttachStatListToUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6731, 6, "vwpn", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(6732, "D2Common.Stats.StatsEx.STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6732, 6, "vpnnn", "D2StatListExStrc"),
-    D2LUA_OV(6733, "D2Common.Stats.StatsEx.STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6733, 6, "npnnn", "D2StatListExStrc"),
-    D2LUA_OV(6734, "D2Common.Stats.StatsEx.D2AddStatToStatsListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6734, 6, "vpnnn", "D2StatListExStrc"),
-    D2LUA_OV(6735, "D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6735, 6, "npnnnw", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6736, "D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArraySafe", ::D2Common::Stats::StatsEx::d2lua_ov_6736, 6, "vpnnnw", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6737, "D2Common.Stats.StatsEx.thunk_STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6737, 6, "vpnnn", "D2StatListExStrc"),
-    D2LUA_OV(6738, "D2Common.Stats.StatsEx.STATLIST_SetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6738, 6, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(6739, "D2Common.Stats.StatsEx.thunk_STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6739, 6, "vpnnn", "D2StatListExStrc"),
-    D2LUA_OV(6740, "D2Common.Stats.StatsEx.STATLIST_AddUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6740, 6, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(6741, "D2Common.Stats.StatsEx.STATLIST_MarkUnitStatsChanged", ::D2Common::Stats::StatsEx::d2lua_ov_6741, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6742, "D2Common.Stats.StatsEx.STATLIST_RemoveAllStats", ::D2Common::Stats::StatsEx::d2lua_ov_6742, 6, "vp", "D2StatListExStrc"),
-    D2LUA_OV(6743, "D2Common.Stats.StatsEx.STATLIST_RemoveAllStatsFromOverlay", ::D2Common::Stats::StatsEx::d2lua_ov_6743, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6744, "D2Common.Stats.StatsEx.RemoveStatListAfterTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6744, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6745, "D2Common.Stats.StatsEx.STATLIST_MergeBaseStats", ::D2Common::Stats::StatsEx::d2lua_ov_6745, 6, "vpp", "D2StatListExStrc|D2StatListExStrc"),
-    D2LUA_OV(6746, "D2Common.Stats.StatsEx.STATLIST_RecalcAfterRemove", ::D2Common::Stats::StatsEx::d2lua_ov_6746, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6747, "D2Common.Stats.StatsEx.UpdateResourceStats", ::D2Common::Stats::StatsEx::d2lua_ov_6747, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6748, "D2Common.Stats.StatsEx.ItemUpdateStatsAfterSocketing", ::D2Common::Stats::StatsEx::d2lua_ov_6748, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6749, "D2Common.Stats.StatsEx.STATLIST_RemoveAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6749, 6, "vwp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(6750, "D2Common.Stats.StatsEx.STATLIST_RemoveFromOwnerAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6750, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6751, "D2Common.Stats.StatsEx.STATLIST_SetStatValueSimple", ::D2Common::Stats::StatsEx::d2lua_ov_6751, 6, "vpnnn", "D2StatListExStrc"),
-    D2LUA_OV(6752, "D2Common.Stats.StatsEx.UNITS_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6752, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6753, "D2Common.Stats.StatsEx.STATLIST_ActivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6753, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6754, "D2Common.Stats.StatsEx.STATLIST_SetItemStatActive", ::D2Common::Stats::StatsEx::d2lua_ov_6754, 6, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6755, "D2Common.Stats.StatsEx.STATLIST_ToggleStateDisabled", ::D2Common::Stats::StatsEx::d2lua_ov_6755, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6756, "D2Common.Stats.StatsEx.STATLIST_DeactivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6756, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6757, "D2Common.Stats.StatsEx.Unreferenced_00627b30", ::D2Common::Stats::StatsEx::d2lua_ov_6757, 6, "n", ""),
-    D2LUA_OV(6758, "D2Common.Stats.StatsEx.nullsub", ::D2Common::Stats::StatsEx::d2lua_ov_6758, 6, "nnp", "void"),
-    D2LUA_OV(6759, "D2Common.Stats.StatsEx.MATH_Min", ::D2Common::Stats::StatsEx::d2lua_ov_6759, 6, "nnnnp", "void"),
-    D2LUA_OV(6760, "D2Common.Stats.StatsEx.MATH_Max", ::D2Common::Stats::StatsEx::d2lua_ov_6760, 6, "nnnnp", "void"),
-    D2LUA_OV(6761, "D2Common.Stats.StatsEx.MATH_RandomRange", ::D2Common::Stats::StatsEx::d2lua_ov_6761, 6, "nnnnp", "D2ItemCalcContextStrc"),
-    D2LUA_OV(6762, "D2Common.Stats.StatsEx.UNITS_GetStatValueByType", ::D2Common::Stats::StatsEx::d2lua_ov_6762, 6, "nnnnp", "D2UnitStrc"),
+    D2LUA_OV(6606, "D2Common.Stats.StatsEx.SKILLS_ValidateSkillDescIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6606, 6, "nn", ""),
+    D2LUA_OV(6607, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_6607, 6, "nnp", "D2StatInfoStrc"),
+    D2LUA_OV(6608, "D2Common.Stats.StatsEx.STATLIST_BinarySearchInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6608, 6, "nnp", "D2StatInfoStrc"),
+    D2LUA_OV(6609, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatInfoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6609, 6, "nnp", "D2StatInfoStrc"),
+    D2LUA_OV(6610, "D2Common.Stats.StatsEx.STATLIST_InsertStatIntoArray", ::D2Common::Stats::StatsEx::d2lua_ov_6610, 6, "ppnp", "D2StatStrc|D2StatInfoStrc|D2PoolManagerStrc"),
+    D2LUA_OV(6611, "D2Common.Stats.StatsEx.STATLIST_RemoveStatFromArray", ::D2Common::Stats::StatsEx::d2lua_ov_6611, 6, "vpppp", "D2PoolManagerStrc|D2StatStrc|D2PoolManagerStrc|D2StatInfoStrc"),
+    D2LUA_OV(6612, "D2Common.Stats.StatsEx.STATLIST_BinarySearchChangedInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_6612, 6, "npn", "D2ChangedStatArrayStrc"),
+    D2LUA_OV(6613, "D2Common.Stats.StatsEx.STATLIST_TrackChangedStat", ::D2Common::Stats::StatsEx::d2lua_ov_6613, 6, "vnp", "D2StatListExStrc"),
+    D2LUA_OV(6614, "D2Common.Stats.StatsEx.STATLIST_LookupBaseStatWithMinAccr", ::D2Common::Stats::StatsEx::d2lua_ov_6614, 6, "npnp", "D2StatListExStrc|D2ItemStatCostTxt"),
+    D2LUA_OV(6615, "D2Common.Stats.StatsEx.STATLIST_GetEffectiveStatsArray", ::D2Common::Stats::StatsEx::d2lua_ov_6615, 6, "pp", "D2StatInfoStrc|D2StatListExStrc"),
+    D2LUA_OV(6616, "D2Common.Stats.StatsEx.STATLIST_GetStatValueByKey", ::D2Common::Stats::StatsEx::d2lua_ov_6616, 6, "npnp", "D2StatListExStrc|D2ItemStatCostTxt"),
+    D2LUA_OV(6617, "D2Common.Stats.StatsEx.STATLIST_CalcFullStatFromChildren", ::D2Common::Stats::StatsEx::d2lua_ov_6617, 6, "nnpp", "D2ItemStatCostTxt|D2StatListExStrc"),
+    D2LUA_OV(6618, "D2Common.Stats.StatsEx.STATLIST_PropagateStatDelta", ::D2Common::Stats::StatsEx::d2lua_ov_6618, 6, "nnnpwp", "D2ItemStatCostTxt|D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(6619, "D2Common.Stats.StatsEx.STATLIST_SetFullStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6619, 6, "vnnpwp", "D2ItemStatCostTxt|D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(6620, "D2Common.Stats.StatsEx.AllocStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6620, 6, "ppnnnn", "D2StatListStrc|D2PoolManagerStrc"),
+    D2LUA_OV(6621, "D2Common.Stats.StatsEx.GetOwnerType", ::D2Common::Stats::StatsEx::d2lua_ov_6621, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6622, "D2Common.Stats.StatsEx.STATLIST_GetStatCountFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6622, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6623, "D2Common.Stats.StatsEx.STATLIST_GetUnitTotalStats", ::D2Common::Stats::StatsEx::d2lua_ov_6623, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6624, "D2Common.Stats.StatsEx.GetOwnerGUID", ::D2Common::Stats::StatsEx::d2lua_ov_6624, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6625, "D2Common.Stats.StatsEx.SetState", ::D2Common::Stats::StatsEx::d2lua_ov_6625, 6, "vpn", "D2StatListExStrc"),
+    D2LUA_OV(6626, "D2Common.Stats.StatsEx.GetState", ::D2Common::Stats::StatsEx::d2lua_ov_6626, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6627, "D2Common.Stats.StatsEx.SetTimeout_WithFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6627, 6, "vpn", "D2StatListExStrc"),
+    D2LUA_OV(6628, "D2Common.Stats.StatsEx.STATLIST_GetExpireFrame", ::D2Common::Stats::StatsEx::d2lua_ov_6628, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6629, "D2Common.Stats.StatsEx.STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6629, 6, "npnn", "D2StatListExStrc"),
+    D2LUA_OV(6630, "D2Common.Stats.StatsEx.SERVER_GetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6630, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6631, "D2Common.Stats.StatsEx.STATLIST_GetStatValueByIdAndLayer", ::D2Common::Stats::StatsEx::d2lua_ov_6631, 6, "npnn", "D2StatListExStrc"),
+    D2LUA_OV(6632, "D2Common.Stats.StatsEx.STATSEX_GetCurrentStat", ::D2Common::Stats::StatsEx::d2lua_ov_6632, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6633, "D2Common.Stats.StatsEx.thunk_STATLIST_GetStatFromBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6633, 6, "npnn", "D2StatListExStrc"),
+    D2LUA_OV(6634, "D2Common.Stats.StatsEx.thunk_STATLIST_GetMinimalStatValueShifted", ::D2Common::Stats::StatsEx::d2lua_ov_6634, 6, "npnn", "D2StatListExStrc"),
+    D2LUA_OV(6635, "D2Common.Stats.StatsEx.STATLIST_UnitGetStatValueUnchecked", ::D2Common::Stats::StatsEx::d2lua_ov_6635, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6636, "D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromList", ::D2Common::Stats::StatsEx::d2lua_ov_6636, 6, "npnn", "D2StatListExStrc"),
+    D2LUA_OV(6637, "D2Common.Stats.StatsEx.STATLIST_GetStatBonusFromLists", ::D2Common::Stats::StatsEx::d2lua_ov_6637, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6638, "D2Common.Stats.StatsEx.STATLIST_CalcStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6638, 6, "npnnn", "D2StatListExStrc"),
+    D2LUA_OV(6639, "D2Common.Stats.StatsEx.UNITS_CalcUnitStatWithPercentBonus", ::D2Common::Stats::StatsEx::d2lua_ov_6639, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6640, "D2Common.Stats.StatsEx.STATLIST_GetStatValueByIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6640, 6, "npn", "D2StatListExStrc"),
+    D2LUA_OV(6641, "D2Common.Stats.StatsEx.GetStatListByState", ::D2Common::Stats::StatsEx::d2lua_ov_6641, 6, "ppn", "D2StatListExStrc|D2StatListExStrc"),
+    D2LUA_OV(6642, "D2Common.Stats.StatsEx.GetStatsByState", ::D2Common::Stats::StatsEx::d2lua_ov_6642, 6, "pwn", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6643, "D2Common.Stats.StatsEx.GetStatListByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6643, 6, "ppn", "D2StatListExStrc|D2StatListExStrc"),
+    D2LUA_OV(6644, "D2Common.Stats.StatsEx.STATLIST_FindStatListWithFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6644, 6, "ppn", "D2StatListExStrc|D2StatListExStrc"),
+    D2LUA_OV(6645, "D2Common.Stats.StatsEx.GetStatsByFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6645, 6, "pwn", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6646, "D2Common.Stats.StatsEx.GetStatListByStateOrFlagsIfNotExists", ::D2Common::Stats::StatsEx::d2lua_ov_6646, 6, "pwnn", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6647, "D2Common.Stats.StatsEx.GetStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6647, 6, "pwnn", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6648, "D2Common.Stats.StatsEx.SEVER_ITEM_GetOwner", ::D2Common::Stats::StatsEx::d2lua_ov_6648, 6, "wwp", "D2UnitStrc|D2UnitStrc|uint32_t"),
+    D2LUA_OV(6649, "D2Common.Stats.StatsEx.STATLIST_DispatchUnchangedStatToCallback", ::D2Common::Stats::StatsEx::d2lua_ov_6649, 6, "vwwnp", "D2UnitStrc|D2UnitStrc|pfnStatChangedCb"),
+    D2LUA_OV(6650, "D2Common.Stats.StatsEx.STATLIST_IterateChangedStats", ::D2Common::Stats::StatsEx::d2lua_ov_6650, 6, "vwwp", "D2UnitStrc|D2UnitStrc|pfnStatChangedCb"),
+    D2LUA_OV(6651, "D2Common.Stats.StatsEx.STATLIST_ClearChangedStatFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6651, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6652, "D2Common.Stats.StatsEx.STATSEX_GetAlignment", ::D2Common::Stats::StatsEx::d2lua_ov_6652, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6653, "D2Common.Stats.StatsEx.STATLIST_SetOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6653, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6654, "D2Common.Stats.StatsEx.STATLIST_IsOverlayPending", ::D2Common::Stats::StatsEx::d2lua_ov_6654, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6655, "D2Common.Stats.StatsEx.STATLIST_GetStatByState", ::D2Common::Stats::StatsEx::d2lua_ov_6655, 6, "npn", "D2StatListExStrc"),
+    D2LUA_OV(6656, "D2Common.Stats.StatsEx.STATLIST_SetUnitState", ::D2Common::Stats::StatsEx::d2lua_ov_6656, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6657, "D2Common.Stats.StatsEx.GetStateBitFlag", ::D2Common::Stats::StatsEx::d2lua_ov_6657, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6658, "D2Common.Stats.StatsEx.GetStateFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6658, 6, "pw", "int|D2UnitStrc"),
+    D2LUA_OV(6659, "D2Common.Stats.StatsEx.STATLIST_GetUnitGfxFlags", ::D2Common::Stats::StatsEx::d2lua_ov_6659, 6, "pw", "int|D2UnitStrc"),
+    D2LUA_OV(6660, "D2Common.Stats.StatsEx.STATLIST_CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6660, 6, "nwpn", "D2UnitStrc|D2StatStrc"),
+    D2LUA_OV(6661, "D2Common.Stats.StatsEx.CopyStatsToBuffer", ::D2Common::Stats::StatsEx::d2lua_ov_6661, 6, "nppn", "D2StatListExStrc|D2StatStrc"),
+    D2LUA_OV(6662, "D2Common.Stats.StatsEx.STATLIST_SetExpireFunction", ::D2Common::Stats::StatsEx::d2lua_ov_6662, 6, "vpp", "D2StatListExStrc|PFN_StatExpireCallback"),
+    D2LUA_OV(6663, "D2Common.Stats.StatsEx.STATLIST_GetBaseStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6663, 6, "npnn", "D2StatListExStrc"),
+    D2LUA_OV(6664, "D2Common.Stats.StatsEx.STATLIST_GetMaxLifeFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6664, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6665, "D2Common.Stats.StatsEx.STATLIST_GetMaxManaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6665, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6666, "D2Common.Stats.StatsEx.STATLIST_GetMaxStaminaFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6666, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6667, "D2Common.Stats.StatsEx.STATLIST_GetMaxDurabilityFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6667, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6668, "D2Common.Stats.StatsEx.STATLIST_GetMaxDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6668, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6669, "D2Common.Stats.StatsEx.STATLIST_GetMinDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6669, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6670, "D2Common.Stats.StatsEx.STATLIST_GetMaxThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6670, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6671, "D2Common.Stats.StatsEx.STATLIST_GetMinThrowDamageFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6671, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6672, "D2Common.Stats.StatsEx.STATLIST_GetDefenseFromUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6672, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6673, "D2Common.Stats.StatsEx.STATLIST_GetStatForDamageCalc", ::D2Common::Stats::StatsEx::d2lua_ov_6673, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6674, "D2Common.Stats.StatsEx.STATLIST_GetFullListPtr", ::D2Common::Stats::StatsEx::d2lua_ov_6674, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6675, "D2Common.Stats.StatsEx.STATSEX_SetStatListTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6675, 6, "vpn", "D2StatListExStrc"),
+    D2LUA_OV(6676, "D2Common.Stats.StatsEx.SetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6676, 6, "vpn", "D2StatListExStrc"),
+    D2LUA_OV(6677, "D2Common.Stats.StatsEx.GetSkillId", ::D2Common::Stats::StatsEx::d2lua_ov_6677, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6678, "D2Common.Stats.StatsEx.SetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6678, 6, "vpn", "D2StatListExStrc"),
+    D2LUA_OV(6679, "D2Common.Stats.StatsEx.GetSkillLevel", ::D2Common::Stats::StatsEx::d2lua_ov_6679, 6, "np", "D2StatListExStrc"),
+    D2LUA_OV(6680, "D2Common.Stats.StatsEx.STATLIST_CopyStatPairsByStatIndex", ::D2Common::Stats::StatsEx::d2lua_ov_6680, 6, "npnnp", "D2StatStrc|D2StatListExStrc"),
+    D2LUA_OV(6681, "D2Common.Stats.StatsEx.STATSEX_CopyStatPairsFromStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6681, 6, "npnpn", "D2StatListExStrc|D2StatStrc"),
+    D2LUA_OV(6682, "D2Common.Stats.StatsEx.STATLIST_GetItemStatBonusValues", ::D2Common::Stats::StatsEx::d2lua_ov_6682, 6, "nwnpn", "D2UnitStrc|D2StatStrc"),
+    D2LUA_OV(6683, "D2Common.Stats.StatsEx.STATLIST_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6683, 6, "npn", "D2StatListExStrc"),
+    D2LUA_OV(6684, "D2Common.Stats.StatsEx.STATLIST_ApplyComplexStatFormula", ::D2Common::Stats::StatsEx::d2lua_ov_6684, 6, "npnpw", "D2StatListExStrc|D2ItemStatCostTxt|D2UnitStrc"),
+    D2LUA_OV(6685, "D2Common.Stats.StatsEx.STATLIST_PropagateStatChange", ::D2Common::Stats::StatsEx::d2lua_ov_6685, 6, "vpnnw", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6686, "D2Common.Stats.StatsEx.STATLIST_DetachAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6686, 6, "vp", "D2StatListExStrc"),
+    D2LUA_OV(6687, "D2Common.Stats.StatsEx.FreeAnyStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6687, 6, "vp", "D2StatListExStrc"),
+    D2LUA_OV(6688, "D2Common.Stats.StatsEx.FreeStatList", ::D2Common::Stats::StatsEx::d2lua_ov_6688, 6, "vp", "D2StatListStrc"),
+    D2LUA_OV(6689, "D2Common.Stats.StatsEx.Unreferenced_00626cf0", ::D2Common::Stats::StatsEx::d2lua_ov_6689, 6, "vp", "D2StatListExStrc"),
+    D2LUA_OV(6690, "D2Common.Stats.StatsEx.STATLIST_FreeStatListMemory", ::D2Common::Stats::StatsEx::d2lua_ov_6690, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6691, "D2Common.Stats.StatsEx.AllocStatListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6691, 6, "pwnpp", "D2StatListExStrc|D2UnitStrc|fpStatListExChangeCb|SGAMEDATA"),
+    D2LUA_OV(6692, "D2Common.Stats.StatsEx.STATLIST_AttachStatListToUnit", ::D2Common::Stats::StatsEx::d2lua_ov_6692, 6, "vwpn", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(6693, "D2Common.Stats.StatsEx.STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6693, 6, "vpnnn", "D2StatListExStrc"),
+    D2LUA_OV(6694, "D2Common.Stats.StatsEx.STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6694, 6, "npnnn", "D2StatListExStrc"),
+    D2LUA_OV(6695, "D2Common.Stats.StatsEx.D2AddStatToStatsListEx", ::D2Common::Stats::StatsEx::d2lua_ov_6695, 6, "vpnnn", "D2StatListExStrc"),
+    D2LUA_OV(6696, "D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArray", ::D2Common::Stats::StatsEx::d2lua_ov_6696, 6, "npnnnw", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6697, "D2Common.Stats.StatsEx.STATLIST_SetStatValueInBaseArraySafe", ::D2Common::Stats::StatsEx::d2lua_ov_6697, 6, "vpnnnw", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6698, "D2Common.Stats.StatsEx.thunk_STATLIST_SetStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6698, 6, "vpnnn", "D2StatListExStrc"),
+    D2LUA_OV(6699, "D2Common.Stats.StatsEx.STATLIST_SetUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6699, 6, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(6700, "D2Common.Stats.StatsEx.thunk_STATLIST_AddStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6700, 6, "vpnnn", "D2StatListExStrc"),
+    D2LUA_OV(6701, "D2Common.Stats.StatsEx.STATLIST_AddUnitStat", ::D2Common::Stats::StatsEx::d2lua_ov_6701, 6, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(6702, "D2Common.Stats.StatsEx.STATLIST_MarkUnitStatsChanged", ::D2Common::Stats::StatsEx::d2lua_ov_6702, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6703, "D2Common.Stats.StatsEx.STATLIST_RemoveAllStats", ::D2Common::Stats::StatsEx::d2lua_ov_6703, 6, "vp", "D2StatListExStrc"),
+    D2LUA_OV(6704, "D2Common.Stats.StatsEx.STATLIST_RemoveAllStatsFromOverlay", ::D2Common::Stats::StatsEx::d2lua_ov_6704, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6705, "D2Common.Stats.StatsEx.RemoveStatListAfterTimeout", ::D2Common::Stats::StatsEx::d2lua_ov_6705, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6706, "D2Common.Stats.StatsEx.STATLIST_MergeBaseStats", ::D2Common::Stats::StatsEx::d2lua_ov_6706, 6, "vpp", "D2StatListExStrc|D2StatListExStrc"),
+    D2LUA_OV(6707, "D2Common.Stats.StatsEx.STATLIST_RecalcAfterRemove", ::D2Common::Stats::StatsEx::d2lua_ov_6707, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6708, "D2Common.Stats.StatsEx.UpdateResourceStats", ::D2Common::Stats::StatsEx::d2lua_ov_6708, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6709, "D2Common.Stats.StatsEx.ItemUpdateStatsAfterSocketing", ::D2Common::Stats::StatsEx::d2lua_ov_6709, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6710, "D2Common.Stats.StatsEx.STATLIST_RemoveAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6710, 6, "vwp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(6711, "D2Common.Stats.StatsEx.STATLIST_RemoveFromOwnerAndRecalc", ::D2Common::Stats::StatsEx::d2lua_ov_6711, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6712, "D2Common.Stats.StatsEx.STATLIST_SetStatValueSimple", ::D2Common::Stats::StatsEx::d2lua_ov_6712, 6, "vpnnn", "D2StatListExStrc"),
+    D2LUA_OV(6713, "D2Common.Stats.StatsEx.UNITS_CalcCombinedStatValue", ::D2Common::Stats::StatsEx::d2lua_ov_6713, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6714, "D2Common.Stats.StatsEx.STATLIST_ActivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6714, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6715, "D2Common.Stats.StatsEx.STATLIST_SetItemStatActive", ::D2Common::Stats::StatsEx::d2lua_ov_6715, 6, "vwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6716, "D2Common.Stats.StatsEx.STATLIST_ToggleStateDisabled", ::D2Common::Stats::StatsEx::d2lua_ov_6716, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6717, "D2Common.Stats.StatsEx.STATLIST_DeactivateItemStats", ::D2Common::Stats::StatsEx::d2lua_ov_6717, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6718, "D2Common.Stats.StatsEx.Unreferenced_00627b30", ::D2Common::Stats::StatsEx::d2lua_ov_6718, 6, "n", ""),
+    D2LUA_OV(6719, "D2Common.Stats.StatsEx.nullsub", ::D2Common::Stats::StatsEx::d2lua_ov_6719, 6, "nnp", "void"),
+    D2LUA_OV(6720, "D2Common.Stats.StatsEx.MATH_Min", ::D2Common::Stats::StatsEx::d2lua_ov_6720, 6, "nnnnp", "void"),
+    D2LUA_OV(6721, "D2Common.Stats.StatsEx.MATH_Max", ::D2Common::Stats::StatsEx::d2lua_ov_6721, 6, "nnnnp", "void"),
+    D2LUA_OV(6722, "D2Common.Stats.StatsEx.MATH_RandomRange", ::D2Common::Stats::StatsEx::d2lua_ov_6722, 6, "nnnnp", "D2ItemCalcContextStrc"),
+    D2LUA_OV(6723, "D2Common.Stats.StatsEx.UNITS_GetStatValueByType", ::D2Common::Stats::StatsEx::d2lua_ov_6723, 6, "nnnnp", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Stats_StatsEx = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

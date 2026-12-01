@@ -4,165 +4,165 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_612 = &SPRITECACHE_Init; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_613 = &SPRITECACHE_AllocEntry; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_614 = &SPRITECACHE_FreeEntry; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_615 = &SPRITECACHE_LoadFromFile; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_616 = &SPRITECACHE_SetFreeEntryCallback; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_617 = &SPRITECACHE_GetStats; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_618 = &SPRITECACHE_Lock; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_619 = &SPRITECACHE_Unlock; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_620 = &SPRITECACHE_TouchEntry; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_621 = &GFX_InitLRUCache; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_622 = &SPRITECACHE_ReleaseHashEntry; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_623 = &IMAGE_ReturnImageExtension; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_624 = &SPRITECACHE_BuildPath; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_625 = &SetCompressedDataGlobalAndSaveItToRegistry; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_626 = &SPRITECACHE_FindOrLoad; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_627 = &SPRITECACHE_LoadDC6; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_628 = &SPRITECACHE_LoadDCC; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_629 = &SPRITECACHE_FindFrameBlock; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_630 = &SPRITECACHE_GetFrameBlock; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_631 = &SPRITECACHE_LoadAndCacheDC6; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_632 = &GFXHASH_InitIgnoreList_Thunk; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_633 = &SPRITECACHE_GetMemUsage; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_634 = &SPRITECACHE_GetCacheSize; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_635 = &CELDATAHASH_InitIgnoreList_Thunk; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_636 = &CELDATACACHE_GetMemUsage; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_637 = &CELDATACACHE_GetMemLimit; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_638 = &Unreferenced_005fee80; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_639 = &GFX_AllocSpriteCache; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_640 = &SPRITECACHE_EvictOldest; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_641 = &SPRITECACHE_AppendToFreeTail; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_642 = &SPRITECACHE_AddToLRU; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_643 = &SPRITECACHE_PopFreeHead; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_644 = &SPRITECACHE_RemoveFromLRU; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_645 = &SPRITECACHE_CountPendingLoads; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_646 = &SPRITECACHE_IsLoadPending; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_647 = &SPRITECACHE_CancelPendingLoads; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_648 = &SPRITECACHE_Query; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_649 = &SPRITECACHE_EvictEntry; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_650 = &SPRITECACHE_AllocateMemory; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_651 = &SPRITECACHE_FreeMemory; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_652 = &SPRITECACHE_DecodeFrameByIndex; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_653 = &SPRITECACHE_LoadCelFileAndCache; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_654 = &SPRITECACHE_LoadFromArchive; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_655 = &SPRITECACHE_ReleaseMemory; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_656 = &SPRITECACHE_AllocEntry2; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_657 = &GFX_InitCelDataCache; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_658 = &SPRITECACHE_Shutdown; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_659 = &SPRITECACHE_LoadDCCAndCache; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_660 = &SPRITECACHE_LoadCelAndCache; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_661 = &SPRITECACHE_LoadSpriteWithConversion; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_662 = &SPRITECACHE_GetOrLoadSprite; }
-namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_663 = &SPRITECACHE_PrecacheSpriteSync; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_655 = &SPRITECACHE_Init; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_656 = &SPRITECACHE_AllocEntry; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_657 = &SPRITECACHE_FreeEntry; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_658 = &SPRITECACHE_LoadFromFile; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_659 = &SPRITECACHE_SetFreeEntryCallback; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_660 = &SPRITECACHE_GetStats; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_661 = &SPRITECACHE_Lock; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_662 = &SPRITECACHE_Unlock; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_663 = &SPRITECACHE_TouchEntry; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_664 = &GFX_InitLRUCache; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_665 = &SPRITECACHE_ReleaseHashEntry; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_666 = &IMAGE_ReturnImageExtension; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_667 = &SPRITECACHE_BuildPath; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_668 = &SetCompressedDataGlobalAndSaveItToRegistry; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_669 = &SPRITECACHE_FindOrLoad; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_670 = &SPRITECACHE_LoadDC6; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_671 = &SPRITECACHE_LoadDCC; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_672 = &SPRITECACHE_FindFrameBlock; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_673 = &SPRITECACHE_GetFrameBlock; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_674 = &SPRITECACHE_LoadAndCacheDC6; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_675 = &GFXHASH_InitIgnoreList_Thunk; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_676 = &SPRITECACHE_GetMemUsage; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_677 = &SPRITECACHE_GetCacheSize; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_678 = &CELDATAHASH_InitIgnoreList_Thunk; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_679 = &CELDATACACHE_GetMemUsage; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_680 = &CELDATACACHE_GetMemLimit; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_681 = &Unreferenced_005fee80; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_682 = &GFX_AllocSpriteCache; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_683 = &SPRITECACHE_EvictOldest; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_684 = &SPRITECACHE_AppendToFreeTail; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_685 = &SPRITECACHE_AddToLRU; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_686 = &SPRITECACHE_PopFreeHead; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_687 = &SPRITECACHE_RemoveFromLRU; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_688 = &SPRITECACHE_CountPendingLoads; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_689 = &SPRITECACHE_IsLoadPending; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_690 = &SPRITECACHE_CancelPendingLoads; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_691 = &SPRITECACHE_Query; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_692 = &SPRITECACHE_EvictEntry; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_693 = &SPRITECACHE_AllocateMemory; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_694 = &SPRITECACHE_FreeMemory; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_695 = &SPRITECACHE_DecodeFrameByIndex; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_696 = &SPRITECACHE_LoadCelFileAndCache; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_697 = &SPRITECACHE_LoadFromArchive; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_698 = &SPRITECACHE_ReleaseMemory; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_699 = &SPRITECACHE_AllocEntry2; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_700 = &GFX_InitCelDataCache; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_701 = &SPRITECACHE_Shutdown; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_702 = &SPRITECACHE_LoadDCCAndCache; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_703 = &SPRITECACHE_LoadCelAndCache; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_704 = &SPRITECACHE_LoadSpriteWithConversion; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_705 = &SPRITECACHE_GetOrLoadSprite; }
+namespace D2CMP::SRC::SpriteCache { constexpr auto d2lua_ov_706 = &SPRITECACHE_PrecacheSpriteSync; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Init", ::D2CMP::SRC::SpriteCache::d2lua_ov_612, "vn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_613, "npnn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FreeEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_614, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromFile", ::D2CMP::SRC::SpriteCache::d2lua_ov_615, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_SetFreeEntryCallback", ::D2CMP::SRC::SpriteCache::d2lua_ov_616, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetStats", ::D2CMP::SRC::SpriteCache::d2lua_ov_617, "vpppp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Lock", ::D2CMP::SRC::SpriteCache::d2lua_ov_618, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Unlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_619, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_TouchEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_620, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_InitLRUCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_621, "vpn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseHashEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_622, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.IMAGE_ReturnImageExtension", ::D2CMP::SRC::SpriteCache::d2lua_ov_623, "pn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_BuildPath", ::D2CMP::SRC::SpriteCache::d2lua_ov_624, "vpnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SetCompressedDataGlobalAndSaveItToRegistry", ::D2CMP::SRC::SpriteCache::d2lua_ov_625, "vn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FindOrLoad", ::D2CMP::SRC::SpriteCache::d2lua_ov_626, "npp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_627, "nppp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCC", ::D2CMP::SRC::SpriteCache::d2lua_ov_628, "pppp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FindFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_629, "pppp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_630, "ppp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadAndCacheDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_631, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFXHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_632, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_633, "n");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetCacheSize", ::D2CMP::SRC::SpriteCache::d2lua_ov_634, "n");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.CELDATAHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_635, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_636, "n");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemLimit", ::D2CMP::SRC::SpriteCache::d2lua_ov_637, "n");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.Unreferenced_005fee80", ::D2CMP::SRC::SpriteCache::d2lua_ov_638, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_AllocSpriteCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_639, "vppnp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_EvictOldest", ::D2CMP::SRC::SpriteCache::d2lua_ov_640, "vnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AppendToFreeTail", ::D2CMP::SRC::SpriteCache::d2lua_ov_641, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AddToLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_642, "ppn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_PopFreeHead", ::D2CMP::SRC::SpriteCache::d2lua_ov_643, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_RemoveFromLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_644, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_CountPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_645, "n");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_IsLoadPending", ::D2CMP::SRC::SpriteCache::d2lua_ov_646, "nnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_CancelPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_647, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Query", ::D2CMP::SRC::SpriteCache::d2lua_ov_648, "pnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_EvictEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_649, "pppn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AllocateMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_650, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FreeMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_651, "vppnn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_DecodeFrameByIndex", ::D2CMP::SRC::SpriteCache::d2lua_ov_652, "npnp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelFileAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_653, "vppppnn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromArchive", ::D2CMP::SRC::SpriteCache::d2lua_ov_654, "npnppnp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_655, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry2", ::D2CMP::SRC::SpriteCache::d2lua_ov_656, "ppnpn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_InitCelDataCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_657, "vpnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Shutdown", ::D2CMP::SRC::SpriteCache::d2lua_ov_658, "vn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCCAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_659, "npnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_660, "npnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_661, "vppnnpnp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetOrLoadSprite", ::D2CMP::SRC::SpriteCache::d2lua_ov_662, "npnn");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_PrecacheSpriteSync", ::D2CMP::SRC::SpriteCache::d2lua_ov_663, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Init", ::D2CMP::SRC::SpriteCache::d2lua_ov_655, "vn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_656, "npnn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FreeEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_657, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromFile", ::D2CMP::SRC::SpriteCache::d2lua_ov_658, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_SetFreeEntryCallback", ::D2CMP::SRC::SpriteCache::d2lua_ov_659, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetStats", ::D2CMP::SRC::SpriteCache::d2lua_ov_660, "vpppp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Lock", ::D2CMP::SRC::SpriteCache::d2lua_ov_661, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Unlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_662, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_TouchEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_663, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_InitLRUCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_664, "vpn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseHashEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_665, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.IMAGE_ReturnImageExtension", ::D2CMP::SRC::SpriteCache::d2lua_ov_666, "pn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_BuildPath", ::D2CMP::SRC::SpriteCache::d2lua_ov_667, "vpnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SetCompressedDataGlobalAndSaveItToRegistry", ::D2CMP::SRC::SpriteCache::d2lua_ov_668, "vn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FindOrLoad", ::D2CMP::SRC::SpriteCache::d2lua_ov_669, "npp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_670, "nppp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCC", ::D2CMP::SRC::SpriteCache::d2lua_ov_671, "pppp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FindFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_672, "pppp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_673, "ppp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadAndCacheDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_674, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFXHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_675, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_676, "n");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetCacheSize", ::D2CMP::SRC::SpriteCache::d2lua_ov_677, "n");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.CELDATAHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_678, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_679, "n");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemLimit", ::D2CMP::SRC::SpriteCache::d2lua_ov_680, "n");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.Unreferenced_005fee80", ::D2CMP::SRC::SpriteCache::d2lua_ov_681, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_AllocSpriteCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_682, "vppnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_EvictOldest", ::D2CMP::SRC::SpriteCache::d2lua_ov_683, "vnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AppendToFreeTail", ::D2CMP::SRC::SpriteCache::d2lua_ov_684, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AddToLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_685, "ppn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_PopFreeHead", ::D2CMP::SRC::SpriteCache::d2lua_ov_686, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_RemoveFromLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_687, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_CountPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_688, "n");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_IsLoadPending", ::D2CMP::SRC::SpriteCache::d2lua_ov_689, "nnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_CancelPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_690, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Query", ::D2CMP::SRC::SpriteCache::d2lua_ov_691, "pnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_EvictEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_692, "pppn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AllocateMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_693, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_FreeMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_694, "vppnn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_DecodeFrameByIndex", ::D2CMP::SRC::SpriteCache::d2lua_ov_695, "npnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelFileAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_696, "vppppnn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromArchive", ::D2CMP::SRC::SpriteCache::d2lua_ov_697, "npnppnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_698, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry2", ::D2CMP::SRC::SpriteCache::d2lua_ov_699, "ppnpn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_InitCelDataCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_700, "vpnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Shutdown", ::D2CMP::SRC::SpriteCache::d2lua_ov_701, "vn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCCAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_702, "npnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_703, "npnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_704, "vppnnpnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetOrLoadSprite", ::D2CMP::SRC::SpriteCache::d2lua_ov_705, "npnn");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_PrecacheSpriteSync", ::D2CMP::SRC::SpriteCache::d2lua_ov_706, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(612, "D2CMP.SRC.SpriteCache.SPRITECACHE_Init", ::D2CMP::SRC::SpriteCache::d2lua_ov_612, 6, "vn", ""),
-    D2LUA_OV(613, "D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_613, 6, "npnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(614, "D2CMP.SRC.SpriteCache.SPRITECACHE_FreeEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_614, 6, "vp", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(615, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromFile", ::D2CMP::SRC::SpriteCache::d2lua_ov_615, 6, "np", "char"),
-    D2LUA_OV(616, "D2CMP.SRC.SpriteCache.SPRITECACHE_SetFreeEntryCallback", ::D2CMP::SRC::SpriteCache::d2lua_ov_616, 6, "vp", "pfnLruFreeEntry"),
-    D2LUA_OV(617, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetStats", ::D2CMP::SRC::SpriteCache::d2lua_ov_617, 6, "vpppp", "size_t|int|ULONG_PTR|uint32_t"),
-    D2LUA_OV(618, "D2CMP.SRC.SpriteCache.SPRITECACHE_Lock", ::D2CMP::SRC::SpriteCache::d2lua_ov_618, 6, "v", ""),
-    D2LUA_OV(619, "D2CMP.SRC.SpriteCache.SPRITECACHE_Unlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_619, 6, "v", ""),
-    D2LUA_OV(620, "D2CMP.SRC.SpriteCache.SPRITECACHE_TouchEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_620, 6, "vp", "D2TileLibraryHeaderStrc"),
-    D2LUA_OV(621, "D2CMP.SRC.SpriteCache.GFX_InitLRUCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_621, 6, "vpn", "D2PoolManagerStrc"),
-    D2LUA_OV(622, "D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseHashEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_622, 6, "vp", "D2GfxHashEntryStrc"),
-    D2LUA_OV(623, "D2CMP.SRC.SpriteCache.IMAGE_ReturnImageExtension", ::D2CMP::SRC::SpriteCache::d2lua_ov_623, 6, "pn", "char"),
-    D2LUA_OV(624, "D2CMP.SRC.SpriteCache.SPRITECACHE_BuildPath", ::D2CMP::SRC::SpriteCache::d2lua_ov_624, 6, "vpnpp", "char|char|va_list"),
-    D2LUA_OV(625, "D2CMP.SRC.SpriteCache.SetCompressedDataGlobalAndSaveItToRegistry", ::D2CMP::SRC::SpriteCache::d2lua_ov_625, 6, "vn", ""),
-    D2LUA_OV(626, "D2CMP.SRC.SpriteCache.SPRITECACHE_FindOrLoad", ::D2CMP::SRC::SpriteCache::d2lua_ov_626, 6, "npp", "char|D2GfxDataStrc"),
-    D2LUA_OV(627, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_627, 6, "nppp", "char|D2GfxDataStrc|LPSTR"),
-    D2LUA_OV(628, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCC", ::D2CMP::SRC::SpriteCache::d2lua_ov_628, 6, "pppp", "D2CelFileCacheEntryStrc|char|char|D2GfxDataStrc"),
-    D2LUA_OV(629, "D2CMP.SRC.SpriteCache.SPRITECACHE_FindFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_629, 6, "pppp", "DC6Block|D2GfxDataStrc|uint8_t|D2CelDecodeStateStrc"),
-    D2LUA_OV(630, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_630, 6, "ppp", "DC6Block|D2CelCacheBlockStrc|D2GfxDataStrc"),
-    D2LUA_OV(631, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadAndCacheDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_631, 6, "vppp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|D2CelCacheBlockStrc"),
-    D2LUA_OV(632, "D2CMP.SRC.SpriteCache.GFXHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_632, 6, "v", ""),
-    D2LUA_OV(633, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_633, 6, "n", ""),
-    D2LUA_OV(634, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetCacheSize", ::D2CMP::SRC::SpriteCache::d2lua_ov_634, 6, "n", ""),
-    D2LUA_OV(635, "D2CMP.SRC.SpriteCache.CELDATAHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_635, 6, "v", ""),
-    D2LUA_OV(636, "D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_636, 6, "n", ""),
-    D2LUA_OV(637, "D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemLimit", ::D2CMP::SRC::SpriteCache::d2lua_ov_637, 6, "n", ""),
-    D2LUA_OV(638, "D2CMP.SRC.SpriteCache.Unreferenced_005fee80", ::D2CMP::SRC::SpriteCache::d2lua_ov_638, 6, "np", "void"),
-    D2LUA_OV(639, "D2CMP.SRC.SpriteCache.GFX_AllocSpriteCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_639, 6, "vppnp", "D2GfxMemoryStrc|D2PoolManagerStrc|fnSpriteCacheEntryRelease"),
-    D2LUA_OV(640, "D2CMP.SRC.SpriteCache.SPRITECACHE_EvictOldest", ::D2CMP::SRC::SpriteCache::d2lua_ov_640, 6, "vnpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
-    D2LUA_OV(641, "D2CMP.SRC.SpriteCache.SPRITECACHE_AppendToFreeTail", ::D2CMP::SRC::SpriteCache::d2lua_ov_641, 6, "vpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
-    D2LUA_OV(642, "D2CMP.SRC.SpriteCache.SPRITECACHE_AddToLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_642, 6, "ppn", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc"),
-    D2LUA_OV(643, "D2CMP.SRC.SpriteCache.SPRITECACHE_PopFreeHead", ::D2CMP::SRC::SpriteCache::d2lua_ov_643, 6, "pp", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc"),
-    D2LUA_OV(644, "D2CMP.SRC.SpriteCache.SPRITECACHE_RemoveFromLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_644, 6, "vpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
-    D2LUA_OV(645, "D2CMP.SRC.SpriteCache.SPRITECACHE_CountPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_645, 6, "n", ""),
-    D2LUA_OV(646, "D2CMP.SRC.SpriteCache.SPRITECACHE_IsLoadPending", ::D2CMP::SRC::SpriteCache::d2lua_ov_646, 6, "nnnn", ""),
-    D2LUA_OV(647, "D2CMP.SRC.SpriteCache.SPRITECACHE_CancelPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_647, 6, "v", ""),
-    D2LUA_OV(648, "D2CMP.SRC.SpriteCache.SPRITECACHE_Query", ::D2CMP::SRC::SpriteCache::d2lua_ov_648, 6, "pnnp", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc"),
-    D2LUA_OV(649, "D2CMP.SRC.SpriteCache.SPRITECACHE_EvictEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_649, 6, "pppn", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
-    D2LUA_OV(650, "D2CMP.SRC.SpriteCache.SPRITECACHE_AllocateMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_650, 6, "vpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
-    D2LUA_OV(651, "D2CMP.SRC.SpriteCache.SPRITECACHE_FreeMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_651, 6, "vppnn", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
-    D2LUA_OV(652, "D2CMP.SRC.SpriteCache.SPRITECACHE_DecodeFrameByIndex", ::D2CMP::SRC::SpriteCache::d2lua_ov_652, 6, "npnp", "uint32_t|D2SpriteDecodeRequestStrc"),
-    D2LUA_OV(653, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelFileAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_653, 6, "vppppnn", "char|D2CelFileCacheEntryStrc|D2CelCacheBlockStrc|D2GfxDataStrc"),
-    D2LUA_OV(654, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromArchive", ::D2CMP::SRC::SpriteCache::d2lua_ov_654, 6, "npnppnp", "D2GfxDataStrc|D2CelCacheBlockStrc|D2CelFileCacheEntryStrc|char"),
-    D2LUA_OV(655, "D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_655, 6, "vp", "D2GfxMemoryStrc"),
-    D2LUA_OV(656, "D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry2", ::D2CMP::SRC::SpriteCache::d2lua_ov_656, 6, "ppnpn", "void|D2GfxMemoryStrc|void"),
-    D2LUA_OV(657, "D2CMP.SRC.SpriteCache.GFX_InitCelDataCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_657, 6, "vpnnn", "D2PoolManagerStrc"),
-    D2LUA_OV(658, "D2CMP.SRC.SpriteCache.SPRITECACHE_Shutdown", ::D2CMP::SRC::SpriteCache::d2lua_ov_658, 6, "vn", ""),
-    D2LUA_OV(659, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCCAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_659, 6, "npnnpp", "D2CelFileCacheEntryStrc|char|D2GfxDataStrc"),
-    D2LUA_OV(660, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_660, 6, "npnnpp", "D2CelFileCacheEntryStrc|char|D2GfxDataStrc"),
-    D2LUA_OV(661, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_661, 6, "vppnnpnp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|char|LPSTR"),
-    D2LUA_OV(662, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetOrLoadSprite", ::D2CMP::SRC::SpriteCache::d2lua_ov_662, 6, "npnn", "D2GfxDataStrc"),
-    D2LUA_OV(663, "D2CMP.SRC.SpriteCache.SPRITECACHE_PrecacheSpriteSync", ::D2CMP::SRC::SpriteCache::d2lua_ov_663, 6, "np", "D2GfxDataStrc"),
+    D2LUA_OV(655, "D2CMP.SRC.SpriteCache.SPRITECACHE_Init", ::D2CMP::SRC::SpriteCache::d2lua_ov_655, 6, "vn", ""),
+    D2LUA_OV(656, "D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_656, 6, "npnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(657, "D2CMP.SRC.SpriteCache.SPRITECACHE_FreeEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_657, 6, "vp", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(658, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromFile", ::D2CMP::SRC::SpriteCache::d2lua_ov_658, 6, "np", "char"),
+    D2LUA_OV(659, "D2CMP.SRC.SpriteCache.SPRITECACHE_SetFreeEntryCallback", ::D2CMP::SRC::SpriteCache::d2lua_ov_659, 6, "vp", "pfnLruFreeEntry"),
+    D2LUA_OV(660, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetStats", ::D2CMP::SRC::SpriteCache::d2lua_ov_660, 6, "vpppp", "size_t|int|ULONG_PTR|uint32_t"),
+    D2LUA_OV(661, "D2CMP.SRC.SpriteCache.SPRITECACHE_Lock", ::D2CMP::SRC::SpriteCache::d2lua_ov_661, 6, "v", ""),
+    D2LUA_OV(662, "D2CMP.SRC.SpriteCache.SPRITECACHE_Unlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_662, 6, "v", ""),
+    D2LUA_OV(663, "D2CMP.SRC.SpriteCache.SPRITECACHE_TouchEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_663, 6, "vp", "D2TileLibraryHeaderStrc"),
+    D2LUA_OV(664, "D2CMP.SRC.SpriteCache.GFX_InitLRUCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_664, 6, "vpn", "D2PoolManagerStrc"),
+    D2LUA_OV(665, "D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseHashEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_665, 6, "vp", "D2GfxHashEntryStrc"),
+    D2LUA_OV(666, "D2CMP.SRC.SpriteCache.IMAGE_ReturnImageExtension", ::D2CMP::SRC::SpriteCache::d2lua_ov_666, 6, "pn", "char"),
+    D2LUA_OV(667, "D2CMP.SRC.SpriteCache.SPRITECACHE_BuildPath", ::D2CMP::SRC::SpriteCache::d2lua_ov_667, 6, "vpnpp", "char|char|va_list"),
+    D2LUA_OV(668, "D2CMP.SRC.SpriteCache.SetCompressedDataGlobalAndSaveItToRegistry", ::D2CMP::SRC::SpriteCache::d2lua_ov_668, 6, "vn", ""),
+    D2LUA_OV(669, "D2CMP.SRC.SpriteCache.SPRITECACHE_FindOrLoad", ::D2CMP::SRC::SpriteCache::d2lua_ov_669, 6, "npp", "char|D2GfxDataStrc"),
+    D2LUA_OV(670, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_670, 6, "nppp", "char|D2GfxDataStrc|LPSTR"),
+    D2LUA_OV(671, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCC", ::D2CMP::SRC::SpriteCache::d2lua_ov_671, 6, "pppp", "D2CelFileCacheEntryStrc|char|char|D2GfxDataStrc"),
+    D2LUA_OV(672, "D2CMP.SRC.SpriteCache.SPRITECACHE_FindFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_672, 6, "pppp", "DC6Block|D2GfxDataStrc|uint8_t|D2CelDecodeStateStrc"),
+    D2LUA_OV(673, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_673, 6, "ppp", "DC6Block|D2CelCacheBlockStrc|D2GfxDataStrc"),
+    D2LUA_OV(674, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadAndCacheDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_674, 6, "vppp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|D2CelCacheBlockStrc"),
+    D2LUA_OV(675, "D2CMP.SRC.SpriteCache.GFXHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_675, 6, "v", ""),
+    D2LUA_OV(676, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_676, 6, "n", ""),
+    D2LUA_OV(677, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetCacheSize", ::D2CMP::SRC::SpriteCache::d2lua_ov_677, 6, "n", ""),
+    D2LUA_OV(678, "D2CMP.SRC.SpriteCache.CELDATAHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_678, 6, "v", ""),
+    D2LUA_OV(679, "D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_679, 6, "n", ""),
+    D2LUA_OV(680, "D2CMP.SRC.SpriteCache.CELDATACACHE_GetMemLimit", ::D2CMP::SRC::SpriteCache::d2lua_ov_680, 6, "n", ""),
+    D2LUA_OV(681, "D2CMP.SRC.SpriteCache.Unreferenced_005fee80", ::D2CMP::SRC::SpriteCache::d2lua_ov_681, 6, "np", "void"),
+    D2LUA_OV(682, "D2CMP.SRC.SpriteCache.GFX_AllocSpriteCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_682, 6, "vppnp", "D2GfxMemoryStrc|D2PoolManagerStrc|fnSpriteCacheEntryRelease"),
+    D2LUA_OV(683, "D2CMP.SRC.SpriteCache.SPRITECACHE_EvictOldest", ::D2CMP::SRC::SpriteCache::d2lua_ov_683, 6, "vnpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
+    D2LUA_OV(684, "D2CMP.SRC.SpriteCache.SPRITECACHE_AppendToFreeTail", ::D2CMP::SRC::SpriteCache::d2lua_ov_684, 6, "vpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
+    D2LUA_OV(685, "D2CMP.SRC.SpriteCache.SPRITECACHE_AddToLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_685, 6, "ppn", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc"),
+    D2LUA_OV(686, "D2CMP.SRC.SpriteCache.SPRITECACHE_PopFreeHead", ::D2CMP::SRC::SpriteCache::d2lua_ov_686, 6, "pp", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc"),
+    D2LUA_OV(687, "D2CMP.SRC.SpriteCache.SPRITECACHE_RemoveFromLRU", ::D2CMP::SRC::SpriteCache::d2lua_ov_687, 6, "vpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
+    D2LUA_OV(688, "D2CMP.SRC.SpriteCache.SPRITECACHE_CountPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_688, 6, "n", ""),
+    D2LUA_OV(689, "D2CMP.SRC.SpriteCache.SPRITECACHE_IsLoadPending", ::D2CMP::SRC::SpriteCache::d2lua_ov_689, 6, "nnnn", ""),
+    D2LUA_OV(690, "D2CMP.SRC.SpriteCache.SPRITECACHE_CancelPendingLoads", ::D2CMP::SRC::SpriteCache::d2lua_ov_690, 6, "v", ""),
+    D2LUA_OV(691, "D2CMP.SRC.SpriteCache.SPRITECACHE_Query", ::D2CMP::SRC::SpriteCache::d2lua_ov_691, 6, "pnnp", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc"),
+    D2LUA_OV(692, "D2CMP.SRC.SpriteCache.SPRITECACHE_EvictEntry", ::D2CMP::SRC::SpriteCache::d2lua_ov_692, 6, "pppn", "D2SpriteCacheEntryStrc|D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
+    D2LUA_OV(693, "D2CMP.SRC.SpriteCache.SPRITECACHE_AllocateMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_693, 6, "vpp", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
+    D2LUA_OV(694, "D2CMP.SRC.SpriteCache.SPRITECACHE_FreeMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_694, 6, "vppnn", "D2GfxMemoryStrc|D2SpriteCacheEntryStrc"),
+    D2LUA_OV(695, "D2CMP.SRC.SpriteCache.SPRITECACHE_DecodeFrameByIndex", ::D2CMP::SRC::SpriteCache::d2lua_ov_695, 6, "npnp", "uint32_t|D2SpriteDecodeRequestStrc"),
+    D2LUA_OV(696, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelFileAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_696, 6, "vppppnn", "char|D2CelFileCacheEntryStrc|D2CelCacheBlockStrc|D2GfxDataStrc"),
+    D2LUA_OV(697, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadFromArchive", ::D2CMP::SRC::SpriteCache::d2lua_ov_697, 6, "npnppnp", "D2GfxDataStrc|D2CelCacheBlockStrc|D2CelFileCacheEntryStrc|char"),
+    D2LUA_OV(698, "D2CMP.SRC.SpriteCache.SPRITECACHE_ReleaseMemory", ::D2CMP::SRC::SpriteCache::d2lua_ov_698, 6, "vp", "D2GfxMemoryStrc"),
+    D2LUA_OV(699, "D2CMP.SRC.SpriteCache.SPRITECACHE_AllocEntry2", ::D2CMP::SRC::SpriteCache::d2lua_ov_699, 6, "ppnpn", "void|D2GfxMemoryStrc|void"),
+    D2LUA_OV(700, "D2CMP.SRC.SpriteCache.GFX_InitCelDataCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_700, 6, "vpnnn", "D2PoolManagerStrc"),
+    D2LUA_OV(701, "D2CMP.SRC.SpriteCache.SPRITECACHE_Shutdown", ::D2CMP::SRC::SpriteCache::d2lua_ov_701, 6, "vn", ""),
+    D2LUA_OV(702, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCCAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_702, 6, "npnnpp", "D2CelFileCacheEntryStrc|char|D2GfxDataStrc"),
+    D2LUA_OV(703, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_703, 6, "npnnpp", "D2CelFileCacheEntryStrc|char|D2GfxDataStrc"),
+    D2LUA_OV(704, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_704, 6, "vppnnpnp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|char|LPSTR"),
+    D2LUA_OV(705, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetOrLoadSprite", ::D2CMP::SRC::SpriteCache::d2lua_ov_705, 6, "npnn", "D2GfxDataStrc"),
+    D2LUA_OV(706, "D2CMP.SRC.SpriteCache.SPRITECACHE_PrecacheSpriteSync", ::D2CMP::SRC::SpriteCache::d2lua_ov_706, 6, "np", "D2GfxDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_SpriteCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

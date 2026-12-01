@@ -16,6 +16,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <new>
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2IniConfigStrc.h"                // D2IniConfigStrc, filed under D2Client
@@ -33,29 +34,23 @@ namespace {
 using GameTable = TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>;
 
 // ---------------------------------------------------------------------------
-// The game table. Game.exe keeps it in a D2Client file-static, built by the C++ static
-// initialiser at 006ca9c0 (QSERVER_InitGlobalGameState); the server owns its own and
-// builds it the same way.
+// The game table. Game.exe keeps it in a D2Client file-static, built by its C++
+// dynamic initializer at 006ca9c0; the server owns its own and builds it only while it
+// runs, in storage of its own.
 // ---------------------------------------------------------------------------
-GameTable gServerGameTable;
-bool gbServerGameTableBuilt = false;
+alignas(GameTable) unsigned char gServerGameTableStorage[sizeof(GameTable)];
+GameTable * gpServerGameTable = nullptr;
 
 void BuildGameTable() {
-    gServerGameTable.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
-    gServerGameTable.nSequence = ~(uint32_t)(uintptr_t)&gServerGameTable & 0xfffffff;
-    gServerGameTable.bWrapped = 0;
-    gServerGameTable.pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable *)(void *)GameTable::vftable;
-    InitializeCriticalSection(&gServerGameTable.tSync.m_critsect);
-    gbServerGameTableBuilt = true;
+    gpServerGameTable = new (gServerGameTableStorage) GameTable;
 }
 
 void DestroyGameTable() {
-    if (!gbServerGameTableBuilt) {
+    if (!gpServerGameTable) {
         return;
     }
-    DeleteCriticalSection(&gServerGameTable.tSync.m_critsect);
-    gServerGameTable.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
-    gbServerGameTableBuilt = false;
+    gpServerGameTable->~GameTable();
+    gpServerGameTable = nullptr;
 }
 
 // The APPMODE_server row's run function. Like the client's, it loads the data first and
@@ -79,7 +74,7 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
     BuildGameTable();
     static int sInitState = 1;      // any non-null value; the engine only tests it
-    D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gServerGameTable, &sInitState);
+    D2Game::GAME::Server::QSERVER_SetGlobalInstance(gpServerGameTable, &sInitState);
     D2Game::GAME::Server::QSERVER_InitializeServerState();
     char szPerAddress[16];
     if (tListener.nConnectionsPerIp < 0) {

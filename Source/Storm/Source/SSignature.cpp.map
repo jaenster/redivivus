@@ -1117,6 +1117,17 @@
           "Stack[0x10]:4"
         ]
       ]
+    },
+    {
+      "name": "_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z",
+      "address": "006c9f28",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9f28"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
