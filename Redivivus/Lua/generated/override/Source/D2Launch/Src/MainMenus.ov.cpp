@@ -251,7 +251,7 @@ D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap32Array", ::D2Launch::MainMenu
 D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e610", ::D2Launch::MainMenus::d2lua_ov_11736, "np");
 D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e620", ::D2Launch::MainMenus::d2lua_ov_11737, "np");
 D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e630", ::D2Launch::MainMenus::d2lua_ov_11738, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11739, "vpp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11739, "ppp");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalValue1", ::D2Launch::MainMenus::d2lua_ov_11740, "vp");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalFlag", ::D2Launch::MainMenus::d2lua_ov_11741, "vn");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetMainMenuUIActive", ::D2Launch::MainMenus::d2lua_ov_11742, "n");
@@ -487,7 +487,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11736, "D2Launch.MainMenus.Unreferenced_0042e610", ::D2Launch::MainMenus::d2lua_ov_11736, 4, "np", "uint16_t"),
     D2LUA_OV(11737, "D2Launch.MainMenus.Unreferenced_0042e620", ::D2Launch::MainMenus::d2lua_ov_11737, 4, "np", "uint16_t"),
     D2LUA_OV(11738, "D2Launch.MainMenus.Unreferenced_0042e630", ::D2Launch::MainMenus::d2lua_ov_11738, 4, "np", "uint16_t"),
-    D2LUA_OV(11739, "D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11739, 4, "vpp", "uint16_t|uint16_t"),
+    D2LUA_OV(11739, "D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11739, 4, "ppp", "uint16_t|uint16_t|uint16_t"),
     D2LUA_OV(11740, "D2Launch.MainMenus.MAINMENU_SetGlobalValue1", ::D2Launch::MainMenus::d2lua_ov_11740, 4, "vp", "pfnUIMenuInstance"),
     D2LUA_OV(11741, "D2Launch.MainMenus.MAINMENU_SetGlobalFlag", ::D2Launch::MainMenus::d2lua_ov_11741, 4, "vn", ""),
     D2LUA_OV(11742, "D2Launch.MainMenus.MAINMENU_GetMainMenuUIActive", ::D2Launch::MainMenus::d2lua_ov_11742, 4, "n", ""),

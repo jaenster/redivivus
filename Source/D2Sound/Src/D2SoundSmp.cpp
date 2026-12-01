@@ -224,60 +224,50 @@ static BOOL __stdcall SOUNDSMP_CreateSoundBuffer(uint32_t nFlags, D2SoundSmpStrc
 #else
 static BOOL __stdcall SOUNDSMP_CreateSoundBuffer(uint32_t nFlags, D2SoundSmpStrc * pSoundSmp) {
     WAVEFORMATEX tWaveFormat;
-    uint32_t dwEaxCapabilities;
-    uint8_t* pObstructionGuid;
-    IKsPropertySet** ppEaxInterface2;
-    SOUNDSMP_InitWaveFormat(&tWaveFormat, (nFlags & 1) != 0 ? 2 : 1);
+    SOUNDSMP_InitWaveFormat(&tWaveFormat, (nFlags & 1) ? 2 : 1);
+
+    const uint32_t nBufSize = (nFlags & 1) ? 0x40000 : 0x20000;
     DSBUFFERDESC tBufferDesc;
     memset(&tBufferDesc, 0, sizeof(tBufferDesc));
-    uint32_t nBufSize = nFlags & 1 ? 0x40000 : 0x20000;
-    uint32_t uVar1 = g_nSoundSampleParam ? 0x80a0 : 0xa0;
-    uint32_t u3DFlag = nFlags & 2;
     tBufferDesc.dwSize = sizeof(tBufferDesc);
-    if (u3DFlag) {
-      tBufferDesc.dwFlags = uVar1 | 0x14;
+    tBufferDesc.dwFlags = g_nSoundSampleParam ? 0x80a0 : 0xa0;
+    if (nFlags & 2) {
+      tBufferDesc.dwFlags |= 0x14;
     } else {
-      tBufferDesc.dwFlags = uVar1 | 0x40;
+      tBufferDesc.dwFlags |= 0x40;
     }
-
     tBufferDesc.dwBufferBytes = nBufSize;
     tBufferDesc.lpwfxFormat = &tWaveFormat;
-    IDirectSound* pDSDevice = SOUND_GetDirectSoundDevice();
-    HRESULT nHResult = pDSDevice->CreateSoundBuffer(&tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr);
-    if (nHResult < 0) {
+
+    if (SOUND_GetDirectSoundDevice()->CreateSoundBuffer(&tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr) < 0) {
       return 0;
     }
-    if (u3DFlag) {
-      DWORD dw3DFlag;
-      nHResult = pSoundSmp->pDSBuffer->QueryInterface((GUID*)&Sound::gIID_IDirectSound3DBuffer, (void**)&pSoundSmp->pDS3DBuffer);
-      if (nHResult < 0) {
+
+    if (nFlags & 2) {
+      if (pSoundSmp->pDSBuffer->QueryInterface((GUID*)&Sound::gIID_IDirectSound3DBuffer, (void**)&pSoundSmp->pDS3DBuffer) < 0) {
         pSoundSmp->pDSBuffer->Release();
         return 0;
       }
-      if (u3DFlag) {
-        dw3DFlag = SOUND_GetSound3DFlag();
-        if (dw3DFlag) {
-          ppEaxInterface2 = &pSoundSmp->pEaxInterface;
-          nHResult = pSoundSmp->pDS3DBuffer->QueryInterface((GUID*)&Sound::gIID_IKsPropertySet, (void**)ppEaxInterface2);
-          if (nHResult >= 0) {
-            dwEaxCapabilities = 0;
-            dw3DFlag = SOUND_GetSoundQualityFlag();
-            if (dw3DFlag == 1) {
-              pObstructionGuid = gaEAXPropertyGuid_ObstructionParams;
-            } else {
-              pObstructionGuid = gEAXPropertyGuid_Obstruction;
-            }
+    }
 
-            nHResult = (*ppEaxInterface2)->QuerySupport(pObstructionGuid, 1, (ULONG*)&dwEaxCapabilities);
-            if (!(nHResult >= 0 && ((uint8_t)dwEaxCapabilities & 3) == 3)) {
-              (*ppEaxInterface2)->Release();
-              pSoundSmp->pDSBuffer->Release();
-              return 0;
-            }
-          } else {
-            pSoundSmp->pDSBuffer->Release();
-            return 0;
-          }
+    if ((nFlags & 2) && SOUND_GetSound3DFlag()) {
+      if (pSoundSmp->pDS3DBuffer->QueryInterface((GUID*)&Sound::gIID_IKsPropertySet, (void**)&pSoundSmp->pEaxInterface) < 0) {
+        pSoundSmp->pDSBuffer->Release();
+        return 0;
+      }
+
+      uint32_t dwEaxCapabilities = 0;
+      if (SOUND_GetSoundQualityFlag() == 1) {
+        if (pSoundSmp->pEaxInterface->QuerySupport(gaEAXPropertyGuid_ObstructionParams, 1, (ULONG*)&dwEaxCapabilities) < 0 || (dwEaxCapabilities & 3) != 3) {
+          pSoundSmp->pEaxInterface->Release();
+          pSoundSmp->pDSBuffer->Release();
+          return 0;
+        }
+      } else {
+        if (pSoundSmp->pEaxInterface->QuerySupport(gEAXPropertyGuid_Obstruction, 1, (ULONG*)&dwEaxCapabilities) < 0 || (dwEaxCapabilities & 3) != 3) {
+          pSoundSmp->pEaxInterface->Release();
+          pSoundSmp->pDSBuffer->Release();
+          return 0;
         }
       }
     }
@@ -529,19 +519,13 @@ void __fastcall SOUNDSMP_SetEaxObstruction(D2SoundSmpStrc * pSoundSmp, float fOb
 
     pSoundSmp->fEaxObstruction = fObstruction;
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    if (!pSoundSmp->pEaxInterface) {
-      return;
+    if (pSoundSmp->pEaxInterface && SOUND_GetSoundQualityFlag() == 2) {
+      if ((pSoundSmp->dwFlags & 4) || fObstruction == 0.0f) {
+        fObstruction = 1.0f - fObstruction;
+        int nEaxLevel = (int)SOUNDSMP_ClampVolume(0.0f, 1.0f, fObstruction);
+        pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 7, nullptr, 0, &nEaxLevel, 4);
+      }
     }
-
-    DWORD DVar1 = SOUND_GetSoundQualityFlag();
-    if (!(DVar1 == 2 && (pSoundSmp->dwFlags & 4 || fObstruction == 0.0))) {
-      return;
-    }
-
-    fObstruction = 1.0 - fObstruction;
-    float fVar2 = SOUNDSMP_ClampVolume(0.0, 1.0, fObstruction);
-    int nEaxLevel = (int)fVar2;
-    pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 7, nullptr, 0, &nEaxLevel, 4);
 #endif
 }
 

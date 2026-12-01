@@ -131,7 +131,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12504, "D2Win.Src.D2Comp.D2COMP_FindCOFEntryByModeAndWeapon", ::D2Win::Src::D2Comp::d2lua_ov_12504, 4, "ppnn", "D2CompCofListNodeStrc|D2CompCofListNodeStrc"),
     D2LUA_OV(12505, "D2Win.Src.D2Comp.D2COMP_GetOrLoadCOF", ::D2Win::Src::D2Comp::d2lua_ov_12505, 4, "ppnnn", "uint8_t|D2CompCofListNodeStrc"),
     D2LUA_OV(12506, "D2Win.Src.D2Comp.D2COMP_PopulateComponentFromCOF", ::D2Win::Src::D2Comp::d2lua_ov_12506, 4, "vpp", "D2CharSelCompStrc|D2GfxDataStrc"),
-    D2LUA_OV(12507, "D2Win.Src.D2Comp.D2COMP_InitComponentEntry", ::D2Win::Src::D2Comp::d2lua_ov_12507, 4, "vnnpnpp", "D2CharSelCompStrc|DC6|D2GfxDataStrc"),
+    D2LUA_OV(12507, "D2Win.Src.D2Comp.D2COMP_InitComponentEntry", ::D2Win::Src::D2Comp::d2lua_ov_12507, 4, "vnnpnpp", "D2CharSelCompStrc|D2GfxDataStrc|DC6"),
     D2LUA_OV(12508, "D2Win.Src.D2Comp.D2COMP_GetPaletteTransformTable", ::D2Win::Src::D2Comp::d2lua_ov_12508, 4, "pn", "uint8_t"),
     D2LUA_OV(12509, "D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12509, 4, "nnn", ""),
     D2LUA_OV(12510, "D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12510, 4, "npppnnp", "uint8_t|uint8_t|int|D2CharSelCompStrc"),

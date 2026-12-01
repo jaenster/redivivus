@@ -32,30 +32,6 @@
       ]
     },
     {
-      "name": "SHA1Init",
-      "address": "00529f50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00529f50"
-        }
-      ],
-      "namespace": "Bnclient::SHA1",
-      "calledFunctions": [
-        "SHA1Init"
-      ],
-      "usedTypes": [
-        "D2BnSha1ContextStrc"
-      ],
-      "dh": "3d7f9af4",
-      "paramStorage": [
-        [
-          "context",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "SHA1Update",
       "address": "00529f80",
       "lines": [

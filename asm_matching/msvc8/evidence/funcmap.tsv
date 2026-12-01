@@ -6081,7 +6081,7 @@ start	end	name	tu	symbol	method	detail
 005035f0	00503636	D2Win::Src::D2Comp::D2COMP_FindCOFEntryByModeAndWeapon	Source/D2Win/Src/D2Comp	?D2COMP_FindCOFEntryByModeAndWeapon@D2Comp@Src@D2Win@@YAPAUD2CompCofListNodeStrc@@PAPAU4@HI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503640	00503738	D2Win::Src::D2Comp::D2COMP_GetOrLoadCOF	Source/D2Win/Src/D2Comp	?D2COMP_GetOrLoadCOF@D2Comp@Src@D2Win@@YGPAEPAPAUD2CompCofListNodeStrc@@HHI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503740	00503895	D2Win::Src::D2Comp::D2COMP_PopulateComponentFromCOF	Source/D2Win/Src/D2Comp	?D2COMP_PopulateComponentFromCOF@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@PAUD2GfxDataStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
-005038a0	005038c3	D2Win::Src::D2Comp::D2COMP_InitComponentEntry	Source/D2Win/Src/D2Comp	?D2COMP_InitComponentEntry@D2Comp@Src@D2Win@@YGXHHPAUD2CharSelCompStrc@@EPAUDC6@@PAUD2GfxDataStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
+005038a0	005038c3	D2Win::Src::D2Comp::D2COMP_InitComponentEntry	Source/D2Win/Src/D2Comp	?D2COMP_InitComponentEntry@D2Comp@Src@D2Win@@YGXHHPAUD2CharSelCompStrc@@EPAUD2GfxDataStrc@@PAUDC6@@@Z	sourcemap	sourcemap D2Comp.cpp.map
 005038d0	00503916	D2Win::Src::D2Comp::D2COMP_GetPaletteTransformTable	Source/D2Win/Src/D2Comp	?D2COMP_GetPaletteTransformTable@D2Comp@Src@D2Win@@YIPAEI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503920	0050396f	D2Win::Src::D2Comp::D2COMP_ValidateComponentType	Source/D2Win/Src/D2Comp	?D2COMP_ValidateComponentType@D2Comp@Src@D2Win@@YGEIE@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503970	00503a41	D2Win::Src::D2Comp::D2COMP_LoadLayerSpritesAndCalcHeight	Source/D2Win/Src/D2Comp	?D2COMP_LoadLayerSpritesAndCalcHeight@D2Comp@Src@D2Win@@YGHPAE0PAHEIPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
@@ -6959,7 +6959,7 @@ start	end	name	tu	symbol	method	detail
 00528ac0	00528c53	Bnclient::SRP::SRP_ClientVerifyAndComputeKey	Source/Bnclient/SRP/SRP	?SRP_ClientVerifyAndComputeKey@SRP@Bnclient@@YIXPAPAUD2Srp@@HPAUD2SrpServerSessionStrc@@PAI@Z	sourcemap	sourcemap SRP.cpp.map
 00528c60	00528c8a	Bnclient::SRP::SRP_ComputeFinalProof	Source/Bnclient/SRP/SRP	?SRP_ComputeFinalProof@SRP@Bnclient@@YIXPAPAUD2Srp@@HPAUD2SrpServerSessionStrc@@@Z	sourcemap	sourcemap SRP.cpp.map
 00528c90	00529f4e	Bnclient::SHA1::SHA1Transform	Source/Bnclient/SHA1	?SHA1Transform@SHA1@Bnclient@@YAXPAI0@Z	sourcemap	sourcemap SHA1.cpp.map
-00529f50	00529f7b	Bnclient::SHA1::SHA1Init	Source/Bnclient/SHA1	?SHA1Init@SHA1@Bnclient@@YIXPAUD2BnSha1ContextStrc@@@Z	sourcemap	sourcemap SHA1.cpp.map
+00529f50	00529f7b	Bnclient::SHA1::SHA1Init	Source/Bnclient/SRP/SHA	?SHA1Init@SHA1@Bnclient@@YIXPAUD2BnSha1ContextStrc@@@Z	sourcemap	sourcemap SHA.cpp.map
 00529f80	0052a036	Bnclient::SHA1::SHA1Update	Source/Bnclient/SHA1	?SHA1Update@SHA1@Bnclient@@YIXPAUD2BnSha1ContextStrc@@PAXI@Z	sourcemap	sourcemap SHA1.cpp.map
 0052a040	0052a118	Bnclient::SHA1::SHA1Final	Source/Bnclient/SHA1	?SHA1Final@SHA1@Bnclient@@YIXPAEPAUD2BnSha1ContextStrc@@@Z	sourcemap	sourcemap SHA1.cpp.map
 0052a120	0052a23a	Bnclient::SHA::SHA1_HashWideString	Source/Bnclient/SRP/SHA	?SHA1_HashWideString@SHA@Bnclient@@YIPAEPAEPADH@Z	sourcemap	sourcemap SHA.cpp.map

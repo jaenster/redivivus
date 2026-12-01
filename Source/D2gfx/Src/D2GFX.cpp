@@ -2113,32 +2113,35 @@ void __stdcall D2GFX_InitializeLineBuffer() {
 }
 
 void __fastcall D2GFX_FillYBufferFast(int32_t nScreenWidth, int32_t nScreenHeight) {
-    gnTileClipBottom = nScreenHeight - 0x2f;
-    gnTileViewportXOffset = 0;
+    int nLeft = 0;
+    int nRight = nScreenWidth;
+    const int nBottom = nScreenHeight - 0x2f;
     if (gnGfxOverlayMode == 1) {
-      nScreenWidth -= nScreenWidth / 2;
+      nRight -= nScreenWidth / 2;
     } else if (gnGfxOverlayMode == 2) {
-      gnTileViewportXOffset = nScreenWidth / 2;
+      nLeft = nScreenWidth / 2;
     }
 
-    gnTileClipXMin = gnTileViewportXOffset - 0x20;
-    gnTileInnerClipXMin = gnTileViewportXOffset - 0x20;
-    gnTileClipZMax = nScreenHeight - 0x3f;
-    gnTileClipYMin = gnTileClipBottom;
-    gnMinTileScreenY = gnTileClipBottom;
-    gnTileInnerClipXMax_b = gnTileViewportXOffset;
-    gnTileClipLeft = gnTileViewportXOffset;
+    gnTileClipBottom = nBottom;
+    gnTileViewportXOffset = nLeft;
+    gnTileInnerClipXMax_b = nLeft;
+    gnTileClipLeft = nLeft;
     gnTileClipZMin = -0x10;
-    gnTileInnerXMax = nScreenWidth;
+    gnTileClipXMin = nLeft - 0x20;
+    gnTileClipZMax = nBottom - 0x10;
+    gnTileInnerXMax = nRight;
     gnTileInnerClipZMin = 0;
-    gnTileInnerClipXMax = nScreenWidth - 0x20;
+    gnTileInnerClipXMax = nRight - 0x20;
     gnMinTileDrawY = -0x20;
-    gnTileInnerClipYMin = nScreenWidth;
+    gnTileInnerClipYMin = nRight;
+    gnTileClipYMin = nBottom;
     gnTileInnerClipYMinRow = 0;
-    gnTileInnerClipYMax = nScreenHeight - 0x4f;
-    gnTileClipXMax = nScreenWidth - 0x20;
+    gnTileInnerClipXMin = nLeft - 0x20;
+    gnTileInnerClipYMax = nBottom - 0x20;
+    gnTileClipXMax = nRight - 0x20;
     gnMinTileScreenY_b = 0;
-    gnTileClipRight = nScreenWidth;
+    gnTileClipRight = nRight;
+    gnMinTileScreenY = nBottom;
 }
 
 // Initializes color lookup tables for palette blending. Populates gPaletteBlendLookupTable (256x256 entries) by blending all combinations of source and destination palette indices. Used by rendering functions for alpha blending and color effects.

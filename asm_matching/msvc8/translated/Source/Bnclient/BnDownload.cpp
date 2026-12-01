@@ -185,30 +185,6 @@ static DWORD BNDOWNLOAD_GetCachedFileSize(LPCSTR szText, FILETIME * pftCompare) 
 
 // 1.14d mac: 000536d0
 int32_t __fastcall BNDOWNLOAD_PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdwChecksumOut, uint8_t * pbResultOut) {
-    // Frame slots -1068..-8 are ONE object: &dwAuthResult is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t dwAuthResult;
-      uint32_t* pdwVersionOutSaved;
-      uint32_t* pdwChecksumOutSaved;
-      int nCheckResult;
-      D2ArchiveStrc* pArchive;
-      char szVersionString[260];
-      char szArchivePath[260];
-      char szGameExePath[260];
-      char szDllPath[260];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1060, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    char bSigValid;
-    DWORD dwCurrentTick;
-    int bArchiveOk;
-    BOOL BVar1;
-    HMODULE hCheckRevDll;
-    pfnCheckRevision pCheckRevision;
-    HMODULE hGameModule;
-    int32_t nCheckRevResult;
-    char* szGameExePathPtr;
     if (pdwVersionOut) {
       *pdwVersionOut = 0;
     }
@@ -219,69 +195,57 @@ int32_t __fastcall BNDOWNLOAD_PerformCheckRevision(uint32_t * pdwVersionOut, uin
       *pbResultOut = 0;
     }
 
-    __frame0.pArchive = 0;
-    __frame0.szDllPath[0] = '\0';
-    __frame0.pdwVersionOutSaved = pdwVersionOut;
-    __frame0.pdwChecksumOutSaved = pdwChecksumOut;
-    memset(__frame0.szDllPath + 1, 0, sizeof(__frame0.szDllPath) - sizeof(__frame0.szDllPath[0]));
-    __frame0.nCheckResult = 0;
-    DWORD dwStartTick = GetTickCount();
+    D2ArchiveStrc* pArchive = nullptr;
+    char szDllPath[MAX_PATH] = { 0 };
+    int32_t nCheckResult = 0;
+    const DWORD dwStartTick = GetTickCount();
     do {
       if (lpFileName_00881c58[0] != '\0') {
-        bArchiveOk = Storm::Source::SFile::SFileOpenArchive(lpFileName_00881c58, nullptr, 0, &__frame0.pArchive);
-        if (!bArchiveOk) {
+        if (!Storm::Source::SFile::SFileOpenArchive(lpFileName_00881c58, nullptr, 0, &pArchive)) {
           return 0;
         }
 
-        Storm::Source::SFile::SFileAuthenticateArchive(__frame0.pArchive, &__frame0.dwAuthResult);
-        if (!__frame0.dwAuthResult || __frame0.dwAuthResult >= 5) {
-          BVar1 = NET_CopyDllFromArchive(__frame0.pArchive, __frame0.szDllPath, lpFileName_00881c58);
-          if (BVar1) {
+        uint32_t dwAuthResult;
+        Storm::Source::SFile::SFileAuthenticateArchive(pArchive, &dwAuthResult);
+        if (!dwAuthResult || dwAuthResult >= 5) {
+          if (NET_CopyDllFromArchive(pArchive, szDllPath, lpFileName_00881c58) &&
 #if D2_MAC_CARBON
-            bSigValid = BNDOWNLOAD_IsCheckRevisionLibraryTrusted(__frame0.szDllPath);
+              BNDOWNLOAD_IsCheckRevisionLibraryTrusted(szDllPath)
 #else
-            bSigValid = D2Hell::D2FILE_VerifyFileSignature(__frame0.szDllPath);
+              D2Hell::D2FILE_VerifyFileSignature(szDllPath)
 #endif
-            if (bSigValid != '\0') {
-              /* LPCSTR lpLibFileName for LoadLibraryA */ hCheckRevDll = LoadLibraryA(__frame0.szDllPath);
-              if (hCheckRevDll) {
-                /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pCheckRevision = (pfnCheckRevision)GetProcAddress(hCheckRevDll, "CheckRevision");
-                if (pCheckRevision) {
-                  __frame0.szGameExePath[0] = '\0';
-                  memset(__frame0.szGameExePath + 1, 0, sizeof(__frame0.szGameExePath) - sizeof(__frame0.szGameExePath[0]));
-                  __frame0.szArchivePath[0] = '\0';
-                  memset(__frame0.szArchivePath + 1, 0, sizeof(__frame0.szArchivePath) - sizeof(__frame0.szArchivePath[0]));
-                  __frame0.szVersionString[0] = '\0';
-                  memset(__frame0.szVersionString + 1, 0, sizeof(__frame0.szVersionString) - sizeof(__frame0.szVersionString[0]));
-                  /* DWORD nSize for GetModuleFileNameA */ dwStartTick = 0x104;
-                  szGameExePathPtr = __frame0.szGameExePath;
-                  /* LPSTR lpFilename for GetModuleFileNameA */ /* LPCSTR lpModuleName for GetModuleHandleA */ hGameModule = GetModuleHandleA((LPCSTR)0x0);
-                  /* HMODULE hModule for GetModuleFileNameA */ GetModuleFileNameA(hGameModule, szGameExePathPtr, dwStartTick);
-                  __frame0.nCheckResult = (*pCheckRevision)(__frame0.szGameExePath, __frame0.szArchivePath, __frame0.szVersionString, gszBNetChatInputBuffer, (DWORD*)__frame0.pdwVersionOutSaved, (DWORD*)__frame0.pdwChecksumOutSaved, pbResultOut);
-                }
-
-                /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hCheckRevDll);
+          ) {
+            HMODULE hCheckRevDll = LoadLibraryA(szDllPath);
+            if (hCheckRevDll) {
+              pfnCheckRevision pCheckRevision = (pfnCheckRevision)GetProcAddress(hCheckRevDll, "CheckRevision");
+              if (pCheckRevision) {
+                char szGameExePath[MAX_PATH] = { 0 };
+                char szArchivePath[MAX_PATH] = { 0 };
+                char szVersionString[MAX_PATH] = { 0 };
+                GetModuleFileNameA(GetModuleHandleA(nullptr), szGameExePath, MAX_PATH);
+                nCheckResult = pCheckRevision(szGameExePath, szArchivePath, szVersionString, gszBNetChatInputBuffer, (DWORD*)pdwVersionOut, (DWORD*)pdwChecksumOut, pbResultOut);
               }
+
+              FreeLibrary(hCheckRevDll);
             }
           }
         }
-        if (__frame0.pArchive) {
-          Storm::Source::SFile::SFileCloseArchive(__frame0.pArchive);
+
+        if (pArchive) {
+          Storm::Source::SFile::SFileCloseArchive(pArchive);
         }
 
-        /* DWORD dwMilliseconds for Sleep */ Sleep(0x32);
-        /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(lpFileName_00881c58);
-        if (__frame0.szDllPath[0] != '\0') {
-          /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(__frame0.szDllPath);
+        Sleep(50);
+        DeleteFileA(lpFileName_00881c58);
+        if (szDllPath[0] != '\0') {
+          DeleteFileA(szDllPath);
         }
 
-        nCheckRevResult = __frame0.nCheckResult;
-        return nCheckRevResult;
+        return nCheckResult;
       }
 
-      /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-      dwCurrentTick = GetTickCount();
-    } while (dwCurrentTick - dwStartTick <= 0x4e20);
+      Sleep(10);
+    } while (GetTickCount() - dwStartTick <= 20000);
 
     return 1;
 }

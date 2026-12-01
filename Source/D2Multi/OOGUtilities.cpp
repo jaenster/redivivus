@@ -813,74 +813,51 @@ BOOL __stdcall OOGUTIL_OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+// True when the character's progress bits (0x1f00) reach the classic or the expansion threshold.
+static inline BOOL OOGUTIL_HasProgress(eD2PlayerStatus wPlayerStatus, uint32_t nClassicThreshold, uint32_t nExpansionThreshold) {
+    if (wPlayerStatus & PLAYERSTATUS_Expansion) {
+      return (wPlayerStatus & 0x1f00u) >= nExpansionThreshold;
+    }
+    return (wPlayerStatus & 0x1f00u) >= nClassicThreshold;
+}
+
 // 1.14d mac: 002da94c
 int32_t __fastcall OOGUTIL_HandleGameListEntry(char * szText1, char * szText2, D2LanGameEntryStrc * pEntry) {
-    bool bDiffMatch;
-    uint8_t byCopy;
-    int nNameChar;
-    eD2PlayerStatus ePlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
     uint32_t dwFilterMin = 0;
     uint32_t dwFilterMax = 0;
-    if (ePlayerStatus & PLAYERSTATUS_Hardcore) {
+    if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
       dwFilterMin = 4;
       dwFilterMax = 4;
     }
-    if (ePlayerStatus & PLAYERSTATUS_Expansion) {
+    if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
       dwFilterMin |= 8;
       dwFilterMax |= 8;
     }
-    if (ePlayerStatus & PLAYERSTATUS_Expansion) {
-      bDiffMatch = (ePlayerStatus & 0x1f00) < 0xa00;
-    } else {
-      bDiffMatch = (ePlayerStatus & 0x1f00) < 0x800;
-    }
-    if (bDiffMatch) {
-      if (ePlayerStatus & PLAYERSTATUS_Expansion) {
-        bDiffMatch = (ePlayerStatus & 0x1f00) < 0x500;
-      } else {
-        bDiffMatch = (ePlayerStatus & 0x1f00) < 0x400;
-      }
-      if (!bDiffMatch) {
+    if (!OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x800, 0xa00)) {
+      if (OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x400, 0x500)) {
         dwFilterMax |= 2;
       } else {
         dwFilterMax |= 3;
       }
     }
 
-    int* pnQueryResult = (int*)pNetworkUnknown->pfnSendGetAdvListEx(szText1, szText2, dwFilterMin, dwFilterMax);
-    if (!pnQueryResult) {
-      return 0;
-    }
-
-    int nGameCount = *pnQueryResult;
-    if (nGameCount < 1) {
-      return 0;
-    }
-
-    pEntry->nPort = 1;
-    int* pnNameField = pnQueryResult + 9;
-    pEntry->dwIpAddress = pnQueryResult[4];
-    pnQueryResult = pnNameField;
-    do {
-      nNameChar = *pnQueryResult;
-      *(char*)((intptr_t)pEntry + (1 - (intptr_t)pnNameField) + (char*)pnQueryResult) = (char)nNameChar;
-      pnQueryResult = (int*)((char*)pnQueryResult + 1);
-    } while ((char)nNameChar != '\0');
-
-    char* pszDescEnd = OOGUTIL_GetStringEnd((char*)pnNameField);
-    uint8_t* pbLevelField = (uint8_t*)OOGUTIL_GetStringEnd(pszDescEnd);
-    uint32_t bLevelReject = OOGUTIL_CheckCharacterLevel(pbLevelField);
-    if (!bLevelReject) {
-      uint8_t* pbCopySrc;
-      pbCopySrc = pbLevelField;
-      do {
-        byCopy = *pbCopySrc;
-        pbCopySrc[(intptr_t)pEntry + (0x11 - (intptr_t)pbLevelField)] = byCopy;
-        pbCopySrc++;
-      } while (byCopy);
-
-      OOGUTIL_GetStringEnd((char*)pbLevelField);
-      return nGameCount;
+    char* pQueryResult = (char*)pNetworkUnknown->pfnSendGetAdvListEx(szText1, szText2, dwFilterMin, dwFilterMax);
+    if (pQueryResult) {
+      int nGameCount = *(int*)pQueryResult;
+      if (nGameCount >= 1) {
+        pQueryResult += 0x10;
+        pEntry->nPort = 1;
+        pEntry->dwIpAddress = *(uint32_t*)pQueryResult;
+        pQueryResult += 0x14;
+        strcpy(pEntry->szGameName, pQueryResult);
+        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
+        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
+        if (!OOGUTIL_CheckCharacterLevel((uint8_t*)pQueryResult)) {
+          strcpy(pEntry->szGameDesc, pQueryResult);
+          OOGUTIL_GetStringEnd(pQueryResult);
+          return nGameCount;
+        }
+      }
     }
 
     return 0;
@@ -1683,52 +1660,46 @@ int __stdcall EDITBOX_Cb_OOGUTIL_SetJoinGameError(void * pUnknown) {
     return 1;
 }
 
-// 1.14d mac: 002d821b
-int __stdcall OOGUTIL_HandleGameCreation(D2ControlMsg * pControlMsg) {
-    // Static local variables (originally global data)
-    static int32_t gaOOGUtilGameCreationLangNames = -0x2; D2_STATIC_GUARD(gaOOGUtilGameCreationLangNames, "D2Multi::OOGUtilities::OOGUTIL_HandleGameCreation::gaOOGUtilGameCreationLangNames");
-    static unsigned int gdwLastGameListClickTick; D2_STATIC_GUARD_BSS(gdwLastGameListClickTick, "D2Multi::OOGUtilities::OOGUTIL_HandleGameCreation::gdwLastGameListClickTick");
+static int32_t gaOOGUtilGameCreationLangNames = -0x2; D2_STATIC_GUARD(gaOOGUtilGameCreationLangNames, "gaOOGUtilGameCreationLangNames");
+static unsigned int gdwLastGameListClickTick; D2_STATIC_GUARD_BSS(gdwLastGameListClickTick, "gdwLastGameListClickTick");
 
-    uint16_t wRequestId;
-    char szLineText[256];
-    int32_t pSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpOOGGameListTextBox);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpOogGameListDetailsPanelControl);
-    if (pSelectedLine == -1) {
-      return 0;
+// Whether this click on game list line nSelectedLine completes a double click (same line within
+// 500 ms); otherwise remembers the line and the time.
+static inline BOOL OOGUTIL_IsGameListDoubleClick(int32_t nSelectedLine) {
+    DWORD dwTickNow = GetTickCount();
+    if (nSelectedLine == gaOOGUtilGameCreationLangNames && dwTickNow - gdwLastGameListClickTick <= 500) {
+      return 1;
     }
 
-    int32_t bHasPeerName = gaOOGUtilGameCreationLangNames;
-    uint32_t dwTick = gdwLastGameListClickTick;
-    if (pControlMsg->uMsg == 0x201) {
-      dwTick = GetTickCount();
-      bHasPeerName = pSelectedLine;
-      if (pSelectedLine == gaOOGUtilGameCreationLangNames && dwTick - gdwLastGameListClickTick <= 0x1f4) {
+    gaOOGUtilGameCreationLangNames = nSelectedLine;
+    gdwLastGameListClickTick = dwTickNow;
+    return 0;
+}
+
+// 1.14d mac: 002d821b
+int __stdcall OOGUTIL_HandleGameCreation(D2ControlMsg * pControlMsg) {
+    int32_t nSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpOOGGameListTextBox);
+    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpOogGameListDetailsPanelControl);
+    if (nSelectedLine != -1) {
+      if (pControlMsg->uMsg == 0x201 && OOGUTIL_IsGameListDoubleClick(nSelectedLine)) {
         OOGUTIL_ProcessGameListEntry(nullptr);
         return 0;
       }
-    }
 
-    gaOOGUtilGameCreationLangNames = bHasPeerName;
-    gdwLastGameListClickTick = dwTick;
-    bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-    if (bHasPeerName) {
-      uint16_t* pwszLineText;
-      pwszLineText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpOOGGameListTextBox);
-      if (pwszLineText) {
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szLineText, (uint16_t*)pwszLineText, 0x100);
-        do {
-          wRequestId = CreateJoinGameRequestId + 1;
-          CreateJoinGameRequestId = 0;
-        } while (!wRequestId);
-
-        CreateJoinGameRequestId = wRequestId;
-        OOGUTIL_SetPendingJoinGame(szLineText, wRequestId);
-        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpOogGamePasswordEditControl, pwszLineText);
-        D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
-        return 0;
+      if (D2MCPClient::McpConnect::HasPeerName()) {
+        uint16_t* pwszLineText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpOOGGameListTextBox);
+        if (pwszLineText) {
+          char szLineText[256];
+          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szLineText, pwszLineText, sizeof(szLineText));
+          while (++CreateJoinGameRequestId == 0) {
+          }
+          OOGUTIL_SetPendingJoinGame(szLineText, CreateJoinGameRequestId);
+          D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpOogGamePasswordEditControl, pwszLineText);
+          D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
+        }
+      } else {
+        OOGUTIL_ShowGameListEntryDetails(nSelectedLine);
       }
-    } else {
-      OOGUTIL_ShowGameListEntryDetails(pSelectedLine);
     }
 
     return 0;

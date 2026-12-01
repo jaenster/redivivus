@@ -4284,14 +4284,10 @@ int __fastcall Unreferenced_0042e630(uint16_t * pChar) {
     return 0;
 }
 
-void __thiscall CRYPTO_ByteSwap64Array(uint16_t * pwIn, uint16_t * pwOut) {
+uint16_t * __thiscall CRYPTO_ByteSwap64Array(uint16_t * pwIn, uint16_t * pwOut) {
     uint16_t wValue = *pwIn;
-    if (wValue < 0x100) {
-      *pwOut = D2Lang::Unicode::UNISYS::CharacterLookupTable[wValue];
-      return;
-    }
-
-    *pwOut = wValue;
+    *pwOut = wValue < 0x100 ? D2Lang::Unicode::UNISYS::CharacterLookupTable[wValue] : wValue;
+    return pwOut;
 }
 
 // 1.14d mac: 002c4086
@@ -5688,78 +5684,69 @@ void __stdcall MAINMENU_AppendCreditsEnd() {
 
 // @sourcefile .\Src\MainMenus.cpp
 uint16_t * __stdcall MAINMENU_LoadCreditsFile(uint32_t * pnCharCount) {
-    int i;
-    uint16_t* pwText;
-    char szFilePath[260];
-    char szExpFileName[21];
-#if !defined(_WIN32) && D2_OS_MAC
-    char szFileNameBase[15];
-#else
-    char szFileNameBase[12];
-#endif
-    char szLangAbbrev[4];
     D2MPQFileStrc* pArchive;
+    char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
 #if !defined(_WIN32) && D2_OS_MAC
-    memcpy(szFileNameBase, "MacCredits.txt", sizeof(szFileNameBase));
+    char szFileNameBase[] = "MacCredits.txt";
 #else
-    memcpy(szFileNameBase, "Credits.txt", sizeof(szFileNameBase));
+    char szFileNameBase[] = "Credits.txt";
 #endif
-    memcpy(szExpFileName, "ExpansionCredits.txt", sizeof(szExpFileName));
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    char* szFileName = szFileNameBase;
-    if (bIsExpansion) {
-      szFileName = szExpFileName;
+    char szExpFileName[] = "ExpansionCredits.txt";
+    char szFilePath[260];
+    if (!Fog::D2CheckExpansionGame()) {
+      Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, szFileNameBase);
+    } else {
+      Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, szExpFileName);
     }
 
-    Storm::Source::SSTR::SStrPrintf(szFilePath, 0x104, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, szFileName);
-    int32_t nOpenResult = Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szFilePath, &pArchive);
-    if (!nOpenResult) {
+    if (!Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szFilePath, &pArchive)) {
       return nullptr;
     }
 
-    DWORD nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, (LPDWORD)0x0);
-    short int* pFileBuf = (short int*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0x138b);
+    const int nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, nullptr);
+    char* pFileBuf = (char*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0x138b);
     if (!pFileBuf) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138c);
       exit(-1);
     }
 
-    {
-      uint32_t nCharCount;
-      memset(pFileBuf, 0, nFileSize);
-      pwText = 0;
-      Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, pFileBuf, nFileSize, nullptr, (LPOVERLAPPED)0x0, nullptr, 0);
-      Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
-      if ((int)nFileSize <= 2) {
-        *pnCharCount = 0;
-      } else if (*pFileBuf == -0x101) {
-        nCharCount = (int)(nFileSize - 2) / 2;
-        *pnCharCount = nCharCount;
-        pwText = (uint16_t*)D2_ALLOC_AT(nCharCount * sizeof(uint16_t), ".\\Src\\MainMenus.cpp", 0x13b8);
-        memcpy(pwText, pFileBuf + 1, *pnCharCount * sizeof(uint16_t));
-      } else if (*pFileBuf == -2) {
-        nCharCount = (int)(nFileSize - 2) / 2;
-        *pnCharCount = nCharCount;
-        pwText = (uint16_t*)D2_ALLOC_AT(nCharCount * sizeof(uint16_t), ".\\Src\\MainMenus.cpp", 0x13bf);
-        memcpy(pwText, pFileBuf + 1, *pnCharCount * sizeof(uint16_t));
-        CRYPTO_ByteSwap16Array(pwText, *pnCharCount);
-      } else {
-        *pnCharCount = nFileSize;
-        pwText = (uint16_t*)D2_ALLOC_AT(nFileSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0x13c8);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwText, (char*)pFileBuf, nFileSize);
-      }
-
-      D2_FREE_AT(pFileBuf, ".\\Src\\MainMenus.cpp", 0x13cc);
-      for (i = 0; i < (int)*pnCharCount; i++) {
-        if (pwText[i] == L'\n' || pwText[i] == L'\r') {
-          pwText[i] = L'\0';
-        }
-      }
-
-      return pwText;
+    memset(pFileBuf, 0, nFileSize);
+    uint16_t* pwText = nullptr;
+    Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, pFileBuf, nFileSize, nullptr, nullptr, nullptr, 0);
+    Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
+    if (nFileSize <= 2) {
+      *pnCharCount = 0;
+    } else if (*(uint16_t*)pFileBuf == 0xfeff) {
+      const int nCharCount = (nFileSize - 2) / 2;
+      *pnCharCount = nCharCount;
+      pwText = (uint16_t*)D2_ALLOC_AT(nCharCount * sizeof(uint16_t), ".\\Src\\MainMenus.cpp", 0x13b8);
+      memcpy(pwText, pFileBuf + 2, *pnCharCount * sizeof(uint16_t));
+    } else if (*(uint16_t*)pFileBuf == 0xfffe) {
+      const int nCharCount = (nFileSize - 2) / 2;
+      *pnCharCount = nCharCount;
+      pwText = (uint16_t*)D2_ALLOC_AT(nCharCount * sizeof(uint16_t), ".\\Src\\MainMenus.cpp", 0x13bf);
+      memcpy(pwText, pFileBuf + 2, *pnCharCount * sizeof(uint16_t));
+      CRYPTO_ByteSwap16Array(pwText, *pnCharCount);
+    } else {
+      *pnCharCount = nFileSize;
+      pwText = (uint16_t*)D2_ALLOC_AT(nFileSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0x13c8);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwText, pFileBuf, nFileSize);
     }
-    return nullptr;
+
+    D2_FREE_AT(pFileBuf, ".\\Src\\MainMenus.cpp", 0x13cc);
+    int i = 0;
+    while (i < (int)*pnCharCount) {
+      if (pwText[i] != L'\n' && pwText[i] != L'\r') {
+        ++i;
+        continue;
+      }
+
+      pwText[i] = L'\0';
+      ++i;
+    }
+
+    return pwText;
 }
 
 // 1.14d mac: 002c959d

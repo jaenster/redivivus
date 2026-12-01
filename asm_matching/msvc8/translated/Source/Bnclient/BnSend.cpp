@@ -7,6 +7,7 @@
 #include "Source/Bnclient/Bnet.h"
 #include "Source/Bnclient/Cache.h"
 #include "Source/Bnclient/Debug.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/Chat/Ignorelist/IgnoreList.h"
@@ -1425,24 +1426,20 @@ void __fastcall Unreferenced_0051c6b0(char * szText) {
 }
 
 void __fastcall BNCLIENT_ParseAndEnqueueChatMessages(char * szMessageText) {
-    size_t nChunkLen;
     char szChunk[288];
-    char* pCrPos = strchr(szMessageText, 0xd);
+    char* pCrPos = strchr(szMessageText, '\r');
     while (pCrPos) {
-      nChunkLen = (intptr_t)pCrPos - (intptr_t)szMessageText;
-      if ((int)nChunkLen >= 0x11f) {
-        nChunkLen = 0x11f;
-      }
+      const int nChunkLen = D2_MIN(pCrPos - szMessageText, (int)sizeof(szChunk) - 1);
 
       memcpy(szChunk, szMessageText, nChunkLen);
       szChunk[nChunkLen] = '\0';
       BNMESSQUEUE_EnqueueString(1, szChunk);
       szMessageText = pCrPos + 1;
       if (pCrPos[1] == '\n') {
-        szMessageText = pCrPos + 2;
+        ++szMessageText;
       }
 
-      pCrPos = strchr(szMessageText, 0xd);
+      pCrPos = strchr(szMessageText, '\r');
     }
 }
 

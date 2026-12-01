@@ -1634,43 +1634,27 @@ static void __fastcall COMCALLBACK_ValidateWhisperTarget(char * szUsername, char
 // 1.14d mac: 002d6716
 BOOL __fastcall COMCALLBACK_ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText) {
     char szFormattedMsg[256];
-    char szWhisperTarget[256];
     char szWhisperBody[256];
-    char ch;
+    char szWhisperTarget[256];
     COMCALLBACK_FormatChatMessage(szRawText, szWhisperTarget, szWhisperBody);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    int32_t iVar1 = vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szRawText);
-    if (iVar1) {
+    ::IgnoreList* pAccountIgnoreList;
+    if (vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szRawText)
+        || (pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist(), vc8_thiscall(pAccountIgnoreList->_vfptr->CheckAccountNameIgnored)(pAccountIgnoreList, szWhisperText))) {
       return 1;
     }
 
-    pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    iVar1 = vc8_thiscall(pIgnoreList->_vfptr->CheckAccountNameIgnored)(pIgnoreList, szWhisperText);
-    if (iVar1) {
-      return 1;
-    }
-
-    char* pchScan;
-    if (strlen(szWhisperBody) != 0) {
-      int i;
-      if (strlen(szWhisperTarget) != 0) {
+    if (strlen(szWhisperBody)) {
+      if (strlen(szWhisperTarget)) {
         sprintf(szFormattedMsg, "%s%s", szWhisperTarget, szWhisperBody);
-        COMCALLBACK_ValidateWhisperTarget(szFormattedMsg, szWhisperText);
-        return 1;
+      } else {
+        strcpy(szFormattedMsg, szWhisperBody);
       }
-
-      i = 0;
-      do {
-        pchScan = szWhisperBody + i;
-        szFormattedMsg[i] = *pchScan;
-        i++;
-      } while (*pchScan != '\0');
-
       COMCALLBACK_ValidateWhisperTarget(szFormattedMsg, szWhisperText);
-      return 1;
+    } else {
+      COMCALLBACK_ValidateWhisperTarget(szRawText, szWhisperText);
     }
 
-    COMCALLBACK_ValidateWhisperTarget(szRawText, szWhisperText);
     return 1;
 }
 
@@ -1724,57 +1708,44 @@ static void __stdcall COMCALLBACK_FormatWhisperReply(uint8_t * pbReplyText, uint
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszUnicode, 2);
 }
 
+// The account part of a "character*account" chat name: the text after the '*', or the whole name
+// when it has no '*' or nothing follows it.
+static inline char* COMCALLBACK_SkipCharacterName(char* szName) {
+    char* pchStar = Storm::Source::SSTR::SStrChr(szName, '*');
+    if (pchStar) {
+      pchStar++;
+      if (*pchStar) {
+        return pchStar;
+      }
+    }
+
+    return szName;
+}
+
 // 1.14d mac: 002d6837
 BOOL __fastcall COMCALLBACK_HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName) {
-    char* pchScan;
-    uint8_t szFormattedMsg[256];
+    char szWhisperBody[256];
     char szWhisperTarget[256];
-    uint8_t szWhisperBody[256];
-    uint8_t ch;
-    char ch2;
-    COMCALLBACK_FormatChatMessage(szText, szWhisperTarget, (char*)szWhisperBody);
+    char szFormattedMsg[256];
+    COMCALLBACK_FormatChatMessage(szText, szWhisperTarget, szWhisperBody);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    int32_t iVar1 = vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szText);
-    if (iVar1) {
+    ::IgnoreList* pAccountIgnoreList;
+    if (vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szText)
+        || (pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist(), vc8_thiscall(pAccountIgnoreList->_vfptr->CheckAccountNameIgnored)(pAccountIgnoreList, szAccountName))) {
       return 1;
     }
 
-    pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    iVar1 = vc8_thiscall(pIgnoreList->_vfptr->CheckAccountNameIgnored)(pIgnoreList, szAccountName);
-    if (iVar1) {
-      return 1;
-    }
-
-    uint8_t* pbScan = szWhisperBody;
-    pbScan = pbScan + strlen((char*)pbScan) + 1;
-    if (pbScan != szWhisperBody + 1) {
-      int i;
-      if (strlen(szWhisperTarget) != 0) {
-        sprintf((char*)szFormattedMsg, "%s%s", szWhisperTarget, (char*)szWhisperBody);
+    if (strlen(szWhisperBody)) {
+      if (strlen(szWhisperTarget)) {
+        sprintf(szFormattedMsg, "%s%s", szWhisperTarget, szWhisperBody);
       } else {
-        i = 0;
-        do {
-          pbScan = szWhisperBody + i;
-          szFormattedMsg[i] = *pbScan;
-          i++;
-        } while (*pbScan);
+        strcpy(szFormattedMsg, szWhisperBody);
       }
-
-      pchScan = Storm::Source::SSTR::SStrChr(szText, '*');
-      if (!pchScan || (pbScan = (uint8_t*)(pchScan + 1) , !pchScan[1])) {
-        pbScan = (uint8_t*)szText;
-      }
-
-      COMCALLBACK_FormatWhisperReply(szFormattedMsg, pbScan, szAccountName);
-      return 1;
+      COMCALLBACK_FormatWhisperReply((uint8_t*)szFormattedMsg, (uint8_t*)COMCALLBACK_SkipCharacterName(szText), szAccountName);
+    } else {
+      COMCALLBACK_FormatWhisperReply(nullptr, (uint8_t*)COMCALLBACK_SkipCharacterName(szText), szAccountName);
     }
 
-    pchScan = Storm::Source::SSTR::SStrChr(szText, '*');
-    if (!pchScan || (pbScan = (uint8_t*)(pchScan + 1) , !pchScan[1])) {
-      pbScan = (uint8_t*)szText;
-    }
-
-    COMCALLBACK_FormatWhisperReply(nullptr, pbScan, szAccountName);
     return 1;
 }
 

@@ -125,26 +125,27 @@ void __stdcall SaveAndUnload(D2BNetGatewayAccessStr * pGatewayAccess) {
 
 // 1.14d mac: 00054f80
 char * __fastcall Nth(D2BNetGatewayAccessStr * pThis, int, int nIndex) {
-    int nFieldIdx;
-    int nTargetField;
-    char* szResult = (char*)pThis;
-    char* szDataCursor = pThis->pGatewayData;
-    if (szDataCursor && nIndex >= 1 && nIndex <= pThis->nGatewayCount) {
-      uint32_t nEntryStrLen;
-      nTargetField = nIndex * 3;
-      nIndex = 0;
-      for (nFieldIdx = 1; nFieldIdx < nTargetField && nIndex < (int)pThis->nGatewayDataSize; nFieldIdx++) {
-        nEntryStrLen = Storm::Source::SSTR::SStrLen(szDataCursor);
-        nIndex += nEntryStrLen + 1;
-        szDataCursor += nEntryStrLen + 1;
-      }
-
-      if (nIndex < (int)pThis->nGatewayDataSize && nFieldIdx <= nTargetField) {
-        szResult = szDataCursor;
-      }
+    char* szGatewayData = pThis->pGatewayData;
+    if (!szGatewayData || nIndex < 1 || nIndex > pThis->nGatewayCount) {
+      return (char*)pThis;
     }
 
-    return szResult;
+    int nFieldIdx = 1;
+    int nTargetField = nIndex * 3;
+    int nOffset = 0;
+    char* szDataCursor = szGatewayData;
+    while (nFieldIdx < nTargetField && nOffset < (int)pThis->nGatewayDataSize) {
+      int nEntryLen = Storm::Source::SSTR::SStrLen(szDataCursor) + 1;
+      nOffset += nEntryLen;
+      szDataCursor += nEntryLen;
+      nFieldIdx++;
+    }
+
+    if (nOffset < (int)pThis->nGatewayDataSize && nFieldIdx <= nTargetField) {
+      return szDataCursor;
+    }
+
+    return (char*)pThis;
 }
 
 // 1.14d mac: 00054f46

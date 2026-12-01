@@ -1461,59 +1461,46 @@ int32_t __stdcall NET_SID_CLIENT_Send_0x51_AuthCheck() {
     // Static local variables (originally global data)
     static uint32_t g_dwCdKeyClientToken; D2_STATIC_GUARD_BSS(g_dwCdKeyClientToken, "Bnclient::_net_sid::NET_SID_CLIENT_Send_0x51_AuthCheck::g_dwCdKeyClientToken");
 
-    uint32_t bHasPatchFile;
-    int32_t bCheckRevResult;
-    BOOL bIsExpansion;
-    char* pPacketEnd;
-    int pKeyOwnerStr;
-    uint8_t* szBufferOutput;
-    D2SidAuthCheckPacketStrc dwClientToken;
-    uint8_t szExeInfoClassic[256];
-    memset(&dwClientToken, 0, sizeof(D2SidAuthCheckPacketStrc));
-    __time32_t _Var1 = _time32(nullptr);
-    DWORD dwTickCount = GetTickCount();
-    g_dwCdKeyClientToken += dwTickCount + _Var1;
-    dwClientToken.dwClientToken = g_dwCdKeyClientToken;
-    bHasPatchFile = BnDownload::BNDOWNLOAD_HasPatchFilename();
-    while (!bHasPatchFile) {
-      bIsExpansion = SID_GetReadyFlag();
-      if (bIsExpansion) {
-        return 0;
-      }
+    D2SidAuthCheckPacketStrc tPacket;
+    memset(&tPacket, 0, sizeof(tPacket));
+    const __time32_t nTime = _time32(nullptr);
+    g_dwCdKeyClientToken += GetTickCount() + nTime;
+    tPacket.dwClientToken = g_dwCdKeyClientToken;
+    if (!BnDownload::BNDOWNLOAD_HasPatchFilename()) {
+      do {
+        if (SID_GetReadyFlag()) {
+          return 0;
+        }
 
-      /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-      bHasPatchFile = BnDownload::BNDOWNLOAD_HasPatchFilename();
+        Sleep(10);
+      } while (!BnDownload::BNDOWNLOAD_HasPatchFilename());
     }
 
-    bCheckRevResult = BnDownload::BNDOWNLOAD_PerformCheckRevision(&dwClientToken.dwExeVersion, &dwClientToken.dwExeHash, szExeInfoClassic);
-    if (!bCheckRevResult) {
+    char szExeInfo[256];
+    if (!BnDownload::BNDOWNLOAD_PerformCheckRevision(&tPacket.dwExeVersion, &tPacket.dwExeHash, (uint8_t*)szExeInfo)) {
       BNMESSQUEUE_SetStateIfZero(1);
       return 0;
     }
 
-    dwClientToken.dwSpawnKeyFlag = 0;
+    tPacket.dwSpawnKeyFlag = 0;
     DecodeAndLoadKeys();
-    bIsExpansion = BnSend::D2CheckExpansionGame();
-    if (bIsExpansion) {
-      bHasPatchFile = Storm::Source::SSTR::SStrCopy(dwClientToken.szTail, (char*)szExeInfoClassic, 0x200);
-      szBufferOutput = (uint8_t*)(dwClientToken.szTail + (bHasPatchFile + 1));
-      dwClientToken.dwKeyCount = 2;
-      BnSend::BNSEND_HashCDKeyByType(&dwClientToken.sClassicKeyHash, g_dwCdKeyClientToken, 0);
-      BnSend::BNSEND_HashCDKeyByType(&dwClientToken.sExpansionKeyHash, g_dwCdKeyClientToken, 1);
-      pPacketEnd = (char*)szExeInfoClassic;
+    char* szOwner;
+    if (BnSend::D2CheckExpansionGame()) {
+      szOwner = &tPacket.szTail[Storm::Source::SSTR::SStrCopy(tPacket.szTail, szExeInfo, sizeof(tPacket.szTail)) + 1];
+      tPacket.dwKeyCount = 2;
+      BnSend::BNSEND_HashCDKeyByType(&tPacket.sClassicKeyHash, g_dwCdKeyClientToken, 0);
+      BnSend::BNSEND_HashCDKeyByType(&tPacket.sExpansionKeyHash, g_dwCdKeyClientToken, 1);
+      Storm::Source::SSTR::SStrCopy(szOwner, NET_SID_CLIENT_GetCdKeyOwner(), &tPacket.szTail[sizeof(tPacket.szTail)] - szOwner);
     } else {
-      bHasPatchFile = Storm::Source::SSTR::SStrCopy((char*)&dwClientToken.sExpansionKeyHash, (char*)szExeInfoClassic, 0x200);
-      szBufferOutput = dwClientToken.sExpansionKeyHash.abHash + (bHasPatchFile - 0xf);
-      dwClientToken.dwKeyCount = 1;
-      BnSend::BNSEND_HashCDKeyByType(&dwClientToken.sClassicKeyHash, g_dwCdKeyClientToken, 0);
-      pPacketEnd = dwClientToken.szTail + 0x1dc;
+      char* pExeInfo = (char*)&tPacket.sExpansionKeyHash;
+      szOwner = &pExeInfo[Storm::Source::SSTR::SStrCopy(pExeInfo, szExeInfo, sizeof(tPacket.szTail)) + 1];
+      tPacket.dwKeyCount = 1;
+      BnSend::BNSEND_HashCDKeyByType(&tPacket.sClassicKeyHash, g_dwCdKeyClientToken, 0);
+      Storm::Source::SSTR::SStrCopy(szOwner, NET_SID_CLIENT_GetCdKeyOwner(), &pExeInfo[sizeof(tPacket.szTail)] - szOwner);
     }
 
-    pKeyOwnerStr = (int)((intptr_t)pPacketEnd - (intptr_t)szBufferOutput); // steer-ok: generated form, kept as emitted
-    Storm::Source::SSTR::SStrCopy((char*)szBufferOutput, NET_SID_CLIENT_GetCdKeyOwner(), pKeyOwnerStr);
     FreeKeys();
-    bHasPatchFile = Storm::Source::SSTR::SStrLen((char*)szBufferOutput);
-    BnSend::NET_SID_CLIENT_Send(0x51, (char*)&dwClientToken, (size_t)(szBufferOutput + (bHasPatchFile + 1 - (intptr_t)&dwClientToken)));
+    BnSend::NET_SID_CLIENT_Send(0x51, (char*)&tPacket, (szOwner - (char*)&tPacket) + Storm::Source::SSTR::SStrLen(szOwner) + 1);
     return 1;
 }
 

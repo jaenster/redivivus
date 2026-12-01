@@ -939,25 +939,22 @@ void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
 }
 
 // Blits Smacker video frame to framebuffer with palette translation. Reads Smacker structure (offset +8=x, +0xC=y), copies nWidth×nHeight pixels from gnSmackerGlideYOffset.pFrameBuffer (Smacker frame buffer) to ppvBits_007c9154, applying palette lookup via gnSmackerGlideYOffset[pixel] translation table. Row-major blit with RENDERER_nWindowWidth stride.
-static void __thiscall RENDERER_WINDOWED_BlitSmackerFrame(D2SmackerContextStrc * pSmacker, int nHeight, int nWidth) {
-    uint8_t* pbSrcPixel;
-    int nColsLeft;
-    uint8_t* iDestRowAddr = gpRenderBackBufferBits + (pSmacker->nY - nHeight) * RENDERER_nWindowWidth + pSmacker->nX;
-    uint8_t* pbSrcRow = (uint8_t*)gnSmackerGlideYOffset.pFrameBuffer;
-    while (nHeight) {
-      nHeight--;
-      if (nWidth) {
-        pbSrcPixel = pbSrcRow;
-        nColsLeft = nWidth;
-        do {
-          nColsLeft--;
-          pbSrcPixel[(intptr_t)iDestRowAddr - (intptr_t)pbSrcRow] = gnSmackerGlideYOffset.aPaletteLUT[*pbSrcPixel];
-          pbSrcPixel++;
-        } while (nColsLeft);
-      }
+static inline void RENDERER_WINDOWED_RemapSmackerRow(uint8_t * pDst, const uint8_t * pSrc, int nCount) {
+    while (nCount) {
+      --nCount;
+      *pDst++ = gnSmackerGlideYOffset.aPaletteLUT[*pSrc++];
+    }
+}
 
-      iDestRowAddr += RENDERER_nWindowWidth;
-      pbSrcRow += nWidth;
+static void __stdcall RENDERER_WINDOWED_BlitSmackerFrame(int nWidth, D2SmackerContextStrc * pSmacker, int nHeight) {
+    const uint8_t* pSrcRow = (uint8_t*)gnSmackerGlideYOffset.pFrameBuffer;
+    uint8_t* pDstRow = (pSmacker->nY - nHeight) * RENDERER_nWindowWidth + pSmacker->nX + gpRenderBackBufferBits;
+    int nRowsLeft = nHeight;
+    while (nRowsLeft) {
+      --nRowsLeft;
+      RENDERER_WINDOWED_RemapSmackerRow(pDstRow, pSrcRow, nWidth);
+      pDstRow += RENDERER_nWindowWidth;
+      pSrcRow += nWidth;
     }
 }
 
@@ -1058,12 +1055,12 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
           }
         }
         if (!gnRenderState && gnSmackerDecodeState) {
-          RENDERER_WINDOWED_BlitSmackerFrame(pContext, hSmack->Height, hSmack->Width);
+          RENDERER_WINDOWED_BlitSmackerFrame(hSmack->Width, pContext, hSmack->Height);
         }
       }
     } else {
       if (!gnRenderState) {
-        RENDERER_WINDOWED_BlitSmackerFrame(pContext, 0x3c, 0x1d4);
+        RENDERER_WINDOWED_BlitSmackerFrame(0x1d4, pContext, 0x3c);
         return;
       }
     }

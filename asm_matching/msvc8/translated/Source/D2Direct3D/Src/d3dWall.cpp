@@ -485,68 +485,47 @@ static void __fastcall RENDERER_D3D_CalculateViewportRect(int nScreenPanels, int
 
 // Initializes perspective rendering system. Builds 3x6 vertex grid at 0x00971630 with texture coordinates for ground tile cache. Transforms coordinate lookup table at 0x0074c110 (shifts all entries left 16 bits for fixed-point math). Sets up identity matrices and default vertex colors.
 void __stdcall RENDERER_D3D_InitPerspectiveVertexBuffer() {
-    int nNextCol;
-    int iCol;
-    int iRow = 0;
-    gaD3DPerspectiveVertices[0].fX = 0.0;
-    float* pNextVertexRHW = &gaD3DPerspectiveStripVertices[0].fRHW;
-    gaD3DPerspectiveVertices[0].fY = 0.0;
-    gaD3DPerspectiveVertices[0].fZ = 0.5;
-    gaD3DPerspectiveVertices[0].fRHW = 1.0;
-    gaD3DPerspectiveVertices[1].fRHW = 1.0;
-    gaD3DPerspectiveVertices[1].fV = 1.0;
-    gaD3DPerspectiveVertices[2].fRHW = 1.0;
-    gaD3DPerspectiveVertices[2].fU = 1.0;
-    gaD3DPerspectiveVertices[2].fV = 1.0;
-    gaD3DPerspectiveVertices[3].fRHW = 1.0;
-    gaD3DPerspectiveVertices[3].fU = 1.0;
-    gaD3DPerspectiveVertices[0].fU = 0.0;
-    gaD3DPerspectiveVertices[0].fV = 0.0;
-    gaD3DPerspectiveVertices[1].fX = 0.0;
-    gaD3DPerspectiveVertices[1].fY = 0.0;
-    gaD3DPerspectiveVertices[1].fU = 0.0;
-    gaD3DPerspectiveVertices[2].fX = 0.0;
-    gaD3DPerspectiveVertices[2].fY = 0.0;
-    gaD3DPerspectiveVertices[3].fX = 0.0;
-    gaD3DPerspectiveVertices[3].fY = 0.0;
-    gaD3DPerspectiveVertices[3].fV = 0.0;
-    gaD3DPerspectiveVertices[1].fZ = 0.5;
-    gaD3DPerspectiveVertices[2].fZ = 0.5;
-    gaD3DPerspectiveVertices[3].fZ = 0.5;
-    do {
-      float* pVertexRHW;
-      iCol = 0;
-      pVertexRHW = pNextVertexRHW;
-      do {
-        nNextCol = iCol + 1;
-        pVertexRHW[-1] = 0.5;
-        pNextVertexRHW = pVertexRHW + 8;
-        *pVertexRHW = 1.0;
-        pVertexRHW[3] = (float)iCol * 0.984375 * 0.5 + 0.015625;
-        pVertexRHW[4] = (float)iRow * 0.984375 * 0.25 + 0.015625;
-        pVertexRHW = pNextVertexRHW;
-        iCol = nNextCol;
-      } while (nNextCol < 3);
+    gaD3DPerspectiveVertices[0].fX = 0.0f;
+    gaD3DPerspectiveVertices[0].fY = 0.0f;
+    gaD3DPerspectiveVertices[0].fZ = 0.5f;
+    gaD3DPerspectiveVertices[0].fRHW = 1.0f;
+    gaD3DPerspectiveVertices[0].fU = 0.0f;
+    gaD3DPerspectiveVertices[0].fV = 0.0f;
+    gaD3DPerspectiveVertices[1].fX = 0.0f;
+    gaD3DPerspectiveVertices[1].fY = 0.0f;
+    gaD3DPerspectiveVertices[1].fZ = 0.5f;
+    gaD3DPerspectiveVertices[1].fRHW = 1.0f;
+    gaD3DPerspectiveVertices[1].fU = 0.0f;
+    gaD3DPerspectiveVertices[1].fV = 1.0f;
+    gaD3DPerspectiveVertices[2].fX = 0.0f;
+    gaD3DPerspectiveVertices[2].fY = 0.0f;
+    gaD3DPerspectiveVertices[2].fZ = 0.5f;
+    gaD3DPerspectiveVertices[2].fRHW = 1.0f;
+    gaD3DPerspectiveVertices[2].fU = 1.0f;
+    gaD3DPerspectiveVertices[2].fV = 1.0f;
+    gaD3DPerspectiveVertices[3].fX = 0.0f;
+    gaD3DPerspectiveVertices[3].fY = 0.0f;
+    gaD3DPerspectiveVertices[3].fZ = 0.5f;
+    gaD3DPerspectiveVertices[3].fRHW = 1.0f;
+    gaD3DPerspectiveVertices[3].fU = 1.0f;
+    gaD3DPerspectiveVertices[3].fV = 0.0f;
+    for (int nRow = 0; nRow < 5; ++nRow) {
+      const float fV = (float)(nRow * 0.984375 * 0.25 + 0.015625);
+      for (int nCol = 0; nCol < 3; ++nCol) {
+        gaD3DPerspectiveStripVertices[nRow * 3 + nCol].fZ = 0.5f;
+        gaD3DPerspectiveStripVertices[nRow * 3 + nCol].fRHW = 1.0f;
+        gaD3DPerspectiveStripVertices[nRow * 3 + nCol].fU = (float)(nCol * 0.984375 * 0.5 + 0.015625);
+        gaD3DPerspectiveStripVertices[nRow * 3 + nCol].fV = fV;
+      }
+    }
 
-      iRow++;
-    } while ((intptr_t)pNextVertexRHW < (intptr_t)((char*)&gaD3DPerspectiveStripVertices + sizeof(gaD3DPerspectiveStripVertices) + 12));
-
-    uint32_t* pWallCornerFixup = (uint32_t*)&gaD3DWallCornerTable[0][1].nY;
-    do {
-      pWallCornerFixup[-4] <<= 0x10;
-      pWallCornerFixup[-1] <<= 0x10;
-      pWallCornerFixup[-3] <<= 0x10;
-      *pWallCornerFixup <<= 0x10;
-      pWallCornerFixup[2] <<= 0x10;
-      pWallCornerFixup[3] <<= 0x10;
-      pWallCornerFixup[5] <<= 0x10;
-      pWallCornerFixup[6] <<= 0x10;
-      pWallCornerFixup[8] <<= 0x10;
-      pWallCornerFixup[9] <<= 0x10;
-      pWallCornerFixup[0xb] <<= 0x10;
-      pWallCornerFixup[0xc] <<= 0x10;
-      pWallCornerFixup += 0x12;
-    } while ((intptr_t)pWallCornerFixup < (intptr_t)&gaD3DWallCornerTable + 736);
+    for (int nShape = 0; nShape < 10; ++nShape) {
+      for (int nCorner = 0; nCorner < 6; ++nCorner) {
+        D2D3DTileCornerStrc* pCorner = &gaD3DWallCornerTable[nShape][nCorner];
+        pCorner->nX <<= 16;
+        pCorner->nY <<= 16;
+      }
+    }
 }
 
 // NOTE: Register params: pTileLibraryEntryStrc (ECX): D2TileLibraryEntryStrc *, nTilePosX (EDX): int

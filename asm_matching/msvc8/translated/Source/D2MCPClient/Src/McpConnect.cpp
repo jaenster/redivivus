@@ -125,17 +125,21 @@ void __stdcall FreeMCP() {
     pMCPEventHandle = (HANDLE)0x0;
 }
 
-// 1.14d mac: 002cca7a
-int32_t __stdcall HasPeerName() {
+// Whether the MCP socket has a connected peer; McpConnectionLoop expands it inline.
+static inline int32_t HasPeerNameInline() {
     sockaddr sPeerAddr;
     D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock(MCPD2QSSocket);
     if (!pNetData) {
       return 0;
     }
 
-    int nAddrLen = 0x10;
-    int32_t bHasPeer = Fog::Src::Safesock::GetPeerNameDoesReturn(pNetData, &sPeerAddr, &nAddrLen);
-    return bHasPeer;
+    int nAddrLen = sizeof(sPeerAddr);
+    return Fog::Src::Safesock::GetPeerNameDoesReturn(pNetData, &sPeerAddr, &nAddrLen);
+}
+
+// 1.14d mac: 002cca7a
+int32_t __stdcall HasPeerName() {
+    return HasPeerNameInline();
 }
 
 BOOL __stdcall NET_MCP_CLIENT_ReadAndParsePacket() {
@@ -402,52 +406,36 @@ void __stdcall CopyCharListToGlobal(char * pBytes, uint32_t nSize) {
 }
 
 void __stdcall McpConnectionLoop(int * pnParam) {
-    DWORD dwWaitResult;
-    sockaddr peerAddr;
-    int nPnParam;
     if (!pMCPEventHandle) {
-      /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ pMCPEventHandle = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
+      pMCPEventHandle = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
     }
 
-    int32_t bGotPeerName = NET_MCP_CLIENT_Send_0x01_StartUp(pnParam);
-    if (bGotPeerName == -1) {
+    if (NET_MCP_CLIENT_Send_0x01_StartUp(pnParam) == -1) {
       D2GSJoinResult = 0xb;
       return;
     }
 
-    DWORD dwStartTick = GetTickCount();
+    DWORD dwEndTick = GetTickCount() + 60000;
     while (true) {
-      D2NetDataStrc* pNetData;
-      pNetData = Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock(MCPD2QSSocket);
-      if (!pNetData) {
-        D2GSJoinResult = 2;
-        return;
-      }
-
-      nPnParam = 0x10;
-      bGotPeerName = Fog::Src::Safesock::GetPeerNameDoesReturn(pNetData, &peerAddr, (int*)&nPnParam);
-      if (!bGotPeerName) {
-        D2GSJoinResult = 2;
-        return;
-      }
-
-      dwWaitResult = GetTickCount();
-      if (dwWaitResult >= dwStartTick + 60000) {
-        D2GSJoinResult = 2;
-        return;
-      }
-
-      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pMCPEventHandle, 0);
-      if (!dwWaitResult) {
+      if (!HasPeerNameInline()) {
         break;
       }
-      if (dwWaitResult != 0x102) {
-        D2GSJoinResult = 2;
-        return;
+      if (GetTickCount() >= dwEndTick) {
+        break;
       }
 
-      /* DWORD dwMilliseconds for Sleep */ Sleep(10);
+      DWORD dwWaitResult = WaitForSingleObject(pMCPEventHandle, 0);
+      if (dwWaitResult == 0) {
+        return;
+      }
+      if (dwWaitResult != WAIT_TIMEOUT) {
+        break;
+      }
+
+      Sleep(10);
     }
+
+    D2GSJoinResult = 2;
 }
 
 // lpStartAddress parameter of CreateThread

@@ -205,65 +205,50 @@ BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBuffer
     return bSuccess;
 }
 
-uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText) {
+static inline uint32_t SOUNDUTIL_GetVersionResourceSizeInline(LPCSTR szText) {
     uint32_t nResourceSize = 0;
-    BOOL bSizeQueryOk = SOUNDUTIL_ReadVersionResource(szText, &nResourceSize, nullptr);
-    if (bSizeQueryOk) {
-      return 0;
-    }
-
-    DWORD dwLastError = GetLastError();
-    if (dwLastError == 0x7a) {
-      /* DWORD dwErrCode for SetLastError */ SetLastError(0);
+    if (!SOUNDUTIL_ReadVersionResource(szText, &nResourceSize, nullptr) && GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
+      SetLastError(0);
       return nResourceSize;
     }
 
     return 0;
 }
 
+static inline BOOL SOUNDUTIL_ReadVersionResourceToBufferInline(LPCSTR szText, uint32_t nBufferSize, void * pBuffer) {
+    return SOUNDUTIL_ReadVersionResource(szText, &nBufferSize, pBuffer);
+}
+
+uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText) {
+    return SOUNDUTIL_GetVersionResourceSizeInline(szText);
+}
+
 void __fastcall SOUNDUTIL_ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSizeIn, void * pBuffer) {
-    uint32_t nBufferSize = nBufferSizeIn;
-    SOUNDUTIL_ReadVersionResource(szText, &nBufferSize, pBuffer);
+    SOUNDUTIL_ReadVersionResourceToBufferInline(szText, nBufferSizeIn, pBuffer);
 }
 
 BOOL __fastcall SOUNDUTIL_GetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVerProduct, uint32_t * pnFileVerMS, uint32_t * pnFileVerLS) {
-    uint32_t nVerBlockLen;
-    VS_FIXEDFILEINFO* pVerInfo;
-    uint32_t nResourceSizeOut = 0;
-    uint32_t* pnMajorVer = pnFileVerProduct;
-    BOOL bReadOk = SOUNDUTIL_ReadVersionResource(szText, &nResourceSizeOut, nullptr);
-    if (bReadOk) {
+    uint32_t nResourceSize = SOUNDUTIL_GetVersionResourceSizeInline(szText);
+    if (!nResourceSize) {
       return 0;
     }
 
-    DWORD dwLastError = GetLastError();
-    if (dwLastError != 0x7a) {
-      return 0;
-    }
-
-    /* DWORD dwErrCode for SetLastError */ SetLastError(0);
-    uint32_t nResourceSizeCopy = nResourceSizeOut;
-    if (!nResourceSizeOut) {
-      return 0;
-    }
-
-    void* pBlock = D2_ALLOC_AT(nResourceSizeOut, ".\\Src\\D2SoundUtil.cpp", 0x21c);
-    nResourceSizeOut = nResourceSizeCopy;
-    bReadOk = SOUNDUTIL_ReadVersionResource(szText, &nResourceSizeOut, pBlock);
-    if (!bReadOk) {
+    void* pBlock = D2_ALLOC_AT(nResourceSize, ".\\Src\\D2SoundUtil.cpp", 0x21c);
+    if (!SOUNDUTIL_ReadVersionResourceToBufferInline(szText, nResourceSize, pBlock)) {
       D2_FREE_AT(pBlock, ".\\Src\\D2SoundUtil.cpp", 0x221);
       return 0;
     }
 
-    /* PUINT puLen for VerQueryValueA */ /* LPVOID * lplpBuffer for VerQueryValueA */ /* LPCSTR lpSubBlock for VerQueryValueA */ /* LPCVOID pBlock for VerQueryValueA */ bReadOk = VerQueryValueA(pBlock, "\\", (LPVOID*)&pVerInfo, &nVerBlockLen);
-    if (!bReadOk) {
+    VS_FIXEDFILEINFO* pVerInfo;
+    uint32_t nVerBlockLen;
+    if (!VerQueryValueA(pBlock, "\\", (LPVOID*)&pVerInfo, &nVerBlockLen)) {
       D2_FREE_AT(pBlock, ".\\Src\\D2SoundUtil.cpp", 0x229);
       return 0;
     }
 
-    *pnMajorVer = (uint32_t)HIWORD(pVerInfo->dwFileVersionMS);
-    *pnFileVerMS = (uint32_t)(uint16_t)pVerInfo->dwFileVersionMS;
-    *pnFileVerLS = (uint32_t)(uint16_t)pVerInfo->dwFileVersionLS;
+    *pnFileVerProduct = HIWORD(pVerInfo->dwFileVersionMS);
+    *pnFileVerMS = LOWORD(pVerInfo->dwFileVersionMS);
+    *pnFileVerLS = LOWORD(pVerInfo->dwFileVersionLS);
     return 1;
 }
 #endif

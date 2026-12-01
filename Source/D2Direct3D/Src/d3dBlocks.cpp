@@ -76,110 +76,79 @@ void __stdcall D3D_FreeSystemMemoryTexturesForTiles() {
     gpD3DSubtileSystemSurface = 0;
 }
 
-static void __fastcall D3D_DecompressRLESubtileToBuffer(uint8_t * pDest, uint8_t * pSrc) {
-    uint8_t nSkipCount;
-    int nRowsRemaining = 0x20;
+static void D3D_DecompressRLESubtileToBuffer(const uint8_t * pSrc, uint8_t * pDest) {
+    int nRowsLeft = 0x20;
+    uint8_t* pRow = pDest;
+    uint8_t* pPixel = pDest;
     memset(pDest, 0, 0x400);
-    uint8_t* pDestRow = pDest;
     do {
-      uint8_t nCopyCount;
-      nSkipCount = *pSrc;
-      nCopyCount = pSrc[1];
-      pSrc += 2;
-      if (!nSkipCount && !nCopyCount) {
-        nRowsRemaining--;
-        pDest += 0x20;
-        pDestRow = pDest;
+      const uint8_t nSkip = *pSrc++;
+      uint8_t nCount = *pSrc++;
+      if (!nSkip && !nCount) {
+        --nRowsLeft;
+        pRow += 0x20;
+        pPixel = pRow;
       } else {
-        pDestRow += nSkipCount;
-        for (; nCopyCount; nCopyCount--) {
-          *pDestRow = *pSrc;
-          pDestRow++;
-          pSrc++;
+        pPixel += nSkip;
+        while (nCount--) {
+          *pPixel++ = *pSrc++;
         }
       }
-    } while (nRowsRemaining);
+    } while (nRowsLeft);
 }
 
 void __stdcall D3D_RenderTileComponentsToPixelBuffer(D2TileLibraryEntryStrc * pTileEntry, uint16_t * pwDstPixels, int nPitchPixels) {
-    uint8_t* pbySrc;
-    int nPixelCount;
-    uint16_t* pbyDstTile;
-    uint16_t* pw16DstRow;
-    uint8_t nRunPixels;
-    uint8_t* pbRLESrc;
-    uint16_t* pw16DstPixel;
-    uint16_t* pbyRLEDst;
-    int nRowWidth;
-    int nRowCount;
-    uint8_t nGapPixels;
-    memset(pwDstPixels, 0, gnD3DTextureCacheCount * nPitchPixels * 2);
-    int nSubtileIndex = 0;
-    if (pTileEntry->nSubTiles <= 0) {
-      return;
-    }
-
-    do {
-      short int* psSubtileEntry;
-      psSubtileEntry = &pTileEntry->pSubTiles[nSubtileIndex].nOffsetX;
-      pbyDstTile = pwDstPixels + (psSubtileEntry[1] * nPitchPixels + (int)*psSubtileEntry);
-      if (psSubtileEntry[4] & 1U) {
-        if (psSubtileEntry[4] & 4U) {
-          pbySrc = *(uint8_t**)(psSubtileEntry + 8);
-          nRowWidth = 0xf;
-          pbyRLEDst = pbyDstTile;
+    memset(pwDstPixels, 0, gnD3DTextureCacheCount * nPitchPixels * sizeof(uint16_t));
+    for (int i = 0; i < pTileEntry->nSubTiles; ++i) {
+      D2GroundSubTileStrc* pSubTile = &pTileEntry->pSubTiles[i];
+      uint16_t* pwDest = pwDstPixels + pSubTile->nOffsetY * nPitchPixels + pSubTile->nOffsetX;
+      if (pSubTile->wFormat & 1) {
+        if (pSubTile->wFormat & 4) {
+          const uint8_t* pData = pSubTile->pPixelData;
+          int nRowsLeft = 15;
+          uint16_t* pwRow = pwDest;
+          uint16_t* pwPixel = pwDest;
           do {
-            nGapPixels = *pbySrc;
-            nRunPixels = pbySrc[1];
-            pbySrc += 2;
-            if (!nGapPixels && !nRunPixels) {
-              pbyDstTile = pbyRLEDst + nPitchPixels;
-              nRowWidth--;
-              pbyRLEDst = pbyDstTile;
+            const uint8_t nSkip = *pData++;
+            uint8_t nCount = *pData++;
+            if (!nSkip && !nCount) {
+              pwRow += nPitchPixels;
+              --nRowsLeft;
+              pwPixel = pwRow;
             } else {
-              pbyDstTile += nGapPixels;
-              for (; nRunPixels; nRunPixels--) {
-                *pbyDstTile = g_Palette16Bit[*pbySrc];
-                pbyDstTile++;
-                pbySrc++;
+              pwPixel += nSkip;
+              while (nCount) {
+                --nCount;
+                *pwPixel++ = g_Palette16Bit[*pData++];
               }
             }
-          } while (nRowWidth);
+          } while (nRowsLeft);
         } else {
-          pbySrc = *(uint8_t**)(psSubtileEntry + 8);
-          nRowWidth = 4;
-          pw16DstPixel = pbyDstTile + 0xe;
-          nRowCount = 0;
+          int nRowWidth = 4;
+          uint16_t* pwRow = pwDest + 14;
+          const uint8_t* pData = pSubTile->pPixelData;
+          int nRow = 0;
           do {
-            nPixelCount = nRowWidth;
-            pw16DstRow = pw16DstPixel;
-            pbRLESrc = pbySrc;
+            uint16_t* pwPixel = pwRow;
+            const uint8_t* pSrc = pData;
             if (nRowWidth > 0) {
+              int nLeft = nRowWidth;
               do {
-                *pw16DstRow = g_Palette16Bit[*pbRLESrc];
-                pw16DstRow++;
-                nPixelCount--;
-                pbRLESrc++;
-              } while (nPixelCount);
+                *pwPixel++ = g_Palette16Bit[*pSrc++];
+              } while (--nLeft);
             }
-
-            pbySrc += nRowWidth;
-            if (nRowCount < 7) {
-              nPixelCount = nPitchPixels - 2;
+            pData += nRowWidth;
+            if (nRow < 7) {
+              pwRow += nPitchPixels - 2;
               nRowWidth += 4;
             } else {
-              nPixelCount = nPitchPixels + 2;
-              nRowWidth += -4;
+              pwRow += nPitchPixels + 2;
+              nRowWidth -= 4;
             }
-
-            pw16DstPixel += nPixelCount;
-            nRowCount++;
-          } while (nRowCount < 0xf);
+          } while (++nRow < 15);
         }
       }
-
-      nSubtileIndex++;
-    } while (nSubtileIndex < pTileEntry->nSubTiles);
+    }
 }
 
 BOOL __fastcall D3D_RenderFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntry) {
@@ -263,7 +232,7 @@ void __fastcall D3D_RenderSubtileToTexture(D2GroundSubTileStrc * pSubTile) {
     } else {
       int32_t nAllocatedNode;
       if (!wSubtileCacheIndex) {
-        D3D_DecompressRLESubtileToBuffer(gfD3DSmackerVertex1RhwOrZ, pSubTile->pPixelData);
+        D3D_DecompressRLESubtileToBuffer(pSubTile->pPixelData, gfD3DSmackerVertex1RhwOrZ);
         nAllocatedNode = d3dSubtileCache::D3DSUBTILE_EnsureAvailableNode(&gD3DSubtileTextureCache);
         pSubTile->nTextureCacheIndex = (short int)nAllocatedNode;
         pSubtileNodeBuffer = gD3DSubtileTextureCache.pNodeBuffer;

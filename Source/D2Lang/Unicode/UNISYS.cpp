@@ -1031,42 +1031,38 @@ BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFile
     return 1;
 }
 
-static uint32_t __fastcall UNICODE_MapCharacterToCode(uint16_t wChar) {
-    int nMidTmp;
+static uint32_t UNICODE_MapCharacterToCode(uint16_t wChar) {
     if (wChar < 0x20) {
       return wChar;
     }
 
+    int nLo = 0;
     int nHi = gnUnicodeKamapEntryCount - 1;
-    if (!(wChar >= gpUnicodeKamapToCodeTable[*gpUnicodeCodeToMapTable].wCode && wChar <= gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nHi]].wCode)) {
-      return -1;
-    }
-
-    int nMid = nHi;
-    if (wChar != gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nHi]].wCode) {
-      int nLo;
-      nMid = nHi >> 1;
-      nLo = 0;
+    int nIndex;
+    if (wChar < gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[0]].wCode || wChar > gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nHi]].wCode) {
+      nIndex = -1;
+    } else if (wChar == gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nHi]].wCode) {
+      nIndex = nHi;
+    } else {
+      int nMid = nHi >> 1;
       do {
-        nMidTmp = nMid;
         if (wChar < gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nMid]].wCode) {
           nHi = nMid;
-          nMidTmp = nLo;
+        } else {
+          nLo = nMid;
         }
 
-        nMid = nHi + nMidTmp >> 1;
-        nLo = nMidTmp;
-      } while (nHi - nMidTmp > 1);
+        nMid = (nHi + nLo) >> 1;
+      } while (nHi - nLo > 1);
 
-      if (gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nMid]].wCode != wChar) {
-        return -1;
-      }
+      nIndex = gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nMid]].wCode == wChar ? nMid : -1;
     }
-    if (nMid < 0) {
+
+    if (nIndex < 0) {
       return -1;
     }
 
-    return (uint32_t)gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nMid]].wUnicode;
+    return gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nIndex]].wUnicode;
 }
 
 int UNICODE_CompareKamapEntry(LPCVOID pKey, LPCVOID pEntry) {
@@ -1091,52 +1087,34 @@ static inline int32_t UNICODE_BinarySearchKamap(uint16_t wChar) {
 }
 
 uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t * szSource, int32_t nSize) {
-    uint16_t* pFallbackResult;
-    int32_t nIsControl;
-    uint32_t nMappedCode;
-    uint16_t wChar;
     if (!gpUnicodeCodeToMapTable) {
-      pFallbackResult = STRING_CopyCharToWCharWithSetMaxSize(wszText, (char*)szSource, nSize);
-      return pFallbackResult;
+      return STRING_CopyCharToWCharWithSetMaxSize(wszText, (char*)szSource, nSize);
     }
 
-    int i;
-    i = 0;
-    uint8_t* pbCur;
-    pbCur = szSource;
-    if (nSize > 0) {
-      uint8_t byChar;
-      do {
-        byChar = *pbCur;
-        if (!byChar) {
-          goto terminate_output;
-        }
-
-        nIsControl = UNICODE_IsControlChar(byChar);
-        if (nIsControl) {
-          szSource = pbCur + 2;
-          wChar = (uint16_t)((uint16_t)(uint8_t)byChar << 8 | (uint16_t)(uint8_t)pbCur[1]);
-        } else {
-          wChar = (uint16_t)byChar;
-          szSource = pbCur + 1;
-        }
-
-        nMappedCode = UNICODE_MapCharacterToCode(wChar);
-        if ((int)nMappedCode < 0) {
-          i--;
-        } else {
-          wszText[i] = (uint16_t)nMappedCode;
-        }
-
-        i++;
-        pbCur = szSource;
-      } while (i < nSize);
-    }
-    if (!*szSource) {
-      terminate_output:
-      if (i < nSize) {
-        wszText[i] = L'\0';
+    int i = 0;
+    while (i < nSize && *szSource) {
+      uint8_t byChar = *szSource;
+      uint16_t wChar;
+      if (UNICODE_IsControlChar(byChar)) {
+        wChar = (uint16_t)(byChar << 8 | szSource[1]);
+        szSource += sizeof(wChar);
+      } else {
+        wChar = byChar;
+        szSource++;
       }
+
+      int32_t nCode = UNICODE_MapCharacterToCode(wChar);
+      if (nCode < 0) {
+        i--;
+      } else {
+        wszText[i] = (uint16_t)nCode;
+      }
+
+      i++;
+    }
+
+    if (!*szSource && i < nSize) {
+      wszText[i] = L'\0';
     }
 
     return wszText;

@@ -181,93 +181,49 @@ static uint32_t __stdcall CODEC_ReadBitsWithTransparency(uint32_t pCharSelComp, 
 
 // 1.14d mac: 0012eb03
 static BOOL CODEC_AdvanceFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
-    int iVar1;
-    int nFrameWidth;
-    uint32_t uVar2;
-    uint32_t nXRemainder;
-    uint32_t nYRemainder;
     pIterState->nColumnPos += pIterState->nBlockWidth;
-    iVar1 = pIterState->nColumnPos;
-    nFrameWidth = pIterState->nYOffset;
-    if (iVar1 < nFrameWidth) {
+    if (pIterState->nColumnPos < pIterState->nYOffset) {
       pIterState->nRowOffset += pIterState->nBlockWidth;
-      pIterState->nBlockIndex++;
-      if (!(iVar1 + 5 >= nFrameWidth)) {
-        pIterState->nBlockWidth = 4;
-        return 1;
-      }
-
-      pIterState->nBlockWidth = nFrameWidth - iVar1;
+      ++pIterState->nBlockIndex;
+      pIterState->nBlockWidth = pIterState->nColumnPos + 5 < pIterState->nYOffset ? 4 : pIterState->nYOffset - pIterState->nColumnPos;
       return 1;
     }
 
     pIterState->nRowPos += pIterState->nBlockHeight;
-    iVar1 = pIterState->nEntryWidth;
-    if (!(pIterState->nRowPos >= iVar1)) {
-      nXRemainder = pIterState->nXStart % 4;
+    if (pIterState->nRowPos < pIterState->nEntryWidth) {
+      const int nRemX = -(pIterState->nXStart % 4);
       pIterState->nColumnPos = 0;
-      if ((int)(-nXRemainder + 5) < nFrameWidth) {
-        nFrameWidth = -nXRemainder + 4;
-      }
-
-      pIterState->nBlockWidth = nFrameWidth;
+      pIterState->nBlockWidth = nRemX + 5 < pIterState->nYOffset ? nRemX + 4 : pIterState->nYOffset;
       pIterState->nRowBase += pIterState->nStride * pIterState->nBlockHeight;
       pIterState->nRowOffset = pIterState->nRowBase;
       pIterState->nBlockIndexBase += pFrameBounds->nBlockStride;
       pIterState->nBlockIndex = pIterState->nBlockIndexBase;
-      if (!(pIterState->nRowPos + 5 >= iVar1)) {
-        pIterState->nBlockHeight = 4;
-        return 1;
-      }
-
-      pIterState->nBlockHeight = iVar1 - pIterState->nRowPos;
+      pIterState->nBlockHeight = pIterState->nRowPos + 5 < pIterState->nEntryWidth ? 4 : pIterState->nEntryWidth - pIterState->nRowPos;
       return 1;
     }
 
-    D2CodecFrameComponentStrc* nFrameEntry;
-    pIterState->nFrameIndex++;
-    nFrameWidth = pIterState->nFrameIndex;
-    nFrameEntry = pFrameBounds->pFrameArray + nFrameWidth;
-    while (nFrameWidth < pFrameBounds->nFrameCount) {
-      if (nFrameEntry->nYOffset && nFrameEntry->nWidth) {
-        pIterState->nYOffset = nFrameEntry->nYOffset;
-        pIterState->nEntryWidth = nFrameEntry->nWidth;
-        pIterState->nXStart = nFrameEntry->nHeight - pFrameBounds->nMinX;
-        if (nFrameEntry->nStride) {
-          uVar2 = 0;
-        } else {
-          uVar2 = nFrameEntry->nWidth;
-        }
-
-        nXRemainder = pIterState->nXStart;
-        nYRemainder = nFrameEntry->nXOffset2 - pFrameBounds->nMinY - uVar2;
-        pIterState->nYStart = nYRemainder;
-        pIterState->pSrcRow = nFrameEntry->pSrcRow;
-        pIterState->nStride = nFrameEntry->nStrideValue0;
-        nFrameWidth = (int)nXRemainder / 4 + (int)nYRemainder / 4 * pFrameBounds->nBlockStride;
-        pIterState->nBlockIndexBase = nFrameWidth;
-        pIterState->nBlockIndex = nFrameWidth;
-        memset(&pIterState->nColumnPos, 0, offsetof(D2CodecFrameIterStrc, nBlockWidth) - offsetof(D2CodecFrameIterStrc, nColumnPos));
-        nXRemainder = (int)nXRemainder % 4;
-        nYRemainder = (int)nYRemainder % 4;
-        nFrameWidth = pIterState->nYOffset;
-        if ((int)(-nXRemainder + 5) < nFrameWidth) {
-          nFrameWidth = -nXRemainder + 4;
-        }
-
-        iVar1 = pIterState->nEntryWidth;
-        pIterState->nBlockWidth = nFrameWidth;
-        if ((int)(-nYRemainder + 5) < iVar1) {
-          iVar1 = -nYRemainder + 4;
-        }
-
-        pIterState->nBlockHeight = iVar1;
+    ++pIterState->nFrameIndex;
+    D2CodecFrameComponentStrc* pFrameEntry = &pFrameBounds->pFrameArray[pIterState->nFrameIndex];
+    for (; pIterState->nFrameIndex < pFrameBounds->nFrameCount; ++pIterState->nFrameIndex, ++pFrameEntry) {
+      if (pFrameEntry->nYOffset && pFrameEntry->nWidth) {
+        pIterState->nYOffset = pFrameEntry->nYOffset;
+        pIterState->nEntryWidth = pFrameEntry->nWidth;
+        pIterState->nXStart = pFrameEntry->nHeight - pFrameBounds->nMinX;
+        pIterState->nYStart = pFrameEntry->nXOffset2 - pFrameBounds->nMinY - (pFrameEntry->nStride ? 0 : pFrameEntry->nWidth);
+        pIterState->pSrcRow = pFrameEntry->pSrcRow;
+        pIterState->nStride = pFrameEntry->nStrideValue0;
+        pIterState->nBlockIndexBase = pIterState->nYStart / 4 * pFrameBounds->nBlockStride + pIterState->nXStart / 4;
+        pIterState->nBlockIndex = pIterState->nBlockIndexBase;
+        pIterState->nColumnPos = 0;
+        pIterState->nRowPos = 0;
+        pIterState->nRowBase = 0;
+        pIterState->nRowOffset = 0;
+        const int nRemX = -(pIterState->nXStart % 4);
+        const int nRemY = -(pIterState->nYStart % 4);
+        pIterState->nBlockWidth = nRemX + 5 < pIterState->nYOffset ? nRemX + 4 : pIterState->nYOffset;
+        pIterState->nBlockHeight = nRemY + 5 < pIterState->nEntryWidth ? nRemY + 4 : pIterState->nEntryWidth;
         return 1;
       }
-
-      nFrameWidth++;
-      pIterState->nFrameIndex = nFrameWidth;
-      nFrameEntry++;
     }
 
     return 0;
@@ -332,60 +288,26 @@ static void __stdcall CODEC_CalculateFrameBounds(uint32_t * pFrameData, D2CodecF
     pOutBounds->nHeight = nMaxY - nMinY;
 }
 
-static void __stdcall CODEC_BuildInversePalette(uint32_t nPaletteBase, int32_t nPaletteMaskBase, uint8_t * nInverseMapBase, uint8_t * nPaletteTableBase) {
-    int i = 0;
-    int nMappedCount = 0;
-    do {
-      if ((nPaletteTableBase + i)[nPaletteMaskBase - (intptr_t)nPaletteTableBase] != '\0') {
-        nPaletteTableBase[i] = (uint8_t)nMappedCount;
-        nInverseMapBase[nMappedCount] = (uint8_t)i;
-        nMappedCount++;
+static inline void CODEC_BuildInversePalette(uint8_t * pInversePalette, const uint8_t * pUsedFlags, uint8_t * pPaletteData) {
+    int i;
+    int nMappedCount;
+    for (i = 0, nMappedCount = 0; i < 0x100; ++i) {
+      if (pUsedFlags[i]) {
+        pPaletteData[i] = (uint8_t)nMappedCount;
+        pInversePalette[nMappedCount] = (uint8_t)i;
+        ++nMappedCount;
       }
-
-      i++;
-    } while (i < 0x100);
-
-    nPaletteTableBase[0x100] = '\0';
-    nPaletteTableBase[0x101] = '\x01';
-    nPaletteTableBase[0x102] = '\0';
-    nPaletteTableBase[0x103] = '\0';
-    *(int*)(nInverseMapBase + 0x100) = nMappedCount;
+    }
+    *(int*)(pPaletteData + 0x100) = 0x100;
+    *(int*)(pInversePalette + 0x100) = nMappedCount;
 }
 
 void __fastcall CODEC_BuildInversePaletteFromBitmask(uint8_t * pInversePalette, uint32_t * pUsedColourBits, uint8_t * pPaletteData) {
     uint8_t aUsedFlags[256];
-    uint32_t nIdx1 = 1;
-    uint32_t nBitIdx = 0;
-    uint32_t nIdx3 = 3;
-    uint32_t nIdx2 = 2;
-    do {
-      aUsedFlags[nIdx1 - 1] = (Fog::BitBuffer::gadwBitMasks[nBitIdx & 0x1f] & pUsedColourBits[(int)nBitIdx >> 5]) != 0;
-      aUsedFlags[nIdx1] = (Fog::BitBuffer::gadwBitMasks[nIdx1 & 0x1f] & pUsedColourBits[(int)nIdx1 >> 5]) != 0;
-      aUsedFlags[nIdx2] = (Fog::BitBuffer::gadwBitMasks[nIdx2 & 0x1f] & pUsedColourBits[(int)nIdx2 >> 5]) != 0;
-      aUsedFlags[nIdx3] = (Fog::BitBuffer::gadwBitMasks[nIdx3 & 0x1f] & pUsedColourBits[(int)nIdx3 >> 5]) != 0;
-      nBitIdx += 4;
-      nIdx1 += 4;
-      nIdx2 += 4;
-      nIdx3 += 4;
-    } while ((int)nIdx1 < 0x101);
-
-    int i = 0;
-    int nMappedCount = 0;
-    do {
-      if ((pPaletteData + i)[(int)(aUsedFlags - pPaletteData)]) {
-        pPaletteData[i] = (uint8_t)nMappedCount;
-        pInversePalette[nMappedCount] = (uint8_t)i;
-        nMappedCount++;
-      }
-
-      i++;
-    } while (i < 0x100);
-
-    pPaletteData[0x100] = 0;
-    pPaletteData[0x101] = 1;
-    pPaletteData[0x102] = 0;
-    pPaletteData[0x103] = 0;
-    *(int*)(pInversePalette + 0x100) = nMappedCount;
+    for (int i = 0; i < 0x100; ++i) {
+      aUsedFlags[i] = (pUsedColourBits[i >> 5] & Fog::BitBuffer::gadwBitMasks[i & 0x1f]) != 0;
+    }
+    CODEC_BuildInversePalette(pInversePalette, aUsedFlags, pPaletteData);
 }
 
 static void __stdcall CODEC_DecodeFramePixels(uint8_t * * ppPixelValues, D2CodecBitStateStrc * pEqualCellStream, D2CodecBitStateStrc * nBitStream2, D2CodecPixelBufferEntryStrc * pPrevIterState, D2CodecPixelBufferEntryStrc * pCurIterState) {
@@ -1332,6 +1254,6 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 }
 
 static void * keep_0060b280 = (0 ? (CODEC_ReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(uint32_t *)0, *(int32_t *)0, *(uint8_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(uint8_t * *)0, *(const uint8_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::Codec

@@ -639,7 +639,7 @@ export interface NS_D2CMP_SRC_CelDataHash<T extends Tier> {
 }
 export interface NS_D2CMP_SRC_Codec<T extends Tier> {
     readonly "CODEC_AdvanceFrameIterator": EngineFunction<(this: void, pFrameBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, pIterState: P<T, "D2CodecFrameIterStrc"> | undefined) => number>;
-    readonly "CODEC_BuildInversePalette": EngineFunction<(this: void, nPaletteBase: number, nPaletteMaskBase: number, nInverseMapBase: P<T, "uint8_t"> | undefined, nPaletteTableBase: P<T, "uint8_t"> | undefined) => void>;
+    readonly "CODEC_BuildInversePalette": EngineFunction<(this: void, pInversePalette: P<T, "uint8_t"> | undefined, pUsedFlags: P<T, "uint8_t"> | undefined, pPaletteData: P<T, "uint8_t"> | undefined) => void>;
     readonly "CODEC_BuildInversePaletteFromBitmask": EngineFunction<(this: void, pInversePalette: P<T, "uint8_t"> | undefined, pUsedColourBits: P<T, "uint32_t"> | undefined, pPaletteData: P<T, "uint8_t"> | undefined) => void>;
     readonly "CODEC_CalculateFrameBounds": EngineFunction<(this: void, pFrameData: P<T, "uint32_t"> | undefined, pFrameArray: P<T, "D2CodecFrameComponentStrc"> | undefined, pOutBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, nMaxXAccum: number) => void>;
     readonly "CODEC_DecodeFramePixels": EngineFunction<(this: void, ppPixelValues: P<T, "uint8_t"> | undefined, pEqualCellStream: P<T, "D2CodecBitStateStrc"> | undefined, nBitStream2: P<T, "D2CodecBitStateStrc"> | undefined, pPrevIterState: P<T, "D2CodecPixelBufferEntryStrc"> | undefined, pCurIterState: P<T, "D2CodecPixelBufferEntryStrc"> | undefined) => void>;
@@ -8132,7 +8132,7 @@ export interface NS_D2Direct3D_d3dFloorCache<T extends Tier> {
     readonly "D3DFLOOR_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, nIndex: number) => P<T, "D3DFloorCacheNodeStrc"> | undefined>;
     readonly "D3DFLOOR_SetPalette": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, pPalette: P<T, "void"> | undefined) => void>;
     readonly "D3D_CreateSystemMemoryTexturesForTiles": EngineFunction<(this: void) => void>;
-    readonly "D3D_DecompressRLESubtileToBuffer": EngineFunction<(this: void, pDest: P<T, "uint8_t"> | undefined, pSrc: P<T, "uint8_t"> | undefined) => void>;
+    readonly "D3D_DecompressRLESubtileToBuffer": EngineFunction<(this: void, pSrc: P<T, "uint8_t"> | undefined, pDest: P<T, "uint8_t"> | undefined) => void>;
     readonly "D3D_FreeSystemMemoryTexturesForTiles": EngineFunction<(this: void) => void>;
     readonly "D3D_InvalidateTileCachesForEntry": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined) => void>;
     readonly "D3D_PlayBinkVideo": EngineFunction<(this: void, szVideoPath: P<T, "char"> | undefined, nAudioMode: number, pfnCallback: P<T, "fnBinkFrameCallback"> | undefined) => void>;
@@ -12648,7 +12648,7 @@ export interface NS_D2Gdi_Renderer_Windowed<T extends Tier> {
     readonly "PlayCutScene": EngineFunction<(this: void, szFile: P<T, "char"> | undefined, nResolutionMode: number, fpFrame: P<T, "void"> | undefined) => void>;
     readonly "PlayerSmacker": EngineFunction<(this: void, pContext: P<T, "D2SmackerContextStrc"> | undefined) => void>;
     readonly "RENDERER_WINDOWED_AllocateDIBSection": EngineFunction<(this: void, nResolutionMode: number) => void>;
-    readonly "RENDERER_WINDOWED_BlitSmackerFrame": EngineFunction<(this: void, pSmacker: P<T, "D2SmackerContextStrc"> | undefined, nHeight: number, nWidth: number) => void>;
+    readonly "RENDERER_WINDOWED_BlitSmackerFrame": EngineFunction<(this: void, nWidth: number, pSmacker: P<T, "D2SmackerContextStrc"> | undefined, nHeight: number) => void>;
     readonly "RENDERER_WINDOWED_CalculateCropRect": EngineFunction<(this: void, pDC6Block: P<T, "DC6Block"> | undefined, nPosY: number, nPosX: number, pOutput: P<T, "uint32_t"> | undefined, pCropRect: P<T, "uint32_t"> | undefined) => number>;
     readonly "RENDERER_WINDOWED_CheckBlendedShadowsEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_WINDOWED_ClearFramebuffer": EngineFunction<(this: void, bPartial: number) => void>;
@@ -12750,7 +12750,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_BuildLightingTable": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_BuildPerspectiveLUT": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_CalculateClipRect": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined, nPosY: number, pCropRect: P<T, "D2GfxCropRectStrc"> | undefined, nPosX: number, pClip: P<T, "D2RenderClipOutStrc"> | undefined) => number>;
-    readonly "RENDERER_GLIDE_CalculateScreenBounds": EngineFunction<(this: void, nViewportMode: number, pnBounds: P<T, "RECT"> | undefined, nScreenPanels: number, pnXOffset: P<T, "int"> | undefined) => void>;
+    readonly "RENDERER_GLIDE_CalculateScreenBounds": EngineFunction<(this: void, nViewportMode: number, nScreenPanels: number, pnBounds: P<T, "RECT"> | undefined, pnXOffset: P<T, "int"> | undefined) => void>;
     readonly "RENDERER_GLIDE_CalculateTextureSize": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined) => void>;
     readonly "RENDERER_GLIDE_DestroyWindow": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_DrawDebugChar": EngineFunction<(this: void, nPosX: number, nPosY: number, byChar: number) => number>;
@@ -13099,7 +13099,7 @@ export interface NS_D2Launch_Launcher<T extends Tier> {
 export interface NS_D2Launch_MainMenus<T extends Tier> {
     readonly "CRYPTO_ByteSwap16Array": EngineFunction<(this: void, pArray: P<T, "uint16_t"> | undefined, nCount: number) => void>;
     readonly "CRYPTO_ByteSwap32Array": EngineFunction<(this: void, pwOut: P<T, "uint16_t"> | undefined, wValue: number) => P<T, "uint16_t"> | undefined>;
-    readonly "CRYPTO_ByteSwap64Array": EngineFunction<(this: void, pwIn: P<T, "uint16_t"> | undefined, pwOut: P<T, "uint16_t"> | undefined) => void>;
+    readonly "CRYPTO_ByteSwap64Array": EngineFunction<(this: void, pwIn: P<T, "uint16_t"> | undefined, pwOut: P<T, "uint16_t"> | undefined) => P<T, "uint16_t"> | undefined>;
     readonly "ClickOnClassCreate": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "D2GFX_SetPaletteForDraw": EngineFunction<(this: void, szPaletteDat: P<T, "char"> | undefined, szPalettePl2: P<T, "char"> | undefined) => number>;
     readonly "EDITBOX_Cb_MAINMENU_EnterEmailCleanup": EngineFunction<(this: void, pUnknown: P<T, "void"> | undefined) => number>;
@@ -13460,7 +13460,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "CHATDLG_DisableAllLadderButtons": EngineFunction<(this: void) => void>;
     readonly "CHATDLG_DisplayTimestampedMessage": EngineFunction<(this: void, nUnixTime: number, pszMessage: P<T, "char"> | undefined) => number>;
     readonly "CHATDLG_EnqueueClearMessage": EngineFunction<(this: void) => number>;
-    readonly "CHATDLG_FindSubstringMatch": EngineFunction<(this: void, nTargetHash: number, nWordLen: number, szText: P<T, "char"> | undefined) => number>;
+    readonly "CHATDLG_FindSubstringMatch": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nTargetHash: number, nWordLen: number) => number>;
     readonly "CHATDLG_FormatFileTimeToDate": EngineFunction<(this: void, pFileTime: P<T, "FILETIME"> | undefined, nBufSize: number, szText: P<T, "char"> | undefined) => void>;
     readonly "CHATDLG_FreeChatMsgNode": EngineFunction<(this: void, pChatNode: P<T, "void"> | undefined) => void>;
     readonly "CHATDLG_FreePlayerNameList": EngineFunction<(this: void) => void>;
@@ -13976,7 +13976,7 @@ export interface NS_D2Win_Src_D2Comp<T extends Tier> {
     readonly "D2COMP_GetPaletteTransformTable": EngineFunction<(this: void, nPaletteShift: number) => P<T, "uint8_t"> | undefined>;
     readonly "D2COMP_GetTitlePrefix": EngineFunction<(this: void, nCharClass: number, nTitleRank: number, bExpansion: number) => P<T, "char"> | undefined>;
     readonly "D2COMP_GetWeaponClassCodeIndex": EngineFunction<(this: void, nWeaponClassCode: number) => number>;
-    readonly "D2COMP_InitComponentEntry": EngineFunction<(this: void, nAnimMode: number, nWeaponClass: number, nCOFContext: P<T, "D2CharSelCompStrc"> | undefined, bComponentType: number, nCOFData: P<T, "DC6"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => void>;
+    readonly "D2COMP_InitComponentEntry": EngineFunction<(this: void, nAnimMode: number, nWeaponClass: number, nCOFContext: P<T, "D2CharSelCompStrc"> | undefined, bComponentType: number, pGfxData: P<T, "D2GfxDataStrc"> | undefined, nCOFData: P<T, "DC6"> | undefined) => void>;
     readonly "D2COMP_InitEmblemColorTables": EngineFunction<(this: void) => void>;
     readonly "D2COMP_IsItemTypeDescendant": EngineFunction<(this: void, nItemType: number, nAncestorType: number) => number>;
     readonly "D2COMP_LoadAllItemPalettes": EngineFunction<(this: void) => void>;

@@ -8,6 +8,21 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
+namespace Bnclient::SHA1 {
+
+// 1.14d mac: 002f75bd
+void __fastcall SHA1Init(D2BnSha1ContextStrc * context) {
+    /* SHA1 initialization constants */
+    context->aState[0] = 0x67452301;
+    context->aState[1] = 0xEFCDAB89;
+    context->aState[2] = 0x98BADCFE;
+    context->aState[3] = 0x10325476;
+    context->aState[4] = 0xC3D2E1F0;
+    context->nBitCountLow = context->nBitCountHigh = 0;
+}
+
+} // namespace Bnclient::SHA1
+
 namespace Bnclient::SHA {
 
 // Register params: pHashOut (ECX): uint8_t *, pWideStr (EDX): char *
@@ -15,70 +30,51 @@ namespace Bnclient::SHA {
 // 1.14d mac: 002f8a02
 uint8_t * __fastcall SHA1_HashWideString(uint8_t * pHashOut, char * pWideStr, int32_t nLength) {
     uint32_t i;
-    uint8_t* pDstByte;
-    D2BnSha1ContextStrc shaCtx;
+    uint32_t nHalfLen;
+    uint8_t* pTmpBuf;
     uint8_t aHashBuf[20];
+    D2BnSha1ContextStrc shaCtx;
     do {
       if (*pWideStr != '\0') {
         break;
       }
 
       pWideStr++;
-      nLength--;
-    } while (nLength);
+    } while (--nLength);
 
-    if (nLength & 1U) {
+    if (nLength & 1) {
       pWideStr++;
       nLength--;
     }
 
-    uint32_t nHalfLen = (uint32_t)nLength >> 1;
-    uint8_t* pTmpBuf = (uint8_t*)Storm::Source::SMem::SMemAlloc(nHalfLen, ".\\SHA.cpp", 200, 0);
-    uint8_t* pResult = nullptr;
-    if (pTmpBuf) {
-      i = 0;
-      if (nHalfLen > 0) {
-        do {
-          pTmpBuf[i] = pWideStr[i * 2];
-          i++;
-        } while (i < nHalfLen);
-      }
-
-      SHA1::SHA1Init(&shaCtx);
-      SHA1::SHA1Update(&shaCtx, pTmpBuf, nHalfLen);
-      SHA1::SHA1Final(aHashBuf, &shaCtx);
-      i = 0;
-      do {
-        pHashOut[i * 2] = aHashBuf[i];
-        i++;
-      } while (i < 0x14);
-
-      i = 0;
-      if (nHalfLen > 0) {
-        pDstByte = (uint8_t*)(pWideStr + 1);
-        do {
-          pTmpBuf[i] = *pDstByte;
-          i++;
-          pDstByte += 2;
-        } while (i < nHalfLen);
-      }
-
-      SHA1::SHA1Init(&shaCtx);
-      SHA1::SHA1Update(&shaCtx, pTmpBuf, nHalfLen);
-      SHA1::SHA1Final(aHashBuf, &shaCtx);
-      i = 0;
-      pDstByte = pHashOut + 1;
-      do {
-        *pDstByte = aHashBuf[i];
-        i++;
-        pDstByte += 2;
-      } while (i < 0x14);
-
-      Storm::Source::SMem::SMemFree(pTmpBuf, ".\\SHA.cpp", 0xef, 0);
-      pResult = pHashOut;
+    nHalfLen = (uint32_t)nLength >> 1;
+    pTmpBuf = (uint8_t*)Storm::Source::SMem::SMemAlloc(nHalfLen, ".\\SHA.cpp", 200, 0);
+    if (!pTmpBuf) {
+      return nullptr;
     }
 
-    return pResult;
+    for (i = 0; i < nHalfLen; i++) {
+      pTmpBuf[i] = pWideStr[i * 2];
+    }
+    SHA1::SHA1Init(&shaCtx);
+    SHA1::SHA1Update(&shaCtx, pTmpBuf, nHalfLen);
+    SHA1::SHA1Final(aHashBuf, &shaCtx);
+    for (i = 0; i < sizeof(aHashBuf); i++) {
+      pHashOut[i * 2] = aHashBuf[i];
+    }
+
+    for (i = 0; i < nHalfLen; i++) {
+      pTmpBuf[i] = pWideStr[i * 2 + 1];
+    }
+    SHA1::SHA1Init(&shaCtx);
+    SHA1::SHA1Update(&shaCtx, pTmpBuf, nHalfLen);
+    SHA1::SHA1Final(aHashBuf, &shaCtx);
+    for (i = 0; i < sizeof(aHashBuf); i++) {
+      pHashOut[i * 2 + 1] = aHashBuf[i];
+    }
+
+    Storm::Source::SMem::SMemFree(pTmpBuf, ".\\SHA.cpp", 0xef, 0);
+    return pHashOut;
 }
 
 // 1.14d mac: 002f744e

@@ -1962,7 +1962,7 @@ void __fastcall D2COMP_PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2
     }
 }
 
-static void __stdcall D2COMP_InitComponentEntry(int32_t nAnimMode, int32_t nWeaponClass, D2CharSelCompStrc * nCOFContext, uint8_t bComponentType, DC6 * nCOFData, D2GfxDataStrc * pGfxData) {
+static void __stdcall D2COMP_InitComponentEntry(int32_t nAnimMode, int32_t nWeaponClass, D2CharSelCompStrc * nCOFContext, uint8_t bComponentType, D2GfxDataStrc * pGfxData, DC6 * nCOFData) {
     pGfxData->pDC6 = nCOFData;
     pGfxData->nDirection = nAnimMode;
     pGfxData->nFrameNumber = nWeaponClass;
@@ -2555,7 +2555,7 @@ void __fastcall D2COMP_DrawUnitShadow(D2CharSelCompStrc * pCompUnit) {
 
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
-      D2COMP_InitComponentEntry((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCompUnit, nComponent, nullptr, &sGfxData);
+      D2COMP_InitComponentEntry((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCompUnit, nComponent, &sGfxData, nullptr);
       D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nPositionX, nPositionY);
     }
 }
