@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1399 records, arm64: 1373 records; none on any other target.
+// i686: 1398 records, arm64: 1373 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -29679,22 +29679,6 @@ static const char kPart11[] =
     "struct GlTextureCacheNodeStrc *pNext;\n"
     "struct GlTextureCacheNodeStrc *pPrev;\n"
     "};\n"
-    "struct GlideTexInfoStrc {\n"
-    "struct D2GfxDataStrc *pSprite;\n"
-    "int32_t nWidth;\n"
-    "int32_t nHeight;\n"
-    "int32_t nLeft;\n"
-    "int32_t nTop;\n"
-    "int32_t nTexWidth;\n"
-    "int32_t nTexHeight;\n"
-    "int32_t nTexArea;\n"
-    "float fScale0;\n"
-    "float fTexS0;\n"
-    "float fTexT0;\n"
-    "float fTexS1;\n"
-    "int32_t nLodLevel;\n"
-    "int32_t nAspect;\n"
-    "};\n"
     "struct GrLfbInfo_t {\n"
     "int size;\n"
     "void *lfbPtr;\n"
@@ -31136,7 +31120,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1399;
+static const int kRecords = 1398;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
