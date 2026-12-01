@@ -490,11 +490,24 @@ void __stdcall TILECMP_InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void 
     }
 }
 
+// Copies a tile-set node into its serialized subtile record and moves the pixel buffer with it: the
+// node gives up pPixelBuf. Expanded inline by TILECMP_SerializeTileSet; 1.14d also keeps an
+// unreferenced out-of-line copy (keep_ below).
+static inline void TILECMP_MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, D2TileCmpTileNodeStrc * pSrcNode) {
+    pDstSubTile->nOffsetX = pSrcNode->wOffsetX;
+    pDstSubTile->nOffsetY = pSrcNode->wOffsetY;
+    pDstSubTile->nSubIdxLo = pSrcNode->nSubIdxLo;
+    pDstSubTile->nSubIdxHi = pSrcNode->nSubIdxHi;
+    pDstSubTile->wFormat = pSrcNode->wFlags;
+    pDstSubTile->wDataLength = pSrcNode->wPixelSize;
+    pDstSubTile->pPixelData = pSrcNode->pPixelBuf;
+    pSrcNode->pPixelBuf = 0;
+}
+
 // @sourcefile .\SRC\Tilecmp.cpp
 // @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609c82). It stays because the halt tail at 00609cbb is reached at two stack depths (PUSH 0x202 with ESI/EDI saved, PUSH 0x213 after POP ESI); without it the decompiler reads the 0x213 slot as unaff_ESI.
 static void __stdcall TILECMP_SerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2TileLibraryEntryStrc * pDstEntry, uintptr_t nErrLine) {
     int nCopiedNodes;
-    D2GroundSubTileStrc* pDstTileNode;
     uint16_t wOrientationTmp;
     pDstEntry->nDirection = pSrcTileSet->nDirection;
     pDstEntry->nRoofHeight = pSrcTileSet->wRoofHeight;
@@ -528,15 +541,7 @@ static void __stdcall TILECMP_SerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSe
     nCopiedNodes = 0;
     if (pSrcTileNode) {
       do {
-        pDstTileNode = &pDstEntry->pSubTiles[nCopiedNodes];
-        pDstTileNode->nOffsetX = pSrcTileNode->wOffsetX;
-        pDstTileNode->nOffsetY = pSrcTileNode->wOffsetY;
-        pDstTileNode->nSubIdxLo = pSrcTileNode->nSubIdxLo;
-        pDstTileNode->nSubIdxHi = pSrcTileNode->nSubIdxHi;
-        pDstTileNode->wFormat = pSrcTileNode->wFlags;
-        pDstTileNode->wDataLength = pSrcTileNode->wPixelSize;
-        pDstTileNode->pPixelData = pSrcTileNode->pPixelBuf;
-        pSrcTileNode->pPixelBuf = 0;
+        TILECMP_MoveNodeToSubTile(&pDstEntry->pSubTiles[nCopiedNodes], pSrcTileNode);
         pSrcTileNode = pSrcTileNode->pNext;
         nCopiedNodes++;
       } while (pSrcTileNode);
@@ -782,6 +787,21 @@ void __fastcall TILECMP_DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHea
     }
 }
 
+// Turns each subtile's pPixelData from an offset into the tile's block data into a pointer by adding
+// pBlockData, and returns the bytes the tile takes in the image: its subtile records plus every
+// subtile's pixel data. Expanded inline by TILECMP_FixupPointersInPlace; 1.14d also keeps an
+// unreferenced out-of-line copy (keep_ below).
+static inline int TILECMP_RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile, uint8_t * pBlockData) {
+    int nTileDataSize = pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
+    for (int iSubTile = 0; iSubTile < pTile->nSubTiles; iSubTile++) {
+      D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[iSubTile];
+      pSubTile->pPixelData += (intptr_t)pBlockData;
+      nTileDataSize += pSubTile->wDataLength;
+    }
+
+    return nTileDataSize;
+}
+
 void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
     if (pTileCmpHdr->nVersion != 7) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
@@ -808,14 +828,7 @@ void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHd
       D2TileLibraryEntryStrc* pTile = &pTileCmpHdr->pTiles[iTile];
       pTile->szFilePath = pTileCmpHdr->szLibraryName;
       pTile->pSubTiles = (D2GroundSubTileStrc*)((char*)pTileCmpHdr + pTile->dwBlockDataOffset);
-      int nTileDataSize = pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
-      for (int iSubTile = 0; iSubTile < pTile->nSubTiles; iSubTile++) {
-        D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[iSubTile];
-        pSubTile->pPixelData += (intptr_t)pBlockData;
-        nTileDataSize += pSubTile->wDataLength;
-      }
-
-      pBlockData += nTileDataSize;
+      pBlockData += TILECMP_RelocateBlockPixelData(pTile, pBlockData);
     }
 
     pTileCmpHdr->dwFlags = (pTileCmpHdr->dwFlags & ~2) | 4;
@@ -1156,6 +1169,8 @@ void __stdcall TILECMP_ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1
 }
 
 static void * keep_00609500 = (0 ? (TILECMP_FreeTileNode(*(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0060a260 = (0 ? (TILECMP_RelocateBlockPixelData(*(D2TileLibraryEntryStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_00609bf0 = (0 ? (TILECMP_MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609d60 = (0 ? (TILECMP_ExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::Tilecmp

@@ -99,86 +99,61 @@ void __fastcall Unreferenced_0051d350(uint32_t * pDst, uint32_t * pSrc) {
 }
 
 // @sourcefile .\BNNews.cpp
-void __stdcall BNNEWS_SaveToCache() {
-    char* pStrScan;
-    uint32_t nEntryIndex;
-    char* pEntryText;
-    int nEntryDiff;
-    _SYSTEMTIME stSystemTime;
-    intptr_t nTextLen;
-    _FILETIME ftWriteTime;
-    char* pStrScanEnd; // steer-ok: generated form, kept as emitted
-    char cStrChar;
-    intptr_t nDestOffset;
-    int nStrScanEnd;
-    uint32_t nUnreadCount = g_nNewsMaxCacheSize.nCount;
-    ftWriteTime.dwHighDateTime = g_nNewsMaxCacheSize.nCount - g_nFirstUnreadNewsIndex;
-    if (ftWriteTime.dwHighDateTime >= 0x100) {
+// Adds one news entry's cache record to *pnSize: its timestamp and its text with the terminator.
+// Fails for text of the whole buffer or longer. Expanded inline by BNNEWS_SaveToCache.
+static inline BOOL BNNEWS_AddEntrySize(const D2BnNewsEntryStrc * pEntry, int * pnSize) {
+    *pnSize += sizeof(uint32_t);
+    int nTextLen = strlen(pEntry->szText);
+    if (nTextLen >= 0x400) {
+      return FALSE;
+    }
+
+    *pnSize += nTextLen + 1;
+    return TRUE;
+}
+
+BOOL __stdcall BNNEWS_SaveToCache() {
+    uint32_t nEnd = g_nNewsMaxCacheSize.nCount;
+    uint32_t nFirst = g_nFirstUnreadNewsIndex;
+    uint32_t nCount = g_nNewsMaxCacheSize.nCount;
+    uint32_t nSaved = nCount - nFirst;
+    if (nSaved >= 0x100) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b);
       exit(-1);
     }
 
-    uint32_t nTotalSize = 8;
-    uint32_t nAccumSize = 8;
-    if (g_nFirstUnreadNewsIndex < g_nNewsMaxCacheSize.nCount) {
-      pEntryText = g_nNewsMaxCacheSize.pEntries[g_nFirstUnreadNewsIndex].szText;
-      nEntryIndex = g_nFirstUnreadNewsIndex;
-      do {
-        pStrScanEnd = pEntryText + 1;
-        int nStrLen;
-        nStrLen = (int)strlen(pEntryText);
-        if ((int)nStrLen >= 0x400) {
-          return;
-        }
-
-        nTotalSize = nTotalSize + 5 + (int)nStrLen;
-        nEntryIndex++;
-        pEntryText += 0x408;
-        nAccumSize = nTotalSize;
-      } while (nEntryIndex < g_nNewsMaxCacheSize.nCount);
+    int nBufferSize = 2 * sizeof(uint32_t);
+    for (uint32_t nEntry = nFirst; nEntry < nCount; ++nEntry) {
+      if (!BNNEWS_AddEntrySize(&g_nNewsMaxCacheSize.pEntries[nEntry], &nBufferSize)) {
+        return FALSE;
+      }
     }
 
-    nTotalSize = nAccumSize;
-    uint32_t* pMemoryToFree = (uint32_t*)D2_ALLOC_AT(nAccumSize, ".\\BNNews.cpp", 0x154);
-    if (!pMemoryToFree) {
-      return;
+    char* pBuffer = (char*)D2_ALLOC_AT(nBufferSize, ".\\BNNews.cpp", 0x154);
+    if (pBuffer) {
+      *(uint32_t*)pBuffer = g_dwNewsTimestamp;
+      char* pWrite = pBuffer + sizeof(uint32_t);
+      *(uint32_t*)pWrite = nSaved;
+      pWrite += sizeof(uint32_t);
+      for (uint32_t nEntry = g_nFirstUnreadNewsIndex; nEntry < nEnd; ++nEntry) {
+        D2BnNewsEntryStrc* pEntry = &g_nNewsMaxCacheSize.pEntries[nEntry];
+        *(uint32_t*)pWrite = pEntry->dwTimestamp;
+        pWrite += sizeof(uint32_t);
+        int nTextLen = strlen(pEntry->szText);
+        strcpy(pWrite, pEntry->szText);
+        pWrite += nTextLen + 1;
+      }
+
+      SYSTEMTIME tSystemTime;
+      FILETIME tFileTime;
+      GetSystemTime(&tSystemTime);
+      SystemTimeToFileTime(&tSystemTime, &tFileTime);
+      BOOL bWritten = Cache::CACHE_WriteData(szBnNewsChannelName, pBuffer, nBufferSize, &tFileTime, -1, -1);
+      D2_FREE_AT(pBuffer, ".\\BNNews.cpp", 0x17b);
+      return bWritten;
     }
 
-    *pMemoryToFree = g_dwNewsTimestamp;
-    pMemoryToFree[1] = ftWriteTime.dwHighDateTime;
-    uint32_t* pWritePtr = pMemoryToFree + 2;
-    if (g_nFirstUnreadNewsIndex < nUnreadCount) {
-      D2BnNewsEntryStrc* pDVar1;
-      nEntryDiff = g_nFirstUnreadNewsIndex * 0x408;
-      nStrScanEnd = (int)(nUnreadCount - g_nFirstUnreadNewsIndex);
-      do {
-        pDVar1 = g_nNewsMaxCacheSize.pEntries; // steer-ok: generated form, kept as emitted
-        pEntryText = g_nNewsMaxCacheSize.pEntries->szText + nEntryDiff;
-        *pWritePtr = *(uint32_t*)(g_nNewsMaxCacheSize.pEntries->szText + (nEntryDiff - 4));
-        pStrScan = pEntryText;
-        pStrScan = pStrScan + strlen(pStrScan) + 1;
-        nTextLen = (intptr_t)pStrScan - (intptr_t)(pDVar1->szText + (nEntryDiff + 1)); // steer-ok: generated form, kept as emitted
-        nDestOffset = 4 - (intptr_t)pEntryText;
-        do {
-          cStrChar = *pEntryText;
-          pEntryText[(intptr_t)pWritePtr + nDestOffset] = cStrChar;
-          pEntryText++;
-        } while (cStrChar != '\0');
-
-        nEntryDiff += 0x408;
-        nStrScanEnd--;
-        pWritePtr = (uint32_t*)((char*)pWritePtr + (nTextLen + 5));
-      } while (nStrScanEnd);
-
-      pStrScanEnd = 0;
-      nTotalSize = nAccumSize;
-    }
-
-    uint32_t* pCacheBlock = pMemoryToFree; // steer-ok: generated form, kept as emitted
-    /* LPSYSTEMTIME lpSystemTime for GetSystemTime */ GetSystemTime(&stSystemTime);
-    /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&stSystemTime, &ftWriteTime);
-    Cache::CACHE_WriteData(szBnNewsChannelName, (LPCVOID)pMemoryToFree, nTotalSize, &ftWriteTime, -1, -1);
-    D2_FREE_AT(pMemoryToFree, ".\\BNNews.cpp", 0x17b);
+    return FALSE;
 }
 
 // Calls g_pfnMotdCallback(dwEntryId in ECX, szMessage in EDX) once per unread news entry.
