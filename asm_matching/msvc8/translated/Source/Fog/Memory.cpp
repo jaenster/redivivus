@@ -434,107 +434,86 @@ void * __fastcall POOL_AllocOverflowBlock(D2PoolManagerStrc * pMemory, int32_t n
 }
 
 void __fastcall FreeTrackedAllocation(D2PoolManagerStrc * nManager, void * nUserPtr, char * szFile, int32_t nLine) {
-    void* pAllocBase = (void*)((char*)nUserPtr - sizeof(D2PoolOverflowHeader));
-    void* pPrev = 0;
+    nUserPtr = (D2PoolOverflowHeader*)nUserPtr - 1;
+    int nBucket = (intptr_t)nUserPtr % 0x3ff;
+    D2PoolOverflowHeader* pPrev = nullptr;
     EnterCriticalSection(&nManager->pSync);
-    uint8_t* pNext = nManager->pOverflow[(intptr_t)pAllocBase % 0x3ff];
-    do {
-      uint8_t* pCurrent;
-      pCurrent = pNext;
-      if (!pCurrent) {
-        LeaveCriticalSection(&nManager->pSync);
-        free(pAllocBase);
-        return;
-      }
-      if (pCurrent == (unsigned char*)pAllocBase) {
+    for (D2PoolOverflowHeader* pEntry = (D2PoolOverflowHeader*)nManager->pOverflow[nBucket]; pEntry; pEntry = (D2PoolOverflowHeader*)pEntry->pNext) {
+      if (pEntry == nUserPtr) {
         if (!pPrev) {
-          nManager->pOverflow[(intptr_t)pAllocBase % 0x3ff] = *(uint8_t**)pCurrent;
+          nManager->pOverflow[nBucket] = pEntry->pNext;
         } else {
-          *(uint8_t**)pPrev = *(uint8_t**)pCurrent;
+          pPrev->pNext = pEntry->pNext;
         }
 
         LeaveCriticalSection(&nManager->pSync);
-        free(pAllocBase);
+        free(nUserPtr);
         return;
       }
 
-      pNext = *(uint8_t**)pCurrent;
-      pPrev = (void*)pCurrent;
-    } while (true);
+      pPrev = pEntry;
+    }
+
+    LeaveCriticalSection(&nManager->pSync);
+    free(nUserPtr);
 }
 
 void * __fastcall ReallocTrackedAllocation(D2PoolManagerStrc * pManager, void * pUserPtr, int32_t nNewSize, char * szFile, int32_t nLine) {
-    uint8_t* pCurrent;
-    void* pAllocBase = (void*)((char*)pUserPtr - sizeof(D2PoolOverflowHeader));
-    CRITICAL_SECTION* lpCriticalSection = &pManager->pSync;
-    void* pPrev = 0;
-    EnterCriticalSection(lpCriticalSection);
-    uint8_t* pHashCursor = pManager->pOverflow[(intptr_t)pAllocBase % 0x3ff];
-    while (true) {
-      pCurrent = pHashCursor;
-      if (!pCurrent) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-        return nullptr;
-      }
-      if (pCurrent == (unsigned char*)pAllocBase) {
-        break;
-      }
+    pUserPtr = (D2PoolOverflowHeader*)pUserPtr - 1;
+    int nBucket = (intptr_t)pUserPtr % 0x3ff;
+    D2PoolOverflowHeader* pPrev = nullptr;
+    EnterCriticalSection(&pManager->pSync);
+    D2PoolOverflowHeader* pEntry = (D2PoolOverflowHeader*)pManager->pOverflow[nBucket];
+    while (pEntry) {
+      if (pEntry == pUserPtr) {
+        if (!pPrev) {
+          pManager->pOverflow[nBucket] = pEntry->pNext;
+        } else {
+          pPrev->pNext = pEntry->pNext;
+        }
 
-      pHashCursor = *(uint8_t**)pCurrent;
-      pPrev = (void*)pCurrent;
-    }
-
-    if (!pPrev) {
-      pManager->pOverflow[(intptr_t)pAllocBase % 0x3ff] = *(uint8_t**)pCurrent;
-    } else {
-      *(uint8_t**)pPrev = *(uint8_t**)pCurrent;
-    }
-
-    void* pNewAlloc = realloc(pAllocBase, nNewSize + sizeof(D2PoolOverflowHeader));
-    if (!pNewAlloc) {
+        D2PoolOverflowHeader* pNewAlloc = (D2PoolOverflowHeader*)realloc(pUserPtr, nNewSize + sizeof(D2PoolOverflowHeader));
+        if (!pNewAlloc) {
 #if defined(_WIN32)
-      OutOfMemoryHandler("Unable to allocate free block of %d", nNewSize);
+          OutOfMemoryHandler("Unable to allocate free block of %s", nNewSize);
 #endif
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x421);
-      exit(-1);
+          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x421);
+          exit(-1);
+        }
+
+        int nNewBucket = (intptr_t)pNewAlloc % 0x3ff;
+        pNewAlloc->pNext = pManager->pOverflow[nNewBucket];
+        pManager->pOverflow[nNewBucket] = (uint8_t*)pNewAlloc;
+        LeaveCriticalSection(&pManager->pSync);
+        return pNewAlloc + 1;
+      }
+
+      pPrev = pEntry;
+      pEntry = (D2PoolOverflowHeader*)pEntry->pNext;
     }
 
-    ((D2PoolOverflowHeader*)pNewAlloc)->pNext = pManager->pOverflow[(intptr_t)pNewAlloc % 0x3ff];
-    pManager->pOverflow[(intptr_t)pNewAlloc % 0x3ff] = (BYTE*)pNewAlloc;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-    return (void*)((char*)pNewAlloc + sizeof(D2PoolOverflowHeader));
+    LeaveCriticalSection(&pManager->pSync);
+    return nullptr;
 }
 
 static D2PoolBlockStrc * __stdcall FindBlockContainingAddress(void * nAddress, D2PoolManagerStrc * nManager) {
-    D2PoolBlockStrc* pFoundBlock;
-    D2PoolBlockEntryStrc* pArrayBase = nManager->pBlocks;
-    CRITICAL_SECTION* lpCriticalSection = &nManager->pSync;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    uint32_t nCount = nManager->nBlocks;
+    D2PoolBlockEntryStrc* pEntries = nManager->pBlocks;
+    EnterCriticalSection(&nManager->pSync);
     int nLow = 0;
-    uint32_t nHigh = nCount;
-    if ((int)nCount > 0) {
-      uint32_t nMid;
-      do {
-        nMid = ((int)(nHigh - nLow) >> 1) + nLow;
-        if (nAddress >= pArrayBase[nMid].pCommit) {
-          nLow = nMid + 1;
-          nMid = nHigh;
-        }
-
+    int nHigh = nManager->nBlocks;
+    while (nLow < nHigh) {
+      int nMid = nLow + ((nHigh - nLow) >> 1);
+      if (nAddress >= pEntries[nMid].pCommit) {
+        nLow = nMid + 1;
+      } else {
         nHigh = nMid;
-      } while (nLow < (int)nMid);
+      }
     }
 
-    nLow--;
-    if (nLow >= 0 && nLow < (int)nCount) {
-      pFoundBlock = pArrayBase[nLow].pBlock;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-      return pFoundBlock;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-    return nullptr;
+    int nIndex = nLow - 1;
+    D2PoolBlockStrc* pBlock = (nIndex >= 0 && nIndex < (int)nManager->nBlocks) ? pEntries[nIndex].pBlock : nullptr;
+    LeaveCriticalSection(&nManager->pSync);
+    return pBlock;
 }
 
 static void PromoteBlockToFreeListHead(D2PoolStrc * pPool, D2PoolBlockStrc * pBlock) {
@@ -848,11 +827,6 @@ DWORD getDwMemory(D2PoolManagerStrc * pMemory) {
 }
 
 void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFile, int32_t Line) {
-    void* pOverflowResult;
-    size_t nBlockSize;
-    DWORD* pBitmapWord;
-    D2PoolBlockStrc* pNextBlock;
-    D2PoolBlockStrc* pPoolBlock;
     if (!pMemory) {
       pMemory = pGlobalPoolSystem.pManagers;
     }
@@ -860,136 +834,132 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
       InitializePoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     }
     if (pMemory->nPoolId) {
-      pOverflowResult = POOL_AllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
-      return pOverflowResult;
+      return POOL_AllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
     }
 
     int32_t nSizeClass = ComputeSizeClassIndex((int32_t)MemSize);
     if (nSizeClass >= (int)pMemory->nPools) {
-      pOverflowResult = POOL_AllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
-      return pOverflowResult;
+      return POOL_AllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
     }
 
-    D2PoolStrc* pPool = pMemory->pPools + nSizeClass;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pPool->pSync);
-    uint32_t nSlotIndex = FindOrCreateBlockWithFreeSlots((D2PoolBlockStrc**)&pPoolBlock, pMemory, pPool);
-    if (!((int)nSlotIndex < (int)pPool->nBlocks)) {
+    D2PoolStrc* pPool = &pMemory->pPools[nSizeClass];
+    EnterCriticalSection(&pPool->pSync);
+    D2PoolBlockStrc* pPoolBlock;
+    int nSlotIndex = FindOrCreateBlockWithFreeSlots(&pPoolBlock, pMemory, pPool);
+    if (nSlotIndex >= (int)pPool->nBlocks) {
       Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4f3);
       exit(-1);
     }
-
-    {
-      if (!pPoolBlock) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pPool->pSync);
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4f8);
-        exit(-1);
-      } else {
-        pPoolBlock->nBlocks++;
-        if (pPoolBlock->pUsage[(int)nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
-          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4ff);
-          exit(-1);
-        }
-
-        pBitmapWord = &pPoolBlock->pUsage[(int)nSlotIndex >> 5]; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-        *pBitmapWord |= BitBuffer::gadwBitMasks[nSlotIndex & 0x1f];
-        if ((int)pPoolBlock->nBlocks >= (int)pPool->nBlocks && pPoolBlock->pNext) {
-          pNextBlock = pPoolBlock->pNext;
-          if ((int)pNextBlock->nBlocks < (int)pPool->nBlocks) {
-            if (!pPoolBlock->pPrev) {
-              pPool->pBlocks = pNextBlock;
-            } else {
-              pPoolBlock->pPrev->pNext = pNextBlock;
-            }
-            if (pPoolBlock->pNext) {
-              pPoolBlock->pNext->pPrev = pPoolBlock->pPrev;
-            }
-            if (!pPool->pTail) {
-              Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x50d);
-              exit(-1);
-            }
-
-            pPool->pTail->pNext = pPoolBlock;
-            pPoolBlock->pPrev = pPool->pTail;
-            pPool->pTail = pPoolBlock;
-            pPoolBlock->pNext = nullptr;
-          }
-        }
-
-        nBlockSize = pPool->nBlockSize; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-        BYTE* pSlotBase = pPoolBlock->pCommit;
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pPool->pSync);
-        return (void*)(pSlotBase + nBlockSize * nSlotIndex);
-      }
-    }
-}
-
-void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, size_t nAllocSize, char * szFile, int32_t nLine) {
-    void* nErrAddress;
-    uint32_t nSlotIndex;
-    ReAlloc_Slotm10 uSlot10;
-    D2PoolManagerStrc* pManager = pMemory;
-    if (!pMemory) {
-      pManager = pGlobalPoolSystem.pManagers;
-    }
-
-    D2PoolManagerStrc* pManager2 = pManager;
-    void* pOldPtr = pMemoryToRealloc;
-    D2PoolManagerStrc* pOrigManager = pMemory;
-    if (!pMemoryToRealloc) {
-      nErrAddress = Memory::Alloc(pMemory, nAllocSize, szFile, nLine);
-    } else {
-      D2PoolStrc* lpCriticalSection;
-      uSlot10.pFoundBlock = FindBlockContainingAddress(pMemoryToRealloc, pManager);
-      if (!uSlot10.pFoundBlock) {
-        nErrAddress = ReallocTrackedAllocation(pManager2, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
-      } else {
-        if (pMemoryToRealloc >= (void*)uSlot10.pFoundBlock->pCommit) {
-          lpCriticalSection = uSlot10.pFoundBlock->pPool;
-          nSlotIndex = (uint32_t)(((intptr_t)pMemoryToRealloc - (intptr_t)uSlot10.pFoundBlock->pCommit) / (int)lpCriticalSection->nBlockSize);
-          if (!(D2_POOL_SLOT_IN_RANGE(nSlotIndex, pMemoryToRealloc, uSlot10.pFoundBlock->pCommit, lpCriticalSection))) {
-            nErrAddress = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
-            if (!nErrAddress) {
-              Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x648);
-              exit(-1);
-            }
-
-            return nErrAddress;
-          } else {
-            /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection->pSync);
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (BitBuffer::gadwBitMasks[nSlotIndex & 0x1f] & uSlot10.pFoundBlock->pUsage[(int)nSlotIndex >> 5]) {
-              uSlot10.nOldBlockSize = lpCriticalSection->nBlockSize;
-              if (uSlot10.nOldBlockSize >= (int)nAllocSize) {
-                LeaveCriticalSection(&lpCriticalSection->pSync);
-                return pMemoryToRealloc;
-              }
-
-              LeaveCriticalSection(&lpCriticalSection->pSync);
-              nErrAddress = Memory::Alloc(pOrigManager, nAllocSize, szFile, nLine);
-              if (!nErrAddress) {
-                Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x68b);
-                exit(-1);
-              }
-
-              memcpy(nErrAddress, pMemoryToRealloc, uSlot10.nOldBlockSize);
-              Memory::Free(pOrigManager, &pOldPtr, szFile, nLine);
-              return nErrAddress;
-            } else {
-              LeaveCriticalSection(&lpCriticalSection->pSync);
-              Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x6a0);
-              exit(-1);
-            }
-          }
-        }
-
-        nErrAddress = ReallocTrackedAllocation(pManager2, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
-      }
-    }
-    if (!nErrAddress) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x62d);
+    if (!pPoolBlock) {
+      LeaveCriticalSection(&pPool->pSync);
+      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4f8);
       exit(-1);
     }
 
-    return nErrAddress;
+    pPoolBlock->nBlocks++;
+    if (pPoolBlock->pUsage[nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
+      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4ff);
+      exit(-1);
+    }
+
+    pPoolBlock->pUsage[nSlotIndex >> 5] |= BitBuffer::gadwBitMasks[nSlotIndex & 0x1f];
+    if ((int)pPoolBlock->nBlocks >= (int)pPool->nBlocks && pPoolBlock->pNext && (int)pPoolBlock->pNext->nBlocks < (int)pPool->nBlocks) {
+      if (!pPoolBlock->pPrev) {
+        pPool->pBlocks = pPoolBlock->pNext;
+      } else {
+        pPoolBlock->pPrev->pNext = pPoolBlock->pNext;
+      }
+      if (pPoolBlock->pNext) {
+        pPoolBlock->pNext->pPrev = pPoolBlock->pPrev;
+      }
+      if (!pPool->pTail) {
+        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x50d);
+        exit(-1);
+      }
+
+      pPool->pTail->pNext = pPoolBlock;
+      pPoolBlock->pPrev = pPool->pTail;
+      pPool->pTail = pPoolBlock;
+      pPoolBlock->pNext = nullptr;
+    }
+
+    void* pResult = pPoolBlock->pCommit + pPool->nBlockSize * nSlotIndex;
+    LeaveCriticalSection(&pPool->pSync);
+    return pResult;
+}
+
+void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, size_t nAllocSize, char * szFile, int32_t nLine) {
+    D2PoolManagerStrc* pManager = pMemory;
+    if (!pManager) {
+      pManager = pGlobalPoolSystem.pManagers;
+    }
+    if (!pMemoryToRealloc) {
+      void* pNew = Memory::Alloc(pMemory, nAllocSize, szFile, nLine);
+      if (!pNew) {
+        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x62d);
+        exit(-1);
+      }
+
+      return pNew;
+    }
+
+    D2PoolBlockStrc* pBlock = FindBlockContainingAddress(pMemoryToRealloc, pManager);
+    if (!pBlock) {
+      void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
+      if (!pNew) {
+        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x635);
+        exit(-1);
+      }
+
+      return pNew;
+    }
+    if (pMemoryToRealloc < (void*)pBlock->pCommit) {
+      void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
+      if (!pNew) {
+        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x63c);
+        exit(-1);
+      }
+
+      return pNew;
+    }
+
+    D2PoolStrc* pPool = pBlock->pPool;
+    int nSlotIndex = (int)(((char*)pMemoryToRealloc - (char*)pBlock->pCommit) / (int)pPool->nBlockSize);
+    if (nSlotIndex >= (int)pPool->nBlocks) {
+      void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
+      if (!pNew) {
+        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x648);
+        exit(-1);
+      }
+
+      return pNew;
+    }
+
+    EnterCriticalSection(&pPool->pSync);
+    if (pBlock->pUsage[nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
+      void* pResult;
+      int nBlockSize = pPool->nBlockSize;
+      if (nBlockSize >= (int)nAllocSize) {
+        pResult = pMemoryToRealloc;
+        LeaveCriticalSection(&pPool->pSync);
+      } else {
+        LeaveCriticalSection(&pPool->pSync);
+        pResult = Memory::Alloc(pMemory, nAllocSize, szFile, nLine);
+        if (!pResult) {
+          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x68b);
+          exit(-1);
+        }
+
+        memcpy(pResult, pMemoryToRealloc, nBlockSize);
+        Memory::Free(pMemory, &pMemoryToRealloc, szFile, nLine);
+      }
+
+      return pResult;
+    }
+
+    LeaveCriticalSection(&pPool->pSync);
+    Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x6a0);
+    exit(-1);
 }
 
 void __fastcall FOG_SetServerMemHeap(pfnBlizzardError pfnFunc) {

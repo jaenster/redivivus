@@ -553,96 +553,71 @@ int __fastcall FOG_ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
 
 // @sourcefile .\Src\Excel\Excel.cpp
 D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize) {
-    char* pScanPos;
-    char* pLineStart;
-    char* pNextLineStart;
-    char cNextChar;
-    char* pCurPos;
-    pCurPos = pD2Archive + nSize;
-    D2BinFieldExcelStrc* pBinFieldExcel;
-    pBinFieldExcel = D2_NEW_POOL_AT(nullptr, D2BinFieldExcelStrc, ".\\Src\\Excel\\Excel.cpp", 0x4d);
-    pBinFieldExcel->pD2Archive = pD2Archive;
+    char* pCur = pD2Archive;
+    char* pEnd = pCur + nSize;
+    D2BinFieldExcelStrc* pBinFieldExcel = D2_NEW_POOL_AT(nullptr, D2BinFieldExcelStrc, ".\\Src\\Excel\\Excel.cpp", 0x4d);
+    pBinFieldExcel->pD2Archive = pCur;
     pBinFieldExcel->pDataStart = 0;
     pBinFieldExcel->nLinesCount = 0;
     pBinFieldExcel->nColumnCount = 0;
-    do {
-      while (true) {
-        pScanPos = pD2Archive;
-        if (pScanPos >= pCurPos) {
-          goto error;
-        }
 
-        pD2Archive = pScanPos + 1;
-        if (*pScanPos != '\t') {
-          break;
-        }
-
-        *pScanPos = '\0';
+    while (pCur < pEnd) {
+      char cChar = *pCur++;
+      if (cChar == '\t') {
+        pCur[-1] = '\0';
         pBinFieldExcel->nColumnCount++;
-      }
-    } while (*pScanPos != '\r');
+      } else if (cChar == '\r') {
+        pCur[-1] = '\0';
+        if (*pCur != '\n') {
+          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x5c);
+          exit(-1);
+        }
 
-    char cCurChar;
-    cCurChar = *pD2Archive;
-    *pScanPos = '\0';
-    if (cCurChar != '\n') {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x5c);
-      exit(-1);
+        pBinFieldExcel->nColumnCount++;
+        pCur++;
+        break;
+      }
     }
 
-    int32_t nCmp;
-    pBinFieldExcel->nColumnCount++;
-    pScanPos += 2;
-    if (pScanPos >= pCurPos) {
-      error:
+    if (pCur >= pEnd) {
       D2_FREE_AT(pBinFieldExcel->pD2Archive, ".\\Src\\Excel\\Excel.cpp", 0x9a);
       D2_FREE_POOL_AT(nullptr, pBinFieldExcel, ".\\Src\\Excel\\Excel.cpp", 0x9b);
       return nullptr;
     }
-    if ((uint32_t)pBinFieldExcel->nColumnCount <= 0x118) {
-      pBinFieldExcel->pDataStart = pScanPos;
-      pLineStart = pScanPos;
-      do {
-        pNextLineStart = pScanPos;
-        if (pNextLineStart < pCurPos) {
-          pScanPos = pNextLineStart + 1;
-          if (*pNextLineStart == '\t') {
-            *pNextLineStart = '\0';
-            continue;
-          }
-          if (*pNextLineStart != '\r') {
-            continue;
-          }
+    if ((uint32_t)pBinFieldExcel->nColumnCount > 0x118) {
+      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x67);
+      exit(-1);
+    }
 
-          cNextChar = *pScanPos;
-          *pNextLineStart = '\0';
-          if (cNextChar != '\n') {
+    pBinFieldExcel->pDataStart = pCur;
+    while (pCur < pEnd) {
+      char* pLineStart = pCur;
+      while (pCur < pEnd) {
+        char cChar = *pCur++;
+        if (cChar == '\t') {
+          pCur[-1] = '\0';
+        } else if (cChar == '\r') {
+          pCur[-1] = '\0';
+          if (*pCur != '\n') {
             ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x75);
             exit(-1);
           }
 
-          pNextLineStart += 2;
-          /* Count lines and add value */ pBinFieldExcel->nLinesCount++;
+          pCur++;
+          pBinFieldExcel->nLinesCount++;
+          break;
         }
+      }
 
-        nCmp = Storm::Source::SSTR::SStrCmp(pLineStart, "Expansion", 10);
-        if (!nCmp) {
-          pBinFieldExcel->nLinesCount--;
-          Storm::Source::SMem::SMemCopy(pLineStart, pNextLineStart, (intptr_t)pCurPos - (intptr_t)pNextLineStart);
-          pCurPos += (intptr_t)pLineStart - (intptr_t)pNextLineStart;
-          pNextLineStart = pLineStart;
-        }
-
-        pScanPos = pNextLineStart;
-        pLineStart = pNextLineStart;
-        if (pNextLineStart >= pCurPos) {
-          return pBinFieldExcel;
-        }
-      } while (true);
+      if (!Storm::Source::SSTR::SStrCmp(pLineStart, "Expansion", 10)) {
+        pBinFieldExcel->nLinesCount--;
+        Storm::Source::SMem::SMemCopy(pLineStart, pCur, pEnd - pCur);
+        pEnd += pLineStart - pCur;
+        pCur = pLineStart;
+      }
     }
 
-    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x67);
-    exit(-1);
+    return pBinFieldExcel;
 }
 
 // Skips the rest of the current cell and its terminating NUL.
