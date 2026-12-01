@@ -2547,39 +2547,30 @@ BOOL __fastcall SKILLITEM_ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 // 1.14d mac: 0025ad22
 BOOL __fastcall ITEMEVENT_ReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!(pUnit && (pTarget ? pTarget->eUnitType : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!pUnit || !pTarget || D2Common::Units::GetTypeInline(pTarget) != UNIT_MONSTER) {
+      return 0;
+    }
+    if (Monsters::CheckMonsterType(pTarget, 0xc)) {
       return 0;
     }
 
-    uint32_t nRoll;
-    nRoll = Monsters::CheckMonsterType(pTarget, 0xc);
-    if (nRoll) {
-      return 0;
-    }
-
-    int32_t nChance;
-    nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);
+    const int32_t nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);
     if (nChance <= 0) {
       return 0;
     }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100);
-    if ((int)nRoll >= nChance) {
+    if ((int)D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100) >= nChance) {
       return 0;
     }
-    if (!pUnit) {
-      goto next_owner;
-    }
 
-    do {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
-        UNIT::SUnitEvent::SUNITEVENT_Alloc(pGame, pTarget, 0xd, (uint16_t)eSkill, pUnit->nUnitGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, pUnit->nUnitGUID);
+    while (pUnit) {
+      if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        const int32_t nOwnerGUID = pUnit->nUnitGUID;
+        UNIT::SUnitEvent::SUNITEVENT_Alloc(pGame, pTarget, 0xd, (uint16_t)eSkill, nOwnerGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, nOwnerGUID);
         return 1;
       }
 
-      next_owner:
       pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    } while (pUnit);
+    }
 
     return 0;
 }

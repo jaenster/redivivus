@@ -1095,18 +1095,7 @@ static BOOL __stdcall SKILLPAL_CanConvertTarget(D2UnitStrc * pUnit, int32_t nSki
 // Server-side skill DoFunc 79 (Paladin Conversion). Attempts to convert the caster's current target into a temporary ally. Resolves the target (GetTargetEx) and, if a combat-queue entry exists, checks SKILLPAL_CanConvertTarget. On success: applies/refreshes the auratargetstate state-list on the target with a duration from D2GetSkillCalc(auralencalc) and an OnConversionExpire expire-function, sets a frame-12 event, frees the monster's own minions, sets the target's alignment to friendly (2), reparents it as the caster's unit-node, clears the caster's target, and strips flag-8 stat-lists. If the target's level exceeds the caster's, saves a STATE_conversion_save stat-list (conversion_level/conversion_maxhp) and rescales the target's level/HP/maxHP down to the caster via D2ApplyPercent. Returns 1 on conversion (or on plain combat-queue processing when state invalid), 0 on failure. Side effect: sets UNITFLAG_SKSRVDOFUNC on caster.
 // 1.14d mac: 00274f1e
 BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nConvertCheckOrFrame;
-    int32_t nMinExpiryFrame;
-    D2StatListExStrc* pConvStatList;
-    eD2UnitType eTargetType;
-    int nPercent;
-    int32_t nHpScaleResult;
-    int nScaledMaxHp;
-    uint32_t dwAlignment;
-    int32_t nExpiryFrame;
-    int nCurHp;
-    int nFinalHp;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1114,111 +1103,73 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (!pTarget) {
       return 0;
     }
 
-    uint8_t* pCombatQueueEntry = (uint8_t*)UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pUnit_00);
-    if (pCombatQueueEntry) {
-      nConvertCheckOrFrame = SKILLPAL_CanConvertTarget(pUnit, nSkillLvl, 1, eSkill, pUnit_00);
-    } else {
-      nConvertCheckOrFrame = 0;
+    BOOL bConverted = 0;
+    if (UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTarget)) {
+      bConverted = SKILLPAL_CanConvertTarget(pUnit, nSkillLvl, 1, eSkill, pTarget);
     }
-    if (pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && nConvertCheckOrFrame) {
-      int32_t nDuration;
-      nConvertCheckOrFrame = pGame->dwGameFrame;
-      nExpiryFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
-      nExpiryFrame += nConvertCheckOrFrame;
-      nMinExpiryFrame = nConvertCheckOrFrame + 1;
-      if (nExpiryFrame <= nMinExpiryFrame) {
-        nExpiryFrame = nMinExpiryFrame;
-      }
-
-      pConvStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit_00, (int)pSkillsTxt->auratargetstate);
-      if (!pConvStatList) {
-        if (!pUnit) {
-          nDuration = -1;
-          eTargetType = UNIT_COUNT;
-        } else {
-          nDuration = pUnit->nUnitGUID;
-          eTargetType = pUnit->eUnitType;
-        }
-
-        pConvStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpiryFrame, eTargetType, nDuration);
-        if (!pConvStatList) {
-          return 0;
-        }
-
-        D2Common::Stats::StatsEx::SetState(pConvStatList, (int)pSkillsTxt->auratargetstate);
-        D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pConvStatList, SKILLPAL_OnConversionExpire);
-        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit_00, pConvStatList, 1);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit_00, (int)pSkillsTxt->auratargetstate, 1);
-      }
-
-      D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pConvStatList, nExpiryFrame);
-      GAME::Event::SetEvent(pGame, pUnit_00, 0xc, nExpiryFrame, 0, 0);
-      SkillsServer::SKILLS_FreeMonsterMinions(pUnit_00);
-      UNIT::SUnit::SetAlignment(pUnit_00, '\x02', 1);
-      GAME::Targets::CreateUnitNode(pGame, pUnit_00, nullptr, pUnit->nNodeTableIndex);
-      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-      pConvStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit_00, 8);
-      while (pConvStatList) {
-        D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit_00, pConvStatList);
-        D2Common::Stats::StatsEx::FreeStatList(&pConvStatList->sStatList);
-        pConvStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit_00, 8);
-      }
-
-      nConvertCheckOrFrame = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_level, 0);
-      nPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-      if (!(nConvertCheckOrFrame && nPercent < nConvertCheckOrFrame)) {
-        return 1;
-      }
-
-      pConvStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit_00, STATE_conversion_save);
-      if (pConvStatList) {
-        return 1;
-      }
-
-      pConvStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, pUnit_00->eUnitType, pUnit_00->nUnitGUID);
-      if (!pConvStatList) {
-        return 1;
-      }
-
-      D2Common::Stats::StatsEx::SetState(pConvStatList, STATE_conversion_save);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit_00, pConvStatList, 1);
-      nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-      nDuration = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit_00);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pConvStatList, UNITSTAT_conversion_level, nConvertCheckOrFrame, 0);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pConvStatList, UNITSTAT_conversion_maxhp, nDuration >> 8, 0);
-      nHpScaleResult = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nCurHp >> 8, nPercent, nConvertCheckOrFrame);
-      nCurHp = nHpScaleResult * 0x100;
-      nDuration = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDuration >> 8, nPercent, nConvertCheckOrFrame);
-      nConvertCheckOrFrame = nDuration * 0x100;
-      if (nConvertCheckOrFrame < 1) {
-        nConvertCheckOrFrame = 1;
-      }
-
-      nScaledMaxHp = nCurHp;
-      if (nCurHp <= 1) {
-        nScaledMaxHp = 1;
-      }
-
-      nFinalHp = nConvertCheckOrFrame;
-      if (nScaledMaxHp < nConvertCheckOrFrame) {
-        nFinalHp = nCurHp;
-        if (nCurHp <= 1) {
-          nFinalHp = 1;
-        }
-      }
-
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_level, nPercent, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_hitpoints, nFinalHp, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_maxhp, nConvertCheckOrFrame, 0);
+    if (pSkillsTxt->auratargetstate < 0 || (int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || !bConverted) {
+      UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
       return 1;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pUnit_00, 0);
+    const int nGameFrame = pGame->dwGameFrame;
+    int32_t nExpireFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl) + nGameFrame;
+    if (nExpireFrame <= nGameFrame + 1) {
+      nExpireFrame = nGameFrame + 1;
+    }
+
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillsTxt->auratargetstate);
+    if (!pStatList) {
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, D2Common::Units::GetTypeInline(pUnit), D2Common::Units::GetGUIDInline(pUnit));
+      if (!pStatList) {
+        return 0;
+      }
+
+      D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillsTxt->auratargetstate);
+      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, SKILLPAL_OnConversionExpire);
+      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pStatList, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pTarget, (int)pSkillsTxt->auratargetstate, 1);
+    }
+
+    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, nExpireFrame);
+    GAME::Event::SetEvent(pGame, pTarget, UNITEVENTCALLBACK_REMOVESTATE, nExpireFrame, 0, 0);
+    SkillsServer::SKILLS_FreeMonsterMinions(pTarget);
+    UNIT::SUnit::SetAlignment(pTarget, '\x02', 1);
+    GAME::Targets::CreateUnitNode(pGame, pTarget, nullptr, pUnit->nNodeTableIndex);
+    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    for (D2StatListExStrc* pTempStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pTarget, 8); pTempStatList; pTempStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pTarget, 8)) {
+      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pTarget, pTempStatList);
+      D2Common::Stats::StatsEx::FreeStatList(&pTempStatList->sStatList);
+    }
+
+    const int nTargetLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
+    const int nUnitLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    if (nTargetLevel && nUnitLevel < nTargetLevel && !D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_conversion_save)) {
+      D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, pTarget->eUnitType, pTarget->nUnitGUID);
+      if (pSaveStatList) {
+        D2Common::Stats::StatsEx::SetState(pSaveStatList, STATE_conversion_save);
+        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pSaveStatList, 1);
+        const int nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0) >> 8;
+        const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget) >> 8;
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pSaveStatList, UNITSTAT_conversion_level, nTargetLevel, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pSaveStatList, UNITSTAT_conversion_maxhp, nMaxHp, 0);
+        const int nNewHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, nUnitLevel, nTargetLevel) << 8;
+        int nNewMaxHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHp, nUnitLevel, nTargetLevel) << 8;
+        if (nNewMaxHp < 1) {
+          nNewMaxHp = 1;
+        }
+
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_level, nUnitLevel, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_hitpoints, min(max(nNewHitpoints, 1), nNewMaxHp), 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_maxhp, nNewMaxHp, 0);
+      }
+    }
+
     return 1;
 }
 
@@ -1476,75 +1427,56 @@ uint32_t __fastcall SKILLPAL_AuraCallback_Redemption(D2SkillCallbackContextStrc 
 // Server-side do-function for Paladin skill Holy Shock (skill 82). Validates the skill record's aurastate, calculates mana cost and delay interval, iterates passivestat/passivecalc pairs to build self-buff arrays, then broadcasts SKILLPAL_ApplyAuraStateToTarget to all units in range via SKILLS_InvokeCallbackNoTarget. Outside town, applies lightning damage to enemies in the aura radius via SKILLS_ApplyAreaEffect. Deducts mana from player casters and manages the nomanaregen state.
 // 1.14d mac: 002760a2
 BOOL __fastcall Skills_SrvDoFunc_082_Redemption(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nMana;
-    eD2UnitType eUnitType;
-    int32_t nTmp;
-    D2RoomStrc* pRoom;
-    BOOL bIsRoomInTown;
-    D2SkillsTxt* pSkillRecord;
-    D2SkillAuraArgStrc nAuraSelfState;
-    D2SkillHitCountArgStrc eAuraTargetSkill;
-    int* pPassiveCalcIter;
-    short int* pPassiveStatIter;
-    int nCurGameFrame;
-    int32_t sPassiveStat;
-    eD2Skills eSkill_00 = eSkill;
-    pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillRecord && pSkillRecord->aurastate >= 0 && (int)pSkillRecord->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      int32_t nManaCost;
-      nManaCost = D2Common::Skills::SKILLS_CalculateManaCost(eSkill, nSkillLvl);
-      nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-      nTmp = SkillsServer::SKILLS_CalcPerDelayInterval(pGame, pUnit, pSkillRecord, eSkill, nSkillLvl);
-      nCurGameFrame = pGame->dwGameFrame;
-      memset(&nAuraSelfState, 0, sizeof(nAuraSelfState));
-      nAuraSelfState.nSkillLvl = nSkillLvl;
-      nAuraSelfState.eSkill = eSkill;
-      nAuraSelfState.nAuraState = (int32_t)pSkillRecord->aurastate;
-      pPassiveCalcIter = pSkillRecord->passivecalc;
-      pPassiveStatIter = pSkillRecord->passivestat;
-      eSkill = SKILL_Attack;
-      nAuraSelfState.nDelayFrame = nTmp + (1 - nCurGameFrame);
-      do {
-        sPassiveStat = *pPassiveStatIter;
-        nAuraSelfState.anStats[eSkill] = (int)sPassiveStat;
-        if (sPassiveStat >= 0) {
-          eUnitType = D2Common::Units::GetType(pUnit);
-          if (eUnitType != UNIT_PLAYER || nMana >= nManaCost) {
-            nTmp = D2Common::Skills::D2GetSkillCalc(pUnit, *pPassiveCalcIter, eSkill_00, nSkillLvl);
-            nAuraSelfState.anCalcs[eSkill] = nTmp;
-          }
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
+      return 0;
+    }
+    if (pSkillsTxt->aurastate < 0 || (int)pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return 0;
+    }
+
+    const int32_t nManaCost = D2Common::Skills::SKILLS_CalculateManaCost(eSkill, nSkillLvl);
+    const int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    const int nDelayFrame = SkillsServer::SKILLS_CalcPerDelayInterval(pGame, pUnit, pSkillsTxt, eSkill, nSkillLvl) - pGame->dwGameFrame + 1;
+
+    D2SkillAuraArgStrc sAuraArgs;
+    memset(&sAuraArgs, 0, sizeof(sAuraArgs));
+    sAuraArgs.nSkillLvl = nSkillLvl;
+    sAuraArgs.nDelayFrame = nDelayFrame;
+    sAuraArgs.eSkill = eSkill;
+    sAuraArgs.nAuraState = (int32_t)pSkillsTxt->aurastate;
+    for (int i = 0; i < 5; i++) {
+      const int nStat = pSkillsTxt->passivestat[i];
+      sAuraArgs.anStats[i] = nStat;
+      if (nStat >= 0) {
+        if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER || nMana >= nManaCost) {
+          sAuraArgs.anCalcs[i] = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLvl);
         }
-
-        pPassiveStatIter++;
-        pPassiveCalcIter++;
-        eSkill += SKILL_Kick;
-      } while ((int)eSkill < 5);
-
-      SkillsServer::SKILLS_InvokeCallbackNoTarget(pGame, pUnit, SKILLPAL_ApplyAuraStateToTarget, &nAuraSelfState);
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      bIsRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-      if (bIsRoomInTown) {
-        return 1;
       }
+    }
 
-      eAuraTargetSkill.eSkill = eSkill_00;
-      eAuraTargetSkill.nSkillLvl = nSkillLvl;
-      nTmp = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->aurarangecalc, eSkill_00, nSkillLvl);
-      SkillsServer::SKILLS_ApplyAreaEffect(pGame, pUnit, 0, 0, nTmp, pSkillRecord->aurafilter, SKILLPAL_AuraCallback_Redemption, &eAuraTargetSkill, 1, ".\\SKILLS\\SkilPal.cpp", 0x753);
-      if (!(nManaCost > 0 && pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
-        return 1;
-      }
-      if (eAuraTargetSkill.nHitCount > 0) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
-        SkillsServer::SKILLS_DeductManaCost(pUnit, nManaCost);
-        return 1;
-      }
-
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+    SkillsServer::SKILLS_InvokeCallbackNoTarget(pGame, pUnit, SKILLPAL_ApplyAuraStateToTarget, &sAuraArgs);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
       return 1;
     }
 
-    return 0;
+    D2SkillHitCountArgStrc sRedemptionArgs;
+    sRedemptionArgs.eSkill = eSkill;
+    sRedemptionArgs.nSkillLvl = nSkillLvl;
+    const int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
+    SkillsServer::SKILLS_ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxt->aurafilter, SKILLPAL_AuraCallback_Redemption, &sRedemptionArgs, 1, ".\\SKILLS\\SkilPal.cpp", 0x753);
+    if (nManaCost > 0) {
+      if (pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        if (sRedemptionArgs.nHitCount > 0) {
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
+          SkillsServer::SKILLS_DeductManaCost(pUnit, nManaCost);
+        } else {
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 0);
+        }
+      }
+    }
+
+    return 1;
 }
 
 } // namespace D2Game::SKILLS::SkillPal

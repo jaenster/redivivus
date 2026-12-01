@@ -321,45 +321,41 @@ static void __stdcall SKILLBAR_HandleWarCryStun(D2StatListExStrc * pStatList, D2
 
 // Charge-up leech range accumulator (prgdam==2). Reads the skill id/level and charge count from pStatList; calls TXT_Skills_GetSkillRange, then adds the result to pDamage->dwLifeLeech (charge 1+) and pDamage->dwManaLeech (charge 2 or 3, doubled at 3).
 void __stdcall SKILLASS_AddChargeUpDamageRange(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, D2DamageStrc * pDamage) {
-    eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    D2SkillsTxt* pDVar2 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pDVar2) {
+    const eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return;
     }
 
-    int nEffSkillLvl = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-    int nActualSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill), 1);
-    if (nActualSkillLvl > nEffSkillLvl) {
-      nEffSkillLvl = nActualSkillLvl;
+    const int nItemSkillLvl = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    const int nCurrentSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill), 1);
+    const int nSkillLvl = nCurrentSkillLvl > nItemSkillLvl ? nCurrentSkillLvl : nItemSkillLvl;
+    if (nSkillLvl <= 0) {
+      return;
     }
-    if (nEffSkillLvl <= 0) {
+    if (pSkillsTxt->aurastat[0] < 0 || (int)pSkillsTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
       return;
     }
 
-    short int eAuraStat = pDVar2->aurastat[0];
-    if (!(eAuraStat >= 0 && (int)eAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    const int nCharges = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)pSkillsTxt->aurastat[0], 0);
+    if (nCharges <= 0) {
       return;
     }
 
-    nActualSkillLvl = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)eAuraStat, 0);
-    if (nActualSkillLvl <= 0) {
-      return;
-    }
-
-    int32_t nSkillRange = D2Common::Skills::TXT_Skills_GetSkillRange(eSkill, nEffSkillLvl);
-    if (nActualSkillLvl != 1) {
-      if (nActualSkillLvl == 2) {
-        pDamage->dwLifeLeech += nSkillRange;
-        pDamage->dwManaLeech += nSkillRange;
-        return;
-      }
-      if (nActualSkillLvl == 3) {
-        pDamage->dwLifeLeech += nSkillRange * 2;
-        pDamage->dwManaLeech += nSkillRange * 2;
-        return;
-      }
-    } else {
-      pDamage->dwLifeLeech += nSkillRange;
+    int32_t nLeech = D2Common::Skills::TXT_Skills_GetSkillRange(eSkill, nSkillLvl);
+    switch (nCharges) {
+      case 1:
+        pDamage->dwLifeLeech += nLeech;
+        break;
+      case 2:
+        pDamage->dwLifeLeech += nLeech;
+        pDamage->dwManaLeech += nLeech;
+        break;
+      case 3:
+        nLeech *= 2;
+        pDamage->dwLifeLeech += nLeech;
+        pDamage->dwManaLeech += nLeech;
+        break;
     }
 }
 
