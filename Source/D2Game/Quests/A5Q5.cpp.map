@@ -1247,6 +1247,26 @@
       ]
     },
     {
+      "name": "Q35_PlayLockedSound",
+      "address": "0058d1d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0058d1d0"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS::A5Q5",
+      "calledFunctions": [
+        "Q35_PlayLockedSound"
+      ],
+      "paramStorage": [
+        [
+          "pOperation",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "OBJOP_A5Q5_AncientsTriggerSound1",
       "address": "0058d1e0",
       "lines": [
