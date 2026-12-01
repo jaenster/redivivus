@@ -122,7 +122,7 @@ S	D2PetDataStrc	r	12	4	-	0
 S	D2PoolManagerStrc	r	6092	1	-	0
 S	D2PoolStrc	r	48	1	-	0
 S	D2QSQueueStrc	r	36	1	-	0
-S	D2QServerClientConnectionStrc	r	1636	4	-	0
+S	D2QServerClientConnectionStrc	r	1636	1	-	0
 S	D2QServerClientIpHashBucketTable	p	4	4	-	0
 S	D2QServerClientReadFlags	u	4	4	-	0
 S	D2QServerClientStrcExt	r	84	1	-	0
@@ -162,7 +162,7 @@ S	D2SetsTxtPStrc	r	32	4	-	0
 S	D2Sha1ContextStrc	r	96	4	-	0
 S	D2SkillAuraArgStrc	r	80	4	-	0
 S	D2SmackerContextStrc	r	16	4	-	0
-S	D2SockaddrInStrc	r	16	4	-	0
+S	D2SockaddrInStrc	r	16	1	-	0
 S	D2SpriteCacheEntryStrc	r	28	4	-	0
 S	D2SrpSaltVerifierStrc	r	64	1	-	0
 S	D2StatInfoStrc	r	8	4	-	0
@@ -1993,7 +1993,7 @@ V	D2DrlgOrthStrc	6463e9fa2931ea98	ok
 V	D2DrlgOutRoomPathNodeStrc	0f99179243419524	ok
 V	D2DrlgOutRoomPathPoolStrc	5fc4b2a38b49afba	ok
 V	D2DrlgOutdoorRoomStrc	216ada8c9102d351	ok
-V	D2DrlgPathNodeStrc	bb36a45734b5fb65	ok
+V	D2DrlgPathNodeStrc	9397ec0339bd5522	ok
 V	D2DrlgPathScannerStrc	0614bafd635be3ee	ok
 V	D2DrlgPathSearchCtxStrc	db3ba87ecc03f0f0	ok
 V	D2DrlgPresetRoomStrc	431ebd7df6dbd3e0	ok
@@ -2001,7 +2001,7 @@ V	D2DrlgPresetTypeIndexStrc	1a07f4d4fcb89982	ok
 V	D2DrlgPresetTypeStrc	0606d4bc397bb871	ok
 V	D2DrlgPresetTypeTablesStrc	da17a1f892b5996f	ok
 V	D2DrlgReplaceRoomStrc	19d89325a248d175	ok
-V	D2DrlgRoomAStarNodeStrc	31600cc3ba2abe03	ok
+V	D2DrlgRoomAStarNodeStrc	2c09ef35d6c55932	ok
 V	D2DrlgRoomCoordsStrc	369026cf9a30317c	ok
 V	D2DrlgRoomExDataPreset	74bc9ce6ddfc4c93	ok
 V	D2DrlgRoomExDataPresetWorldCoordinatesBurialGrounds	e5fb0c4645e62352	ok
@@ -2580,8 +2580,8 @@ V	D2PropertyFuncEntryStrc	11fe8a5c9746fbf9	ok
 V	D2QSQueueEntryStrc	e7ae35dec2ba334f	ok
 V	D2QSQueueStrc	d9987555d6aa1b01	ok
 V	D2QSSocketStrc	a9e3ed4fb2eb1f23	ok
-V	D2QServerClientConnectionStrc	b72615557c64f30d	alignment: compiler 4, luajit 1
-V	D2QServerClientContainerStrc	2045bbbc5e0ea976	alignment: compiler 4, luajit 1
+V	D2QServerClientConnectionStrc	b72615557c64f30d	ok
+V	D2QServerClientContainerStrc	2045bbbc5e0ea976	ok
 V	D2QServerClientListStrc	7b05a6d9d0dc8559	ok
 V	D2QServerClientPacketStrc	b153abfadde9b866	ok
 V	D2QServerClientStrcExt	aa19d43c29c28abf	ok
@@ -2589,9 +2589,9 @@ V	D2QServerField0x20	2315e220c3210859	ok
 V	D2QServerField17Strc	f3b9761a5a71d87e	ok
 V	D2QServerField7StrcWrapper	ffe967c412cd53ff	ok
 V	D2QServerGameStatsStrc	577e6ac55caf0b35	ok
-V	D2QServerHacklistEntryStrc	2115221ac75f15e5	alignment: compiler 4, luajit 1
+V	D2QServerHacklistEntryStrc	2115221ac75f15e5	ok
 V	D2QServerIpConnCountEntryStrc	013fa5bbec95d257	ok
-V	D2QServerIpRateEntryStrc	bc071c9a424e6438	alignment: compiler 4, luajit 1
+V	D2QServerIpRateEntryStrc	bc071c9a424e6438	ok
 V	D2QServerModePacketNodeStrc	10f71eaaf9f7d3da	ok
 V	D2QServerStrc	5501b7b4fed958b9	ok
 V	D2QServerTokenFilterEntryStrc	cb47d38ac5bc5710	ok
@@ -2752,7 +2752,7 @@ V	D2SkillsPerClassStrc	af6f1a00a81582a0	ok
 V	D2SkillsTxt	37be83277fe0bad2	member field_0x229: offset compiler 553, luajit 552
 V	D2SmackerContextStrc	cbda4c4467b0d82e	ok
 V	D2SmackerGlideBufferStrc	89c8a9eea03028a9	ok
-V	D2SockaddrInStrc	6268b006a20a9d88	alignment: compiler 4, luajit 1
+V	D2SockaddrInStrc	6268b006a20a9d88	ok
 V	D2SocketOffsetStrc	a6a0d2bf556ecd67	ok
 V	D2SoundChannelNodeStrc	99d96895ec0dd051	ok
 V	D2SoundChannelStrc	1d23db7a860e168d	ok

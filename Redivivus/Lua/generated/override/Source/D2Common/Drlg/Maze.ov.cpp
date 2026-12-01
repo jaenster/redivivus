@@ -52,7 +52,7 @@ namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5415 = &DRLGMAZE_Genera
 namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5416 = &DRLGMAZE_ResetMazeRecord; }
 
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGMAZE_IsPresetSingleFile", ::D2Common::Drlg::d2lua_ov_5371, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5372, "nnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5372, "npnp");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_SetRoomPresetDirect", ::D2Common::Drlg::Maze::d2lua_ov_5373, "ppnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::Maze::d2lua_ov_5374, "ppn");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5375, "ppnnnn");
@@ -100,7 +100,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ResetMazeRecord", ::D2Common::Drlg::
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5371, "D2Common.Drlg.DRLGMAZE_IsPresetSingleFile", ::D2Common::Drlg::d2lua_ov_5371, 6, "np", "D2DrlgLevelStrc"),
-    D2LUA_OV(5372, "D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5372, 6, "nnpp", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5372, "D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5372, 6, "npnp", "D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5373, "D2Common.Drlg.Maze.DRLGMAZE_SetRoomPresetDirect", ::D2Common::Drlg::Maze::d2lua_ov_5373, 6, "ppnnn", "D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5374, "D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::Maze::d2lua_ov_5374, 6, "ppn", "D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5375, "D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5375, 6, "ppnnnn", "D2RoomExStrc|D2DrlgLevelStrc"),
