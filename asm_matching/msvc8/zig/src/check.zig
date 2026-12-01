@@ -142,10 +142,12 @@ fn judge(x: *context.Context, rows: []const audit.MapRow, pats: []const []const 
             j.notes = msg;
         } else {
             const m = x.model.getPtr(r.s) orelse return error.KeyError;
-            const res = try compare.compare(try viewer.ourView(f.?, syms), try viewer.refViewSpan(r.s, m.f.end, &x.model));
+            var res = try compare.compare(try viewer.ourView(f.?, syms), try viewer.refViewSpan(r.s, m.f.end, &x.model));
+            compare.withTables(&res, try compare.ourTables(f.?), try compare.refTables(&x.model, r.s, m.f.end));
             var notes: std.ArrayList(u8) = .empty;
             if (res.ref_diffs > 0) try notes.print(gpa, "{d} refs differ", .{res.ref_diffs});
             if (res.unverified > 0) try notes.print(gpa, "{s}{d} refs unverified", .{ if (notes.items.len > 0) "; " else "", res.unverified });
+            if (res.table_diffs > 0) try notes.print(gpa, "{s}{d} table entries differ", .{ if (notes.items.len > 0) "; " else "", res.table_diffs });
             j = .{ .status = res.status, .sim = res.similarity, .ri = res.ref_insns, .oi = res.our_insns, .bd = res.byte_diffs, .notes = notes.items, .e = r.e, .name = r.name, .tu = r.tu, .method = r.method, .ident = res.ident_bytes, .operand = res.operand_bytes };
         }
         try out.put(gpa, r.s, j);

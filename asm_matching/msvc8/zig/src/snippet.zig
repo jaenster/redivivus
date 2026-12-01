@@ -207,12 +207,13 @@ pub fn main(args: []const []const u8) !void {
     const m = x.model.getPtr(start) orelse cli.exitMsg("KeyError: {d}", .{start});
     const ov = try viewer.ourView(f, &syms);
     const rv = try viewer.refViewSpan(start, m.f.end, &x.model);
-    const r = try compare.compare(ov, rv);
+    var r = try compare.compare(ov, rv);
+    compare.withTables(&r, try compare.ourTables(f), try compare.refTables(&x.model, start, m.f.end));
     try out.lat(f.f.name);
     try out.print("  vs original {x:0>8}\n", .{start});
     try out.print("status {s}  insns ours {d} / original {d}  byte diffs {d}  similarity ", .{ r.status, r.our_insns, r.ref_insns, r.byte_diffs });
     try util.fixed(&out.buf, "%.3f", r.similarity);
-    try out.print("  refs differ {d}, unverified {d}\n", .{ r.ref_diffs, r.unverified });
+    try out.print("  refs differ {d}, unverified {d}, table entries differ {d}\n", .{ r.ref_diffs, r.unverified, r.table_diffs });
     for (try compare.sideBySide(&viewer, ov, rv, 66)) |l| try out.latLine(l);
     try out.flush();
     std.process.exit(if (std.mem.eql(u8, r.status, "MATCH")) 0 else 2);

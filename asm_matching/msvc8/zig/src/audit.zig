@@ -539,7 +539,8 @@ pub fn main(args: []const []const u8) !void {
             try statuses.add("QUARANTINE", 1);
             continue;
         }
-        const res = try compare.compare(try viewer.ourView(f.?, &syms), try viewer.refViewSpan(r.s, r.e, &model));
+        var res = try compare.compare(try viewer.ourView(f.?, &syms), try viewer.refViewSpan(r.s, r.e, &model));
+        compare.withTables(&res, try compare.ourTables(f.?), try compare.refTables(&model, r.s, r.e));
         for (res.wiring) |w| {
             const g = try wiring.getOrPut(gpa, w.sym);
             if (!g.found_existing) g.value_ptr.* = .{};
@@ -548,6 +549,7 @@ pub fn main(args: []const []const u8) !void {
         var notes: std.ArrayList(u8) = .empty;
         if (res.ref_diffs > 0) try notes.print(gpa, "{d} refs differ", .{res.ref_diffs});
         if (res.unverified > 0) try notes.print(gpa, "{s}{d} refs unverified", .{ if (notes.items.len > 0) "; " else "", res.unverified });
+        if (res.table_diffs > 0) try notes.print(gpa, "{s}{d} table entries differ", .{ if (notes.items.len > 0) "; " else "", res.table_diffs });
         try out.append(gpa, .{ .s = r.s, .e = r.e, .name = r.name, .tu = r.tu, .method = r.method, .ref_insns = res.ref_insns, .our_insns = res.our_insns, .byte_diffs = res.byte_diffs, .similarity = res.similarity, .status = res.status, .notes = notes.items, .ident = res.ident_bytes, .operand = res.operand_bytes });
         try statuses.add(if (std.mem.startsWith(u8, res.status, "OUR")) "OUR+-N" else res.status, 1);
     }

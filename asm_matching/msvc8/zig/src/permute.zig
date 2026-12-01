@@ -331,7 +331,8 @@ pub const Judge = struct {
                 } else {
                     e.ov = try j.viewer.ourView(e.f.?, &j.syms);
                     e.rv = try j.viewer.refViewSpan(r.s, r.e, &j.model);
-                    const res = try compare.compare(e.ov, e.rv);
+                    var res = try compare.compare(e.ov, e.rv);
+                    compare.withTables(&res, try compare.ourTables(e.f.?), try compare.refTables(&j.model, r.s, r.e));
                     e.res = res;
                     e.status = res.status;
                     e.sim = res.similarity;

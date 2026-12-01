@@ -408,6 +408,7 @@ pub const Result = struct {
     similarity: f64 = 0,
     ref_diffs: usize = 0,
     unverified: usize = 0,
+    table_diffs: usize = 0, // switch table entries that differ (withTables)
     ident_bytes: usize = 0, // original's bytes in instructions identical to an aligned one of ours
     operand_bytes: usize = 0, // ... aligned with one of the same mnemonic, other operands
     wiring: []Wire = &.{}, // (our data symbol, original address it implies) at aligned positions
@@ -502,6 +503,139 @@ pub fn compare(ours_v: []const NInsn, ref: []const NInsn) !Result {
     return r;
 }
 
+/// A function's switch tables, as offsets from its start: a jump table by the target each
+/// entry names (both sides relocate the entries, so the bytes alone say nothing), a byte index
+/// table by its bytes.
+pub const Tables = struct {
+    jumps: []const JumpTable = &.{},
+    index: []const IndexBytes = &.{},
+};
+pub const JumpTable = struct { off: u32, targets: []const u32 };
+pub const IndexBytes = struct { off: u32, bytes: []const u8 };
+
+const TableSink = struct {
+    jumps: std.ArrayList(JumpTable) = .empty,
+    index: std.ArrayList(IndexBytes) = .empty,
+
+    fn add(t: *TableSink, f: *const dec.Function, origin: u32) !void {
+        for (f.tables.items) |tb| {
+            const off = tb.addr -% origin;
+            for (t.jumps.items) |h| {
+                if (h.off == off) break;
+            } else {
+                const ts = try gpa.alloc(u32, tb.targets.len);
+                for (tb.targets, 0..) |x, k| ts[k] = x -% origin;
+                try t.jumps.append(gpa, .{ .off = off, .targets = ts });
+            }
+        }
+        for (f.index_tables.items) |ix| {
+            const off = ix.addr -% origin;
+            for (t.index.items) |h| {
+                if (h.off == off) break;
+            } else try t.index.append(gpa, .{ .off = off, .bytes = ix.bytes });
+        }
+    }
+
+    fn done(t: *TableSink) Tables {
+        std.mem.sort(JumpTable, t.jumps.items, {}, struct {
+            fn lt(_: void, a: JumpTable, b: JumpTable) bool {
+                return a.off < b.off;
+            }
+        }.lt);
+        std.mem.sort(IndexBytes, t.index.items, {}, struct {
+            fn lt(_: void, a: IndexBytes, b: IndexBytes) bool {
+                return a.off < b.off;
+            }
+        }.lt);
+        return .{ .jumps = t.jumps.items, .index = t.index.items };
+    }
+};
+
+/// Our function's tables (its object decodes from offset 0).
+pub fn ourTables(of: *const ours.OurFunc) !Tables {
+    var t = TableSink{};
+    try t.add(&of.f.decoded, 0);
+    return t.done();
+}
+
+/// The original's tables over [start, end), as refViewSpan reads it.
+pub fn refTables(model: *const Model, start: u32, end: u32) !Tables {
+    const pieces = (try spanPieces(model, start, end)) orelse return error.NotARun;
+    var t = TableSink{};
+    for (pieces) |p| try t.add(&model.getPtr(p).?.f, start);
+    return t.done();
+}
+
+/// Table entries that differ, paired in address order: an entry naming another target, an
+/// index byte that differs, a table at another offset, and every entry only one side has.
+pub fn tableDiffs(a: Tables, b: Tables) usize {
+    var n: usize = 0;
+    const nj = @min(a.jumps.len, b.jumps.len);
+    for (a.jumps[0..nj], b.jumps[0..nj]) |x, y| {
+        if (x.off != y.off) n += 1;
+        const m = @min(x.targets.len, y.targets.len);
+        for (x.targets[0..m], y.targets[0..m]) |p, q| if (p != q) {
+            n += 1;
+        };
+        n += @max(x.targets.len, y.targets.len) - m;
+    }
+    for (a.jumps[nj..]) |x| n += @max(1, x.targets.len);
+    for (b.jumps[nj..]) |y| n += @max(1, y.targets.len);
+    const ni = @min(a.index.len, b.index.len);
+    for (a.index[0..ni], b.index[0..ni]) |x, y| {
+        if (x.off != y.off) n += 1;
+        const m = @min(x.bytes.len, y.bytes.len);
+        for (x.bytes[0..m], y.bytes[0..m]) |p, q| if (p != q) {
+            n += 1;
+        };
+        n += @max(x.bytes.len, y.bytes.len) - m;
+    }
+    for (a.index[ni..]) |x| n += @max(1, x.bytes.len);
+    for (b.index[ni..]) |y| n += @max(1, y.bytes.len);
+    return n;
+}
+
+/// The tables side by side, as offsets: per table, ' ' when both sides agree, '|' when not.
+pub fn tableLines(a: Tables, b: Tables) ![][]const u8 {
+    var out: std.ArrayList([]const u8) = .empty;
+    for (0..@max(a.jumps.len, b.jumps.len)) |k| {
+        var line: std.ArrayList(u8) = .empty;
+        const x: ?JumpTable = if (k < a.jumps.len) a.jumps[k] else null;
+        const y: ?JumpTable = if (k < b.jumps.len) b.jumps[k] else null;
+        const same = x != null and y != null and tableDiffs(.{ .jumps = &.{x.?} }, .{ .jumps = &.{y.?} }) == 0;
+        try line.print(gpa, "{c} jump table", .{@as(u8, if (same) ' ' else '|')});
+        inline for (.{ "ours", "original" }, .{ x, y }) |side, t| {
+            try line.print(gpa, "  {s}", .{side});
+            if (t) |tt| {
+                try line.print(gpa, " $+0x{x} [", .{tt.off});
+                for (tt.targets, 0..) |v, i| try line.print(gpa, "{s}0x{x}", .{ if (i > 0) " " else "", v });
+                try line.append(gpa, ']');
+            } else try line.appendSlice(gpa, " -");
+        }
+        try out.append(gpa, line.items);
+    }
+    for (0..@max(a.index.len, b.index.len)) |k| {
+        var line: std.ArrayList(u8) = .empty;
+        const x: ?IndexBytes = if (k < a.index.len) a.index[k] else null;
+        const y: ?IndexBytes = if (k < b.index.len) b.index[k] else null;
+        const same = x != null and y != null and tableDiffs(.{ .index = &.{x.?} }, .{ .index = &.{y.?} }) == 0;
+        try line.print(gpa, "{c} index table", .{@as(u8, if (same) ' ' else '|')});
+        inline for (.{ "ours", "original" }, .{ x, y }) |side, t| {
+            try line.print(gpa, "  {s}", .{side});
+            if (t) |tt| try line.print(gpa, " $+0x{x} [{x}]", .{ tt.off, tt.bytes }) else try line.appendSlice(gpa, " -");
+        }
+        try out.append(gpa, line.items);
+    }
+    return out.items;
+}
+
+/// Puts the tables into the verdict: instructions that MATCH with a table entry that differs
+/// are REF_DIFF (the entries are references, into the function itself).
+pub fn withTables(r: *Result, ours_t: Tables, ref_t: Tables) void {
+    r.table_diffs = tableDiffs(ours_t, ref_t);
+    if (r.table_diffs > 0 and std.mem.eql(u8, r.status, "MATCH")) r.status = "REF_DIFF";
+}
+
 /// compare.side_by_side: lines of a diff of the two listings, aligned on the neutral keys
 /// (Viewer.with_text). Marker: ' ' same bytes and every comparable reference agrees; '!' same
 /// bytes, a reference names something else; '~' same instruction, other bytes; '|' different
@@ -565,4 +699,21 @@ pub fn differingLines(ours_v: []const NInsn, ref: []const NInsn) ![]u32 {
         }
     }
     return lines.items;
+}
+
+// 0064eba0 RemoveCollision_Width: the same instruction bytes, but case 0 jumps to case 1's
+// block where the original's returns. The entries are compared as targets, not skipped.
+test "jump tables compare by the targets their entries name" {
+    const ours_t = Tables{ .jumps = &.{.{ .off = 0x5c, .targets = &.{ 0x1a, 0x1a, 0x2e, 0x45 } }} };
+    const ref_t = Tables{ .jumps = &.{.{ .off = 0x5c, .targets = &.{ 0x55, 0x1a, 0x2e, 0x45 } }} };
+    try std.testing.expectEqual(@as(usize, 1), tableDiffs(ours_t, ref_t));
+    try std.testing.expectEqual(@as(usize, 0), tableDiffs(ref_t, ref_t));
+    var r = Result{ .status = "MATCH" };
+    withTables(&r, ours_t, ref_t);
+    try std.testing.expectEqualStrings("REF_DIFF", r.status);
+    // A table only one side has counts every entry.
+    try std.testing.expectEqual(@as(usize, 4), tableDiffs(.{}, ref_t));
+    const idx_a = Tables{ .index = &.{.{ .off = 0x60, .bytes = &.{ 0, 1, 2 } }} };
+    const idx_b = Tables{ .index = &.{.{ .off = 0x60, .bytes = &.{ 0, 2, 2, 3 } }} };
+    try std.testing.expectEqual(@as(usize, 2), tableDiffs(idx_a, idx_b));
 }
