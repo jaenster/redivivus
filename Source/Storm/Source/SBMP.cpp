@@ -553,49 +553,20 @@ static void __fastcall SBMP_Output(D2GifLzwEncoderStrc * pState, uint8_t * * ppO
 
 // @blizzard CompressPcxRow (SBMP.CPP)
 static void __fastcall SBMP_CompressPcxRow(int count, uint8_t * * ppInput, uint8_t * * ppOutput) {
-    int nRunLen;
-    uint8_t byRunValue;
     do {
-      uint8_t* pbCursor;
-      byRunValue = **ppInput;
-      pbCursor = *ppInput + 1;
-      nRunLen = 1;
+      uint8_t byRunValue = *(*ppInput)++;
+      int nRunLen = 1;
       count--;
-      *ppInput = pbCursor;
-      if (!count) {
-        if (byRunValue >= 0xc0) {
-          **ppOutput = (uint8_t)nRunLen | 0xc0;
-          (*ppOutput)++;
-        }
-      } else {
-        do {
-          if (byRunValue != *pbCursor || nRunLen >= 0x3f) {
-            break;
-          }
-
-          count--;
-          pbCursor++;
-          nRunLen++;
-          *ppInput = pbCursor;
-        } while (count);
-
-        if (nRunLen <= 1) {
-          if (byRunValue >= 0xc0) {
-            **ppOutput = (uint8_t)nRunLen | 0xc0;
-            (*ppOutput)++;
-          }
-        } else {
-          **ppOutput = (uint8_t)nRunLen | 0xc0;
-          (*ppOutput)++;
-        }
+      while (count && byRunValue == **ppInput && nRunLen < 0x3f) {
+        count--;
+        (*ppInput)++;
+        nRunLen++;
       }
-
-      **ppOutput = byRunValue;
-      (*ppOutput)++;
-      if (!count) {
-        return;
+      if (nRunLen > 1 || byRunValue >= 0xc0) {
+        *(*ppOutput)++ = (uint8_t)(nRunLen | 0xc0);
       }
-    } while (true);
+      *(*ppOutput)++ = byRunValue;
+    } while (count);
 }
 
 // Write bitmap data to PCX format file with RLE compression and palette
@@ -658,156 +629,103 @@ int __fastcall SBMP_EncodePcx256File(int nWidth, int nHeight, HANDLE hFile, uint
 }
 
 // @blizzard UncompressPcxImage (SBMP.CPP)
-static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int srcSize, uint8_t * src, uint32_t width, uint32_t stride, int nPlanes) {
-    uint32_t nColIdx;
-    int nDstOff;
-    int nRowBytes;
-    uint32_t _Size;
-    int nDstRemaining;
-    uint32_t nRLECount;
-    uint8_t byRunValue;
-    unsigned char* pSrc;
+static void __fastcall SBMP_UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t dstSize, uint32_t srcSize, uint32_t width, uint32_t stride, int nPlanes) {
     uint8_t* pDstEnd = dst + dstSize;
-    uint8_t* pSrcPos = src + srcSize;
-    int nDstOffEnd = width * nPlanes;
-    uint32_t nRunLen = 0;
+    uint8_t* pSrcEnd = src + srcSize;
+    int nRowBytes = width * nPlanes;
+    uint32_t nColumn = 0;
     int nPlaneIdx = nPlanes - 1;
-    uint8_t* pDstRow = src;
-    uint8_t* pSrcEnd = dst;
-    do {
-      uint8_t byVal;
-      if (pSrcEnd >= pDstEnd || pDstRow >= pSrcPos) {
-        return;
-      }
 
-      byVal = *pDstRow;
-      pSrc = pDstRow + 1;
-      if (byVal >= 0xc0) {
-        nRLECount = byVal & 0x3f;
-        if ((byVal & 0x3f) >= (uint32_t)((intptr_t)pDstEnd - (intptr_t)dst)) {
-          nRLECount = (uint32_t)(pDstEnd - dst);
+    while (dst + nColumn < pDstEnd && src < pSrcEnd) {
+      uint8_t byToken = *src++;
+      if (byToken >= 0xc0) {
+        uint32_t nCount = byToken & 0x3f;
+        if (nCount >= (uint32_t)(pDstEnd - dst)) {
+          nCount = (uint32_t)(pDstEnd - dst);
         }
 
-        byRunValue = *(uint8_t*)pSrc;
-        pSrc = pDstRow + 2;
-        nDstRemaining = (int)(pDstEnd - dst);
+        byToken = *src++;
         do {
-          if (nRunLen >= width) {
-            nColIdx = stride - nRunLen;
-            if (nRLECount < stride - nRunLen) {
-              nColIdx = nRLECount;
-            }
-
-            nRunLen += nColIdx;
-            if (nRunLen >= stride) {
-              nRunLen -= stride;
-              nPlaneIdx--;
-              if (nPlaneIdx < 0) {
-                dst += nDstOffEnd;
-                nDstRemaining += -nDstOffEnd;
+          if (nColumn >= width) {
+            uint32_t nSkip = nCount < stride - nColumn ? nCount : stride - nColumn;
+            nColumn += nSkip;
+            if (nColumn >= stride) {
+              nColumn -= stride;
+              if (--nPlaneIdx < 0) {
+                dst += nRowBytes;
                 nPlaneIdx = nPlanes - 1;
               }
             }
 
-            nRLECount -= nColIdx;
-            if (!nRLECount) {
+            nCount -= nSkip;
+            if (!nCount) {
               break;
             }
           }
 
-          _Size = nRLECount;
-          if (nRLECount >= width - nRunLen) {
-            _Size = width - nRunLen;
-          }
-
+          int nRun = nCount < width - nColumn ? nCount : width - nColumn;
           switch (nPlanes) {
             case 1:
-              {
-                memset(dst + nRunLen, (uint32_t)byRunValue, _Size);
-                break;
+              memset(dst + nColumn, byToken, nRun);
+              break;
+            case 3: {
+              int nOffset = nColumn * 3 + nPlaneIdx;
+              int nEnd = nOffset + (pDstEnd - dst < nRun * 3 ? pDstEnd - dst : nRun * 3);
+              for (; nOffset < nEnd; nOffset += 3) {
+                dst[nOffset] = byToken;
               }
-            case 3:
-              {
-                nDstOff = nPlaneIdx + nRunLen * 3;
-                nRowBytes = _Size * 3;
-                if (nDstRemaining < (int)(_Size * 3)) {
-                  nRowBytes = nDstRemaining;
-                }
-
-                nRowBytes += nDstOff;
-                for (; nDstOff < nRowBytes; nDstOff += 3) {
-                  dst[nDstOff] = byRunValue;
-                }
-
-                break;
+              break;
+            }
+            default: {
+              int nOffset = nColumn * nPlanes + nPlaneIdx;
+              int nEnd = nOffset + (pDstEnd - dst < nRun * nPlanes ? pDstEnd - dst : nRun * nPlanes);
+              for (; nOffset < nEnd; nOffset += nPlanes) {
+                dst[nOffset] = byToken;
               }
-            default:
-              {
-                nDstOff = nRunLen * nPlanes + nPlaneIdx;
-                nRowBytes = _Size * nPlanes;
-                if (nDstRemaining < (int)(_Size * nPlanes)) {
-                  nRowBytes = nDstRemaining;
-                }
-
-                nRowBytes += nDstOff;
-                for (; nDstOff < nRowBytes; nDstOff += nPlanes) {
-                  dst[nDstOff] = byRunValue;
-                }
-              }
+              break;
+            }
           }
 
-          nRunLen += _Size;
-          if (nRunLen >= stride) {
-            nRunLen -= stride;
-            nPlaneIdx--;
-            if (nPlaneIdx < 0) {
-              dst += nDstOffEnd;
-              nDstRemaining += -nDstOffEnd;
+          nColumn += nRun;
+          if (nColumn >= stride) {
+            nColumn -= stride;
+            if (--nPlaneIdx < 0) {
+              dst += nRowBytes;
               nPlaneIdx = nPlanes - 1;
             }
           }
 
-          nRLECount -= _Size;
-        } while (nRLECount);
+          nCount -= nRun;
+        } while (nCount > 0);
       } else {
-        if (nRunLen < width) {
+        if (nColumn < width) {
           switch (nPlanes) {
             case 1:
-              {
-                dst[nRunLen] = byVal;
-                break;
-              }
+              dst[nColumn] = byToken;
+              break;
             case 3:
-              {
-                if (dst + (nPlaneIdx + nRunLen * 3) < pDstEnd) {
-                  dst[nPlaneIdx + nRunLen * 3] = byVal;
-                }
-
-                break;
+              if (dst + (nColumn * 3 + nPlaneIdx) < pDstEnd) {
+                dst[nColumn * 3 + nPlaneIdx] = byToken;
               }
+              break;
             default:
-              {
-                if (dst + (nRunLen * nPlanes + nPlaneIdx) < pDstEnd) {
-                  dst[nRunLen * nPlanes + nPlaneIdx] = byVal;
-                }
+              if (dst + (nColumn * nPlanes + nPlaneIdx) < pDstEnd) {
+                dst[nColumn * nPlanes + nPlaneIdx] = byToken;
               }
+              break;
           }
         }
 
-        nRunLen++;
-        if (nRunLen >= stride) {
-          nRunLen -= stride;
-          nPlaneIdx--;
-          if (nPlaneIdx < 0) {
-            dst += nDstOffEnd;
+        nColumn++;
+        if (nColumn >= stride) {
+          nColumn -= stride;
+          if (--nPlaneIdx < 0) {
+            dst += nRowBytes;
             nPlaneIdx = nPlanes - 1;
           }
         }
       }
-
-      pSrcEnd = dst + nRunLen;
-      pDstRow = (uint8_t*)pSrc;
-    } while (true);
+    }
 }
 
 // @blizzard FindExtension (SBMP.CPP)
@@ -1147,61 +1065,44 @@ static int __thiscall SBMP_EncodeGif256File(int width, void * hFile, uint8_t * p
 }
 
 // @blizzard DecodePcxFile (SBMP.CPP)
-static int __fastcall SBMP_DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * pixels, int * pHeight, uint8_t * palette, int nPixelBufferSize, uint32_t * pWidth, int * pBpp) {
-    DWORD dwFileSize;
-    uint8_t* src;
-    uint8_t* pSrcPalEntry;
-    uint8_t* pDstPalEntry;
-    uint32_t nSize;
-    uint8_t abPalette[768];
+static int __fastcall SBMP_DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * palette, uint8_t * pixels, uint32_t nPixelBufferSize, uint32_t * pWidth, int * pHeight, int * pBpp) {
     D2PcxHeaderStrc sPcxHeader;
-    bool bReadPalette;
-    int iResult = SFile::SFileReadFile(hFile, &sPcxHeader, 0x80, nullptr, (LPOVERLAPPED)0x0);
-    if (!iResult) {
+    if (!SFile::SFileReadFile(hFile, &sPcxHeader, sizeof(sPcxHeader), nullptr, nullptr)) {
       return 0;
     }
 
-    iResult = (uint32_t)sPcxHeader.byPlanes * (uint32_t)sPcxHeader.byBitsPerPixel;
-    uint32_t width = (uint32_t)sPcxHeader.wXMax - (uint32_t)sPcxHeader.wXMin + 1;
+    uint32_t width = sPcxHeader.wXMax - sPcxHeader.wXMin + 1;
+    int nHeight = sPcxHeader.wYMax - sPcxHeader.wYMin + 1;
+    int nBpp = sPcxHeader.byBitsPerPixel * sPcxHeader.byPlanes;
     if (pWidth) {
       *pWidth = width;
     }
     if (pHeight) {
-      *pHeight = (uint32_t)sPcxHeader.wYMax - (uint32_t)sPcxHeader.wYMin + 1;
+      *pHeight = nHeight;
     }
     if (pBpp) {
-      *pBpp = iResult;
+      *pBpp = nBpp;
     }
-    if (!palette || (bReadPalette = true , iResult != 8)) {
-      bReadPalette = false;
-    }
-    if (pixels) {
-      DWORD dwCurPos;
-      dwCurPos = SFile::SFileGetFileSize(hFile, (LPDWORD)0x0);
-      dwFileSize = SFile::SFileSetFilePointer(hFile, 0, nullptr, 1);
-      nSize = dwCurPos - (iResult == 8 ? 0x300 : 0) - dwFileSize;
-      src = (uint8_t*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SBMP.CPP", 0x46b, 0);
-      SFile::SFileReadFile(hFile, src, nSize, nullptr, (LPOVERLAPPED)0x0);
-      SBMP_UncompressPcxImage(nPixelBufferSize, pixels, nSize - (iResult == 8), src, width, (uint32_t)sPcxHeader.wBytesPerLine, (uint32_t)sPcxHeader.byPlanes);
-      SMem::SMemFree(src, ".\\SOURCE\\SBMP.CPP", 0x474, 0);
-    } else {
-      if (!bReadPalette) {
-        return 1;
-      }
 
-      SFile::SFileSetFilePointer(hFile, -0x300, nullptr, 2);
+    BOOL bReadPalette = palette && nBpp == 8;
+    if (pixels) {
+      uint32_t nSize = SFile::SFileGetFileSize(hFile, nullptr) - (nBpp == 8 ? 0x300 : 0) - SFile::SFileSetFilePointer(hFile, 0, nullptr, FILE_CURRENT);
+      uint8_t* src = (uint8_t*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SBMP.CPP", 0x46b, 0);
+      SFile::SFileReadFile(hFile, src, nSize, nullptr, nullptr);
+      SBMP_UncompressPcxImage(pixels, src, nPixelBufferSize, nSize - (nBpp == 8 ? 1 : 0), width, sPcxHeader.wBytesPerLine, sPcxHeader.byPlanes);
+      SMem::SMemFree(src, ".\\SOURCE\\SBMP.CPP", 0x474, 0);
+    } else if (bReadPalette) {
+      SFile::SFileSetFilePointer(hFile, -0x300, nullptr, FILE_END);
     }
+
     if (bReadPalette) {
-      SFile::SFileReadFile(hFile, abPalette, 0x300, nullptr, (LPOVERLAPPED)0x0);
-      pDstPalEntry = abPalette + 1;
-      pSrcPalEntry = palette + 2;
-      for (iResult = 0; iResult < 0x100; iResult++) {
-        pSrcPalEntry[-2] = pDstPalEntry[-1];
-        pSrcPalEntry[-1] = *pDstPalEntry;
-        *pSrcPalEntry = pDstPalEntry[1];
-        pSrcPalEntry[1] = '\0';
-        pDstPalEntry += sizeof(D2SBmpRgbTripleStrc);
-        pSrcPalEntry += sizeof(PALETTEENTRY);
+      D2SBmpRgbTripleStrc aColors[256];
+      SFile::SFileReadFile(hFile, aColors, sizeof(aColors), nullptr, nullptr);
+      for (int i = 0; i < 256; i++) {
+        palette[i * 4 + 0] = aColors[i].byRed;
+        palette[i * 4 + 1] = aColors[i].byGreen;
+        palette[i * 4 + 2] = aColors[i].byBlue;
+        palette[i * 4 + 3] = 0;
       }
     }
 
@@ -1229,7 +1130,7 @@ static int __thiscall SBMP_DecodePcxMem(uint32_t * pWidth, D2PcxHeaderStrc * gif
         dstSize_00 = dstSize;
       }
 
-      SBMP_UncompressPcxImage(dstSize_00, pixels, dataSize - (nBpp == 8 ? 0x301 : 0) - 0x80, &gifData[1].byManufacturer, width, (uint32_t)gifData->wBytesPerLine, (uint32_t)gifData->byPlanes);
+      SBMP_UncompressPcxImage(pixels, &gifData[1].byManufacturer, dstSize_00, dataSize - (nBpp == 8 ? 0x301 : 0) - 0x80, width, (uint32_t)gifData->wBytesPerLine, (uint32_t)gifData->byPlanes);
     }
     if (!(palette && nBpp == 8)) {
       return 1;
@@ -1347,7 +1248,7 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
             }
           case 2:
             {
-              iReadResult = SBMP_DecodePcxFile((D2MPQFileStrc*)pszPath, (uint8_t*)pPixels, (int*)pnHeight, (uint8_t*)pPalette, iReadResult, pnWidth, (int*)pnBpp);
+              iReadResult = SBMP_DecodePcxFile((D2MPQFileStrc*)pszPath, (uint8_t*)pPalette, (uint8_t*)pPixels, iReadResult, pnWidth, (int*)pnHeight, (int*)pnBpp);
               SFile::SFileCloseFile((D2MPQFileStrc*)pszPath);
               return iReadResult;
             }
