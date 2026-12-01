@@ -76,14 +76,13 @@ struct D2CrashDumpRecordStrc {
 #endif // D2_MODULE_Fog
 #ifndef D2_DEFINED_D2CrashDumpRequestStrc
 #define D2_DEFINED_D2CrashDumpRequestStrc
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CrashDumpRequestStrc {
+struct D2CrashDumpRequestStrc {
     /* 0x00 */ HANDLE hFile;
     /* 0x04 */ struct _EXCEPTION_POINTERS * pExceptionPointers;
     /* 0x08 */ DWORD dwThreadId;
     /* 0x0C */ char * szComment;
-    /* 0x10 */ uint8_t bSuccess;
-    /* 0x11 */ uint8_t field_0x11[3];
-}; __pragma(pack(pop)) D2_PACKED_END
+    /* 0x10 */ bool bSuccess;
+};
 
 #endif // D2_DEFINED_D2CrashDumpRequestStrc
 #ifndef D2_DEFINED_D2CrashFrameStrc
@@ -201,7 +200,12 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct FPO_DATA_WORD {
     /* 0x04 */ DWORD cbProcSize;
     /* 0x08 */ DWORD cdwLocals;
     /* 0x0C */ WORD cdwParams;
-    /* 0x0E */ WORD wAttributes; // Bit-fields: cbProlog bits 0-7, cbRegs bits 8-10, fHasSEH bit 11, fUseBP bit 12, reserved bit 13, cbFrame bits 14-15 (0 FRAME_FPO, 3 FRAME_NONFPO)
+    /* 0x0E */ WORD cbProlog : 8;
+    /* 0x0E */ WORD cbRegs : 3;
+    /* 0x0E */ WORD fHasSEH : 1;
+    /* 0x0E */ WORD fUseBP : 1;
+    /* 0x0E */ WORD reserved : 1;
+    /* 0x0E */ WORD cbFrame : 2; // FRAME_FPO, FRAME_TRAP, FRAME_TSS, FRAME_NONFPO
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_Fog
@@ -484,8 +488,8 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
 BOOL __fastcall FILETOOLS_GetExecutableFolderPath(LPSTR lpFilename, DWORD nSize);
 // @sourcefile .\Src\Exceptions.cpp
 int __stdcall InitializeSymbolsWithRefcount();
-BOOL __fastcall QuickStackWalkWithSymbols(char * szSearchPath, HANDLE hProcess, CONTEXT * pContext);
-void __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext);
+BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext);
+BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext);
 void __fastcall WriteCrashDump(uint32_t dwHeader0, uint32_t dwHeader1, uint32_t dwRecordType, int32_t nDwordCount, void * pData);
 void HandleExceptionWithStackDump(uint32_t dwUnused, struct _EXCEPTION_POINTERS * pExceptionPointers);
 BOOL __stdcall DEBUG_LoadStackCrawlDbgHelp();

@@ -14589,7 +14589,7 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "FindSymbolFile": EngineFunction<(this: void, pfnFindCallback: P<T, "void"> | undefined, szSearchPath: P<T, "char"> | undefined, szFileName: P<T, "char"> | undefined, nId: P<T, "void"> | undefined, dwTimestamp: number, nThree: number, dwFlags: number, szFoundFile: P<T, "char"> | undefined, pUserContext: P<T, "void"> | undefined) => number>;
     readonly "FormatAddressDebugString": EngineFunction<(this: void, pAddrInfo: P<T, "D2CrashFrameStrc"> | undefined, pSymInfo: P<T, "D2FogAddressInfoStrc"> | undefined, szOutput: P<T, "char"> | undefined) => void>;
     readonly "FormatModuleDebugString": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pModule: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => void>;
-    readonly "FullStackWalkWithAnnotations": EngineFunction<(this: void, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => void>;
+    readonly "FullStackWalkWithAnnotations": EngineFunction<(this: void, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
     readonly "GetLogicalAddress": EngineFunction<(this: void, pAddress: P<T, "void"> | undefined, szModulePath: P<T, "char"> | undefined, pnSectionIndex: P<T, "int"> | undefined, ppSectionOffset: P<T, "uint32_t"> | undefined, nBufferSize: number) => void>;
     readonly "GetModuleInfoForAddress": EngineFunction<(this: void, dwQueryAddr: number, pdwModuleBase: P<T, "uintptr_t"> | undefined, szModuleName: P<T, "char"> | undefined) => boolean>;
     readonly "GetSourceLineForAddress": EngineFunction<(this: void, dwQueryAddr: number, szFileName: P<T, "char"> | undefined, pdwLineNumber: P<T, "uint32_t"> | undefined) => boolean>;
@@ -14603,7 +14603,7 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "LoadModuleSymbols": EngineFunction<(this: void, hFile: P<T, "HANDLE"> | undefined, szImageName: P<T, "char"> | undefined, szModuleName: P<T, "char"> | undefined, dwBaseOfDll: number, dwSizeOfDll: number, dwBaseHigh: number) => number>;
     readonly "LoadPreviousCrashDump": EngineFunction<(this: void, pOutBuffer: P<T, "uint8_t"> | undefined, pnBufferSize: P<T, "int"> | undefined) => number>;
     readonly "LoadSymbolsForAllModules": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, dwProcessId: number) => P<T, "D2FogModuleNodeStrc"> | undefined>;
-    readonly "QuickStackWalkWithSymbols": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined, hProcess: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
+    readonly "QuickStackWalkWithSymbols": EngineFunction<(this: void, szLogPrefix: P<T, "char"> | undefined, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
     readonly "SKILLSTXT_ZeroOutFields": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => P<T, "D2SkillsTxt"> | undefined>;
     readonly "SetSymbolSearchPath": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined) => void>;
     readonly "ShutdownDebugSubsystem": EngineFunction<(this: void) => void>;

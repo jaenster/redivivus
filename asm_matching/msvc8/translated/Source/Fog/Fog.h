@@ -157,7 +157,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CrashDumpRequestStrc {
     /* 0x04 */ struct _EXCEPTION_POINTERS * pExceptionPointers;
     /* 0x08 */ DWORD dwThreadId;
     /* 0x0C */ char * szComment;
-    /* 0x10 */ uint8_t bSuccess;
+    /* 0x10 */ bool bSuccess;
     /* 0x11 */ uint8_t field_0x11[3];
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2CrashDumpRequestStrc

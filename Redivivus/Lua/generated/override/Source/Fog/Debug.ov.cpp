@@ -271,7 +271,7 @@ D2LUA_OV_CHECK("Fog.Debug.CleanupSymbolsWithRefcount", ::Fog::Debug::d2lua_ov_13
 D2LUA_OV_CHECK("Fog.Debug.QuickStackWalkWithSymbols", ::Fog::Debug::d2lua_ov_13144, "nppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_13145, "vpp");
+D2LUA_OV_CHECK("Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_13145, "npp");
 #endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.WriteCrashDump", ::Fog::Debug::d2lua_ov_13146, "vnnnnp");
@@ -420,7 +420,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13144, "Fog.Debug.QuickStackWalkWithSymbols", ::Fog::Debug::d2lua_ov_13144, 6, "nppp", "char|HANDLE|CONTEXT"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13145, "Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_13145, 6, "vpp", "HANDLE|CONTEXT"),
+    D2LUA_OV(13145, "Fog.Debug.FullStackWalkWithAnnotations", ::Fog::Debug::d2lua_ov_13145, 6, "npp", "HANDLE|CONTEXT"),
 #endif
 #if defined(_WIN32)
     D2LUA_OV(13146, "Fog.Debug.WriteCrashDump", ::Fog::Debug::d2lua_ov_13146, 6, "vnnnnp", "void"),
