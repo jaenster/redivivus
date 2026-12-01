@@ -43,6 +43,7 @@ start	end	name	tu	symbol	method	detail
 004027c0	00402820	Fog::Debug::DEBUG_CrashDumpRequestThreadProc	Source/Fog/Debug	?DEBUG_CrashDumpRequestThreadProc@Debug@Fog@@YGKPAX@Z	sourcemap	sourcemap Debug.cpp.map
 00402820	0040297f	Fog::Debug::CrashDumpWriterThread	Source/Fog/Debug	?CrashDumpWriterThread@Debug@Fog@@YI_NPBDPADPAU_EXCEPTION_POINTERS@@K@Z	sourcemap	sourcemap Debug.cpp.map
 00402980	004029ef	Fog::Debug::InitializeDebugSubsystem	Source/Fog/Debug	?InitializeDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
+004029f0	00402a73	Fog::Debug::ShutdownDebugSubsystem	Source/Fog/Debug	?ShutdownDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
 00402a80	00402a8c	D2Client::GAME::Game::GAME_HasQueuedPrimaryClick_Unref_00402a80	Source/D2Client/Game/Game	?GAME_HasQueuedPrimaryClick_Unref_00402a80@Game@GAME@D2Client@@YGIXZ	sourcemap	sourcemap Game.cpp.map
 00402a90	00402ad6	Fog::Debug::DEBUG_GetDbgHelpModuleRange	Source/Fog/Debug	?DEBUG_GetDbgHelpModuleRange@Debug@Fog@@YG_NPAPAXPAK@Z	sourcemap	sourcemap Debug.cpp.map
 00402ae0	00402b4a	Fog::Debug::CleanupDebugSymbols	Source/Fog/Debug	?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map

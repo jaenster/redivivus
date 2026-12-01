@@ -534,6 +534,17 @@
       "dh": "79516405"
     },
     {
+      "name": "ShutdownDebugSubsystem",
+      "address": "004029f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004029f0"
+        }
+      ],
+      "namespace": "Fog::Debug"
+    },
+    {
       "name": "DEBUG_GetDbgHelpModuleRange",
       "address": "00402a90",
       "lines": [
