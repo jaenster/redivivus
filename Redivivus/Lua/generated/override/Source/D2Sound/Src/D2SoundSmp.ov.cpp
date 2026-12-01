@@ -132,7 +132,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12467, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12467, 4, "nnn", ""),
     D2LUA_OV(12468, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12468, 4, "nnnn", ""),
     D2LUA_OV(12469, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampAttenuation", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12469, 4, "nn", ""),
-    D2LUA_OV(12470, "D2Sound.Src.D2SoundSmp.SOUNDSMP_FindWavChunk", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12470, 4, "pppnp", "int|uint32_t|uint32_t|int"),
+    D2LUA_OV(12470, "D2Sound.Src.D2SoundSmp.SOUNDSMP_FindWavChunk", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12470, 4, "pppnp", "int|int|uint32_t|uint32_t"),
     D2LUA_OV(12471, "D2Sound.Src.D2SoundSmp.SOUNDSMP_InitWaveFormat", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12471, 4, "vpn", "WAVEFORMATEX"),
     D2LUA_OV(12472, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ParseWavHeader", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12472, 4, "pppp", "int|int|uint32_t|WAVEFORMATEX"),
     D2LUA_OV(12473, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CalculateVolumeAndPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12473, 4, "vppnnn", "uint32_t|uint32_t"),
