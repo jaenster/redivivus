@@ -745,13 +745,6 @@ set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/Src/TileProjects.cpp  # 006006b0, 1 run
     Source/D2CMP/Pallete.cpp  # 006008d0, 1 run
     Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 12 runs
-    Source/D2CMP/Src/stpl_CELLIST.cpp  # 00601b80, 17 runs
-    Source/D2CMP/Src/stpl_TCELENTRY.cpp  # 00601fa0, 6 runs
-    Source/D2CMP/Src/CelCmp/TCELENTRY.cpp  # 00602a40, 1 run
-    Source/D2CMP/Src/CelCmp/stpl_CELLIST.cpp  # 00602aa0, 5 runs
-    Source/D2CMP/Src/CelCmp/CELLIST.cpp  # 00602b20, 4 runs
-    Source/D2CMP/Src/CelCmp/stpl_TCELENTRY.cpp  # 00602bf0, 1 run
-    Source/D2CMP/Src/stpl_MappingEntryNode.cpp  # 00604070, 1 run
     Source/D2CMP/Dungeon/Dungeon.cpp  # 00604a40, 1 run
     Source/D2CMP/Draw.cpp  # 00604df0, 1 run
     Source/D2CMP/Src/FastCmp.cpp  # 00606a10, 1 run
