@@ -21,7 +21,7 @@ struct D2DrlgVertexStrc {
     /* 0x00 */ int nPosX;
     /* 0x04 */ int nPosY;
     /* 0x08 */ uint8_t nDirection;
-    /* 0x0C */ int dwFlags;
+    /* 0x0C */ uint32_t dwFlags;
     /* 0x10 */ struct D2DrlgVertexStrc * pNext;
 };
 
