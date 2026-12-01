@@ -810,7 +810,7 @@ uint32_t __fastcall STRTABLE_GetLanguageId(char * szText) {
 }
 
 // @sourcefile .\StrTable\strtable.cpp
-uint32_t __stdcall MISC_GetLanguageCode() {
+int32_t __stdcall MISC_GetLanguageCode() {
     // Static local variables (originally global data)
     static int gnLanguageCode; D2_STATIC_GUARD_BSS(gnLanguageCode, "D2Lang::StrTable::strtable::MISC_GetLanguageCode::gnLanguageCode");
     static uint8_t gbLanguageCodeCached; D2_STATIC_GUARD_BSS(gbLanguageCodeCached, "D2Lang::StrTable::strtable::MISC_GetLanguageCode::gbLanguageCodeCached");

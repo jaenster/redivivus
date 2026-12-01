@@ -571,38 +571,28 @@ int __fastcall Unreferenced_00526d00(uint16_t * pChar) {
 
 // 1.14d mac: 002b78f4
 BOOL __fastcall UNICODE_CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos) {
-    int nIsSpace;
     if (!nPos) {
       return 1;
     }
 
-    uint32_t nLangCode = StrTable::strtable::MISC_GetLanguageCode();
-    if (nLangCode == 6 || (int)nLangCode > 7 && (int)nLangCode <= 9) {
-      uint16_t WVar1;
-      WVar1 = pWszText[nPos];
-      if (WVar1 != L'\x2026' && WVar1 != L'\x3001' && WVar1 != L'\x3002' && WVar1 != L'\xff01' && WVar1 != L'\xff0c' && WVar1 != L'\xff0e' && WVar1 != L'\xff1f' && WVar1 != L'\xff61' && WVar1 != L'\xff64' && ((uint16_t)WVar1 < 0x61 || (uint16_t)WVar1 > 0x7a) && ((uint16_t)WVar1 < 0xff41 || (uint16_t)WVar1 > 0xff5a) && ((uint16_t)WVar1 < 0x41 || (uint16_t)WVar1 > 0x5a) && ((uint16_t)WVar1 < 0xff21 || (uint16_t)WVar1 > 0xff3a) && ((uint16_t)WVar1 < 0x30 || (uint16_t)WVar1 > 0x39)) {
-        if ((uint16_t)WVar1 < 0xff10) {
-          return 1;
-        }
-        if ((uint16_t)WVar1 > 0xff19) {
-          return 1;
-        }
+    const int32_t nLangCode = StrTable::strtable::MISC_GetLanguageCode();
+    if (nLangCode != 6 && (nLangCode <= 7 || nLangCode > 9)) {
+      if (pWszText[nPos] < 0x100 && isspace(pWszText[nPos])) {
+        return 0;
       }
-    } else {
-      if ((uint16_t)pWszText[nPos] < 0x100) {
-        nIsSpace = isspace((uint32_t)(uint16_t)pWszText[nPos]);
-        if (nIsSpace) {
-          return 0;
-        }
+      const uint16_t* pPrevChar = &pWszText[nPos - 1];
+      if (*pPrevChar < 0x100 && isspace(*pPrevChar)) {
+        return 1;
       }
-      if ((uint16_t)pWszText[nPos - 1] < 0x100) {
-        nIsSpace = isspace((uint32_t)(uint16_t)pWszText[nPos - 1]);
-        if (nIsSpace) {
-          return 1;
-        }
-      }
+      return 0;
     }
 
+    const uint16_t wChar = pWszText[nPos];
+    if (wChar != 0x2026 && wChar != 0x3001 && wChar != 0x3002 && wChar != 0xff01 && wChar != 0xff0c && wChar != 0xff0e && wChar != 0xff1f && wChar != 0xff61 && wChar != 0xff64
+        && (wChar < L'a' || wChar > L'z') && (wChar < 0xff41 || wChar > 0xff5a) && (wChar < L'A' || wChar > L'Z') && (wChar < 0xff21 || wChar > 0xff3a) && (wChar < L'0' || wChar > L'9')
+        && (wChar < 0xff10 || wChar > 0xff19)) {
+      return 1;
+    }
     return 0;
 }
 
