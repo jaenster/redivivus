@@ -8,12 +8,12 @@ namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12760 = &FORMS_
 namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12761 = static_cast<BOOL (__fastcall *)(::D2WinProgressBar *)>(&Draw); }
 namespace D2Win::Src::D2WinProgressBar { constexpr auto d2lua_ov_12762 = &D2WinProgressBar; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12760, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12760, "np");
 D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.Draw", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12761, "np");
 D2LUA_OV_CHECK("D2Win.Src.D2WinProgressBar.D2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12762, "pnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12760, "D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12760, 4, "vp", "D2WinProgressBar"),
+    D2LUA_OV(12760, "D2Win.Src.D2WinProgressBar.FORMS_DestroyD2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12760, 4, "np", "D2WinProgressBar"),
     D2LUA_OV(12761, "D2Win.Src.D2WinProgressBar.Draw", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12761, 4, "np", "D2WinProgressBar"),
     D2LUA_OV(12762, "D2Win.Src.D2WinProgressBar.D2WinProgressBar", ::D2Win::Src::D2WinProgressBar::d2lua_ov_12762, 4, "pnnnn", "D2WinProgressBar"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),

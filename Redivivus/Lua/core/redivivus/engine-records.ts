@@ -23784,8 +23784,9 @@ export interface D2PathUnion {
     pStaticPath: Pointer<"D2StaticPathStrc">;
     pDynamicPath: Pointer<"D2DynamicPathStrc">;
 }
-/** struct D2PcxHeaderStrc (Source/Storm/Source/SBMP.h). */
+/** struct D2PcxHeaderStrc (Source/Storm/Source/SBMPPcx.h). */
 export interface D2PcxHeaderStrc {
+    wSignature: number;
     byManufacturer: number;
     byVersion: number;
     byEncoding: number;

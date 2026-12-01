@@ -86,7 +86,7 @@ D2LUA_OV_CHECK("D2Hell.D2FILE_VerifyFileSignature", ::D2Hell::d2lua_ov_11514, "n
 D2LUA_OV_CHECK("D2Hell.CheckIfFileExists", ::D2Hell::d2lua_ov_11515, "npppn");
 D2LUA_OV_CHECK("D2Hell.D2FILE_CloseFile", ::D2Hell::d2lua_ov_11516, "vpp");
 D2LUA_OV_CHECK("D2Hell.D2FILE_GetFileSize", ::D2Hell::d2lua_ov_11517, "nppp");
-D2LUA_OV_CHECK("D2Hell.D2FILE_SeekFile", ::D2Hell::d2lua_ov_11518, "vppnpn");
+D2LUA_OV_CHECK("D2Hell.D2FILE_SeekFile", ::D2Hell::d2lua_ov_11518, "nppnpn");
 D2LUA_OV_CHECK("D2Hell.D2FILE_ReadFile", ::D2Hell::d2lua_ov_11519, "vpppn");
 D2LUA_OV_CHECK("D2Hell.D2FILE_ReadFile_HaltTail", ::D2Hell::d2lua_ov_11520, "vn");
 D2LUA_OV_CHECK("D2Hell.D2FILE_OpenAndReadFile", ::D2Hell::d2lua_ov_11521, "npppn");
@@ -160,7 +160,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11515, "D2Hell.CheckIfFileExists", ::D2Hell::d2lua_ov_11515, 6, "npppn", "D2PoolManagerStrc|char|D2MPQFileStrc"),
     D2LUA_OV(11516, "D2Hell.D2FILE_CloseFile", ::D2Hell::d2lua_ov_11516, 6, "vpp", "D2PoolManagerStrc|D2MPQFileStrc"),
     D2LUA_OV(11517, "D2Hell.D2FILE_GetFileSize", ::D2Hell::d2lua_ov_11517, 6, "nppp", "D2PoolManagerStrc|D2MPQFileStrc|LPDWORD"),
-    D2LUA_OV(11518, "D2Hell.D2FILE_SeekFile", ::D2Hell::d2lua_ov_11518, 6, "vppnpn", "D2PoolManagerStrc|D2MPQFileStrc|int"),
+    D2LUA_OV(11518, "D2Hell.D2FILE_SeekFile", ::D2Hell::d2lua_ov_11518, 6, "nppnpn", "D2PoolManagerStrc|D2MPQFileStrc|int"),
     D2LUA_OV(11519, "D2Hell.D2FILE_ReadFile", ::D2Hell::d2lua_ov_11519, 6, "vpppn", "D2PoolManagerStrc|D2MPQFileStrc|void"),
     D2LUA_OV(11520, "D2Hell.D2FILE_ReadFile_HaltTail", ::D2Hell::d2lua_ov_11520, 6, "vn", ""),
     D2LUA_OV(11521, "D2Hell.D2FILE_OpenAndReadFile", ::D2Hell::d2lua_ov_11521, 6, "npppn", "D2PoolManagerStrc|char|void"),

@@ -1685,47 +1685,42 @@ static uint8_t * __stdcall D2COMP_ValidateCOFLayerData(int32_t nLayerIndex, int3
     if (!pbyCofData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x400);
       exit(-1);
-    } else {
-      if (!(pbyCofData + ((uint32_t)pbyCofData[1] * nLayerIndex + 9 + nFrameIndex) * (uint32_t)*pbyCofData + (uint32_t)pbyCofData[1] + 0x1c)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
-        exit(-1);
-      }
-
-      return pbyCofData + ((uint32_t)pbyCofData[1] * nLayerIndex + 9 + nFrameIndex) * (uint32_t)*pbyCofData + (uint32_t)pbyCofData[1] + 0x1c;
     }
+
+    uint32_t nFrames = pbyCofData[1];
+    uint8_t* pLayerOrder = pbyCofData + 0x1c + nFrames + pbyCofData[0] * (nFrames * nLayerIndex + nFrameIndex + 9);
+    if (!pLayerOrder) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
+      exit(-1);
+    }
+
+    return pLayerOrder;
 }
 
 static D2CompCofCacheEntryStrc * __stdcall D2COMP_FindOrAllocCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken, char * szText) {
-    D2CompCofCacheEntryStrc* pDVar1;
-    D2CompCofCacheEntryStrc* pCacheEntry;
-    for (pDVar1 = gpCOFCacheHead; pDVar1; pDVar1 = pDVar1->pNext) {
-      if (pDVar1->nAnimMode == nAnimMode && pDVar1->nPlayerClassId == nPlayerClassId && pDVar1->dwWeaponClassToken == dwWeaponClassToken) {
-        pDVar1->nRefCount++;
-        return pDVar1;
+    for (D2CompCofCacheEntryStrc* pEntry = gpCOFCacheHead; pEntry; pEntry = pEntry->pNext) {
+      if (pEntry->nAnimMode == nAnimMode && pEntry->nPlayerClassId == nPlayerClassId && pEntry->dwWeaponClassToken == dwWeaponClassToken) {
+        pEntry->nRefCount++;
+        return pEntry;
       }
     }
 
-    D2CompCofCacheEntryStrc* pCacheNode = D2_NEW_AT(D2CompCofCacheEntryStrc, ".\\Src\\D2Comp.cpp", 0x437);
-    pCacheNode->nRefCount = 0;
-    pCacheNode->dwWeaponClassToken = 0;
-    pCacheNode->nCofFileSize = 0;
-    pCacheNode->pCofData = 0;
-    pCacheNode->pNext = 0;
-    pCacheNode->pPrev = 0;
-    pCacheNode->nRefCount++;
+    D2CompCofCacheEntryStrc* pCacheNode = (D2CompCofCacheEntryStrc*)D2_ALLOC_AT(sizeof(D2CompCofCacheEntryStrc), ".\\Src\\D2Comp.cpp", 0x437);
+    memset(pCacheNode, 0, sizeof(D2CompCofCacheEntryStrc));
     pCacheNode->nAnimMode = nAnimMode;
     pCacheNode->nPlayerClassId = nPlayerClassId;
+    D2CompCofCacheEntryStrc* pHead = gpCOFCacheHead;
+    pCacheNode->nRefCount++;
     pCacheNode->dwWeaponClassToken = dwWeaponClassToken;
-    pCacheNode->pNext = gpCOFCacheHead;
+    pCacheNode->pNext = pHead;
     pCacheNode->pPrev = 0;
-    if (gpCOFCacheHead) {
-      gpCOFCacheHead->pPrev = pCacheNode;
+    if (pHead) {
+      pHead->pPrev = pCacheNode;
     }
 
     gpCOFCacheHead = pCacheNode;
-    uint8_t* pCOFData = D2COMP_LoadAndValidateCOFFile(szText, &pCacheNode->nCofFileSize);
-    pCacheNode->pCofData = pCOFData;
-    if (!pCOFData) {
+    pCacheNode->pCofData = D2COMP_LoadAndValidateCOFFile(szText, &pCacheNode->nCofFileSize);
+    if (!pCacheNode->pCofData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x446);
       exit(-1);
     }
@@ -2512,76 +2507,56 @@ static int32_t __stdcall D2COMP_LoadLayerSpritesAndCalcHeight(uint8_t * pbLayerC
 
 // 1.14d mac: 0003f0c4
 void __fastcall D2COMP_DrawUnitShadow(D2CharSelCompStrc * pCompUnit) {
-    D2CompCofListNodeStrc* pCOFEntry;
-    uint8_t* nLayerCount;
-    int32_t nLoadResult;
-    uint32_t nLayerIndex;
-    uint32_t nWeaponClass;
-    D2GfxDataStrc sGfxData;
-    int nMaxHeight;
-    uint8_t* pShadowLayerFlags;
-    uint8_t byComponent;
-    int nPositionX;
-    uint8_t* pCOFLayerData;
     if (!pCompUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b3);
       exit(-1);
     }
+    if (!(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0]) || !(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[2])) {
+      return;
+    }
 
-    {
-      int32_t nPositionY;
-      if (!(Fog::BitBuffer::gadwBitMasks[0] & pCompUnit->nFlags) || !(Fog::BitBuffer::gadwBitMasks[2] & pCompUnit->nFlags)) {
-        return;
-      }
+    int nPositionX = pCompUnit->nScreenX - 2;
+    int32_t nPositionY = pCompUnit->nScreenY;
+    if (!pCompUnit->ppCofCacheEntries) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c3);
+      exit(-1);
+    }
 
-      nPositionX = pCompUnit->nScreenX;
-      nPositionY = pCompUnit->nScreenY;
-      if (!pCompUnit->ppCofCacheEntries) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c3);
+    D2CompCofListNodeStrc* pCOFEntry = D2COMP_FindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, pCompUnit->nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
+    if (!pCOFEntry) {
+      return;
+    }
+
+    uint8_t* pCofData = pCOFEntry->pCacheEntry->pCofData;
+    if (!pCofData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cb);
+      exit(-1);
+    }
+
+    uint8_t* pCofHeader = (uint8_t*)D2COMP_AssertNotNull(pCofData);
+    int nFrame = (int)pCompUnit->nCurrentFrameFixed >> 8;
+    uint8_t* pLayerOrder = D2COMP_ValidateCOFLayerData((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCofData);
+    if (!pLayerOrder) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d0);
+      exit(-1);
+    }
+
+    int nMaxHeight = 0;
+    if (D2COMP_LoadLayerSpritesAndCalcHeight(pCofHeader, pLayerOrder, &nMaxHeight, pCompUnit->nAnimSpeed, nFrame, pCompUnit) <= 0) {
+      return;
+    }
+
+    for (uint32_t nLayer = 0; nLayer < *pCofHeader; ++nLayer) {
+      int nComponent = pLayerOrder[nLayer];
+      if (nComponent >= 0x10) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
         exit(-1);
       }
 
-      pCOFEntry = D2COMP_FindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, pCompUnit->nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
-      if (!pCOFEntry) {
-        return;
-      }
-
-      pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
-      if (!pCOFLayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cb);
-        exit(-1);
-      } else {
-        pShadowLayerFlags = (uint8_t*)D2COMP_AssertNotNull(pCOFLayerData);
-        nWeaponClass = (int)pCompUnit->nCurrentFrameFixed >> 8;
-        nLayerCount = D2COMP_ValidateCOFLayerData((uint32_t)pCompUnit->nAnimSpeed, nWeaponClass, pCOFLayerData);
-        nLayerIndex = 0;
-        if (!nLayerCount) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d0);
-          exit(-1);
-        } else {
-          nMaxHeight = 0;
-          nLoadResult = D2COMP_LoadLayerSpritesAndCalcHeight(pShadowLayerFlags, nLayerCount, &nMaxHeight, pCompUnit->nAnimSpeed, nWeaponClass, pCompUnit);
-          if (nLoadResult <= 0) {
-            return;
-          }
-          if (*pShadowLayerFlags <= 0) {
-            return;
-          }
-
-          while ((byComponent = nLayerCount[nLayerIndex]) < 0x10) {
-            memset(&sGfxData, 0, sizeof(sGfxData));
-            D2COMP_InitComponentEntry((uint32_t)pCompUnit->nAnimSpeed, nWeaponClass, pCompUnit, byComponent, nullptr, &sGfxData);
-            D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nPositionX - 2, nPositionY);
-            nLayerIndex++;
-            if (nLayerIndex >= *pShadowLayerFlags) {
-              return;
-            }
-          }
-
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
-          exit(-1);
-        }
-      }
+      D2GfxDataStrc sGfxData;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      D2COMP_InitComponentEntry((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCompUnit, nComponent, nullptr, &sGfxData);
+      D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nPositionX, nPositionY);
     }
 }
 
@@ -3033,8 +3008,6 @@ void __fastcall D2COMP_AllocTxt_Items(D2PoolManagerStrc * pMemory) {
     static uint32_t nD2CompArmorSize; D2_STATIC_GUARD_BSS(nD2CompArmorSize, "D2Win::Src::D2Comp::D2COMP_AllocTxt_Items::nD2CompArmorSize");
     static uint32_t nD2CompMiscSize; D2_STATIC_GUARD_BSS(nD2CompMiscSize, "D2Win::Src::D2Comp::D2COMP_AllocTxt_Items::nD2CompMiscSize");
 
-    int j;
-    int nItemIdx = 0;
     D2BinFieldInputStrc pBinItems[12] = {
       {"version", FIELDTYPE_SHORT, 0, 0xf6, 0},
       {"type", FIELDTYPE_CODE_SHORT, 0, 0x11e, &gnItemTypesCacheHandle},
@@ -3049,51 +3022,47 @@ void __fastcall D2COMP_AllocTxt_Items(D2PoolManagerStrc * pMemory) {
       {"Transform", FIELDTYPE_CHAR, 0, 0x141, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    D2ItemsTxt* pWeapons = (D2ItemsTxt*)LoadTxt(pMemory, "weapons", pBinItems, &nD2CompWeaponsSize, 0x1a8);
-    D2ItemsTxt* pArmor = (D2ItemsTxt*)LoadTxt(pMemory, "armor", pBinItems, &nD2CompArmorSize, 0x1a8);
-    D2ItemsTxt* pMisc = (D2ItemsTxt*)LoadTxt(pMemory, "misc", pBinItems, &nD2CompMiscSize, 0x1a8);
+    D2ItemsTxt* pWeapons = (D2ItemsTxt*)LoadTxt(pMemory, "weapons", pBinItems, &nD2CompWeaponsSize, sizeof(D2ItemsTxt));
+    D2ItemsTxt* pArmor = (D2ItemsTxt*)LoadTxt(pMemory, "armor", pBinItems, &nD2CompArmorSize, sizeof(D2ItemsTxt));
+    D2ItemsTxt* pMisc = (D2ItemsTxt*)LoadTxt(pMemory, "misc", pBinItems, &nD2CompMiscSize, sizeof(D2ItemsTxt));
+
     nD2CompItemsSize = nD2CompMiscSize + nD2CompArmorSize + nD2CompWeaponsSize;
-    D2ItemsTxt* pItems = (D2ItemsTxt*)D2_ALLOC_POOL_AT(nullptr, nD2CompItemsSize * 0x1a8, ".\\Src\\D2Comp.cpp", 0xa34);
-    pD2CompItems = pItems;
-    pD2CompItemsCopy = pItems;
-    memcpy(pItems, pWeapons, nD2CompWeaponsSize * 0x1a8);
-    D2ItemsTxt* pArmorBase = pItems + nD2CompWeaponsSize;
-    pD2CompWeapons = pArmorBase;
-    memcpy(pArmorBase, pArmor, nD2CompArmorSize * 0x1a8);
-    pD2CompArmor = pArmorBase + nD2CompArmorSize;
-    memcpy(pD2CompArmor, pMisc, nD2CompMiscSize * 0x1a8);
+
+    pD2CompItems = (D2ItemsTxt*)D2_ALLOC_POOL_AT(nullptr, nD2CompItemsSize * sizeof(D2ItemsTxt), ".\\Src\\D2Comp.cpp", 0xa34);
+    D2ItemsTxt* pItems = pD2CompItems;
+    pD2CompItemsCopy = pD2CompItems;
+    memcpy(pD2CompItems, pWeapons, nD2CompWeaponsSize * sizeof(D2ItemsTxt));
+    pItems += nD2CompWeaponsSize;
+    pD2CompWeapons = pItems;
+    memcpy(pItems, pArmor, nD2CompArmorSize * sizeof(D2ItemsTxt));
+    pItems += nD2CompArmorSize;
+    pD2CompArmor = pItems;
+    memcpy(pItems, pMisc, nD2CompMiscSize * sizeof(D2ItemsTxt));
+
     D2_FREE_POOL_AT(nullptr, &pWeapons[-1].bPermStoreItem, ".\\Src\\D2Comp.cpp", 0xa44);
     D2_FREE_POOL_AT(nullptr, &pArmor[-1].bPermStoreItem, ".\\Src\\D2Comp.cpp", 0xa45);
     D2_FREE_POOL_AT(nullptr, &pMisc[-1].bPermStoreItem, ".\\Src\\D2Comp.cpp", 0xa46);
-    pD2CompItemsShortStructure = (short*)D2_ALLOC_POOL_AT(nullptr, nD2CompItemsSize * 2, ".\\Src\\D2Comp.cpp", 0xa4b);
-    memset(pD2CompItemsShortStructure, 0, nD2CompItemsSize * 2);
-    int i = 0;
-    if (nD2CompItemsSize > 0) {
-      short int* psItemVersion;
-      j = 0;
-      psItemVersion = &pD2CompItems->wVersion;
-      do {
-        if (!*psItemVersion) {
-          pD2CompItemsShortStructure[j] = (short int)i;
-          j++;
-        }
 
-        i++;
-        psItemVersion += 0xd4;
-      } while (i < nD2CompItemsSize);
+    pD2CompItemsShortStructure = (short*)D2_ALLOC_POOL_AT(nullptr, nD2CompItemsSize * sizeof(short), ".\\Src\\D2Comp.cpp", 0xa4b);
+    memset(pD2CompItemsShortStructure, 0, nD2CompItemsSize * sizeof(short));
+
+    int nItem = 0;
+    if (nItem < (int)nD2CompItemsSize) {
+      D2ItemsTxt* pRecords = pD2CompItems;
+      int nVersion0Count = 0;
+      do {
+        if (!pRecords[nItem].wVersion) {
+          pD2CompItemsShortStructure[nVersion0Count] = (short)nItem;
+          ++nVersion0Count;
+        }
+        ++nItem;
+      } while (nItem < (int)nD2CompItemsSize);
     }
 
     pD2CompItemsLinker = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\Src\\D2Comp.cpp", 0xa56);
-    if (nD2CompItemsSize <= 0) {
-      return;
+    for (nItem = 0; nItem < (int)nD2CompItemsSize; ++nItem) {
+      Fog::Src::Excel::FOG_AddTxtLinkRecord(pD2CompItemsLinker, pD2CompItems[nItem].dwCode);
     }
-
-    i = 0;
-    do {
-      Fog::Src::Excel::FOG_AddTxtLinkRecord(pD2CompItemsLinker, *(uint32_t*)(pD2CompItems->szSetInvFile + (i + 0x20)));
-      nItemIdx++;
-      i += 0x1a8;
-    } while (nItemIdx < nD2CompItemsSize);
 }
 
 void __fastcall D2COMP_LoadItemTypesTxt(D2PoolManagerStrc * pMemory) {
@@ -3173,130 +3142,94 @@ int32_t __stdcall D2COMP_IsItemTypeDescendant(int32_t nItemType, int32_t nAncest
 
 // 1.14d mac: 00041531
 static int32_t __stdcall D2COMP_ResolveWeaponClass(int32_t nPlayerClassId, uint8_t * pEquipData) {
-    int32_t bIsDescendant;
-    bool bBothHandsEquipped;
-    uint8_t byItemIndex;
-    byItemIndex = pEquipData[5];
-    if (byItemIndex == 0xff || (bBothHandsEquipped = true , pEquipData[6] == 0xff)) {
-      bBothHandsEquipped = false;
+    BOOL bBothHandsEquipped;
+    if (pEquipData[5] == 0xff || pEquipData[6] == 0xff) {
+      bBothHandsEquipped = FALSE;
+    } else {
+      bBothHandsEquipped = TRUE;
     }
 
-    int nPrimaryWeaponClass;
-    nPrimaryWeaponClass = 0;
-    if (byItemIndex != 0xff) {
-      if (bBothHandsEquipped || (nPrimaryWeaponClass = gaCompCharacterCompositeItems[byItemIndex].nWeaponClass , pEquipData[6] == 0xff && pEquipData[7] == 0xff) && gaCompTwoHandedWeaponClass[pEquipData[5]] != gaCompCharacterCompositeItems[pEquipData[5]].nWeaponClass) {
-        nPrimaryWeaponClass = gaCompTwoHandedWeaponClass[byItemIndex];
-      }
-      if ((nPrimaryWeaponClass == 0xd || nPrimaryWeaponClass == 0xe) && nPlayerClassId != 6 || (bIsDescendant = D2COMP_IsItemTypeDescendant(gaCompCharacterCompositeItems[byItemIndex].nItemTypeIndex, 0x32) , bIsDescendant != 0)) {
-        nPrimaryWeaponClass = gaCompDefaultCompositeItems[pEquipData[5]].nWeaponClass;
-      }
-    }
-
-    byItemIndex = pEquipData[6];
-    int nSecondaryWClass2;
-    nSecondaryWClass2 = 0;
-    if (byItemIndex != 0xff) {
+    int32_t nRightClass = 0;
+    if (pEquipData[5] != 0xff) {
+      int32_t nItem = pEquipData[5];
       if (bBothHandsEquipped) {
-        nSecondaryWClass2 = gaCompTwoHandedWeaponClass[byItemIndex];
+        nRightClass = gaCompTwoHandedWeaponClass[nItem];
       } else {
-        nSecondaryWClass2 = gaCompCharacterCompositeItems[byItemIndex].nWeaponClass;
-      }
-      if ((nSecondaryWClass2 == 0xd || nSecondaryWClass2 == 0xe) && nPlayerClassId != 6 || (bIsDescendant = D2COMP_IsItemTypeDescendant(gaCompCharacterCompositeItems[byItemIndex].nItemTypeIndex, 0x32) , bIsDescendant != 0)) {
-        nSecondaryWClass2 = gaCompDefaultCompositeItems[pEquipData[6]].nWeaponClass;
-      }
-    }
-    if ((nPrimaryWeaponClass == 0xd || nPrimaryWeaponClass == 0xe) && nPlayerClassId != 6) {
-      nPrimaryWeaponClass = 0;
-    }
-    if ((nSecondaryWClass2 == 0xd || nSecondaryWClass2 == 0xe) && nPlayerClassId != 6) {
-      nSecondaryWClass2 = 0;
-    }
-    if (!nPrimaryWeaponClass) {
-      if (nSecondaryWClass2) {
-        return nSecondaryWClass2;
+        nRightClass = gaCompCharacterCompositeItems[nItem].nWeaponClass;
+        if (pEquipData[6] == 0xff && pEquipData[7] == 0xff && gaCompTwoHandedWeaponClass[pEquipData[5]] != gaCompCharacterCompositeItems[pEquipData[5]].nWeaponClass) {
+          nRightClass = gaCompTwoHandedWeaponClass[nItem];
+        }
       }
 
+      int32_t nItemType = gaCompCharacterCompositeItems[nItem].nItemTypeIndex;
+      if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN || D2COMP_IsItemTypeDescendant(nItemType, 0x32)) {
+        nRightClass = gaCompDefaultCompositeItems[pEquipData[5]].nWeaponClass;
+      }
+    }
+
+    int32_t nLeftClass = 0;
+    if (pEquipData[6] != 0xff) {
+      int32_t nItem = pEquipData[6];
+      nLeftClass = bBothHandsEquipped ? gaCompTwoHandedWeaponClass[nItem] : gaCompCharacterCompositeItems[nItem].nWeaponClass;
+      int32_t nItemType = gaCompCharacterCompositeItems[nItem].nItemTypeIndex;
+      if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN || D2COMP_IsItemTypeDescendant(nItemType, 0x32)) {
+        nLeftClass = gaCompDefaultCompositeItems[pEquipData[6]].nWeaponClass;
+      }
+    }
+
+    if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN) {
+      nRightClass = 0;
+    }
+    if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN) {
+      nLeftClass = 0;
+    }
+
+    if (!nRightClass && !nLeftClass) {
       return 1;
     }
-    if (nPrimaryWeaponClass == nSecondaryWClass2 && (nPrimaryWeaponClass == 6 || nPrimaryWeaponClass == 7)) {
-      return nPrimaryWeaponClass;
+    if (nRightClass == nLeftClass && (nRightClass == 6 || nRightClass == 7)) {
+      return nRightClass;
     }
-    if (nPrimaryWeaponClass == 8) {
-      return 8;
+    if (nRightClass == 8) {
+      return nRightClass;
     }
-    if (!nSecondaryWClass2) {
-      return nPrimaryWeaponClass;
+    if (!nRightClass) {
+      return nLeftClass;
     }
-    if (nPrimaryWeaponClass == 4) {
-      if (nSecondaryWClass2 == 4) {
-        return 0xb;
-      }
-      if (nSecondaryWClass2 == 2) {
-        return 9;
-      }
-
-      test_secondary_class_4:
-      if (nSecondaryWClass2 != 4) {
-        goto test_secondary_class_5;
-      }
-    } else {
-      if (nPrimaryWeaponClass != 2) {
-        if (nPrimaryWeaponClass == 5 && nSecondaryWClass2 == 2) {
-          return 0xb;
-        }
-
-        goto test_secondary_class_4;
-      }
-      if (nSecondaryWClass2 == 4) {
-        return 0xc;
-      }
-
-      test_secondary_class_5:
-      if (nSecondaryWClass2 != 5) {
-        if (nPrimaryWeaponClass == 2) {
-          if (nSecondaryWClass2 == 2) {
-            return 10;
-          }
-
-          return 0;
-        }
-
-        goto match_remaining_pairs;
-      }
+    if (!nLeftClass) {
+      return nRightClass;
     }
-    if (nPrimaryWeaponClass == 2) {
+    if (nRightClass == 4 && nLeftClass == 4) {
       return 0xb;
     }
-
-    match_remaining_pairs:
-    if (nPrimaryWeaponClass == 5) {
-      if (nSecondaryWClass2 != 4 && nSecondaryWClass2 != 5) {
-        return 0;
-      }
-    } else {
-      if (nPrimaryWeaponClass != 4) {
-        if (nPrimaryWeaponClass == 0xd) {
-          if (nSecondaryWClass2 != 0xd) {
-            return 0;
-          }
-
-          return 0xd;
-        }
-        if (nPrimaryWeaponClass == 0xe) {
-          if (nSecondaryWClass2 == 0xe) {
-            return 0xd;
-          }
-        } else if (nPrimaryWeaponClass == 1 && nSecondaryWClass2 == 1) {
-          return 1;
-        }
-
-        return 0;
-      }
-      if (nSecondaryWClass2 != 5) {
-        return 0;
-      }
+    if (nRightClass == 4 && nLeftClass == 2) {
+      return 9;
     }
-    return 0xb;
+    if (nRightClass == 2 && nLeftClass == 4) {
+      return 0xc;
+    }
+    if (nRightClass == 5 && nLeftClass == 2) {
+      return 0xb;
+    }
+    if (nLeftClass == 4 && nRightClass == 2 || nLeftClass == 5 && nRightClass == 2) {
+      return 0xb;
+    }
+    if (nRightClass == 2 && nLeftClass == 2) {
+      return 10;
+    }
+    if (nRightClass == 5 && nLeftClass == 4 || nRightClass == 4 && nLeftClass == 5 || nRightClass == 5 && nLeftClass == 5) {
+      return 0xb;
+    }
+    if (nRightClass == 4) {
+      return 0;
+    }
+    if (nRightClass == 0xd && nLeftClass == 0xd || nRightClass == 0xe && nLeftClass == 0xe) {
+      return 0xd;
+    }
+    if (nRightClass == 1 && nLeftClass == 1) {
+      return 1;
+    }
+    return 0;
 }
 
 // 1.14d mac: 00040e8c

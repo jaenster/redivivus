@@ -39,7 +39,7 @@ namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12619 = &DrawFlag0x
 namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12620 = &D2WinEditBox; }
 
 D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12592, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12593, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12593, "np");
 D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetFilterCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12594, "vpp");
 D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetChangeCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12595, "vpp");
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -74,7 +74,7 @@ D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WinEditBox", ::D2Win::Src::D2WinEditBox
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12592, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12592, 4, "np", "uint16_t"),
-    D2LUA_OV(12593, "D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12593, 4, "vp", "D2WinEditBox"),
+    D2LUA_OV(12593, "D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12593, 4, "np", "D2WinEditBox"),
     D2LUA_OV(12594, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetFilterCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12594, 4, "vpp", "D2WinEditBox|fpD2WinEditBoxFilter"),
     D2LUA_OV(12595, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetChangeCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12595, 4, "vpp", "D2WinEditBox|fpD2WinEditBoxChange"),
 #if !defined(_WIN32) && D2_MAC_CARBON

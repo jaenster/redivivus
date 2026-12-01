@@ -51,7 +51,7 @@ DC6 * gpPentSpinCursorDC6 = 0; D2_GLOBAL_GUARD(gpPentSpinCursorDC6, "gpPentSpinC
 namespace D2Win::Src::D2WinList {
 
 // 1.14d mac: 00049f3e
-void __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
+BOOL __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
     D2WinListEntry* pNextEntry;
     if (pList->sControl.neD2FormType != FORM_List) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
@@ -65,7 +65,7 @@ void __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
       pEntry = pNextEntry;
     }
 
-    D2WinMain::FORMS_DestroyControl(&pList->sControl);
+    return D2WinMain::FORMS_DestroyControl(&pList->sControl);
 }
 
 // Adds item to D2WinList control. Allocates 0x224 byte entry, copies text (max 256 chars), calculates text width, updates max list width. Appends to linked list or prepends based on bPrepend flag. Updates item count and optional selection index.
@@ -446,23 +446,15 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
     0x0
 }; D2_STATIC_GUARD(INT_ARRAY_006dd024, "D2Win::Src::D2WinList::D2WinList::INT_ARRAY_006dd024");
 
-    uint32_t dwState;
-    D2WinListEntry* pNewEntry;
-    uint16_t* wszLocaleStr;
-    int32_t nStrLen;
-    int eFontType;
-    D2WinListEntry* pTailEntry;
-    int32_t nPnFontType;
+
     ::D2WinList* pList = D2_NEW_AT(::D2WinList, ".\\Src\\D2WinList.cpp", 0x2e);
     memset(pList, 0, sizeof(*pList));
     pList->sControl.neD2FormType = FORM_List;
-    int* pItemCountPtr = &pList->sControl.dwState;
-    *pItemCountPtr |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pList->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
-    pList->sControl.dwSizeX = nSizeX;
-    pList->sControl.dwState = dwState;
+    pList->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
+    pList->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pList->sControl.dwPosX = nPosX;
     pList->sControl.dwPosY = nPosY;
+    pList->sControl.dwSizeX = nSizeX;
     pList->sControl.dwSizeY = nSizeY;
     pList->sControl.pDC6 = 0;
     pList->sControl.fpDraw = (::Draw)(BOOL (__fastcall *)(::D2WinList*))D2WinList::Draw;
@@ -474,60 +466,55 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
     pList->sControl.pNext = 0;
     pList->sEntriesControl.nCursorFrame = 0;
     pList->sEntriesControl.pFirstEntry = 0;
-    eFontType = *pnFontType;
-    pList->sEntriesControl.nFontId = eFontType;
-    pList->sEntriesControl.nFontHeight = INT_ARRAY_006dd024[eFontType];
-    eFontType = INT_ARRAY_006dd024[pList->sEntriesControl.nFontId];
-    pList->sEntriesControl.nRowPadding = eFontType >> 2;
+    pList->sEntriesControl.nFontId = *pnFontType;
+    pList->sEntriesControl.nFontHeight = INT_ARRAY_006dd024[pList->sEntriesControl.nFontId];
+    pList->sEntriesControl.nRowPadding = INT_ARRAY_006dd024[pList->sEntriesControl.nFontId] >> 2;
     pList->sEntriesControl.nMaxTextWidth = 0;
     pList->sEntriesControl.nTopIndex = 0;
     pList->sEntriesControl.nItemCount = 0;
     pList->sEntriesControl.nSelectedIndex = -1;
-    pList->sEntriesControl.nMaxVisibleIndex = nSizeY / (pList->sEntriesControl.nFontHeight + (eFontType >> 2) * 2) - 1;
+    pList->sEntriesControl.nMaxVisibleIndex = nSizeY / (pList->sEntriesControl.nFontHeight + 2 * pList->sEntriesControl.nRowPadding) - 1;
+
     D2WinFont::SetAndReturnLastFont(*pnFontType);
-    const D2WinListItemDefStrc* pItemDef = (const D2WinListItemDefStrc*)pnItemArray;
-    if (pItemDef->nStringId) {
-      do {
-        pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0x56);
-        wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pItemDef->nStringId);
-        nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLocaleStr);
-        if (nStrLen >= 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
-          exit(-1);
+
+    for (const D2WinListItemDefStrc* pItemDef = (const D2WinListItemDefStrc*)pnItemArray; pItemDef->nStringId; ++pItemDef) {
+      D2WinListEntry* pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0x56);
+      uint16_t* wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pItemDef->nStringId);
+      if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLocaleStr) >= 0x100) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
+        exit(-1);
+      }
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewEntry->wszText, wszLocaleStr);
+
+      int nTextWidth;
+      int nTextHeight;
+      D2WinFont::TEXT_CalcTextDimensions(wszLocaleStr, &nTextWidth, &nTextHeight);
+      nTextWidth += 8;
+      if (nTextWidth > pList->sEntriesControl.nMaxTextWidth) {
+        pList->sEntriesControl.nMaxTextWidth = nTextWidth;
+      }
+
+      pNewEntry->nTextWidth = nTextWidth;
+      pNewEntry->pfnOnActivate = pItemDef->pfnOnActivate;
+      pNewEntry->nLeft = 0;
+      pNewEntry->nRight = 0;
+      pNewEntry->nTop = 0;
+      pNewEntry->nBottom = 0;
+      pNewEntry->bItemFlags = (uint8_t)pItemDef->nFlags;
+      pNewEntry->nUserData = pItemDef->nUserData;
+      pNewEntry->pNext = 0;
+
+      if (pList->sEntriesControl.pFirstEntry) {
+        D2WinListEntry* pTailEntry = pList->sEntriesControl.pFirstEntry;
+        while (pTailEntry->pNext) {
+          pTailEntry = pTailEntry->pNext;
         }
+        pTailEntry->pNext = pNewEntry;
+      } else {
+        pList->sEntriesControl.pFirstEntry = pNewEntry;
+      }
 
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewEntry->wszText, wszLocaleStr);
-        int nTextHeight;
-        D2WinFont::TEXT_CalcTextDimensions(wszLocaleStr, (int*)&nPnFontType, &nTextHeight);
-        nPnFontType += 8;
-        if (nPnFontType > pList->sEntriesControl.nMaxTextWidth) {
-          pList->sEntriesControl.nMaxTextWidth = nPnFontType;
-        }
-
-        pNewEntry->nTextWidth = nPnFontType;
-        pNewEntry->pfnOnActivate = pItemDef->pfnOnActivate;
-        pNewEntry->nLeft = 0;
-        pNewEntry->nRight = 0;
-        pNewEntry->nTop = 0;
-        pNewEntry->nBottom = 0;
-        pNewEntry->bItemFlags = (uint8_t)pItemDef->nFlags;
-        pNewEntry->nUserData = pItemDef->nUserData;
-        pNewEntry->pNext = 0;
-        pTailEntry = pList->sEntriesControl.pFirstEntry;
-        if (pTailEntry) {
-          while (pTailEntry->pNext) {
-            pTailEntry = pTailEntry->pNext;
-          }
-
-          pTailEntry->pNext = pNewEntry;
-        } else {
-          pList->sEntriesControl.pFirstEntry = pNewEntry;
-        }
-
-        pItemCountPtr = &pList->sEntriesControl.nItemCount;
-        (*pItemCountPtr)++;
-        pItemDef++;
-      } while (pItemDef->nStringId);
+      ++pList->sEntriesControl.nItemCount;
     }
 
     D2WinFont::SetAndReturnLastFont(1);

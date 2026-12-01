@@ -74,13 +74,13 @@ BOOL __stdcall D2WINIMAGE_SetPosition(::D2WinImage * pImage, int32_t nPosX, int3
 }
 
 // 1.14d mac: 000496df
-void __fastcall FORMS_DestroyD2WinImage(::D2WinImage * pWinImage) {
-    D2WinMain::FORMS_DestroyControl(&pWinImage->sControl);
+BOOL __fastcall FORMS_DestroyD2WinImage(::D2WinImage * pWinImage) {
+    return D2WinMain::FORMS_DestroyControl(&pWinImage->sControl);
 }
 
 // 1.14d mac: 000496e8
-void __fastcall FORMS_DestroyD2WinImageEx(D2WinImageEx * pWinImageEx) {
-    D2WinMain::FORMS_DestroyControl((D2ControlStrc*)pWinImageEx);
+BOOL __fastcall FORMS_DestroyD2WinImageEx(D2WinImageEx * pWinImageEx) {
+    return D2WinMain::FORMS_DestroyControl((D2ControlStrc*)pWinImageEx);
 }
 
 // Sets nFrame (+0x40), clamped to [0, IMAGE_GetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
@@ -129,179 +129,124 @@ int __stdcall D2WINIMAGE_GetFrameCount(::D2WinImage * pImage) {
 }
 
 BOOL __fastcall Draw(::D2WinImage * pImage) {
-    int nTilesY;
-    int nTilesX;
-    int nTileColCount;
-    int nTileDrawX;
-    int nPositionX;
-    D2GfxDataStrc sGfxData;
-    int nTileRowCount;
-    int nTileDrawY;
-    int nStartY;
-    int nTileRowY;
     if (pImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
       exit(-1);
     }
-
-    uint32_t uVar1 = pImage->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
-      if (!pImage->sControl.pDC6) {
-        return 1;
-      }
-
-      nPositionX = pImage->sControl.dwPosX;
-      nStartY = pImage->sControl.dwPosY;
-      nTileRowY = pImage->sControl.dwSizeY;
-      nTilesY = (nTileRowY + 0xff >> 8) - 1;
-      nTilesX = pImage->sControl.dwSizeX + 0xff >> 8;
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.pDC6 = pImage->sControl.pDC6;
-      sGfxData.nFrameNumber = pImage->nFrame;
-      sGfxData.nDirection = 0;
-      if (nTilesY > 0) {
-        nTileDrawY = nStartY - nTileRowY + 0x101;
-        nTileRowCount = nTilesY;
-        do {
-          nTileColCount = nTilesX;
-          nTileDrawX = nPositionX;
-          if (nTilesX > 0) {
-            do {
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nTileDrawX, nTileDrawY, -1, pImage->eDrawMode, nullptr);
-              sGfxData.nFrameNumber++;
-              nTileDrawX += 256;
-              nTileColCount--;
-            } while (nTileColCount);
-          }
-
-          nTileDrawY += 256;
-          nTileRowCount--;
-        } while (nTileRowCount);
-      }
-      if (!(nTilesY >= 0 && nTilesX > 0)) {
-        return 1;
-      }
-
-      do {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, pImage->sControl.dwPosY, -1, pImage->eDrawMode, nullptr);
-        sGfxData.nFrameNumber++;
-        nPositionX += 256;
-        nTilesX--;
-      } while (nTilesX);
-
-      return 1;
+    if (!(pImage->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pImage->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+      return FALSE;
     }
 
-    return 0;
+    if (pImage->sControl.pDC6) {
+      int nPosX = pImage->sControl.dwPosX;
+      int nBaseY = pImage->sControl.dwPosY - pImage->sControl.dwSizeY + 1;
+      int nColumns = (pImage->sControl.dwSizeX + 0xff) >> 8;
+      int nRows = ((pImage->sControl.dwSizeY + 0xff) >> 8) - 1;
+
+      D2GfxDataStrc sGfxData;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.pDC6 = pImage->sControl.pDC6;
+      sGfxData.nDirection = 0;
+      sGfxData.nFrameNumber = pImage->nFrame;
+
+      for (int nRow = 0; nRow < nRows; ++nRow) {
+        for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 256 * nColumn, nBaseY + 256 * (nRow + 1), -1, pImage->eDrawMode, nullptr);
+          ++sGfxData.nFrameNumber;
+        }
+      }
+
+      if (nRows >= 0) {
+        for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 256 * nColumn, pImage->sControl.dwPosY, -1, pImage->eDrawMode, nullptr);
+          ++sGfxData.nFrameNumber;
+        }
+      }
+    }
+
+    return TRUE;
 }
 
 static void __stdcall D2WinImage_Draw(D2GfxTileRectStrc * pScreenRect, D2GfxTileRectStrc * pDstRect, D2GfxDataStrc * pGfxData) {
-    D2GfxTileRectStrc sClipRect;
-    int nSrcX1;
-    int nTileCountX = pDstRect->nX1 - pDstRect->nX0;
-    int nTilesX = pScreenRect->nX1 - pScreenRect->nX0;
-    int nTileHeight = pDstRect->nY1 - pDstRect->nY0;
-    int nDstOffsetX = pScreenRect->nY1 - pScreenRect->nY0;
-    if (nTileCountX == nTilesX && nTileHeight == nDstOffsetX) {
-      D2gfx::D2GFX::D2GFX_DrawSprite6(pGfxData, pScreenRect->nX0 - pDstRect->nX0, pScreenRect->nY1 - pDstRect->nY1 + 0x100, pScreenRect, 5);
+    int nSrcWidth = pDstRect->nX1 - pDstRect->nX0;
+    int nDstWidth = pScreenRect->nX1 - pScreenRect->nX0;
+    int nSrcHeight = pDstRect->nY1 - pDstRect->nY0;
+    int nDstHeight = pScreenRect->nY1 - pScreenRect->nY0;
+    if (nSrcWidth == nDstWidth && nSrcHeight == nDstHeight) {
+      D2gfx::D2GFX::D2GFX_DrawSprite6(pGfxData, pScreenRect->nX0 - pDstRect->nX0, pScreenRect->nY1 - pDstRect->nY1 + 0x100, pScreenRect, DRAW_SOLID);
       return;
     }
 
-    nTilesX = (nTilesX - 1 + nTileCountX) / nTileCountX;
-    int nTileRepeatX = (nDstOffsetX - 1 + nTileHeight) / nTileHeight;
-    nDstOffsetX = pScreenRect->nY0 - pDstRect->nY0 + 0x100;
-    for (int i = 0; i < nTileRepeatX; i++) {
-      int nDrawX;
-      nDrawX = pScreenRect->nX0 - pDstRect->nX0;
-      nSrcX1 = nTilesX;
-      if (nTilesX > 0) {
-        do {
-          sClipRect.nX0 = pDstRect->nX0 + nDrawX;
-          if (pScreenRect->nX0 > sClipRect.nX0) {
-            sClipRect.nX0 = pScreenRect->nX0;
-          }
-
-          sClipRect.nX1 = pScreenRect->nX1;
-          if (pScreenRect->nX1 >= sClipRect.nX0 + nTileCountX) {
-            sClipRect.nX1 = sClipRect.nX0 + nTileCountX;
-          }
-
-          sClipRect.nY0 = pDstRect->nY0 - 0x100 + nDstOffsetX;
-          if (pScreenRect->nY0 > sClipRect.nY0) {
-            sClipRect.nY0 = pScreenRect->nY0;
-          }
-
-          sClipRect.nY1 = pScreenRect->nY1;
-          if (pScreenRect->nY1 >= sClipRect.nY0 + nTileHeight) {
-            sClipRect.nY1 = sClipRect.nY0 + nTileHeight;
-          }
-
-          D2gfx::D2GFX::D2GFX_DrawSprite6(pGfxData, nDrawX, nDstOffsetX, &sClipRect, 5);
-          nDrawX += nTileCountX;
-          nSrcX1--;
-        } while (nSrcX1);
+    int nColumns = (nDstWidth + nSrcWidth - 1) / nSrcWidth;
+    int nRows = (nDstHeight + nSrcHeight - 1) / nSrcHeight;
+    int nDrawY = pScreenRect->nY0 - pDstRect->nY0 + 0x100;
+    D2GfxTileRectStrc sClipRect;
+    for (int nRow = 0; nRow < nRows; ++nRow) {
+      int nDrawX = pScreenRect->nX0 - pDstRect->nX0;
+      for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
+        sClipRect.nX0 = pScreenRect->nX0 > pDstRect->nX0 + nDrawX ? pScreenRect->nX0 : pDstRect->nX0 + nDrawX;
+        sClipRect.nX1 = pScreenRect->nX1 < sClipRect.nX0 + nSrcWidth ? pScreenRect->nX1 : sClipRect.nX0 + nSrcWidth;
+        sClipRect.nY0 = pScreenRect->nY0 > pDstRect->nY0 + nDrawY - 0x100 ? pScreenRect->nY0 : pDstRect->nY0 + nDrawY - 0x100;
+        sClipRect.nY1 = pScreenRect->nY1 < sClipRect.nY0 + nSrcHeight ? pScreenRect->nY1 : sClipRect.nY0 + nSrcHeight;
+        D2gfx::D2GFX::D2GFX_DrawSprite6(pGfxData, nDrawX, nDrawY, &sClipRect, DRAW_SOLID);
+        nDrawX += nSrcWidth;
       }
-
-      nDstOffsetX += nTileHeight;
+      nDrawY += nSrcHeight;
     }
 }
 
 BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
-    int nBorderY;
-    D2GfxDataStrc sGfxData;
-    D2GfxTileRectStrc sScreenRect;
-    D2GfxTileRectStrc sUVRect;
-    D2GfxNinePatchCoordsStrc sNinePatch;
     if (pImageEx->sImage.sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10f);
       exit(-1);
     }
 
-    {
-      int nBorderX;
-      nBorderX = pImageEx->nBorderX;
-      nBorderY = pImageEx->nBorderY;
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.pDC6 = pImageEx->sImage.sControl.pDC6;
-      sNinePatch.nUScale[2] = 0x100 - nBorderX;
-      sNinePatch.nUScale[3] = 0x100;
-      sNinePatch.nVScale[3] = 0x100;
-      sNinePatch.nScreenX[0] = pImageEx->sImage.sControl.dwPosX;
-      sNinePatch.nVScale[2] = 0x100 - nBorderY;
-      sNinePatch.nScreenX[1] = sNinePatch.nScreenX[0] + nBorderX;
-      sNinePatch.nScreenX[3] = sNinePatch.nScreenX[0] + pImageEx->sImage.sControl.dwSizeX;
-      sNinePatch.nScreenX[2] = sNinePatch.nScreenX[3] - nBorderX;
-      sNinePatch.nScreenY[3] = pImageEx->sImage.sControl.dwPosY;
-      sNinePatch.nScreenY[0] = sNinePatch.nScreenY[3] - pImageEx->sImage.sControl.dwSizeY;
-      sNinePatch.nScreenY[1] = sNinePatch.nScreenY[0] + nBorderY;
-      sNinePatch.nVScale[1] = nBorderY;
-      sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
-      sNinePatch.nUScale[0] = 0;
-      sNinePatch.nUScale[1] = nBorderX;
-      sNinePatch.nVScale[0] = 0;
-      sNinePatch.nScreenY[2] = sNinePatch.nScreenY[3] - nBorderY;
-      nBorderX = 0;
-      do {
-        sUVRect.nY0 = *(int*)((char*)sNinePatch.nVScale + nBorderX);
-        sUVRect.nY1 = *(int*)((char*)sNinePatch.nVScale + (nBorderX + 4));
-        nBorderY = 0;
-        do {
-          sScreenRect.nY0 = *(int*)((char*)sNinePatch.nScreenY + nBorderX);
-          sScreenRect.nX1 = *(int*)((char*)sNinePatch.nScreenX + (nBorderY + 4));
-          sScreenRect.nX0 = *(int*)((char*)sNinePatch.nScreenX + nBorderY);
-          sScreenRect.nY1 = *(int*)((char*)sNinePatch.nScreenY + (nBorderX + 4));
-          sUVRect.nX0 = *(int*)((char*)sNinePatch.nUScale + nBorderY);
-          sUVRect.nX1 = *(int*)((char*)sNinePatch.nUScale + (nBorderY + 4));
-          D2WinImage_Draw(&sScreenRect, &sUVRect, &sGfxData);
-          nBorderY += 4;
-        } while (nBorderY < 0xc);
+    int nBorderX = pImageEx->nBorderX;
+    int nBorderY = pImageEx->nBorderY;
+    D2GfxDataStrc sGfxData;
+    memset(&sGfxData, 0, sizeof(sGfxData));
+    sGfxData.pDC6 = pImageEx->sImage.sControl.pDC6;
+    sGfxData.nDirection = 0;
+    sGfxData.nFrameNumber = 0;
 
-        nBorderX += 4;
-      } while (nBorderX < 0xc);
+    int nScreenX[4];
+    int nScreenY[4];
+    int nV[4];
+    int nU[4];
+    nU[0] = 0;
+    nU[1] = nBorderX;
+    nU[2] = 0x100 - nBorderX;
+    nU[3] = 0x100;
+    nV[0] = 0;
+    nV[1] = nBorderY;
+    nV[2] = 0x100 - nBorderY;
+    nV[3] = 0x100;
+    nScreenX[0] = pImageEx->sImage.sControl.dwPosX;
+    nScreenX[1] = pImageEx->sImage.sControl.dwPosX + nBorderX;
+    nScreenX[2] = pImageEx->sImage.sControl.dwPosX + pImageEx->sImage.sControl.dwSizeX - nBorderX;
+    nScreenX[3] = pImageEx->sImage.sControl.dwPosX + pImageEx->sImage.sControl.dwSizeX;
+    nScreenY[0] = pImageEx->sImage.sControl.dwPosY - pImageEx->sImage.sControl.dwSizeY;
+    nScreenY[1] = pImageEx->sImage.sControl.dwPosY - pImageEx->sImage.sControl.dwSizeY + nBorderY;
+    nScreenY[2] = pImageEx->sImage.sControl.dwPosY - nBorderY;
+    nScreenY[3] = pImageEx->sImage.sControl.dwPosY;
 
-      return 1;
+    D2GfxTileRectStrc sScreenRect;
+    D2GfxTileRectStrc sUVRect;
+    for (int nRow = 0; nRow < 3; ++nRow) {
+      sUVRect.nY0 = nV[nRow];
+      sUVRect.nY1 = nV[nRow + 1];
+      for (int nColumn = 0; nColumn < 3; ++nColumn) {
+        sScreenRect.nX0 = nScreenX[nColumn];
+        sScreenRect.nX1 = nScreenX[nColumn + 1];
+        sScreenRect.nY0 = nScreenY[nRow];
+        sScreenRect.nY1 = nScreenY[nRow + 1];
+        sUVRect.nX0 = nU[nColumn];
+        sUVRect.nX1 = nU[nColumn + 1];
+        D2WinImage_Draw(&sScreenRect, &sUVRect, &sGfxData);
+      }
     }
+
+    return TRUE;
 }
 
 // 1.14d mac: 0004915e D2Win::Src::D2WinImage::Push

@@ -170,14 +170,14 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 00042677
-void __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList) {
+BOOL __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList) {
     if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
       exit(-1);
     }
 
     D2WINACCOUNTLIST_FreeAllEntries(pAccountList);
-    D2WinMain::FORMS_DestroyControl(&pAccountList->sControl);
+    return D2WinMain::FORMS_DestroyControl(&pAccountList->sControl);
 }
 
 // 1.14d mac: 0004239f D2Win::Src::D2WinAccountList::Draw

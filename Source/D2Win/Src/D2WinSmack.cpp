@@ -126,14 +126,14 @@ BOOL __stdcall D2WINSMACK_SetPosition(::D2WinSmack * pSmack, int32_t nPosX, int3
 }
 
 // 1.14d mac: 0004d230
-void __fastcall FORMS_DestroyD2WinSmack(::D2WinSmack * pSmack) {
+BOOL __fastcall FORMS_DestroyD2WinSmack(::D2WinSmack * pSmack) {
     if (pSmack->sControl.neD2FormType != FORM_Smack) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
       exit(-1);
     }
 
     D2WINSMACK_CloseAndDeleteFile(pSmack);
-    D2WinMain::FORMS_DestroyControl(&pSmack->sControl);
+    return D2WinMain::FORMS_DestroyControl(&pSmack->sControl);
 }
 
 // 1.14d mac: 0004d278
@@ -190,30 +190,24 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 // @sourcefile .\Src\D2WinSmack.cpp
 // 1.14d mac: 0004cf24
 ::D2WinSmack * __fastcall D2WinSmack(int32_t nPosX, int32_t nPosY, int32_t nWidth, int32_t nHeight, OnPress pfnOnPress) {
-    uint32_t dwState;
     ::D2WinSmack* pSmack = D2_NEW_AT(::D2WinSmack, ".\\Src\\D2WinSmack.cpp", 0x23);
     memset(pSmack, 0, sizeof(*pSmack));
     pSmack->sControl.neD2FormType = FORM_Smack;
     pSmack->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pSmack->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pSmack->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pSmack->sControl.dwSizeX = nWidth;
-    pSmack->sControl.dwState = dwState;
     pSmack->sControl.pNext = 0;
     pSmack->sControl.fpMouse = 0;
     pSmack->sControl.fpListCheck = 0;
     pSmack->sControl.fpKey = 0;
-    pSmack->sControl.fpOnPress = pfnOnPress;
     pSmack->sControl.dwPosX = nPosX;
     pSmack->sControl.dwPosY = nPosY;
     pSmack->sControl.dwSizeY = nHeight;
+    pSmack->sControl.fpOnPress = pfnOnPress;
     pSmack->sControl.fpDraw = (::Draw)(BOOL (__fastcall *)(::D2WinSmack*))D2WinSmack::Draw;
     pSmack->sControl.fpPush = D2WinSmack::Push;
     pSmack->szFilePath[0] = '\0';
-    pSmack->sSmackerCtx.hSmack = 0;
-    pSmack->sSmackerCtx.eMode = '\0';
-    pSmack->sSmackerCtx.nPad[0] = '\0';
-    pSmack->sSmackerCtx.nPad[1] = '\0';
-    pSmack->sSmackerCtx.nPad[2] = '\0';
+    memset(&pSmack->sSmackerCtx, 0, offsetof(D2SmackerContextStrc, nX));
     pSmack->sSmackerCtx.nX = (nWidth - 0x1d4) / 2 + nPosX;
     pSmack->sSmackerCtx.nY = (nHeight - 0x3c) / 2 + nPosY;
     D2WinMain::FORMS_AddControlToGlobalList(&pSmack->sControl);

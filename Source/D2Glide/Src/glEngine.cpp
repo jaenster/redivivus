@@ -21,6 +21,7 @@
 #include "Source/D2Client/Game/View.data.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Glide/Renderer/Glide.data.h"
+#include "Source/D2Headers/D2MinMax.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -234,40 +235,22 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 
 namespace D2Glide::Renderer::Glide {
 
+
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
-    GrColor_t nGlideColor;
-    D2GlideVertexStrc fV0X[4];
-    uint32_t nClampX = nXStart <= 0 ? 0 : nXStart;
-    uint32_t nClampedXStart = RENDERER_nWindowWidth;
-    if ((int)nClampX < RENDERER_nWindowWidth) {
-      nClampedXStart = nClampX;
-    }
-
-    uint32_t nClampedXEnd = nXEnd <= 0 ? 0 : nXEnd;
-    nClampX = RENDERER_nWindowWidth;
-    if ((int)nClampedXEnd < RENDERER_nWindowWidth) {
-      nClampX = nClampedXEnd;
-    }
-    if (nClampedXStart == nClampX) {
+    D2GlideVertexStrc aVertices[4];
+    const int nLeft = D2_MIN(D2_MAX(nXStart, 0), RENDERER_nWindowWidth);
+    nXEnd = D2_MIN(D2_MAX(nXEnd, 0), RENDERER_nWindowWidth);
+    if (nLeft == nXEnd) {
       return;
     }
 
-    uint32_t uVar1 = nYStart <= 0 ? 0 : nYStart;
-    nClampedXEnd = RENDERER_nWindowHeight;
-    if ((int)uVar1 < RENDERER_nWindowHeight) {
-      nClampedXEnd = uVar1;
-    }
-
-    uint32_t nClampedYEnd = nYEnd <= 0 ? 0 : nYEnd;
-    uVar1 = RENDERER_nWindowHeight;
-    if ((int)nClampedYEnd < RENDERER_nWindowHeight) {
-      uVar1 = nClampedYEnd;
-    }
-    if (uVar1 == nClampedXEnd) {
+    const int nTop = D2_MIN(D2_MAX(nYStart, 0), RENDERER_nWindowHeight);
+    nYEnd = D2_MIN(D2_MAX(nYEnd, 0), RENDERER_nWindowHeight);
+    if (nYEnd == nTop) {
       return;
     }
-    if ((int)nClampedXEnd > (int)uVar1) {
+    if (!(nYEnd > nTop)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
       exit(-1);
     }
@@ -275,52 +258,44 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
     RENDERER_GLIDE_SetColorCombine(2);
     RENDERER_GLIDE_SetAlphaBlendMode(4);
     (*GLIDEDLL_grChromakeyMode_4)(0);
-    fV0X[0].fX = (float)(int)nClampedXStart;
-    fV0X[0].fY = (float)(int)nClampedXEnd;
-    fV0X[0].fOOW = 1.0;
-    fV0X[0].fS = 0.0;
-    fV0X[0].fT = 0.0;
-    fV0X[1].fY = (float)(int)uVar1;
-    fV0X[1].fOOW = 1.0;
-    fV0X[1].fS = 0.0;
-    fV0X[1].fT = 0.0;
-    fV0X[2].fX = (float)(int)nClampX;
-    fV0X[2].fOOW = 1.0;
-    fV0X[3].fOOW = 1.0;
-    fV0X[2].fS = 0.0;
-    fV0X[2].fT = 0.0;
-    fV0X[3].fS = 0.0;
-    fV0X[3].fT = 0.0;
-    fV0X[1].fX = fV0X[0].fX;
-    fV0X[2].fY = fV0X[1].fY;
-    fV0X[3].fX = fV0X[2].fX;
-    fV0X[3].fY = fV0X[0].fY;
-    nClampedXStart = RENDERER_GLIDE_ScalePaletteValue((uint32_t)dwColor);
-    nClampedXStart &= -256;
+    aVertices[0].fX = (float)nLeft;
+    aVertices[0].fY = (float)nTop;
+    aVertices[0].fOOW = 1.0;
+    aVertices[0].fS = 0.0;
+    aVertices[0].fT = 0.0;
+    aVertices[1].fX = (float)nLeft;
+    aVertices[1].fY = (float)nYEnd;
+    aVertices[1].fOOW = 1.0;
+    aVertices[1].fS = 0.0;
+    aVertices[1].fT = 0.0;
+    aVertices[2].fX = (float)nXEnd;
+    aVertices[2].fY = (float)nYEnd;
+    aVertices[2].fOOW = 1.0;
+    aVertices[2].fS = 0.0;
+    aVertices[2].fT = 0.0;
+    aVertices[3].fX = (float)nXEnd;
+    aVertices[3].fY = (float)nTop;
+    aVertices[3].fOOW = 1.0;
+    aVertices[3].fS = 0.0;
+    aVertices[3].fT = 0.0;
+    GrColor_t nGlideColor = RENDERER_GLIDE_ScalePaletteValue(dwColor) & 0xffffff00;
     switch (nDrawMode) {
       case 0:
-        {
-          nGlideColor = nClampedXStart + 0x40;
-          break;
-        }
+        nGlideColor += 0x40;
+        break;
       case 1:
-        {
-          nGlideColor = nClampedXStart + 0x80;
-          break;
-        }
+        nGlideColor += 0x80;
+        break;
       case 2:
-        {
-          nGlideColor = nClampedXStart + 0xc0;
-          break;
-        }
+        nGlideColor += 0xc0;
+        break;
       default:
-        {
-          nGlideColor = nClampedXStart + 0xff;
-        }
+        nGlideColor += 0xff;
+        break;
     }
 
     (*GLIDEDLL_grConstantColorValue_4)(nGlideColor);
-    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, fV0X, 0x1c);
+    (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, aVertices, sizeof(D2GlideVertexStrc));
     (*GLIDEDLL_grChromakeyMode_4)(1);
 }
 
@@ -460,59 +435,35 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
 }
 
 void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
-    uint32_t nXEnd;
-    uint8_t dwColor_00;
-    uint32_t nClampedYEnd;
-    uint32_t nClampedYStart;
-    uint32_t nClampedXStart = pRect->left;
-    uint32_t nClampedYEndTmp = pRect->right;
-    if ((int)nClampedXStart > (int)nClampedYEndTmp) {
+    if (!(pRect->left <= pRect->right)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
       exit(-1);
-    } else {
-      uint32_t nXStart;
-      nClampedYStart = pRect->top;
-      nClampedYEnd = pRect->bottom;
-      if (!((int)nClampedYStart <= (int)nClampedYEnd)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
-        exit(-1);
-      }
+    }
+    if (!(pRect->top <= pRect->bottom)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
+      exit(-1);
+    }
 
-      nXEnd = RENDERER_nWindowWidth - 1;
-      nXStart = nXEnd;
-      if ((int)((int)nClampedXStart <= 0 ? 0 : nClampedXStart) < (int)nXEnd) {
-        nXStart = (int)nClampedXStart <= 0 ? 0 : nClampedXStart;
-      }
-      if ((int)((int)nClampedYEndTmp <= 0 ? 0 : nClampedYEndTmp) < (int)nXEnd) {
-        nXEnd = (int)nClampedYEndTmp <= 0 ? 0 : nClampedYEndTmp;
-      }
-      if (nXStart == nXEnd) {
-        return;
-      }
-
-      nClampedYEndTmp = RENDERER_nWindowHeight - 1;
-      nClampedXStart = nClampedYEndTmp;
-      if ((int)((int)nClampedYStart <= 0 ? 0 : nClampedYStart) < (int)nClampedYEndTmp) {
-        nClampedXStart = (int)nClampedYStart <= 0 ? 0 : nClampedYStart;
-      }
-      if ((int)((int)nClampedYEnd <= 0 ? 0 : nClampedYEnd) < (int)nClampedYEndTmp) {
-        nClampedYEndTmp = (int)nClampedYEnd <= 0 ? 0 : nClampedYEnd;
-      }
-      if (nClampedYEndTmp == nClampedXStart) {
-        return;
-      }
-      if ((int)nClampedXStart > (int)nClampedYEndTmp) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf0);
-        exit(-1);
-      }
-
-      dwColor_00 = (uint8_t)nPaletteIndex;
-      Glide::DrawLine(nXStart, nClampedXStart, nXEnd, nClampedXStart, dwColor_00, 0xff);
-      Glide::DrawLine(nXEnd, nClampedXStart, nXEnd, nClampedYEndTmp, dwColor_00, 0xff);
-      Glide::DrawLine(nXEnd, nClampedYEndTmp, nXStart, nClampedYEndTmp, dwColor_00, 0xff);
-      Glide::DrawLine(nXStart, nClampedYEndTmp, nXStart, nClampedXStart, dwColor_00, 0xff);
+    int nLeft = D2_MIN(D2_MAX(pRect->left, 0), RENDERER_nWindowWidth - 1);
+    int nRight = D2_MIN(D2_MAX(pRect->right, 0), RENDERER_nWindowWidth - 1);
+    if (nLeft == nRight) {
       return;
     }
+
+    int nTop = D2_MIN(D2_MAX(pRect->top, 0), RENDERER_nWindowHeight - 1);
+    int nBottom = D2_MIN(D2_MAX(pRect->bottom, 0), RENDERER_nWindowHeight - 1);
+    if (nTop == nBottom) {
+      return;
+    }
+    if (!(nBottom > nTop)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf0);
+      exit(-1);
+    }
+
+    Glide::DrawLine(nLeft, nTop, nRight, nTop, (uint8_t)nPaletteIndex, 0xff);
+    Glide::DrawLine(nRight, nTop, nRight, nBottom, (uint8_t)nPaletteIndex, 0xff);
+    Glide::DrawLine(nRight, nBottom, nLeft, nBottom, (uint8_t)nPaletteIndex, 0xff);
+    Glide::DrawLine(nLeft, nBottom, nLeft, nTop, (uint8_t)nPaletteIndex, 0xff);
 }
 
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
