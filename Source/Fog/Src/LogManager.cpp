@@ -991,17 +991,22 @@ void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * pLogRecord) {
 }
 
 void __stdcall CloseStaleLogFileHandles() {
-    char byUnused[260];
+    char szMessage[260];
+    BOOL bTrace = FALSE;
+    szMessage[0] = '\0';
     DWORD dwNow = GetTickCount();
-    int nSlotOffset = 0;
-    do {
-      if (globalOpenFileHandleArray[nSlotOffset] && (dwNow - (int)gLogFileLastWriteTimeArray[nSlotOffset] > 15000 || dwNow - (int)gLogFileLastAccessTimeArray[nSlotOffset] > 5000)) {
-        fclose(globalOpenFileHandleArray[nSlotOffset]);
-        globalOpenFileHandleArray[nSlotOffset] = nullptr;
-      }
+    for (int nSlot = 0; nSlot < 20; nSlot++) {
+      if (globalOpenFileHandleArray[nSlot]) {
+        if (dwNow - gLogFileLastWriteTimeArray[nSlot] > 15000 || dwNow - gLogFileLastAccessTimeArray[nSlot] > 5000) {
+          if (bTrace) {
+            OutputDebugStringA(szMessage);
+          }
 
-      nSlotOffset++;
-    } while (nSlotOffset < 20);
+          fclose(globalOpenFileHandleArray[nSlot]);
+          globalOpenFileHandleArray[nSlot] = nullptr;
+        }
+      }
+    }
 }
 
 // 1.14d mac: 002f0e8e

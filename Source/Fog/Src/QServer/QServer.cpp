@@ -1572,54 +1572,40 @@ int __stdcall SendPacketByClientId(D2QServerStrc * pQServer, int nClientId, char
     return 0;
 }
 
+// Holds a critical section for its scope: the frame and unwind entry in CloseRemoteConnection.
+class CQServerLock {
+    CRITICAL_SECTION* m_pCritSect;
+  public:
+    CQServerLock(CRITICAL_SECTION* pCritSect) : m_pCritSect(pCritSect) { EnterCriticalSection(m_pCritSect); }
+    ~CQServerLock() { LeaveCriticalSection(m_pCritSect); }
+};
+
 // 1.14d mac: 002f3fa9
 void __fastcall CloseRemoteConnection(D2QServerStrc * pQServer, int nClientId, char * szFile, int nLine) {
-    int nCloseRc;
-    int nCloseResult;
-    int nSehState = -1;
-    pfnEHHandlerRoutine pfnSehHandler = __GSHandlerCheck_EH_6ca548;
-    void* pPrevExceptionRecord = ExceptionList;
-    ExceptionList = &pPrevExceptionRecord;
-    CRITICAL_SECTION* lpCriticalSection_00 = &pQServer->csClientLifecycle;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection_00);
-    nSehState = 0;
-    D2QServerClientConnectionStrc* pFoundClient = FindClientByClientId(pQServer, nClientId);
-    if (!pFoundClient) {
-      nSehState = -1;
-      LeaveCriticalSection(lpCriticalSection_00);
-      ExceptionList = pPrevExceptionRecord;
+    CQServerLock tLock(&pQServer->csClientLifecycle);
+    D2QServerClientConnectionStrc* pClient = FindClientByClientId(pQServer, nClientId);
+    if (!pClient) {
       return;
     }
 
-    CRITICAL_SECTION* lpCriticalSection;
-    lpCriticalSection = &pFoundClient->clientLock;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    if (pFoundClient->bClosePending) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-      nSehState = -1;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection_00);
-      ExceptionList = pPrevExceptionRecord;
+    EnterCriticalSection(&pClient->clientLock);
+    if (pClient->bClosePending) {
+      LeaveCriticalSection(&pClient->clientLock);
       return;
     }
 
-    pFoundClient->bClosePending = 1;
-    nCloseRc = Safesock::closeSocket(pFoundClient->socket);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pFoundClient->socket = -1;
-    LeaveCriticalSection(lpCriticalSection);
+    pClient->bClosePending = 1;
+    int nCloseRc = Safesock::closeSocket(pClient->socket);
+    pClient->socket = -1;
+    LeaveCriticalSection(&pClient->clientLock);
     if (nCloseRc) {
-      nCloseResult = WSAGetLastError();
-      LogManager::LOGMANAGER_TraceToModuleLog("", "[QSrvCloseRemoteConnection] *** closesocket() err = %d ***", nCloseResult);
+      LogManager::LOGMANAGER_TraceToModuleLog("", "[QSrvCloseRemoteConnection] *** closesocket() err = %d ***", WSAGetLastError());
     }
 
-    RemoveClientAndClearLog(pQServer, pFoundClient);
+    RemoveClientAndClearLog(pQServer, pClient);
     if (nCloseRc == -1) {
       WSAGetLastError();
     }
-
-    nSehState = -1;
-    LeaveCriticalSection(lpCriticalSection_00);
-    ExceptionList = pPrevExceptionRecord;
-    return;
 }
 
 // 1.14d mac: 002f51d0
