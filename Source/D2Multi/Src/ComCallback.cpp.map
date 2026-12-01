@@ -1440,6 +1440,35 @@
       ]
     },
     {
+      "name": "COMCALLBACK_AddChannelUserEntry",
+      "address": "00449320",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00449320"
+        }
+      ],
+      "namespace": "D2Multi::ComCallback",
+      "calledFunctions": [
+        "COMCALLBACK_AddChannelUserEntry"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "szUsername",
+          "EDX:4"
+        ],
+        [
+          "pCharData",
+          "ECX:4"
+        ],
+        [
+          "dwStatusFlags",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "COMCALLBACK_AddChannelUser",
       "address": "00449330",
       "lines": [
