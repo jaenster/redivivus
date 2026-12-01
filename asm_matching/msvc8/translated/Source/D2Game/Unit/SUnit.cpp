@@ -145,6 +145,7 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Unit/SUnit.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
@@ -1889,49 +1890,31 @@ uint32_t __fastcall UNITS_CanUseSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * 
 // Returns 1 if pUnit and pOther are allies (same unit = always ally). For monsters, resolves to owner player first. For two players, checks that both share the same party ID (via GetPartyIdFromUnit) and neither has party ID -1. Falls back to Path::IsAllyOf for non-player pairs. Used to gate friendly-fire vs. ally-targeted skill application.
 // 1.14d mac: 0027b14e
 BOOL __fastcall SKILL_CanUnitTargetAlly(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2UnitStrc * pOther) {
-    BOOL _bIsAlly;
-    int16_t nUnitPartyId;
-    int16_t nOtherPartyId;
-    bool bIsAlly;
-    D2UnitStrc* pOwnerUnit;
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwnerUnit) {
-        pUnit = pOwnerUnit;
+      D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+      if (pOwner) {
+        pUnit = pOwner;
       }
     }
-    if (pOther && pOther->eUnitType == UNIT_MONSTER) {
-      pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pOther);
-      if (pOwnerUnit) {
-        pOther = pOwnerUnit;
+
+    if (pOther && D2Common::Units::GetTypeInline(pOther) == UNIT_MONSTER) {
+      D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pOther);
+      if (pOwner) {
+        pOther = pOwner;
       }
     }
+
     if (pUnit == pOther) {
       return 1;
     }
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER || !pOther || pOther->eUnitType != UNIT_PLAYER) {
-      _bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pOther);
-      return _bIsAlly;
+
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetTypeInline(pOther) == UNIT_PLAYER) {
+      const uint32_t nPartyId = GetPartyIdInline(pUnit);
+      const uint32_t nOtherPartyId = GetPartyIdInline(pOther);
+      return nPartyId == nOtherPartyId && nOtherPartyId != 0xffff;
     }
 
-    ::SGAMEDATA* pOwnerGame = pUnit->uSideData.pServerSide.pGame;
-    if (!pOwnerGame || false) {
-      nUnitPartyId = -1;
-    } else {
-      nUnitPartyId = Party::GetPartyIdFromUnit(pOwnerGame, pUnit);
-    }
-
-    pOwnerGame = pOther->uSideData.pServerSide.pGame;
-    if (!pOwnerGame || pOther->eUnitType != UNIT_PLAYER) {
-      nOtherPartyId = -1;
-    } else {
-      nOtherPartyId = Party::GetPartyIdFromUnit(pOwnerGame, pOther);
-    }
-    if (!(nUnitPartyId != nOtherPartyId || nOtherPartyId == -1)) {
-      return 1;
-    }
-
-    return 0;
+    return D2Common::PATH::Path::IsAllyOf(pUnit, pOther);
 }
 
 // Server-side teleport/relocate of a unit to (nX,nY) in pRoom. Resolves a destination room (FindBetterNearbyRoom, or GetFreeCoordinates_WithNeighboorRooms when bFindFreeSpace==0), verifies the target tile is walkable via PATH_GetCollisionMaskAt, then re-links the unit to the room update list and sets UNITFLAGEX_TELEPORTED (nRelocMode==0) or flag 0x800. For players it also sends 0x07 MapReveal, records the reveal coords in player data (ring buffer of up to 0x14 entries), schedules a PLAYER_CancelMapReveal event (+0x32 frames) and updates pets. Returns 1 on success, 0 if no valid room/tile. Halts via ErrorManager on null pUnit/path.

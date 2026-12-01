@@ -932,36 +932,28 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
 // Multiplayer: Async via QServer packet queue
 // Connects client input → server validation → game state changes.
 void NET_D2GS_SERVER_HandleAnyIncomingPacket() {
-    uint32_t nSizeMode1;
-    int nSizeMode2;
     char pBytes[512];
-    while (true) {
-      int32_t nSizeMode0;
-      nSizeMode0 = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode0(pBytes, 0x200);
-      if (nSizeMode0 == -1) {
-        break;
+    int32_t nSize;
+    do {
+      nSize = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode0(pBytes, sizeof(pBytes));
+      if (nSize != -1) {
+        CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup((D2GSClientMsgEnvelopeStrc*)pBytes, nSize);
       }
+    } while (nSize != -1);
 
-      CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup((D2GSClientMsgEnvelopeStrc*)pBytes, nSizeMode0);
-    }
-
-    while (true) {
-      nSizeMode1 = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode1(pBytes, 0x200);
-      if (nSizeMode1 == -1) {
-        break;
+    do {
+      nSize = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode1(pBytes, sizeof(pBytes));
+      if (nSize != -1) {
+        CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame(pBytes, nSize);
       }
+    } while (nSize != -1);
 
-      CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame(pBytes, nSizeMode1);
-    }
-
-    while (true) {
-      nSizeMode2 = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode2(pBytes, 0x200);
-      if (nSizeMode2 == -1) {
-        break;
+    do {
+      nSize = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode2(pBytes, sizeof(pBytes));
+      if (nSize != -1) {
+        NET_D2GS_SERVER_ProcessClientMessage_System((uint8_t*)pBytes, nSize);
       }
-
-      NET_D2GS_SERVER_ProcessClientMessage_System((uint8_t*)pBytes, nSizeMode2);
-    }
+    } while (nSize != -1);
 }
 
 // NOTE: Register params: pUnitHead (EAX): D2UnitStrc * *, pGame (EDI): SGAMEDATA *

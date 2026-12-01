@@ -115,6 +115,7 @@
 #include "Source/D2Common/DataTbls/ItemTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Game/Player/PlayerPets.inline.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2PetListStrc) == 0xc, "D2_ALLOC_POOL_AT(n * sizeof(D2PetListStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates per pet type");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -203,11 +204,7 @@ static void KillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
 }
 
 static D2PetListStrc * __stdcall GetPetListFromId(D2UnitDataPlayerPetsStrc * pPet, int32_t nMinionId) {
-    if (nMinionId >= 0 && nMinionId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
-      return pPet->pPetList + nMinionId;
-    }
-
-    return nullptr;
+    return GetPetListFromIdInline(pPet, nMinionId);
 }
 
 // Iterates a player's pet list performing free or kill operations on each entry. If nParam1==0 calls KillHandlerPet (kill path); otherwise locates the pet monster, broadcasts a 0x7A summon-log packet, removes it from the DRLG room, and either frees the server unit (nParam2==0) or executes a Death lifecycle transition and sends a 0x9B merc-revive-cost packet to the client. Decrements nPets2/nMax and frees the D2PetStrc node from the game memory pool on removal.
@@ -1068,46 +1065,29 @@ static void __stdcall PETS_RemoveDeadPets(D2UnitStrc * pUnit, D2UnitDataPlayerPe
 // @sourcefile .\PLAYER\PlayerPets.cpp
 // 1.14d mac: 001fa5cd
 void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2PetStrc* pPetListEntry;
-    D2UnitStrc* pAllyUnit;
-    char* pTxtPetTypeEntry;
-    D2PetStrc* pPetNode;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
+    D2UnitDataPlayerPetsStrc* pPets = D2Common::Units::GetPlayerData(pUnit)->pPets;
     if (!pPets) {
       return;
     }
 
     PETS_RemoveDeadPets(pUnit, pPets, pGame);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x583);
-    int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
-    int nPetTypeIdx = 1;
-    if (1 >= nPetTypeSize) {
-      return;
-    }
-
-    do {
-      if (nPetTypeIdx >= 0 && nPetTypeIdx < nPetTypeSize) {
-        pPetListEntry = (D2PetStrc*)&pPets->pPetList[nPetTypeIdx].pPets;
-        if (pPetListEntry) {
-          pTxtPetTypeEntry = (char*)&D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetTypeIdx].petType;
-          if (pTxtPetTypeEntry && pTxtPetTypeEntry[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-            for (pPetNode = *(D2PetStrc**)pPetListEntry; pPetNode; pPetNode = pPetNode->pNext) {
-              if (!(pPetNode->nFlags & 1)) {
-                pAllyUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetNode->nPetGUID);
-                if (pAllyUnit) {
-                  GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(pClient, pAllyUnit);
-                }
+    for (int nPetType = 1; nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; nPetType++) {
+      D2PetListStrc* pPetList = GetPetListFromIdInline(pPets, nPetType);
+      if (pPetList) {
+        D2PetTypeTxt* pPetTypeTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType];
+        if (pPetTypeTxt && pPetTypeTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+          for (D2PetStrc* pPet = pPetList->pPets; pPet; pPet = pPet->pNext) {
+            if (!(pPet->nFlags & 1)) {
+              D2UnitStrc* pPetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPet->nPetGUID);
+              if (pPetUnit) {
+                GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(pClient, pPetUnit);
               }
-
             }
           }
         }
       }
-
-      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
-      nPetTypeIdx++;
-    } while (nPetTypeIdx < nPetTypeSize);
+    }
 }
 
 // Removes all existing pets that share the same PetType group as the incoming pet type nParam. Iterates every PetType entry; for each whose group field matches and whose index differs from nParam, calls SERVER_GetUnitPetByTypeId and then RemovePetByGuidAndNotify in a loop until no more pets of that type remain. Enforces the "only one pet per group" constraint before a new summon is registered.

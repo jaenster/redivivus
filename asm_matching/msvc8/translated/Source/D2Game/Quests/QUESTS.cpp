@@ -920,76 +920,64 @@ void __fastcall NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(::SGAMEDATA * 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214e8a
 uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit) {
-    D2QuestDataStrc* pQuestData;
-    uint8_t nClientAct;
-    bool bQuestActive;
-    D2ClientStrc* pClient;
-    BOOL bBadPtr;
-    D2UnitDataPlayerStrc* pPlayerData;
-    D2GSPacketSrv0x8A sPacket;
-    int32_t nLine;
-    D2QuestControlStrc* pQuestControl;
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && (pNpcUnit ? pNpcUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
-      int nTargetClassId;
-      nTargetClassId = pNpcUnit->nClassId;
-      D2MonStatsTxt* pMonStatsTxt;
-      if (!(pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nTargetClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1])) {
-        return 0;
-      }
-
-      pQuestControl = pGame->pQuestControl;
-      if (pQuestControl->bPickedSet) {
-        pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x7f6);
-        nClientAct = GAME::Clients::GetAct(pClient);
-        pQuestData = pQuestControl->pQuestData;
-        do {
-          if (!pQuestData) {
-            return 0;
-          }
-          if (nClientAct == pQuestData->nAct) {
-            if (!pQuestData->fpActiveFilter) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x813);
-              exit(-1);
-            }
-
-            /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpActiveFilter);
-            if (bBadPtr) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x802);
-              exit(-1);
-            }
-
-            pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-            if (!pPlayerData) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x803);
-              exit(-1);
-            }
-
-            pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-            if (!pPlayerData->pQuestRecord[pGame->nDifficulty]) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
-              exit(-1);
-            }
-
-            bQuestActive = pQuestData->fpActiveFilter(pQuestData, nTargetClassId, pUnit, pPlayerData->pQuestRecord[pGame->nDifficulty], pNpcUnit);
-            if (bQuestActive) {
-              sPacket.nUnitGUID = pNpcUnit->nUnitGUID;
-              sPacket.nPacketId = 0x8a;
-              sPacket.nUnitType = '\x01';
-              pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x80d);
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract(pClient, &sPacket);
-              return 1;
-            }
-          }
-
-          pQuestData = pQuestData->pPrev;
-        } while (true);
-      }
-
-      nLine = 0x7f4;
+    const bool bIsPlayer = pUnit && pUnit->eUnitType == UNIT_PLAYER;
+    if (!bIsPlayer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ec);
+      exit(-1);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
+    if (D2Common::Units::GetTypeInline(pNpcUnit) != UNIT_MONSTER) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ed);
+      exit(-1);
+    }
+
+    const int32_t nNpcClassId = pNpcUnit->nClassId;
+    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nNpcClassId), TxtMonStatsField0x0c_ns::interact)) {
+      return 0;
+    }
+
+    D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
+    if (!pQuestControl->bPickedSet) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f4);
+      exit(-1);
+    }
+
+    const uint8_t nAct = GAME::Clients::GetAct(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x7f6));
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
+      if (nAct == pQuestData->nAct) {
+        if (pQuestData->fpActiveFilter) {
+          if (IsBadCodePtr((FARPROC)pQuestData->fpActiveFilter)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x802);
+            exit(-1);
+          }
+
+          if (!D2Common::Units::GetPlayerData(pUnit)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x803);
+            exit(-1);
+          }
+
+          D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+          if (!pQuestRecord) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
+            exit(-1);
+          }
+
+          if (pQuestData->fpActiveFilter(pQuestData, nNpcClassId, pUnit, pQuestRecord, pNpcUnit)) {
+            D2GSPacketSrv0x8A sPacket;
+            sPacket.nPacketId = 0x8a;
+            sPacket.nUnitType = UNIT_MONSTER;
+            sPacket.nUnitGUID = pNpcUnit->nUnitGUID;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x80d), &sPacket);
+            return 1;
+          }
+        } else {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x813);
+          exit(-1);
+        }
+      }
+    }
+
+    return 0;
 }
 
 // Sets a quest record state in the game quest tracking system. Validates quest control pointer and updates the quest state via the quest record interface.

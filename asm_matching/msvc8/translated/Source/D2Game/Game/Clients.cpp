@@ -843,11 +843,8 @@ void __fastcall CLIENT_SetUnk0x1AD(D2ClientStrc * pClient, uint8_t nValue) {
 
 // Sends an init-unit packet to pClient for a non-player unit that has just entered the client's visibility. Verifies pUnit is not the client's own player, resolves the unit's room, then checks whether that room appears in the client's adjacent-room list. If the unit's room is not adjacent the packet is skipped; if it is in the list but the check passes, SERVER_SendInitUnitPacket is called. Halts fatally on a null room or null adjacent-room entry.
 void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2RoomStrc** ppAdjacentRooms;
-    uint32_t nAdjacentRoomCount;
     ::SGAMEDATA* pGame = pClient->pGame;
-    D2UnitStrc* pPlayerUnit_lcl = CLIENTS_GetControlUnit(pClient, 0);
-    if (pUnit == pPlayerUnit_lcl) {
+    if (pUnit == CLIENTS_GetControlUnit(pClient, 0)) {
       return;
     }
 
@@ -855,36 +852,32 @@ void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     if (!pUnitRoom) {
       return;
     }
-    if (!pClient->pRoom) {
+
+    D2RoomStrc* pClientRoom = pClient->pRoom;
+    if (!pClientRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83b);
       exit(-1);
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
-    if (nAdjacentRoomCount > 0) {
-      uint32_t nRoomIdx = 0;
-      while (true) {
-        if (!ppAdjacentRooms[nRoomIdx]) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x840);
-          exit(-1);
-        }
-        if (pUnitRoom == ppAdjacentRooms[nRoomIdx]) {
-          break;
-        }
-
-        nRoomIdx++;
-        if (nRoomIdx >= nAdjacentRoomCount) {
-          UNIT::SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, pClient);
-          return;
-        }
+    D2RoomStrc** ppAdjacentRooms;
+    uint32_t nAdjacentRooms;
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &ppAdjacentRooms, (int*)&nAdjacentRooms);
+    uint32_t nRoom = 0;
+    for (; nRoom < nAdjacentRooms; ++nRoom) {
+      D2RoomStrc* pRoom = ppAdjacentRooms[nRoom];
+      if (!pRoom) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x840);
+        exit(-1);
       }
 
-      if (nRoomIdx < nAdjacentRoomCount) {
-        return;
+      if (pUnitRoom == pRoom) {
+        break;
       }
     }
 
-    UNIT::SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, pClient);
+    if (nRoom >= nAdjacentRooms) {
+      UNIT::SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, pClient);
+    }
 }
 
 // Sends a remove-object packet to pClient for a unit that is leaving its visibility. Resolves the unit's current room, then scans the client's adjacent-room list; if the unit's room is still adjacent the packet is suppressed (unit still visible). If the room is not in the list, SendRemoveObject is called. Halts fatally if pClient is null, pClient->pRoom is null, or an adjacent-room slot is null.
