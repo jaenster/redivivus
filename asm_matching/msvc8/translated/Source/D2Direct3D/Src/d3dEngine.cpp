@@ -81,109 +81,65 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
     static uint32_t gnD3DFontTextColor = 0xffffff; D2_STATIC_GUARD(gnD3DFontTextColor, "D2Direct3D::Renderer::RENDERER_D3D_CreateFontTextures::gnD3DFontTextColor");
     static COLORREF gnD3DFontBkColor = 0; D2_STATIC_GUARD(gnD3DFontBkColor, "D2Direct3D::Renderer::RENDERER_D3D_CreateFontTextures::gnD3DFontBkColor");
 
-    // Frame slots -28..-4 are ONE object: &pMemoryTexture is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      IDirect3DTexture2* pMemoryTexture;
-      int nCurrentChar;
-      int nPixelY;
-      int nFontArrayOffset;
-      IDirectDrawSurface7* pMemorySurface;
-      uint8_t __pad20;
-      uint8_t __pad21;
-      uint8_t __pad22;
-      char chChar;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    COLORREF dwPixelColor;
-    BOOL BVar1;
-    uint16_t* pLockRow;
-    int iPixelX;
-    DDSURFACEDESC2 ddsdSurfSize;
-    tagRECT rectGlyph;
-    IDirect3DTexture2** pTextureHandle;
-    IDirect3DTexture2* pVtbl;
-    IDirectDrawSurface7** pTextureSurface;
-    HDC hdc = CreateCompatibleDC((HDC)0x0);
-    HFONT h = CreateFontA(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, "Courier");
-    HFONT hFont = h;
-    HBITMAP h_00 = CreateCompatibleBitmap(hdc, 8, 0x10);
-    HBITMAP hBitmap = h_00;
-    /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdc, h);
-    /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdc, h_00);
-    /* COLORREF color for SetTextColor */ /* HDC hdc for SetTextColor */ SetTextColor(hdc, gnD3DFontTextColor);
-    /* COLORREF color for SetBkColor */ /* HDC hdc for SetBkColor */ SetBkColor(hdc, gnD3DFontBkColor);
-    /* int mode for SetBkMode */ /* HDC hdc for SetBkMode */ SetBkMode(hdc, 2);
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&rectGlyph, 0, 0, 8, 0x10);
-    __frame0.pMemorySurface = 0;
-    __frame0.pMemoryTexture = 0;
-    RENDERER_D3D_CreateSystemMemoryTexture(&__frame0.pMemorySurface, &__frame0.pMemoryTexture, 8, 0x10);
-    __frame0.nCurrentChar = 0x20;
-    __frame0.nFontArrayOffset = 0;
-    while (true) {
-      DWORD dwHResult;
-      /* UINT format for DrawTextA */ /* LPRECT lprc for DrawTextA */ /* int cchText for DrawTextA */ /* LPCSTR lpchText for DrawTextA */ /* HDC hdc for DrawTextA */ __frame0.chChar = (char)__frame0.nCurrentChar;
-      DrawTextA(hdc, &__frame0.chChar, 1, &rectGlyph, 0);
-      ddsdSurfSize.dwSize = sizeof(ddsdSurfSize);
-      memset(&ddsdSurfSize.dwFlags, 0, sizeof(ddsdSurfSize) - sizeof(ddsdSurfSize.dwSize));
-      dwHResult = __frame0.pMemorySurface->Lock(nullptr, &ddsdSurfSize, 0x21, nullptr);
+    HDC hDC = CreateCompatibleDC(nullptr);
+    HFONT hFont = CreateFontA(10, 0, 0, 0, FW_NORMAL, 0, 0, 0, ANSI_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, FIXED_PITCH, "Courier");
+    HBITMAP hBitmap = CreateCompatibleBitmap(hDC, 8, 0x10);
+    SelectObject(hDC, hFont);
+    SelectObject(hDC, hBitmap);
+    SetTextColor(hDC, gnD3DFontTextColor);
+    SetBkColor(hDC, gnD3DFontBkColor);
+    SetBkMode(hDC, OPAQUE);
+    RECT rectGlyph;
+    SetRect(&rectGlyph, 0, 0, 8, 0x10);
+
+    IDirectDrawSurface7* pMemorySurface = nullptr;
+    IDirect3DTexture2* pMemoryTexture = nullptr;
+    RENDERER_D3D_CreateSystemMemoryTexture(&pMemorySurface, &pMemoryTexture, 8, 0x10);
+    for (int nChar = ' '; nChar <= 0x7f; ++nChar) {
+      char chChar = (char)nChar;
+      DrawTextA(hDC, &chChar, 1, &rectGlyph, 0);
+      DDSURFACEDESC2 ddsdSurface;
+      ddsdSurface.dwSize = sizeof(ddsdSurface);
+      memset(&ddsdSurface.dwFlags, 0, sizeof(ddsdSurface) - sizeof(ddsdSurface.dwSize));
+      DWORD dwHResult = pMemorySurface->Lock(nullptr, &ddsdSurface, 0x21, nullptr);
       if (dwHResult) {
         DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
       }
 
-      __frame0.nPixelY = 0;
-      pLockRow = (uint16_t*)ddsdSurfSize.lpSurface;
-      do {
-        iPixelX = 0;
-        do {
-          /* int y for GetPixel */ /* int x for GetPixel */ /* HDC hdc for GetPixel */ dwPixelColor = GetPixel(hdc, iPixelX, __frame0.nPixelY);
-          if (dwPixelColor == gnD3DFontTextColor) {
-            *pLockRow = 0xffff;
+      uint16_t* pPixel = (uint16_t*)ddsdSurface.lpSurface;
+      for (int nY = 0; nY < 0x10; ++nY) {
+        for (int nX = 0; nX < 8; ++nX) {
+          if (GetPixel(hDC, nX, nY) == gnD3DFontTextColor) {
+            *pPixel++ = 0xffff;
           } else {
-            *pLockRow = 0;
+            *pPixel++ = 0;
           }
+        }
+      }
 
-          iPixelX++;
-          pLockRow++;
-        } while (iPixelX < 8);
-
-        __frame0.nPixelY++;
-      } while (__frame0.nPixelY < 0x10);
-
-      dwHResult = __frame0.pMemorySurface->Unlock(nullptr);
+      dwHResult = pMemorySurface->Unlock(nullptr);
       if (dwHResult) {
         DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
       }
 
-      pTextureHandle = (IDirect3DTexture2**)((char*)g_pFontTextureHandle + __frame0.nFontArrayOffset);
-      pTextureSurface = (IDirectDrawSurface7**)((char*)g_pFontTextureSurface + __frame0.nFontArrayOffset);
-      BVar1 = RENDERER_D3D_CreateSurfaceWithTexture(pTextureSurface, (void**)pTextureHandle, 8, 0x10);
-      if (!BVar1) {
-        break;
-      }
-      if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-        RENDERER_D3D_CopySurfacePixels(*pTextureSurface, __frame0.pMemorySurface, 0x10);
-      } else {
-        pVtbl = *pTextureHandle;
-        pVtbl->Load(__frame0.pMemoryTexture);
+      if (!RENDERER_D3D_CreateSurfaceWithTexture((IDirectDrawSurface7**)&g_pFontTextureSurface[nChar - ' '], &g_pFontTextureHandle[nChar - ' '], 8, 0x10)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
+        exit(-1);
       }
 
-      __frame0.nCurrentChar++;
-      __frame0.nFontArrayOffset += 4;
-      if (__frame0.nFontArrayOffset > 0x17c) {
-        __frame0.pMemoryTexture->Release();
-        __frame0.pMemorySurface->Release();
-        /* LPINT lpBuffer for GetCharWidthA */ /* UINT iLast for GetCharWidthA */ /* UINT iFirst for GetCharWidthA */ /* HDC hdc for GetCharWidthA */ GetCharWidthA(hdc, 0x20, 0x7f, g_pFontTextureBuffer);
-        /* HGDIOBJ ho for DeleteObject */ DeleteObject(hBitmap);
-        /* HGDIOBJ ho for DeleteObject */ DeleteObject(hFont);
-        /* HDC hdc for DeleteDC */ DeleteDC(hdc);
-        return;
+      if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+        RENDERER_D3D_CopySurfacePixels((IDirectDrawSurface7*)g_pFontTextureSurface[nChar - ' '], pMemorySurface, 0x10);
+      } else {
+        ((IDirect3DTexture2*)g_pFontTextureHandle[nChar - ' '])->Load(pMemoryTexture);
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
-    exit(-1);
+    pMemoryTexture->Release();
+    pMemorySurface->Release();
+    GetCharWidthA(hDC, ' ', 0x7f, g_pFontTextureBuffer);
+    DeleteObject(hBitmap);
+    DeleteObject(hFont);
+    DeleteDC(hDC);
 }
 
 void __fastcall Unreferenced_006b74f0(void * pPalette) {

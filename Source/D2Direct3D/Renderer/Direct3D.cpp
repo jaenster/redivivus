@@ -199,41 +199,27 @@ int __fastcall GetScreenSize(int * pWidth, int * pHeight) {
 }
 
 void __fastcall SetPalette(LPPALETTEENTRY pPalette) {
-    uint16_t wGreen5;
-    uint16_t uVar1;
-    uint8_t byBlue5;
-    uint8_t byRed5;
-    uint16_t* pPal16Bit = g_Palette16Bit;
-    uint32_t* pDst32 = g_Palette32Bit;
-    uint8_t* pSrcEntry = &pPalette->peBlue;
-    do {
-      uint16_t wRed5;
-      *pDst32 = ((((tagPALETTEENTRY*)(pSrcEntry - 2))->peRed | -256) << 8 | (uint32_t)pSrcEntry[-1]) << 8 | (uint32_t)*pSrcEntry;
-      byRed5 = ((tagPALETTEENTRY*)(pSrcEntry - 2))->peRed >> 3;
-      wRed5 = (uint16_t)byRed5;
-      byBlue5 = *pSrcEntry >> 3;
-      uVar1 = (uint16_t)byBlue5;
-      wGreen5 = (uint16_t)(pSrcEntry[-1] >> 3);
-      if (byRed5 < 0x1f && (((tagPALETTEENTRY*)(pSrcEntry - 2))->peRed & 7) >= 4) {
-        wRed5++;
+    for (int i = 0; i < 256; ++i) {
+      g_Palette32Bit[i] = 0xff000000 | (pPalette[i].peRed << 16) | (pPalette[i].peGreen << 8) | pPalette[i].peBlue;
+      int nRed = pPalette[i].peRed >> 3;
+      int nBlue = pPalette[i].peBlue >> 3;
+      int nGreen = pPalette[i].peGreen >> 3;
+      if (nRed < 31 && (pPalette[i].peRed & 7) >= 4) {
+        ++nRed;
       }
-      if (byBlue5 < 0x1f && (*pSrcEntry & 7) >= 4) {
-        uVar1 = byBlue5 + 1;
+      if (nBlue < 31 && (pPalette[i].peBlue & 7) >= 4) {
+        ++nBlue;
       }
-      if (pSrcEntry[-1] >> 3 < 0x1f && (pSrcEntry[-1] & 7) >= 4) {
-        wGreen5++;
+      if (nGreen < 31 && (pPalette[i].peGreen & 7) >= 4) {
+        ++nGreen;
       }
 
-      *pPal16Bit = ((wRed5 | 0xffe0) << 5 | wGreen5) << 5 | uVar1;
-      if (!((tagPALETTEENTRY*)(pSrcEntry - 2))->peRed && !pSrcEntry[-1] && !*pSrcEntry) {
-        *pDst32 = 0;
-        *pPal16Bit = 0;
+      g_Palette16Bit[i] = (uint16_t)(0x8000 | (nRed << 10) | (nGreen << 5) | nBlue);
+      if (!pPalette[i].peRed && !pPalette[i].peGreen && !pPalette[i].peBlue) {
+        g_Palette32Bit[i] = 0;
+        g_Palette16Bit[i] = 0;
       }
-
-      pDst32++;
-      pPal16Bit++;
-      pSrcEntry += 4;
-    } while ((intptr_t)pDst32 < (intptr_t)((char*)&g_Palette32Bit + sizeof(g_Palette32Bit)));
+    }
 }
 
 uint32_t __fastcall PALETTE_GetColorByIndex(int nPaletteIndex) {
@@ -1587,54 +1573,57 @@ BOOL __fastcall Initialize(HINSTANCE hInstance) {
     static unsigned int gpD3DDevice8; D2_STATIC_GUARD_BSS(gpD3DDevice8, "D2Direct3D::Renderer::Initialize::gpD3DDevice8");
     static unsigned int gnD3DAdapterIndex; D2_STATIC_GUARD_BSS(gnD3DAdapterIndex, "D2Direct3D::Renderer::Initialize::gnD3DAdapterIndex");
 
-    int nResult;
-    char szRegPath[22];
-    uint32_t* pnGuidSize;
-    int32_t nLoadResult;
-    D2SystemInfoStrc* pSFileGlobal = Fog::Source::SFile::SFILE_GetGlobalPointer();
-    if (!pSFileGlobal) {
+    D2SystemInfoStrc* pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
+    if (!pSystemInfo) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
       exit(-1);
     }
-    if (pSFileGlobal->eOSType == 1) {
+    if (pSystemInfo->eOSType == 1) {
       return 0;
     }
 
-    memcpy(szRegPath, "Diablo II\\VideoConfig", 0x16);
+    char szRegPath[22];
+    memcpy(szRegPath, "Diablo II\\VideoConfig", sizeof(szRegPath));
     if (gnD3DAdapterIndex && !gpD3DDevice8) {
       BootDirect3d(hInstance);
       gpD3DDevice8 = 1;
     }
 
     gnD3DAdapterIndex = 1;
-    do {
-      nLoadResult = Storm::Source::SReg::SRegLoadString(szRegPath, "DeviceName", 0, (LPSTR)gD3DAdapterInfoBuffer, 0x100);
-      if (nLoadResult) {
-        nResult = Storm::Source::SReg::SRegLoadValue(szRegPath, "dwFlags", 0, (int32_t*)&gnD3DTextureCapFlags);
-        if (nResult) {
-          if (!(gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[0])) {
-            pnGuidSize = (uint32_t*)0x10;
-            nLoadResult = Storm::Source::SReg::SRegLoadData(szRegPath, "GUID", 0, (LPBYTE)&gsD3DAdapterGuid, 0x10, (LPDWORD)&pnGuidSize);
-            if (!nLoadResult) {
-              return 0;
-            }
-            if (pnGuidSize != (uint32_t*)0x10) {
-              return 0;
-            }
-          }
-
-          return 1;
+    for (;;) {
+      if (!Storm::Source::SReg::SRegLoadString(szRegPath, "DeviceName", 0, (LPSTR)gD3DAdapterInfoBuffer, 0x100)) {
+        if (gpD3DDevice8) {
+          return 0;
         }
+
+        const int nBootResult = BootDirect3d(hInstance);
+        gpD3DDevice8 = 1;
+        if (nBootResult != 2) {
+          return 0;
+        }
+      } else if (!Storm::Source::SReg::SRegLoadValue(szRegPath, "dwFlags", 0, (int32_t*)&gnD3DTextureCapFlags)) {
+        if (gpD3DDevice8) {
+          return 0;
+        }
+
+        const int nBootResult = BootDirect3d(hInstance);
+        gpD3DDevice8 = 1;
+        if (nBootResult != 2) {
+          return 0;
+        }
+      } else {
+        break;
       }
-      if (gpD3DDevice8) {
+    }
+
+    if (!(gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[0])) {
+      DWORD dwGuidSize = sizeof(gsD3DAdapterGuid);
+      if (!Storm::Source::SReg::SRegLoadData(szRegPath, "GUID", 0, (LPBYTE)&gsD3DAdapterGuid, sizeof(gsD3DAdapterGuid), &dwGuidSize) || dwGuidSize != sizeof(gsD3DAdapterGuid)) {
         return 0;
       }
+    }
 
-      nResult = BootDirect3d(hInstance);
-      gpD3DDevice8 = 1;
-    } while (nResult == 2);
-
-    return 0;
+    return 1;
 }
 
 void __stdcall RENDERER_D3D_ReleaseFontTextures() {

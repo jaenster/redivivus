@@ -1226,69 +1226,45 @@ void __stdcall RENDERER_GLIDE_InitPerspectiveTables() {
     // Static local variables (originally global data)
     static uint32_t gbGlidePerspectiveTablesInitialized; D2_STATIC_GUARD_BSS(gbGlidePerspectiveTablesInitialized, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitPerspectiveTables::gbGlidePerspectiveTablesInitialized");
 
-    int nCol;
-    int nTexCoordX;
-    int nRow = 0;
-    gGlidePerspectiveVertexBuffer[0].fX = 0.0;
-    float* pfGammaEntry = &gaGlidePerspectiveVertices[0].fS;
-    gGlidePerspectiveVertexBuffer[0].fY = 0.0;
-    gGlidePerspectiveVertexBuffer[0].fOOW = 1.0;
-    gGlidePerspectiveVertexBuffer[1].fOOW = 1.0;
-    gGlidePerspectiveVertexBuffer[0].fS = 0.0;
-    gGlidePerspectiveVertexBuffer[0].fT = 0.0;
-    gGlidePerspectiveVertexBuffer[1].fX = 0.0;
-    gGlidePerspectiveVertexBuffer[1].fY = 0.0;
-    gGlidePerspectiveVertexBuffer[1].fS = 0.0;
-    gGlidePerspectiveVertexBuffer[1].fT = 256.0;
-    gGlidePerspectiveVertexBuffer[2].fS = 256.0;
-    gGlidePerspectiveVertexBuffer[2].fT = 256.0;
-    gGlidePerspectiveVertexBuffer[3].fS = 256.0;
-    gGlidePerspectiveVertexBuffer[2].fX = 0.0;
-    gGlidePerspectiveVertexBuffer[2].fY = 0.0;
-    gGlidePerspectiveVertexBuffer[3].fX = 0.0;
-    gGlidePerspectiveVertexBuffer[3].fY = 0.0;
-    gGlidePerspectiveVertexBuffer[3].fT = 0.0;
-    gGlidePerspectiveVertexBuffer[2].fOOW = 1.0;
-    gGlidePerspectiveVertexBuffer[3].fOOW = 1.0;
-    do {
-      float* pfCurVertex;
-      nCol = 0;
-      pfCurVertex = pfGammaEntry;
-      do {
-        nTexCoordX = nCol << 7;
-        pfCurVertex[-1] = 1.0;
-        nCol++;
-        pfGammaEntry = pfCurVertex + 7;
-        *pfCurVertex = (float)nTexCoordX;
-        pfCurVertex[1] = (float)(nRow << 6);
-        pfCurVertex = pfGammaEntry;
-      } while (nCol < 3);
-
-      nRow++;
-    } while ((intptr_t)pfGammaEntry < (intptr_t)((char*)&gaGlidePerspectiveVertices + sizeof(gaGlidePerspectiveVertices) + 16));
-
-    if (gbGlidePerspectiveTablesInitialized) {
-      return;
+    gGlidePerspectiveVertexBuffer[0].fX = 0.0f;
+    gGlidePerspectiveVertexBuffer[0].fY = 0.0f;
+    gGlidePerspectiveVertexBuffer[0].fOOW = 1.0f;
+    gGlidePerspectiveVertexBuffer[0].fS = 0.0f;
+    gGlidePerspectiveVertexBuffer[0].fT = 0.0f;
+    gGlidePerspectiveVertexBuffer[1].fX = 0.0f;
+    gGlidePerspectiveVertexBuffer[1].fY = 0.0f;
+    gGlidePerspectiveVertexBuffer[1].fOOW = 1.0f;
+    gGlidePerspectiveVertexBuffer[1].fS = 0.0f;
+    gGlidePerspectiveVertexBuffer[1].fT = 256.0f;
+    gGlidePerspectiveVertexBuffer[2].fX = 0.0f;
+    gGlidePerspectiveVertexBuffer[2].fY = 0.0f;
+    gGlidePerspectiveVertexBuffer[2].fOOW = 1.0f;
+    gGlidePerspectiveVertexBuffer[2].fS = 256.0f;
+    gGlidePerspectiveVertexBuffer[2].fT = 256.0f;
+    gGlidePerspectiveVertexBuffer[3].fX = 0.0f;
+    gGlidePerspectiveVertexBuffer[3].fY = 0.0f;
+    gGlidePerspectiveVertexBuffer[3].fOOW = 1.0f;
+    gGlidePerspectiveVertexBuffer[3].fS = 256.0f;
+    gGlidePerspectiveVertexBuffer[3].fT = 0.0f;
+    for (int nRow = 0; nRow < 5; nRow++) {
+      const float fT = (float)(nRow << 6);
+      for (int nCol = 0; nCol < 3; nCol++) {
+        gaGlidePerspectiveVertices[nRow * 3 + nCol].fOOW = 1.0f;
+        gaGlidePerspectiveVertices[nRow * 3 + nCol].fS = (float)(nCol << 7);
+        gaGlidePerspectiveVertices[nRow * 3 + nCol].fT = fT;
+      }
     }
 
-    uint32_t* piPerspEntry = (uint32_t*)&gaGlideWallCornerTable[0][1].nY;
-    do {
-      piPerspEntry[-4] <<= 0x10;
-      piPerspEntry[-1] <<= 0x10;
-      piPerspEntry[-3] <<= 0x10;
-      *piPerspEntry <<= 0x10;
-      piPerspEntry[2] <<= 0x10;
-      piPerspEntry[3] <<= 0x10;
-      piPerspEntry[5] <<= 0x10;
-      piPerspEntry[6] <<= 0x10;
-      piPerspEntry[8] <<= 0x10;
-      piPerspEntry[9] <<= 0x10;
-      piPerspEntry[0xb] <<= 0x10;
-      piPerspEntry[0xc] <<= 0x10;
-      piPerspEntry += 0x12;
-    } while ((intptr_t)piPerspEntry < (intptr_t)&gaGlideWallCornerTable + 736);
-
-    gbGlidePerspectiveTablesInitialized = 1;
+    if (!gbGlidePerspectiveTablesInitialized) {
+      for (int nShape = 0; nShape < 10; nShape++) {
+        for (int nCorner = 0; nCorner < 6; nCorner++) {
+          D2GlideWallCornerStrc* pCorner = &gaGlideWallCornerTable[nShape][nCorner];
+          pCorner->nX <<= 16;
+          pCorner->nY <<= 16;
+        }
+      }
+      gbGlidePerspectiveTablesInitialized = 1;
+    }
 }
 
 BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nSubtileIdx) {
