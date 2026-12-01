@@ -4,66 +4,66 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8825 = &GetRoomCorners; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8826 = &CheckWarpSpawnCoords; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8827 = &SPAWN_FindRandomPositionForMonster; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8828 = &SPAWN_SpawnMonsterGroupAtRandom; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8829 = &SPAWN_SpawnMonsterWithMinions; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8830 = &MONSTER_SpawnMonsterGroup; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8831 = &SPAWN_SpawnMonsterFormation; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8832 = &MONSTER_SetMinionsForBoss; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8833 = &MONSTER_SpawnUniquePackInRoom; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8834 = &MONSTER_ValidateSpawnForLevel; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8835 = &SPAWN_CanRetrySpawn; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8836 = &SPAWN_SpawnMonsterWithCollisionObj; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8837 = &SpawnMonster; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8838 = &MONSTER_CanSpawnInRoom; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8839 = &CheckIfBaseIsFallenOrScarabAndSet; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8840 = &MONSTER_SpawnRoomMonsters; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8841 = &MONSTER_InitWanderingMonsterRegion; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8842 = &MONSTER_InitWanderingForLevel; }
-namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8843 = &MONSTER_TrySpawnWanderingMonster; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8828 = &GetRoomCorners; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8829 = &CheckWarpSpawnCoords; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8830 = &SPAWN_FindRandomPositionForMonster; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8831 = &SPAWN_SpawnMonsterGroupAtRandom; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8832 = &SPAWN_SpawnMonsterWithMinions; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8833 = &MONSTER_SpawnMonsterGroup; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8834 = &SPAWN_SpawnMonsterFormation; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8835 = &MONSTER_SetMinionsForBoss; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8836 = &MONSTER_SpawnUniquePackInRoom; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8837 = &MONSTER_ValidateSpawnForLevel; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8838 = &SPAWN_CanRetrySpawn; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8839 = &SPAWN_SpawnMonsterWithCollisionObj; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8840 = &SpawnMonster; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8841 = &MONSTER_CanSpawnInRoom; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8842 = &CheckIfBaseIsFallenOrScarabAndSet; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8843 = &MONSTER_SpawnRoomMonsters; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8844 = &MONSTER_InitWanderingMonsterRegion; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8845 = &MONSTER_InitWanderingForLevel; }
+namespace D2Game::Monsters::Spawn { constexpr auto d2lua_ov_8846 = &MONSTER_TrySpawnWanderingMonster; }
 
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.GetRoomCorners", ::D2Game::Monsters::Spawn::d2lua_ov_8825, "vpppppp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.CheckWarpSpawnCoords", ::D2Game::Monsters::Spawn::d2lua_ov_8826, "nppnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_FindRandomPositionForMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8827, "npppnppn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterGroupAtRandom", ::D2Game::Monsters::Spawn::d2lua_ov_8828, "npppnppp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithMinions", ::D2Game::Monsters::Spawn::d2lua_ov_8829, "wpppnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SpawnMonsterGroup", ::D2Game::Monsters::Spawn::d2lua_ov_8830, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterFormation", ::D2Game::Monsters::Spawn::d2lua_ov_8831, "nppnp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SetMinionsForBoss", ::D2Game::Monsters::Spawn::d2lua_ov_8832, "vpnpw");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SpawnUniquePackInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8833, "npppn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_ValidateSpawnForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8834, "nnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_CanRetrySpawn", ::D2Game::Monsters::Spawn::d2lua_ov_8835, "nn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithCollisionObj", ::D2Game::Monsters::Spawn::d2lua_ov_8836, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SpawnMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8837, "wppnnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_CanSpawnInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8838, "npp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.CheckIfBaseIsFallenOrScarabAndSet", ::D2Game::Monsters::Spawn::d2lua_ov_8839, "nn");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SpawnRoomMonsters", ::D2Game::Monsters::Spawn::d2lua_ov_8840, "vpp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_InitWanderingMonsterRegion", ::D2Game::Monsters::Spawn::d2lua_ov_8841, "vpppp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_InitWanderingForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8842, "vpnpp");
-D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_TrySpawnWanderingMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8843, "vpp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.GetRoomCorners", ::D2Game::Monsters::Spawn::d2lua_ov_8828, "vpppppp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.CheckWarpSpawnCoords", ::D2Game::Monsters::Spawn::d2lua_ov_8829, "nppnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_FindRandomPositionForMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8830, "npppnppn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterGroupAtRandom", ::D2Game::Monsters::Spawn::d2lua_ov_8831, "npppnppp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithMinions", ::D2Game::Monsters::Spawn::d2lua_ov_8832, "wpppnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SpawnMonsterGroup", ::D2Game::Monsters::Spawn::d2lua_ov_8833, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterFormation", ::D2Game::Monsters::Spawn::d2lua_ov_8834, "nppnp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SetMinionsForBoss", ::D2Game::Monsters::Spawn::d2lua_ov_8835, "vpnpw");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SpawnUniquePackInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8836, "npppn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_ValidateSpawnForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8837, "nnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_CanRetrySpawn", ::D2Game::Monsters::Spawn::d2lua_ov_8838, "nn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithCollisionObj", ::D2Game::Monsters::Spawn::d2lua_ov_8839, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.SpawnMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8840, "wppnnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_CanSpawnInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8841, "npp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.CheckIfBaseIsFallenOrScarabAndSet", ::D2Game::Monsters::Spawn::d2lua_ov_8842, "nn");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_SpawnRoomMonsters", ::D2Game::Monsters::Spawn::d2lua_ov_8843, "vpp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_InitWanderingMonsterRegion", ::D2Game::Monsters::Spawn::d2lua_ov_8844, "vpppp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_InitWanderingForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8845, "vpnpp");
+D2LUA_OV_CHECK("D2Game.Monsters.Spawn.MONSTER_TrySpawnWanderingMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8846, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8825, "D2Game.Monsters.Spawn.GetRoomCorners", ::D2Game::Monsters::Spawn::d2lua_ov_8825, 2, "vpppppp", "D2RoomStrc|int|int|int|int|D2RoomCoordListStrc"),
-    D2LUA_OV(8826, "D2Game.Monsters.Spawn.CheckWarpSpawnCoords", ::D2Game::Monsters::Spawn::d2lua_ov_8826, 2, "nppnn", "D2RoomStrc|SGAMEDATA"),
-    D2LUA_OV(8827, "D2Game.Monsters.Spawn.SPAWN_FindRandomPositionForMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8827, 2, "npppnppn", "SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc|int|int"),
-    D2LUA_OV(8828, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterGroupAtRandom", ::D2Game::Monsters::Spawn::d2lua_ov_8828, 2, "npppnppp", "SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc|int|int32_t|int32_t"),
-    D2LUA_OV(8829, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithMinions", ::D2Game::Monsters::Spawn::d2lua_ov_8829, 2, "wpppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
-    D2LUA_OV(8830, "D2Game.Monsters.Spawn.MONSTER_SpawnMonsterGroup", ::D2Game::Monsters::Spawn::d2lua_ov_8830, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8831, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterFormation", ::D2Game::Monsters::Spawn::d2lua_ov_8831, 2, "nppnp", "SGAMEDATA|D2RoomStrc|int"),
-    D2LUA_OV(8832, "D2Game.Monsters.Spawn.MONSTER_SetMinionsForBoss", ::D2Game::Monsters::Spawn::d2lua_ov_8832, 2, "vpnpw", "D2RoomCoordListStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8833, "D2Game.Monsters.Spawn.MONSTER_SpawnUniquePackInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8833, 2, "npppn", "D2RoomStrc|SGAMEDATA|D2RoomCoordListStrc"),
-    D2LUA_OV(8834, "D2Game.Monsters.Spawn.MONSTER_ValidateSpawnForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8834, 2, "nnn", ""),
-    D2LUA_OV(8835, "D2Game.Monsters.Spawn.SPAWN_CanRetrySpawn", ::D2Game::Monsters::Spawn::d2lua_ov_8835, 2, "nn", ""),
-    D2LUA_OV(8836, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithCollisionObj", ::D2Game::Monsters::Spawn::d2lua_ov_8836, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8837, "D2Game.Monsters.Spawn.SpawnMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8837, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8838, "D2Game.Monsters.Spawn.MONSTER_CanSpawnInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8838, 2, "npp", "D2RoomStrc|SGAMEDATA"),
-    D2LUA_OV(8839, "D2Game.Monsters.Spawn.CheckIfBaseIsFallenOrScarabAndSet", ::D2Game::Monsters::Spawn::d2lua_ov_8839, 2, "nn", ""),
-    D2LUA_OV(8840, "D2Game.Monsters.Spawn.MONSTER_SpawnRoomMonsters", ::D2Game::Monsters::Spawn::d2lua_ov_8840, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8841, "D2Game.Monsters.Spawn.MONSTER_InitWanderingMonsterRegion", ::D2Game::Monsters::Spawn::d2lua_ov_8841, 2, "vpppp", "D2MonsterRegionStrc|SGAMEDATA|D2LevelsTxt|D2RoomStrc"),
-    D2LUA_OV(8842, "D2Game.Monsters.Spawn.MONSTER_InitWanderingForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8842, 2, "vpnpp", "SGAMEDATA|D2RoomStrc|D2LevelsTxt"),
-    D2LUA_OV(8843, "D2Game.Monsters.Spawn.MONSTER_TrySpawnWanderingMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8843, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8828, "D2Game.Monsters.Spawn.GetRoomCorners", ::D2Game::Monsters::Spawn::d2lua_ov_8828, 2, "vpppppp", "D2RoomStrc|int|int|int|int|D2RoomCoordListStrc"),
+    D2LUA_OV(8829, "D2Game.Monsters.Spawn.CheckWarpSpawnCoords", ::D2Game::Monsters::Spawn::d2lua_ov_8829, 2, "nppnn", "D2RoomStrc|SGAMEDATA"),
+    D2LUA_OV(8830, "D2Game.Monsters.Spawn.SPAWN_FindRandomPositionForMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8830, 2, "npppnppn", "SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc|int|int"),
+    D2LUA_OV(8831, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterGroupAtRandom", ::D2Game::Monsters::Spawn::d2lua_ov_8831, 2, "npppnppp", "SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc|int|int32_t|int32_t"),
+    D2LUA_OV(8832, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithMinions", ::D2Game::Monsters::Spawn::d2lua_ov_8832, 2, "wpppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
+    D2LUA_OV(8833, "D2Game.Monsters.Spawn.MONSTER_SpawnMonsterGroup", ::D2Game::Monsters::Spawn::d2lua_ov_8833, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8834, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterFormation", ::D2Game::Monsters::Spawn::d2lua_ov_8834, 2, "nppnp", "SGAMEDATA|D2RoomStrc|int"),
+    D2LUA_OV(8835, "D2Game.Monsters.Spawn.MONSTER_SetMinionsForBoss", ::D2Game::Monsters::Spawn::d2lua_ov_8835, 2, "vpnpw", "D2RoomCoordListStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8836, "D2Game.Monsters.Spawn.MONSTER_SpawnUniquePackInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8836, 2, "npppn", "D2RoomStrc|SGAMEDATA|D2RoomCoordListStrc"),
+    D2LUA_OV(8837, "D2Game.Monsters.Spawn.MONSTER_ValidateSpawnForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8837, 2, "nnn", ""),
+    D2LUA_OV(8838, "D2Game.Monsters.Spawn.SPAWN_CanRetrySpawn", ::D2Game::Monsters::Spawn::d2lua_ov_8838, 2, "nn", ""),
+    D2LUA_OV(8839, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithCollisionObj", ::D2Game::Monsters::Spawn::d2lua_ov_8839, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8840, "D2Game.Monsters.Spawn.SpawnMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8840, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8841, "D2Game.Monsters.Spawn.MONSTER_CanSpawnInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8841, 2, "npp", "D2RoomStrc|SGAMEDATA"),
+    D2LUA_OV(8842, "D2Game.Monsters.Spawn.CheckIfBaseIsFallenOrScarabAndSet", ::D2Game::Monsters::Spawn::d2lua_ov_8842, 2, "nn", ""),
+    D2LUA_OV(8843, "D2Game.Monsters.Spawn.MONSTER_SpawnRoomMonsters", ::D2Game::Monsters::Spawn::d2lua_ov_8843, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8844, "D2Game.Monsters.Spawn.MONSTER_InitWanderingMonsterRegion", ::D2Game::Monsters::Spawn::d2lua_ov_8844, 2, "vpppp", "D2MonsterRegionStrc|SGAMEDATA|D2LevelsTxt|D2RoomStrc"),
+    D2LUA_OV(8845, "D2Game.Monsters.Spawn.MONSTER_InitWanderingForLevel", ::D2Game::Monsters::Spawn::d2lua_ov_8845, 2, "vpnpp", "SGAMEDATA|D2RoomStrc|D2LevelsTxt"),
+    D2LUA_OV(8846, "D2Game.Monsters.Spawn.MONSTER_TrySpawnWanderingMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8846, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monsters_Spawn = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

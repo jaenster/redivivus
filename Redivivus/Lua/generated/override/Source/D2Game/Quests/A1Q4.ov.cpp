@@ -4,201 +4,201 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9539 = &Q04_UpdateCainNpcAnimState; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9540 = &Q04_NotifyQuestStateToPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9541 = &Q04_SyncQuestStepToPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9542 = &Q04_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9543 = &Q04_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9544 = &Q04_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9545 = &QuestStartDebugNotify; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9546 = &Q04_SendQuestStatePacket; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9547 = &Q04_RemoveCainFromTristram; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9548 = &Q04_SpawnDeckardCainNpc; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9549 = &Q04_MarkCannotComplete; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9550 = &Q04_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9551 = &Q04_DeactivateCairnStones; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9552 = &Q04_Callback09_PlayerDroppedWithQuestItem; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9553 = &Q04_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9554 = &Q04_SpawnTristramPortal; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9555 = &Q04_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9556 = &Q04_Callback06_Unused; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9557 = &RollStonesOrder; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9558 = &Q04_SetRescueTrigger; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9559 = &Q04_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9560 = &Q04_AutoCompleteForActIPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9561 = &Q04_CompleteOnEnterTristram; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9562 = &Q04_SetQuestCannotComplete; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9563 = &Q04_RegisterTristramVisitor; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9564 = &Q04_TimerRemoveCainFromTristram; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9565 = &MakeTownPortalFromScroolTree; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9566 = &OBJOP_A1Q4_OpenCainGibbet; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9567 = &Objects_InitFn06_CairnStone; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9568 = &Q04_HandleNpcInteraction; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9569 = &OBJOP_A1Q4_ActivateCairnStone; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9570 = &OBJOP_A1Q4_ActivateInifussTree; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9571 = &Q04_SendStonesOrderToClient; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9572 = &Q04_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9573 = &Q04_SetCainRescuedFlag; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9574 = &Q04_SetSecretCowLevelDiscovered; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9575 = &Q04_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9576 = &Q04_SetScrollActivatedFlag; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9577 = &Q04_GetPortalCreatedFlag; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9578 = &Objects_InitFn09_InifussTree; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9579 = &Objects_InitFn13_InvisibleObject; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9580 = &Q04_InitializeCainGibbetObject; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9581 = &Q04_RemovePlayerFromList; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9582 = &Objects_InitFn54_CainStartPosition; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9583 = &CUBE_SpecialOutput_CowPortal; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9584 = &CUBE_SpecialOutput_Quest_Unused2; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9585 = &CUBE_SpecialOutput_Quest_Unused3; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9586 = &Objects_InitFn61_CainPortal; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9587 = &Q04_UpdateCainPortalInTown; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9588 = &Q04_GetCainPortalCoordinates; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9589 = &Q04_SpawnCainCage; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9590 = &Q04_GetCainPosition; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9591 = &Q04_StoreCairnStonesPosition; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9592 = &Q04_InitializeTristramObjects; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9593 = &Q04_SetTristramActiveFlag; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9594 = &Q04_IsTristramActive; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9595 = &Q04_DropShieldRewards; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9596 = &Q04_SetCainUnitGUID; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9597 = &Q04_ActivateCairnStonesAndTree; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9598 = &Q04_ForceStartQuestProgression; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9599 = &Q04_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9600 = &Q04_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9601 = &Q04_InitData; }
-namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9602 = &ForceStartQuest; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9542 = &Q04_UpdateCainNpcAnimState; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9543 = &Q04_NotifyQuestStateToPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9544 = &Q04_SyncQuestStepToPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9545 = &Q04_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9546 = &Q04_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9547 = &Q04_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9548 = &QuestStartDebugNotify; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9549 = &Q04_SendQuestStatePacket; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9550 = &Q04_RemoveCainFromTristram; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9551 = &Q04_SpawnDeckardCainNpc; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9552 = &Q04_MarkCannotComplete; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9553 = &Q04_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9554 = &Q04_DeactivateCairnStones; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9555 = &Q04_Callback09_PlayerDroppedWithQuestItem; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9556 = &Q04_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9557 = &Q04_SpawnTristramPortal; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9558 = &Q04_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9559 = &Q04_Callback06_Unused; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9560 = &RollStonesOrder; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9561 = &Q04_SetRescueTrigger; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9562 = &Q04_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9563 = &Q04_AutoCompleteForActIPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9564 = &Q04_CompleteOnEnterTristram; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9565 = &Q04_SetQuestCannotComplete; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9566 = &Q04_RegisterTristramVisitor; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9567 = &Q04_TimerRemoveCainFromTristram; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9568 = &MakeTownPortalFromScroolTree; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9569 = &OBJOP_A1Q4_OpenCainGibbet; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9570 = &Objects_InitFn06_CairnStone; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9571 = &Q04_HandleNpcInteraction; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9572 = &OBJOP_A1Q4_ActivateCairnStone; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9573 = &OBJOP_A1Q4_ActivateInifussTree; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9574 = &Q04_SendStonesOrderToClient; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9575 = &Q04_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9576 = &Q04_SetCainRescuedFlag; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9577 = &Q04_SetSecretCowLevelDiscovered; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9578 = &Q04_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9579 = &Q04_SetScrollActivatedFlag; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9580 = &Q04_GetPortalCreatedFlag; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9581 = &Objects_InitFn09_InifussTree; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9582 = &Objects_InitFn13_InvisibleObject; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9583 = &Q04_InitializeCainGibbetObject; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9584 = &Q04_RemovePlayerFromList; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9585 = &Objects_InitFn54_CainStartPosition; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9586 = &CUBE_SpecialOutput_CowPortal; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9587 = &CUBE_SpecialOutput_Quest_Unused2; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9588 = &CUBE_SpecialOutput_Quest_Unused3; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9589 = &Objects_InitFn61_CainPortal; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9590 = &Q04_UpdateCainPortalInTown; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9591 = &Q04_GetCainPortalCoordinates; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9592 = &Q04_SpawnCainCage; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9593 = &Q04_GetCainPosition; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9594 = &Q04_StoreCairnStonesPosition; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9595 = &Q04_InitializeTristramObjects; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9596 = &Q04_SetTristramActiveFlag; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9597 = &Q04_IsTristramActive; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9598 = &Q04_DropShieldRewards; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9599 = &Q04_SetCainUnitGUID; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9600 = &Q04_ActivateCairnStonesAndTree; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9601 = &Q04_ForceStartQuestProgression; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9602 = &Q04_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9603 = &Q04_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9604 = &Q04_InitData; }
+namespace D2Game::Quests::QUESTS::A1Q4 { constexpr auto d2lua_ov_9605 = &ForceStartQuest; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainNpcAnimState", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9539, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9540, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9541, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9542, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9543, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9544, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.QuestStartDebugNotify", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9545, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9546, "vw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_RemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9547, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnDeckardCainNpc", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9548, "vppnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_MarkCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9549, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9550, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_DeactivateCairnStones", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9551, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9552, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9553, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnTristramPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9554, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9555, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback06_Unused", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9556, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.RollStonesOrder", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9557, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetRescueTrigger", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9558, "vppw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9559, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_AutoCompleteForActIPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9560, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_CompleteOnEnterTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9561, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetQuestCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9562, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_RegisterTristramVisitor", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9563, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_TimerRemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9564, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.MakeTownPortalFromScroolTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9565, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_OpenCainGibbet", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9566, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn06_CairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9567, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_HandleNpcInteraction", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9568, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateCairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9569, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateInifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9570, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SendStonesOrderToClient", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9571, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9572, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetCainRescuedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9573, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetSecretCowLevelDiscovered", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9574, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9575, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetScrollActivatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9576, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9577, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn09_InifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9578, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn13_InvisibleObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9579, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitializeCainGibbetObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9580, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_RemovePlayerFromList", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9581, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn54_CainStartPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9582, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_CowPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9583, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused2", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9584, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused3", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9585, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn61_CainPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9586, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainPortalInTown", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9587, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPortalCoordinates", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9588, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnCainCage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9589, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9590, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_StoreCairnStonesPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9591, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitializeTristramObjects", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9592, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9593, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_IsTristramActive", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9594, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_DropShieldRewards", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9595, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetCainUnitGUID", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9596, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_ActivateCairnStonesAndTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9597, "vnnp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_ForceStartQuestProgression", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9598, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9599, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9600, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitData", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9601, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.ForceStartQuest", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9602, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainNpcAnimState", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9542, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9543, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9544, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9545, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9546, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9547, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.QuestStartDebugNotify", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9548, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9549, "vw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_RemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9550, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnDeckardCainNpc", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9551, "vppnn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_MarkCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9552, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9553, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_DeactivateCairnStones", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9554, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9555, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9556, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnTristramPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9557, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9558, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback06_Unused", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9559, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.RollStonesOrder", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9560, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetRescueTrigger", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9561, "vppw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9562, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_AutoCompleteForActIPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9563, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_CompleteOnEnterTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9564, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetQuestCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9565, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_RegisterTristramVisitor", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9566, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_TimerRemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9567, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.MakeTownPortalFromScroolTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9568, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_OpenCainGibbet", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9569, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn06_CairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9570, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_HandleNpcInteraction", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9571, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateCairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9572, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateInifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9573, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SendStonesOrderToClient", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9574, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9575, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetCainRescuedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9576, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetSecretCowLevelDiscovered", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9577, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9578, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetScrollActivatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9579, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9580, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn09_InifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9581, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn13_InvisibleObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9582, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitializeCainGibbetObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9583, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_RemovePlayerFromList", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9584, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn54_CainStartPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9585, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_CowPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9586, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused2", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9587, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused3", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9588, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Objects_InitFn61_CainPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9589, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainPortalInTown", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9590, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPortalCoordinates", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9591, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnCainCage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9592, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9593, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_StoreCairnStonesPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9594, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitializeTristramObjects", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9595, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9596, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_IsTristramActive", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9597, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_DropShieldRewards", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9598, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetCainUnitGUID", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9599, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_ActivateCairnStonesAndTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9600, "vnnp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_ForceStartQuestProgression", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9601, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9602, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9603, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitData", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9604, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.ForceStartQuest", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9605, "vpw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9539, "D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainNpcAnimState", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9539, 2, "vpp", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9540, "D2Game.Quests.QUESTS.A1Q4.Q04_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9540, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9541, "D2Game.Quests.QUESTS.A1Q4.Q04_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9541, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9542, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9542, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9543, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9543, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9544, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9544, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9545, "D2Game.Quests.QUESTS.A1Q4.QuestStartDebugNotify", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9545, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9546, "D2Game.Quests.QUESTS.A1Q4.Q04_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9546, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(9547, "D2Game.Quests.QUESTS.A1Q4.Q04_RemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9547, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9548, "D2Game.Quests.QUESTS.A1Q4.Q04_SpawnDeckardCainNpc", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9548, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(9549, "D2Game.Quests.QUESTS.A1Q4.Q04_MarkCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9549, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9550, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9550, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9551, "D2Game.Quests.QUESTS.A1Q4.Q04_DeactivateCairnStones", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9551, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9552, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9552, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9553, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9553, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9554, "D2Game.Quests.QUESTS.A1Q4.Q04_SpawnTristramPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9554, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9555, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9555, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9556, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback06_Unused", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9556, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9557, "D2Game.Quests.QUESTS.A1Q4.RollStonesOrder", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9557, 2, "vp", "D2QuestDataA1Q4Strc"),
-    D2LUA_OV(9558, "D2Game.Quests.QUESTS.A1Q4.Q04_SetRescueTrigger", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9558, 2, "vppw", "SGAMEDATA|D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9559, "D2Game.Quests.QUESTS.A1Q4.Q04_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9559, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9560, "D2Game.Quests.QUESTS.A1Q4.Q04_AutoCompleteForActIPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9560, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9561, "D2Game.Quests.QUESTS.A1Q4.Q04_CompleteOnEnterTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9561, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9562, "D2Game.Quests.QUESTS.A1Q4.Q04_SetQuestCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9562, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9563, "D2Game.Quests.QUESTS.A1Q4.Q04_RegisterTristramVisitor", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9563, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9564, "D2Game.Quests.QUESTS.A1Q4.Q04_TimerRemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9564, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9565, "D2Game.Quests.QUESTS.A1Q4.MakeTownPortalFromScroolTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9565, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9566, "D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_OpenCainGibbet", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9566, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9567, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn06_CairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9567, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9568, "D2Game.Quests.QUESTS.A1Q4.Q04_HandleNpcInteraction", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9568, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9569, "D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateCairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9569, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9570, "D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateInifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9570, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9571, "D2Game.Quests.QUESTS.A1Q4.Q04_SendStonesOrderToClient", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9571, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9572, "D2Game.Quests.QUESTS.A1Q4.Q04_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9572, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9573, "D2Game.Quests.QUESTS.A1Q4.Q04_SetCainRescuedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9573, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9574, "D2Game.Quests.QUESTS.A1Q4.Q04_SetSecretCowLevelDiscovered", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9574, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9575, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9575, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9576, "D2Game.Quests.QUESTS.A1Q4.Q04_SetScrollActivatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9576, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9577, "D2Game.Quests.QUESTS.A1Q4.Q04_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9577, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9578, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn09_InifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9578, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9579, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn13_InvisibleObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9579, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9580, "D2Game.Quests.QUESTS.A1Q4.Q04_InitializeCainGibbetObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9580, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
-    D2LUA_OV(9581, "D2Game.Quests.QUESTS.A1Q4.Q04_RemovePlayerFromList", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9581, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9582, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn54_CainStartPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9582, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9583, "D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_CowPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9583, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9584, "D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused2", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9584, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9585, "D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused3", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9585, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9586, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn61_CainPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9586, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9587, "D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainPortalInTown", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9587, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9588, "D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPortalCoordinates", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9588, 2, "npp", "SGAMEDATA|int32_t"),
-    D2LUA_OV(9589, "D2Game.Quests.QUESTS.A1Q4.Q04_SpawnCainCage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9589, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9590, "D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9590, 2, "npwp", "SGAMEDATA|D2UnitStrc|POINT"),
-    D2LUA_OV(9591, "D2Game.Quests.QUESTS.A1Q4.Q04_StoreCairnStonesPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9591, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9592, "D2Game.Quests.QUESTS.A1Q4.Q04_InitializeTristramObjects", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9592, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9593, "D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9593, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9594, "D2Game.Quests.QUESTS.A1Q4.Q04_IsTristramActive", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9594, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9595, "D2Game.Quests.QUESTS.A1Q4.Q04_DropShieldRewards", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9595, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9596, "D2Game.Quests.QUESTS.A1Q4.Q04_SetCainUnitGUID", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9596, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(9597, "D2Game.Quests.QUESTS.A1Q4.Q04_ActivateCairnStonesAndTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9597, 2, "vnnp", "D2QuestDataStrc"),
-    D2LUA_OV(9598, "D2Game.Quests.QUESTS.A1Q4.Q04_ForceStartQuestProgression", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9598, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9599, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9599, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9600, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9600, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9601, "D2Game.Quests.QUESTS.A1Q4.Q04_InitData", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9601, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9602, "D2Game.Quests.QUESTS.A1Q4.ForceStartQuest", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9602, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9542, "D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainNpcAnimState", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9542, 2, "vpp", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9543, "D2Game.Quests.QUESTS.A1Q4.Q04_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9543, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9544, "D2Game.Quests.QUESTS.A1Q4.Q04_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9544, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9545, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9545, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9546, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9546, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9547, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9547, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9548, "D2Game.Quests.QUESTS.A1Q4.QuestStartDebugNotify", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9548, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9549, "D2Game.Quests.QUESTS.A1Q4.Q04_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9549, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(9550, "D2Game.Quests.QUESTS.A1Q4.Q04_RemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9550, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9551, "D2Game.Quests.QUESTS.A1Q4.Q04_SpawnDeckardCainNpc", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9551, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(9552, "D2Game.Quests.QUESTS.A1Q4.Q04_MarkCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9552, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9553, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9553, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9554, "D2Game.Quests.QUESTS.A1Q4.Q04_DeactivateCairnStones", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9554, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9555, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9555, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9556, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9556, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9557, "D2Game.Quests.QUESTS.A1Q4.Q04_SpawnTristramPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9557, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9558, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9558, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9559, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback06_Unused", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9559, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9560, "D2Game.Quests.QUESTS.A1Q4.RollStonesOrder", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9560, 2, "vp", "D2QuestDataA1Q4Strc"),
+    D2LUA_OV(9561, "D2Game.Quests.QUESTS.A1Q4.Q04_SetRescueTrigger", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9561, 2, "vppw", "SGAMEDATA|D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9562, "D2Game.Quests.QUESTS.A1Q4.Q04_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9562, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9563, "D2Game.Quests.QUESTS.A1Q4.Q04_AutoCompleteForActIPlayer", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9563, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9564, "D2Game.Quests.QUESTS.A1Q4.Q04_CompleteOnEnterTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9564, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9565, "D2Game.Quests.QUESTS.A1Q4.Q04_SetQuestCannotComplete", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9565, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9566, "D2Game.Quests.QUESTS.A1Q4.Q04_RegisterTristramVisitor", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9566, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9567, "D2Game.Quests.QUESTS.A1Q4.Q04_TimerRemoveCainFromTristram", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9567, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9568, "D2Game.Quests.QUESTS.A1Q4.MakeTownPortalFromScroolTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9568, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9569, "D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_OpenCainGibbet", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9569, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9570, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn06_CairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9570, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9571, "D2Game.Quests.QUESTS.A1Q4.Q04_HandleNpcInteraction", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9571, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9572, "D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateCairnStone", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9572, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9573, "D2Game.Quests.QUESTS.A1Q4.OBJOP_A1Q4_ActivateInifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9573, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9574, "D2Game.Quests.QUESTS.A1Q4.Q04_SendStonesOrderToClient", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9574, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9575, "D2Game.Quests.QUESTS.A1Q4.Q04_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9575, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9576, "D2Game.Quests.QUESTS.A1Q4.Q04_SetCainRescuedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9576, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9577, "D2Game.Quests.QUESTS.A1Q4.Q04_SetSecretCowLevelDiscovered", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9577, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9578, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9578, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9579, "D2Game.Quests.QUESTS.A1Q4.Q04_SetScrollActivatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9579, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9580, "D2Game.Quests.QUESTS.A1Q4.Q04_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9580, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9581, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn09_InifussTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9581, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9582, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn13_InvisibleObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9582, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9583, "D2Game.Quests.QUESTS.A1Q4.Q04_InitializeCainGibbetObject", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9583, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
+    D2LUA_OV(9584, "D2Game.Quests.QUESTS.A1Q4.Q04_RemovePlayerFromList", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9584, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9585, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn54_CainStartPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9585, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9586, "D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_CowPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9586, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9587, "D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused2", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9587, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9588, "D2Game.Quests.QUESTS.A1Q4.CUBE_SpecialOutput_Quest_Unused3", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9588, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9589, "D2Game.Quests.QUESTS.A1Q4.Objects_InitFn61_CainPortal", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9589, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9590, "D2Game.Quests.QUESTS.A1Q4.Q04_UpdateCainPortalInTown", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9590, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9591, "D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPortalCoordinates", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9591, 2, "npp", "SGAMEDATA|int32_t"),
+    D2LUA_OV(9592, "D2Game.Quests.QUESTS.A1Q4.Q04_SpawnCainCage", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9592, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9593, "D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9593, 2, "npwp", "SGAMEDATA|D2UnitStrc|POINT"),
+    D2LUA_OV(9594, "D2Game.Quests.QUESTS.A1Q4.Q04_StoreCairnStonesPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9594, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9595, "D2Game.Quests.QUESTS.A1Q4.Q04_InitializeTristramObjects", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9595, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9596, "D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9596, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9597, "D2Game.Quests.QUESTS.A1Q4.Q04_IsTristramActive", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9597, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9598, "D2Game.Quests.QUESTS.A1Q4.Q04_DropShieldRewards", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9598, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9599, "D2Game.Quests.QUESTS.A1Q4.Q04_SetCainUnitGUID", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9599, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(9600, "D2Game.Quests.QUESTS.A1Q4.Q04_ActivateCairnStonesAndTree", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9600, 2, "vnnp", "D2QuestDataStrc"),
+    D2LUA_OV(9601, "D2Game.Quests.QUESTS.A1Q4.Q04_ForceStartQuestProgression", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9601, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9602, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9602, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9603, "D2Game.Quests.QUESTS.A1Q4.Q04_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9603, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9604, "D2Game.Quests.QUESTS.A1Q4.Q04_InitData", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9604, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9605, "D2Game.Quests.QUESTS.A1Q4.ForceStartQuest", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9605, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A1Q4 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

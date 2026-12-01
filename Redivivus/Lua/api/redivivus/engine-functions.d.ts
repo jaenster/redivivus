@@ -5446,6 +5446,7 @@ export interface NS_D2Common_DATATBLS_ItemStats<T extends Tier> {
     readonly "STATES_ClearGfxFlags": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "STATES_DoesStateStayOnDeath": EngineFunction<(this: void, pUnit: U<T> | undefined, nStateId: number) => number>;
     readonly "STATES_FilterStatesByContext": EngineFunction<(this: void, pUnit: U<T> | undefined, bIsBoss: number) => void>;
+    readonly "STATES_GetFlagWordCount": EngineFunction<(this: void) => number>;
     readonly "STATES_HasActiveFlagState": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "STATES_HasAnyGfxFlag": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "STATES_HasArmBlueFlagState": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
@@ -5647,7 +5648,7 @@ export interface NS_D2Common_DATATBLS_MonsterTbls<T extends Tier> {
     readonly "MONSTER_SetVelocityByIndex": EngineFunction<(this: void, nMonStatsId: number, nVelocity: number) => void>;
     readonly "ResizeParsedTCEntries": EngineFunction<(this: void, pParsedTC: P<T, "D2ParsedTreasureClassStrc"> | undefined, nCount: number) => void>;
     readonly "TC_ExtendTreasureClassSize": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
-    readonly "TC_ExtractNextIntModifier": EngineFunction<(this: void, cSeparator: number, ppCursor: P<T, "uint32_t"> | undefined) => number>;
+    readonly "TC_ExtractNextIntModifier": EngineFunction<(this: void, cSeparator: number, ppCursor: P<T, "char"> | undefined) => number>;
     readonly "TC_GenerateAutoItemTypeTreasureClasses": EngineFunction<(this: void) => void>;
     readonly "TC_GetParsedTreasureClassByLevel": EngineFunction<(this: void, nTreasureClassId: number, nLevel: number) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
     readonly "TC_LookupTreasureClassByName": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
@@ -6101,6 +6102,7 @@ export interface NS_D2Common_Drlg_DrlgRoom<T extends Tier> {
     readonly "DRLGROOMEX_FreeDrlgRoomEx": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_FreeDrlgRoomTile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_FreeOrthToRoomEx": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pDrlgRoomExTarget: P<T, "D2RoomExStrc"> | undefined) => void>;
+    readonly "DRLGROOMEX_InitAndGetRoomInline": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => P<T, "D2RoomStrc"> | undefined>;
     readonly "DRLGROOMEX_InitNearRoomsAndVisTiles": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_IsPresetWithOutdoorBorder": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => number>;
     readonly "DRLGROOMEX_LinkNearRoomByDirection": EngineFunction<(this: void, dstVisSlot: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, srcVisSlot: number, warpDestLevel: number, pDstRoomExIter: P<T, "D2RoomExStrc"> | undefined) => number>;
@@ -7624,6 +7626,7 @@ export interface NS_D2Common_Txt_Cube<T extends Tier> {
     readonly "CUBE_ParseInputItemField": EngineFunction<(this: void, pszField: P<T, "char"> | undefined, pLine: P<T, "D2CubeMainTxt"> | undefined, index: number, dwUnused1: number, dwUnused2: number, dwUnused3: number) => void>;
     readonly "CUBE_ParseOutputItem": EngineFunction<(this: void, pOutput: P<T, "D2CubeOutputStrc"> | undefined, pszField: P<T, "char"> | undefined) => number>;
     readonly "CUBE_ParseOutputItemField": EngineFunction<(this: void, pszField: P<T, "char"> | undefined, pLine: P<T, "D2CubeMainTxt"> | undefined, index: number, dwUnused1: number, dwUnused2: number, dwUnused3: number) => void>;
+    readonly "CUBE_StripQuotesInline": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
     readonly "CUBE_TokenizeAndParseInt": EngineFunction<(this: void, ppszText: P<T, "char"> | undefined, szText: P<T, "char"> | undefined) => number>;
     readonly "DATATBLS_LinkerItemStatCost": EngineFunction<(this: void, pszStatName: P<T, "char"> | undefined, pnStatId: P<T, "int32_t"> | undefined, nParam3: number, nParam4: number, nParam5: number, nParam6: number) => void>;
     readonly "FIELDTBLS_AllocPlayerData_NoOp": EngineFunction<(this: void, dwUnused: U<T> | undefined) => void>;
