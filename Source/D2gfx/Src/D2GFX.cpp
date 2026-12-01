@@ -1547,58 +1547,55 @@ BOOL __stdcall D2GFX_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPos
 }
 
 void __fastcall D2GFX_DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, uint8_t * pbPaletteRow) {
-    uint8_t* pbSrcPixel;
-    int iRowOffset = 0;
-    do {
-      uint8_t* pbDstPixel;
-      pbSrcPixel = pbSrcBase + gaGroundTileSrcPointers[iRowOffset];
-      pbDstPixel = pbDstBase + gaGroundTileRowOffsets[iRowOffset];
-      switch ((uint32_t)gaGroundTileRowWidths[iRowOffset]) {
-        case 0x20:
-          pbDstPixel[0x1f] = pbPaletteRow[pbSrcPixel[0x1f]];
-        pbDstPixel[0x1e] = pbPaletteRow[pbSrcPixel[0x1e]];
-        pbDstPixel[0x1d] = pbPaletteRow[pbSrcPixel[0x1d]];
-        pbDstPixel[0x1c] = pbPaletteRow[pbSrcPixel[0x1c]];
-        case 0x1c:
-          pbDstPixel[0x1b] = pbPaletteRow[pbSrcPixel[0x1b]];
-        pbDstPixel[0x1a] = pbPaletteRow[pbSrcPixel[0x1a]];
-        pbDstPixel[0x19] = pbPaletteRow[pbSrcPixel[0x19]];
-        pbDstPixel[0x18] = pbPaletteRow[pbSrcPixel[0x18]];
-        case 0x18:
-          pbDstPixel[0x17] = pbPaletteRow[pbSrcPixel[0x17]];
-        pbDstPixel[0x16] = pbPaletteRow[pbSrcPixel[0x16]];
-        pbDstPixel[0x15] = pbPaletteRow[pbSrcPixel[0x15]];
-        pbDstPixel[0x14] = pbPaletteRow[pbSrcPixel[0x14]];
-        case 0x14:
-          pbDstPixel[0x13] = pbPaletteRow[pbSrcPixel[0x13]];
-        pbDstPixel[0x12] = pbPaletteRow[pbSrcPixel[0x12]];
-        pbDstPixel[0x11] = pbPaletteRow[pbSrcPixel[0x11]];
-        pbDstPixel[0x10] = pbPaletteRow[pbSrcPixel[0x10]];
-        case 0x10:
-          pbDstPixel[0xf] = pbPaletteRow[pbSrcPixel[0xf]];
-        pbDstPixel[0xe] = pbPaletteRow[pbSrcPixel[0xe]];
-        pbDstPixel[0xd] = pbPaletteRow[pbSrcPixel[0xd]];
-        pbDstPixel[0xc] = pbPaletteRow[pbSrcPixel[0xc]];
-        case 0xc:
-          pbDstPixel[0xb] = pbPaletteRow[pbSrcPixel[0xb]];
-        pbDstPixel[10] = pbPaletteRow[pbSrcPixel[10]];
-        pbDstPixel[9] = pbPaletteRow[pbSrcPixel[9]];
-        pbDstPixel[8] = pbPaletteRow[pbSrcPixel[8]];
+    uint8_t* pbDstRow = pbDstBase;
+    for (int iRow = 0; iRow < 15; iRow++) {
+      uint8_t* pbDstPixel = &pbDstRow[gaGroundTileRowOffsets[iRow]];
+      uint8_t* pbSrcPixel = &pbSrcBase[gaGroundTileSrcPointers[iRow]];
+      switch (gaGroundTileRowWidths[iRow]) {
+        case 32:
+          pbDstPixel[31] = pbPaletteRow[pbSrcPixel[31]];
+          pbDstPixel[30] = pbPaletteRow[pbSrcPixel[30]];
+          pbDstPixel[29] = pbPaletteRow[pbSrcPixel[29]];
+          pbDstPixel[28] = pbPaletteRow[pbSrcPixel[28]];
+        case 28:
+          pbDstPixel[27] = pbPaletteRow[pbSrcPixel[27]];
+          pbDstPixel[26] = pbPaletteRow[pbSrcPixel[26]];
+          pbDstPixel[25] = pbPaletteRow[pbSrcPixel[25]];
+          pbDstPixel[24] = pbPaletteRow[pbSrcPixel[24]];
+        case 24:
+          pbDstPixel[23] = pbPaletteRow[pbSrcPixel[23]];
+          pbDstPixel[22] = pbPaletteRow[pbSrcPixel[22]];
+          pbDstPixel[21] = pbPaletteRow[pbSrcPixel[21]];
+          pbDstPixel[20] = pbPaletteRow[pbSrcPixel[20]];
+        case 20:
+          pbDstPixel[19] = pbPaletteRow[pbSrcPixel[19]];
+          pbDstPixel[18] = pbPaletteRow[pbSrcPixel[18]];
+          pbDstPixel[17] = pbPaletteRow[pbSrcPixel[17]];
+          pbDstPixel[16] = pbPaletteRow[pbSrcPixel[16]];
+        case 16:
+          pbDstPixel[15] = pbPaletteRow[pbSrcPixel[15]];
+          pbDstPixel[14] = pbPaletteRow[pbSrcPixel[14]];
+          pbDstPixel[13] = pbPaletteRow[pbSrcPixel[13]];
+          pbDstPixel[12] = pbPaletteRow[pbSrcPixel[12]];
+        case 12:
+          pbDstPixel[11] = pbPaletteRow[pbSrcPixel[11]];
+          pbDstPixel[10] = pbPaletteRow[pbSrcPixel[10]];
+          pbDstPixel[9] = pbPaletteRow[pbSrcPixel[9]];
+          pbDstPixel[8] = pbPaletteRow[pbSrcPixel[8]];
         case 8:
           pbDstPixel[7] = pbPaletteRow[pbSrcPixel[7]];
-        pbDstPixel[6] = pbPaletteRow[pbSrcPixel[6]];
-        pbDstPixel[5] = pbPaletteRow[pbSrcPixel[5]];
-        pbDstPixel[4] = pbPaletteRow[pbSrcPixel[4]];
+          pbDstPixel[6] = pbPaletteRow[pbSrcPixel[6]];
+          pbDstPixel[5] = pbPaletteRow[pbSrcPixel[5]];
+          pbDstPixel[4] = pbPaletteRow[pbSrcPixel[4]];
         case 4:
           pbDstPixel[3] = pbPaletteRow[pbSrcPixel[3]];
-        pbDstPixel[2] = pbPaletteRow[pbSrcPixel[2]];
-        pbDstPixel[1] = pbPaletteRow[pbSrcPixel[1]];
-        *pbDstPixel = pbPaletteRow[*pbSrcPixel];
+          pbDstPixel[2] = pbPaletteRow[pbSrcPixel[2]];
+          pbDstPixel[1] = pbPaletteRow[pbSrcPixel[1]];
+          pbDstPixel[0] = pbPaletteRow[pbSrcPixel[0]];
       }
 
-      pbDstBase += gRenderBufferPitch;
-      iRowOffset++;
-    } while (iRowOffset < 15);
+      pbDstRow += gRenderBufferPitch;
+    }
 }
 
 void __fastcall D2GFX_DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY) {
