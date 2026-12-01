@@ -275,6 +275,37 @@ static int32_t __stdcall STATLIST_GetStatValueByKey(D2StatListExStrc * pStatEx, 
     return nLo;
 }
 
+// SERVER_GetUnitStat and STATLIST_GetStatValueByIdAndLayer as the game expands them in this unit.
+static inline int32_t SERVER_GetUnitStatInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
+    if (!pUnit) {
+      return 0;
+    }
+
+    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
+    if (!pItemStatCostTxt) {
+      return 0;
+    }
+    D2StatListExStrc* pStatList = pUnit->pStatsEx;
+    if (!pStatList) {
+      return 0;
+    }
+
+    return STATLIST_LookupBaseStatWithMinAccr(pStatList, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
+}
+
+static inline int32_t STATLIST_GetStatValueByIdAndLayerInline(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, uint16_t nLayer) {
+    if (!pStatsEx) {
+      return 0;
+    }
+
+    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
+    if (!pItemStatCostTxt) {
+      return 0;
+    }
+
+    return STATLIST_GetStatValueByKey(pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
+}
+
 // Computes the aggregate value of one stat (packed key = wStatIndex<<16 | wSubIndex == nStatId) for a stat-list. Binary-searches the list's own base stats for the value, then if the list is a full/aggregating list (flags bit 0x80000000) walks its active child stat-lists and binary-searches each (its full stats, or base stats if the child isn't aggregating), summing their values. Damage-related stats (ItemStatCost flag) skip children flagged 0x40000000. Returns the summed total. STATLIST_BinarySearchStatById is inlined here.
 static int32_t __stdcall STATLIST_CalcFullStatFromChildren(int32_t nStatId, D2ItemStatCostTxt * pTxtItemStatCostLine, D2StatListExStrc * pStatListEx) {
     D2StatStrc* pDVar1;
@@ -1132,32 +1163,11 @@ int32_t __stdcall STATLIST_GetMaxStaminaFromUnit(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001975ac
 int32_t __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc * pUnit) {
-    D2ItemStatCostTxt* pItemStatCostLine = nullptr;
-    if (pUnit && ITEMS::Items::sgptDataTable->nTxtItemStatCostSize > 0x49) {
-      pItemStatCostLine = ITEMS::Items::sgptDataTable->pTxtItemStatCost + 0x49;
-    }
-    if (!pItemStatCostLine) {
+    if (!SERVER_GetUnitStatInline(pUnit, UNITSTAT_maxdurability, 0)) {
       return 0;
     }
 
-    D2StatListExStrc* pStatList = pUnit->pStatsEx;
-    if (!pStatList) {
-      return 0;
-    }
-
-    int32_t nMaxDurability = STATLIST_LookupBaseStatWithMinAccr(pStatList, 0x49 << 0x10, pItemStatCostLine);
-    if (!nMaxDurability) {
-      return 0;
-    }
-    if (!pStatList) {
-      return 0;
-    }
-    if (!pItemStatCostLine) {
-      return 0;
-    }
-
-    /* ID 73 = maxdurability */ nMaxDurability = STATLIST_GetStatValueByKey(pStatList, 0x49 << 0x10, pItemStatCostLine);
-    return nMaxDurability;
+    return STATLIST_GetStatValueByIdAndLayerInline(pUnit->pStatsEx, UNITSTAT_maxdurability, 0);
 }
 
 // 1.14d mac: 001975f4

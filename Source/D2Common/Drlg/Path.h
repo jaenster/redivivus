@@ -21,6 +21,19 @@ struct D2PathTypeArg;
 struct D2SeedStrc;
 
 // Data types
+#ifndef D2_DEFINED_D2PathPointStrc
+#define D2_DEFINED_D2PathPointStrc
+struct D2PathPointStrc {
+    D2PathPointStrc() = default;
+    D2PathPointStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
+    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
+    D2PathPointStrc(uint16_t a0, uint16_t a1) : nX(a0), nY(a1) {}
+
+    /* 0x00 */ uint16_t nX;
+    /* 0x02 */ uint16_t nY;
+};
+
+#endif // D2_DEFINED_D2PathPointStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2CoordsShort {
     D2CoordsShort() = default;
@@ -35,8 +48,7 @@ struct D2CoordsShort {
 #endif // D2_MODULE_D2Common
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2DrlgPathNodeStrc {
-    /* 0x00 */ short nX; // packed coord X (low half of node key)
-    /* 0x02 */ short nY; // packed coord Y (high half of node key)
+    /* 0x00 */ D2PathPointStrc tPoint; // node coord, the node key
     /* 0x04 */ short nFCost; // A* f = g + h (sort key)
     /* 0x06 */ short nHCost; // A* heuristic cost to goal
     /* 0x08 */ short nGCost; // A* cost from start
@@ -54,8 +66,7 @@ struct D2DrlgRoomAStarNodeStrc {
     /* 0x02 */ short nHCost; // heuristic to goal
     /* 0x04 */ short nGCost; // cost from start
     /* 0x06 */ short nFlags; // reset/visited flag
-    /* 0x08 */ short nX; // node coord X (packed with nY)
-    /* 0x0A */ short nY; // node coord Y
+    /* 0x08 */ D2PathPointStrc tCoord; // node coord
     /* 0x0C */ int * pSeedPtr; // ptr into gnDrlgLevelSeed (direction RNG)
     /* 0x10 */ int nDirection; // incoming direction index (0-7)
     /* 0x14 */ struct D2DrlgRoomAStarNodeStrc * pParent; // parent node on best path
@@ -73,19 +84,6 @@ struct D2PathExtractFrameStrc {
 };
 
 #endif // D2_MODULE_D2Common
-#ifndef D2_DEFINED_D2PathPointStrc
-#define D2_DEFINED_D2PathPointStrc
-struct D2PathPointStrc {
-    D2PathPointStrc() = default;
-    D2PathPointStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
-    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2PathPointStrc(uint16_t a0, uint16_t a1) : nX(a0), nY(a1) {}
-
-    /* 0x00 */ uint16_t nX;
-    /* 0x02 */ uint16_t nY;
-};
-
-#endif // D2_DEFINED_D2PathPointStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgPathSearchCtxStrc {
     /* 0x0000 */ struct D2DrlgPathNodeStrc * apOpenBuckets[128]; // open-list hash buckets
@@ -240,9 +238,9 @@ int32_t __fastcall PATH_FindPathAStar(struct D2PathTypeArg * pPathTypeArg);
 // Alternate simple distance heuristic between two packed coordinates. Same formula as DRLGPATH_GetSimpleDistancePacked but used by the secondary A* pathfinder (PathTypeFunc_01).
 int32_t __stdcall DRLGPATH_GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget);
 // Searches the open list hash table for a node matching the given packed position. Returns the node if found, NULL otherwise.
-struct D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInOpenList(struct D2DrlgPathSearchCtxStrc * nOpenListBase, D2CoordsShort nPackedPos);
+struct D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInOpenList(struct D2DrlgPathSearchCtxStrc * nOpenListBase, D2PathPointStrc nPackedPos);
 // Searches the closed list hash table (offset 0x200 from the open list) for a node matching the given packed position. Returns the node if found, NULL otherwise.
-struct D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInClosedList(struct D2DrlgPathSearchCtxStrc * nOpenListBase, D2CoordsShort nPackedPos);
+struct D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInClosedList(struct D2DrlgPathSearchCtxStrc * nOpenListBase, D2PathPointStrc nPackedPos);
 // Allocates a new path node from the pre-allocated node pool (max 200 nodes). Returns NULL if the pool is exhausted. Each node is 0x38 bytes and is zero-initialized.
 struct D2DrlgPathNodeStrc * __fastcall DRLGPATH_AllocPathNode(struct D2DrlgPathSearchCtxStrc * nPathCtx);
 // Fallback A* used when the greedy directional search does not reach the destination and the squared distance is under 0x145. The whole search state is ONE 0x32EC-byte frame object whose base is handed to every helper, which then reach the rest by byte offset: DRLGPATH_AllocPathNode takes the pool count at base+0x2FC4 and node n at base+0x404+n*0x38; DRLGPATH_InsertNodeSorted and PopBestNodeFromOpenList use the closed buckets at base+0x200 and the sorted head at base+0x400; DRLGPATH_PropagateNodeCosts uses the queue at base+0x2FC8 and its count at base+0x32E8. Split into separate locals the helpers wrote nodes over unrelated stack and read the list head out of garbage, which faulted on every player move long enough to need the A* fallback and on NPC paths.
