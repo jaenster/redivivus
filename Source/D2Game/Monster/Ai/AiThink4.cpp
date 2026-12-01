@@ -3930,7 +3930,7 @@ bool __fastcall AI_Monster_ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 002a4eee
 bool __fastcall AI_Monster_WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
     bool bWalking = false;
-    if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos && MONSTERAI_GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos) > 0) {
+    if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos && (uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos) > 0) {
       AITACTICS_SetPathOverrides(pUnit, 7, 0, 0);
       MONSTERAI_CommandWalkToCoordsImmediate(pGame, pUnit, pPathPos->nXpos, pPathPos->nYpos);
       D2MonsterAiCmdStrc* pWalkCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 4, 0);
