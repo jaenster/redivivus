@@ -851,47 +851,34 @@ static uint32_t __stdcall PLRMODES_IsCorpseOwnedByPlayer(::SGAMEDATA * pGame, D2
 // Processes a player picking up their own corpse. Validates the corpse has STATE_playerbody and is owned by the acting player. If the corpse holds pending experience (e.g. from Nightmare/Hell death penalty), awards it via DAMAGE_AwardKillExperience. Equips corpse items back onto the player; on success, removes the corpse from inventory, deletes the unit from the room, sends packet 0x8E (corpse assign=0) to clients, removes collision, and frees the unit.
 // 1.14d mac: 001fd242
 void __fastcall PLRMODES_PickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpseUnit) {
-    int nPendingExperience;
-    int32_t nCorpseExp;
-    BOOL eCorpseState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCorpseUnit, STATE_playerbody);
-    if (!eCorpseState) {
+    if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCorpseUnit, STATE_playerbody)) {
       return;
     }
 
-    uint32_t bIsOwnedByPlayer = PLRMODES_IsCorpseOwnedByPlayer(pGame, pCorpseUnit, pUnit);
-    if (!bIsOwnedByPlayer) {
+    if (!PLRMODES_IsCorpseOwnedByPlayer(pGame, pCorpseUnit, pUnit)) {
       return;
     }
 
-    int32_t nCorpseOwnerGUID = D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pCorpseUnit->pInventory);
-    if (!pUnit) {
-      nCorpseExp = -1;
-    } else {
-      nCorpseExp = pUnit->nUnitGUID;
-    }
-    if (nCorpseExp == nCorpseOwnerGUID) {
-      nPendingExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCorpseUnit, UNITSTAT_experience, 0);
+    D2InventoryStrc* pCorpseInventory = pCorpseUnit->pInventory;
+    int32_t nCorpseOwnerGUID = D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pCorpseInventory);
+    if (D2Common::Units::GetGUIDInline(pUnit) == nCorpseOwnerGUID) {
+      int nPendingExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCorpseUnit, UNITSTAT_experience, 0);
       if (nPendingExperience) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCorpseUnit, UNITSTAT_experience, 0, 0);
         UNIT::SUnitDmg::DAMAGE_AwardKillExperience(pGame, pUnit, nPendingExperience);
       }
     }
 
-    int32_t bItemsEquipped = ITEMS::ItemMode::ITEMMODE_EquipCorpseItems(pGame, pUnit, pCorpseUnit);
-    if (bItemsEquipped) {
-      eD2UnitType eCorpseUnitType;
-      D2Common::INVENTORY::Inventory::INVENTORY_RemoveCorpse(pUnit->pInventory, pCorpseUnit->nUnitGUID, 1);
-      nPendingExperience = pCorpseUnit->nUnitGUID;
-      eCorpseUnitType = pCorpseUnit->eUnitType;
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pCorpseUnit), eCorpseUnitType, nPendingExperience);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, pUnit->nUnitGUID, pCorpseUnit->nUnitGUID, false);
+    if (ITEMS::ItemMode::ITEMMODE_EquipCorpseItems(pGame, pUnit, pCorpseUnit)) {
+      D2Common::INVENTORY::Inventory::INVENTORY_RemoveCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 1);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pCorpseUnit), D2Common::Units::GetTypeInline(pCorpseUnit), D2Common::Units::GetGUIDInline(pCorpseUnit));
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, pUnit->nUnitGUID, D2Common::Units::GetGUIDInline(pCorpseUnit), false);
       D2Common::Units::RemoveCollision_Vector(pCorpseUnit);
       UNIT::SUnit::FreeServerUnit(pGame, pCorpseUnit);
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x5d, pUnit);
-      return;
+    } else {
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x17, pUnit);
     }
-
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x17, pUnit);
 }
 
 // Server-side handler executed when a player's death animation completes. Creates the dead-body unit at the player's current position, frees all pets, sets the client's dead flag (bit 3), and saves the game (ladder games only). Then: forces anim mode 0x11 (dead), resets HP to 0, recalculates stats, filters active states, detaches unit type from client, enables corpse collision, and cancels all periodic skill/stat timer events.

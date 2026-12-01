@@ -2880,54 +2880,27 @@ BOOL __fastcall OBJOP_ActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001eff9a
 BOOL __fastcall OBJOP_ActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
-    int32_t bPlayerBusy;
-    D2ClientStrc* pClient;
-    int32_t nObjectGUID;
     int16_t nWaypointId[2];
-    D2GSPacketSrv0x63 sPacket;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
-    D2WaypointStrc* pWaypoint = pPlayerData->pWaypoint[pGame->nDifficulty];
-    BOOL bWaypointFound = D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, nWaypointId);
-    if (bWaypointFound) {
+    D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficultyInline(pOperation->sArg.pGame, pOperation->pAttacker);
+    if (D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, nWaypointId)) {
       D2Common::Waypoints::EnableWaypoint(pWaypoint, nWaypointId[0]);
     }
 
-    D2UnitStrc* pUnit = pOperation->sArg.pVictim;
-    if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
-      D2ObjectsTxt* pTxtObjects;
-      D2Common::Units::ChangeAnimMode(pUnit, 1);
-      pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
-      pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pTxtObjects->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-    } else {
-      if (pUnit && (pUnit->eAnimMode.ePlayerMode == Walk || pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral)) {
-        bPlayerBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
-        if (!bPlayerBusy) {
-          pUnit = pOperation->sArg.pVictim;
-          sPacket.nPacketId = 'c';
-          int32_t nUnitGUIDValue;
-          if (!pUnit) {
-            nUnitGUIDValue = -1;
-          } else {
-            nUnitGUIDValue = pUnit->nUnitGUID;
-          }
-
-          sPacket.nUnitGUID = nUnitGUIDValue;
-          D2Common::Waypoints::CopyWaypoint(pWaypoint, &sPacket.sWaypoints);
-          pClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0x101e);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x63_WAYPOINTLIST(pClient, &sPacket);
-          pUnit = pOperation->sArg.pVictim;
-          if (!pUnit) {
-            nObjectGUID = -1;
-          } else {
-            nObjectGUID = pUnit->nUnitGUID;
-          }
-
-          UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nObjectGUID);
-        }
+    if (GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
+      D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, UNITEVENTCALLBACK_ENDANIM, (pTxtObjects->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame + 1, 0, 0);
+    } else if (GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Opened || GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Operating) {
+      if (!PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker)) {
+        D2GSPacketSrv0x63 sPacket;
+        sPacket.nPacketId = 0x63;
+        sPacket.nUnitGUID = GetGUIDInline(pOperation->sArg.pVictim);
+        D2Common::Waypoints::CopyWaypoint(pWaypoint, &sPacket.sWaypoints);
+        D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0x101e);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x63_WAYPOINTLIST(pClient, &sPacket);
+        UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
       }
     }
 
