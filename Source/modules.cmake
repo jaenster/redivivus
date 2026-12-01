@@ -147,7 +147,6 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/3rdparty/PKWARE/explode.cpp  # 006b01b0, 1 run
     Source/Storm/3rdparty/PKWARE/implode.cpp  # 006b0870, 1 run
     Source/Storm/Source/SCMD.cpp  # 006c3cb0, 9 runs
-    Source/Storm/Source/stpl_CMDDEF.cpp  # 006c4040, 5 runs
     Source/Storm/Source/SBMP.cpp  # 006c50d0, 1 run
     Source/Storm/3rdparty/zlib/uncompr.cpp  # 006c79c0 (outside the module's runs), 1 run
 )
@@ -610,7 +609,6 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Archive.cpp  # 0045c370 (outside the module's runs), 1 run
     Source/D2Game/Game/Server.cpp  # 0052be20, 24 runs
     Source/D2Game/D2GameRoot.cpp  # 0052cbb0, 19 runs
-    Source/D2Game/Game/stpl_SGAMEDATA.cpp  # 0052e470, 4 runs
     Source/D2Game/Player/PlayerSave.cpp  # 00530f40, 2 runs
     Source/D2Game/Player/Player.cpp  # 00534800, 1 run
     Source/D2Game/Unit/sunitproxy.cpp  # 00535e80, 1 run
