@@ -1536,10 +1536,6 @@ C	HASHKEY_NONE	0	struct
 C	HASHKEY_STRI	0	struct
 C	HIMC__	0	struct
 C	HeapManager	0	struct
-C	IDirectSound3DBufferVtbl	0	struct
-C	IDirectSoundBufferVtbl	0	struct
-C	IDirectSoundVtbl	0	struct
-C	IKsPropertySetVtbl	0	struct
 C	IMAGEHLP_LINE64	1	struct
 C	IMAGEHLP_MODULE	1	struct
 C	IMAGEHLP_MODULE64	0	struct
@@ -2312,7 +2308,7 @@ V	D2ItemTypesTxt	084e15c6b7c39856	ok
 V	D2ItemWeaponClassCodeStrc	10f6817e4972eacb	ok
 V	D2ItemsEventMethodStrc	bc43e64d155fab9d	ok
 V	D2ItemsTableStrc	4e435d67cde6dd40	ok
-V	D2ItemsTxt	6f5765337c68ade7	ok
+V	D2ItemsTxt	2af46d084e21f918	ok
 V	D2KeyBindStrc	328a419d954b409d	ok
 V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
 V	D2KeyFileStrc	680306e3934cf5e2	ok
@@ -2915,10 +2911,6 @@ V	HASHKEY_NONE	203beb3a37f7d37f	ok
 V	HASHKEY_STRI	bdd01415f3665555	ok
 V	HIMC__	042add1a5bb92f0e	ok
 V	HeapManager	5598b233cec14e74	ok
-V	IDirectSound3DBufferVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
-V	IDirectSoundBufferVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
-V	IDirectSoundVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
-V	IKsPropertySetVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
 V	IMAGEHLP_LINE64	0b67a6f0639d319f	ok
 V	IMAGEHLP_MODULE	7e885e36910429da	ok
 V	IMAGEHLP_MODULE64	9f1d42a4e615bf16	ok
@@ -2937,7 +2929,7 @@ V	KDHELP	8b99995f526671c3	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	71da1e7184e96683	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	c59b1e8e6adf8f2e	ok
 V	LLDVRM_RESULT	a7eaa767636a5941	ok
-V	ListBoxImplementation	7bfff4a9741cbe85	ok
+V	ListBoxImplementation	dd5774b0cdd6319a	ok
 V	ListBoxImplementationVtable	5bbe00666ef40345	ok
 V	ListBoxWrapper	29b964b86858a426	ok
 V	ListBoxWrapperVtable	6e341e07f8ecf442	ok

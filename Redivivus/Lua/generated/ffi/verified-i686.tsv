@@ -894,6 +894,7 @@ C	D2GfxTileRectStrc	0	struct
 C	D2GfxUnknown_0xa8	0	struct
 C	D2GfxUtilNodeStrc	0	struct
 C	D2GifLzwEncoderStrc	0	struct
+C	D2GlideAspectDimStrc	0	struct
 C	D2GlideGroundVertexCursorStrc	0	struct
 C	D2GlideVertexStrc	0	struct
 C	D2GlideVertexTexCacheBlockStrc	0	struct
@@ -2300,6 +2301,7 @@ V	D2GfxTileRectStrc	fde64d752d96fb56	ok
 V	D2GfxUnknown_0xa8	3430159c2798daa2	ok
 V	D2GfxUtilNodeStrc	5661489d0c2c91be	ok
 V	D2GifLzwEncoderStrc	e34ab172b9fc1f37	ok
+V	D2GlideAspectDimStrc	e32a692ad24e83c0	ok
 V	D2GlideGroundVertexCursorStrc	8e17be0e41226937	ok
 V	D2GlideVertexStrc	bfaaa2cb3153e29e	ok
 V	D2GlideVertexTexCacheBlockStrc	e0b6d4c146331f3c	ok
@@ -2358,7 +2360,7 @@ V	D2ItemTypesTxt	084e15c6b7c39856	ok
 V	D2ItemWeaponClassCodeStrc	10f6817e4972eacb	ok
 V	D2ItemsEventMethodStrc	bc43e64d155fab9d	ok
 V	D2ItemsTableStrc	4e435d67cde6dd40	ok
-V	D2ItemsTxt	6f5765337c68ade7	ok
+V	D2ItemsTxt	2af46d084e21f918	ok
 V	D2KeyBindStrc	328a419d954b409d	ok
 V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
 V	D2KeyFileStrc	680306e3934cf5e2	ok
@@ -2985,7 +2987,7 @@ V	GlSubtileCacheNodeStrc	659f5acb6c7819c2	ok
 V	GlSubtileCacheStrc	c7b227d19b4b9715	ok
 V	GlTextureCacheNodeStrc	1c09680d3611640a	ok
 V	GlTextureCacheStrc	9e85e48b68639e47	ok
-V	GlideTexInfoStrc	ee7bbcebdec26272	ok
+V	GlideTexInfoStrc	ab54a92d81c5bc86	ok
 V	GrLfbInfo_t	c6428595198e505e	ok
 V	GrTexInfo	4aea2851d4d2ebf7	ok
 V	HANDLER	00733849cd2e0090	ok
@@ -3005,7 +3007,7 @@ V	KDHELP	512bda156aa22419	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	71da1e7184e96683	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	c59b1e8e6adf8f2e	ok
 V	LLDVRM_RESULT	a7eaa767636a5941	ok
-V	ListBoxImplementation	7bfff4a9741cbe85	ok
+V	ListBoxImplementation	dd5774b0cdd6319a	ok
 V	ListBoxImplementationVtable	5bbe00666ef40345	ok
 V	ListBoxWrapper	29b964b86858a426	ok
 V	ListBoxWrapperVtable	6e341e07f8ecf442	ok
