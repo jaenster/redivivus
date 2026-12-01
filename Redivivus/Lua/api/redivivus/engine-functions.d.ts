@@ -3900,7 +3900,7 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_CloseNpcDialog": EngineFunction<(this: void) => void>;
     readonly "TEXT_CloseNpcInteraction": EngineFunction<(this: void) => void>;
     readonly "TEXT_CloseScrollingText": EngineFunction<(this: void) => void>;
-    readonly "TEXT_ConvertCharToWideWithLanguage": EngineFunction<(this: void, dwUnused: number, szText: P<T, "char"> | undefined, nLanguage: number, pwszDest: P<T, "uint16_t"> | undefined) => number>;
+    readonly "TEXT_ConvertCharToWideWithLanguage": EngineFunction<(this: void, nLanguage: number, pwszDest: P<T, "uint16_t"> | undefined, szText: P<T, "char"> | undefined) => boolean>;
     readonly "TEXT_DestroyMessageLogDialog": EngineFunction<(this: void) => void>;
     readonly "TEXT_DrawAllMessageLog": EngineFunction<(this: void) => void>;
     readonly "TEXT_DrawChatMessages": EngineFunction<(this: void) => void>;
@@ -3914,8 +3914,8 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_DrawScrollingTextBox": EngineFunction<(this: void, ppwszText: P<T, "D2TextBoxStrc"> | undefined) => number>;
     readonly "TEXT_DrawTextBoxAtPosition": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, nScreenX: number, nScreenY: number) => void>;
     readonly "TEXT_DrawTextBoxWithBorderCheck": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, pnPosition: P<T, "int"> | undefined) => number>;
-    readonly "TEXT_DrawUnitOverheadText": EngineFunction<(this: void, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pScreenPos: P<T, "int"> | undefined, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
-    readonly "TEXT_FindNonOverlappingRect": EngineFunction<(this: void, nExistingRectCount: number, pRect: P<T, "RECT"> | undefined, nDefaultResult: number) => number>;
+    readonly "TEXT_DrawUnitOverheadText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pScreenPos: P<T, "int"> | undefined) => void>;
+    readonly "TEXT_FindNonOverlappingRect": EngineFunction<(this: void, nRectCount: number, pRect: P<T, "RECT"> | undefined) => boolean>;
     readonly "TEXT_FormatEventMessage": EngineFunction<(this: void, pEventData: P<T, "D2Packet0x5aEventStructure"> | undefined, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "TEXT_FreeAllScreenMessages": EngineFunction<(this: void, pList: P<T, "D2ScreenMessageListStrc"> | undefined) => void>;
     readonly "TEXT_FreeChatAndLogMessages": EngineFunction<(this: void) => void>;
@@ -4286,7 +4286,7 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "UI_DrawTextCentered": EngineFunction<(this: void, nPositionXStart: number, nPositionY: number, nPositionXEnd: number, wszMessage: P<T, "uint16_t"> | undefined, dwColor: number) => void>;
     readonly "UI_DropCursorItemOnGround": EngineFunction<(this: void) => void>;
     readonly "UI_FormatItemNameWithQuality": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nMaxLength: number) => void>;
-    readonly "UI_FormatPlayerNameAndStatus": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nFormatMode: number, pbIsPartied: P<T, "BOOL"> | undefined, pnHpBarValue: P<T, "int"> | undefined) => void>;
+    readonly "UI_FormatPlayerNameAndStatus": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nFormatMode: number, pnHpBarValue: P<T, "int"> | undefined, pbIsPartied: P<T, "BOOL"> | undefined) => void>;
     readonly "UI_FreeAllPanelAssets": EngineFunction<(this: void) => void>;
     readonly "UI_FreeHoradricCubeAssets": EngineFunction<(this: void) => void>;
     readonly "UI_FreeLevelUpPanelImages": EngineFunction<(this: void) => void>;
