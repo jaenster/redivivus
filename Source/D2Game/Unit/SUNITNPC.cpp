@@ -686,46 +686,40 @@ void __fastcall SUNITNPC_RepairAllItems(D2UnitStrc * pPlayer, D2InventoryStrc * 
 // Plain __fastcall: ECX/EDX pass straight through to GetGameNpcByUnit, RET 0x10 pops four stack args, and EDI is only saved (00576caf PUSH EDI) then overwritten (00576cb0), never read, so it is not a parameter. Storage fix prompted by Nugwa628 (redivivus issue #99).
 // Provenance: 1.14d asm 00576c90..00576d85.
 int __fastcall SUNITNPC_RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SeedStrc * pSeed, uint32_t dwReserved, uint32_t * pdwOutItemCode, uint32_t * pdwReservedOut) {
-    uint32_t nModulo;
-    uint32_t nRollIdx;
     int nNpcIndex;
-    uint8_t bHasStore;
-    uint32_t nSeed;
     uint32_t dwReservedSave = *pdwReservedOut;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pUnit, &nNpcIndex);
-    D2SeedStrc* pSeedSave = pSeed;
     if (pGameNpc) {
-      if (pGameNpc == (D2GameNpcStrc*)-32) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x383);
-        exit(-1);
-      }
-      if (!(bHasStore = pGameNpc->sTrade.bHasStore , bHasStore != 0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
-        exit(-1);
-      }
-
-      nModulo = pGameNpc->sTrade.nTradeList1;
-      if (nModulo && pGameNpc->sTrade.pTradeList1) {
-        nRollIdx = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nModulo);
-        D2_SeedRoll(pSeedSave);
-        nSeed = nRollIdx;
-        D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pGameNpc->sTrade.pTradeList1[nRollIdx].dwItemCode, (int*)&nSeed);
-        D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x01(nSeed);
-        *pdwOutItemCode = pGameNpc->sTrade.pTradeList1[nRollIdx].dwItemCode;
+      D2NpcTradeStateStrc* pTradeState = &pGameNpc->sTrade;
+      if (pTradeState && pTradeState->bHasStore && pTradeState->nTradeList1 && pTradeState->pTradeList1) {
+        int nRollIdx = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, pTradeState->nTradeList1);
+        D2_SeedRoll(pSeed);
+        int nItemClassId;
+        D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nRollIdx].dwItemCode, &nItemClassId);
+        D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x01(nItemClassId);
+        *pdwOutItemCode = pTradeState->pTradeList1[nRollIdx].dwItemCode;
         *pdwReservedOut = dwReservedSave;
         return 1;
       }
-      if (!bHasStore) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
+
+      if (!pTradeState) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x383);
         exit(-1);
       }
 
-      *pdwOutItemCode = 0;
-      return 0;
-    } else {
+      if (!pTradeState->bHasStore) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
+        exit(-1);
+      }
+    }
+
+    if (!pGameNpc) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
       exit(-1);
     }
+
+    *pdwOutItemCode = 0;
+    return 0;
 }
 
 // 1.14d mac: 0028660d
