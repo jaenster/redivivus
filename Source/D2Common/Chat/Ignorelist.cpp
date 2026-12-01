@@ -20,6 +20,597 @@ static_assert(sizeof(void*) != 4 || sizeof(StringEntryNode) == 0x18, "StringEntr
 // The hash tables' slot lists, named so offsetof can take them (a template-id has a comma).
 typedef TSExplicitList<::StringEntryNode, -572662307> StringEntrySlotList;
 typedef TSExplicitList<::MappingEntryNode, -572662307> MappingEntrySlotList;
+// Destructor: SMemFree's the key string (stpl.h line 1508).
+// Called only from the unwind funclets 006ca2b0, 006ca2e0, 006ca3e0 and 006ca410.
+void HASHKEY_STRI::Destructor() {
+    if (!this->szString) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(this->szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+}
+
+
+#ifndef RECON_FPTD_pfnEHHandlerRoutine
+#define RECON_FPTD_pfnEHHandlerRoutine
+typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
+#endif
+
+
+// 1.14d mac: 00197e6c
+int32_t IgnoreList::GetPersistentSetting() {
+    return this->nPersistentIgnore;
+}
+
+
+// 1.14d mac: 00197e7a
+void IgnoreList::SavePersistentSetting(int32_t nPersistent) {
+    this->nPersistentIgnore = nPersistent;
+    Storm::Source::SReg::SRegSaveValue("Diablo II", "Persistent Ignore", 0, nPersistent);
+}
+
+namespace D2Common::Chat::Ignorelist::IgnoreList {
+
+
+// 1.14d mac: 0019814a
+int32_t __thiscall AppendLineToFile(::IgnoreList * pThis, char * szLine) {
+    int32_t bIsEnabled;
+    FILE* _File;
+    int nCloseResult;
+    uint32_t bSuccess;
+    char szPath[256];
+    if (szLine && *szLine != '\0') {
+      bIsEnabled = pThis->GetPersistentSetting();
+      if (bIsEnabled) {
+        bSuccess = 0;
+        Storm::Source::SSTR::SStrCopy(szPath, szLine, 0x100);
+        Storm::Source::SSTR::SStrPack(szPath, "\n", 0x100);
+        _File = fopen(pThis->szIgnoreFilePath, "at+");
+        pThis->pAppendFile = _File;
+        if (_File) {
+          fwrite(szPath, Storm::Source::SSTR::SStrLen(szPath), 1, _File);
+          nCloseResult = fclose(pThis->pAppendFile);
+          bSuccess = (uint32_t)!nCloseResult;
+        }
+
+        return bSuccess;
+      }
+    }
+
+    return 0;
+}
+
+} // namespace D2Common::Chat::Ignorelist::IgnoreList
+
+
+// operator[]: address of element nIndex (stride 0xc).
+// Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0.
+template<> TSExplicitList<::StringEntryNode, -572662307>* TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::OperatorIndex(uint32_t nIndex) {
+    return this->m_data + nIndex;
+}
+
+// 1.14d mac: 0019983a TSLink<StringEntryNode>::NextLink
+template<> TSLink<::StringEntryNode>* TSLink<StringEntryNode>::NextLink(intptr_t nLinkOffset) {
+    intptr_t nNextOffset = this->m_next;
+    if (nNextOffset < 0) {
+      return (TSLink<::StringEntryNode>*)~nNextOffset;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)this - this->m_prevlink->m_next;
+    }
+
+    return (TSLink<::StringEntryNode>*)(nNextOffset + nLinkOffset);
+}
+
+template<> void TSLink<StringEntryNode>::Unreferenced_0060e1b0() {
+    this->m_prevlink = 0;
+    this->m_next = 0;
+}
+
+// Test a flag bit in nBucketMask field of the hash table
+template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal) {
+    return this->nSlotMask & dwHashVal;
+}
+
+// Static data members
+
+
+// operator[]: address of element nIndex (stride 0xc).
+// Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0.
+template<> TSExplicitList<::MappingEntryNode, -572662307>* TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::OperatorIndex(uint32_t nIndex) {
+    return this->m_data + nIndex;
+}
+
+// 1.14d mac: 00199282 TSLink<MappingEntryNode>::NextLink
+template<> TSLink<::MappingEntryNode>* TSLink<MappingEntryNode>::NextLink(intptr_t nLinkOffset) {
+    intptr_t nNextOffset = this->m_next;
+    if (nNextOffset < 0) {
+      return (TSLink<::MappingEntryNode>*)~nNextOffset;
+    }
+    if (nLinkOffset < 0) {
+      nLinkOffset = (intptr_t)this - this->m_prevlink->m_next;
+    }
+
+    return (TSLink<::MappingEntryNode>*)(nNextOffset + nLinkOffset);
+}
+
+// Test a flag bit in nBucketMask field of the hash table (variant 2)
+template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal) {
+    return this->nSlotMask & dwHashVal;
+}
+
+
+::HASHKEY_STRI * HASHKEY_STRI::Assign(::HASHKEY_STRI * pSource) {
+    if (this->szString) {
+      Storm::Source::SMem::SMemFree(this->szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e9, 0);
+    }
+
+    char* pDupStr = Storm::Source::SSTR::SStrDup(pSource->szString);
+    this->szString = pDupStr;
+    return this;
+}
+
+
+template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
+    if (nValue % nMultiple) {
+      nValue += nMultiple - nValue % nMultiple;
+    }
+
+    return nValue;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::Assign(TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    TSLink<::StringEntryNode>* pNextPtr = &this->m_terminator;
+    pNextPtr->m_prevlink = pNextPtr;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
+}
+
+template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307>::Link(::StringEntryNode * pNode) {
+    if (pNode) {
+      return (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    }
+
+    return &this->m_terminator;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    TSLink<::StringEntryNode>* pNextPtr = &this->m_terminator;
+    pNextPtr->m_prevlink = pNextPtr;
+    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting) {
+    TSLink<::StringEntryNode>* pTVar1;
+    TSLink<::StringEntryNode>* pSrcSlot;
+    if (pNode) {
+      pSrcSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSrcSlot = &this->m_terminator;
+    }
+
+    TSLink<::StringEntryNode>* pDstSlot = pSrcSlot->m_prevlink;
+    if (pDstSlot) {
+      TSLink<::StringEntryNode>** pPrevLink;
+      pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pSrcSlot, -1);
+      *pPrevLink = pDstSlot;
+      pSrcSlot->m_prevlink->m_next = pSrcSlot->m_next;
+      pSrcSlot->m_prevlink = 0;
+      pSrcSlot->m_next = 0;
+    }
+    if (pExisting) {
+      pDstSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pExisting->m_hashval + this->m_linkoffset);
+    } else {
+      pDstSlot = &this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          pSrcSlot->m_prevlink = pDstSlot;
+          pSrcSlot->m_next = pDstSlot->m_next;
+          *(TSLink<::StringEntryNode>**)D2_StormNextLink(pDstSlot, this->m_linkoffset) = (TSLink<::StringEntryNode>*)pSrcSlot;
+          pDstSlot->m_next = (intptr_t)pNode;
+          return;
+        }
+      default:
+        {
+          pTVar1 = pDstSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pTVar1;
+          pSrcSlot->m_next = pTVar1->m_next;
+          pTVar1->m_next = (intptr_t)pNode;
+          pDstSlot->m_prevlink = pSrcSlot;
+          return;
+        }
+    }
+}
+
+template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
+    return (::StringEntryNode*)pLink->m_next;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pSlot;
+    TSLink<::StringEntryNode>** pPrevLink;
+    if (pNode) {
+      pSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSlot = &this->m_terminator;
+    }
+
+    TSLink<::StringEntryNode>* nHeadEntry = pSlot->m_prevlink;
+    if (!nHeadEntry) {
+      return;
+    }
+
+    pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pSlot, -1);
+    *pPrevLink = nHeadEntry;
+    pSlot->m_prevlink->m_next = pSlot->m_next;
+    pSlot->m_prevlink = 0;
+    pSlot->m_next = 0;
+}
+
+template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->m_linkoffset) - offsetof(::StringEntryNode, m_linktoslot)) : &this->m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+// 1.14d mac: 00198f16 TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink
+template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
+    if (pNode->m_linktoslot.m_next) {
+      TSLink<::StringEntryNode>* pLink = &pNode->m_linktoslot;
+      TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+
+      pLink = &pNode->m_linktofull;
+      pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Delete(::StringEntryNode * pNode) {
+    this->Unlink(pNode);
+    this->InternalDelete(pNode);
+}
+
+template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    TSLink<::StringEntryNode>* pSentinelHead = &this->m_terminator;
+    pSentinelHead->m_prevlink = 0;
+    pSentinelHead->m_next = 0;
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    pSentinelHead->m_prevlink = pSentinelHead;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
+    return this;
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
+TSExplicitList<::StringEntryNode, -572662307>* __thiscall CopyConstructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis, TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    TSLink<::StringEntryNode>* pSentinelHead = &pThis->m_terminator;
+    pSentinelHead->m_prevlink = 0;
+    pSentinelHead->m_next = 0;
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    pSentinelHead->m_prevlink = pSentinelHead;
+    pThis->m_linkoffset = dwCapacity;
+    pThis->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
+    return pThis;
+}
+
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Next(::StringEntryNode * pNode) {
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->tFullList.m_linkoffset) - offsetof(::StringEntryNode, m_linktoslot)) : &this->tFullList.m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+template<> void TSHashObject<StringEntryNode, HASHKEY_STRI>::Destructor() {
+    char* pObject = this->m_key.szString;
+    if (pObject) {
+      Storm::Source::SMem::SMemFree(pObject, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+    }
+
+    TSLink<::StringEntryNode>* pFullLink = &this->m_linktofull;
+    TSLink<::StringEntryNode>* pPreviousLink = pFullLink->m_prevlink;
+    if (pPreviousLink) {
+      TSLink<::StringEntryNode>** pBackLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pFullLink, -1);
+      *pBackLink = pPreviousLink;
+      pFullLink->m_prevlink->m_next = pFullLink->m_next;
+      pFullLink->m_prevlink = 0;
+      pFullLink->m_next = 0;
+    }
+
+    TSLink<::StringEntryNode>* pSlotLink = &this->m_linktoslot;
+    pPreviousLink = pSlotLink->m_prevlink;
+    if (!pPreviousLink) {
+      return;
+    }
+
+    TSLink<::StringEntryNode>** pBackLink2 = (TSLink<::StringEntryNode>**)D2_StormNextLink(pSlotLink, -1);
+    *pBackLink2 = pPreviousLink;
+    pSlotLink->m_prevlink->m_next = pSlotLink->m_next;
+    pSlotLink->m_prevlink = 0;
+    pSlotLink->m_next = 0;
+}
+
+// 1.14d mac: 00199fe6 TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly) {
+    this->nFullnessIndicator = 0;
+    this->tFullList.UnlinkAll();
+    for (uint32_t i = 0; i < this->tSlotListArray.m_count; i++) {
+      while (true) {
+        TSExplicitList<::StringEntryNode, -572662307>* pList = &this->tSlotListArray.m_data[i];
+        ::StringEntryNode* pNode = pList->m_terminator.m_next > 0 ? (::StringEntryNode*)pList->m_terminator.m_next : nullptr;
+        if (!pNode) {
+          break;
+        }
+        if (bUnlinkOnly) {
+          TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)((intptr_t)pNode + pList->m_linkoffset);
+          TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
+          if (pPrevLink) {
+            TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+            *ppNextBack = pPrevLink;
+            pLink->m_prevlink->m_next = pLink->m_next;
+            pLink->m_prevlink = 0;
+            pLink->m_next = 0;
+          }
+        } else {
+          this->InternalDelete(pNode);
+        }
+      }
+    }
+}
+
+// stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
+void __thiscall Destructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis) {
+    TSLink<::StringEntryNode>** pPrevLink;
+    pThis->UnlinkAll();
+    TSLink<::StringEntryNode>* pTVar1 = &pThis->m_terminator;
+    TSLink<::StringEntryNode>* nHeadEntry = pTVar1->m_prevlink;
+    if (!nHeadEntry) {
+      return;
+    }
+
+    pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1);
+    *pPrevLink = nHeadEntry;
+    pTVar1->m_prevlink->m_next = pTVar1->m_next;
+    pTVar1->m_prevlink = 0;
+    pTVar1->m_next = 0;
+}
+
+template<> void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset) {
+    if (nLinkOffset == this->m_linkoffset) {
+      return;
+    }
+
+    this->UnlinkAll();
+    TSLink<::StringEntryNode>* pTVar1 = &this->m_terminator;
+    pTVar1->m_prevlink = pTVar1;
+    this->m_linkoffset = nLinkOffset;
+    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+}
+
+
+template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
+    if (nValue % nMultiple) {
+      nValue += nMultiple - nValue % nMultiple;
+    }
+
+    return nValue;
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    TSLink<::MappingEntryNode>* pNextPtr = &this->m_terminator;
+    pNextPtr->m_prevlink = pNextPtr;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    TSLink<::MappingEntryNode>* pSentinelNext = &this->m_terminator;
+    pSentinelNext->m_prevlink = pSentinelNext;
+    this->m_terminator.m_next = ~(uintptr_t)pSentinelNext;
+}
+
+template<> TSLink<::MappingEntryNode>* TSExplicitList<MappingEntryNode, -572662307>::Link(::MappingEntryNode * pNode) {
+    if (pNode) {
+      return (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    }
+
+    return &this->m_terminator;
+}
+
+template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Next(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->m_linkoffset) - offsetof(::MappingEntryNode, m_linktoslot)) : &this->m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::MappingEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting) {
+    TSLink<::MappingEntryNode>* pTVar1;
+    TSLink<::MappingEntryNode>* pSrcSlot;
+    if (pNode) {
+      pSrcSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSrcSlot = &this->m_terminator;
+    }
+
+    TSLink<::MappingEntryNode>* pDestSlot = pSrcSlot->m_prevlink;
+    if (pDestSlot) {
+      TSLink<::MappingEntryNode>** pPrevLink;
+      pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pSrcSlot, -1);
+      *pPrevLink = pDestSlot;
+      pSrcSlot->m_prevlink->m_next = pSrcSlot->m_next;
+      pSrcSlot->m_prevlink = 0;
+      pSrcSlot->m_next = 0;
+    }
+    if (pExisting) {
+      pDestSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pExisting->m_hashval + this->m_linkoffset);
+    } else {
+      pDestSlot = &this->m_terminator;
+    }
+
+    switch (nLinkType) {
+      case 1:
+        {
+          pSrcSlot->m_prevlink = pDestSlot;
+          pSrcSlot->m_next = pDestSlot->m_next;
+          *(TSLink<::MappingEntryNode>**)D2_StormNextLink(pDestSlot, this->m_linkoffset) = (TSLink<::MappingEntryNode>*)pSrcSlot;
+          pDestSlot->m_next = (intptr_t)pNode;
+          return;
+        }
+      default:
+        {
+          pTVar1 = pDestSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pTVar1;
+          pSrcSlot->m_next = pTVar1->m_next;
+          pTVar1->m_next = (intptr_t)pNode;
+          pDestSlot->m_prevlink = pSrcSlot;
+          return;
+        }
+    }
+}
+
+template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::RawNext(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
+    return (::MappingEntryNode*)pLink->m_next;
+}
+
+template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkNode(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pSlot;
+    TSLink<::MappingEntryNode>** pPrevLink;
+    if (pNode) {
+      pSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
+    } else {
+      pSlot = &this->m_terminator;
+    }
+
+    TSLink<::MappingEntryNode>* nHeadEntry = pSlot->m_prevlink;
+    if (!nHeadEntry) {
+      return;
+    }
+
+    pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pSlot, -1);
+    *pPrevLink = nHeadEntry;
+    pSlot->m_prevlink->m_next = pSlot->m_next;
+    pSlot->m_prevlink = 0;
+    pSlot->m_next = 0;
+}
+
+template<> void TSHashObject<MappingEntryNode, HASHKEY_STRI>::Destructor() {
+    char* pObject = this->m_key.szString;
+    if (pObject) {
+      Storm::Source::SMem::SMemFree(pObject, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+    }
+
+    TSLink<::MappingEntryNode>* pFullLink = &this->m_linktofull;
+    TSLink<::MappingEntryNode>* pPreviousLink = pFullLink->m_prevlink;
+    if (pPreviousLink) {
+      TSLink<::MappingEntryNode>** pBackLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pFullLink, -1);
+      *pBackLink = pPreviousLink;
+      pFullLink->m_prevlink->m_next = pFullLink->m_next;
+      pFullLink->m_prevlink = 0;
+      pFullLink->m_next = 0;
+    }
+
+    TSLink<::MappingEntryNode>* pSlotLink = &this->m_linktoslot;
+    pPreviousLink = pSlotLink->m_prevlink;
+    if (!pPreviousLink) {
+      return;
+    }
+
+    TSLink<::MappingEntryNode>** pBackLink2 = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pSlotLink, -1);
+    *pBackLink2 = pPreviousLink;
+    pSlotLink->m_prevlink->m_next = pSlotLink->m_next;
+    pSlotLink->m_prevlink = 0;
+    pSlotLink->m_next = 0;
+}
+
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Next(::MappingEntryNode * pNode) {
+    TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->tFullList.m_linkoffset) - offsetof(::MappingEntryNode, m_linktoslot)) : &this->tFullList.m_terminator;
+    intptr_t nFirstLink = pLink->m_next;
+    return (::MappingEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::CopyConstructor(TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
+    TSLink<::MappingEntryNode>* pSentinelHead = &this->m_terminator;
+    pSentinelHead->m_prevlink = 0;
+    pSentinelHead->m_next = 0;
+    uint32_t dwCapacity = pSource->m_linkoffset;
+    pSentinelHead->m_prevlink = pSentinelHead;
+    this->m_linkoffset = dwCapacity;
+    this->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
+    return this;
+}
+
+
+namespace D2Common::Chat::Ignorelist::MappingEntryNode {
+
+// @sourcefile .\Chat\Ignorelist.cpp
+void __thiscall Destructor(::MappingEntryNode * pThis) {
+    if (pThis->szMappedValue) {
+      Storm::Source::SMem::SMemFree(pThis->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x11, 0);
+    }
+
+    pThis->Destructor();
+}
+
+// @sourcefile .\Chat\Ignorelist.cpp
+::MappingEntryNode * __thiscall ScalarDeletingDestructor(::MappingEntryNode * pThis, uint32_t dwFlags) {
+    if (pThis->szMappedValue) {
+      Storm::Source::SMem::SMemFree(pThis->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x11, 0);
+    }
+
+    pThis->Destructor();
+    if (dwFlags & 1) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
+}
+
+::MappingEntryNode * __thiscall Constructor(::MappingEntryNode * pThis, char * szMappedValue) {
+    pThis->m_linktoslot.m_prevlink = 0;
+    pThis->m_linktoslot.m_next = 0;
+    pThis->m_linktofull.m_prevlink = 0;
+    pThis->m_linktofull.m_next = 0;
+    pThis->m_key.szString = 0;
+    pThis->szMappedValue = szMappedValue;
+    return pThis;
+}
+
+} // namespace D2Common::Chat::Ignorelist::MappingEntryNode
+
+
+namespace D2Common::Chat::Ignorelist::StringEntryNode {
+
+::StringEntryNode * __thiscall ScalarDeletingDestructor(::StringEntryNode * pThis, uint32_t dwFlags) {
+    pThis->Destructor();
+    if (dwFlags & 1 && pThis) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
+}
+
+} // namespace D2Common::Chat::Ignorelist::StringEntryNode
+
 
 template<> uint32_t TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
     if (nCount < 0x15) {

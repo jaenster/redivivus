@@ -777,17 +777,8 @@ set(D2_MODULE_D2Common_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Common_UNITS
     Source/D2Common/stpl_HASHKEY_STRI.cpp  # 0060dc70, 2 runs
     Source/D2Common/Seed.cpp  # 0060dcf0, 3 runs
-    Source/D2Common/Chat/Ignorelist/stpl_HASHKEY_STRI.cpp  # 0060dd90, 1 run
     Source/D2Common/Chat/Ignorelist.cpp  # 0060ddb0, 11 runs
-    Source/D2Common/Chat/Ignorelist/IgnoreList.cpp  # 0060dde0, 11 runs
-    Source/D2Common/Chat/stpl_StringEntryNode.cpp  # 0060e0e0, 3 runs
-    Source/D2Common/Chat/stpl_MappingEntryNode.cpp  # 0060e110, 3 runs
-    Source/D2Common/Chat/stpl_HASHKEY_STRI.cpp  # 0060e130, 1 run
     Source/D2Common/Drlg/DrlgGrid.cpp  # 0060e290, 20 runs
-    Source/D2Common/Drlg/stpl_StringEntryNode.cpp  # 0060e2a0, 10 runs
-    Source/D2Common/Drlg/stpl_MappingEntryNode.cpp  # 0060e300, 9 runs
-    Source/D2Common/Chat/Ignorelist/MappingEntryNode.cpp  # 0060ed30, 3 runs
-    Source/D2Common/Chat/Ignorelist/StringEntryNode.cpp  # 0060f160, 1 run
     Source/D2Common/Logging/ProfCore.cpp  # 00611600, 4 runs
     Source/D2Common/Inventory/Inventory.cpp  # 00611610, 11 runs
     Source/D2Common/DataTbls/DataTbls.cpp  # 00611760, 2 runs
