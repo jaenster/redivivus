@@ -22,70 +22,52 @@ namespace D2Glide::glSubtileCache {
 // Initializes Glide subtile cache with LRU eviction policy. Allocates node array (0x14 bytes per entry). Halts with error 0x2a if allocation fails.
 // @sourcefile .\Src\glSubtileCache.cpp
 int __fastcall GLSUBTILE_Initialize(GlSubtileCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwSubtileSize) {
-    GlSubtileCacheNodeStrc* pNode;
-    GlSubtileCacheNodeStrc* pDebugScan;
-    uint32_t nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwSubtileSize;
+    const int nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwSubtileSize;
     pCache->dwEntrySize = dwSubtileSize;
-    size_t nAllocSize = nEntryCount * 0x14;
     pCache->nMaxEntries = nEntryCount;
-    uint8_t* pNodeArray = (uint8_t*)D2_ALLOC_AT(nAllocSize, ".\\Src\\glSubtileCache.cpp", 0x29);
-    pCache->pNodes = (GlSubtileCacheNodeStrc*)pNodeArray;
-    if (!pNodeArray) {
+    pCache->pNodes = (GlSubtileCacheNodeStrc*)D2_ALLOC_AT(nEntryCount * sizeof(GlSubtileCacheNodeStrc), ".\\Src\\glSubtileCache.cpp", 0x29);
+    if (!pCache->pNodes) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
       exit(-1);
     }
 
-    memset(pNodeArray, 0, nAllocSize);
-    int nNodeIndex = 0;
-    int nVramAddr = nVramStart;
-    if ((int)(pCache->nMaxEntries - 1) >= 0) {
-      do {
-        pNode = pCache->pNodes + nNodeIndex;
-        pNode->nIndex = nNodeIndex;
-        if (nNodeIndex < (int)(pCache->nMaxEntries - 1)) {
-          pNode->pNext = pCache->pNodes + (nNodeIndex + 1);
-        }
-        if (nNodeIndex > 0) {
-          pNode->pPrev = pCache->pNodes + (nNodeIndex - 1);
-        }
-
-        pNode->dwAddress = nVramAddr;
-        nNodeIndex++;
-        nVramAddr += dwSubtileSize;
-      } while (nNodeIndex <= (int)(pCache->nMaxEntries - 1));
-    }
-
-    GlSubtileCacheNodeStrc* pNodesBase = pCache->pNodes;
-    pCache->nUsedCount = 0;
-    pCache->pActiveHead = 0;
-    pCache->pActiveTail = 0;
-    pCache->pFreeHead = pNodesBase;
-    pCache->pFreeTail = pNodesBase + (pCache->nMaxEntries - 1);
-    if (!gbGlideIsDebugBuild) {
-      nVramAddr = 1;
-      if (1 < (int)(pCache->nMaxEntries - 1)) {
-        pDebugScan = &pNodesBase[1];
-        do {
-          if (pDebugScan->dwAddress < 0x200000 && pCache->dwEntrySize + pDebugScan->dwAddress > 0x200000) {
-            pNodesBase[nVramAddr - 1].pNext = pNodesBase + (nVramAddr + 1);
-            pCache->pNodes[nVramAddr + 1].pPrev = pCache->pNodes + (nVramAddr - 1);
-            pCache->pNodes[nVramAddr].pPrev = 0;
-            pCache->pNodes[nVramAddr].pNext = 0;
-            pCache->nUsedCount++;
-            break;
-          }
-
-          nVramAddr++;
-          pDebugScan++;
-        } while (nVramAddr < (int)(pCache->nMaxEntries - 1));
+    memset(pCache->pNodes, 0, nEntryCount * sizeof(GlSubtileCacheNodeStrc));
+    for (int i = 0; i <= pCache->nMaxEntries - 1; ++i) {
+      GlSubtileCacheNodeStrc* pNode = &pCache->pNodes[i];
+      pNode->nIndex = i;
+      if (i < pCache->nMaxEntries - 1) {
+        pNode->pNext = &pCache->pNodes[i + 1];
+      }
+      if (i > 0) {
+        pNode->pPrev = &pCache->pNodes[i - 1];
       }
 
-      nEntryCount = pCache->pNodes[pCache->nMaxEntries - 1].dwAddress;
-      if (nEntryCount < 0x200000 && pCache->dwEntrySize + nEntryCount > 0x200000) {
-        pCache->pNodes[pCache->nMaxEntries - 1].pPrev = 0;
-        pCache->pNodes[pCache->nMaxEntries - 2].pNext = 0;
-        pCache->pFreeTail = pCache->pNodes + (pCache->nMaxEntries - 2);
-        pCache->nMaxEntries--;
+      pNode->dwAddress = nVramStart + i * dwSubtileSize;
+    }
+
+    pCache->nUsedCount = 0;
+    pCache->pActiveHead = nullptr;
+    pCache->pActiveTail = nullptr;
+    pCache->pFreeHead = pCache->pNodes;
+    pCache->pFreeTail = &pCache->pNodes[pCache->nMaxEntries - 1];
+    if (!gbGlideIsDebugBuild) {
+      for (int i = 1; i < pCache->nMaxEntries - 1; ++i) {
+        const uint32_t dwAddress = pCache->pNodes[i].dwAddress;
+        if (dwAddress < 0x200000 && pCache->dwEntrySize + dwAddress > 0x200000) {
+          pCache->pNodes[i - 1].pNext = &pCache->pNodes[i + 1];
+          pCache->pNodes[i + 1].pPrev = &pCache->pNodes[i - 1];
+          pCache->pNodes[i].pPrev = nullptr;
+          pCache->pNodes[i].pNext = nullptr;
+          ++pCache->nUsedCount;
+          break;
+        }
+      }
+
+      if (pCache->pNodes[pCache->nMaxEntries - 1].dwAddress < 0x200000 && pCache->dwEntrySize + pCache->pNodes[pCache->nMaxEntries - 1].dwAddress > 0x200000) {
+        pCache->pNodes[pCache->nMaxEntries - 1].pPrev = nullptr;
+        pCache->pNodes[pCache->nMaxEntries - 2].pNext = nullptr;
+        pCache->pFreeTail = &pCache->pNodes[pCache->nMaxEntries - 2];
+        --pCache->nMaxEntries;
       }
     }
 
@@ -202,7 +184,7 @@ void __fastcall GLSUBTILE_PromoteNodeToMRU(GlSubtileCacheStrc * pCache, int nNod
     if (!nNodeIndex1Based) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xba);
       exit(-1);
-    } else if (nNodeIndex1Based > (int)pCache->nMaxEntries) {
+    } else if (nNodeIndex1Based > pCache->nMaxEntries) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbb);
       exit(-1);
     } else {

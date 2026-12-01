@@ -198,7 +198,7 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
           exit(-1);
         }
-        if (nNodeIndex >= (int)gGlideFloorTextureCache.nMaxEntries) {
+        if (nNodeIndex >= gGlideFloorTextureCache.nMaxEntries) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
           exit(-1);
         }
@@ -236,7 +236,7 @@ void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) 
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
           exit(-1);
         } else {
-          if (!(nNodeIdx0 < (int)gGlideSubtileTextureCache.nMaxEntries)) {
+          if (!(nNodeIdx0 < gGlideSubtileTextureCache.nMaxEntries)) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
             exit(-1);
           }
