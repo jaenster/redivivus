@@ -129,8 +129,8 @@ static D2UIFlagInitStrc gsUIDialogFlagInit[14] = {
 }; D2_STATIC_GUARD(gsUIDialogFlagInit, "gsUIDialogFlagInit");
 namespace D2Client { namespace UI { namespace Dialog {
 int32_t gnDialogCounter = 0; D2_GLOBAL_GUARD(gnDialogCounter, "D2Client::UI::Dialog::gnDialogCounter");
-D2DialogStrc * gpDialogActual = 0; D2_GLOBAL_GUARD(gpDialogActual, "D2Client::UI::Dialog::gpDialogActual");
-int32_t gnDialogStructAllocCount = 0; D2_GLOBAL_GUARD(gnDialogStructAllocCount, "D2Client::UI::Dialog::gnDialogStructAllocCount");
+static D2DialogStrc * gpDialogActual = 0; D2_STATIC_GUARD(gpDialogActual, "D2Client::UI::Dialog::gpDialogActual");
+static int32_t gnDialogStructAllocCount = 0; D2_STATIC_GUARD(gnDialogStructAllocCount, "D2Client::UI::Dialog::gnDialogStructAllocCount");
 uint32_t gnDialogCounter_b = 0; D2_GLOBAL_GUARD(gnDialogCounter_b, "D2Client::UI::Dialog::gnDialogCounter_b");
 }}} // namespace D2Client::UI::Dialog
 

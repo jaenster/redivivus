@@ -68,7 +68,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(struct D2RoomStrc * pRoom, struct 
 void __fastcall WALL2_BuildSceneDrawList(struct D2GameViewStrc * pGameView, uint32_t nTickCount);
 intptr_t __fastcall Unreferenced_004dddd0(intptr_t param_1);
 void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004ddde0();
-void __stdcall WALL2_OnAllocGameView_NoOp();
+void __fastcall WALL2_OnAllocGameView_NoOp(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16);
 void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004df920();
 void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004df930();
 #endif // D2_MODULE_D2Client

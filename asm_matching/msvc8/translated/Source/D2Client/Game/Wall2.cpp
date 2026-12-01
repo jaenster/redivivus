@@ -1474,7 +1474,7 @@ void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004ddde0() {
 
 }
 
-void __stdcall WALL2_OnAllocGameView_NoOp() {
+void __fastcall WALL2_OnAllocGameView_NoOp(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16) {
 
 }
 
