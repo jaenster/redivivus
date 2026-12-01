@@ -22,7 +22,7 @@ typedef int (__fastcall *CalcGetKeyWordToNumber_t)(char * szKey);
 
 namespace D2Common { namespace DATATBLS { namespace MissileTbls {
 
-static void MISSILETBLS_PadCodeTo4Chars(char * szText1, char * szText2) {
+static inline void MISSILETBLS_PadCodeTo4Chars(char * szText1, char * szText2) {
     char cLastChar;
     if (*szText1 == '\0') {
       cLastChar = ' ';
@@ -85,68 +85,39 @@ int32_t __fastcall MapMissilesTxtKeywordToNumber(char * szKey) {
 // Validates and resolves a calc-code string (szText) for a missile table column. For nCalcType==1: looks up the code in the skills link table (nLinkType==3) or missiles link table (nLinkType==4); sets *pdwParam=1 on a successful lookup, 0 on fallback via GetClassIdFromName on the misc-calc link. For other nCalcType values: packs the up-to-4-char string into a uint32 and calls GetClassIdFromName on the miss-calc link, always setting *pdwParam=0.
 // 1.14d mac: 00146770
 int __fastcall MISSILETBLS_ValidateCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber) {
-    char cFourthChar;
-    int32_t nCalcId;
+    char szCode[4];
     if (nAST == 1) {
-      int nLinkIdx;
       if (nKeywordNumber == 3) {
         if (MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink) {
-          nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink, szText, 0);
-          if (nLinkIdx < 0) {
-            MISSILETBLS_PadCodeTo4Chars(szText, (char*)&nAST);
-            nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtSkillCalcLink, nAST, 1);
-            *pOutHasResolvedToConstant = 0;
-            return nCalcId;
+          int nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink, szText, 0);
+          if (nLinkIdx >= 0) {
+            *pOutHasResolvedToConstant = 1;
+            return nLinkIdx;
           }
 
-          *pOutHasResolvedToConstant = 1;
-          return nLinkIdx;
+          MISSILETBLS_PadCodeTo4Chars(szText, szCode);
+          int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtSkillCalcLink, *(int*)szCode, 1);
+          *pOutHasResolvedToConstant = 0;
+          return nCalcId;
         }
       } else if (nKeywordNumber == 4) {
         if (MonsterTbls::sgtDataTable.pTxtMissilesLink) {
-          nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTable.pTxtMissilesLink, szText, 0);
+          int nLinkIdx = Fog::Src::Excel::GetLinkNodeIndex(MonsterTbls::sgtDataTable.pTxtMissilesLink, szText, 0);
           if (nLinkIdx >= 0) {
             *pOutHasResolvedToConstant = 1;
             return nLinkIdx;
           }
         }
 
-        MISSILETBLS_PadCodeTo4Chars(szText, (char*)&nAST);
-        nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, nAST, 1);
+        MISSILETBLS_PadCodeTo4Chars(szText, szCode);
+        int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, *(int*)szCode, 1);
         *pOutHasResolvedToConstant = 0;
         return nCalcId;
       }
     }
 
-    char cFirstChar;
-    cFirstChar = *szText;
-    if (cFirstChar == '\0') {
-      cFourthChar = ' ';
-      nAST = 0x202020;
-    } else if (szText[1] == '\0') {
-      cFourthChar = ' ';
-      *(uint16_t*)(char*)&nAST = (uint16_t)((uint16_t)(uint8_t)0x20 << 8 | (uint16_t)(uint8_t)cFirstChar);
-      d2_store24((char*)&nAST, (uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)nAST);
-      nAST = (int)((uint32_t)nAST & 0xffffffu);
-    } else {
-      *(uint16_t*)(char*)&nAST = (uint16_t)((uint16_t)(uint8_t)szText[1] << 8 | (uint16_t)(uint8_t)cFirstChar);
-      if (szText[2] == '\0') {
-        cFourthChar = ' ';
-        d2_store24((char*)&nAST, (uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)nAST);
-        nAST = (int)((uint32_t)nAST & 0xffffffu);
-      } else {
-        d2_store24((char*)&nAST, (uint32_t)((uint32_t)((uint32_t)(uint8_t)szText[2] << 16 | (uint32_t)(uint16_t)nAST) & 0xffffffu));
-        cFourthChar = szText[3];
-        nAST = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)nAST & 0xffffffu));
-        if (cFourthChar == '\0') {
-          goto lookup_miss_calc;
-        }
-      }
-    }
-
-    nAST = (uint32_t)((uint32_t)(uint8_t)cFourthChar << 24 | (uint32_t)((uint32_t)nAST & 0xffffffu));
-    lookup_miss_calc:
-    nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, nAST, 1);
+    MISSILETBLS_PadCodeTo4Chars(szText, szCode);
+    int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, *(int*)szCode, 1);
     *pOutHasResolvedToConstant = 0;
     return nCalcId;
 }

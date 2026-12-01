@@ -737,7 +737,6 @@ static void __stdcall DRLGMAZE_ExpandRoomsWithPresets(D2DrlgLevelStrc * pLevel, 
 
 // Initialises the Throne of Destruction (Baal's chamber) level layout. Advances the first room's seed to pick a random direction (0-3), looks up two preset IDs from the gaBaalChamberPresets table for that direction, allocates and assigns them via DRLGMAZE_AllocRoomExAndPickPreset, then expands surrounding rooms with presets.
 static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
-    // Static local variables (originally global data)
     static uint32_t gaAct5LavaPresets[24] = {
     0x41e,
     0x1,
@@ -764,18 +763,18 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
     0x2,
     0x1
 }; D2_STATIC_GUARD(gaAct5LavaPresets, "D2Common::Drlg::Maze::DRLGMAZE_PlaceAct5LavaPresets::gaAct5LavaPresets");
-
     D2RoomExStrc* pSourceRoom = pLevel->pRoomExFirst;
-    uint32_t sNewSeed = D2_SeedRoll(&pSourceRoom->sSeed);
-    uint32_t nDirection = sNewSeed & 3;
-    if ((int32_t)(nDirection * 2) >= 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
+    int32_t nSet = 2 * (D2_SeedRoll(&pSourceRoom->sSeed) & 3);
+    if (nSet >= 7) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 683);
       exit(-1);
     }
 
-    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, gaAct5LavaPresets[nDirection * 6 + 1], gaAct5LavaPresets[nDirection * 6], gaAct5LavaPresets[nDirection * 6 + 2], 1);
-    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, gaAct5LavaPresets[nDirection * 6 + 4], gaAct5LavaPresets[nDirection * 6 + 3], gaAct5LavaPresets[nDirection * 6 + 5], 1);
-    DRLGMAZE_ExpandRoomsWithPresets(pLevel, 0x344, nullptr);
+    uint32_t* pSet = &gaAct5LavaPresets[nSet * 3];
+    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
+    pSet += 3;
+    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
+    DRLGMAZE_ExpandRoomsWithPresets(pLevel, 836, nullptr);
 }
 
 // DRLG maze generator for an Act 1 Catacombs level: subdivides the level's initial room into preset sub-rooms. With the stack flag bIsCatacombsLevel4 set it always carves 4 sub-rooms (final layout tag 0x122); otherwise it advances the level seed and uses its parity to pick a 2-room layout variant (tag 0x121 or 0x120). For each new room it allocates a D2RoomExStrc, copies SizeX/SizeY from pDrlgLevelData, calls ReplaceRoomWithNewRoom, and on success allocates shared nodes, picks room presets, and adds the room to the level (freeing it on failure). Marks the start room's RoomExData with the chosen layout tag and flags. Takes pLevel in ECX.

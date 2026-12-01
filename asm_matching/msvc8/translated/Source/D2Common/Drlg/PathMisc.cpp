@@ -639,40 +639,43 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(uint32_t nPackedSrc, D2PathP
 // Checks if a target position is reachable from a unit's current dynamic path position. Validates unit type (player/monster), handles zero-velocity case, and performs a Bresenham line collision check.
 // 1.14d mac: 001819a2
 static BOOL DRLGPATH_CheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
-    BOOL nReachResult;
-    uint32_t nPackedPos;
-    D2UnitStrc* pDVar1 = pDynamicPath->pOwner;
-    if (!pDVar1 || pDVar1->eUnitType != UNIT_PLAYER && (!pDVar1 || pDVar1->eUnitType != UNIT_MONSTER)) {
+    D2PathPointStrc tPoint;
+    if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
       exit(-1);
-    } else if (pDynamicPath->ePathType == 4) {
+    }
+
+    if (pDynamicPath->ePathType == PATHTYPE_MISSILE) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
       exit(-1);
-    } else if (!pTargetPos->nX) {
+    }
+
+    if (!pTargetPos->nX) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
       exit(-1);
-    } else {
-      if (!pTargetPos->nY) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
-        exit(-1);
-      }
-      if (!pDynamicPath->dwVelocity) {
-        pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
-        pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
-        return 0;
-      }
-
-      PATH::Path::DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);
-      if (!pDynamicPath->dwVelocity) {
-        pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
-        pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
-        return 0;
-      }
-
-      nPackedPos = (uint32_t)((uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosY << 16 | (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX);
-      nReachResult = DRLGPATH_RaycastBresenhamLine(nPackedPos, pTargetPos, pDynamicPath);
-      return nReachResult;
     }
+
+    if (!pTargetPos->nY) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
+      exit(-1);
+    }
+
+    if (!pDynamicPath->dwVelocity) {
+      pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
+      pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
+      return 0;
+    }
+
+    PATH::Path::DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);
+    if (!pDynamicPath->dwVelocity) {
+      pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
+      pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
+      return 0;
+    }
+
+    tPoint.nX = pDynamicPath->Coords.tSubtile.nPosX;
+    tPoint.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    return DRLGPATH_RaycastBresenhamLine(tPoint, pTargetPos, pDynamicPath);
 }
 
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. PATH_FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached PATH_CalculatePath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
@@ -896,50 +899,34 @@ int32_t __fastcall PATH_FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
 // Finds a path from source to destination by first trying PATH_FindPathToward (greedy/directional). If the result doesn't reach the destination and the straight-line distance is short enough (squared distance &lt; 0x145), falls back to PATH_FindPathAStarAlt; if A* also fails, retries the directional search. Returns the waypoint count.
 // 1.14d mac: 00181b42
 int32_t __fastcall PATH_FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTypeArg) {
-    int32_t nResult;
-    D2PathPointStrc nLastWaypoint;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->dwPathPoints = 0;
-    int32_t nTowardResult = PATH_FindPathToward(pPathTypeArg);
-    if (nTowardResult) {
-      uint16_t nLastY;
-      nLastWaypoint = pDynamicPath->PathPoints[nTowardResult - 1];
-      nResult = DRLGPATH_GetWeightedDistancePacked((uint32_t)d2_bits_of(nLastWaypoint), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord));
-      if (nResult <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
-        if (nLastWaypoint.nX != pPathTypeArg->tStartCoord.nX) {
-          return nTowardResult;
-        }
-
-        nLastY = nLastWaypoint.nY;
-        if (nLastY != pPathTypeArg->tStartCoord.nY) {
-          return nTowardResult;
-        }
+    int32_t nPathPoints = PATH_FindPathToward(pPathTypeArg);
+    if (nPathPoints) {
+      D2PathPointStrc tLastPoint = pDynamicPath->PathPoints[nPathPoints - 1];
+      if (DRLGPATH_GetWeightedDistancePacked(tLastPoint, pPathTypeArg->tTargetCoord) <= pPathTypeArg->nIdaStarVariable
+        && (tLastPoint.nX != pPathTypeArg->tStartCoord.nX || tLastPoint.nY != pPathTypeArg->tStartCoord.nY)) {
+        return nPathPoints;
       }
     }
 
-    int nAbsDX = (uint32_t)pPathTypeArg->tStartCoord.nX - (uint32_t)pPathTypeArg->tTargetCoord.nX;
-    if (nAbsDX < 0) {
-      nAbsDX = -nAbsDX;
-    }
+    int32_t nDeltaX = pPathTypeArg->tStartCoord.nX - pPathTypeArg->tTargetCoord.nX;
+    int32_t nAbsDeltaX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
+    int32_t nDeltaY = pPathTypeArg->tStartCoord.nY - pPathTypeArg->tTargetCoord.nY;
+    int32_t nAbsDeltaY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
+    if (nAbsDeltaX * nAbsDeltaX + nAbsDeltaY * nAbsDeltaY <= 18 * 18) {
+      int32_t nAStarPathPoints = PATH_FindPathAStarLocalPool(pPathTypeArg);
+      if (nAStarPathPoints) {
+        return nAStarPathPoints;
+      }
 
-    int nAbsDY = (uint32_t)pPathTypeArg->tStartCoord.nY - (uint32_t)pPathTypeArg->tTargetCoord.nY;
-    if (nAbsDY < 0) {
-      nAbsDY = -nAbsDY;
-    }
-
-    nResult = nTowardResult;
-    if (nAbsDY * nAbsDY + nAbsDX * nAbsDX <= 0x144) {
-      nResult = PATH_FindPathAStarLocalPool(pPathTypeArg);
-      if (!nResult) {
-        nResult = nTowardResult;
-        if (nTowardResult) {
-          nResult = PATH_FindPathToward(pPathTypeArg);
-        }
+      if (nPathPoints) {
+        nPathPoints = PATH_FindPathToward(pPathTypeArg);
       }
     }
 
-    return nResult;
+    return nPathPoints;
 }
 
 // 1.14d mac: 00181c17

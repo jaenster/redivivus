@@ -1049,61 +1049,37 @@ int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t n
 // Iterates all four border edges of an outdoor DRLG level grid, scanning inward from each edge and marking contiguous non-solid cells with flag 0x100 (blank/border) until a solid cell is encountered. Used during outdoor level generation to suppress tile rendering at level boundaries.
 // 1.14d mac: 001584bf
 void __fastcall SetBlankBorderGridCells(D2DrlgLevelStrc * pLevel) {
-    int32_t nGridX;
-    int32_t nScanX;
-    int nY;
-    int aDirTable[16];
-    int32_t nBorderX;
-    int nDx;
-    int nDy;
-    D2DrlgLevelDataWildernessLevel* pDVar1 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    aDirTable[6] = -1;
-    aDirTable[0xb] = -1;
-    aDirTable[0xe] = -1;
-    aDirTable[0xf] = -1;
-    int* pDirRow = aDirTable + 1;
-    aDirTable[0] = 0;
-    aDirTable[1] = 0;
-    aDirTable[2] = 1;
-    aDirTable[3] = 1;
-    aDirTable[4] = 1;
-    aDirTable[5] = 0;
-    aDirTable[7] = 1;
-    aDirTable[8] = 0;
-    aDirTable[9] = 1;
-    aDirTable[10] = 1;
-    aDirTable[0xc] = 1;
-    aDirTable[0xd] = 1;
-    D2DrlgGridStrc* pDrlgGrid = &pDVar1->sGridOutdoor;
-    for (int nDirCount = 0; nDirCount < 4; nDirCount++) {
-      uint32_t nGridFlags;
-      nGridX = 0;
-      if (pDirRow[-1]) {
-        nGridX = pDVar1->nGridCoordsWidth - 1;
+    D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    const int aCorners[4][4] = {
+      { 0, 0, 1, 1 },
+      { 1, 0, -1, 1 },
+      { 0, 1, 1, -1 },
+      { 1, 1, -1, -1 },
+    };
+    for (int nCorner = 0; nCorner < 4; ++nCorner) {
+      int nX = aCorners[nCorner][0];
+      if (nX) {
+        nX = pLevelData->nGridCoordsWidth - 1;
       }
 
-      nY = 0;
-      if (*pDirRow) {
-        nY = pDVar1->nGridCoordsHeight - 1;
+      int nY = aCorners[nCorner][1];
+      if (nY) {
+        nY = pLevelData->nGridCoordsHeight - 1;
       }
 
-      nDx = pDirRow[1];
-      nDy = pDirRow[2];
-      nGridFlags = DrlgGrid::GetGridFlags(pDrlgGrid, nGridX, nY);
-      while (!(nGridFlags & 1)) {
-        nGridFlags = DrlgGrid::GetGridFlags(pDrlgGrid, nGridX, nY);
-        nScanX = nGridX;
-        while (!(nGridFlags & 1)) {
-          DrlgGrid::AlterGridFlag(pDrlgGrid, nScanX, nY, 0x100, 0);
+      int nDx = aCorners[nCorner][2];
+      int nDy = aCorners[nCorner][3];
+      int nScanX = nX;
+      int nScanY = nY;
+      while (!(DrlgGrid::GetGridFlags(&pLevelData->sGridOutdoor, nX, nScanY) & 1)) {
+        while (!(DrlgGrid::GetGridFlags(&pLevelData->sGridOutdoor, nScanX, nScanY) & 1)) {
+          DrlgGrid::AlterGridFlag(&pLevelData->sGridOutdoor, nScanX, nScanY, 0x100, 0);
           nScanX += nDx;
-          nGridFlags = DrlgGrid::GetGridFlags(pDrlgGrid, nScanX, nY);
         }
 
-        nY += nDy;
-        nGridFlags = DrlgGrid::GetGridFlags(pDrlgGrid, nGridX, nY);
+        nScanY += nDy;
+        nScanX = nX;
       }
-
-      pDirRow += 4;
     }
 }
 

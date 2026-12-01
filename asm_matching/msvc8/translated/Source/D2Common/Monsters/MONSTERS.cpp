@@ -7,6 +7,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #ifndef D2_DEFINED_D2MonStatAnimEntryStrc
 #define D2_DEFINED_D2MonStatAnimEntryStrc
@@ -350,25 +352,34 @@ void __fastcall SetSuperUniqueName(D2UnitStrc * pUnit, uint16_t * wszText) {
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName, wszText);
 }
 
-uint32_t __fastcall MONSTER_CanBeInTown(D2UnitStrc * pUnit) {
-    D2MonStatsTxt* pMonStatsTxt = nullptr;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
-      int pMonData = pUnit->nClassId;
-      pMonStatsTxt = pMonData >= 0 && pMonData < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + pMonData : nullptr;
+// The unit's UNITFLAG_ISREVIVE bit through an out parameter, as the game expanded it here: the
+// caller's local keeps its frame slot.
+static inline void UNITS_GetIsReviveInline(D2UnitStrc * pUnit, BOOL * pbIsRevive) {
+    if (pUnit) {
+      *pbIsRevive = pUnit->eUnitFlags >> 31;
     }
-    if (!pMonStatsTxt) {
+}
+
+uint32_t __fastcall MONSTER_CanBeInTown(D2UnitStrc * pUnit) {
+    if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
-    uint32_t dwMonStatsFlags = (uint32_t)pMonStatsTxt->aFlagBytes[1];
-    if (Fog::BitBuffer::gadwBitMasks[0] & dwMonStatsFlags) {
+    int32_t nClassId = pUnit->nClassId;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    if (!pMonStatsTxt) {
+      return 0;
+    }
+    if (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0]) {
       return 1;
     }
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwMonStatsFlags) {
+    if (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[2]) {
       return 1;
     }
 
-    return (uint32_t)((int)pUnit->eUnitFlags < 0);
+    BOOL bIsRevive = 0;
+    UNITS_GetIsReviveInline(pUnit, &bIsRevive);
+    return bIsRevive != 0;
 }
 
 // 1.14d mac: 0017c356
@@ -630,26 +641,24 @@ void __stdcall MONSTERS_GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * 
     }
 }; D2_STATIC_GUARD(gdwMonStatAnimFlagsTable, "D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount::gdwMonStatAnimFlagsTable");
 
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+    if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 700);
       exit(-1);
-    } else {
-      int nUnit;
-      int nClassId = pUnit->nClassId;
-      DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nClassId, nullptr, (int32_t*)&nUnit);
-      if (!(nUnit < 4)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
-        exit(-1);
-      }
-      if (!(nUnit >= 0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
-        exit(-1);
-      }
-
-      *pdwAnimFlags = gdwMonStatAnimFlagsTable[nUnit].dwFlags;
-      *pdwValidFlags = gdwMonStatAnimFlagsTable[nUnit].dwValidFlags;
-      return;
     }
+
+    int32_t nUpgradeIndex;
+    DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nUpgradeIndex);
+    if (nUpgradeIndex >= 4) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
+      exit(-1);
+    }
+    if (nUpgradeIndex < 0) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
+      exit(-1);
+    }
+
+    *pdwAnimFlags = gdwMonStatAnimFlagsTable[nUpgradeIndex].dwFlags;
+    *pdwValidFlags = gdwMonStatAnimFlagsTable[nUpgradeIndex].dwValidFlags;
 }
 
 // 1.14d mac: 0017d5da
@@ -717,209 +726,134 @@ void __stdcall MONSTER_ApplyDifficultyScaling(D2UnitStrc * pUnit, int32_t bExpan
 // Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnCallback supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
 // 1.14d mac: 0017c704
 void __stdcall MONSTER_GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback) {
-    eD2MonsterClassId nMonStatsId;
-    D2SeedStrc* pSeed;
-    uint32_t nPosX;
-    uint32_t nPosJitter;
-    int32_t nSpawnMonId;
-    int nClassId;
-    uint32_t nRandVal;
-    int32_t nBaseId;
-    eD2UnitType eUnitType;
-    int32_t nMonStatsTblSize;
-    eD2UnitType eUnitTypeForY;
-    int32_t nErrorLine;
+    using DATATBLS::MonsterTbls::ValidateClassIdInline;
+    int32_t nChainId;
     D2DynamicPathStrc* pDynamicPath;
-    int32_t nUnit;
-    D2UnitStrc* pUnitIn;
-    pUnitIn = pUnit;
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
-      nBaseId = ~MonsterUnitSkeleton1;
-    } else {
-      nMonStatsId = pUnit->nClassId;
-      nBaseId = nMonStatsId;
-      D2MonStatsTxt* pMonStatsTxt = (int)nMonStatsId >= 0 && (int)nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
-      if (pMonStatsTxt) {
-        nBaseId = (int)pMonStatsTxt->BaseId;
-      }
-      if ((int)nBaseId < 0 || (nMonStatsTblSize = ITEMS::Items::sgptDataTable->nTxtMonStatsSize , (int)nBaseId >= nMonStatsTblSize)) {
-        nBaseId = ~MonsterUnitSkeleton1;
+    D2SeedStrc* pSeed;
+    int32_t nBaseId = -1;
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      int32_t nClassId = pUnit->nClassId;
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      if (!pMonStatsTxt) {
+        nBaseId = nClassId;
+      } else {
+        nBaseId = pMonStatsTxt->BaseId;
       }
     }
 
-    switch (nBaseId) {
+    switch (ValidateClassIdInline(nBaseId)) {
       case MonsterUnitFoulCrowNest:
-        if (!pUnit) {
-          nErrorLine = -1;
-        } else {
-          nErrorLine = pUnit->nClassId;
-        }
-      DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nErrorLine, nullptr, (int32_t*)&nUnit);
-      nErrorLine = MONSTER_GetMonsterClassByDifficulty(ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0xf ? -1 : 0xf, nUnit);
-      *pnMonId = nErrorLine;
-      nPosX = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nPosX;
-      nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nErrorLine + 3;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      return;
-      case MonsterUnitMummyGenerator:
-        nClassId = ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x60 ? -1 : 0x60;
-      nErrorLine = GetMonsterBaseId(Units::UNITS_GetRoom(pUnit), nClassId);
-      *pnMonId = nErrorLine;
-      nPosX = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nPosX;
-      nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nErrorLine + 2;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      return;
-      case MonsterUnitBloodraven:
-        *pnMonId = ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 6 ? -1 : 6;
-      pDynamicPath = pUnit->pPath.pDynamicPath;
-      nPosJitter = PATH::DynamicPath::GetXSP1(pDynamicPath);
-      *pnPosX = nPosJitter;
-      nPosJitter = PATH::DynamicPath::GetYSP1(pDynamicPath);
-      *pnPosY = nPosJitter;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Skill1;
-      return;
-      case MonsterUnitSandMaggotQueen:
-        if (!pUnit) {
-          nErrorLine = -1;
-        } else {
-          nErrorLine = pUnit->nClassId;
-        }
-      DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nErrorLine, nullptr, (int32_t*)&nUnit);
-      nErrorLine = MONSTER_GetMonsterClassByDifficulty(ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x44 ? -1 : 0x44, nUnit);
-      *pnMonId = nErrorLine;
-      nErrorLine = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nErrorLine + 8;
-      nPosX = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nPosX;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Skill1;
-      return;
-      case MonsterUnitIzual | MonsterUnitThornBeast:
-        if (!pUnit || pUnit->nClassId != 0x2c7) {
-          *pnMonId = ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x13 ? -1 : 0x13;
-        } else {
-          *pnMonId = ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x2c8 ? -1 : 0x2c8;
-        }
-      nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-      *pnPosX = nPosX;
-      nPosX = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nPosX;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      return;
-      case MonsterUnitFleshSpawner1:
-        if (!pUnit) {
-          nErrorLine = -1;
-        } else {
-          nErrorLine = pUnit->nClassId;
-        }
-      DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nErrorLine, nullptr, (int32_t*)&nUnit);
-      nErrorLine = MONSTER_GetMonsterClassByDifficulty(ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x12d ? -1 : 0x12d, nUnit);
-      *pnMonId = nErrorLine;
-      pDynamicPath = pUnitIn->pPath.pDynamicPath;
-      nPosJitter = PATH::DynamicPath::GetXSP1(pDynamicPath);
-      *pnPosX = nPosJitter;
-      nPosJitter = PATH::DynamicPath::GetYSP1(pDynamicPath);
-      *pnPosY = nPosJitter;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      return;
-      case MonsterUnitSuckerNest:
-        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nMonStatsId, nullptr, (int32_t*)&nUnit);
-        nSpawnMonId = MONSTER_GetMonsterClassByDifficulty(ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x72 ? -1 : 0x72, nUnit);
-        *pnMonId = nSpawnMonId;
-        eUnitType = pUnitIn->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nClassId = pUnitIn->pPath.pStaticPath->nPosX;
-        } else if (pUnitIn->pPath.pDynamicPath) {
-          nClassId = PATH::DynamicPath::GetXPos(pUnitIn->pPath.pDynamicPath);
-        } else {
-          nClassId = 0;
-        }
-
-        *pnPosX = nClassId - 2;
-        eUnitTypeForY = pUnitIn->eUnitType;
-        if (eUnitTypeForY == UNIT_OBJECT || (int)eUnitTypeForY > 3 && (int)eUnitTypeForY <= 5) {
-          nClassId = pUnitIn->pPath.pStaticPath->nPosY;
-        } else if (pUnitIn->pPath.pDynamicPath) {
-          nClassId = PATH::DynamicPath::GetYPos(pUnitIn->pPath.pDynamicPath);
-        } else {
-          nClassId = 0;
-        }
-
-        *pnPosY = nClassId - 2;
+        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitFoulCrow), nChainId);
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
         *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
         return;
-      case MonsterUnitMinionSpawner:
-        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nMonStatsId, nullptr, (int32_t*)&nUnit);
-      nErrorLine = MONSTER_GetMonsterClassByDifficulty(ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1c5 ? -1 : 0x1c5, nUnit);
-      *pnMonId = nErrorLine;
-      nPosX = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nPosX;
-      nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nErrorLine + 3;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      return;
-      case MonsterUnitNihlathakNPC:
 
+      case MonsterUnitMummyGenerator:
+        *pnMonId = GetMonsterBaseId(Units::UNITS_GetRoom(pUnit), ValidateClassIdInline(MonsterUnitDriedCorpse));
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
+
+      case MonsterUnitBloodraven:
+        *pnMonId = ValidateClassIdInline(MonsterUnitHungryDead);
+        pDynamicPath = pUnit->pPath.pDynamicPath;
+        *pnPosX = PATH::DynamicPath::GetXSP1(pDynamicPath);
+        *pnPosY = PATH::DynamicPath::GetYSP1(pDynamicPath);
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Skill1;
+        return;
+
+      case MonsterUnitSandMaggotQueen:
+        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitSandMaggot), nChainId);
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 8;
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Skill1;
+        return;
+
+      case 321: // evil hole
+        if (pUnit && pUnit->nClassId == MonsterUnitDemonHole) {
+          *pnMonId = ValidateClassIdInline(MonsterUnitMegaDemon6);
+        } else {
+          *pnMonId = ValidateClassIdInline(MonsterUnitFallen);
+        }
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
+
+      case MonsterUnitFleshSpawner1:
+        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitFleshBeast1), nChainId);
+        pDynamicPath = pUnit->pPath.pDynamicPath;
+        *pnPosX = PATH::DynamicPath::GetXSP1(pDynamicPath);
+        *pnPosY = PATH::DynamicPath::GetYSP1(pDynamicPath);
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
+
+      case MonsterUnitSuckerNest:
+        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitSucker), nChainId);
+        *pnPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit) - 2;
+        *pnPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit) - 2;
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
+
+      case MonsterUnitMinionSpawner:
+        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitMinionexp), nChainId);
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
+
+      case MonsterUnitNihlathakNPC:
       case MonsterUnitHut:
-        if (!pfnCallback) {
-          nErrorLine = 0x1fc;
-          *pnMonId = (nMonStatsTblSize > 0) - 1;
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nErrorLine);
+        if (pfnCallback) {
+          *pnMonId = pfnCallback(pUnit);
+        } else {
+          *pnMonId = ValidateClassIdInline(MonsterUnitSkeleton1);
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 508);
           exit(-1);
         }
-      nErrorLine = (*pfnCallback)(pUnit);
-      *pnMonId = nErrorLine;
-      nErrorLine = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nErrorLine + 2;
-      nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nErrorLine + 2;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      return;
-      case MonsterUnitAncientStatue1:
-        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nMonStatsId, nullptr, (int32_t*)&nUnit);
-      nErrorLine = MONSTER_GetMonsterClassByDifficulty(ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x21c ? -1 : 0x21c, nUnit);
-      *pnMonId = nErrorLine;
-      nPosX = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nPosX;
-      nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nErrorLine + 2;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-      DATATBLS::ItemStats::SetState(pUnitIn, STATE_invis, 1);
-      return;
-      case MonsterUnitCrab:
-        pSeed = &pUnit->sSeed;
-      if (*pnMonId == (nMonStatsTblSize <= 0x23a ? -1 : 0x23a)) {
-        nPosJitter = Seed::UNIT_GetModuloFromSeed(pSeed, 0x18);
-        nErrorLine = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-        *pnPosX = nPosJitter - 0xc + nErrorLine;
-        nPosJitter = Seed::UNIT_GetModuloFromSeed(pSeed, 0x18);
-        nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-        *pnPosY = nPosJitter - 0xc + nErrorLine;
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 2;
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
         *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
         return;
-      }
 
-      nSpawnMonId = nMonStatsTblSize <= 0x232 ? -1 : 0x232;
-      nRandVal = Seed::UNIT_GetModuloFromSeed(pSeed, 2);
-      nErrorLine = MONSTER_GetMonsterClassByDifficulty(nSpawnMonId, nRandVal + nRandSeed);
-      *pnMonId = nErrorLine;
-      nPosJitter = Seed::UNIT_GetModuloFromSeed(pSeed, 0x18);
-      nErrorLine = Units::GetXPosFromDynamicPathUnit(pUnitIn);
-      *pnPosX = nPosJitter - 0xc + nErrorLine;
-      nPosJitter = Seed::UNIT_GetModuloFromSeed(pSeed, 0x18);
-      nErrorLine = Units::GetYPosFromDynamicPathUnit(pUnitIn);
-      *pnPosY = nPosJitter - 0xc + nErrorLine;
-      *pdwSpawnMode = eD2MonsterAnimMode_ns::Attack1;
-      return;
+      case MonsterUnitAncientStatue1:
+        DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(540), nChainId); // ancient barbarian
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        DATATBLS::ItemStats::SetState(pUnit, STATE_invis, 1);
+        return;
+
+      case MonsterUnitCrab:
+        pSeed = &pUnit->sSeed;
+        if (*pnMonId != ValidateClassIdInline(MonsterUnitClone)) {
+          *pnMonId = MONSTER_GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitTentacle1), Seed::UNIT_GetModuloFromSeed(pSeed, 2) + nRandSeed);
+          *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + Seed::UNIT_GetModuloFromSeed(pSeed, 24) - 12;
+          *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + Seed::UNIT_GetModuloFromSeed(pSeed, 24) - 12;
+          *pdwSpawnMode = eD2MonsterAnimMode_ns::Attack1;
+          return;
+        }
+
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + Seed::UNIT_GetModuloFromSeed(pSeed, 24) - 12;
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + Seed::UNIT_GetModuloFromSeed(pSeed, 24) - 12;
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
+
+      default:
+        *pnMonId = ValidateClassIdInline(MonsterUnitSkeleton1);
+        *pnPosX = 0;
+        *pnPosY = 0;
+        *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+        return;
     }
-
-    *pnMonId = (ITEMS::Items::sgptDataTable->nTxtMonStatsSize > 0) - 1;
-    *pnPosX = 0;
-    *pnPosY = 0;
-    *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
 }
 
 }}} // namespace D2Common::Monsters::MONSTERS
