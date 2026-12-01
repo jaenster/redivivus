@@ -16,6 +16,14 @@
 
 #include "Source/Storm/H/CCritSect.h"
 #include "Source/Storm/Source/SMem.h"
+#include <typeinfo>
+
+// A type's RTTI name, which Storm passes as the source tag of its arrays' blocks.
+#if defined(_MSC_VER)
+#define D2_TYPE_RAW_NAME(T) ((char*)typeid(T).raw_name())
+#else
+#define D2_TYPE_RAW_NAME(T) ((char*)typeid(T).name())
+#endif
 
 // Class templates
 template<class T> class TSLink;
@@ -74,6 +82,20 @@ public:
     TSLink() : m_prevlink(0), m_next(0) {
     }
 
+    ~TSLink() {
+      Unlink();
+    }
+
+    void Unlink() {
+      TSLink<T>* pPrev = m_prevlink;
+      if (pPrev) {
+        *(TSLink<T>**)D2_StormNextLink(this, -1) = pPrev;
+        m_prevlink->m_next = m_next;
+        m_prevlink = 0;
+        m_next = 0;
+      }
+    }
+
     TSLink<T>* NextLink(intptr_t nLinkOffset);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ddd0(StormLinkStrc* pNode);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc* pNode);
@@ -88,6 +110,10 @@ public:
 
     TSList() : m_linkoffset(0) {
       InitializeTerminator();
+    }
+
+    ~TSList() {
+      UnlinkAll();
     }
 
     void InitializeTerminator() {
@@ -117,6 +143,10 @@ public:
     TSExplicitList() {
       m_linkoffset = OFFSET;
       InitializeTerminator();
+    }
+
+    ~TSExplicitList() {
+      UnlinkAll();
     }
 
     void InitializeTerminator() {
@@ -168,6 +198,16 @@ public:
     /* 0x0C */ uint32_t m_chunk; // growth granularity; 0 = CalcChunkSize picks one
 
     TSGrowableArray() : m_alloc(0), m_count(0), m_data(0), m_chunk(0) {
+    }
+
+    // The element type's RTTI name is the block's source tag, as Storm's allocations of these arrays have it.
+    ~TSGrowableArray() {
+      for (uint32_t i = 0; i < m_count; i++) {
+        m_data[i].~T();
+      }
+      if (m_data) {
+        Storm::Source::SMem::SMemFree(m_data, D2_TYPE_RAW_NAME(T), -2, 0);
+      }
     }
 
     T* OperatorIndex(uint32_t nIndex);
