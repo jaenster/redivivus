@@ -1046,77 +1046,45 @@ static void __stdcall PLRMODES_ReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fd65e
 static void __stdcall PLRMODES_HandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pWeaponOwner) {
-    bool bIsStackable;
-    int32_t nThrowableStat;
-    D2UnitStrc* pReloadItem;
-    D2UnitStrc* pSlotItem;
-    uint32_t dwEquipResult;
-    uint32_t bCanReequip;
-    eD2ItemTypes eItemType;
-    int nReloadClassId;
-    BOOL bIsBroken = D2Common::ITEMS::Items::IsStackable(pUnit);
-    if (!(bIsBroken || (nThrowableStat = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit) , nThrowableStat != 0) || (nThrowableStat = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0) , nThrowableStat != 0))) {
-      return;
-    }
+    if ((D2Common::ITEMS::Items::IsStackable(pUnit) || D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit) || D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0)) && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
+      if (D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0)) {
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_quantity, 0, 0);
+        return;
+      }
 
-    int nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    if (nQuantity > 0) {
-      return;
-    }
+      if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit)) {
+        if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x513, ".\\PLAYER\\PlrModes.cpp")) {
+          ITEMS::ItemMode::ITEMMODE_BreakItem(pGame, pWeaponOwner, pUnit);
+        }
+        return;
+      }
 
-    nThrowableStat = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0);
-    if (nThrowableStat) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_quantity, 0, 0);
-      return;
-    }
-
-    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon);
-    if (!bIsWeapon || (nThrowableStat = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit) , !nThrowableStat)) {
-      eD2BodyLoc eBodyLoc;
-      bIsWeapon = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_reload(pUnit);
-      eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-      eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
-      bCanReequip = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_reequip(pUnit);
+      uint32_t bReload = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_reload(pUnit);
+      eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+      uint8_t nBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
+      uint32_t bReequip = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_reequip(pUnit);
       D2Common::Units::ChangeAnimMode(pWeaponOwner, 1);
-      ITEMS::ItemMode::ITEMMODE_TakeItemFromBodyLoc(pGame, pWeaponOwner, eBodyLoc, 1, &dwEquipResult);
+      uint32_t bBadParams;
+      ITEMS::ItemMode::ITEMMODE_TakeItemFromBodyLoc(pGame, pWeaponOwner, nBodyLoc, 1, &bBadParams);
       D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pUnit, ITEMCMD_DELETE, 1);
-      if (bIsWeapon) {
-        for (pReloadItem = D2Common::INVENTORY::Inventory::INVENTORY_FindItemByType(pWeaponOwner->pInventory, eItemType, nullptr); pReloadItem; pReloadItem = D2Common::INVENTORY::Inventory::INVENTORY_FindItemByType(pWeaponOwner->pInventory, eItemType, pReloadItem)) {
-          nReloadClassId = pReloadItem->nClassId;
-          nThrowableStat = D2Common::Units::GetClassId(pUnit);
-          if (nThrowableStat == nReloadClassId) {
-            bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pReloadItem, ITEMFLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp");
-            if (!bIsBroken) {
-              if (pReloadItem) {
-                if (!pUnit) {
-                  nQuantity = -1;
-                } else {
-                  nQuantity = pUnit->nClassId;
-                }
-                if (nQuantity == pReloadItem->nClassId) {
-                  pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pWeaponOwner->pInventory, eBodyLoc);
-                  if (!pSlotItem) {
-                    bIsBroken = ITEMS::ItemMode::ITEMMODE_EquipStoredItem(pGame, pWeaponOwner, pReloadItem->nUnitGUID, eBodyLoc);
-                    if (bIsBroken) {
-                      return;
-                    }
-                  }
-                }
-              }
+      if (bReload) {
+        D2UnitStrc* pReloadItem = nullptr;
+        while ((pReloadItem = D2Common::INVENTORY::Inventory::INVENTORY_FindItemByType(pWeaponOwner->pInventory, eItemType, pReloadItem)) != nullptr) {
+          int nReloadClassId = D2Common::Units::GetClassIdInline(pReloadItem);
+          if (D2Common::Units::GetClassId(pUnit) == nReloadClassId && !D2Common::ITEMS::Items::CheckItemFlag(pReloadItem, ITEMFLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp")) {
+            break;
+          }
+        }
 
-              break;
-            }
+        if (pReloadItem) {
+          if (D2Common::Units::GetClassIdInline(pUnit) == pReloadItem->nClassId && !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::ITEMMODE_EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
+            return;
           }
         }
       }
-      if (bCanReequip) {
-        PLRMODES_ReequipWeaponAfterThrow(pGame, eBodyLoc, pWeaponOwner);
-      }
-    } else {
-      bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x513, ".\\PLAYER\\PlrModes.cpp");
-      if (!bIsBroken) {
-        ITEMS::ItemMode::ITEMMODE_BreakItem(pGame, pWeaponOwner, pUnit);
-        return;
+
+      if (bReequip) {
+        PLRMODES_ReequipWeaponAfterThrow(pGame, nBodyLoc, pWeaponOwner);
       }
     }
 }

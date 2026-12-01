@@ -776,10 +776,6 @@ void __fastcall Q04_Callback06_Unused(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021a374
 void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
-    int nRandomStoneSlot;
-    int aStoneClassIds[5];
-    char szDebugBuf[80];
-    uint32_t sNextSeed;
     // The stone order (aStones, nStoneIndex, the stone GUIDs at 0x10) sits in the first 0x24 bytes
     // of the A1Q4 object, which the A1Q4 struct does not describe; that range has no pointer, so the
     // sub-struct view at the object base is the same on every arch. Every field past it is read
@@ -787,21 +783,22 @@ void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
     D2QuestDataA1Q4SubStrc* pSubData = (D2QuestDataA1Q4SubStrc*)((D2QuestDataStrc*)pQuestSpecificData)->pQuestSpecificData.pA1Q4;
     memset(pSubData->aStones, 0, sizeof(pSubData->aStones));
     pSubData->nStoneIndex = 0;
+    int aStoneClassIds[5];
     aStoneClassIds[0] = 0x11;
     aStoneClassIds[1] = 0x12;
     aStoneClassIds[2] = 0x13;
     aStoneClassIds[3] = 0x14;
     aStoneClassIds[4] = 0x15;
     int nStonesPlaced = 0;
-    D2QuestDataA1Q4Strc* pQuestSpecificDataCopy = pQuestSpecificData;
+    int nStoneSlots = 5;
     D2SeedStrc* pSeed = GetQuestControlSeed(pQuestSpecificData->pGame);
     do {
-      sNextSeed = D2_SeedRoll(pSeed);
-      nRandomStoneSlot = (int)(sNextSeed % 5);
-      if (!pSubData->aStones[nRandomStoneSlot]) {
-        sprintf(szDebugBuf, "stone %d is class %d", nRandomStoneSlot, aStoneClassIds[nStonesPlaced]);
-        QUEST_DebugPrint(pQuestSpecificDataCopy->pGame, szDebugBuf, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x531);
-        pSubData->aStones[nRandomStoneSlot] = (int16_t)aStoneClassIds[nStonesPlaced];
+      uint32_t nSlot = D2_SeedRoll(pSeed) % nStoneSlots;
+      if (!pSubData->aStones[nSlot]) {
+        char szDebugBuf[80];
+        sprintf(szDebugBuf, "stone %d is class %d", nSlot, aStoneClassIds[nStonesPlaced]);
+        QUEST_DebugPrint(pQuestSpecificData->pGame, szDebugBuf, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x531);
+        pSubData->aStones[nSlot] = (int16_t)aStoneClassIds[nStonesPlaced];
         nStonesPlaced++;
       }
     } while (nStonesPlaced < 5);
@@ -1440,79 +1437,53 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b669
 BOOL __fastcall OBJOP_A1Q4_ActivateInifussTree(D2ObjectOperateFnArg * pOperation) {
-    D2QuestDataA1Q4Strc* pDVar1;
-    BOOL BVar2;
-    D2UnitStrc* pScrollItemEx;
-    int32_t nItemCount;
-    D2UnitStrc* pScrollItem;
-    ::SGAMEDATA* pGame;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x828);
       exit(-1);
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+    if (!pQuestData->bIsNotIntroduction) {
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
       return 0;
     }
 
-    D2BitBufferStrc* pBitBuffer;
     if (pQuestData->nStateFlag >= 6) {
       return 0;
     }
 
-    pScrollItemEx = pOperation->sArg.pVictim;
-    if (!(!pScrollItemEx || pScrollItemEx->eAnimMode.ePlayerMode == Death)) {
+    D2BitBufferStrc* pBitBuffer;
+    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.eObjectMode != eD2ObjectAnimMode_ns::Neutral
+        || D2Common::QuestRecord::GetQuestState(pBitBuffer = GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheSearchForCain, QUESTSTATE_Completed) == 1
+        || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) == 1) {
       return 0;
     }
 
-    pGame = pOperation->sArg.pGame;
-    pBitBuffer = GetQuestBitBufferInline(pGame, pOperation->pAttacker);
-    BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed);
-    if (BVar2 == 1) {
+    if (ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62) || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20736b62)) {
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
       return 0;
     }
 
-    BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
-    if (BVar2 == 1) {
-      return 0;
+    D2QuestDataA1Q4Strc* pA1Q4 = pQuestData->pQuestSpecificData.pA1Q4;
+    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x2d, nullptr);
+    pOperation->sArg.pVictim->dwDropItemCode = 0x20736b62;
+    QuestStartDebugNotify(pQuestData);
+    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x84b);
+    int32_t nItemLevel;
+    D2UnitStrc* pScrollItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0);
+    if (pScrollItem) {
+      pQuestData->sStateFunctions.fpQuestStateHandler[9] = Q04_Callback09_PlayerDroppedWithQuestItem;
+      pQuestData->nQuestPacketFlags = 0;
+      QUEST_SetStateAndBroadcast(pQuestData, 2, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q04_NotifyQuestStateToPlayer, 1);
+      pA1Q4->sSub.bScrollItemGUIDSet = 1;
+      pA1Q4->sSub.nScrollItemGUID = GetGUIDInline(pScrollItem);
+      pA1Q4->sSub.nStonesUnitGUID = 1;
+      pA1Q4->sSub.bScrollOfInifussFound = 1;
+      pA1Q4->sSub.nRewardRetryCount++;
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
     }
 
-    pScrollItemEx = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62);
-    if (!pScrollItemEx) {
-      pScrollItemEx = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20736b62);
-      if (!pScrollItemEx) {
-        pDVar1 = pQuestData->pQuestSpecificData.pA1Q4;
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x2d, nullptr);
-        pOperation->sArg.pVictim->dwDropItemCode = 0x20736b62;
-        QuestStartDebugNotify(pQuestData);
-        QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x84b);
-        pScrollItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nItemCount, nullptr, -1, 0);
-        if (pScrollItem) {
-          pQuestData->sStateFunctions.fpQuestStateHandler[9] = Q04_Callback09_PlayerDroppedWithQuestItem;
-          pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 2, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q04_NotifyQuestStateToPlayer, 1);
-          pDVar1->sSub.bScrollItemGUIDSet = 1;
-          pDVar1->sSub.nScrollItemGUID = pScrollItem->nUnitGUID;
-          pDVar1->sSub.nRewardRetryCount++;
-          pDVar1->sSub.nStonesUnitGUID = 1;
-          pDVar1->sSub.bScrollOfInifussFound = 1;
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-        }
-
-        pDVar1->sSub.bTreeObjectSaved = '\x01';
-        pScrollItemEx = pOperation->sArg.pVictim;
-        if (!pScrollItemEx) {
-          pDVar1->sSub.nTreeObjectGUID = -1;
-          return 0;
-        }
-
-        pDVar1->sSub.nTreeObjectGUID = pScrollItemEx->nUnitGUID;
-        return 0;
-      }
-    }
-
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    pA1Q4->sSub.bTreeObjectSaved = 1;
+    pA1Q4->sSub.nTreeObjectGUID = GetGUIDInline(pOperation->sArg.pVictim);
     return 0;
 }
 

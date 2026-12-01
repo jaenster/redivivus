@@ -729,52 +729,30 @@ void __fastcall SendRemoveObject(D2UnitStrc * pItem, D2ClientStrc * pClient) {
 // Sends a unit's hover-text (name tag) to a specific client. If the unit has a D2HoverTextStrc, checks whether the viewing player has hostile/party relationship flags; if allowed, formats a 0x26 chat packet with language code and copies the hover message string. If the unit has no hover text, falls back to sending a 0x76 unit-type/GUID packet to clear the hover display.
 // 1.14d mac: 002842c0
 void __fastcall PLAYER_SendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    int _byUnitTypeFallback;
-    uint32_t nLangCodeOrFlags;
-    uint32_t dwPlayerListFlags;
-    int32_t nGUIDFallback;
-    uint8_t byUnitTypeFallback;
-    D2GSPacketSrv0x26 sPacket;
-    D2HoverTextStrc* pHoverText;
-    if (pUnit) {
-      D2UnitStrc* pControlUnit;
-      pHoverText = pUnit->pHoverText;
-      if (pHoverText) {
-        GAME::Clients::CLIENT_GetGame(pClient);
-        pControlUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
-        if (!pControlUnit || pUnit->eUnitType != UNIT_PLAYER) {
-          send_hover_text:
-          sPacket.nUnitGUID = pUnit->nUnitGUID;
-          sPacket.nPacketId = '&';
-          sPacket.nMsgSubType = (uint8_t)pUnit->eUnitType;
-          sPacket.szName[0] = '\0';
-          sPacket.nMessageType = '\x05';
-          sPacket.nLanguage = D2Common::Chat::GetLanguageCode(pHoverText);
-          memset(sPacket.szMessage, 0, sizeof(sPacket.szMessage));
-          D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, sPacket.szMessage);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pClient, &sPacket);
+    if (pUnit && pUnit->pHoverText) {
+      D2HoverTextStrc* pHoverText = pUnit->pHoverText;
+      GAME::Clients::CLIENT_GetGame(pClient);
+      D2UnitStrc* pControlUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
+      if (pControlUnit && pUnit->eUnitType == UNIT_PLAYER) {
+        if (PlayerList::PLAYERLIST_GetFlagsMasked(pControlUnit, pUnit, 4) || PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pControlUnit, 2)) {
           return;
         }
-
-        nLangCodeOrFlags = PlayerList::PLAYERLIST_GetFlagsMasked(pControlUnit, pUnit, 4);
-        if (!nLangCodeOrFlags) {
-          dwPlayerListFlags = PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pControlUnit, 2);
-          if (!dwPlayerListFlags) {
-            goto send_hover_text;
-          }
-        }
-
-        return;
       }
 
-      nGUIDFallback = pUnit->nUnitGUID;
-      _byUnitTypeFallback = pUnit->eUnitType;
+      D2GSPacketSrv0x26 sPacket;
+      sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      sPacket.nPacketId = 0x26;
+      sPacket.nMsgSubType = (uint8_t)eUnitType;
+      sPacket.szName[0] = '\0';
+      sPacket.nMessageType = 5;
+      sPacket.nLanguage = D2Common::Chat::GetLanguageCode(pHoverText);
+      memset(sPacket.szMessage, 0, sizeof(sPacket.szMessage));
+      D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, sPacket.szMessage);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pClient, &sPacket);
     } else {
-      nGUIDFallback = -1;
-      _byUnitTypeFallback = UNIT_COUNT;
+      GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0x76, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
     }
-
-    GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0x76, _byUnitTypeFallback, nGUIDFallback);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -955,53 +933,24 @@ void __fastcall UnitQueuePacket0xAB(D2UnitStrc * pUnit, uint8_t nHpPercent128) {
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284fa1
 void __fastcall SERVER_SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t wArg1, uint16_t wArg2, uint32_t dwParam1, uint32_t dwParam2, uint8_t byParam) {
-    int32_t nUnitGUID;
-    D2PoolManagerStrc* pMemPool = 0;
-    if (pUnit) {
-      pMemPool = pUnit->pMemory;
-    }
-
-    D2SUnitMsgStrc* pMsg = D2_NEW_POOL_AT(pMemPool, D2SUnitMsgStrc, ".\\UNIT\\SUnitMsg.cpp", 0x2ea);
-    pMsg->nOpcode = '\0';
-    pMsg->pad_0x5[0] = '\0';
-    pMsg->pad_0x5[1] = '\0';
-    pMsg->pad_0x5[2] = '\0';
-    *(uint8_t*)&pMsg->uArgs = '\0';
-    pMsg->uArgs.sA3.field_0x1 = 0;
-    pMsg->uArgs.sA3.nSkillId = 0;
-    *(uint32_t*)&pMsg->uArgs.sA3.nSkillLevel = 0;
-    pMsg->uArgs.sA3.eUnitType = UNIT_PLAYER;
-    pMsg->uArgs.sA3.nUnitGUID = 0;
-    pMsg->uArgs.sA3.eTargetType = UNIT_PLAYER;
-    pMsg->uArgs.sA3.nTargetGUID = 0;
-    pMsg->uArgs.sA3.dwParam1 = 0;
-    pMsg->uArgs.sA3.dwParam2 = 0;
-    pMsg->pNext = 0;
-    pMsg->uArgs.sA3.field_0x0 = byParam;
-    pMsg->uArgs.sA3.nSkillLevel = wArg2;
+    D2SUnitMsgStrc* pMsg = D2_NEW_POOL_AT(!pUnit ? nullptr : pUnit->pMemory, D2SUnitMsgStrc, ".\\UNIT\\SUnitMsg.cpp", 0x2ea);
+    memset(pMsg, 0, sizeof(*pMsg));
+    pMsg->pNext = nullptr;
     pMsg->nOpcode = 0xa3;
+    pMsg->uArgs.sA3.field_0x0 = byParam;
     pMsg->uArgs.sA3.nSkillId = wArg1;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-    }
-
-    pMsg->uArgs.sA3.eUnitType = eUnitType;
-    if (!pUnit) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-    }
-
-    pMsg->uArgs.sA3.nUnitGUID = nUnitGUID;
+    pMsg->uArgs.sA3.nSkillLevel = wArg2;
+    pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
     pMsg->uArgs.sA3.dwParam1 = dwParam1;
     pMsg->uArgs.sA3.dwParam2 = dwParam2;
     if (pTarget) {
-      pMsg->uArgs.sA3.eTargetType = pTarget->eUnitType;
-      pMsg->uArgs.sA3.nTargetGUID = pTarget->nUnitGUID;
+      pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetTypeInline(pTarget);
+      pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUIDInline(pTarget);
     } else {
       pMsg->uArgs.sA3.nTargetGUID = -1;
     }
+
     if (!pUnit->pMsgFirst) {
       pUnit->pMsgFirst = pMsg;
     }

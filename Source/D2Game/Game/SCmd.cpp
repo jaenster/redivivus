@@ -1755,47 +1755,55 @@ void __fastcall NET_D2GS_SERVER_Send_0x4D_SKILL_XY(D2ClientStrc * pClient, uint8
 // Sent for all skill casts: player, monster, missile triggers.
 // 1.14d mac: 001b3363
 void __fastcall NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwAttackerGUID, uint8_t nTargetType, uint32_t dwTargetGUID, uint16_t wSkillId, uint16_t wUnused, uint8_t nSkillLevel, int32_t nPacketIdModifier) {
-    D2GSPacketSrv0x4C_0x4D aPacket;
-    D2RoomStrc** pRoomList;
-    int nRoomCount;
     D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(Clients::CLIENT_GetGame(pClient), (eD2UnitType)nTargetType, dwTargetGUID);
     if (!pTarget) {
-      aPacket.p4C.nPacketId = nPacketIdModifier ? 0x99 : 0x4c;
-      aPacket.p4C.nUnitType = nUnitType;
-      send_cast_on_target:
-      aPacket.p4C.dwUnitGUID = dwAttackerGUID;
-      aPacket.p4C.wSkillId = wSkillId;
-      aPacket.p4C.nTargetType = nTargetType;
-      aPacket.p4C.nSkillLevel = nSkillLevel;
-      aPacket.p4C.dwTargetGUID = dwTargetGUID;
-      aPacket.p4C.wUnused = wUnused;
-      SCMD_QueuePacketForClient(pClient, (uint8_t*)&aPacket, sizeof(aPacket.p4C));
+      D2GSPacketSrv0x4C packet0x4C;
+      packet0x4C.nPacketId = nPacketIdModifier ? 0x99 : 0x4c;
+      packet0x4C.nUnitType = nUnitType;
+      packet0x4C.dwUnitGUID = dwAttackerGUID;
+      packet0x4C.nTargetType = nTargetType;
+      packet0x4C.dwTargetGUID = dwTargetGUID;
+      packet0x4C.wSkillId = wSkillId;
+      packet0x4C.nSkillLevel = nSkillLevel;
+      packet0x4C.wUnused = wUnused;
+      SCMD_QueuePacketForClient(pClient, (uint8_t*)&packet0x4C, sizeof(packet0x4C));
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(Clients::CLIENTS_GetControlUnit(pClient, 0));
-    if (pRoom) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pRoomList, &nRoomCount);
-      pRoom = D2Common::Units::UNITS_GetRoom(pTarget);
-      for (int iRoom = 0; iRoom < nRoomCount; iRoom++) {
-        if (pRoom == pRoomList[iRoom]) {
-          aPacket.p4C.nPacketId = nPacketIdModifier ? 0x99 : 0x4c;
-          aPacket.p4C.nUnitType = nUnitType;
-          goto send_cast_on_target;
+    D2RoomStrc* pClientRoom = D2Common::Units::UNITS_GetRoom(Clients::CLIENTS_GetControlUnit(pClient, 0));
+    if (pClientRoom) {
+      D2RoomStrc** pRoomList;
+      int nRoomCount;
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &pRoomList, &nRoomCount);
+      D2RoomStrc* pTargetRoom = D2Common::Units::UNITS_GetRoom(pTarget);
+      for (int i = 0; i < nRoomCount; ++i) {
+        if (pTargetRoom == pRoomList[i]) {
+          D2GSPacketSrv0x4C packet0x4C;
+          packet0x4C.nPacketId = nPacketIdModifier ? 0x99 : 0x4c;
+          packet0x4C.nUnitType = nUnitType;
+          packet0x4C.dwUnitGUID = dwAttackerGUID;
+          packet0x4C.nTargetType = nTargetType;
+          packet0x4C.dwTargetGUID = dwTargetGUID;
+          packet0x4C.wSkillId = wSkillId;
+          packet0x4C.nSkillLevel = nSkillLevel;
+          packet0x4C.wUnused = wUnused;
+          SCMD_QueuePacketForClient(pClient, (uint8_t*)&packet0x4C, sizeof(packet0x4C));
+          return;
         }
       }
     }
 
     uint16_t nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pTarget->pPath.pDynamicPath);
-    aPacket.p4D.nPacketId = nPacketIdModifier ? 0x9a : 0x4d;
-    aPacket.p4D.nUnitType = nUnitType;
-    aPacket.p4D.dwUnitGUID = dwAttackerGUID;
-    aPacket.p4D.wTargetX = D2Common::PATH::DynamicPath::GetXSP1(pTarget->pPath.pDynamicPath);
-    aPacket.p4D.dwSkillId = wSkillId;
-    aPacket.p4D.wTargetY = nTargetY;
-    aPacket.p4D.nSkillLevel = nSkillLevel;
-    aPacket.p4D.wUnused = wUnused;
-    SCMD_QueuePacketForClient(pClient, (uint8_t*)&aPacket, sizeof(aPacket.p4D));
+    D2GSPacketSrv0x4D packet0x4D;
+    packet0x4D.nPacketId = nPacketIdModifier ? 0x9a : 0x4d;
+    packet0x4D.nUnitType = nUnitType;
+    packet0x4D.dwUnitGUID = dwAttackerGUID;
+    packet0x4D.wTargetX = D2Common::PATH::DynamicPath::GetXSP1(pTarget->pPath.pDynamicPath);
+    packet0x4D.wTargetY = nTargetY;
+    packet0x4D.dwSkillId = wSkillId;
+    packet0x4D.nSkillLevel = nSkillLevel;
+    packet0x4D.wUnused = wUnused;
+    SCMD_QueuePacketForClient(pClient, (uint8_t*)&packet0x4D, sizeof(packet0x4D));
 }
 
 // 1.14d mac: 001b35cc
