@@ -277,6 +277,24 @@ static BOOL CoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nS
     return 0;
 }
 
+// Whether a unit can be hit by a proximity scan: living players and monsters, and every missile.
+static inline BOOL COLLISION_IsUnitTargetable(D2UnitStrc * pUnit) {
+    switch (Units::GetTypeInline(pUnit)) {
+      case UNIT_PLAYER:
+        return pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Death && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead;
+      case UNIT_MONSTER:
+        return pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Death && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead;
+      case UNIT_OBJECT:
+        return FALSE;
+      case UNIT_MISSILE:
+        return TRUE;
+      case UNIT_ITEM:
+        return FALSE;
+    }
+
+    return FALSE;
+}
+
 // Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DRLGROOM_GetAdjacentRoomsList), and for each candidate player/monster/missile (skipping dead/special anim modes) computes a size-pair-indexed range test (switch on candidateSizeX + unitSizeX*3 - 4) between the two units' positions. On a position match it invokes pfCallback (a __stdcall code pointer, dwCallbackParam appears unused in the call) and returns the candidate unit if the callback returns nonzero. Returns NULL if none match.
 D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
     BOOL _bCandidateInRoom;
@@ -449,157 +467,91 @@ D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pf
 
 // Scans units near (nX,nY) within a footprint (nWidth 1..3) and invokes a per-unit callback, returning the first unit for which it returns nonzero. Gets the adjacent-room list for pRoom, and for each room whose bounds contain the point iterates its unit list (offset 0x1d). Skips dead/dying players and dead/kicking monsters; only players, monsters and missiles are considered. Computes each candidate's coords (dynamic or static path by unit type), clamps its size to 1..3, and uses a (size,width)-indexed distance test (exact tile, manhattan radius, or bounding box) to decide overlap. On overlap calls pSrvDoFuncData(pUnit, pGame); first nonzero result returns that unit. Returns NULL if none. Used server-side for missile/collision hit detection over an area.
 D2UnitStrc * __stdcall CallCollisionFunction(D2RoomStrc * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth) {
-    BOOL _bCandidateInRoom;
-    bool bCandidateInRoom;
-    int32_t nUnitSizeX;
-    int nCandidatePosX;
-    int nCandidatePosY;
-    int iVar1;
-    int iVar2;
-    bool bSignedLessOrEqual;
-    int32_t nAdjacentRoomCount;
-    int nAdjRoomIdx;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pUnit;
-    D2RoomStrc** ppAdjRooms;
-    if (!pRoom || nWidth - 1U > 2) {
+    if (!pRoom) {
       return nullptr;
     }
 
-    nWidth = nWidth * 3 - 3;
-    DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjRooms, &nAdjacentRoomCount);
-    for (nAdjRoomIdx = 0; nAdjRoomIdx < nAdjacentRoomCount; nAdjRoomIdx = iVar1 + 1) {
-      iVar1 = nAdjRoomIdx;
-      _bCandidateInRoom = CoordIsInRoom(ppAdjRooms[nAdjRoomIdx], nX, nY, 2);
-      if (_bCandidateInRoom) {
-        pUnit = ppAdjRooms[iVar1]->pUnitList;
-        for (; pUnit; pUnit = pUnit->pRoomNext) {
-          if (!false) {
-            switch (pUnit->eUnitType) {
-              case UNIT_PLAYER:
-                if (pUnit->eAnimMode.ePlayerMode != Death && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-                  goto case_UNIT_MISSILE;
-                }
-              break;
-              case UNIT_MONSTER:
-                if (pUnit->eAnimMode.ePlayerMode != Death && pUnit->eAnimMode.ePlayerMode != Kick) {
-                  goto case_UNIT_MISSILE;
-                }
-              break;
-              case UNIT_MISSILE:
-                case_UNIT_MISSILE:
-                nUnitSizeX = Units::GetUnitSizeX(pUnit);
-              if (nUnitSizeX >= 3) {
-                nUnitSizeX = 3;
-              } else {
-                if (nUnitSizeX <= 0) {
-                  break;
-                }
-              }
+    if (nWidth < 1 || nWidth > 3) {
+      return nullptr;
+    }
 
-              eUnitType = pUnit->eUnitType;
-              if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                nCandidatePosX = pUnit->pPath.pStaticPath->nPosX;
-              } else if (pUnit->pPath.pDynamicPath) {
-                nCandidatePosX = PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-              } else {
-                nCandidatePosX = 0;
-              }
+    nWidth = (nWidth - 1) * 3;
+    D2RoomStrc** ppAdjRooms;
+    int32_t nAdjRooms;
+    DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjRooms, &nAdjRooms);
+    for (int nRoom = 0; nRoom < nAdjRooms; ++nRoom) {
+      if (!CoordIsInRoom(ppAdjRooms[nRoom], nX, nY, 2)) {
+        continue;
+      }
 
-              eUnitType = pUnit->eUnitType;
-              if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                nCandidatePosY = pUnit->pPath.pStaticPath->nPosY;
-              } else if (pUnit->pPath.pDynamicPath) {
-                nCandidatePosY = PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-              } else {
-                nCandidatePosY = 0;
-              }
-
-              switch (nUnitSizeX - 1 + nWidth) {
-                case 0:
-                  if (nX != nCandidatePosX || nY != nCandidatePosY) {
-                    break;
-                  }
-                goto try_candidate;
-                case 1:
-
-                case 3:
-                  iVar1 = nX - nCandidatePosX;
-                if (iVar1 < 0) {
-                  iVar1 = -iVar1;
-                }
-
-                iVar2 = nY - nCandidatePosY;
-                if (iVar2 < 0) {
-                  iVar2 = -iVar2;
-                }
-
-                iVar2 += iVar1;
-                bSignedLessOrEqual = iVar2 <= 1;
-                goto test_in_range;
-                case 2:
-
-                case 6:
-                  if (nX >= nCandidatePosX - 1 && nX <= nCandidatePosX + 1 && nY >= nCandidatePosY - 1) {
-                    iVar1 = nCandidatePosY + 1;
-                    test_y_upper_bound:
-                    bSignedLessOrEqual = nY <= iVar1;
-                    goto test_in_range;
-                  }
-                break;
-                case 4:
-                  iVar1 = nX - nCandidatePosX;
-                if (iVar1 < 0) {
-                  iVar1 = -iVar1;
-                }
-
-                iVar2 = nY - nCandidatePosY;
-                if (iVar2 < 0) {
-                  iVar2 = -iVar2;
-                }
-
-                iVar2 += iVar1;
-                bSignedLessOrEqual = iVar2 <= 2;
-                test_in_range:
-                if (bSignedLessOrEqual) {
-                  try_candidate:
-                  iVar1 = (*pfnFilter)(pUnit, pContext);
-                  if (iVar1) {
-                    return pUnit;
-                  }
-                }
-                break;
-                case 5:
-
-                case 7:
-                  iVar1 = nX - nCandidatePosX;
-                if (iVar1 < 0) {
-                  iVar1 = -iVar1;
-                }
-
-                iVar2 = nY - nCandidatePosY;
-                if (iVar2 < 0) {
-                  iVar2 = -iVar2;
-                }
-                if (iVar1 <= 2 && iVar2 <= 1) {
-                  goto try_candidate;
-                }
-                if (iVar2 <= 2) {
-                  bSignedLessOrEqual = iVar1 <= 1;
-                  goto test_in_range;
-                }
-
-                break;
-                case 8:
-                  if (nX >= nCandidatePosX - 2 && nX <= nCandidatePosX + 2 && nY >= nCandidatePosY - 2) {
-                    iVar1 = nCandidatePosY + 2;
-                    goto test_y_upper_bound;
-                  }
-              }
-            }
+      for (D2UnitStrc* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        if (COLLISION_IsUnitTargetable(pUnit)) {
+          int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
+          if (nUnitSize >= 3) {
+            nUnitSize = 3;
+          } else if (nUnitSize <= 0) {
+            continue;
           }
 
-          iVar1 = nAdjRoomIdx;
+          int32_t nUnitX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
+          int32_t nUnitY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          BOOL bInRange = FALSE;
+          switch (nWidth + nUnitSize) {
+            case 1:
+              if (nX == nUnitX && nY == nUnitY && pfnFilter(pUnit, pContext)) {
+                return pUnit;
+              }
+              break;
+            case 2:
+            case 4:
+  {
+              int32_t nDiffX = nX - nUnitX;
+              int32_t nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
+              int32_t nDiffY = nY - nUnitY;
+              int32_t nDistY = nDiffY < 0 ? -nDiffY : nDiffY;
+              if (nDistX + nDistY <= 1) {
+                bInRange = TRUE;
+              }
+              break;
+            }
+            case 3:
+            case 7:
+              if (nX >= nUnitX - 1 && nX <= nUnitX + 1 && nY >= nUnitY - 1 && nY <= nUnitY + 1) {
+                bInRange = TRUE;
+              }
+              break;
+            case 5:
+  {
+              int32_t nDiffX = nX - nUnitX;
+              int32_t nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
+              int32_t nDiffY = nY - nUnitY;
+              int32_t nDistY = nDiffY < 0 ? -nDiffY : nDiffY;
+              if (nDistX + nDistY <= 2) {
+                bInRange = TRUE;
+              }
+              break;
+            }
+            case 6:
+            case 8: {
+              int32_t nDiffX = nX - nUnitX;
+              int32_t nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
+              int32_t nDiffY = nY - nUnitY;
+              int32_t nDistY = nDiffY < 0 ? -nDiffY : nDiffY;
+              if ((nDistX <= 2 && nDistY <= 1) || (nDistY <= 2 && nDistX <= 1)) {
+                bInRange = TRUE;
+              }
+              break;
+            }
+            case 9:
+              if (nX >= nUnitX - 2 && nX <= nUnitX + 2 && nY >= nUnitY - 2 && nY <= nUnitY + 2) {
+                bInRange = TRUE;
+              }
+              break;
+          }
+
+          if (bInRange && pfnFilter(pUnit, pContext)) {
+            return pUnit;
+          }
         }
       }
     }

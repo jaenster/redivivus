@@ -17,95 +17,178 @@ extern int32_t gaPathDirectionLookupTable[9];
 
 namespace D2Common { namespace Drlg { namespace Path {
 
-int32_t __stdcall DRLGPATH_BuildBresenhamPointList(uint32_t nSrcPacked, uint32_t nDstPacked, int32_t nMaxSteps, uint32_t * pnInitDir, D2PathPointStrc * pwPointsBuf);
+// Computes the squared Euclidean distance between two packed (X|Y) coordinates. Returns dx*dx + dy*dy. No callers found - likely referenced via function pointer table or dead code.
+int32_t __stdcall DRLGPATH_GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB) {
+    int nDeltaX = (uint16_t)nPackedA - (uint16_t)nPackedB;
+    int nDeltaY = (nPackedA >> 0x10) - (nPackedB >> 0x10);
+    return nDeltaY * nDeltaY + nDeltaX * nDeltaX;
+}
+
+// Builds a list of coordinate points along a Bresenham line from source to destination. Stores packed (X,Y) coordinates in the output buffer and returns the point count. Sets the initial direction in *pnInitDir. Used by PathTypeFunc_15.
+static int32_t __stdcall DRLGPATH_BuildBresenhamPointList(D2PathPointStrc tStart, D2PathPointStrc tTarget, int32_t nMaxSteps, uint32_t * pnInitDir, D2PathPointStrc * pPoints) {
+    nMaxSteps--;
+    *pnInitDir = 0;
+    int nDeltaX = tTarget.nX - tStart.nX;
+    int nDeltaY = tTarget.nY - (int)tStart.nY;
+    int nStepY = 0;
+    int nStepX = 0;
+    int nPoints = 0;
+    if (nDeltaX < 0) {
+      nDeltaX = -nDeltaX;
+      nStepX = -1;
+    } else {
+      nStepX = 1;
+    }
+    if (nDeltaY < 0) {
+      nDeltaY = -nDeltaY;
+      nStepY = -1;
+    } else {
+      nStepY = 1;
+    }
+
+    if (nDeltaX == 0) {
+      if (nDeltaY > 0) {
+        uint16_t nY = tStart.nY;
+        *pnInitDir = nStepY <= 0 ? 0 : 2;
+        if (nDeltaY > nMaxSteps) {
+          pPoints[0].nX = 0;
+          return 0;
+        }
+
+        do {
+          pPoints[nPoints].nX = tStart.nX;
+          nY += nStepY;
+          pPoints[nPoints].nY = nY;
+          ++nPoints;
+          --nDeltaY;
+        } while (nDeltaY);
+      }
+    } else {
+      uint16_t nX = tStart.nX;
+      uint16_t nY = tStart.nY;
+      if (nDeltaY == 0) {
+        *pnInitDir = nStepX <= 0 ? 3 : 1;
+        if (nDeltaX > nMaxSteps) {
+          pPoints[0].nX = 0;
+          return 0;
+        }
+
+        do {
+          nX += nStepX;
+          pPoints[nPoints].nX = nX;
+          pPoints[nPoints].nY = tStart.nY;
+          ++nPoints;
+          --nDeltaX;
+        } while (nDeltaX);
+      } else if (nDeltaX >= nDeltaY) {
+        *pnInitDir = nStepX <= 0 ? 3 : 1;
+        if (nDeltaX > nMaxSteps) {
+          pPoints[0].nX = 0;
+          return 0;
+        }
+
+        int nError = 0;
+        int nRemaining = nDeltaX;
+        do {
+          nX += nStepX;
+          nError += nDeltaY;
+          if (nError >= nDeltaX) {
+            nError -= nDeltaX;
+            nY += nStepY;
+          }
+          pPoints[nPoints].nX = nX;
+          pPoints[nPoints].nY = nY;
+          ++nPoints;
+          --nRemaining;
+        } while (nRemaining);
+      } else {
+        *pnInitDir = nStepY <= 0 ? 0 : 2;
+        if (nDeltaY > nMaxSteps) {
+          pPoints[0].nX = 0;
+          return 0;
+        }
+
+        int nRemaining = nDeltaY;
+        int nError = 0;
+        do {
+          nY += nStepY;
+          nError += nDeltaX;
+          if (nError >= nDeltaY) {
+            nError -= nDeltaY;
+            nX += nStepX;
+          }
+          pPoints[nPoints].nX = nX;
+          pPoints[nPoints].nY = nY;
+          ++nPoints;
+          --nRemaining;
+        } while (nRemaining);
+      }
+    }
+
+    pPoints[nPoints].nX = 0;
+    return nPoints;
+}
+
+// Direction (0-7, -1 for none) from the source to an adjacent destination: the 3x3 table at 0x6F1E18 indexed 4 + dy*3 + dx. No callers found - likely used via function pointer.
+uint32_t __stdcall DRLGPATH_GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked) {
+    return gaPathDirectionLookupTable[4 + ((int)(nDstPacked >> 0x10) - (int)(nSrcPacked >> 0x10)) * 3 + ((int)(uint16_t)nDstPacked - (int)(uint16_t)nSrcPacked)];
+}
 
 // Attempts to step in a preferred direction, falling back to alternate directions on collision. Uses direction lookup tables at 0x6F1D98 to compute the target position. Tries up to 4 directions before marking the step as failed. Used by the dual-scan pathfinder (PathTypeFunc_15).
 static BOOL DRLGPATH_TryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgPathScannerStrc * pScannerState) {
-    // Static local variables (originally global data)
-    static int gnPathDirectionTripletXOffsets[32] = {
-    0x0,
-    -0x1,
-    0x1,
-    -0x1,
-    0x1,
-    0x0,
-    0x1,
-    0x1,
-    0x0,
-    0x1,
-    -0x1,
-    0x1,
-    -0x1,
-    0x0,
-    -0x1,
-    -0x1,
-    0x0,
-    -0x1,
-    0x1,
-    -0x1,
-    0x1,
-    0x0,
-    0x1,
-    0x1,
-    0x0,
-    0x1,
-    -0x1,
-    0x1,
-    -0x1,
-    0x0,
-    -0x1,
-    -0x1
+    static POINT gnPathDirectionTripletXOffsets[16] = {
+    { 0x0, -0x1 },
+    { 0x1, -0x1 },
+    { 0x1, 0x0 },
+    { 0x1, 0x1 },
+    { 0x0, 0x1 },
+    { -0x1, 0x1 },
+    { -0x1, 0x0 },
+    { -0x1, -0x1 },
+    { 0x0, -0x1 },
+    { 0x1, -0x1 },
+    { 0x1, 0x0 },
+    { 0x1, 0x1 },
+    { 0x0, 0x1 },
+    { -0x1, 0x1 },
+    { -0x1, 0x0 },
+    { -0x1, -0x1 }
 }; D2_STATIC_GUARD(gnPathDirectionTripletXOffsets, "D2Common::Drlg::Path::DRLGPATH_TryStepWithFallbackDirections::gnPathDirectionTripletXOffsets");
 
-    int32_t bBlocked;
-    int nDir;
-    int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
-    int32_t nType = pPathTypeArg->nCollisionPattern;
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
-    D2UnitStrc* pOwner = pPathTypeArg->pDynamicPath->pOwner;
-    if (pOwner && (pOwner->eUnitType == UNIT_PLAYER || pOwner && pOwner->eUnitType == UNIT_MONSTER)) {
-      uint16_t wNextY;
-      pScannerState->nLoopPos = 0;
-      pScannerState->sCurPos.nX = (short int)gnPathDirectionTripletXOffsets[pScannerState->nDir * 2] + pScannerState->sPos.nX;
-      wNextY = (short int)gnPathDirectionTripletXOffsets[pScannerState->nDir * 2 + 1] + pScannerState->sPos.nY;
-      pScannerState->sCurPos.nY = wNextY;
-      bBlocked = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pScannerState->sCurPos.nX, (uint32_t)wNextY, nType, nCollisionMask);
-      if (!bBlocked) {
-        return 1;
-      }
-
-      nDir = pScannerState->pDirTableY[pScannerState->nDir];
-      pScannerState->nDir = nDir;
-      pScannerState->sCurPos.nX = (short int)gnPathDirectionTripletXOffsets[nDir * 2] + pScannerState->sPos.nX;
-      wNextY = (short int)gnPathDirectionTripletXOffsets[nDir * 2 + 1] + pScannerState->sPos.nY;
-      pScannerState->sCurPos.nY = wNextY;
-      bBlocked = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pScannerState->sCurPos.nX, (uint32_t)wNextY, nType, nCollisionMask);
-      if (!bBlocked) {
-        return 1;
-      }
-
-      nDir = pScannerState->pDirTableY[pScannerState->nDir];
-      pScannerState->nDir = nDir;
-      pScannerState->sCurPos.nX = (short int)gnPathDirectionTripletXOffsets[nDir * 2] + pScannerState->sPos.nX;
-      wNextY = (short int)gnPathDirectionTripletXOffsets[pScannerState->nDir * 2 + 1] + pScannerState->sPos.nY;
-      pScannerState->sCurPos.nY = wNextY;
-      bBlocked = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pScannerState->sCurPos.nX, (uint32_t)wNextY, nType, nCollisionMask);
-      if (!bBlocked) {
-        return 1;
-      }
-
-      pScannerState->nLoopPos = 1;
-      nDir = pScannerState->pDirTableY[pScannerState->nDir];
-      pScannerState->nDir = nDir;
-      pScannerState->sCurPos.nX = (short int)gnPathDirectionTripletXOffsets[nDir * 2] + pScannerState->sPos.nX;
-      wNextY = (short int)gnPathDirectionTripletXOffsets[nDir * 2 + 1] + pScannerState->sPos.nY;
-      pScannerState->sCurPos.nY = wNextY;
-      bBlocked = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pScannerState->sCurPos.nX, (uint32_t)wNextY, nType, nCollisionMask);
-      return !bBlocked;
+    const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
+    const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
+    if (!(Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x122);
+      exit(-1);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x122);
-    exit(-1);
+    pScannerState->nLoopPos = 0;
+      pScannerState->sCurPos.nX = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].x + pScannerState->sPos.nX);
+      pScannerState->sCurPos.nY = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].y + pScannerState->sPos.nY);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, pScannerState->sCurPos.nX, pScannerState->sCurPos.nY, nCollisionPattern, nCollisionMask)) {
+      return 1;
+    }
+
+    pScannerState->nDir = pScannerState->pDirTableY[pScannerState->nDir];
+      pScannerState->sCurPos.nX = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].x + pScannerState->sPos.nX);
+      pScannerState->sCurPos.nY = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].y + pScannerState->sPos.nY);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, pScannerState->sCurPos.nX, pScannerState->sCurPos.nY, nCollisionPattern, nCollisionMask)) {
+      return 1;
+    }
+
+    pScannerState->nDir = pScannerState->pDirTableY[pScannerState->nDir];
+      pScannerState->sCurPos.nX = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].x + pScannerState->sPos.nX);
+      pScannerState->sCurPos.nY = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].y + pScannerState->sPos.nY);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, pScannerState->sCurPos.nX, pScannerState->sCurPos.nY, nCollisionPattern, nCollisionMask)) {
+      return 1;
+    }
+
+    pScannerState->nLoopPos = 1;
+    pScannerState->nDir = pScannerState->pDirTableY[pScannerState->nDir];
+      pScannerState->sCurPos.nX = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].x + pScannerState->sPos.nX);
+      pScannerState->sCurPos.nY = (uint16_t)(gnPathDirectionTripletXOffsets[pScannerState->nDir].y + pScannerState->sPos.nY);
+    return !Collision::CheckCollision_BlockPlayer_Type(pRoom, pScannerState->sCurPos.nX, pScannerState->sCurPos.nY, nCollisionPattern, nCollisionMask);
 }
 
 // Inserts a set of waypoints from a path node into the main waypoint buffer at a given index. Uses memmove to shift existing data and memcpy to copy the new points. Updates the insertion index and total count.
@@ -372,47 +455,43 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
 // Simplifies a path by removing redundant collinear waypoints. Iterates through the input path, comparing consecutive direction deltas. Points that continue in the same direction are skipped. Diagonal shortcuts (where both dx and dy change simultaneously) are also compressed. Returns the simplified point count.
 // 1.14d mac: 00182eb8
 int32_t __fastcall DRLGPATH_SimplifyCollinearWaypoints(D2PathPointStrc * pDstPoints, D2PathPointStrc * pSrcPoints, D2PathPointStrc tStart, int32_t nPointCount) {
-    int nDeltaX;
-    int nDeltaY;
-    int i;
-    int nPrevDeltaY;
-    int nPrevDeltaX;
     if (nPointCount < 2) {
       if (nPointCount == 1) {
         *pDstPoints = *pSrcPoints;
         return 1;
       }
-
       return 0;
     }
 
-    int32_t nOutCount;
-    int nRun;
-    nPrevDeltaX = pSrcPoints->nX - tStart.nX;
-    nPrevDeltaY = pSrcPoints->nY - tStart.nY;
-    nOutCount = 0;
-    nRun = 0;
-    for (i = 0; i < nPointCount - 1; i++) {
-      nDeltaX = pSrcPoints[i + 1].nX - pSrcPoints[i].nX;
-      nDeltaY = pSrcPoints[i + 1].nY - pSrcPoints[i].nY;
+    int i = 0;
+    int nPrevDeltaX = pSrcPoints->nX - tStart.nX;
+    int nOutCount = 0;
+    int nRun = 0;
+    int nPrevDeltaY = pSrcPoints->nY - tStart.nY;
+    while (i < nPointCount - 1) {
+      int nDeltaX = pSrcPoints[i + 1].nX - pSrcPoints[i].nX;
+      const int nDeltaY = pSrcPoints[i + 1].nY - pSrcPoints[i].nY;
       if (nDeltaX == nPrevDeltaX && nDeltaY == nPrevDeltaY) {
-        nRun++;
-        nPrevDeltaX = nDeltaX;
-      } else if (nRun <= 0 && nPrevDeltaX != nDeltaX && nPrevDeltaY != nDeltaY) {
-        nRun = 1;
-        nPrevDeltaX = -2;
-      } else {
-        pDstPoints[nOutCount] = pSrcPoints[i];
+        ++nRun;
+        ++i;
+      } else if (nRun > 0) {
+        pDstPoints[nOutCount++] = pSrcPoints[i];
         nRun = 0;
-        nOutCount++;
-        nPrevDeltaX = nDeltaX;
+        ++i;
+      } else if (nPrevDeltaX == nDeltaX || nPrevDeltaY == nDeltaY) {
+        pDstPoints[nOutCount++] = pSrcPoints[i];
+        nRun = 0;
+        ++i;
+      } else {
+        nRun = 1;
+        nDeltaX = -2;
+        ++i;
       }
-
       nPrevDeltaY = nDeltaY;
+      nPrevDeltaX = nDeltaX;
     }
     if (i < nPointCount) {
-      pDstPoints[nOutCount] = pSrcPoints[i];
-      nOutCount++;
+      pDstPoints[nOutCount++] = pSrcPoints[i];
     }
 
     return nOutCount;
@@ -421,64 +500,47 @@ int32_t __fastcall DRLGPATH_SimplifyCollinearWaypoints(D2PathPointStrc * pDstPoi
 // Pathfinding entry point for units that cannot reach their target directly (path type fallback). Builds a Bresenham waypoint list from the unit's current packed position toward the destination. For each waypoint, checks collision via CheckCollision_BlockPlayer_Type; on blockage, delegates to DRLGPATH_FindPathDualScan to find the best reachable point. After traversal, simplifies collinear waypoints via DRLGPATH_SimplifyCollinearWaypoints and returns the resulting waypoint count. Only valid for PLAYER or MONSTER unit owners; halts otherwise.
 // 1.14d mac: 00182fd8
 int32_t __fastcall PATH_FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
-    int32_t nDualScanLen;
-    int32_t nPrevPointIdx;
-    int nPointCount_00;
-    D2PathPointStrc aBresenhamPoints[78];
-    uint32_t nInitialDir;
-    int32_t nErrorLine;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
-    D2UnitStrc* pOwner = pDynamicPath->pOwner;
-    if (!pOwner || pOwner->eUnitType != UNIT_PLAYER && (!pOwner || pOwner->eUnitType != UNIT_MONSTER)) {
+    if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);
     }
 
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
-    int32_t nUnitWidth = pPathTypeArg->nCollisionPattern;
-    int32_t nCollisionPattern = pPathTypeArg->nCollisionMask;
-    int32_t nPointIdx = 0;
-    uint32_t nMaxSteps = (uint32_t)pDynamicPath->nDistMax;
-    D2PathPointStrc tCur = pPathTypeArg->tStartCoord;
-    int nBestPointIdx = 0;
-    if (pDynamicPath->pTargetUnit && pDynamicPath->nDistMax < 0x28) {
-      nMaxSteps = 0x28;
+    const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
+    const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
+    const uint8_t nDist = pDynamicPath->nDistMax;
+    int i = 0;
+    const D2PathPointStrc tStart = pPathTypeArg->tStartCoord;
+    const D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;
+    D2PathPointStrc tPrev = tStart;
+    int nDistMax = nDist;
+    if (pDynamicPath->pTargetUnit && nDist < 40) {
+      nDistMax = 40;
     }
 
-    const D2PathPointStrc tStart = tCur;
-    nErrorLine = DRLGPATH_BuildBresenhamPointList(tCur, pPathTypeArg->tTargetCoord, nMaxSteps, &nInitialDir, aBresenhamPoints);
-    int32_t nPointCount = nErrorLine;
-    if (nErrorLine <= 2) {
+    D2PathPointStrc aPathPoints[78];
+    uint32_t nMajorDirection;
+    int32_t nPoints = DRLGPATH_BuildBresenhamPointList(tStart, tTarget, nDistMax, &nMajorDirection, aPathPoints);
+    if (nPoints <= 2) {
       return 0;
     }
-    if (nErrorLine > 0) {
-      do {
-        nDualScanLen = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)aBresenhamPoints[nPointIdx].nX, (uint32_t)aBresenhamPoints[nPointIdx].nY, nUnitWidth, nCollisionPattern);
-        nPrevPointIdx = nPointIdx;
-        if (nDualScanLen) {
-          nDualScanLen = DRLGPATH_FindPathDualScan(pPathTypeArg, aBresenhamPoints, tCur, &nBestPointIdx, &nPointCount, nMaxSteps - nPointIdx, nInitialDir);
-          nPrevPointIdx = nBestPointIdx;
-          nErrorLine = nPointCount;
-          nPointCount_00 = nBestPointIdx;
-          if (!nDualScanLen) {
-            nErrorLine = DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aBresenhamPoints, tStart, nPointCount_00);
-            return nErrorLine;
-          }
+
+    for (; i < nPoints; ++i) {
+      if (Collision::CheckCollision_BlockPlayer_Type(pRoom, aPathPoints[i].nX, aPathPoints[i].nY, nCollisionPattern, nCollisionMask)) {
+        if (!DRLGPATH_FindPathDualScan(pPathTypeArg, aPathPoints, tPrev, &i, &nPoints, nDistMax - i, nMajorDirection)) {
+          return DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aPathPoints, tStart, i);
         }
+      }
 
-        nPointIdx = nPrevPointIdx + 1;
-        tCur = aBresenhamPoints[nPrevPointIdx];
-        nBestPointIdx = nPointIdx;
-      } while (nPointIdx < nErrorLine);
+      tPrev = aPathPoints[i];
     }
 
-    nPointCount_00 = nErrorLine;
-    if (!nErrorLine) {
+    if (!nPoints) {
       return 0;
     }
 
-    nErrorLine = DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aBresenhamPoints, tStart, nPointCount_00);
-    return nErrorLine;
+    return DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aPathPoints, tStart, nPoints);
 }
 
 }}} // namespace D2Common::Drlg::Path

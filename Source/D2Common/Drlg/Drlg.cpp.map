@@ -2005,48 +2005,6 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocAndInitRoomGrids",
-      "address": "0067d2d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0067d2d0"
-        }
-      ],
-      "namespace": "D2Common::Drlg",
-      "calledFunctions": [
-        "DRLGROOMEX_AllocAndInitRoomGrids",
-        "GetActNoFromLevelNumber",
-        "TXT_LevelDefs_GetLine",
-        "DRLGGRID_InitGridCells",
-        "AlterGridFlag",
-        "DRLGOUTROOM_InitAct1RoomGridCells",
-        "DRLGROOMTILE_AllocRoomTileGrid",
-        "memset",
-        "SubTypeWpShrine",
-        "GetGridFlags",
-        "FlagOperations"
-      ],
-      "usedTypes": [
-        "D2DrlgGridStrc",
-        "D2DrlgOutdoorRoomStrc",
-        "D2DrlgWallLayerGridsStrc",
-        "D2LevelDefsTxt",
-        "D2RoomExStrc",
-        "eAct",
-        "eD2LevelId",
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "ecbe158c",
-      "paramStorage": [
-        [
-          "pRoomEx",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "DRLGROOMEX_InitializeOutdoorRoom",
       "address": "0067d710",
       "lines": [

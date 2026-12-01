@@ -29674,6 +29674,10 @@ export interface UI_ShowGoldTransactionDialog_Slotm14 {
     nTransactionTypeSaved: number;
     pAllocCtx: Pointer<"void">;
 }
+/** struct UnicodeChar (Source/D2Lang/Unicode/UnicodeChar.h). */
+export interface UnicodeChar {
+    wChar: number;
+}
 /** union UpdateGatewaysFromIni_Slotm1c (Source/Bnclient/BNGatewayAccess.h). */
 export interface UpdateGatewaysFromIni_Slotm1c {
     nFieldLen: number;
@@ -31220,6 +31224,7 @@ export interface EngineRecords {
     UIWidgetBase: UIWidgetBase;
     UIWidgetVtable: UIWidgetVtable;
     UI_ShowGoldTransactionDialog_Slotm14: UI_ShowGoldTransactionDialog_Slotm14;
+    UnicodeChar: UnicodeChar;
     UpdateGatewaysFromIni_Slotm1c: UpdateGatewaysFromIni_Slotm1c;
     ZlibHuffCode: ZlibHuffCode;
     _Unwind_Exception: _Unwind_Exception;

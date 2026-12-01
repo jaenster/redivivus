@@ -2845,75 +2845,50 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
     }
 }; D2_STATIC_GUARD(gaDrlgRiverOfFlamesReplacements, "D2Common::Drlg::Maze::DRLGMAZE_GenerateRiverOfFlames::gaDrlgRiverOfFlamesReplacements");
 
-    D2DrlgPresetRoomStrc* pRoomExDataInner;
     if (pDrlgLevelStrc->pDrlg->nActNo == 4) {
       return;
     }
 
     D2DrlgLevelStrc* pChaosLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x6c);
-    D2RoomExStrc* pNewRoom = DRLGMAZE_FindBottomMostRoom(pDrlgLevelStrc);
-    DRLGMAZE_AllocRoomExAndPickPreset(pNewRoom, DIRECTION_NORTHWEST, 0x354, -1, 1);
-    pNewRoom = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
-    pNewRoom = DRLGMAZE_AllocRoomExAndPickPreset(pNewRoom, DIRECTION_NORTHEAST, 0x357, -1, 1);
-    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pNewRoom->pLevel, 2);
-    D2LvlMazeTxt* pLvlMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pRoomEx->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-    pRoomEx->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-    int fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pNewRoom, 1, pRoomEx);
-    if (!fReplaceResult) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
-      pRoomEx = 0;
-    } else {
-      D2DrlgPresetRoomStrc* pDVar1;
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pNewRoom, pRoomEx, 1);
-      DrlgRoom::AddRoomExToLevel(pNewRoom->pLevel, pRoomEx);
-      pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
-      pDVar1->nFlags |= 2;
-      pDVar1->nLevelPrest = 0x358;
-      pDVar1->nPickedFile = -1;
+    D2RoomExStrc* pParentRoom = DRLGMAZE_FindBottomMostRoom(pDrlgLevelStrc);
+    DRLGMAZE_AllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHWEST, 0x354, -1, 1);
+    pParentRoom = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
+    D2RoomExStrc* pBridgeRoom1 = DRLGMAZE_AllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHEAST, 0x357, -1, 1);
+    D2RoomExStrc* pBridgeRoom2 = AllocateRoomExInline(pBridgeRoom1, DIRECTION_NORTHEAST, FALSE);
+    if (pBridgeRoom2) {
+      D2DrlgPresetRoomStrc* pPreset = pBridgeRoom2->pRoomExData.pRoomExDataPreset;
+      pPreset->nFlags |= 2;
+      pPreset->nLevelPrest = 0x358;
+      pPreset->nPickedFile = -1;
     }
 
-    pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
-    pLvlMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pNewRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-    pNewRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-    fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pRoomEx, 1, pNewRoom);
-    if (!fReplaceResult) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-      pNewRoom = 0;
-    } else {
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, 1);
-      DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-      pRoomExDataInner = pNewRoom->pRoomExData.pRoomExDataPreset;
-      pRoomExDataInner->nFlags |= 2;
-      pRoomExDataInner->nLevelPrest = 0x358;
-      pRoomExDataInner->nPickedFile = -1;
+    D2RoomExStrc* pBridgeRoom3 = AllocateRoomExInline(pBridgeRoom2, DIRECTION_NORTHEAST, FALSE);
+    if (pBridgeRoom3) {
+      D2DrlgPresetRoomStrc* pPreset = pBridgeRoom3->pRoomExData.pRoomExDataPreset;
+      pPreset->nFlags |= 2;
+      pPreset->nLevelPrest = 0x358;
+      pPreset->nPickedFile = -1;
     }
 
-    DrlgRoom::AllocDrlgOrth(&pNewRoom->pOrth, pChaosLevel, DIRECTION_NORTHEAST, 0);
-    fReplaceResult = pChaosLevel->sCoordinatesAndSize.WorldSize.y;
-    int nRoomPosY = pNewRoom->sCoords.WorldPosition.y;
-    int nRoomSizeX = pNewRoom->sCoords.WorldSize.x;
-    int nChaosLevelY = pChaosLevel->sCoordinatesAndSize.WorldPosition.y;
-    int nRoomPosX = pNewRoom->sCoords.WorldPosition.x;
-    int nChaosLevelX = pChaosLevel->sCoordinatesAndSize.WorldPosition.x;
-    uint32_t DVar2 = D2_SeedRoll(&pDrlgLevelStrc->sSeed);
-    ReplaceRoom(pDrlgLevelStrc, gaDrlgRiverOfFlamesReplacements + (DVar2 & 1), nullptr);
-    DRLGMAZE_ExpandRoomsWithPresets(pDrlgLevelStrc, 0x344, pNewRoom);
-    for (pNewRoom = pDrlgLevelStrc->pRoomExFirst; pNewRoom; pNewRoom = pNewRoom->pRoomExNext) {
-      pNewRoom->sCoords.WorldPosition.x += nRoomSizeX * 2 - nRoomPosX + nChaosLevelX;
-      pNewRoom->sCoords.WorldPosition.y += fReplaceResult - nRoomPosY + nChaosLevelY;
+    DrlgRoom::AllocDrlgOrth(&pBridgeRoom3->pOrth, pChaosLevel, DIRECTION_NORTHEAST, 0);
+    int nOffsetX = pChaosLevel->sCoordinatesAndSize.WorldPosition.x + pBridgeRoom3->sCoords.WorldSize.x * 2 - pBridgeRoom3->sCoords.WorldPosition.x;
+    int nOffsetY = pChaosLevel->sCoordinatesAndSize.WorldPosition.y + pChaosLevel->sCoordinatesAndSize.WorldSize.y - pBridgeRoom3->sCoords.WorldPosition.y;
+    ReplaceRoom(pDrlgLevelStrc, gaDrlgRiverOfFlamesReplacements + (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1), nullptr);
+    DRLGMAZE_ExpandRoomsWithPresets(pDrlgLevelStrc, 0x344, pBridgeRoom3);
+    for (D2RoomExStrc* pRoomEx = pDrlgLevelStrc->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      pRoomEx->sCoords.WorldPosition.x += nOffsetX;
+      pRoomEx->sCoords.WorldPosition.y += nOffsetY;
     }
 
     int nMinX = 0;
     int nMinY = 0;
-    int nMaxY = 0;
     int nMaxX = 0;
-    GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxY, &nMaxX);
+    int nMaxY = 0;
+    GetMinAndMaxCoordinatesFromLevel(pDrlgLevelStrc, &nMinX, &nMinY, &nMaxX, &nMaxY);
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.x = nMinX;
     pDrlgLevelStrc->sCoordinatesAndSize.WorldPosition.y = nMinY;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxY - nMinX;
-    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxX - nMinY;
+    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.x = nMaxX - nMinX;
+    pDrlgLevelStrc->sCoordinatesAndSize.WorldSize.y = nMaxY - nMinY;
 }
 
 // Act5 Ice Caves preset-room roller. Advances the level RNG seed (LCG: low*0x6AC690C5 + high), nRoll = seedLow &amp; 3, then unconditionally replaces three room sets (ICECAVES_REPLACE_ONE/TWO/THREE + nRoll via ReplaceRoom). Additionally, for level ids 0x71 and 0x76 replaces set FIVE, and for 0x73 replaces set FOUR then FIVE; other levels return after the first three. Side effect: mutates pLevel->sSeed and swaps preset rooms. Server-side D2Common DRLG maze generation.

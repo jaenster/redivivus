@@ -170,7 +170,7 @@ static inline BOOL DRLGOUTROOM_IsJunctionVertexInline(D2DrlgVertexStrc * pVertex
     return FALSE;
 }
 
-static inline BOOL DRLGOUTROOM_IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
+static D2_FORCEINLINE BOOL DRLGOUTROOM_IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
     D2DrlgVertexStrc* pNext = pVertex->pNext;
     if (pVertex->nPosY < pNext->nPosY) {
       return TRUE;
@@ -499,6 +499,7 @@ void __fastcall InitAct1OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     DRLGOUTROOM_SpawnAct1LevelPresets(pLevel);
 }
 
+static void * keep_00680040 = (0 ? (DRLGOUTROOM_IsBorderRunEndInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067fcd0 = (0 ? (DRLGOUTROOM_GetPresetVariantFromGridCell(*(uint32_t *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutWild
