@@ -316,43 +316,27 @@ uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint1
 
 // 1.14d mac: 002ba152
 uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
-    uint16_t wNeedleCur;
-    int nMatchOffset;
-    uint16_t* pHayCur;
     if (!pwszHaystack || !pwszNeedle) {
       return nullptr;
     }
 
-    do {
-      uint16_t wHayCur;
-      wNeedleCur = *pwszNeedle;
-      wHayCur = *pwszHaystack;
-      while (wHayCur != wNeedleCur) {
-        if (!wHayCur) {
+    while (true) {
+      uint16_t wFirst = *pwszNeedle;
+      while (*pwszHaystack != wFirst) {
+        if (!*pwszHaystack) {
           return nullptr;
         }
-
-        pHayCur = pwszHaystack + 1;
         pwszHaystack++;
-        wHayCur = *pHayCur;
       }
-
-      wHayCur = *pwszHaystack;
-      if (!wHayCur) {
+      if (!*pwszHaystack) {
         return nullptr;
       }
 
-      nMatchOffset = 0;
-      while (wHayCur == wNeedleCur) {
-        if (!wHayCur) {
+      int nMatchOffset = 0;
+      while (*pwszHaystack == *pwszNeedle && *pwszHaystack) {
+        if (!*pwszNeedle) {
           break;
         }
-        if (!wNeedleCur) {
-          return pwszHaystack - nMatchOffset;
-        }
-
-        wHayCur = pwszHaystack[1];
-        wNeedleCur = pwszNeedle[1];
         pwszHaystack++;
         pwszNeedle++;
         nMatchOffset++;
@@ -366,8 +350,8 @@ uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * 
       }
 
       pwszHaystack += 1 - nMatchOffset;
-      pwszNeedle += -nMatchOffset;
-    } while (true);
+      pwszNeedle -= nMatchOffset;
+    }
 }
 
 // 1.14d mac: 002ba1dc
@@ -677,44 +661,11 @@ char * __fastcall UNICODE_WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int
 
 bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint16_t * pwChar) {
     uint16_t wszTable[20];
-    int i = 0;
-    for (int iFill = 0; iFill < (int)_countof(wszTable); iFill++) {
-      wszTable[iFill] = L'\0';
+    memset(wszTable, 0, sizeof(wszTable));
+    int i;
+    for (i = 0; i < (int)_countof(wszTable) && szSourceFile[i] != '\0'; i++) {
+      wszTable[i] = (uint8_t)szSourceFile[i];
     }
-
-    do {
-      if (!szSourceFile[i]) {
-        break;
-      }
-
-      wszTable[i] = (uint16_t)(uint8_t)szSourceFile[i];
-      if (!szSourceFile[i + 1]) {
-        i++;
-        break;
-      }
-
-      wszTable[i + 1] = (uint16_t)(uint8_t)szSourceFile[i + 1];
-      if (!szSourceFile[i + 2]) {
-        i += 2;
-        break;
-      }
-
-      wszTable[i + 2] = (uint16_t)(uint8_t)szSourceFile[i + 2];
-      if (!szSourceFile[i + 3]) {
-        i += 3;
-        break;
-      }
-
-      wszTable[i + 3] = (uint16_t)(uint8_t)szSourceFile[i + 3];
-      if (!szSourceFile[i + 4]) {
-        i += 4;
-        break;
-      }
-
-      wszTable[i + 4] = (uint16_t)(uint8_t)szSourceFile[i + 4];
-      i += 5;
-    } while (i < 0x14);
-
     if (szSourceFile[i] != '\0') {
       wszTable[i - 1] = L'\0';
     } else {
@@ -722,8 +673,8 @@ bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint1
     }
 
     int32_t nPunctTableLen = STRING_GetWideStringLength(wszTable);
-    for (i = 0; i < nPunctTableLen; i++) {
-      if (*pwChar == wszTable[i]) {
+    for (int j = 0; j < nPunctTableLen; j++) {
+      if (*pwChar == wszTable[j]) {
         return true;
       }
     }
