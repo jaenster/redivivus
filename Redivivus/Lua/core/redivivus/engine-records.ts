@@ -28431,17 +28431,6 @@ export interface D2ZlibExtraLBitsBlOrderStrc {
     bl_order: CArray<number>;
     pad: number;
 }
-/** struct D2fpSkillFuncArg (Source/D2Common/D2Common.h). */
-export interface D2fpSkillFuncArg {
-    pUnit: Pointer<"D2UnitStrc">;
-    nSize: number;
-    pSub: Pointer<"D2fpSkillFuncSub">;
-    nRadiusSq: number;
-    bAvoidTownRooms: number;
-    nRoomCount: number;
-    pUnit2: Pointer<"D2UnitStrc">;
-    ppRoomList: Pointer<"void">;
-}
 /** struct D2fpSkillFuncSub (Source/D2Common/D2Common.h). */
 export interface D2fpSkillFuncSub {
     pOwner: Pointer<"D2UnitStrc">;
@@ -31010,7 +30999,6 @@ export interface EngineRecords {
     D2XSHA1ContextStrc: D2XSHA1ContextStrc;
     D2XSHA1Strc: D2XSHA1Strc;
     D2ZlibExtraLBitsBlOrderStrc: D2ZlibExtraLBitsBlOrderStrc;
-    D2fpSkillFuncArg: D2fpSkillFuncArg;
     D2fpSkillFuncSub: D2fpSkillFuncSub;
     D3DTextureCacheSetStrc: D3DTextureCacheSetStrc;
     DC6: DC6;

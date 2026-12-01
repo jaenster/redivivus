@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1397 records, arm64: 1369 records; none on any other target.
+// i686: 1396 records, arm64: 1368 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -29035,16 +29035,6 @@ static const char kPart11[] =
     "uint8_t field_0x0;\n"
     "uint8_t _pad_0x0001[12287];\n"
     "};\n"
-    "struct D2fpSkillFuncArg {\n"
-    "struct D2UnitStrc *pUnit;\n"
-    "int32_t nSize;\n"
-    "struct D2fpSkillFuncSub *pSub;\n"
-    "int32_t nRadiusSq;\n"
-    "int32_t bAvoidTownRooms;\n"
-    "int32_t nRoomCount;\n"
-    "struct D2UnitStrc *pUnit2;\n"
-    "struct D2RoomStrc **ppRoomList;\n"
-    "};\n"
     "struct __attribute__((packed)) D2fpSkillFuncSub {\n"
     "struct D2UnitStrc *pOwner;\n"
     "struct D2UnitStrc *pMissile;\n"
@@ -30807,7 +30797,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1397;
+static const int kRecords = 1396;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -59752,16 +59742,6 @@ static const char kPart11[] =
     "uint8_t bl_order[19];\n"
     "uint8_t pad;\n"
     "};\n"
-    "struct D2fpSkillFuncArg {\n"
-    "struct D2UnitStrc *pUnit;\n"
-    "int32_t nSize;\n"
-    "struct D2fpSkillFuncSub *pSub;\n"
-    "int32_t nRadiusSq;\n"
-    "int32_t bAvoidTownRooms;\n"
-    "int32_t nRoomCount;\n"
-    "struct D2UnitStrc *pUnit2;\n"
-    "struct D2RoomStrc **ppRoomList;\n"
-    "};\n"
     "struct __attribute__((packed)) D2fpSkillFuncSub {\n"
     "struct D2UnitStrc *pOwner;\n"
     "struct D2UnitStrc *pMissile;\n"
@@ -60461,9 +60441,6 @@ static const char kPart11[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -60480,6 +60457,9 @@ static const char kPart12[] =
     "char szFilename[1];\n"
     "char szUrl[1279];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_ExtraWork {\n"
     "uint16_t wGameType;\n"
     "uint16_t wLength;\n"
@@ -61190,7 +61170,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1368;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
