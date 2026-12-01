@@ -801,7 +801,8 @@ static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut
       *pnCorruptReason = 2;
       return FALSE;
     }
-    if (CompareFileTime(CACHE_GetFileTime(0), &tEntryHeader.ftCacheExpiry) > 0) {
+    FILETIME* pCurrentTime = CACHE_GetFileTime(0); // steer-ok: the original calls CACHE_GetFileTime before pushing &tEntryHeader.ftCacheExpiry
+    if (CompareFileTime(pCurrentTime, &tEntryHeader.ftCacheExpiry) > 0) {
       *pnCorruptReason = 3;
       return FALSE;
     }
