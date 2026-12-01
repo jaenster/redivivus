@@ -1,5 +1,6 @@
 start	end	name	tu	symbol	method	detail
 00401000	0040100b	Fog::_3rdparty::crashy::CRT_LocalTime_Thunk	3rdparty/crashy/crashyRoot	?CRT_LocalTime_Thunk@crashy@_3rdparty@Fog@@YIXPAEPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401010	0040101b	Fog::_3rdparty::crashy::CRT_Time64_Thunk	3rdparty/crashy/crashyRoot	?CRT_Time64_Thunk@crashy@_3rdparty@Fog@@YA_JXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401020	00401068	Fog::_3rdparty::crashy::FILETOOLS_GetTempPath_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_GetTempPath_UTF8@crashy@_3rdparty@Fog@@YG_NPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401070	0040108d	Fog::_3rdparty::crashy::Constructor	3rdparty/crashy/Report	?Constructor@crashy@_3rdparty@Fog@@YIPAUReport@@PAU4@H@Z	sourcemap	sourcemap Report.cpp.map (bare name)
 00401090	004010c9	Fog::_3rdparty::crashy::ScalarDeletingDestructor	3rdparty/crashy/Report	?ScalarDeletingDestructor@crashy@_3rdparty@Fog@@YIPAUReport@@PAU4@HI@Z	sourcemap	sourcemap Report.cpp.map (bare name)
@@ -15,6 +16,7 @@ start	end	name	tu	symbol	method	detail
 00401480	00401539	Fog::_3rdparty::crashy::SYSTEM_GetStackRegion	3rdparty/crashy/crashyRoot	?SYSTEM_GetStackRegion@crashy@_3rdparty@Fog@@YGEPAPBXPBX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401540	00401640	Fog::_3rdparty::crashy::SYSTEM_CaptureThreadContext	3rdparty/crashy/crashyRoot	?SYSTEM_CaptureThreadContext@crashy@_3rdparty@Fog@@YGDPAPBXKPAH0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401640	00401672	Fog::_3rdparty::crashy::SYSTEM_GetThreadName	3rdparty/crashy/crashyRoot	?SYSTEM_GetThreadName@crashy@_3rdparty@Fog@@YG_NHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401680	00401686	Fog::_3rdparty::crashy::SYSTEM_GetMainThreadId	3rdparty/crashy/crashyRoot	?SYSTEM_GetMainThreadId@crashy@_3rdparty@Fog@@YGKXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401690	00401696	Fog::_3rdparty::crashy::ILT_GetCurrentThreadId	3rdparty/crashy/crashyRoot	?ILT_GetCurrentThreadId@crashy@_3rdparty@Fog@@YGKXZ	sourcemap	sourcemap crashyRoot.cpp.map
 004016a0	004016a5	Fog::_3rdparty::crashy::thunk_InitializeDebugSubsystem	3rdparty/crashy/crashyRoot	?thunk_InitializeDebugSubsystem@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 004016b0	004016b1	Fog::Src::ErrorManager::StubHook1_Unref_004016b0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004016b0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map

@@ -16,6 +16,11 @@ void __fastcall CRT_LocalTime_Thunk(uint8_t * pLocalTime, uint32_t * pTime) {
     _localtime64_s((tm*)pLocalTime, (__time64_t*)pTime);
 }
 
+// The current time, as the CRT's inline time() expands. Unreferenced in 1.14d.
+__time64_t __cdecl CRT_Time64_Thunk() {
+    return _time64(nullptr);
+}
+
 static bool __stdcall FILETOOLS_GetTempPath_UTF8(char * pSrc) {
     char cCh;
     char* pDst = gszCrashLogTempDir;
@@ -171,6 +176,11 @@ static bool __stdcall SYSTEM_GetThreadName(int32_t wThreadId, char * pBuffer) {
     }
 
     return true;
+}
+
+// The id of the thread SetCurrentThreadId recorded as the main thread. Unreferenced in 1.14d.
+DWORD __stdcall SYSTEM_GetMainThreadId() {
+    return dwCurrentThreadId;
 }
 
 // JMP thunk
