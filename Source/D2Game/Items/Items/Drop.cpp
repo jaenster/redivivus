@@ -879,175 +879,120 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
     // Static local variables (originally global data)
     static int gaItemQualityTierTable[6] = { 0x7, 0x6, 0x5, 0x4, 0x3, 0x2 }; D2_STATIC_GUARD(gaItemQualityTierTable, "D2Game::ITEMS::Items::Drop::ITEM_RollItemQuality::gaItemQualityTierTable");
 
-    uint16_t wVersionCheck;
-    uint32_t nQualityThreshold;
-    D2ItemRatioTxt* pQualityRatioRow;
-    D2ItemsTxt* pItemTxt;
-    uint32_t bIsMisc;
-    int nMFDivisorExp;
-    D2SeedStrc* pSeed;
-    int32_t nMFDivisor;
-    int32_t nItemLevelAdj;
-    int iVar1;
-    uint32_t nItemClassId;
-    uint32_t nTierTableOffset;
-    uint32_t eResultQuality;
-    uint16_t wItemVersion;
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (wItemVersion >= 1 && pItemGenContext->eQuality != QUALITY_INVALID) {
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 && pItemGenContext->eQuality != QUALITY_INVALID) {
       return pItemGenContext->eQuality;
     }
 
-    ::SGAMEDATA* pGame;
-    pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x482);
       exit(-1);
-    } else {
-      int32_t nQualityRatioBase;
-      nQualityRatioBase = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-      if (!pUnit) {
-        nQualityThreshold = -1;
+    }
+
+    uint16_t nQualityTier = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 ? 100 : 0;
+    D2ItemRatioTxt* pQualityRatioRow = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(!pUnit ? -1 : pUnit->nClassId, pGame->nDifficulty, nQualityTier);
+    if (!pQualityRatioRow) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
+      exit(-1);
+    }
+
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : pUnit->nClassId);
+    if (!pItemTxt) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
+      exit(-1);
+    }
+
+    if (pItemTxt->bQuest) {
+      return QUALITY_NORMAL;
+    }
+
+    int32_t nItemLevel = pItemGenContext->nItemLevel;
+    int32_t nChance = 0;
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
+      if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Miscellaneous)) {
+        nItemLevel = 1;
       } else {
-        nQualityThreshold = pUnit->nClassId;
-      }
-
-      pQualityRatioRow = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nQualityThreshold, (uint32_t)pGame->nDifficulty, !(uint16_t)nQualityRatioBase ? 0x10000 : 0x64);
-      if (!pQualityRatioRow) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
-        exit(-1);
-      } else {
-        if (!pUnit) {
-          nQualityThreshold = -1;
-        } else {
-          nQualityThreshold = pUnit->nClassId;
+        nItemLevel -= pItemTxt->nLevel;
+        if (nItemLevel < 1) {
+          nItemLevel = 1;
         }
-
-        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nQualityThreshold);
-        if (!pItemTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
-          exit(-1);
-        }
-        if (pItemTxt->bQuest != '\0') {
-          return 2;
-        }
-
-        nItemLevelAdj = pItemGenContext->nItemLevel;
-        nItemClassId = 0;
-        wVersionCheck = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-        if (wVersionCheck >= 1) {
-          bIsMisc = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Miscellaneous);
-          if (bIsMisc || (nItemLevelAdj -= (uint32_t)(uint8_t)pItemTxt->nLevel , nItemLevelAdj < 1)) {
-            nItemLevelAdj = 1;
-          }
-        }
-
-        eResultQuality = 1;
-        wVersionCheck = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-        if (wVersionCheck >= 1) {
-          nTierTableOffset = 0;
-          do {
-            switch ((uint32_t)gaItemQualityTierTable[nTierTableOffset]) {
-              case 7:
-                iVar1 = pQualityRatioRow->Unique;
-              nMFDivisorExp = nItemLevelAdj / pQualityRatioRow->UniqueDivisor;
-              eResultQuality = 7;
-              break;
-              default:
-                goto roll_quality_tier;
-              case 6:
-                iVar1 = pQualityRatioRow->Rare;
-              nMFDivisorExp = nItemLevelAdj / pQualityRatioRow->RareDivisor;
-              eResultQuality = 6;
-              break;
-              case 5:
-                iVar1 = pQualityRatioRow->Set;
-              nMFDivisorExp = nItemLevelAdj / pQualityRatioRow->SetDivisor;
-              eResultQuality = 5;
-              break;
-              case 4:
-                iVar1 = pQualityRatioRow->Magic;
-              nMFDivisorExp = nItemLevelAdj / pQualityRatioRow->MagicDivisor;
-              eResultQuality = 4;
-              break;
-              case 3:
-                iVar1 = pQualityRatioRow->HiQuality;
-              nMFDivisorExp = nItemLevelAdj / pQualityRatioRow->HiQualityDivisor;
-              eResultQuality = 3;
-              break;
-              case 2:
-                iVar1 = pQualityRatioRow->Normal;
-              nMFDivisorExp = nItemLevelAdj / pQualityRatioRow->NormalDivisor;
-              eResultQuality = 2;
-              break;
-            }
-
-            nItemClassId = iVar1 - nMFDivisorExp;
-            roll_quality_tier:
-            if ((int)nItemClassId <= 0) {
-              return eResultQuality;
-            }
-            pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-            nQualityThreshold = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nItemClassId);
-            if (!nQualityThreshold) {
-              return eResultQuality;
-            }
-
-            nTierTableOffset++;
-          } while (nTierTableOffset < 6);
-        } else {
-          nTierTableOffset = 0;
-          do {
-            switch ((uint32_t)gaItemQualityTierTable[nTierTableOffset]) {
-              case 7:
-                nItemClassId = pQualityRatioRow->Unique - nItemLevelAdj;
-              eResultQuality = 7;
-              break;
-              case 6:
-                nItemClassId = pQualityRatioRow->Rare - nItemLevelAdj;
-              eResultQuality = 6;
-              break;
-              case 5:
-                nItemClassId = pQualityRatioRow->Set - nItemLevelAdj;
-              eResultQuality = 5;
-              break;
-              case 4:
-                nItemClassId = pQualityRatioRow->Magic;
-              nMFDivisor = nItemLevelAdj / pQualityRatioRow->MagicDivisor;
-              eResultQuality = 4;
-              nItemClassId -= nMFDivisor;
-              break;
-              case 3:
-                nItemClassId = pQualityRatioRow->HiQuality;
-              nMFDivisor = nItemLevelAdj / pQualityRatioRow->HiQualityDivisor;
-              eResultQuality = 3;
-              nItemClassId -= nMFDivisor;
-              break;
-              case 2:
-                nItemClassId = pQualityRatioRow->Normal;
-              nMFDivisor = nItemLevelAdj / pQualityRatioRow->NormalDivisor;
-              eResultQuality = 2;
-              nItemClassId -= nMFDivisor;
-              break;
-            }
-
-            if ((int)nItemClassId <= 0) {
-              nItemClassId = 1;
-            }
-
-            pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-            nQualityThreshold = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nItemClassId);
-            if (!nQualityThreshold) {
-              return eResultQuality;
-            }
-
-            nTierTableOffset++;
-          } while (nTierTableOffset < 6);
-        }
-
-        return ((uint8_t)(char)pItemGenContext->nFlags & 0x40 | 0x20) >> 5;
       }
     }
+
+    eD2ItemQuality eQuality = QUALITY_LOW;
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
+      for (uint32_t i = 0; i < 6; ++i) {
+        switch (gaItemQualityTierTable[i]) {
+          case QUALITY_UNIQUE:
+            nChance = pQualityRatioRow->Unique - nItemLevel / pQualityRatioRow->UniqueDivisor;
+            eQuality = QUALITY_UNIQUE;
+            break;
+          case QUALITY_RARE:
+            nChance = pQualityRatioRow->Rare - nItemLevel / pQualityRatioRow->RareDivisor;
+            eQuality = QUALITY_RARE;
+            break;
+          case QUALITY_SET:
+            nChance = pQualityRatioRow->Set - nItemLevel / pQualityRatioRow->SetDivisor;
+            eQuality = QUALITY_SET;
+            break;
+          case QUALITY_MAGIC:
+            nChance = pQualityRatioRow->Magic - nItemLevel / pQualityRatioRow->MagicDivisor;
+            eQuality = QUALITY_MAGIC;
+            break;
+          case QUALITY_SUPERIOR:
+            nChance = pQualityRatioRow->HiQuality - nItemLevel / pQualityRatioRow->HiQualityDivisor;
+            eQuality = QUALITY_SUPERIOR;
+            break;
+          case QUALITY_NORMAL:
+            nChance = pQualityRatioRow->Normal - nItemLevel / pQualityRatioRow->NormalDivisor;
+            eQuality = QUALITY_NORMAL;
+            break;
+        }
+
+        if (nChance <= 0 || !D2Common::Seed::RANDOM_RandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pUnit), nChance)) {
+          return eQuality;
+        }
+      }
+    } else {
+      for (uint32_t i = 0; i < 6; ++i) {
+        switch (gaItemQualityTierTable[i]) {
+          case QUALITY_UNIQUE:
+            nChance = pQualityRatioRow->Unique - nItemLevel;
+            eQuality = QUALITY_UNIQUE;
+            break;
+          case QUALITY_RARE:
+            nChance = pQualityRatioRow->Rare - nItemLevel;
+            eQuality = QUALITY_RARE;
+            break;
+          case QUALITY_SET:
+            nChance = pQualityRatioRow->Set - nItemLevel;
+            eQuality = QUALITY_SET;
+            break;
+          case QUALITY_MAGIC:
+            nChance = pQualityRatioRow->Magic - nItemLevel / pQualityRatioRow->MagicDivisor;
+            eQuality = QUALITY_MAGIC;
+            break;
+          case QUALITY_SUPERIOR:
+            nChance = pQualityRatioRow->HiQuality - nItemLevel / pQualityRatioRow->HiQualityDivisor;
+            eQuality = QUALITY_SUPERIOR;
+            break;
+          case QUALITY_NORMAL:
+            nChance = pQualityRatioRow->Normal - nItemLevel / pQualityRatioRow->NormalDivisor;
+            eQuality = QUALITY_NORMAL;
+            break;
+        }
+
+        if (nChance <= 0) {
+          nChance = 1;
+        }
+
+        if (!D2Common::Seed::RANDOM_RandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pUnit), nChance)) {
+          return eQuality;
+        }
+      }
+    }
+
+    return ((uint8_t)pItemGenContext->nFlags & 0x40 | 0x20) >> 5;
 }
 
 // 1.14d mac: 001c7a86

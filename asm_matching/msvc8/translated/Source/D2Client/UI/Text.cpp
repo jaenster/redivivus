@@ -2858,79 +2858,53 @@ void __stdcall TEXT_DrawChatMessages() {
 }
 
 void __stdcall TEXT_DrawPartyMessages() {
-    int nLineY;
-    int nRowY;
-    DRAWMODE eDrawMode;
-    int32_t nRectColor;
-    int32_t nRectH;
-    ScreenMessage_t* pNext;
-    int nPrevMessage;
     if (!ScreenPartyMessages.nCount) {
       return;
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     ScreenMessage_t* pMessage = ScreenPartyMessages.pHead;
-    ScreenMessage_t* pMessageHead = ScreenPartyMessages.pHead;
-    int nScreenX = 0xf;
-    BOOL bUIOpen = ui::GetUIFlag(UI_NEWSTATS);
-    if (bUIOpen || (bUIOpen = ui::GetUIFlag(UI_QUESTLOG) , bUIOpen != 0)) {
+    int32_t nScreenX = 15;
+    if (ui::GetUIFlag(UI_NEWSTATS) || ui::GetUIFlag(UI_QUESTLOG)) {
       nScreenX = 100;
     }
+
     if (pMessage) {
-      int32_t nPixelWidth;
-      nPrevMessage = 0x0;
-      nRowY = 0;
+      int32_t nBoxRow = 0;
+      int32_t nTextRow = 0;
       do {
-        nLineY = 0;
-        pMessage = pMessageHead;
-        do {
-          if (pMessage->apwszLines[0]) {
-            eDrawMode = DRAW_TRANSPARENT;
-            nRectColor = 0;
-            nRectH = 0x10;
-            nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pMessage->apwszLines[0]);
-            nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)pMessage->apwszLines[0], nPixelWidth);
-            nPixelWidth += 10;
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, nRowY - nLineY / 2 - 0x81 + Inv::ScreenSizeY, nPixelWidth, nRectH, nRectColor, eDrawMode);
-            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[0], nScreenX, nPrevMessage - nLineY / 2 - 0x73 + Inv::ScreenSizeY, pMessageHead->color, 0);
+        for (int32_t i = 0; i < 6; ++i) {
+          if (pMessage->apwszLines[i]) {
+            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, Inv::ScreenSizeY - 25 * nBoxRow - i * 25 / 2 - 0x81, D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pMessage->apwszLines[i])) + 10, 0x10, 0, DRAW_TRANSPARENT);
+            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[i], nScreenX, Inv::ScreenSizeY + 25 * nTextRow - i * 25 / 2 - 0x73, pMessage->color, 0);
           }
-
-          nLineY += 0x19;
-          pMessage = (ScreenMessage_t*)(pMessage->apwszLines + 1);
-        } while (nLineY < 0x96);
-
-        pMessageHead = pMessageHead->pNext;
-        nRowY += -0x19;
-        nPrevMessage += -0x19;
-      } while (pMessageHead);
+        }
+        pMessage = pMessage->pNext;
+        ++nBoxRow;
+        --nTextRow;
+      } while (pMessage);
     }
 
     pMessage = ScreenPartyMessages.pHead;
-    ScreenMessage_t* pPrevMessage = 0;
-    DWORD dwNow = GetTickCount();
+    ScreenMessage_t* pPrevMessage = nullptr;
+    const DWORD dwNow = GetTickCount();
     while (pMessage) {
       if (pMessage->dwMessageExpiration < dwNow) {
-        ScreenPartyMessages.nCount--;
-        pNext = pMessage->pNext;
+        --ScreenPartyMessages.nCount;
+        ScreenMessage_t* pNext = pMessage->pNext;
         if (ScreenPartyMessages.pHead == pMessage) {
           ScreenPartyMessages.pHead = pNext;
         }
-
-        nLineY = 0;
-        do {
-          if (pMessage->apwszLines[nLineY]) {
-            D2_FREE_AT(pMessage->apwszLines[nLineY], ".\\UI\\text.cpp", 0x6b3);
+        for (int32_t j = 0; j < 6; ++j) {
+          if (pMessage->apwszLines[j]) {
+            D2_FREE_AT(pMessage->apwszLines[j], ".\\UI\\text.cpp", 0x6b3);
           }
-
-          nLineY++;
-        } while (nLineY < 6);
-
+        }
         D2_FREE_AT(pMessage, ".\\UI\\text.cpp", 0x6b6);
-        pMessage = pNext;
         if (pPrevMessage) {
           pPrevMessage->pNext = pNext;
         }
+        pMessage = pNext;
       } else {
         pPrevMessage = pMessage;
         pMessage = pMessage->pNext;
