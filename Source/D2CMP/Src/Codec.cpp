@@ -294,94 +294,42 @@ static void CODEC_InitializeFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds)
     }
 }
 
-static void __stdcall CODEC_CalculateFrameBounds(uint32_t * pFrameData, int32_t nMaxXAccum, D2CodecFrameBoundsStrc * pOutBounds, D2CodecFrameComponentStrc * pFrameArray) {
-    uint32_t nMinY;
-    int nFramesLeft;
+static void __stdcall CODEC_CalculateFrameBounds(uint32_t * pFrameData, D2CodecFrameComponentStrc * pFrameArray, D2CodecFrameBoundsStrc * pOutBounds, int32_t nMaxXAccum) {
     pOutBounds->pFrameData = pFrameData;
     pOutBounds->pFrameArray = pFrameArray;
-    uint32_t uVar1 = pFrameData[3];
-    pOutBounds->nFrameCount = uVar1;
+    pOutBounds->nFrameCount = pFrameData[3];
     pOutBounds->nMaxXAccum = nMaxXAccum;
-    uint32_t nMinXLeft = 0x7fffffff;
-    nMaxXAccum = -0x80000000;
-    int nMinYAccum = 0x7fffffff;
-    int nMaxYExtent = -0x80000000;
-    int nMaxX = -0x80000000;
-    int iVar2 = 0x7fffffff;
-#if D2_ARCH_X86
-    if (pFrameArray < pFrameArray + uVar1) {
-      uint32_t* pFrameEntry;
-      pFrameEntry = &pFrameArray->nStride;
-      nFramesLeft = (uint32_t)((intptr_t)(pFrameArray + uVar1) + (-1 - (intptr_t)pFrameArray)) / 0x2c + 1;
-      do {
-        uVar1 = pFrameEntry[-7];
-        if (*pFrameEntry) {
-          nMinY = 0;
-        } else {
-          nMinY = pFrameEntry[-8];
-        }
 
-        nMaxX = pFrameEntry[-6] - nMinY;
-        if ((int)uVar1 < (int)nMinXLeft) {
-          nMinXLeft = uVar1;
-        }
-        if ((int)(uVar1 + pFrameEntry[-9]) > nMaxXAccum) {
-          nMaxXAccum = uVar1 + pFrameEntry[-9];
-        }
-        if (nMaxX < nMinYAccum) {
-          nMinYAccum = nMaxX;
-        }
-        if ((int)(nMaxX + pFrameEntry[-8]) > nMaxYExtent) {
-          nMaxYExtent = nMaxX + pFrameEntry[-8];
-        }
+    int nMinX = 0x7fffffff;
+    nMaxXAccum = (int)0x80000000;
+    int nMinY = 0x7fffffff;
+    int nMaxY = (int)0x80000000;
 
-        pFrameEntry += 0xb;
-        nFramesLeft--;
-        nMaxX = nMaxXAccum;
-        iVar2 = nMinYAccum;
-      } while (nFramesLeft);
+    D2CodecFrameComponentStrc* pEnd = &pFrameArray[pOutBounds->nFrameCount];
+    for (D2CodecFrameComponentStrc* pFrame = pFrameArray; pFrame < pEnd; ++pFrame) {
+      int nX = pFrame->nHeight;
+      int nY = pFrame->nXOffset2 - (pFrame->nStride ? 0 : pFrame->nWidth);
+      if (nX < nMinX) {
+        nMinX = nX;
+      }
+
+      if ((int)(nX + pFrame->nYOffset) > nMaxXAccum) {
+        nMaxXAccum = nX + pFrame->nYOffset;
+      }
+
+      if (nY < nMinY) {
+        nMinY = nY;
+      }
+
+      if ((int)(nY + pFrame->nWidth) > nMaxY) {
+        nMaxY = nY + pFrame->nWidth;
+      }
     }
 
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-    if (pFrameArray < pFrameArray + uVar1) {
-      // The x86 body walks the component records as dwords from &nStride; on x64 the records hold
-      // two pointers, so the same fields are read through the record.
-      D2CodecFrameComponentStrc* pComp = pFrameArray;
-      nFramesLeft = (int)uVar1;
-      do {
-        uVar1 = pComp->nHeight;
-        if (pComp->nStride) {
-          nMinY = 0;
-        } else {
-          nMinY = pComp->nWidth;
-        }
-
-        nMaxX = pComp->nXOffset2 - nMinY;
-        if ((int)uVar1 < (int)nMinXLeft) {
-          nMinXLeft = uVar1;
-        }
-        if ((int)(uVar1 + pComp->nYOffset) > nMaxXAccum) {
-          nMaxXAccum = uVar1 + pComp->nYOffset;
-        }
-        if (nMaxX < nMinYAccum) {
-          nMinYAccum = nMaxX;
-        }
-        if ((int)(nMaxX + pComp->nWidth) > nMaxYExtent) {
-          nMaxYExtent = nMaxX + pComp->nWidth;
-        }
-
-        pComp++;
-        nFramesLeft--;
-        nMaxX = nMaxXAccum;
-        iVar2 = nMinYAccum;
-      } while (nFramesLeft);
-    }
-
-#endif
-    pOutBounds->nMinY = iVar2;
-    pOutBounds->nHeight = nMaxYExtent - iVar2;
-    pOutBounds->nMinX = nMinXLeft;
-    pOutBounds->nWidth = nMaxX - nMinXLeft;
+    pOutBounds->nMinY = nMinY;
+    pOutBounds->nMinX = nMinX;
+    pOutBounds->nWidth = nMaxXAccum - nMinX;
+    pOutBounds->nHeight = nMaxY - nMinY;
 }
 
 static void __stdcall CODEC_BuildInversePalette(uint32_t nPaletteBase, int32_t nPaletteMaskBase, uint8_t * nInverseMapBase, uint8_t * nPaletteTableBase) {
@@ -1144,7 +1092,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
           }
         }
 
-        CODEC_CalculateFrameBounds(aFrameHeaderInfo, __frame0.uSlot338.nFrameIndex, &sFrameBounds, gCodecFrameWorkBuffer);
+        CODEC_CalculateFrameBounds(aFrameHeaderInfo, gCodecFrameWorkBuffer, &sFrameBounds, __frame0.uSlot338.nFrameIndex);
         CODEC_InitializeFrameIterator(&sFrameBounds);
         memset(gaCodecFrameDecodeBuffer, 0, sFrameBounds.nBlockCount * sizeof(D2CodecPixelBufferEntryStrc));
         nFrameFlags = __frame0.local_330.nLocal_330;
