@@ -13,6 +13,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -333,7 +334,7 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
 // Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SEED_RollChampionPack on insertion.
 // 1.14d mac: 001dffe7
 D2MonsterRegionFieldStrc * __fastcall InitializeSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
-    int32_t nClassId = !pUnit ? -1 : pUnit->nClassId;
+    int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int nMonStatId = (int)(short int)nClassId;
     switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatId)) {
       case 0xc3:

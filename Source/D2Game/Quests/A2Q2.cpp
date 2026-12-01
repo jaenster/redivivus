@@ -422,58 +422,44 @@ void __fastcall Q10_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
       Q10_CheckHoradricStaffState(pQuestArgs->pPlayer, pQuestArgs->pGame);
     }
 
-    if (pItemTxt->dwCode == 0x20317274 && !bStep0x03Set) {
+    int dwItemCode = pItemTxt->dwCode;
+    if (dwItemCode == 0x20317274 && !bStep0x03Set) {
       pQuestData->nStateFlagPrev = 1;
-      D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
-      ::SGAMEDATA* pQuestGame = pQuestData->pGame;
-      if (Q10_CheckHoradricStaffState(pPlayer, pQuestGame)) {
-        QUEST_SendQuestUpdateToPlayer(pQuestGame, pPlayer, 9);
-      }
-      return;
-    } else if (pItemTxt->dwCode == 0x20706976) {
+    } else if (dwItemCode == 0x20706976) {
       if (bStep0x03Set) {
         pQuestData->nStateFlagPrev = 2;
-        D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
-        ::SGAMEDATA* pQuestGame = pQuestData->pGame;
-        if (Q10_CheckHoradricStaffState(pPlayer, pQuestGame)) {
-          QUEST_SendQuestUpdateToPlayer(pQuestGame, pPlayer, 9);
-        }
-        return;
+      } else {
+        pQuestData->nStateFlagPrev = 6;
       }
-      pQuestData->nStateFlagPrev = 6;
-      D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
-      ::SGAMEDATA* pQuestGame = pQuestData->pGame;
-      if (Q10_CheckHoradricStaffState(pPlayer, pQuestGame)) {
-        QUEST_SendQuestUpdateToPlayer(pQuestGame, pPlayer, 9);
-      }
-      return;
-    } else if (pItemTxt->dwCode == 0x20786f62) {
+    } else if (dwItemCode == 0x20786f62) {
       if (!bStep0x03Set) {
         pQuestData->nStateFlagPrev = 6;
-        D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
-        ::SGAMEDATA* pQuestGame = pQuestData->pGame;
-        if (Q10_CheckHoradricStaffState(pPlayer, pQuestGame)) {
-          QUEST_SendQuestUpdateToPlayer(pQuestGame, pPlayer, 9);
-        }
+      } else {
+        pQuestData->nStateFlagPrev = 2;
+      }
+    } else {
+      if (dwItemCode != 0x2066736d) {
         return;
       }
-      pQuestData->nStateFlagPrev = 2;
-      D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
-      ::SGAMEDATA* pQuestGame = pQuestData->pGame;
-      if (Q10_CheckHoradricStaffState(pPlayer, pQuestGame)) {
-        QUEST_SendQuestUpdateToPlayer(pQuestGame, pPlayer, 9);
-      }
-      return;
-    } else if (pItemTxt->dwCode == 0x2066736d) {
       if (!bStep0x03Set) {
         pQuestData->nStateFlagPrev = 6;
         Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
         return;
       }
+
       pQuestData->nStateFlagPrev = 2;
       Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
       return;
     }
+
+    D2UnitStrc* pUnit = pQuestArgs->pPlayer;
+    pGame = pQuestData->pGame;
+    bStep0x03Set = Q10_CheckHoradricStaffState(pUnit, pGame);
+    if (!bStep0x03Set) {
+      return;
+    }
+
+    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 9);
 }
 
 // Q10_Callback_05. Item-DROP/loss state handler (handler[5]). When the player drops
