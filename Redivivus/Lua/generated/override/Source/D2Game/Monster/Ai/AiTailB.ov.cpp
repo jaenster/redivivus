@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8304 = &MONSTERAI_FindRandomWalkPoint; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8305 = &AI_Monster_FindAndTargetCorpse; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8306 = &AI_Monster_AcquireKillerAsTarget; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8307 = &AI_Monster_CastItemEffectSkill; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8308 = &SKILL_CastOnTargetUnit; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8309 = &MONSTERAI_CastItemEffectSkill; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8301 = &MONSTERAI_FindRandomWalkPoint; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8302 = &AI_Monster_FindAndTargetCorpse; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8303 = &AI_Monster_AcquireKillerAsTarget; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8304 = &AI_Monster_CastItemEffectSkill; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8305 = &SKILL_CastOnTargetUnit; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8306 = &MONSTERAI_CastItemEffectSkill; }
 
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_FindRandomWalkPoint", ::D2Game::Monster::AI::d2lua_ov_8304, "npwnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_FindAndTargetCorpse", ::D2Game::Monster::AI::d2lua_ov_8305, "npwnnpp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_AcquireKillerAsTarget", ::D2Game::Monster::AI::d2lua_ov_8306, "npwnnpp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8307, "npwnnwnnppppn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.SKILL_CastOnTargetUnit", ::D2Game::Monster::AI::d2lua_ov_8308, "nwnnwn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8309, "nwnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_FindRandomWalkPoint", ::D2Game::Monster::AI::d2lua_ov_8301, "npwnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_FindAndTargetCorpse", ::D2Game::Monster::AI::d2lua_ov_8302, "npwnnpp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_AcquireKillerAsTarget", ::D2Game::Monster::AI::d2lua_ov_8303, "npwnnpp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8304, "npwnnwnnppppn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.SKILL_CastOnTargetUnit", ::D2Game::Monster::AI::d2lua_ov_8305, "nwnnwn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8306, "nwnnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8304, "D2Game.Monster.AI.MONSTERAI_FindRandomWalkPoint", ::D2Game::Monster::AI::d2lua_ov_8304, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8305, "D2Game.Monster.AI.AI_Monster_FindAndTargetCorpse", ::D2Game::Monster::AI::d2lua_ov_8305, 2, "npwnnpp", "SGAMEDATA|D2UnitStrc|eD2UnitType|int"),
-    D2LUA_OV(8306, "D2Game.Monster.AI.AI_Monster_AcquireKillerAsTarget", ::D2Game::Monster::AI::d2lua_ov_8306, 2, "npwnnpp", "SGAMEDATA|D2UnitStrc|eD2UnitType|int"),
-    D2LUA_OV(8307, "D2Game.Monster.AI.AI_Monster_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8307, 2, "npwnnwnnppppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|eD2UnitType|int|uint32_t|uint32_t"),
-    D2LUA_OV(8308, "D2Game.Monster.AI.SKILL_CastOnTargetUnit", ::D2Game::Monster::AI::d2lua_ov_8308, 2, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8309, "D2Game.Monster.AI.MONSTERAI_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8309, 2, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(8301, "D2Game.Monster.AI.MONSTERAI_FindRandomWalkPoint", ::D2Game::Monster::AI::d2lua_ov_8301, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8302, "D2Game.Monster.AI.AI_Monster_FindAndTargetCorpse", ::D2Game::Monster::AI::d2lua_ov_8302, 2, "npwnnpp", "SGAMEDATA|D2UnitStrc|eD2UnitType|int"),
+    D2LUA_OV(8303, "D2Game.Monster.AI.AI_Monster_AcquireKillerAsTarget", ::D2Game::Monster::AI::d2lua_ov_8303, 2, "npwnnpp", "SGAMEDATA|D2UnitStrc|eD2UnitType|int"),
+    D2LUA_OV(8304, "D2Game.Monster.AI.AI_Monster_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8304, 2, "npwnnwnnppppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|eD2UnitType|int|uint32_t|uint32_t"),
+    D2LUA_OV(8305, "D2Game.Monster.AI.SKILL_CastOnTargetUnit", ::D2Game::Monster::AI::d2lua_ov_8305, 2, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8306, "D2Game.Monster.AI.MONSTERAI_CastItemEffectSkill", ::D2Game::Monster::AI::d2lua_ov_8306, 2, "nwnnnnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Ai_AiTailB = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

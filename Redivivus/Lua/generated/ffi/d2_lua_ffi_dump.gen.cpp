@@ -40301,7 +40301,7 @@ static void R1266() {
 }
 static d2_lua_ffi_dump::Add s_tR1266(&R1266);
 
-// HASHKEY_NONE: Source/Storm/H/stpl.h:52
+// HASHKEY_NONE: Source/Storm/H/stpl.h:60
 static void R1267() {
     using namespace d2_lua_ffi_dump;
     typedef ::HASHKEY_NONE T;
@@ -40312,7 +40312,7 @@ static void R1267() {
 }
 static d2_lua_ffi_dump::Add s_tR1267(&R1267);
 
-// HASHKEY_STRI: Source/Storm/H/stpl.h:57
+// HASHKEY_STRI: Source/Storm/H/stpl.h:65
 static void R1268() {
     using namespace d2_lua_ffi_dump;
     typedef ::HASHKEY_STRI T;

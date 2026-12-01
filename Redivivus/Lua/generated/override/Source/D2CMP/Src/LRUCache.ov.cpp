@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_641 = &LRUCACHE_Init; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_642 = &LRUCACHE_PopOldest; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_643 = &LRUCACHE_Unlink; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_644 = &LRUCACHE_ForEach; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_645 = &LRUCACHE_AllocEntry; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_646 = &LRUCACHE_FreeEntry; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_647 = &LRUCACHE_MoveToFront; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_648 = &LRUCACHE_FreeAll; }
-namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_649 = &LRUCACHE_GetOrAlloc; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_640 = &LRUCACHE_Init; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_641 = &LRUCACHE_PopOldest; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_642 = &LRUCACHE_Unlink; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_643 = &LRUCACHE_ForEach; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_644 = &LRUCACHE_AllocEntry; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_645 = &LRUCACHE_FreeEntry; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_646 = &LRUCACHE_MoveToFront; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_647 = &LRUCACHE_FreeAll; }
+namespace D2CMP::SRC::LRUCache { constexpr auto d2lua_ov_648 = &LRUCACHE_GetOrAlloc; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_Init", ::D2CMP::SRC::LRUCache::d2lua_ov_641, "vppnpn");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_PopOldest", ::D2CMP::SRC::LRUCache::d2lua_ov_642, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_Unlink", ::D2CMP::SRC::LRUCache::d2lua_ov_643, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_ForEach", ::D2CMP::SRC::LRUCache::d2lua_ov_644, "vppn");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_AllocEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_645, "ppn");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_FreeEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_646, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_MoveToFront", ::D2CMP::SRC::LRUCache::d2lua_ov_647, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_FreeAll", ::D2CMP::SRC::LRUCache::d2lua_ov_648, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_GetOrAlloc", ::D2CMP::SRC::LRUCache::d2lua_ov_649, "ppnp");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_Init", ::D2CMP::SRC::LRUCache::d2lua_ov_640, "vppnpn");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_PopOldest", ::D2CMP::SRC::LRUCache::d2lua_ov_641, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_Unlink", ::D2CMP::SRC::LRUCache::d2lua_ov_642, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_ForEach", ::D2CMP::SRC::LRUCache::d2lua_ov_643, "vppn");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_AllocEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_644, "ppn");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_FreeEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_645, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_MoveToFront", ::D2CMP::SRC::LRUCache::d2lua_ov_646, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_FreeAll", ::D2CMP::SRC::LRUCache::d2lua_ov_647, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_GetOrAlloc", ::D2CMP::SRC::LRUCache::d2lua_ov_648, "ppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(641, "D2CMP.SRC.LRUCache.LRUCACHE_Init", ::D2CMP::SRC::LRUCache::d2lua_ov_641, 6, "vppnpn", "D2LRUCacheStrc|D2PoolManagerStrc|pfnLruFreeEntry"),
-    D2LUA_OV(642, "D2CMP.SRC.LRUCache.LRUCACHE_PopOldest", ::D2CMP::SRC::LRUCache::d2lua_ov_642, 6, "pp", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
-    D2LUA_OV(643, "D2CMP.SRC.LRUCache.LRUCACHE_Unlink", ::D2CMP::SRC::LRUCache::d2lua_ov_643, 6, "vpp", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
-    D2LUA_OV(644, "D2CMP.SRC.LRUCache.LRUCACHE_ForEach", ::D2CMP::SRC::LRUCache::d2lua_ov_644, 6, "vppn", "D2LRUCacheStrc|fpLRUCacheForEachFn"),
-    D2LUA_OV(645, "D2CMP.SRC.LRUCache.LRUCACHE_AllocEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_645, 6, "ppn", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
-    D2LUA_OV(646, "D2CMP.SRC.LRUCache.LRUCACHE_FreeEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_646, 6, "vpp", "D2LRUCacheStrc|D2LRUCacheNodeStrc"),
-    D2LUA_OV(647, "D2CMP.SRC.LRUCache.LRUCACHE_MoveToFront", ::D2CMP::SRC::LRUCache::d2lua_ov_647, 6, "vpp", "D2LRUCacheStrc|D2LRUCacheNodeStrc"),
-    D2LUA_OV(648, "D2CMP.SRC.LRUCache.LRUCACHE_FreeAll", ::D2CMP::SRC::LRUCache::d2lua_ov_648, 6, "vp", "D2LRUCacheStrc"),
-    D2LUA_OV(649, "D2CMP.SRC.LRUCache.LRUCACHE_GetOrAlloc", ::D2CMP::SRC::LRUCache::d2lua_ov_649, 6, "ppnp", "D2LRUCacheNodeStrc|D2LRUCacheStrc|void"),
+    D2LUA_OV(640, "D2CMP.SRC.LRUCache.LRUCACHE_Init", ::D2CMP::SRC::LRUCache::d2lua_ov_640, 6, "vppnpn", "D2LRUCacheStrc|D2PoolManagerStrc|pfnLruFreeEntry"),
+    D2LUA_OV(641, "D2CMP.SRC.LRUCache.LRUCACHE_PopOldest", ::D2CMP::SRC::LRUCache::d2lua_ov_641, 6, "pp", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
+    D2LUA_OV(642, "D2CMP.SRC.LRUCache.LRUCACHE_Unlink", ::D2CMP::SRC::LRUCache::d2lua_ov_642, 6, "vpp", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
+    D2LUA_OV(643, "D2CMP.SRC.LRUCache.LRUCACHE_ForEach", ::D2CMP::SRC::LRUCache::d2lua_ov_643, 6, "vppn", "D2LRUCacheStrc|fpLRUCacheForEachFn"),
+    D2LUA_OV(644, "D2CMP.SRC.LRUCache.LRUCACHE_AllocEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_644, 6, "ppn", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
+    D2LUA_OV(645, "D2CMP.SRC.LRUCache.LRUCACHE_FreeEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_645, 6, "vpp", "D2LRUCacheStrc|D2LRUCacheNodeStrc"),
+    D2LUA_OV(646, "D2CMP.SRC.LRUCache.LRUCACHE_MoveToFront", ::D2CMP::SRC::LRUCache::d2lua_ov_646, 6, "vpp", "D2LRUCacheStrc|D2LRUCacheNodeStrc"),
+    D2LUA_OV(647, "D2CMP.SRC.LRUCache.LRUCACHE_FreeAll", ::D2CMP::SRC::LRUCache::d2lua_ov_647, 6, "vp", "D2LRUCacheStrc"),
+    D2LUA_OV(648, "D2CMP.SRC.LRUCache.LRUCACHE_GetOrAlloc", ::D2CMP::SRC::LRUCache::d2lua_ov_648, 6, "ppnp", "D2LRUCacheNodeStrc|D2LRUCacheStrc|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_LRUCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

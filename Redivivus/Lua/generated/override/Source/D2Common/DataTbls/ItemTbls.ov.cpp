@@ -4,210 +4,210 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4857 = &GetSetsLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4858 = static_cast<D2SetItemsTxt * (__fastcall *)(int32_t)>(&GetSetItemsLine); }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4859 = &INV_GetUniqueItemsTxtLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4860 = &ITEMTBLS_ParseItemStatCostOrBase; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4861 = &ITEMTBLS_CompileItemCodeExpression; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4862 = &TXT_AllocTxt_items; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4863 = &TXT_FreeTxt_Items; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4864 = &TXT_Items_GetSize; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4865 = &DATATBLS_MapOldItemIndexToCurrent; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4866 = &TXT_Items_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4867 = &ConvertItemCodeToClassIdAndGetItemsTxtLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4868 = &TXT_Items_ConvertItemCodeToItemClassId; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4869 = &ITEMTBLS_ParseSkillMonTypeOrStateId; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4870 = &TXT_AllocTxt_MagicAffixes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4871 = &ITEMTBLS_FreeMagicAffixes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4872 = &TXT_MagicAffixes_GetTableInfo; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4873 = &TXT_magicaffixes_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4874 = &TXT_AllocTxt_RareAffixes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4875 = &ITEMTBLS_FreeRareAffixes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4876 = &TXT_RareAffixes_GetTableInfo; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4877 = &TXT_RareAffixes_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4878 = &TXT_AllocTxt_uniqueitems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4879 = &ITEMTBLS_FreeUniqueItems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4880 = &TXT_AllocTxt_setitems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4881 = &ITEMTBLS_FreeSetsAndSetItems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4882 = &TXT_AllocTxt_qualityitems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4883 = &DATATBLS_UnloadQualityItemsTxt; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4884 = &TXT_QualityItems_GetTableInfo; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4885 = &TXT_QualityItems_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4886 = &TXT_AllocTxt_gems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4887 = &DATATBLS_UnloadGemsTxt; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4888 = &DATATBLS_GetGemDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4889 = &TXT_Gems_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4890 = &TXT_AllocTxt_books; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4891 = &DATATBLS_UnloadBooksTxt; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4892 = &TXT_Books_GetTableInfo; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4893 = &TXT_Books_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4894 = &TXT_AllocTxt_lowqualityitems; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4895 = &DATATBLS_UnloadLowQualityItemsTxt; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4896 = &TXT_LowQualityItems_GetTableInfo; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4897 = &TXT_LowQualityItems_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4898 = &TXT_AllocTxt_itemratio; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4899 = &DATATBLS_UnloadItemRatioTxt; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4900 = &DATATBLS_GetItemRatioDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4901 = &TXT_QualityRatio_GetLine; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4902 = &SORT_ItemDescPriority; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4903 = &TXT_AllocTxt_itemstatcost; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4904 = &ITEMTBLS_FreeItemStatCost; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4905 = &TXT_AllocTxt_properties; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4906 = &ITEMTBLS_FreeProperties; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4907 = &TXT_Gamble_SortFunction; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4908 = &TXT_AllocTxt_gamble; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4909 = &FreeGambleTable; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4910 = &GetGambleTableSize; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4911 = &ITEMTBLS_CheckItemTypeRecursive; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4912 = &TXT_AllocTxt_itemtypes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4913 = &ITEMTBLS_FreeItemTypes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4914 = &ITEMTBLS_CheckIfDataFileExists; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4915 = &TXT_AllocTxt_runes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4916 = &ITEMTBLS_FreeRunes; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4917 = &TXT_GetRuneTableSize; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4918 = &ITEMTBLS_CopyRunewordRecord; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4919 = &ITEMTBLS_GetRunewordTxtRecord; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4920 = &DATATBLS_GetMonItemPercentDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4921 = &DATATBLS_GetPlrTypeModeDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4922 = &DATATBLS_GetMonModeDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4923 = &DATATBLS_GetObjTypeModeDataTables; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4854 = &GetSetsLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4855 = static_cast<D2SetItemsTxt * (__fastcall *)(int32_t)>(&GetSetItemsLine); }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4856 = &INV_GetUniqueItemsTxtLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4857 = &ITEMTBLS_ParseItemStatCostOrBase; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4858 = &ITEMTBLS_CompileItemCodeExpression; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4859 = &TXT_AllocTxt_items; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4860 = &TXT_FreeTxt_Items; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4861 = &TXT_Items_GetSize; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4862 = &DATATBLS_MapOldItemIndexToCurrent; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4863 = &TXT_Items_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4864 = &ConvertItemCodeToClassIdAndGetItemsTxtLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4865 = &TXT_Items_ConvertItemCodeToItemClassId; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4866 = &ITEMTBLS_ParseSkillMonTypeOrStateId; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4867 = &TXT_AllocTxt_MagicAffixes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4868 = &ITEMTBLS_FreeMagicAffixes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4869 = &TXT_MagicAffixes_GetTableInfo; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4870 = &TXT_magicaffixes_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4871 = &TXT_AllocTxt_RareAffixes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4872 = &ITEMTBLS_FreeRareAffixes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4873 = &TXT_RareAffixes_GetTableInfo; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4874 = &TXT_RareAffixes_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4875 = &TXT_AllocTxt_uniqueitems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4876 = &ITEMTBLS_FreeUniqueItems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4877 = &TXT_AllocTxt_setitems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4878 = &ITEMTBLS_FreeSetsAndSetItems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4879 = &TXT_AllocTxt_qualityitems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4880 = &DATATBLS_UnloadQualityItemsTxt; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4881 = &TXT_QualityItems_GetTableInfo; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4882 = &TXT_QualityItems_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4883 = &TXT_AllocTxt_gems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4884 = &DATATBLS_UnloadGemsTxt; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4885 = &DATATBLS_GetGemDataTables; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4886 = &TXT_Gems_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4887 = &TXT_AllocTxt_books; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4888 = &DATATBLS_UnloadBooksTxt; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4889 = &TXT_Books_GetTableInfo; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4890 = &TXT_Books_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4891 = &TXT_AllocTxt_lowqualityitems; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4892 = &DATATBLS_UnloadLowQualityItemsTxt; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4893 = &TXT_LowQualityItems_GetTableInfo; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4894 = &TXT_LowQualityItems_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4895 = &TXT_AllocTxt_itemratio; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4896 = &DATATBLS_UnloadItemRatioTxt; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4897 = &DATATBLS_GetItemRatioDataTables; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4898 = &TXT_QualityRatio_GetLine; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4899 = &SORT_ItemDescPriority; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4900 = &TXT_AllocTxt_itemstatcost; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4901 = &ITEMTBLS_FreeItemStatCost; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4902 = &TXT_AllocTxt_properties; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4903 = &ITEMTBLS_FreeProperties; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4904 = &TXT_Gamble_SortFunction; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4905 = &TXT_AllocTxt_gamble; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4906 = &FreeGambleTable; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4907 = &GetGambleTableSize; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4908 = &ITEMTBLS_CheckItemTypeRecursive; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4909 = &TXT_AllocTxt_itemtypes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4910 = &ITEMTBLS_FreeItemTypes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4911 = &ITEMTBLS_CheckIfDataFileExists; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4912 = &TXT_AllocTxt_runes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4913 = &ITEMTBLS_FreeRunes; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4914 = &TXT_GetRuneTableSize; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4915 = &ITEMTBLS_CopyRunewordRecord; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4916 = &ITEMTBLS_GetRunewordTxtRecord; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4917 = &DATATBLS_GetMonItemPercentDataTables; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4918 = &DATATBLS_GetPlrTypeModeDataTables; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4919 = &DATATBLS_GetMonModeDataTables; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_4920 = &DATATBLS_GetObjTypeModeDataTables; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetSetsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4857, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetSetItemsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4858, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.INV_GetUniqueItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4859, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseItemStatCostOrBase", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4860, "nppnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CompileItemCodeExpression", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4861, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4862, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_FreeTxt_Items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4863, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Items_GetSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4864, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_MapOldItemIndexToCurrent", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4865, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Items_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4866, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ConvertItemCodeToClassIdAndGetItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4867, "pnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Items_ConvertItemCodeToItemClassId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4868, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseSkillMonTypeOrStateId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4869, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_MagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4870, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeMagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4871, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_MagicAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4872, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_magicaffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4873, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_RareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4874, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4875, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4876, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4877, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_uniqueitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4878, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeUniqueItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4879, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_setitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4880, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeSetsAndSetItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4881, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_qualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4882, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4883, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4884, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4885, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4886, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadGemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4887, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetGemDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4888, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Gems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4889, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_books", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4890, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadBooksTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4891, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Books_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4892, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Books_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4893, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_lowqualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4894, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadLowQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4895, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4896, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4897, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemratio", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4898, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadItemRatioTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4899, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetItemRatioDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4900, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_QualityRatio_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4901, "pnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.SORT_ItemDescPriority", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4902, "npp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemstatcost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4903, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemStatCost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4904, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_properties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4905, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeProperties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4906, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Gamble_SortFunction", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4907, "npp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gamble", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4908, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.FreeGambleTable", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4909, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetGambleTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4910, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckItemTypeRecursive", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4911, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemtypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4912, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemTypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4913, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckIfDataFileExists", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4914, "nppp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_runes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4915, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRunes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4916, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_GetRuneTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4917, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CopyRunewordRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4918, "vnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_GetRunewordTxtRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4919, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4920, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetPlrTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4921, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4922, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetObjTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4923, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetSetsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4854, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetSetItemsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4855, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.INV_GetUniqueItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4856, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseItemStatCostOrBase", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4857, "nppnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CompileItemCodeExpression", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4858, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4859, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_FreeTxt_Items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4860, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Items_GetSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4861, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_MapOldItemIndexToCurrent", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4862, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Items_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4863, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ConvertItemCodeToClassIdAndGetItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4864, "pnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Items_ConvertItemCodeToItemClassId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4865, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseSkillMonTypeOrStateId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4866, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_MagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4867, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeMagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4868, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_MagicAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4869, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_magicaffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4870, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_RareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4871, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4872, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4873, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4874, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_uniqueitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4875, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeUniqueItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4876, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_setitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4877, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeSetsAndSetItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4878, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_qualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4879, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4880, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4881, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4882, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4883, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadGemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4884, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetGemDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4885, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Gems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4886, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_books", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4887, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadBooksTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4888, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Books_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4889, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Books_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4890, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_lowqualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4891, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadLowQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4892, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4893, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4894, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemratio", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4895, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadItemRatioTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4896, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetItemRatioDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4897, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_QualityRatio_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4898, "pnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.SORT_ItemDescPriority", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4899, "npp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemstatcost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4900, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemStatCost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4901, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_properties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4902, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeProperties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4903, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_Gamble_SortFunction", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4904, "npp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gamble", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4905, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.FreeGambleTable", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4906, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetGambleTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4907, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckItemTypeRecursive", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4908, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemtypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4909, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemTypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4910, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckIfDataFileExists", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4911, "nppp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_runes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4912, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRunes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4913, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_GetRuneTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4914, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CopyRunewordRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4915, "vnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_GetRunewordTxtRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4916, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4917, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetPlrTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4918, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4919, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetObjTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4920, "p");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4857, "D2Common.DATATBLS.ItemTbls.GetSetsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4857, 6, "pn", "D2SetsTxt"),
-    D2LUA_OV(4858, "D2Common.DATATBLS.ItemTbls.GetSetItemsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4858, 6, "pn", "D2SetItemsTxt"),
-    D2LUA_OV(4859, "D2Common.DATATBLS.ItemTbls.INV_GetUniqueItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4859, 6, "pn", "D2UniqueItemsTxt"),
-    D2LUA_OV(4860, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseItemStatCostOrBase", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4860, 6, "nppnn", "char|int32_t"),
-    D2LUA_OV(4861, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CompileItemCodeExpression", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4861, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(4862, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4862, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4863, "D2Common.DATATBLS.ItemTbls.TXT_FreeTxt_Items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4863, 6, "v", ""),
-    D2LUA_OV(4864, "D2Common.DATATBLS.ItemTbls.TXT_Items_GetSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4864, 6, "p", "D2ItemsTableStrc"),
-    D2LUA_OV(4865, "D2Common.DATATBLS.ItemTbls.DATATBLS_MapOldItemIndexToCurrent", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4865, 6, "nn", ""),
-    D2LUA_OV(4866, "D2Common.DATATBLS.ItemTbls.TXT_Items_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4866, 6, "pn", "D2ItemsTxt"),
-    D2LUA_OV(4867, "D2Common.DATATBLS.ItemTbls.ConvertItemCodeToClassIdAndGetItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4867, 6, "pnp", "D2ItemsTxt|int"),
-    D2LUA_OV(4868, "D2Common.DATATBLS.ItemTbls.TXT_Items_ConvertItemCodeToItemClassId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4868, 6, "nn", ""),
-    D2LUA_OV(4869, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseSkillMonTypeOrStateId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4869, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(4870, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_MagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4870, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4871, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeMagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4871, 6, "v", ""),
-    D2LUA_OV(4872, "D2Common.DATATBLS.ItemTbls.TXT_MagicAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4872, 6, "p", "D2MagicAffixTableStrc"),
-    D2LUA_OV(4873, "D2Common.DATATBLS.ItemTbls.TXT_magicaffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4873, 6, "pn", "D2MagicAffixTxt"),
-    D2LUA_OV(4874, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_RareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4874, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4875, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4875, 6, "v", ""),
-    D2LUA_OV(4876, "D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4876, 6, "p", "D2RareAffixTableStrc"),
-    D2LUA_OV(4877, "D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4877, 6, "pn", "D2RareAffixTxt"),
-    D2LUA_OV(4878, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_uniqueitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4878, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4879, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeUniqueItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4879, 6, "v", ""),
-    D2LUA_OV(4880, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_setitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4880, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4881, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeSetsAndSetItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4881, 6, "v", ""),
-    D2LUA_OV(4882, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_qualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4882, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4883, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4883, 6, "v", ""),
-    D2LUA_OV(4884, "D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4884, 6, "p", "D2QualityItemsTableStrc"),
-    D2LUA_OV(4885, "D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4885, 6, "pn", "D2QualityItemsTxt"),
-    D2LUA_OV(4886, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4886, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4887, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadGemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4887, 6, "v", ""),
-    D2LUA_OV(4888, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetGemDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4888, 6, "p", "void"),
-    D2LUA_OV(4889, "D2Common.DATATBLS.ItemTbls.TXT_Gems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4889, 6, "pn", "D2GemsTxt"),
-    D2LUA_OV(4890, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_books", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4890, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4891, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadBooksTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4891, 6, "v", ""),
-    D2LUA_OV(4892, "D2Common.DATATBLS.ItemTbls.TXT_Books_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4892, 6, "p", "D2BooksTableStrc"),
-    D2LUA_OV(4893, "D2Common.DATATBLS.ItemTbls.TXT_Books_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4893, 6, "pn", "D2BooksTxt"),
-    D2LUA_OV(4894, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_lowqualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4894, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4895, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadLowQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4895, 6, "v", ""),
-    D2LUA_OV(4896, "D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4896, 6, "p", "D2LowQualityItemsTableStrc"),
-    D2LUA_OV(4897, "D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4897, 6, "pn", "D2LowQualityItemsTxt"),
-    D2LUA_OV(4898, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemratio", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4898, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4899, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadItemRatioTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4899, 6, "v", ""),
-    D2LUA_OV(4900, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetItemRatioDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4900, 6, "p", "void"),
-    D2LUA_OV(4901, "D2Common.DATATBLS.ItemTbls.TXT_QualityRatio_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4901, 6, "pnnn", "D2ItemRatioTxt"),
-    D2LUA_OV(4902, "D2Common.DATATBLS.ItemTbls.SORT_ItemDescPriority", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4902, 6, "npp", "D2ItemStatCostDescPriorityStrc|D2ItemStatCostDescPriorityStrc"),
-    D2LUA_OV(4903, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemstatcost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4903, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4904, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemStatCost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4904, 6, "v", ""),
-    D2LUA_OV(4905, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_properties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4905, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4906, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeProperties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4906, 6, "v", ""),
-    D2LUA_OV(4907, "D2Common.DATATBLS.ItemTbls.TXT_Gamble_SortFunction", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4907, 6, "npp", "D2GambleTxt|D2GambleTxt"),
-    D2LUA_OV(4908, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gamble", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4908, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4909, "D2Common.DATATBLS.ItemTbls.FreeGambleTable", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4909, 6, "v", ""),
-    D2LUA_OV(4910, "D2Common.DATATBLS.ItemTbls.GetGambleTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4910, 6, "p", "D2GambleTableStrc"),
-    D2LUA_OV(4911, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckItemTypeRecursive", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4911, 6, "nnn", ""),
-    D2LUA_OV(4912, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemtypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4912, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4913, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemTypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4913, 6, "v", ""),
-    D2LUA_OV(4914, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckIfDataFileExists", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4914, 6, "nppp", "char|D2PoolManagerStrc|char"),
-    D2LUA_OV(4915, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_runes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4915, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4916, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRunes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4916, 6, "v", ""),
-    D2LUA_OV(4917, "D2Common.DATATBLS.ItemTbls.TXT_GetRuneTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4917, 6, "p", "D2RunesTxtTableStrc"),
-    D2LUA_OV(4918, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CopyRunewordRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4918, 6, "vnp", "char"),
-    D2LUA_OV(4919, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_GetRunewordTxtRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4919, 6, "pn", "D2RunesTxt"),
-    D2LUA_OV(4920, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4920, 6, "p", "void"),
-    D2LUA_OV(4921, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetPlrTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4921, 6, "p", "void"),
-    D2LUA_OV(4922, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4922, 6, "p", "void"),
-    D2LUA_OV(4923, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetObjTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4923, 6, "p", "void"),
+    D2LUA_OV(4854, "D2Common.DATATBLS.ItemTbls.GetSetsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4854, 6, "pn", "D2SetsTxt"),
+    D2LUA_OV(4855, "D2Common.DATATBLS.ItemTbls.GetSetItemsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4855, 6, "pn", "D2SetItemsTxt"),
+    D2LUA_OV(4856, "D2Common.DATATBLS.ItemTbls.INV_GetUniqueItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4856, 6, "pn", "D2UniqueItemsTxt"),
+    D2LUA_OV(4857, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseItemStatCostOrBase", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4857, 6, "nppnn", "char|int32_t"),
+    D2LUA_OV(4858, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CompileItemCodeExpression", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4858, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(4859, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4859, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4860, "D2Common.DATATBLS.ItemTbls.TXT_FreeTxt_Items", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4860, 6, "v", ""),
+    D2LUA_OV(4861, "D2Common.DATATBLS.ItemTbls.TXT_Items_GetSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4861, 6, "p", "D2ItemsTableStrc"),
+    D2LUA_OV(4862, "D2Common.DATATBLS.ItemTbls.DATATBLS_MapOldItemIndexToCurrent", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4862, 6, "nn", ""),
+    D2LUA_OV(4863, "D2Common.DATATBLS.ItemTbls.TXT_Items_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4863, 6, "pn", "D2ItemsTxt"),
+    D2LUA_OV(4864, "D2Common.DATATBLS.ItemTbls.ConvertItemCodeToClassIdAndGetItemsTxtLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4864, 6, "pnp", "D2ItemsTxt|int"),
+    D2LUA_OV(4865, "D2Common.DATATBLS.ItemTbls.TXT_Items_ConvertItemCodeToItemClassId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4865, 6, "nn", ""),
+    D2LUA_OV(4866, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_ParseSkillMonTypeOrStateId", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4866, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(4867, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_MagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4867, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4868, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeMagicAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4868, 6, "v", ""),
+    D2LUA_OV(4869, "D2Common.DATATBLS.ItemTbls.TXT_MagicAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4869, 6, "p", "D2MagicAffixTableStrc"),
+    D2LUA_OV(4870, "D2Common.DATATBLS.ItemTbls.TXT_magicaffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4870, 6, "pn", "D2MagicAffixTxt"),
+    D2LUA_OV(4871, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_RareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4871, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4872, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRareAffixes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4872, 6, "v", ""),
+    D2LUA_OV(4873, "D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4873, 6, "p", "D2RareAffixTableStrc"),
+    D2LUA_OV(4874, "D2Common.DATATBLS.ItemTbls.TXT_RareAffixes_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4874, 6, "pn", "D2RareAffixTxt"),
+    D2LUA_OV(4875, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_uniqueitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4875, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4876, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeUniqueItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4876, 6, "v", ""),
+    D2LUA_OV(4877, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_setitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4877, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4878, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeSetsAndSetItems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4878, 6, "v", ""),
+    D2LUA_OV(4879, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_qualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4879, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4880, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4880, 6, "v", ""),
+    D2LUA_OV(4881, "D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4881, 6, "p", "D2QualityItemsTableStrc"),
+    D2LUA_OV(4882, "D2Common.DATATBLS.ItemTbls.TXT_QualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4882, 6, "pn", "D2QualityItemsTxt"),
+    D2LUA_OV(4883, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4883, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4884, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadGemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4884, 6, "v", ""),
+    D2LUA_OV(4885, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetGemDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4885, 6, "p", "void"),
+    D2LUA_OV(4886, "D2Common.DATATBLS.ItemTbls.TXT_Gems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4886, 6, "pn", "D2GemsTxt"),
+    D2LUA_OV(4887, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_books", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4887, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4888, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadBooksTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4888, 6, "v", ""),
+    D2LUA_OV(4889, "D2Common.DATATBLS.ItemTbls.TXT_Books_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4889, 6, "p", "D2BooksTableStrc"),
+    D2LUA_OV(4890, "D2Common.DATATBLS.ItemTbls.TXT_Books_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4890, 6, "pn", "D2BooksTxt"),
+    D2LUA_OV(4891, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_lowqualityitems", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4891, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4892, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadLowQualityItemsTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4892, 6, "v", ""),
+    D2LUA_OV(4893, "D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetTableInfo", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4893, 6, "p", "D2LowQualityItemsTableStrc"),
+    D2LUA_OV(4894, "D2Common.DATATBLS.ItemTbls.TXT_LowQualityItems_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4894, 6, "pn", "D2LowQualityItemsTxt"),
+    D2LUA_OV(4895, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemratio", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4895, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4896, "D2Common.DATATBLS.ItemTbls.DATATBLS_UnloadItemRatioTxt", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4896, 6, "v", ""),
+    D2LUA_OV(4897, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetItemRatioDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4897, 6, "p", "void"),
+    D2LUA_OV(4898, "D2Common.DATATBLS.ItemTbls.TXT_QualityRatio_GetLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4898, 6, "pnnn", "D2ItemRatioTxt"),
+    D2LUA_OV(4899, "D2Common.DATATBLS.ItemTbls.SORT_ItemDescPriority", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4899, 6, "npp", "D2ItemStatCostDescPriorityStrc|D2ItemStatCostDescPriorityStrc"),
+    D2LUA_OV(4900, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemstatcost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4900, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4901, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemStatCost", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4901, 6, "v", ""),
+    D2LUA_OV(4902, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_properties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4902, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4903, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeProperties", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4903, 6, "v", ""),
+    D2LUA_OV(4904, "D2Common.DATATBLS.ItemTbls.TXT_Gamble_SortFunction", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4904, 6, "npp", "D2GambleTxt|D2GambleTxt"),
+    D2LUA_OV(4905, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_gamble", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4905, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4906, "D2Common.DATATBLS.ItemTbls.FreeGambleTable", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4906, 6, "v", ""),
+    D2LUA_OV(4907, "D2Common.DATATBLS.ItemTbls.GetGambleTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4907, 6, "p", "D2GambleTableStrc"),
+    D2LUA_OV(4908, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckItemTypeRecursive", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4908, 6, "nnn", ""),
+    D2LUA_OV(4909, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_itemtypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4909, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4910, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeItemTypes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4910, 6, "v", ""),
+    D2LUA_OV(4911, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CheckIfDataFileExists", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4911, 6, "nppp", "char|D2PoolManagerStrc|char"),
+    D2LUA_OV(4912, "D2Common.DATATBLS.ItemTbls.TXT_AllocTxt_runes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4912, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4913, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRunes", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4913, 6, "v", ""),
+    D2LUA_OV(4914, "D2Common.DATATBLS.ItemTbls.TXT_GetRuneTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4914, 6, "p", "D2RunesTxtTableStrc"),
+    D2LUA_OV(4915, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CopyRunewordRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4915, 6, "vnp", "char"),
+    D2LUA_OV(4916, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_GetRunewordTxtRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4916, 6, "pn", "D2RunesTxt"),
+    D2LUA_OV(4917, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4917, 6, "p", "void"),
+    D2LUA_OV(4918, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetPlrTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4918, 6, "p", "void"),
+    D2LUA_OV(4919, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4919, 6, "p", "void"),
+    D2LUA_OV(4920, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetObjTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_4920, 6, "p", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_ItemTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

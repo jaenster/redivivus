@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_713 = static_cast<void (__stdcall *)()>(&Free); }
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_714 = &TILEPROJECT_FindByFilename; }
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_715 = &TILEPROJECT_GetProjectId; }
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_716 = static_cast<D2TileLibraryHeaderStrc * (__stdcall *)(D2TileLibraryHashStrc * *, char *)>(&Alloc); }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_712 = static_cast<void (__stdcall *)()>(&Free); }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_713 = &TILEPROJECT_FindByFilename; }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_714 = &TILEPROJECT_GetProjectId; }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_715 = static_cast<D2TileLibraryHeaderStrc * (__stdcall *)(D2TileLibraryHashStrc * *, char *)>(&Alloc); }
 
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_713, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_714, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_715, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_716, "ppp");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_712, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_713, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_714, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_715, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(713, "D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_713, 6, "v", ""),
-    D2LUA_OV(714, "D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_714, 6, "pp", "D2TileProjectStrc|char"),
-    D2LUA_OV(715, "D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_715, 6, "pp", "D2TileLibraryHashStrc|char"),
-    D2LUA_OV(716, "D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_716, 6, "ppp", "D2TileLibraryHeaderStrc|D2TileLibraryHashStrc|char"),
+    D2LUA_OV(712, "D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_712, 6, "v", ""),
+    D2LUA_OV(713, "D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_713, 6, "pp", "D2TileProjectStrc|char"),
+    D2LUA_OV(714, "D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_714, 6, "pp", "D2TileLibraryHashStrc|char"),
+    D2LUA_OV(715, "D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_715, 6, "ppp", "D2TileLibraryHeaderStrc|D2TileLibraryHashStrc|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_TileProjects = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

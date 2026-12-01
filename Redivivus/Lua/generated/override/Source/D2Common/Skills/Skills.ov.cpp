@@ -4,456 +4,456 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Skills { constexpr auto d2lua_ov_6395 = &TXT_Skills_GetLine; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6396 = &StoreLastSkillHit; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6397 = &GetSkillDescription; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6398 = &SKILL_GetMaxLevelForSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6399 = &SKILLS_GetManaCostMultiplier; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6400 = &MISSILE_GetBoltSpeed; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6401 = &TXT_Skills_GetSkillRange; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6402 = &GetSkilParam1; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6403 = &GetSkilParam2; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6404 = &GetSkilParam3; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6405 = &SKILLS_CalcSkillParam; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6406 = static_cast<int32_t (__fastcall *)(int32_t, int32_t)>(&GetSkillParam4); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6407 = &Unreferenced_006435c0; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6408 = &Unreferenced_006435d0; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6409 = &SKILLS_GetOrAllocStateStatList; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6410 = &GetTxtSkillParam5; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6411 = &TXT_Skills_GetPassiveState; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6412 = &SKILLS_Min; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6413 = &SKILLS_Max; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6414 = &SKILLS_RandomRange; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6415 = &SKILLS_GetMissileSpecialParam; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6416 = &SKILLS_GetUnitStatValue; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6417 = &GetSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6418 = &GetSkillMode; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6419 = &SKILLS_GetSkillsTxtField0x14; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6420 = &STRUCT_CreateSkillsList; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6421 = static_cast<D2SkillStrc * (__stdcall *)(D2SkillStrc *)>(&GetNext); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6422 = static_cast<D2SkillStrc * (__stdcall *)(D2SkillListStrc *)>(&GetFirstSkill); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6423 = static_cast<D2SkillStrc * (__fastcall *)(D2SkillListStrc *)>(&GetLeftSkill); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6424 = static_cast<D2SkillStrc * (__fastcall *)(D2SkillListStrc *)>(&GetRightSkill); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6425 = static_cast<void (__fastcall *)(D2SkillListStrc *, D2SkillStrc *)>(&SetCurrentSkill); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6426 = static_cast<D2SkillStrc * (__fastcall *)(D2SkillListStrc *)>(&GetCurrentSkill); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6427 = &GetSkillByIdAndOwner; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6428 = &SKILLS_GetSkillByEnum; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6429 = &SwapLightMap; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6430 = &SKILLS_GetUnitField0xa8_0x14; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6431 = &SKILLS_FreeSkillList; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6432 = static_cast<int32_t (__stdcall *)(D2SkillStrc *)>(&GetOwnerGUID); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6433 = &SKILLS_GetSkillData; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6434 = &SKILLS_SetCharges; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6435 = &SelectSkillLeft; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6436 = &SelectSkillRight; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6437 = static_cast<eD2Skills (__stdcall *)(D2SkillStrc *, char *, int32_t)>(&GetSkillId); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6438 = &GetSequenceId; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6439 = &SKILLS_GetWeaponByHand; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6440 = &SKILLS_CheckItemTypeRequirement; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6441 = &SKILLS_CheckWeaponRequirements; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6442 = &SKILLS_CheckRestriction; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6443 = &SKILLS_CheckStartMana; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6444 = &GetSkillsTxt; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6445 = &GetShrineBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6446 = &SKILL_GetLevelBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6447 = static_cast<int (__stdcall *)(D2UnitStrc *, D2SkillStrc *, BOOL)>(&GetSkillLevel); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6448 = &GetSkillBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6449 = &SetSkillMode; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6450 = &SKILL_GetMode; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6451 = &SKILLS_GetField0x10; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6452 = &SKILLS_SetField0x10; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6453 = &SKILLS_GetField0x14; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6454 = &SKILLS_SetField0x14; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6455 = &SKILLS_ClearFields0x10_0x14; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6456 = &SKILL_GetParam1; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6457 = &SKILL_GetParam2; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6458 = &SKILL_GetParam3; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6459 = &SKILL_GetParam4; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6460 = &SKILL_SetParam1; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6461 = &SKILL_SetParam2; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6462 = &SKILL_SetParam3; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6463 = &SKILL_SetParam4; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6464 = &SKILL_SetFlags; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6465 = &SKILL_GetFlags; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6466 = &UNIT_GetSkillBySkillId; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6467 = &TXT_Skills_GetReqLevel; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6468 = &SKILL_GetRequiredLevel; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6469 = &GetSkillLevelById; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6470 = &SkillCalculateIfWeCanSkillThisSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6471 = &SKILLS_CheckRequiredAttributes; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6472 = &SKILLS_CalcToHit; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6473 = &SKILLS_GetTotalSkillLevel; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6474 = &SKILLS_CalculateManaCost; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6475 = &SKILLS_GetValueByLevelBreakpoints; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6476 = &SKILLS_CalculateBaseDamageFromStats; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6477 = &SKILLS_ApplyElementalMasteryBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6478 = &SERVER_MinDamage; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6479 = &SERVER_MaxDamage; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6480 = &SKILLS_GetElementalLength; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6481 = &SKILLS_GetCharClassFromSkillId; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6482 = &SKILLS_GetCharClassFromSkillId_Validated; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6483 = &SKILL_GetQuantity; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6484 = &SKILL_SetQuantity; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6485 = &SKILLS_GetAnimModeIndex; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6486 = &SKILLS_ValidateAnimModeForMonster; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6487 = &SKILLS_GetStateTransformGfx; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6488 = &SKILLS_InitSkillSequence; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6489 = &SKILLS_GetSkillWeaponClass; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6490 = &SKILLS_CheckMonsterCorpseSelectable; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6491 = &D2CheckIfCorpseIsConsumable; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6492 = &SKILLS_IsCorpseValidForRevive; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6493 = &SKILLS_IsSelectableCorpse; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6494 = &SKILL_CanReviveMonster; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6495 = &SKILLS_IsSelectableCorpse2; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6496 = &SKILLS_IsSelectableCorpse3; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6497 = &SKILL_GetThrownWeaponBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6498 = &SKILLS_GetItemBonusDamage; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6499 = &SKILLS_HasLineOfSight; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6500 = &SKILLS_HasLineOfSightToUnit; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6501 = &SKILLS_CalculateManaCostShifted; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6502 = &SKILLS_CalculateDamageReduction; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6503 = &SKILLS_CalculateSynergyValue_Recursive; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6504 = &SKILLS_CalcDiminishingReturns; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6505 = &SKILLS_GetParam01WithDiminishing; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6506 = &SKILLS_GetParam23WithDiminishing; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6507 = &SKILLS_GetParam45WithDiminishing; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6508 = &SKILLS_IsCoordInTown; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6509 = &SKILL_FindTeleportPosition; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6510 = &SKILL_GetArrowModifierSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6511 = &SKILLS_CheckSkillFlagBit1; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6512 = &STATES_RemoveDisguiseStates; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6513 = &Unreferenced_006460b0; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6514 = &SKILLS_GetClassSkillByIndex; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6515 = &AmountOfSkillsByClassId; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6516 = &SKILL_CalcAttackFrames; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6517 = &SKILL_GetConcentrationDamageBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6518 = &SKILL_CalcKickDamage; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6519 = &SKILLDESC_EvalDescCalcValue; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6520 = &SKILLS_DescCalcCallback_Eval; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6521 = &SKILLS_EvalSkillDescCalc_CurrentLevel; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6522 = &SKILLS_EvalSkillDescCalc_Chained; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6523 = &D2GetSkillCalc; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6524 = &SKILLS_EvalDescCalcBytecode; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6525 = &SKILLS_UpdatePassiveSkillStats; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6526 = &SKILLS_UpdateAllPassiveSkills; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6527 = &SKILLS_RemoveSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6528 = &SKILL_RemoveSkillCallback; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6529 = &AllocSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6530 = &AddSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6531 = &SKILLS_AddOrRemoveItemSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6532 = &thunk_SKILLS_AddOrRemoveItemSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6533 = &SKILLS_HasEnoughManaForSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6534 = &SKILLS_HasRequiredWeaponOrQuantity; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6535 = &SKILLS_CheckItemChargesRemaining; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6536 = &SKILL_IsDelayExpired; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6537 = &SKILLS_CanUseSkill; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6538 = &SKILLS_SetSkillLevelBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6539 = &SKILL_AdjustSkillLevelBonus; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6540 = &SKILL_CalcMinDamage; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6541 = &SKILL_CalcMaxDamage; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6542 = &SKILL_GetPassiveElementCalc; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6543 = &STRUCT_FillSkillsList; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6392 = &TXT_Skills_GetLine; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6393 = &StoreLastSkillHit; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6394 = &GetSkillDescription; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6395 = &SKILL_GetMaxLevelForSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6396 = &SKILLS_GetManaCostMultiplier; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6397 = &MISSILE_GetBoltSpeed; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6398 = &TXT_Skills_GetSkillRange; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6399 = &GetSkilParam1; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6400 = &GetSkilParam2; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6401 = &GetSkilParam3; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6402 = &SKILLS_CalcSkillParam; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6403 = static_cast<int32_t (__fastcall *)(int32_t, int32_t)>(&GetSkillParam4); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6404 = &Unreferenced_006435c0; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6405 = &Unreferenced_006435d0; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6406 = &SKILLS_GetOrAllocStateStatList; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6407 = &GetTxtSkillParam5; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6408 = &TXT_Skills_GetPassiveState; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6409 = &SKILLS_Min; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6410 = &SKILLS_Max; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6411 = &SKILLS_RandomRange; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6412 = &SKILLS_GetMissileSpecialParam; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6413 = &SKILLS_GetUnitStatValue; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6414 = &GetSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6415 = &GetSkillMode; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6416 = &SKILLS_GetSkillsTxtField0x14; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6417 = &STRUCT_CreateSkillsList; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6418 = static_cast<D2SkillStrc * (__stdcall *)(D2SkillStrc *)>(&GetNext); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6419 = static_cast<D2SkillStrc * (__stdcall *)(D2SkillListStrc *)>(&GetFirstSkill); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6420 = static_cast<D2SkillStrc * (__fastcall *)(D2SkillListStrc *)>(&GetLeftSkill); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6421 = static_cast<D2SkillStrc * (__fastcall *)(D2SkillListStrc *)>(&GetRightSkill); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6422 = static_cast<void (__fastcall *)(D2SkillListStrc *, D2SkillStrc *)>(&SetCurrentSkill); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6423 = static_cast<D2SkillStrc * (__fastcall *)(D2SkillListStrc *)>(&GetCurrentSkill); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6424 = &GetSkillByIdAndOwner; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6425 = &SKILLS_GetSkillByEnum; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6426 = &SwapLightMap; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6427 = &SKILLS_GetUnitField0xa8_0x14; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6428 = &SKILLS_FreeSkillList; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6429 = static_cast<int32_t (__stdcall *)(D2SkillStrc *)>(&GetOwnerGUID); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6430 = &SKILLS_GetSkillData; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6431 = &SKILLS_SetCharges; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6432 = &SelectSkillLeft; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6433 = &SelectSkillRight; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6434 = static_cast<eD2Skills (__stdcall *)(D2SkillStrc *, char *, int32_t)>(&GetSkillId); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6435 = &GetSequenceId; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6436 = &SKILLS_GetWeaponByHand; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6437 = &SKILLS_CheckItemTypeRequirement; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6438 = &SKILLS_CheckWeaponRequirements; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6439 = &SKILLS_CheckRestriction; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6440 = &SKILLS_CheckStartMana; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6441 = &GetSkillsTxt; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6442 = &GetShrineBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6443 = &SKILL_GetLevelBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6444 = static_cast<int (__stdcall *)(D2UnitStrc *, D2SkillStrc *, BOOL)>(&GetSkillLevel); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6445 = &GetSkillBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6446 = &SetSkillMode; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6447 = &SKILL_GetMode; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6448 = &SKILLS_GetField0x10; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6449 = &SKILLS_SetField0x10; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6450 = &SKILLS_GetField0x14; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6451 = &SKILLS_SetField0x14; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6452 = &SKILLS_ClearFields0x10_0x14; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6453 = &SKILL_GetParam1; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6454 = &SKILL_GetParam2; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6455 = &SKILL_GetParam3; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6456 = &SKILL_GetParam4; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6457 = &SKILL_SetParam1; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6458 = &SKILL_SetParam2; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6459 = &SKILL_SetParam3; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6460 = &SKILL_SetParam4; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6461 = &SKILL_SetFlags; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6462 = &SKILL_GetFlags; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6463 = &UNIT_GetSkillBySkillId; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6464 = &TXT_Skills_GetReqLevel; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6465 = &SKILL_GetRequiredLevel; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6466 = &GetSkillLevelById; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6467 = &SkillCalculateIfWeCanSkillThisSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6468 = &SKILLS_CheckRequiredAttributes; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6469 = &SKILLS_CalcToHit; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6470 = &SKILLS_GetTotalSkillLevel; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6471 = &SKILLS_CalculateManaCost; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6472 = &SKILLS_GetValueByLevelBreakpoints; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6473 = &SKILLS_CalculateBaseDamageFromStats; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6474 = &SKILLS_ApplyElementalMasteryBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6475 = &SERVER_MinDamage; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6476 = &SERVER_MaxDamage; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6477 = &SKILLS_GetElementalLength; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6478 = &SKILLS_GetCharClassFromSkillId; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6479 = &SKILLS_GetCharClassFromSkillId_Validated; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6480 = &SKILL_GetQuantity; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6481 = &SKILL_SetQuantity; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6482 = &SKILLS_GetAnimModeIndex; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6483 = &SKILLS_ValidateAnimModeForMonster; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6484 = &SKILLS_GetStateTransformGfx; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6485 = &SKILLS_InitSkillSequence; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6486 = &SKILLS_GetSkillWeaponClass; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6487 = &SKILLS_CheckMonsterCorpseSelectable; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6488 = &D2CheckIfCorpseIsConsumable; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6489 = &SKILLS_IsCorpseValidForRevive; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6490 = &SKILLS_IsSelectableCorpse; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6491 = &SKILL_CanReviveMonster; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6492 = &SKILLS_IsSelectableCorpse2; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6493 = &SKILLS_IsSelectableCorpse3; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6494 = &SKILL_GetThrownWeaponBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6495 = &SKILLS_GetItemBonusDamage; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6496 = &SKILLS_HasLineOfSight; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6497 = &SKILLS_HasLineOfSightToUnit; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6498 = &SKILLS_CalculateManaCostShifted; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6499 = &SKILLS_CalculateDamageReduction; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6500 = &SKILLS_CalculateSynergyValue_Recursive; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6501 = &SKILLS_CalcDiminishingReturns; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6502 = &SKILLS_GetParam01WithDiminishing; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6503 = &SKILLS_GetParam23WithDiminishing; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6504 = &SKILLS_GetParam45WithDiminishing; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6505 = &SKILLS_IsCoordInTown; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6506 = &SKILL_FindTeleportPosition; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6507 = &SKILL_GetArrowModifierSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6508 = &SKILLS_CheckSkillFlagBit1; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6509 = &STATES_RemoveDisguiseStates; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6510 = &Unreferenced_006460b0; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6511 = &SKILLS_GetClassSkillByIndex; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6512 = &AmountOfSkillsByClassId; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6513 = &SKILL_CalcAttackFrames; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6514 = &SKILL_GetConcentrationDamageBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6515 = &SKILL_CalcKickDamage; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6516 = &SKILLDESC_EvalDescCalcValue; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6517 = &SKILLS_DescCalcCallback_Eval; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6518 = &SKILLS_EvalSkillDescCalc_CurrentLevel; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6519 = &SKILLS_EvalSkillDescCalc_Chained; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6520 = &D2GetSkillCalc; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6521 = &SKILLS_EvalDescCalcBytecode; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6522 = &SKILLS_UpdatePassiveSkillStats; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6523 = &SKILLS_UpdateAllPassiveSkills; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6524 = &SKILLS_RemoveSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6525 = &SKILL_RemoveSkillCallback; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6526 = &AllocSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6527 = &AddSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6528 = &SKILLS_AddOrRemoveItemSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6529 = &thunk_SKILLS_AddOrRemoveItemSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6530 = &SKILLS_HasEnoughManaForSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6531 = &SKILLS_HasRequiredWeaponOrQuantity; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6532 = &SKILLS_CheckItemChargesRemaining; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6533 = &SKILL_IsDelayExpired; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6534 = &SKILLS_CanUseSkill; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6535 = &SKILLS_SetSkillLevelBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6536 = &SKILL_AdjustSkillLevelBonus; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6537 = &SKILL_CalcMinDamage; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6538 = &SKILL_CalcMaxDamage; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6539 = &SKILL_GetPassiveElementCalc; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6540 = &STRUCT_FillSkillsList; }
 
-D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetLine", ::D2Common::Skills::d2lua_ov_6395, "pn");
-D2LUA_OV_CHECK("D2Common.Skills.StoreLastSkillHit", ::D2Common::Skills::d2lua_ov_6396, "vnwnn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillDescription", ::D2Common::Skills::d2lua_ov_6397, "pn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetMaxLevelForSkill", ::D2Common::Skills::d2lua_ov_6398, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetManaCostMultiplier", ::D2Common::Skills::d2lua_ov_6399, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.MISSILE_GetBoltSpeed", ::D2Common::Skills::d2lua_ov_6400, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetSkillRange", ::D2Common::Skills::d2lua_ov_6401, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam1", ::D2Common::Skills::d2lua_ov_6402, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6403, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6404, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6405, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6406, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6407, "n");
-D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6408, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6409, "pnwn");
-D2LUA_OV_CHECK("D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6410, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6411, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_Min", ::D2Common::Skills::d2lua_ov_6412, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_Max", ::D2Common::Skills::d2lua_ov_6413, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_RandomRange", ::D2Common::Skills::d2lua_ov_6414, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetMissileSpecialParam", ::D2Common::Skills::d2lua_ov_6415, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetUnitStatValue", ::D2Common::Skills::d2lua_ov_6416, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkill", ::D2Common::Skills::d2lua_ov_6417, "pwn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillMode", ::D2Common::Skills::d2lua_ov_6418, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillsTxtField0x14", ::D2Common::Skills::d2lua_ov_6419, "np");
-D2LUA_OV_CHECK("D2Common.Skills.STRUCT_CreateSkillsList", ::D2Common::Skills::d2lua_ov_6420, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.GetNext", ::D2Common::Skills::d2lua_ov_6421, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.GetFirstSkill", ::D2Common::Skills::d2lua_ov_6422, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.GetLeftSkill", ::D2Common::Skills::d2lua_ov_6423, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.GetRightSkill", ::D2Common::Skills::d2lua_ov_6424, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.SetCurrentSkill", ::D2Common::Skills::d2lua_ov_6425, "vpp");
-D2LUA_OV_CHECK("D2Common.Skills.GetCurrentSkill", ::D2Common::Skills::d2lua_ov_6426, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillByIdAndOwner", ::D2Common::Skills::d2lua_ov_6427, "pwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillByEnum", ::D2Common::Skills::d2lua_ov_6428, "pwn");
-D2LUA_OV_CHECK("D2Common.Skills.SwapLightMap", ::D2Common::Skills::d2lua_ov_6429, "pwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetUnitField0xa8_0x14", ::D2Common::Skills::d2lua_ov_6430, "pw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_FreeSkillList", ::D2Common::Skills::d2lua_ov_6431, "vw");
-D2LUA_OV_CHECK("D2Common.Skills.GetOwnerGUID", ::D2Common::Skills::d2lua_ov_6432, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillData", ::D2Common::Skills::d2lua_ov_6433, "nppppp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetCharges", ::D2Common::Skills::d2lua_ov_6434, "npn");
-D2LUA_OV_CHECK("D2Common.Skills.SelectSkillLeft", ::D2Common::Skills::d2lua_ov_6435, "vwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SelectSkillRight", ::D2Common::Skills::d2lua_ov_6436, "vwnn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillId", ::D2Common::Skills::d2lua_ov_6437, "nppn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSequenceId", ::D2Common::Skills::d2lua_ov_6438, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetWeaponByHand", ::D2Common::Skills::d2lua_ov_6439, "wnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckItemTypeRequirement", ::D2Common::Skills::d2lua_ov_6440, "nwwpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckWeaponRequirements", ::D2Common::Skills::d2lua_ov_6441, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckRestriction", ::D2Common::Skills::d2lua_ov_6442, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckStartMana", ::D2Common::Skills::d2lua_ov_6443, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillsTxt", ::D2Common::Skills::d2lua_ov_6444, "pp");
-D2LUA_OV_CHECK("D2Common.Skills.GetShrineBonus", ::D2Common::Skills::d2lua_ov_6445, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetLevelBonus", ::D2Common::Skills::d2lua_ov_6446, "npw");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillLevel", ::D2Common::Skills::d2lua_ov_6447, "nwpn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillBonus", ::D2Common::Skills::d2lua_ov_6448, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SetSkillMode", ::D2Common::Skills::d2lua_ov_6449, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetMode", ::D2Common::Skills::d2lua_ov_6450, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetField0x10", ::D2Common::Skills::d2lua_ov_6451, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetField0x10", ::D2Common::Skills::d2lua_ov_6452, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetField0x14", ::D2Common::Skills::d2lua_ov_6453, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetField0x14", ::D2Common::Skills::d2lua_ov_6454, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_ClearFields0x10_0x14", ::D2Common::Skills::d2lua_ov_6455, "vp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam1", ::D2Common::Skills::d2lua_ov_6456, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam2", ::D2Common::Skills::d2lua_ov_6457, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam3", ::D2Common::Skills::d2lua_ov_6458, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam4", ::D2Common::Skills::d2lua_ov_6459, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam1", ::D2Common::Skills::d2lua_ov_6460, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam2", ::D2Common::Skills::d2lua_ov_6461, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam3", ::D2Common::Skills::d2lua_ov_6462, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam4", ::D2Common::Skills::d2lua_ov_6463, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetFlags", ::D2Common::Skills::d2lua_ov_6464, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetFlags", ::D2Common::Skills::d2lua_ov_6465, "np");
-D2LUA_OV_CHECK("D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6466, "npw");
-D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetReqLevel", ::D2Common::Skills::d2lua_ov_6467, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetRequiredLevel", ::D2Common::Skills::d2lua_ov_6468, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillLevelById", ::D2Common::Skills::d2lua_ov_6469, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SkillCalculateIfWeCanSkillThisSkill", ::D2Common::Skills::d2lua_ov_6470, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckRequiredAttributes", ::D2Common::Skills::d2lua_ov_6471, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcToHit", ::D2Common::Skills::d2lua_ov_6472, "nwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetTotalSkillLevel", ::D2Common::Skills::d2lua_ov_6473, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateManaCost", ::D2Common::Skills::d2lua_ov_6474, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetValueByLevelBreakpoints", ::D2Common::Skills::d2lua_ov_6475, "nnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateBaseDamageFromStats", ::D2Common::Skills::d2lua_ov_6476, "nnw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_ApplyElementalMasteryBonus", ::D2Common::Skills::d2lua_ov_6477, "nnnw");
-D2LUA_OV_CHECK("D2Common.Skills.SERVER_MinDamage", ::D2Common::Skills::d2lua_ov_6478, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SERVER_MaxDamage", ::D2Common::Skills::d2lua_ov_6479, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetElementalLength", ::D2Common::Skills::d2lua_ov_6480, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetCharClassFromSkillId", ::D2Common::Skills::d2lua_ov_6481, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetCharClassFromSkillId_Validated", ::D2Common::Skills::d2lua_ov_6482, "nnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetQuantity", ::D2Common::Skills::d2lua_ov_6483, "np");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetQuantity", ::D2Common::Skills::d2lua_ov_6484, "vpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetAnimModeIndex", ::D2Common::Skills::d2lua_ov_6485, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_ValidateAnimModeForMonster", ::D2Common::Skills::d2lua_ov_6486, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetStateTransformGfx", ::D2Common::Skills::d2lua_ov_6487, "vwppppn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_InitSkillSequence", ::D2Common::Skills::d2lua_ov_6488, "vwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillWeaponClass", ::D2Common::Skills::d2lua_ov_6489, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckMonsterCorpseSelectable", ::D2Common::Skills::d2lua_ov_6490, "nnw");
-D2LUA_OV_CHECK("D2Common.Skills.D2CheckIfCorpseIsConsumable", ::D2Common::Skills::d2lua_ov_6491, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsCorpseValidForRevive", ::D2Common::Skills::d2lua_ov_6492, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsSelectableCorpse", ::D2Common::Skills::d2lua_ov_6493, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_CanReviveMonster", ::D2Common::Skills::d2lua_ov_6494, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsSelectableCorpse2", ::D2Common::Skills::d2lua_ov_6495, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsSelectableCorpse3", ::D2Common::Skills::d2lua_ov_6496, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetThrownWeaponBonus", ::D2Common::Skills::d2lua_ov_6497, "nwwpnw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetItemBonusDamage", ::D2Common::Skills::d2lua_ov_6498, "nwwpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasLineOfSight", ::D2Common::Skills::d2lua_ov_6499, "nnnnnpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasLineOfSightToUnit", ::D2Common::Skills::d2lua_ov_6500, "nnnwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateManaCostShifted", ::D2Common::Skills::d2lua_ov_6501, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateDamageReduction", ::D2Common::Skills::d2lua_ov_6502, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateSynergyValue_Recursive", ::D2Common::Skills::d2lua_ov_6503, "nnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcDiminishingReturns", ::D2Common::Skills::d2lua_ov_6504, "nnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetParam01WithDiminishing", ::D2Common::Skills::d2lua_ov_6505, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetParam23WithDiminishing", ::D2Common::Skills::d2lua_ov_6506, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetParam45WithDiminishing", ::D2Common::Skills::d2lua_ov_6507, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsCoordInTown", ::D2Common::Skills::d2lua_ov_6508, "nnnw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_FindTeleportPosition", ::D2Common::Skills::d2lua_ov_6509, "nwwpp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetArrowModifierSkill", ::D2Common::Skills::d2lua_ov_6510, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckSkillFlagBit1", ::D2Common::Skills::d2lua_ov_6511, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.STATES_RemoveDisguiseStates", ::D2Common::Skills::d2lua_ov_6512, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006460b0", ::D2Common::Skills::d2lua_ov_6513, "vnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetClassSkillByIndex", ::D2Common::Skills::d2lua_ov_6514, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.AmountOfSkillsByClassId", ::D2Common::Skills::d2lua_ov_6515, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcAttackFrames", ::D2Common::Skills::d2lua_ov_6516, "nw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetConcentrationDamageBonus", ::D2Common::Skills::d2lua_ov_6517, "nwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcKickDamage", ::D2Common::Skills::d2lua_ov_6518, "vwppp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLDESC_EvalDescCalcValue", ::D2Common::Skills::d2lua_ov_6519, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_DescCalcCallback_Eval", ::D2Common::Skills::d2lua_ov_6520, "nnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_EvalSkillDescCalc_CurrentLevel", ::D2Common::Skills::d2lua_ov_6521, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_EvalSkillDescCalc_Chained", ::D2Common::Skills::d2lua_ov_6522, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Skills.D2GetSkillCalc", ::D2Common::Skills::d2lua_ov_6523, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_EvalDescCalcBytecode", ::D2Common::Skills::d2lua_ov_6524, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_UpdatePassiveSkillStats", ::D2Common::Skills::d2lua_ov_6525, "vwn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_UpdateAllPassiveSkills", ::D2Common::Skills::d2lua_ov_6526, "vw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_RemoveSkill", ::D2Common::Skills::d2lua_ov_6527, "vwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_RemoveSkillCallback", ::D2Common::Skills::d2lua_ov_6528, "vwnpn");
-D2LUA_OV_CHECK("D2Common.Skills.AllocSkill", ::D2Common::Skills::d2lua_ov_6529, "pwn");
-D2LUA_OV_CHECK("D2Common.Skills.AddSkill", ::D2Common::Skills::d2lua_ov_6530, "vwnnnpn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6531, "vwnnnnn");
-D2LUA_OV_CHECK("D2Common.Skills.thunk_SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6532, "vwnnnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasEnoughManaForSkill", ::D2Common::Skills::d2lua_ov_6533, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasRequiredWeaponOrQuantity", ::D2Common::Skills::d2lua_ov_6534, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckItemChargesRemaining", ::D2Common::Skills::d2lua_ov_6535, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_IsDelayExpired", ::D2Common::Skills::d2lua_ov_6536, "npw");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CanUseSkill", ::D2Common::Skills::d2lua_ov_6537, "nwp");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6538, "vwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_AdjustSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6539, "vwnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcMinDamage", ::D2Common::Skills::d2lua_ov_6540, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcMaxDamage", ::D2Common::Skills::d2lua_ov_6541, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetPassiveElementCalc", ::D2Common::Skills::d2lua_ov_6542, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Skills.STRUCT_FillSkillsList", ::D2Common::Skills::d2lua_ov_6543, "vw");
+D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetLine", ::D2Common::Skills::d2lua_ov_6392, "pn");
+D2LUA_OV_CHECK("D2Common.Skills.StoreLastSkillHit", ::D2Common::Skills::d2lua_ov_6393, "vnwnn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillDescription", ::D2Common::Skills::d2lua_ov_6394, "pn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetMaxLevelForSkill", ::D2Common::Skills::d2lua_ov_6395, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetManaCostMultiplier", ::D2Common::Skills::d2lua_ov_6396, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.MISSILE_GetBoltSpeed", ::D2Common::Skills::d2lua_ov_6397, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetSkillRange", ::D2Common::Skills::d2lua_ov_6398, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam1", ::D2Common::Skills::d2lua_ov_6399, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6400, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6401, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6402, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6403, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6404, "n");
+D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6405, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6406, "pnwn");
+D2LUA_OV_CHECK("D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6407, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6408, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_Min", ::D2Common::Skills::d2lua_ov_6409, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_Max", ::D2Common::Skills::d2lua_ov_6410, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_RandomRange", ::D2Common::Skills::d2lua_ov_6411, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetMissileSpecialParam", ::D2Common::Skills::d2lua_ov_6412, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetUnitStatValue", ::D2Common::Skills::d2lua_ov_6413, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkill", ::D2Common::Skills::d2lua_ov_6414, "pwn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillMode", ::D2Common::Skills::d2lua_ov_6415, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillsTxtField0x14", ::D2Common::Skills::d2lua_ov_6416, "np");
+D2LUA_OV_CHECK("D2Common.Skills.STRUCT_CreateSkillsList", ::D2Common::Skills::d2lua_ov_6417, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.GetNext", ::D2Common::Skills::d2lua_ov_6418, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.GetFirstSkill", ::D2Common::Skills::d2lua_ov_6419, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.GetLeftSkill", ::D2Common::Skills::d2lua_ov_6420, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.GetRightSkill", ::D2Common::Skills::d2lua_ov_6421, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.SetCurrentSkill", ::D2Common::Skills::d2lua_ov_6422, "vpp");
+D2LUA_OV_CHECK("D2Common.Skills.GetCurrentSkill", ::D2Common::Skills::d2lua_ov_6423, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillByIdAndOwner", ::D2Common::Skills::d2lua_ov_6424, "pwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillByEnum", ::D2Common::Skills::d2lua_ov_6425, "pwn");
+D2LUA_OV_CHECK("D2Common.Skills.SwapLightMap", ::D2Common::Skills::d2lua_ov_6426, "pwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetUnitField0xa8_0x14", ::D2Common::Skills::d2lua_ov_6427, "pw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_FreeSkillList", ::D2Common::Skills::d2lua_ov_6428, "vw");
+D2LUA_OV_CHECK("D2Common.Skills.GetOwnerGUID", ::D2Common::Skills::d2lua_ov_6429, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillData", ::D2Common::Skills::d2lua_ov_6430, "nppppp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetCharges", ::D2Common::Skills::d2lua_ov_6431, "npn");
+D2LUA_OV_CHECK("D2Common.Skills.SelectSkillLeft", ::D2Common::Skills::d2lua_ov_6432, "vwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SelectSkillRight", ::D2Common::Skills::d2lua_ov_6433, "vwnn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillId", ::D2Common::Skills::d2lua_ov_6434, "nppn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSequenceId", ::D2Common::Skills::d2lua_ov_6435, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetWeaponByHand", ::D2Common::Skills::d2lua_ov_6436, "wnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckItemTypeRequirement", ::D2Common::Skills::d2lua_ov_6437, "nwwpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckWeaponRequirements", ::D2Common::Skills::d2lua_ov_6438, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckRestriction", ::D2Common::Skills::d2lua_ov_6439, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckStartMana", ::D2Common::Skills::d2lua_ov_6440, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillsTxt", ::D2Common::Skills::d2lua_ov_6441, "pp");
+D2LUA_OV_CHECK("D2Common.Skills.GetShrineBonus", ::D2Common::Skills::d2lua_ov_6442, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetLevelBonus", ::D2Common::Skills::d2lua_ov_6443, "npw");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillLevel", ::D2Common::Skills::d2lua_ov_6444, "nwpn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillBonus", ::D2Common::Skills::d2lua_ov_6445, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SetSkillMode", ::D2Common::Skills::d2lua_ov_6446, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetMode", ::D2Common::Skills::d2lua_ov_6447, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetField0x10", ::D2Common::Skills::d2lua_ov_6448, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetField0x10", ::D2Common::Skills::d2lua_ov_6449, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetField0x14", ::D2Common::Skills::d2lua_ov_6450, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetField0x14", ::D2Common::Skills::d2lua_ov_6451, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_ClearFields0x10_0x14", ::D2Common::Skills::d2lua_ov_6452, "vp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam1", ::D2Common::Skills::d2lua_ov_6453, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam2", ::D2Common::Skills::d2lua_ov_6454, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam3", ::D2Common::Skills::d2lua_ov_6455, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetParam4", ::D2Common::Skills::d2lua_ov_6456, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam1", ::D2Common::Skills::d2lua_ov_6457, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam2", ::D2Common::Skills::d2lua_ov_6458, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam3", ::D2Common::Skills::d2lua_ov_6459, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetParam4", ::D2Common::Skills::d2lua_ov_6460, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetFlags", ::D2Common::Skills::d2lua_ov_6461, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetFlags", ::D2Common::Skills::d2lua_ov_6462, "np");
+D2LUA_OV_CHECK("D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6463, "npw");
+D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetReqLevel", ::D2Common::Skills::d2lua_ov_6464, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetRequiredLevel", ::D2Common::Skills::d2lua_ov_6465, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillLevelById", ::D2Common::Skills::d2lua_ov_6466, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SkillCalculateIfWeCanSkillThisSkill", ::D2Common::Skills::d2lua_ov_6467, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckRequiredAttributes", ::D2Common::Skills::d2lua_ov_6468, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcToHit", ::D2Common::Skills::d2lua_ov_6469, "nwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetTotalSkillLevel", ::D2Common::Skills::d2lua_ov_6470, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateManaCost", ::D2Common::Skills::d2lua_ov_6471, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetValueByLevelBreakpoints", ::D2Common::Skills::d2lua_ov_6472, "nnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateBaseDamageFromStats", ::D2Common::Skills::d2lua_ov_6473, "nnw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_ApplyElementalMasteryBonus", ::D2Common::Skills::d2lua_ov_6474, "nnnw");
+D2LUA_OV_CHECK("D2Common.Skills.SERVER_MinDamage", ::D2Common::Skills::d2lua_ov_6475, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SERVER_MaxDamage", ::D2Common::Skills::d2lua_ov_6476, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetElementalLength", ::D2Common::Skills::d2lua_ov_6477, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetCharClassFromSkillId", ::D2Common::Skills::d2lua_ov_6478, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetCharClassFromSkillId_Validated", ::D2Common::Skills::d2lua_ov_6479, "nnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetQuantity", ::D2Common::Skills::d2lua_ov_6480, "np");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_SetQuantity", ::D2Common::Skills::d2lua_ov_6481, "vpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetAnimModeIndex", ::D2Common::Skills::d2lua_ov_6482, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_ValidateAnimModeForMonster", ::D2Common::Skills::d2lua_ov_6483, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetStateTransformGfx", ::D2Common::Skills::d2lua_ov_6484, "vwppppn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_InitSkillSequence", ::D2Common::Skills::d2lua_ov_6485, "vwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetSkillWeaponClass", ::D2Common::Skills::d2lua_ov_6486, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckMonsterCorpseSelectable", ::D2Common::Skills::d2lua_ov_6487, "nnw");
+D2LUA_OV_CHECK("D2Common.Skills.D2CheckIfCorpseIsConsumable", ::D2Common::Skills::d2lua_ov_6488, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsCorpseValidForRevive", ::D2Common::Skills::d2lua_ov_6489, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsSelectableCorpse", ::D2Common::Skills::d2lua_ov_6490, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_CanReviveMonster", ::D2Common::Skills::d2lua_ov_6491, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsSelectableCorpse2", ::D2Common::Skills::d2lua_ov_6492, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsSelectableCorpse3", ::D2Common::Skills::d2lua_ov_6493, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetThrownWeaponBonus", ::D2Common::Skills::d2lua_ov_6494, "nwwpnw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetItemBonusDamage", ::D2Common::Skills::d2lua_ov_6495, "nwwpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasLineOfSight", ::D2Common::Skills::d2lua_ov_6496, "nnnnnpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasLineOfSightToUnit", ::D2Common::Skills::d2lua_ov_6497, "nnnwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateManaCostShifted", ::D2Common::Skills::d2lua_ov_6498, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateDamageReduction", ::D2Common::Skills::d2lua_ov_6499, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalculateSynergyValue_Recursive", ::D2Common::Skills::d2lua_ov_6500, "nnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcDiminishingReturns", ::D2Common::Skills::d2lua_ov_6501, "nnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetParam01WithDiminishing", ::D2Common::Skills::d2lua_ov_6502, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetParam23WithDiminishing", ::D2Common::Skills::d2lua_ov_6503, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetParam45WithDiminishing", ::D2Common::Skills::d2lua_ov_6504, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_IsCoordInTown", ::D2Common::Skills::d2lua_ov_6505, "nnnw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_FindTeleportPosition", ::D2Common::Skills::d2lua_ov_6506, "nwwpp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetArrowModifierSkill", ::D2Common::Skills::d2lua_ov_6507, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckSkillFlagBit1", ::D2Common::Skills::d2lua_ov_6508, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.STATES_RemoveDisguiseStates", ::D2Common::Skills::d2lua_ov_6509, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006460b0", ::D2Common::Skills::d2lua_ov_6510, "vnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetClassSkillByIndex", ::D2Common::Skills::d2lua_ov_6511, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.AmountOfSkillsByClassId", ::D2Common::Skills::d2lua_ov_6512, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcAttackFrames", ::D2Common::Skills::d2lua_ov_6513, "nw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetConcentrationDamageBonus", ::D2Common::Skills::d2lua_ov_6514, "nwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcKickDamage", ::D2Common::Skills::d2lua_ov_6515, "vwppp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLDESC_EvalDescCalcValue", ::D2Common::Skills::d2lua_ov_6516, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_DescCalcCallback_Eval", ::D2Common::Skills::d2lua_ov_6517, "nnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_EvalSkillDescCalc_CurrentLevel", ::D2Common::Skills::d2lua_ov_6518, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_EvalSkillDescCalc_Chained", ::D2Common::Skills::d2lua_ov_6519, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Skills.D2GetSkillCalc", ::D2Common::Skills::d2lua_ov_6520, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_EvalDescCalcBytecode", ::D2Common::Skills::d2lua_ov_6521, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_UpdatePassiveSkillStats", ::D2Common::Skills::d2lua_ov_6522, "vwn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_UpdateAllPassiveSkills", ::D2Common::Skills::d2lua_ov_6523, "vw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_RemoveSkill", ::D2Common::Skills::d2lua_ov_6524, "vwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_RemoveSkillCallback", ::D2Common::Skills::d2lua_ov_6525, "vwnpn");
+D2LUA_OV_CHECK("D2Common.Skills.AllocSkill", ::D2Common::Skills::d2lua_ov_6526, "pwn");
+D2LUA_OV_CHECK("D2Common.Skills.AddSkill", ::D2Common::Skills::d2lua_ov_6527, "vwnnnpn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6528, "vwnnnnn");
+D2LUA_OV_CHECK("D2Common.Skills.thunk_SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6529, "vwnnnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasEnoughManaForSkill", ::D2Common::Skills::d2lua_ov_6530, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_HasRequiredWeaponOrQuantity", ::D2Common::Skills::d2lua_ov_6531, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CheckItemChargesRemaining", ::D2Common::Skills::d2lua_ov_6532, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_IsDelayExpired", ::D2Common::Skills::d2lua_ov_6533, "npw");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CanUseSkill", ::D2Common::Skills::d2lua_ov_6534, "nwp");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_SetSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6535, "vwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_AdjustSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6536, "vwnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcMinDamage", ::D2Common::Skills::d2lua_ov_6537, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_CalcMaxDamage", ::D2Common::Skills::d2lua_ov_6538, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILL_GetPassiveElementCalc", ::D2Common::Skills::d2lua_ov_6539, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Skills.STRUCT_FillSkillsList", ::D2Common::Skills::d2lua_ov_6540, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6395, "D2Common.Skills.TXT_Skills_GetLine", ::D2Common::Skills::d2lua_ov_6395, 6, "pn", "D2SkillsTxt"),
-    D2LUA_OV(6396, "D2Common.Skills.StoreLastSkillHit", ::D2Common::Skills::d2lua_ov_6396, 6, "vnwnn", "D2UnitStrc"),
-    D2LUA_OV(6397, "D2Common.Skills.GetSkillDescription", ::D2Common::Skills::d2lua_ov_6397, 6, "pn", "D2SkillDescTxt"),
-    D2LUA_OV(6398, "D2Common.Skills.SKILL_GetMaxLevelForSkill", ::D2Common::Skills::d2lua_ov_6398, 6, "nn", ""),
-    D2LUA_OV(6399, "D2Common.Skills.SKILLS_GetManaCostMultiplier", ::D2Common::Skills::d2lua_ov_6399, 6, "nn", ""),
-    D2LUA_OV(6400, "D2Common.Skills.MISSILE_GetBoltSpeed", ::D2Common::Skills::d2lua_ov_6400, 6, "nnn", ""),
-    D2LUA_OV(6401, "D2Common.Skills.TXT_Skills_GetSkillRange", ::D2Common::Skills::d2lua_ov_6401, 6, "nnn", ""),
-    D2LUA_OV(6402, "D2Common.Skills.GetSkilParam1", ::D2Common::Skills::d2lua_ov_6402, 6, "nn", ""),
-    D2LUA_OV(6403, "D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6403, 6, "nn", ""),
-    D2LUA_OV(6404, "D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6404, 6, "nn", ""),
-    D2LUA_OV(6405, "D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6405, 6, "nnn", ""),
-    D2LUA_OV(6406, "D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6406, 6, "nnn", ""),
-    D2LUA_OV(6407, "D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6407, 6, "n", ""),
-    D2LUA_OV(6408, "D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6408, 6, "nn", ""),
-    D2LUA_OV(6409, "D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6409, 6, "pnwn", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6410, "D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6410, 6, "nn", ""),
-    D2LUA_OV(6411, "D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6411, 6, "nn", ""),
-    D2LUA_OV(6412, "D2Common.Skills.SKILLS_Min", ::D2Common::Skills::d2lua_ov_6412, 6, "nnnnp", "void"),
-    D2LUA_OV(6413, "D2Common.Skills.SKILLS_Max", ::D2Common::Skills::d2lua_ov_6413, 6, "nnnnp", "void"),
-    D2LUA_OV(6414, "D2Common.Skills.SKILLS_RandomRange", ::D2Common::Skills::d2lua_ov_6414, 6, "nnnnp", "D2SkillCalcContextStrc"),
-    D2LUA_OV(6415, "D2Common.Skills.SKILLS_GetMissileSpecialParam", ::D2Common::Skills::d2lua_ov_6415, 6, "nnnnp", "D2SkillCalcContextStrc"),
-    D2LUA_OV(6416, "D2Common.Skills.SKILLS_GetUnitStatValue", ::D2Common::Skills::d2lua_ov_6416, 6, "nnnnp", "D2UnitStrc"),
-    D2LUA_OV(6417, "D2Common.Skills.GetSkill", ::D2Common::Skills::d2lua_ov_6417, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6418, "D2Common.Skills.GetSkillMode", ::D2Common::Skills::d2lua_ov_6418, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6419, "D2Common.Skills.SKILLS_GetSkillsTxtField0x14", ::D2Common::Skills::d2lua_ov_6419, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6420, "D2Common.Skills.STRUCT_CreateSkillsList", ::D2Common::Skills::d2lua_ov_6420, 6, "pp", "D2SkillListStrc|D2PoolManagerStrc"),
-    D2LUA_OV(6421, "D2Common.Skills.GetNext", ::D2Common::Skills::d2lua_ov_6421, 6, "pp", "D2SkillStrc|D2SkillStrc"),
-    D2LUA_OV(6422, "D2Common.Skills.GetFirstSkill", ::D2Common::Skills::d2lua_ov_6422, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
-    D2LUA_OV(6423, "D2Common.Skills.GetLeftSkill", ::D2Common::Skills::d2lua_ov_6423, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
-    D2LUA_OV(6424, "D2Common.Skills.GetRightSkill", ::D2Common::Skills::d2lua_ov_6424, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
-    D2LUA_OV(6425, "D2Common.Skills.SetCurrentSkill", ::D2Common::Skills::d2lua_ov_6425, 6, "vpp", "D2SkillListStrc|D2SkillStrc"),
-    D2LUA_OV(6426, "D2Common.Skills.GetCurrentSkill", ::D2Common::Skills::d2lua_ov_6426, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
-    D2LUA_OV(6427, "D2Common.Skills.GetSkillByIdAndOwner", ::D2Common::Skills::d2lua_ov_6427, 6, "pwnn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6428, "D2Common.Skills.SKILLS_GetSkillByEnum", ::D2Common::Skills::d2lua_ov_6428, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6429, "D2Common.Skills.SwapLightMap", ::D2Common::Skills::d2lua_ov_6429, 6, "pwp", "D2LightMapStrc|D2UnitStrc|D2LightMapStrc"),
-    D2LUA_OV(6430, "D2Common.Skills.SKILLS_GetUnitField0xa8_0x14", ::D2Common::Skills::d2lua_ov_6430, 6, "pw", "D2LightMapStrc|D2UnitStrc"),
-    D2LUA_OV(6431, "D2Common.Skills.SKILLS_FreeSkillList", ::D2Common::Skills::d2lua_ov_6431, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6432, "D2Common.Skills.GetOwnerGUID", ::D2Common::Skills::d2lua_ov_6432, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6433, "D2Common.Skills.SKILLS_GetSkillData", ::D2Common::Skills::d2lua_ov_6433, 6, "nppppp", "D2SkillStrc|int32_t|eD2Skills|int32_t|int32_t"),
-    D2LUA_OV(6434, "D2Common.Skills.SKILLS_SetCharges", ::D2Common::Skills::d2lua_ov_6434, 6, "npn", "D2SkillStrc"),
-    D2LUA_OV(6435, "D2Common.Skills.SelectSkillLeft", ::D2Common::Skills::d2lua_ov_6435, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6436, "D2Common.Skills.SelectSkillRight", ::D2Common::Skills::d2lua_ov_6436, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6437, "D2Common.Skills.GetSkillId", ::D2Common::Skills::d2lua_ov_6437, 6, "nppn", "D2SkillStrc|char"),
-    D2LUA_OV(6438, "D2Common.Skills.GetSequenceId", ::D2Common::Skills::d2lua_ov_6438, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6439, "D2Common.Skills.SKILLS_GetWeaponByHand", ::D2Common::Skills::d2lua_ov_6439, 6, "wnp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(6440, "D2Common.Skills.SKILLS_CheckItemTypeRequirement", ::D2Common::Skills::d2lua_ov_6440, 6, "nwwpn", "D2UnitStrc|D2UnitStrc|short"),
-    D2LUA_OV(6441, "D2Common.Skills.SKILLS_CheckWeaponRequirements", ::D2Common::Skills::d2lua_ov_6441, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6442, "D2Common.Skills.SKILLS_CheckRestriction", ::D2Common::Skills::d2lua_ov_6442, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6443, "D2Common.Skills.SKILLS_CheckStartMana", ::D2Common::Skills::d2lua_ov_6443, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6444, "D2Common.Skills.GetSkillsTxt", ::D2Common::Skills::d2lua_ov_6444, 6, "pp", "D2SkillsTxt|D2SkillStrc"),
-    D2LUA_OV(6445, "D2Common.Skills.GetShrineBonus", ::D2Common::Skills::d2lua_ov_6445, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6446, "D2Common.Skills.SKILL_GetLevelBonus", ::D2Common::Skills::d2lua_ov_6446, 6, "npw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6447, "D2Common.Skills.GetSkillLevel", ::D2Common::Skills::d2lua_ov_6447, 6, "nwpn", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6448, "D2Common.Skills.GetSkillBonus", ::D2Common::Skills::d2lua_ov_6448, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6449, "D2Common.Skills.SetSkillMode", ::D2Common::Skills::d2lua_ov_6449, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6450, "D2Common.Skills.SKILL_GetMode", ::D2Common::Skills::d2lua_ov_6450, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6451, "D2Common.Skills.SKILLS_GetField0x10", ::D2Common::Skills::d2lua_ov_6451, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6452, "D2Common.Skills.SKILLS_SetField0x10", ::D2Common::Skills::d2lua_ov_6452, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6453, "D2Common.Skills.SKILLS_GetField0x14", ::D2Common::Skills::d2lua_ov_6453, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6454, "D2Common.Skills.SKILLS_SetField0x14", ::D2Common::Skills::d2lua_ov_6454, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6455, "D2Common.Skills.SKILLS_ClearFields0x10_0x14", ::D2Common::Skills::d2lua_ov_6455, 6, "vp", "D2SkillStrc"),
-    D2LUA_OV(6456, "D2Common.Skills.SKILL_GetParam1", ::D2Common::Skills::d2lua_ov_6456, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6457, "D2Common.Skills.SKILL_GetParam2", ::D2Common::Skills::d2lua_ov_6457, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6458, "D2Common.Skills.SKILL_GetParam3", ::D2Common::Skills::d2lua_ov_6458, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6459, "D2Common.Skills.SKILL_GetParam4", ::D2Common::Skills::d2lua_ov_6459, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6460, "D2Common.Skills.SKILL_SetParam1", ::D2Common::Skills::d2lua_ov_6460, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6461, "D2Common.Skills.SKILL_SetParam2", ::D2Common::Skills::d2lua_ov_6461, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6462, "D2Common.Skills.SKILL_SetParam3", ::D2Common::Skills::d2lua_ov_6462, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6463, "D2Common.Skills.SKILL_SetParam4", ::D2Common::Skills::d2lua_ov_6463, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6464, "D2Common.Skills.SKILL_SetFlags", ::D2Common::Skills::d2lua_ov_6464, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6465, "D2Common.Skills.SKILL_GetFlags", ::D2Common::Skills::d2lua_ov_6465, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6466, "D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6466, 6, "npw", "D2SkillsTxt|D2UnitStrc"),
-    D2LUA_OV(6467, "D2Common.Skills.TXT_Skills_GetReqLevel", ::D2Common::Skills::d2lua_ov_6467, 6, "nn", ""),
-    D2LUA_OV(6468, "D2Common.Skills.SKILL_GetRequiredLevel", ::D2Common::Skills::d2lua_ov_6468, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6469, "D2Common.Skills.GetSkillLevelById", ::D2Common::Skills::d2lua_ov_6469, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6470, "D2Common.Skills.SkillCalculateIfWeCanSkillThisSkill", ::D2Common::Skills::d2lua_ov_6470, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6471, "D2Common.Skills.SKILLS_CheckRequiredAttributes", ::D2Common::Skills::d2lua_ov_6471, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6472, "D2Common.Skills.SKILLS_CalcToHit", ::D2Common::Skills::d2lua_ov_6472, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6473, "D2Common.Skills.SKILLS_GetTotalSkillLevel", ::D2Common::Skills::d2lua_ov_6473, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6474, "D2Common.Skills.SKILLS_CalculateManaCost", ::D2Common::Skills::d2lua_ov_6474, 6, "nnn", ""),
-    D2LUA_OV(6475, "D2Common.Skills.SKILLS_GetValueByLevelBreakpoints", ::D2Common::Skills::d2lua_ov_6475, 6, "nnp", "int"),
-    D2LUA_OV(6476, "D2Common.Skills.SKILLS_CalculateBaseDamageFromStats", ::D2Common::Skills::d2lua_ov_6476, 6, "nnw", "D2UnitStrc"),
-    D2LUA_OV(6477, "D2Common.Skills.SKILLS_ApplyElementalMasteryBonus", ::D2Common::Skills::d2lua_ov_6477, 6, "nnnw", "D2UnitStrc"),
-    D2LUA_OV(6478, "D2Common.Skills.SERVER_MinDamage", ::D2Common::Skills::d2lua_ov_6478, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6479, "D2Common.Skills.SERVER_MaxDamage", ::D2Common::Skills::d2lua_ov_6479, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6480, "D2Common.Skills.SKILLS_GetElementalLength", ::D2Common::Skills::d2lua_ov_6480, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6481, "D2Common.Skills.SKILLS_GetCharClassFromSkillId", ::D2Common::Skills::d2lua_ov_6481, 6, "nn", ""),
-    D2LUA_OV(6482, "D2Common.Skills.SKILLS_GetCharClassFromSkillId_Validated", ::D2Common::Skills::d2lua_ov_6482, 6, "nnp", "int"),
-    D2LUA_OV(6483, "D2Common.Skills.SKILL_GetQuantity", ::D2Common::Skills::d2lua_ov_6483, 6, "np", "D2SkillStrc"),
-    D2LUA_OV(6484, "D2Common.Skills.SKILL_SetQuantity", ::D2Common::Skills::d2lua_ov_6484, 6, "vpn", "D2SkillStrc"),
-    D2LUA_OV(6485, "D2Common.Skills.SKILLS_GetAnimModeIndex", ::D2Common::Skills::d2lua_ov_6485, 6, "nnn", ""),
-    D2LUA_OV(6486, "D2Common.Skills.SKILLS_ValidateAnimModeForMonster", ::D2Common::Skills::d2lua_ov_6486, 6, "nnn", ""),
-    D2LUA_OV(6487, "D2Common.Skills.SKILLS_GetStateTransformGfx", ::D2Common::Skills::d2lua_ov_6487, 6, "vwppppn", "D2UnitStrc|eD2UnitType|int|int|char"),
-    D2LUA_OV(6488, "D2Common.Skills.SKILLS_InitSkillSequence", ::D2Common::Skills::d2lua_ov_6488, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6489, "D2Common.Skills.SKILLS_GetSkillWeaponClass", ::D2Common::Skills::d2lua_ov_6489, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6490, "D2Common.Skills.SKILLS_CheckMonsterCorpseSelectable", ::D2Common::Skills::d2lua_ov_6490, 6, "nnw", "D2UnitStrc"),
-    D2LUA_OV(6491, "D2Common.Skills.D2CheckIfCorpseIsConsumable", ::D2Common::Skills::d2lua_ov_6491, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6492, "D2Common.Skills.SKILLS_IsCorpseValidForRevive", ::D2Common::Skills::d2lua_ov_6492, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6493, "D2Common.Skills.SKILLS_IsSelectableCorpse", ::D2Common::Skills::d2lua_ov_6493, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6494, "D2Common.Skills.SKILL_CanReviveMonster", ::D2Common::Skills::d2lua_ov_6494, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6495, "D2Common.Skills.SKILLS_IsSelectableCorpse2", ::D2Common::Skills::d2lua_ov_6495, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6496, "D2Common.Skills.SKILLS_IsSelectableCorpse3", ::D2Common::Skills::d2lua_ov_6496, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6497, "D2Common.Skills.SKILL_GetThrownWeaponBonus", ::D2Common::Skills::d2lua_ov_6497, 6, "nwwpnw", "D2UnitStrc|D2UnitStrc|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6498, "D2Common.Skills.SKILLS_GetItemBonusDamage", ::D2Common::Skills::d2lua_ov_6498, 6, "nwwpn", "D2UnitStrc|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6499, "D2Common.Skills.SKILLS_HasLineOfSight", ::D2Common::Skills::d2lua_ov_6499, 6, "nnnnnpn", "D2RoomStrc"),
-    D2LUA_OV(6500, "D2Common.Skills.SKILLS_HasLineOfSightToUnit", ::D2Common::Skills::d2lua_ov_6500, 6, "nnnwn", "D2UnitStrc"),
-    D2LUA_OV(6501, "D2Common.Skills.SKILLS_CalculateManaCostShifted", ::D2Common::Skills::d2lua_ov_6501, 6, "nnn", ""),
-    D2LUA_OV(6502, "D2Common.Skills.SKILLS_CalculateDamageReduction", ::D2Common::Skills::d2lua_ov_6502, 6, "nn", ""),
-    D2LUA_OV(6503, "D2Common.Skills.SKILLS_CalculateSynergyValue_Recursive", ::D2Common::Skills::d2lua_ov_6503, 6, "nnnn", ""),
-    D2LUA_OV(6504, "D2Common.Skills.SKILLS_CalcDiminishingReturns", ::D2Common::Skills::d2lua_ov_6504, 6, "nnnn", ""),
-    D2LUA_OV(6505, "D2Common.Skills.SKILLS_GetParam01WithDiminishing", ::D2Common::Skills::d2lua_ov_6505, 6, "nnn", ""),
-    D2LUA_OV(6506, "D2Common.Skills.SKILLS_GetParam23WithDiminishing", ::D2Common::Skills::d2lua_ov_6506, 6, "nnn", ""),
-    D2LUA_OV(6507, "D2Common.Skills.SKILLS_GetParam45WithDiminishing", ::D2Common::Skills::d2lua_ov_6507, 6, "nnn", ""),
-    D2LUA_OV(6508, "D2Common.Skills.SKILLS_IsCoordInTown", ::D2Common::Skills::d2lua_ov_6508, 6, "nnnw", "D2UnitStrc"),
-    D2LUA_OV(6509, "D2Common.Skills.SKILL_FindTeleportPosition", ::D2Common::Skills::d2lua_ov_6509, 6, "nwwpp", "D2UnitStrc|D2UnitStrc|uint32_t|uint32_t"),
-    D2LUA_OV(6510, "D2Common.Skills.SKILL_GetArrowModifierSkill", ::D2Common::Skills::d2lua_ov_6510, 6, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(6511, "D2Common.Skills.SKILLS_CheckSkillFlagBit1", ::D2Common::Skills::d2lua_ov_6511, 6, "nn", ""),
-    D2LUA_OV(6512, "D2Common.Skills.STATES_RemoveDisguiseStates", ::D2Common::Skills::d2lua_ov_6512, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6513, "D2Common.Skills.Unreferenced_006460b0", ::D2Common::Skills::d2lua_ov_6513, 6, "vnnn", ""),
-    D2LUA_OV(6514, "D2Common.Skills.SKILLS_GetClassSkillByIndex", ::D2Common::Skills::d2lua_ov_6514, 6, "nnn", ""),
-    D2LUA_OV(6515, "D2Common.Skills.AmountOfSkillsByClassId", ::D2Common::Skills::d2lua_ov_6515, 6, "nn", ""),
-    D2LUA_OV(6516, "D2Common.Skills.SKILL_CalcAttackFrames", ::D2Common::Skills::d2lua_ov_6516, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6517, "D2Common.Skills.SKILL_GetConcentrationDamageBonus", ::D2Common::Skills::d2lua_ov_6517, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6518, "D2Common.Skills.SKILL_CalcKickDamage", ::D2Common::Skills::d2lua_ov_6518, 6, "vwppp", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(6519, "D2Common.Skills.SKILLDESC_EvalDescCalcValue", ::D2Common::Skills::d2lua_ov_6519, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6520, "D2Common.Skills.SKILLS_DescCalcCallback_Eval", ::D2Common::Skills::d2lua_ov_6520, 6, "nnp", "D2SkillCalcContextStrc"),
-    D2LUA_OV(6521, "D2Common.Skills.SKILLS_EvalSkillDescCalc_CurrentLevel", ::D2Common::Skills::d2lua_ov_6521, 6, "nnnnp", "D2UnitStrc"),
-    D2LUA_OV(6522, "D2Common.Skills.SKILLS_EvalSkillDescCalc_Chained", ::D2Common::Skills::d2lua_ov_6522, 6, "nnnnp", "D2SkillCalcContextStrc"),
-    D2LUA_OV(6523, "D2Common.Skills.D2GetSkillCalc", ::D2Common::Skills::d2lua_ov_6523, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6524, "D2Common.Skills.SKILLS_EvalDescCalcBytecode", ::D2Common::Skills::d2lua_ov_6524, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6525, "D2Common.Skills.SKILLS_UpdatePassiveSkillStats", ::D2Common::Skills::d2lua_ov_6525, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6526, "D2Common.Skills.SKILLS_UpdateAllPassiveSkills", ::D2Common::Skills::d2lua_ov_6526, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6527, "D2Common.Skills.SKILLS_RemoveSkill", ::D2Common::Skills::d2lua_ov_6527, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6528, "D2Common.Skills.SKILL_RemoveSkillCallback", ::D2Common::Skills::d2lua_ov_6528, 6, "vwnpn", "D2UnitStrc|char"),
-    D2LUA_OV(6529, "D2Common.Skills.AllocSkill", ::D2Common::Skills::d2lua_ov_6529, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6530, "D2Common.Skills.AddSkill", ::D2Common::Skills::d2lua_ov_6530, 6, "vwnnnpn", "D2UnitStrc|char"),
-    D2LUA_OV(6531, "D2Common.Skills.SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6531, 6, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(6532, "D2Common.Skills.thunk_SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6532, 6, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(6533, "D2Common.Skills.SKILLS_HasEnoughManaForSkill", ::D2Common::Skills::d2lua_ov_6533, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6534, "D2Common.Skills.SKILLS_HasRequiredWeaponOrQuantity", ::D2Common::Skills::d2lua_ov_6534, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6535, "D2Common.Skills.SKILLS_CheckItemChargesRemaining", ::D2Common::Skills::d2lua_ov_6535, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6536, "D2Common.Skills.SKILL_IsDelayExpired", ::D2Common::Skills::d2lua_ov_6536, 6, "npw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6537, "D2Common.Skills.SKILLS_CanUseSkill", ::D2Common::Skills::d2lua_ov_6537, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6538, "D2Common.Skills.SKILLS_SetSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6538, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6539, "D2Common.Skills.SKILL_AdjustSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6539, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6540, "D2Common.Skills.SKILL_CalcMinDamage", ::D2Common::Skills::d2lua_ov_6540, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6541, "D2Common.Skills.SKILL_CalcMaxDamage", ::D2Common::Skills::d2lua_ov_6541, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6542, "D2Common.Skills.SKILL_GetPassiveElementCalc", ::D2Common::Skills::d2lua_ov_6542, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(6543, "D2Common.Skills.STRUCT_FillSkillsList", ::D2Common::Skills::d2lua_ov_6543, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6392, "D2Common.Skills.TXT_Skills_GetLine", ::D2Common::Skills::d2lua_ov_6392, 6, "pn", "D2SkillsTxt"),
+    D2LUA_OV(6393, "D2Common.Skills.StoreLastSkillHit", ::D2Common::Skills::d2lua_ov_6393, 6, "vnwnn", "D2UnitStrc"),
+    D2LUA_OV(6394, "D2Common.Skills.GetSkillDescription", ::D2Common::Skills::d2lua_ov_6394, 6, "pn", "D2SkillDescTxt"),
+    D2LUA_OV(6395, "D2Common.Skills.SKILL_GetMaxLevelForSkill", ::D2Common::Skills::d2lua_ov_6395, 6, "nn", ""),
+    D2LUA_OV(6396, "D2Common.Skills.SKILLS_GetManaCostMultiplier", ::D2Common::Skills::d2lua_ov_6396, 6, "nn", ""),
+    D2LUA_OV(6397, "D2Common.Skills.MISSILE_GetBoltSpeed", ::D2Common::Skills::d2lua_ov_6397, 6, "nnn", ""),
+    D2LUA_OV(6398, "D2Common.Skills.TXT_Skills_GetSkillRange", ::D2Common::Skills::d2lua_ov_6398, 6, "nnn", ""),
+    D2LUA_OV(6399, "D2Common.Skills.GetSkilParam1", ::D2Common::Skills::d2lua_ov_6399, 6, "nn", ""),
+    D2LUA_OV(6400, "D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6400, 6, "nn", ""),
+    D2LUA_OV(6401, "D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6401, 6, "nn", ""),
+    D2LUA_OV(6402, "D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6402, 6, "nnn", ""),
+    D2LUA_OV(6403, "D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6403, 6, "nnn", ""),
+    D2LUA_OV(6404, "D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6404, 6, "n", ""),
+    D2LUA_OV(6405, "D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6405, 6, "nn", ""),
+    D2LUA_OV(6406, "D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6406, 6, "pnwn", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6407, "D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6407, 6, "nn", ""),
+    D2LUA_OV(6408, "D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6408, 6, "nn", ""),
+    D2LUA_OV(6409, "D2Common.Skills.SKILLS_Min", ::D2Common::Skills::d2lua_ov_6409, 6, "nnnnp", "void"),
+    D2LUA_OV(6410, "D2Common.Skills.SKILLS_Max", ::D2Common::Skills::d2lua_ov_6410, 6, "nnnnp", "void"),
+    D2LUA_OV(6411, "D2Common.Skills.SKILLS_RandomRange", ::D2Common::Skills::d2lua_ov_6411, 6, "nnnnp", "D2SkillCalcContextStrc"),
+    D2LUA_OV(6412, "D2Common.Skills.SKILLS_GetMissileSpecialParam", ::D2Common::Skills::d2lua_ov_6412, 6, "nnnnp", "D2SkillCalcContextStrc"),
+    D2LUA_OV(6413, "D2Common.Skills.SKILLS_GetUnitStatValue", ::D2Common::Skills::d2lua_ov_6413, 6, "nnnnp", "D2UnitStrc"),
+    D2LUA_OV(6414, "D2Common.Skills.GetSkill", ::D2Common::Skills::d2lua_ov_6414, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6415, "D2Common.Skills.GetSkillMode", ::D2Common::Skills::d2lua_ov_6415, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6416, "D2Common.Skills.SKILLS_GetSkillsTxtField0x14", ::D2Common::Skills::d2lua_ov_6416, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6417, "D2Common.Skills.STRUCT_CreateSkillsList", ::D2Common::Skills::d2lua_ov_6417, 6, "pp", "D2SkillListStrc|D2PoolManagerStrc"),
+    D2LUA_OV(6418, "D2Common.Skills.GetNext", ::D2Common::Skills::d2lua_ov_6418, 6, "pp", "D2SkillStrc|D2SkillStrc"),
+    D2LUA_OV(6419, "D2Common.Skills.GetFirstSkill", ::D2Common::Skills::d2lua_ov_6419, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
+    D2LUA_OV(6420, "D2Common.Skills.GetLeftSkill", ::D2Common::Skills::d2lua_ov_6420, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
+    D2LUA_OV(6421, "D2Common.Skills.GetRightSkill", ::D2Common::Skills::d2lua_ov_6421, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
+    D2LUA_OV(6422, "D2Common.Skills.SetCurrentSkill", ::D2Common::Skills::d2lua_ov_6422, 6, "vpp", "D2SkillListStrc|D2SkillStrc"),
+    D2LUA_OV(6423, "D2Common.Skills.GetCurrentSkill", ::D2Common::Skills::d2lua_ov_6423, 6, "pp", "D2SkillStrc|D2SkillListStrc"),
+    D2LUA_OV(6424, "D2Common.Skills.GetSkillByIdAndOwner", ::D2Common::Skills::d2lua_ov_6424, 6, "pwnn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6425, "D2Common.Skills.SKILLS_GetSkillByEnum", ::D2Common::Skills::d2lua_ov_6425, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6426, "D2Common.Skills.SwapLightMap", ::D2Common::Skills::d2lua_ov_6426, 6, "pwp", "D2LightMapStrc|D2UnitStrc|D2LightMapStrc"),
+    D2LUA_OV(6427, "D2Common.Skills.SKILLS_GetUnitField0xa8_0x14", ::D2Common::Skills::d2lua_ov_6427, 6, "pw", "D2LightMapStrc|D2UnitStrc"),
+    D2LUA_OV(6428, "D2Common.Skills.SKILLS_FreeSkillList", ::D2Common::Skills::d2lua_ov_6428, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6429, "D2Common.Skills.GetOwnerGUID", ::D2Common::Skills::d2lua_ov_6429, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6430, "D2Common.Skills.SKILLS_GetSkillData", ::D2Common::Skills::d2lua_ov_6430, 6, "nppppp", "D2SkillStrc|int32_t|eD2Skills|int32_t|int32_t"),
+    D2LUA_OV(6431, "D2Common.Skills.SKILLS_SetCharges", ::D2Common::Skills::d2lua_ov_6431, 6, "npn", "D2SkillStrc"),
+    D2LUA_OV(6432, "D2Common.Skills.SelectSkillLeft", ::D2Common::Skills::d2lua_ov_6432, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6433, "D2Common.Skills.SelectSkillRight", ::D2Common::Skills::d2lua_ov_6433, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6434, "D2Common.Skills.GetSkillId", ::D2Common::Skills::d2lua_ov_6434, 6, "nppn", "D2SkillStrc|char"),
+    D2LUA_OV(6435, "D2Common.Skills.GetSequenceId", ::D2Common::Skills::d2lua_ov_6435, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6436, "D2Common.Skills.SKILLS_GetWeaponByHand", ::D2Common::Skills::d2lua_ov_6436, 6, "wnp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(6437, "D2Common.Skills.SKILLS_CheckItemTypeRequirement", ::D2Common::Skills::d2lua_ov_6437, 6, "nwwpn", "D2UnitStrc|D2UnitStrc|short"),
+    D2LUA_OV(6438, "D2Common.Skills.SKILLS_CheckWeaponRequirements", ::D2Common::Skills::d2lua_ov_6438, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6439, "D2Common.Skills.SKILLS_CheckRestriction", ::D2Common::Skills::d2lua_ov_6439, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6440, "D2Common.Skills.SKILLS_CheckStartMana", ::D2Common::Skills::d2lua_ov_6440, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6441, "D2Common.Skills.GetSkillsTxt", ::D2Common::Skills::d2lua_ov_6441, 6, "pp", "D2SkillsTxt|D2SkillStrc"),
+    D2LUA_OV(6442, "D2Common.Skills.GetShrineBonus", ::D2Common::Skills::d2lua_ov_6442, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6443, "D2Common.Skills.SKILL_GetLevelBonus", ::D2Common::Skills::d2lua_ov_6443, 6, "npw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6444, "D2Common.Skills.GetSkillLevel", ::D2Common::Skills::d2lua_ov_6444, 6, "nwpn", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6445, "D2Common.Skills.GetSkillBonus", ::D2Common::Skills::d2lua_ov_6445, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6446, "D2Common.Skills.SetSkillMode", ::D2Common::Skills::d2lua_ov_6446, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6447, "D2Common.Skills.SKILL_GetMode", ::D2Common::Skills::d2lua_ov_6447, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6448, "D2Common.Skills.SKILLS_GetField0x10", ::D2Common::Skills::d2lua_ov_6448, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6449, "D2Common.Skills.SKILLS_SetField0x10", ::D2Common::Skills::d2lua_ov_6449, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6450, "D2Common.Skills.SKILLS_GetField0x14", ::D2Common::Skills::d2lua_ov_6450, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6451, "D2Common.Skills.SKILLS_SetField0x14", ::D2Common::Skills::d2lua_ov_6451, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6452, "D2Common.Skills.SKILLS_ClearFields0x10_0x14", ::D2Common::Skills::d2lua_ov_6452, 6, "vp", "D2SkillStrc"),
+    D2LUA_OV(6453, "D2Common.Skills.SKILL_GetParam1", ::D2Common::Skills::d2lua_ov_6453, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6454, "D2Common.Skills.SKILL_GetParam2", ::D2Common::Skills::d2lua_ov_6454, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6455, "D2Common.Skills.SKILL_GetParam3", ::D2Common::Skills::d2lua_ov_6455, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6456, "D2Common.Skills.SKILL_GetParam4", ::D2Common::Skills::d2lua_ov_6456, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6457, "D2Common.Skills.SKILL_SetParam1", ::D2Common::Skills::d2lua_ov_6457, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6458, "D2Common.Skills.SKILL_SetParam2", ::D2Common::Skills::d2lua_ov_6458, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6459, "D2Common.Skills.SKILL_SetParam3", ::D2Common::Skills::d2lua_ov_6459, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6460, "D2Common.Skills.SKILL_SetParam4", ::D2Common::Skills::d2lua_ov_6460, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6461, "D2Common.Skills.SKILL_SetFlags", ::D2Common::Skills::d2lua_ov_6461, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6462, "D2Common.Skills.SKILL_GetFlags", ::D2Common::Skills::d2lua_ov_6462, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6463, "D2Common.Skills.UNIT_GetSkillBySkillId", ::D2Common::Skills::d2lua_ov_6463, 6, "npw", "D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(6464, "D2Common.Skills.TXT_Skills_GetReqLevel", ::D2Common::Skills::d2lua_ov_6464, 6, "nn", ""),
+    D2LUA_OV(6465, "D2Common.Skills.SKILL_GetRequiredLevel", ::D2Common::Skills::d2lua_ov_6465, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6466, "D2Common.Skills.GetSkillLevelById", ::D2Common::Skills::d2lua_ov_6466, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6467, "D2Common.Skills.SkillCalculateIfWeCanSkillThisSkill", ::D2Common::Skills::d2lua_ov_6467, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6468, "D2Common.Skills.SKILLS_CheckRequiredAttributes", ::D2Common::Skills::d2lua_ov_6468, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6469, "D2Common.Skills.SKILLS_CalcToHit", ::D2Common::Skills::d2lua_ov_6469, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6470, "D2Common.Skills.SKILLS_GetTotalSkillLevel", ::D2Common::Skills::d2lua_ov_6470, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6471, "D2Common.Skills.SKILLS_CalculateManaCost", ::D2Common::Skills::d2lua_ov_6471, 6, "nnn", ""),
+    D2LUA_OV(6472, "D2Common.Skills.SKILLS_GetValueByLevelBreakpoints", ::D2Common::Skills::d2lua_ov_6472, 6, "nnp", "int"),
+    D2LUA_OV(6473, "D2Common.Skills.SKILLS_CalculateBaseDamageFromStats", ::D2Common::Skills::d2lua_ov_6473, 6, "nnw", "D2UnitStrc"),
+    D2LUA_OV(6474, "D2Common.Skills.SKILLS_ApplyElementalMasteryBonus", ::D2Common::Skills::d2lua_ov_6474, 6, "nnnw", "D2UnitStrc"),
+    D2LUA_OV(6475, "D2Common.Skills.SERVER_MinDamage", ::D2Common::Skills::d2lua_ov_6475, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6476, "D2Common.Skills.SERVER_MaxDamage", ::D2Common::Skills::d2lua_ov_6476, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6477, "D2Common.Skills.SKILLS_GetElementalLength", ::D2Common::Skills::d2lua_ov_6477, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6478, "D2Common.Skills.SKILLS_GetCharClassFromSkillId", ::D2Common::Skills::d2lua_ov_6478, 6, "nn", ""),
+    D2LUA_OV(6479, "D2Common.Skills.SKILLS_GetCharClassFromSkillId_Validated", ::D2Common::Skills::d2lua_ov_6479, 6, "nnp", "int"),
+    D2LUA_OV(6480, "D2Common.Skills.SKILL_GetQuantity", ::D2Common::Skills::d2lua_ov_6480, 6, "np", "D2SkillStrc"),
+    D2LUA_OV(6481, "D2Common.Skills.SKILL_SetQuantity", ::D2Common::Skills::d2lua_ov_6481, 6, "vpn", "D2SkillStrc"),
+    D2LUA_OV(6482, "D2Common.Skills.SKILLS_GetAnimModeIndex", ::D2Common::Skills::d2lua_ov_6482, 6, "nnn", ""),
+    D2LUA_OV(6483, "D2Common.Skills.SKILLS_ValidateAnimModeForMonster", ::D2Common::Skills::d2lua_ov_6483, 6, "nnn", ""),
+    D2LUA_OV(6484, "D2Common.Skills.SKILLS_GetStateTransformGfx", ::D2Common::Skills::d2lua_ov_6484, 6, "vwppppn", "D2UnitStrc|eD2UnitType|int|int|char"),
+    D2LUA_OV(6485, "D2Common.Skills.SKILLS_InitSkillSequence", ::D2Common::Skills::d2lua_ov_6485, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6486, "D2Common.Skills.SKILLS_GetSkillWeaponClass", ::D2Common::Skills::d2lua_ov_6486, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6487, "D2Common.Skills.SKILLS_CheckMonsterCorpseSelectable", ::D2Common::Skills::d2lua_ov_6487, 6, "nnw", "D2UnitStrc"),
+    D2LUA_OV(6488, "D2Common.Skills.D2CheckIfCorpseIsConsumable", ::D2Common::Skills::d2lua_ov_6488, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6489, "D2Common.Skills.SKILLS_IsCorpseValidForRevive", ::D2Common::Skills::d2lua_ov_6489, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6490, "D2Common.Skills.SKILLS_IsSelectableCorpse", ::D2Common::Skills::d2lua_ov_6490, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6491, "D2Common.Skills.SKILL_CanReviveMonster", ::D2Common::Skills::d2lua_ov_6491, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6492, "D2Common.Skills.SKILLS_IsSelectableCorpse2", ::D2Common::Skills::d2lua_ov_6492, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6493, "D2Common.Skills.SKILLS_IsSelectableCorpse3", ::D2Common::Skills::d2lua_ov_6493, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6494, "D2Common.Skills.SKILL_GetThrownWeaponBonus", ::D2Common::Skills::d2lua_ov_6494, 6, "nwwpnw", "D2UnitStrc|D2UnitStrc|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6495, "D2Common.Skills.SKILLS_GetItemBonusDamage", ::D2Common::Skills::d2lua_ov_6495, 6, "nwwpn", "D2UnitStrc|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6496, "D2Common.Skills.SKILLS_HasLineOfSight", ::D2Common::Skills::d2lua_ov_6496, 6, "nnnnnpn", "D2RoomStrc"),
+    D2LUA_OV(6497, "D2Common.Skills.SKILLS_HasLineOfSightToUnit", ::D2Common::Skills::d2lua_ov_6497, 6, "nnnwn", "D2UnitStrc"),
+    D2LUA_OV(6498, "D2Common.Skills.SKILLS_CalculateManaCostShifted", ::D2Common::Skills::d2lua_ov_6498, 6, "nnn", ""),
+    D2LUA_OV(6499, "D2Common.Skills.SKILLS_CalculateDamageReduction", ::D2Common::Skills::d2lua_ov_6499, 6, "nn", ""),
+    D2LUA_OV(6500, "D2Common.Skills.SKILLS_CalculateSynergyValue_Recursive", ::D2Common::Skills::d2lua_ov_6500, 6, "nnnn", ""),
+    D2LUA_OV(6501, "D2Common.Skills.SKILLS_CalcDiminishingReturns", ::D2Common::Skills::d2lua_ov_6501, 6, "nnnn", ""),
+    D2LUA_OV(6502, "D2Common.Skills.SKILLS_GetParam01WithDiminishing", ::D2Common::Skills::d2lua_ov_6502, 6, "nnn", ""),
+    D2LUA_OV(6503, "D2Common.Skills.SKILLS_GetParam23WithDiminishing", ::D2Common::Skills::d2lua_ov_6503, 6, "nnn", ""),
+    D2LUA_OV(6504, "D2Common.Skills.SKILLS_GetParam45WithDiminishing", ::D2Common::Skills::d2lua_ov_6504, 6, "nnn", ""),
+    D2LUA_OV(6505, "D2Common.Skills.SKILLS_IsCoordInTown", ::D2Common::Skills::d2lua_ov_6505, 6, "nnnw", "D2UnitStrc"),
+    D2LUA_OV(6506, "D2Common.Skills.SKILL_FindTeleportPosition", ::D2Common::Skills::d2lua_ov_6506, 6, "nwwpp", "D2UnitStrc|D2UnitStrc|uint32_t|uint32_t"),
+    D2LUA_OV(6507, "D2Common.Skills.SKILL_GetArrowModifierSkill", ::D2Common::Skills::d2lua_ov_6507, 6, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(6508, "D2Common.Skills.SKILLS_CheckSkillFlagBit1", ::D2Common::Skills::d2lua_ov_6508, 6, "nn", ""),
+    D2LUA_OV(6509, "D2Common.Skills.STATES_RemoveDisguiseStates", ::D2Common::Skills::d2lua_ov_6509, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6510, "D2Common.Skills.Unreferenced_006460b0", ::D2Common::Skills::d2lua_ov_6510, 6, "vnnn", ""),
+    D2LUA_OV(6511, "D2Common.Skills.SKILLS_GetClassSkillByIndex", ::D2Common::Skills::d2lua_ov_6511, 6, "nnn", ""),
+    D2LUA_OV(6512, "D2Common.Skills.AmountOfSkillsByClassId", ::D2Common::Skills::d2lua_ov_6512, 6, "nn", ""),
+    D2LUA_OV(6513, "D2Common.Skills.SKILL_CalcAttackFrames", ::D2Common::Skills::d2lua_ov_6513, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6514, "D2Common.Skills.SKILL_GetConcentrationDamageBonus", ::D2Common::Skills::d2lua_ov_6514, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6515, "D2Common.Skills.SKILL_CalcKickDamage", ::D2Common::Skills::d2lua_ov_6515, 6, "vwppp", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(6516, "D2Common.Skills.SKILLDESC_EvalDescCalcValue", ::D2Common::Skills::d2lua_ov_6516, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6517, "D2Common.Skills.SKILLS_DescCalcCallback_Eval", ::D2Common::Skills::d2lua_ov_6517, 6, "nnp", "D2SkillCalcContextStrc"),
+    D2LUA_OV(6518, "D2Common.Skills.SKILLS_EvalSkillDescCalc_CurrentLevel", ::D2Common::Skills::d2lua_ov_6518, 6, "nnnnp", "D2UnitStrc"),
+    D2LUA_OV(6519, "D2Common.Skills.SKILLS_EvalSkillDescCalc_Chained", ::D2Common::Skills::d2lua_ov_6519, 6, "nnnnp", "D2SkillCalcContextStrc"),
+    D2LUA_OV(6520, "D2Common.Skills.D2GetSkillCalc", ::D2Common::Skills::d2lua_ov_6520, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6521, "D2Common.Skills.SKILLS_EvalDescCalcBytecode", ::D2Common::Skills::d2lua_ov_6521, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6522, "D2Common.Skills.SKILLS_UpdatePassiveSkillStats", ::D2Common::Skills::d2lua_ov_6522, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6523, "D2Common.Skills.SKILLS_UpdateAllPassiveSkills", ::D2Common::Skills::d2lua_ov_6523, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6524, "D2Common.Skills.SKILLS_RemoveSkill", ::D2Common::Skills::d2lua_ov_6524, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6525, "D2Common.Skills.SKILL_RemoveSkillCallback", ::D2Common::Skills::d2lua_ov_6525, 6, "vwnpn", "D2UnitStrc|char"),
+    D2LUA_OV(6526, "D2Common.Skills.AllocSkill", ::D2Common::Skills::d2lua_ov_6526, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6527, "D2Common.Skills.AddSkill", ::D2Common::Skills::d2lua_ov_6527, 6, "vwnnnpn", "D2UnitStrc|char"),
+    D2LUA_OV(6528, "D2Common.Skills.SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6528, 6, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(6529, "D2Common.Skills.thunk_SKILLS_AddOrRemoveItemSkill", ::D2Common::Skills::d2lua_ov_6529, 6, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(6530, "D2Common.Skills.SKILLS_HasEnoughManaForSkill", ::D2Common::Skills::d2lua_ov_6530, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6531, "D2Common.Skills.SKILLS_HasRequiredWeaponOrQuantity", ::D2Common::Skills::d2lua_ov_6531, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6532, "D2Common.Skills.SKILLS_CheckItemChargesRemaining", ::D2Common::Skills::d2lua_ov_6532, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6533, "D2Common.Skills.SKILL_IsDelayExpired", ::D2Common::Skills::d2lua_ov_6533, 6, "npw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6534, "D2Common.Skills.SKILLS_CanUseSkill", ::D2Common::Skills::d2lua_ov_6534, 6, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6535, "D2Common.Skills.SKILLS_SetSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6535, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6536, "D2Common.Skills.SKILL_AdjustSkillLevelBonus", ::D2Common::Skills::d2lua_ov_6536, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6537, "D2Common.Skills.SKILL_CalcMinDamage", ::D2Common::Skills::d2lua_ov_6537, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6538, "D2Common.Skills.SKILL_CalcMaxDamage", ::D2Common::Skills::d2lua_ov_6538, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6539, "D2Common.Skills.SKILL_GetPassiveElementCalc", ::D2Common::Skills::d2lua_ov_6539, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(6540, "D2Common.Skills.STRUCT_FillSkillsList", ::D2Common::Skills::d2lua_ov_6540, 6, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Skills_Skills = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

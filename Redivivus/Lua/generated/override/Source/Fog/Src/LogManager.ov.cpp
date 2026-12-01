@@ -4,263 +4,263 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13263 = &DetectCpuVendor; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13264 = &DecodeCpuModelName; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13260 = &DetectCpuVendor; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13261 = &DecodeCpuModelName; }
 #if defined(_WIN32)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13265 = &GetTimestamp; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13262 = &GetTimestamp; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13266 = &BenchmarkCpuSpeed; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13263 = &BenchmarkCpuSpeed; }
 #endif
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13267 = &GetCpuVersionInfo; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13268 = &GetCpuBrandId; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13269 = &DispatchCpuidCall; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13264 = &GetCpuVersionInfo; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13265 = &GetCpuBrandId; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13266 = &DispatchCpuidCall; }
 #if defined(_WIN32)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13270 = &LogCpuInfo; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13267 = &LogCpuInfo; }
 #endif
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13271 = &GetLoggerState_Stub; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13272 = &ReturnParam2_Stub; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13273 = &LOGMANAGER_UnwindDestructor_NoOp; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13274 = &Unreferenced_0040eb40; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13275 = &InitCriticalSection; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13276 = &InitLogFilePathPointers; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13277 = &OpenLogFileWithTimestamp; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13278 = &WriteLogFileHeader; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13279 = &WriteRealmStartupHeader; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13280 = &FindOrOpenLogFileSlot; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13268 = &GetLoggerState_Stub; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13269 = &ReturnParam2_Stub; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13270 = &LOGMANAGER_UnwindDestructor_NoOp; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13271 = &Unreferenced_0040eb40; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13272 = &InitCriticalSection; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13273 = &InitLogFilePathPointers; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13274 = &OpenLogFileWithTimestamp; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13275 = &WriteLogFileHeader; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13276 = &WriteRealmStartupHeader; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13277 = &FindOrOpenLogFileSlot; }
 #if !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13281 = &FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13278 = &FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder; }
 #endif
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13282 = &WriteHexDumpLogEntry; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13283 = &CloseStaleLogFileHandles; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13284 = &DeleteOldLogFile; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13285 = &CloseLogFileByName; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13286 = &ComputeAbsoluteFromRelative; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13287 = &Unreferenced_0040f520; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13288 = &LINKEDLIST_UnlinkSelf_Unref_0040f530; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13289 = &Unreferenced_0040f580; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13290 = &FILETOOLS_SetLogFilePathWithoutDateAndExtension2; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13291 = &GetLogFileSize; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13292 = &ReadLogFileRange; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13293 = &LogToFile; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13294 = &Unreferenced_0040f810; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13295 = &UnlinkListNode; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13296 = &NormalizeListNodePointer; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13297 = &ExitOrCrashCleanup; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13298 = &ExitOrCrashCleanUpJmp; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13299 = &DeleteOldLogFiles; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13300 = &InsertListNode; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13301 = &RemoveListNode; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13302 = &StopLogWriterThread; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13303 = &EnqueueLogMessage; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13304 = &LOGMANAGER_LogWriterThreadProc; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13305 = &EnqueueFormattedLogMessage; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13306 = &StartLogWriterThread; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13312 = &LOGMGR_GetTime32; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13313 = &LOGMGR_DeleteHighResTimerLock; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13279 = &WriteHexDumpLogEntry; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13280 = &CloseStaleLogFileHandles; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13281 = &DeleteOldLogFile; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13282 = &CloseLogFileByName; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13283 = &ComputeAbsoluteFromRelative; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13284 = &Unreferenced_0040f520; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13285 = &LINKEDLIST_UnlinkSelf_Unref_0040f530; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13286 = &Unreferenced_0040f580; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13287 = &FILETOOLS_SetLogFilePathWithoutDateAndExtension2; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13288 = &GetLogFileSize; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13289 = &ReadLogFileRange; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13290 = &LogToFile; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13291 = &Unreferenced_0040f810; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13292 = &UnlinkListNode; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13293 = &NormalizeListNodePointer; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13294 = &ExitOrCrashCleanup; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13295 = &ExitOrCrashCleanUpJmp; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13296 = &DeleteOldLogFiles; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13297 = &InsertListNode; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13298 = &RemoveListNode; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13299 = &StopLogWriterThread; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13300 = &EnqueueLogMessage; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13301 = &LOGMANAGER_LogWriterThreadProc; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13302 = &EnqueueFormattedLogMessage; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13303 = &StartLogWriterThread; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13309 = &LOGMGR_GetTime32; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13310 = &LOGMGR_DeleteHighResTimerLock; }
 #if !D2_OS_MAC
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13314 = &Atomic64Store; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13311 = &Atomic64Store; }
 #endif
 #if !D2_OS_MAC
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13315 = &Atomic64Load; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13312 = &Atomic64Load; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13316 = &GetFreeDiskSpaceForSavePath; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13313 = &GetFreeDiskSpaceForSavePath; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13317 = &GetGlobalMemoryStatus; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13314 = &GetGlobalMemoryStatus; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13318 = &IsWindowsNT; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13315 = &IsWindowsNT; }
 #endif
 #if D2_OS_MAC
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13319 = &InitHighResTimer; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13316 = &InitHighResTimer; }
 #endif
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13320 = &LOGMGR_GetHighResolutionTime; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13321 = &LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13322 = &LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13323 = &LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13324 = &SehHandler_6c9e6a; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13325 = &StaticInit_gLogMessageQueueCS; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13326 = &StaticInit_gLogFileCS; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13327 = &LOGMGR_InitMessageQueue; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13328 = &StaticFini_gLogMessageQueueCS; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13329 = &StaticFini_gLogFileCS; }
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13330 = &StaticFini_gLogMessageQueueHead; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13317 = &LOGMGR_GetHighResolutionTime; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13318 = &LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13319 = &LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13320 = &LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13321 = &SehHandler_6c9e6a; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13322 = &StaticInit_gLogMessageQueueCS; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13323 = &StaticInit_gLogFileCS; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13324 = &LOGMGR_InitMessageQueue; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13325 = &StaticFini_gLogMessageQueueCS; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13326 = &StaticFini_gLogFileCS; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13327 = &StaticFini_gLogMessageQueueHead; }
 
-D2LUA_OV_CHECK("Fog.Src.LogManager.DetectCpuVendor", ::Fog::Src::LogManager::d2lua_ov_13263, "n");
-D2LUA_OV_CHECK("Fog.Src.LogManager.DecodeCpuModelName", ::Fog::Src::LogManager::d2lua_ov_13264, "vnnpnnn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.DetectCpuVendor", ::Fog::Src::LogManager::d2lua_ov_13260, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.DecodeCpuModelName", ::Fog::Src::LogManager::d2lua_ov_13261, "vnnpnnn");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetTimestamp", ::Fog::Src::LogManager::d2lua_ov_13265, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetTimestamp", ::Fog::Src::LogManager::d2lua_ov_13262, "n");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.LogManager.BenchmarkCpuSpeed", ::Fog::Src::LogManager::d2lua_ov_13266, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.BenchmarkCpuSpeed", ::Fog::Src::LogManager::d2lua_ov_13263, "n");
 #endif
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetCpuVersionInfo", ::Fog::Src::LogManager::d2lua_ov_13267, "n");
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetCpuBrandId", ::Fog::Src::LogManager::d2lua_ov_13268, "n");
-D2LUA_OV_CHECK("Fog.Src.LogManager.DispatchCpuidCall", ::Fog::Src::LogManager::d2lua_ov_13269, "nn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetCpuVersionInfo", ::Fog::Src::LogManager::d2lua_ov_13264, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetCpuBrandId", ::Fog::Src::LogManager::d2lua_ov_13265, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.DispatchCpuidCall", ::Fog::Src::LogManager::d2lua_ov_13266, "nn");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.LogManager.LogCpuInfo", ::Fog::Src::LogManager::d2lua_ov_13270, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LogCpuInfo", ::Fog::Src::LogManager::d2lua_ov_13267, "v");
 #endif
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetLoggerState_Stub", ::Fog::Src::LogManager::d2lua_ov_13271, "n");
-D2LUA_OV_CHECK("Fog.Src.LogManager.ReturnParam2_Stub", ::Fog::Src::LogManager::d2lua_ov_13272, "nnn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp", ::Fog::Src::LogManager::d2lua_ov_13273, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040eb40", ::Fog::Src::LogManager::d2lua_ov_13274, "nn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.InitCriticalSection", ::Fog::Src::LogManager::d2lua_ov_13275, "pp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.InitLogFilePathPointers", ::Fog::Src::LogManager::d2lua_ov_13276, "vpn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.OpenLogFileWithTimestamp", ::Fog::Src::LogManager::d2lua_ov_13277, "ppppppn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.WriteLogFileHeader", ::Fog::Src::LogManager::d2lua_ov_13278, "vpp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.WriteRealmStartupHeader", ::Fog::Src::LogManager::d2lua_ov_13279, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.FindOrOpenLogFileSlot", ::Fog::Src::LogManager::d2lua_ov_13280, "ppp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetLoggerState_Stub", ::Fog::Src::LogManager::d2lua_ov_13268, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.ReturnParam2_Stub", ::Fog::Src::LogManager::d2lua_ov_13269, "nnn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp", ::Fog::Src::LogManager::d2lua_ov_13270, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040eb40", ::Fog::Src::LogManager::d2lua_ov_13271, "nn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.InitCriticalSection", ::Fog::Src::LogManager::d2lua_ov_13272, "pp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.InitLogFilePathPointers", ::Fog::Src::LogManager::d2lua_ov_13273, "vpn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.OpenLogFileWithTimestamp", ::Fog::Src::LogManager::d2lua_ov_13274, "ppppppn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.WriteLogFileHeader", ::Fog::Src::LogManager::d2lua_ov_13275, "vpp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.WriteRealmStartupHeader", ::Fog::Src::LogManager::d2lua_ov_13276, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.FindOrOpenLogFileSlot", ::Fog::Src::LogManager::d2lua_ov_13277, "ppp");
 #if !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-D2LUA_OV_CHECK("Fog.Src.LogManager.FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder", ::Fog::Src::LogManager::d2lua_ov_13281, "vpn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder", ::Fog::Src::LogManager::d2lua_ov_13278, "vpn");
 #endif
-D2LUA_OV_CHECK("Fog.Src.LogManager.WriteHexDumpLogEntry", ::Fog::Src::LogManager::d2lua_ov_13282, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.CloseStaleLogFileHandles", ::Fog::Src::LogManager::d2lua_ov_13283, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.DeleteOldLogFile", ::Fog::Src::LogManager::d2lua_ov_13284, "vpp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.CloseLogFileByName", ::Fog::Src::LogManager::d2lua_ov_13285, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.ComputeAbsoluteFromRelative", ::Fog::Src::LogManager::d2lua_ov_13286, "ppn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040f520", ::Fog::Src::LogManager::d2lua_ov_13287, "pp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LINKEDLIST_UnlinkSelf_Unref_0040f530", ::Fog::Src::LogManager::d2lua_ov_13288, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040f580", ::Fog::Src::LogManager::d2lua_ov_13289, "np");
-D2LUA_OV_CHECK("Fog.Src.LogManager.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Src::LogManager::d2lua_ov_13290, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetLogFileSize", ::Fog::Src::LogManager::d2lua_ov_13291, "np");
-D2LUA_OV_CHECK("Fog.Src.LogManager.ReadLogFileRange", ::Fog::Src::LogManager::d2lua_ov_13292, "ppnn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LogToFile", ::Fog::Src::LogManager::d2lua_ov_13293, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040f810", ::Fog::Src::LogManager::d2lua_ov_13294, "pp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.UnlinkListNode", ::Fog::Src::LogManager::d2lua_ov_13295, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.NormalizeListNodePointer", ::Fog::Src::LogManager::d2lua_ov_13296, "nnn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.ExitOrCrashCleanup", ::Fog::Src::LogManager::d2lua_ov_13297, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.ExitOrCrashCleanUpJmp", ::Fog::Src::LogManager::d2lua_ov_13298, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.DeleteOldLogFiles", ::Fog::Src::LogManager::d2lua_ov_13299, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.InsertListNode", ::Fog::Src::LogManager::d2lua_ov_13300, "vppnp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.RemoveListNode", ::Fog::Src::LogManager::d2lua_ov_13301, "vpp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StopLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13302, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.EnqueueLogMessage", ::Fog::Src::LogManager::d2lua_ov_13303, "vpppnpnn");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_LogWriterThreadProc", ::Fog::Src::LogManager::d2lua_ov_13304, "np");
-D2LUA_OV_CHECK("Fog.Src.LogManager.EnqueueFormattedLogMessage", ::Fog::Src::LogManager::d2lua_ov_13305, "vpnnpp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StartLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13306, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_GetTime32", ::Fog::Src::LogManager::d2lua_ov_13312, "np");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_DeleteHighResTimerLock", ::Fog::Src::LogManager::d2lua_ov_13313, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.WriteHexDumpLogEntry", ::Fog::Src::LogManager::d2lua_ov_13279, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.CloseStaleLogFileHandles", ::Fog::Src::LogManager::d2lua_ov_13280, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.DeleteOldLogFile", ::Fog::Src::LogManager::d2lua_ov_13281, "vpp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.CloseLogFileByName", ::Fog::Src::LogManager::d2lua_ov_13282, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.ComputeAbsoluteFromRelative", ::Fog::Src::LogManager::d2lua_ov_13283, "ppn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040f520", ::Fog::Src::LogManager::d2lua_ov_13284, "pp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LINKEDLIST_UnlinkSelf_Unref_0040f530", ::Fog::Src::LogManager::d2lua_ov_13285, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040f580", ::Fog::Src::LogManager::d2lua_ov_13286, "np");
+D2LUA_OV_CHECK("Fog.Src.LogManager.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Src::LogManager::d2lua_ov_13287, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetLogFileSize", ::Fog::Src::LogManager::d2lua_ov_13288, "np");
+D2LUA_OV_CHECK("Fog.Src.LogManager.ReadLogFileRange", ::Fog::Src::LogManager::d2lua_ov_13289, "ppnn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LogToFile", ::Fog::Src::LogManager::d2lua_ov_13290, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.Unreferenced_0040f810", ::Fog::Src::LogManager::d2lua_ov_13291, "pp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.UnlinkListNode", ::Fog::Src::LogManager::d2lua_ov_13292, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.NormalizeListNodePointer", ::Fog::Src::LogManager::d2lua_ov_13293, "nnn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.ExitOrCrashCleanup", ::Fog::Src::LogManager::d2lua_ov_13294, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.ExitOrCrashCleanUpJmp", ::Fog::Src::LogManager::d2lua_ov_13295, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.DeleteOldLogFiles", ::Fog::Src::LogManager::d2lua_ov_13296, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.InsertListNode", ::Fog::Src::LogManager::d2lua_ov_13297, "vppnp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.RemoveListNode", ::Fog::Src::LogManager::d2lua_ov_13298, "vpp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StopLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13299, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.EnqueueLogMessage", ::Fog::Src::LogManager::d2lua_ov_13300, "vpppnpnn");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_LogWriterThreadProc", ::Fog::Src::LogManager::d2lua_ov_13301, "np");
+D2LUA_OV_CHECK("Fog.Src.LogManager.EnqueueFormattedLogMessage", ::Fog::Src::LogManager::d2lua_ov_13302, "vpnnpp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StartLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13303, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_GetTime32", ::Fog::Src::LogManager::d2lua_ov_13309, "np");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_DeleteHighResTimerLock", ::Fog::Src::LogManager::d2lua_ov_13310, "v");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Fog.Src.LogManager.Atomic64Store", ::Fog::Src::LogManager::d2lua_ov_13314, "vpp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.Atomic64Store", ::Fog::Src::LogManager::d2lua_ov_13311, "vpp");
 #endif
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Fog.Src.LogManager.Atomic64Load", ::Fog::Src::LogManager::d2lua_ov_13315, "vpp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.Atomic64Load", ::Fog::Src::LogManager::d2lua_ov_13312, "vpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetFreeDiskSpaceForSavePath", ::Fog::Src::LogManager::d2lua_ov_13316, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetFreeDiskSpaceForSavePath", ::Fog::Src::LogManager::d2lua_ov_13313, "n");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.LogManager.GetGlobalMemoryStatus", ::Fog::Src::LogManager::d2lua_ov_13317, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.GetGlobalMemoryStatus", ::Fog::Src::LogManager::d2lua_ov_13314, "vp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Src.LogManager.IsWindowsNT", ::Fog::Src::LogManager::d2lua_ov_13318, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.IsWindowsNT", ::Fog::Src::LogManager::d2lua_ov_13315, "n");
 #endif
 #if D2_OS_MAC
-D2LUA_OV_CHECK("Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13319, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13316, "v");
 #endif
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13320, "n");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740", ::Fog::Src::LogManager::d2lua_ov_13321, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750", ::Fog::Src::LogManager::d2lua_ov_13322, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760", ::Fog::Src::LogManager::d2lua_ov_13323, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.SehHandler_6c9e6a", ::Fog::Src::LogManager::d2lua_ov_13324, "npppp");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StaticInit_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13325, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StaticInit_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13326, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_InitMessageQueue", ::Fog::Src::LogManager::d2lua_ov_13327, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StaticFini_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13328, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StaticFini_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13329, "v");
-D2LUA_OV_CHECK("Fog.Src.LogManager.StaticFini_gLogMessageQueueHead", ::Fog::Src::LogManager::d2lua_ov_13330, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13317, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740", ::Fog::Src::LogManager::d2lua_ov_13318, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750", ::Fog::Src::LogManager::d2lua_ov_13319, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760", ::Fog::Src::LogManager::d2lua_ov_13320, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.SehHandler_6c9e6a", ::Fog::Src::LogManager::d2lua_ov_13321, "npppp");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StaticInit_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13322, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StaticInit_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13323, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_InitMessageQueue", ::Fog::Src::LogManager::d2lua_ov_13324, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StaticFini_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13325, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StaticFini_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13326, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.StaticFini_gLogMessageQueueHead", ::Fog::Src::LogManager::d2lua_ov_13327, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13263, "Fog.Src.LogManager.DetectCpuVendor", ::Fog::Src::LogManager::d2lua_ov_13263, 6, "n", ""),
-    D2LUA_OV(13264, "Fog.Src.LogManager.DecodeCpuModelName", ::Fog::Src::LogManager::d2lua_ov_13264, 6, "vnnpnnn", "char"),
+    D2LUA_OV(13260, "Fog.Src.LogManager.DetectCpuVendor", ::Fog::Src::LogManager::d2lua_ov_13260, 6, "n", ""),
+    D2LUA_OV(13261, "Fog.Src.LogManager.DecodeCpuModelName", ::Fog::Src::LogManager::d2lua_ov_13261, 6, "vnnpnnn", "char"),
 #if defined(_WIN32)
-    D2LUA_OV(13265, "Fog.Src.LogManager.GetTimestamp", ::Fog::Src::LogManager::d2lua_ov_13265, 6, "n", ""),
+    D2LUA_OV(13262, "Fog.Src.LogManager.GetTimestamp", ::Fog::Src::LogManager::d2lua_ov_13262, 6, "n", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13266, "Fog.Src.LogManager.BenchmarkCpuSpeed", ::Fog::Src::LogManager::d2lua_ov_13266, 6, "n", ""),
+    D2LUA_OV(13263, "Fog.Src.LogManager.BenchmarkCpuSpeed", ::Fog::Src::LogManager::d2lua_ov_13263, 6, "n", ""),
 #endif
-    D2LUA_OV(13267, "Fog.Src.LogManager.GetCpuVersionInfo", ::Fog::Src::LogManager::d2lua_ov_13267, 6, "n", ""),
-    D2LUA_OV(13268, "Fog.Src.LogManager.GetCpuBrandId", ::Fog::Src::LogManager::d2lua_ov_13268, 6, "n", ""),
-    D2LUA_OV(13269, "Fog.Src.LogManager.DispatchCpuidCall", ::Fog::Src::LogManager::d2lua_ov_13269, 6, "nn", ""),
+    D2LUA_OV(13264, "Fog.Src.LogManager.GetCpuVersionInfo", ::Fog::Src::LogManager::d2lua_ov_13264, 6, "n", ""),
+    D2LUA_OV(13265, "Fog.Src.LogManager.GetCpuBrandId", ::Fog::Src::LogManager::d2lua_ov_13265, 6, "n", ""),
+    D2LUA_OV(13266, "Fog.Src.LogManager.DispatchCpuidCall", ::Fog::Src::LogManager::d2lua_ov_13266, 6, "nn", ""),
 #if defined(_WIN32)
-    D2LUA_OV(13270, "Fog.Src.LogManager.LogCpuInfo", ::Fog::Src::LogManager::d2lua_ov_13270, 6, "v", ""),
+    D2LUA_OV(13267, "Fog.Src.LogManager.LogCpuInfo", ::Fog::Src::LogManager::d2lua_ov_13267, 6, "v", ""),
 #endif
-    D2LUA_OV(13271, "Fog.Src.LogManager.GetLoggerState_Stub", ::Fog::Src::LogManager::d2lua_ov_13271, 6, "n", ""),
-    D2LUA_OV(13272, "Fog.Src.LogManager.ReturnParam2_Stub", ::Fog::Src::LogManager::d2lua_ov_13272, 6, "nnn", ""),
-    D2LUA_OV(13273, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp", ::Fog::Src::LogManager::d2lua_ov_13273, 6, "v", ""),
-    D2LUA_OV(13274, "Fog.Src.LogManager.Unreferenced_0040eb40", ::Fog::Src::LogManager::d2lua_ov_13274, 6, "nn", ""),
-    D2LUA_OV(13275, "Fog.Src.LogManager.InitCriticalSection", ::Fog::Src::LogManager::d2lua_ov_13275, 6, "pp", "void|void"),
-    D2LUA_OV(13276, "Fog.Src.LogManager.InitLogFilePathPointers", ::Fog::Src::LogManager::d2lua_ov_13276, 6, "vpn", "uint8_t"),
-    D2LUA_OV(13277, "Fog.Src.LogManager.OpenLogFileWithTimestamp", ::Fog::Src::LogManager::d2lua_ov_13277, 6, "ppppppn", "FILE|char|LPSYSTEMTIME|char|int|char"),
-    D2LUA_OV(13278, "Fog.Src.LogManager.WriteLogFileHeader", ::Fog::Src::LogManager::d2lua_ov_13278, 6, "vpp", "FILE|SYSTEMTIME"),
-    D2LUA_OV(13279, "Fog.Src.LogManager.WriteRealmStartupHeader", ::Fog::Src::LogManager::d2lua_ov_13279, 6, "vp", "FILE"),
-    D2LUA_OV(13280, "Fog.Src.LogManager.FindOrOpenLogFileSlot", ::Fog::Src::LogManager::d2lua_ov_13280, 6, "ppp", "FILE|uint8_t|uint32_t"),
+    D2LUA_OV(13268, "Fog.Src.LogManager.GetLoggerState_Stub", ::Fog::Src::LogManager::d2lua_ov_13268, 6, "n", ""),
+    D2LUA_OV(13269, "Fog.Src.LogManager.ReturnParam2_Stub", ::Fog::Src::LogManager::d2lua_ov_13269, 6, "nnn", ""),
+    D2LUA_OV(13270, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp", ::Fog::Src::LogManager::d2lua_ov_13270, 6, "v", ""),
+    D2LUA_OV(13271, "Fog.Src.LogManager.Unreferenced_0040eb40", ::Fog::Src::LogManager::d2lua_ov_13271, 6, "nn", ""),
+    D2LUA_OV(13272, "Fog.Src.LogManager.InitCriticalSection", ::Fog::Src::LogManager::d2lua_ov_13272, 6, "pp", "void|void"),
+    D2LUA_OV(13273, "Fog.Src.LogManager.InitLogFilePathPointers", ::Fog::Src::LogManager::d2lua_ov_13273, 6, "vpn", "uint8_t"),
+    D2LUA_OV(13274, "Fog.Src.LogManager.OpenLogFileWithTimestamp", ::Fog::Src::LogManager::d2lua_ov_13274, 6, "ppppppn", "FILE|char|LPSYSTEMTIME|char|int|char"),
+    D2LUA_OV(13275, "Fog.Src.LogManager.WriteLogFileHeader", ::Fog::Src::LogManager::d2lua_ov_13275, 6, "vpp", "FILE|SYSTEMTIME"),
+    D2LUA_OV(13276, "Fog.Src.LogManager.WriteRealmStartupHeader", ::Fog::Src::LogManager::d2lua_ov_13276, 6, "vp", "FILE"),
+    D2LUA_OV(13277, "Fog.Src.LogManager.FindOrOpenLogFileSlot", ::Fog::Src::LogManager::d2lua_ov_13277, 6, "ppp", "FILE|uint8_t|uint32_t"),
 #if !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-    D2LUA_OV(13281, "Fog.Src.LogManager.FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder", ::Fog::Src::LogManager::d2lua_ov_13281, 6, "vpn", "char"),
+    D2LUA_OV(13278, "Fog.Src.LogManager.FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder", ::Fog::Src::LogManager::d2lua_ov_13278, 6, "vpn", "char"),
 #endif
-    D2LUA_OV(13282, "Fog.Src.LogManager.WriteHexDumpLogEntry", ::Fog::Src::LogManager::d2lua_ov_13282, 6, "vp", "D2LogRecordStrc"),
-    D2LUA_OV(13283, "Fog.Src.LogManager.CloseStaleLogFileHandles", ::Fog::Src::LogManager::d2lua_ov_13283, 6, "v", ""),
-    D2LUA_OV(13284, "Fog.Src.LogManager.DeleteOldLogFile", ::Fog::Src::LogManager::d2lua_ov_13284, 6, "vpp", "FILETIME|char"),
-    D2LUA_OV(13285, "Fog.Src.LogManager.CloseLogFileByName", ::Fog::Src::LogManager::d2lua_ov_13285, 6, "vp", "uint8_t"),
-    D2LUA_OV(13286, "Fog.Src.LogManager.ComputeAbsoluteFromRelative", ::Fog::Src::LogManager::d2lua_ov_13286, 6, "ppn", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(13287, "Fog.Src.LogManager.Unreferenced_0040f520", ::Fog::Src::LogManager::d2lua_ov_13287, 6, "pp", "void|StormLinkStrc"),
-    D2LUA_OV(13288, "Fog.Src.LogManager.LINKEDLIST_UnlinkSelf_Unref_0040f530", ::Fog::Src::LogManager::d2lua_ov_13288, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13289, "Fog.Src.LogManager.Unreferenced_0040f580", ::Fog::Src::LogManager::d2lua_ov_13289, 6, "np", "StormLinkedListStrc"),
-    D2LUA_OV(13290, "Fog.Src.LogManager.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Src::LogManager::d2lua_ov_13290, 6, "vp", "char"),
-    D2LUA_OV(13291, "Fog.Src.LogManager.GetLogFileSize", ::Fog::Src::LogManager::d2lua_ov_13291, 6, "np", "uint8_t"),
-    D2LUA_OV(13292, "Fog.Src.LogManager.ReadLogFileRange", ::Fog::Src::LogManager::d2lua_ov_13292, 6, "ppnn", "char|uint8_t"),
-    D2LUA_OV(13293, "Fog.Src.LogManager.LogToFile", ::Fog::Src::LogManager::d2lua_ov_13293, 6, "vp", "D2LogRecordStrc"),
-    D2LUA_OV(13294, "Fog.Src.LogManager.Unreferenced_0040f810", ::Fog::Src::LogManager::d2lua_ov_13294, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(13295, "Fog.Src.LogManager.UnlinkListNode", ::Fog::Src::LogManager::d2lua_ov_13295, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13296, "Fog.Src.LogManager.NormalizeListNodePointer", ::Fog::Src::LogManager::d2lua_ov_13296, 6, "nnn", ""),
-    D2LUA_OV(13297, "Fog.Src.LogManager.ExitOrCrashCleanup", ::Fog::Src::LogManager::d2lua_ov_13297, 6, "v", ""),
-    D2LUA_OV(13298, "Fog.Src.LogManager.ExitOrCrashCleanUpJmp", ::Fog::Src::LogManager::d2lua_ov_13298, 6, "v", ""),
-    D2LUA_OV(13299, "Fog.Src.LogManager.DeleteOldLogFiles", ::Fog::Src::LogManager::d2lua_ov_13299, 6, "v", ""),
-    D2LUA_OV(13300, "Fog.Src.LogManager.InsertListNode", ::Fog::Src::LogManager::d2lua_ov_13300, 6, "vppnp", "intptr_t|intptr_t|intptr_t"),
-    D2LUA_OV(13301, "Fog.Src.LogManager.RemoveListNode", ::Fog::Src::LogManager::d2lua_ov_13301, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(13302, "Fog.Src.LogManager.StopLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13302, 6, "v", ""),
-    D2LUA_OV(13303, "Fog.Src.LogManager.EnqueueLogMessage", ::Fog::Src::LogManager::d2lua_ov_13303, 6, "vpppnpnn", "char|char|void|void"),
-    D2LUA_OV(13304, "Fog.Src.LogManager.LOGMANAGER_LogWriterThreadProc", ::Fog::Src::LogManager::d2lua_ov_13304, 6, "np", "void"),
-    D2LUA_OV(13305, "Fog.Src.LogManager.EnqueueFormattedLogMessage", ::Fog::Src::LogManager::d2lua_ov_13305, 6, "vpnnpp", "char|char|va_list"),
-    D2LUA_OV(13306, "Fog.Src.LogManager.StartLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13306, 6, "v", ""),
-    D2LUA_OV_REFUSED(13307, "Fog.Src.LogManager.LOGFILE_WriteStringToFile", nullptr, 6, "vp", 1),
-    D2LUA_OV_REFUSED(13308, "Fog.Src.LogManager.LOGMANAGER_TraceToModuleLog", nullptr, 6, "vpp", 1),
-    D2LUA_OV_REFUSED(13309, "Fog.Src.LogManager.LogWithCategory", nullptr, 6, "vpp", 1),
-    D2LUA_OV_REFUSED(13310, "Fog.Src.LogManager.LogSimple", nullptr, 6, "vp", 1),
-    D2LUA_OV_REFUSED(13311, "Fog.Src.LogManager.LogWithCategoryVarArgs", nullptr, 6, "vpp", 1),
-    D2LUA_OV(13312, "Fog.Src.LogManager.LOGMGR_GetTime32", ::Fog::Src::LogManager::d2lua_ov_13312, 6, "np", "__time32_t"),
-    D2LUA_OV(13313, "Fog.Src.LogManager.LOGMGR_DeleteHighResTimerLock", ::Fog::Src::LogManager::d2lua_ov_13313, 6, "v", ""),
+    D2LUA_OV(13279, "Fog.Src.LogManager.WriteHexDumpLogEntry", ::Fog::Src::LogManager::d2lua_ov_13279, 6, "vp", "D2LogRecordStrc"),
+    D2LUA_OV(13280, "Fog.Src.LogManager.CloseStaleLogFileHandles", ::Fog::Src::LogManager::d2lua_ov_13280, 6, "v", ""),
+    D2LUA_OV(13281, "Fog.Src.LogManager.DeleteOldLogFile", ::Fog::Src::LogManager::d2lua_ov_13281, 6, "vpp", "FILETIME|char"),
+    D2LUA_OV(13282, "Fog.Src.LogManager.CloseLogFileByName", ::Fog::Src::LogManager::d2lua_ov_13282, 6, "vp", "uint8_t"),
+    D2LUA_OV(13283, "Fog.Src.LogManager.ComputeAbsoluteFromRelative", ::Fog::Src::LogManager::d2lua_ov_13283, 6, "ppn", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(13284, "Fog.Src.LogManager.Unreferenced_0040f520", ::Fog::Src::LogManager::d2lua_ov_13284, 6, "pp", "void|StormLinkStrc"),
+    D2LUA_OV(13285, "Fog.Src.LogManager.LINKEDLIST_UnlinkSelf_Unref_0040f530", ::Fog::Src::LogManager::d2lua_ov_13285, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13286, "Fog.Src.LogManager.Unreferenced_0040f580", ::Fog::Src::LogManager::d2lua_ov_13286, 6, "np", "StormLinkedListStrc"),
+    D2LUA_OV(13287, "Fog.Src.LogManager.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Src::LogManager::d2lua_ov_13287, 6, "vp", "char"),
+    D2LUA_OV(13288, "Fog.Src.LogManager.GetLogFileSize", ::Fog::Src::LogManager::d2lua_ov_13288, 6, "np", "uint8_t"),
+    D2LUA_OV(13289, "Fog.Src.LogManager.ReadLogFileRange", ::Fog::Src::LogManager::d2lua_ov_13289, 6, "ppnn", "char|uint8_t"),
+    D2LUA_OV(13290, "Fog.Src.LogManager.LogToFile", ::Fog::Src::LogManager::d2lua_ov_13290, 6, "vp", "D2LogRecordStrc"),
+    D2LUA_OV(13291, "Fog.Src.LogManager.Unreferenced_0040f810", ::Fog::Src::LogManager::d2lua_ov_13291, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13292, "Fog.Src.LogManager.UnlinkListNode", ::Fog::Src::LogManager::d2lua_ov_13292, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13293, "Fog.Src.LogManager.NormalizeListNodePointer", ::Fog::Src::LogManager::d2lua_ov_13293, 6, "nnn", ""),
+    D2LUA_OV(13294, "Fog.Src.LogManager.ExitOrCrashCleanup", ::Fog::Src::LogManager::d2lua_ov_13294, 6, "v", ""),
+    D2LUA_OV(13295, "Fog.Src.LogManager.ExitOrCrashCleanUpJmp", ::Fog::Src::LogManager::d2lua_ov_13295, 6, "v", ""),
+    D2LUA_OV(13296, "Fog.Src.LogManager.DeleteOldLogFiles", ::Fog::Src::LogManager::d2lua_ov_13296, 6, "v", ""),
+    D2LUA_OV(13297, "Fog.Src.LogManager.InsertListNode", ::Fog::Src::LogManager::d2lua_ov_13297, 6, "vppnp", "intptr_t|intptr_t|intptr_t"),
+    D2LUA_OV(13298, "Fog.Src.LogManager.RemoveListNode", ::Fog::Src::LogManager::d2lua_ov_13298, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(13299, "Fog.Src.LogManager.StopLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13299, 6, "v", ""),
+    D2LUA_OV(13300, "Fog.Src.LogManager.EnqueueLogMessage", ::Fog::Src::LogManager::d2lua_ov_13300, 6, "vpppnpnn", "char|char|void|void"),
+    D2LUA_OV(13301, "Fog.Src.LogManager.LOGMANAGER_LogWriterThreadProc", ::Fog::Src::LogManager::d2lua_ov_13301, 6, "np", "void"),
+    D2LUA_OV(13302, "Fog.Src.LogManager.EnqueueFormattedLogMessage", ::Fog::Src::LogManager::d2lua_ov_13302, 6, "vpnnpp", "char|char|va_list"),
+    D2LUA_OV(13303, "Fog.Src.LogManager.StartLogWriterThread", ::Fog::Src::LogManager::d2lua_ov_13303, 6, "v", ""),
+    D2LUA_OV_REFUSED(13304, "Fog.Src.LogManager.LOGFILE_WriteStringToFile", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13305, "Fog.Src.LogManager.LOGMANAGER_TraceToModuleLog", nullptr, 6, "vpp", 1),
+    D2LUA_OV_REFUSED(13306, "Fog.Src.LogManager.LogWithCategory", nullptr, 6, "vpp", 1),
+    D2LUA_OV_REFUSED(13307, "Fog.Src.LogManager.LogSimple", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13308, "Fog.Src.LogManager.LogWithCategoryVarArgs", nullptr, 6, "vpp", 1),
+    D2LUA_OV(13309, "Fog.Src.LogManager.LOGMGR_GetTime32", ::Fog::Src::LogManager::d2lua_ov_13309, 6, "np", "__time32_t"),
+    D2LUA_OV(13310, "Fog.Src.LogManager.LOGMGR_DeleteHighResTimerLock", ::Fog::Src::LogManager::d2lua_ov_13310, 6, "v", ""),
 #if !D2_OS_MAC
-    D2LUA_OV(13314, "Fog.Src.LogManager.Atomic64Store", ::Fog::Src::LogManager::d2lua_ov_13314, 6, "vpp", "int64_t|int64_t"),
+    D2LUA_OV(13311, "Fog.Src.LogManager.Atomic64Store", ::Fog::Src::LogManager::d2lua_ov_13311, 6, "vpp", "int64_t|int64_t"),
 #endif
 #if !D2_OS_MAC
-    D2LUA_OV(13315, "Fog.Src.LogManager.Atomic64Load", ::Fog::Src::LogManager::d2lua_ov_13315, 6, "vpp", "int64_t|int64_t"),
+    D2LUA_OV(13312, "Fog.Src.LogManager.Atomic64Load", ::Fog::Src::LogManager::d2lua_ov_13312, 6, "vpp", "int64_t|int64_t"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13316, "Fog.Src.LogManager.GetFreeDiskSpaceForSavePath", ::Fog::Src::LogManager::d2lua_ov_13316, 6, "n", ""),
+    D2LUA_OV(13313, "Fog.Src.LogManager.GetFreeDiskSpaceForSavePath", ::Fog::Src::LogManager::d2lua_ov_13313, 6, "n", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13317, "Fog.Src.LogManager.GetGlobalMemoryStatus", ::Fog::Src::LogManager::d2lua_ov_13317, 6, "vp", "LPMEMORYSTATUS"),
+    D2LUA_OV(13314, "Fog.Src.LogManager.GetGlobalMemoryStatus", ::Fog::Src::LogManager::d2lua_ov_13314, 6, "vp", "LPMEMORYSTATUS"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13318, "Fog.Src.LogManager.IsWindowsNT", ::Fog::Src::LogManager::d2lua_ov_13318, 6, "n", ""),
+    D2LUA_OV(13315, "Fog.Src.LogManager.IsWindowsNT", ::Fog::Src::LogManager::d2lua_ov_13315, 6, "n", ""),
 #endif
 #if D2_OS_MAC
-    D2LUA_OV(13319, "Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13319, 6, "v", ""),
+    D2LUA_OV(13316, "Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13316, 6, "v", ""),
 #endif
-    D2LUA_OV(13320, "Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13320, 6, "n", ""),
-    D2LUA_OV(13321, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740", ::Fog::Src::LogManager::d2lua_ov_13321, 6, "v", ""),
-    D2LUA_OV(13322, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750", ::Fog::Src::LogManager::d2lua_ov_13322, 6, "v", ""),
-    D2LUA_OV(13323, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760", ::Fog::Src::LogManager::d2lua_ov_13323, 6, "v", ""),
-    D2LUA_OV(13324, "Fog.Src.LogManager.SehHandler_6c9e6a", ::Fog::Src::LogManager::d2lua_ov_13324, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13325, "Fog.Src.LogManager.StaticInit_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13325, 6, "v", ""),
-    D2LUA_OV(13326, "Fog.Src.LogManager.StaticInit_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13326, 6, "v", ""),
-    D2LUA_OV(13327, "Fog.Src.LogManager.LOGMGR_InitMessageQueue", ::Fog::Src::LogManager::d2lua_ov_13327, 6, "v", ""),
-    D2LUA_OV(13328, "Fog.Src.LogManager.StaticFini_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13328, 6, "v", ""),
-    D2LUA_OV(13329, "Fog.Src.LogManager.StaticFini_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13329, 6, "v", ""),
-    D2LUA_OV(13330, "Fog.Src.LogManager.StaticFini_gLogMessageQueueHead", ::Fog::Src::LogManager::d2lua_ov_13330, 6, "v", ""),
+    D2LUA_OV(13317, "Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13317, 6, "n", ""),
+    D2LUA_OV(13318, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740", ::Fog::Src::LogManager::d2lua_ov_13318, 6, "v", ""),
+    D2LUA_OV(13319, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750", ::Fog::Src::LogManager::d2lua_ov_13319, 6, "v", ""),
+    D2LUA_OV(13320, "Fog.Src.LogManager.LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760", ::Fog::Src::LogManager::d2lua_ov_13320, 6, "v", ""),
+    D2LUA_OV(13321, "Fog.Src.LogManager.SehHandler_6c9e6a", ::Fog::Src::LogManager::d2lua_ov_13321, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(13322, "Fog.Src.LogManager.StaticInit_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13322, 6, "v", ""),
+    D2LUA_OV(13323, "Fog.Src.LogManager.StaticInit_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13323, 6, "v", ""),
+    D2LUA_OV(13324, "Fog.Src.LogManager.LOGMGR_InitMessageQueue", ::Fog::Src::LogManager::d2lua_ov_13324, 6, "v", ""),
+    D2LUA_OV(13325, "Fog.Src.LogManager.StaticFini_gLogMessageQueueCS", ::Fog::Src::LogManager::d2lua_ov_13325, 6, "v", ""),
+    D2LUA_OV(13326, "Fog.Src.LogManager.StaticFini_gLogFileCS", ::Fog::Src::LogManager::d2lua_ov_13326, 6, "v", ""),
+    D2LUA_OV(13327, "Fog.Src.LogManager.StaticFini_gLogMessageQueueHead", ::Fog::Src::LogManager::d2lua_ov_13327, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_LogManager = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

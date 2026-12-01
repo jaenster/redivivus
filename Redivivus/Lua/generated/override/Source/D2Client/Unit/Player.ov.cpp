@@ -4,141 +4,141 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4286 = &CLIENT_SetAnimModeAndMoveToCurrentPos; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4287 = &CLIENT_OnStatChanged; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4288 = &JoinRoomSetup; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4289 = &CLIENT_FreePlayerUnit; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4290 = &CLIENT_UpdateUnitRoomPops; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4291 = &CLIENT_OnPlayerEnterRoom; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4292 = &CLIENT_ResolvePlayerCollision; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4293 = &CLIENT_HandlePlayerDeath; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4294 = &CLIENT_PlayIndexedUnitSound; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4295 = &PLAYER_CheckSkillUsability; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4296 = &PLAYER_ValidateSkillMessage; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4297 = &PLAYER_ApplyCurrentSkillFlags; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4298 = &PlayerMessage; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4299 = &PLAYER_ExecuteModeBasedAction; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4300 = &CLIENT_MovePlayerToPosition; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4301 = &PLAYER_InteractWithObject; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4302 = &PLAYER_InteractWithUnit; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4303 = &PLAYER_InteractAtTarget; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4304 = &SKILL_CheckAuraRange; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4305 = &PLAYER_ExecuteSkillWithAura; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4306 = &PLAYER_ExecuteSkillAtUnit; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4307 = &PLAYER_CheckPendingInteraction; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4308 = &PLAYER_InteractWithUnitByType; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4309 = &INPUT_ValidateSkillAction; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4310 = &INPUT_ContinuePlayerMovement; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4311 = &PLAYER_CalculateMovementTarget; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4312 = &SKILL_IsPassiveSkill; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4313 = &INPUT_ExecuteSkillCommand; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4314 = &PLAYER_ClearRecursionClick; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4315 = &IsUnitNotMoving; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4316 = &INPUT_HandleLeftClickRepeat; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4317 = &WalkToCoordOrUnit; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4318 = &INPUT_HandleLeftClickWithPet; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4319 = &ClickMapRightSkill; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4320 = &INPUT_HandleRightClickRepeat; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4321 = &INPUT_HandleRightClickWithPet; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4322 = &ClickMap; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4323 = &PLAYER_GetWeaponTypeForAnimation; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4324 = &PLAYER_HandlePlayerDeath; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4325 = &PLAYER_GetAppearanceBytes; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4326 = &PLAYER_GetMercAppearanceBytes; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4327 = &CLIENT_WarpPlayerAndContinueMove; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4328 = &CLIENT_CancelRunAndWalk; }
-namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4329 = &PLAYER_ProcessPlayerModeSimulation; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4284 = &CLIENT_SetAnimModeAndMoveToCurrentPos; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4285 = &CLIENT_OnStatChanged; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4286 = &JoinRoomSetup; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4287 = &CLIENT_FreePlayerUnit; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4288 = &CLIENT_UpdateUnitRoomPops; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4289 = &CLIENT_OnPlayerEnterRoom; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4290 = &CLIENT_ResolvePlayerCollision; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4291 = &CLIENT_HandlePlayerDeath; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4292 = &CLIENT_PlayIndexedUnitSound; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4293 = &PLAYER_CheckSkillUsability; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4294 = &PLAYER_ValidateSkillMessage; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4295 = &PLAYER_ApplyCurrentSkillFlags; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4296 = &PlayerMessage; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4297 = &PLAYER_ExecuteModeBasedAction; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4298 = &CLIENT_MovePlayerToPosition; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4299 = &PLAYER_InteractWithObject; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4300 = &PLAYER_InteractWithUnit; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4301 = &PLAYER_InteractAtTarget; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4302 = &SKILL_CheckAuraRange; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4303 = &PLAYER_ExecuteSkillWithAura; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4304 = &PLAYER_ExecuteSkillAtUnit; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4305 = &PLAYER_CheckPendingInteraction; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4306 = &PLAYER_InteractWithUnitByType; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4307 = &INPUT_ValidateSkillAction; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4308 = &INPUT_ContinuePlayerMovement; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4309 = &PLAYER_CalculateMovementTarget; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4310 = &SKILL_IsPassiveSkill; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4311 = &INPUT_ExecuteSkillCommand; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4312 = &PLAYER_ClearRecursionClick; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4313 = &IsUnitNotMoving; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4314 = &INPUT_HandleLeftClickRepeat; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4315 = &WalkToCoordOrUnit; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4316 = &INPUT_HandleLeftClickWithPet; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4317 = &ClickMapRightSkill; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4318 = &INPUT_HandleRightClickRepeat; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4319 = &INPUT_HandleRightClickWithPet; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4320 = &ClickMap; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4321 = &PLAYER_GetWeaponTypeForAnimation; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4322 = &PLAYER_HandlePlayerDeath; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4323 = &PLAYER_GetAppearanceBytes; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4324 = &PLAYER_GetMercAppearanceBytes; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4325 = &CLIENT_WarpPlayerAndContinueMove; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4326 = &CLIENT_CancelRunAndWalk; }
+namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4327 = &PLAYER_ProcessPlayerModeSimulation; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4286, "vnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_OnStatChanged", ::D2Client::UNIT::Player::d2lua_ov_4287, "vnwwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.JoinRoomSetup", ::D2Client::UNIT::Player::d2lua_ov_4288, "vwpnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_FreePlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_4289, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_UpdateUnitRoomPops", ::D2Client::UNIT::Player::d2lua_ov_4290, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_OnPlayerEnterRoom", ::D2Client::UNIT::Player::d2lua_ov_4291, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_ResolvePlayerCollision", ::D2Client::UNIT::Player::d2lua_ov_4292, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4293, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_PlayIndexedUnitSound", ::D2Client::UNIT::Player::d2lua_ov_4294, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_4295, "npwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::UNIT::Player::d2lua_ov_4296, "npwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_4297, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_4298, "nnwpn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteModeBasedAction", ::D2Client::UNIT::Player::d2lua_ov_4299, "vnp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_4300, "nnnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithObject", ::D2Client::UNIT::Player::d2lua_ov_4301, "vnp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithUnit", ::D2Client::UNIT::Player::d2lua_ov_4302, "vpn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractAtTarget", ::D2Client::UNIT::Player::d2lua_ov_4303, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.SKILL_CheckAuraRange", ::D2Client::UNIT::Player::d2lua_ov_4304, "npwpp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteSkillWithAura", ::D2Client::UNIT::Player::d2lua_ov_4305, "npnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteSkillAtUnit", ::D2Client::UNIT::Player::d2lua_ov_4306, "vnnp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CheckPendingInteraction", ::D2Client::UNIT::Player::d2lua_ov_4307, "nnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithUnitByType", ::D2Client::UNIT::Player::d2lua_ov_4308, "vnnp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_ValidateSkillAction", ::D2Client::UNIT::Player::d2lua_ov_4309, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_ContinuePlayerMovement", ::D2Client::UNIT::Player::d2lua_ov_4310, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CalculateMovementTarget", ::D2Client::UNIT::Player::d2lua_ov_4311, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.SKILL_IsPassiveSkill", ::D2Client::UNIT::Player::d2lua_ov_4312, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_ExecuteSkillCommand", ::D2Client::UNIT::Player::d2lua_ov_4313, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ClearRecursionClick", ::D2Client::UNIT::Player::d2lua_ov_4314, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.IsUnitNotMoving", ::D2Client::UNIT::Player::d2lua_ov_4315, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleLeftClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4316, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.WalkToCoordOrUnit", ::D2Client::UNIT::Player::d2lua_ov_4317, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleLeftClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4318, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.ClickMapRightSkill", ::D2Client::UNIT::Player::d2lua_ov_4319, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleRightClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4320, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleRightClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4321, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.ClickMap", ::D2Client::UNIT::Player::d2lua_ov_4322, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetWeaponTypeForAnimation", ::D2Client::UNIT::Player::d2lua_ov_4323, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4324, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4325, "npn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetMercAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4326, "npn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_WarpPlayerAndContinueMove", ::D2Client::UNIT::Player::d2lua_ov_4327, "vwpnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_CancelRunAndWalk", ::D2Client::UNIT::Player::d2lua_ov_4328, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ProcessPlayerModeSimulation", ::D2Client::UNIT::Player::d2lua_ov_4329, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4284, "vnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_OnStatChanged", ::D2Client::UNIT::Player::d2lua_ov_4285, "vnwwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.JoinRoomSetup", ::D2Client::UNIT::Player::d2lua_ov_4286, "vwpnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_FreePlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_4287, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_UpdateUnitRoomPops", ::D2Client::UNIT::Player::d2lua_ov_4288, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_OnPlayerEnterRoom", ::D2Client::UNIT::Player::d2lua_ov_4289, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_ResolvePlayerCollision", ::D2Client::UNIT::Player::d2lua_ov_4290, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4291, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_PlayIndexedUnitSound", ::D2Client::UNIT::Player::d2lua_ov_4292, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_4293, "npwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::UNIT::Player::d2lua_ov_4294, "npwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_4295, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_4296, "nnwpn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteModeBasedAction", ::D2Client::UNIT::Player::d2lua_ov_4297, "vnp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_4298, "nnnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithObject", ::D2Client::UNIT::Player::d2lua_ov_4299, "vnp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithUnit", ::D2Client::UNIT::Player::d2lua_ov_4300, "vpn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractAtTarget", ::D2Client::UNIT::Player::d2lua_ov_4301, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.SKILL_CheckAuraRange", ::D2Client::UNIT::Player::d2lua_ov_4302, "npwpp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteSkillWithAura", ::D2Client::UNIT::Player::d2lua_ov_4303, "npnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteSkillAtUnit", ::D2Client::UNIT::Player::d2lua_ov_4304, "vnnp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CheckPendingInteraction", ::D2Client::UNIT::Player::d2lua_ov_4305, "nnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithUnitByType", ::D2Client::UNIT::Player::d2lua_ov_4306, "vnnp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_ValidateSkillAction", ::D2Client::UNIT::Player::d2lua_ov_4307, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_ContinuePlayerMovement", ::D2Client::UNIT::Player::d2lua_ov_4308, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CalculateMovementTarget", ::D2Client::UNIT::Player::d2lua_ov_4309, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.SKILL_IsPassiveSkill", ::D2Client::UNIT::Player::d2lua_ov_4310, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_ExecuteSkillCommand", ::D2Client::UNIT::Player::d2lua_ov_4311, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ClearRecursionClick", ::D2Client::UNIT::Player::d2lua_ov_4312, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.IsUnitNotMoving", ::D2Client::UNIT::Player::d2lua_ov_4313, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleLeftClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4314, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.WalkToCoordOrUnit", ::D2Client::UNIT::Player::d2lua_ov_4315, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleLeftClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4316, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.ClickMapRightSkill", ::D2Client::UNIT::Player::d2lua_ov_4317, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleRightClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4318, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.INPUT_HandleRightClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4319, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.ClickMap", ::D2Client::UNIT::Player::d2lua_ov_4320, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetWeaponTypeForAnimation", ::D2Client::UNIT::Player::d2lua_ov_4321, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4322, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4323, "npn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_GetMercAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4324, "npn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_WarpPlayerAndContinueMove", ::D2Client::UNIT::Player::d2lua_ov_4325, "vwpnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_CancelRunAndWalk", ::D2Client::UNIT::Player::d2lua_ov_4326, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ProcessPlayerModeSimulation", ::D2Client::UNIT::Player::d2lua_ov_4327, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4286, "D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4286, 4, "vnnw", "D2UnitStrc"),
-    D2LUA_OV(4287, "D2Client.UNIT.Player.CLIENT_OnStatChanged", ::D2Client::UNIT::Player::d2lua_ov_4287, 4, "vnwwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4288, "D2Client.UNIT.Player.JoinRoomSetup", ::D2Client::UNIT::Player::d2lua_ov_4288, 4, "vwpnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(4289, "D2Client.UNIT.Player.CLIENT_FreePlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_4289, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4290, "D2Client.UNIT.Player.CLIENT_UpdateUnitRoomPops", ::D2Client::UNIT::Player::d2lua_ov_4290, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4291, "D2Client.UNIT.Player.CLIENT_OnPlayerEnterRoom", ::D2Client::UNIT::Player::d2lua_ov_4291, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4292, "D2Client.UNIT.Player.CLIENT_ResolvePlayerCollision", ::D2Client::UNIT::Player::d2lua_ov_4292, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4293, "D2Client.UNIT.Player.CLIENT_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4293, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4294, "D2Client.UNIT.Player.CLIENT_PlayIndexedUnitSound", ::D2Client::UNIT::Player::d2lua_ov_4294, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4295, "D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_4295, 4, "npwp", "int|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(4296, "D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::UNIT::Player::d2lua_ov_4296, 4, "npwp", "int|D2UnitStrc|D2ServerMessageHandleStrc"),
-    D2LUA_OV(4297, "D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_4297, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4298, "D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_4298, 4, "nnwpn", "D2UnitStrc|D2ServerMessageHandleStrc"),
-    D2LUA_OV(4299, "D2Client.UNIT.Player.PLAYER_ExecuteModeBasedAction", ::D2Client::UNIT::Player::d2lua_ov_4299, 4, "vnp", "D2UnderMouseStrc"),
-    D2LUA_OV(4300, "D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_4300, 4, "nnnnw", "D2UnitStrc"),
-    D2LUA_OV(4301, "D2Client.UNIT.Player.PLAYER_InteractWithObject", ::D2Client::UNIT::Player::d2lua_ov_4301, 4, "vnp", "D2UnderMouseStrc"),
-    D2LUA_OV(4302, "D2Client.UNIT.Player.PLAYER_InteractWithUnit", ::D2Client::UNIT::Player::d2lua_ov_4302, 4, "vpn", "D2UnderMouseStrc"),
-    D2LUA_OV(4303, "D2Client.UNIT.Player.PLAYER_InteractAtTarget", ::D2Client::UNIT::Player::d2lua_ov_4303, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4304, "D2Client.UNIT.Player.SKILL_CheckAuraRange", ::D2Client::UNIT::Player::d2lua_ov_4304, 4, "npwpp", "D2SkillStrc|D2UnitStrc|int|int"),
-    D2LUA_OV(4305, "D2Client.UNIT.Player.PLAYER_ExecuteSkillWithAura", ::D2Client::UNIT::Player::d2lua_ov_4305, 4, "npnn", "D2UnderMouseStrc"),
-    D2LUA_OV(4306, "D2Client.UNIT.Player.PLAYER_ExecuteSkillAtUnit", ::D2Client::UNIT::Player::d2lua_ov_4306, 4, "vnnp", "D2UnderMouseStrc"),
-    D2LUA_OV(4307, "D2Client.UNIT.Player.PLAYER_CheckPendingInteraction", ::D2Client::UNIT::Player::d2lua_ov_4307, 4, "nnn", ""),
-    D2LUA_OV(4308, "D2Client.UNIT.Player.PLAYER_InteractWithUnitByType", ::D2Client::UNIT::Player::d2lua_ov_4308, 4, "vnnp", "D2UnderMouseStrc"),
-    D2LUA_OV(4309, "D2Client.UNIT.Player.INPUT_ValidateSkillAction", ::D2Client::UNIT::Player::d2lua_ov_4309, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4310, "D2Client.UNIT.Player.INPUT_ContinuePlayerMovement", ::D2Client::UNIT::Player::d2lua_ov_4310, 4, "vp", "D2UnderMouseStrc"),
-    D2LUA_OV(4311, "D2Client.UNIT.Player.PLAYER_CalculateMovementTarget", ::D2Client::UNIT::Player::d2lua_ov_4311, 4, "nwp", "D2UnitStrc|D2UnderMouseStrc"),
-    D2LUA_OV(4312, "D2Client.UNIT.Player.SKILL_IsPassiveSkill", ::D2Client::UNIT::Player::d2lua_ov_4312, 4, "np", "D2SkillStrc"),
-    D2LUA_OV(4313, "D2Client.UNIT.Player.INPUT_ExecuteSkillCommand", ::D2Client::UNIT::Player::d2lua_ov_4313, 4, "vp", "D2UnderMouseStrc"),
-    D2LUA_OV(4314, "D2Client.UNIT.Player.PLAYER_ClearRecursionClick", ::D2Client::UNIT::Player::d2lua_ov_4314, 4, "v", ""),
-    D2LUA_OV(4315, "D2Client.UNIT.Player.IsUnitNotMoving", ::D2Client::UNIT::Player::d2lua_ov_4315, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4316, "D2Client.UNIT.Player.INPUT_HandleLeftClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4316, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4317, "D2Client.UNIT.Player.WalkToCoordOrUnit", ::D2Client::UNIT::Player::d2lua_ov_4317, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4318, "D2Client.UNIT.Player.INPUT_HandleLeftClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4318, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4319, "D2Client.UNIT.Player.ClickMapRightSkill", ::D2Client::UNIT::Player::d2lua_ov_4319, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4320, "D2Client.UNIT.Player.INPUT_HandleRightClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4320, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4321, "D2Client.UNIT.Player.INPUT_HandleRightClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4321, 4, "np", "D2UnderMouseStrc"),
-    D2LUA_OV(4322, "D2Client.UNIT.Player.ClickMap", ::D2Client::UNIT::Player::d2lua_ov_4322, 4, "nnnnn", ""),
-    D2LUA_OV(4323, "D2Client.UNIT.Player.PLAYER_GetWeaponTypeForAnimation", ::D2Client::UNIT::Player::d2lua_ov_4323, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4324, "D2Client.UNIT.Player.PLAYER_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4324, 4, "vp", "D2GSPacketSrv0x74"),
-    D2LUA_OV(4325, "D2Client.UNIT.Player.PLAYER_GetAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4325, 4, "npn", "uint32_t"),
-    D2LUA_OV(4326, "D2Client.UNIT.Player.PLAYER_GetMercAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4326, 4, "npn", "uint32_t"),
-    D2LUA_OV(4327, "D2Client.UNIT.Player.CLIENT_WarpPlayerAndContinueMove", ::D2Client::UNIT::Player::d2lua_ov_4327, 4, "vwpnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(4328, "D2Client.UNIT.Player.CLIENT_CancelRunAndWalk", ::D2Client::UNIT::Player::d2lua_ov_4328, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4329, "D2Client.UNIT.Player.PLAYER_ProcessPlayerModeSimulation", ::D2Client::UNIT::Player::d2lua_ov_4329, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4284, "D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4284, 4, "vnnw", "D2UnitStrc"),
+    D2LUA_OV(4285, "D2Client.UNIT.Player.CLIENT_OnStatChanged", ::D2Client::UNIT::Player::d2lua_ov_4285, 4, "vnwwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4286, "D2Client.UNIT.Player.JoinRoomSetup", ::D2Client::UNIT::Player::d2lua_ov_4286, 4, "vwpnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(4287, "D2Client.UNIT.Player.CLIENT_FreePlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_4287, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4288, "D2Client.UNIT.Player.CLIENT_UpdateUnitRoomPops", ::D2Client::UNIT::Player::d2lua_ov_4288, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4289, "D2Client.UNIT.Player.CLIENT_OnPlayerEnterRoom", ::D2Client::UNIT::Player::d2lua_ov_4289, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4290, "D2Client.UNIT.Player.CLIENT_ResolvePlayerCollision", ::D2Client::UNIT::Player::d2lua_ov_4290, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4291, "D2Client.UNIT.Player.CLIENT_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4291, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4292, "D2Client.UNIT.Player.CLIENT_PlayIndexedUnitSound", ::D2Client::UNIT::Player::d2lua_ov_4292, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4293, "D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_4293, 4, "npwp", "int|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(4294, "D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::UNIT::Player::d2lua_ov_4294, 4, "npwp", "int|D2UnitStrc|D2ServerMessageHandleStrc"),
+    D2LUA_OV(4295, "D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_4295, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4296, "D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_4296, 4, "nnwpn", "D2UnitStrc|D2ServerMessageHandleStrc"),
+    D2LUA_OV(4297, "D2Client.UNIT.Player.PLAYER_ExecuteModeBasedAction", ::D2Client::UNIT::Player::d2lua_ov_4297, 4, "vnp", "D2UnderMouseStrc"),
+    D2LUA_OV(4298, "D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_4298, 4, "nnnnw", "D2UnitStrc"),
+    D2LUA_OV(4299, "D2Client.UNIT.Player.PLAYER_InteractWithObject", ::D2Client::UNIT::Player::d2lua_ov_4299, 4, "vnp", "D2UnderMouseStrc"),
+    D2LUA_OV(4300, "D2Client.UNIT.Player.PLAYER_InteractWithUnit", ::D2Client::UNIT::Player::d2lua_ov_4300, 4, "vpn", "D2UnderMouseStrc"),
+    D2LUA_OV(4301, "D2Client.UNIT.Player.PLAYER_InteractAtTarget", ::D2Client::UNIT::Player::d2lua_ov_4301, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4302, "D2Client.UNIT.Player.SKILL_CheckAuraRange", ::D2Client::UNIT::Player::d2lua_ov_4302, 4, "npwpp", "D2SkillStrc|D2UnitStrc|int|int"),
+    D2LUA_OV(4303, "D2Client.UNIT.Player.PLAYER_ExecuteSkillWithAura", ::D2Client::UNIT::Player::d2lua_ov_4303, 4, "npnn", "D2UnderMouseStrc"),
+    D2LUA_OV(4304, "D2Client.UNIT.Player.PLAYER_ExecuteSkillAtUnit", ::D2Client::UNIT::Player::d2lua_ov_4304, 4, "vnnp", "D2UnderMouseStrc"),
+    D2LUA_OV(4305, "D2Client.UNIT.Player.PLAYER_CheckPendingInteraction", ::D2Client::UNIT::Player::d2lua_ov_4305, 4, "nnn", ""),
+    D2LUA_OV(4306, "D2Client.UNIT.Player.PLAYER_InteractWithUnitByType", ::D2Client::UNIT::Player::d2lua_ov_4306, 4, "vnnp", "D2UnderMouseStrc"),
+    D2LUA_OV(4307, "D2Client.UNIT.Player.INPUT_ValidateSkillAction", ::D2Client::UNIT::Player::d2lua_ov_4307, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4308, "D2Client.UNIT.Player.INPUT_ContinuePlayerMovement", ::D2Client::UNIT::Player::d2lua_ov_4308, 4, "vp", "D2UnderMouseStrc"),
+    D2LUA_OV(4309, "D2Client.UNIT.Player.PLAYER_CalculateMovementTarget", ::D2Client::UNIT::Player::d2lua_ov_4309, 4, "nwp", "D2UnitStrc|D2UnderMouseStrc"),
+    D2LUA_OV(4310, "D2Client.UNIT.Player.SKILL_IsPassiveSkill", ::D2Client::UNIT::Player::d2lua_ov_4310, 4, "np", "D2SkillStrc"),
+    D2LUA_OV(4311, "D2Client.UNIT.Player.INPUT_ExecuteSkillCommand", ::D2Client::UNIT::Player::d2lua_ov_4311, 4, "vp", "D2UnderMouseStrc"),
+    D2LUA_OV(4312, "D2Client.UNIT.Player.PLAYER_ClearRecursionClick", ::D2Client::UNIT::Player::d2lua_ov_4312, 4, "v", ""),
+    D2LUA_OV(4313, "D2Client.UNIT.Player.IsUnitNotMoving", ::D2Client::UNIT::Player::d2lua_ov_4313, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4314, "D2Client.UNIT.Player.INPUT_HandleLeftClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4314, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4315, "D2Client.UNIT.Player.WalkToCoordOrUnit", ::D2Client::UNIT::Player::d2lua_ov_4315, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4316, "D2Client.UNIT.Player.INPUT_HandleLeftClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4316, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4317, "D2Client.UNIT.Player.ClickMapRightSkill", ::D2Client::UNIT::Player::d2lua_ov_4317, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4318, "D2Client.UNIT.Player.INPUT_HandleRightClickRepeat", ::D2Client::UNIT::Player::d2lua_ov_4318, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4319, "D2Client.UNIT.Player.INPUT_HandleRightClickWithPet", ::D2Client::UNIT::Player::d2lua_ov_4319, 4, "np", "D2UnderMouseStrc"),
+    D2LUA_OV(4320, "D2Client.UNIT.Player.ClickMap", ::D2Client::UNIT::Player::d2lua_ov_4320, 4, "nnnnn", ""),
+    D2LUA_OV(4321, "D2Client.UNIT.Player.PLAYER_GetWeaponTypeForAnimation", ::D2Client::UNIT::Player::d2lua_ov_4321, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4322, "D2Client.UNIT.Player.PLAYER_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_4322, 4, "vp", "D2GSPacketSrv0x74"),
+    D2LUA_OV(4323, "D2Client.UNIT.Player.PLAYER_GetAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4323, 4, "npn", "uint32_t"),
+    D2LUA_OV(4324, "D2Client.UNIT.Player.PLAYER_GetMercAppearanceBytes", ::D2Client::UNIT::Player::d2lua_ov_4324, 4, "npn", "uint32_t"),
+    D2LUA_OV(4325, "D2Client.UNIT.Player.CLIENT_WarpPlayerAndContinueMove", ::D2Client::UNIT::Player::d2lua_ov_4325, 4, "vwpnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(4326, "D2Client.UNIT.Player.CLIENT_CancelRunAndWalk", ::D2Client::UNIT::Player::d2lua_ov_4326, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4327, "D2Client.UNIT.Player.PLAYER_ProcessPlayerModeSimulation", ::D2Client::UNIT::Player::d2lua_ov_4327, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_Player = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

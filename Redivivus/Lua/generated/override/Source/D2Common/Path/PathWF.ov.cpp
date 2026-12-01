@@ -9,24 +9,24 @@ template <> struct D2LuaOv::Record<::D2PathPointStrc> {
     template <class V> static void Each(::D2PathPointStrc& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
 };
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6340 = &DRLGPATH_TryStepWithFallbackDirections; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6341 = &DRLGPATH_InsertWaypointsIntoBuffer; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6342 = &DRLGPATH_FindPathDualScan; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6343 = &DRLGPATH_SimplifyCollinearWaypoints; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6344 = &PATH_FindPathTowardFallback; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6337 = &DRLGPATH_TryStepWithFallbackDirections; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6338 = &DRLGPATH_InsertWaypointsIntoBuffer; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6339 = &DRLGPATH_FindPathDualScan; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6340 = &DRLGPATH_SimplifyCollinearWaypoints; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6341 = &PATH_FindPathTowardFallback; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6340, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6341, "vnpppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6342, "nppcppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6343, "nppcn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6344, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6337, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6338, "vnpppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6339, "nppcppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6340, "nppcn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6341, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6340, "D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6340, 6, "npp", "D2PathTypeArg|D2DrlgPathScannerStrc"),
-    D2LUA_OV(6341, "D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6341, 6, "vnpppp", "D2PathPointStrc|int|int|D2DrlgPathScannerStrc"),
-    D2LUA_OV(6342, "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6342, 6, "nppcppnn", "D2PathTypeArg|D2PathPointStrc|int|int"),
-    D2LUA_OV(6343, "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6343, 6, "nppcn", "D2PathPointStrc|D2PathPointStrc"),
-    D2LUA_OV(6344, "D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6344, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(6337, "D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6337, 6, "npp", "D2PathTypeArg|D2DrlgPathScannerStrc"),
+    D2LUA_OV(6338, "D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6338, 6, "vnpppp", "D2PathPointStrc|int|int|D2DrlgPathScannerStrc"),
+    D2LUA_OV(6339, "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6339, 6, "nppcppnn", "D2PathTypeArg|D2PathPointStrc|int|int"),
+    D2LUA_OV(6340, "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6340, 6, "nppcn", "D2PathPointStrc|D2PathPointStrc"),
+    D2LUA_OV(6341, "D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6341, 6, "np", "D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Path_PathWF = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

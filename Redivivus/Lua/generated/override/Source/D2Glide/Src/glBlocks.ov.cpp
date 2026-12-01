@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11369 = &GLBLOCKS_AllocBlockBuffers; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11370 = &GLBLOCKS_FreeBlockBuffers; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11371 = &GLBLOCKS_DecodeRLEBlock; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11372 = &GLBLOCKS_RenderTileSubBlocks; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11373 = &GLBLOCKS_LoadFloorTileTexture; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11374 = &GLBLOCKS_LoadWallSubtileTexture; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11375 = &GLBLOCKS_ReleaseTileTextures; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11376 = &GLBLOCKS_RenderBinkVideoFrame; }
-namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11377 = &GLBLOCKS_PlayBinkVideo; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11366 = &GLBLOCKS_AllocBlockBuffers; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11367 = &GLBLOCKS_FreeBlockBuffers; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11368 = &GLBLOCKS_DecodeRLEBlock; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11369 = &GLBLOCKS_RenderTileSubBlocks; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11370 = &GLBLOCKS_LoadFloorTileTexture; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11371 = &GLBLOCKS_LoadWallSubtileTexture; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11372 = &GLBLOCKS_ReleaseTileTextures; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11373 = &GLBLOCKS_RenderBinkVideoFrame; }
+namespace D2Glide::glBlocks { constexpr auto d2lua_ov_11374 = &GLBLOCKS_PlayBinkVideo; }
 
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_AllocBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11369, "v");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_FreeBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11370, "v");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_DecodeRLEBlock", ::D2Glide::glBlocks::d2lua_ov_11371, "vpp");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_RenderTileSubBlocks", ::D2Glide::glBlocks::d2lua_ov_11372, "vpp");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_LoadFloorTileTexture", ::D2Glide::glBlocks::d2lua_ov_11373, "np");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_LoadWallSubtileTexture", ::D2Glide::glBlocks::d2lua_ov_11374, "vp");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_ReleaseTileTextures", ::D2Glide::glBlocks::d2lua_ov_11375, "vp");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_RenderBinkVideoFrame", ::D2Glide::glBlocks::d2lua_ov_11376, "v");
-D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_PlayBinkVideo", ::D2Glide::glBlocks::d2lua_ov_11377, "vpnp");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_AllocBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11366, "v");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_FreeBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11367, "v");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_DecodeRLEBlock", ::D2Glide::glBlocks::d2lua_ov_11368, "vpp");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_RenderTileSubBlocks", ::D2Glide::glBlocks::d2lua_ov_11369, "vpp");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_LoadFloorTileTexture", ::D2Glide::glBlocks::d2lua_ov_11370, "np");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_LoadWallSubtileTexture", ::D2Glide::glBlocks::d2lua_ov_11371, "vp");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_ReleaseTileTextures", ::D2Glide::glBlocks::d2lua_ov_11372, "vp");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_RenderBinkVideoFrame", ::D2Glide::glBlocks::d2lua_ov_11373, "v");
+D2LUA_OV_CHECK("D2Glide.glBlocks.GLBLOCKS_PlayBinkVideo", ::D2Glide::glBlocks::d2lua_ov_11374, "vpnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11369, "D2Glide.glBlocks.GLBLOCKS_AllocBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11369, 4, "v", ""),
-    D2LUA_OV(11370, "D2Glide.glBlocks.GLBLOCKS_FreeBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11370, 4, "v", ""),
-    D2LUA_OV(11371, "D2Glide.glBlocks.GLBLOCKS_DecodeRLEBlock", ::D2Glide::glBlocks::d2lua_ov_11371, 4, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(11372, "D2Glide.glBlocks.GLBLOCKS_RenderTileSubBlocks", ::D2Glide::glBlocks::d2lua_ov_11372, 4, "vpp", "D2TileLibraryEntryStrc|uint8_t"),
-    D2LUA_OV(11373, "D2Glide.glBlocks.GLBLOCKS_LoadFloorTileTexture", ::D2Glide::glBlocks::d2lua_ov_11373, 4, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(11374, "D2Glide.glBlocks.GLBLOCKS_LoadWallSubtileTexture", ::D2Glide::glBlocks::d2lua_ov_11374, 4, "vp", "D2GroundSubTileStrc"),
-    D2LUA_OV(11375, "D2Glide.glBlocks.GLBLOCKS_ReleaseTileTextures", ::D2Glide::glBlocks::d2lua_ov_11375, 4, "vp", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(11376, "D2Glide.glBlocks.GLBLOCKS_RenderBinkVideoFrame", ::D2Glide::glBlocks::d2lua_ov_11376, 4, "v", ""),
-    D2LUA_OV(11377, "D2Glide.glBlocks.GLBLOCKS_PlayBinkVideo", ::D2Glide::glBlocks::d2lua_ov_11377, 4, "vpnp", "char|fnBinkFrameCallback"),
+    D2LUA_OV(11366, "D2Glide.glBlocks.GLBLOCKS_AllocBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11366, 4, "v", ""),
+    D2LUA_OV(11367, "D2Glide.glBlocks.GLBLOCKS_FreeBlockBuffers", ::D2Glide::glBlocks::d2lua_ov_11367, 4, "v", ""),
+    D2LUA_OV(11368, "D2Glide.glBlocks.GLBLOCKS_DecodeRLEBlock", ::D2Glide::glBlocks::d2lua_ov_11368, 4, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(11369, "D2Glide.glBlocks.GLBLOCKS_RenderTileSubBlocks", ::D2Glide::glBlocks::d2lua_ov_11369, 4, "vpp", "D2TileLibraryEntryStrc|uint8_t"),
+    D2LUA_OV(11370, "D2Glide.glBlocks.GLBLOCKS_LoadFloorTileTexture", ::D2Glide::glBlocks::d2lua_ov_11370, 4, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(11371, "D2Glide.glBlocks.GLBLOCKS_LoadWallSubtileTexture", ::D2Glide::glBlocks::d2lua_ov_11371, 4, "vp", "D2GroundSubTileStrc"),
+    D2LUA_OV(11372, "D2Glide.glBlocks.GLBLOCKS_ReleaseTileTextures", ::D2Glide::glBlocks::d2lua_ov_11372, 4, "vp", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(11373, "D2Glide.glBlocks.GLBLOCKS_RenderBinkVideoFrame", ::D2Glide::glBlocks::d2lua_ov_11373, 4, "v", ""),
+    D2LUA_OV(11374, "D2Glide.glBlocks.GLBLOCKS_PlayBinkVideo", ::D2Glide::glBlocks::d2lua_ov_11374, 4, "vpnp", "char|fnBinkFrameCallback"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glBlocks = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

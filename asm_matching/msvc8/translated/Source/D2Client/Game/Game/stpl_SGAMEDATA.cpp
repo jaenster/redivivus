@@ -76,7 +76,7 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fd50() {
     ((TSHashObject<::SGAMEDATA, HASHKEY_NONE>*)this)->Destructor();
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<SGAMEDATA>::Destructor() {
+template<> __declspec(noinline) inline TSGrowableArray<SGAMEDATA>::~TSGrowableArray() {
     uint32_t nIndex;
     nIndex = 0;
     if (this->m_count > 0) {
@@ -112,7 +112,7 @@ void __fastcall Destructor_Unreferenced2(TSExplicitList<::SGAMEDATA, -572662307>
 }
 
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044ffe0() {
-    ((TSGrowableArray<::SGAMEDATA>*)this)->Destructor();
+    ((TSGrowableArray<::SGAMEDATA>*)this)->~TSGrowableArray();
 }
 
 template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044fff0(TSGrowableArray<::SGAMEDATA>* pArray) {
@@ -124,7 +124,7 @@ template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>
       pTVar1->m_next = 0;
     }
 
-    pArray->Destructor();
+    pArray->~TSGrowableArray();
 }
 
 template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_00450030(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1) {
@@ -174,7 +174,7 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSHashObjectChunk<SGAME
       pLink->m_next = 0;
     }
 
-    ((TSGrowableArray<::SGAMEDATA>*)this)->Destructor();
+    ((TSGrowableArray<::SGAMEDATA>*)this)->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }

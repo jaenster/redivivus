@@ -4,81 +4,81 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7387 = &EVENT_GetDispatchBucketForFrame; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7388 = &EVENT_AllocTimerPool; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7389 = &EVENT_GetTimerOrAllocNew; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7390 = &EVENT_RemoveAndRecycleTimer; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7391 = &EVENT_AllocTimerToUnit; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7392 = &EVENT_RemoveUnitTimersByType; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7393 = &EVENT_RemoveCustomTimer; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7394 = &EVENT_FreeAllTimersForUnit; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7395 = &EVENT_ClearTimerList; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7396 = &EVENT_DispatchPlayerTimers; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7397 = &EVENT_DispatchMonsterTimers; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7398 = &EVENT_DispatchObjectTimers; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7399 = &EVENT_DispatchMissileTimers; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7400 = &EVENT_DispatchItemTimers; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7401 = &EVENT_FreeTimerQueue; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7402 = &EVENT_AllocTimerQueue; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7403 = &EVENT_DispatchAllTimers; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7404 = &EVENT_GetTimerFrame; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7405 = &EVENT_TriggerTimerInternal; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7406 = &EVENT_TriggerImmediate; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7407 = &EVENT_TriggerWithCallback; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7408 = &SetEventInternal; }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7409 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int, int, int32_t, int32_t)>(&SetEvent); }
-namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7410 = &SetEventMapReveal; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7384 = &EVENT_GetDispatchBucketForFrame; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7385 = &EVENT_AllocTimerPool; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7386 = &EVENT_GetTimerOrAllocNew; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7387 = &EVENT_RemoveAndRecycleTimer; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7388 = &EVENT_AllocTimerToUnit; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7389 = &EVENT_RemoveUnitTimersByType; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7390 = &EVENT_RemoveCustomTimer; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7391 = &EVENT_FreeAllTimersForUnit; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7392 = &EVENT_ClearTimerList; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7393 = &EVENT_DispatchPlayerTimers; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7394 = &EVENT_DispatchMonsterTimers; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7395 = &EVENT_DispatchObjectTimers; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7396 = &EVENT_DispatchMissileTimers; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7397 = &EVENT_DispatchItemTimers; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7398 = &EVENT_FreeTimerQueue; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7399 = &EVENT_AllocTimerQueue; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7400 = &EVENT_DispatchAllTimers; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7401 = &EVENT_GetTimerFrame; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7402 = &EVENT_TriggerTimerInternal; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7403 = &EVENT_TriggerImmediate; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7404 = &EVENT_TriggerWithCallback; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7405 = &SetEventInternal; }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7406 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int, int, int32_t, int32_t)>(&SetEvent); }
+namespace D2Game::GAME::Event { constexpr auto d2lua_ov_7407 = &SetEventMapReveal; }
 
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetDispatchBucketForFrame", ::D2Game::GAME::Event::d2lua_ov_7387, "pnnp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_AllocTimerPool", ::D2Game::GAME::Event::d2lua_ov_7388, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetTimerOrAllocNew", ::D2Game::GAME::Event::d2lua_ov_7389, "ppp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_RemoveAndRecycleTimer", ::D2Game::GAME::Event::d2lua_ov_7390, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_AllocTimerToUnit", ::D2Game::GAME::Event::d2lua_ov_7391, "ppw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_RemoveUnitTimersByType", ::D2Game::GAME::Event::d2lua_ov_7392, "vpwnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_RemoveCustomTimer", ::D2Game::GAME::Event::d2lua_ov_7393, "vpwnp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_FreeAllTimersForUnit", ::D2Game::GAME::Event::d2lua_ov_7394, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_ClearTimerList", ::D2Game::GAME::Event::d2lua_ov_7395, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchPlayerTimers", ::D2Game::GAME::Event::d2lua_ov_7396, "vpppn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchMonsterTimers", ::D2Game::GAME::Event::d2lua_ov_7397, "vpppn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchObjectTimers", ::D2Game::GAME::Event::d2lua_ov_7398, "vpppn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchMissileTimers", ::D2Game::GAME::Event::d2lua_ov_7399, "vpppn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchItemTimers", ::D2Game::GAME::Event::d2lua_ov_7400, "vpppn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_FreeTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7401, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_AllocTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7402, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchAllTimers", ::D2Game::GAME::Event::d2lua_ov_7403, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetTimerFrame", ::D2Game::GAME::Event::d2lua_ov_7404, "npwn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerTimerInternal", ::D2Game::GAME::Event::d2lua_ov_7405, "vpnnwnp");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerImmediate", ::D2Game::GAME::Event::d2lua_ov_7406, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerWithCallback", ::D2Game::GAME::Event::d2lua_ov_7407, "vpwnpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7408, "vnpnwpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.SetEvent", ::D2Game::GAME::Event::d2lua_ov_7409, "vpwnnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventMapReveal", ::D2Game::GAME::Event::d2lua_ov_7410, "vpwnnpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetDispatchBucketForFrame", ::D2Game::GAME::Event::d2lua_ov_7384, "pnnp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_AllocTimerPool", ::D2Game::GAME::Event::d2lua_ov_7385, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetTimerOrAllocNew", ::D2Game::GAME::Event::d2lua_ov_7386, "ppp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_RemoveAndRecycleTimer", ::D2Game::GAME::Event::d2lua_ov_7387, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_AllocTimerToUnit", ::D2Game::GAME::Event::d2lua_ov_7388, "ppw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_RemoveUnitTimersByType", ::D2Game::GAME::Event::d2lua_ov_7389, "vpwnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_RemoveCustomTimer", ::D2Game::GAME::Event::d2lua_ov_7390, "vpwnp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_FreeAllTimersForUnit", ::D2Game::GAME::Event::d2lua_ov_7391, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_ClearTimerList", ::D2Game::GAME::Event::d2lua_ov_7392, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchPlayerTimers", ::D2Game::GAME::Event::d2lua_ov_7393, "vpppn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchMonsterTimers", ::D2Game::GAME::Event::d2lua_ov_7394, "vpppn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchObjectTimers", ::D2Game::GAME::Event::d2lua_ov_7395, "vpppn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchMissileTimers", ::D2Game::GAME::Event::d2lua_ov_7396, "vpppn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchItemTimers", ::D2Game::GAME::Event::d2lua_ov_7397, "vpppn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_FreeTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7398, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_AllocTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7399, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_DispatchAllTimers", ::D2Game::GAME::Event::d2lua_ov_7400, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetTimerFrame", ::D2Game::GAME::Event::d2lua_ov_7401, "npwn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerTimerInternal", ::D2Game::GAME::Event::d2lua_ov_7402, "vpnnwnp");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerImmediate", ::D2Game::GAME::Event::d2lua_ov_7403, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerWithCallback", ::D2Game::GAME::Event::d2lua_ov_7404, "vpwnpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7405, "vnpnwpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.SetEvent", ::D2Game::GAME::Event::d2lua_ov_7406, "vpwnnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventMapReveal", ::D2Game::GAME::Event::d2lua_ov_7407, "vpwnnpnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7387, "D2Game.GAME.Event.EVENT_GetDispatchBucketForFrame", ::D2Game::GAME::Event::d2lua_ov_7387, 2, "pnnp", "D2TimerStrc|SGAMEDATA"),
-    D2LUA_OV(7388, "D2Game.GAME.Event.EVENT_AllocTimerPool", ::D2Game::GAME::Event::d2lua_ov_7388, 2, "pp", "D2TimerListStrc|SGAMEDATA"),
-    D2LUA_OV(7389, "D2Game.GAME.Event.EVENT_GetTimerOrAllocNew", ::D2Game::GAME::Event::d2lua_ov_7389, 2, "ppp", "D2TimerStrc|SGAMEDATA|D2TimerQueueStrc"),
-    D2LUA_OV(7390, "D2Game.GAME.Event.EVENT_RemoveAndRecycleTimer", ::D2Game::GAME::Event::d2lua_ov_7390, 2, "vpp", "D2TimerStrc|SGAMEDATA"),
-    D2LUA_OV(7391, "D2Game.GAME.Event.EVENT_AllocTimerToUnit", ::D2Game::GAME::Event::d2lua_ov_7391, 2, "ppw", "D2TimerStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7392, "D2Game.GAME.Event.EVENT_RemoveUnitTimersByType", ::D2Game::GAME::Event::d2lua_ov_7392, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7393, "D2Game.GAME.Event.EVENT_RemoveCustomTimer", ::D2Game::GAME::Event::d2lua_ov_7393, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
-    D2LUA_OV(7394, "D2Game.GAME.Event.EVENT_FreeAllTimersForUnit", ::D2Game::GAME::Event::d2lua_ov_7394, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7395, "D2Game.GAME.Event.EVENT_ClearTimerList", ::D2Game::GAME::Event::d2lua_ov_7395, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7396, "D2Game.GAME.Event.EVENT_DispatchPlayerTimers", ::D2Game::GAME::Event::d2lua_ov_7396, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
-    D2LUA_OV(7397, "D2Game.GAME.Event.EVENT_DispatchMonsterTimers", ::D2Game::GAME::Event::d2lua_ov_7397, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
-    D2LUA_OV(7398, "D2Game.GAME.Event.EVENT_DispatchObjectTimers", ::D2Game::GAME::Event::d2lua_ov_7398, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
-    D2LUA_OV(7399, "D2Game.GAME.Event.EVENT_DispatchMissileTimers", ::D2Game::GAME::Event::d2lua_ov_7399, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
-    D2LUA_OV(7400, "D2Game.GAME.Event.EVENT_DispatchItemTimers", ::D2Game::GAME::Event::d2lua_ov_7400, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
-    D2LUA_OV(7401, "D2Game.GAME.Event.EVENT_FreeTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7401, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7402, "D2Game.GAME.Event.EVENT_AllocTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7402, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7403, "D2Game.GAME.Event.EVENT_DispatchAllTimers", ::D2Game::GAME::Event::d2lua_ov_7403, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7404, "D2Game.GAME.Event.EVENT_GetTimerFrame", ::D2Game::GAME::Event::d2lua_ov_7404, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7405, "D2Game.GAME.Event.EVENT_TriggerTimerInternal", ::D2Game::GAME::Event::d2lua_ov_7405, 2, "vpnnwnp", "fpTimerFunctionUnit|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(7406, "D2Game.GAME.Event.EVENT_TriggerImmediate", ::D2Game::GAME::Event::d2lua_ov_7406, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7407, "D2Game.GAME.Event.EVENT_TriggerWithCallback", ::D2Game::GAME::Event::d2lua_ov_7407, 2, "vpwnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
-    D2LUA_OV(7408, "D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7408, 2, "vnpnwpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
-    D2LUA_OV(7409, "D2Game.GAME.Event.SetEvent", ::D2Game::GAME::Event::d2lua_ov_7409, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7410, "D2Game.GAME.Event.SetEventMapReveal", ::D2Game::GAME::Event::d2lua_ov_7410, 2, "vpwnnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
+    D2LUA_OV(7384, "D2Game.GAME.Event.EVENT_GetDispatchBucketForFrame", ::D2Game::GAME::Event::d2lua_ov_7384, 2, "pnnp", "D2TimerStrc|SGAMEDATA"),
+    D2LUA_OV(7385, "D2Game.GAME.Event.EVENT_AllocTimerPool", ::D2Game::GAME::Event::d2lua_ov_7385, 2, "pp", "D2TimerListStrc|SGAMEDATA"),
+    D2LUA_OV(7386, "D2Game.GAME.Event.EVENT_GetTimerOrAllocNew", ::D2Game::GAME::Event::d2lua_ov_7386, 2, "ppp", "D2TimerStrc|SGAMEDATA|D2TimerQueueStrc"),
+    D2LUA_OV(7387, "D2Game.GAME.Event.EVENT_RemoveAndRecycleTimer", ::D2Game::GAME::Event::d2lua_ov_7387, 2, "vpp", "D2TimerStrc|SGAMEDATA"),
+    D2LUA_OV(7388, "D2Game.GAME.Event.EVENT_AllocTimerToUnit", ::D2Game::GAME::Event::d2lua_ov_7388, 2, "ppw", "D2TimerStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7389, "D2Game.GAME.Event.EVENT_RemoveUnitTimersByType", ::D2Game::GAME::Event::d2lua_ov_7389, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7390, "D2Game.GAME.Event.EVENT_RemoveCustomTimer", ::D2Game::GAME::Event::d2lua_ov_7390, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
+    D2LUA_OV(7391, "D2Game.GAME.Event.EVENT_FreeAllTimersForUnit", ::D2Game::GAME::Event::d2lua_ov_7391, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7392, "D2Game.GAME.Event.EVENT_ClearTimerList", ::D2Game::GAME::Event::d2lua_ov_7392, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7393, "D2Game.GAME.Event.EVENT_DispatchPlayerTimers", ::D2Game::GAME::Event::d2lua_ov_7393, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
+    D2LUA_OV(7394, "D2Game.GAME.Event.EVENT_DispatchMonsterTimers", ::D2Game::GAME::Event::d2lua_ov_7394, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
+    D2LUA_OV(7395, "D2Game.GAME.Event.EVENT_DispatchObjectTimers", ::D2Game::GAME::Event::d2lua_ov_7395, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
+    D2LUA_OV(7396, "D2Game.GAME.Event.EVENT_DispatchMissileTimers", ::D2Game::GAME::Event::d2lua_ov_7396, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
+    D2LUA_OV(7397, "D2Game.GAME.Event.EVENT_DispatchItemTimers", ::D2Game::GAME::Event::d2lua_ov_7397, 2, "vpppn", "D2TimerQueueStrc|SGAMEDATA|D2TimerStrc"),
+    D2LUA_OV(7398, "D2Game.GAME.Event.EVENT_FreeTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7398, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7399, "D2Game.GAME.Event.EVENT_AllocTimerQueue", ::D2Game::GAME::Event::d2lua_ov_7399, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7400, "D2Game.GAME.Event.EVENT_DispatchAllTimers", ::D2Game::GAME::Event::d2lua_ov_7400, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7401, "D2Game.GAME.Event.EVENT_GetTimerFrame", ::D2Game::GAME::Event::d2lua_ov_7401, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7402, "D2Game.GAME.Event.EVENT_TriggerTimerInternal", ::D2Game::GAME::Event::d2lua_ov_7402, 2, "vpnnwnp", "fpTimerFunctionUnit|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(7403, "D2Game.GAME.Event.EVENT_TriggerImmediate", ::D2Game::GAME::Event::d2lua_ov_7403, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7404, "D2Game.GAME.Event.EVENT_TriggerWithCallback", ::D2Game::GAME::Event::d2lua_ov_7404, 2, "vpwnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
+    D2LUA_OV(7405, "D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7405, 2, "vnpnwpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
+    D2LUA_OV(7406, "D2Game.GAME.Event.SetEvent", ::D2Game::GAME::Event::d2lua_ov_7406, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7407, "D2Game.GAME.Event.SetEventMapReveal", ::D2Game::GAME::Event::d2lua_ov_7407, 2, "vpwnnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Event = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

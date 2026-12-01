@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9003 = &PLAYER_AllocPlayerInteractedArray; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9004 = &FreePartyData; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9005 = &PLAYERDATA_FreeInteractions; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9006 = &STRUCT_FillPlayerUnit; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9007 = &PLAYER_FreeAllCorpseUnits; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9008 = &PLAYER_FreeAllResources; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9009 = &FreePlayers; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9010 = &PLAYER_ClearTargetIfMatch; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9011 = &PLAYER_MoveToLocationWithTimeout; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9012 = &PLAYER_PlaceItemInInventory; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9013 = &PLAYER_EquipItemToBodyLoc; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9014 = &PLAYER_PlaceItemInBelt; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9015 = &PLAYER_CreateStartItemUnit; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9016 = &PLAYER_CreateStarterItems; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9017 = &PLAYER_CreateAllStarterItems; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9018 = &PLAYER_SendAllItemsToClient; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9019 = &GetPlayerTradeTickOrBusy; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9020 = &PLAYER_ClearCutsceneFlag; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9021 = &PLAYER_EndInteraction; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9022 = &PLAYER_CancelInteraction; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9023 = &PLAYER_PlaceCorpse; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9024 = &PLAYER_SetUniqueId; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9025 = &GetPlayerUniqueId; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9026 = &PLAYER_DestroyPortalPair; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9027 = &GOLD_DropGoldFromInventory; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9028 = &CheckItemMovePermission; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9029 = static_cast<int32_t (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int32_t, uint16_t, int32_t, int32_t)>(&SetHotkey); }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9030 = &PLAYER_CountLivingPlayerInLevelCallback; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9031 = &PLAYER_CountLivingPlayersInLevel; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9032 = &PLAYER_CountLivingPlayersCallback; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9033 = &COMMAND_playersX; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9034 = &SERVER_GAME_CountPlayers; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9035 = &PLAYER_ApplyGoldPenaltyOnDeath; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9036 = &EXP_ApplyDeathExpPenalty; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9037 = &PLAYER_HandleDeathPenalties; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9038 = &PLAYER_CheckIsHostileToPlayer; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9039 = &PLAYER_HasHostilePlayer; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9040 = &PLAYER_CheckPlayerIsHostileToThis; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9041 = &PLAYER_CountPlayersWithFilter2; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9042 = &PLAYER_GetActiveWeaponForSkill; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9043 = &EQUIPMENT_RecalcDualWieldWeaponStats; }
-namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9044 = &WEAPON_ApplyEquippedWeaponStats; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9000 = &PLAYER_AllocPlayerInteractedArray; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9001 = &FreePartyData; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9002 = &PLAYERDATA_FreeInteractions; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9003 = &STRUCT_FillPlayerUnit; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9004 = &PLAYER_FreeAllCorpseUnits; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9005 = &PLAYER_FreeAllResources; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9006 = &FreePlayers; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9007 = &PLAYER_ClearTargetIfMatch; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9008 = &PLAYER_MoveToLocationWithTimeout; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9009 = &PLAYER_PlaceItemInInventory; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9010 = &PLAYER_EquipItemToBodyLoc; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9011 = &PLAYER_PlaceItemInBelt; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9012 = &PLAYER_CreateStartItemUnit; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9013 = &PLAYER_CreateStarterItems; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9014 = &PLAYER_CreateAllStarterItems; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9015 = &PLAYER_SendAllItemsToClient; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9016 = &GetPlayerTradeTickOrBusy; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9017 = &PLAYER_ClearCutsceneFlag; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9018 = &PLAYER_EndInteraction; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9019 = &PLAYER_CancelInteraction; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9020 = &PLAYER_PlaceCorpse; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9021 = &PLAYER_SetUniqueId; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9022 = &GetPlayerUniqueId; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9023 = &PLAYER_DestroyPortalPair; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9024 = &GOLD_DropGoldFromInventory; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9025 = &CheckItemMovePermission; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9026 = static_cast<int32_t (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int32_t, uint16_t, int32_t, int32_t)>(&SetHotkey); }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9027 = &PLAYER_CountLivingPlayerInLevelCallback; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9028 = &PLAYER_CountLivingPlayersInLevel; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9029 = &PLAYER_CountLivingPlayersCallback; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9030 = &COMMAND_playersX; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9031 = &SERVER_GAME_CountPlayers; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9032 = &PLAYER_ApplyGoldPenaltyOnDeath; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9033 = &EXP_ApplyDeathExpPenalty; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9034 = &PLAYER_HandleDeathPenalties; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9035 = &PLAYER_CheckIsHostileToPlayer; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9036 = &PLAYER_HasHostilePlayer; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9037 = &PLAYER_CheckPlayerIsHostileToThis; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9038 = &PLAYER_CountPlayersWithFilter2; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9039 = &PLAYER_GetActiveWeaponForSkill; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9040 = &EQUIPMENT_RecalcDualWieldWeaponStats; }
+namespace D2Game::PLAYER::Player { constexpr auto d2lua_ov_9041 = &WEAPON_ApplyEquippedWeaponStats; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_AllocPlayerInteractedArray", ::D2Game::PLAYER::Player::d2lua_ov_9003, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.FreePartyData", ::D2Game::PLAYER::Player::d2lua_ov_9004, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYERDATA_FreeInteractions", ::D2Game::PLAYER::Player::d2lua_ov_9005, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.STRUCT_FillPlayerUnit", ::D2Game::PLAYER::Player::d2lua_ov_9006, "vpwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_FreeAllCorpseUnits", ::D2Game::PLAYER::Player::d2lua_ov_9007, "vwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_FreeAllResources", ::D2Game::PLAYER::Player::d2lua_ov_9008, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.FreePlayers", ::D2Game::PLAYER::Player::d2lua_ov_9009, "vp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_ClearTargetIfMatch", ::D2Game::PLAYER::Player::d2lua_ov_9010, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_MoveToLocationWithTimeout", ::D2Game::PLAYER::Player::d2lua_ov_9011, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_PlaceItemInInventory", ::D2Game::PLAYER::Player::d2lua_ov_9012, "npnww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_EquipItemToBodyLoc", ::D2Game::PLAYER::Player::d2lua_ov_9013, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_PlaceItemInBelt", ::D2Game::PLAYER::Player::d2lua_ov_9014, "npnww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CreateStartItemUnit", ::D2Game::PLAYER::Player::d2lua_ov_9015, "wpnnpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CreateStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9016, "vpwpnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CreateAllStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9017, "vwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_SendAllItemsToClient", ::D2Game::PLAYER::Player::d2lua_ov_9018, "vwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.GetPlayerTradeTickOrBusy", ::D2Game::PLAYER::Player::d2lua_ov_9019, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_ClearCutsceneFlag", ::D2Game::PLAYER::Player::d2lua_ov_9020, "vw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_EndInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9021, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CancelInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9022, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_PlaceCorpse", ::D2Game::PLAYER::Player::d2lua_ov_9023, "vppnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_SetUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9024, "vwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.GetPlayerUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9025, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_DestroyPortalPair", ::D2Game::PLAYER::Player::d2lua_ov_9026, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.GOLD_DropGoldFromInventory", ::D2Game::PLAYER::Player::d2lua_ov_9027, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.CheckItemMovePermission", ::D2Game::PLAYER::Player::d2lua_ov_9028, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.SetHotkey", ::D2Game::PLAYER::Player::d2lua_ov_9029, "npwnnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountLivingPlayerInLevelCallback", ::D2Game::PLAYER::Player::d2lua_ov_9030, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountLivingPlayersInLevel", ::D2Game::PLAYER::Player::d2lua_ov_9031, "npn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountLivingPlayersCallback", ::D2Game::PLAYER::Player::d2lua_ov_9032, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.COMMAND_playersX", ::D2Game::PLAYER::Player::d2lua_ov_9033, "vn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.SERVER_GAME_CountPlayers", ::D2Game::PLAYER::Player::d2lua_ov_9034, "np");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_ApplyGoldPenaltyOnDeath", ::D2Game::PLAYER::Player::d2lua_ov_9035, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.EXP_ApplyDeathExpPenalty", ::D2Game::PLAYER::Player::d2lua_ov_9036, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_HandleDeathPenalties", ::D2Game::PLAYER::Player::d2lua_ov_9037, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CheckIsHostileToPlayer", ::D2Game::PLAYER::Player::d2lua_ov_9038, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_HasHostilePlayer", ::D2Game::PLAYER::Player::d2lua_ov_9039, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CheckPlayerIsHostileToThis", ::D2Game::PLAYER::Player::d2lua_ov_9040, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountPlayersWithFilter2", ::D2Game::PLAYER::Player::d2lua_ov_9041, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_GetActiveWeaponForSkill", ::D2Game::PLAYER::Player::d2lua_ov_9042, "ww");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.EQUIPMENT_RecalcDualWieldWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9043, "vwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.Player.WEAPON_ApplyEquippedWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9044, "vwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_AllocPlayerInteractedArray", ::D2Game::PLAYER::Player::d2lua_ov_9000, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.FreePartyData", ::D2Game::PLAYER::Player::d2lua_ov_9001, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYERDATA_FreeInteractions", ::D2Game::PLAYER::Player::d2lua_ov_9002, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.STRUCT_FillPlayerUnit", ::D2Game::PLAYER::Player::d2lua_ov_9003, "vpwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_FreeAllCorpseUnits", ::D2Game::PLAYER::Player::d2lua_ov_9004, "vwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_FreeAllResources", ::D2Game::PLAYER::Player::d2lua_ov_9005, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.FreePlayers", ::D2Game::PLAYER::Player::d2lua_ov_9006, "vp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_ClearTargetIfMatch", ::D2Game::PLAYER::Player::d2lua_ov_9007, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_MoveToLocationWithTimeout", ::D2Game::PLAYER::Player::d2lua_ov_9008, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_PlaceItemInInventory", ::D2Game::PLAYER::Player::d2lua_ov_9009, "npnww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_EquipItemToBodyLoc", ::D2Game::PLAYER::Player::d2lua_ov_9010, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_PlaceItemInBelt", ::D2Game::PLAYER::Player::d2lua_ov_9011, "npnww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CreateStartItemUnit", ::D2Game::PLAYER::Player::d2lua_ov_9012, "wpnnpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CreateStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9013, "vpwpnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CreateAllStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9014, "vwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_SendAllItemsToClient", ::D2Game::PLAYER::Player::d2lua_ov_9015, "vwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.GetPlayerTradeTickOrBusy", ::D2Game::PLAYER::Player::d2lua_ov_9016, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_ClearCutsceneFlag", ::D2Game::PLAYER::Player::d2lua_ov_9017, "vw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_EndInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9018, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CancelInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9019, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_PlaceCorpse", ::D2Game::PLAYER::Player::d2lua_ov_9020, "vppnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_SetUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9021, "vwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.GetPlayerUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9022, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_DestroyPortalPair", ::D2Game::PLAYER::Player::d2lua_ov_9023, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.GOLD_DropGoldFromInventory", ::D2Game::PLAYER::Player::d2lua_ov_9024, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.CheckItemMovePermission", ::D2Game::PLAYER::Player::d2lua_ov_9025, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.SetHotkey", ::D2Game::PLAYER::Player::d2lua_ov_9026, "npwnnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountLivingPlayerInLevelCallback", ::D2Game::PLAYER::Player::d2lua_ov_9027, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountLivingPlayersInLevel", ::D2Game::PLAYER::Player::d2lua_ov_9028, "npn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountLivingPlayersCallback", ::D2Game::PLAYER::Player::d2lua_ov_9029, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.COMMAND_playersX", ::D2Game::PLAYER::Player::d2lua_ov_9030, "vn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.SERVER_GAME_CountPlayers", ::D2Game::PLAYER::Player::d2lua_ov_9031, "np");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_ApplyGoldPenaltyOnDeath", ::D2Game::PLAYER::Player::d2lua_ov_9032, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.EXP_ApplyDeathExpPenalty", ::D2Game::PLAYER::Player::d2lua_ov_9033, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_HandleDeathPenalties", ::D2Game::PLAYER::Player::d2lua_ov_9034, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CheckIsHostileToPlayer", ::D2Game::PLAYER::Player::d2lua_ov_9035, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_HasHostilePlayer", ::D2Game::PLAYER::Player::d2lua_ov_9036, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CheckPlayerIsHostileToThis", ::D2Game::PLAYER::Player::d2lua_ov_9037, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_CountPlayersWithFilter2", ::D2Game::PLAYER::Player::d2lua_ov_9038, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.PLAYER_GetActiveWeaponForSkill", ::D2Game::PLAYER::Player::d2lua_ov_9039, "ww");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.EQUIPMENT_RecalcDualWieldWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9040, "vwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.Player.WEAPON_ApplyEquippedWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9041, "vwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9003, "D2Game.PLAYER.Player.PLAYER_AllocPlayerInteractedArray", ::D2Game::PLAYER::Player::d2lua_ov_9003, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9004, "D2Game.PLAYER.Player.FreePartyData", ::D2Game::PLAYER::Player::d2lua_ov_9004, 2, "vpp", "SGAMEDATA|D2UnitDataPlayerStrc"),
-    D2LUA_OV(9005, "D2Game.PLAYER.Player.PLAYERDATA_FreeInteractions", ::D2Game::PLAYER::Player::d2lua_ov_9005, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9006, "D2Game.PLAYER.Player.STRUCT_FillPlayerUnit", ::D2Game::PLAYER::Player::d2lua_ov_9006, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9007, "D2Game.PLAYER.Player.PLAYER_FreeAllCorpseUnits", ::D2Game::PLAYER::Player::d2lua_ov_9007, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9008, "D2Game.PLAYER.Player.PLAYER_FreeAllResources", ::D2Game::PLAYER::Player::d2lua_ov_9008, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9009, "D2Game.PLAYER.Player.FreePlayers", ::D2Game::PLAYER::Player::d2lua_ov_9009, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9010, "D2Game.PLAYER.Player.PLAYER_ClearTargetIfMatch", ::D2Game::PLAYER::Player::d2lua_ov_9010, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9011, "D2Game.PLAYER.Player.PLAYER_MoveToLocationWithTimeout", ::D2Game::PLAYER::Player::d2lua_ov_9011, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9012, "D2Game.PLAYER.Player.PLAYER_PlaceItemInInventory", ::D2Game::PLAYER::Player::d2lua_ov_9012, 2, "npnww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9013, "D2Game.PLAYER.Player.PLAYER_EquipItemToBodyLoc", ::D2Game::PLAYER::Player::d2lua_ov_9013, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9014, "D2Game.PLAYER.Player.PLAYER_PlaceItemInBelt", ::D2Game::PLAYER::Player::d2lua_ov_9014, 2, "npnww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9015, "D2Game.PLAYER.Player.PLAYER_CreateStartItemUnit", ::D2Game::PLAYER::Player::d2lua_ov_9015, 2, "wpnnpw", "D2UnitStrc|SGAMEDATA|D2CharStatsTxt|D2UnitStrc"),
-    D2LUA_OV(9016, "D2Game.PLAYER.Player.PLAYER_CreateStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9016, 2, "vpwpnp", "SGAMEDATA|D2UnitStrc|D2CharStatsTxt|D2CharItemStrc"),
-    D2LUA_OV(9017, "D2Game.PLAYER.Player.PLAYER_CreateAllStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9017, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9018, "D2Game.PLAYER.Player.PLAYER_SendAllItemsToClient", ::D2Game::PLAYER::Player::d2lua_ov_9018, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9019, "D2Game.PLAYER.Player.GetPlayerTradeTickOrBusy", ::D2Game::PLAYER::Player::d2lua_ov_9019, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9020, "D2Game.PLAYER.Player.PLAYER_ClearCutsceneFlag", ::D2Game::PLAYER::Player::d2lua_ov_9020, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(9021, "D2Game.PLAYER.Player.PLAYER_EndInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9021, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9022, "D2Game.PLAYER.Player.PLAYER_CancelInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9022, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9023, "D2Game.PLAYER.Player.PLAYER_PlaceCorpse", ::D2Game::PLAYER::Player::d2lua_ov_9023, 2, "vppnp", "SGAMEDATA|D2RoomStrc|POINT"),
-    D2LUA_OV(9024, "D2Game.PLAYER.Player.PLAYER_SetUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9024, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(9025, "D2Game.PLAYER.Player.GetPlayerUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9025, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9026, "D2Game.PLAYER.Player.PLAYER_DestroyPortalPair", ::D2Game::PLAYER::Player::d2lua_ov_9026, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9027, "D2Game.PLAYER.Player.GOLD_DropGoldFromInventory", ::D2Game::PLAYER::Player::d2lua_ov_9027, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9028, "D2Game.PLAYER.Player.CheckItemMovePermission", ::D2Game::PLAYER::Player::d2lua_ov_9028, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9029, "D2Game.PLAYER.Player.SetHotkey", ::D2Game::PLAYER::Player::d2lua_ov_9029, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9030, "D2Game.PLAYER.Player.PLAYER_CountLivingPlayerInLevelCallback", ::D2Game::PLAYER::Player::d2lua_ov_9030, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2LevelPlayerCountArgStrc"),
-    D2LUA_OV(9031, "D2Game.PLAYER.Player.PLAYER_CountLivingPlayersInLevel", ::D2Game::PLAYER::Player::d2lua_ov_9031, 2, "npn", "SGAMEDATA"),
-    D2LUA_OV(9032, "D2Game.PLAYER.Player.PLAYER_CountLivingPlayersCallback", ::D2Game::PLAYER::Player::d2lua_ov_9032, 2, "vpwp", "SGAMEDATA|D2UnitStrc|DWORD"),
-    D2LUA_OV(9033, "D2Game.PLAYER.Player.COMMAND_playersX", ::D2Game::PLAYER::Player::d2lua_ov_9033, 2, "vn", ""),
-    D2LUA_OV(9034, "D2Game.PLAYER.Player.SERVER_GAME_CountPlayers", ::D2Game::PLAYER::Player::d2lua_ov_9034, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9035, "D2Game.PLAYER.Player.PLAYER_ApplyGoldPenaltyOnDeath", ::D2Game::PLAYER::Player::d2lua_ov_9035, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9036, "D2Game.PLAYER.Player.EXP_ApplyDeathExpPenalty", ::D2Game::PLAYER::Player::d2lua_ov_9036, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9037, "D2Game.PLAYER.Player.PLAYER_HandleDeathPenalties", ::D2Game::PLAYER::Player::d2lua_ov_9037, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9038, "D2Game.PLAYER.Player.PLAYER_CheckIsHostileToPlayer", ::D2Game::PLAYER::Player::d2lua_ov_9038, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PlayerHostileCheckArgStrc"),
-    D2LUA_OV(9039, "D2Game.PLAYER.Player.PLAYER_HasHostilePlayer", ::D2Game::PLAYER::Player::d2lua_ov_9039, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9040, "D2Game.PLAYER.Player.PLAYER_CheckPlayerIsHostileToThis", ::D2Game::PLAYER::Player::d2lua_ov_9040, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PlayerHostileCheckArgStrc"),
-    D2LUA_OV(9041, "D2Game.PLAYER.Player.PLAYER_CountPlayersWithFilter2", ::D2Game::PLAYER::Player::d2lua_ov_9041, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9042, "D2Game.PLAYER.Player.PLAYER_GetActiveWeaponForSkill", ::D2Game::PLAYER::Player::d2lua_ov_9042, 2, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9043, "D2Game.PLAYER.Player.EQUIPMENT_RecalcDualWieldWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9043, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(9044, "D2Game.PLAYER.Player.WEAPON_ApplyEquippedWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9044, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(9000, "D2Game.PLAYER.Player.PLAYER_AllocPlayerInteractedArray", ::D2Game::PLAYER::Player::d2lua_ov_9000, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9001, "D2Game.PLAYER.Player.FreePartyData", ::D2Game::PLAYER::Player::d2lua_ov_9001, 2, "vpp", "SGAMEDATA|D2UnitDataPlayerStrc"),
+    D2LUA_OV(9002, "D2Game.PLAYER.Player.PLAYERDATA_FreeInteractions", ::D2Game::PLAYER::Player::d2lua_ov_9002, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9003, "D2Game.PLAYER.Player.STRUCT_FillPlayerUnit", ::D2Game::PLAYER::Player::d2lua_ov_9003, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9004, "D2Game.PLAYER.Player.PLAYER_FreeAllCorpseUnits", ::D2Game::PLAYER::Player::d2lua_ov_9004, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9005, "D2Game.PLAYER.Player.PLAYER_FreeAllResources", ::D2Game::PLAYER::Player::d2lua_ov_9005, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9006, "D2Game.PLAYER.Player.FreePlayers", ::D2Game::PLAYER::Player::d2lua_ov_9006, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9007, "D2Game.PLAYER.Player.PLAYER_ClearTargetIfMatch", ::D2Game::PLAYER::Player::d2lua_ov_9007, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9008, "D2Game.PLAYER.Player.PLAYER_MoveToLocationWithTimeout", ::D2Game::PLAYER::Player::d2lua_ov_9008, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9009, "D2Game.PLAYER.Player.PLAYER_PlaceItemInInventory", ::D2Game::PLAYER::Player::d2lua_ov_9009, 2, "npnww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9010, "D2Game.PLAYER.Player.PLAYER_EquipItemToBodyLoc", ::D2Game::PLAYER::Player::d2lua_ov_9010, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9011, "D2Game.PLAYER.Player.PLAYER_PlaceItemInBelt", ::D2Game::PLAYER::Player::d2lua_ov_9011, 2, "npnww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9012, "D2Game.PLAYER.Player.PLAYER_CreateStartItemUnit", ::D2Game::PLAYER::Player::d2lua_ov_9012, 2, "wpnnpw", "D2UnitStrc|SGAMEDATA|D2CharStatsTxt|D2UnitStrc"),
+    D2LUA_OV(9013, "D2Game.PLAYER.Player.PLAYER_CreateStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9013, 2, "vpwpnp", "SGAMEDATA|D2UnitStrc|D2CharStatsTxt|D2CharItemStrc"),
+    D2LUA_OV(9014, "D2Game.PLAYER.Player.PLAYER_CreateAllStarterItems", ::D2Game::PLAYER::Player::d2lua_ov_9014, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9015, "D2Game.PLAYER.Player.PLAYER_SendAllItemsToClient", ::D2Game::PLAYER::Player::d2lua_ov_9015, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9016, "D2Game.PLAYER.Player.GetPlayerTradeTickOrBusy", ::D2Game::PLAYER::Player::d2lua_ov_9016, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9017, "D2Game.PLAYER.Player.PLAYER_ClearCutsceneFlag", ::D2Game::PLAYER::Player::d2lua_ov_9017, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(9018, "D2Game.PLAYER.Player.PLAYER_EndInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9018, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9019, "D2Game.PLAYER.Player.PLAYER_CancelInteraction", ::D2Game::PLAYER::Player::d2lua_ov_9019, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9020, "D2Game.PLAYER.Player.PLAYER_PlaceCorpse", ::D2Game::PLAYER::Player::d2lua_ov_9020, 2, "vppnp", "SGAMEDATA|D2RoomStrc|POINT"),
+    D2LUA_OV(9021, "D2Game.PLAYER.Player.PLAYER_SetUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9021, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(9022, "D2Game.PLAYER.Player.GetPlayerUniqueId", ::D2Game::PLAYER::Player::d2lua_ov_9022, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9023, "D2Game.PLAYER.Player.PLAYER_DestroyPortalPair", ::D2Game::PLAYER::Player::d2lua_ov_9023, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9024, "D2Game.PLAYER.Player.GOLD_DropGoldFromInventory", ::D2Game::PLAYER::Player::d2lua_ov_9024, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9025, "D2Game.PLAYER.Player.CheckItemMovePermission", ::D2Game::PLAYER::Player::d2lua_ov_9025, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9026, "D2Game.PLAYER.Player.SetHotkey", ::D2Game::PLAYER::Player::d2lua_ov_9026, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9027, "D2Game.PLAYER.Player.PLAYER_CountLivingPlayerInLevelCallback", ::D2Game::PLAYER::Player::d2lua_ov_9027, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2LevelPlayerCountArgStrc"),
+    D2LUA_OV(9028, "D2Game.PLAYER.Player.PLAYER_CountLivingPlayersInLevel", ::D2Game::PLAYER::Player::d2lua_ov_9028, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(9029, "D2Game.PLAYER.Player.PLAYER_CountLivingPlayersCallback", ::D2Game::PLAYER::Player::d2lua_ov_9029, 2, "vpwp", "SGAMEDATA|D2UnitStrc|DWORD"),
+    D2LUA_OV(9030, "D2Game.PLAYER.Player.COMMAND_playersX", ::D2Game::PLAYER::Player::d2lua_ov_9030, 2, "vn", ""),
+    D2LUA_OV(9031, "D2Game.PLAYER.Player.SERVER_GAME_CountPlayers", ::D2Game::PLAYER::Player::d2lua_ov_9031, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9032, "D2Game.PLAYER.Player.PLAYER_ApplyGoldPenaltyOnDeath", ::D2Game::PLAYER::Player::d2lua_ov_9032, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9033, "D2Game.PLAYER.Player.EXP_ApplyDeathExpPenalty", ::D2Game::PLAYER::Player::d2lua_ov_9033, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9034, "D2Game.PLAYER.Player.PLAYER_HandleDeathPenalties", ::D2Game::PLAYER::Player::d2lua_ov_9034, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9035, "D2Game.PLAYER.Player.PLAYER_CheckIsHostileToPlayer", ::D2Game::PLAYER::Player::d2lua_ov_9035, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PlayerHostileCheckArgStrc"),
+    D2LUA_OV(9036, "D2Game.PLAYER.Player.PLAYER_HasHostilePlayer", ::D2Game::PLAYER::Player::d2lua_ov_9036, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9037, "D2Game.PLAYER.Player.PLAYER_CheckPlayerIsHostileToThis", ::D2Game::PLAYER::Player::d2lua_ov_9037, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PlayerHostileCheckArgStrc"),
+    D2LUA_OV(9038, "D2Game.PLAYER.Player.PLAYER_CountPlayersWithFilter2", ::D2Game::PLAYER::Player::d2lua_ov_9038, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9039, "D2Game.PLAYER.Player.PLAYER_GetActiveWeaponForSkill", ::D2Game::PLAYER::Player::d2lua_ov_9039, 2, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9040, "D2Game.PLAYER.Player.EQUIPMENT_RecalcDualWieldWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9040, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(9041, "D2Game.PLAYER.Player.WEAPON_ApplyEquippedWeaponStats", ::D2Game::PLAYER::Player::d2lua_ov_9041, 2, "vwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_Player = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

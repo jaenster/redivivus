@@ -618,6 +618,7 @@ export interface NS_D2CMP_SRC_CelCmp<T extends Tier> {
 }
 export interface NS_D2CMP_SRC_CelCmp_CELLIST<T extends Tier> {
     readonly "CopyConstructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined, pSource: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined) => void>;
     readonly "Unreferenced_00602bd0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined, pnLinkOffset: P<T, "int32_t"> | undefined) => void>;
 }
 export interface NS_D2CMP_SRC_CelDataHash<T extends Tier> {
@@ -864,7 +865,6 @@ export interface NS_D2CMP_TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___
 }
 export interface NS_D2CMP_TSGrowableArray_CELLIST<T extends Tier> {
     readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nCount: number) => number>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">) => void>;
     readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">) => P<T, "CELLIST"> | undefined>;
     readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nAlloc: number) => void>;
     readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nCount: number, bRound: number) => void>;
@@ -873,7 +873,6 @@ export interface NS_D2CMP_TSGrowableArray_CELLIST<T extends Tier> {
 export interface NS_D2CMP_TSGrowableArray_TSExplicitList_CELLIST_572662307<T extends Tier> {
     readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, nCount: number) => number>;
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
     readonly "Destructor_UnwindThunk_Unref_00603270": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
     readonly "Destructor_UnwindThunk_Unref_00604460": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
     readonly "Destructor_UnwindThunk_Unref_00604800": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
@@ -2698,7 +2697,6 @@ export interface NS_D2Client_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_
 }
 export interface NS_D2Client_TSGrowableArray_SGAMEDATA<T extends Tier> {
     readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nCount: number) => number>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">) => void>;
     readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">) => P<T, "SGAMEDATA"> | undefined>;
     readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nAlloc: number) => void>;
     readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nCount: number, bRound: number) => void>;
@@ -5198,6 +5196,7 @@ export interface NS_D2Common_Chat_Ignorelist_IgnoreList<T extends Tier> {
 }
 export interface NS_D2Common_Chat_Ignorelist_MappingEntryNode<T extends Tier> {
     readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined, szMappedValue: P<T, "char"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined) => void>;
 }
 export interface NS_D2Common_Collision<T extends Tier> {
     readonly "AddCollision": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, eCollisionFlag: number) => void>;
@@ -7457,7 +7456,6 @@ export interface NS_D2Common_TSExplicitList_StringEntryNode_572662307<T extends 
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_MappingEntryNode_572662307<T extends Tier> {
     readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number) => number>;
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">) => void>;
     readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nIndex: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
     readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nAlloc: number) => void>;
     readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number, bRound: number) => void>;
@@ -7468,7 +7466,6 @@ export interface NS_D2Common_TSGrowableArray_TSExplicitList_MappingEntryNode_572
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_StringEntryNode_572662307<T extends Tier> {
     readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nCount: number) => number>;
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">) => void>;
     readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nIndex: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
     readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nAlloc: number) => void>;
     readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nCount: number, bRound: number) => void>;

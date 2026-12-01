@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::CUnitEvent { constexpr auto d2lua_ov_3907 = &FreeEventList; }
-namespace D2Client::UNIT::CUnitEvent { constexpr auto d2lua_ov_3908 = &CUNITEVENT_Alloc; }
-namespace D2Client::UNIT::CUnitEvent { constexpr auto d2lua_ov_3909 = &CUNITEVENT_RemoveByTypeAndState; }
+namespace D2Client::UNIT::CUnitEvent { constexpr auto d2lua_ov_3905 = &FreeEventList; }
+namespace D2Client::UNIT::CUnitEvent { constexpr auto d2lua_ov_3906 = &CUNITEVENT_Alloc; }
+namespace D2Client::UNIT::CUnitEvent { constexpr auto d2lua_ov_3907 = &CUNITEVENT_RemoveByTypeAndState; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.CUnitEvent.FreeEventList", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3907, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnitEvent.CUNITEVENT_Alloc", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3908, "pwnnnpnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnitEvent.CUNITEVENT_RemoveByTypeAndState", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3909, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnitEvent.FreeEventList", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3905, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnitEvent.CUNITEVENT_Alloc", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3906, "pwnnnpnn");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnitEvent.CUNITEVENT_RemoveByTypeAndState", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3907, "vwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3907, "D2Client.UNIT.CUnitEvent.FreeEventList", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3907, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3908, "D2Client.UNIT.CUnitEvent.CUNITEVENT_Alloc", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3908, 4, "pwnnnpnn", "D2CUnitEventStrc|D2UnitStrc|fnCUnitEventCallback"),
-    D2LUA_OV(3909, "D2Client.UNIT.CUnitEvent.CUNITEVENT_RemoveByTypeAndState", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3909, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(3905, "D2Client.UNIT.CUnitEvent.FreeEventList", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3905, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3906, "D2Client.UNIT.CUnitEvent.CUNITEVENT_Alloc", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3906, 4, "pwnnnpnn", "D2CUnitEventStrc|D2UnitStrc|fnCUnitEventCallback"),
+    D2LUA_OV(3907, "D2Client.UNIT.CUnitEvent.CUNITEVENT_RemoveByTypeAndState", ::D2Client::UNIT::CUnitEvent::d2lua_ov_3907, 4, "vwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_CUnitEvent = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

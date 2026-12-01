@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_633 = &GFXHASH_UnlinkCacheEntry; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_634 = &GFXHASH_InitHashTable; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_635 = &GFX_UnlinkCacheEntry; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_636 = &IGNORELIST_Initialize_Unref_0060ab70; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_637 = &GFXHASH_CalcDirectionIndex; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_638 = &GFXHASH_CalcHashKey; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_639 = &GFXHASH_FindEntryByGfxData; }
-namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_640 = &GFX_AllocCacheEntry; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_632 = &GFXHASH_UnlinkCacheEntry; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_633 = &GFXHASH_InitHashTable; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_634 = &GFX_UnlinkCacheEntry; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_635 = &IGNORELIST_Initialize_Unref_0060ab70; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_636 = &GFXHASH_CalcDirectionIndex; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_637 = &GFXHASH_CalcHashKey; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_638 = &GFXHASH_FindEntryByGfxData; }
+namespace D2CMP::SRC::GfxHash { constexpr auto d2lua_ov_639 = &GFX_AllocCacheEntry; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_633, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_InitHashTable", ::D2CMP::SRC::GfxHash::d2lua_ov_634, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFX_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_635, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.IGNORELIST_Initialize_Unref_0060ab70", ::D2CMP::SRC::GfxHash::d2lua_ov_636, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_CalcDirectionIndex", ::D2CMP::SRC::GfxHash::d2lua_ov_637, "nppp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_CalcHashKey", ::D2CMP::SRC::GfxHash::d2lua_ov_638, "npppp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_FindEntryByGfxData", ::D2CMP::SRC::GfxHash::d2lua_ov_639, "pppppp");
-D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFX_AllocCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_640, "pppppp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_632, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_InitHashTable", ::D2CMP::SRC::GfxHash::d2lua_ov_633, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFX_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_634, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.IGNORELIST_Initialize_Unref_0060ab70", ::D2CMP::SRC::GfxHash::d2lua_ov_635, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_CalcDirectionIndex", ::D2CMP::SRC::GfxHash::d2lua_ov_636, "nppp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_CalcHashKey", ::D2CMP::SRC::GfxHash::d2lua_ov_637, "npppp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFXHASH_FindEntryByGfxData", ::D2CMP::SRC::GfxHash::d2lua_ov_638, "pppppp");
+D2LUA_OV_CHECK("D2CMP.SRC.GfxHash.GFX_AllocCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_639, "pppppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(633, "D2CMP.SRC.GfxHash.GFXHASH_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_633, 6, "vppp", "D2GfxHashTableStrc|D2PoolManagerStrc|D2GfxHashEntryStrc"),
-    D2LUA_OV(634, "D2CMP.SRC.GfxHash.GFXHASH_InitHashTable", ::D2CMP::SRC::GfxHash::d2lua_ov_634, 6, "vp", "D2GfxHashTableStrc"),
-    D2LUA_OV(635, "D2CMP.SRC.GfxHash.GFX_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_635, 6, "vppp", "D2PoolManagerStrc|D2GfxHashTableStrc|D2GfxHashEntryStrc"),
-    D2LUA_OV(636, "D2CMP.SRC.GfxHash.IGNORELIST_Initialize_Unref_0060ab70", ::D2CMP::SRC::GfxHash::d2lua_ov_636, 6, "vp", "D2GfxHashTableStrc"),
-    D2LUA_OV(637, "D2CMP.SRC.GfxHash.GFXHASH_CalcDirectionIndex", ::D2CMP::SRC::GfxHash::d2lua_ov_637, 6, "nppp", "D2GfxDataStrc|uint32_t|D2CelFileCacheEntryStrc"),
-    D2LUA_OV(638, "D2CMP.SRC.GfxHash.GFXHASH_CalcHashKey", ::D2CMP::SRC::GfxHash::d2lua_ov_638, 6, "npppp", "D2GfxDataStrc|uint32_t|uint32_t|D2CelFileCacheEntryStrc"),
-    D2LUA_OV(639, "D2CMP.SRC.GfxHash.GFXHASH_FindEntryByGfxData", ::D2CMP::SRC::GfxHash::d2lua_ov_639, 6, "pppppp", "D2GfxHashEntryStrc|D2GfxHashTableStrc|D2GfxDataStrc|int|uint32_t|D2CelFileCacheEntryStrc"),
-    D2LUA_OV(640, "D2CMP.SRC.GfxHash.GFX_AllocCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_640, 6, "pppppp", "D2GfxHashEntryStrc|D2PoolManagerStrc|D2GfxHashTableStrc|D2CelCacheBlockStrc|D2GfxDataStrc|D2CelFileCacheEntryStrc"),
+    D2LUA_OV(632, "D2CMP.SRC.GfxHash.GFXHASH_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_632, 6, "vppp", "D2GfxHashTableStrc|D2PoolManagerStrc|D2GfxHashEntryStrc"),
+    D2LUA_OV(633, "D2CMP.SRC.GfxHash.GFXHASH_InitHashTable", ::D2CMP::SRC::GfxHash::d2lua_ov_633, 6, "vp", "D2GfxHashTableStrc"),
+    D2LUA_OV(634, "D2CMP.SRC.GfxHash.GFX_UnlinkCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_634, 6, "vppp", "D2PoolManagerStrc|D2GfxHashTableStrc|D2GfxHashEntryStrc"),
+    D2LUA_OV(635, "D2CMP.SRC.GfxHash.IGNORELIST_Initialize_Unref_0060ab70", ::D2CMP::SRC::GfxHash::d2lua_ov_635, 6, "vp", "D2GfxHashTableStrc"),
+    D2LUA_OV(636, "D2CMP.SRC.GfxHash.GFXHASH_CalcDirectionIndex", ::D2CMP::SRC::GfxHash::d2lua_ov_636, 6, "nppp", "D2GfxDataStrc|uint32_t|D2CelFileCacheEntryStrc"),
+    D2LUA_OV(637, "D2CMP.SRC.GfxHash.GFXHASH_CalcHashKey", ::D2CMP::SRC::GfxHash::d2lua_ov_637, 6, "npppp", "D2GfxDataStrc|uint32_t|uint32_t|D2CelFileCacheEntryStrc"),
+    D2LUA_OV(638, "D2CMP.SRC.GfxHash.GFXHASH_FindEntryByGfxData", ::D2CMP::SRC::GfxHash::d2lua_ov_638, 6, "pppppp", "D2GfxHashEntryStrc|D2GfxHashTableStrc|D2GfxDataStrc|int|uint32_t|D2CelFileCacheEntryStrc"),
+    D2LUA_OV(639, "D2CMP.SRC.GfxHash.GFX_AllocCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_639, 6, "pppppp", "D2GfxHashEntryStrc|D2PoolManagerStrc|D2GfxHashTableStrc|D2CelCacheBlockStrc|D2GfxDataStrc|D2CelFileCacheEntryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_GfxHash = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
