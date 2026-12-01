@@ -373,11 +373,7 @@ export interface D2AiClassCountScanStrc {
 export interface D2AiCmdArgumentsStrc {
     nUnused0: number;
     nUnused1: number;
-    nCmdId: number;
-    nCmdArg1: number;
-    nCmdArg2: number;
-    nCmdArg3: number;
-    nCmdArg4: number;
+    nCmdArg: CArray<number>;
 }
 /** struct D2AiCorpseScanStrc (Source/D2Game/Monster/Ai/AI.h). */
 export interface D2AiCorpseScanStrc {

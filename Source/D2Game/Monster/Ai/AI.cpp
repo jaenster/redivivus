@@ -553,7 +553,7 @@ void __fastcall AITHINK_Fn1_Fallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         }
         if (nDistanceToTarget < 0xf && Ai::AiGeneral::GetOwnerUnit(pUnit) == pUnit && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
           D2AiCmdArgumentsStrc sAiCmdArgs;
-          sAiCmdArgs.nCmdId = 1;
+          sAiCmdArgs.nCmdArg[0] = 1;
           Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
           Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sAiCmdArgs);
           AI_ChangeModeAndTargetUnit(pGame, pUnit, 9, pTarget);
@@ -1079,7 +1079,7 @@ void __fastcall AITHINK_Fn1_FallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     sNewSeed = D2_SeedRoll(&pUnit->sSeed);
     if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
       D2AiCmdArgumentsStrc sAiCmdArgs;
-      sAiCmdArgs.nCmdId = 1;
+      sAiCmdArgs.nCmdArg[0] = 1;
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
     }
 
@@ -1540,9 +1540,9 @@ void __fastcall AITHINK_Fn1_Scarab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     pAttacker = pAiParam->pTarget;
     D2AiGeneralStrc* pMonsterAiGeneral;
     pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    // The queued command's nCmdArg[0] is read as nCmdId of the D2AiCmdArgumentsStrc view that holds it.
+    // The queued command is read through the D2AiCmdArgumentsStrc view that holds its nCmdArg.
     D2MonsterAiCmdStrc* pAiCmdNode = Ai::AiGeneral::GetAiCmd(pUnit);
-    D2AiCmdArgumentsStrc* pAiCmd = CONTAINING_RECORD(&pAiCmdNode->nCmdArg[0], D2AiCmdArgumentsStrc, nCmdId);
+    D2AiCmdArgumentsStrc* pAiCmd = CONTAINING_RECORD(&pAiCmdNode->nCmdArg[0], D2AiCmdArgumentsStrc, nCmdArg);
     if (!pAiCmdNode) {
       D2UnitStrc* pOwnerUnit;
       if (nDistToTarget >= 0x14 || (pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit) , pOwnerUnit != pUnit)) {
@@ -1555,12 +1555,12 @@ void __fastcall AITHINK_Fn1_Scarab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         goto solo_behavior;
       }
 
-      aiCmdArgs.nCmdId = 1;
+      aiCmdArgs.nCmdArg[0] = 1;
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
       pAiCmd = &aiCmdArgs;
     }
-    if (pAiCmd->nCmdId == 1) {
+    if (pAiCmd->nCmdArg[0] == 1) {
       if (bEngagedInCombat && pMonStats->aSkill[0] >= 0) {
         Ai::AiGeneral::FreeAi(pGame, pUnit);
         SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
@@ -5074,9 +5074,9 @@ void __fastcall AI_Fn1_FetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
       eInfernoState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
       if (!eInfernoState) {
         D2AiCmdArgumentsStrc aiCmdArgs;
-        aiCmdArgs.nCmdId = 1;
-        aiCmdArgs.nCmdArg1 = GetGUIDInline(pTarget);
-        aiCmdArgs.nCmdArg2 = GetTypeInline(pTarget);
+        aiCmdArgs.nCmdArg[0] = 1;
+        aiCmdArgs.nCmdArg[1] = GetGUIDInline(pTarget);
+        aiCmdArgs.nCmdArg[2] = GetTypeInline(pTarget);
 
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
         SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
@@ -5101,9 +5101,9 @@ void __fastcall AI_Fn1_FetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     D2UnitStrc* pSummonTarget = DStack_54.pNearestCorpse;
     if (pSummonTarget && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty] && AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[2], DStack_54.pNearestCorpse, 0, 0)) {
       D2AiCmdArgumentsStrc aiCmdArgs;
-      aiCmdArgs.nCmdId = 0xe;
-      aiCmdArgs.nCmdArg1 = pSummonTarget->nUnitGUID;
-      aiCmdArgs.nCmdArg2 = 1;
+      aiCmdArgs.nCmdArg[0] = 0xe;
+      aiCmdArgs.nCmdArg[1] = pSummonTarget->nUnitGUID;
+      aiCmdArgs.nCmdArg[2] = 1;
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (!((int)DStack_54.nNearestCorpseDistance <= (int)pMonStats->aip[2][pGame->nDifficulty])) {
         WalkRandomOffsetAroundUnit(pGame, pUnit, pSummonTarget, 10);
@@ -5806,13 +5806,13 @@ void __fastcall AI_Fn1_QuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     D2UnitStrc* pTarget = pAiParam->pTarget;
     if (MONSTERAI_IsMonsterAttacking(pUnit)) {
       D2AiCmdArgumentsStrc aiCmdArgs;
-      aiCmdArgs.nCmdId = 1;
+      aiCmdArgs.nCmdArg[0] = 1;
       eD2UnitType eTargetType = UNIT_COUNT;
       if (pTarget) {
         eTargetType = pTarget->eUnitType;
       }
-      aiCmdArgs.nCmdArg1 = eTargetType;
-      aiCmdArgs.nCmdArg2 = D2Common::Units::GetGUIDInline(pTarget);
+      aiCmdArgs.nCmdArg[1] = eTargetType;
+      aiCmdArgs.nCmdArg[2] = D2Common::Units::GetGUIDInline(pTarget);
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (bInCombat) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);

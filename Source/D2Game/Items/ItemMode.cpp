@@ -1494,7 +1494,7 @@ static BOOL __stdcall ITEMMODE_AutoStackItem(::SGAMEDATA * pGame, D2UnitStrc * p
 
           D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType, !pUnit2 ? -1 : pUnit2->nUnitGUID);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, D2Common::Units::GetTypeInline(pUnit2), D2Common::Units::GetGUIDInline(pUnit2));
             D2Common::Units::RemoveCollision_Vector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }

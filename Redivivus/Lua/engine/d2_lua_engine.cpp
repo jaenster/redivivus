@@ -480,7 +480,7 @@ public:
     void AiOrderMinions(D2UnitStrc* p, int nOrder) override {
         D2AiCmdArgumentsStrc tArgs;
         memset(&tArgs, 0, sizeof(tArgs));
-        tArgs.nCmdId = nOrder;
+        tArgs.nCmdArg[0] = nOrder;
         D2Game::Ai::AiGeneral::CreateMinion(pGame, p, &tArgs);
     }
 

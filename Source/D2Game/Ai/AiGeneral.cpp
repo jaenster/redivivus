@@ -326,11 +326,11 @@ D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdArg
 // 1.14d mac: 001a1a32
 void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pmonster, D2AiCmdArgumentsStrc * pArgs) {
     D2MonsterAiCmdStrc* pNewCmd = CreateAiCmdStrc(pGame, pmonster);
-    pNewCmd->nCmdArg[0] = pArgs->nCmdId;
-    pNewCmd->nCmdArg[1] = pArgs->nCmdArg1;
-    pNewCmd->nCmdArg[2] = pArgs->nCmdArg2;
-    pNewCmd->nCmdArg[3] = pArgs->nCmdArg3;
-    pNewCmd->nCmdArg[4] = pArgs->nCmdArg4;
+    pNewCmd->nCmdArg[0] = pArgs->nCmdArg[0];
+    pNewCmd->nCmdArg[1] = pArgs->nCmdArg[1];
+    pNewCmd->nCmdArg[2] = pArgs->nCmdArg[2];
+    pNewCmd->nCmdArg[3] = pArgs->nCmdArg[3];
+    pNewCmd->nCmdArg[4] = pArgs->nCmdArg[4];
     if (!(pmonster && pmonster->eUnitType == UNIT_MONSTER && pmonster->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -347,11 +347,11 @@ void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pmonster, D
 D2MonsterAiCmdStrc * __fastcall AI_CreateCmdIfNotExists(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nId, int32_t nId2) {
     if (!FindMonsterAiCmd(pUnit, nId, nId2)) {
       D2AiCmdArgumentsStrc aiCmdArgs;
-      aiCmdArgs.nCmdId = nId;
-      aiCmdArgs.nCmdArg1 = 0;
-      aiCmdArgs.nCmdArg2 = 0;
-      aiCmdArgs.nCmdArg3 = 0;
-      aiCmdArgs.nCmdArg4 = 0;
+      aiCmdArgs.nCmdArg[0] = nId;
+      aiCmdArgs.nCmdArg[1] = 0;
+      aiCmdArgs.nCmdArg[2] = 0;
+      aiCmdArgs.nCmdArg[3] = 0;
+      aiCmdArgs.nCmdArg[4] = 0;
       CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
     }
 
@@ -768,7 +768,7 @@ void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2AiCmdAr
       if (pMinion) {
         D2MonsterAiCmdStrc* pCmd = CreateAiCmdStrc(pGame, pMinion);
         if (pCmd) {
-          memcpy(pCmd->nCmdArg, &pAiArguments->nCmdId, sizeof(pCmd->nCmdArg));
+          memcpy(pCmd->nCmdArg, pAiArguments->nCmdArg, sizeof(pCmd->nCmdArg));
           if (pMinion->eUnitType == UNIT_MONSTER && pMinion->pUnitData.pUnitDataMonster) {
             D2AiGeneralStrc* pAiMinion = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
             if (pAiMinion) {

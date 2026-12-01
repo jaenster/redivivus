@@ -4035,9 +4035,9 @@ static eD2ServerIncomingStatus __stdcall CanInteractWithMerc(int32_t nCmdArg1, i
     }
 
     Ai::AiGeneral::ResetAiGeneralStrc(pGame, pMercUnit);
-    sAiCmdArgs.nCmdId = nCmdId;
-    sAiCmdArgs.nCmdArg1 = nCmdArg1;
-    sAiCmdArgs.nCmdArg2 = nCmdArg2;
+    sAiCmdArgs.nCmdArg[0] = nCmdId;
+    sAiCmdArgs.nCmdArg[1] = nCmdArg1;
+    sAiCmdArgs.nCmdArg[2] = nCmdArg2;
     Ai::AiGeneral::CreateAiCmdAndFill(pGame, pMercUnit, &sAiCmdArgs);
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pMercUnit, UNITEVENTCALLBACK_COUNT, pUnit);
     return SERVERSTATUS_OK;

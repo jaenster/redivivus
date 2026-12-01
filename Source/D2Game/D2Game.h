@@ -138,11 +138,7 @@ typedef int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitStrc *);
 struct D2AiCmdArgumentsStrc {
     /* 0x00 */ int nUnused0;
     /* 0x04 */ int nUnused1;
-    /* 0x08 */ int nCmdId;
-    /* 0x0C */ int nCmdArg1;
-    /* 0x10 */ int nCmdArg2;
-    /* 0x14 */ int nCmdArg3;
-    /* 0x18 */ int nCmdArg4;
+    /* 0x08 */ int nCmdArg[5];
 };
 #endif // D2_DEFINED_D2AiCmdArgumentsStrc
 #ifndef D2_DEFINED_D2AiGeneralStrc

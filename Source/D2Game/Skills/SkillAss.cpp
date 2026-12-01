@@ -1454,11 +1454,11 @@ BOOL __fastcall Skills_SrvDoFunc_044_SummonBladeSentinel(::SGAMEDATA * pGame, D2
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_level, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), 0);
     UNIT::SUnit::SUNIT_RelocateUnit(pGame, pSummon, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0, 0);
     D2AiCmdArgumentsStrc sAiCmdArgs = {0};
-    sAiCmdArgs.nCmdId = 0;
-    sAiCmdArgs.nCmdArg1 = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sAiCmdArgs.nCmdArg2 = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    sAiCmdArgs.nCmdArg3 = nTargetX;
-    sAiCmdArgs.nCmdArg4 = nTargetY;
+    sAiCmdArgs.nCmdArg[0] = 0;
+    sAiCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sAiCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sAiCmdArgs.nCmdArg[3] = nTargetX;
+    sAiCmdArgs.nCmdArg[4] = nTargetY;
     Ai::AiGeneral::CreateAiCmdAndFill(pGame, pSummon, &sAiCmdArgs);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pSummon, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pSummon, 2, pGame->dwGameFrame + 1, 0, 0);

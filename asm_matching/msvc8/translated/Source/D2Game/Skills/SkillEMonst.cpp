@@ -309,15 +309,15 @@ BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, D2
       return 0;
     }
 
-    sAiCmd.nCmdId = 1;
-    sAiCmd.nCmdArg1 = pTargetUnit->eUnitType;
-    sAiCmd.nCmdArg2 = pTargetUnit->nUnitGUID;
+    sAiCmd.nCmdArg[0] = 1;
+    sAiCmd.nCmdArg[1] = pTargetUnit->eUnitType;
+    sAiCmd.nCmdArg[2] = pTargetUnit->nUnitGUID;
     int nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
     if (nDuration < 1) {
       nDuration = 1;
     }
 
-    sAiCmd.nCmdArg3 = pGame->dwGameFrame + nDuration;
+    sAiCmd.nCmdArg[3] = pGame->dwGameFrame + nDuration;
     Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmd);
     short int nOverlayId = pSkillRecord->srvoverlay;
     if (nOverlayId > 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {

@@ -3068,9 +3068,9 @@ void __fastcall AI_Function1_SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
 
         if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nX, nY)) {
-          sCmdArgs.nCmdId = 2;
-          sCmdArgs.nCmdArg1 = nX;
-          sCmdArgs.nCmdArg2 = nY;
+          sCmdArgs.nCmdArg[0] = 2;
+          sCmdArgs.nCmdArg[1] = nX;
+          sCmdArgs.nCmdArg[2] = nY;
           Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
         } else {
           nPhase += 25;
@@ -3092,7 +3092,7 @@ void __fastcall AI_Function1_SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    sCmdArgs.nCmdId = 8;
+    sCmdArgs.nCmdArg[0] = 8;
     Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
@@ -3174,9 +3174,9 @@ void __fastcall AITHINK_Fn1_SpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pU
     int bInCombat = pAiParam->bEngagedInCombat;
     D2MonsterAiCmdStrc* pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pHomeCmd) {
-      sHomeCmdArgs.nCmdId = 10;
-      sHomeCmdArgs.nCmdArg1 = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sHomeCmdArgs.nCmdArg2 = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sHomeCmdArgs.nCmdArg[0] = 10;
+      sHomeCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      sHomeCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -3438,9 +3438,9 @@ void __fastcall AITHINK_Fn1_BloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2MonsterAiCmdStrc* pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pHomeCmd) {
       D2AiCmdArgumentsStrc sHomeCmdArgs;
-      sHomeCmdArgs.nCmdId = 10;
-      sHomeCmdArgs.nCmdArg1 = GetXPosFromDynamicPathUnitInline(pUnit);
-      sHomeCmdArgs.nCmdArg2 = GetYPosFromDynamicPathUnitInline(pUnit);
+      sHomeCmdArgs.nCmdArg[0] = 10;
+      sHomeCmdArgs.nCmdArg[1] = GetXPosFromDynamicPathUnitInline(pUnit);
+      sHomeCmdArgs.nCmdArg[2] = GetYPosFromDynamicPathUnitInline(pUnit);
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -3823,7 +3823,7 @@ bool __fastcall AI_Monster_ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 002a4eee
 bool __fastcall AI_Monster_WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
     bool bWalking = false;
-    if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos && (uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos) > 0) {
+    if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos && MONSTERAI_GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos) > 0) {
       AITACTICS_SetPathOverrides(pUnit, 7, 0, 0);
       MONSTERAI_CommandWalkToCoordsImmediate(pGame, pUnit, pPathPos->nXpos, pPathPos->nYpos);
       D2MonsterAiCmdStrc* pWalkCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 4, 0);
@@ -4587,7 +4587,7 @@ void __fastcall AITHINK_Fn1_MinionReset(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       BOOL bAnyDeadMinion = 0;
       Ai::AiGeneral::CallForEachMinion(pUnit, &bAnyDeadMinion, nullptr, (pfnMinionForEachCallback)MONSTERAI_FlagIfDeadOrNull);
       if (MONSTERAI_IsMonsterAttacking(pUnit) || bAnyDeadMinion || nDistToTarget < 0x14) {
-        cmdArgs.nCmdId = 8;
+        cmdArgs.nCmdArg[0] = 8;
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &cmdArgs);
         Ai::AiGeneral::FreeAiOfMinions(pUnit);
         AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
@@ -4783,9 +4783,9 @@ void __fastcall DiabloAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pInfernoCommand && nHomePosX && nHomePosY) {
       D2AiCmdArgumentsStrc cmdArgs;
-      cmdArgs.nCmdId = 10;
-      cmdArgs.nCmdArg1 = nHomePosX;
-      cmdArgs.nCmdArg2 = nHomePosY;
+      cmdArgs.nCmdArg[0] = 10;
+      cmdArgs.nCmdArg[1] = nHomePosX;
+      cmdArgs.nCmdArg[2] = nHomePosY;
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &cmdArgs);
     }
 
@@ -5286,7 +5286,7 @@ void __fastcall AITHINK_Fn1_Diablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     if (!pMonAi) {
       D2AiCmdArgumentsStrc aiCmdArgs;
       eD2UnitType eUnitType;
-      aiCmdArgs.nCmdId = 10;
+      aiCmdArgs.nCmdArg[0] = 10;
       eUnitType = pUnit->eUnitType;
       int nCmdArg1Value;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -5297,7 +5297,7 @@ void __fastcall AITHINK_Fn1_Diablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         nCmdArg1Value = 0;
       }
 
-      aiCmdArgs.nCmdArg1 = nCmdArg1Value;
+      aiCmdArgs.nCmdArg[1] = nCmdArg1Value;
       eUnitType = pUnit->eUnitType;
       int nCmdArg2Value;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -5308,7 +5308,7 @@ void __fastcall AITHINK_Fn1_Diablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         nCmdArg2Value = 0;
       }
 
-      aiCmdArgs.nCmdArg2 = nCmdArg2Value;
+      aiCmdArgs.nCmdArg[2] = nCmdArg2Value;
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &aiCmdArgs);
       pMonAi = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
