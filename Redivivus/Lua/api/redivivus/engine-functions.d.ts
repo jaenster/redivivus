@@ -12884,7 +12884,9 @@ export interface NS_D2Hell<T extends Tier> {
 export interface NS_D2Lang<T extends Tier> {
     readonly "StrTable": NS_D2Lang_StrTable<T>;
     readonly "Unicode": NS_D2Lang_Unicode<T>;
-    readonly "EncodeUTF8CodePoint": EngineFunction<(this: void, wCodePoint: number, pbyUtf8Out: P<T, "uint8_t"> | undefined) => number>;
+    readonly "EncodeUTF8CodePoint": EngineFunction<(this: void, pDest: P<T, "uint8_t"> | undefined, ch: {
+        wChar: number;
+    }) => number>;
     readonly "UI_CompareCharsUsingLookupTable": EngineFunction<(this: void, wChar1: number, wChar2: number) => number>;
     readonly "UI_FormatNumberWithCommas": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nNumber: number, nMaxLen: number) => void>;
     readonly "UTF8_ConvertToWideChar": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, szText: P<T, "char"> | undefined, nMaxWideChars: number) => P<T, "uint16_t"> | undefined>;

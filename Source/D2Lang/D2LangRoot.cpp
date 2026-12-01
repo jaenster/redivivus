@@ -2,6 +2,7 @@
 
 #include "Source/D2Lang/D2LangRoot.h"
 #include "Source/D2Lang/Unicode/UNISYS.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Lang/D2Lang.globals.h"
 #include "Source/D2Headers/d2_platform.h"
@@ -140,36 +141,22 @@ static int32_t __stdcall UTF8_DecodeNextChar(uint8_t * pUtf8, uint16_t * pwCharO
 }
 
 // Encodes a single UTF-16 code point to UTF-8 bytes. Returns number of bytes written (1-4). Uses lookup table at 0x007309b8.
-static int32_t __stdcall EncodeUTF8CodePoint(uint16_t wCodePoint, uint8_t * pbyUtf8Out) {
-    uint32_t uCodePt = (uint32_t)wCodePoint;
+static int32_t __stdcall EncodeUTF8CodePoint(uint8_t * pDest, UnicodeChar ch) {
+    int nCodePoint = ch.wChar;
     int nByteWidth = 0;
-    uint16_t wTableMask = gaUtf8DecodeTable[0].wMask;
-    while (true) {
-      if (!wTableMask) {
-        return -1;
-      }
-
+    for (D2Utf8DecodeRowStrc* pRow = gaUtf8DecodeTable; pRow->wMask; pRow++) {
       nByteWidth++;
-      if ((int)uCodePt <= (int)gaUtf8DecodeTable[nByteWidth - 1].dwCodePointMask) {
-        break;
+      if (nCodePoint <= (int)pRow->dwCodePointMask) {
+        int nShiftBits = (int16_t)pRow->wShift;
+        *pDest = (uint8_t)(nCodePoint >> D2_SHIFT_COUNT(nShiftBits)) | (uint8_t)pRow->wExpect;
+        while (nShiftBits > 0) {
+          nShiftBits -= 6;
+          *++pDest = (uint8_t)(nCodePoint >> D2_SHIFT_COUNT(nShiftBits)) & 0x3f | 0x80;
+        }
+        return nByteWidth;
       }
-
-      wTableMask = gaUtf8DecodeTable[nByteWidth].wMask;
     }
-
-    int nShiftBits = (int)(short int)gaUtf8DecodeTable[nByteWidth - 1].wShift;
-    *pbyUtf8Out = (uint8_t)((int)uCodePt >> D2_SHIFT_COUNT(gaUtf8DecodeTable[nByteWidth - 1].wShift)) | (uint8_t)gaUtf8DecodeTable[nByteWidth - 1].wExpect;
-    if (nShiftBits <= 0) {
-      return nByteWidth;
-    }
-
-    do {
-      nShiftBits += -6;
-      pbyUtf8Out++;
-      *pbyUtf8Out = (uint8_t)((int)uCodePt >> D2_SHIFT_COUNT(nShiftBits)) & 0x3f | 0x80;
-    } while (nShiftBits > 0);
-
-    return nByteWidth;
+    return -1;
 }
 
 // Returns byte width of next UTF-8 character without decoding. Uses same validation table as DecodeNextChar. Returns -1 on error.
@@ -230,7 +217,7 @@ int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes) {
 
 void __fastcall UTF8_EncodeCodePoint(uint16_t * pCodePoint) {
     uint8_t abUtf8Buf[8];
-    EncodeUTF8CodePoint(*pCodePoint, abUtf8Buf);
+    EncodeUTF8CodePoint(abUtf8Buf, *pCodePoint);
 }
 
 // 1.14d mac: 002b83b6
@@ -281,7 +268,7 @@ char * __fastcall WideCharToUTF8(char * pDest, uint16_t * pSrc, int nMaxBytes) {
         break;
       }
 
-      nEncBytes = EncodeUTF8CodePoint(*pSrc, (uint8_t*)(pDest + nBytesWritten));
+      nEncBytes = EncodeUTF8CodePoint((uint8_t*)(pDest + nBytesWritten), *pSrc);
       if (nEncBytes == -1) {
         break;
       }
@@ -299,7 +286,7 @@ int32_t __fastcall UTF8_GetEncodedLength(uint16_t * pwszStr, int32_t nMaxChars) 
     int32_t nTotalBytes = 0;
     int32_t nCharsProcessed = 0;
     while (*pwszStr && nCharsProcessed < nMaxChars) {
-      int32_t nEncBytes = EncodeUTF8CodePoint(*pwszStr, abUtf8Buf);
+      int32_t nEncBytes = EncodeUTF8CodePoint(abUtf8Buf, *pwszStr);
       if (nEncBytes == -1) {
         break;
       }
