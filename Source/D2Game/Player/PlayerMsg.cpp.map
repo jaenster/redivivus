@@ -945,6 +945,46 @@
       ]
     },
     {
+      "name": "PLRMSG_CheckLeftSkill",
+      "address": "00549080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00549080"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerMsg",
+      "calledFunctions": [
+        "PLRMSG_CheckLeftSkill"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PLRMSG_CheckRightSkill",
+      "address": "005490a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005490a0"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerMsg",
+      "calledFunctions": [
+        "PLRMSG_CheckRightSkill"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "SERVER_IsItemOnCursor",
       "address": "005490e0",
       "lines": [
@@ -1106,6 +1146,26 @@
         [
           "pGame",
           "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PLRMSG_CheckBodyLoc",
+      "address": "00549290",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00549290"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerMsg",
+      "calledFunctions": [
+        "PLRMSG_CheckBodyLoc"
+      ],
+      "paramStorage": [
+        [
+          "nBodyLoc",
+          "EAX:4"
         ]
       ]
     },
@@ -1332,6 +1392,34 @@
         [
           "eSkill",
           "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "PLRMSG_CheckOwnedSkill",
+      "address": "005494e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005494e0"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerMsg",
+      "calledFunctions": [
+        "PLRMSG_CheckOwnedSkill"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "ESI:4"
+        ],
+        [
+          "nSkillId",
+          "EDX:4"
+        ],
+        [
+          "dwOwnerGUID",
+          "ECX:4"
         ]
       ]
     },
