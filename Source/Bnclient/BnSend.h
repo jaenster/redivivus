@@ -314,7 +314,7 @@ uint32_t __thiscall BNNEWS_RoundToPowerOfTwo(struct D2BnNewsTableStrc * pNewsTab
 DWORD __stdcall BNNEWS_RoundUpToMultiple(DWORD dwValue, DWORD dwMultiple);
 void __fastcall Unreferenced_0051d350(uint32_t * pDst, uint32_t * pSrc);
 // @sourcefile .\BNNews.cpp
-void __stdcall BNNEWS_SaveToCache();
+BOOL __stdcall BNNEWS_SaveToCache();
 // Calls g_pfnMotdCallback(dwEntryId in ECX, szMessage in EDX) once per unread news entry.
 void __stdcall BNNEWS_InvokeCallbacks();
 void __fastcall TSFixedArray_Ui_Destructor_Unref_0051d570(void * pArray);
