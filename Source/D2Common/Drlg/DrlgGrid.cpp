@@ -425,112 +425,73 @@ void __fastcall DRLGGRID_SetEdgeGridFlags(D2DrlgGridStrc * pDrlgGrid, D2DrlgVert
 // Bresenham line with perpendicular width, bounds-checked.
 // 1.14d mac: 0014e231
 void __fastcall DRLGGRID_SetLineFlagsWithWidth(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexStrc * pEdge, D2DrlgCoordsStrc * pDrlgCoords, int nFlag, int eOperation, int nLineWidth) {
-    BOOL _bInside;
-    bool bInside;
-    int nWidthIndex;
-    int nRemainingY;
-    int nSignY;
-    int nSignX;
-    int nY = pEdge->nPosY;
     int nX = pEdge->nPosX;
+    int nY = pEdge->nPosY;
     int nDx = pEdge->pNext->nPosX - nX;
     int nDy = pEdge->pNext->nPosY - nY;
+    int nStepX;
+    int nStepY;
     if (nDx < 0) {
+      nStepX = -1;
       nDx = -nDx;
-      nSignX = -1;
     } else {
-      nSignX = 1;
+      nStepX = 1;
     }
     if (nDy < 0) {
+      nStepY = -1;
       nDy = -nDy;
-      nSignY = -1;
     } else {
-      nSignY = 1;
+      nStepY = 1;
     }
 
     int nGridX = nX - pDrlgCoords->WorldPosition.x;
+    int nGridY = nY - pDrlgCoords->WorldPosition.y;
     int nError = 0;
-    int nGridOffsetX = nY - pDrlgCoords->WorldPosition.y;
-    int nRowOffsetY = 0;
     if (nDx < nDy) {
-      if (nLineWidth > 0) {
-        do {
-          _bInside = DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nRowOffsetY + nX, nY);
-          if (_bInside) {
-            (*apFlagOperations[eOperation])((int*)(DRLGGRID_GetCellAddress(pDrlgGrid, nGridOffsetX, nRowOffsetY) + nGridX), nFlag);
-          }
-
-          nRowOffsetY++;
-        } while (nRowOffsetY < nLineWidth);
+      for (int i = 0; i < nLineWidth; ++i) {
+        if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX + i, nY)) {
+          AlterGridFlagInline(pDrlgGrid, nGridX + i, nGridY, nFlag, eOperation);
+        }
       }
 
-      nRemainingY = nDy;
-      nGridOffsetX = nX;
-      if (nDy > 0) {
-        do {
-          nY += nSignY;
-          nError += nDx;
-          if (nError > nDy) {
-            nGridOffsetX += nSignX;
-            nError -= nDy;
+      for (int j = 0; j < nDy; ++j) {
+        nY += nStepY;
+        nError += nDx;
+        if (nError > nDy) {
+          nX += nStepX;
+          nError -= nDy;
+        }
+
+        nGridX = nX - pDrlgCoords->WorldPosition.x;
+        nGridY = nY - pDrlgCoords->WorldPosition.y;
+        for (int i = 0; i < nLineWidth; ++i) {
+          if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX + i, nY)) {
+            AlterGridFlagInline(pDrlgGrid, nGridX + i, nGridY, nFlag, eOperation);
           }
-
-          nX = pDrlgCoords->WorldPosition.x;
-          nGridX = pDrlgCoords->WorldPosition.y;
-          for (nWidthIndex = 0; nWidthIndex < nLineWidth; nWidthIndex++) {
-            _bInside = DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nWidthIndex + nGridOffsetX, nY);
-            if (_bInside) {
-              (*apFlagOperations[eOperation])((int*)(pDrlgGrid->pCellsFlags + pDrlgGrid->pCellsRowOffsets[nY - nGridX] + nWidthIndex + (nGridOffsetX - nX)), nFlag);
-            }
-          }
-
-          nRemainingY--;
-        } while (nRemainingY);
-
-        return;
+        }
       }
     } else {
-      int nRemainingX;
-      if (nLineWidth > 0) {
-        nGridOffsetX *= 4;
-        do {
-          _bInside = DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX, nRowOffsetY + nY);
-          if (_bInside) {
-            (*apFlagOperations[eOperation])((int*)(pDrlgGrid->pCellsFlags + *(int*)((char*)pDrlgGrid->pCellsRowOffsets + nGridOffsetX) + nGridX), nFlag);
-          }
-
-          nGridOffsetX += 4;
-          nRowOffsetY++;
-        } while (nRowOffsetY < nLineWidth);
+      for (int i = 0; i < nLineWidth; ++i) {
+        if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX, nY + i)) {
+          AlterGridFlagInline(pDrlgGrid, nGridX, nGridY + i, nFlag, eOperation);
+        }
       }
 
-      nRemainingX = nDx;
-      if (nDx > 0) {
-        do {
-          nX += nSignX;
-          nError += nDy;
-          if (nError > nDx) {
-            nY += nSignY;
-            nError -= nDx;
+      for (int j = 0; j < nDx; ++j) {
+        nX += nStepX;
+        nError += nDy;
+        if (nError > nDx) {
+          nY += nStepY;
+          nError -= nDx;
+        }
+
+        nGridX = nX - pDrlgCoords->WorldPosition.x;
+        nGridY = nY - pDrlgCoords->WorldPosition.y;
+        for (int i = 0; i < nLineWidth; ++i) {
+          if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX, nY + i)) {
+            AlterGridFlagInline(pDrlgGrid, nGridX, nGridY + i, nFlag, eOperation);
           }
-
-          nGridX = pDrlgCoords->WorldPosition.x;
-          nWidthIndex = 0;
-          if (nLineWidth > 0) {
-            nRowOffsetY = (nY - pDrlgCoords->WorldPosition.y) * 4;
-            do {
-              _bInside = DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX, nWidthIndex + nY);
-              if (_bInside) {
-                (*apFlagOperations[eOperation])((int*)(pDrlgGrid->pCellsFlags + *(int*)((char*)pDrlgGrid->pCellsRowOffsets + nRowOffsetY) + (nX - nGridX)), nFlag);
-              }
-
-              nRowOffsetY += 4;
-              nWidthIndex++;
-            } while (nWidthIndex < nLineWidth);
-          }
-
-          nRemainingX--;
-        } while (nRemainingX);
+        }
       }
     }
 }
