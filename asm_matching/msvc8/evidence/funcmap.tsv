@@ -11479,6 +11479,7 @@ start	end	name	tu	symbol	method	detail
 0060b200	0060b280	D2CMP::SRC::Codec::CODEC_ReadBits	Source/D2CMP/Src/Codec	?CODEC_ReadBits@Codec@SRC@D2CMP@@YAIPAUD2CodecBitStateStrc@@H@Z	sourcemap	sourcemap Codec.cpp.map
 0060b280	0060b2af	D2CMP::SRC::Codec::CODEC_ReadBitsWithTransparency	Source/D2CMP/Src/Codec	?CODEC_ReadBitsWithTransparency@Codec@SRC@D2CMP@@YGIIPAUD2CodecBitStateStrc@@HH@Z	sourcemap	sourcemap Codec.cpp.map
 0060b2b0	0060b473	D2CMP::SRC::Codec::CODEC_AdvanceFrameIterator	Source/D2CMP/Src/Codec	?CODEC_AdvanceFrameIterator@Codec@SRC@D2CMP@@YAHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameIterStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
+0060b480	0060b4a5	D2CMP::SRC::Codec::CODEC_BeginFrameIterator	Source/D2CMP/Src/Codec	?CODEC_BeginFrameIterator@Codec@SRC@D2CMP@@YAHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameIterStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b4b0	0060b527	D2CMP::SRC::Codec::CODEC_InitializeFrameIterator	Source/D2CMP/Src/Codec	?CODEC_InitializeFrameIterator@Codec@SRC@D2CMP@@YAXPAUD2CodecFrameBoundsStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b530	0060b5e6	D2CMP::SRC::Codec::CODEC_CalculateFrameBounds	Source/D2CMP/Src/Codec	?CODEC_CalculateFrameBounds@Codec@SRC@D2CMP@@YGXPAIHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameComponentStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	?CODEC_BuildInversePalette@Codec@SRC@D2CMP@@YGXIHPAE0@Z	sourcemap	sourcemap Codec.cpp.map

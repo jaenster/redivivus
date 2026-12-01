@@ -103,6 +103,31 @@
       ]
     },
     {
+      "name": "CODEC_BeginFrameIterator",
+      "address": "0060b480",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060b480"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec",
+      "calledFunctions": [
+        "CODEC_BeginFrameIterator"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pFrameBounds",
+          "EDI:4"
+        ],
+        [
+          "pIterState",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "CODEC_InitializeFrameIterator",
       "address": "0060b4b0",
       "lines": [
