@@ -55,7 +55,7 @@ BOOL __stdcall D2WINANIMIMAGE_SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAn
 ::D2WinAnimImage * __fastcall D2WinAnimImage(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, int32_t nStaticFrameDelay, OnPress pfnOnPress, struct FORMS_AnimFrameStrc * pAnimFrames, DRAWMODE eDrawMode, fpD2WinAnimImageNotify pfnOnStateChange);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-void __fastcall FORMS_DestroyD2WinAnimImage(::D2WinAnimImage * pWinAnimImage);
+BOOL __fastcall FORMS_DestroyD2WinAnimImage(::D2WinAnimImage * pWinAnimImage);
 BOOL __fastcall D2WINANIMIMAGE_HitTest(::D2WinAnimImage * pAnimImage);
 #endif // D2_MODULE_D2Win
 // 1 internal function (defined in .cpp)

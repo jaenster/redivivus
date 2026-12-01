@@ -24,7 +24,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar);
 ::D2WinProgressBar * __fastcall D2WinProgressBar(int32_t dwPosX, int32_t dwPosY, int32_t dwSizeX, int32_t dwSizeY);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-void __fastcall FORMS_DestroyD2WinProgressBar(::D2WinProgressBar * pProgressBar);
+BOOL __fastcall FORMS_DestroyD2WinProgressBar(::D2WinProgressBar * pProgressBar);
 #endif // D2_MODULE_D2Win
 
 }}} // namespace D2Win::Src::D2WinProgressBar

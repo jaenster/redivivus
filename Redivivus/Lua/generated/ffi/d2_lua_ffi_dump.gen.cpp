@@ -543,6 +543,7 @@
 #include "Source/D2Glide/Src/glTextureCache.h"
 #endif
 #include "Source/D2Headers/D2Arch.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Headers/d2_enums.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Hell/D2Hell.h"
@@ -683,6 +684,7 @@
 #include "Source/Storm/MessageStrc.h"
 #include "Source/Storm/SCMD.h"
 #include "Source/Storm/Source/SBMP.h"
+#include "Source/Storm/Source/SBMPPcx.h"
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/Storm/Source/SComp.h"
@@ -30986,13 +30988,14 @@ static void R820() {
 }
 static d2_lua_ffi_dump::Add s_tR820(&R820);
 
-// D2PcxHeaderStrc: Source/Storm/Source/SBMP.h:58
+// D2PcxHeaderStrc: Source/Storm/Source/SBMPPcx.h:9
 static void R821() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PcxHeaderStrc T;
     const char* const N = "D2PcxHeaderStrc";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
+    D2FFI_F(wSignature);
     D2FFI_F(byManufacturer);
     D2FFI_F(byVersion);
     D2FFI_F(byEncoding);
@@ -36318,7 +36321,7 @@ static void R1065() {
 }
 static d2_lua_ffi_dump::Add s_tR1065(&R1065);
 
-// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:429
+// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:407
 static void R1066() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
@@ -36329,7 +36332,7 @@ static void R1066() {
 }
 static d2_lua_ffi_dump::Add s_tR1066(&R1066);
 
-// D2StormAsyncOpStrc: Source/Storm/Storm.h:435
+// D2StormAsyncOpStrc: Source/Storm/Storm.h:413
 static void R1067() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
@@ -36611,7 +36614,7 @@ static void R1081() {
 }
 static d2_lua_ffi_dump::Add s_tR1081(&R1081);
 
-// D2TgaHeaderStrc: Source/Storm/Source/SBMP.h:81
+// D2TgaHeaderStrc: Source/Storm/Source/SBMP.h:58
 static void R1082() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TgaHeaderStrc T;
@@ -42260,7 +42263,7 @@ static void R1393() {
 }
 static d2_lua_ffi_dump::Add s_tR1393(&R1393);
 
-// StormLinkedListStrc: Source/Storm/Storm.h:693
+// StormLinkedListStrc: Source/Storm/Storm.h:671
 static void R1394() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormLinkedListStrc T;
@@ -42392,7 +42395,7 @@ static void R1400() {
 }
 static d2_lua_ffi_dump::Add s_tR1400(&R1400);
 
-// TGAHeaderStrc: Source/Storm/Source/SBMP.h:98
+// TGAHeaderStrc: Source/Storm/Source/SBMP.h:75
 static void R1401() {
     using namespace d2_lua_ffi_dump;
     typedef ::TGAHeaderStrc T;

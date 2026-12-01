@@ -21,6 +21,7 @@
 #include "Source/D2Client/Game/View.data.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Direct3D/Renderer/Direct3D.data.h"
+#include "Source/D2Headers/D2MinMax.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(DDSURFACEDESC2) == 0x7c, "DDSURFACEDESC2: dwSize and the clear after it must be the 0x7c bytes 1.14d uses");
 
@@ -209,18 +210,21 @@ static int __stdcall RENDERER_D3D_DrawGlyph(char cGlyph, int nPosX, int nPosY) {
     if (nPosX < 0) {
       return g_pFontTextureBuffer[cGlyph];
     }
-    if ((uint8_t)(cGlyph - 0x20U) <= 0x5f) {
+    if ((uint8_t)(cGlyph - 0x20) <= 0x5f) {
+      const int nRight = nPosX + 8;
+      const int nBottom = nPosY + 0x10;
       gD3DFontVertex0[0].fX = (float)nPosX;
       gD3DFontVertex0[0].fY = (float)nPosY;
-      gD3DFontVertex0[1].fY = (float)(nPosY + 0x10);
-      gD3DFontVertex0[2].fX = (float)(nPosX + 8);
-      gD3DFontVertex0[1].fX = gD3DFontVertex0[0].fX;
-      gD3DFontVertex0[2].fY = gD3DFontVertex0[1].fY;
-      gD3DFontVertex0[3].fX = gD3DFontVertex0[2].fX;
-      gD3DFontVertex0[3].fY = gD3DFontVertex0[0].fY;
-      g_pD3DDevice->SetTexture(0, g_pFontTextureHandle[(char)(cGlyph - 0x20)]);
+      gD3DFontVertex0[1].fX = (float)nPosX;
+      gD3DFontVertex0[1].fY = (float)nBottom;
+      gD3DFontVertex0[2].fX = (float)nRight;
+      gD3DFontVertex0[2].fY = (float)nBottom;
+      gD3DFontVertex0[3].fX = (float)nRight;
+      gD3DFontVertex0[3].fY = (float)nPosY;
+      cGlyph -= 0x20;
+      g_pD3DDevice->SetTexture(0, g_pFontTextureHandle[cGlyph]);
       g_pD3DDevice->DrawPrimitive(6, 0x1c4, gD3DFontVertex0, 4, 0x1c);
-      return g_pFontTextureBuffer[(char)(cGlyph - 0x20)];
+      return g_pFontTextureBuffer[cGlyph];
     }
 
     return g_pFontTextureBuffer[0];
@@ -505,60 +509,37 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
     }
 }
 
+
 void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
-    uint32_t nXEnd;
-    uint8_t dwColor;
-    uint32_t nClampedRight;
-    uint32_t nClampedTop;
-    uint32_t nClampedLeft = pRect->left;
-    uint32_t nClampedBottom = pRect->right;
-    if ((int)nClampedLeft > (int)nClampedBottom) {
+    if (!(pRect->left <= pRect->right)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xeb);
       exit(-1);
-    } else {
-      uint32_t nXStart;
-      nClampedTop = pRect->top;
-      nClampedRight = pRect->bottom;
-      if (!((int)nClampedTop <= (int)nClampedRight)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
-        exit(-1);
-      }
+    }
+    if (!(pRect->top <= pRect->bottom)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
+      exit(-1);
+    }
 
-      nXEnd = RENDERER_nWindowWidth - 1;
-      nXStart = nXEnd;
-      if ((int)((int)nClampedLeft <= 0 ? 0 : nClampedLeft) < (int)nXEnd) {
-        nXStart = (int)nClampedLeft <= 0 ? 0 : nClampedLeft;
-      }
-      if ((int)((int)nClampedBottom <= 0 ? 0 : nClampedBottom) < (int)nXEnd) {
-        nXEnd = (int)nClampedBottom <= 0 ? 0 : nClampedBottom;
-      }
-      if (nXStart == nXEnd) {
-        return;
-      }
-
-      nClampedBottom = RENDERER_nWindowHeight - 1;
-      nClampedLeft = nClampedBottom;
-      if ((int)((int)nClampedTop <= 0 ? 0 : nClampedTop) < (int)nClampedBottom) {
-        nClampedLeft = (int)nClampedTop <= 0 ? 0 : nClampedTop;
-      }
-      if ((int)((int)nClampedRight <= 0 ? 0 : nClampedRight) < (int)nClampedBottom) {
-        nClampedBottom = (int)nClampedRight <= 0 ? 0 : nClampedRight;
-      }
-      if (nClampedBottom == nClampedLeft) {
-        return;
-      }
-      if ((int)nClampedLeft > (int)nClampedBottom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
-        exit(-1);
-      }
-
-      dwColor = (uint8_t)nPaletteIndex;
-      Renderer::DrawLine(nXStart, nClampedLeft, nXEnd, nClampedLeft, dwColor, 0xff);
-      Renderer::DrawLine(nXEnd, nClampedLeft, nXEnd, nClampedBottom, dwColor, 0xff);
-      Renderer::DrawLine(nXEnd, nClampedBottom, nXStart, nClampedBottom, dwColor, 0xff);
-      Renderer::DrawLine(nXStart, nClampedBottom, nXStart, nClampedLeft, dwColor, 0xff);
+    int nLeft = D2_MIN(D2_MAX(pRect->left, 0), RENDERER_nWindowWidth - 1);
+    int nRight = D2_MIN(D2_MAX(pRect->right, 0), RENDERER_nWindowWidth - 1);
+    if (nLeft == nRight) {
       return;
     }
+
+    int nTop = D2_MIN(D2_MAX(pRect->top, 0), RENDERER_nWindowHeight - 1);
+    int nBottom = D2_MIN(D2_MAX(pRect->bottom, 0), RENDERER_nWindowHeight - 1);
+    if (nTop == nBottom) {
+      return;
+    }
+    if (!(nBottom > nTop)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
+      exit(-1);
+    }
+
+    Renderer::DrawLine(nLeft, nTop, nRight, nTop, (uint8_t)nPaletteIndex, 0xff);
+    Renderer::DrawLine(nRight, nTop, nRight, nBottom, (uint8_t)nPaletteIndex, 0xff);
+    Renderer::DrawLine(nRight, nBottom, nLeft, nBottom, (uint8_t)nPaletteIndex, 0xff);
+    Renderer::DrawLine(nLeft, nBottom, nLeft, nTop, (uint8_t)nPaletteIndex, 0xff);
 }
 
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {

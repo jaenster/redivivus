@@ -17,7 +17,7 @@ namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12685 = &ListCheck; }
 namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12686 = &Key; }
 namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12687 = &D2WinList; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12676, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12676, "np");
 D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_AddListItem", ::D2Win::Src::D2WinList::d2lua_ov_12677, "vpppnnnn");
 D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetSelectedIndex", ::D2Win::Src::D2WinList::d2lua_ov_12678, "np");
 D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetEntryByIndex", ::D2Win::Src::D2WinList::d2lua_ov_12679, "ppn");
@@ -31,7 +31,7 @@ D2LUA_OV_CHECK("D2Win.Src.D2WinList.Key", ::D2Win::Src::D2WinList::d2lua_ov_1268
 D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12687, "pnnnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12676, "D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12676, 4, "vp", "D2WinList"),
+    D2LUA_OV(12676, "D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12676, 4, "np", "D2WinList"),
     D2LUA_OV(12677, "D2Win.Src.D2WinList.D2WINLIST_AddListItem", ::D2Win::Src::D2WinList::d2lua_ov_12677, 4, "vpppnnnn", "D2WinList|uint16_t|fpListEntryCallback"),
     D2LUA_OV(12678, "D2Win.Src.D2WinList.D2WINLIST_GetSelectedIndex", ::D2Win::Src::D2WinList::d2lua_ov_12678, 4, "np", "D2WinList"),
     D2LUA_OV(12679, "D2Win.Src.D2WinList.D2WINLIST_GetEntryByIndex", ::D2Win::Src::D2WinList::d2lua_ov_12679, 4, "ppn", "D2WinListEntry|D2WinList"),

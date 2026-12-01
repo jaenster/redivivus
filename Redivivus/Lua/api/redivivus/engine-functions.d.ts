@@ -673,7 +673,7 @@ export interface NS_D2CMP_SRC_FastCmp<T extends Tier> {
     readonly "FASTCMP_DecompressRLEWithLookup1_v2": EngineFunction<(this: void, pbSrcStream: P<T, "uint8_t"> | undefined, pDst: P<T, "uint8_t"> | undefined, nRowCount: number, nDstPitch: number, pLookupTable: P<T, "uint8_t"> | undefined) => void>;
     readonly "FASTCMP_DecompressRLEWithLookup2": EngineFunction<(this: void, pbSrcStream: P<T, "uint8_t"> | undefined, pDst: P<T, "uint8_t"> | undefined, nRowCount: number, nDstPitch: number, pLookupTable1: P<T, "uint8_t"> | undefined, pLookupTable2: P<T, "uint8_t"> | undefined) => void>;
     readonly "FASTCMP_DecompressRLEWithLookup2AndClip": EngineFunction<(this: void, pbSrcStream: P<T, "uint8_t"> | undefined, pDstBuffer: P<T, "uint8_t"> | undefined, nRowCount: number, nDstPitch: number, nDrawX: number, nClipLeft: number, nClipRight: number, pLookupTable1: P<T, "uint8_t"> | undefined, pLookupTable2: P<T, "uint8_t"> | undefined) => void>;
-    readonly "FASTCMP_DecompressRLEWithPaletteConversion": EngineFunction<(this: void, pDCCSrc: P<T, "CELLIST"> | undefined, pDCCDest: P<T, "DC6"> | undefined) => number>;
+    readonly "FASTCMP_DecompressRLEWithPaletteConversion": EngineFunction<(this: void, pDCCSrc: P<T, "CELLIST"> | undefined, pDCCDest: P<T, "DC6"> | undefined) => void>;
     readonly "FASTCMP_RemapFramePaletteIndices": EngineFunction<(this: void, pFrame: P<T, "DC6Block"> | undefined, pPaletteRemap: P<T, "BYTE"> | undefined) => void>;
     readonly "FASTCMP_SkipRLERows": EngineFunction<(this: void, pbRLEData: P<T, "uint8_t"> | undefined, nRowsToSkip: number) => P<T, "uint8_t"> | undefined>;
 }
@@ -12858,7 +12858,7 @@ export interface NS_D2Hell<T extends Tier> {
     readonly "D2FILE_OpenAndReadFile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, szText: P<T, "char"> | undefined, pBuffer: P<T, "void"> | undefined, nBufSize: number) => number>;
     readonly "D2FILE_ReadFile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pFile: P<T, "D2MPQFileStrc"> | undefined, pBuffer: P<T, "void"> | undefined, nBytesToRead: number) => void>;
     readonly "D2FILE_ReadFile_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
-    readonly "D2FILE_SeekFile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pFile: P<T, "D2MPQFileStrc"> | undefined, nDistanceToMove: number, pnNewPos: P<T, "int"> | undefined, dwMoveMethod: number) => void>;
+    readonly "D2FILE_SeekFile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pFile: P<T, "D2MPQFileStrc"> | undefined, nDistanceToMove: number, pnNewPos: P<T, "int"> | undefined, dwMoveMethod: number) => number>;
     readonly "D2FILE_VerifyFileSignature": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined) => number>;
     readonly "D2FILE_VerifySignatureWinTrust": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined) => number>;
     readonly "D2MEM_CompareBytes": EngineFunction<(this: void, pBuf1: P<T, "uint8_t"> | undefined, pBuf2: P<T, "uint8_t"> | undefined, nByteCount: number) => number>;
@@ -12930,7 +12930,7 @@ export interface NS_D2Lang_StrTable_strtable<T extends Tier> {
     readonly "STRTABLE_FindStringByKey": EngineFunction<(this: void, ppHashTable: P<T, "uint16_t"> | undefined, pbKey: P<T, "uint8_t"> | undefined, pnTextOut: P<T, "uint16_t"> | undefined, pStrTable: P<T, "D2StringTableTblFileStrc"> | undefined) => number>;
     readonly "STRTABLE_FormatInt64": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nValue: number, nMaxLen: number) => void>;
     readonly "STRTABLE_FormatNumber": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nValue: number, nMaxLen: number) => void>;
-    readonly "STRTABLE_FormatUInt64WithAbbrev": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, dwValueLo: number, dwValueHi: number, nMaxLen: number) => void>;
+    readonly "STRTABLE_FormatUInt64WithAbbrev": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nValue: number, nMaxLen: number) => void>;
     readonly "STRTABLE_FreeMemory": EngineFunction<(this: void, pMemory: P<T, "void"> | undefined) => void>;
     readonly "STRTABLE_GetLanguageId": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => number>;
     readonly "STRTABLE_GetRegistryLanguage": EngineFunction<(this: void) => number>;
@@ -13911,7 +13911,7 @@ export interface NS_D2Win<T extends Tier> {
     readonly "D2WINANIMIMAGE_UpdateFrame": EngineFunction<(this: void, pAnimImage: P<T, "D2WinAnimImage"> | undefined) => number>;
     readonly "D2WinAnimImage": EngineFunction<(this: void, nPosX: number, nPosY: number, nSizeX: number, nSizeY: number, pDC6: P<T, "DC6"> | undefined, nStaticFrameDelay: number, pfnOnPress: P<T, "OnPress"> | undefined, pAnimFrames: P<T, "FORMS_AnimFrameStrc"> | undefined, eDrawMode: number, pfnOnStateChange: P<T, "fpD2WinAnimImageNotify"> | undefined) => P<T, "D2WinAnimImage"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pAnimImage: P<T, "D2WinAnimImage"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinAnimImage": EngineFunction<(this: void, pWinAnimImage: P<T, "D2WinAnimImage"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinAnimImage": EngineFunction<(this: void, pWinAnimImage: P<T, "D2WinAnimImage"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
 }
 export interface NS_D2Win_D2GFX<T extends Tier> {
@@ -14016,7 +14016,7 @@ export interface NS_D2Win_Src_D2WinAccountList<T extends Tier> {
     readonly "D2WINACCOUNTLIST_RemoveAccount": EngineFunction<(this: void, pAccountList: P<T, "D2WinAccountList"> | undefined, szAccountName: P<T, "char"> | undefined) => number>;
     readonly "D2WinAccountList": EngineFunction<(this: void, nPosX: number, nPosY: number, nSizeX: number, nSizeY: number, nUserData: number, pdwFontData: P<T, "uint32_t"> | undefined) => P<T, "D2WinAccountList"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pAccountList: P<T, "D2WinAccountList"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinAccountList": EngineFunction<(this: void, pAccountList: P<T, "D2WinAccountList"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinAccountList": EngineFunction<(this: void, pAccountList: P<T, "D2WinAccountList"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
 }
 export interface NS_D2Win_Src_D2WinArchive<T extends Tier> {
@@ -14049,7 +14049,7 @@ export interface NS_D2Win_Src_D2WinButton<T extends Tier> {
     readonly "D2WINBUTTON_SetTextWithFont": EngineFunction<(this: void, pButton: P<T, "D2WinButton"> | undefined, nFontId: number, wszText: P<T, "uint16_t"> | undefined, nTextColor: number) => void>;
     readonly "D2WinButton": EngineFunction<(this: void, nPosX: number, nPosY: number, nSizeX: number, nSizeY: number, pDC6: P<T, "DC6"> | undefined, pfnOnPress: P<T, "OnPress"> | undefined, nHotkeyVK: number, nInitialImageIndex: number, nButtonFlags: number, wLabelStringId: number, pMouse: P<T, "Mouse"> | undefined) => P<T, "D2WinButton"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pButton: P<T, "D2WinButton"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinButton": EngineFunction<(this: void, pButton: P<T, "D2WinButton"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinButton": EngineFunction<(this: void, pButton: P<T, "D2WinButton"> | undefined) => number>;
     readonly "Mouse": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
 }
@@ -14078,7 +14078,7 @@ export interface NS_D2Win_Src_D2WinEditBox<T extends Tier> {
     readonly "D2WinEditBox": EngineFunction<(this: void, nPosX: number, nPosY: number, nSizeX: number, nSizeY: number, nInsetX: number, nInsetY: number, pDC6: P<T, "DC6"> | undefined, pfnSubmit: P<T, "fpD2WinEditBoxSubmit"> | undefined, pfnOnPress: P<T, "OnPress"> | undefined, nFlags: number, pFontIds: P<T, "uint32_t"> | undefined) => P<T, "D2WinEditBox"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pEditBox: P<T, "D2WinEditBox"> | undefined) => number>;
     readonly "DrawFlag0x8": EngineFunction<(this: void, pEditBox: P<T, "D2WinEditBox"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinEditBox": EngineFunction<(this: void, pWinEditBox: P<T, "D2WinEditBox"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinEditBox": EngineFunction<(this: void, pWinEditBox: P<T, "D2WinEditBox"> | undefined) => number>;
     readonly "FORMS_TextInput_GetValue": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => P<T, "uint16_t"> | undefined>;
     readonly "Mouse": EngineFunction<(this: void, pEditBox: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
@@ -14139,8 +14139,8 @@ export interface NS_D2Win_Src_D2WinImage<T extends Tier> {
     readonly "D2WinImage_Draw": EngineFunction<(this: void, pScreenRect: P<T, "D2GfxTileRectStrc"> | undefined, pDstRect: P<T, "D2GfxTileRectStrc"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => void>;
     readonly "Draw_004fd1f0": EngineFunction<(this: void, pImage: P<T, "D2WinImage"> | undefined) => number>;
     readonly "Draw_004fd470": EngineFunction<(this: void, pImageEx: P<T, "D2WinImageEx"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinImage": EngineFunction<(this: void, pWinImage: P<T, "D2WinImage"> | undefined) => void>;
-    readonly "FORMS_DestroyD2WinImageEx": EngineFunction<(this: void, pWinImageEx: P<T, "D2WinImageEx"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinImage": EngineFunction<(this: void, pWinImage: P<T, "D2WinImage"> | undefined) => number>;
+    readonly "FORMS_DestroyD2WinImageEx": EngineFunction<(this: void, pWinImageEx: P<T, "D2WinImageEx"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
 }
 export interface NS_D2Win_Src_D2WinList<T extends Tier> {
@@ -14152,7 +14152,7 @@ export interface NS_D2Win_Src_D2WinList<T extends Tier> {
     readonly "D2WINLIST_LoadPentSpinCursor": EngineFunction<(this: void) => void>;
     readonly "D2WinList": EngineFunction<(this: void, nPosX: number, nPosY: number, nSizeX: number, nSizeY: number, pnItemArray: P<T, "int"> | undefined, pnFontType: P<T, "int"> | undefined) => P<T, "D2WinList"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pList: P<T, "D2WinList"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinList": EngineFunction<(this: void, pList: P<T, "D2WinList"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinList": EngineFunction<(this: void, pList: P<T, "D2WinList"> | undefined) => number>;
     readonly "Key": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "ListCheck": EngineFunction<(this: void, pList: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
@@ -14191,7 +14191,7 @@ export interface NS_D2Win_Src_D2WinMain<T extends Tier> {
     readonly "FORMS_AddControlToGlobalList": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => number>;
     readonly "FORMS_AppendFormToDestroyQueue": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => number>;
     readonly "FORMS_CreateAnyForm": EngineFunction<(this: void, pForm: P<T, "FORMS_PredefinedFormStrc"> | undefined) => P<T, "D2ControlStrc"> | undefined>;
-    readonly "FORMS_DestroyAnyForm": EngineFunction<(this: void, pForm: P<T, "D2ControlStrc"> | undefined) => void>;
+    readonly "FORMS_DestroyAnyForm": EngineFunction<(this: void, pForm: P<T, "D2ControlStrc"> | undefined) => number>;
     readonly "FORMS_DestroyControl": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => number>;
     readonly "FORMS_GetFormTextAndEditBox": EngineFunction<(this: void) => P<T, "D2WinEditBox"> | undefined>;
     readonly "FORMS_GetFormTextAndEditBox_Unref_004f97d0": EngineFunction<(this: void) => number>;
@@ -14238,7 +14238,7 @@ export interface NS_D2Win_Src_D2WinPopup<T extends Tier> {
 export interface NS_D2Win_Src_D2WinProgressBar<T extends Tier> {
     readonly "D2WinProgressBar": EngineFunction<(this: void, dwPosX: number, dwPosY: number, dwSizeX: number, dwSizeY: number) => P<T, "D2WinProgressBar"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pProgressBar: P<T, "D2WinProgressBar"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinProgressBar": EngineFunction<(this: void, pProgressBar: P<T, "D2WinProgressBar"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinProgressBar": EngineFunction<(this: void, pProgressBar: P<T, "D2WinProgressBar"> | undefined) => number>;
 }
 export interface NS_D2Win_Src_D2WinScrollbar<T extends Tier> {
     readonly "D2WINSCROLLBAR_GetMaxValue": EngineFunction<(this: void, pScrollbar: P<T, "D2WinScrollbar"> | undefined) => number>;
@@ -14252,7 +14252,7 @@ export interface NS_D2Win_Src_D2WinScrollbar<T extends Tier> {
     readonly "D2WINSCROLLBAR_SetStyle": EngineFunction<(this: void, pScrollbar: P<T, "D2WinScrollbar"> | undefined, nStyle: number) => void>;
     readonly "D2WinScrollbar": EngineFunction<(this: void, nPosX: number, nPosY: number, nSizeX: number, nSizeY: number, pDC6: P<T, "DC6"> | undefined, pfnOnPress: P<T, "OnPress"> | undefined) => P<T, "D2WinScrollbar"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pScrollbar: P<T, "D2WinScrollbar"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinScrollbar": EngineFunction<(this: void, pScrollbar: P<T, "D2WinScrollbar"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinScrollbar": EngineFunction<(this: void, pScrollbar: P<T, "D2WinScrollbar"> | undefined) => number>;
     readonly "Mouse": EngineFunction<(this: void, pScrollbar: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pScrollbar: P<T, "D2ControlMsg"> | undefined) => number>;
 }
@@ -14264,7 +14264,7 @@ export interface NS_D2Win_Src_D2WinSmack<T extends Tier> {
     readonly "D2WINSMACK_SetPosition": EngineFunction<(this: void, pSmack: P<T, "D2WinSmack"> | undefined, nPosX: number, nPosY: number) => number>;
     readonly "D2WinSmack": EngineFunction<(this: void, nPosX: number, nPosY: number, nWidth: number, nHeight: number, pfnOnPress: P<T, "OnPress"> | undefined) => P<T, "D2WinSmack"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pSmack: P<T, "D2WinSmack"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinSmack": EngineFunction<(this: void, pSmack: P<T, "D2WinSmack"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinSmack": EngineFunction<(this: void, pSmack: P<T, "D2WinSmack"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
 }
 export interface NS_D2Win_Src_D2WinTextBox<T extends Tier> {
@@ -14306,7 +14306,7 @@ export interface NS_D2Win_Src_D2WinTextBox<T extends Tier> {
     readonly "D2WINTEXTBOX_WordWrapAndSetText": EngineFunction<(this: void, pTextBox: P<T, "D2WinTextBox"> | undefined, wszText: P<T, "uint16_t"> | undefined, nLineStyle: number, nAlignment: number) => number>;
     readonly "D2WinTextBox": EngineFunction<(this: void, nPosX: number, nPosY: number, nWidth: number, nHeight: number, nFormType: number, pStyleDC6: number, pDC6: P<T, "DC6"> | undefined, pOnPress: P<T, "OnPress"> | undefined, dwStyleFlags: number, pnScrollSize: P<T, "int"> | undefined, pnScrollbarRect: P<T, "int"> | undefined) => P<T, "D2WinTextBox"> | undefined>;
     readonly "Draw": EngineFunction<(this: void, pTextBox: P<T, "D2WinTextBox"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinTextBox": EngineFunction<(this: void, pWinTextBox: P<T, "D2WinTextBox"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinTextBox": EngineFunction<(this: void, pWinTextBox: P<T, "D2WinTextBox"> | undefined) => number>;
     readonly "Key": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "Push": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "SetText": EngineFunction<(this: void, pTextBox: P<T, "D2WinTextBox"> | undefined, szText: P<T, "uint16_t"> | undefined, nLineStyle: number, bIndent: boolean, nAlignment: number) => number>;
@@ -14317,7 +14317,7 @@ export interface NS_D2Win_Src_D2WinTimer<T extends Tier> {
     readonly "D2WINTIMER_UpdateRepeating": EngineFunction<(this: void, pTimer: P<T, "D2WinTimer"> | undefined) => number>;
     readonly "D2WinTimer": EngineFunction<(this: void, nTimeoutInSeconds: number, pfnOnPress: P<T, "OnPress"> | undefined) => P<T, "D2WinTimer"> | undefined>;
     readonly "DrawEx": EngineFunction<(this: void, pTimer: P<T, "D2WinTimer"> | undefined) => number>;
-    readonly "FORMS_DestroyD2WinTimer": EngineFunction<(this: void, pTimer: P<T, "D2WinTimer"> | undefined) => void>;
+    readonly "FORMS_DestroyD2WinTimer": EngineFunction<(this: void, pTimer: P<T, "D2WinTimer"> | undefined) => number>;
     readonly "Key": EngineFunction<(this: void, pTimer: P<T, "D2ControlMsg"> | undefined) => number>;
 }
 export interface NS_D2gfx<T extends Tier> {
@@ -15184,7 +15184,7 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBMP_ClearBlock": EngineFunction<(this: void, pState: P<T, "D2GifLzwEncoderStrc"> | undefined, pDstBuf: P<T, "uint8_t"> | undefined) => void>;
     readonly "SBMP_CompressGifByte": EngineFunction<(this: void, pState: P<T, "D2GifLzwEncoderStrc"> | undefined, pDstBuf: P<T, "uint8_t"> | undefined, nNewCode: number) => void>;
     readonly "SBMP_CompressGifImage": EngineFunction<(this: void, nSrcLen: number, pSrcPixels: P<T, "uint8_t"> | undefined, pDstBuf: P<T, "uint8_t"> | undefined) => number>;
-    readonly "SBMP_CompressPcxRow": EngineFunction<(this: void, count: number, ppInput: P<T, "uint8_t"> | undefined, ppOutput: P<T, "uint8_t"> | undefined) => void>;
+    readonly "SBMP_CompressPcxRow": EngineFunction<(this: void, ppDest: P<T, "uint8_t"> | undefined, ppSource: P<T, "uint8_t"> | undefined, nWidth: number) => void>;
     readonly "SBMP_DecodeBmpFile": EngineFunction<(this: void, hFile: P<T, "D2MPQFileStrc"> | undefined, palette: P<T, "void"> | undefined, pixels: P<T, "void"> | undefined, nDstStride: number, pWidth: P<T, "int"> | undefined, pHeight: P<T, "int"> | undefined, pBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBMP_DecodeBmpMem": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined, pPalette: P<T, "uint8_t"> | undefined, pixels: P<T, "void"> | undefined, dstSize: number, pWidth: P<T, "int"> | undefined, pHeight: P<T, "int"> | undefined, pBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBMP_DecodePcxFile": EngineFunction<(this: void, hFile: P<T, "D2MPQFileStrc"> | undefined, palette: P<T, "uint8_t"> | undefined, pixels: P<T, "uint8_t"> | undefined, nPixelBufferSize: number, pWidth: P<T, "uint32_t"> | undefined, pHeight: P<T, "int"> | undefined, pBpp: P<T, "int"> | undefined) => number>;
@@ -15195,7 +15195,7 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBMP_DetermineImageType": EngineFunction<(this: void, magic: number) => number>;
     readonly "SBMP_EncodeBmp256File": EngineFunction<(this: void, nPalettePtr: P<T, "uint8_t"> | undefined, nSrcStride: number, hFile: P<T, "HANDLE"> | undefined, pixels: P<T, "void"> | undefined, height: number) => number>;
     readonly "SBMP_EncodeGif256File": EngineFunction<(this: void, width: number, hFile: P<T, "void"> | undefined, palette: P<T, "uint8_t"> | undefined, pixels: P<T, "uint8_t"> | undefined, height: number) => number>;
-    readonly "SBMP_EncodePcx256File": EngineFunction<(this: void, nWidth: number, nHeight: number, hFile: P<T, "HANDLE"> | undefined, nPalettePtr: P<T, "uint8_t"> | undefined, pPixels: P<T, "void"> | undefined) => number>;
+    readonly "SBMP_EncodePcx256File": EngineFunction<(this: void, hFile: P<T, "HANDLE"> | undefined, pPalette: P<T, "PALETTEENTRY"> | undefined, pPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number) => number>;
     readonly "SBMP_FindExtension": EngineFunction<(this: void, path: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
     readonly "SBMP_FlipImage": EngineFunction<(this: void, dst: P<T, "void"> | undefined, src: P<T, "uint8_t"> | undefined, dstSize: number, rowWidth: number, srcStride: number, numRows: number) => void>;
     readonly "SBMP_FlushPacket": EngineFunction<(this: void, pState: P<T, "D2GifLzwEncoderStrc"> | undefined, ppOutput: P<T, "uint8_t"> | undefined) => void>;
