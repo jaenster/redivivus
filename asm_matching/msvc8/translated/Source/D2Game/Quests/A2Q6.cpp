@@ -73,133 +73,86 @@ void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     // Static local variables (originally global data)
     static uint32_t gdwQ12QuestStateMessages[6] = { 0xffffffff, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ12QuestStateMessages, "D2Game::Quests::QUESTS::A2Q6::Q14_Callback00_NpcActivate::gdwQ12QuestStateMessages");
 
-    BOOL bJustCompleted;
-    int nArcaneSanctuaryJustCompleted;
-    uint32_t nMessageIndexMaybe;
-    int nTargetClassId;
-    D2GSPacketSrv0x27_TextStrc* pTextControl;
-    ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    if (!pQuestArgs->pTarget) {
-      nTargetClassId = -1;
-    } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
-      if (nTargetClassId == 0xfb) {
-        if (pQuestData->pQuestSpecificData.pA2Q6->nDurielState != 2) {
-          return;
-        }
-
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xfb, 2);
-        return;
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    const int nNpcClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    if (nNpcClassId == 0xfb) {
+      if (pQuestData->pQuestSpecificData.pA2Q6->nDurielState == 2) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 2);
       }
+      return;
     }
 
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-    if (bQuestState) {
-      if (nTargetClassId == 0xb0) {
-        /* GetQuestState(TheSevenTombs, 6=Step0x06) — Meshif(0xb0): suppress gossip if
-                         already talked */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x06);
-        if (!bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xb0, 6);
-          return;
-        }
-      } else if (nTargetClassId == 0xaf) {
-        /* GetQuestState(TheSevenTombs, 7=Step0x07) — Geglash(0xaf): suppress if
-                         already talked */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x07);
-        if (!bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xaf, 6);
-          return;
-        }
-      } else if (nTargetClassId == 0xb1) {
-        /* GetQuestState(TheSevenTombs, 8=Step0x08) — Tyrael(0xb1): suppress if
-                         already talked */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x08);
-        if (!bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xb1, 6);
-          return;
-        }
-      } else if (nTargetClassId == 0xca) {
-        /* GetQuestState(TheSevenTombs, 9=Step0x09) — Warriv(0xca): suppress if
-                         already talked */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x09);
-        if (!bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xca, 6);
-          return;
-        }
-      } else if (nTargetClassId == 0xf4) {
-        /* GetQuestState(TheSevenTombs, 0xa=Step0x10) — Lysander(0xf4): suppress if
-                         already talked */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x10);
-        if (!bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xf4, 6);
-          return;
-        }
-      } else if (nTargetClassId == 0xb2 && (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x11) , !bQuestState)) {
+    if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted)) {
+      if (nNpcClassId == 0xb0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x06)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xb0, 6);
+        return;
+      }
+      if (nNpcClassId == 0xaf && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x07)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xaf, 6);
+        return;
+      }
+      if (nNpcClassId == 0xb1 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x08)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xb1, 6);
+        return;
+      }
+      if (nNpcClassId == 0xca && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x09)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xca, 6);
+        return;
+      }
+      if (nNpcClassId == 0xf4 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x10)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xf4, 6);
+        return;
+      }
+      if (nNpcClassId == 0xb2 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x11)) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xb2, 6);
         return;
       }
     }
 
-    /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) — if set, gossip
-                         message index = 3 */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-    if (bQuestState) {
-      nMessageIndexMaybe = 3;
-    } else {
-      int32_t nPlayerGUID;
-      /* GetQuestState(TheSevenTombs, 4=Step0x04) — if set: Drognan(0xd2)->msg5,
-                         else msg4 */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-      if (bQuestState) {
-        pTextControl = pQuestArgs->sQuestArgs.sNpcActivate.pTextControl;
-        if (nTargetClassId == 0xd2) {
-          AddGossipMessageOnMonster(pQuestData, pTextControl, 0xd2, 5);
-          return;
-        }
-
-        AddGossipMessageOnMonster(pQuestData, pTextControl, nTargetClassId, 4);
-        return;
-      }
-      if (!pQuestArgs->pPlayer) {
-        nPlayerGUID = -1;
-      } else {
-        nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
-      }
-
-      bQuestState = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
-      if (bQuestState) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 4);
-        return;
-      }
-      if (!pQuestData->nStateFlag) {
-        return;
-      }
-
-      /* GetQuestState(TheSevenTombs, 0=Completed) — paired with JustCompleted below
-                         to decide if gossip suppressed */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
-      /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — Completed &&
-                         !JustCompleted -> no gossip */ bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-      if (bQuestState == 1 && !bJustCompleted) {
-        return;
-      }
-      if (pQuestData->nStateFlag >= 4 && !bJustCompleted) {
-        return;
-      }
-
-      nMessageIndexMaybe = gdwQ12QuestStateMessages[pQuestData->nStateFlag];
-      if (nMessageIndexMaybe == 1 && nTargetClassId == 0xb1) {
-        /* QUEST_GetQuestRecordState(TheArcaneSanctuary, 0xd=JustCompleted) —
-                         Tyrael(0xb1) gossip cross-checks the Arcane Sanctuary quest record */ nArcaneSanctuaryJustCompleted = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheArcaneSanctuary, 0xd);
-        if (nArcaneSanctuaryJustCompleted == 1) {
-          return;
-        }
-      } else {
-        if (nMessageIndexMaybe == -1) {
-          return;
-        }
-        if (nMessageIndexMaybe >= 8) {
-          return;
-        }
-      }
+    if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03)) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 3);
+      return;
     }
 
-    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nMessageIndexMaybe);
+    if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04)) {
+      if (nNpcClassId == 0xd2) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 5);
+      } else {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 4);
+      }
+      return;
+    }
+
+    if (QUEST_HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer))) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 4);
+      return;
+    }
+
+    if (!pQuestData->nStateFlag) {
+      return;
+    }
+
+    const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Completed);
+    const BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
+    if (bCompleted == 1 && !bJustCompleted) {
+      return;
+    }
+
+    const uint8_t nStateFlag = pQuestData->nStateFlag;
+    if (nStateFlag >= 4 && !bJustCompleted) {
+      return;
+    }
+
+    const uint32_t nMessageIndex = gdwQ12QuestStateMessages[nStateFlag];
+    if (nMessageIndex == 1 && nNpcClassId == 0xb1) {
+      if (QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted) == 1) {
+        return;
+      }
+    } else if (nMessageIndex == -1 || nMessageIndex >= 8) {
+      return;
+    }
+
+    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, nMessageIndex);
 }
 
 // A2Q6 "The Seven Tombs" — per-player notify helper. If the player's TheSevenTombs record is Completed OR FinishedInPreviousGame, AND not JustCompleted AND not CannotComplete, returns early (nothing to announce); otherwise pushes a quest-update packet (state 0xd=JustCompleted) to that player so the journal/UI refreshes. Used as the broadcast callback by QUEST_SetStateAndBroadcast throughout this quest.
@@ -313,31 +266,25 @@ static void __stdcall Q14_SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitS
 // A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via Q14_SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
 // 1.14d mac: 0022ae6c
 BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    eD2LevelId eLevelId;
-    BOOL bQuestState;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (pRoom) {
-      D2QuestDataStrc* pQuestData;
-      pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-      if (!pQuestData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x191);
-        exit(-1);
-      }
+    if (!pRoom) {
+      return 0;
+    }
 
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — skip if already credited
-                          */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-      /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ /* GetQuestState(TheSevenTombs, 4=Step0x04) — only stamp if in DurielsLair &
-                         no progress bits yet */ if (!bQuestState) {
-        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-        if (!bQuestState) {
-          bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-          if (!bQuestState && eLevelId == LEVEL_DurielsLair) {
-            Q14_SetDurielComplete(pGame, pUnit, pBitBuffer);
-          }
-        }
-      }
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
+    if (!pQuestData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x191);
+      exit(-1);
+    }
+
+    bool bInDurielsLair = false;
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_DurielsLair) {
+      bInDurielsLair = true;
+    }
+
+    if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) && bInDurielsLair) {
+      Q14_SetDurielComplete(pGame, pUnit, pQuestRecord);
     }
 
     return 0;

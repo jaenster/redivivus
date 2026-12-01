@@ -11,6 +11,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -742,63 +743,57 @@ uint8_t __fastcall Q11_GetTaintedSunFlag(D2QuestDataStrc * pCallerQuestData) {
 // JustCompleted. This is the reward/turn-in finalization path.
 // 1.14d mac: 00224936
 void __fastcall Q11_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2BitBufferStrc* pBitBuffer;
-    D2UnitDataPlayerStrc* pPlayerData;
-    BOOL bQuestState;
-    int nPlayerGUID;
-    ::SGAMEDATA* pGame;
-    uint32_t nMsgIndex = (uint32_t)pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
-    if (nMsgIndex != 0x15c) {
-      if (nMsgIndex >= 0x16a && nMsgIndex <= 0x174) {
-        pGame = pQuestArgs->pGame;
-        pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-        pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-        /* GetQuestState(buf, A2Q3, 0xd=JustCompleted) - turn-in: finalize (display
-                         state 0xd, stateFlag 5, run sequence filter) */ if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction == '\x01') {
-          bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
-          if (bQuestState) {
-            pQuestData->nQuestPacketFlags = '\0';
-            QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
-            QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
-            /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-            if (bQuestState) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
-              exit(-1);
-            }
-
-            pQuestData->fpSequenceFilter(pQuestData);
+    BOOL bScrollRead = FALSE;
+    switch (pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex) {
+      case 0x15c:
+        if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcActivate.pTextControl == (D2GSPacketSrv0x27_TextStrc*)0xb1) {
+          if (pQuestData->nStateFlagPrev == 1) {
+            pQuestData->nQuestPacketFlags = 0;
+            QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
+          }
+          if (pQuestData->nStateFlag == 1) {
+            QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xcd);
+            UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_UpdateQuestRecord);
           }
         }
+        break;
+      case 0x16a:
+      case 0x16b:
+      case 0x16c:
+      case 0x16d:
+      case 0x16e:
+      case 0x16f:
+      case 0x170:
+      case 0x171:
+      case 0x172:
+      case 0x173:
+      case 0x174:
+        bScrollRead = TRUE;
+        break;
+    }
 
-        QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
-        /* GetQuestState(buf, A2Q3, 1=RewardAwaits) - reward collected self turn-in? */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-        if (bQuestState) {
-          /* SetQuestState(buf, A2Q3, 0=Completed) - reward taken: mark quest Completed */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
-          /* UnsetQuestState(buf, A2Q3, 1=RewardAwaits) - clear pending-reward bit now
-                         it's Completed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
-          if (!pQuestArgs->pPlayer) {
-            nPlayerGUID = -1;
-          } else {
-            nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
-          }
-
-          QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID);
-          if (pQuestData->bIsNotIntroduction == '\0') {
-            /* SetQuestRecordState(game, A2Q3, 0xd=JustCompleted) - pre-intro turn-in:
-                         broadcast completion */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
-          }
+    if (bScrollRead) {
+      ::SGAMEDATA* pGame = pQuestArgs->pGame;
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+      if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction == 1 && D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
+        pQuestData->nQuestPacketFlags = 0;
+        QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
+        QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
+        if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
+          exit(-1);
         }
+
+        pQuestData->fpSequenceFilter(pQuestData);
       }
-    } else {
-      if (pQuestData->bIsNotIntroduction != '\0' && pQuestArgs->sQuestArgs.sNpcActivate.pTextControl == (D2GSPacketSrv0x27_TextStrc*)0xb1) {
-        if (pQuestData->nStateFlagPrev == 1) {
-          pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
-        }
-        if (pQuestData->nStateFlag == 1) {
-          QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xcd);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_UpdateQuestRecord);
-          return;
+
+      QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+      if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
+        D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
+        D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
+        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+        if (!pQuestData->bIsNotIntroduction) {
+          QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
         }
       }
     }

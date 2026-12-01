@@ -431,76 +431,65 @@ void __fastcall Q35_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     // Static local variables (originally global data)
     static int32_t gdwQuestCallbackAddressQ35[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ35, "D2Game::Quests::QUESTS::A5Q5::Q35_Callback00_NpcActivate::gdwQuestCallbackAddressQ35");
 
-    eD2MonsterClassId nNpcId;
-    eD2QuestState eQuestState;
-    eD2Quests nQuestId;
-    D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
+    D2QuestDataA5Q5Strc* pA5Q5Data = pQuestData->pQuestSpecificData.pA5Q5;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
-    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (!pQuestArgs->pTarget) {
-      nNpcId = ~MonsterUnitSkeleton1;
-    } else {
-      nNpcId = pQuestArgs->pTarget->nClassId;
-    }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    const eD2MonsterClassId nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    if (!pQuestData->bIsNotIntroduction) {
       return;
     }
-    if (bIsCompleted) {
-      bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+
+    if (bCompleted) {
+      const BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
       switch (nNpcId) {
         case MonsterUnitLarzuk:
-          eQuestState = QUESTSTATE_Step0x05;
-        nQuestId = pQuestData->nQuestIdReal;
-        break;
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
+          } else if (bJustCompleted) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
         case MonsterUnitDeckardCain6:
-          nQuestId = pQuestData->nQuestIdReal;
-        eQuestState = QUESTSTATE_Step0x06;
-        break;
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x06)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
+          } else if (bJustCompleted) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
         case MonsterUnitDrehya1:
-          nQuestId = pQuestData->nQuestIdReal;
-        eQuestState = QUESTSTATE_Step0x07;
-        break;
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x07)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
+          } else if (bJustCompleted) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
         case MonsterUnitMalah:
-          eQuestState = QUESTSTATE_Step0x08;
-        nQuestId = pQuestData->nQuestIdReal;
-        break;
-        default:
-          return;
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x08)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
+          } else if (bJustCompleted) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
         case MonsterUnitQualkehk:
-          nQuestId = pQuestData->nQuestIdReal;
-        eQuestState = QUESTSTATE_Step0x09;
-        break;
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x09)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
+          } else if (bJustCompleted) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
       }
-
-      BOOL bNpcTalkFlagSet = D2Common::QuestRecord::GetQuestState(pBitBuffer, nQuestId, eQuestState);
-      if (!bNpcTalkFlagSet) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
-        return;
-      }
-      if (!bIsCompleted) {
-        return;
-      }
-
-      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
       return;
     }
 
-    uint32_t nGossipMsgIndex;
-    if ((int)nNpcId >= 0x219 && (int)nNpcId <= 0x21b && !pQuestSpecificData->bAncientsActive) {
+    if (nNpcId >= 0x219 && nNpcId <= 0x21b && !pA5Q5Data->bAncientsActive) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 4);
     }
 
-    nGossipMsgIndex = gdwQuestCallbackAddressQ35[pQuestData->nStateFlag];
-    if (nGossipMsgIndex == -1) {
-      return;
+    const uint32_t nMessageIndex = gdwQuestCallbackAddressQ35[pQuestData->nStateFlag];
+    if (nMessageIndex != -1 && nMessageIndex < 9) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, nMessageIndex);
     }
-    if (nGossipMsgIndex >= 9) {
-      return;
-    }
-
-    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, nGossipMsgIndex);
-    return;
 }
 
 // A5Q5 (Rite of Passage) XP reward function. Grants 1,400,000 / 20,000,000 / 40,000,000 XP for Normal/Nightmare/Hell respectively, capped to one level's worth of experience. Loops awarding XP until the cap is exhausted or the level table is exceeded. Caller is responsible for setting Completed/JustCompleted quest states.

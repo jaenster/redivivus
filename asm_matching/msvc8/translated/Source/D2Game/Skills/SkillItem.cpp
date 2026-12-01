@@ -363,294 +363,145 @@ namespace D2Game { namespace SKILLS { namespace SkillItem {
 // Seed-deterministically rolls up to 3 unique monster GFX-component sets ("champion pack" members) into a D2MonsterRegionFieldStrc. Looks up the monster's MonStats2 to get the per-component variant counts; clamps the requested champion count to the free slots (max 3 minus existing pad count). Seeds an initial component set if none exists, picks one or two eligible components (those with >1 variant) at random, then for each new champion fills all 16 component-variant bytes from the seed RNG (power-of-two counts use a mask, others use modulo), comparing against existing slots (16-byte memcmp) and retrying up to 3 times to avoid duplicate appearances. Advances *pSeed in place; increments pMonData->pad per added member. Stack-guarded; halts via Fog ErrorManager on null pSeed/pMonData.
 // 1.14d mac: 001d955f
 void __stdcall SEED_RollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc * pMonData, int32_t nNumChampions) {
-    uint8_t byCompCount;
-    D2MonStats2Txt* pMonStats2;
-    uint32_t nRand1;
-    int nMemcmpResult;
-    uint32_t nBytesToCompare;
-    D2MonsterRegionFieldSubStrc* pSlot;
-    D2MonsterRegionFieldSubStrc* pSlot2;
-    uint8_t byCompVariant;
-    uint8_t* pCompIter;
-    D2MonsterRegionFieldSubStrc* pSlot3;
-    uint8_t* pComponents;
-    int nFreeSlots;
-    uint32_t nEligibleComps;
-    int32_t nRemainingChampions;
-    uint32_t nExistingSlots;
-    int nMaxRetries;
-    D2MonsterRegionFieldSubStrc* pNextSlot;
-    uint8_t bySecondCompIdx;
-    uint8_t aCompIndices[17];
-    bool bIsSlotDuplicate;
-    uint32_t sSeedNext;
     if (!pSeed) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa0);
       exit(-1);
-    } else {
-      if (!pMonData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
-        exit(-1);
-      }
+    }
+    if (!pMonData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
+      exit(-1);
+    }
 
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2((int)(short int)pMonData->nClassId);
-      if (pMonStats2) {
-        nBytesToCompare = (uint32_t)pMonData->pad;
-        nFreeSlots = (1 << D2_SHIFT_COUNT(pMonStats2->byTotalFrames)) - nBytesToCompare;
-        if (nNumChampions > nFreeSlots) {
-          nNumChampions = nFreeSlots;
-        }
-        if (nNumChampions > 0) {
-          if ((int)(nBytesToCompare + nNumChampions) > 3) {
-            nNumChampions = 3 - nBytesToCompare;
-          }
-          if (nNumChampions > 0) {
-            pNextSlot = pMonData->aArray + nBytesToCompare;
-            pComponents = pMonStats2->aComponents;
-            pSlot = pMonData->aArray;
-            if (!pMonData->pad) {
-              // The distance from the slot to the MonStats2 component counts: a heap pointer
-              // minus a record pointer, which a 64-bit int cannot hold.
-#if D2_ARCH_X86
-              nFreeSlots = (int)((intptr_t)pComponents - (intptr_t)pSlot);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-              intptr_t nComponentDelta = (intptr_t)pComponents - (intptr_t)pSlot;
-#else
-#error "SkillItem.cpp: no pointer width for this architecture"
-#endif
-              for (nMaxRetries = 0; nMaxRetries < 0x10; nMaxRetries++) {
-#if D2_ARCH_X86
-                byCompCount = *(uint8_t*)(nFreeSlots + (char*)pSlot);
-#else
-                byCompCount = *(uint8_t*)(nComponentDelta + (char*)pSlot);
-#endif
-                if (byCompCount <= 1) {
-                  pSlot->aComponentVariants[0] = 0;
-                } else {
-                  nEligibleComps = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, (uint32_t)byCompCount);
-                  pSlot->aComponentVariants[0] = (uint8_t)nEligibleComps;
-                }
-
-                pSlot = (D2MonsterRegionFieldSubStrc*)(pSlot->aComponentVariants + 1);
-              }
-
-              pMonData->pad++;
-              nNumChampions--;
-              pNextSlot++;
-            }
-            if (nNumChampions) {
-              nEligibleComps = 0;
-              byCompCount = 0;
-              pCompIter = pComponents;
-              do {
-                if (*pCompIter > 1) {
-                  aCompIndices[nEligibleComps + 1] = byCompCount;
-                  nEligibleComps++;
-                }
-
-                byCompCount++;
-                pCompIter++;
-              } while (byCompCount < 0x10);
-
-              if (nEligibleComps == 1) {
-                bySecondCompIdx = aCompIndices[1];
-                aCompIndices[0] = aCompIndices[1];
-                byCompCount = aCompIndices[1];
-              } else {
-                if ((int)nEligibleComps < 2) {
-                  return;
-                }
-
-                nRand1 = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nEligibleComps);
-                byCompCount = aCompIndices[nRand1 + 1];
-                aCompIndices[nRand1 + 1] = aCompIndices[nEligibleComps];
-                aCompIndices[0] = byCompCount;
-                nEligibleComps = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nEligibleComps - 1);
-                bySecondCompIdx = aCompIndices[nEligibleComps + 1];
-              }
-              if (nNumChampions > 0) {
-                nRemainingChampions = nNumChampions;
-                do {
-                  *(uint32_t*)pNextSlot->aComponentVariants = *(uint32_t*)pMonData->aArray[0].aComponentVariants;
-                  *(uint32_t*)(pNextSlot->aComponentVariants + 4) = *(uint32_t*)(pMonData->aArray[0].aComponentVariants + 4);
-                  *(uint32_t*)(pNextSlot->aComponentVariants + 8) = *(uint32_t*)(pMonData->aArray[0].aComponentVariants + 8);
-                  *(uint32_t*)(pNextSlot->aComponentVariants + 0xc) = *(uint32_t*)(pMonData->aArray[0].aComponentVariants + 0xc);
-                  nMaxRetries = 3;
-                  while (true) {
-                    byCompVariant = pComponents[byCompCount];
-                    nBytesToCompare = (uint32_t)byCompVariant;
-                    if (!nBytesToCompare) {
-                      byCompVariant = 0;
-                    } else if (nBytesToCompare & nBytesToCompare - 1) {
-                      sSeedNext = D2_SeedRoll(pSeed);
-                      byCompVariant = (uint8_t)(sSeedNext % nBytesToCompare);
-                    } else {
-                      sSeedNext = D2_SeedRoll(pSeed);
-                      byCompVariant = byCompVariant - 1 & (uint8_t)sSeedNext;
-                    }
-
-                    pNextSlot->aComponentVariants[byCompCount] = byCompVariant;
-                    if (aCompIndices[0] != bySecondCompIdx) {
-                      byCompVariant = pComponents[bySecondCompIdx];
-                      nBytesToCompare = (uint32_t)byCompVariant;
-                      if (!nBytesToCompare) {
-                        byCompVariant = 0;
-                      } else if (nBytesToCompare & nBytesToCompare - 1) {
-                        sSeedNext = D2_SeedRoll(pSeed);
-                        byCompVariant = (uint8_t)(sSeedNext % nBytesToCompare);
-                      } else {
-                        sSeedNext = D2_SeedRoll(pSeed);
-                        byCompVariant = byCompVariant - 1 & (uint8_t)sSeedNext;
-                      }
-
-                      pNextSlot->aComponentVariants[bySecondCompIdx] = byCompVariant;
-                    }
-
-                    bIsSlotDuplicate = false;
-                    if (pMonData->pad <= 0) {
-                      break;
-                    }
-
-                    pSlot = pMonData->aArray;
-                    nExistingSlots = (uint32_t)pMonData->pad;
-                    do {
-                      nBytesToCompare = 0x10;
-                      pSlot2 = pSlot;
-                      pSlot3 = pNextSlot;
-                      do {
-                        if (*(int*)pSlot3->aComponentVariants != *(int*)pSlot2->aComponentVariants) {
-                          goto compare_bytes;
-                        }
-
-                        nBytesToCompare -= 4;
-                        pSlot2 = (D2MonsterRegionFieldSubStrc*)(pSlot2->aComponentVariants + 4);
-                        pSlot3 = (D2MonsterRegionFieldSubStrc*)(pSlot3->aComponentVariants + 4);
-                      } while (nBytesToCompare >= 4);
-
-                      if (!nBytesToCompare) {
-                        slots_equal:
-                        nMemcmpResult = 0;
-                      } else {
-                        compare_bytes:
-                        nFreeSlots = (uint32_t)pSlot3->aComponentVariants[0] - (uint32_t)pSlot2->aComponentVariants[0];
-                        if (!nFreeSlots) {
-                          if (nBytesToCompare == 1) {
-                            goto slots_equal;
-                          }
-
-                          nFreeSlots = (uint32_t)pSlot3->aComponentVariants[1] - (uint32_t)pSlot2->aComponentVariants[1];
-                          if (!nFreeSlots) {
-                            if (nBytesToCompare == 2) {
-                              goto slots_equal;
-                            }
-
-                            nFreeSlots = (uint32_t)pSlot3->aComponentVariants[2] - (uint32_t)pSlot2->aComponentVariants[2];
-                            if (!nFreeSlots && (nBytesToCompare == 3 || (nFreeSlots = (uint32_t)pSlot3->aComponentVariants[3] - (uint32_t)pSlot2->aComponentVariants[3] , !nFreeSlots))) {
-                              goto slots_equal;
-                            }
-                          }
-                        }
-
-                        nMemcmpResult = 1;
-                        if (nFreeSlots <= 0) {
-                          nMemcmpResult = -1;
-                        }
-                      }
-                      if (!nMemcmpResult) {
-                        nMaxRetries--;
-                        bIsSlotDuplicate = true;
-                      }
-
-                      pSlot++;
-                      nExistingSlots--;
-                    } while (nExistingSlots);
-
-                    if (!bIsSlotDuplicate || !nMaxRetries) {
-                      break;
-                    }
-                  }
-
-                  pMonData->pad++;
-                  pNextSlot++;
-                  nRemainingChampions--;
-                } while (nRemainingChampions);
-              }
-            }
-          }
-        }
-      }
-
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2((short)pMonData->nClassId);
+    if (!pMonStats2) {
       return;
+    }
+
+    const int nFreeSlots = (1 << D2_SHIFT_COUNT(pMonStats2->byTotalFrames)) - pMonData->pad;
+    if (nNumChampions > nFreeSlots) {
+      nNumChampions = nFreeSlots;
+    }
+    if (nNumChampions <= 0) {
+      return;
+    }
+    if (pMonData->pad + nNumChampions > 3) {
+      nNumChampions = 3 - pMonData->pad;
+    }
+    if (nNumChampions <= 0) {
+      return;
+    }
+
+    uint8_t* pComponents = pMonStats2->aComponents;
+    uint8_t* pNewVariants = pMonData->aArray[pMonData->pad].aComponentVariants;
+    uint8_t* pBaseVariants = pMonData->aArray[0].aComponentVariants;
+    if (!pMonData->pad) {
+      for (int i = 0; i < 16; i++) {
+        if (pComponents[i] <= 1) {
+          pBaseVariants[i] = 0;
+        } else {
+          pBaseVariants[i] = (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, pComponents[i]);
+        }
+      }
+
+      pMonData->pad++;
+      nNumChampions--;
+      pNewVariants += 16;
+    }
+    if (!nNumChampions) {
+      return;
+    }
+
+    uint8_t aIndices[16];
+    int nParts = 0;
+    for (uint8_t i = 0; i < 16; i++) {
+      if (pComponents[i] > 1) {
+        aIndices[nParts++] = i;
+      }
+    }
+
+    uint8_t nFirst;
+    uint8_t nSecond;
+    if (nParts == 1) {
+      nFirst = nSecond = aIndices[0];
+    } else if (nParts > 1) {
+      const int nIndex = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nParts);
+      nFirst = aIndices[nIndex];
+      aIndices[nIndex] = aIndices[--nParts];
+      nSecond = aIndices[D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nParts)];
+    } else {
+      return;
+    }
+
+    if (nNumChampions > 0) {
+      const int nFirstIndex = nFirst;
+      int nLeft = nNumChampions;
+      do {
+        memcpy(pNewVariants, pBaseVariants, 16);
+        int nTries = 3;
+        BOOL bDuplicate;
+        do {
+          pNewVariants[nFirstIndex] = (uint8_t)D2_SeedRollLimited(pSeed, pComponents[nFirstIndex]);
+          if (nFirst != nSecond) {
+            pNewVariants[nSecond] = (uint8_t)D2_SeedRollLimited(pSeed, pComponents[nSecond]);
+          }
+
+          bDuplicate = FALSE;
+          for (int j = 0; j < pMonData->pad; j++) {
+            if (!memcmp(pNewVariants, pMonData->aArray[j].aComponentVariants, 16)) {
+              nTries--;
+              bDuplicate = TRUE;
+            }
+          }
+        } while (bDuplicate && nTries);
+
+        pMonData->pad++;
+        pNewVariants += 16;
+      } while (--nLeft);
     }
 }
 
 // Selects a random monster type from a D2MonsterRegionStrc using weighted random selection on the region's rarity table. On Normal difficulty with nParam!=0, picks from the level's unique-monster (umon) list instead. Handles spawn-replacement: if the chosen monster has a spawn entry and placespawn!=0, probabilistically substitutes the spawn variant. Writes the chosen D2MonStatsTxt pointer to ppMonStatLine and returns the class index, or returns 0/NULL if the region is empty.
 // 1.14d mac: 001d9914
 int32_t __fastcall MONREGION_RollRandomMonsterType(::SGAMEDATA * pGame, D2MonsterRegionStrc * pMonsterRegion, D2RoomStrc * pRoom, D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon) {
-    D2LevelsTxt* pLevelsTxt;
-    uint32_t nRandRarity;
-    int nRarityBucket;
-    D2MonStatsTxt* pMonStatsTxt;
-    D2MonsterRegionFieldStrc* pMonData;
-    int nMonEntryIdx;
-    D2SeedStrc* pSeed;
-    uint16_t nClassId;
-    if (pRoom) {
-      pSeed = &pRoom->sSeed;
-    } else {
-      pSeed = 0;
-    }
-    if (!bUseUMon || pGame->nDifficulty) {
-      uint32_t DVar1;
-      if (!pMonsterRegion->nCounter) {
-        *ppMonStatLine = 0;
-        return 0;
+    D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : nullptr;
+    if (bUseUMon && !pGame->nDifficulty) {
+      D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(pMonsterRegion->eLevelId);
+      if (pLevelsTxt->nValidUMonCount) {
+        const int32_t nMonsterId = pLevelsTxt->umon[D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)pLevelsTxt->nValidUMonCount)];
+        *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+        return nMonsterId;
       }
 
-      nRandRarity = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint32_t)pMonsterRegion->nTotalRarity);
-      pMonData = pMonsterRegion->pMonData;
-      nRarityBucket = nRandRarity + 1;
-      nMonEntryIdx = 0;
-      if (pMonsterRegion->nCounter) {
-        do {
-          nRarityBucket -= (uint32_t)pMonData->nRarity;
-          if (nRarityBucket <= 0) {
-            break;
-          }
-
-          nMonEntryIdx++;
-          pMonData++;
-        } while (nMonEntryIdx < (int)(uint32_t)pMonsterRegion->nCounter);
-      }
-
-      nClassId = pMonData->nClassId;
-      nRarityBucket = (int)(short int)nClassId;
-      pMonStatsTxt = nRarityBucket >= 0 && nRarityBucket < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nRarityBucket : nullptr;
-      if (pMonStatsTxt && pMonStatsTxt->spawn >= 0 && pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
-        DVar1 = D2_SeedRoll(pSeed);
-        if ((int)(DVar1 % 100) > (int)(uint32_t)byBaseClassChance) {
-          nClassId = pMonStatsTxt->spawn;
-        }
-      }
-    } else {
-      pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(pMonsterRegion->eLevelId);
-      if (!pLevelsTxt->nValidUMonCount) {
-        *ppMonStatLine = 0;
-        return 0;
-      }
-
-      nRandRarity = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint32_t)(uint8_t)pLevelsTxt->nValidUMonCount);
-      nClassId = pLevelsTxt->umon[nRandRarity];
+      *ppMonStatLine = nullptr;
+      return 0;
     }
 
-    nRarityBucket = (int)(short int)nClassId;
-    if (nRarityBucket >= 0 && nRarityBucket < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      *ppMonStatLine = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nRarityBucket;
-      return nRarityBucket;
+    if (!pMonsterRegion->nCounter) {
+      *ppMonStatLine = nullptr;
+      return 0;
     }
 
-    *ppMonStatLine = 0;
-    return nRarityBucket;
+    int nRarityRoll = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, pMonsterRegion->nTotalRarity) + 1;
+    D2MonsterRegionFieldStrc* pMonData = pMonsterRegion->pMonData;
+    for (int i = 0; i < pMonsterRegion->nCounter; i++) {
+      nRarityRoll -= pMonData->nRarity;
+      if (nRarityRoll <= 0) {
+        break;
+      }
+
+      pMonData++;
+    }
+
+    short nMonsterId = pMonData->nClassId;
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+    if (pMonStatsTxt && pMonStatsTxt->spawn >= 0 && pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
+      if ((int)(D2_SeedRoll(pSeed) % 100) > byBaseClassChance) {
+        nMonsterId = pMonStatsTxt->spawn;
+      }
+    }
+
+    *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+    return nMonsterId;
 }
 
 // 1.14d mac: 001d9abe
@@ -2050,57 +1901,43 @@ int32_t __fastcall SKILLITEM_CalculateOpenWoundsHpRegen(int32_t nLevel, int * pV
 // Item-event handler that applies the Open Wounds on-hit effect. Reads the proc chance from ITEM_GetMinimalStatValueShifted, rolls the unit's seed against it, then computes a level-scaled HP-regen-drain magnitude (via SKILLITEM_CalculateStaminaPotionValue with a 5-tier table). Halves damage for players (non-attack hit) or undead monsters. Applies STATE_openwounds via SetStateWithExpiryTime with UNITSTAT_hpregen as the drain stat for 200 frames.
 // 1.14d mac: 00259b8a
 BOOL __fastcall ITEMEVENT_OpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    uint32_t bIsUndead;
-    D2StateExArgStrc sStateArg;
-    int nDmgTable[6];
     if (!pUnit || !pTarget) {
       return 0;
     }
 
-    nDmgTable[5] = nUnitEvent;
-    int32_t nWoundsChance;
-    nWoundsChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);
-    if (nWoundsChance <= 0) {
+    const int32_t nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);
+    if (nChance <= 0) {
+      return 0;
+    }
+    if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) >= nChance) {
       return 0;
     }
 
-    uint32_t DVar1;
-    DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(DVar1 % 100) >= nWoundsChance) {
-      return 0;
+    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    if (nLevel <= 1) {
+      nLevel = 1;
     }
 
-    nWoundsChance = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    if (nWoundsChance <= 1) {
-      nWoundsChance = 1;
-    }
-
-    nDmgTable[0] = 9;
-    nDmgTable[1] = 0x12;
-    nDmgTable[2] = 0x1b;
-    nDmgTable[3] = 0x24;
-    nDmgTable[4] = 0x2d;
-    nWoundsChance = SKILLITEM_CalculateOpenWoundsHpRegen(nWoundsChance, nDmgTable);
-    sStateArg.nSkillCalc = nWoundsChance + 0x28;
+    int nRegenTable[] = { 9, 18, 27, 36, 45 };
+    int nHpRegen = SKILLITEM_CalculateOpenWoundsHpRegen(nLevel, nRegenTable) + 40;
     if (pTarget->eUnitType == UNIT_PLAYER) {
-      sStateArg.nSkillCalc = sStateArg.nSkillCalc / 4;
-      if (nDmgTable[5] != 6) {
-        goto apply_open_wounds_state;
+      nHpRegen /= 4;
+      if (nUnitEvent == 6) {
+        nHpRegen /= 2;
       }
-    } else if (pTarget->eUnitType != UNIT_MONSTER || (bIsUndead = Monsters::CheckMonsterType(pTarget, 0xc) , !bIsUndead)) {
-      goto apply_open_wounds_state;
+    } else if (pTarget->eUnitType == UNIT_MONSTER && Monsters::CheckMonsterType(pTarget, 0xc)) {
+      nHpRegen /= 2;
     }
 
-    sStateArg.nSkillCalc /= 2;
-    apply_open_wounds_state:
-    sStateArg.nSkillCalc = -sStateArg.nSkillCalc;
-    sStateArg.pFunction = 0;
+    D2StateExArgStrc sStateArg;
+    memset(&sStateArg, 0, sizeof(sStateArg));
     sStateArg.pUnit = pUnit;
     sStateArg.pTarget = pTarget;
     sStateArg.eSkill = SKILL_Attack;
     sStateArg.nSkillLvl = 1;
     sStateArg.nDurationInFrames = 200;
     sStateArg.eStat = UNITSTAT_hpregen;
+    sStateArg.nSkillCalc = -nHpRegen;
     sStateArg.eAuraState = STATE_openwounds;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
     return 1;
@@ -2547,39 +2384,30 @@ BOOL __fastcall SKILLITEM_ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 // 1.14d mac: 0025ad22
 BOOL __fastcall ITEMEVENT_ReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!(pUnit && (pTarget ? pTarget->eUnitType : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!pUnit || !pTarget || D2Common::Units::GetTypeInline(pTarget) != UNIT_MONSTER) {
+      return 0;
+    }
+    if (Monsters::CheckMonsterType(pTarget, 0xc)) {
       return 0;
     }
 
-    uint32_t nRoll;
-    nRoll = Monsters::CheckMonsterType(pTarget, 0xc);
-    if (nRoll) {
-      return 0;
-    }
-
-    int32_t nChance;
-    nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);
+    const int32_t nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);
     if (nChance <= 0) {
       return 0;
     }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100);
-    if ((int)nRoll >= nChance) {
+    if ((int)D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100) >= nChance) {
       return 0;
     }
-    if (!pUnit) {
-      goto next_owner;
-    }
 
-    do {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
-        UNIT::SUnitEvent::SUNITEVENT_Alloc(pGame, pTarget, 0xd, (uint16_t)eSkill, pUnit->nUnitGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, pUnit->nUnitGUID);
+    while (pUnit) {
+      if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        const int32_t nOwnerGUID = pUnit->nUnitGUID;
+        UNIT::SUnitEvent::SUNITEVENT_Alloc(pGame, pTarget, 0xd, (uint16_t)eSkill, nOwnerGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, nOwnerGUID);
         return 1;
       }
 
-      next_owner:
       pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    } while (pUnit);
+    }
 
     return 0;
 }
