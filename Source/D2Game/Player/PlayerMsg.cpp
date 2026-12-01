@@ -1133,142 +1133,148 @@ uint32_t __fastcall PLAYER_AreInDifferentActs(D2UnitStrc * pUnit, D2UnitStrc * p
 // Server-side interact/pickup dispatcher: given a source player pUnit, a target eUnitType and its uuid, resolves the target via FindUnitFromTable and acts based on type and distance. PLAYER: pickup corpse if dead+not-trading else open trade (or walk if >8). MONSTER: trigger NPC AI think/interact if interact+npc, begin NPC interaction when close, else walk. OBJECT: validate range/LOS then Interact(mode 2) or walk. ITEM: SERVER_PickToCursor/SERVER_PickToInventory (per bSetting) when adjacent and unobstructed, else walk. WARP: TakeStairs when adjacent. Beyond ~0x33 tiles it bails. Returns eD2ServerIncomingStatus (OK / BAD_PARAMS / BAD_TARGET).
 // 1.14d mac: 001ff682
 eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2UnitType eUnitType, uint32_t uuid, BOOL bSetting, ::SGAMEDATA * pGame) {
-    D2ObjectsTxt* pObjectTxt;
-    D2UnitStrc* pTargetUnit;
-    int32_t nDist;
-    BOOL bInRange;
-    D2MonStatsTxt* pMonTxt;
-    uint32_t nDistPlayer;
-    ::SGAMEDATA* pGameTmp = pGame;
     switch (eUnitType) {
-      case UNIT_OBJECT:
-        pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, uuid);
-      if (pTargetUnit) {
-        pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pTargetUnit->nClassId);
-        if (!pObjectTxt) {
+      case UNIT_OBJECT: {
+        D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, uuid);
+        if (!pObject) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+        if (!D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject))) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
-        if ((int)pTargetUnit->eAnimMode.ePlayerMode >= 8) {
+        if (pObject->eAnimMode.eObjectMode > eD2ObjectAnimMode_ns::Special5) {
           return SERVERSTATUS_BAD_PARAMS;
         }
+        if (D2Common::Collision::GetDistanceBetweenUnits(pUnit, pObject) > 0x32) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
 
-        nDist = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pTargetUnit);
-        if (nDist <= 0x32) {
-          bInRange = D2Common::Units::IsObjectInInteractRange(pUnit, pTargetUnit);
-          if (!bInRange || (bInRange = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnit, pTargetUnit, 0x804) , bInRange != 0)) {
-            StartModeID(~SKILL_Attack - (bSetting != 0), pGame, pUnit, UNIT_OBJECT, uuid);
+        if (D2Common::Units::IsObjectInInteractRange(pUnit, pObject) && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnit, pObject, 0x804)) {
+          D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
+          if (!Objects::ObjectsMode::Interact(pGame, pUnit, 2, uuid)) {
+            return SERVERSTATUS_BAD_PARAMS;
+          }
+        } else {
+          StartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_OBJECT, uuid);
+        }
+
+        return SERVERSTATUS_OK;
+      }
+
+      case UNIT_WARP: {
+        D2UnitStrc* pWarp = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_WARP, uuid);
+        if (!pWarp) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        const int32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pWarp);
+        if (nDistance > 0x32) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        if (nDistance > 4) {
+          StartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_WARP, uuid);
+        } else {
+          UNIT::SUnit::TakeStairs(pGame, pUnit, pWarp);
+        }
+
+        return SERVERSTATUS_OK;
+      }
+
+      case UNIT_ITEM: {
+        D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, uuid);
+        const eD2ItemAnimMode eItemMode = pItem ? pItem->eAnimMode.eItemMode : eD2ItemAnimMode_ns::Container;
+        if (!pItem) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+        if (eItemMode != eD2ItemAnimMode_ns::Ground) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        const int32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pItem);
+        if (nDistance > 0x32) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        if (nDistance <= 4 && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnit, pItem, 0x804)) {
+          uint32_t nPickResult;
+          if (bSetting) {
+            ITEMS::ItemMode::SERVER_PickToCursor(pGame, pUnit, uuid, &nPickResult);
           } else {
-            D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
-            pGameTmp = Objects::ObjectsMode::Interact(pGame, pUnit, 2, uuid);
-            if (!pGameTmp) {
-              return SERVERSTATUS_BAD_PARAMS;
-            }
+            ITEMS::ItemMode::SERVER_PickToInventory(pGame, pUnit, uuid, &nPickResult);
           }
 
-          return SERVERSTATUS_OK;
+          if (nPickResult) {
+            return SERVERSTATUS_BAD_PARAMS;
+          }
+        } else {
+          StartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_ITEM, uuid);
         }
+
+        return SERVERSTATUS_OK;
       }
 
-      break;
-      case UNIT_WARP:
-        pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_WARP, uuid);
-      if (pTargetUnit) {
-        nDist = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pTargetUnit);
-        if (nDist <= 0x32) {
-          if (nDist > 4) {
-            StartModeID(~SKILL_Attack - (bSetting != 0), pGame, pUnit, UNIT_WARP, uuid);
+      case UNIT_MONSTER: {
+        D2UnitStrc* pMonster = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, uuid);
+        if (!pMonster) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        const int32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pMonster);
+        if (nDistance > 0x32) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pMonster->nClassId);
+        if (pMonStatsTxt && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1] && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0]) {
+          D2Common::PATH::DynamicPath::ZeroPathPointsSize(pMonster->pPath.pDynamicPath);
+          Ai::AiGeneral::SetAiArgument(pMonster, 1, 0x28);
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pMonster, UNITEVENTCALLBACK_AITHINK, 0);
+          GAME::Event::SetEvent(pGame, pMonster, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 1, 0, 0);
+        }
+
+        if (nDistance > 6) {
+          if (nDistance >= 9) {
             return SERVERSTATUS_OK;
           }
 
-          UNIT::SUnit::TakeStairs(pGame, pUnit, pTargetUnit);
+          StartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_MONSTER, uuid);
           return SERVERSTATUS_OK;
         }
+
+        if (!Player::GetPlayerTradeTickOrBusy(pUnit)) {
+          D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
+          Monster::MonsterAI::NPC_BeginInteractionFromUnit(pGame, pUnit, pMonster, UNIT::sunitproxy::GetMonsterAI(pMonster), 0);
+        }
+
+        return SERVERSTATUS_OK;
       }
 
-      break;
-      case UNIT_ITEM:
-        pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, uuid);
-      if ((pTargetUnit ? pTargetUnit->eAnimMode.ePlayerMode : Death) == eD2PlayerAnimMode_ns::Run) {
-        nDist = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pTargetUnit);
-        if (nDist <= 0x32) {
-          if (nDist <= 4 && (bInRange = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnit, pTargetUnit, 0x804) , !bInRange)) {
-            uint32_t nPickResult;
-            if (bSetting) {
-              ITEMS::ItemMode::SERVER_PickToCursor(pGame, pUnit, uuid, &nPickResult);
-            } else {
-              ITEMS::ItemMode::SERVER_PickToInventory(pGame, pUnit, uuid, &nPickResult);
-            }
-            if (nPickResult) {
-              return SERVERSTATUS_BAD_PARAMS;
-            }
-          } else {
-            StartModeID(~SKILL_Attack - (bSetting != 0), pGame, pUnit, UNIT_ITEM, uuid);
-          }
+      case UNIT_PLAYER: {
+        D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, uuid);
+        if (!pPlayer) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
 
+        const uint32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pPlayer);
+        if (nDistance > 0x32) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
+        if (nDistance > 8) {
+          StartModeID(bSetting ? (eD2Skills)-2 : (eD2Skills)-1, pGame, pUnit, UNIT_PLAYER, uuid);
           return SERVERSTATUS_OK;
         }
-      }
 
-      break;
-      case UNIT_MONSTER:
-        pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, uuid);
-      if (pTargetUnit) {
-        nDist = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pTargetUnit);
-        if (nDist <= 0x32) {
-          pMonTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pTargetUnit->nClassId);
-          if (pMonTxt && Fog::BitBuffer::gadwBitMasks[1] & pMonTxt->aFlagBytes[1] && Fog::BitBuffer::gadwBitMasks[0] & pMonTxt->aFlagBytes[1]) {
-            D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTargetUnit->pPath.pDynamicPath);
-            Ai::AiGeneral::SetAiArgument(pTargetUnit, 1, 0x28);
-            GAME::Event::EVENT_RemoveUnitTimersByType(pGameTmp, pTargetUnit, UNITEVENTCALLBACK_AITHINK, 0);
-            GAME::Event::SetEvent(pGameTmp, pTargetUnit, 2, pGameTmp->dwGameFrame + 1, 0, 0);
-          }
-          if (nDist > 6) {
-            if (nDist >= 9) {
-              return SERVERSTATUS_OK;
-            }
-
-            StartModeID(~SKILL_Attack - (bSetting != 0), pGame, pUnit, UNIT_MONSTER, uuid);
-            return SERVERSTATUS_OK;
-          }
-
-          nDist = Player::GetPlayerTradeTickOrBusy(pUnit);
-          if (!nDist) {
-            D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
-            Monster::MonsterAI::NPC_BeginInteractionFromUnit(pGameTmp, pUnit, pTargetUnit, UNIT::sunitproxy::GetMonsterAI(pTargetUnit), 0);
-          }
-
-          return SERVERSTATUS_OK;
+        if (pPlayer->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1) && !PlayerTrade::IsInteractingWithPlayer(pGame, pPlayer, 1)) {
+          PlayerModes::PLRMODES_PickupCorpse(pGame, pUnit, pPlayer);
+        } else {
+          PlayerTrade::CheckIfCanStartTradeWithPlayer(pGame, pUnit, pPlayer);
         }
+
+        return SERVERSTATUS_OK;
       }
-
-      break;
-      case UNIT_PLAYER:
-        pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, uuid);
-      if (pTargetUnit) {
-        nDistPlayer = D2Common::Collision::GetDistanceBetweenUnits(pUnit, pTargetUnit);
-        if (nDistPlayer <= 0x32) {
-          if (nDistPlayer > 8) {
-            StartModeID(~SKILL_Attack - (bSetting != 0), pGame, pUnit, UNIT_PLAYER, uuid);
-            return SERVERSTATUS_OK;
-          }
-          if (pTargetUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
-            bInRange = PlayerTrade::IsInteractingWithPlayer(pGameTmp, pUnit, 1);
-            if (!bInRange) {
-              bInRange = PlayerTrade::IsInteractingWithPlayer(pGameTmp, pTargetUnit, 1);
-              if (!bInRange) {
-                PlayerModes::PLRMODES_PickupCorpse(pGameTmp, pUnit, pTargetUnit);
-                return SERVERSTATUS_OK;
-              }
-            }
-          }
-
-          PlayerTrade::CheckIfCanStartTradeWithPlayer(pGameTmp, pUnit, pTargetUnit);
-          return SERVERSTATUS_OK;
-        }
-      }
-
-      break;
     }
 
     return SERVERSTATUS_BAD_TARGET;
