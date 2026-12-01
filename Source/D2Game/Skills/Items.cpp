@@ -861,174 +861,80 @@ static BOOL __stdcall ITEMMOD_GenerateRareAffixes(D2ItemGenContextStrc * pItemGe
 
 // Rolls rare-quality affixes (prefixes/suffixes) onto an item. Picks 3-6 affixes (2-3 for jewels) via the item seed, alternating prefix/suffix slots, rejecting duplicates and same-group collisions (up to 3 existing slots, 251 reroll attempts). Stores chosen affixes into the unit's magic-prefix/suffix arrays, marks the item identified, applies each affix's stat mods, then runs StaffMod. Returns 1 on success, 0 if max-affix counts are zero or nothing rolled. Classic vs expansion item versions use different roll/max helpers.
 static BOOL __stdcall RollPrefixes(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * pUnit) {
-    uint16_t wRarePrefix;
-    uint16_t wRareSuffix;
-    D2MagicAffixTxt* pExistingAffixTxt;
-    D2MagicAffixTxt* pRolledAffixTxt;
-    int32_t nMin;
-    uint32_t nMax;
-    int nDupRetries;
-    int iDupCheckSlot;
-    uint32_t nRolledAffixMasked;
-    uint16_t wDupSuffixId;
-    uint16_t wDupPrefixId;
-    uint16_t wApplySuffixId;
-    bool bRetrying;
-    uint32_t seedState;
-    uint16_t wVersion;
-    wVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (wVersion >= 1) {
-      wRarePrefix = GetMaxToRoll(1, pUnit);
+    const uint16_t nRarePrefix = ITEMMOD_GetMaxAffixGroupVersionedInline(1, pUnit);
+    const uint16_t nRareSuffix = ITEMMOD_GetMaxAffixGroupVersionedInline(0, pUnit);
+    if (!nRarePrefix || !nRareSuffix) {
+      return FALSE;
+    }
+
+    D2Common::ITEMS::Items::SetRarePrefix(pUnit, nRarePrefix);
+    D2Common::ITEMS::Items::SetRareSuffix(pUnit, nRareSuffix);
+    int nPrefixes = 0;
+    int nSuffixes = 0;
+    D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
+    uint32_t nAffixCount;
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Jewel) {
+      nAffixCount = Seed::RollBetweenMinAndMax(pSeed, 3, 2);
     } else {
-      wRarePrefix = ITEMMOD_GetMaxAffixGroupClassic(1, pUnit);
+      nAffixCount = Seed::RollBetweenMinAndMax(pSeed, 4, 3);
     }
 
-    uint16_t sVar4;
-    sVar4 = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (sVar4 >= 1) {
-      wRareSuffix = GetMaxToRoll(0, pUnit);
-    } else {
-      wRareSuffix = ITEMMOD_GetMaxAffixGroupClassic(0, pUnit);
-    }
-    if (!(wRarePrefix && wRareSuffix)) {
-      return 0;
-    }
+    for (uint32_t nRoll = 0; nRoll < nAffixCount; ++nRoll) {
+      BOOL bSuffix = D2_SeedRoll(pSeed) & 1;
+      if (nPrefixes == 3) {
+        bSuffix = TRUE;
+      } else if (nSuffixes == 3) {
+        bSuffix = FALSE;
+      }
 
-    D2Common::ITEMS::Items::SetRarePrefix(pUnit, wRarePrefix);
-    D2Common::ITEMS::Items::SetRareSuffix(pUnit, wRareSuffix);
-    int nSuffixCount;
-    nSuffixCount = 0;
-    int nPrefixCount;
-    nPrefixCount = 0;
-    D2SeedStrc* pSeed;
-    pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_Jewel) {
-      nMax = 2;
-      nMin = 3;
-    } else {
-      nMax = 3;
-      nMin = 4;
-    }
+      if (!bSuffix) {
+        int nAttempts = 0;
+        while (true) {
+          const uint16_t nPrefix = ITEMMOD_RollMagicAffixVersionedInline(pUnit, 1, 1, 0, 1, 0);
+          if (nPrefix <= 0) {
+            break;
+          }
 
-    int nAffixRollCount;
-    nAffixRollCount = Seed::RollBetweenMinAndMax(pSeed, nMin, nMax);
-    if ((uint32_t)nAffixRollCount <= 0) {
-      return 0;
-    }
-
-    do {
-      seedState = D2_SeedRoll(pSeed);
-      if (nSuffixCount == 3 || nPrefixCount != 3 && seedState & 1) {
-        nDupRetries = 0;
-        do {
-          sVar4 = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-          if (sVar4 >= 1) {
-            sVar4 = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 0, 0, 0);
+          if (ITEMMOD_HasAffixOrAffixGroupInline(pUnit, nPrefix, 1)) {
+            if (nAttempts++ > 250) {
+              D2Common::ITEMS::Items::SetMagixPrefix(pUnit, 0, nPrefixes);
+              break;
+            }
           } else {
-            sVar4 = ITEMMOD_RollMagicAffixLegacy(pUnit, 1, 1, 0, 0, 0);
+            D2Common::ITEMS::Items::SetMagixPrefix(pUnit, nPrefix, nPrefixes);
+            ++nPrefixes;
+            break;
           }
-
-          nRolledAffixMasked = (uint32_t)sVar4;
-          if (sVar4 <= 0) {
-            goto next_affix_roll;
-          }
-
-          iDupCheckSlot = 0;
-          while (true) {
-            wDupSuffixId = D2Common::ITEMS::Items::GetMagicSuffix(pUnit, iDupCheckSlot);
-            pExistingAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wDupSuffixId);
-            if (pExistingAffixTxt) {
-              pRolledAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nRolledAffixMasked);
-              if (sVar4 == wDupSuffixId || pRolledAffixTxt->group == pExistingAffixTxt->group) {
-                break;
-              }
-            }
-
-            iDupCheckSlot++;
-            if (iDupCheckSlot >= 3) {
-              D2Common::ITEMS::Items::SetMagicSuffix(pUnit, sVar4, nPrefixCount);
-              nPrefixCount++;
-              goto next_affix_roll;
-            }
-          }
-
-          bRetrying = nDupRetries <= 0xfa;
-          nDupRetries++;
-        } while (bRetrying);
-
-        D2Common::ITEMS::Items::SetMagicSuffix(pUnit, 0, nPrefixCount);
+        }
       } else {
-        nDupRetries = 0;
-        do {
-          sVar4 = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-          if (sVar4 >= 1) {
-            sVar4 = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 1, 0, 0);
+        int nAttempts = 0;
+        while (true) {
+          const uint16_t nSuffix = ITEMMOD_RollMagicAffixVersionedInline(pUnit, 1, 1, 0, 0, 0);
+          if (nSuffix <= 0) {
+            break;
+          }
+
+          if (ITEMMOD_HasAffixOrAffixGroupInline(pUnit, nSuffix, 0)) {
+            if (nAttempts++ > 250) {
+              D2Common::ITEMS::Items::SetMagicSuffix(pUnit, 0, nSuffixes);
+              break;
+            }
           } else {
-            sVar4 = ITEMMOD_RollMagicAffixLegacy(pUnit, 1, 1, 0, 1, 0);
+            D2Common::ITEMS::Items::SetMagicSuffix(pUnit, nSuffix, nSuffixes);
+            ++nSuffixes;
+            break;
           }
-
-          nRolledAffixMasked = (uint32_t)sVar4;
-          if (sVar4 <= 0) {
-            goto next_affix_roll;
-          }
-
-          iDupCheckSlot = 0;
-          while (true) {
-            wDupPrefixId = D2Common::ITEMS::Items::GetMagicPrefix(pUnit, iDupCheckSlot);
-            pExistingAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wDupPrefixId);
-            if (pExistingAffixTxt) {
-              pRolledAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nRolledAffixMasked);
-              if (sVar4 == wDupPrefixId || pRolledAffixTxt->group == pExistingAffixTxt->group) {
-                break;
-              }
-            }
-
-            iDupCheckSlot++;
-            if (iDupCheckSlot >= 3) {
-              D2Common::ITEMS::Items::SetMagixPrefix(pUnit, sVar4, nSuffixCount);
-              nSuffixCount++;
-              goto next_affix_roll;
-            }
-          }
-
-          bRetrying = nDupRetries <= 0xfa;
-          nDupRetries++;
-        } while (bRetrying);
-
-        D2Common::ITEMS::Items::SetMagixPrefix(pUnit, 0, nSuffixCount);
+        }
       }
-
-      next_affix_roll:
-      nAffixRollCount--;
-    } while (nAffixRollCount);
-
-    if (!(nSuffixCount || nPrefixCount)) {
-      return 0;
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
-    int iStatApplySlot = 0;
-    do {
-      uint16_t wApplyPrefixId;
-      wApplyPrefixId = D2Common::ITEMS::Items::GetMagicPrefix(pUnit, iStatApplySlot);
-      pExistingAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wApplyPrefixId);
-      if (pExistingAffixTxt) {
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pExistingAffixTxt, 0, 0);
-      }
+    if (!nPrefixes && !nSuffixes) {
+      return FALSE;
+    }
 
-      wApplySuffixId = D2Common::ITEMS::Items::GetMagicSuffix(pUnit, iStatApplySlot);
-      pExistingAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wApplySuffixId);
-      if (pExistingAffixTxt) {
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pExistingAffixTxt, 0, 0);
-      }
-
-      iStatApplySlot++;
-    } while (iStatApplySlot < 3);
-
+    ITEMMOD_ApplyMagicAffixStatsInline(pUnit);
     StaffMod(pUnit, pItemGenContext);
-    return 1;
+    return TRUE;
 }
 
 // Early-out returns bCanBeRare (0) directly; the dispatched branches tail-call ITEMMOD_GenerateRareAffixes or RollPrefixes, both documented "Returns 1 on success, 0 ..." and both dropped as bare statements.
