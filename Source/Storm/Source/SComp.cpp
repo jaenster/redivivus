@@ -323,161 +323,114 @@ static void SCOMP_SelectADPCMParams(uint32_t nChannels, uint8_t * pnBitsPerSampl
     }
 }
 
+struct SCompAdpcmHeader {
+    uint8_t nReserved;
+    uint8_t nStepShift;
+};
+
 // Encodes PCM audio samples to ADPCM format with dynamic bit rate adjustment
-static uint32_t __stdcall SCOMP_ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, uint32_t nInSize, uint32_t nChannels, uint8_t nBitsPerSample, short * pOutBuffer) {
-    uint32_t nDelta;
-    int nPredicted;
-    uint8_t bySignBit;
-    uint32_t nChannelTmp;
-    int aChannelState[5];
-    uint32_t nStepBase;
-    uint32_t nBitCount;
-    uint32_t nAccum;
-    uint32_t nBitMask;
-    short int nSample;
-    int* pnStepIndex;
-    short int* pOutStart = pOutBuffer;
+static uint32_t __stdcall SCOMP_ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, uint32_t nInSize, uint32_t nChannels, uint8_t nBitsPerSample, uint8_t * pOut) {
+    uint8_t * pOutStart = pOut;
     if (nMaxOutSize < 2) {
       return 2;
     }
 
-    uint16_t wHeader = (uint16_t)(uint8_t)(nBitsPerSample - 1) << 8;
-    *pOutBuffer = wHeader;
-    uint8_t* pOutCur = (uint8_t*)(pOutBuffer + 1);
-    int32_t nOutSize = (int32_t)(nChannels * 2 - (intptr_t)pOutBuffer + (intptr_t)pOutCur);
-    if (nOutSize > (int)nMaxOutSize) {
-      return nOutSize;
+    SCompAdpcmHeader tHeader;
+    tHeader.nReserved = 0;
+    tHeader.nStepShift = nBitsPerSample - 1;
+    *(SCompAdpcmHeader *)pOut = tHeader;
+    pOut += sizeof(SCompAdpcmHeader);
+    if (pOut + nChannels * sizeof(short) - pOutStart > (int)nMaxOutSize) {
+      return pOut + nChannels * sizeof(short) - pOutStart;
     }
 
-    aChannelState[2] = 0x2c;
-    aChannelState[3] = 0x2c;
-    uint32_t nChannel = 0;
-    if (nChannels > 0) {
-      do {
-        nSample = *pInSamples;
-        aChannelState[nChannel] = (int)nSample;
-        *(short int*)pOutCur = nSample;
-        nChannel++;
-        pInSamples++;
-        pOutCur += sizeof(short);
-      } while (nChannel < nChannels);
+    int aSample[2];
+    int aPredicted[2];
+    int aStepIndex[2];
+    aStepIndex[0] = 0x2c;
+    aStepIndex[1] = 0x2c;
+    uint32_t i;
+    for (i = 0; i < nChannels; i++) {
+      aPredicted[i] = *pInSamples++;
+      *(short *)pOut = (short)aPredicted[i];
+      pOut += sizeof(short);
     }
 
-    nChannel = (uint32_t)((intptr_t)pOutBuffer + ((int)nInSize / 2 - (intptr_t)pOutCur));
-    uint32_t nSampleIdx = nChannels;
-    uint32_t nMaxSamples = (int)nChannel < 0 ? 0 : nChannel;
-    nChannel = nChannels - 1;
-    uint32_t nChannelIdx = nChannel;
-    aChannelState[4] = nInSize >> 1;
-    if (!(nChannels < nInSize >> 1)) {
-      nOutSize = (int32_t)((intptr_t)pOutCur - (intptr_t)pOutStart);
-      return nOutSize;
-    }
-
-    uint32_t nStepSize;
-    do {
-      if ((int)((char*)pOutCur - (char*)pOutStart + sizeof(short)) > (int)nMaxOutSize) {
-        return (uint32_t)((char*)pOutCur - (char*)pOutStart + sizeof(short));
+    int nGrowLeft = ((int)nInSize / 2 - (pOut - pOutStart) < 0) ? 0 : (int)nInSize / 2 - (pOut - pOutStart);
+    int nChannel = nChannels - 1;
+    const uint32_t nSampleCount = nInSize / sizeof(short);
+    for (i = nChannels; i < nSampleCount; i++) {
+      if (pOut + sizeof(short) - pOutStart > (int)nMaxOutSize) {
+        return pOut + sizeof(short) - pOutStart;
       }
       if (nChannels == 2) {
-        nChannel = (uint32_t)!nChannel;
-        nChannelIdx = nChannel;
+        nChannel = nChannel == 0;
       }
 
-      nChannelTmp = nChannelIdx;
-      nSample = *pInSamples;
-      pInSamples++;
-      nStepSize = (int)nSample - aChannelState[nChannel];
-      nDelta = (int)nStepSize >> 0x1f;
-      nDelta = (nStepSize ^ nDelta) - nDelta;
-      nStepSize = gdwADPCMCoefficient[aChannelState[nChannel + 2]];
-      nBitCount = (uint32_t)nBitsPerSample;
-      bySignBit = (int)nSample < aChannelState[nChannel] ? 0x40 : 0;
-      nChannel = nChannelIdx;
-      if (nDelta < nStepSize >> D2_SHIFT_COUNT(nBitsPerSample)) {
-        if (aChannelState[nChannelIdx + 2]) {
-          aChannelState[nChannelIdx + 2]--;
+      aSample[nChannel] = *pInSamples++;
+      const uint32_t nDelta = abs(aSample[nChannel] - aPredicted[nChannel]);
+      const int nSignBit = aSample[nChannel] >= aPredicted[nChannel] ? 0 : 0x40;
+      uint32_t nStepSize = gdwADPCMCoefficient[aStepIndex[nChannel]];
+      if (nDelta < (nStepSize >> nBitsPerSample)) {
+        if (aStepIndex[nChannel]) {
+          aStepIndex[nChannel]--;
         }
+        *pOut++ = 0x80;
+        continue;
+      }
 
-        *pOutCur = 0x80;
-        pOutCur++;
-        nChannel = nChannelTmp;
+      while (nDelta > nStepSize * 2 && aStepIndex[nChannel] < 0x58 && nGrowLeft) {
+        aStepIndex[nChannel] += 8;
+        if (aStepIndex[nChannel] > 0x58) {
+          aStepIndex[nChannel] = 0x58;
+        }
+        nStepSize = gdwADPCMCoefficient[aStepIndex[nChannel]];
+        *pOut++ = 0x81;
+        nGrowLeft--;
+      }
+
+      uint32_t nBitMask = 0;
+      uint32_t nAccum = 0;
+      const uint32_t nStepBase = nStepSize >> tHeader.nStepShift;
+      uint32_t nBit = 1;
+      const uint32_t nTopBit = ((uint32_t)(1 << (nBitsPerSample - 2)) > 0x20) ? 0x20 : (1 << (nBitsPerSample - 2));
+      while (true) {
+        if (nAccum + nStepSize <= nDelta) {
+          nBitMask |= nBit;
+          nAccum += nStepSize;
+        }
+        if (nBit == nTopBit) {
+          break;
+        }
+        nStepSize >>= 1;
+        nBit <<= 1;
+      }
+
+      nAccum += nStepBase;
+      int nPredicted = aPredicted[nChannel];
+      if (nSignBit) {
+        nPredicted -= nAccum;
+        if (nPredicted < -0x8000) {
+          nPredicted = -0x8000;
+        }
       } else {
-        while (true) {
-          nChannelIdx = nChannel;
-          if (!(nDelta > nStepSize * 2 && aChannelState[nChannelTmp + 2] < 0x58)) {
-            break;
-          }
-          if (!nMaxSamples) {
-            break;
-          }
-
-          nPredicted = aChannelState[nChannelTmp + 2];
-          aChannelState[nChannelTmp + 2] = nPredicted + 8;
-          if (nPredicted + 8 > 0x58) {
-            aChannelState[nChannelTmp + 2] = 0x58;
-          }
-
-          nStepSize = gdwADPCMCoefficient[aChannelState[nChannelTmp + 2]];
-          nMaxSamples--;
-          *pOutCur = 0x81;
-          pOutCur++;
-          nChannel = nChannelIdx;
-        }
-
-        wHeader = (uint16_t)((uint32_t)wHeader & 0xffu | (uint32_t)(uint8_t)((uint16_t)wHeader >> 8) << 8);
-        nStepBase = nStepSize >> D2_SHIFT_COUNT((uint8_t)((uint16_t)wHeader >> 8));
-        nBitMask = 0;
-        nChannelTmp = 1 << D2_SHIFT_COUNT(nBitCount - 2U);
-        nAccum = 0;
-        nInSize = 1;
-        nBitCount = 0x20;
-        if (nChannelTmp <= 0x20) {
-          nBitCount = nChannelTmp;
-        }
-
-        while (true) {
-          if (nAccum + nStepSize <= nDelta) {
-            nAccum += nStepSize;
-            nBitMask |= nInSize;
-          }
-          if (nInSize == nBitCount) {
-            break;
-          }
-
-          nStepSize >>= 1;
-          nInSize <<= 1;
-        }
-
-        nPredicted = nAccum + nStepBase;
-        if (bySignBit) {
-          nPredicted = aChannelState[nChannel] - nPredicted;
-          if (nPredicted < -0x8000) {
-            nPredicted = -0x8000;
-          }
-        } else {
-          nPredicted = aChannelState[nChannel] + nPredicted;
-          if (nPredicted > 0x7fff) {
-            nPredicted = 0x7fff;
-          }
-        }
-
-        *pOutCur = bySignBit | (uint8_t)nBitMask;
-        pOutCur++;
-        pnStepIndex = aChannelState + (nChannel + 2);
-        *pnStepIndex += gnSSCompDeflateFlags[nBitMask & 0x1f];
-        aChannelState[nChannel] = nPredicted;
-        if (*pnStepIndex < 0) {
-          aChannelState[nChannel + 2] = 0;
-        } else if (aChannelState[nChannel + 2] > 0x58) {
-          aChannelState[nChannel + 2] = 0x58;
+        nPredicted += nAccum;
+        if (nPredicted > 0x7fff) {
+          nPredicted = 0x7fff;
         }
       }
 
-      nSampleIdx++;
-    } while (nSampleIdx < (uint32_t)aChannelState[4]);
+      aPredicted[nChannel] = nPredicted;
+      *pOut++ = (uint8_t)(nSignBit | nBitMask);
+      aStepIndex[nChannel] += gnSSCompDeflateFlags[nBitMask & 0x1f];
+      if (aStepIndex[nChannel] < 0) {
+        aStepIndex[nChannel] = 0;
+      } else if (aStepIndex[nChannel] > 0x58) {
+        aStepIndex[nChannel] = 0x58;
+      }
+    }
 
-    return (uint32_t)((intptr_t)pOutCur - (intptr_t)pOutStart);
+    return pOut - pOutStart;
 }
 
 static uint32_t __stdcall SCOMP_ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t * pIn, int32_t nInSize, uint32_t nChannels) {
@@ -793,7 +746,7 @@ void __fastcall SCOMP_Bzip2Decompress(uint8_t * pDst, uint32_t * pnDstLen, uint8
 void __fastcall SCOMP_AdpcmMonoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample) {
     uint8_t nLevel;
     SCOMP_SelectADPCMParams(nBitsPerSample, &nLevel, pUserData);
-    *pnDstLen = SCOMP_ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 1, nLevel, pDst);
+    *pnDstLen = SCOMP_ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 1, nLevel, (uint8_t *)pDst);
 }
 
 // @blizzard AdpcmMonoDecompress (SCOMP.CPP)
@@ -805,7 +758,7 @@ void __fastcall SCOMP_AdpcmMonoDecompress(short * pDst, uint32_t * pnDstLen, uin
 void __fastcall SCOMP_AdpcmStereoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample) {
     uint8_t nLevel;
     SCOMP_SelectADPCMParams(nBitsPerSample, &nLevel, pUserData);
-    *pnDstLen = SCOMP_ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 2, nLevel, pDst);
+    *pnDstLen = SCOMP_ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 2, nLevel, (uint8_t *)pDst);
 }
 
 // @blizzard AdpcmStereoDecompress (SCOMP.CPP)
