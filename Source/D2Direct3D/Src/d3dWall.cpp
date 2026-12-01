@@ -101,294 +101,309 @@ static uint16_t gaD3DPerspectiveStripIndices[22] = {
     0xd,
     0xe
 }; D2_STATIC_GUARD(gaD3DPerspectiveStripIndices, "gaD3DPerspectiveStripIndices");
-static D2D3DTileCornerStrc gaD3DWallCornerTable[60] = {
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
+static D2D3DTileCornerStrc gaD3DWallCornerTable[10][6] = {
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x3,
-        /* .nZ = */ -0x38
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x3,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x1,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x1,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x3,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x5,
+            /* .nZ = */ -0x78
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1,
-        /* .nZ = */ -0x48
+        {
+            /* .nX = */ -0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x78
+        },
+        {
+            /* .nX = */ -0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ -0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x1,
-        /* .nZ = */ -0x58
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x3,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x1,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x3,
-        /* .nZ = */ -0x68
+        {
+            /* .nX = */ -0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x78
+        },
+        {
+            /* .nX = */ -0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ -0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x1,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x3,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x5,
+            /* .nZ = */ -0x78
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x5,
-        /* .nZ = */ -0x78
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x3,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x1,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ -0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x78
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0xa,
+            /* .nZ = */ 0x28
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x8,
+            /* .nZ = */ 0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x6,
+            /* .nZ = */ 0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x4,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x2,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ -0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x68
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x2,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x4,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x6,
+            /* .nY = */ 0x5,
+            /* .nZ = */ 0x8
+        },
+        {
+            /* .nX = */ 0x8,
+            /* .nY = */ 0x5,
+            /* .nZ = */ 0x18
+        },
+        {
+            /* .nX = */ 0xa,
+            /* .nY = */ 0x5,
+            /* .nZ = */ 0x28
+        }
     },
     {
-        /* .nX = */ -0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x58
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x2,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x4,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x4,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x2,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ 0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x3,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ -0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x78
-    },
-    {
-        /* .nX = */ -0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x68
-    },
-    {
-        /* .nX = */ -0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x58
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x1,
-        /* .nZ = */ -0x58
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x3,
-        /* .nZ = */ -0x68
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x5,
-        /* .nZ = */ -0x78
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x3,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0xa,
-        /* .nZ = */ 0x28
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x8,
-        /* .nZ = */ 0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x6,
-        /* .nZ = */ 0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x4,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x2,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x2,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x4,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x6,
-        /* .nY = */ 0x5,
-        /* .nZ = */ 0x8
-    },
-    {
-        /* .nX = */ 0x8,
-        /* .nY = */ 0x5,
-        /* .nZ = */ 0x18
-    },
-    {
-        /* .nX = */ 0xa,
-        /* .nY = */ 0x5,
-        /* .nZ = */ 0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x2,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x4,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x4,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x2,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x2,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x4,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x4,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x2,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x2,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x4,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x4,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x2,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     }
 }; D2_STATIC_GUARD(gaD3DWallCornerTable, "gaD3DWallCornerTable");
 static D2D3DVertexStrc gaD3DPerspectiveStripVertices[15] = {}; D2_STATIC_GUARD(gaD3DPerspectiveStripVertices, "gaD3DPerspectiveStripVertices");
 static D2D3DVertexStrc gaD3DPerspectiveVertices[4] = {}; D2_STATIC_GUARD(gaD3DPerspectiveVertices, "gaD3DPerspectiveVertices");
 static uint16_t gpD3DGroundTileVertexBuffer[65] = {}; D2_STATIC_GUARD(gpD3DGroundTileVertexBuffer, "gpD3DGroundTileVertexBuffer");
 static IDirect3DVertexBuffer * g_pD3DGroundTileVB = 0; D2_STATIC_GUARD(g_pD3DGroundTileVB, "g_pD3DGroundTileVB");
-static int gnPerspectiveScaleY = 0; D2_STATIC_GUARD(gnPerspectiveScaleY, "gnPerspectiveScaleY");
-static int gnPerspectiveScaleZ = 0; D2_STATIC_GUARD(gnPerspectiveScaleZ, "gnPerspectiveScaleZ");
 
-static uint8_t GlobalGreen = 0; D2_STATIC_GUARD(GlobalGreen, "GlobalGreen");
-static uint8_t GlobalBlue = 0; D2_STATIC_GUARD(GlobalBlue, "GlobalBlue");
-static uint8_t GlobalRed = 0; D2_STATIC_GUARD(GlobalRed, "GlobalRed");
 
 namespace D2Direct3D::Renderer {
 
@@ -516,7 +531,7 @@ void __stdcall RENDERER_D3D_InitPerspectiveVertexBuffer() {
       iRow++;
     } while ((intptr_t)pNextVertexRHW < (intptr_t)((char*)&gaD3DPerspectiveStripVertices + sizeof(gaD3DPerspectiveStripVertices) + 12));
 
-    uint32_t* pWallCornerFixup = (uint32_t*)&gaD3DWallCornerTable[1].nY;
+    uint32_t* pWallCornerFixup = (uint32_t*)&gaD3DWallCornerTable[0][1].nY;
     do {
       pWallCornerFixup[-4] <<= 0x10;
       pWallCornerFixup[-1] <<= 0x10;
@@ -762,117 +777,93 @@ static BOOL __thiscall RENDERER_D3D_BuildWallTileVerticesNoPerspective(int nScre
 
 // Renders wall/ground tiles with full perspective transformation and vertex lighting. Builds 15-vertex triangle fan (4 corners + center + 10 edge midpoints) by transforming isometric coords (X,Y,Z) to screen space via AdjustPerspectivePosition. Applies per-vertex colors from pLightColors array (4 corner colors, center interpolated). Uses ground tile index table at 0x0074c100 to map tile type (0-9) and subtile (0-4) to 3D vertex offsets. Renders via DrawIndexedPrimitive with gaD3DPerspectiveStripIndices index buffer.
 static BOOL __stdcall RENDERER_D3D_RenderWallTileWithPerspective(int nScreenPanels, D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLightColors, uint8_t nAlpha) {
-    uint32_t uVar3;
-    int nBias;
-    int iVar4;
-    short int* pSubtileOffset;
-    int nTileTableIdx;
-    int iVar5;
-    D2D3DVertexStrc* pfVertexOuter;
-    int nFixedY0;
-    int iVar6;
-    int iVar7;
-    D2D3DVertexStrc* pfVertex;
-    RECT nViewportLeft;
-    D2GfxLightStrc aVertexColors[3];
-    D2FloatIntUnion fLayerIndex;
-    int nX1;
-    int nY1;
-    int nZ1;
-    int nScreenY;
-    int nScreenX;
-    D2FloatIntUnion fLayerIter;
-    D2GfxLightStrc nVertexColor;
-    BOOL nMidZ = 0;
-    int nPanelOffset = 0;
-    RENDERER_D3D_CalculateViewportRect(&nViewportLeft, nScreenPanels, &nPanelOffset, 1);
-    uint32_t uVar1 = pTile->nDirection;
-    if (uVar1 <= 9) {
-      int nTileIndex = 0;
-      if (pTile->nSubTiles > 0) {
-        float fVar2;
-        do {
-          pSubtileOffset = &pTile->pSubTiles[nTileIndex].nOffsetX;
-          fLayerIndex = d2_bits_as<D2FloatIntUnion>((int)pSubtileOffset[1]);
-          uVar3 = (int)*pSubtileOffset >> 5;
-          if (uVar3 > 4) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21b);
-            exit(-1);
-          }
+    int32_t bDrawn = FALSE;
+    int nScreenXOffset = 0;
+    RECT tBounds;
+    RENDERER_D3D_CalculateViewportRect(&tBounds, nScreenPanels, &nScreenXOffset, 1);
 
-          nTileTableIdx = uVar3 + uVar1 * 6;
-          nFixedY0 = gaD3DWallCornerTable[nTileTableIdx].nY + nPosY * 0x2000;
-          nBias = gaD3DWallCornerTable[nTileTableIdx].nZ - (int)d2_bits_of(fLayerIndex);
-          nX1 = gaD3DWallCornerTable[nTileTableIdx + 1].nX + nPosX * 0x2000;
-          nZ1 = gaD3DWallCornerTable[nTileTableIdx + 1].nZ - (int)d2_bits_of(fLayerIndex);
-          nY1 = gaD3DWallCornerTable[nTileTableIdx + 1].nY + nPosY * 0x2000;
-          nTileTableIdx = gaD3DWallCornerTable[nTileTableIdx].nX + nPosX * 0x2000;
-          Renderer::AdjustPerspectivePosition(nTileTableIdx, nFixedY0, nBias, &nScreenX, &nScreenY);
-          gaD3DPerspectiveStripVertices[0].fX = (float)nScreenX;
-          gaD3DPerspectiveStripVertices[0].fY = (float)nScreenY;
-          Renderer::AdjustPerspectivePosition(nTileTableIdx, nFixedY0, nBias - 0x20, &nScreenX, &nScreenY);
-          gaD3DPerspectiveStripVertices[0xc].fX = (float)nScreenX;
-          gaD3DPerspectiveStripVertices[0xc].fY = (float)nScreenY;
-          Renderer::AdjustPerspectivePosition(nX1, nY1, nZ1 - 0x20, &nScreenX, &nScreenY);
-          gaD3DPerspectiveStripVertices[0xe].fX = (float)nScreenX;
-          gaD3DPerspectiveStripVertices[0xe].fY = (float)nScreenY;
-          Renderer::AdjustPerspectivePosition(nX1, nY1, nZ1, &nScreenX, &nScreenY);
-          gaD3DPerspectiveStripVertices[2].fX = (float)nScreenX;
-          gaD3DPerspectiveStripVertices[2].fY = (float)nScreenY;
-          fLayerIndex.fValue = (float)nViewportLeft.left;
-          if (fLayerIndex.fValue < gaD3DPerspectiveStripVertices[0].fX != (fLayerIndex.fValue == gaD3DPerspectiveStripVertices[0].fX) && gaD3DPerspectiveStripVertices[0].fX < (float)nViewportLeft.right && (float)nViewportLeft.top < gaD3DPerspectiveStripVertices[0].fY != ((float)nViewportLeft.top == gaD3DPerspectiveStripVertices[0].fY) && gaD3DPerspectiveStripVertices[0].fY < (float)nViewportLeft.bottom || fLayerIndex.fValue <= gaD3DPerspectiveStripVertices[0xc].fX && gaD3DPerspectiveStripVertices[0xc].fX < (float)nViewportLeft.right && (float)nViewportLeft.top < gaD3DPerspectiveStripVertices[0xc].fY != ((float)nViewportLeft.top == gaD3DPerspectiveStripVertices[0xc].fY) && gaD3DPerspectiveStripVertices[0xc].fY < (float)nViewportLeft.bottom || fLayerIndex.fValue <= gaD3DPerspectiveStripVertices[0xe].fX && gaD3DPerspectiveStripVertices[0xe].fX < (float)nViewportLeft.right && (float)nViewportLeft.top < gaD3DPerspectiveStripVertices[0xe].fY != ((float)nViewportLeft.top == gaD3DPerspectiveStripVertices[0xe].fY) && gaD3DPerspectiveStripVertices[0xe].fY < (float)nViewportLeft.bottom || fLayerIndex.fValue <= gaD3DPerspectiveStripVertices[2].fX && gaD3DPerspectiveStripVertices[2].fX < (float)nViewportLeft.right && (float)nViewportLeft.top < gaD3DPerspectiveStripVertices[2].fY != ((float)nViewportLeft.top == gaD3DPerspectiveStripVertices[2].fY) && gaD3DPerspectiveStripVertices[2].fY < (float)nViewportLeft.bottom) {
-            iVar5 = nTileTableIdx + nX1;
-            iVar4 = nBias + nZ1;
-            iVar6 = nFixedY0 + nY1;
-            aVertexColors[0] = pLightColors[uVar3];
-            aVertexColors[2] = pLightColors[uVar3 + 1];
-            aVertexColors[1] = (D2GfxLightStrc)(((((int)(((uint32_t)d2_bits_of(aVertexColors[2]) >> 0x18) + ((uint32_t)d2_bits_of(aVertexColors[0]) >> 0x18)) >> 1) * 0x100 + ((int)((uint8_t)((uint32_t)d2_bits_of(aVertexColors[2]) >> 0x10) + (uint8_t)((uint32_t)d2_bits_of(aVertexColors[0]) >> 0x10)) >> 1)) * 0x100 + ((int)(((uint32_t)d2_bits_of(aVertexColors[2]) >> 8 & 0xff) + ((uint32_t)d2_bits_of(aVertexColors[0]) >> 8 & 0xff)) >> 1)) * 0x100 + ((int)((uint8_t)(uint32_t)d2_bits_of(aVertexColors[0]) + (uint8_t)(uint32_t)d2_bits_of(aVertexColors[2])) >> 1));
-            d3dFloorCache::D3D_RenderSubtileToTexture(&pTile->pSubTiles[nTileIndex]);
-            fVar2 = (float)nPanelOffset;
-            fLayerIndex.fValue = 0.0;
-            pfVertexOuter = gaD3DPerspectiveStripVertices + 2;
-            do {
-              fLayerIter = fLayerIndex;
-              if (fLayerIndex.nValue && fLayerIndex.nValue != 4) {
-                iVar7 = fLayerIndex.nValue * -8;
-                Renderer::AdjustPerspectivePosition(nTileTableIdx, nFixedY0, iVar7 + nBias, &nScreenX, &nScreenY);
-                pfVertexOuter[-2].fX = (float)nScreenX;
-                pfVertexOuter[-2].fY = (float)nScreenY;
-                Renderer::AdjustPerspectivePosition(nX1, nY1, iVar7 + nZ1, &nScreenX, &nScreenY);
-                pfVertexOuter->fX = (float)nScreenX;
-                pfVertexOuter->fY = (float)nScreenY;
-              }
-
-              Renderer::AdjustPerspectivePosition(iVar5 >> 1, iVar6 >> 1, (iVar4 >> 1) + fLayerIter.nValue * -8, &nScreenX, &nScreenY);
-              iVar7 = 0;
-              pfVertex = pfVertexOuter - 2;
-              pfVertexOuter[-1].fX = (float)nScreenX;
-              pfVertexOuter[-1].fY = (float)nScreenY;
-              do {
-                nVertexColor = aVertexColors[iVar7];
-                pfVertex->fX = fVar2 + pfVertex->fX;
-                RENDERER_D3D_SetTextureStageColor(pfVertex, (uint32_t)d2_bits_of(nVertexColor), nAlpha);
-                iVar7++;
-                pfVertex++;
-              } while (iVar7 < 3);
-
-              fLayerIndex.nValue++;
-              pfVertexOuter += 3;
-            } while ((intptr_t)pfVertexOuter < (intptr_t)((char*)&gaD3DPerspectiveStripVertices + sizeof(gaD3DPerspectiveStripVertices) + 64));
-
-            g_pD3DDevice->DrawIndexedPrimitive(5, 0x1c4, gaD3DPerspectiveStripVertices, 0xf, gaD3DPerspectiveStripIndices, 0x16, 0x1c);
-            nMidZ = 1;
-          }
-
-          nTileIndex++;
-        } while (nTileIndex < pTile->nSubTiles);
-      }
-
-      return nMidZ;
+    nPosY <<= 13;
+    nPosX <<= 13;
+    int nDirection = pTile->nDirection;
+    if (nDirection < 0 || nDirection > 9) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
+        exit(-1);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
-    exit(-1);
+    for (int i = 0; i < pTile->nSubTiles; ++i) {
+        int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
+        int nHeight = pTile->pSubTiles[i].nOffsetY;
+        if (nCol < 0 || nCol > 4) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21b);
+            exit(-1);
+        }
+
+        int nX0 = gaD3DWallCornerTable[nDirection][nCol].nX + nPosX;
+        int nY0 = gaD3DWallCornerTable[nDirection][nCol].nY + nPosY;
+        int nZ0 = gaD3DWallCornerTable[nDirection][nCol].nZ - nHeight;
+        int nX1 = gaD3DWallCornerTable[nDirection][nCol + 1].nX + nPosX;
+        int nY1 = gaD3DWallCornerTable[nDirection][nCol + 1].nY + nPosY;
+        int nZ1 = gaD3DWallCornerTable[nDirection][nCol + 1].nZ - nHeight;
+        int nScreenX;
+        int nScreenY;
+
+        Renderer::AdjustPerspectivePosition(nX0, nY0, nZ0, &nScreenX, &nScreenY);
+        gaD3DPerspectiveStripVertices[0].fX = (float)nScreenX;
+        gaD3DPerspectiveStripVertices[0].fY = (float)nScreenY;
+        Renderer::AdjustPerspectivePosition(nX0, nY0, nZ0 - 32, &nScreenX, &nScreenY);
+        gaD3DPerspectiveStripVertices[12].fX = (float)nScreenX;
+        gaD3DPerspectiveStripVertices[12].fY = (float)nScreenY;
+        Renderer::AdjustPerspectivePosition(nX1, nY1, nZ1 - 32, &nScreenX, &nScreenY);
+        gaD3DPerspectiveStripVertices[14].fX = (float)nScreenX;
+        gaD3DPerspectiveStripVertices[14].fY = (float)nScreenY;
+        Renderer::AdjustPerspectivePosition(nX1, nY1, nZ1, &nScreenX, &nScreenY);
+        gaD3DPerspectiveStripVertices[2].fX = (float)nScreenX;
+        gaD3DPerspectiveStripVertices[2].fY = (float)nScreenY;
+
+        if ((gaD3DPerspectiveStripVertices[0].fX >= tBounds.left && gaD3DPerspectiveStripVertices[0].fX < tBounds.right && gaD3DPerspectiveStripVertices[0].fY >= tBounds.top && gaD3DPerspectiveStripVertices[0].fY < tBounds.bottom)
+            || (gaD3DPerspectiveStripVertices[12].fX >= tBounds.left && gaD3DPerspectiveStripVertices[12].fX < tBounds.right && gaD3DPerspectiveStripVertices[12].fY >= tBounds.top && gaD3DPerspectiveStripVertices[12].fY < tBounds.bottom)
+            || (gaD3DPerspectiveStripVertices[14].fX >= tBounds.left && gaD3DPerspectiveStripVertices[14].fX < tBounds.right && gaD3DPerspectiveStripVertices[14].fY >= tBounds.top && gaD3DPerspectiveStripVertices[14].fY < tBounds.bottom)
+            || (gaD3DPerspectiveStripVertices[2].fX >= tBounds.left && gaD3DPerspectiveStripVertices[2].fX < tBounds.right && gaD3DPerspectiveStripVertices[2].fY >= tBounds.top && gaD3DPerspectiveStripVertices[2].fY < tBounds.bottom)) {
+            int nMidX = (nX0 + nX1) >> 1;
+            int nMidY = (nY0 + nY1) >> 1;
+            int nMidZ = (nZ0 + nZ1) >> 1;
+            uint32_t aColors[3];
+            aColors[0] = pLightColors[nCol];
+            aColors[2] = pLightColors[nCol + 1];
+            int nMixA = (uint8_t)(((uint8_t)(aColors[2] >> 24) + (uint8_t)(aColors[0] >> 24)) >> 1);
+            int nMixR = (uint8_t)(((uint8_t)(aColors[2] >> 16) + (uint8_t)(aColors[0] >> 16)) >> 1);
+            int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
+            int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
+            aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
+            d3dFloorCache::D3D_RenderSubtileToTexture(&pTile->pSubTiles[i]);
+
+            for (int nRow = 0; nRow < 5; ++nRow) {
+                int nDepth = nRow << 3;
+                if (nRow != 0 && nRow != 4) {
+                    Renderer::AdjustPerspectivePosition(nX0, nY0, nZ0 - nDepth, &nScreenX, &nScreenY);
+                    gaD3DPerspectiveStripVertices[nRow * 3].fX = (float)nScreenX;
+                    gaD3DPerspectiveStripVertices[nRow * 3].fY = (float)nScreenY;
+                    Renderer::AdjustPerspectivePosition(nX1, nY1, nZ1 - nDepth, &nScreenX, &nScreenY);
+                    gaD3DPerspectiveStripVertices[nRow * 3 + 2].fX = (float)nScreenX;
+                    gaD3DPerspectiveStripVertices[nRow * 3 + 2].fY = (float)nScreenY;
+                }
+
+                Renderer::AdjustPerspectivePosition(nMidX, nMidY, nMidZ - nDepth, &nScreenX, &nScreenY);
+                gaD3DPerspectiveStripVertices[nRow * 3 + 1].fX = (float)nScreenX;
+                gaD3DPerspectiveStripVertices[nRow * 3 + 1].fY = (float)nScreenY;
+                for (int nCorner = 0; nCorner < 3; ++nCorner) {
+                    D2D3DVertexStrc* pVertex = &gaD3DPerspectiveStripVertices[nRow * 3 + nCorner];
+                    pVertex->fX = pVertex->fX + (float)nScreenXOffset;
+                    RENDERER_D3D_SetTextureStageColor(pVertex, aColors[nCorner], nAlpha);
+                }
+            }
+
+            g_pD3DDevice->DrawIndexedPrimitive(5, 0x1c4, gaD3DPerspectiveStripVertices, 0xf, gaD3DPerspectiveStripIndices, 0x16, 0x1c);
+            bDrawn = TRUE;
+        }
+    }
+
+    return bDrawn;
 }
 
 static BOOL __stdcall RENDERER_D3D_DrawTransparentWallTile(D2TileLibraryEntryStrc * pTile, uint8_t nAlpha, int nScreenPanels, int nPosX, int nPosY, D2GfxLightStrc * pLight) {
@@ -1121,93 +1112,4 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
 }
 
 // Builds 256x256 lighting lookup table at 0x00971740 for color modulation. Each entry[row][col] = clamp((row+col) / 255, 0, 255). Used by RENDERER_D3D_ApplyShadowTextureCoords and RENDERER_D3D_SetTextureStageColor to apply dynamic lighting to vertices. Total table size: 64KB.
-void __stdcall RENDERER_D3D_InitLightingTable() {
-    for (int nRow = 0; nRow < 256; nRow++) {
-      for (int nCol = 0; nCol < 256; nCol++) {
-        g_aLightingTable[nRow * 256 + nCol] = (uint8_t)((nRow * nCol) / 255);
-      }
-    }
-}
-
-void __fastcall SetGlobalLight(int nRed, int nGreen, int nBlue) {
-    GlobalRed = (uint8_t)nRed;
-    GlobalGreen = (uint8_t)nGreen;
-    GlobalBlue = (uint8_t)nBlue;
-}
-
-void __fastcall RENDERER_D3D_ApplyShadowTextureCoords(D2D3DVertexStrc * pVertex, uint8_t nLightIndex, uint8_t byAlpha) {
-    const uint8_t* pLightRow = &g_aLightingTable[nLightIndex << 8];
-    pVertex->dwDiffuse = (((uint32_t)byAlpha << 8 | pLightRow[GlobalRed]) << 8 | pLightRow[GlobalGreen]) << 8 | pLightRow[GlobalBlue];
-}
-
-void __fastcall RENDERER_D3D_SetTextureStageColor(D2D3DVertexStrc * pVertex, uint32_t dwGamma, uint8_t byAlpha) {
-    uint8_t* pLightRow = &g_aLightingTable[(uint8_t)dwGamma << 8];
-    pVertex->dwDiffuse = (((uint32_t)byAlpha << 8 | pLightRow[(uint8_t)(dwGamma >> 8)]) << 8 | pLightRow[(uint8_t)(dwGamma >> 0x10)]) << 8 | pLightRow[dwGamma >> 0x18];
-}
-
-// Initializes perspective Z-division table at 0x00981748 (8192 entries). For each Z coordinate in range [-4096, 4095], calculates perspective factor as 3059712 / (Z - 3000), clamped to range Z=[-2999, 2999] to prevent divide-by-zero. Used for depth-based vertex scaling in 3D tile rendering.
-void __stdcall RENDERER_D3D_InitPerspectiveTransformTable() {
-    int nZ = -0x1000;
-    for (int i = 0; i < (int)_countof(g_aPerspectiveZDivisionTable); i++) {
-      int nClampedZ;
-      if (nZ > -2999 && nZ < 2999) {
-        nClampedZ = nZ;
-      } else if (nZ <= -2999) {
-        nClampedZ = -2999;
-      } else {
-        nClampedZ = 2999;
-      }
-      g_aPerspectiveZDivisionTable[i] = (uint32_t)(0x2ee000 / (nClampedZ - 3000));
-      nZ++;
-    }
-
-    g_aSmackerSurfaceArray = 0x100;
-}
-
-BOOL __stdcall RENDERER_D3D_IsPerspectiveEnabled() {
-    if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
-      return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
-    }
-
-    return 0;
-}
-
-void __fastcall SetPerspectiveScale(int nScaleX, int nScaleY) {
-    gnPerspectiveScaleY = nScaleX;
-    gnPerspectiveScaleZ = nScaleY;
-}
-
-void __fastcall AdjustPerspectivePosition(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
-    int nRotatedX = (nPosX - gnPerspectiveScaleY) * 0x18 >> 0x10;
-    int nRotatedY = (nPosY - gnPerspectiveScaleZ) * 0x18 >> 0x10;
-    int nDepth = (nRotatedY + nRotatedX) * 0x2d4;
-    int nHeight = nBais * 0x4cc;
-    uint32_t nZDivisionScale = g_aPerspectiveZDivisionTable[((nDepth * 0x376 + nHeight * 0x200) >> 0x14) - 0x1000 & 0x1fff];
-    *pXAdjust = ((int)((nRotatedY - nRotatedX) * nZDivisionScale * 0x2d4) >> 0x14) + RENDERER_nWindowWidth / 2;
-    *pYAdjust = ((int)((nHeight * 0x376 - nDepth * 0x200 >> 10) * nZDivisionScale) >> 0x14) - 0x20 + RENDERER_nWindowHeight / 2;
-}
-
-void __fastcall PerspectiveScalePosition(int nPosX, int nPosY, int nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
-    int nIsoY = (nPosY - gnPerspectiveScaleZ) * 0x18 >> 0x10;
-    int nIsoX = (nPosX - gnPerspectiveScaleY) * 0x18 >> 0x10;
-    int nIsoDepth = nIsoY + nIsoX;
-    int nZTableIndex = nIsoDepth * 0x9c9b8 >> 0x14;
-    uint32_t uZPerspectiveScale = g_aPerspectiveZDivisionTable[nZTableIndex - 0x1000U & 0x1fff];
-    int nRawYOffset = nIsoDepth * -0x5a800 >> 10;
-    *pXAdjust = ((int)((nIsoY - nIsoX) * uZPerspectiveScale * 0x2d4) >> 0x14) + RENDERER_nWindowWidth / 2;
-    int nYAdjust = (int)(uZPerspectiveScale * nRawYOffset) >> 0x14;
-    *pYAdjust = RENDERER_nWindowHeight / 2 - 0x10 + nYAdjust;
-    int nScaleDelta = nYAdjust - ((int)((nRawYOffset + 0x37400) * g_aPerspectiveZDivisionTable[nZTableIndex - 0xf80U & 0x1fff]) >> 0x14);
-    if (bOrder) {
-      g_aSmackerSurfaceArray = nScaleDelta * 0x4cc >> 10;
-      return;
-    }
-
-    g_aSmackerSurfaceArray = nScaleDelta * 0x466 >> 10;
-}
-
-void __fastcall SetDefaultPerspectiveFactor() {
-    g_aSmackerSurfaceArray = 0x100;
-}
-
 } // namespace D2Direct3D::Renderer

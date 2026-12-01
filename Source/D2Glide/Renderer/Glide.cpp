@@ -285,282 +285,302 @@ static void * gapGlideStripVertexPtrsB[10] = {
     (void*)&D2Glide::Renderer::Glide::gaGlidePerspectiveVertices[13].fX,
     (void*)&D2Glide::Renderer::Glide::gaGlidePerspectiveVertices[14].fX
 }; D2_STATIC_GUARD(gapGlideStripVertexPtrsB, "gapGlideStripVertexPtrsB");
-static D2GlideWallCornerStrc gaGlideWallCornerTable[60] = {
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
+static D2GlideWallCornerStrc gaGlideWallCornerTable[10][6] = {
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x3,
-        /* .nZ = */ -0x38
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x3,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x1,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x1,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x3,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x5,
+            /* .nZ = */ -0x78
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1,
-        /* .nZ = */ -0x48
+        {
+            /* .nX = */ -0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x78
+        },
+        {
+            /* .nX = */ -0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ -0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x1,
-        /* .nZ = */ -0x58
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x3,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x1,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x3,
-        /* .nZ = */ -0x68
+        {
+            /* .nX = */ -0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x78
+        },
+        {
+            /* .nX = */ -0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ -0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x1,
+            /* .nZ = */ -0x58
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x3,
+            /* .nZ = */ -0x68
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ -0x5,
+            /* .nZ = */ -0x78
+        }
     },
     {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x5,
-        /* .nZ = */ -0x78
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x3,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x1,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x1,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x48
+        },
+        {
+            /* .nX = */ 0x3,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x38
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ -0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x78
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0xa,
+            /* .nZ = */ 0x28
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x8,
+            /* .nZ = */ 0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x6,
+            /* .nZ = */ 0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x4,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x2,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ -0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x68
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x2,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x4,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x6,
+            /* .nY = */ 0x5,
+            /* .nZ = */ 0x8
+        },
+        {
+            /* .nX = */ 0x8,
+            /* .nY = */ 0x5,
+            /* .nZ = */ 0x18
+        },
+        {
+            /* .nX = */ 0xa,
+            /* .nY = */ 0x5,
+            /* .nZ = */ 0x28
+        }
     },
     {
-        /* .nX = */ -0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x58
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x2,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x4,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x4,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x2,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     },
     {
-        /* .nX = */ 0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x3,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ -0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x78
-    },
-    {
-        /* .nX = */ -0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x68
-    },
-    {
-        /* .nX = */ -0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x58
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x1,
-        /* .nZ = */ -0x58
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x3,
-        /* .nZ = */ -0x68
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ -0x5,
-        /* .nZ = */ -0x78
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x3,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x1,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x48
-    },
-    {
-        /* .nX = */ 0x3,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x38
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0xa,
-        /* .nZ = */ 0x28
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x8,
-        /* .nZ = */ 0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x6,
-        /* .nZ = */ 0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x4,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x2,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x2,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x4,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x6,
-        /* .nY = */ 0x5,
-        /* .nZ = */ 0x8
-    },
-    {
-        /* .nX = */ 0x8,
-        /* .nY = */ 0x5,
-        /* .nZ = */ 0x18
-    },
-    {
-        /* .nX = */ 0xa,
-        /* .nY = */ 0x5,
-        /* .nZ = */ 0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x2,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x4,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x4,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x2,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x28
-    },
-    {
-        /* .nX = */ 0x2,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x4,
-        /* .nY = */ 0x5,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x4,
-        /* .nZ = */ -0x8
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x2,
-        /* .nZ = */ -0x18
-    },
-    {
-        /* .nX = */ 0x5,
-        /* .nY = */ 0x0,
-        /* .nZ = */ -0x28
+        {
+            /* .nX = */ 0x0,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x28
+        },
+        {
+            /* .nX = */ 0x2,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x4,
+            /* .nY = */ 0x5,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x4,
+            /* .nZ = */ -0x8
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x2,
+            /* .nZ = */ -0x18
+        },
+        {
+            /* .nX = */ 0x5,
+            /* .nY = */ 0x0,
+            /* .nZ = */ -0x28
+        }
     }
 }; D2_STATIC_GUARD(gaGlideWallCornerTable, "gaGlideWallCornerTable");
 GrTexInfo gTexInfoBlocks0Glide = {
@@ -1171,8 +1191,8 @@ void __fastcall ClearScreen(BOOL bPartial) {
 
 static void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode, RECT * pnBounds, int32_t nScreenPanels, int * pnXOffset) {
     if (!pnBounds) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
-      exit(-1);
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
+        exit(-1);
     }
 
     pnBounds->left = 0;
@@ -1180,35 +1200,29 @@ static void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode
     pnBounds->top = 0;
     pnBounds->bottom = RENDERER_nWindowHeight - 0x2f;
     if (!nViewportMode) {
-      pnBounds->bottom += 0x20;
-      pnBounds->left = -0x20;
-      if (nScreenPanels == 1) {
-        pnBounds->right -= RENDERER_nWindowWidth / 2;
-        return;
-      }
-      if (nScreenPanels == 2) {
-        pnBounds->left = RENDERER_nWindowWidth / 2 - 0x20;
-        return;
-      }
+        pnBounds->left = -0x20;
+        pnBounds->bottom += 0x20;
+        if (nScreenPanels == 1) {
+            pnBounds->right += -(RENDERER_nWindowWidth / 2);
+        } else if (nScreenPanels == 2) {
+            pnBounds->left = RENDERER_nWindowWidth / 2 - 0x20;
+        }
     } else {
-      int nHalfWidthDiv2;
-      if (!pnXOffset) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
-        exit(-1);
-      }
+        if (!pnXOffset) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
+            exit(-1);
+        }
 
-      nHalfWidthDiv2 = RENDERER_nWindowWidth / 4;
-      if (nScreenPanels == 1) {
-        *pnXOffset = -nHalfWidthDiv2;
-        pnBounds->right -= nHalfWidthDiv2;
-        pnBounds->left += nHalfWidthDiv2;
-        return;
-      }
-      if (nScreenPanels == 2) {
-        *pnXOffset = nHalfWidthDiv2;
-        pnBounds->right -= nHalfWidthDiv2;
-        pnBounds->left += nHalfWidthDiv2;
-      }
+        int nQuarterWidth = RENDERER_nWindowWidth / 4;
+        if (nScreenPanels == 1) {
+            *pnXOffset = -nQuarterWidth;
+        } else if (nScreenPanels == 2) {
+            *pnXOffset = nQuarterWidth;
+        } else {
+            return;
+        }
+        pnBounds->right -= nQuarterWidth;
+        pnBounds->left += nQuarterWidth;
     }
 }
 
@@ -1261,7 +1275,7 @@ void __stdcall RENDERER_GLIDE_InitPerspectiveTables() {
       return;
     }
 
-    uint32_t* piPerspEntry = (uint32_t*)&gaGlideWallCornerTable[1].nY;
+    uint32_t* piPerspEntry = (uint32_t*)&gaGlideWallCornerTable[0][1].nY;
     do {
       piPerspEntry[-4] <<= 0x10;
       piPerspEntry[-1] <<= 0x10;
@@ -1485,131 +1499,96 @@ BOOL __thiscall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, D2TileL
 }
 
 // Draw wall tile with perspective projection in Glide renderer. Calculates 4 corner positions, tests screen bounds, applies color averaging and texturing. Returns 1 if tile was drawn, 0 otherwise.
-static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(int32_t nScreenPanels, D2TileLibraryEntryStrc * pTile, int nScreenX, int nScreenY, D2GfxLightStrc * pColorTable) {
-    // Frame -84..-68 is ONE Ghidra variable the decompiler printed as 4 locals.
-    // Separate locals let the compiler reorder them, so the pieces are one struct.
-    struct __frame0_t {
-      D2GfxLightStrc adwColors;
-      int iStack_50;
-      D2GfxLightStrc DStack_4c;
-      int iStack_48;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nCornerFixedX;
-    short int* pSubtile;
-    int nCornerFixedY;
-    D2GlideVertexStrc* pfVertexSlot;
-    int nWorldYFixed;
-    D2GlideVertexStrc* pfColorVertex;
-    RECT nBoundsXMin;
-    int nYMid;
-    int nScreenXMax;
-    int nScreenYMin;
-    int nScreenYMax;
-    D2GfxLightStrc fSubtileIndex;
-    D2FloatIntUnion fScreenMinX;
-    int nLeftFixedX;
-    int nLeftFixedY;
-    int nRightFixedZ;
-    int nAdjY;
-    int nAdjX;
-    D2GfxLightStrc dwColorMid;
-    int32_t nZMid = 0;
+static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
+    int32_t bDrawn = FALSE;
     int nScreenXOffset = 0;
-    RENDERER_GLIDE_CalculateScreenBounds(1, &nBoundsXMin, nScreenPanels, &nScreenXOffset);
-    uint32_t dwTileType = pTile->nDirection;
-    if (dwTileType <= 9) {
-      int nSubtileCount = 0;
-      if (pTile->nSubTiles > 0) {
-        D2FloatIntUnion DVar1;
-        do {
-          pSubtile = &pTile->pSubTiles[nSubtileCount].nOffsetX;
-          fScreenMinX = d2_bits_as<D2FloatIntUnion>((int)pSubtile[1]);
-          fSubtileIndex = (D2GfxLightStrc)((int)*pSubtile >> 5);
-          if ((uint32_t)d2_bits_of(fSubtileIndex) > 4) {
+    RECT tBounds;
+    RENDERER_GLIDE_CalculateScreenBounds(1, &tBounds, nScreenPanels, &nScreenXOffset);
+
+    nPosY <<= 13;
+    nPosX <<= 13;
+    int nDirection = pTile->nDirection;
+    if (nDirection < 0 || nDirection > 9) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
+        exit(-1);
+    }
+
+    for (int i = 0; i < pTile->nSubTiles; ++i) {
+        int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
+        int nHeight = pTile->pSubTiles[i].nOffsetY;
+        if (nCol < 0 || nCol > 4) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1bc);
             exit(-1);
-          }
+        }
 
-          nCornerFixedY = (int)d2_bits_of(fSubtileIndex) + dwTileType * 6;
-          nWorldYFixed = gaGlideWallCornerTable[nCornerFixedY].nY + nScreenY * 0x2000;
-          nCornerFixedX = gaGlideWallCornerTable[nCornerFixedY].nZ - (int)d2_bits_of(fScreenMinX);
-          nLeftFixedX = gaGlideWallCornerTable[nCornerFixedY + 1].nX + nScreenX * 0x2000;
-          nRightFixedZ = gaGlideWallCornerTable[nCornerFixedY + 1].nZ - (int)d2_bits_of(fScreenMinX);
-          nLeftFixedY = gaGlideWallCornerTable[nCornerFixedY + 1].nY + nScreenY * 0x2000;
-          nCornerFixedY = gaGlideWallCornerTable[nCornerFixedY].nX + nScreenX * 0x2000;
-          nScreenXMax = nCornerFixedY;
-          nScreenYMin = nWorldYFixed;
-          nScreenYMax = nCornerFixedX;
-          Glide::AdjustPerspectivePosition(nCornerFixedY, nWorldYFixed, nCornerFixedX, &nAdjX, &nAdjY);
-          gaGlidePerspectiveVertices[0].fX = (float)nAdjX;
-          gaGlidePerspectiveVertices[0].fY = (float)nAdjY;
-          Glide::AdjustPerspectivePosition(nCornerFixedY, nWorldYFixed, nCornerFixedX - 0x20, &nAdjX, &nAdjY);
-          gaGlidePerspectiveVertices[0xc].fX = (float)nAdjX;
-          gaGlidePerspectiveVertices[0xc].fY = (float)nAdjY;
-          Glide::AdjustPerspectivePosition(nLeftFixedX, nLeftFixedY, nRightFixedZ - 0x20, &nAdjX, &nAdjY);
-          gaGlidePerspectiveVertices[0xe].fX = (float)nAdjX;
-          gaGlidePerspectiveVertices[0xe].fY = (float)nAdjY;
-          Glide::AdjustPerspectivePosition(nLeftFixedX, nLeftFixedY, nRightFixedZ, &nAdjX, &nAdjY);
-          gaGlidePerspectiveVertices[2].fX = (float)nAdjX;
-          gaGlidePerspectiveVertices[2].fY = (float)nAdjY;
-          fScreenMinX.fValue = (float)nBoundsXMin.left;
-          if (fScreenMinX.fValue < gaGlidePerspectiveVertices[0].fX != (fScreenMinX.fValue == gaGlidePerspectiveVertices[0].fX) && gaGlidePerspectiveVertices[0].fX < (float)nBoundsXMin.right && (float)nBoundsXMin.top < gaGlidePerspectiveVertices[0].fY != ((float)nBoundsXMin.top == gaGlidePerspectiveVertices[0].fY) && gaGlidePerspectiveVertices[0].fY < (float)nBoundsXMin.bottom || fScreenMinX.fValue <= gaGlidePerspectiveVertices[0xc].fX && gaGlidePerspectiveVertices[0xc].fX < (float)nBoundsXMin.right && (float)nBoundsXMin.top < gaGlidePerspectiveVertices[0xc].fY != ((float)nBoundsXMin.top == gaGlidePerspectiveVertices[0xc].fY) && gaGlidePerspectiveVertices[0xc].fY < (float)nBoundsXMin.bottom || fScreenMinX.fValue <= gaGlidePerspectiveVertices[0xe].fX && gaGlidePerspectiveVertices[0xe].fX < (float)nBoundsXMin.right && (float)nBoundsXMin.top < gaGlidePerspectiveVertices[0xe].fY != ((float)nBoundsXMin.top == gaGlidePerspectiveVertices[0xe].fY) && gaGlidePerspectiveVertices[0xe].fY < (float)nBoundsXMin.bottom || fScreenMinX.fValue <= gaGlidePerspectiveVertices[2].fX && gaGlidePerspectiveVertices[2].fX < (float)nBoundsXMin.right && (float)nBoundsXMin.top < gaGlidePerspectiveVertices[2].fY != ((float)nBoundsXMin.top == gaGlidePerspectiveVertices[2].fY) && gaGlidePerspectiveVertices[2].fY < (float)nBoundsXMin.bottom) {
-            __frame0.adwColors = pColorTable[(int)d2_bits_of(fSubtileIndex)];
-            __frame0.DStack_4c = pColorTable[(int)d2_bits_of(fSubtileIndex) + 1];
-            nZMid = nCornerFixedX + nRightFixedZ >> 1;
-            __frame0.iStack_48 = nCornerFixedY + nLeftFixedX >> 1;
-            __frame0.iStack_50 = ((((int)(((uint32_t)d2_bits_of(__frame0.DStack_4c) >> 0x18) + ((uint32_t)d2_bits_of(__frame0.adwColors) >> 0x18)) >> 1) * 0x100 + ((int)((uint8_t)((uint32_t)d2_bits_of(__frame0.DStack_4c) >> 0x10) + (uint8_t)((uint32_t)d2_bits_of(__frame0.adwColors) >> 0x10)) >> 1)) * 0x100 + ((int)(((uint32_t)d2_bits_of(__frame0.DStack_4c) >> 8 & 0xff) + ((uint32_t)d2_bits_of(__frame0.adwColors) >> 8 & 0xff)) >> 1)) * 0x100 + ((int)((uint8_t)(uint32_t)d2_bits_of(__frame0.adwColors) + (uint8_t)(uint32_t)d2_bits_of(__frame0.DStack_4c)) >> 1);
-            nYMid = nWorldYFixed + nLeftFixedY >> 1;
-            fSubtileIndex = __frame0.DStack_4c;
-            glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileCount]);
-            fSubtileIndex = d2_bits_as<D2GfxLightStrc>((float)nScreenXOffset);
-            fScreenMinX.fValue = 0.0;
-            pfVertexSlot = gaGlidePerspectiveVertices + 2;
-            do {
-              DVar1 = fScreenMinX;
-              if (fScreenMinX.nValue && fScreenMinX.nValue != 4) {
-                nCornerFixedY = fScreenMinX.nValue * -8;
-                Glide::AdjustPerspectivePosition(nScreenXMax, nScreenYMin, nCornerFixedY + nScreenYMax, &nAdjX, &nAdjY);
-                pfVertexSlot[-2].fX = (float)nAdjX;
-                pfVertexSlot[-2].fY = (float)nAdjY;
-                Glide::AdjustPerspectivePosition(nLeftFixedX, nLeftFixedY, nCornerFixedY + nRightFixedZ, &nAdjX, &nAdjY);
-                pfVertexSlot->fX = (float)nAdjX;
-                pfVertexSlot->fY = (float)nAdjY;
-              }
+        int nX0 = gaGlideWallCornerTable[nDirection][nCol].nX + nPosX;
+        int nY0 = gaGlideWallCornerTable[nDirection][nCol].nY + nPosY;
+        int nZ0 = gaGlideWallCornerTable[nDirection][nCol].nZ - nHeight;
+        int nX1 = gaGlideWallCornerTable[nDirection][nCol + 1].nX + nPosX;
+        int nY1 = gaGlideWallCornerTable[nDirection][nCol + 1].nY + nPosY;
+        int nZ1 = gaGlideWallCornerTable[nDirection][nCol + 1].nZ - nHeight;
+        int nScreenX;
+        int nScreenY;
 
-              Glide::AdjustPerspectivePosition(__frame0.iStack_48, nYMid, nZMid + DVar1.nValue * -8, &nAdjX, &nAdjY);
-              nCornerFixedY = 0;
-              pfColorVertex = pfVertexSlot - 2;
-              pfVertexSlot[-1].fX = (float)nAdjX;
-              pfVertexSlot[-1].fY = (float)nAdjY;
-              do {
-                dwColorMid = (&__frame0.adwColors)[nCornerFixedY];
-                pfColorVertex->fX = (float)d2_bits_to_float(fSubtileIndex) + pfColorVertex->fX;
-                RENDERER_GLIDE_ApplyColorLighting(pfColorVertex, (uint32_t)d2_bits_of(dwColorMid));
-                nCornerFixedY++;
-                pfColorVertex++;
-              } while (nCornerFixedY < 3);
+        AdjustPerspectivePosition(nX0, nY0, nZ0, &nScreenX, &nScreenY);
+        gaGlidePerspectiveVertices[0].fX = (float)nScreenX;
+        gaGlidePerspectiveVertices[0].fY = (float)nScreenY;
+        AdjustPerspectivePosition(nX0, nY0, nZ0 - 32, &nScreenX, &nScreenY);
+        gaGlidePerspectiveVertices[12].fX = (float)nScreenX;
+        gaGlidePerspectiveVertices[12].fY = (float)nScreenY;
+        AdjustPerspectivePosition(nX1, nY1, nZ1 - 32, &nScreenX, &nScreenY);
+        gaGlidePerspectiveVertices[14].fX = (float)nScreenX;
+        gaGlidePerspectiveVertices[14].fY = (float)nScreenY;
+        AdjustPerspectivePosition(nX1, nY1, nZ1, &nScreenX, &nScreenY);
+        gaGlidePerspectiveVertices[2].fX = (float)nScreenX;
+        gaGlidePerspectiveVertices[2].fY = (float)nScreenY;
 
-              fScreenMinX.nValue++;
-              pfVertexSlot += 3;
-            } while ((intptr_t)pfVertexSlot < (intptr_t)((char*)&gaGlidePerspectiveVertices + sizeof(gaGlidePerspectiveVertices) + 56));
+        if ((gaGlidePerspectiveVertices[0].fX >= tBounds.left && gaGlidePerspectiveVertices[0].fX < tBounds.right && gaGlidePerspectiveVertices[0].fY >= tBounds.top && gaGlidePerspectiveVertices[0].fY < tBounds.bottom)
+            || (gaGlidePerspectiveVertices[12].fX >= tBounds.left && gaGlidePerspectiveVertices[12].fX < tBounds.right && gaGlidePerspectiveVertices[12].fY >= tBounds.top && gaGlidePerspectiveVertices[12].fY < tBounds.bottom)
+            || (gaGlidePerspectiveVertices[14].fX >= tBounds.left && gaGlidePerspectiveVertices[14].fX < tBounds.right && gaGlidePerspectiveVertices[14].fY >= tBounds.top && gaGlidePerspectiveVertices[14].fY < tBounds.bottom)
+            || (gaGlidePerspectiveVertices[2].fX >= tBounds.left && gaGlidePerspectiveVertices[2].fX < tBounds.right && gaGlidePerspectiveVertices[2].fY >= tBounds.top && gaGlidePerspectiveVertices[2].fY < tBounds.bottom)) {
+            int nMidX = (nX0 + nX1) >> 1;
+            int nMidY = (nY0 + nY1) >> 1;
+            int nMidZ = (nZ0 + nZ1) >> 1;
+            uint32_t aColors[3];
+            aColors[0] = pLight[nCol];
+            aColors[2] = pLight[nCol + 1];
+            int nMixA = (uint8_t)(((uint8_t)(aColors[2] >> 24) + (uint8_t)(aColors[0] >> 24)) >> 1);
+            int nMixR = (uint8_t)(((uint8_t)(aColors[2] >> 16) + (uint8_t)(aColors[0] >> 16)) >> 1);
+            int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
+            int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
+            aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
+            glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+
+            float fXOffset = (float)nScreenXOffset;
+            for (int nRow = 0; nRow < 5; ++nRow) {
+                int nDepth = nRow << 3;
+                if (nRow != 0 && nRow != 4) {
+                    AdjustPerspectivePosition(nX0, nY0, nZ0 - nDepth, &nScreenX, &nScreenY);
+                    gaGlidePerspectiveVertices[nRow * 3].fX = (float)nScreenX;
+                    gaGlidePerspectiveVertices[nRow * 3].fY = (float)nScreenY;
+                    AdjustPerspectivePosition(nX1, nY1, nZ1 - nDepth, &nScreenX, &nScreenY);
+                    gaGlidePerspectiveVertices[nRow * 3 + 2].fX = (float)nScreenX;
+                    gaGlidePerspectiveVertices[nRow * 3 + 2].fY = (float)nScreenY;
+                }
+
+                AdjustPerspectivePosition(nMidX, nMidY, nMidZ - nDepth, &nScreenX, &nScreenY);
+                gaGlidePerspectiveVertices[nRow * 3 + 1].fX = (float)nScreenX;
+                gaGlidePerspectiveVertices[nRow * 3 + 1].fY = (float)nScreenY;
+                for (int nCorner = 0; nCorner < 3; ++nCorner) {
+                    D2GlideVertexStrc* pVertex = &gaGlidePerspectiveVertices[nRow * 3 + nCorner];
+                    pVertex->fX = pVertex->fX + fXOffset;
+                    RENDERER_GLIDE_ApplyColorLighting(pVertex, aColors[nCorner]);
+                }
+            }
 
             (*GLIDEDLL_grDrawVertexArray_12)(4, 10, gapGlideStripVertexPtrsA);
             (*GLIDEDLL_grDrawVertexArray_12)(4, 10, gapGlideStripVertexPtrsB);
-            nZMid = 1;
-          }
-
-          nSubtileCount++;
-        } while (nSubtileCount < pTile->nSubTiles);
-      }
-
-      return nZMid;
+            bDrawn = TRUE;
+        }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
-    exit(-1);
+    return bDrawn;
 }
 
 static BOOL __stdcall RENDERER_GLIDE_DrawTransparentWallTile(int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, uint8_t nColor, D2TileLibraryEntryStrc * pTileLibraryEntry, int32_t nScreenPanels) {
@@ -1625,7 +1604,7 @@ static BOOL __stdcall RENDERER_GLIDE_DrawTransparentWallTile(int32_t nPosX, int3
 
       RENDERER_GLIDE_SetTextureFiltering(1);
       if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
-        bResult = RENDERER_GLIDE_DrawWallTilePerspective(nScreenPanels, pTileLibraryEntry, nPosX, nPosY, pLight);
+        bResult = RENDERER_GLIDE_DrawWallTilePerspective(pTileLibraryEntry, nPosX, nPosY, pLight, nScreenPanels);
       } else {
         bResult = RENDERER_GLIDE_DrawWallTileSimple(nScreenPanels, pTileLibraryEntry, nPosX, nPosY, pLight);
       }
@@ -1646,7 +1625,7 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
       RENDERER_GLIDE_SetAlphaBlendMode(1);
       RENDERER_GLIDE_SetTextureFiltering(1);
       if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
-        bResult = RENDERER_GLIDE_DrawWallTilePerspective(nScreenPanels, pTile, nPosX, nPosY, pLight);
+        bResult = RENDERER_GLIDE_DrawWallTilePerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
       } else {
         bResult = RENDERER_GLIDE_DrawWallTileSimple(nScreenPanels, pTile, nPosX, nPosY, pLight);
       }
@@ -1817,106 +1796,6 @@ BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
     } while ((intptr_t)ppVertexPtrs < (intptr_t)((char*)&gapGlideGroundStripVertexPtrs + sizeof(gapGlideGroundStripVertexPtrs)));
 
     return bResult;
-}
-
-void __stdcall RENDERER_GLIDE_BuildLightingTable() {
-    int nAccum;
-    int nIntensity = 0;
-    do {
-      int nColorIdx;
-      nColorIdx = 0;
-      int nRowBase = nIntensity * 0x100;
-      nAccum = 0;
-      do {
-        gpGlideLightingTable[nColorIdx + nRowBase] = (char)(nAccum / 0xff);
-        nColorIdx++;
-        nAccum += nIntensity;
-      } while (nColorIdx < 0x100);
-
-      nIntensity++;
-    } while (nIntensity < 0x100);
-}
-
-void __fastcall SetGlobalLight(int nRed, int nGreen, int nBlue) {
-    gbGlideGlobalLightRed = (char)nRed;
-    gbGlideGlobalLightGreen = (char)nGreen;
-    gbGlideGlobalLightBlue = (uint8_t)nBlue;
-}
-
-void __fastcall RENDERER_GLIDE_ApplyShadowLighting(D2GlideVertexStrc * pVertex, uint8_t nIntensity) {
-    const uint8_t* pLightRow = &gpGlideLightingTable[nIntensity << 8];
-    pVertex->dwColor = (((uint32_t)pLightRow[gbGlideGlobalLightRed] | 0xffffff00) << 8 | pLightRow[gbGlideGlobalLightGreen]) << 8 | pLightRow[gbGlideGlobalLightBlue];
-}
-
-void __fastcall RENDERER_GLIDE_ApplyColorLighting(D2GlideVertexStrc * pVertex, uint32_t dwPackedColor) {
-    uint8_t* pLightingRow = gpGlideLightingTable + (uint8_t)dwPackedColor * 0x100;
-    pVertex->dwColor = ((pLightingRow[(uint8_t)(dwPackedColor >> 8)] | -256) << 8 | (uint32_t)pLightingRow[(uint8_t)(dwPackedColor >> 0x10)]) << 8 | (uint32_t)pLightingRow[dwPackedColor >> 0x18];
-}
-
-void __stdcall RENDERER_GLIDE_BuildPerspectiveLUT() {
-    int32_t* pLutEntry = gpPerspectiveLookupTable;
-    int nZ = -0x1000;
-    for (int i = 0; i < 0x2000; i++) {
-      int nClampedZ;
-      if (nZ > -2999 && nZ < 2999) {
-        nClampedZ = nZ;
-      } else if (nZ <= -2999) {
-        nClampedZ = -2999;
-      } else {
-        nClampedZ = 2999;
-      }
-      pLutEntry[i] = (int32_t)(0x2ee000 / (nClampedZ - 3000));
-      nZ++;
-    }
-
-    gnGlidePerspectiveScale = 0x100;
-}
-
-BOOL __stdcall RENDERER_GLIDE_IsPerspectiveEnabled() {
-    if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
-      return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
-    }
-
-    return 0;
-}
-
-void __fastcall SetPerspectiveScale(int32_t nScaleX, int32_t nScaleY) {
-    gnGlidePerspectiveOriginX = nScaleX;
-    gnGlidePerspectiveOriginY = nScaleY;
-}
-
-void __fastcall AdjustPerspectivePosition(int32_t nPosX, int32_t nPosY, int32_t nBais, int * pXAdjust, int * pYAdjust) {
-    int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
-    int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
-    int nDepth = (nDeltaY + nDeltaX) * 0x2d4;
-    int nHeight = nBais * 0x4cc;
-    int nPerspScale = gpPerspectiveLookupTable[((nDepth * 0x376 + nHeight * 0x200) >> 0x14) - 0x1000 & 0x1fff];
-    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
-    *pYAdjust = ((nHeight * 0x376 - nDepth * 0x200 >> 10) * nPerspScale >> 0x14) - 0x20 + RENDERER_nWindowHeight / 2;
-}
-
-void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
-    int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
-    int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
-    int nPerspScale = nDeltaY + nDeltaX;
-    int nLookupIdx = nPerspScale * 0x9c9b8 >> 0x14;
-    int nPerspFactor = gpPerspectiveLookupTable[nLookupIdx - 0x1000U & 0x1fff];
-    int nScaledDepth = nPerspScale * -0x5a800 >> 10;
-    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspFactor * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
-    int32_t* pLookupTable = gpPerspectiveLookupTable;
-    nPerspScale = nPerspFactor * nScaledDepth >> 0x14;
-    *pYAdjust = RENDERER_nWindowHeight / 2 - 0x10 + nPerspScale;
-    nPerspScale -= (nScaledDepth + 0x37400) * pLookupTable[nLookupIdx - 0xf80U & 0x1fff] >> 0x14;
-    if (bOrder) {
-      gnGlidePerspectiveScale = nPerspScale * 0x4cc >> 10;
-      return;
-    }
-
-    gnGlidePerspectiveScale = nPerspScale * 0x466 >> 10;
-}
-
-void __fastcall SetDefaultPerspectiveFactor() {
-    gnGlidePerspectiveScale = 0x100;
 }
 
 } // namespace D2Glide::Renderer::Glide
