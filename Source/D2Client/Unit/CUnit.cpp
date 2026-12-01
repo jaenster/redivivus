@@ -498,79 +498,45 @@ static uint32_t __stdcall CUNIT_IsClickInSpriteBounds(int32_t nClickY, D2UnitStr
 // Computes the screen-space bounding rectangle [left, top, right, bottom] for a unit's sprite at the given animation frame and mode. Loads the DC6 cel via SPRITECACHE_GetOrLoadSprite, reads DC6 offset/width/height, maps to target-screen coords, enforces a minimum 32x32 extent, and applies particle-system offsets. Returns 1 on success, 0 if the anim mode is absent or the sprite cannot be loaded.
 // 1.14d mac: 000ff615
 static uint32_t __stdcall CUNIT_CalculateSpriteBounds(uint32_t nFrame, uint32_t nAnimMode, D2UnitStrc * pUnit, int * pBoundsRect) {
-    // Frame slots -12..-4 are ONE object: &nFrameCountOut is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nFrameCountOut;
-      DC6Block* pDC6Block2;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int32_t iVar1;
-    int nDimPad;
-    int32_t nScreenZ;
-    int nScreenBottom;
-    D2GfxDataStrc spriteParams;
-    BOOL nWidth = Engine::GfxUtil::GFXUTIL_UnitHasAnimMode(pUnit, nAnimMode);
-    if (!nWidth) {
-      return 0;
-    }
+    if (Engine::GfxUtil::GFXUTIL_UnitHasAnimMode(pUnit, nAnimMode)) {
+      D2GfxDataStrc sGfxData;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      int nFrameCount;
+      if (Engine::GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrame, &nFrameCount, (uint8_t)nAnimMode, -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+        DC6Block* pDC6Block = sGfxData.pDC6Block;
+        if (pDC6Block) {
+          if (nFrame > sGfxData.nFrameCount) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
+            exit(-1);
+          }
 
-    memset(&spriteParams, 0, sizeof(spriteParams));
-    int32_t nOffset = -1;
-    int* pFrameCountOut = &__frame0.nFrameCountOut;
-    uint32_t nFrameLocal = nFrame;
-    nOffset = Engine::GfxUtil::DC6_AssignParams(&spriteParams, pUnit, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrameLocal, pFrameCountOut, (uint8_t)nAnimMode, nOffset);
-    if (!nOffset) {
-      return 0;
-    }
+          pBoundsRect[0] = D2CMP::SRC::CelCmp::GetDC6OffsetX(pDC6Block) - 0xc + D2Common::Units::GetScreenX(pUnit);
+          pBoundsRect[2] = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block) + pBoundsRect[0] + 0x18;
+          pBoundsRect[1] = D2CMP::SRC::CelCmp::GetDC6OffsetY(pDC6Block) + D2Common::Units::GetScreenY(pUnit) + 0xc;
+          pBoundsRect[3] = pBoundsRect[1] - D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block) - 0x18;
+          int nTop = pBoundsRect[1];
+          int nWidth = pBoundsRect[2] - pBoundsRect[0];
+          if (nWidth < 0x20) {
+            pBoundsRect[0] -= 0x20 - nWidth >> 1;
+            pBoundsRect[2] = (0x20 - nWidth >> 1) + pBoundsRect[2];
+          }
 
-    int nScreenTop = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&spriteParams, 0, 1);
-    if (!nScreenTop) {
-      return 0;
-    }
+          int nHeight = nTop - pBoundsRect[3];
+          if (nHeight < 0x20) {
+            int nPad = 0x20 - nHeight >> 1;
+            pBoundsRect[1] = nTop + nPad;
+            pBoundsRect[3] -= nPad;
+          }
 
-    __frame0.pDC6Block2 = spriteParams.pDC6Block;
-    if (spriteParams.pDC6Block) {
-      if (nFrame > spriteParams.nFrameCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
-        exit(-1);
+          int nShiftX = Engine::Particle::PARTICLE_GetX(pUnit);
+          int nShiftY = Engine::Particle::PARTICLE_GetY(pUnit) + Engine::Particle::PARTICLE_GetScreenZ(pUnit);
+          pBoundsRect[0] += nShiftX;
+          pBoundsRect[2] += nShiftX;
+          pBoundsRect[1] += nShiftY;
+          pBoundsRect[3] += nShiftY;
+          return 1;
+        }
       }
-
-      nOffset = D2CMP::SRC::CelCmp::GetDC6OffsetX(spriteParams.pDC6Block);
-      iVar1 = D2Common::Units::GetScreenX(pUnit);
-      *pBoundsRect = iVar1 + (nOffset - 0xc);
-      nOffset = D2CMP::SRC::CelCmp::GetDC6Width(spriteParams.pDC6Block);
-      pBoundsRect[2] = nOffset + 0x18 + *pBoundsRect;
-      nOffset = D2CMP::SRC::CelCmp::GetDC6OffsetY(spriteParams.pDC6Block);
-      iVar1 = D2Common::Units::GetScreenY(pUnit);
-      nScreenTop = nOffset + 0xc + iVar1;
-      pBoundsRect[1] = nScreenTop;
-      nOffset = D2CMP::SRC::CelCmp::GetDC6Height(__frame0.pDC6Block2);
-      nScreenBottom = nScreenTop - nOffset - 0x18;
-      nDimPad = pBoundsRect[2] - *pBoundsRect;
-      pBoundsRect[3] = nScreenBottom;
-      if (nDimPad < 0x20) {
-        nDimPad = 0x20 - nDimPad >> 1;
-        pBoundsRect[2] = nDimPad + pBoundsRect[2];
-        *pBoundsRect -= nDimPad;
-      }
-
-      nScreenBottom = nScreenTop - nScreenBottom;
-      if (nScreenBottom < 0x20) {
-        nDimPad = 0x20 - nScreenBottom >> 1;
-        pBoundsRect[3] -= nDimPad;
-        pBoundsRect[1] = nDimPad + nScreenTop;
-      }
-
-      nOffset = Engine::Particle::PARTICLE_GetX(pUnit);
-      iVar1 = Engine::Particle::PARTICLE_GetY(pUnit);
-      nScreenZ = Engine::Particle::PARTICLE_GetScreenZ(pUnit);
-      *pBoundsRect += nOffset;
-      pBoundsRect[2] += nOffset;
-      pBoundsRect[1] += iVar1 + nScreenZ;
-      pBoundsRect[3] += iVar1 + nScreenZ;
-      return 1;
     }
 
     return 0;
