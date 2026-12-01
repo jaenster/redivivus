@@ -139,6 +139,20 @@
       ]
     },
     {
+      "name": "TEXT_ResetScrollRate",
+      "address": "0049d3b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0049d3b0"
+        }
+      ],
+      "namespace": "D2Client::UI::Text",
+      "calledFunctions": [
+        "TEXT_ResetScrollRate"
+      ]
+    },
+    {
       "name": "TEXT_RecalcTextBoxDimensions",
       "address": "0049d3c0",
       "lines": [
@@ -2439,21 +2453,6 @@
       ]
     },
     {
-      "name": "StaticInit_gnTextBoxExclusionX",
-      "address": "006cac10",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006cac10"
-        }
-      ],
-      "namespace": "D2Client::UI::Text",
-      "calledFunctions": [
-        "StaticInit_gnTextBoxExclusionX"
-      ],
-      "dh": "c6a7b859"
-    },
-    {
       "name": "_unwindfunclet$?TEXT_OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ$0",
       "address": "006ca070",
       "lines": [
@@ -2474,6 +2473,21 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "StaticInit_gnTextBoxExclusionX",
+      "address": "006cac10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006cac10"
+        }
+      ],
+      "namespace": "D2Client::UI::Text",
+      "calledFunctions": [
+        "StaticInit_gnTextBoxExclusionX"
+      ],
+      "dh": "c6a7b859"
     }
   ]
 }

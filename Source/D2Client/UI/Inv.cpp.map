@@ -295,6 +295,20 @@
       ]
     },
     {
+      "name": "IsInTransmogrifyBoxScreenRange",
+      "address": "00483c20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00483c20"
+        }
+      ],
+      "namespace": "D2Client::UI::Inv",
+      "calledFunctions": [
+        "IsInTransmogrifyBoxScreenRange"
+      ]
+    },
+    {
       "name": "INV_DrawGridPlacementHighlight",
       "address": "00483c50",
       "lines": [
@@ -1378,6 +1392,20 @@
       ]
     },
     {
+      "name": "INV_FormatCharmDesc",
+      "address": "00486640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00486640"
+        }
+      ],
+      "namespace": "D2Client::UI::Inv",
+      "calledFunctions": [
+        "INV_FormatCharmDesc"
+      ]
+    },
+    {
       "name": "INV_FormatRunewordName",
       "address": "00486670",
       "lines": [
@@ -2404,6 +2432,34 @@
         "int32_t"
       ],
       "dh": "7a10bbc7"
+    },
+    {
+      "name": "INV_SetNpcButtonRepairAll",
+      "address": "00487da0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00487da0"
+        }
+      ],
+      "namespace": "D2Client::UI::Inv",
+      "calledFunctions": [
+        "INV_SetNpcButtonRepairAll"
+      ]
+    },
+    {
+      "name": "INV_SetNpcButtonRepair",
+      "address": "00487de0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00487de0"
+        }
+      ],
+      "namespace": "D2Client::UI::Inv",
+      "calledFunctions": [
+        "INV_SetNpcButtonRepair"
+      ]
     },
     {
       "name": "INV_SetNpcButtonBuy",

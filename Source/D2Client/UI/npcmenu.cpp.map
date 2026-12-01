@@ -189,6 +189,34 @@
       ]
     },
     {
+      "name": "NPCMENU_SetShopOwnerUnit",
+      "address": "004b17e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b17e0"
+        }
+      ],
+      "namespace": "D2Client::UI::npcmenu",
+      "calledFunctions": [
+        "NPCMENU_SetShopOwnerUnit"
+      ]
+    },
+    {
+      "name": "NPCMENU_SetShopOpened",
+      "address": "004b17f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b17f0"
+        }
+      ],
+      "namespace": "D2Client::UI::npcmenu",
+      "calledFunctions": [
+        "NPCMENU_SetShopOpened"
+      ]
+    },
+    {
       "name": "NPCMENU_IsMessageUnhandled",
       "address": "004b1800",
       "lines": [
