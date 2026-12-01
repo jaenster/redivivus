@@ -2017,91 +2017,41 @@ void __stdcall SStrInitialize() {
 // @caveat PPC SStrToInt64 @10048440 is a 36-byte delegation to an MSL routine whereas 1.14d hand-rolls
 // the parse; the implementations diverge even though the contract does not.
 int64_t __stdcall SStrToInt64(char * pStr) {
-    uint32_t nDigit;
-    char* pCursor;
-    long double fBase;
-    long double fRoundBias;
-    long double fScale;
-    long double fSquare;
-    long double fOne;
-    double dVar1;
-    int nAccumHi;
-    uint64_t nResult;
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    char cSign;
-    cSign = *pStr;
-    if (cSign == '-') {
+    BOOL bNegative = *pStr == '-';
+    if (bNegative) {
       pStr++;
     }
 
-    uint32_t nAccum;
-    nAccum = (int)*pStr - 0x30;
-    int64_t nAccum64;
-    nAccum64 = 0;
+    uint32_t nAccum = *pStr - '0';
+    int64_t nResult = 0;
+    char* pStart = pStr;
     if (nAccum < 10) {
-      uint32_t nTmp;
-      pCursor = pStr + 1;
-      nTmp = (int)pStr[1] - 0x30;
-      if (nTmp < 10) {
-        fBase = (long double)10.0;
-        fOne = (long double)1;
-        fRoundBias = (long double)0.5;
-        do {
-          nAccumHi = (int)((uint64_t)nAccum64 >> 0x20);
-          nAccum = nTmp + nAccum * 10;
-          pCursor++;
-          if (nAccum >= 0x19999999) {
-            nDigit = (uint32_t)(pCursor - pStr);
-            nTmp = nDigit;
-            fScale = fOne;
-            fSquare = fBase;
-            if ((int)nDigit < 0) {
-              nTmp = -nDigit;
-            }
-
-            while (true) {
-              if (nTmp & 1) {
-                fScale *= fSquare;
-              }
-              if (!(nTmp >> 1)) {
-                break;
-              }
-
-              nTmp >>= 1;
-              fSquare *= fSquare;
-            }
-
-            if ((int)nDigit < 0) {
-              fScale = fOne / fScale;
-            }
-
-            nAccum64 = _allmul((uint32_t)(int64_t)(fScale + fRoundBias), (int)((uint64_t)(int64_t)(fScale + fRoundBias) >> 0x20), (uint32_t)nAccum64, nAccumHi);
-            nAccum64 += (uint64_t)nAccum;
-            nAccum = 0;
-            pStr = pCursor;
-          }
-
-          nAccumHi = (int)((uint64_t)nAccum64 >> 0x20);
-          nTmp = (int)*pCursor - 0x30;
-        } while (nTmp < 10);
-
-        if (nAccum64) {
-          dVar1 = SSTR_PowDoubleInt((double)fBase, (int)(pCursor - pStr));
-          nAccum64 = _allmul((uint32_t)(int64_t)(dVar1 + 0.5), (int)((uint64_t)(int64_t)(dVar1 + 0.5) >> 0x20), (uint32_t)nAccum64, nAccumHi);
-          nResult = nAccum64 + (uint64_t)nAccum;
-          goto apply_sign;
+      pStr++;
+      uint32_t nDigit;
+      while ((nDigit = *pStr - '0') < 10) {
+        nAccum = nAccum * 10 + nDigit;
+        pStr++;
+        if (nAccum >= 0x19999999) {
+          nResult = (int64_t)(pow(10.0, (int)(pStr - pStart)) + 0.5) * nResult + nAccum;
+          nAccum = 0;
+          pStart = pStr;
         }
       }
     } else {
       nAccum = 0;
     }
 
-    nResult = (uint64_t)nAccum;
-    apply_sign:
-    if (cSign == '-') {
-      nResult = (uint64_t)((uint64_t)(uint32_t)-((int)(nResult >> 0x20) + (uint32_t)((int)nResult != 0)) << 32 | (uint64_t)(uint32_t)-(int)nResult);
+    if (nResult) {
+      nResult = (int64_t)(pow(10.0, (int)(pStr - pStart)) + 0.5) * nResult + nAccum;
+    } else {
+      nResult = nAccum;
+    }
+
+    if (bNegative) {
+      return -nResult;
     }
     return nResult;
 }
@@ -2121,15 +2071,6 @@ int64_t __stdcall SStrToInt64(char * pStr) {
 // (923 tvect + 13 data) and the build carries 1999 traceback names. An earlier note here cited a
 // "337-name TVector export table" and 1228 names; both were wrong.
 double __stdcall SStrToDouble(char * pStr) {
-    uint32_t nExp;
-    uint32_t fResult;
-    uint32_t nTmp2;
-    int nTmp;
-    char* pCursor;
-    char* pNext;
-    int nFracDigits;
-    double dAccumSlot;
-    double dScale;
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
@@ -2137,170 +2078,61 @@ double __stdcall SStrToDouble(char * pStr) {
       SStrInitialize();
     }
 
-    char cChar;
-    cChar = *pStr;
-    if (cChar == '-') {
+    BOOL bNegative = *pStr == '-';
+    if (bNegative) {
       pStr++;
     }
 
-    double dAccum;
-    dAccum = 0.0;
-    int nCurDigit;
-    nCurDigit = *pStr - 0x30;
-    if ((uint32_t)nCurDigit < 10) {
-      double dPow;
-      pCursor = pStr + 1;
-      nExp = (int)pStr[1] - 0x30;
-      if (nExp < 10) {
-        do {
-          dPow = 10.0;
-          dScale = 1.0;
-          nCurDigit = nExp + nCurDigit * 10;
-          pCursor++;
-          if ((uint32_t)nCurDigit >= 0x19999999) {
-            fResult = (uint32_t)(pCursor - pStr);
-            nExp = fResult;
-            if ((int)fResult < 0) {
-              nExp = -fResult;
-            }
-
-            while (true) {
-              if (nExp & 1) {
-                dScale *= dPow;
-              }
-              if (!(nExp >> 1)) {
-                break;
-              }
-
-              dPow *= dPow;
-              nExp >>= 1;
-            }
-
-            if ((int)fResult < 0) {
-              dScale = 1.0 / dScale;
-            }
-
-            dPow = (double)nCurDigit;
-            if (nCurDigit < 0) {
-              dPow += 4294967296.0;
-            }
-
-            dAccum = dPow + dScale * dAccum;
-            nCurDigit = 0;
-            pStr = pCursor;
-          }
-
-          nExp = (int)*pCursor - 0x30;
-        } while (nExp < 10);
-
-        if (dAccum != 0.0) {
-          dScale = SSTR_PowDoubleInt(10.0, (int)(pCursor - pStr));
-          dAccumSlot = (double)nCurDigit;
-          if (nCurDigit < 0) {
-            dAccumSlot += 4294967296.0;
-          }
-
-          dAccumSlot += dScale * dAccum;
-          goto parse_fraction;
+    double dResult = 0.0;
+    uint32_t nAccum = *pStr - '0';
+    char* pStart = pStr;
+    if (nAccum < 10) {
+      pStr++;
+      uint32_t nDigit;
+      while ((nDigit = *pStr - '0') < 10) {
+        nAccum = nAccum * 10 + nDigit;
+        pStr++;
+        if (nAccum >= 0x19999999) {
+          dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+          nAccum = 0;
+          pStart = pStr;
         }
       }
     } else {
-      nCurDigit = 0;
-      pCursor = pStr;
+      nAccum = 0;
     }
 
-    dAccumSlot = (double)nCurDigit;
-    if (nCurDigit < 0) {
-      dAccumSlot += 4294967296.0;
+    if (dResult != 0.0) {
+      dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+    } else {
+      dResult = nAccum;
     }
 
-    parse_fraction:
-    if (*pCursor == '.') {
-      pNext = pCursor + 1;
-      pCursor++;
-      nExp = (int)*pNext - 0x30;
-      nFracDigits = 0;
-      if (nExp < 10) {
-        nTmp = 0;
-        fResult = -1;
-        do {
-          pCursor++;
-          if (nFracDigits >= 0x14) {
-            nTmp2 = fResult;
-            dAccum = 10.0;
-            dScale = 1.0;
-            if ((int)fResult < 0) {
-              nTmp2 = -fResult;
-            }
-
-            while (true) {
-              if (nTmp2 & 1) {
-                dScale *= dAccum;
-              }
-              if (!(nTmp2 >> 1)) {
-                break;
-              }
-
-              nTmp2 >>= 1;
-              dAccum *= dAccum;
-            }
-
-            if ((int)fResult < 0) {
-              dScale = 1.0 / dScale;
-            }
-
-            dAccum = (double)nExp;
-            dAccum *= dScale;
-          } else {
-            dAccum = gdPow10Table[nTmp + nExp];
-          }
-
-          dAccumSlot = dAccum + dAccumSlot;
-          nExp = (int)*pCursor - 0x30;
-          nFracDigits++;
-          fResult--;
-          nTmp += 10;
-        } while (nExp < 10);
-      }
-    }
-    if (*pCursor == 'e' || *pCursor == 'E') {
-      pNext = pCursor + 1;
-      if (*pNext == '+') {
-        pNext = pCursor + 2;
-      }
-
-      fResult = SStrToInt(pNext);
-      nExp = fResult;
-      if ((int)fResult < 0) {
-        nExp = -fResult;
-      }
-
-      dAccum = 1.0;
-      dScale = 10.0;
-      while (true) {
-        if (nExp & 1) {
-          dAccum *= dScale;
+    if (*pStr == '.') {
+      pStr++;
+      uint32_t nDigit;
+      for (int nFracDigit = 0; (nDigit = *pStr - '0') < 10; nFracDigit++) {
+        pStr++;
+        if (nFracDigit >= 20) {
+          dResult += pow(10.0, -1 - nFracDigit) * nDigit;
+        } else {
+          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
         }
-
-        nExp >>= 1;
-        if (!nExp) {
-          break;
-        }
-
-        dScale *= dScale;
       }
-
-      if ((int)fResult < 0) {
-        dAccum = 1.0 / dAccum;
-      }
-
-      dAccumSlot = dAccum * dAccumSlot;
-    }
-    if (cChar == '-') {
-      dAccumSlot = -dAccumSlot;
     }
 
-    return dAccumSlot;
+    if (*pStr == 'e' || *pStr == 'E') {
+      pStr++;
+      if (*pStr == '+') {
+        pStr++;
+      }
+      dResult *= pow(10.0, SStrToInt(pStr));
+    }
+
+    if (bNegative) {
+      return -dResult;
+    }
+    return dResult;
 }
 
 // Converts a decimal string to a float.
