@@ -17,6 +17,7 @@
 #include "Source/Storm/Storm.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SFile.data.h"
+#include "Source/Storm/Source/SList.inline.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2StormCryptApiStrc) == 0x24, "SMemAlloc(sizeof(D2StormCryptApiStrc)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2MPQFileStrc) == 0x158, "SMemAlloc(sizeof(D2MPQFileStrc)): the 32-bit layout must be the 0x158 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2ArchiveStrc) == 0x25c, "SMemAlloc(sizeof(D2ArchiveStrc)): the 32-bit layout must be the 0x25c bytes 1.14d allocates");
@@ -3333,6 +3334,10 @@ struct TSLinkedNode {
     StormLinkStrc* m_prevlink; // the previous element's link, or the list's own terminator link
     intptr_t m_next; // the next element, or ~&terminator at the end
 
+    static void operator delete(void* p) {
+      Storm::Source::SMem::SMemFree(p, "delete", -1, 0);
+    }
+
     ~TSLinkedNode() {
       StormLinkStrc* pPrev = m_prevlink;
       if (pPrev) {
@@ -4347,53 +4352,29 @@ void __stdcall SFILE_CheckAudioStreams() {
 // Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 // 1.14d mac: 000131d7
 BOOL __stdcall SFileDdaDestroy() {
-    D2StormAudioStreamRec* pNextRequest;
-    D2StormAudioStreamRec** pPrevLink;
-    D2StormAudioStreamRec* pListNext;
-    D2StormAudioStreamRec* pListPrev;
-    uint32_t* pnRefCount;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gbSFileAsyncIOShutdown = 1;
+    EnterCriticalSection(&lpCriticalSection_00779068);
+    gbSFileAsyncIOShutdown = 1;
     LeaveCriticalSection(&lpCriticalSection_00779068);
-    while (ghAsyncIOThread) {
-      DWORD dwWaitResult;
-      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ if (!gpCurrentAsyncIORequest && gSFileAsyncReqQueue.head.pNext <= 0) {
-        break;
-      }
-
-      dwWaitResult = WaitForSingleObject(ghAsyncIOThread, 10);
-      if (dwWaitResult != 0x102) {
+    while (ghAsyncIOThread && (gpCurrentAsyncIORequest || STORMLIST_GetHead(&gSFileAsyncReqQueue))) {
+      if (WaitForSingleObject(ghAsyncIOThread, 10) != WAIT_TIMEOUT) {
         break;
       }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    D2StormAudioStreamRec* pCurrentRequest = (D2StormAudioStreamRec*)gSFileStreamRecordList.head.pNext;
-    if (gSFileStreamRecordList.head.pNext > 0) {
+    EnterCriticalSection(&lpCriticalSection_00779068);
+    AUDIOSTREAM* pStream = (AUDIOSTREAM*)gSFileStreamRecordList.head.pNext;
+    if ((intptr_t)pStream > 0) {
       do {
-        pListPrev = pCurrentRequest->pNext;
-        pListNext = pCurrentRequest->pPrevLink;
-        pNextRequest = (intptr_t)pListPrev <= 0 ? nullptr : pListPrev;
-        if (pListNext) {
-          pPrevLink = (D2StormAudioStreamRec**)D2_StormNextLink(pCurrentRequest, -1);
-          *pPrevLink = pListNext;
-          pCurrentRequest->pPrevLink->pNext = pCurrentRequest->pNext;
-          pCurrentRequest->pPrevLink = 0;
-          pCurrentRequest->pNext = 0;
+        AUDIOSTREAM* pNext = pStream->m_next <= 0 ? nullptr : (AUDIOSTREAM*)pStream->m_next;
+        STORMLIST_UnlinkNode(&gSFileStreamRecordList, pStream);
+        if (!--pStream->nRefCount) {
+          delete pStream;
         }
-
-        pnRefCount = &pCurrentRequest->nRefCount;
-        (*pnRefCount)--;
-        if (!*pnRefCount) {
-          ((AUDIOSTREAM*)pCurrentRequest)->~AUDIOSTREAM();
-          SMem::SMemFree(pCurrentRequest, "delete", -1, 0);
-        }
-
-        pCurrentRequest = pNextRequest;
-      } while (pNextRequest);
+        pStream = pNext;
+      } while (pStream);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ g_pDirectSound = 0;
+    g_pDirectSound = nullptr;
     gbSFileAsyncIOShutdown = 0;
     LeaveCriticalSection(&lpCriticalSection_00779068);
     return 1;
@@ -4433,84 +4414,53 @@ D2StormAsyncOpStrc * __thiscall SFILE_DeleteAsyncRequest(D2StormAsyncOpStrc * pA
 // @blizzard SFileDestroy (SFILE.CPP)
 // 1.14d mac: 0001344b
 int __stdcall SFileDestroy() {
-    intptr_t pListHead;
     SFileDdaDestroy();
     if (ghAsyncIOThread) {
-      /* HANDLE hEvent for SetEvent */ gbAsyncIOWorkerShutdown = 1;
+      gbAsyncIOWorkerShutdown = 1;
       SetEvent(ghAsyncIOEvent);
-      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(ghAsyncIOThread, 1000);
+      WaitForSingleObject(ghAsyncIOThread, 1000);
       if (ghAsyncIOEvent) {
-        /* HANDLE hObject for CloseHandle */ CloseHandle(ghAsyncIOEvent);
-        ghAsyncIOEvent = (HANDLE)0x0;
+        CloseHandle(ghAsyncIOEvent);
+        ghAsyncIOEvent = nullptr;
       }
       if (ghAsyncIOThread) {
-        /* HANDLE hObject for CloseHandle */ CloseHandle(ghAsyncIOThread);
-        ghAsyncIOThread = (HANDLE)0x0;
+        CloseHandle(ghAsyncIOThread);
+        ghAsyncIOThread = nullptr;
       }
     }
     if (gpCurrentAsyncIORequest) {
-      D2StormAsyncOpStrc* pAsyncRequest = gpCurrentAsyncIORequest;
-      ((REQUEST*)gpCurrentAsyncIORequest)->~REQUEST();
-      SMem::SMemFree(pAsyncRequest, "delete", -1, 0);
-      gpCurrentAsyncIORequest = 0;
+      delete (REQUEST*)gpCurrentAsyncIORequest;
+      gpCurrentAsyncIORequest = nullptr;
     }
-
-    while (true) {
-      pListHead = gSFileAsyncReqQueue.head.pNext;
-      if (gSFileAsyncReqQueue.head.pNext <= 0) {
-        break;
-      }
-
-      ((REQUEST*)gSFileAsyncReqQueue.head.pNext)->~REQUEST();
-      SMem::SMemFree((void*)pListHead, "delete", -1, 0);
+    while (STORMLIST_GetHead(&gSFileAsyncReqQueue)) {
+      delete (REQUEST*)STORMLIST_GetHead(&gSFileAsyncReqQueue);
     }
-
-    while (true) {
-      pListHead = gSFileStreamRecordList.head.pNext;
-      if (gSFileStreamRecordList.head.pNext <= 0) {
-        break;
-      }
-
+    while (AUDIOSTREAM* pStream = (AUDIOSTREAM*)STORMLIST_GetHead(&gSFileStreamRecordList)) {
       SErr::SErrReportResourceLeak("AUDIOSTREAM");
-      ((AUDIOSTREAM*)pListHead)->~AUDIOSTREAM();
-      SMem::SMemFree((void*)pListHead, "delete", -1, 0);
+      delete pStream;
     }
-
-    while (true) {
-      pListHead = gSFileOpenFileList.head.pNext;
-      if (gSFileOpenFileList.head.pNext <= 0) {
-        break;
-      }
-
-      SErr::SErrReportNamedResourceLeak("HSFILE", ((D2MPQFileStrc*)gSFileOpenFileList.head.pNext)->szFileName);
-      SFILE_FreeFileRecord((D2MPQFileStrc*)pListHead);
-      SMem::SMemFree((void*)pListHead, "delete", -1, 0);
+    while (D2MPQFileStrc* pFile = (D2MPQFileStrc*)STORMLIST_GetHead(&gSFileOpenFileList)) {
+      SErr::SErrReportNamedResourceLeak("HSFILE", pFile->szFileName);
+      SFILE_FreeFileRecord(pFile);
+      SMem::SMemFree(pFile, "delete", -1, 0);
     }
-
-    while (true) {
-      pListHead = gMpqArchiveList.head.pNext;
-      if (gMpqArchiveList.head.pNext <= 0) {
-        break;
-      }
-
-      SErr::SErrReportNamedResourceLeak("HSARCHIVE", ((D2ArchiveStrc*)gMpqArchiveList.head.pNext)->szArchivePath);
-      SFILE_FreeArchiveRecord((D2ArchiveStrc*)pListHead);
-      SMem::SMemFree((void*)pListHead, "delete", -1, 0);
+    while (D2ArchiveStrc* pArchive = (D2ArchiveStrc*)STORMLIST_GetHead(&gMpqArchiveList)) {
+      SErr::SErrReportNamedResourceLeak("HSARCHIVE", pArchive->szArchivePath);
+      SFILE_FreeArchiveRecord(pArchive);
+      SMem::SMemFree(pArchive, "delete", -1, 0);
     }
-
     if (g_pStormMpqCryptTable) {
       SMem::SMemFree(g_pStormMpqCryptTable, ".\\SOURCE\\SFILE.CPP", 0xe24, 0);
-      g_pStormMpqCryptTable = 0;
+      g_pStormMpqCryptTable = nullptr;
     }
     if (gpSFileExplodeWorkBuffer) {
       SMem::SMemFree(gpSFileExplodeWorkBuffer, ".\\SOURCE\\SFILE.CPP", 0xe2a, 0);
-      gpSFileExplodeWorkBuffer = 0;
+      gpSFileExplodeWorkBuffer = nullptr;
     }
     if (ghAsyncIOCompletionPort) {
       SMem::SMemFree(ghAsyncIOCompletionPort, ".\\SOURCE\\SFILE.CPP", 0xe30, 0);
-      ghAsyncIOCompletionPort = 0;
+      ghAsyncIOCompletionPort = nullptr;
     }
-
     return 1;
 }
 
