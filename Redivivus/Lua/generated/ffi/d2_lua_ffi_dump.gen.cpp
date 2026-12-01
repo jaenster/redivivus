@@ -324,6 +324,7 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/Skills/Skills.twin.inline.h"
 #include "Source/D2Common/Src/LogManager.h"
 #include "Source/D2Common/Stats/SkillDesc.inline.h"
 #include "Source/D2Common/Stats/StatsEx.h"

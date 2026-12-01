@@ -2497,7 +2497,7 @@ export interface NS_D2Client_SRC_CelCmp<T extends Tier> {
 export interface NS_D2Client_Sound<T extends Tier> {
     readonly "SoundHdr": NS_D2Client_Sound_SoundHdr<T>;
     readonly "SOUNDINST_StopChannel": EngineFunction<(this: void, pSoundInst: P<T, "D2SoundChannelStrc"> | undefined) => void>;
-    readonly "SOUND_Calculate3DPosition": EngineFunction<(this: void, pfPosition: P<T, "float"> | undefined, pChannel: P<T, "D2SoundChannelStrc"> | undefined) => void>;
+    readonly "SOUND_Calculate3DPosition": EngineFunction<(this: void, pChannel: P<T, "D2SoundChannelStrc"> | undefined, pfPosition: P<T, "float"> | undefined) => void>;
     readonly "SOUND_CalculateAngle1": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "SOUND_CalculateAngle2": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "SOUND_CalculateDistance": EngineFunction<(this: void, pThis: number, nExcludeChannel: P<T, "D2SoundChannelStrc"> | undefined) => P<T, "D2SoundChannelStrc"> | undefined>;
