@@ -15,6 +15,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -185,150 +186,78 @@ void __fastcall Q36_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     // Static local variables (originally global data)
     static int32_t gdwQuestCallbackAddressQ36[6] = { -0x1, -0x1, -0x1, 0x0, 0x1, 0x2 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ36, "D2Game::Quests::QUESTS::A5Q6::Q36_Callback00_NpcActivate::gdwQuestCallbackAddressQ36");
 
-    BOOL _bQuestState;
-    bool bQuestState;
-    eD2MonsterClassId nTargetClassId;
-    eD2QuestState eQuestState;
-    uint32_t nGossipMenuIndex;
-    ::SGAMEDATA* pGame;
-    pGame = pQuestData->pGame;
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer;
-    pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    if (!pQuestArgs->pTarget) {
-      nTargetClassId = ~MonsterUnitSkeleton1;
-    } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+    ::SGAMEDATA* pGame = pQuestData->pGame;
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    const int32_t nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
+    switch (nNpcId) {
+      case MonsterUnitAncientStatue1:
+      case MonsterUnitAncientStatue2:
+      case MonsterUnitAncientStatue3: {
+        D2QuestDataStrc* pA5Q5QuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RiteOfPassage);
+        if (pA5Q5QuestData && pA5Q5QuestData->pQuestSpecificData.pA5Q5->bAncientsSpawned && !pA5Q5QuestData->pQuestSpecificData.pA5Q5->nAncientsAlive) {
+          if ((pQuestData->nStateFlag == 1 && !pA5Q6Data->bAnyaTransformed) || (pQuestData->nStateFlag == 2 && pA5Q6Data->bAnyaTransformed)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+        }
+        return;
+      }
     }
 
-    D2QuestDataA5Q6Strc* pA5Q6Data;
-    pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
-    if ((int)nTargetClassId >= 0x219 && (int)nTargetClassId <= 0x21b) {
-      D2QuestDataStrc* pA5Q5QuestData;
-      pA5Q5QuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RiteOfPassage);
-      if (!pA5Q5QuestData) {
-        return;
+    if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed)) {
+      switch (nNpcId) {
+        case MonsterUnitLarzuk:
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x04)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
+          } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
+        case MonsterUnitDeckardCain6:
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x10)) {
+            if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x05)) {
+              AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 4);
+            } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
+              AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 5);
+            }
+          }
+          break;
+        case MonsterUnitMalah:
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x06)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
+          } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
+        case MonsterUnitTyrael3:
+          if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
+          }
+          break;
+        case MonsterUnitQualkehk:
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x08)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
+          } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
+        case MonsterUnitDrehya1:
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x09)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
+          } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
+            AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
+          }
+          break;
       }
-      if (!pA5Q5QuestData->pQuestSpecificData.pA5Q5->bAncientsSpawned) {
-        return;
-      }
-      if (pA5Q5QuestData->pQuestSpecificData.pA5Q5->nAncientsAlive) {
-        return;
-      }
-      if (pQuestData->nStateFlag != 1 || pA5Q6Data->bAnyaTransformed) {
-        if (pQuestData->nStateFlag != 2) {
-          return;
-        }
-        if (!pA5Q6Data->bAnyaTransformed) {
-          return;
-        }
-      }
-
-      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 3);
       return;
     }
 
-    /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — branch: pre-complete
-                         uses nStateFlag table, post-complete uses per-NPC switch below */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
-    if (_bQuestState) {
-      switch (nTargetClassId) {
-        case MonsterUnitLarzuk:
-          /* GetQuestState(QUEST_EveOfDestruction, 4=Step0x04) — NPC 0x1ff:
-                         not-yet-talked -> menu 2, else check JustCompleted */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x04);
-        if (!_bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 2);
-          return;
-        }
-
-        /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — NPC 0x1ff
-                         post-Step0x04: only show menu 3 once just-completed */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-        if (!_bQuestState) {
-          return;
-        }
-
-        nGossipMenuIndex = 3;
-        break;
-        case MonsterUnitDeckardCain6:
-          _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x10);
-        if (_bQuestState) {
-          return;
-        }
-
-        /* GetQuestState(QUEST_EveOfDestruction, 5=Step0x05) — NPC 0x200: gate dialog
-                         menu selection */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x05);
-        if (!_bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 4);
-          return;
-        }
-
-        /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — NPC 0x200
-                         post-Step: show menu 5 once just-completed */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-        if (!_bQuestState) {
-          return;
-        }
-
-        nGossipMenuIndex = 5;
-        break;
-        case MonsterUnitMalah:
-          eQuestState = QUESTSTATE_Step0x06;
-        goto pick_menu_by_told_step;
-        default:
-          return;
-        case MonsterUnitTyrael3:
-          _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-        if (!_bQuestState) {
-          return;
-        }
-
-        nGossipMenuIndex = 2;
-        break;
-        case MonsterUnitQualkehk:
-          eQuestState = QUESTSTATE_Step0x08;
-        pick_menu_by_told_step:
-        _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, eQuestState);
-        if (!_bQuestState) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 2);
-          return;
-        }
-
-        _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-        if (!_bQuestState) {
-          return;
-        }
-
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 3);
-        return;
-        case MonsterUnitDrehya1:
-          _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x09);
-        if (_bQuestState) {
-          _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-          if (!_bQuestState) {
-            return;
-          }
-
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 3);
-          return;
-        }
-
-        nGossipMenuIndex = 2;
-        break;
-      }
-    } else {
-      if (pQuestData->nStateFlag >= 4) {
-        return;
-      }
-
-      nGossipMenuIndex = gdwQuestCallbackAddressQ36[pQuestData->nStateFlag];
-      if (nGossipMenuIndex == -1) {
-        return;
-      }
-      if (nGossipMenuIndex >= 9) {
-        return;
+    if (pQuestData->nStateFlag < 4) {
+      const uint32_t nMessageIndex = gdwQuestCallbackAddressQ36[pQuestData->nStateFlag];
+      if (nMessageIndex != -1 && nMessageIndex < 9) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, nMessageIndex);
       }
     }
-
-    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nGossipMenuIndex);
 }
 
 // A5Q6 Eve of Destruction. Party-member iterate callback (invoked via ExecuteFunctionForEveryPartyMember after Baal dies). For each party member in Act V whose quest is not already Completed(0)/RewardAwaits(1): set record Completed(0) + JustCompleted(0xd) and push client status 5 (act-complete). Spreads Baal-kill credit to the whole party.
