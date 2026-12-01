@@ -2102,6 +2102,11 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     } while (true);
 }
 
+// Creates the channel user entry for a joining user, as COMCALLBACK_AddChannelUser does. Unreferenced in 1.14d.
+static D2ChannelUserStrc * COMCALLBACK_AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
+    return COMCALLBACK_CreateChannelUserEntry(szUsername, pCharData, dwStatusFlags);
+}
+
 // 1.14d mac: 002d585d
 BOOL __fastcall COMCALLBACK_AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData) {
     COMCALLBACK_CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
@@ -2370,4 +2375,5 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
+static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback

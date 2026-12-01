@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_427 = &PALETTE_LoadFromFile; }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_428 = &PALETTE_InitItemPalettes; }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_429 = &PALETTE_SetAct; }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_430 = &PALETTE_GetItemPalette; }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_431 = &Unreferenced_00600c60; }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_432 = &PALETTE_GetColorShiftIndex; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_430 = &PALETTE_LoadFromFile; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_431 = &PALETTE_InitItemPalettes; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_432 = &PALETTE_SetAct; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_433 = &PALETTE_GetItemPalette; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_434 = &Unreferenced_00600c60; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_435 = &PALETTE_GetColorShiftIndex; }
 
-D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_LoadFromFile", ::D2CMP::Pallete::d2lua_ov_427, "vpn");
-D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_InitItemPalettes", ::D2CMP::Pallete::d2lua_ov_428, "v");
-D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_SetAct", ::D2CMP::Pallete::d2lua_ov_429, "vn");
-D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_GetItemPalette", ::D2CMP::Pallete::d2lua_ov_430, "pnn");
-D2LUA_OV_CHECK("D2CMP.Pallete.Unreferenced_00600c60", ::D2CMP::Pallete::d2lua_ov_431, "nn");
-D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_GetColorShiftIndex", ::D2CMP::Pallete::d2lua_ov_432, "nnn");
+D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_LoadFromFile", ::D2CMP::Pallete::d2lua_ov_430, "vpn");
+D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_InitItemPalettes", ::D2CMP::Pallete::d2lua_ov_431, "v");
+D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_SetAct", ::D2CMP::Pallete::d2lua_ov_432, "vn");
+D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_GetItemPalette", ::D2CMP::Pallete::d2lua_ov_433, "pnn");
+D2LUA_OV_CHECK("D2CMP.Pallete.Unreferenced_00600c60", ::D2CMP::Pallete::d2lua_ov_434, "nn");
+D2LUA_OV_CHECK("D2CMP.Pallete.PALETTE_GetColorShiftIndex", ::D2CMP::Pallete::d2lua_ov_435, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(427, "D2CMP.Pallete.PALETTE_LoadFromFile", ::D2CMP::Pallete::d2lua_ov_427, 6, "vpn", "char"),
-    D2LUA_OV(428, "D2CMP.Pallete.PALETTE_InitItemPalettes", ::D2CMP::Pallete::d2lua_ov_428, 6, "v", ""),
-    D2LUA_OV(429, "D2CMP.Pallete.PALETTE_SetAct", ::D2CMP::Pallete::d2lua_ov_429, 6, "vn", ""),
-    D2LUA_OV(430, "D2CMP.Pallete.PALETTE_GetItemPalette", ::D2CMP::Pallete::d2lua_ov_430, 6, "pnn", "uint8_t"),
-    D2LUA_OV(431, "D2CMP.Pallete.Unreferenced_00600c60", ::D2CMP::Pallete::d2lua_ov_431, 6, "nn", ""),
-    D2LUA_OV(432, "D2CMP.Pallete.PALETTE_GetColorShiftIndex", ::D2CMP::Pallete::d2lua_ov_432, 6, "nnn", ""),
+    D2LUA_OV(430, "D2CMP.Pallete.PALETTE_LoadFromFile", ::D2CMP::Pallete::d2lua_ov_430, 6, "vpn", "char"),
+    D2LUA_OV(431, "D2CMP.Pallete.PALETTE_InitItemPalettes", ::D2CMP::Pallete::d2lua_ov_431, 6, "v", ""),
+    D2LUA_OV(432, "D2CMP.Pallete.PALETTE_SetAct", ::D2CMP::Pallete::d2lua_ov_432, 6, "vn", ""),
+    D2LUA_OV(433, "D2CMP.Pallete.PALETTE_GetItemPalette", ::D2CMP::Pallete::d2lua_ov_433, 6, "pnn", "uint8_t"),
+    D2LUA_OV(434, "D2CMP.Pallete.Unreferenced_00600c60", ::D2CMP::Pallete::d2lua_ov_434, 6, "nn", ""),
+    D2LUA_OV(435, "D2CMP.Pallete.PALETTE_GetColorShiftIndex", ::D2CMP::Pallete::d2lua_ov_435, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Pallete = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

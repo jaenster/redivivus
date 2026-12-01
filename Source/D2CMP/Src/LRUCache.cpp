@@ -70,6 +70,30 @@ void __fastcall LRUCACHE_Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemo
     pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxCount - 1);
 }
 
+// Appends a node to the tail of the LRU list. Unreferenced in 1.14d.
+static void LRUCACHE_AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+    if (!pCache->pLRUTail) {
+      pCache->pLRUHead = pNode;
+    } else {
+      pCache->pLRUTail->pNext = pNode;
+      pNode->pPrev = pCache->pLRUTail;
+    }
+
+    pCache->pLRUTail = pNode;
+}
+
+// Appends a node to the tail of the free list. Unreferenced in 1.14d.
+static void LRUCACHE_AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+    if (!pCache->pFreeTail) {
+      pCache->pFreeHead = pNode;
+    } else {
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+    }
+
+    pCache->pFreeTail = pNode;
+}
+
 static D2LRUCacheNodeStrc * LRUCACHE_PopOldest(D2LRUCacheStrc * pCache) {
     D2LRUCacheNodeStrc* pOldestEntry = pCache->pLRUHead;
     if (!pOldestEntry) {
@@ -87,6 +111,26 @@ static D2LRUCacheNodeStrc * LRUCACHE_PopOldest(D2LRUCacheStrc * pCache) {
     pOldestEntry->pNext = 0;
     pOldestEntry->pPrev = 0;
     return pOldestEntry;
+}
+
+// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
+static D2LRUCacheNodeStrc * LRUCACHE_PopFreeHead(D2LRUCacheStrc * pCache) {
+    D2LRUCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return nullptr;
+    }
+
+    D2LRUCacheNodeStrc* pNext = pNode->pNext;
+    pCache->pFreeHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pCache->pFreeTail = nullptr;
+    }
+
+    pNode->pNext = nullptr;
+    pNode->pPrev = nullptr;
+    return pNode;
 }
 
 static void LRUCACHE_Unlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
@@ -303,4 +347,7 @@ D2LRUCacheNodeStrc * __fastcall LRUCACHE_GetOrAlloc(D2LRUCacheStrc * pCache, uin
     }
 }
 
+static void * keep_006090e0 = (0 ? (LRUCACHE_AppendToLRUTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00609100 = (0 ? (LRUCACHE_AppendToFreeTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00609150 = (0 ? (LRUCACHE_PopFreeHead(*(D2LRUCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2CMP::SRC::LRUCache

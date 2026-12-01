@@ -41,6 +41,27 @@
       ]
     },
     {
+      "name": "RENDERER_GLIDE_RoundUpToTextureSize",
+      "address": "0050a1e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050a1e0"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "RENDERER_GLIDE_RoundUpToTextureSize"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nSize",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "Unreferenced_0050a220",
       "address": "0050a220",
       "lines": [

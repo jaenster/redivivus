@@ -575,6 +575,27 @@
       ]
     },
     {
+      "name": "UNICODE_GetBidiClass",
+      "address": "00526fb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00526fb0"
+        }
+      ],
+      "namespace": "D2Lang::Unicode::UNISYS",
+      "calledFunctions": [
+        "UNICODE_GetBidiClass"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pChar",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "UNICODE_CheckTrailingPunctuation",
       "address": "00527090",
       "lines": [

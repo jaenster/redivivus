@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::OutJung { constexpr auto d2lua_ov_5410 = &BuildJungle; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5411 = &DRLGOUTJUNG_BuildKurastDocktownBorders; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5412 = &DRLGOUTJUNG_BuildKurastUpperBorders; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5413 = &DRLGOUTJUNG_BuildKurastCausewayBorders; }
-namespace D2Common::Drlg::OutJung { constexpr auto d2lua_ov_5414 = &SpawnRandomPreset; }
+namespace D2Common::Drlg::OutJung { constexpr auto d2lua_ov_5419 = &BuildJungle; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5420 = &DRLGOUTJUNG_BuildKurastDocktownBorders; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5421 = &DRLGOUTJUNG_BuildKurastUpperBorders; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5422 = &DRLGOUTJUNG_BuildKurastCausewayBorders; }
+namespace D2Common::Drlg::OutJung { constexpr auto d2lua_ov_5423 = &SpawnRandomPreset; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.OutJung.BuildJungle", ::D2Common::Drlg::OutJung::d2lua_ov_5410, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTJUNG_BuildKurastDocktownBorders", ::D2Common::Drlg::d2lua_ov_5411, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTJUNG_BuildKurastUpperBorders", ::D2Common::Drlg::d2lua_ov_5412, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTJUNG_BuildKurastCausewayBorders", ::D2Common::Drlg::d2lua_ov_5413, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutJung.SpawnRandomPreset", ::D2Common::Drlg::OutJung::d2lua_ov_5414, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutJung.BuildJungle", ::D2Common::Drlg::OutJung::d2lua_ov_5419, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTJUNG_BuildKurastDocktownBorders", ::D2Common::Drlg::d2lua_ov_5420, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTJUNG_BuildKurastUpperBorders", ::D2Common::Drlg::d2lua_ov_5421, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTJUNG_BuildKurastCausewayBorders", ::D2Common::Drlg::d2lua_ov_5422, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutJung.SpawnRandomPreset", ::D2Common::Drlg::OutJung::d2lua_ov_5423, "vpnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5410, "D2Common.Drlg.OutJung.BuildJungle", ::D2Common::Drlg::OutJung::d2lua_ov_5410, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5411, "D2Common.Drlg.DRLGOUTJUNG_BuildKurastDocktownBorders", ::D2Common::Drlg::d2lua_ov_5411, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5412, "D2Common.Drlg.DRLGOUTJUNG_BuildKurastUpperBorders", ::D2Common::Drlg::d2lua_ov_5412, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5413, "D2Common.Drlg.DRLGOUTJUNG_BuildKurastCausewayBorders", ::D2Common::Drlg::d2lua_ov_5413, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5414, "D2Common.Drlg.OutJung.SpawnRandomPreset", ::D2Common::Drlg::OutJung::d2lua_ov_5414, 6, "vpnnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5419, "D2Common.Drlg.OutJung.BuildJungle", ::D2Common::Drlg::OutJung::d2lua_ov_5419, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5420, "D2Common.Drlg.DRLGOUTJUNG_BuildKurastDocktownBorders", ::D2Common::Drlg::d2lua_ov_5420, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5421, "D2Common.Drlg.DRLGOUTJUNG_BuildKurastUpperBorders", ::D2Common::Drlg::d2lua_ov_5421, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5422, "D2Common.Drlg.DRLGOUTJUNG_BuildKurastCausewayBorders", ::D2Common::Drlg::d2lua_ov_5422, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5423, "D2Common.Drlg.OutJung.SpawnRandomPreset", ::D2Common::Drlg::OutJung::d2lua_ov_5423, 6, "vpnnn", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_OutJung = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

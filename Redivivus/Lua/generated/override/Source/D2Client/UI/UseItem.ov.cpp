@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3412 = &ITEM_ToggleHandState; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3413 = &TEXT_HandleMouseMove; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3414 = &TEXT_HandleItemUse; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3415 = &INPUT_UseItemClick; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3416 = &INPUT_UseItemPassthrough; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3417 = &TEXT_DrawCashDisplay; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3418 = &UI_CloseHoradricCubeWindow; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3421 = &ITEM_ToggleHandState; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3422 = &TEXT_HandleMouseMove; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3423 = &TEXT_HandleItemUse; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3424 = &INPUT_UseItemClick; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3425 = &INPUT_UseItemPassthrough; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3426 = &TEXT_DrawCashDisplay; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3427 = &UI_CloseHoradricCubeWindow; }
 
-D2LUA_OV_CHECK("D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3412, "vw");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3413, "n");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3414, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3415, "vp");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3416, "vp");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3417, "v");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3418, "v");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3421, "vw");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3422, "n");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3423, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3424, "vp");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3425, "vp");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3426, "v");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3427, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3412, "D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3412, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3413, "D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3413, 4, "n", ""),
-    D2LUA_OV(3414, "D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3414, 4, "vnn", ""),
-    D2LUA_OV(3415, "D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3415, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3416, "D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3416, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3417, "D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3417, 4, "v", ""),
-    D2LUA_OV(3418, "D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3418, 4, "v", ""),
+    D2LUA_OV(3421, "D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3421, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3422, "D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3422, 4, "n", ""),
+    D2LUA_OV(3423, "D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3423, 4, "vnn", ""),
+    D2LUA_OV(3424, "D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3424, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3425, "D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3425, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3426, "D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3426, 4, "v", ""),
+    D2LUA_OV(3427, "D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3427, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_UseItem = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

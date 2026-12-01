@@ -1,5 +1,6 @@
 start	end	name	tu	symbol	method	detail
 00401000	0040100b	Fog::_3rdparty::crashy::CRT_LocalTime_Thunk	3rdparty/crashy/crashyRoot	?CRT_LocalTime_Thunk@crashy@_3rdparty@Fog@@YIXPAEPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401010	0040101b	Fog::_3rdparty::crashy::CRT_Time64_Thunk	3rdparty/crashy/crashyRoot	?CRT_Time64_Thunk@crashy@_3rdparty@Fog@@YA_JXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401020	00401068	Fog::_3rdparty::crashy::FILETOOLS_GetTempPath_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_GetTempPath_UTF8@crashy@_3rdparty@Fog@@YG_NPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401070	0040108d	Fog::_3rdparty::crashy::Constructor	3rdparty/crashy/Report	?Constructor@crashy@_3rdparty@Fog@@YIPAUReport@@PAU4@H@Z	sourcemap	sourcemap Report.cpp.map (bare name)
 00401090	004010c9	Fog::_3rdparty::crashy::ScalarDeletingDestructor	3rdparty/crashy/Report	?ScalarDeletingDestructor@crashy@_3rdparty@Fog@@YIPAUReport@@PAU4@HI@Z	sourcemap	sourcemap Report.cpp.map (bare name)
@@ -15,6 +16,7 @@ start	end	name	tu	symbol	method	detail
 00401480	00401539	Fog::_3rdparty::crashy::SYSTEM_GetStackRegion	3rdparty/crashy/crashyRoot	?SYSTEM_GetStackRegion@crashy@_3rdparty@Fog@@YGEPAPBXPBX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401540	00401640	Fog::_3rdparty::crashy::SYSTEM_CaptureThreadContext	3rdparty/crashy/crashyRoot	?SYSTEM_CaptureThreadContext@crashy@_3rdparty@Fog@@YGDPAPBXKPAH0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401640	00401672	Fog::_3rdparty::crashy::SYSTEM_GetThreadName	3rdparty/crashy/crashyRoot	?SYSTEM_GetThreadName@crashy@_3rdparty@Fog@@YG_NHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401680	00401686	Fog::_3rdparty::crashy::SYSTEM_GetMainThreadId	3rdparty/crashy/crashyRoot	?SYSTEM_GetMainThreadId@crashy@_3rdparty@Fog@@YGKXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401690	00401696	Fog::_3rdparty::crashy::ILT_GetCurrentThreadId	3rdparty/crashy/crashyRoot	?ILT_GetCurrentThreadId@crashy@_3rdparty@Fog@@YGKXZ	sourcemap	sourcemap crashyRoot.cpp.map
 004016a0	004016a5	Fog::_3rdparty::crashy::thunk_InitializeDebugSubsystem	3rdparty/crashy/crashyRoot	?thunk_InitializeDebugSubsystem@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 004016b0	004016b1	Fog::Src::ErrorManager::StubHook1_Unref_004016b0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004016b0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
@@ -108,6 +110,7 @@ start	end	name	tu	symbol	method	detail
 00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	Source/Fog/Engine/Application	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap Application.cpp.map
 004053f0	0040540b	Storm::Source::SMem::MISC_OperatorDeleteShim	3rdparty/crashy/Report	?MISC_OperatorDeleteShim@SMem@Source@Storm@@YAXPAX@Z	sourcemap	sourcemap SMem.cpp.map (the copy the link keeps, 3rdparty/crashy/Report)
 00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	?MISC_OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
+00405430	0040544d	Game::Main::MISC_GetD2IniPath	Source/Game/Main	?MISC_GetD2IniPath@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
 00405450	00405550	Game::Main::MISC_GetValueFromD2Ini	Source/Game/Main	?MISC_GetValueFromD2Ini@Main@Game@@YGXPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
 00405550	0040556c	Game::Main::Unreferenced_00405550	Source/Game/Main	?Unreferenced_00405550@Main@Game@@YIXPAD@Z	sourcemap	sourcemap Main.cpp.map
 00405570	004055c9	Game::Main::INI_FindConfigValueIndex	Source/Game/Main	?INI_FindConfigValueIndex@Main@Game@@YGHPAE@Z	sourcemap	sourcemap Main.cpp.map
@@ -1352,6 +1355,7 @@ start	end	name	tu	symbol	method	detail
 004304b0	0043051b	D2Launch::MainMenus::MAINMENU_ScrollListExDown	Source/D2Launch/Src/MainMenus	?MAINMENU_ScrollListExDown@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
 00430520	00430590	D2Launch::MainMenus::UIMENU_AreYouSureToCreateHardcoreCharacter	Source/D2Launch/Src/MainMenus	?UIMENU_AreYouSureToCreateHardcoreCharacter@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00430590	004305fc	D2Launch::MainMenus::MAINMENU_ValidateCharacterName	Source/D2Launch/Src/MainMenus	?MAINMENU_ValidateCharacterName@MainMenus@D2Launch@@YGHPAUD2WinEditBox@@HPAD@Z	sourcemap	sourcemap MainMenus.cpp.map
+00430600	00430620	D2Launch::MainMenus::MAINMENU_CountNameSeparators	Source/D2Launch/Src/MainMenus	?MAINMENU_CountNameSeparators@MainMenus@D2Launch@@YAHPBDH@Z	sourcemap	sourcemap MainMenus.cpp.map
 00430620	004306b6	D2Launch::MainMenus::MAINMENU_ValidateCharacterNameCallback	Source/D2Launch/Src/MainMenus	?MAINMENU_ValidateCharacterNameCallback@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 004306c0	00430722	D2Launch::MainMenus::MAINMENU_ValidatePasswordChangeForm	Source/D2Launch/Src/MainMenus	?MAINMENU_ValidatePasswordChangeForm@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00430730	00430745	D2Launch::UIMENU_ToggleHardcoreMode	Source/D2Launch/D2LaunchRoot	?UIMENU_ToggleHardcoreMode@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap D2LaunchRoot.cpp.map
@@ -1383,6 +1387,7 @@ start	end	name	tu	symbol	method	detail
 00431040	00431050	D2Launch::MainMenus::Unreferenced_00431040	Source/D2Launch/Src/MainMenus	?Unreferenced_00431040@MainMenus@D2Launch@@YAXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00431050	004312b5	D2Launch::MainMenus::MAINMENU_DisplayCredits	Source/D2Launch/Src/MainMenus	?MAINMENU_DisplayCredits@MainMenus@D2Launch@@YIHH@Z	sourcemap	sourcemap MainMenus.cpp.map
 004312c0	0043139c	D2Launch::MainMenus::MAINMENU_InitCreditsScreen	Source/D2Launch/Src/MainMenus	?MAINMENU_InitCreditsScreen@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
+004313a0	004313cb	D2Launch::MainMenus::MAINMENU_GetCinematicsLevel	Source/D2Launch/Src/MainMenus	?MAINMENU_GetCinematicsLevel@MainMenus@D2Launch@@YAEE@Z	sourcemap	sourcemap MainMenus.cpp.map
 004313d0	00431568	D2Launch::MainMenus::UIMENU_SelectCinematics	Source/D2Launch/Src/MainMenus	?UIMENU_SelectCinematics@MainMenus@D2Launch@@YGXH@Z	sourcemap	sourcemap MainMenus.cpp.map
 00431570	004315f9	D2Launch::MainMenus::UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton	Source/D2Launch/Src/MainMenus	?UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton@MainMenus@D2Launch@@YIXH@Z	sourcemap	sourcemap MainMenus.cpp.map
 00431600	004317c4	D2Launch::MainMenus::MAINMENU_ShowCinematicsMenu	Source/D2Launch/Src/MainMenus	?MAINMENU_ShowCinematicsMenu@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
@@ -1532,6 +1537,7 @@ start	end	name	tu	symbol	method	detail
 00437ab0	00437b86	D2Launch::CharSel::CHARSEL_CacheRealmData	Source/D2Launch/Src/CharSel	?CHARSEL_CacheRealmData@CharSel@D2Launch@@YIXPADPAXI@Z	sourcemap	sourcemap CharSel.cpp.map
 00437b90	00437be1	D2Launch::CharSel::CHARSEL_FreeCachedRealmData	Source/D2Launch/Src/CharSel	?CHARSEL_FreeCachedRealmData@CharSel@D2Launch@@YGXXZ	sourcemap	sourcemap CharSel.cpp.map
 00437bf0	00437c88	D2Launch::CharSel::UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide	Source/D2Launch/Src/CharSel	?UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide@CharSel@D2Launch@@YGXXZ	sourcemap	sourcemap CharSel.cpp.map
+00437c90	00437caa	D2Launch::CharSel::CHARSEL_ResetRealmRowColors	Source/D2Launch/Src/CharSel	?CHARSEL_ResetRealmRowColors@CharSel@D2Launch@@YAXXZ	sourcemap	sourcemap CharSel.cpp.map
 00437cb0	00437cfa	D2Launch::CharSel::CHARSEL_SelectRealmInDropdown	Source/D2Launch/Src/CharSel	?CHARSEL_SelectRealmInDropdown@CharSel@D2Launch@@YAXPAD@Z	sourcemap	sourcemap CharSel.cpp.map
 00437d00	00437d06	D2Launch::CharSel::GetPreferedRealm	Source/D2Launch/Src/CharSel	?GetPreferedRealm@CharSel@D2Launch@@YGPADXZ	sourcemap	sourcemap CharSel.cpp.map
 00437d10	00437d13	D2Client::UI::ui::UI_GoldInputCallback_ReturnZero_Unref_00437d10	Source/D2Client/UI/ui	?UI_GoldInputCallback_ReturnZero_Unref_00437d10@ui@UI@D2Client@@YAHXZ	sourcemap	sourcemap ui.cpp.map
@@ -1864,6 +1870,7 @@ start	end	name	tu	symbol	method	detail
 00448e30	00448f5b	D2Multi::ComCallback::COMCALLBACK_HandleGameListError1	Source/D2Multi/Src/ComCallback	?COMCALLBACK_HandleGameListError1@ComCallback@D2Multi@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap ComCallback.cpp.map
 00448f60	00449050	D2Multi::ComCallback::COMCALLBACK_HandleGameListError2	Source/D2Multi/Src/ComCallback	?COMCALLBACK_HandleGameListError2@ComCallback@D2Multi@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap ComCallback.cpp.map
 00449050	00449318	D2Multi::ComCallback::COMCALLBACK_CreateChannelUserEntry	Source/D2Multi/Src/ComCallback	?COMCALLBACK_CreateChannelUserEntry@ComCallback@D2Multi@@YGPAUD2ChannelUserStrc@@PADPAII@Z	sourcemap	sourcemap ComCallback.cpp.map
+00449320	00449329	D2Multi::ComCallback::COMCALLBACK_AddChannelUserEntry	Source/D2Multi/Src/ComCallback	?COMCALLBACK_AddChannelUserEntry@ComCallback@D2Multi@@YAPAUD2ChannelUserStrc@@PADPAII@Z	sourcemap	sourcemap ComCallback.cpp.map
 00449330	0044934a	D2Multi::ComCallback::COMCALLBACK_AddChannelUser	Source/D2Multi/Src/ComCallback	?COMCALLBACK_AddChannelUser@ComCallback@D2Multi@@YIHIIPAI0@Z	sourcemap	sourcemap ComCallback.cpp.map
 00449350	004493b6	D2Multi::ComCallback::COMCALLBACK_OnChannelUserJoined	Source/D2Multi/Src/ComCallback	?COMCALLBACK_OnChannelUserJoined@ComCallback@D2Multi@@YAXPAII0@Z	sourcemap	sourcemap ComCallback.cpp.map
 004493c0	004493db	D2Multi::ComCallback::COMCALLBACK_OnChannelUserJoinedCallback	Source/D2Multi/Src/ComCallback	?COMCALLBACK_OnChannelUserJoinedCallback@ComCallback@D2Multi@@YIHIIPAI0@Z	sourcemap	sourcemap ComCallback.cpp.map
@@ -6257,6 +6264,7 @@ start	end	name	tu	symbol	method	detail
 0050a010	0050a0b9	D2Glide::Renderer::Glide::InitPerspective	Source/D2Glide/Src/glCore	?InitPerspective@Glide@Renderer@D2Glide@@YIHPAUD2GfxSettingsStrc@@PAUD2GfxHelperStrc@@@Z	sourcemap	sourcemap glCore.cpp.map
 0050a0c0	0050a105	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreeSpriteBuffers	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_FreeSpriteBuffers@Glide@Renderer@D2Glide@@YGXXZ	sourcemap	sourcemap glSprite.cpp.map
 0050a110	0050a1d7	D2Glide::Renderer::Glide::GLIDE_PixelDataFreeCallback_ClearCacheNodes	Source/D2Glide/Src/glSprite	?GLIDE_PixelDataFreeCallback_ClearCacheNodes@Glide@Renderer@D2Glide@@YIXPAH@Z	sourcemap	sourcemap glSprite.cpp.map
+0050a1e0	0050a220	D2Glide::Renderer::Glide::RENDERER_GLIDE_RoundUpToTextureSize	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_RoundUpToTextureSize@Glide@Renderer@D2Glide@@YAHH@Z	sourcemap	sourcemap glSprite.cpp.map
 0050a220	0050a25e	D2Glide::Renderer::Glide::Unreferenced_0050a220	Source/D2Glide/Src/glSprite	?Unreferenced_0050a220@Glide@Renderer@D2Glide@@YGHH@Z	sourcemap	sourcemap glSprite.cpp.map
 0050a260	0050a2cc	D2Glide::Renderer::Glide::RENDERER_GLIDE_GetSpriteMetadata	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_GetSpriteMetadata@Glide@Renderer@D2Glide@@YAHPAUD2GfxDataStrc@@PAUGlideTexInfoStrc@@@Z	sourcemap	sourcemap glSprite.cpp.map
 0050a2d0	0050a44b	D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_CalculateTextureSize@Glide@Renderer@D2Glide@@YAXPAUGlideTexInfoStrc@@@Z	sourcemap	sourcemap glSprite.cpp.map
@@ -6330,6 +6338,9 @@ start	end	name	tu	symbol	method	detail
 0050e7f0	0050e881	D2Glide::Renderer::Glide::PlayerSmacker	Source/D2Glide/Src/glSmack	?PlayerSmacker@Glide@Renderer@D2Glide@@YIXPAUD2SmackerContextStrc@@@Z	sourcemap	sourcemap glSmack.cpp.map
 0050e890	0050ea3e	D2Glide::glTextureCache::GLTEXCACHE_Initialize	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_Initialize@glTextureCache@D2Glide@@YIHPAUGlTextureCacheStrc@@HHI@Z	sourcemap	sourcemap glTextureCache.cpp.map
 0050ea40	0050ea5d	D2Glide::glTextureCache::GLTEXCACHE_AppendNodeToTail	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_AppendNodeToTail@glTextureCache@D2Glide@@YAXPAUGlTextureCacheStrc@@PAUGlTextureCacheNodeStrc@@@Z	sourcemap	sourcemap glTextureCache.cpp.map
+0050ea60	0050ea7d	D2Glide::glTextureCache::GLTEXCACHE_AppendNodeToFreeTail	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_AppendNodeToFreeTail@glTextureCache@D2Glide@@YAXPAUGlTextureCacheStrc@@PAUGlTextureCacheNodeStrc@@@Z	sourcemap	sourcemap glTextureCache.cpp.map
+0050ea80	0050eaae	D2Glide::glTextureCache::GLTEXCACHE_PopActiveHead	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_PopActiveHead@glTextureCache@D2Glide@@YAPAUGlTextureCacheNodeStrc@@PAUGlTextureCacheStrc@@@Z	sourcemap	sourcemap glTextureCache.cpp.map
+0050eab0	0050eade	D2Glide::glTextureCache::GLTEXCACHE_PopFreeHead	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_PopFreeHead@glTextureCache@D2Glide@@YAPAUGlTextureCacheNodeStrc@@PAUGlTextureCacheStrc@@@Z	sourcemap	sourcemap glTextureCache.cpp.map
 0050eae0	0050eb59	D2Glide::glTextureCache::GLTEXCACHE_RemoveNodeByIndex	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_RemoveNodeByIndex@glTextureCache@D2Glide@@YIPAUGlTextureCacheNodeStrc@@PAUGlTextureCacheStrc@@H@Z	sourcemap	sourcemap glTextureCache.cpp.map
 0050eb60	0050ebdb	D2Glide::glTextureCache::GLTEXCACHE_AllocateNode	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_AllocateNode@glTextureCache@D2Glide@@YAHPAUGlTextureCacheStrc@@@Z	sourcemap	sourcemap glTextureCache.cpp.map
 0050ebe0	0050ec38	D2Glide::glTextureCache::GLTEXCACHE_PromoteNodeToMRU	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_PromoteNodeToMRU@glTextureCache@D2Glide@@YIXPAUGlTextureCacheStrc@@H@Z	sourcemap	sourcemap glTextureCache.cpp.map
@@ -6338,15 +6349,21 @@ start	end	name	tu	symbol	method	detail
 0050ed10	0050ed8a	D2Glide::glTextureCache::GLTEXCACHE_EnsureCapacity	Source/D2Glide/Src/glTextureCache	?GLTEXCACHE_EnsureCapacity@glTextureCache@D2Glide@@YIHPAUGlTextureCacheStrc@@@Z	sourcemap	sourcemap glTextureCache.cpp.map
 0050ed90	0050ef37	D2Glide::glSubtileCache::GLSUBTILE_Initialize	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_Initialize@glSubtileCache@D2Glide@@YIHPAUGlSubtileCacheStrc@@HHI@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050ef40	0050ef5d	D2Glide::glSubtileCache::GLSUBTILE_AppendNodeToTail	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_AppendNodeToTail@glSubtileCache@D2Glide@@YAXPAUGlSubtileCacheStrc@@PAUGlSubtileCacheNodeStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
+0050ef60	0050ef7d	D2Glide::glSubtileCache::GLSUBTILE_AppendNodeToFreeTail	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_AppendNodeToFreeTail@glSubtileCache@D2Glide@@YAXPAUGlSubtileCacheStrc@@PAUGlSubtileCacheNodeStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050ef80	0050efae	D2Glide::glSubtileCache::GLSUBTILE_RemoveNodeFromHead	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_RemoveNodeFromHead@glSubtileCache@D2Glide@@YIPAUGlSubtileCacheNodeStrc@@PAU3@PAUGlSubtileCacheStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
+0050efb0	0050efde	D2Glide::glSubtileCache::GLSUBTILE_PopFreeHead	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_PopFreeHead@glSubtileCache@D2Glide@@YAPAUGlSubtileCacheNodeStrc@@PAUGlSubtileCacheStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050efe0	0050f06a	D2Glide::glSubtileCache::GLSUBTILE_RemoveNodeByIndex	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_RemoveNodeByIndex@glSubtileCache@D2Glide@@YAPAUGlSubtileCacheNodeStrc@@PAUGlSubtileCacheStrc@@H@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050f070	0050f0eb	D2Glide::glSubtileCache::GLSUBTILE_AllocateNode	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_AllocateNode@glSubtileCache@D2Glide@@YAHPAUGlSubtileCacheStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050f0f0	0050f14a	D2Glide::glSubtileCache::GLSUBTILE_PromoteNodeToMRU	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_PromoteNodeToMRU@glSubtileCache@D2Glide@@YIXPAUGlSubtileCacheStrc@@H@Z	sourcemap	sourcemap glSubtileCache.cpp.map
+0050f150	0050f1ab	D2Glide::glSubtileCache::GLSUBTILE_EvictLRUInline	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_EvictLRUInline@glSubtileCache@D2Glide@@YAXPAUGlSubtileCacheStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050f1b0	0050f201	D2Glide::glSubtileCache::GLSUBTILE_InvalidateByIndex	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_InvalidateByIndex@glSubtileCache@D2Glide@@YIXPAUGlSubtileCacheStrc@@H@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050f210	0050f2a8	D2Glide::glSubtileCache::GLSUBTILE_Destroy	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_Destroy@glSubtileCache@D2Glide@@YIXPAUGlSubtileCacheStrc@@H@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050f2b0	0050f31e	D2Glide::glSubtileCache::GLSUBTILE_EnsureCapacity	Source/D2Glide/Src/glSubtileCache	?GLSUBTILE_EnsureCapacity@glSubtileCache@D2Glide@@YIHPAUGlSubtileCacheStrc@@@Z	sourcemap	sourcemap glSubtileCache.cpp.map
 0050f320	0050f4c7	D2Glide::glFloorCache::GLFLOOR_Initialize	Source/D2Glide/Src/glFloorCache	?GLFLOOR_Initialize@glFloorCache@D2Glide@@YIHPAUGlFloorCacheStrc@@HHI@Z	sourcemap	sourcemap glFloorCache.cpp.map
 0050f4d0	0050f4ed	D2Glide::glFloorCache::GLFLOOR_AppendNodeToTail	Source/D2Glide/Src/glFloorCache	?GLFLOOR_AppendNodeToTail@glFloorCache@D2Glide@@YAXPAUGlFloorCacheStrc@@PAUGlFloorCacheNodeStrc@@@Z	sourcemap	sourcemap glFloorCache.cpp.map
+0050f4f0	0050f50d	D2Glide::glFloorCache::GLFLOOR_AppendNodeToFreeTail	Source/D2Glide/Src/glFloorCache	?GLFLOOR_AppendNodeToFreeTail@glFloorCache@D2Glide@@YAXPAUGlFloorCacheStrc@@PAUGlFloorCacheNodeStrc@@@Z	sourcemap	sourcemap glFloorCache.cpp.map
+0050f510	0050f53e	D2Glide::glFloorCache::GLFLOOR_PopActiveHead	Source/D2Glide/Src/glFloorCache	?GLFLOOR_PopActiveHead@glFloorCache@D2Glide@@YAPAUGlFloorCacheNodeStrc@@PAUGlFloorCacheStrc@@@Z	sourcemap	sourcemap glFloorCache.cpp.map
+0050f540	0050f56e	D2Glide::glFloorCache::GLFLOOR_PopFreeHead	Source/D2Glide/Src/glFloorCache	?GLFLOOR_PopFreeHead@glFloorCache@D2Glide@@YAPAUGlFloorCacheNodeStrc@@PAUGlFloorCacheStrc@@@Z	sourcemap	sourcemap glFloorCache.cpp.map
 0050f570	0050f5e3	D2Glide::glFloorCache::GLFLOOR_RemoveNodeByIndex	Source/D2Glide/Src/glFloorCache	?GLFLOOR_RemoveNodeByIndex@glFloorCache@D2Glide@@YIPAUGlFloorCacheNodeStrc@@PAUGlFloorCacheStrc@@H@Z	sourcemap	sourcemap glFloorCache.cpp.map
 0050f5f0	0050f66b	D2Glide::glFloorCache::GLFLOOR_AllocateNode	Source/D2Glide/Src/glFloorCache	?GLFLOOR_AllocateNode@glFloorCache@D2Glide@@YAHPAUGlFloorCacheStrc@@@Z	sourcemap	sourcemap glFloorCache.cpp.map
 0050f670	0050f6c8	D2Glide::glFloorCache::GLFLOOR_PromoteNodeToMRU	Source/D2Glide/Src/glFloorCache	?GLFLOOR_PromoteNodeToMRU@glFloorCache@D2Glide@@YIXPAUGlFloorCacheStrc@@H@Z	sourcemap	sourcemap glFloorCache.cpp.map
@@ -6735,6 +6752,7 @@ start	end	name	tu	symbol	method	detail
 0051dc70	0051dc7a	Bnclient::BnSend::BNSEND_GetTime32	Source/Bnclient/BnSend	?BNSEND_GetTime32@BnSend@Bnclient@@YGJPAJ@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dc80	0051dcc6	Bnclient::BnSend::BNSEND_HashCDKeyData	Source/Bnclient/BnSend	?BNSEND_HashCDKeyData@BnSend@Bnclient@@YIXPAX0I@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dcd0	0051dd0a	Bnclient::BnSend::BNNEWS_TransformCDKeyCharacter	Source/Bnclient/BnSend	?BNNEWS_TransformCDKeyCharacter@BnSend@Bnclient@@YGXEPAIPAE@Z	sourcemap	sourcemap BnSend.cpp.map
+0051dd10	0051dd20	Bnclient::BnSend::BNSEND_NibbleToHexDigit	Source/Bnclient/BnSend	?BNSEND_NibbleToHexDigit@BnSend@Bnclient@@YAHI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd20	0051dd3b	Bnclient::BnSend::Unreferenced_0051dd20	Source/Bnclient/BnSend	?Unreferenced_0051dd20@BnSend@Bnclient@@YGHD@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd50	0051ddc2	Bnclient::BnSend::BNSEND_CalculateCDKeyChecksum	Source/Bnclient/BnSend	?BNSEND_CalculateCDKeyChecksum@BnSend@Bnclient@@YAXPADPAI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051ddd0	0051df8e	Bnclient::BnSend::BNSEND_DecodeCDKeyString	Source/Bnclient/BnSend	?BNSEND_DecodeCDKeyString@BnSend@Bnclient@@YIHPAI0PAD0@Z	sourcemap	sourcemap BnSend.cpp.map
@@ -6872,6 +6890,7 @@ start	end	name	tu	symbol	method	detail
 00523020	00523057	Bnclient::_net_sid::NET_SID_CLIENT_CalculateAlignedBufferSize	Source/Bnclient/grid	?NET_SID_CLIENT_CalculateAlignedBufferSize@_net_sid@Bnclient@@YIHI@Z	sourcemap	sourcemap grid.cpp.map
 00523060	00523279	Bnclient::_net_sid::NET_SID_CLIENT_EncodeBuffer	Source/Bnclient/grid	?NET_SID_CLIENT_EncodeBuffer@_net_sid@Bnclient@@YIXPAIIHPAD@Z	sourcemap	sourcemap grid.cpp.map
 005232b0	0052334c	Bnclient::_net_sid::NET_SID_CLIENT_DecodeAndValidateBuffer	Source/Bnclient/grid	?NET_SID_CLIENT_DecodeAndValidateBuffer@_net_sid@Bnclient@@YAHPAHI@Z	sourcemap	sourcemap grid.cpp.map
+00523420	00523471	Bnclient::_net_sid::NET_SID_CLIENT_FreeKeyStrings	Source/Bnclient/grid	?NET_SID_CLIENT_FreeKeyStrings@_net_sid@Bnclient@@YAXPAD0@Z	sourcemap	sourcemap grid.cpp.map
 00523480	005234ca	Bnclient::_net_sid::NET_SID_CLIENT_LoadAndDecodeCDKeyFile	Source/Bnclient/grid	?NET_SID_CLIENT_LoadAndDecodeCDKeyFile@_net_sid@Bnclient@@YAPAIPAIPAK@Z	sourcemap	sourcemap grid.cpp.map
 005234d0	005239b9	Bnclient::_net_sid::DecodeAndLoadKeys	Source/Bnclient/grid	?DecodeAndLoadKeys@_net_sid@Bnclient@@YGXXZ	sourcemap	sourcemap grid.cpp.map
 005239c0	005239f3	Bnclient::_net_sid::FreeKeys	Source/Bnclient/grid	?FreeKeys@_net_sid@Bnclient@@YGXXZ	sourcemap	sourcemap grid.cpp.map
@@ -6885,6 +6904,7 @@ start	end	name	tu	symbol	method	detail
 005241c0	005241f6	Bnclient::_net_sid::NET_SID_CLIENT_GetSHAState	Source/Bnclient/grid	?NET_SID_CLIENT_GetSHAState@_net_sid@Bnclient@@YIXHPAI@Z	sourcemap	sourcemap grid.cpp.map
 00524200	00524277	Bnclient::_net_sid::NET_SID_CLIENT_SHA1Compress	Source/Bnclient/grid	?NET_SID_CLIENT_SHA1Compress@_net_sid@Bnclient@@YIXHPAI0@Z	sourcemap	sourcemap grid.cpp.map
 00524280	005242b5	Bnclient::_net_sid::NET_SID_CLIENT_InitSHAContext	Source/Bnclient/grid	?NET_SID_CLIENT_InitSHAContext@_net_sid@Bnclient@@YIXH@Z	sourcemap	sourcemap grid.cpp.map
+005242c0	005242f0	Bnclient::_net_sid::NET_SID_CLIENT_IDEAMul	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAMul@_net_sid@Bnclient@@YIIII@Z	sourcemap	sourcemap grid.cpp.map
 005242f0	00524357	Bnclient::_net_sid::NET_SID_CLIENT_IDEAMultInverse	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAMultInverse@_net_sid@Bnclient@@YIII@Z	sourcemap	sourcemap grid.cpp.map
 00524360	005243dd	Bnclient::_net_sid::NET_SID_CLIENT_IDEAExpandKey	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAExpandKey@_net_sid@Bnclient@@YIXPAG0@Z	sourcemap	sourcemap grid.cpp.map
 005243e0	0052453d	Bnclient::_net_sid::NET_SID_CLIENT_IDEAInvertKey	Source/Bnclient/grid	?NET_SID_CLIENT_IDEAInvertKey@_net_sid@Bnclient@@YIXPAG0@Z	sourcemap	sourcemap grid.cpp.map
@@ -6946,6 +6966,7 @@ start	end	name	tu	symbol	method	detail
 00526e40	00526f20	D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar	Source/D2Lang/Unicode/UNISYS	?STRING_ConvertCharToWchar@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
 00526f20	00526f66	D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize	Source/D2Lang/Unicode/UNISYS	?STRING_CopyCharToWCharWithSetMaxSize@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
 00526f70	00526fa6	D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte	Source/D2Lang/Unicode/UNISYS	?UNICODE_WideToMultiByte@UNISYS@Unicode@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526fb0	00527083	D2Lang::Unicode::UNISYS::UNICODE_GetBidiClass	Source/D2Lang/Unicode/UNISYS	?UNICODE_GetBidiClass@UNISYS@Unicode@D2Lang@@YIHPBG@Z	sourcemap	sourcemap UNISYS.cpp.map
 00527090	00527192	D2Lang::Unicode::UNISYS::UNICODE_CheckTrailingPunctuation	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckTrailingPunctuation@UNISYS@Unicode@D2Lang@@YI_NPADHPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
 005271a0	005272a3	D2Lang::Unicode::UNISYS::UNICODE_CheckLeadingPunctuation	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckLeadingPunctuation@UNISYS@Unicode@D2Lang@@YA_NPADPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
 005272b0	00527651	D2Lang::Unicode::UNISYS::UNICODE_FormatPossessiveName	Source/D2Lang/Unicode/UNISYS	?UNICODE_FormatPossessiveName@UNISYS@Unicode@D2Lang@@YIXPAG00HH@Z	sourcemap	sourcemap UNISYS.cpp.map
@@ -11150,7 +11171,9 @@ start	end	name	tu	symbol	method	detail
 005fee80	005fee89	D2CMP::SRC::SpriteCache::Unreferenced_005fee80	Source/D2CMP/Src/SpriteCache	?Unreferenced_005fee80@SpriteCache@SRC@D2CMP@@YIHPAX@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005fee90	005ff058	D2CMP::SRC::SpriteCache::GFX_AllocSpriteCache	Source/D2CMP/Src/SpriteCache	?GFX_AllocSpriteCache@SpriteCache@SRC@D2CMP@@YIXPAUD2GfxMemoryStrc@@PAUD2PoolManagerStrc@@IP6IXPAX@Z@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff060	005ff0cf	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictOldest	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_EvictOldest@SpriteCache@SRC@D2CMP@@YGXHPAUD2GfxMemoryStrc@@PAUD2SpriteCacheEntryStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
+005ff0d0	005ff0eb	D2CMP::SRC::SpriteCache::SPRITECACHE_AppendToFreeTail	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_AppendToFreeTail@SpriteCache@SRC@D2CMP@@YAXPAUD2GfxMemoryStrc@@PAUD2SpriteCacheEntryStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff0f0	005ff162	D2CMP::SRC::SpriteCache::SPRITECACHE_AddToLRU	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_AddToLRU@SpriteCache@SRC@D2CMP@@YIPAUD2SpriteCacheEntryStrc@@PAUD2GfxMemoryStrc@@H@Z	sourcemap	sourcemap SpriteCache.cpp.map
+005ff170	005ff1a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PopFreeHead	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_PopFreeHead@SpriteCache@SRC@D2CMP@@YAPAUD2SpriteCacheEntryStrc@@PAUD2GfxMemoryStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff1b0	005ff299	D2CMP::SRC::SpriteCache::SPRITECACHE_RemoveFromLRU	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_RemoveFromLRU@SpriteCache@SRC@D2CMP@@YAXPAUD2GfxMemoryStrc@@PAUD2SpriteCacheEntryStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff2a0	005ff300	D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_CountPendingLoads@SpriteCache@SRC@D2CMP@@YGHXZ	sourcemap	sourcemap SpriteCache.cpp.map
 005ff300	005ff383	D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_IsLoadPending@SpriteCache@SRC@D2CMP@@YGHIHH@Z	sourcemap	sourcemap SpriteCache.cpp.map
@@ -11433,7 +11456,10 @@ start	end	name	tu	symbol	method	detail
 00608d60	00608ed2	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithAlpha	Source/D2CMP/Src/FastCmp	?FASTCMP_DecompressRLEWithAlpha@FastCmp@SRC@D2CMP@@YIXPAUDC6Block@@PAEHHHIHH1E@Z	sourcemap	sourcemap FastCmp.cpp.map
 00608ee0	0060901a	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithPaletteConversion	Source/D2CMP/Src/FastCmp	?FASTCMP_DecompressRLEWithPaletteConversion@FastCmp@SRC@D2CMP@@YIIPAUCELLIST@@PAUDC6@@@Z	sourcemap	sourcemap FastCmp.cpp.map
 00609020	006090d1	D2CMP::SRC::LRUCache::LRUCACHE_Init	Source/D2CMP/Src/LRUCache	?LRUCACHE_Init@LRUCache@SRC@D2CMP@@YIXPAUD2LRUCacheStrc@@PAUD2PoolManagerStrc@@IP6IXPAX@ZH@Z	sourcemap	sourcemap LRUCache.cpp.map
+006090e0	006090fb	D2CMP::SRC::LRUCache::LRUCACHE_AppendToLRUTail	Source/D2CMP/Src/LRUCache	?LRUCACHE_AppendToLRUTail@LRUCache@SRC@D2CMP@@YAXPAUD2LRUCacheStrc@@PAUD2LRUCacheNodeStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
+00609100	0060911b	D2CMP::SRC::LRUCache::LRUCACHE_AppendToFreeTail	Source/D2CMP/Src/LRUCache	?LRUCACHE_AppendToFreeTail@LRUCache@SRC@D2CMP@@YAXPAUD2LRUCacheStrc@@PAUD2LRUCacheNodeStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
 00609120	0060914e	D2CMP::SRC::LRUCache::LRUCACHE_PopOldest	Source/D2CMP/Src/LRUCache	?LRUCACHE_PopOldest@LRUCache@SRC@D2CMP@@YAPAUD2LRUCacheNodeStrc@@PAUD2LRUCacheStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
+00609150	0060917e	D2CMP::SRC::LRUCache::LRUCACHE_PopFreeHead	Source/D2CMP/Src/LRUCache	?LRUCACHE_PopFreeHead@LRUCache@SRC@D2CMP@@YAPAUD2LRUCacheNodeStrc@@PAUD2LRUCacheStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
 00609180	006091f7	D2CMP::SRC::LRUCache::LRUCACHE_Unlink	Source/D2CMP/Src/LRUCache	?LRUCACHE_Unlink@LRUCache@SRC@D2CMP@@YAXPAUD2LRUCacheNodeStrc@@PAUD2LRUCacheStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
 00609200	0060924d	D2CMP::SRC::LRUCache::LRUCACHE_ForEach	Source/D2CMP/Src/LRUCache	?LRUCACHE_ForEach@LRUCache@SRC@D2CMP@@YIXPAUD2LRUCacheStrc@@P6IHPAUD2LRUCacheNodeStrc@@I@ZI@Z	sourcemap	sourcemap LRUCache.cpp.map
 00609250	006092cf	D2CMP::SRC::LRUCache::LRUCACHE_AllocEntry	Source/D2CMP/Src/LRUCache	?LRUCACHE_AllocEntry@LRUCache@SRC@D2CMP@@YAPAUD2LRUCacheNodeStrc@@PAUD2LRUCacheStrc@@H@Z	sourcemap	sourcemap LRUCache.cpp.map
@@ -11492,6 +11518,7 @@ start	end	name	tu	symbol	method	detail
 0060b200	0060b280	D2CMP::SRC::Codec::CODEC_ReadBits	Source/D2CMP/Src/Codec	?CODEC_ReadBits@Codec@SRC@D2CMP@@YAIPAUD2CodecBitStateStrc@@H@Z	sourcemap	sourcemap Codec.cpp.map
 0060b280	0060b2af	D2CMP::SRC::Codec::CODEC_ReadBitsWithTransparency	Source/D2CMP/Src/Codec	?CODEC_ReadBitsWithTransparency@Codec@SRC@D2CMP@@YGIIPAUD2CodecBitStateStrc@@HH@Z	sourcemap	sourcemap Codec.cpp.map
 0060b2b0	0060b473	D2CMP::SRC::Codec::CODEC_AdvanceFrameIterator	Source/D2CMP/Src/Codec	?CODEC_AdvanceFrameIterator@Codec@SRC@D2CMP@@YAHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameIterStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
+0060b480	0060b4a5	D2CMP::SRC::Codec::CODEC_BeginFrameIterator	Source/D2CMP/Src/Codec	?CODEC_BeginFrameIterator@Codec@SRC@D2CMP@@YAHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameIterStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b4b0	0060b527	D2CMP::SRC::Codec::CODEC_InitializeFrameIterator	Source/D2CMP/Src/Codec	?CODEC_InitializeFrameIterator@Codec@SRC@D2CMP@@YAXPAUD2CodecFrameBoundsStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b530	0060b5e6	D2CMP::SRC::Codec::CODEC_CalculateFrameBounds	Source/D2CMP/Src/Codec	?CODEC_CalculateFrameBounds@Codec@SRC@D2CMP@@YGXPAIHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameComponentStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	?CODEC_BuildInversePalette@Codec@SRC@D2CMP@@YGXIHPAE0@Z	sourcemap	sourcemap Codec.cpp.map
@@ -14092,6 +14119,9 @@ start	end	name	tu	symbol	method	detail
 006ba420	006ba544	D2Direct3D::d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool	Source/D2Direct3D/Src/d3dTextureCache	?RENDERER_D3D_InitializeTextureCachePool@d3dTextureCache@D2Direct3D@@YIHPAUD3DTextureCacheStrc@@HHHH@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
 006ba550	006ba5b7	D2Direct3D::d3dTextureCache::D3DTEXCACHE_SetPalette	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_SetPalette@d3dTextureCache@D2Direct3D@@YIXPAUD3DTextureCacheStrc@@PAX@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
 006ba5c0	006ba5dd	D2Direct3D::d3dTextureCache::D3DTEXCACHE_InsertNodeAtTail	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_InsertNodeAtTail@d3dTextureCache@D2Direct3D@@YIXPAUD3DTextureCacheNodeStrc@@PAUD3DTextureCacheStrc@@@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
+006ba5e0	006ba5fd	D2Direct3D::d3dTextureCache::D3DTEXCACHE_AppendNodeToFreeTail	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_AppendNodeToFreeTail@d3dTextureCache@D2Direct3D@@YAXPAUD3DTextureCacheStrc@@PAUD3DTextureCacheNodeStrc@@@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
+006ba600	006ba62e	D2Direct3D::d3dTextureCache::D3DTEXCACHE_PopUsedHead	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_PopUsedHead@d3dTextureCache@D2Direct3D@@YAPAUD3DTextureCacheNodeStrc@@PAUD3DTextureCacheStrc@@@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
+006ba630	006ba65e	D2Direct3D::d3dTextureCache::D3DTEXCACHE_PopFreeHeadInline	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_PopFreeHeadInline@d3dTextureCache@D2Direct3D@@YAPAUD3DTextureCacheNodeStrc@@PAUD3DTextureCacheStrc@@@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
 006ba660	006ba6ce	D2Direct3D::d3dTextureCache::D3DTEXCACHE_RemoveNodeByIndex	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_RemoveNodeByIndex@d3dTextureCache@D2Direct3D@@YIPAUD3DTextureCacheNodeStrc@@PAUD3DTextureCacheStrc@@H@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
 006ba6d0	006ba757	D2Direct3D::d3dTextureCache::D3DTEXCACHE_AllocateNodeFromFreeList	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_AllocateNodeFromFreeList@d3dTextureCache@D2Direct3D@@YGHPAUD3DTextureCacheStrc@@@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
 006ba760	006ba7b7	D2Direct3D::d3dTextureCache::D3DTEXCACHE_InvalidateByIndex	Source/D2Direct3D/Src/d3dTextureCache	?D3DTEXCACHE_InvalidateByIndex@d3dTextureCache@D2Direct3D@@YIXPAUD3DTextureCacheStrc@@H@Z	sourcemap	sourcemap d3dTextureCache.cpp.map
@@ -14101,6 +14131,9 @@ start	end	name	tu	symbol	method	detail
 006ba9a0	006baab6	D2Direct3D::d3dSubtileCache::D3DSUBTILE_Initialize	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_Initialize@d3dSubtileCache@D2Direct3D@@YIHPAUD3DSubtileCacheStrc@@HHI@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
 006baac0	006bab27	D2Direct3D::d3dSubtileCache::D3DSUBTILE_SetPalette	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_SetPalette@d3dSubtileCache@D2Direct3D@@YIXPAUD3DSubtileCacheStrc@@PAX@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
 006bab30	006bab4d	D2Direct3D::d3dSubtileCache::D3DSUBTILE_InsertNodeAtTail	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_InsertNodeAtTail@d3dSubtileCache@D2Direct3D@@YIXPAUD3DSubtileCacheNodeStrc@@PAUD3DSubtileCacheStrc@@@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
+006bab50	006bab6d	D2Direct3D::d3dSubtileCache::D3DSUBTILE_AppendNodeToFreeTail	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_AppendNodeToFreeTail@d3dSubtileCache@D2Direct3D@@YAXPAUD3DSubtileCacheStrc@@PAUD3DSubtileCacheNodeStrc@@@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
+006bab70	006bab9e	D2Direct3D::d3dSubtileCache::D3DSUBTILE_PopUsedHead	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_PopUsedHead@d3dSubtileCache@D2Direct3D@@YIPAUD3DSubtileCacheNodeStrc@@PAUD3DSubtileCacheStrc@@@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
+006baba0	006babce	D2Direct3D::d3dSubtileCache::D3DSUBTILE_PopFreeHeadInline	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_PopFreeHeadInline@d3dSubtileCache@D2Direct3D@@YAPAUD3DSubtileCacheNodeStrc@@PAUD3DSubtileCacheStrc@@@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
 006babd0	006bac43	D2Direct3D::d3dSubtileCache::D3DSUBTILE_RemoveNodeByIndex	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_RemoveNodeByIndex@d3dSubtileCache@D2Direct3D@@YIPAUD3DSubtileCacheNodeStrc@@PAUD3DSubtileCacheStrc@@H@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
 006bac50	006bacaf	D2Direct3D::d3dSubtileCache::D3DSUBTILE_AllocateNodeFromFreeList	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_AllocateNodeFromFreeList@d3dSubtileCache@D2Direct3D@@YGHPAUD3DSubtileCacheStrc@@@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
 006bacb0	006bad07	D2Direct3D::d3dSubtileCache::D3DSUBTILE_PromoteNodeToMRU	Source/D2Direct3D/Src/d3dSubtileCache	?D3DSUBTILE_PromoteNodeToMRU@d3dSubtileCache@D2Direct3D@@YIXPAUD3DSubtileCacheStrc@@H@Z	sourcemap	sourcemap d3dSubtileCache.cpp.map
@@ -14111,6 +14144,9 @@ start	end	name	tu	symbol	method	detail
 006bafc0	006bb0e0	D2Direct3D::d3dFloorCache::D3DFLOOR_Initialize	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_Initialize@d3dFloorCache@D2Direct3D@@YIHPAUD3DFloorCacheStrc@@HHI@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bb0e0	006bb147	D2Direct3D::d3dFloorCache::D3DFLOOR_SetPalette	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_SetPalette@d3dFloorCache@D2Direct3D@@YIXPAUD3DFloorCacheStrc@@PAX@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bb150	006bb16d	D2Direct3D::d3dFloorCache::D3DFLOOR_InsertNodeAtTail	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_InsertNodeAtTail@d3dFloorCache@D2Direct3D@@YIXPAUD3DFloorCacheNodeStrc@@PAUD3DFloorCacheStrc@@@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
+006bb170	006bb18d	D2Direct3D::d3dFloorCache::D3DFLOOR_AppendNodeToFreeTail	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_AppendNodeToFreeTail@d3dFloorCache@D2Direct3D@@YAXPAUD3DFloorCacheStrc@@PAUD3DFloorCacheNodeStrc@@@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
+006bb190	006bb1be	D2Direct3D::d3dFloorCache::D3DFLOOR_PopUsedHead	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_PopUsedHead@d3dFloorCache@D2Direct3D@@YIPAUD3DFloorCacheNodeStrc@@PAUD3DFloorCacheStrc@@@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
+006bb1c0	006bb1ee	D2Direct3D::d3dFloorCache::D3DFLOOR_PopFreeHeadInline	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_PopFreeHeadInline@d3dFloorCache@D2Direct3D@@YAPAUD3DFloorCacheNodeStrc@@PAUD3DFloorCacheStrc@@@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bb1f0	006bb263	D2Direct3D::d3dFloorCache::D3DFLOOR_RemoveNodeByIndex	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_RemoveNodeByIndex@d3dFloorCache@D2Direct3D@@YIPAUD3DFloorCacheNodeStrc@@PAUD3DFloorCacheStrc@@H@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bb270	006bb2cf	D2Direct3D::d3dFloorCache::D3DFLOOR_AllocateNodeFromFreeList	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_AllocateNodeFromFreeList@d3dFloorCache@D2Direct3D@@YGHPAUD3DFloorCacheStrc@@@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bb2d0	006bb327	D2Direct3D::d3dFloorCache::D3DFLOOR_PromoteNodeToMRU	Source/D2Direct3D/Src/d3dFloorCache	?D3DFLOOR_PromoteNodeToMRU@d3dFloorCache@D2Direct3D@@YIXPAUD3DFloorCacheStrc@@H@Z	sourcemap	sourcemap d3dFloorCache.cpp.map

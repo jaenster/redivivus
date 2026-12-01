@@ -33,6 +33,22 @@
       ]
     },
     {
+      "name": "CRT_Time64_Thunk",
+      "address": "00401010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401010"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "CRT_Time64_Thunk"
+      ],
+      "usedTypes": [],
+      "paramStorage": []
+    },
+    {
       "name": "FILETOOLS_GetTempPath_UTF8",
       "address": "00401020",
       "lines": [
@@ -215,6 +231,22 @@
           "EAX:4"
         ]
       ]
+    },
+    {
+      "name": "SYSTEM_GetMainThreadId",
+      "address": "00401680",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401680"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "SYSTEM_GetMainThreadId"
+      ],
+      "usedTypes": [],
+      "paramStorage": []
     },
     {
       "name": "ILT_GetCurrentThreadId",

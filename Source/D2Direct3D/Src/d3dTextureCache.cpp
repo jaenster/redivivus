@@ -94,6 +94,58 @@ static void __fastcall D3DTEXCACHE_InsertNodeAtTail(D3DTextureCacheNodeStrc * pN
     pCache->pUsedTail = pNode;
 }
 
+// Appends a node to the tail of the free list. Unreferenced in 1.14d.
+static void D3DTEXCACHE_AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNodeStrc * pNode) {
+    if (!pCache->pFreeHead) {
+      pCache->pFreeHead = pNode;
+    } else {
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+    }
+
+    pCache->pFreeTail = pNode;
+}
+
+// Unlinks and returns the head of the used list, or NULL when it is empty. Unreferenced in 1.14d.
+static D3DTextureCacheNodeStrc * D3DTEXCACHE_PopUsedHead(D3DTextureCacheStrc * pCache) {
+    D3DTextureCacheNodeStrc* pNode = pCache->pUsedHead;
+    if (!pNode) {
+      return nullptr;
+    }
+
+    D3DTextureCacheNodeStrc* pNext = pNode->pNext;
+    pCache->pUsedHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pCache->pUsedTail = nullptr;
+    }
+
+    pNode->pNext = nullptr;
+    pNode->pPrev = nullptr;
+    return pNode;
+}
+
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+static inline D3DTextureCacheNodeStrc* D3DTEXCACHE_PopFreeHeadInline(D3DTextureCacheStrc * pCache) {
+    D3DTextureCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return 0;
+    }
+
+    D3DTextureCacheNodeStrc* pNewFreeHead = pNode->pNext;
+    pCache->pFreeHead = pNewFreeHead;
+    if (pNewFreeHead) {
+      pNewFreeHead->pPrev = 0;
+    } else {
+      pCache->pFreeTail = 0;
+    }
+
+    pNode->pNext = 0;
+    pNode->pPrev = 0;
+    return pNode;
+}
+
 D3DTextureCacheNodeStrc * __fastcall D3DTEXCACHE_RemoveNodeByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
     D3DTextureCacheNodeStrc* pNextNode;
     D3DTextureCacheNodeStrc* pUsedHead = pCache->pUsedHead;
@@ -128,25 +180,6 @@ D3DTextureCacheNodeStrc * __fastcall D3DTEXCACHE_RemoveNodeByIndex(D3DTextureCac
     pTargetNode->pNext = 0;
     pTargetNode->pPrev = 0;
     return pTargetNode;
-}
-
-static inline D3DTextureCacheNodeStrc* D3DTEXCACHE_PopFreeHeadInline(D3DTextureCacheStrc * pCache) {
-    D3DTextureCacheNodeStrc* pNode = pCache->pFreeHead;
-    if (!pNode) {
-      return 0;
-    }
-
-    D3DTextureCacheNodeStrc* pNewFreeHead = pNode->pNext;
-    pCache->pFreeHead = pNewFreeHead;
-    if (pNewFreeHead) {
-      pNewFreeHead->pPrev = 0;
-    } else {
-      pCache->pFreeTail = 0;
-    }
-
-    pNode->pNext = 0;
-    pNode->pPrev = 0;
-    return pNode;
 }
 
 static int __stdcall D3DTEXCACHE_AllocateNodeFromFreeList(D3DTextureCacheStrc * pCache) {
@@ -318,4 +351,7 @@ int32_t __fastcall D3DTEXCACHE_EnsureAvailableNode(D3DTextureCacheStrc * pCache)
     return bAllocated;
 }
 
+static void * keep_006ba630 = (0 ? (D3DTEXCACHE_PopFreeHeadInline(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006ba5e0 = (0 ? (D3DTEXCACHE_AppendNodeToFreeTail(*(D3DTextureCacheStrc * *)0, *(D3DTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006ba600 = (0 ? (D3DTEXCACHE_PopUsedHead(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dTextureCache

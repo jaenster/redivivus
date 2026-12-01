@@ -86,6 +86,58 @@ static void GLFLOOR_AppendNodeToTail(GlFloorCacheStrc * pCache, GlFloorCacheNode
     pCache->pActiveTail = pNode;
 }
 
+// Appends a node to the tail of the free list. Unreferenced in 1.14d.
+static void GLFLOOR_AppendNodeToFreeTail(GlFloorCacheStrc * pCache, GlFloorCacheNodeStrc * pNode) {
+    if (!pCache->pFreeHead) {
+      pCache->pFreeHead = pNode;
+    } else {
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+    }
+
+    pCache->pFreeTail = pNode;
+}
+
+// Unlinks and returns the head of the active list, or NULL when it is empty. Unreferenced in 1.14d.
+static GlFloorCacheNodeStrc * GLFLOOR_PopActiveHead(GlFloorCacheStrc * pCache) {
+    GlFloorCacheNodeStrc* pNode = pCache->pActiveHead;
+    if (!pNode) {
+      return nullptr;
+    }
+
+    GlFloorCacheNodeStrc* pNext = pNode->pNext;
+    pCache->pActiveHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pCache->pActiveTail = nullptr;
+    }
+
+    pNode->pNext = nullptr;
+    pNode->pPrev = nullptr;
+    return pNode;
+}
+
+// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
+static GlFloorCacheNodeStrc * GLFLOOR_PopFreeHead(GlFloorCacheStrc * pCache) {
+    GlFloorCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return nullptr;
+    }
+
+    GlFloorCacheNodeStrc* pNext = pNode->pNext;
+    pCache->pFreeHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pCache->pFreeTail = nullptr;
+    }
+
+    pNode->pNext = nullptr;
+    pNode->pPrev = nullptr;
+    return pNode;
+}
+
 // Removes a floor cache node from the active LRU list by index. Returns pointer to removed node.
 GlFloorCacheNodeStrc * __fastcall GLFLOOR_RemoveNodeByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
     GlFloorCacheNodeStrc* pActiveHead = pCache->pActiveHead;
@@ -303,4 +355,7 @@ short __fastcall GLFLOOR_EnsureCapacity(GlFloorCacheStrc * pCache) {
     return (short int)nNodeIndex;
 }
 
+static void * keep_0050f4f0 = (0 ? (GLFLOOR_AppendNodeToFreeTail(*(GlFloorCacheStrc * *)0, *(GlFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050f510 = (0 ? (GLFLOOR_PopActiveHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050f540 = (0 ? (GLFLOOR_PopFreeHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glFloorCache

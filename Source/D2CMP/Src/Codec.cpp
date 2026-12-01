@@ -229,6 +229,18 @@ static BOOL CODEC_AdvanceFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2
     return 0;
 }
 
+// Starts a walk over the frame's blocks: clears the iterator and steps to the first block. Returns 0 when the
+// frame has no components. Unreferenced in 1.14d.
+static BOOL CODEC_BeginFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
+    if (!pFrameBounds->nFrameCount) {
+      return 0;
+    }
+
+    memset(pIterState, 0, sizeof(*pIterState));
+    pIterState->nFrameIndex = -1;
+    return CODEC_AdvanceFrameIterator(pFrameBounds, pIterState);
+}
+
 static void CODEC_InitializeFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds) {
     D2CodecFrameIterStrc iterState;
     int nStride = pFrameBounds->nWidth + 3;
@@ -1253,6 +1265,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
     return pOutBuffer;
 }
 
+static void * keep_0060b480 = (0 ? (CODEC_BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (CODEC_ReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(uint8_t * *)0, *(const uint8_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 

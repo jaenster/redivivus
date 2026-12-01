@@ -111,6 +111,73 @@
       ]
     },
     {
+      "name": "D3DTEXCACHE_AppendNodeToFreeTail",
+      "address": "006ba5e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ba5e0"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dTextureCache",
+      "calledFunctions": [
+        "D3DTEXCACHE_AppendNodeToFreeTail"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EAX:4"
+        ],
+        [
+          "pNode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "D3DTEXCACHE_PopUsedHead",
+      "address": "006ba600",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ba600"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dTextureCache",
+      "calledFunctions": [
+        "D3DTEXCACHE_PopUsedHead"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "D3DTEXCACHE_PopFreeHeadInline",
+      "address": "006ba630",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ba630"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dTextureCache",
+      "calledFunctions": [
+        "D3DTEXCACHE_PopFreeHeadInline"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "D3DTEXCACHE_RemoveNodeByIndex",
       "address": "006ba660",
       "lines": [

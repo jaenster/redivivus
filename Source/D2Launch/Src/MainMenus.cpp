@@ -5371,6 +5371,18 @@ int __stdcall MAINMENU_ValidateCharacterName(::D2WinEditBox * pEditBox, int nTex
     return 0;
 }
 
+// Counts the '-' and '_' separators in the first nLength characters of a character name. Unreferenced in 1.14d.
+static int32_t MAINMENU_CountNameSeparators(const char * szName, int32_t nLength) {
+    int32_t nCount = 0;
+    for (int32_t i = 0; i < nLength; i++) {
+      if (szName[i] == '-' || szName[i] == '_') {
+        nCount++;
+      }
+    }
+
+    return nCount;
+}
+
 // Validates complete character name and shows/hides submit button. Retrieves name from gpaCharNameBuffers text input, checks: length 2-15, no leading/trailing '-' or '_', at most 1 special char ('-' or '_') total. Sets bCharacterCreationInProgress control visibility based on validation result (1=valid, 0=invalid).
 // 1.14d mac: 002c77c8
 void __stdcall MAINMENU_ValidateCharacterNameCallback() {
@@ -5926,6 +5938,31 @@ BOOL __stdcall MAINMENU_InitCreditsScreen(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpMainMenuCreditsLineTextBox, 0x14);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpMainMenuCreditsPairLeftTextBox, 0x14);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpMainMenuCreditsPairRightTextBox, 0x14);
+    return 1;
+}
+
+// The cinematics level unlocked by the "Aux Battle.net" version flags. Unreferenced in 1.14d.
+static uint8_t MAINMENU_GetCinematicsLevel(uint8_t nFlags) {
+    if (nFlags & 1) {
+      return 7;
+    }
+    if (nFlags & 0x80) {
+      return 6;
+    }
+    if (nFlags & 0x10) {
+      return 5;
+    }
+    if (nFlags & 8) {
+      return 4;
+    }
+    if (nFlags & 0x40) {
+      return 3;
+    }
+
+    if (nFlags & 4) {
+      return 2;
+    }
+
     return 1;
 }
 
@@ -9721,6 +9758,8 @@ int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
     return 1;
 }
 
+static void * keep_00430600 = (0 ? (MAINMENU_CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004313a0 = (0 ? (MAINMENU_GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (MAINMENU_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00437a00 = (0 ? (MAINMENU_GetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
 

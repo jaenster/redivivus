@@ -174,6 +174,7 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "BNSEND_GetTime32": EngineFunction<(this: void, pTime: P<T, "__time32_t"> | undefined) => number>;
     readonly "BNSEND_HashCDKeyByType": EngineFunction<(this: void, pOutHash: P<T, "D2CDKeyHashStrc"> | undefined, nToken: number, nCDKeyType: number) => void>;
     readonly "BNSEND_HashCDKeyData": EngineFunction<(this: void, pOutHash: P<T, "void"> | undefined, pTokenData: P<T, "void"> | undefined, nDataLength: number) => void>;
+    readonly "BNSEND_NibbleToHexDigit": EngineFunction<(this: void, nValue: number) => number>;
     readonly "BNSEND_PrepareCDKeyHash": EngineFunction<(this: void, pOutHash: P<T, "D2CDKeyHashStrc"> | undefined, szCDKey: P<T, "char"> | undefined, nToken: number, nServerToken: number) => number>;
     readonly "BNSEND_SendRawBytes": EngineFunction<(this: void, pBytes: P<T, "void"> | undefined, nSize: number) => number>;
     readonly "BNSEND_SendString": EngineFunction<(this: void, szString: P<T, "char"> | undefined) => number>;
@@ -360,6 +361,7 @@ export interface NS_Bnclient__net_sid<T extends Tier> {
     readonly "NET_SID_CLIENT_EncodeCDKeyHash": EngineFunction<(this: void, pThis: P<T, "char"> | undefined, nSeed: number) => void>;
     readonly "NET_SID_CLIENT_ExpandCdKeyToBase5": EngineFunction<(this: void, pCdKeyString: P<T, "char"> | undefined, pOutBase5: P<T, "uint8_t"> | undefined) => void>;
     readonly "NET_SID_CLIENT_ExtractCDKeyNibble": EngineFunction<(this: void, pCdKeyData: P<T, "uint32_t"> | undefined, nNibbleIndex: number) => number>;
+    readonly "NET_SID_CLIENT_FreeKeyStrings": EngineFunction<(this: void, szFirstKey: P<T, "char"> | undefined, szSecondKey: P<T, "char"> | undefined) => void>;
     readonly "NET_SID_CLIENT_FreeSRP": EngineFunction<(this: void) => void>;
     readonly "NET_SID_CLIENT_GenerateRandomString": EngineFunction<(this: void, szOutBuf: P<T, "char"> | undefined, nLength: number) => void>;
     readonly "NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr": EngineFunction<(this: void) => P<T, "void"> | undefined>;
@@ -376,6 +378,7 @@ export interface NS_Bnclient__net_sid<T extends Tier> {
     readonly "NET_SID_CLIENT_IDEACrypt": EngineFunction<(this: void, pPlaintext: P<T, "uint16_t"> | undefined, pCiphertext: P<T, "short"> | undefined, pSubkeys: P<T, "uint16_t"> | undefined) => void>;
     readonly "NET_SID_CLIENT_IDEAExpandKey": EngineFunction<(this: void, pUserKey: P<T, "uint16_t"> | undefined, pExpandedSubkeys: P<T, "uint16_t"> | undefined) => void>;
     readonly "NET_SID_CLIENT_IDEAInvertKey": EngineFunction<(this: void, pEncryptKey: P<T, "uint16_t"> | undefined, pDecryptKey: P<T, "uint16_t"> | undefined) => void>;
+    readonly "NET_SID_CLIENT_IDEAMul": EngineFunction<(this: void, nA: number, nB: number) => number>;
     readonly "NET_SID_CLIENT_IDEAMultInverse": EngineFunction<(this: void, x: number) => number>;
     readonly "NET_SID_CLIENT_IncomingPacketHandler": EngineFunction<(this: void, nPacketId: number, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_SID_CLIENT_IncomingReturn": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
@@ -639,6 +642,7 @@ export interface NS_D2CMP_SRC_CelDataHash<T extends Tier> {
 }
 export interface NS_D2CMP_SRC_Codec<T extends Tier> {
     readonly "CODEC_AdvanceFrameIterator": EngineFunction<(this: void, pFrameBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, pIterState: P<T, "D2CodecFrameIterStrc"> | undefined) => number>;
+    readonly "CODEC_BeginFrameIterator": EngineFunction<(this: void, pFrameBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, pIterState: P<T, "D2CodecFrameIterStrc"> | undefined) => number>;
     readonly "CODEC_BuildInversePalette": EngineFunction<(this: void, pInversePalette: P<T, "uint8_t"> | undefined, pUsedFlags: P<T, "uint8_t"> | undefined, pPaletteData: P<T, "uint8_t"> | undefined) => void>;
     readonly "CODEC_BuildInversePaletteFromBitmask": EngineFunction<(this: void, pInversePalette: P<T, "uint8_t"> | undefined, pUsedColourBits: P<T, "uint32_t"> | undefined, pPaletteData: P<T, "uint8_t"> | undefined) => void>;
     readonly "CODEC_CalculateFrameBounds": EngineFunction<(this: void, pFrameData: P<T, "uint32_t"> | undefined, pFrameArray: P<T, "D2CodecFrameComponentStrc"> | undefined, pOutBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, nMaxXAccum: number) => void>;
@@ -698,12 +702,15 @@ export interface NS_D2CMP_SRC_GfxHash<T extends Tier> {
 }
 export interface NS_D2CMP_SRC_LRUCache<T extends Tier> {
     readonly "LRUCACHE_AllocEntry": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, nEntrySize: number) => P<T, "D2LRUCacheNodeStrc"> | undefined>;
+    readonly "LRUCACHE_AppendToFreeTail": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
+    readonly "LRUCACHE_AppendToLRUTail": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
     readonly "LRUCACHE_ForEach": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pfnCallback: P<T, "fpLRUCacheForEachFn"> | undefined, dwCallbackData: number) => void>;
     readonly "LRUCACHE_FreeAll": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined) => void>;
     readonly "LRUCACHE_FreeEntry": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
     readonly "LRUCACHE_GetOrAlloc": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, nEntrySize: number, pUserData: P<T, "void"> | undefined) => P<T, "D2LRUCacheNodeStrc"> | undefined>;
     readonly "LRUCACHE_Init": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, dwBufSize: number, pfnFreeEntry: P<T, "pfnLruFreeEntry"> | undefined, nMaxCount: number) => void>;
     readonly "LRUCACHE_MoveToFront": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
+    readonly "LRUCACHE_PopFreeHead": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined) => P<T, "D2LRUCacheNodeStrc"> | undefined>;
     readonly "LRUCACHE_PopOldest": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined) => P<T, "D2LRUCacheNodeStrc"> | undefined>;
     readonly "LRUCACHE_Unlink": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
 }
@@ -723,6 +730,7 @@ export interface NS_D2CMP_SRC_SpriteCache<T extends Tier> {
     readonly "SPRITECACHE_AllocEntry": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, dwFlags: number, dwReserved: number) => number>;
     readonly "SPRITECACHE_AllocEntry2": EngineFunction<(this: void, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined, nSize: number, pInitData: P<T, "void"> | undefined, bPriority: number) => P<T, "void"> | undefined>;
     readonly "SPRITECACHE_AllocateMemory": EngineFunction<(this: void, pCache: P<T, "D2GfxMemoryStrc"> | undefined, pEntry: P<T, "D2SpriteCacheEntryStrc"> | undefined) => void>;
+    readonly "SPRITECACHE_AppendToFreeTail": EngineFunction<(this: void, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined, pEntry: P<T, "D2SpriteCacheEntryStrc"> | undefined) => void>;
     readonly "SPRITECACHE_BuildPath": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, bUseDcc: number, szText2: P<T, "char"> | undefined, vaArgs: P<T, "va_list"> | undefined) => void>;
     readonly "SPRITECACHE_CancelPendingLoads": EngineFunction<(this: void) => void>;
     readonly "SPRITECACHE_CountPendingLoads": EngineFunction<(this: void) => number>;
@@ -750,6 +758,7 @@ export interface NS_D2CMP_SRC_SpriteCache<T extends Tier> {
     readonly "SPRITECACHE_LoadFromFile": EngineFunction<(this: void, szFilename: P<T, "char"> | undefined) => number>;
     readonly "SPRITECACHE_LoadSpriteWithConversion": EngineFunction<(this: void, pCelEntry: P<T, "D2CelFileCacheEntryStrc"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined, nFrameGroupIndex: number, nFrameStep: number, szText: P<T, "char"> | undefined, bLoadAsCel: number, szText2: P<T, "LPSTR"> | undefined) => void>;
     readonly "SPRITECACHE_Lock": EngineFunction<(this: void) => void>;
+    readonly "SPRITECACHE_PopFreeHead": EngineFunction<(this: void, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined) => P<T, "D2SpriteCacheEntryStrc"> | undefined>;
     readonly "SPRITECACHE_PrecacheSpriteSync": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => number>;
     readonly "SPRITECACHE_Query": EngineFunction<(this: void, nSize: number, bPriority: number, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined) => P<T, "D2SpriteCacheEntryStrc"> | undefined>;
     readonly "SPRITECACHE_ReleaseHashEntry": EngineFunction<(this: void, pHashEntry: P<T, "D2GfxHashEntryStrc"> | undefined) => void>;
@@ -8122,12 +8131,15 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
 }
 export interface NS_D2Direct3D_d3dFloorCache<T extends Tier> {
     readonly "D3DFLOOR_AllocateNodeFromFreeList": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined) => number>;
+    readonly "D3DFLOOR_AppendNodeToFreeTail": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, pNode: P<T, "D3DFloorCacheNodeStrc"> | undefined) => void>;
     readonly "D3DFLOOR_EnsureAvailableNode": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined) => number>;
     readonly "D3DFLOOR_EvictLRU": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined) => void>;
     readonly "D3DFLOOR_Free": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, bInvalidateAll: number) => void>;
     readonly "D3DFLOOR_Initialize": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, nBaseMemoryUsed: number, nAvailableMemory: number, dwTextureSize: number) => number>;
     readonly "D3DFLOOR_InsertNodeAtTail": EngineFunction<(this: void, pNode: P<T, "D3DFloorCacheNodeStrc"> | undefined, pCache: P<T, "D3DFloorCacheStrc"> | undefined) => void>;
     readonly "D3DFLOOR_InvalidateByIndex": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, nTileIndex: number) => void>;
+    readonly "D3DFLOOR_PopFreeHeadInline": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined) => P<T, "D3DFloorCacheNodeStrc"> | undefined>;
+    readonly "D3DFLOOR_PopUsedHead": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined) => P<T, "D3DFloorCacheNodeStrc"> | undefined>;
     readonly "D3DFLOOR_PromoteNodeToMRU": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, nIndex: number) => void>;
     readonly "D3DFLOOR_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, nIndex: number) => P<T, "D3DFloorCacheNodeStrc"> | undefined>;
     readonly "D3DFLOOR_SetPalette": EngineFunction<(this: void, pCache: P<T, "D3DFloorCacheStrc"> | undefined, pPalette: P<T, "void"> | undefined) => void>;
@@ -8143,22 +8155,28 @@ export interface NS_D2Direct3D_d3dFloorCache<T extends Tier> {
 }
 export interface NS_D2Direct3D_d3dSubtileCache<T extends Tier> {
     readonly "D3DSUBTILE_AllocateNodeFromFreeList": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined) => number>;
+    readonly "D3DSUBTILE_AppendNodeToFreeTail": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, pNode: P<T, "D3DSubtileCacheNodeStrc"> | undefined) => void>;
     readonly "D3DSUBTILE_EnsureAvailableNode": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined) => number>;
     readonly "D3DSUBTILE_Free": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, bInvalidateAll: number) => void>;
     readonly "D3DSUBTILE_Initialize": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, nBaseMemoryUsed: number, nAvailableMemory: number, dwTextureSize: number) => number>;
     readonly "D3DSUBTILE_InsertNodeAtTail": EngineFunction<(this: void, pNode: P<T, "D3DSubtileCacheNodeStrc"> | undefined, pCache: P<T, "D3DSubtileCacheStrc"> | undefined) => void>;
     readonly "D3DSUBTILE_InvalidateByIndex": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, nTileIndex: number) => void>;
+    readonly "D3DSUBTILE_PopFreeHeadInline": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined) => P<T, "D3DSubtileCacheNodeStrc"> | undefined>;
+    readonly "D3DSUBTILE_PopUsedHead": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined) => P<T, "D3DSubtileCacheNodeStrc"> | undefined>;
     readonly "D3DSUBTILE_PromoteNodeToMRU": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, nIndex: number) => void>;
     readonly "D3DSUBTILE_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, nIndex: number) => P<T, "D3DSubtileCacheNodeStrc"> | undefined>;
     readonly "D3DSUBTILE_SetPalette": EngineFunction<(this: void, pCache: P<T, "D3DSubtileCacheStrc"> | undefined, pPalette: P<T, "void"> | undefined) => void>;
 }
 export interface NS_D2Direct3D_d3dTextureCache<T extends Tier> {
     readonly "D3DTEXCACHE_AllocateNodeFromFreeList": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined) => number>;
+    readonly "D3DTEXCACHE_AppendNodeToFreeTail": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined, pNode: P<T, "D3DTextureCacheNodeStrc"> | undefined) => void>;
     readonly "D3DTEXCACHE_EnsureAvailableNode": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined) => number>;
     readonly "D3DTEXCACHE_Free": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined, bInvalidateAll: number) => void>;
     readonly "D3DTEXCACHE_InsertNodeAtTail": EngineFunction<(this: void, pNode: P<T, "D3DTextureCacheNodeStrc"> | undefined, pCache: P<T, "D3DTextureCacheStrc"> | undefined) => void>;
     readonly "D3DTEXCACHE_InvalidateByIndex": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined, nIndex: number) => void>;
     readonly "D3DTEXCACHE_InvalidateByTilePtr": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined) => void>;
+    readonly "D3DTEXCACHE_PopFreeHeadInline": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined) => P<T, "D3DTextureCacheNodeStrc"> | undefined>;
+    readonly "D3DTEXCACHE_PopUsedHead": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined) => P<T, "D3DTextureCacheNodeStrc"> | undefined>;
     readonly "D3DTEXCACHE_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined, nIndex: number) => P<T, "D3DTextureCacheNodeStrc"> | undefined>;
     readonly "D3DTEXCACHE_SetPalette": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined, pPalette: P<T, "void"> | undefined) => void>;
     readonly "RENDERER_D3D_InitializeTextureCachePool": EngineFunction<(this: void, pCache: P<T, "D3DTextureCacheStrc"> | undefined, nBaseMemoryUsed: number, nAvailableMemory: number, nTextureWidth: number, nTextureHeight: number) => number>;
@@ -12780,6 +12798,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_IsPerspectiveMode": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_LoadLibrarySymbols": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_LoadLibrarySymbols_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
+    readonly "RENDERER_GLIDE_RoundUpToTextureSize": EngineFunction<(this: void, nSize: number) => number>;
     readonly "RENDERER_GLIDE_ScalePaletteValue": EngineFunction<(this: void, nPaletteIndex: number) => number>;
     readonly "RENDERER_GLIDE_SetAlphaBlendMode": EngineFunction<(this: void, nAlphaBlendMode: number) => void>;
     readonly "RENDERER_GLIDE_SetColorCombine": EngineFunction<(this: void, nCombineMode: number) => void>;
@@ -12814,33 +12833,42 @@ export interface NS_D2Glide_glBlocks<T extends Tier> {
 }
 export interface NS_D2Glide_glFloorCache<T extends Tier> {
     readonly "GLFLOOR_AllocateNode": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined) => number>;
+    readonly "GLFLOOR_AppendNodeToFreeTail": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined, pNode: P<T, "GlFloorCacheNodeStrc"> | undefined) => void>;
     readonly "GLFLOOR_AppendNodeToTail": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined, pNode: P<T, "GlFloorCacheNodeStrc"> | undefined) => void>;
     readonly "GLFLOOR_Destroy": EngineFunction<(this: void, pCacheData: P<T, "GlFloorCacheStrc"> | undefined, pCache: P<T, "GlFloorCacheStrc"> | undefined) => void>;
     readonly "GLFLOOR_EnsureCapacity": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined) => number>;
     readonly "GLFLOOR_EvictLRU": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined) => void>;
     readonly "GLFLOOR_Initialize": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined, nVramStart: number, nVramEnd: number, dwFloorSize: number) => number>;
     readonly "GLFLOOR_InvalidateByIndex": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined, nNodeIndex: number) => void>;
+    readonly "GLFLOOR_PopActiveHead": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined) => P<T, "GlFloorCacheNodeStrc"> | undefined>;
+    readonly "GLFLOOR_PopFreeHead": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined) => P<T, "GlFloorCacheNodeStrc"> | undefined>;
     readonly "GLFLOOR_PromoteNodeToMRU": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined, nNodeIndex1Based: number) => void>;
     readonly "GLFLOOR_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "GlFloorCacheStrc"> | undefined, nNodeIndex: number) => P<T, "GlFloorCacheNodeStrc"> | undefined>;
 }
 export interface NS_D2Glide_glSubtileCache<T extends Tier> {
     readonly "GLSUBTILE_AllocateNode": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined) => number>;
+    readonly "GLSUBTILE_AppendNodeToFreeTail": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined, pNode: P<T, "GlSubtileCacheNodeStrc"> | undefined) => void>;
     readonly "GLSUBTILE_AppendNodeToTail": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined, pNode: P<T, "GlSubtileCacheNodeStrc"> | undefined) => void>;
     readonly "GLSUBTILE_Destroy": EngineFunction<(this: void, pCacheData: P<T, "GlSubtileCacheStrc"> | undefined, pCache: number) => void>;
     readonly "GLSUBTILE_EnsureCapacity": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined) => number>;
+    readonly "GLSUBTILE_EvictLRUInline": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined) => void>;
     readonly "GLSUBTILE_Initialize": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined, nVramStart: number, nVramEnd: number, dwSubtileSize: number) => number>;
     readonly "GLSUBTILE_InvalidateByIndex": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined, nNodeIndex: number) => void>;
+    readonly "GLSUBTILE_PopFreeHead": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined) => P<T, "GlSubtileCacheNodeStrc"> | undefined>;
     readonly "GLSUBTILE_PromoteNodeToMRU": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined, nNodeIndex1Based: number) => void>;
     readonly "GLSUBTILE_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "GlSubtileCacheStrc"> | undefined, nNodeIndex: number) => P<T, "GlSubtileCacheNodeStrc"> | undefined>;
     readonly "GLSUBTILE_RemoveNodeFromHead": EngineFunction<(this: void, dwParam: P<T, "GlSubtileCacheNodeStrc"> | undefined, pCache: P<T, "GlSubtileCacheStrc"> | undefined) => P<T, "GlSubtileCacheNodeStrc"> | undefined>;
 }
 export interface NS_D2Glide_glTextureCache<T extends Tier> {
     readonly "GLTEXCACHE_AllocateNode": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined) => number>;
+    readonly "GLTEXCACHE_AppendNodeToFreeTail": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined, pNode: P<T, "GlTextureCacheNodeStrc"> | undefined) => void>;
     readonly "GLTEXCACHE_AppendNodeToTail": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined, pNode: P<T, "GlTextureCacheNodeStrc"> | undefined) => void>;
     readonly "GLTEXCACHE_Destroy": EngineFunction<(this: void, pCacheData: P<T, "GlTextureCacheStrc"> | undefined, pCache: P<T, "GlTextureCacheStrc"> | undefined) => void>;
     readonly "GLTEXCACHE_EnsureCapacity": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined) => number>;
     readonly "GLTEXCACHE_EvictLRU": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined) => void>;
     readonly "GLTEXCACHE_Initialize": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined, nVramStart: number, nVramEnd: number, dwTextureSize: number) => number>;
+    readonly "GLTEXCACHE_PopActiveHead": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined) => P<T, "GlTextureCacheNodeStrc"> | undefined>;
+    readonly "GLTEXCACHE_PopFreeHead": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined) => P<T, "GlTextureCacheNodeStrc"> | undefined>;
     readonly "GLTEXCACHE_PromoteNodeToMRU": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined, nNodeIndex1Based: number) => void>;
     readonly "GLTEXCACHE_RemoveNodeByIndex": EngineFunction<(this: void, pCache: P<T, "GlTextureCacheStrc"> | undefined, nNodeIndex: number) => P<T, "GlTextureCacheNodeStrc"> | undefined>;
 }
@@ -12981,6 +13009,7 @@ export interface NS_D2Lang_Unicode_UNISYS<T extends Tier> {
     readonly "UNICODE_FormatWideString": RefusedFunction;
     readonly "UNICODE_FreeBuffer": EngineFunction<(this: void, pBuffer: P<T, "void"> | undefined) => void>;
     readonly "UNICODE_FreeKamapTables": EngineFunction<(this: void) => void>;
+    readonly "UNICODE_GetBidiClass": EngineFunction<(this: void, pChar: P<T, "uint16_t"> | undefined) => number>;
     readonly "UNICODE_GetMultiByteLength": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
     readonly "UNICODE_GetWideCharCount": EngineFunction<(this: void, szText: P<T, "char"> | undefined, szSourceFile: number) => number>;
     readonly "UNICODE_IsControlChar": EngineFunction<(this: void, byChar: number) => number>;
@@ -13036,6 +13065,7 @@ export interface NS_D2Launch_CharSel<T extends Tier> {
     readonly "CHARSEL_ParseRealmCharList": EngineFunction<(this: void, szRealmName: P<T, "char"> | undefined, szText: P<T, "char"> | undefined, bShouldCache: number) => void>;
     readonly "CHARSEL_RequestRealmCharList": EngineFunction<(this: void, szRealmName: P<T, "char"> | undefined) => void>;
     readonly "CHARSEL_ResetCharListUI": EngineFunction<(this: void) => void>;
+    readonly "CHARSEL_ResetRealmRowColors": EngineFunction<(this: void) => void>;
     readonly "CHARSEL_ScrollCharList": EngineFunction<(this: void, nScrollDelta: number) => void>;
     readonly "CHARSEL_SelectRealmInDropdown": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
     readonly "CHARSEL_SetStatusMessage": EngineFunction<(this: void, nStatusCode: number) => void>;
@@ -13141,6 +13171,7 @@ export interface NS_D2Launch_MainMenus<T extends Tier> {
     readonly "MAINMENU_CloseAndLaunchCharSelect": EngineFunction<(this: void) => void>;
     readonly "MAINMENU_CompareRealmNames": EngineFunction<(this: void, pRealmA: P<T, "LPCVOID"> | undefined, pRealmB: P<T, "LPCVOID"> | undefined) => number>;
     readonly "MAINMENU_ConnectToRealm": EngineFunction<(this: void, pszRealmName: P<T, "uint8_t"> | undefined, bSilent: number) => number>;
+    readonly "MAINMENU_CountNameSeparators": EngineFunction<(this: void, szName: P<T, "char"> | undefined, nLength: number) => number>;
     readonly "MAINMENU_CreateGameServerThreadPump": EngineFunction<(this: void, nFrameIndex: number) => number>;
     readonly "MAINMENU_CreateMessageBox": EngineFunction<(this: void, wszText1: P<T, "uint16_t"> | undefined, wszText2: P<T, "uint16_t"> | undefined, nButton1LabelId: number, nButton2LabelId: number, pfnOnPress1: P<T, "OnPress"> | undefined, pfnOnPress2: P<T, "OnPress"> | undefined, bEnableHotkeys: number, bSingleButtonEscape: number) => void>;
     readonly "MAINMENU_DeleteCharacterOnRealm": EngineFunction<(this: void, pCharSel: P<T, "D2CharSelStrc"> | undefined, pszRealm: P<T, "uint8_t"> | undefined) => number>;
@@ -13153,6 +13184,7 @@ export interface NS_D2Launch_MainMenus<T extends Tier> {
     readonly "MAINMENU_EnterEmailCleanup": EngineFunction<(this: void) => void>;
     readonly "MAINMENU_FilterNewlineKey": EngineFunction<(this: void, wChar: number) => number>;
     readonly "MAINMENU_FreeRealmList": EngineFunction<(this: void) => number>;
+    readonly "MAINMENU_GetCinematicsLevel": EngineFunction<(this: void, nFlags: number) => number>;
     readonly "MAINMENU_GetFlagBits8To12": EngineFunction<(this: void, dwFlags: number) => number>;
     readonly "MAINMENU_GetGlobalValue2": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetLocalizedFilePath": EngineFunction<(this: void, szOutPath: P<T, "char"> | undefined, szPathFormat: P<T, "char"> | undefined, szResolution: P<T, "char"> | undefined) => void>;
@@ -13555,6 +13587,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
 export interface NS_D2Multi_ComCallback<T extends Tier> {
     readonly "CHATDLG_OpenChatCommandsDialogRestoreFocus2": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "COMCALLBACK_AddChannelUser": EngineFunction<(this: void, dwStatusFlags: number, dwCbArg2: number, pszUsername: P<T, "uint32_t"> | undefined, pCharData: P<T, "uint32_t"> | undefined) => number>;
+    readonly "COMCALLBACK_AddChannelUserEntry": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, pCharData: P<T, "uint32_t"> | undefined, dwStatusFlags: number) => P<T, "D2ChannelUserStrc"> | undefined>;
     readonly "COMCALLBACK_AddOrUpdateChannelUser": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, pbRawData: P<T, "uint8_t"> | undefined) => void>;
     readonly "COMCALLBACK_AddUserToChannelList": EngineFunction<(this: void, pChannelUser: P<T, "D2ChannelUserStrc"> | undefined, nStatusFlags: number, szUsername: P<T, "char"> | undefined, pbRawData: P<T, "uint8_t"> | undefined) => void>;
     readonly "COMCALLBACK_AppendChatWithColor": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, nColor: number, szMessage: P<T, "char"> | undefined, nParam: number) => void>;
@@ -15113,6 +15146,7 @@ export interface NS_Game_Main<T extends Tier> {
     readonly "INI_ParseCommandLineArg": EngineFunction<(this: void, pbArgName: P<T, "uint8_t"> | undefined, szCmdLine: P<T, "char"> | undefined, pOutValue: P<T, "char"> | undefined) => number>;
     readonly "INI_StripDelimiters": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
     readonly "LIB_LoadAdvapi32": EngineFunction<(this: void) => number>;
+    readonly "MISC_GetD2IniPath": EngineFunction<(this: void, szIniPath: P<T, "char"> | undefined) => void>;
     readonly "MISC_GetValueFromD2Ini": EngineFunction<(this: void, pD2IniData: P<T, "D2IniConfigStrc"> | undefined) => void>;
     readonly "MISC_InitD2IniAndIgnorelist": EngineFunction<(this: void, D2IniData: P<T, "D2IniConfigStrc"> | undefined, szCommandLine: P<T, "char"> | undefined) => void>;
     readonly "MISC_OperatorNewShim": EngineFunction<(this: void, nSize: number) => P<T, "void"> | undefined>;

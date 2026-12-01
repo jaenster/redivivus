@@ -108,6 +108,73 @@
       ]
     },
     {
+      "name": "D3DFLOOR_AppendNodeToFreeTail",
+      "address": "006bb170",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bb170"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "D3DFLOOR_AppendNodeToFreeTail"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EAX:4"
+        ],
+        [
+          "pNode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "D3DFLOOR_PopUsedHead",
+      "address": "006bb190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bb190"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "D3DFLOOR_PopUsedHead"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "D3DFLOOR_PopFreeHeadInline",
+      "address": "006bb1c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bb1c0"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "D3DFLOOR_PopFreeHeadInline"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "D3DFLOOR_RemoveNodeByIndex",
       "address": "006bb1f0",
       "lines": [

@@ -108,6 +108,73 @@
       ]
     },
     {
+      "name": "D3DSUBTILE_AppendNodeToFreeTail",
+      "address": "006bab50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bab50"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dSubtileCache",
+      "calledFunctions": [
+        "D3DSUBTILE_AppendNodeToFreeTail"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EAX:4"
+        ],
+        [
+          "pNode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "D3DSUBTILE_PopUsedHead",
+      "address": "006bab70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bab70"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dSubtileCache",
+      "calledFunctions": [
+        "D3DSUBTILE_PopUsedHead"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "D3DSUBTILE_PopFreeHeadInline",
+      "address": "006baba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006baba0"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dSubtileCache",
+      "calledFunctions": [
+        "D3DSUBTILE_PopFreeHeadInline"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pCache",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "D3DSUBTILE_RemoveNodeByIndex",
       "address": "006babd0",
       "lines": [

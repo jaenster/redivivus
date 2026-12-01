@@ -4,145 +4,145 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14375 = &SStrChr; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14376 = &SStrChrR; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14377 = &SSTR_FindChar; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14378 = &SStrCmp; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14379 = &SStrCmpI; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14380 = &SStrCopy; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14381 = &SStrLen; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14382 = &SStrPack; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14383 = &SSTR_ISStrVPrintf; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14385 = &SStrVPrintf; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14386 = &SStrToInt; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14387 = &SStrToUnsigned; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14388 = &SStrTokenize; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14389 = &SStrHash; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14390 = &SStrHash64; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14391 = &SSTR_bjhash; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14392 = &SStrHashHT; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14393 = &SStrUpper; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14394 = &SStrLower; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14395 = &_Pow_int; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14396 = &SSTR_PowDoubleInt; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14397 = &SSTR_InitializeFloatDigits; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14398 = &SStrDup; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14399 = &SStrInitialize; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14400 = &SStrToInt64; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14401 = &SSTR_EnsureInitialized; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14402 = &SStrToDouble; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14403 = &SStrToFloat; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14404 = &UTF16_CalculateUTF8Length; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14405 = &SUniConvertUTF16to8; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14406 = &UTF8_CalculateUTF16Length; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14407 = &UTF8_ToUTF16; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14408 = static_cast<uint32_t (__stdcall *)(uint8_t *, int *)>(&UTF8_DecodeNextChar); }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14409 = &SUniSPutUTF8; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14410 = &UTF8_AdvanceToCharBoundary; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14411 = &UTF8_StepBackOneChar; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14412 = &UTF8_StepForwardOneChar; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14413 = &TRANSTBL_UnicodeToSingleByte; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14414 = &TRANSTBL_SingleByteToUnicode; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14415 = &TRANSTBL_UnicodeToLatin1; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14416 = &TRANSTBL_UnicodeToLatin2; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14417 = &TRANSTBL_UnicodeToKorean; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14418 = &TRANSTBL_Latin1ToUnicode; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14419 = &TRANSTBL_Latin2ToUnicode; }
-namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14420 = &TRANSTBL_KoreanToUnicode; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14409 = &SStrChr; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14410 = &SStrChrR; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14411 = &SSTR_FindChar; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14412 = &SStrCmp; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14413 = &SStrCmpI; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14414 = &SStrCopy; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14415 = &SStrLen; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14416 = &SStrPack; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14417 = &SSTR_ISStrVPrintf; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14419 = &SStrVPrintf; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14420 = &SStrToInt; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14421 = &SStrToUnsigned; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14422 = &SStrTokenize; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14423 = &SStrHash; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14424 = &SStrHash64; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14425 = &SSTR_bjhash; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14426 = &SStrHashHT; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14427 = &SStrUpper; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14428 = &SStrLower; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14429 = &_Pow_int; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14430 = &SSTR_PowDoubleInt; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14431 = &SSTR_InitializeFloatDigits; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14432 = &SStrDup; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14433 = &SStrInitialize; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14434 = &SStrToInt64; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14435 = &SSTR_EnsureInitialized; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14436 = &SStrToDouble; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14437 = &SStrToFloat; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14438 = &UTF16_CalculateUTF8Length; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14439 = &SUniConvertUTF16to8; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14440 = &UTF8_CalculateUTF16Length; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14441 = &UTF8_ToUTF16; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14442 = static_cast<uint32_t (__stdcall *)(uint8_t *, int *)>(&UTF8_DecodeNextChar); }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14443 = &SUniSPutUTF8; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14444 = &UTF8_AdvanceToCharBoundary; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14445 = &UTF8_StepBackOneChar; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14446 = &UTF8_StepForwardOneChar; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14447 = &TRANSTBL_UnicodeToSingleByte; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14448 = &TRANSTBL_SingleByteToUnicode; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14449 = &TRANSTBL_UnicodeToLatin1; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14450 = &TRANSTBL_UnicodeToLatin2; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14451 = &TRANSTBL_UnicodeToKorean; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14452 = &TRANSTBL_Latin1ToUnicode; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14453 = &TRANSTBL_Latin2ToUnicode; }
+namespace Storm::Source::SSTR { constexpr auto d2lua_ov_14454 = &TRANSTBL_KoreanToUnicode; }
 
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrChr", ::Storm::Source::SSTR::d2lua_ov_14375, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrChrR", ::Storm::Source::SSTR::d2lua_ov_14376, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_FindChar", ::Storm::Source::SSTR::d2lua_ov_14377, "ppnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrCmp", ::Storm::Source::SSTR::d2lua_ov_14378, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrCmpI", ::Storm::Source::SSTR::d2lua_ov_14379, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrCopy", ::Storm::Source::SSTR::d2lua_ov_14380, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrLen", ::Storm::Source::SSTR::d2lua_ov_14381, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrPack", ::Storm::Source::SSTR::d2lua_ov_14382, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_ISStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14383, "npnpp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14385, "npnpp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToInt", ::Storm::Source::SSTR::d2lua_ov_14386, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToUnsigned", ::Storm::Source::SSTR::d2lua_ov_14387, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrTokenize", ::Storm::Source::SSTR::d2lua_ov_14388, "vppnpp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrHash", ::Storm::Source::SSTR::d2lua_ov_14389, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrHash64", ::Storm::Source::SSTR::d2lua_ov_14390, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_bjhash", ::Storm::Source::SSTR::d2lua_ov_14391, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrHashHT", ::Storm::Source::SSTR::d2lua_ov_14392, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrUpper", ::Storm::Source::SSTR::d2lua_ov_14393, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrLower", ::Storm::Source::SSTR::d2lua_ov_14394, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSTR._Pow_int", ::Storm::Source::SSTR::d2lua_ov_14395, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_PowDoubleInt", ::Storm::Source::SSTR::d2lua_ov_14396, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_InitializeFloatDigits", ::Storm::Source::SSTR::d2lua_ov_14397, "v");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrDup", ::Storm::Source::SSTR::d2lua_ov_14398, "pp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrInitialize", ::Storm::Source::SSTR::d2lua_ov_14399, "v");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToInt64", ::Storm::Source::SSTR::d2lua_ov_14400, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_EnsureInitialized", ::Storm::Source::SSTR::d2lua_ov_14401, "v");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToDouble", ::Storm::Source::SSTR::d2lua_ov_14402, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToFloat", ::Storm::Source::SSTR::d2lua_ov_14403, "np");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF16_CalculateUTF8Length", ::Storm::Source::SSTR::d2lua_ov_14404, "npnp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SUniConvertUTF16to8", ::Storm::Source::SSTR::d2lua_ov_14405, "npnpnpp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_CalculateUTF16Length", ::Storm::Source::SSTR::d2lua_ov_14406, "npnp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_ToUTF16", ::Storm::Source::SSTR::d2lua_ov_14407, "npnpnpp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_DecodeNextChar", ::Storm::Source::SSTR::d2lua_ov_14408, "npp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.SUniSPutUTF8", ::Storm::Source::SSTR::d2lua_ov_14409, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_AdvanceToCharBoundary", ::Storm::Source::SSTR::d2lua_ov_14410, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_StepBackOneChar", ::Storm::Source::SSTR::d2lua_ov_14411, "npn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_StepForwardOneChar", ::Storm::Source::SSTR::d2lua_ov_14412, "npn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToSingleByte", ::Storm::Source::SSTR::d2lua_ov_14413, "npppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_SingleByteToUnicode", ::Storm::Source::SSTR::d2lua_ov_14414, "npnpp");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToLatin1", ::Storm::Source::SSTR::d2lua_ov_14415, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToLatin2", ::Storm::Source::SSTR::d2lua_ov_14416, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToKorean", ::Storm::Source::SSTR::d2lua_ov_14417, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_Latin1ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14418, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_Latin2ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14419, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_KoreanToUnicode", ::Storm::Source::SSTR::d2lua_ov_14420, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrChr", ::Storm::Source::SSTR::d2lua_ov_14409, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrChrR", ::Storm::Source::SSTR::d2lua_ov_14410, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_FindChar", ::Storm::Source::SSTR::d2lua_ov_14411, "ppnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrCmp", ::Storm::Source::SSTR::d2lua_ov_14412, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrCmpI", ::Storm::Source::SSTR::d2lua_ov_14413, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrCopy", ::Storm::Source::SSTR::d2lua_ov_14414, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrLen", ::Storm::Source::SSTR::d2lua_ov_14415, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrPack", ::Storm::Source::SSTR::d2lua_ov_14416, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_ISStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14417, "npnpp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14419, "npnpp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToInt", ::Storm::Source::SSTR::d2lua_ov_14420, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToUnsigned", ::Storm::Source::SSTR::d2lua_ov_14421, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrTokenize", ::Storm::Source::SSTR::d2lua_ov_14422, "vppnpp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrHash", ::Storm::Source::SSTR::d2lua_ov_14423, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrHash64", ::Storm::Source::SSTR::d2lua_ov_14424, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_bjhash", ::Storm::Source::SSTR::d2lua_ov_14425, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrHashHT", ::Storm::Source::SSTR::d2lua_ov_14426, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrUpper", ::Storm::Source::SSTR::d2lua_ov_14427, "vp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrLower", ::Storm::Source::SSTR::d2lua_ov_14428, "vp");
+D2LUA_OV_CHECK("Storm.Source.SSTR._Pow_int", ::Storm::Source::SSTR::d2lua_ov_14429, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_PowDoubleInt", ::Storm::Source::SSTR::d2lua_ov_14430, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_InitializeFloatDigits", ::Storm::Source::SSTR::d2lua_ov_14431, "v");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrDup", ::Storm::Source::SSTR::d2lua_ov_14432, "pp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrInitialize", ::Storm::Source::SSTR::d2lua_ov_14433, "v");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToInt64", ::Storm::Source::SSTR::d2lua_ov_14434, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SSTR_EnsureInitialized", ::Storm::Source::SSTR::d2lua_ov_14435, "v");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToDouble", ::Storm::Source::SSTR::d2lua_ov_14436, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SStrToFloat", ::Storm::Source::SSTR::d2lua_ov_14437, "np");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF16_CalculateUTF8Length", ::Storm::Source::SSTR::d2lua_ov_14438, "npnp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SUniConvertUTF16to8", ::Storm::Source::SSTR::d2lua_ov_14439, "npnpnpp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_CalculateUTF16Length", ::Storm::Source::SSTR::d2lua_ov_14440, "npnp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_ToUTF16", ::Storm::Source::SSTR::d2lua_ov_14441, "npnpnpp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_DecodeNextChar", ::Storm::Source::SSTR::d2lua_ov_14442, "npp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.SUniSPutUTF8", ::Storm::Source::SSTR::d2lua_ov_14443, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_AdvanceToCharBoundary", ::Storm::Source::SSTR::d2lua_ov_14444, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_StepBackOneChar", ::Storm::Source::SSTR::d2lua_ov_14445, "npn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.UTF8_StepForwardOneChar", ::Storm::Source::SSTR::d2lua_ov_14446, "npn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToSingleByte", ::Storm::Source::SSTR::d2lua_ov_14447, "npppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_SingleByteToUnicode", ::Storm::Source::SSTR::d2lua_ov_14448, "npnpp");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToLatin1", ::Storm::Source::SSTR::d2lua_ov_14449, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToLatin2", ::Storm::Source::SSTR::d2lua_ov_14450, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_UnicodeToKorean", ::Storm::Source::SSTR::d2lua_ov_14451, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_Latin1ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14452, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_Latin2ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14453, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSTR.TRANSTBL_KoreanToUnicode", ::Storm::Source::SSTR::d2lua_ov_14454, "vppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14375, "Storm.Source.SSTR.SStrChr", ::Storm::Source::SSTR::d2lua_ov_14375, 6, "ppn", "char|char"),
-    D2LUA_OV(14376, "Storm.Source.SSTR.SStrChrR", ::Storm::Source::SSTR::d2lua_ov_14376, 6, "ppn", "char|char"),
-    D2LUA_OV(14377, "Storm.Source.SSTR.SSTR_FindChar", ::Storm::Source::SSTR::d2lua_ov_14377, 6, "ppnn", "char|char"),
-    D2LUA_OV(14378, "Storm.Source.SSTR.SStrCmp", ::Storm::Source::SSTR::d2lua_ov_14378, 6, "nppn", "char|char"),
-    D2LUA_OV(14379, "Storm.Source.SSTR.SStrCmpI", ::Storm::Source::SSTR::d2lua_ov_14379, 6, "nppn", "char|char"),
-    D2LUA_OV(14380, "Storm.Source.SSTR.SStrCopy", ::Storm::Source::SSTR::d2lua_ov_14380, 6, "nppn", "char|char"),
-    D2LUA_OV(14381, "Storm.Source.SSTR.SStrLen", ::Storm::Source::SSTR::d2lua_ov_14381, 6, "np", "char"),
-    D2LUA_OV(14382, "Storm.Source.SSTR.SStrPack", ::Storm::Source::SSTR::d2lua_ov_14382, 6, "nppn", "LPSTR|char"),
-    D2LUA_OV(14383, "Storm.Source.SSTR.SSTR_ISStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14383, 6, "npnpp", "char|char|va_list"),
-    D2LUA_OV_REFUSED(14384, "Storm.Source.SSTR.SStrPrintf", nullptr, 6, "npnp", 1),
-    D2LUA_OV(14385, "Storm.Source.SSTR.SStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14385, 6, "npnpp", "char|char|va_list"),
-    D2LUA_OV(14386, "Storm.Source.SSTR.SStrToInt", ::Storm::Source::SSTR::d2lua_ov_14386, 6, "np", "char"),
-    D2LUA_OV(14387, "Storm.Source.SSTR.SStrToUnsigned", ::Storm::Source::SSTR::d2lua_ov_14387, 6, "np", "char"),
-    D2LUA_OV(14388, "Storm.Source.SSTR.SStrTokenize", ::Storm::Source::SSTR::d2lua_ov_14388, 6, "vppnpp", "char|char|char|uint32_t"),
-    D2LUA_OV(14389, "Storm.Source.SSTR.SStrHash", ::Storm::Source::SSTR::d2lua_ov_14389, 6, "npnn", "char"),
-    D2LUA_OV(14390, "Storm.Source.SSTR.SStrHash64", ::Storm::Source::SSTR::d2lua_ov_14390, 6, "npnn", "uint8_t"),
-    D2LUA_OV(14391, "Storm.Source.SSTR.SSTR_bjhash", ::Storm::Source::SSTR::d2lua_ov_14391, 6, "npnn", "uint8_t"),
-    D2LUA_OV(14392, "Storm.Source.SSTR.SStrHashHT", ::Storm::Source::SSTR::d2lua_ov_14392, 6, "np", "uint8_t"),
-    D2LUA_OV(14393, "Storm.Source.SSTR.SStrUpper", ::Storm::Source::SSTR::d2lua_ov_14393, 6, "vp", "char"),
-    D2LUA_OV(14394, "Storm.Source.SSTR.SStrLower", ::Storm::Source::SSTR::d2lua_ov_14394, 6, "vp", "char"),
-    D2LUA_OV(14395, "Storm.Source.SSTR._Pow_int", ::Storm::Source::SSTR::d2lua_ov_14395, 6, "nnn", ""),
-    D2LUA_OV(14396, "Storm.Source.SSTR.SSTR_PowDoubleInt", ::Storm::Source::SSTR::d2lua_ov_14396, 6, "nnn", ""),
-    D2LUA_OV(14397, "Storm.Source.SSTR.SSTR_InitializeFloatDigits", ::Storm::Source::SSTR::d2lua_ov_14397, 6, "v", ""),
-    D2LUA_OV(14398, "Storm.Source.SSTR.SStrDup", ::Storm::Source::SSTR::d2lua_ov_14398, 6, "pp", "char|char"),
-    D2LUA_OV(14399, "Storm.Source.SSTR.SStrInitialize", ::Storm::Source::SSTR::d2lua_ov_14399, 6, "v", ""),
-    D2LUA_OV(14400, "Storm.Source.SSTR.SStrToInt64", ::Storm::Source::SSTR::d2lua_ov_14400, 6, "np", "char"),
-    D2LUA_OV(14401, "Storm.Source.SSTR.SSTR_EnsureInitialized", ::Storm::Source::SSTR::d2lua_ov_14401, 6, "v", ""),
-    D2LUA_OV(14402, "Storm.Source.SSTR.SStrToDouble", ::Storm::Source::SSTR::d2lua_ov_14402, 6, "np", "char"),
-    D2LUA_OV(14403, "Storm.Source.SSTR.SStrToFloat", ::Storm::Source::SSTR::d2lua_ov_14403, 6, "np", "char"),
-    D2LUA_OV(14404, "Storm.Source.SSTR.UTF16_CalculateUTF8Length", ::Storm::Source::SSTR::d2lua_ov_14404, 6, "npnp", "uint16_t|int"),
-    D2LUA_OV(14405, "Storm.Source.SSTR.SUniConvertUTF16to8", ::Storm::Source::SSTR::d2lua_ov_14405, 6, "npnpnpp", "uint8_t|uint16_t|int|int"),
-    D2LUA_OV(14406, "Storm.Source.SSTR.UTF8_CalculateUTF16Length", ::Storm::Source::SSTR::d2lua_ov_14406, 6, "npnp", "char|int"),
-    D2LUA_OV(14407, "Storm.Source.SSTR.UTF8_ToUTF16", ::Storm::Source::SSTR::d2lua_ov_14407, 6, "npnpnpp", "WCHAR|uint8_t|int|int"),
-    D2LUA_OV(14408, "Storm.Source.SSTR.UTF8_DecodeNextChar", ::Storm::Source::SSTR::d2lua_ov_14408, 6, "npp", "uint8_t|int"),
-    D2LUA_OV(14409, "Storm.Source.SSTR.SUniSPutUTF8", ::Storm::Source::SSTR::d2lua_ov_14409, 6, "vnp", "uint8_t"),
-    D2LUA_OV(14410, "Storm.Source.SSTR.UTF8_AdvanceToCharBoundary", ::Storm::Source::SSTR::d2lua_ov_14410, 6, "npnn", "uint8_t"),
-    D2LUA_OV(14411, "Storm.Source.SSTR.UTF8_StepBackOneChar", ::Storm::Source::SSTR::d2lua_ov_14411, 6, "npn", "uint8_t"),
-    D2LUA_OV(14412, "Storm.Source.SSTR.UTF8_StepForwardOneChar", ::Storm::Source::SSTR::d2lua_ov_14412, 6, "npn", "uint8_t"),
-    D2LUA_OV(14413, "Storm.Source.SSTR.TRANSTBL_UnicodeToSingleByte", ::Storm::Source::SSTR::d2lua_ov_14413, 6, "npppn", "uint16_t|uint16_t|uint8_t"),
-    D2LUA_OV(14414, "Storm.Source.SSTR.TRANSTBL_SingleByteToUnicode", ::Storm::Source::SSTR::d2lua_ov_14414, 6, "npnpp", "uint8_t|uint16_t|uint16_t"),
-    D2LUA_OV(14415, "Storm.Source.SSTR.TRANSTBL_UnicodeToLatin1", ::Storm::Source::SSTR::d2lua_ov_14415, 6, "vppn", "uint8_t|uint16_t"),
-    D2LUA_OV(14416, "Storm.Source.SSTR.TRANSTBL_UnicodeToLatin2", ::Storm::Source::SSTR::d2lua_ov_14416, 6, "vppn", "uint8_t|uint16_t"),
-    D2LUA_OV(14417, "Storm.Source.SSTR.TRANSTBL_UnicodeToKorean", ::Storm::Source::SSTR::d2lua_ov_14417, 6, "vppn", "uint8_t|uint16_t"),
-    D2LUA_OV(14418, "Storm.Source.SSTR.TRANSTBL_Latin1ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14418, 6, "nppn", "uint16_t|uint8_t"),
-    D2LUA_OV(14419, "Storm.Source.SSTR.TRANSTBL_Latin2ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14419, 6, "vppn", "uint16_t|uint8_t"),
-    D2LUA_OV(14420, "Storm.Source.SSTR.TRANSTBL_KoreanToUnicode", ::Storm::Source::SSTR::d2lua_ov_14420, 6, "vppn", "uint16_t|uint8_t"),
+    D2LUA_OV(14409, "Storm.Source.SSTR.SStrChr", ::Storm::Source::SSTR::d2lua_ov_14409, 6, "ppn", "char|char"),
+    D2LUA_OV(14410, "Storm.Source.SSTR.SStrChrR", ::Storm::Source::SSTR::d2lua_ov_14410, 6, "ppn", "char|char"),
+    D2LUA_OV(14411, "Storm.Source.SSTR.SSTR_FindChar", ::Storm::Source::SSTR::d2lua_ov_14411, 6, "ppnn", "char|char"),
+    D2LUA_OV(14412, "Storm.Source.SSTR.SStrCmp", ::Storm::Source::SSTR::d2lua_ov_14412, 6, "nppn", "char|char"),
+    D2LUA_OV(14413, "Storm.Source.SSTR.SStrCmpI", ::Storm::Source::SSTR::d2lua_ov_14413, 6, "nppn", "char|char"),
+    D2LUA_OV(14414, "Storm.Source.SSTR.SStrCopy", ::Storm::Source::SSTR::d2lua_ov_14414, 6, "nppn", "char|char"),
+    D2LUA_OV(14415, "Storm.Source.SSTR.SStrLen", ::Storm::Source::SSTR::d2lua_ov_14415, 6, "np", "char"),
+    D2LUA_OV(14416, "Storm.Source.SSTR.SStrPack", ::Storm::Source::SSTR::d2lua_ov_14416, 6, "nppn", "LPSTR|char"),
+    D2LUA_OV(14417, "Storm.Source.SSTR.SSTR_ISStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14417, 6, "npnpp", "char|char|va_list"),
+    D2LUA_OV_REFUSED(14418, "Storm.Source.SSTR.SStrPrintf", nullptr, 6, "npnp", 1),
+    D2LUA_OV(14419, "Storm.Source.SSTR.SStrVPrintf", ::Storm::Source::SSTR::d2lua_ov_14419, 6, "npnpp", "char|char|va_list"),
+    D2LUA_OV(14420, "Storm.Source.SSTR.SStrToInt", ::Storm::Source::SSTR::d2lua_ov_14420, 6, "np", "char"),
+    D2LUA_OV(14421, "Storm.Source.SSTR.SStrToUnsigned", ::Storm::Source::SSTR::d2lua_ov_14421, 6, "np", "char"),
+    D2LUA_OV(14422, "Storm.Source.SSTR.SStrTokenize", ::Storm::Source::SSTR::d2lua_ov_14422, 6, "vppnpp", "char|char|char|uint32_t"),
+    D2LUA_OV(14423, "Storm.Source.SSTR.SStrHash", ::Storm::Source::SSTR::d2lua_ov_14423, 6, "npnn", "char"),
+    D2LUA_OV(14424, "Storm.Source.SSTR.SStrHash64", ::Storm::Source::SSTR::d2lua_ov_14424, 6, "npnn", "uint8_t"),
+    D2LUA_OV(14425, "Storm.Source.SSTR.SSTR_bjhash", ::Storm::Source::SSTR::d2lua_ov_14425, 6, "npnn", "uint8_t"),
+    D2LUA_OV(14426, "Storm.Source.SSTR.SStrHashHT", ::Storm::Source::SSTR::d2lua_ov_14426, 6, "np", "uint8_t"),
+    D2LUA_OV(14427, "Storm.Source.SSTR.SStrUpper", ::Storm::Source::SSTR::d2lua_ov_14427, 6, "vp", "char"),
+    D2LUA_OV(14428, "Storm.Source.SSTR.SStrLower", ::Storm::Source::SSTR::d2lua_ov_14428, 6, "vp", "char"),
+    D2LUA_OV(14429, "Storm.Source.SSTR._Pow_int", ::Storm::Source::SSTR::d2lua_ov_14429, 6, "nnn", ""),
+    D2LUA_OV(14430, "Storm.Source.SSTR.SSTR_PowDoubleInt", ::Storm::Source::SSTR::d2lua_ov_14430, 6, "nnn", ""),
+    D2LUA_OV(14431, "Storm.Source.SSTR.SSTR_InitializeFloatDigits", ::Storm::Source::SSTR::d2lua_ov_14431, 6, "v", ""),
+    D2LUA_OV(14432, "Storm.Source.SSTR.SStrDup", ::Storm::Source::SSTR::d2lua_ov_14432, 6, "pp", "char|char"),
+    D2LUA_OV(14433, "Storm.Source.SSTR.SStrInitialize", ::Storm::Source::SSTR::d2lua_ov_14433, 6, "v", ""),
+    D2LUA_OV(14434, "Storm.Source.SSTR.SStrToInt64", ::Storm::Source::SSTR::d2lua_ov_14434, 6, "np", "char"),
+    D2LUA_OV(14435, "Storm.Source.SSTR.SSTR_EnsureInitialized", ::Storm::Source::SSTR::d2lua_ov_14435, 6, "v", ""),
+    D2LUA_OV(14436, "Storm.Source.SSTR.SStrToDouble", ::Storm::Source::SSTR::d2lua_ov_14436, 6, "np", "char"),
+    D2LUA_OV(14437, "Storm.Source.SSTR.SStrToFloat", ::Storm::Source::SSTR::d2lua_ov_14437, 6, "np", "char"),
+    D2LUA_OV(14438, "Storm.Source.SSTR.UTF16_CalculateUTF8Length", ::Storm::Source::SSTR::d2lua_ov_14438, 6, "npnp", "uint16_t|int"),
+    D2LUA_OV(14439, "Storm.Source.SSTR.SUniConvertUTF16to8", ::Storm::Source::SSTR::d2lua_ov_14439, 6, "npnpnpp", "uint8_t|uint16_t|int|int"),
+    D2LUA_OV(14440, "Storm.Source.SSTR.UTF8_CalculateUTF16Length", ::Storm::Source::SSTR::d2lua_ov_14440, 6, "npnp", "char|int"),
+    D2LUA_OV(14441, "Storm.Source.SSTR.UTF8_ToUTF16", ::Storm::Source::SSTR::d2lua_ov_14441, 6, "npnpnpp", "WCHAR|uint8_t|int|int"),
+    D2LUA_OV(14442, "Storm.Source.SSTR.UTF8_DecodeNextChar", ::Storm::Source::SSTR::d2lua_ov_14442, 6, "npp", "uint8_t|int"),
+    D2LUA_OV(14443, "Storm.Source.SSTR.SUniSPutUTF8", ::Storm::Source::SSTR::d2lua_ov_14443, 6, "vnp", "uint8_t"),
+    D2LUA_OV(14444, "Storm.Source.SSTR.UTF8_AdvanceToCharBoundary", ::Storm::Source::SSTR::d2lua_ov_14444, 6, "npnn", "uint8_t"),
+    D2LUA_OV(14445, "Storm.Source.SSTR.UTF8_StepBackOneChar", ::Storm::Source::SSTR::d2lua_ov_14445, 6, "npn", "uint8_t"),
+    D2LUA_OV(14446, "Storm.Source.SSTR.UTF8_StepForwardOneChar", ::Storm::Source::SSTR::d2lua_ov_14446, 6, "npn", "uint8_t"),
+    D2LUA_OV(14447, "Storm.Source.SSTR.TRANSTBL_UnicodeToSingleByte", ::Storm::Source::SSTR::d2lua_ov_14447, 6, "npppn", "uint16_t|uint16_t|uint8_t"),
+    D2LUA_OV(14448, "Storm.Source.SSTR.TRANSTBL_SingleByteToUnicode", ::Storm::Source::SSTR::d2lua_ov_14448, 6, "npnpp", "uint8_t|uint16_t|uint16_t"),
+    D2LUA_OV(14449, "Storm.Source.SSTR.TRANSTBL_UnicodeToLatin1", ::Storm::Source::SSTR::d2lua_ov_14449, 6, "vppn", "uint8_t|uint16_t"),
+    D2LUA_OV(14450, "Storm.Source.SSTR.TRANSTBL_UnicodeToLatin2", ::Storm::Source::SSTR::d2lua_ov_14450, 6, "vppn", "uint8_t|uint16_t"),
+    D2LUA_OV(14451, "Storm.Source.SSTR.TRANSTBL_UnicodeToKorean", ::Storm::Source::SSTR::d2lua_ov_14451, 6, "vppn", "uint8_t|uint16_t"),
+    D2LUA_OV(14452, "Storm.Source.SSTR.TRANSTBL_Latin1ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14452, 6, "nppn", "uint16_t|uint8_t"),
+    D2LUA_OV(14453, "Storm.Source.SSTR.TRANSTBL_Latin2ToUnicode", ::Storm::Source::SSTR::d2lua_ov_14453, 6, "vppn", "uint16_t|uint8_t"),
+    D2LUA_OV(14454, "Storm.Source.SSTR.TRANSTBL_KoreanToUnicode", ::Storm::Source::SSTR::d2lua_ov_14454, 6, "vppn", "uint16_t|uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SSTR = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

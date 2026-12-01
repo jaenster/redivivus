@@ -4,45 +4,48 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_544 = &CODEC_ReadBits; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_545 = &CODEC_ReadBitsWithTransparency; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_546 = &CODEC_AdvanceFrameIterator; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_547 = &CODEC_InitializeFrameIterator; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_548 = &CODEC_CalculateFrameBounds; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_549 = &CODEC_BuildInversePalette; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_550 = &CODEC_BuildInversePaletteFromBitmask; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_551 = &CODEC_DecodeFramePixels; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_552 = &CODEC_DecompressFrameData; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_553 = &CODEC_EncodeRLE; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_554 = &CODEC_LoadPaletteFromFile; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_555 = &CODEC_DecompressAllFrames; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_547 = &CODEC_ReadBits; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_548 = &CODEC_ReadBitsWithTransparency; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_549 = &CODEC_AdvanceFrameIterator; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_550 = &CODEC_BeginFrameIterator; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_551 = &CODEC_InitializeFrameIterator; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_552 = &CODEC_CalculateFrameBounds; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_553 = &CODEC_BuildInversePalette; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_554 = &CODEC_BuildInversePaletteFromBitmask; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_555 = &CODEC_DecodeFramePixels; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_556 = &CODEC_DecompressFrameData; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_557 = &CODEC_EncodeRLE; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_558 = &CODEC_LoadPaletteFromFile; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_559 = &CODEC_DecompressAllFrames; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_ReadBits", ::D2CMP::SRC::Codec::d2lua_ov_544, "npn");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_ReadBitsWithTransparency", ::D2CMP::SRC::Codec::d2lua_ov_545, "nnpnn");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_546, "npp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_547, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_548, "vpppn");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_549, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_550, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_551, "vppppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecompressFrameData", ::D2CMP::SRC::Codec::d2lua_ov_552, "vppppppppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_EncodeRLE", ::D2CMP::SRC::Codec::d2lua_ov_553, "nppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_LoadPaletteFromFile", ::D2CMP::SRC::Codec::d2lua_ov_554, "npp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecompressAllFrames", ::D2CMP::SRC::Codec::d2lua_ov_555, "pppnppnnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_ReadBits", ::D2CMP::SRC::Codec::d2lua_ov_547, "npn");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_ReadBitsWithTransparency", ::D2CMP::SRC::Codec::d2lua_ov_548, "nnpnn");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_549, "npp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BeginFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_550, "npp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_551, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_552, "vpppn");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_553, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_554, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_555, "vppppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecompressFrameData", ::D2CMP::SRC::Codec::d2lua_ov_556, "vppppppppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_EncodeRLE", ::D2CMP::SRC::Codec::d2lua_ov_557, "nppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_LoadPaletteFromFile", ::D2CMP::SRC::Codec::d2lua_ov_558, "npp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecompressAllFrames", ::D2CMP::SRC::Codec::d2lua_ov_559, "pppnppnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(544, "D2CMP.SRC.Codec.CODEC_ReadBits", ::D2CMP::SRC::Codec::d2lua_ov_544, 6, "npn", "D2CodecBitStateStrc"),
-    D2LUA_OV(545, "D2CMP.SRC.Codec.CODEC_ReadBitsWithTransparency", ::D2CMP::SRC::Codec::d2lua_ov_545, 6, "nnpnn", "D2CodecBitStateStrc"),
-    D2LUA_OV(546, "D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_546, 6, "npp", "D2CodecFrameBoundsStrc|D2CodecFrameIterStrc"),
-    D2LUA_OV(547, "D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_547, 6, "vp", "D2CodecFrameBoundsStrc"),
-    D2LUA_OV(548, "D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_548, 6, "vpppn", "uint32_t|D2CodecFrameComponentStrc|D2CodecFrameBoundsStrc"),
-    D2LUA_OV(549, "D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_549, 6, "vppp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(550, "D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_550, 6, "vppp", "uint8_t|uint32_t|uint8_t"),
-    D2LUA_OV(551, "D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_551, 6, "vppppp", "uint8_t|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecPixelBufferEntryStrc|D2CodecPixelBufferEntryStrc"),
-    D2LUA_OV(552, "D2CMP.SRC.Codec.CODEC_DecompressFrameData", ::D2CMP::SRC::Codec::d2lua_ov_552, 6, "vppppppppp", "D2CodecFrameBoundsStrc|D2CodecPixelBufferEntryStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|uint8_t|int"),
-    D2LUA_OV(553, "D2CMP.SRC.Codec.CODEC_EncodeRLE", ::D2CMP::SRC::Codec::d2lua_ov_553, 6, "nppp", "D2CodecFrameComponentStrc|DC6Block|uint8_t"),
-    D2LUA_OV(554, "D2CMP.SRC.Codec.CODEC_LoadPaletteFromFile", ::D2CMP::SRC::Codec::d2lua_ov_554, 6, "npp", "char|D2CelFileCacheEntryStrc"),
-    D2LUA_OV(555, "D2CMP.SRC.Codec.CODEC_DecompressAllFrames", ::D2CMP::SRC::Codec::d2lua_ov_555, 6, "pppnppnnpp", "void|uint32_t|D2PoolManagerStrc|uint8_t|D2CelDecodeStateStrc|size_t|char"),
+    D2LUA_OV(547, "D2CMP.SRC.Codec.CODEC_ReadBits", ::D2CMP::SRC::Codec::d2lua_ov_547, 6, "npn", "D2CodecBitStateStrc"),
+    D2LUA_OV(548, "D2CMP.SRC.Codec.CODEC_ReadBitsWithTransparency", ::D2CMP::SRC::Codec::d2lua_ov_548, 6, "nnpnn", "D2CodecBitStateStrc"),
+    D2LUA_OV(549, "D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_549, 6, "npp", "D2CodecFrameBoundsStrc|D2CodecFrameIterStrc"),
+    D2LUA_OV(550, "D2CMP.SRC.Codec.CODEC_BeginFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_550, 6, "npp", "D2CodecFrameBoundsStrc|D2CodecFrameIterStrc"),
+    D2LUA_OV(551, "D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_551, 6, "vp", "D2CodecFrameBoundsStrc"),
+    D2LUA_OV(552, "D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_552, 6, "vpppn", "uint32_t|D2CodecFrameComponentStrc|D2CodecFrameBoundsStrc"),
+    D2LUA_OV(553, "D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_553, 6, "vppp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(554, "D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_554, 6, "vppp", "uint8_t|uint32_t|uint8_t"),
+    D2LUA_OV(555, "D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_555, 6, "vppppp", "uint8_t|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecPixelBufferEntryStrc|D2CodecPixelBufferEntryStrc"),
+    D2LUA_OV(556, "D2CMP.SRC.Codec.CODEC_DecompressFrameData", ::D2CMP::SRC::Codec::d2lua_ov_556, 6, "vppppppppp", "D2CodecFrameBoundsStrc|D2CodecPixelBufferEntryStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|uint8_t|int"),
+    D2LUA_OV(557, "D2CMP.SRC.Codec.CODEC_EncodeRLE", ::D2CMP::SRC::Codec::d2lua_ov_557, 6, "nppp", "D2CodecFrameComponentStrc|DC6Block|uint8_t"),
+    D2LUA_OV(558, "D2CMP.SRC.Codec.CODEC_LoadPaletteFromFile", ::D2CMP::SRC::Codec::d2lua_ov_558, 6, "npp", "char|D2CelFileCacheEntryStrc"),
+    D2LUA_OV(559, "D2CMP.SRC.Codec.CODEC_DecompressAllFrames", ::D2CMP::SRC::Codec::d2lua_ov_559, 6, "pppnppnnpp", "void|uint32_t|D2PoolManagerStrc|uint8_t|D2CelDecodeStateStrc|size_t|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_Codec = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

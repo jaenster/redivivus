@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2631 = &GetSeenHelpMenuValue; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2632 = &SetSeenHelpMenu; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2633 = &LoadBorder; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2634 = &DrawBorderClassic; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2635 = &DrawBorderXpac; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2636 = &HELP_DrawDarkOverlay_B; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2637 = &DrawYellowBullet; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2638 = &DrawWhiteBulletClassic; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2639 = &DrawWhiteBulletXpac; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2640 = &DrawSellBtn; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2641 = &HELP_DrawDarkOverlay; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2642 = &FreeHelpBorder; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2643 = &INPUT_HelpCloseButtonDown; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2644 = &HELP_MiniPanelKeyNoOp; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2645 = &HELP_HideMiniPanel; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2646 = &MouseIsInRange; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2647 = &HELP_DrawHelpButtonTooltip; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2648 = &HELP_DrawHelpButton; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2649 = &INPUT_HelpScrollButtonDown; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2650 = &INPUT_HelpScrollButtonUp; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2651 = &HELP_CenterTextAndGetX; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2652 = &DRAW_UI_HelpXpac; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2653 = &DRAW_UI_HelpClassic; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2654 = &DrawBackgroundHelpMenu; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2655 = &INPUT_HelpCloseButtonUp; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2656 = &HELP_OnEscapeOrSpace; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2657 = &HELP_SetUIVarW; }
-namespace D2Client::UI::Help { constexpr auto d2lua_ov_2658 = &HELP_MiniPanelKeyNoOp_Unref_004e4040; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2640 = &GetSeenHelpMenuValue; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2641 = &SetSeenHelpMenu; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2642 = &LoadBorder; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2643 = &DrawBorderClassic; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2644 = &DrawBorderXpac; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2645 = &HELP_DrawDarkOverlay_B; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2646 = &DrawYellowBullet; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2647 = &DrawWhiteBulletClassic; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2648 = &DrawWhiteBulletXpac; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2649 = &DrawSellBtn; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2650 = &HELP_DrawDarkOverlay; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2651 = &FreeHelpBorder; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2652 = &INPUT_HelpCloseButtonDown; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2653 = &HELP_MiniPanelKeyNoOp; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2654 = &HELP_HideMiniPanel; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2655 = &MouseIsInRange; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2656 = &HELP_DrawHelpButtonTooltip; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2657 = &HELP_DrawHelpButton; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2658 = &INPUT_HelpScrollButtonDown; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2659 = &INPUT_HelpScrollButtonUp; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2660 = &HELP_CenterTextAndGetX; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2661 = &DRAW_UI_HelpXpac; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2662 = &DRAW_UI_HelpClassic; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2663 = &DrawBackgroundHelpMenu; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2664 = &INPUT_HelpCloseButtonUp; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2665 = &HELP_OnEscapeOrSpace; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2666 = &HELP_SetUIVarW; }
+namespace D2Client::UI::Help { constexpr auto d2lua_ov_2667 = &HELP_MiniPanelKeyNoOp_Unref_004e4040; }
 
-D2LUA_OV_CHECK("D2Client.UI.Help.GetSeenHelpMenuValue", ::D2Client::UI::Help::d2lua_ov_2631, "n");
-D2LUA_OV_CHECK("D2Client.UI.Help.SetSeenHelpMenu", ::D2Client::UI::Help::d2lua_ov_2632, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Help.LoadBorder", ::D2Client::UI::Help::d2lua_ov_2633, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawBorderClassic", ::D2Client::UI::Help::d2lua_ov_2634, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawBorderXpac", ::D2Client::UI::Help::d2lua_ov_2635, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawDarkOverlay_B", ::D2Client::UI::Help::d2lua_ov_2636, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawYellowBullet", ::D2Client::UI::Help::d2lua_ov_2637, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawWhiteBulletClassic", ::D2Client::UI::Help::d2lua_ov_2638, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawWhiteBulletXpac", ::D2Client::UI::Help::d2lua_ov_2639, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawSellBtn", ::D2Client::UI::Help::d2lua_ov_2640, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawDarkOverlay", ::D2Client::UI::Help::d2lua_ov_2641, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.FreeHelpBorder", ::D2Client::UI::Help::d2lua_ov_2642, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpCloseButtonDown", ::D2Client::UI::Help::d2lua_ov_2643, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_MiniPanelKeyNoOp", ::D2Client::UI::Help::d2lua_ov_2644, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_HideMiniPanel", ::D2Client::UI::Help::d2lua_ov_2645, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.MouseIsInRange", ::D2Client::UI::Help::d2lua_ov_2646, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawHelpButtonTooltip", ::D2Client::UI::Help::d2lua_ov_2647, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawHelpButton", ::D2Client::UI::Help::d2lua_ov_2648, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpScrollButtonDown", ::D2Client::UI::Help::d2lua_ov_2649, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpScrollButtonUp", ::D2Client::UI::Help::d2lua_ov_2650, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_CenterTextAndGetX", ::D2Client::UI::Help::d2lua_ov_2651, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Help.DRAW_UI_HelpXpac", ::D2Client::UI::Help::d2lua_ov_2652, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DRAW_UI_HelpClassic", ::D2Client::UI::Help::d2lua_ov_2653, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.DrawBackgroundHelpMenu", ::D2Client::UI::Help::d2lua_ov_2654, "v");
-D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpCloseButtonUp", ::D2Client::UI::Help::d2lua_ov_2655, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_OnEscapeOrSpace", ::D2Client::UI::Help::d2lua_ov_2656, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_SetUIVarW", ::D2Client::UI::Help::d2lua_ov_2657, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Help.HELP_MiniPanelKeyNoOp_Unref_004e4040", ::D2Client::UI::Help::d2lua_ov_2658, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.GetSeenHelpMenuValue", ::D2Client::UI::Help::d2lua_ov_2640, "n");
+D2LUA_OV_CHECK("D2Client.UI.Help.SetSeenHelpMenu", ::D2Client::UI::Help::d2lua_ov_2641, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Help.LoadBorder", ::D2Client::UI::Help::d2lua_ov_2642, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawBorderClassic", ::D2Client::UI::Help::d2lua_ov_2643, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawBorderXpac", ::D2Client::UI::Help::d2lua_ov_2644, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawDarkOverlay_B", ::D2Client::UI::Help::d2lua_ov_2645, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawYellowBullet", ::D2Client::UI::Help::d2lua_ov_2646, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawWhiteBulletClassic", ::D2Client::UI::Help::d2lua_ov_2647, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawWhiteBulletXpac", ::D2Client::UI::Help::d2lua_ov_2648, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawSellBtn", ::D2Client::UI::Help::d2lua_ov_2649, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawDarkOverlay", ::D2Client::UI::Help::d2lua_ov_2650, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.FreeHelpBorder", ::D2Client::UI::Help::d2lua_ov_2651, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpCloseButtonDown", ::D2Client::UI::Help::d2lua_ov_2652, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_MiniPanelKeyNoOp", ::D2Client::UI::Help::d2lua_ov_2653, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_HideMiniPanel", ::D2Client::UI::Help::d2lua_ov_2654, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.MouseIsInRange", ::D2Client::UI::Help::d2lua_ov_2655, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawHelpButtonTooltip", ::D2Client::UI::Help::d2lua_ov_2656, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_DrawHelpButton", ::D2Client::UI::Help::d2lua_ov_2657, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpScrollButtonDown", ::D2Client::UI::Help::d2lua_ov_2658, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpScrollButtonUp", ::D2Client::UI::Help::d2lua_ov_2659, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_CenterTextAndGetX", ::D2Client::UI::Help::d2lua_ov_2660, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Help.DRAW_UI_HelpXpac", ::D2Client::UI::Help::d2lua_ov_2661, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DRAW_UI_HelpClassic", ::D2Client::UI::Help::d2lua_ov_2662, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.DrawBackgroundHelpMenu", ::D2Client::UI::Help::d2lua_ov_2663, "v");
+D2LUA_OV_CHECK("D2Client.UI.Help.INPUT_HelpCloseButtonUp", ::D2Client::UI::Help::d2lua_ov_2664, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_OnEscapeOrSpace", ::D2Client::UI::Help::d2lua_ov_2665, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_SetUIVarW", ::D2Client::UI::Help::d2lua_ov_2666, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Help.HELP_MiniPanelKeyNoOp_Unref_004e4040", ::D2Client::UI::Help::d2lua_ov_2667, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2631, "D2Client.UI.Help.GetSeenHelpMenuValue", ::D2Client::UI::Help::d2lua_ov_2631, 4, "n", ""),
-    D2LUA_OV(2632, "D2Client.UI.Help.SetSeenHelpMenu", ::D2Client::UI::Help::d2lua_ov_2632, 4, "vn", ""),
-    D2LUA_OV(2633, "D2Client.UI.Help.LoadBorder", ::D2Client::UI::Help::d2lua_ov_2633, 4, "v", ""),
-    D2LUA_OV(2634, "D2Client.UI.Help.DrawBorderClassic", ::D2Client::UI::Help::d2lua_ov_2634, 4, "v", ""),
-    D2LUA_OV(2635, "D2Client.UI.Help.DrawBorderXpac", ::D2Client::UI::Help::d2lua_ov_2635, 4, "v", ""),
-    D2LUA_OV(2636, "D2Client.UI.Help.HELP_DrawDarkOverlay_B", ::D2Client::UI::Help::d2lua_ov_2636, 4, "v", ""),
-    D2LUA_OV(2637, "D2Client.UI.Help.DrawYellowBullet", ::D2Client::UI::Help::d2lua_ov_2637, 4, "v", ""),
-    D2LUA_OV(2638, "D2Client.UI.Help.DrawWhiteBulletClassic", ::D2Client::UI::Help::d2lua_ov_2638, 4, "v", ""),
-    D2LUA_OV(2639, "D2Client.UI.Help.DrawWhiteBulletXpac", ::D2Client::UI::Help::d2lua_ov_2639, 4, "v", ""),
-    D2LUA_OV(2640, "D2Client.UI.Help.DrawSellBtn", ::D2Client::UI::Help::d2lua_ov_2640, 4, "v", ""),
-    D2LUA_OV(2641, "D2Client.UI.Help.HELP_DrawDarkOverlay", ::D2Client::UI::Help::d2lua_ov_2641, 4, "v", ""),
-    D2LUA_OV(2642, "D2Client.UI.Help.FreeHelpBorder", ::D2Client::UI::Help::d2lua_ov_2642, 4, "v", ""),
-    D2LUA_OV(2643, "D2Client.UI.Help.INPUT_HelpCloseButtonDown", ::D2Client::UI::Help::d2lua_ov_2643, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2644, "D2Client.UI.Help.HELP_MiniPanelKeyNoOp", ::D2Client::UI::Help::d2lua_ov_2644, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2645, "D2Client.UI.Help.HELP_HideMiniPanel", ::D2Client::UI::Help::d2lua_ov_2645, 4, "v", ""),
-    D2LUA_OV(2646, "D2Client.UI.Help.MouseIsInRange", ::D2Client::UI::Help::d2lua_ov_2646, 4, "nnnnn", ""),
-    D2LUA_OV(2647, "D2Client.UI.Help.HELP_DrawHelpButtonTooltip", ::D2Client::UI::Help::d2lua_ov_2647, 4, "v", ""),
-    D2LUA_OV(2648, "D2Client.UI.Help.HELP_DrawHelpButton", ::D2Client::UI::Help::d2lua_ov_2648, 4, "v", ""),
-    D2LUA_OV(2649, "D2Client.UI.Help.INPUT_HelpScrollButtonDown", ::D2Client::UI::Help::d2lua_ov_2649, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2650, "D2Client.UI.Help.INPUT_HelpScrollButtonUp", ::D2Client::UI::Help::d2lua_ov_2650, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2651, "D2Client.UI.Help.HELP_CenterTextAndGetX", ::D2Client::UI::Help::d2lua_ov_2651, 4, "nnn", ""),
-    D2LUA_OV(2652, "D2Client.UI.Help.DRAW_UI_HelpXpac", ::D2Client::UI::Help::d2lua_ov_2652, 4, "v", ""),
-    D2LUA_OV(2653, "D2Client.UI.Help.DRAW_UI_HelpClassic", ::D2Client::UI::Help::d2lua_ov_2653, 4, "v", ""),
-    D2LUA_OV(2654, "D2Client.UI.Help.DrawBackgroundHelpMenu", ::D2Client::UI::Help::d2lua_ov_2654, 4, "v", ""),
-    D2LUA_OV(2655, "D2Client.UI.Help.INPUT_HelpCloseButtonUp", ::D2Client::UI::Help::d2lua_ov_2655, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2656, "D2Client.UI.Help.HELP_OnEscapeOrSpace", ::D2Client::UI::Help::d2lua_ov_2656, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2657, "D2Client.UI.Help.HELP_SetUIVarW", ::D2Client::UI::Help::d2lua_ov_2657, 4, "vnnn", ""),
-    D2LUA_OV(2658, "D2Client.UI.Help.HELP_MiniPanelKeyNoOp_Unref_004e4040", ::D2Client::UI::Help::d2lua_ov_2658, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2640, "D2Client.UI.Help.GetSeenHelpMenuValue", ::D2Client::UI::Help::d2lua_ov_2640, 4, "n", ""),
+    D2LUA_OV(2641, "D2Client.UI.Help.SetSeenHelpMenu", ::D2Client::UI::Help::d2lua_ov_2641, 4, "vn", ""),
+    D2LUA_OV(2642, "D2Client.UI.Help.LoadBorder", ::D2Client::UI::Help::d2lua_ov_2642, 4, "v", ""),
+    D2LUA_OV(2643, "D2Client.UI.Help.DrawBorderClassic", ::D2Client::UI::Help::d2lua_ov_2643, 4, "v", ""),
+    D2LUA_OV(2644, "D2Client.UI.Help.DrawBorderXpac", ::D2Client::UI::Help::d2lua_ov_2644, 4, "v", ""),
+    D2LUA_OV(2645, "D2Client.UI.Help.HELP_DrawDarkOverlay_B", ::D2Client::UI::Help::d2lua_ov_2645, 4, "v", ""),
+    D2LUA_OV(2646, "D2Client.UI.Help.DrawYellowBullet", ::D2Client::UI::Help::d2lua_ov_2646, 4, "v", ""),
+    D2LUA_OV(2647, "D2Client.UI.Help.DrawWhiteBulletClassic", ::D2Client::UI::Help::d2lua_ov_2647, 4, "v", ""),
+    D2LUA_OV(2648, "D2Client.UI.Help.DrawWhiteBulletXpac", ::D2Client::UI::Help::d2lua_ov_2648, 4, "v", ""),
+    D2LUA_OV(2649, "D2Client.UI.Help.DrawSellBtn", ::D2Client::UI::Help::d2lua_ov_2649, 4, "v", ""),
+    D2LUA_OV(2650, "D2Client.UI.Help.HELP_DrawDarkOverlay", ::D2Client::UI::Help::d2lua_ov_2650, 4, "v", ""),
+    D2LUA_OV(2651, "D2Client.UI.Help.FreeHelpBorder", ::D2Client::UI::Help::d2lua_ov_2651, 4, "v", ""),
+    D2LUA_OV(2652, "D2Client.UI.Help.INPUT_HelpCloseButtonDown", ::D2Client::UI::Help::d2lua_ov_2652, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2653, "D2Client.UI.Help.HELP_MiniPanelKeyNoOp", ::D2Client::UI::Help::d2lua_ov_2653, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2654, "D2Client.UI.Help.HELP_HideMiniPanel", ::D2Client::UI::Help::d2lua_ov_2654, 4, "v", ""),
+    D2LUA_OV(2655, "D2Client.UI.Help.MouseIsInRange", ::D2Client::UI::Help::d2lua_ov_2655, 4, "nnnnn", ""),
+    D2LUA_OV(2656, "D2Client.UI.Help.HELP_DrawHelpButtonTooltip", ::D2Client::UI::Help::d2lua_ov_2656, 4, "v", ""),
+    D2LUA_OV(2657, "D2Client.UI.Help.HELP_DrawHelpButton", ::D2Client::UI::Help::d2lua_ov_2657, 4, "v", ""),
+    D2LUA_OV(2658, "D2Client.UI.Help.INPUT_HelpScrollButtonDown", ::D2Client::UI::Help::d2lua_ov_2658, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2659, "D2Client.UI.Help.INPUT_HelpScrollButtonUp", ::D2Client::UI::Help::d2lua_ov_2659, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2660, "D2Client.UI.Help.HELP_CenterTextAndGetX", ::D2Client::UI::Help::d2lua_ov_2660, 4, "nnn", ""),
+    D2LUA_OV(2661, "D2Client.UI.Help.DRAW_UI_HelpXpac", ::D2Client::UI::Help::d2lua_ov_2661, 4, "v", ""),
+    D2LUA_OV(2662, "D2Client.UI.Help.DRAW_UI_HelpClassic", ::D2Client::UI::Help::d2lua_ov_2662, 4, "v", ""),
+    D2LUA_OV(2663, "D2Client.UI.Help.DrawBackgroundHelpMenu", ::D2Client::UI::Help::d2lua_ov_2663, 4, "v", ""),
+    D2LUA_OV(2664, "D2Client.UI.Help.INPUT_HelpCloseButtonUp", ::D2Client::UI::Help::d2lua_ov_2664, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2665, "D2Client.UI.Help.HELP_OnEscapeOrSpace", ::D2Client::UI::Help::d2lua_ov_2665, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2666, "D2Client.UI.Help.HELP_SetUIVarW", ::D2Client::UI::Help::d2lua_ov_2666, 4, "vnnn", ""),
+    D2LUA_OV(2667, "D2Client.UI.Help.HELP_MiniPanelKeyNoOp_Unref_004e4040", ::D2Client::UI::Help::d2lua_ov_2667, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Help = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

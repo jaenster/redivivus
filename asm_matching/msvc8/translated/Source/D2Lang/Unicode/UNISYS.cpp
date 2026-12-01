@@ -608,6 +608,58 @@ char * __fastcall UNICODE_WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int
     return pszDst;
 }
 
+// Bidirectional class of a UTF-16 character, as the line layout needs it: strong left-to-right
+// (Latin letters and digits, CJK, Indic, LRM), strong right-to-left (Hebrew and Arabic, RLM) or
+// neutral. Unreferenced in 1.14d.
+enum D2BidiClass {
+    BIDI_LEFT_TO_RIGHT = 0xf0,
+    BIDI_RIGHT_TO_LEFT = 0xf1,
+    BIDI_NEUTRAL = 0xf2,
+};
+
+int __fastcall UNICODE_GetBidiClass(const uint16_t * pChar) {
+    if (*pChar >= 0x590 && *pChar <= 0x8ff) {
+      return BIDI_RIGHT_TO_LEFT;
+    }
+    if (*pChar >= L'a' && *pChar <= L'z') {
+      return BIDI_LEFT_TO_RIGHT;
+    }
+    if (*pChar >= L'@' && *pChar <= L'Z') {
+      return BIDI_LEFT_TO_RIGHT;
+    }
+    if (*pChar >= L'0' && *pChar <= L'9') {
+      return BIDI_LEFT_TO_RIGHT;
+    }
+    if (*pChar <= L'?') {
+      return *pChar == L'&' ? BIDI_LEFT_TO_RIGHT : BIDI_NEUTRAL;
+    }
+    if (*pChar >= 0x3040 && *pChar <= 0x8bff) {
+      return BIDI_LEFT_TO_RIGHT;
+    }
+    if (*pChar >= 0xc0 && *pChar <= 0x58f && *pChar != 0xd7 && *pChar != 0xf7) {
+      return BIDI_LEFT_TO_RIGHT;
+    }
+    if (*pChar >= 0x900 && *pChar <= 0x10ff) {
+      return BIDI_LEFT_TO_RIGHT;
+    }
+    if ((*pChar & 0xfe00) == 0x2000) {
+      if (*pChar >= 0x2160 && *pChar <= 0x2182) {
+        return BIDI_LEFT_TO_RIGHT;
+      }
+      if (*pChar >= 0x20d0 && *pChar <= 0x20ff) {
+        return BIDI_LEFT_TO_RIGHT;
+      }
+      if (*pChar == 0x200e) {
+        return BIDI_LEFT_TO_RIGHT;
+      }
+      if (*pChar == 0x200f) {
+        return BIDI_RIGHT_TO_LEFT;
+      }
+    }
+
+    return BIDI_NEUTRAL;
+}
+
 bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint16_t * pwChar) {
     uint16_t wszTable[20];
     memset(wszTable, 0, sizeof(wszTable));

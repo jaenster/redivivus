@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP { constexpr auto d2lua_ov_378 = &SPRITECACHE_LRU_FreeEntryCallback; }
-namespace D2CMP { constexpr auto d2lua_ov_379 = &SPRITECACHE_LRU_RemoveCacheEntryCallback; }
-namespace D2CMP { constexpr auto d2lua_ov_380 = &CELCMP_AllocateCelListKey; }
-namespace D2CMP { constexpr auto d2lua_ov_381 = &TILEPROJECT_GetSoundIndexIndex; }
-namespace D2CMP { constexpr auto d2lua_ov_382 = &TILEPROJECT_GetMainIndex; }
-namespace D2CMP { constexpr auto d2lua_ov_383 = &TILEPROJECT_GetAnimatedSubstDataPtr; }
-namespace D2CMP { constexpr auto d2lua_ov_384 = &D2CMP_MaxDouble; }
-namespace D2CMP { constexpr auto d2lua_ov_385 = &D2CMP_MinDouble; }
-namespace D2CMP { constexpr auto d2lua_ov_386 = static_cast<int32_t (__fastcall *)(char *, char *, int32_t, BOOL *, uint32_t *)>(&SUBTILE_CountRunLength); }
-namespace D2CMP { constexpr auto d2lua_ov_387 = &SUBTILE_CountRunLengthForByte; }
+namespace D2CMP { constexpr auto d2lua_ov_381 = &SPRITECACHE_LRU_FreeEntryCallback; }
+namespace D2CMP { constexpr auto d2lua_ov_382 = &SPRITECACHE_LRU_RemoveCacheEntryCallback; }
+namespace D2CMP { constexpr auto d2lua_ov_383 = &CELCMP_AllocateCelListKey; }
+namespace D2CMP { constexpr auto d2lua_ov_384 = &TILEPROJECT_GetSoundIndexIndex; }
+namespace D2CMP { constexpr auto d2lua_ov_385 = &TILEPROJECT_GetMainIndex; }
+namespace D2CMP { constexpr auto d2lua_ov_386 = &TILEPROJECT_GetAnimatedSubstDataPtr; }
+namespace D2CMP { constexpr auto d2lua_ov_387 = &D2CMP_MaxDouble; }
+namespace D2CMP { constexpr auto d2lua_ov_388 = &D2CMP_MinDouble; }
+namespace D2CMP { constexpr auto d2lua_ov_389 = static_cast<int32_t (__fastcall *)(char *, char *, int32_t, BOOL *, uint32_t *)>(&SUBTILE_CountRunLength); }
+namespace D2CMP { constexpr auto d2lua_ov_390 = &SUBTILE_CountRunLengthForByte; }
 
-D2LUA_OV_CHECK("D2CMP.SPRITECACHE_LRU_FreeEntryCallback", ::D2CMP::d2lua_ov_378, "vp");
-D2LUA_OV_CHECK("D2CMP.SPRITECACHE_LRU_RemoveCacheEntryCallback", ::D2CMP::d2lua_ov_379, "vp");
-D2LUA_OV_CHECK("D2CMP.CELCMP_AllocateCelListKey", ::D2CMP::d2lua_ov_380, "nnnpn");
-D2LUA_OV_CHECK("D2CMP.TILEPROJECT_GetSoundIndexIndex", ::D2CMP::d2lua_ov_381, "np");
-D2LUA_OV_CHECK("D2CMP.TILEPROJECT_GetMainIndex", ::D2CMP::d2lua_ov_382, "np");
-D2LUA_OV_CHECK("D2CMP.TILEPROJECT_GetAnimatedSubstDataPtr", ::D2CMP::d2lua_ov_383, "pp");
-D2LUA_OV_CHECK("D2CMP.D2CMP_MaxDouble", ::D2CMP::d2lua_ov_384, "nnn");
-D2LUA_OV_CHECK("D2CMP.D2CMP_MinDouble", ::D2CMP::d2lua_ov_385, "nnn");
-D2LUA_OV_CHECK("D2CMP.SUBTILE_CountRunLength", ::D2CMP::d2lua_ov_386, "nppnpp");
-D2LUA_OV_CHECK("D2CMP.SUBTILE_CountRunLengthForByte", ::D2CMP::d2lua_ov_387, "nppnnpp");
+D2LUA_OV_CHECK("D2CMP.SPRITECACHE_LRU_FreeEntryCallback", ::D2CMP::d2lua_ov_381, "vp");
+D2LUA_OV_CHECK("D2CMP.SPRITECACHE_LRU_RemoveCacheEntryCallback", ::D2CMP::d2lua_ov_382, "vp");
+D2LUA_OV_CHECK("D2CMP.CELCMP_AllocateCelListKey", ::D2CMP::d2lua_ov_383, "nnnpn");
+D2LUA_OV_CHECK("D2CMP.TILEPROJECT_GetSoundIndexIndex", ::D2CMP::d2lua_ov_384, "np");
+D2LUA_OV_CHECK("D2CMP.TILEPROJECT_GetMainIndex", ::D2CMP::d2lua_ov_385, "np");
+D2LUA_OV_CHECK("D2CMP.TILEPROJECT_GetAnimatedSubstDataPtr", ::D2CMP::d2lua_ov_386, "pp");
+D2LUA_OV_CHECK("D2CMP.D2CMP_MaxDouble", ::D2CMP::d2lua_ov_387, "nnn");
+D2LUA_OV_CHECK("D2CMP.D2CMP_MinDouble", ::D2CMP::d2lua_ov_388, "nnn");
+D2LUA_OV_CHECK("D2CMP.SUBTILE_CountRunLength", ::D2CMP::d2lua_ov_389, "nppnpp");
+D2LUA_OV_CHECK("D2CMP.SUBTILE_CountRunLengthForByte", ::D2CMP::d2lua_ov_390, "nppnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(378, "D2CMP.SPRITECACHE_LRU_FreeEntryCallback", ::D2CMP::d2lua_ov_378, 6, "vp", "D2LRUCacheNodeStrc"),
-    D2LUA_OV(379, "D2CMP.SPRITECACHE_LRU_RemoveCacheEntryCallback", ::D2CMP::d2lua_ov_379, 6, "vp", "D2LRUCacheNodeStrc"),
-    D2LUA_OV(380, "D2CMP.CELCMP_AllocateCelListKey", ::D2CMP::d2lua_ov_380, 6, "nnnpn", "void"),
-    D2LUA_OV(381, "D2CMP.TILEPROJECT_GetSoundIndexIndex", ::D2CMP::d2lua_ov_381, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(382, "D2CMP.TILEPROJECT_GetMainIndex", ::D2CMP::d2lua_ov_382, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(383, "D2CMP.TILEPROJECT_GetAnimatedSubstDataPtr", ::D2CMP::d2lua_ov_383, 6, "pp", "char|D2TileLibraryEntryStrc"),
-    D2LUA_OV(384, "D2CMP.D2CMP_MaxDouble", ::D2CMP::d2lua_ov_384, 6, "nnn", ""),
-    D2LUA_OV(385, "D2CMP.D2CMP_MinDouble", ::D2CMP::d2lua_ov_385, 6, "nnn", ""),
-    D2LUA_OV(386, "D2CMP.SUBTILE_CountRunLength", ::D2CMP::d2lua_ov_386, 6, "nppnpp", "char|char|BOOL|uint32_t"),
-    D2LUA_OV(387, "D2CMP.SUBTILE_CountRunLengthForByte", ::D2CMP::d2lua_ov_387, 6, "nppnnpp", "char|char|BOOL|uint32_t"),
+    D2LUA_OV(381, "D2CMP.SPRITECACHE_LRU_FreeEntryCallback", ::D2CMP::d2lua_ov_381, 6, "vp", "D2LRUCacheNodeStrc"),
+    D2LUA_OV(382, "D2CMP.SPRITECACHE_LRU_RemoveCacheEntryCallback", ::D2CMP::d2lua_ov_382, 6, "vp", "D2LRUCacheNodeStrc"),
+    D2LUA_OV(383, "D2CMP.CELCMP_AllocateCelListKey", ::D2CMP::d2lua_ov_383, 6, "nnnpn", "void"),
+    D2LUA_OV(384, "D2CMP.TILEPROJECT_GetSoundIndexIndex", ::D2CMP::d2lua_ov_384, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(385, "D2CMP.TILEPROJECT_GetMainIndex", ::D2CMP::d2lua_ov_385, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(386, "D2CMP.TILEPROJECT_GetAnimatedSubstDataPtr", ::D2CMP::d2lua_ov_386, 6, "pp", "char|D2TileLibraryEntryStrc"),
+    D2LUA_OV(387, "D2CMP.D2CMP_MaxDouble", ::D2CMP::d2lua_ov_387, 6, "nnn", ""),
+    D2LUA_OV(388, "D2CMP.D2CMP_MinDouble", ::D2CMP::d2lua_ov_388, 6, "nnn", ""),
+    D2LUA_OV(389, "D2CMP.SUBTILE_CountRunLength", ::D2CMP::d2lua_ov_389, 6, "nppnpp", "char|char|BOOL|uint32_t"),
+    D2LUA_OV(390, "D2CMP.SUBTILE_CountRunLengthForByte", ::D2CMP::d2lua_ov_390, 6, "nppnnpp", "char|char|BOOL|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_D2CMPRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -310,6 +310,18 @@ static int32_t NET_SID_CLIENT_DecodeAndValidateBuffer(int * pnData, uint32_t nDa
     return 1;
 }
 
+// Wipes and frees two key strings, either of which may be NULL. Unreferenced in 1.14d.
+static void NET_SID_CLIENT_FreeKeyStrings(char * szFirstKey, char * szSecondKey) {
+    if (szFirstKey) {
+      memset(szFirstKey, 0, Storm::Source::SSTR::SStrLen(szFirstKey));
+      Storm::Source::SMem::SMemFree(szFirstKey, ".\\grid.cpp", 0x1b8, 0);
+    }
+    if (szSecondKey) {
+      memset(szSecondKey, 0, Storm::Source::SSTR::SStrLen(szSecondKey));
+      Storm::Source::SMem::SMemFree(szSecondKey, ".\\grid.cpp", 0x1be, 0);
+    }
+}
+
 // 1.14d mac: 0005b3a5
 static uint32_t * NET_SID_CLIENT_LoadAndDecodeCDKeyFile(uint32_t * szFileName, DWORD * pdwFileSize) {
     *pdwFileSize = 0x400;
@@ -572,6 +584,23 @@ void __fastcall NET_SID_CLIENT_InitSHAContext(int32_t nCtxIndex) {
     pCtx->nBitCountHigh = 0;
 }
 
+// IDEA multiplication modulo 0x10001, a zero operand standing for 0x10000. Unreferenced in 1.14d;
+// NET_SID_CLIENT_IDEACrypt expands it inline.
+uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
+    if (nA) {
+      if (nB) {
+        const uint32_t nProduct = nA * nB;
+        const uint32_t nLow = (uint16_t)nProduct;
+        const uint32_t nHigh = nProduct >> 0x10;
+        return (nLow < nHigh) - nHigh + nLow;
+      }
+
+      return 1 - nA;
+    }
+
+    return 1 - nB;
+}
+
 // 1.14d mac: 0005b525
 uint32_t __fastcall NET_SID_CLIENT_IDEAMultInverse(uint32_t x) {
     uint32_t t0, t1, q, y;
@@ -783,6 +812,7 @@ void __stdcall NET_SID_CLIENT_ClearIDEAContexts() {
     memset(g_IDEAKeySchedules, 0, sizeof(g_IDEAKeySchedules));
 }
 
+static void * keep_00523420 = (0 ? (NET_SID_CLIENT_FreeKeyStrings(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 }} // namespace Bnclient::_net_sid
 
 namespace Bnclient {

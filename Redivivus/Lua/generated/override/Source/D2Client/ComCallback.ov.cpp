@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::ComCallback { constexpr auto d2lua_ov_781 = &COMCALLBACK_UpdateUserFlags; }
+namespace D2Client::ComCallback { constexpr auto d2lua_ov_790 = &COMCALLBACK_UpdateUserFlags; }
 
-D2LUA_OV_CHECK("D2Client.ComCallback.COMCALLBACK_UpdateUserFlags", ::D2Client::ComCallback::d2lua_ov_781, "vpnp");
+D2LUA_OV_CHECK("D2Client.ComCallback.COMCALLBACK_UpdateUserFlags", ::D2Client::ComCallback::d2lua_ov_790, "vpnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(781, "D2Client.ComCallback.COMCALLBACK_UpdateUserFlags", ::D2Client::ComCallback::d2lua_ov_781, 4, "vpnp", "uint8_t|uint32_t"),
+    D2LUA_OV(790, "D2Client.ComCallback.COMCALLBACK_UpdateUserFlags", ::D2Client::ComCallback::d2lua_ov_790, 4, "vpnp", "uint8_t|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_ComCallback = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

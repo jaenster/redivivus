@@ -1921,6 +1921,16 @@ static void __stdcall BNNEWS_TransformCDKeyCharacter(uint8_t bKeyChar, uint32_t 
     *pOutChar = bKeyChar & 1 ^ bUpperChar;
 }
 
+// Returns the upper-case hex digit for the low nibble of nValue. Unreferenced in 1.14d.
+static int32_t BNSEND_NibbleToHexDigit(uint32_t nValue) {
+    const uint32_t nNibble = nValue & 0xf;
+    if (nNibble >= 10) {
+      return nNibble + 'A' - 10;
+    }
+
+    return nNibble + '0';
+}
+
 static int32_t __stdcall Unreferenced_0051dd20(char cHexDigit) {
     int iVar2 = tolower((int)cHexDigit);
     char cVar1 = (char)iVar2;
@@ -2477,6 +2487,7 @@ void StaticFini_gpBNetNewsCache() {
 
 static void * keep_0051dc70 = (0 ? (BNSEND_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dcd0 = (0 ? (BNNEWS_TransformCDKeyCharacter(*(uint8_t *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0051dd10 = (0 ? (BNSEND_NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (Unreferenced_0051dd20(*(char *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend

@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_580 = &FINDTILE_ComputeHash; }
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_581 = &FINDTILE_AllocHashTable; }
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_582 = &FINDTILE_FreeHashTable; }
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_583 = &FINDTILE_AddTileToChain; }
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_584 = &FINDTILE_AllocHashEntry; }
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_585 = &FINDTILE_Register; }
-namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_586 = &FINDTILE_Lookup; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_584 = &FINDTILE_ComputeHash; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_585 = &FINDTILE_AllocHashTable; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_586 = &FINDTILE_FreeHashTable; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_587 = &FINDTILE_AddTileToChain; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_588 = &FINDTILE_AllocHashEntry; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_589 = &FINDTILE_Register; }
+namespace D2CMP::SRC::FindTiles { constexpr auto d2lua_ov_590 = &FINDTILE_Lookup; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_ComputeHash", ::D2CMP::SRC::FindTiles::d2lua_ov_580, "nnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_AllocHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_581, "p");
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_FreeHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_582, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_AddTileToChain", ::D2CMP::SRC::FindTiles::d2lua_ov_583, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_AllocHashEntry", ::D2CMP::SRC::FindTiles::d2lua_ov_584, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_Register", ::D2CMP::SRC::FindTiles::d2lua_ov_585, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_Lookup", ::D2CMP::SRC::FindTiles::d2lua_ov_586, "nppnnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_ComputeHash", ::D2CMP::SRC::FindTiles::d2lua_ov_584, "nnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_AllocHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_585, "p");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_FreeHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_586, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_AddTileToChain", ::D2CMP::SRC::FindTiles::d2lua_ov_587, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_AllocHashEntry", ::D2CMP::SRC::FindTiles::d2lua_ov_588, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_Register", ::D2CMP::SRC::FindTiles::d2lua_ov_589, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.FindTiles.FINDTILE_Lookup", ::D2CMP::SRC::FindTiles::d2lua_ov_590, "nppnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(580, "D2CMP.SRC.FindTiles.FINDTILE_ComputeHash", ::D2CMP::SRC::FindTiles::d2lua_ov_580, 6, "nnnn", ""),
-    D2LUA_OV(581, "D2CMP.SRC.FindTiles.FINDTILE_AllocHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_581, 6, "p", "D2TileLibraryHashStrc"),
-    D2LUA_OV(582, "D2CMP.SRC.FindTiles.FINDTILE_FreeHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_582, 6, "vp", "D2TileLibraryHashStrc"),
-    D2LUA_OV(583, "D2CMP.SRC.FindTiles.FINDTILE_AddTileToChain", ::D2CMP::SRC::FindTiles::d2lua_ov_583, 6, "vpp", "D2TileLibraryHashNodeStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(584, "D2CMP.SRC.FindTiles.FINDTILE_AllocHashEntry", ::D2CMP::SRC::FindTiles::d2lua_ov_584, 6, "vpp", "D2TileLibraryEntryStrc|D2TileLibraryHashNodeStrc"),
-    D2LUA_OV(585, "D2CMP.SRC.FindTiles.FINDTILE_Register", ::D2CMP::SRC::FindTiles::d2lua_ov_585, 6, "vpp", "D2TileLibraryHashStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(586, "D2CMP.SRC.FindTiles.FINDTILE_Lookup", ::D2CMP::SRC::FindTiles::d2lua_ov_586, 6, "nppnnnn", "D2TileLibraryHashStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(584, "D2CMP.SRC.FindTiles.FINDTILE_ComputeHash", ::D2CMP::SRC::FindTiles::d2lua_ov_584, 6, "nnnn", ""),
+    D2LUA_OV(585, "D2CMP.SRC.FindTiles.FINDTILE_AllocHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_585, 6, "p", "D2TileLibraryHashStrc"),
+    D2LUA_OV(586, "D2CMP.SRC.FindTiles.FINDTILE_FreeHashTable", ::D2CMP::SRC::FindTiles::d2lua_ov_586, 6, "vp", "D2TileLibraryHashStrc"),
+    D2LUA_OV(587, "D2CMP.SRC.FindTiles.FINDTILE_AddTileToChain", ::D2CMP::SRC::FindTiles::d2lua_ov_587, 6, "vpp", "D2TileLibraryHashNodeStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(588, "D2CMP.SRC.FindTiles.FINDTILE_AllocHashEntry", ::D2CMP::SRC::FindTiles::d2lua_ov_588, 6, "vpp", "D2TileLibraryEntryStrc|D2TileLibraryHashNodeStrc"),
+    D2LUA_OV(589, "D2CMP.SRC.FindTiles.FINDTILE_Register", ::D2CMP::SRC::FindTiles::d2lua_ov_589, 6, "vpp", "D2TileLibraryHashStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(590, "D2CMP.SRC.FindTiles.FINDTILE_Lookup", ::D2CMP::SRC::FindTiles::d2lua_ov_590, 6, "nppnnnn", "D2TileLibraryHashStrc|D2TileLibraryEntryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_FindTiles = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

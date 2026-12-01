@@ -289,6 +289,24 @@ void __fastcall GLIDE_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices)
     }
 }
 
+// Rounds a sprite dimension up to the Glide texture size that holds it, 8 to 256. Unreferenced in 1.14d.
+static int32_t RENDERER_GLIDE_RoundUpToTextureSize(int32_t nSize) {
+    if (nSize > 0x80) {
+      return 0x100;
+    }
+    if (nSize > 0x40) {
+      return 0x80;
+    }
+    if (nSize > 0x20) {
+      return 0x40;
+    }
+    if (nSize > 0x10) {
+      return 0x20;
+    }
+
+    return nSize > 8 ? 0x10 : 8;
+}
+
 static int32_t __stdcall Unreferenced_0050a220(int32_t nValue) {
     if (nValue == 0x100) {
       return 8;
@@ -1119,4 +1137,5 @@ void __stdcall RENDERER_GLIDE_InitSpriteCache() {
 
 static void * keep_0050a220 = (0 ? (Unreferenced_0050a220(*(int32_t *)0), (void *)0) : (void *)0);
 
+static void * keep_0050a1e0 = (0 ? (RENDERER_GLIDE_RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::Renderer::Glide

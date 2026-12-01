@@ -1004,6 +1004,18 @@ static void __stdcall SPRITECACHE_EvictOldest(int32_t bPriority, D2GfxMemoryStrc
     return;
 }
 
+// Appends an entry to the tail of the free list. Unreferenced in 1.14d.
+static void SPRITECACHE_AppendToFreeTail(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {
+    if (!pGfxMemory->pFreeTail) {
+      pGfxMemory->pFreeHead = pEntry;
+    } else {
+      pGfxMemory->pFreeTail->pNext = pEntry;
+      pEntry->pPrev = pGfxMemory->pFreeTail;
+    }
+
+    pGfxMemory->pFreeTail = pEntry;
+}
+
 static inline D2SpriteCacheEntryStrc * __fastcall SPRITECACHE_AddToLRU(D2GfxMemoryStrc * pGfxMemory, int32_t bPriority) {
     D2SpriteCacheEntryStrc* pEntry;
     if (bPriority) {
@@ -1042,6 +1054,29 @@ static inline D2SpriteCacheEntryStrc * __fastcall SPRITECACHE_AddToLRU(D2GfxMemo
 
     pEntry->pNext = 0;
     pEntry->pPrev = 0;
+    return pEntry;
+}
+
+// Unlinks and returns the head of the free list; NULL when it is empty or its head is in use. Unreferenced in 1.14d.
+static D2SpriteCacheEntryStrc * SPRITECACHE_PopFreeHead(D2GfxMemoryStrc * pGfxMemory) {
+    D2SpriteCacheEntryStrc* pEntry = pGfxMemory->pFreeHead;
+    if (!pEntry) {
+      return nullptr;
+    }
+    if (pEntry->dwFlags & 2) {
+      return nullptr;
+    }
+
+    D2SpriteCacheEntryStrc* pNext = pEntry->pNext;
+    pGfxMemory->pFreeHead = pNext;
+    if (pNext) {
+      pNext->pPrev = nullptr;
+    } else {
+      pGfxMemory->pFreeTail = nullptr;
+    }
+
+    pEntry->pNext = nullptr;
+    pEntry->pPrev = nullptr;
     return pEntry;
 }
 
@@ -2161,6 +2196,8 @@ BOOL __stdcall SPRITECACHE_PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
     return 0;
 }
 
+static void * keep_005ff0d0 = (0 ? (SPRITECACHE_AppendToFreeTail(*(D2GfxMemoryStrc * *)0, *(D2SpriteCacheEntryStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005ff170 = (0 ? (SPRITECACHE_PopFreeHead(*(D2GfxMemoryStrc * *)0), (void *)0) : (void *)0);
 }}} // namespace D2CMP::SRC::SpriteCache
 #if !defined(_WIN32) && D2_MAC_CARBON
 

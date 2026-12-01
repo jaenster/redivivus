@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::SMem { constexpr auto d2lua_ov_13136 = &FOG_GetLowestSetBitIndex; }
-namespace Fog::SMem { constexpr auto d2lua_ov_13137 = &SMemInitPerfCounters; }
-namespace Fog::SMem { constexpr auto d2lua_ov_13138 = &SMemResetHeapStats; }
-namespace Fog::SMem { constexpr auto d2lua_ov_13139 = &GetTickCount; }
-namespace Fog::SMem { constexpr auto d2lua_ov_13140 = &HashForName; }
+namespace Fog::SMem { constexpr auto d2lua_ov_13169 = &FOG_GetLowestSetBitIndex; }
+namespace Fog::SMem { constexpr auto d2lua_ov_13170 = &SMemInitPerfCounters; }
+namespace Fog::SMem { constexpr auto d2lua_ov_13171 = &SMemResetHeapStats; }
+namespace Fog::SMem { constexpr auto d2lua_ov_13172 = &GetTickCount; }
+namespace Fog::SMem { constexpr auto d2lua_ov_13173 = &HashForName; }
 
-D2LUA_OV_CHECK("Fog.SMem.FOG_GetLowestSetBitIndex", ::Fog::SMem::d2lua_ov_13136, "nn");
-D2LUA_OV_CHECK("Fog.SMem.SMemInitPerfCounters", ::Fog::SMem::d2lua_ov_13137, "v");
-D2LUA_OV_CHECK("Fog.SMem.SMemResetHeapStats", ::Fog::SMem::d2lua_ov_13138, "v");
-D2LUA_OV_CHECK("Fog.SMem.GetTickCount", ::Fog::SMem::d2lua_ov_13139, "n");
-D2LUA_OV_CHECK("Fog.SMem.HashForName", ::Fog::SMem::d2lua_ov_13140, "np");
+D2LUA_OV_CHECK("Fog.SMem.FOG_GetLowestSetBitIndex", ::Fog::SMem::d2lua_ov_13169, "nn");
+D2LUA_OV_CHECK("Fog.SMem.SMemInitPerfCounters", ::Fog::SMem::d2lua_ov_13170, "v");
+D2LUA_OV_CHECK("Fog.SMem.SMemResetHeapStats", ::Fog::SMem::d2lua_ov_13171, "v");
+D2LUA_OV_CHECK("Fog.SMem.GetTickCount", ::Fog::SMem::d2lua_ov_13172, "n");
+D2LUA_OV_CHECK("Fog.SMem.HashForName", ::Fog::SMem::d2lua_ov_13173, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13136, "Fog.SMem.FOG_GetLowestSetBitIndex", ::Fog::SMem::d2lua_ov_13136, 6, "nn", ""),
-    D2LUA_OV(13137, "Fog.SMem.SMemInitPerfCounters", ::Fog::SMem::d2lua_ov_13137, 6, "v", ""),
-    D2LUA_OV(13138, "Fog.SMem.SMemResetHeapStats", ::Fog::SMem::d2lua_ov_13138, 6, "v", ""),
-    D2LUA_OV(13139, "Fog.SMem.GetTickCount", ::Fog::SMem::d2lua_ov_13139, 6, "n", ""),
-    D2LUA_OV(13140, "Fog.SMem.HashForName", ::Fog::SMem::d2lua_ov_13140, 6, "np", "char"),
+    D2LUA_OV(13169, "Fog.SMem.FOG_GetLowestSetBitIndex", ::Fog::SMem::d2lua_ov_13169, 6, "nn", ""),
+    D2LUA_OV(13170, "Fog.SMem.SMemInitPerfCounters", ::Fog::SMem::d2lua_ov_13170, 6, "v", ""),
+    D2LUA_OV(13171, "Fog.SMem.SMemResetHeapStats", ::Fog::SMem::d2lua_ov_13171, 6, "v", ""),
+    D2LUA_OV(13172, "Fog.SMem.GetTickCount", ::Fog::SMem::d2lua_ov_13172, 6, "n", ""),
+    D2LUA_OV(13173, "Fog.SMem.HashForName", ::Fog::SMem::d2lua_ov_13173, 6, "np", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_SMem = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
