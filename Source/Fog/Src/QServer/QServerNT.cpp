@@ -157,20 +157,21 @@ static SOCKET __stdcall AcceptConnection(D2QServerStrc * pQServer, sockaddr * pS
       return INVALID_SOCKET;
     }
 
+    in_addr* pClientIp = (in_addr*)&((sockaddr_in*)pSockAddr)->sin_addr;
     int nRejectReason = 0;
-    if (HACKL_CheckAndResetHacklistEntry(pQServer, ((sockaddr_in*)pSockAddr)->sin_addr.s_addr)) {
+    if (HACKL_CheckAndResetHacklistEntry(pQServer, pClientIp->s_addr)) {
       nRejectReason = 1;
     }
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterHacklist);
 
-    if (!nRejectReason && IsPerIpLimitReached(pQServer, &((sockaddr_in*)pSockAddr)->sin_addr)) {
-      CheckIfPlayerIsBannedByAddress(pQServer, &((sockaddr_in*)pSockAddr)->sin_addr, ".\\Src\\QServer\\QServerNT.cpp", 0x4a9);
+    if (!nRejectReason && IsPerIpLimitReached(pQServer, pClientIp)) {
+      CheckIfPlayerIsBannedByAddress(pQServer, pClientIp, ".\\Src\\QServer\\QServerNT.cpp", 0x4a9);
       nRejectReason = 2;
     }
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterConnLimit);
 
-    if (!nRejectReason && !CheckIpConnectionRate(pQServer, &((sockaddr_in*)pSockAddr)->sin_addr) && !MatchesGameTokenFilter(pQServer, ((sockaddr_in*)pSockAddr)->sin_addr.s_addr)) {
-      BanIpAddress(pQServer, ".\\Src\\QServer\\QServerNT.cpp", ((sockaddr_in*)pSockAddr)->sin_addr.s_addr, 0x4b2);
+    if (!nRejectReason && !CheckIpConnectionRate(pQServer, pClientIp) && !MatchesGameTokenFilter(pQServer, pClientIp->s_addr)) {
+      BanIpAddress(pQServer, ".\\Src\\QServer\\QServerNT.cpp", pClientIp->s_addr, 0x4b2);
       nRejectReason = 3;
     }
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterIpRate);
@@ -180,12 +181,12 @@ static SOCKET __stdcall AcceptConnection(D2QServerStrc * pQServer, sockaddr * pS
       ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptPolicyRejects;
       LeaveCriticalSection(pCsTelemetry);
       const char* szReason = nRejectReason == 1 ? "user on hack list" : (nRejectReason == 2 ? "user logged on twice" : "user spamming with reconnects");
-      LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(((sockaddr_in*)pSockAddr)->sin_addr), szReason);
+      LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
       Safesock::closeSocket(hSocket);
       return INVALID_SOCKET;
     }
 
-    D2QServerClientConnectionStrc* pClient = &AddClient(pQServer, hSocket, ((sockaddr_in*)pSockAddr)->sin_addr.s_addr)->client;
+    D2QServerClientConnectionStrc* pClient = &AddClient(pQServer, hSocket, pClientIp->s_addr)->client;
     pClient->nWorkerIndex = nWorkerIndex;
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient);
 
