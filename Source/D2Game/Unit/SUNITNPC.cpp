@@ -324,6 +324,11 @@ void __fastcall SUNITNPC_SetItemForNpc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
     D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pUnit2);
 }
 
+// The store page (ItemTypes.txt StorePage) an NPC files pItem under.
+static inline uint8_t SUNITNPC_GetItemStorePage(D2UnitStrc * pItem) {
+    return D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pItem);
+}
+
 // Generates a single restocked NPC vendor item of a requested item code and stores it into the NPC's store inventory. Resolves the base item code, then on Nightmare/Hell difficulty (and high enough item level) may upgrade the code toward the item's uber/ultra/nightmare/hell upgrade variants via weighted RANDOM rolls against the NPC seed. Repeatedly calls ITEM_CreateFromTemplate until the generated item matches the target code and is not a 'Cracked' low-quality item (rejected items are deleted). On success picks the item's store page, attaches it to the NPC inventory grid via SERVER_ItemToInventory (falling back to the MERC page), or adds it to the NPC proxy if it doesn't fit. Returns the created item unit or NULL. Halts on null game/unit. Server-side D2Common SUnitNpc.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // Stack-slot reuse: the low byte of the nParam2 slot holds eStorePage (ItemTypes storepage of the created item, 00576571); then the whole slot holds pCreatedItem->nUnitGUID (005765ea), passed as the item GUID to SERVER_ItemToInventory.
@@ -402,7 +407,7 @@ D2UnitStrc * __fastcall SUNITNPC_GenerateNpcItems(D2UnitStrc * pUnit, uint32_t d
     }
 
     if (pItem) {
-      const eInventoryPage eStorePage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pItem);
+      const eInventoryPage eStorePage = SUNITNPC_GetItemStorePage(pItem);
       if (eStorePage == INVPAGE_None) {
         ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
         return nullptr;
@@ -2373,7 +2378,7 @@ eD2ServerIncomingStatus __fastcall SUNITNPC_SellItem(::SGAMEDATA * pGame, D2Unit
             }
 
             D2Common::Units::ChangeAnimMode(pResaleItem, 4);
-            const uint8_t nStorePage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pResaleItem);
+            const uint8_t nStorePage = SUNITNPC_GetItemStorePage(pResaleItem);
             if (nStorePage == INVPAGE_None) {
               ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pResaleItem);
               pResaleItem = nullptr;
@@ -2930,5 +2935,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
 
     return 0;
 }
+
+static void * keep_00576320 = (0 ? (SUNITNPC_GetItemStorePage(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUNITNPC

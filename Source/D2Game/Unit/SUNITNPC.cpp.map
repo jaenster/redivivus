@@ -178,6 +178,26 @@
       ]
     },
     {
+      "name": "SUNITNPC_GetItemStorePage",
+      "address": "00576320",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00576320"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUNITNPC",
+      "calledFunctions": [
+        "SUNITNPC_GetItemStorePage"
+      ],
+      "paramStorage": [
+        [
+          "pItem",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "SUNITNPC_GenerateNpcItems",
       "address": "00576330",
       "lines": [
