@@ -428,83 +428,47 @@ int32_t __fastcall SaveNPC(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * 
 // Serialises a player's stat list into the save-file bit-stream. Writes the 0x6667 stat-section header, then iterates CopyStatsToBuffer output: for each stat with a non-zero csvbits entry in ItemStatCost.txt, clamps the value to the csvbits width (signed or unsigned per ITEMSTATCOSTFLAG_CSVSIGNED), writes the 9-bit stat ID, optional csvparam-width sub-index, and csvbits-width value via Fog::BitBuffer. Terminates the stream with the 0x1FF sentinel. Updates *pStartAddress to the byte after the last written bit. Returns 0 on success, 1 if the buffer is already full.
 // 1.14d mac: 0020b4ed
 BOOL __fastcall SaveStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pStartAddress, uint8_t * pEndAddress) {
-    int32_t nBitStreamLen;
-    uint32_t nStatId;
-    uint32_t nClamped;
-    uint32_t nClampedValue;
-    D2ItemStatCostTxt* pStatCostTxt;
-    D2StatStrc statsBuf[512];
+    D2StatStrc aStats[512];
     D2BitBufferStrc bitBuf;
-    int iStat;
-    uint8_t byCsvBitWidth;
-    uint32_t nRawStatValue;
-    uint16_t nSubIndex;
-    uint8_t* puVar1 = *pStartAddress;
-    uint8_t* pBytes = puVar1 + 2;
-    if (pBytes > pEndAddress) {
+    uint8_t* pSection = *pStartAddress;
+    uint8_t* pData = pSection + 2;
+    if (pData > pEndAddress) {
       return 1;
     }
 
-    puVar1[0] = 'g';
-    puVar1[1] = 'f';
-    Fog::BitBuffer::InitBitBuffer(&bitBuf, pBytes, (uint32_t)((intptr_t)pEndAddress - (intptr_t)pBytes));
+    *(uint16_t*)pSection = 0x6667;
+    Fog::BitBuffer::InitBitBuffer(&bitBuf, pData, (uint32_t)(pEndAddress - pData));
     if (pUnit->pStatsEx) {
-      uint32_t nClampMask;
-      nBitStreamLen = D2Common::Stats::StatsEx::CopyStatsToBuffer(pUnit->pStatsEx, statsBuf, 0x200);
-      if (nBitStreamLen > 0) {
-        iStat = 0;
-        if (nBitStreamLen > 0) {
-          do {
-            nStatId = (uint32_t)statsBuf[iStat].uKey.sKey.wStatIndex;
-            nSubIndex = statsBuf[iStat].uKey.sKey.wSubIndex;
-            nRawStatValue = statsBuf[iStat].nStatValue;
-            pStatCostTxt = (int)nStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStatId : nullptr;
-            if (pStatCostTxt) {
-              byCsvBitWidth = pStatCostTxt->csvbits;
-              if (byCsvBitWidth > 0) {
-                nClampedValue = nRawStatValue;
-                if (byCsvBitWidth < 0x20) {
-                  if ((pStatCostTxt->dwItemStatFlags >> 8) & Fog::BitBuffer::gadwBitMasks[5]) {
-                    nClampMask = -1 << byCsvBitWidth - 1;
-                    nClamped = nRawStatValue;
-                    if ((int)nRawStatValue <= (int)nClampMask) {
-                      nClamped = nClampMask;
-                    }
-
-                    nClampedValue = (1 << byCsvBitWidth - 1) - 1;
-                    if ((int)nClamped < (int)nClampedValue) {
-                      nClampedValue = nRawStatValue;
-                      if ((int)nRawStatValue <= (int)nClampMask) {
-                        nClampedValue = nClampMask;
-                      }
-                    }
-                  } else {
-                    nClampMask = (1 << byCsvBitWidth) - 1;
-                    nClampedValue = (int)nRawStatValue <= 0 ? 0 : nRawStatValue;
-                    if ((int)nClampedValue >= (int)nClampMask) {
-                      nClampedValue = nClampMask;
-                    }
-                  }
-                }
-
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nStatId, 9);
-                if (pStatCostTxt->csvparam) {
-                  Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, (uint32_t)nSubIndex, (uint32_t)(uint8_t)pStatCostTxt->csvparam);
-                }
-
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nClampedValue, (uint32_t)(uint8_t)pStatCostTxt->csvbits);
+      int nStats = D2Common::Stats::StatsEx::CopyStatsToBuffer(pUnit->pStatsEx, aStats, _countof(aStats));
+      if (nStats > 0) {
+        for (int i = 0; i < nStats; i++) {
+          int nStatId = (uint32_t)aStats[i].uKey.nPackedStatId >> 16;
+          uint16_t nLayer = aStats[i].uKey.sKey.wSubIndex;
+          int nValue = aStats[i].nStatValue;
+          D2ItemStatCostTxt* pStatCostTxt = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
+          if (pStatCostTxt && (uint8_t)pStatCostTxt->csvbits > 0) {
+            if ((uint8_t)pStatCostTxt->csvbits < 32) {
+              if (((uint8_t*)&pStatCostTxt->dwItemStatFlags)[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+                int nMin = -1 << ((uint8_t)pStatCostTxt->csvbits - 1);
+                nValue = min(max(nValue, nMin), (1 << ((uint8_t)pStatCostTxt->csvbits - 1)) - 1);
+              } else {
+                nValue = min(max(nValue, 0), (1 << (uint8_t)pStatCostTxt->csvbits) - 1);
               }
             }
 
-            iStat++;
-          } while (iStat < nBitStreamLen);
+            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nStatId, 9);
+            if (pStatCostTxt->csvparam) {
+              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nLayer, (uint8_t)pStatCostTxt->csvparam);
+            }
+
+            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nValue, (uint8_t)pStatCostTxt->csvbits);
+          }
         }
       }
     }
 
     Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, 0x1ff, 9);
-    nBitStreamLen = Fog::BitBuffer::GetNextPositon(&bitBuf);
-    *pStartAddress = pBytes + nBitStreamLen;
+    *pStartAddress = pData + Fog::BitBuffer::GetNextPositon(&bitBuf);
     return 0;
 }
 
@@ -699,75 +663,46 @@ BOOL __fastcall SaveGolemItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * *
 // Explicit GuardStack(0) tail on success, GuardStack(nItemsSpaceAvail) on failure - an int error code propagated from whichever Save* sub-step failed.
 // 1.14d mac: 0020bbf9
 int __fastcall MakeSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUnk1, int32_t bUnk2) {
-    // Frame slots -32780..-4 are ONE object: &pStartAddress is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint8_t* pStartAddress;
-      uint8_t itemsTempBuf[32768];
-      uint32_t nItemsTempEnd;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 32776, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint8_t* puVar1;
-    int nAvailableSpace;
-    int nItemsSpaceAvail;
-    uint8_t* pEffectiveEnd;
-    uint32_t nSaveFileSize;
-    DWORD dwCrc;
-    uint8_t* pEndAddress = pSaveBuffer + nBufferSize;
-    __frame0.pStartAddress = pSaveBuffer;
-    uint8_t* pTempCursor = __frame0.itemsTempBuf;
+    uint8_t aBuffer[0x8000];
+    uint8_t* pEnd = pSaveBuffer + nBufferSize;
+    uint8_t* pSection = pSaveBuffer;
+    uint8_t* pBuffer = aBuffer;
     *nStartOffset = 0;
+    int nResult;
     if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-      nItemsSpaceAvail = 2;
-    } else {
-      nItemsSpaceAvail = SaveHeader(pGame, pUnit, &__frame0.pStartAddress, pEndAddress);
-      if (!nItemsSpaceAvail) {
-        nItemsSpaceAvail = SaveQuests(pGame, pUnit, &__frame0.pStartAddress, pEndAddress);
-        if (!nItemsSpaceAvail) {
-          nItemsSpaceAvail = SaveWaypoints(pGame, pUnit, &__frame0.pStartAddress, (uint32_t*)pEndAddress);
-          if (!nItemsSpaceAvail) {
-            nItemsSpaceAvail = SaveNPC(pGame, pUnit, &__frame0.pStartAddress, (uint32_t*)pEndAddress);
-            if (!nItemsSpaceAvail) {
-              nItemsSpaceAvail = SaveStats(pGame, pUnit, &__frame0.pStartAddress, pEndAddress);
-              if (!nItemsSpaceAvail) {
-                nItemsSpaceAvail = SaveSkills(pGame, pUnit, &__frame0.pStartAddress, pEndAddress);
-                if (!nItemsSpaceAvail) {
-                  nAvailableSpace = (int)((intptr_t)pEndAddress - (intptr_t)__frame0.pStartAddress);
-                  nItemsSpaceAvail = SaveItems(pGame, pUnit, &pTempCursor, (uint8_t*)&__frame0.nItemsTempEnd, bUnk1, bUnk2, 1);
-                  puVar1 = pTempCursor;
-                  if (!nItemsSpaceAvail) {
-                    nItemsSpaceAvail = SaveCorpseItems(pGame, pUnit, &pTempCursor, (uint8_t*)&__frame0.nItemsTempEnd, bUnk2, 1);
-                    if (!nItemsSpaceAvail && (!pGame->bExpansion || (nItemsSpaceAvail = SaveMercItems(pGame, pUnit, &pTempCursor, (uint8_t*)&__frame0.nItemsTempEnd, bUnk2, 1) , !nItemsSpaceAvail && (nItemsSpaceAvail = SaveGolemItems(pGame, pUnit, (char**)&pTempCursor, (uint8_t*)&__frame0.nItemsTempEnd, bUnk2, 1) , !nItemsSpaceAvail)))) {
-                      pEffectiveEnd = pEndAddress;
-                      if ((intptr_t)pTempCursor - (intptr_t)__frame0.itemsTempBuf > nAvailableSpace) {
-                        pEffectiveEnd = __frame0.pStartAddress + (int)(puVar1 - __frame0.itemsTempBuf + nAvailableSpace - ((intptr_t)pTempCursor - (intptr_t)__frame0.itemsTempBuf));
-                      }
-
-                      nItemsSpaceAvail = SaveItems(pGame, pUnit, &__frame0.pStartAddress, pEffectiveEnd, bUnk1, bUnk2, 0);
-                      if (!nItemsSpaceAvail) {
-                        nItemsSpaceAvail = SaveCorpseItems(pGame, pUnit, &__frame0.pStartAddress, pEndAddress, bUnk2, 0);
-                        if (!nItemsSpaceAvail && (!pGame->bExpansion || (nItemsSpaceAvail = SaveMercItems(pGame, pUnit, &__frame0.pStartAddress, pEndAddress, bUnk2, 0) , !nItemsSpaceAvail && (nItemsSpaceAvail = SaveGolemItems(pGame, pUnit, (char**)&__frame0.pStartAddress, pEndAddress, bUnk2, 0) , !nItemsSpaceAvail)))) {
-                          nSaveFileSize = (uint32_t)((intptr_t)__frame0.pStartAddress - (intptr_t)pSaveBuffer);
-                          *nStartOffset = nSaveFileSize;
-                          *(uint32_t*)(pSaveBuffer + 8) = nSaveFileSize;
-                          dwCrc = Fog::Save::CalculateChecksum(pSaveBuffer, nSaveFileSize);
-                          *(DWORD*)(pSaveBuffer + 0xc) = dwCrc;
-                          return 0;
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
+      nResult = 2;
+    } else if (!(nResult = SaveHeader(pGame, pUnit, &pSection, pEnd))
+        && !(nResult = SaveQuests(pGame, pUnit, &pSection, pEnd))
+        && !(nResult = SaveWaypoints(pGame, pUnit, &pSection, (uint32_t*)pEnd))
+        && !(nResult = SaveNPC(pGame, pUnit, &pSection, (uint32_t*)pEnd))
+        && !(nResult = SaveStats(pGame, pUnit, &pSection, pEnd))
+        && !(nResult = SaveSkills(pGame, pUnit, &pSection, pEnd))) {
+      int nRemaining = pEnd - pSection;
+      if (!(nResult = SaveItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUnk1, bUnk2, 1))) {
+        int nItemsSize = pBuffer - aBuffer;
+        if (!(nResult = SaveCorpseItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUnk2, 1))
+            && (!pGame->bExpansion
+                || !(nResult = SaveMercItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUnk2, 1))
+                && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pBuffer, &aBuffer[sizeof(aBuffer)], bUnk2, 1)))) {
+          int nBufferUsed = pBuffer - aBuffer;
+          uint8_t* pItemsEnd = nBufferUsed <= nRemaining ? pEnd : pSection + (nItemsSize - nBufferUsed + nRemaining);
+          if (!(nResult = SaveItems(pGame, pUnit, &pSection, pItemsEnd, bUnk1, bUnk2, 0))
+              && !(nResult = SaveCorpseItems(pGame, pUnit, &pSection, pEnd, bUnk2, 0))
+              && (!pGame->bExpansion
+                  || !(nResult = SaveMercItems(pGame, pUnit, &pSection, pEnd, bUnk2, 0))
+                  && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pSection, pEnd, bUnk2, 0)))) {
+            uint32_t nSize = pSection - pSaveBuffer;
+            *nStartOffset = nSize;
+            *(uint32_t*)(pSaveBuffer + 8) = nSize;
+            *(DWORD*)(pSaveBuffer + 0xc) = Fog::Save::CalculateChecksum(pSaveBuffer, nSize);
+            return 0;
           }
         }
       }
     }
 
     *nStartOffset = 0;
-    return nItemsSpaceAvail;
+    return nResult;
 }
 
 // Computes the character-title/flag index (0–0x1a) used when saving or loading a character's title progress. Checks expansion/classic match between the character status bits and the game's bExpansion flag (returns 8 or 9 on mismatch). On BattleNet servers, validates file-time freshness and game type (returns 0x19/0x1a). Then checks hardcore arena flag and character status bit 2 to return the hardcore-normal title codes (0xb/0xc/10). Finally maps difficulty + title-progress bits to the levelled codes (0xd/0xe), returning 0 when fully progressed.
@@ -1330,19 +1265,12 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Deserializes a mercenary from save data and recreates it as a live unit. Reads 8 dwords of merc save data (type, GUID, name index, experience), looks up the hireling text entry, creates the merc unit via CreateMerc, links it to the player via PETS_UpdatePetData, clamps experience to the minimum for its level, applies level stats, and ensures an inventory is allocated. Returns the new D2UnitStrc or null if the save data is empty or creation fails.
 // 1.14d mac: 0020ccff
 D2UnitStrc * __fastcall LoadMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MercSaveDataStrc * pMercSaveData, uint32_t dwFileVersion) {
-    D2UnitStrc* pMerc;
-    int32_t nMaxLevel;
-    int32_t nMercLevel;
-    uint32_t exp;
-    uint32_t nMinExp;
-    int nCopyCount;
-    D2PetDataStrc sPetData;
     if (!pMercSaveData->dwExperience && !pMercSaveData->dwSeed && !pMercSaveData->wNameIndex) {
       return nullptr;
     }
 
     D2MercSaveDataStrc sMercSave = *pMercSaveData;
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)sMercSave.wHirelingId, 1);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, sMercSave.wHirelingId, 1);
     if (!pHirelingTxt) {
       return nullptr;
     }
@@ -1352,32 +1280,31 @@ D2UnitStrc * __fastcall LoadMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Merc
       sMercSave.wNameIndex = pHirelingTxt->nNameFirst;
     }
 
-    pMerc = UNIT::SUNITNPC::CreateMerc(pGame, pUnit, sMercSave.wNameIndex, sMercSave.dwSeed, sMercSave.wHirelingId, pHirelingTxt->classId, sMercSave.dwFlags & 0x10000);
+    uint32_t bDead = sMercSave.dwFlags & 0x10000;
+    D2UnitStrc* pMerc = UNIT::SUNITNPC::CreateMerc(pGame, pUnit, sMercSave.wNameIndex, sMercSave.dwSeed, sMercSave.wHirelingId, pHirelingTxt->classId, bDead);
     if (!pMerc) {
       return nullptr;
     }
 
-    sPetData.nNameId = (int)sMercSave.wNameIndex;
-    sPetData.nType = (int)sMercSave.wHirelingId;
+    D2PetDataStrc sPetData;
     sPetData.nSeed = sMercSave.dwSeed;
-    PlayerPets::PETS_UpdatePetData(pUnit, PETTYPE_hireable, pMerc->nUnitGUID, &sPetData);
+    sPetData.nNameId = sMercSave.wNameIndex;
+    sPetData.nType = sMercSave.wHirelingId;
+    PlayerPets::PETS_UpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUIDInline(pMerc), &sPetData);
     D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    nMaxLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
-    nMercLevel = 1;
-    exp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMerc, UNITSTAT_experience, 0);
-    nMinExp = (uint32_t)((uint32_t)(uint16_t)*(uint16_t*)((char*)&sMercSave.dwExperience + 2) << 16 | (uint32_t)(uint16_t)sMercSave.dwExperience);
-    if (exp < nMinExp) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_experience, nMinExp, 0);
+    int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+    int32_t nLevel = 1;
+    if ((uint32_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMerc, UNITSTAT_experience, 0) < sMercSave.dwExperience) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_experience, sMercSave.dwExperience, 0);
     }
 
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0xd, nMinExp);
-    pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)sMercSave.wHirelingId, 1);
+    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0xd, sMercSave.dwExperience);
+    pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, sMercSave.wHirelingId, 1);
     while (pHirelingTxt) {
-      int32_t nNextLevel;
-      nNextLevel = nMercLevel + 1;
-      if (nNextLevel > nMaxLevel || (nMinExp = D2Common::Merc::GetBaseExperience(nNextLevel, pHirelingTxt->expPerLvl) , (uint32_t)((uint32_t)(uint16_t)*(uint16_t*)((char*)&sMercSave.dwExperience + 2) << 16 | (uint32_t)(uint16_t)sMercSave.dwExperience) < nMinExp)) {
-        Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pMerc, nMercLevel);
-        if (sMercSave.dwFlags & 0x10000) {
+      int32_t nNextLevel = nLevel + 1;
+      if (nNextLevel > nMaxLevel || sMercSave.dwExperience < (uint32_t)D2Common::Merc::GetBaseExperience(nNextLevel, pHirelingTxt->expPerLvl)) {
+        Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pMerc, nLevel);
+        if (bDead) {
           PlayerPets::SERVERUNIT_RemovePetFromUnit(pGame, pUnit, pMerc);
           pMerc->eUnitFlags |= UNITFLAG_ISDEAD;
           UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, 0xc);
@@ -1390,8 +1317,8 @@ D2UnitStrc * __fastcall LoadMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Merc
         return pMerc;
       }
 
-      pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)sMercSave.wHirelingId, nNextLevel);
-      nMercLevel = nNextLevel;
+      nLevel = nNextLevel;
+      pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, sMercSave.wHirelingId, nLevel);
     }
 
     UNIT::SUnit::FreeServerUnit(pGame, pMerc);
