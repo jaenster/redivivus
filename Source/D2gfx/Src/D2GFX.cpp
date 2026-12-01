@@ -2156,93 +2156,82 @@ void __stdcall D2GFX_ClearYBuffer() {
 }
 
 void __fastcall fpDrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY) {
-    uint32_t nClipRight;
-    uint32_t nClipLeft;
-    uint32_t nRunLen;
-    uint32_t uVar1;
-    int nRowsLeft;
-    uint8_t bySkip;
-    uint8_t* pScreenY;
-    if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
+    if (nScreenY < gnMinTileDrawY || nScreenY >= gnTileClipYMin || nScreenX < gnTileInnerClipXMin || nScreenX >= gnTileInnerClipYMin) {
       return;
     }
+
     if (!pRenderSurfaceBuffer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
       exit(-1);
     }
 
-    uint8_t* nDstRowPtr = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+    uint8_t* pbDstPixel = pbDstRow;
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
-      nRowsLeft = 0x20;
-      pScreenY = nDstRowPtr;
-      do {
-        bySkip = *pbTileData;
-        nRunLen = (uint32_t)pbTileData[1];
-        pbTileData += 2;
-        if (!bySkip && !nRunLen) {
+      int nRowsLeft = 0x20;
+      while (nRowsLeft) {
+        int nGapPixels = *pbTileData++;
+        int nPixelCount = *pbTileData++;
+        if (!nGapPixels && !nPixelCount) {
           nRowsLeft--;
-          nDstRowPtr = (uint8_t*)((char*)pScreenY + gRenderBufferPitch);
-          pScreenY = nDstRowPtr;
+          pbDstRow += gRenderBufferPitch;
+          pbDstPixel = pbDstRow;
         } else {
-          memcpy(nDstRowPtr + bySkip, pbTileData, nRunLen);
-          nDstRowPtr = nDstRowPtr + bySkip + nRunLen;
-          pbTileData += nRunLen;
-        }
-      } while (nRowsLeft);
-
-      return;
-    }
-
-    nRowsLeft = 0;
-    int nCurRow = nScreenY;
-    int nCurScreenY = nScreenY;
-    uint8_t* nDstPtr = nDstRowPtr;
-    pScreenY = nDstRowPtr;
-    do {
-      nRunLen = (uint32_t)*pbTileData;
-      uVar1 = (uint32_t)pbTileData[1];
-      pbTileData += 2;
-      if (!nRunLen && !uVar1) {
-        nRowsLeft++;
-        nCurRow = nCurScreenY + 1;
-        nDstPtr = nDstRowPtr + gRenderBufferPitch;
-        nDstRowPtr = nDstPtr;
-        nCurScreenY = nCurRow;
-        pScreenY = nDstPtr;
-      } else {
-        if (nCurScreenY >= gnMinTileScreenY) {
-          return;
-        }
-        if (!(nCurScreenY < gnMinTileScreenY_b)) {
-          nClipLeft = gnTileClipLeft - (int)(nDstPtr - nDstRowPtr + nScreenX + nRunLen);
-          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
-          nClipRight = -(int)(nDstPtr - nDstRowPtr + nScreenX + nRunLen) + gnTileClipRight;
-          nClipRight = (int)nClipRight <= 0 ? 0 : nClipRight;
-          if ((int)nClipRight >= (int)uVar1) {
-            nClipRight = uVar1;
-          }
-          if ((int)(nClipRight - nClipLeft) > 0) {
-            memcpy(nDstPtr + (nClipLeft + nRunLen), pbTileData + nClipLeft, nClipRight - nClipLeft);
-          }
-
-          pbTileData += uVar1;
-          nDstPtr += uVar1 + nRunLen;
-          nDstRowPtr = pScreenY;
-          nCurScreenY = nCurRow;
-        } else {
-          nDstPtr += uVar1 + nRunLen;
-          pbTileData += uVar1;
+          pbDstPixel += nGapPixels;
+          memcpy(pbDstPixel, pbTileData, nPixelCount);
+          pbDstPixel += nPixelCount;
+          pbTileData += nPixelCount;
         }
       }
-    } while (nRowsLeft < 0x20);
+    } else {
+      int iRow = 0;
+      int nRowY = nScreenY;
+      while (iRow < 0x20) {
+        int nGapPixels = *pbTileData++;
+        int nPixelCount = *pbTileData++;
+        if (!nGapPixels && !nPixelCount) {
+          iRow++;
+          nRowY++;
+          pbDstRow += gRenderBufferPitch;
+          pbDstPixel = pbDstRow;
+        } else {
+          if (nRowY >= gnMinTileScreenY) {
+            return;
+          }
+
+          pbDstPixel += nGapPixels;
+          if (nRowY >= gnMinTileScreenY_b) {
+            int nPosX = pbDstPixel - pbDstRow + nScreenX;
+            int nClipLeft = gnTileClipLeft - nPosX;
+            nClipLeft = nClipLeft > 0 ? nClipLeft : 0;
+            int nClipRight = gnTileClipRight - nPosX;
+            nClipRight = nClipRight > 0 ? nClipRight : 0;
+            if (nClipRight >= nPixelCount) {
+              nClipRight = nPixelCount;
+            }
+
+            int nLength = nClipRight - nClipLeft;
+            if (nLength > 0) {
+              memcpy(pbDstPixel + nClipLeft, pbTileData + nClipLeft, nLength);
+            }
+
+            pbTileData += nPixelCount;
+            pbDstPixel += nPixelCount;
+          } else {
+            pbDstPixel += nPixelCount;
+            pbTileData += nPixelCount;
+          }
+        }
+      }
+    }
 }
 
-void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint32_t nLightLevel) {
+void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint8_t nLightLevel) {
     if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
       return;
     }
 
-    uint8_t* pPaletteLUT = D2GFX::gaPaletteColorLUT[(uint8_t)nLightLevel >> 3];
+    uint8_t* pPaletteLUT = D2GFX::gaPaletteColorLUT[nLightLevel >> 3];
     uint8_t* pDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
     if (!pRenderSurfaceBuffer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x373);
@@ -2257,65 +2246,52 @@ void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nS
 }
 
 // Stack-slot reuse: with perspective on, the low byte of the pCoords slot caches the first byte read through pCoords (tested against 0xf8).
-void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t * pCoords) {
-    uint8_t* pDst;
-    uint8_t byFirstCoord;
-    uint32_t nCoords;
+void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t * pnLightCorners) {
     if (gbPerspectiveRenderEnabled) {
-      byFirstCoord = *pCoords;
-      nCoords = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&pCoords + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byFirstCoord);
-      if ((byFirstCoord & 0xf8) == 0xf8) {
+      uint8_t nLight = (uint8_t)pnLightCorners[0];
+      if ((nLight & 0xf8) == 0xf8) {
         fpDrawVisTile(pTileData, nScreenX, nScreenY);
         return;
       }
 
-      DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, nCoords);
+      DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, nLight);
       return;
     }
 
-    int nLightY = *(int*)(pCoords + 4);
-    int nDeltaX0 = *(int*)pCoords;
-    uint32_t nLightShifted = nDeltaX0 << 5;
-    int nDeltaX1 = *(int*)(pCoords + 0xc) - nDeltaX0;
-    int nDeltaY1 = *(int*)(pCoords + 8) - nLightY;
-    nDeltaX0 = nLightY - nDeltaX0;
-    if (nDeltaX0 < 0) {
-      nDeltaX0 = -nDeltaX0;
-    }
-
-    int nAbsDeltaXY = nDeltaX1;
-    if (nDeltaX1 < 0) {
-      nAbsDeltaXY = -nDeltaX1;
-    }
-
-    int nAbsDeltaY = nDeltaY1;
-    if (nDeltaY1 < 0) {
-      nAbsDeltaY = -nDeltaY1;
-    }
-    if (!D2GFXRenderedData.bLowQuality && nAbsDeltaY + nAbsDeltaXY + nDeltaX0 >= 10) {
-      if (nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin) {
-        if (!pRenderSurfaceBuffer) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3be);
-          exit(-1);
-        }
-
-        pDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
-        if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
-          D2GFX::D2GFX_DrawWallTileWithPerspective(pTileData, pDst, nLightShifted, nDeltaX1, nLightY << 5, nDeltaY1, 0x20, 8);
-          return;
-        }
-
-        D2GFX::D2GFX_DrawGroundTileWithPerspective(nScreenX, nScreenY, pTileData, pDst, nLightShifted, nDeltaX1, nLightY << 5, nDeltaY1, 0x20, 8);
-        return;
-      }
-    } else {
-      if ((nLightShifted & -256) == 0x1f00) {
-        fpDrawVisTile(pTileData, nScreenX, nScreenY);
+    int nLightX = pnLightCorners[0] << 5;
+    int nLightStepX = pnLightCorners[3] - pnLightCorners[0];
+    int nLightY = pnLightCorners[1] << 5;
+    int nLightStepY = pnLightCorners[2] - pnLightCorners[1];
+    int nLightDelta = pnLightCorners[1] - pnLightCorners[0];
+    int nAbsDelta = nLightDelta < 0 ? -nLightDelta : nLightDelta;
+    int nAbsStepX = nLightStepX < 0 ? -nLightStepX : nLightStepX;
+    int nAbsStepY = nLightStepY < 0 ? -nLightStepY : nLightStepY;
+    if (!D2GFXRenderedData.bLowQuality && nAbsStepY + nAbsStepX + nAbsDelta >= 10) {
+      if (nScreenY < gnMinTileDrawY || nScreenY >= gnTileClipYMin || nScreenX < gnTileInnerClipXMin || nScreenX >= gnTileInnerClipYMin) {
         return;
       }
 
-      DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, (uint32_t)*pCoords);
+      if (!pRenderSurfaceBuffer) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3be);
+        exit(-1);
+      }
+
+      uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+      if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
+        D2GFX::D2GFX_DrawWallTileWithPerspective(pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
+      } else {
+        D2GFX::D2GFX_DrawGroundTileWithPerspective(nScreenX, nScreenY, pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
+      }
+
+      return;
     }
+
+    if ((nLightX >> 8) == 0x1f) {
+      fpDrawVisTile(pTileData, nScreenX, nScreenY);
+      return;
+    }
+
+    DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, (uint8_t)pnLightCorners[0]);
 }
 
 void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t nLightVal) {
