@@ -1085,86 +1085,116 @@ BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
 
 // 1.14d mac: 001e2cab
 BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nOffsetX, int32_t nOffsetY, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags) {
+    uint32_t nSpawnType;
+    D2UnitStrc* pSpawnedMonster;
     D2UnknownCreateMonsterStrc sCreateMonsterParams;
-    BOOL nResult = 0;
-    D2UnitStrc* pLastBoss = nullptr;
-    BOOL bUsePatternEntry = 0;
-    BOOL bIncrementClassId = 0;
-    if (*(uint8_t*)(pSpawnData + 2) & 1) {
-      bIncrementClassId = 1;
-    }
-    if (wFlags & 1) {
-      bUsePatternEntry = 1;
+    int* pNextSpawnEntry;
+    BOOL bSetBossOwner;
+    int nBossSpawnX;
+    int nBossSpawnY;
+    int* pCurrentEntry;
+    pCurrentEntry = pSpawnData;
+    int32_t nResult;
+    nResult = 0;
+    D2UnitStrc* pLastBoss;
+    pLastBoss = 0;
+    uint32_t bIncrementClassIdPerSpawn;
+    bIncrementClassIdPerSpawn = (uint32_t)((*(uint8_t*)(pSpawnData + 2) & 1) != 0);
+    uint32_t bUsePatternEntry;
+    bUsePatternEntry = (uint32_t)((wFlags & 1) != 0);
+    int nSpawnEntryCount;
+    nSpawnEntryCount = *pSpawnData;
+    int nSpawnData;
+    nSpawnData = 0x0;
+    if (nSpawnEntryCount <= 0) {
+      return nResult;
     }
 
-    int nSpawnEntryCount = *pSpawnData;
-    for (int i = 0; i < nSpawnEntryCount; i++) {
-      pSpawnData += 3;
-      uint32_t nSpawnType = bUsePatternEntry ? 4 : pSpawnData[2];
-      switch (nSpawnType) {
-        case 1:
-          pLastBoss = SpawnMonsterSetOwnOwner(pGame, pRoom, pSpawnData[0] + nOffsetX, pSpawnData[1] + nOffsetY, nClassId, eMode, -1, 0, 0);
+    do {
+      D2RoomStrc* pWorkingRoom;
+      pWorkingRoom = pRoom;
+      pNextSpawnEntry = pCurrentEntry + 3;
+      if (bUsePatternEntry) {
+        nSpawnType = 4;
+        dispatch_spawn_type:
+        switch (nSpawnType) {
+          case 1:
+            nBossSpawnY = pCurrentEntry[4];
+          bSetBossOwner = 0;
+          nBossSpawnX = *pNextSpawnEntry;
+          goto spawn_leader;
+          case 2:
+            nBossSpawnY = pCurrentEntry[4];
+          bSetBossOwner = 1;
+          nBossSpawnX = *pNextSpawnEntry;
+          spawn_leader:
+          pLastBoss = SpawnMonsterSetOwnOwner(pGame, pWorkingRoom, nBossSpawnX + nOffsetX, nBossSpawnY + nOffsetY, nClassId, eMode, -1, bSetBossOwner, 0);
           if (pLastBoss) {
             nResult = 1;
           }
+
           break;
-        case 2:
-          pLastBoss = SpawnMonsterSetOwnOwner(pGame, pRoom, pSpawnData[0] + nOffsetX, pSpawnData[1] + nOffsetY, nClassId, eMode, -1, 1, 0);
-          if (pLastBoss) {
-            nResult = 1;
-          }
-          break;
-        case 5:
-          if (pUnit) {
-            D2UnitStrc* pSpawnedMonster = SpawnMonsterAtRoomPos(pGame, pRoom, pSpawnData[0] + nOffsetX, pSpawnData[1] + nOffsetY, nClassId, eMode, -1, 0);
-            if (pSpawnedMonster) {
-              Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMonster, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 0);
+          case 5:
+            if (pUnit && (pSpawnedMonster = SpawnMonsterAtRoomPos(pGame, pWorkingRoom, *pNextSpawnEntry + nOffsetX, pCurrentEntry[4] + nOffsetY, nClassId, eMode, -1, 0) , pSpawnedMonster != 0)) {
+              bSetBossOwner = 0;
+              Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMonster, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, bSetBossOwner);
               nResult = 1;
             }
-          }
           break;
-        case 3:
-          if (pLastBoss && SpawnMinions_AtXY(pGame, pLastBoss, pSpawnData[0] + nOffsetX, pSpawnData[1] + nOffsetY, nClassId, eMode, -1, 1, 0)) {
-            nResult = 1;
-          }
+          case 3:
+            if (pLastBoss && (bSetBossOwner = SpawnMinions_AtXY(pGame, pLastBoss, *pNextSpawnEntry + nOffsetX, pCurrentEntry[4] + nOffsetY, nClassId, eMode, -1, 1, 0) , bSetBossOwner != 0)) {
+              nResult = 1;
+            }
           break;
-        case 0:
+          case 0:
+            sCreateMonsterParams.nFlags = wFlags;
+          sCreateMonsterParams.nX = *pNextSpawnEntry + nOffsetX;
+          sCreateMonsterParams.nY = pCurrentEntry[4] + nOffsetY;
           sCreateMonsterParams.nGUID = 0;
-          sCreateMonsterParams.nClassId = nClassId;
           sCreateMonsterParams.eMode = eMode;
-          sCreateMonsterParams.pRoom = pRoom;
           sCreateMonsterParams.nSpawnRadius = -1;
+          sCreateMonsterParams.pCoordList = 0;
           sCreateMonsterParams.pGame = pGame;
-          sCreateMonsterParams.pCoordList = nullptr;
-          sCreateMonsterParams.nFlags = wFlags;
-          sCreateMonsterParams.nX = pSpawnData[0] + nOffsetX;
-          sCreateMonsterParams.nY = pSpawnData[1] + nOffsetY;
-          if (CreateMonster(&sCreateMonsterParams)) {
+          sCreateMonsterParams.pRoom = pWorkingRoom;
+          sCreateMonsterParams.nClassId = nClassId;
+          pSpawnedMonster = CreateMonster(&sCreateMonsterParams);
+          if (pSpawnedMonster) {
             nResult = 1;
           }
+
           break;
-        case 4:
+          default:
+            sCreateMonsterParams.nFlags = wFlags;
+          sCreateMonsterParams.nX = *pNextSpawnEntry + nOffsetX;
+          sCreateMonsterParams.nY = pCurrentEntry[4] + nOffsetY;
           nResult = 1;
+          sCreateMonsterParams.pRoom = pWorkingRoom;
           sCreateMonsterParams.nGUID = 0;
           sCreateMonsterParams.nClassId = nClassId;
           sCreateMonsterParams.eMode = eMode;
-          sCreateMonsterParams.pRoom = pRoom;
           sCreateMonsterParams.nSpawnRadius = -1;
           sCreateMonsterParams.pGame = pGame;
-          sCreateMonsterParams.pCoordList = nullptr;
-          sCreateMonsterParams.nFlags = wFlags;
-          sCreateMonsterParams.nX = pSpawnData[0] + nOffsetX;
-          sCreateMonsterParams.nY = pSpawnData[1] + nOffsetY;
-          if (!CreateMonster(&sCreateMonsterParams)) {
+          sCreateMonsterParams.pCoordList = 0;
+          pSpawnedMonster = CreateMonster(&sCreateMonsterParams);
+          if (!pSpawnedMonster) {
             return 0;
           }
-          break;
-      }
 
-      if (bIncrementClassId) {
+          break;
+        }
+      } else {
+        nSpawnType = pCurrentEntry[5];
+        if (nSpawnType <= 5) {
+          goto dispatch_spawn_type;
+        }
+      }
+      if (bIncrementClassIdPerSpawn) {
         nClassId++;
       }
-    }
+
+      nSpawnData++;
+      pCurrentEntry = pNextSpawnEntry;
+    } while (nSpawnData < nSpawnEntryCount);
 
     return nResult;
 }

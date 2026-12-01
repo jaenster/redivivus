@@ -230,7 +230,15 @@ void __stdcall TASK_MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
           pInsertBefore = pInsertBefore->pNext;
         }
 
-        while (pInsertBefore->pPrev != pDstHead) {
+        while (true) {
+          if (pInsertBefore->pPrev == pDstHead) {
+            pReadyTask->pNext = pInsertBefore;
+            pSortCur->pPrev = pDstHead;
+            pInsertBefore->pPrev = pReadyTask;
+            pDstHead->pNext = pSortCur;
+            break;
+          }
+
           D2LinkNodeStrc* pSortNext = pReadyTask->pPrev;
           pReadyTask->pNext = pInsertBefore;
           D2LinkNodeStrc* pPrev = pInsertBefore->pPrev;
@@ -238,7 +246,7 @@ void __stdcall TASK_MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
           pPrev->pNext = pReadyTask;
           pInsertBefore->pPrev = pReadyTask;
           if (!pSortNext) {
-            goto next_slot;
+            break;
           }
 
           pInsertBefore = pReadyTask;
@@ -249,14 +257,7 @@ void __stdcall TASK_MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
             pInsertBefore = pInsertBefore->pPrev;
           }
         }
-
-        pReadyTask->pNext = pInsertBefore;
-        pSortCur->pPrev = pDstHead;
-        pInsertBefore->pPrev = pReadyTask;
-        pDstHead->pNext = pSortCur;
       }
-
-      next_slot:;
     }
 
     D2LinkNodeStrc* pSlotLink = &pSlot->sSlotLink;

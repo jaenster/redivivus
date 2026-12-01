@@ -5971,37 +5971,46 @@ void __fastcall AITHINK_Fn0_SentryTimerInit(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Checks and optionally decrements a per-summon skill cooldown stored in pSkillCooldownTable. Returns 1 (ready/abort) if owner is absent or in town, or if cooldown has reached 0. If cooldown entry is negative (uninitialised), looks up the skill's calc[3] (cooldown frames) via D2GetSkillCalc and initialises it. If bDecrement!=0 and cooldown&gt;0, decrements by 1 and returns 0 (not ready). Side-effect: writes initialised/decremented cooldown back into the table entry at +0x18.
 // 1.14d mac: 002a8cc6
 BOOL __fastcall AI_Summon_CheckSkillCooldownTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pSkillCooldownTable, int32_t bDecrement) {
+    D2RoomStrc* pRoom;
+    BOOL bIsInTown;
+    int nSkillLvl;
+    int32_t nCooldownFrames;
+    eD2Skills eSkill;
+    D2AiGeneralStrc* nCooldownEntryRefetchPtr;
+    D2SkillsTxt* pSkillsTxt;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
       return 1;
     }
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOwner);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+    if (pRoom = D2Common::Units::UNITS_GetRoom(pOwner) , !pRoom) {
+      MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+      return 1;
+    }
+    if (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , bIsInTown != 0) {
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
       return 1;
     }
 
     D2AiGeneralStrc* nCooldownEntryPtr = pSkillCooldownTable->pMonsterAiGeneral;
     if (nCooldownEntryPtr->dwArg1 < 0) {
-      eD2Skills eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
-      D2SkillsTxt* pSkillsTxt = ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)
-          ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill]
-          : nullptr;
-      if (!pSkillsTxt) {
+      D2SkillStrc* pSkill;
+      eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
+      if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills , !(pSkillsTxt + eSkill))) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
         return 1;
       }
 
-      D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
+      pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
       if (!pSkill) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
         return 1;
       }
 
-      int nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-      D2AiGeneralStrc* pCooldown = pSkillCooldownTable->pMonsterAiGeneral;
-      pCooldown->dwArg1 = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[3], eSkill, nSkillLvl);
+      nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nCooldownEntryRefetchPtr = pSkillCooldownTable->pMonsterAiGeneral;
+      nCooldownFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt[eSkill].calc[3], eSkill, nSkillLvl);
+      nCooldownEntryRefetchPtr->dwArg1 = nCooldownFrames;
     }
     if (nCooldownEntryPtr->dwArg1 > 0) {
       if (bDecrement) {
@@ -8692,99 +8701,110 @@ void __fastcall AI_Fn1_BaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     BOOL eState;
     uint32_t nRoll;
     int nUnitGUID;
+    int16_t nSoundClassId;
     D2MonsterAiParameterStruct DStack_30;
     int nAiFunctionIdx;
     int nWaveMonClassId;
     short int nAuraState;
+    int nFramesToNextWave;
     uint32_t nWave;
     D2UnitStrc* pTarget;
-    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    if (!pMonStats) {
-      PlanNextAiMove(pGame, pUnit, 10);
-      return;
-    }
+    D2MonStatsTxt* local_8;
+    local_8 = pAiParam->pMonStats;
+    if (local_8) {
+      uint32_t nGetWaveClassId;
+      nFramesToNextWave = pAiParam->pMonsterAiGeneral->dwArg2;
+      if (pGame->dwGameFrame < nFramesToNextWave) {
+        PlanNextAiMove(pGame, pUnit, pGame->dwGameFrame - nFramesToNextWave);
+        return;
+      }
 
-    uint32_t nGetWaveClassId;
-    if (pGame->dwGameFrame < pAiGeneral->dwArg2) {
-      PlanNextAiMove(pGame, pUnit, pGame->dwGameFrame - pAiGeneral->dwArg2);
-      return;
-    }
-
-      nWave = pAiGeneral->dwArg0;
-      DStack_30.pBestUnit = 0;
-      DStack_30.pLOSFlagOrSecondary = 0;
+      nWave = pAiParam->pMonsterAiGeneral->dwArg0;
       DStack_30.nMaxScanRadius = 0x40;
       DStack_30.nBestDistance = 0x40;
+      DStack_30.pBestUnit = 0;
+      DStack_30.pLOSFlagOrSecondary = 0;
       ForEach(pGame, pUnit, &DStack_30, nullptr, 3);
       if (!DStack_30.pLOSFlagOrSecondary) {
-        if (!(pAiParam->pMonsterAiGeneral->dwArg1 & 1)) {
-          if (nWave <= 4) {
-            nGetWaveClassId = Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]);
-            pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nGetWaveClassId);
-            if (!pSuperUniqTxt) {
-              return;
+        if (pAiParam->pMonsterAiGeneral->dwArg1 & 1) {
+          if ((int)nWave >= 5) {
+            MONSTER_TransformMonsterClass(pGame, pUnit, 0x22f, 1);
+            nAiFunctionIdx = 0;
+            pMonsterAiGeneral = UNIT::Monster::GetAiGeneral(pUnit);
+            AttachCorrectAiFunctionToMonster(pGame, pUnit, pMonsterAiGeneral, nAiFunctionIdx);
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
+            nUnitGUID = GetGUIDInline(pUnit);
+            eUnitType = GetTypeInline(pUnit);
+
+            pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, eUnitType, nUnitGUID);
+            if (pStatsEx) {
+              D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
+              D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, 0x22f, 0);
             }
 
-            nWaveMonClassId = pSuperUniqTxt->Class;
-            if (nWaveMonClassId < 0) {
-              return;
-            }
-
-            UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nWaveMonClassId);
-            switch (nWaveMonClassId) {
-              case 62:
-                UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, 23);
-                break;
-              case 105:
-                UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, 381);
-                break;
-            }
+            PlanNextAiMove(pGame, pUnit, 5);
+            return;
           }
 
-          SERVER_UNIT_CastSkill(pGame, pUnit, 10, SKILL_BaalCorpseExplode, pUnit, 0, 0);
-          pAiParam->pMonsterAiGeneral->dwArg1 |= 1;
-          /* SetTimer for next wave */ pAiParam->pMonsterAiGeneral->dwArg2 = pGame->dwGameFrame + 0xfa;
-          UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
+          nGetWaveClassId = Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]);
+          nMonsterPresetId = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_MapSuperUniqueId(2, nGetWaveClassId);
+          BaalThroneClearFunc(pUnit, nMonsterPresetId, pAiParam);
           return;
         }
-        if ((int)nWave >= 5) {
-          MONSTER_TransformMonsterClass(pGame, pUnit, 0x22f, 1);
-          nAiFunctionIdx = 0;
-          pMonsterAiGeneral = UNIT::Monster::GetAiGeneral(pUnit);
-          AttachCorrectAiFunctionToMonster(pGame, pUnit, pMonsterAiGeneral, nAiFunctionIdx);
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
-          nUnitGUID = GetGUIDInline(pUnit);
-          eUnitType = GetTypeInline(pUnit);
-
-          pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, eUnitType, nUnitGUID);
-          if (pStatsEx) {
-            D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
-            D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, 0x22f, 0);
+        if (nWave <= 4) {
+          nGetWaveClassId = Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]);
+          pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nGetWaveClassId);
+          if (!pSuperUniqTxt) {
+            return;
           }
 
-          PlanNextAiMove(pGame, pUnit, 5);
-          return;
+          nWaveMonClassId = pSuperUniqTxt->Class;
+          if (nWaveMonClassId < 0) {
+            return;
+          }
+
+          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nWaveMonClassId);
+          switch (nWaveMonClassId) {
+            case 62:
+              {
+                nSoundClassId = 23;
+                break;
+              }
+            default:
+              {
+                goto prepare_next_wave;
+              }
+            case 105:
+              {
+                nSoundClassId = 381;
+                break;
+              }
+          }
+
+          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nSoundClassId);
         }
 
-        nGetWaveClassId = Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]);
-        nMonsterPresetId = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_MapSuperUniqueId(2, nGetWaveClassId);
-        BaalThroneClearFunc(pUnit, nMonsterPresetId, pAiParam);
+        prepare_next_wave:
+        SERVER_UNIT_CastSkill(pGame, pUnit, 10, SKILL_BaalCorpseExplode, pUnit, 0, 0);
+        pAiParam->pMonsterAiGeneral->dwArg1 |= 1;
+        /* SetTimer for next wave */ pAiParam->pMonsterAiGeneral->dwArg2 = pGame->dwGameFrame + 0xfa;
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
         return;
       }
 
       pTarget = pAiParam->pTarget;
-      if (pMonStats->aSkill[0] > 0 && pTarget) {
-        pTxtSkill = D2Common::Skills::TXT_Skills_GetLine((int)pMonStats->aSkill[0]);
+      if (local_8->aSkill[0] > 0 && pTarget) {
+        pTxtSkill = D2Common::Skills::TXT_Skills_GetLine((int)local_8->aSkill[0]);
         if (pTxtSkill && ((nAuraState = pTxtSkill->aurastate , nAuraState < 0 || (int)nAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)nAuraState) , !eState)) && ((nAuraState = pTxtSkill->auratargetstate , nAuraState < 0 || (int)nAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, (int)nAuraState) , !eState))) {
           nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-          if ((int)nRoll < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
+          if ((int)nRoll < (int)local_8->aip[0][pGame->nDifficulty]) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, local_8->aSkMode[0], (int)local_8->aSkill[0], pTarget, 0, 0);
             return;
           }
         }
       }
+    }
 
     PlanNextAiMove(pGame, pUnit, 10);
 }
