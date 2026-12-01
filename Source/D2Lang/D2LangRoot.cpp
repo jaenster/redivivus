@@ -106,7 +106,7 @@ void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, in
 }
 
 // Decodes next UTF-8 character from byte stream. Multi-byte decoding using table at gaUtf8DecodeTable. Returns character width in bytes or -1 on error. Validates continuation bytes (0x80 mask).
-static int32_t __stdcall UTF8_DecodeNextChar(uint8_t * pUtf8, uint16_t * pwCharOut, int32_t nMaxBytes) {
+static int32_t __stdcall UTF8_DecodeNextChar(uint16_t * pwCharOut, uint8_t * pUtf8, int32_t nMaxBytes) {
     int nByteWidth = 0;
     if (nMaxBytes <= 0) {
       return -1;
@@ -222,39 +222,20 @@ void __fastcall UTF8_EncodeCodePoint(uint16_t * pCodePoint) {
 
 // 1.14d mac: 002b83b6
 uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars) {
-    char cCurChar;
     int nWideCharIdx = 0;
-    char* pszScanEnd = szText;
-    pszScanEnd = pszScanEnd + strlen(pszScanEnd) + 1;
-    int nBytesConsumed = 0;
-    if (*szText != '\0') {
-      uint16_t* pWOut = wszText;
-      while (true) {
-        int32_t nCharWidth;
-        if (nWideCharIdx >= nMaxWideChars - 1) {
-          wszText[nWideCharIdx] = L'\0';
-          return wszText;
-        }
-
-        nCharWidth = D2Lang::UTF8_DecodeNextChar((uint8_t*)(szText + nBytesConsumed), (uint16_t*)pWOut, (int32_t)(pszScanEnd - (szText + 1) - nBytesConsumed));
-        nWideCharIdx++;
-        pWOut++;
-        if (nCharWidth == -1) {
-          break;
-        }
-
-        nBytesConsumed += nCharWidth;
-        if (szText[nBytesConsumed] == '\0') {
-          wszText[nWideCharIdx] = L'\0';
-          return wszText;
-        }
+    int nTextLen = (int)strlen(szText);
+    for (int nBytesConsumed = 0; szText[nBytesConsumed] != '\0'; ) {
+      if (nWideCharIdx >= nMaxWideChars - 1) {
+        break;
       }
-
-      wszText[nWideCharIdx] = L'\0';
-      return wszText;
+      int32_t nCharWidth = UTF8_DecodeNextChar(&wszText[nWideCharIdx], (uint8_t*)&szText[nBytesConsumed], nTextLen - nBytesConsumed);
+      nWideCharIdx++;
+      if (nCharWidth == -1) {
+        break;
+      }
+      nBytesConsumed += nCharWidth;
     }
-
-    *wszText = L'\0';
+    wszText[nWideCharIdx] = L'\0';
     return wszText;
 }
 

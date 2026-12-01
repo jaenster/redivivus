@@ -12890,7 +12890,7 @@ export interface NS_D2Lang<T extends Tier> {
     readonly "UI_CompareCharsUsingLookupTable": EngineFunction<(this: void, wChar1: number, wChar2: number) => number>;
     readonly "UI_FormatNumberWithCommas": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nNumber: number, nMaxLen: number) => void>;
     readonly "UTF8_ConvertToWideChar": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, szText: P<T, "char"> | undefined, nMaxWideChars: number) => P<T, "uint16_t"> | undefined>;
-    readonly "UTF8_DecodeNextChar": EngineFunction<(this: void, pUtf8: P<T, "uint8_t"> | undefined, pwCharOut: P<T, "uint16_t"> | undefined, nMaxBytes: number) => number>;
+    readonly "UTF8_DecodeNextChar": EngineFunction<(this: void, pwCharOut: P<T, "uint16_t"> | undefined, pUtf8: P<T, "uint8_t"> | undefined, nMaxBytes: number) => number>;
     readonly "UTF8_EncodeCodePoint": EngineFunction<(this: void, pCodePoint: P<T, "uint16_t"> | undefined) => void>;
     readonly "UTF8_GetEncodedLength": EngineFunction<(this: void, pwszStr: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
     readonly "UTF8_GetNextCharWidth": EngineFunction<(this: void, pUtf8: P<T, "uint8_t"> | undefined, nMaxBytes: number) => number>;

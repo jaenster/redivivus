@@ -10,7 +10,7 @@ template <> struct D2LuaOv::Record<::UnicodeChar> {
 };
 
 namespace D2Lang { constexpr auto d2lua_ov_11566 = &UI_FormatNumberWithCommas; }
-namespace D2Lang { constexpr auto d2lua_ov_11567 = static_cast<int32_t (__stdcall *)(uint8_t *, uint16_t *, int32_t)>(&UTF8_DecodeNextChar); }
+namespace D2Lang { constexpr auto d2lua_ov_11567 = static_cast<int32_t (__stdcall *)(uint16_t *, uint8_t *, int32_t)>(&UTF8_DecodeNextChar); }
 namespace D2Lang { constexpr auto d2lua_ov_11568 = &EncodeUTF8CodePoint; }
 namespace D2Lang { constexpr auto d2lua_ov_11569 = &UTF8_GetNextCharWidth; }
 namespace D2Lang { constexpr auto d2lua_ov_11570 = &UTF8_GetStringLength; }
@@ -33,7 +33,7 @@ D2LUA_OV_CHECK("D2Lang.UI_CompareCharsUsingLookupTable", ::D2Lang::d2lua_ov_1157
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11566, "D2Lang.UI_FormatNumberWithCommas", ::D2Lang::d2lua_ov_11566, 6, "vpnn", "uint16_t"),
-    D2LUA_OV(11567, "D2Lang.UTF8_DecodeNextChar", ::D2Lang::d2lua_ov_11567, 6, "nppn", "uint8_t|uint16_t"),
+    D2LUA_OV(11567, "D2Lang.UTF8_DecodeNextChar", ::D2Lang::d2lua_ov_11567, 6, "nppn", "uint16_t|uint8_t"),
     D2LUA_OV(11568, "D2Lang.EncodeUTF8CodePoint", ::D2Lang::d2lua_ov_11568, 6, "npc", "uint8_t"),
     D2LUA_OV(11569, "D2Lang.UTF8_GetNextCharWidth", ::D2Lang::d2lua_ov_11569, 6, "npn", "uint8_t"),
     D2LUA_OV(11570, "D2Lang.UTF8_GetStringLength", ::D2Lang::d2lua_ov_11570, 6, "npn", "char"),
