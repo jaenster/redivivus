@@ -43,15 +43,18 @@ start	end	name	tu	symbol	method	detail
 004027c0	00402820	Fog::Debug::DEBUG_CrashDumpRequestThreadProc	Source/Fog/Debug	?DEBUG_CrashDumpRequestThreadProc@Debug@Fog@@YGKPAX@Z	sourcemap	sourcemap Debug.cpp.map
 00402820	0040297f	Fog::Debug::CrashDumpWriterThread	Source/Fog/Debug	?CrashDumpWriterThread@Debug@Fog@@YI_NPBDPADPAU_EXCEPTION_POINTERS@@K@Z	sourcemap	sourcemap Debug.cpp.map
 00402980	004029ef	Fog::Debug::InitializeDebugSubsystem	Source/Fog/Debug	?InitializeDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
+004029f0	00402a73	Fog::Debug::ShutdownDebugSubsystem	Source/Fog/Debug	?ShutdownDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
 00402a80	00402a8c	D2Client::GAME::Game::GAME_HasQueuedPrimaryClick_Unref_00402a80	Source/D2Client/Game/Game	?GAME_HasQueuedPrimaryClick_Unref_00402a80@Game@GAME@D2Client@@YGIXZ	sourcemap	sourcemap Game.cpp.map
 00402a90	00402ad6	Fog::Debug::DEBUG_GetDbgHelpModuleRange	Source/Fog/Debug	?DEBUG_GetDbgHelpModuleRange@Debug@Fog@@YG_NPAPAXPAK@Z	sourcemap	sourcemap Debug.cpp.map
 00402ae0	00402b4a	Fog::Debug::CleanupDebugSymbols	Source/Fog/Debug	?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
+00402b50	00402b56	Fog::Debug::DEBUG_SetCurrentProcessHandle	Source/Fog/Debug	?DEBUG_SetCurrentProcessHandle@Debug@Fog@@YAXPAX@Z	sourcemap	sourcemap Debug.cpp.map
 00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	Source/Fog/Debug	?ZeroStruct36Bytes@Debug@Fog@@YIPAIPAI@Z	sourcemap	sourcemap Debug.cpp.map
 00402b80	00402b93	Fog::Debug::ZeroStruct16Bytes	Source/Fog/Debug	?ZeroStruct16Bytes@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap Debug.cpp.map
 00402ba0	00402bb3	Fog::Debug::ZeroStruct16BytesDuplicate	Source/Fog/Debug	?ZeroStruct16BytesDuplicate@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap Debug.cpp.map
 00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	Source/Fog/Debug	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap Debug.cpp.map
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	Source/Fog/Debug	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap Debug.cpp.map
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	Source/Fog/Debug	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
+00402c60	00402d52	Fog::Debug::FormatModuleDebugString	Source/Fog/Debug	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	Source/Fog/Debug	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap Debug.cpp.map
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	Source/Fog/Debug	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAUReport@@PAD@Z0@Z	sourcemap	sourcemap Debug.cpp.map
 00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	Source/Fog/Debug	?InitializeDebugInfoTable@Debug@Fog@@YAXPAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
@@ -70,6 +73,7 @@ start	end	name	tu	symbol	method	detail
 00404100	0040410b	Fog::File::Unreferenced_00404100	Source/Fog/File	?Unreferenced_00404100@File@Fog@@YAPA_WPA_WG@Z	sourcemap	sourcemap File.cpp.map
 00404110	00404150	Fog::File::STRING_CopyStringBounded	Source/Fog/File	?STRING_CopyStringBounded@File@Fog@@YAIPAD0H@Z	sourcemap	sourcemap File.cpp.map
 00404150	004041c5	Fog::File::STRING_AppendStringToString	Source/Fog/File	?STRING_AppendStringToString@File@Fog@@YGIPADH0@Z	sourcemap	sourcemap File.cpp.map
+004041d0	004041e5	Fog::File::STRING_FormatVaList	Source/Fog/File	?STRING_FormatVaList@File@Fog@@YAHPADH00@Z	sourcemap	sourcemap File.cpp.map
 004041f0	0040420f	Fog::File::STRING_FormatVarArgs	Source/Fog/File	?STRING_FormatVarArgs@File@Fog@@YAHPADH0ZZ	sourcemap	sourcemap File.cpp.map
 00404210	0040432f	Fog::File::FILETOOLS_StartApplicationWithCommandLine_UTF8	Source/Fog/File	?FILETOOLS_StartApplicationWithCommandLine_UTF8@File@Fog@@YI_NPBD0@Z	sourcemap	sourcemap File.cpp.map
 00404330	004043b8	Fog::File::FILETOOLS_CheckIfFileExists_UTF8	Source/Fog/File	?FILETOOLS_CheckIfFileExists_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap File.cpp.map
@@ -80,9 +84,14 @@ start	end	name	tu	symbol	method	detail
 004045f0	00404653	Fog::File::FILETOOLS_CreateFolder_UTF8	Source/Fog/File	?FILETOOLS_CreateFolder_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap File.cpp.map
 00404660	004046cb	Fog::File::DEBUG_CaptureThreadContext	Source/Fog/File	?DEBUG_CaptureThreadContext@File@Fog@@YA_NIPAU_CONTEXT@@@Z	sourcemap	sourcemap File.cpp.map
 004046d0	004046d7	Fog::Engine::Application::Unreferenced_004046d0	Source/Fog/Engine/Application	?Unreferenced_004046d0@Application@Engine@Fog@@YAPAU_TEB@@XZ	sourcemap	sourcemap Application.cpp.map
+004046e0	00404729	Fog::Engine::Application::DEBUG_GetFileNamePart	Source/Fog/Engine/Application	?DEBUG_GetFileNamePart@Application@Engine@Fog@@YAPADPAD@Z	sourcemap	sourcemap Application.cpp.map
 00404730	00404751	Fog::Engine::Application::DEBUG_GetPEImageType	Source/Fog/Engine/Application	?DEBUG_GetPEImageType@Application@Engine@Fog@@YAIPAF@Z	sourcemap	sourcemap Application.cpp.map
+00404760	00404779	Fog::Engine::Application::DEBUG_IsValidDosHeader	Source/Fog/Engine/Application	?DEBUG_IsValidDosHeader@Application@Engine@Fog@@YA_NPAU_IMAGE_DOS_HEADER@@@Z	sourcemap	sourcemap Application.cpp.map
+00404780	004047cc	Fog::Engine::Application::DEBUG_IsValidNtHeaders	Source/Fog/Engine/Application	?DEBUG_IsValidNtHeaders@Application@Engine@Fog@@YA_NPAU_IMAGE_NT_HEADERS@@@Z	sourcemap	sourcemap Application.cpp.map
 004047d0	00404841	Fog::Engine::Application::DEBUG_ParsePEDebugDirectory	Source/Fog/Engine/Application	?DEBUG_ParsePEDebugDirectory@Application@Engine@Fog@@YA_NPAIPAHPAF@Z	sourcemap	sourcemap Application.cpp.map
 00404850	0040485e	Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize	Source/Fog/Engine/Application	?DEBUG_IsValidDebugDirectorySize@Application@Engine@Fog@@YG_NI@Z	sourcemap	sourcemap Application.cpp.map
+00404860	00404884	Fog::Engine::Application::DEBUG_SetNB10Signature	Source/Fog/Engine/Application	?DEBUG_SetNB10Signature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB20@@@Z	sourcemap	sourcemap Application.cpp.map
+00404890	004048b1	Fog::Engine::Application::DEBUG_SetRSDSSignature	Source/Fog/Engine/Application	?DEBUG_SetRSDSSignature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB70@@@Z	sourcemap	sourcemap Application.cpp.map
 004048c0	004048fc	Fog::Engine::Application::DEBUG_ParseDebugInfoFromMemory	Source/Fog/Engine/Application	?DEBUG_ParseDebugInfoFromMemory@Application@Engine@Fog@@YIEIPAIPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Application.cpp.map
 00404900	00404996	Fog::Engine::Application::DEBUG_ParseDebugDataDirectory	Source/Fog/Engine/Application	?DEBUG_ParseDebugDataDirectory@Application@Engine@Fog@@YGEIPAE0PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Application.cpp.map
 004049a0	00404aa9	Fog::Engine::Application::DEBUG_ParseModuleHeaders	Source/Fog/Engine/Application	?DEBUG_ParseModuleHeaders@Application@Engine@Fog@@YGEPAUD2FogDebugModuleEntryStrc@@PAF@Z	sourcemap	sourcemap Application.cpp.map
@@ -162,6 +171,7 @@ start	end	name	tu	symbol	method	detail
 00407360	0040736f	Fog::Source::SFile::SFILE_GetGlobalPointer	Source/Fog/Source/SFile	?SFILE_GetGlobalPointer@SFile@Source@Fog@@YGPAUD2SystemInfoStrc@@XZ	sourcemap	sourcemap SFile.cpp.map
 00407370	00407440	Fog::Source::SFile::SFILE_JulianDayNumber	Source/Fog/Source/SFile	?SFILE_JulianDayNumber@SFile@Source@Fog@@YIHHHH@Z	sourcemap	sourcemap SFile.cpp.map
 00407440	0040753d	Fog::Source::SFile::SFILE_GregorianCalendarFromJulian	Source/Fog/Source/SFile	?SFILE_GregorianCalendarFromJulian@SFile@Source@Fog@@YIXHPAH00@Z	sourcemap	sourcemap SFile.cpp.map
+00407540	00407564	Fog::Source::SFile::SFILE_CreateExecutableFolder	Source/Fog/Source/SFile	?SFILE_CreateExecutableFolder@SFile@Source@Fog@@YAXPADK@Z	sourcemap	sourcemap SFile.cpp.map
 00407570	004076af	Fog::Source::SFile::SFILE_DeleteOldLogFiles	Source/Fog/Source/SFile	?SFILE_DeleteOldLogFiles@SFile@Source@Fog@@YIXPAD@Z	sourcemap	sourcemap SFile.cpp.map
 004076b0	0040795c	Fog::Source::SFile::LOGFILE_StoreGameStartupInfo	Source/Fog/Source/SFile	?LOGFILE_StoreGameStartupInfo@SFile@Source@Fog@@YGXXZ	sourcemap	sourcemap SFile.cpp.map
 00407960	00407965	Fog::Source::SFile::FILETOOLS_SetLogFilePathWithoutDateAndExtension2	Source/Fog/Source/SFile	?FILETOOLS_SetLogFilePathWithoutDateAndExtension2@SFile@Source@Fog@@YIXPAD@Z	sourcemap	sourcemap SFile.cpp.map
@@ -173,6 +183,7 @@ start	end	name	tu	symbol	method	detail
 00407dd0	00407dd3	Fog::Src::ErrorManager::Unreferenced_00407dd0	Source/Fog/Src/ErrorManager	?Unreferenced_00407dd0@ErrorManager@Src@Fog@@YAEXZ	sourcemap	sourcemap ErrorManager.cpp.map
 00407de0	00407f1e	Fog::Src::ErrorManager::InitializeSystemInfo	Source/Fog/Src/ErrorManager	?InitializeSystemInfo@ErrorManager@Src@Fog@@YGXXZ	sourcemap	sourcemap ErrorManager.cpp.map
 00407f20	00407f6d	Fog::Src::ErrorManager::EXIT_AtExit	Source/Fog/Src/ErrorManager	?EXIT_AtExit@ErrorManager@Src@Fog@@YAXXZ	sourcemap	sourcemap ErrorManager.cpp.map
+00407f70	00407f7f	Fog::Src::ErrorManager::ERRORMANAGER_TraceOutputLine	Source/Fog/Src/ErrorManager	?ERRORMANAGER_TraceOutputLine@ErrorManager@Src@Fog@@YIXPAVReport@@PAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407f80	00407f81	Fog::Src::ErrorManager::StubHook1	Source/Fog/Src/ErrorManager	?StubHook1@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407f90	00407f91	Fog::Src::ErrorManager::StubHook2	Source/Fog/Src/ErrorManager	?StubHook2@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407fa0	00407fa1	Fog::Src::ErrorManager::StubHook2_Unref_00407fa0	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00407fa0@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
@@ -205,6 +216,7 @@ start	end	name	tu	symbol	method	detail
 00408f20	00408ffb	Fog::D2CheckExpansionGame	Source/Fog/FogRoot	?D2CheckExpansionGame@Fog@@YGHXZ	sourcemap	sourcemap FogRoot.cpp.map
 00409020	004091a2	Fog::Memory::OutOfMemoryHandler	Source/Fog/Memory	?OutOfMemoryHandler@Memory@Fog@@YAXPADZZ	sourcemap	sourcemap Memory.cpp.map
 004091b0	004091f5	Fog::Memory::ComputeSizeClassIndex	Source/Fog/Memory	?ComputeSizeClassIndex@Memory@Fog@@YAHH@Z	sourcemap	sourcemap Memory.cpp.map
+00409200	00409215	Fog::Memory::GetPoolBlockSize	Source/Fog/Memory	?GetPoolBlockSize@Memory@Fog@@YAHH@Z	sourcemap	sourcemap Memory.cpp.map
 00409220	0040923b	Fog::Memory::FindFirstFreeBit	Source/Fog/Memory	?FindFirstFreeBit@Memory@Fog@@YIHI@Z	sourcemap	sourcemap Memory.cpp.map
 00409240	00409368	Fog::Memory::FindFreeSlotInBitmap	Source/Fog/Memory	?FindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z	sourcemap	sourcemap Memory.cpp.map
 00409370	00409489	Fog::Memory::InsertBlockIntoSortedArray	Source/Fog/Memory	?InsertBlockIntoSortedArray@Memory@Fog@@YGXPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
@@ -215,6 +227,7 @@ start	end	name	tu	symbol	method	detail
 00409770	0040980e	Fog::Memory::POOL_AllocOverflowBlock	Source/Fog/Memory	?POOL_AllocOverflowBlock@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@HPADH@Z	sourcemap	sourcemap Memory.cpp.map
 00409810	004098a9	Fog::Memory::FreeTrackedAllocation	Source/Fog/Memory	?FreeTrackedAllocation@Memory@Fog@@YIXPAUD2PoolManagerStrc@@PAXPADH@Z	sourcemap	sourcemap Memory.cpp.map
 004098b0	004099be	Fog::Memory::ReallocTrackedAllocation	Source/Fog/Memory	?ReallocTrackedAllocation@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@PAXHPADH@Z	sourcemap	sourcemap Memory.cpp.map
+004099c0	004099ca	Fog::Memory::GetPoolManagerOrGlobal	Source/Fog/Memory	?GetPoolManagerOrGlobal@Memory@Fog@@YAPAUD2PoolManagerStrc@@PAU3@@Z	sourcemap	sourcemap Memory.cpp.map
 004099d0	00409a53	Fog::Memory::FindBlockContainingAddress	Source/Fog/Memory	?FindBlockContainingAddress@Memory@Fog@@YGPAUD2PoolBlockStrc@@PAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
 00409a60	00409aa3	Fog::Memory::PromoteBlockToFreeListHead	Source/Fog/Memory	?PromoteBlockToFreeListHead@Memory@Fog@@YAXPAUD2PoolStrc@@PAUD2PoolBlockStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
 00409ab0	00409b7d	Fog::Memory::Free	Source/Fog/Memory	?Free@Memory@Fog@@YIXPAUD2PoolManagerStrc@@PAPAXPADH@Z	sourcemap	sourcemap Memory.cpp.map
@@ -412,6 +425,8 @@ start	end	name	tu	symbol	method	detail
 004113e0	00411535	Fog::Src::String::FogString::SMemEscapeString	Source/Fog/Src/String/FogString	?SMemEscapeString@FogString@String@Src@Fog@@YIPAEPAE0IE@Z	sourcemap	sourcemap FogString.cpp.map
 00411540	0041161d	Fog::Src::String::FogString::SMemFormat64BitWithSeparators	Source/Fog/Src/String/FogString	?SMemFormat64BitWithSeparators@FogString@String@Src@Fog@@YIPADPADIII@Z	sourcemap	sourcemap FogString.cpp.map
 00411620	00411637	Storm::Source::SMem::SMEM_FatalError	Source/Storm/Source/SMem	?SMEM_FatalError@SMem@Source@Storm@@YAXIPAIH@Z	sourcemap	sourcemap SMem.cpp.map
+00411640	00411652	Storm::Source::SMem::SMEM_BlockFromObject	Source/Storm/Source/SMem	?SMEM_BlockFromObject@SMem@Source@Storm@@YAPAUD2FogHeapBlockHdrStrc@@PAX@Z	sourcemap	sourcemap SMem.cpp.map
+00411660	0041166b	Storm::Source::SMem::SMEM_HeapHashFromBlock	Source/Storm/Source/SMem	?SMEM_HeapHashFromBlock@SMem@Source@Storm@@YAIPAUD2FogHeapBlockHdrStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411670	004116db	Storm::Source::SMem::SMEM_GetHandleByCaller	Source/Storm/Source/SMem	?SMEM_GetHandleByCaller@SMem@Source@Storm@@YAIPADI@Z	sourcemap	sourcemap SMem.cpp.map
 004116e0	004116f3	Storm::Source::SMem::Unreferenced_004116e0	Source/Storm/Source/SMem	?Unreferenced_004116e0@SMem@Source@Storm@@YIPAXPAUD2FogHeapBlockHdrStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411700	0041170b	Storm::Source::SMem::SMemExtractBucketIndex	Source/Storm/Source/SMem	?SMemExtractBucketIndex@SMem@Source@Storm@@YGII@Z	sourcemap	sourcemap SMem.cpp.map
@@ -421,6 +436,7 @@ start	end	name	tu	symbol	method	detail
 004117d0	004117ef	Storm::Source::SMem::SMEM_UnlockHeap	Source/Storm/Source/SMem	?SMEM_UnlockHeap@SMem@Source@Storm@@YAXPAH@Z	sourcemap	sourcemap SMem.cpp.map
 004117f0	00411905	Storm::Source::SMem::SMEM_AllocateHeap	Source/Storm/Source/SMem	?SMEM_AllocateHeap@SMem@Source@Storm@@YGPAUD2FogHeapDescStrc@@HIHIIIPAI@Z	sourcemap	sourcemap SMem.cpp.map
 00411910	00411994	Storm::Source::SMem::SMEM_CheckValidBlock	Source/Storm/Source/SMem	?SMEM_CheckValidBlock@SMem@Source@Storm@@YAHPAXHPADH@Z	sourcemap	sourcemap SMem.cpp.map
+004119a0	004119ae	Storm::Source::SMem::SMEM_FreeBinIndex	Source/Storm/Source/SMem	?SMEM_FreeBinIndex@SMem@Source@Storm@@YAII@Z	sourcemap	sourcemap SMem.cpp.map
 004119b0	00411a15	Storm::Source::SMem::SMemCalculateAllocationLayout	Source/Storm/Source/SMem	?SMemCalculateAllocationLayout@SMem@Source@Storm@@YGXIPAH000@Z	sourcemap	sourcemap SMem.cpp.map
 00411a20	00411a50	Storm::Source::SMem::SMEM_ComputePageSize	Source/Storm/Source/SMem	?SMEM_ComputePageSize@SMem@Source@Storm@@YGXXZ	sourcemap	sourcemap SMem.cpp.map
 00411a50	00411a79	Storm::Source::SMem::SMEM_FillBlockHeaderAndSignatures	Source/Storm/Source/SMem	?SMEM_FillBlockHeaderAndSignatures@SMem@Source@Storm@@YGXPAUD2FogHeapDescStrc@@PAUD2FogHeapBlockHdrStrc@@HHE@Z	sourcemap	sourcemap SMem.cpp.map
@@ -484,6 +500,7 @@ start	end	name	tu	symbol	method	detail
 00414310	0041435f	Storm::Source::SSTR::SStrDup	Source/Storm/Source/SSTR	?SStrDup@SSTR@Source@Storm@@YGPADPAD@Z	sourcemap	sourcemap SSTR.cpp.map
 00414360	00414370	Storm::Source::SSTR::SStrInitialize	Source/Storm/Source/SSTR	?SStrInitialize@SSTR@Source@Storm@@YGXXZ	sourcemap	sourcemap SSTR.cpp.map
 00414370	004144a1	Storm::Source::SSTR::SStrToInt64	Source/Storm/Source/SSTR	?SStrToInt64@SSTR@Source@Storm@@YG_JPAD@Z	sourcemap	sourcemap SSTR.cpp.map
+004144b0	004144bf	Storm::Source::SSTR::SSTR_EnsureInitialized	Source/Storm/Source/SSTR	?SSTR_EnsureInitialized@SSTR@Source@Storm@@YGXXZ	sourcemap	sourcemap SSTR.cpp.map
 004144c0	004146e3	Storm::Source::SSTR::SStrToDouble	Source/Storm/Source/SSTR	?SStrToDouble@SSTR@Source@Storm@@YGNPAD@Z	sourcemap	sourcemap SSTR.cpp.map
 004146f0	00414926	Storm::Source::SSTR::SStrToFloat	Source/Storm/Source/SSTR	?SStrToFloat@SSTR@Source@Storm@@YGMPAD@Z	sourcemap	sourcemap SSTR.cpp.map
 00414930	00414987	Storm::Source::SReg::SRegGetBaseKey	Source/Storm/Source/SReg	?SRegGetBaseKey@SReg@Source@Storm@@YGHEPADH@Z	sourcemap	sourcemap SReg.cpp.map
@@ -513,6 +530,8 @@ start	end	name	tu	symbol	method	detail
 004155d0	0041569f	Storm::Source::SFile::SFILE_SearchHashTable	Source/Storm/Source/SFile	?SFILE_SearchHashTable@SFile@Source@Storm@@YGIPAUD2ArchiveStrc@@FDPAD@Z	sourcemap	sourcemap SFile.cpp.map
 004156a0	00415729	Storm::Source::SFile::SFILE_ShiftSectorTable	Source/Storm/Source/SFile	?SFILE_ShiftSectorTable@SFile@Source@Storm@@YIXPAUD2MPQBlockEntryStrc@@HI@Z	sourcemap	sourcemap SFile.cpp.map
 00415730	0041573c	Storm::Source::SFile::Unreferenced_00415730	Source/Storm/Source/SFile	?Unreferenced_00415730@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00415740	0041574c	Storm::Source::SFile::SFILE_AddRefFileRecord	Source/Storm/Source/SFile	?SFILE_AddRefFileRecord@SFile@Source@Storm@@YAXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00415750	00415759	Storm::Source::SFile::SFILE_AddRefAudioStream	Source/Storm/Source/SFile	?SFILE_AddRefAudioStream@SFile@Source@Storm@@YAXPAUD2StormAudioStreamRec@@@Z	sourcemap	sourcemap SFile.cpp.map
 00415760	004157bd	Storm::Source::SFile::SFILE_GetStreamPosition	Source/Storm/Source/SFile	?SFILE_GetStreamPosition@SFile@Source@Storm@@YAHPAUD2StormAudioStreamRec@@@Z	sourcemap	sourcemap SFile.cpp.map
 004157c0	004158db	Storm::Source::SFile::SFILE_HandleAsyncReadError	Source/Storm/Source/SFile	?SFILE_HandleAsyncReadError@SFile@Source@Storm@@YAXPAUD2StormAsyncOpStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004158e0	00415921	Storm::Source::SFile::SFILE_BuildDefaultBasePath	Source/Storm/Source/SFile	?SFILE_BuildDefaultBasePath@SFile@Source@Storm@@YGXXZ	sourcemap	sourcemap SFile.cpp.map
@@ -645,10 +664,13 @@ start	end	name	tu	symbol	method	detail
 004185b0	004185c9	Storm::Source::SFile::Unreferenced_004185b0	Source/Storm/Source/SFile	?Unreferenced_004185b0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004185d0	004185e8	Storm::Source::SFile::TSList_RawNext_004185d0	Source/Storm/Source/SFile	?TSList_RawNext_004185d0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004185f0	00418632	Storm::Source::SFile::TSList_UnlinkNode_004185f0	Source/Storm/Source/SFile	?TSList_UnlinkNode_004185f0@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418640	00418660	Storm::Source::SFile::TSList_Construct_00418640	Source/Storm/Source/SFile	?TSList_Construct_00418640@SFile@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418660	004186a2	Storm::Source::SFile::TSList_UnlinkNode_00418660	Source/Storm/Source/SFile	?TSList_UnlinkNode_00418660@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+004186b0	004186d0	Storm::Source::SFile::TSList_Construct_004186b0	Source/Storm/Source/SFile	?TSList_Construct_004186b0@SFile@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 004186d0	004186e8	Storm::Source::SFile::TSList_RawNext_004186d0	Source/Storm/Source/SFile	?TSList_RawNext_004186d0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004186f0	00418708	Storm::Source::SFile::TSList_RawNext_004186f0	Source/Storm/Source/SFile	?TSList_RawNext_004186f0@SFile@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418710	00418752	Storm::Source::SFile::TSList_UnlinkNode_00418710	Source/Storm/Source/SFile	?TSList_UnlinkNode_00418710@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418760	00418770	Storm::Source::SFile::TSLink_Construct_00418760	Source/Storm/Source/SFile	?TSLink_Construct_00418760@SFile@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418770	00418780	Storm::Source::SFile::Unreferenced_00418770	Source/Storm/Source/SFile	?Unreferenced_00418770@SFile@Source@Storm@@YIPAIPAI@Z	sourcemap	sourcemap SFile.cpp.map
 00418780	004187b2	Storm::Source::SFile::LINKEDLIST_UnlinkSelf_Unref_00418780	Source/Storm/Source/SFile	?LINKEDLIST_UnlinkSelf_Unref_00418780@SFile@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004187c0	004187f2	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_004187c0	Source/Storm/Source/SFile	?SFILE_CloseAllOpenFiles1_Unref_004187c0@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -670,6 +692,7 @@ start	end	name	tu	symbol	method	detail
 00418be0	00418c12	TSLinkedNode<>::~TSLinkedNode<>	Source/Storm/Source/SFile	??1?$TSLinkedNode@UAUDIOSTREAM@@@@QAE@XZ	calls	called from _unwindfunclet$??1AUDIOSTREAM@@QAE@XZ$0
 00418c20	00418c52	TSLinkedNode<>::~TSLinkedNode<>	Source/Storm/Source/SFile	??1?$TSLinkedNode@UREQUEST@@@@QAE@XZ	calls	called from _unwindfunclet$??1REQUEST@@QAE@XZ$0
 00418c60	00418c9c	Storm::Source::SFile::SFILE_CloseStream1	Source/Storm/Source/SFile	?SFILE_CloseStream1@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418ca0	00418cc0	Storm::Source::SFile::TSList_Construct_00418ca0	Source/Storm/Source/SFile	?TSList_Construct_00418ca0@SFile@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418cc0	00418cfc	Storm::Source::SFile::SFILE_CloseStream2	Source/Storm/Source/SFile	?SFILE_CloseStream2@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418d00	00418d3c	Storm::Source::SFile::SFILE_CloseStream3	Source/Storm/Source/SFile	?SFILE_CloseStream3@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418d40	00418d7c	Storm::Source::SFile::SFILE_CloseStream4	Source/Storm/Source/SFile	?SFILE_CloseStream4@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -695,6 +718,7 @@ start	end	name	tu	symbol	method	detail
 00419630	00419682	Storm::Source::SFile::SFILE_AllocFileRecord3	Source/Storm/Source/SFile	?SFILE_AllocFileRecord3@SFile@Source@Storm@@YIPAPAUD2MPQFileStrc@@PAPAHHHHI@Z	sourcemap	sourcemap SFile.cpp.map
 00419690	004196fa	Storm::Source::SFile::SFILE_RemoveAsyncRequestFromQueue	Source/Storm/Source/SFile	?SFILE_RemoveAsyncRequestFromQueue@SFile@Source@Storm@@YIPAUStormEventRecStrc@@PAXHPAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00419700	00419752	Storm::Source::SFile::SFILE_AllocFileRecord4	Source/Storm/Source/SFile	?SFILE_AllocFileRecord4@SFile@Source@Storm@@YIPAPAUD2MPQFileStrc@@PAPAHHHHI@Z	sourcemap	sourcemap SFile.cpp.map
+00419760	00419784	Storm::Source::SFile::SFILE_ReleaseFileRecord	Source/Storm/Source/SFile	?SFILE_ReleaseFileRecord@SFile@Source@Storm@@YAXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00419790	004198cb	Storm::Source::SFile::SFILE_IssueRequest	Source/Storm/Source/SFile	?SFILE_IssueRequest@SFile@Source@Storm@@YGPAUD2StormAsyncOpStrc@@IPAX0PAUIDirectSoundBuffer@@IPAUD2StormAudioStreamRec@@IHI0IHPAUD2StormAsyncCompletionStrc@@PAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004198d0	00419976	Storm::Source::SFile::SFileCloseFile	Source/Storm/Source/SFile	?SFileCloseFile@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00419980	0041999c	Storm::Source::SFile::SFileOpenFile	Source/Storm/Source/SFile	?SFileOpenFile@SFile@Source@Storm@@YGHPADPAPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -753,6 +777,7 @@ start	end	name	tu	symbol	method	detail
 0041c2f0	0041c332	Storm::Source::SErr::SErrRegisterMessageSource	Source/Storm/Source/SErr	?SErrRegisterMessageSource@SErr@Source@Storm@@YGHGPAUHINSTANCE__@@I@Z	sourcemap	sourcemap SErr.cpp.map
 0041c340	0041c356	Storm::Source::SErr::SErrSetLastError	Source/Storm/Source/SErr	?SErrSetLastError@SErr@Source@Storm@@YGXK@Z	sourcemap	sourcemap SErr.cpp.map
 0041c360	0041c36f	Storm::Source::SSystem::SSYSTEM_SetShutdownFlag	Source/Storm/Source/SSystem	?SSYSTEM_SetShutdownFlag@SSystem@Source@Storm@@YGXH@Z	sourcemap	sourcemap SSystem.cpp.map
+0041c370	0041c380	Storm::Source::SSystem::TSLink_Next_0041c370	Source/Storm/Source/SSystem	?TSLink_Next_0041c370@SSystem@Source@Storm@@YIIPAUStormLinkStrc@@@Z	sourcemap	sourcemap SSystem.cpp.map
 0041c380	0041c384	Storm::Source::SSystem::Unreferenced_0041c380	Source/Storm/Source/SSystem	?Unreferenced_0041c380@SSystem@Source@Storm@@YIIPAUStormLinkStrc@@@Z	sourcemap	sourcemap SSystem.cpp.map
 0041c390	0041c39e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0041c390	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_0041c390@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 0041c3a0	0041c3c4	Storm::Source::SErr::SSYSTEM_ListOffsetToPointer	Source/Storm/Source/SErr	?SSYSTEM_ListOffsetToPointer@SErr@Source@Storm@@YIIPAUStormLinkStrc@@HH@Z	sourcemap	sourcemap SErr.cpp.map
@@ -771,6 +796,7 @@ start	end	name	tu	symbol	method	detail
 0041c690	0041c6d2	Storm::Source::SErr::SSYSTEM_ListUnlink	Source/Storm/Source/SErr	?SSYSTEM_ListUnlink@SErr@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c6e0	0041c700	Storm::Source::SErr::Unreferenced_0041c6e0	Source/Storm/Source/SErr	?Unreferenced_0041c6e0@SErr@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c700	0041c718	Storm::Source::SErr::SSYSTEM_ListGetData	Source/Storm/Source/SErr	?SSYSTEM_ListGetData@SErr@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
+0041c720	0041c730	Storm::Source::SErr::TSLink_Construct_0041c720	Source/Storm/Source/SErr	?TSLink_Construct_0041c720@SErr@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c730	0041c762	Storm::Source::SErr::LINKEDLIST_UnlinkSelf_Unref_0041c730	Source/Storm/Source/SErr	?LINKEDLIST_UnlinkSelf_Unref_0041c730@SErr@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
 0041c770	0041c7ad	TSList<>::UnlinkAll	Source/Storm/Source/SErr	?UnlinkAll@?$TSList@UHANDLER@@V?$TSGetLink@UHANDLER@@@@@@QAEXXZ	sourcemap	sourcemap SErr.cpp.map (bare name)
 0041c7b0	0041c7ec	Storm::Source::SErr::TSList_HANDLER_Destructor	Source/Storm/Source/SErr	?TSList_HANDLER_Destructor@SErr@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
@@ -781,6 +807,7 @@ start	end	name	tu	symbol	method	detail
 0041c900	0041c9b8	Storm::Source::SErr::SErrRegisterHandler	Source/Storm/Source/SErr	?SErrRegisterHandler@SErr@Source@Storm@@YGXP6GHIPADPAXH0@Z@Z	sourcemap	sourcemap SErr.cpp.map
 0041c9c0	0041ca0e	Storm::Source::SErr::TSList_HANDLER_Clear	Source/Storm/Source/SErr	?TSList_HANDLER_Clear@SErr@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
 0041ca10	0041ca7a	Storm::Source::SErr::SSYSTEM_ListRemoveAndFree	Source/Storm/Source/SErr	?SSYSTEM_ListRemoveAndFree@SErr@Source@Storm@@YIPAUHANDLER@@PAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SErr.cpp.map
+0041ca80	0041caeb	Storm::Source::SErr::SErrDestroy	Source/Storm/Source/SErr	?SErrDestroy@SErr@Source@Storm@@YGHXZ	sourcemap	sourcemap SErr.cpp.map
 0041caf0	0041cfb0	Storm::Source::SErr::SErrDisplayError	Source/Storm/Source/SErr	?SErrDisplayError@SErr@Source@Storm@@YGHIPADH0HI@Z	sourcemap	sourcemap SErr.cpp.map
 0041cfb0	0041d00a	Storm::Source::SErr::SErrDisplayErrorFmt	Source/Storm/Source/SErr	?SErrDisplayErrorFmt@SErr@Source@Storm@@YAXIPADHHI0ZZ	sourcemap	sourcemap SErr.cpp.map
 0041d010	0041d110	Storm::Source::SErr::SErrReportNamedResourceLeak	Source/Storm/Source/SErr	?SErrReportNamedResourceLeak@SErr@Source@Storm@@YGXPAD0@Z	sourcemap	sourcemap SErr.cpp.map
@@ -836,6 +863,7 @@ start	end	name	tu	symbol	method	detail
 0041e570	0041e717	Storm::Source::SComp::SCompCompress	Source/Storm/Source/SComp	?SCompCompress@SComp@Source@Storm@@YGHPAEPAI1IIII@Z	sourcemap	sourcemap SComp.cpp.map
 0041e720	0041e8c0	Storm::Source::SComp::SCompDecompress	Source/Storm/Source/SComp	?SCompDecompress@SComp@Source@Storm@@YGHPAI00IPAX@Z	sourcemap	sourcemap SComp.cpp.map
 0041e8c0	0041e8eb	Storm::Source::SComp::SCOMP_CleanupTempBuffer	Source/Storm/Source/SComp	?SCOMP_CleanupTempBuffer@SComp@Source@Storm@@YGHXZ	sourcemap	sourcemap SComp.cpp.map
+0041e8f0	0041e8fe	Storm::Source::SComp::Unreferenced_0041e8f0	Source/Storm/Source/SComp	?Unreferenced_0041e8f0@SComp@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041e900	0041e924	Storm::Source::SComp::HUFFMAN_GetDecodedOffset	Source/Storm/Source/SComp	?HUFFMAN_GetDecodedOffset@SComp@Source@Storm@@YIPAUStormLinkStrc@@PAU4@HH@Z	sourcemap	sourcemap SComp.cpp.map
 0041e930	0041e940	Storm::Source::SComp::Unreferenced_0041e930	Source/Storm/Source/SComp	?Unreferenced_0041e930@SComp@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041e940	0041e954	Storm::Source::SComp::Unreferenced_0041e940	Source/Storm/Source/SComp	?Unreferenced_0041e940@SComp@Source@Storm@@YIHPAX@Z	sourcemap	sourcemap SComp.cpp.map
@@ -925,6 +953,7 @@ start	end	name	tu	symbol	method	detail
 004206a0	004206c0	Storm::WindowHandle::Unreferenced_004206a0	Source/Storm/WindowHandle	?Unreferenced_004206a0@WindowHandle@Storm@@YIPAUStormLinkedListStrc@@PAU3@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 004206c0	004206d9	Storm::WindowHandle::Unreferenced_004206c0	Source/Storm/WindowHandle	?Unreferenced_004206c0@WindowHandle@Storm@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 004206e0	004206f8	Storm::WindowHandle::WND_GetNodeData	Source/Storm/WindowHandle	?WND_GetNodeData@WindowHandle@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
+00420700	00420710	Storm::WindowHandle::TSLink_Construct_00420700	Source/Storm/WindowHandle	?TSLink_Construct_00420700@WindowHandle@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 00420710	00420742	Storm::WindowHandle::LINKEDLIST_UnlinkSelf_Unref_00420710	Source/Storm/WindowHandle	?LINKEDLIST_UnlinkSelf_Unref_00420710@WindowHandle@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
 00420750	0042078d	TSList<>::UnlinkAll	Source/Storm/WindowHandle	?UnlinkAll@?$TSList@UWNDREC@@V?$TSGetLink@UWNDREC@@@@@@QAEXXZ	sourcemap	sourcemap WindowHandle.cpp.map (bare name)
 00420790	004207cc	Storm::WindowHandle::WND_DetachAndClearChildren	Source/Storm/WindowHandle	?WND_DetachAndClearChildren@WindowHandle@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap WindowHandle.cpp.map
@@ -1148,6 +1177,7 @@ start	end	name	tu	symbol	method	detail
 00426810	00426900	Storm::Source::SEVT::SEvtUnregisterType	Source/Storm/Source/SEVT	?SEvtUnregisterType@SEVT@Source@Storm@@YGHII@Z	sourcemap	sourcemap SEVT.cpp.map
 00426900	00426910	Storm::Source::SEVT::Unreferenced_00426900	Source/Storm/Source/SEVT	?Unreferenced_00426900@SEVT@Source@Storm@@YIPAXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426910	00426914	Storm::Source::SEVT::LINKEDLIST_GetNextOffset	Source/Storm/Source/SEVT	?LINKEDLIST_GetNextOffset@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
+00426920	0042692e	Storm::Source::SEVT::Unreferenced_00426920	Source/Storm/Source/SEVT	?Unreferenced_00426920@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426930	00426954	Storm::Source::SEVT::LINKEDLIST_GetNodeOffset	Source/Storm/Source/SEVT	?LINKEDLIST_GetNodeOffset@SEVT@Source@Storm@@YIIPAUStormLinkStrc@@HH@Z	sourcemap	sourcemap SEVT.cpp.map
 00426960	00426992	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 004269a0	004269ab	Storm::Source::SEVT::Unreferenced_004269a0	Source/Storm/Source/SEVT	?Unreferenced_004269a0@SEVT@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
@@ -1164,6 +1194,7 @@ start	end	name	tu	symbol	method	detail
 00426c10	00426c52	Storm::Source::SEVT::LINKEDLIST_GetHead	Source/Storm/Source/SEVT	?LINKEDLIST_GetHead@SEVT@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426c60	00426c80	Storm::Source::SEVT::Unreferenced_00426c60	Source/Storm/Source/SEVT	?Unreferenced_00426c60@SEVT@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426c80	00426c98	Storm::Source::SEVT::LINKEDLIST_GetValueAtIndex	Source/Storm/Source/SEVT	?LINKEDLIST_GetValueAtIndex@SEVT@Source@Storm@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
+00426ca0	00426cb0	Storm::Source::SEVT::TSLink_Construct_00426ca0	Source/Storm/Source/SEVT	?TSLink_Construct_00426ca0@SEVT@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426cb0	00426ce2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_00426cb0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_00426cb0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00426cf0	00426d2d	TSList<>::UnlinkAll	Source/Storm/Source/SEVT	?UnlinkAll@?$TSList@UBREAKCMD@@V?$TSGetLink@UBREAKCMD@@@@@@QAEXXZ	sourcemap	sourcemap SEVT.cpp.map (bare name)
 00426d30	00426d6c	Storm::Source::SEVT::LINKEDLIST_InsertHead	Source/Storm/Source/SEVT	?LINKEDLIST_InsertHead@SEVT@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
@@ -11534,6 +11565,7 @@ start	end	name	tu	symbol	method	detail
 0060e370	0060e388	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_StringEntryNode	?Assign@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e390	0060e3a8	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_MappingEntryNode	?Assign@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e3b0	0060e3e2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e3b0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e3b0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
+0060e3f0	0060e400	Storm::Source::SEVT::TSLink_Construct_0060e3f0	Source/Storm/Source/SEVT	?TSLink_Construct_0060e3f0@SEVT@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e400	0060e432	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e400	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e400@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e440	0060e450	Storm::Source::SEVT::LINKEDLIST_GetCount_Unref_0060e440	Source/Storm/Source/SEVT	?LINKEDLIST_GetCount_Unref_0060e440@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e450	0060e469	TSExplicitList<>::Link	Source/D2Common/Drlg/stpl_StringEntryNode	?Link@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEPAV?$TSLink@UStringEntryNode@@@@PAUStringEntryNode@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
@@ -14107,6 +14139,7 @@ start	end	name	tu	symbol	method	detail
 006bc290	006bc2b9	Fog::Src::D2QSSocket::QSSOCKET_SetCallbackHandler2	Source/Fog/Src/D2QSSocket	?QSSOCKET_SetCallbackHandler2@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@HHH@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc2c0	006bc306	Fog::Src::D2QSSocket::QSSOCKET_BlockSocket	Source/Fog/Src/D2QSSocket	?QSSOCKET_BlockSocket@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc310	006bc36b	Fog::Src::D2QSSocket::CloseSocket	Source/Fog/Src/D2QSSocket	?CloseSocket@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc370	006bc394	Fog::Src::D2QSSocket::QSSOCKET_FreeSafesock	Source/Fog/Src/D2QSSocket	?QSSOCKET_FreeSafesock@D2QSSocket@Src@Fog@@YAXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc3a0	006bc55a	Fog::Src::D2QSSocket::ReceiveLoopCallback	Source/Fog/Src/D2QSSocket	?ReceiveLoopCallback@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc560	006bc592	Fog::Src::D2QSSocket::QSSOCKET_ThreadEntryPoint	Source/Fog/Src/D2QSSocket	?QSSOCKET_ThreadEntryPoint@D2QSSocket@Src@Fog@@YGKPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc5a0	006bc616	Fog::Src::D2QSSocket::NET_MCP_CLIENT_CreateConnectionThread	Source/Fog/Src/D2QSSocket	?NET_MCP_CLIENT_CreateConnectionThread@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
@@ -14131,6 +14164,7 @@ start	end	name	tu	symbol	method	detail
 006bcd50	006bcd9b	D2Common::Txt::Cube::CUBE_PadItemCodeString_Unref_006bcd50	Source/D2Common/Txt/Cube	?CUBE_PadItemCodeString_Unref_006bcd50@Cube@Txt@D2Common@@YAXPAD0@Z	sourcemap	sourcemap Cube.cpp.map
 006bcda0	006bcdd4	Fog::Src::Excel::TXT_FreeBinFieldExcel	Source/Fog/Src/Excel/Excel	?TXT_FreeBinFieldExcel@Excel@Src@Fog@@YGXPAUD2BinFieldExcelStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bcde0	006bcded	Fog::Src::Excel::TXT_GetLinesCountFromBinFieldExcel	Source/Fog/Src/Excel/Excel	?TXT_GetLinesCountFromBinFieldExcel@Excel@Src@Fog@@YGIPAUD2BinFieldExcelStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bcdf0	006bcdfb	Fog::Src::Excel::EXCEL_HashFieldName	Source/Fog/Src/Excel/Excel	?EXCEL_HashFieldName@Excel@Src@Fog@@YAIPAD@Z	sourcemap	sourcemap Excel.cpp.map
 006bce20	006bd03c	Fog::Src::Excel::FOG_ParseBinField	Source/Fog/Src/Excel/Excel	?FOG_ParseBinField@Excel@Src@Fog@@YGHPAFPAUD2BinFieldExcelStrc@@PAUD2BinFieldInputStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd040	006bd06a	Fog::Src::Excel::STRUCT_CreateTxtLinkStrc	Source/Fog/Src/Excel/Excel	?STRUCT_CreateTxtLinkStrc@Excel@Src@Fog@@YGPAUD2TxtLinkStrc@@PADH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd070	006bd0a2	Fog::Src::Excel::STRUCT_FreeTxtLinkNode	Source/Fog/Src/Excel/Excel	?STRUCT_FreeTxtLinkNode@Excel@Src@Fog@@YIXPAUD2TxtLinkNodeStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
@@ -14195,6 +14229,7 @@ start	end	name	tu	symbol	method	detail
 006bf320	006bf36e	Fog::Src::FreeIpRateList	Source/Fog/Src/QServer/QServer	?FreeIpRateList@Src@Fog@@YAXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf370	006bf4d2	Fog::Src::QSERVER_EnqueueClientPacket	Source/Fog/Src/QServer/QServer	?QSERVER_EnqueueClientPacket@Src@Fog@@YGHPAUD2QServerStrc@@PADHH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf4e0	006bf4f3	Fog::Src::SetHackMode	Source/Fog/Src/QServer/QServer	?SetHackMode@Src@Fog@@YGXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf500	006bf520	Fog::Src::SendToClient	Source/Fog/Src/QServer/QServer	?SendToClient@Src@Fog@@YAHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map
 006bf520	006bf576	Fog::Src::Listen98Nt	Source/Fog/Src/QServer/QServer	?Listen98Nt@Src@Fog@@YAXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf580	006bf5e5	Fog::Src::CountAllQueuedPackets	Source/Fog/Src/QServer/QServer	?CountAllQueuedPackets@Src@Fog@@YGHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf5f0	006bf5f3	Fog::Src::_NullSubRet4	Source/Fog/Src/QServer/QServer	?_NullSubRet4@Src@Fog@@YGXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14203,6 +14238,7 @@ start	end	name	tu	symbol	method	detail
 006bf660	006bf6b1	Fog::Src::MatchesGameTokenFilter	Source/Fog/Src/QServer/QServer	?MatchesGameTokenFilter@Src@Fog@@YIHPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf6c0	006bf6c7	Fog::Src::MatchesGameTokenFilter_Thunk	Source/Fog/Src/QServer/QServer	?MatchesGameTokenFilter_Thunk@Src@Fog@@YIHPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf6d0	006bf73b	Fog::Src::CopyWorkerTelemetrySnapshot	Source/Fog/Src/QServer/QServer	?CopyWorkerTelemetrySnapshot@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerWorkerTelemetryStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf740	006bf741	Fog::Src::_NullSub_Unref_006bf740	Source/Fog/Src/QServer/QServer	?_NullSub_Unref_006bf740@Src@Fog@@YAXXZ	sourcemap	sourcemap QServer.cpp.map
 006bf750	006bf751	Fog::Src::_NullSub	Source/Fog/Src/QServer/QServer	?_NullSub@Src@Fog@@YGXXZ	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf760	006bfaca	Fog::Src::NET_QServer_Init	Source/Fog/Src/QServer/QServer	?NET_QServer_Init@Src@Fog@@YGPAUD2QServerStrc@@IHHIP6IHPAEIPAIPAH22III@ZP6IHPAU3@IPADH@Z6P6IH45I@Z@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bfad0	006bfb68	Fog::Src::BroadcastToAllClients	Source/Fog/Src/QServer/QServer	?BroadcastToAllClients@Src@Fog@@YGHPAUD2QServerStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14211,6 +14247,7 @@ start	end	name	tu	symbol	method	detail
 006bfea0	006bff9c	Fog::Src::BanIpAddress	Source/Fog/Src/QServer/QServer	?BanIpAddress@Src@Fog@@YIXPAUD2QServerStrc@@PADIH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bffa0	006c0094	Fog::Src::CheckIpConnectionRate	Source/Fog/Src/QServer/QServer	?CheckIpConnectionRate@Src@Fog@@YIHPAUD2QServerStrc@@PAUin_addr@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c00a0	006c0139	Fog::Src::QSSpamCheck	Source/Fog/Src/QServer/QServer	?QSSpamCheck@Src@Fog@@YGHPAUD2QServerClientConnectionStrc@@PAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0140	006c016f	Fog::Src::SendToClientById	Source/Fog/Src/QServer/QServer	?SendToClientById@Src@Fog@@YAHPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map
 006c0170	006c0354	Fog::Src::Shutdown	Source/Fog/Src/QServer/QServer	?Shutdown@Src@Fog@@YGHPAUD2QServerStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c0360	006c03a0	Fog::Src::RemoveClientAndClearLog	Source/Fog/Src/QServer/QServer	?RemoveClientAndClearLog@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c03a0	006c0415	Fog::Src::SendPacketByClientId	Source/Fog/Src/QServer/QServer	?SendPacketByClientId@Src@Fog@@YGHPAUD2QServerStrc@@HPADI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14260,23 +14297,31 @@ start	end	name	tu	symbol	method	detail
 006c3e10	006c3f4c	Storm::Source::SCMD_GenerateError	Source/Storm/Source/SCMD	?SCMD_GenerateError@Source@Storm@@YGXIP6GHPAI@ZPAD@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c3f50	006c400f	Storm::Source::SCMD_ProcessFile	Source/Storm/Source/SCMD	?SCMD_ProcessFile@Source@Storm@@YGHPADPAUStormCmdProcessingStrc@@PAPAUCMDDEF@@P6GH0@ZP6GHPAI@Z@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4010	006c4020	Storm::Source::Unreferenced_006c4010	Source/Storm/Source/SCMD	?Unreferenced_006c4010@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
+006c4020	006c4024	Storm::Source::TSLink_RawNext_006c4020	Source/Storm/Source/SCMD	?TSLink_RawNext_006c4020@Source@Storm@@YIIPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c4030	006c403e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_006c4030	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_006c4030@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 006c4040	006c4064	TSLink<>::NextLink	Source/Storm/Source/stpl_CMDDEF	?NextLink@?$TSLink@UCMDDEF@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4070	006c40a2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_006c4070	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_006c4070@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 006c40b0	006c40bb	Storm::Source::Unreferenced_006c40b0	Source/Storm/Source/SCMD	?Unreferenced_006c40b0@Source@Storm@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c40c0	006c40c3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_006c40c0	Source/D2Client/Engine/GfxUtil	?GFXUTIL_Identity_Unref_006c40c0@GfxUtil@Engine@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap GfxUtil.cpp.map
 006c40d0	006c40e0	Storm::Source::Unreferenced_006c40d0	Source/Storm/Source/SCMD	?Unreferenced_006c40d0@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
+006c40e0	006c40f0	Storm::Source::TSList_Head_006c40e0	Source/Storm/Source/SCMD	?TSList_Head_006c40e0@Source@Storm@@YIIPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
+006c40f0	006c4100	Storm::Source::TSLink_Construct_006c40f0	Source/Storm/Source/SCMD	?TSLink_Construct_006c40f0@Source@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map
+006c4100	006c4132	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c4100	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c4100@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c4140	006c4151	D2Client::GAME::Game::TSIntrusiveList_Clear_Unreferenced_Unref_006c4140	Source/D2Client/Game/Game	?TSIntrusiveList_Clear_Unreferenced_Unref_006c4140@Game@GAME@D2Client@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap Game.cpp.map
 006c4160	006c4171	TSList<>::Link	Source/Storm/Source/stpl_CMDDEF	?Link@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAV?$TSLink@UCMDDEF@@@@PAUCMDDEF@@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4180	006c4221	TSList<>::LinkNode	Source/Storm/Source/stpl_CMDDEF	?LinkNode@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXPAUCMDDEF@@I0@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4230	006c4250	TSList<>::Next	Source/Storm/Source/stpl_CMDDEF	?Next@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAUCMDDEF@@PAU2@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
+006c4250	006c4282	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c4250	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c4250@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c4290	006c42d2	TSList<>::UnlinkNode	Source/Storm/Source/stpl_CMDDEF	?UnlinkNode@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXPAUCMDDEF@@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c42e0	006c4353	Storm::Source::SCMD_FindFlagDef	Source/Storm/Source/SCMD	?SCMD_FindFlagDef@Source@Storm@@YGPAUCMDDEF@@PAU3@PADH@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4360	006c4380	Storm::Source::Unreferenced_006c4360	Source/Storm/Source/SCMD	?Unreferenced_006c4360@Source@Storm@@YIPAUStormLinkedListStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4380	006c4398	TSList<>::RawNext	Source/Storm/Source/stpl_CMDDEF	?RawNext@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAUCMDDEF@@PAU2@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
+006c43a0	006c43b0	Storm::Source::TSLink_Construct_006c43a0	Source/Storm/Source/SCMD	?TSLink_Construct_006c43a0@Source@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map
+006c43b0	006c43e2	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c43b0	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c43b0@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c43f0	006c442d	TSList<>::UnlinkAll	Source/Storm/Source/stpl_CMDDEF	?UnlinkAll@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXXZ	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4430	006c446c	TSList<>::Destructor	Source/Storm/Source/stpl_CMDDEF	?Destructor@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXXZ	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4470	006c4480	Storm::Source::Unreferenced_006c4470	Source/Storm/Source/SCMD	?Unreferenced_006c4470@Source@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
+006c4480	006c44b2	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c4480	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c4480@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c44c0	006c4512	TSList<>::NewNode	Source/Storm/Source/stpl_CMDDEF	?NewNode@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAUCMDDEF@@III@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4520	006c4571	Storm::Source::SCMD_FreeNode	Source/Storm/Source/SCMD	?SCMD_FreeNode@Source@Storm@@YIPAUCMDDEF@@PAU3@HE@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4580	006c475f	Storm::Source::SCmdRegisterArgument	Source/Storm/Source/SCMD	?SCmdRegisterArgument@Source@Storm@@YGHIIPADPAXIIIP6GHPAUCMDPARAMS@@0@Z@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)

@@ -318,6 +318,9 @@ static pfnSymFindFileInPath pSymFindFileInPath = (pfnSymFindFileInPath)0; D2_STA
 _RTL_CRITICAL_SECTION lpCriticalSection_0098a6f0 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_0098a6f0, "lpCriticalSection_0098a6f0");
 char szCustomSymbolSearchPath[32768] = {0}; D2_GLOBAL_GUARD(szCustomSymbolSearchPath, "szCustomSymbolSearchPath");
 char gszCrashLogTempDir[1024] = {0}; D2_GLOBAL_GUARD(gszCrashLogTempDir, "gszCrashLogTempDir");
+// The crash-dump request thread InitializeDebugSubsystem starts and ShutdownDebugSubsystem joins.
+static HANDLE hDebugThread; D2_STATIC_GUARD_BSS(hDebugThread, "hDebugThread");
+static DWORD dwDebugThreadId; D2_STATIC_GUARD_BSS(dwDebugThreadId, "dwDebugThreadId");
 
 namespace Fog { namespace Debug {
 
@@ -1020,21 +1023,35 @@ bool __fastcall CrashDumpWriterThread(LPCSTR szDumpPath, char * szComment, _EXCE
 
 #if defined(_WIN32)
 void __stdcall InitializeDebugSubsystem() {
-    // Static local variables (originally global data)
-    static HANDLE hDebugThread; D2_STATIC_GUARD_BSS(hDebugThread, "Fog::Debug::InitializeDebugSubsystem::hDebugThread");
-    static LPDWORD lpThreadId_00992b0c; D2_STATIC_GUARD_BSS(lpThreadId_00992b0c, "Fog::Debug::InitializeDebugSubsystem::lpThreadId_00992b0c");
-
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0098a6f0);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0098a6c4);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpRequestEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpCompleteEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hDebugThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x40000, (LPTHREAD_START_ROUTINE)DEBUG_CrashDumpRequestThreadProc, (LPVOID)0x0, 0x10000, (LPDWORD)&lpThreadId_00992b0c);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hDebugThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x40000, (LPTHREAD_START_ROUTINE)DEBUG_CrashDumpRequestThreadProc, (LPVOID)0x0, 0x10000, &dwDebugThreadId);
     BOOL bDebuggerPresent = IsDebuggerPresent();
     bEnableCrashDumps = bDebuggerPresent != 1;
 }
 #endif
 
 #if defined(_WIN32)
+// Undoes InitializeDebugSubsystem: wakes and joins the crash-dump request thread, closes its events, deletes the
+// two critical sections and releases the symbol engine. Nothing in 1.14d calls it.
+void __stdcall ShutdownDebugSubsystem() {
+    SetEvent(hCrashDumpRequestEvent);
+    WaitForSingleObject(hDebugThread, INFINITE);
+    CloseHandle(hDebugThread);
+    hDebugThread = 0;
+    dwDebugThreadId = 0;
+    CloseHandle(hCrashDumpCompleteEvent);
+    CloseHandle(hCrashDumpRequestEvent);
+    DeleteCriticalSection(&lpCriticalSection_0098a6c4);
+    DeleteCriticalSection(&lpCriticalSection_0098a6f0);
+    if (bDebugSymbolsInitialized) {
+      (*pSymCleanupApi)(ghCurrentProcessHandle);
+      bDebugSymbolsInitialized = 0;
+    }
+}
+
 bool __stdcall DEBUG_GetDbgHelpModuleRange(LPVOID * ppBaseOfDll, DWORD * pdwSizeOfImage) {
     _MODULEINFO moduleInfo;
     if (!hDbgHelpDll) {
@@ -1071,6 +1088,13 @@ void __stdcall CleanupDebugSymbols() {
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
     ExceptionList = pExceptionListSaved;
+}
+#endif
+
+#if defined(_WIN32)
+// Sets the process handle the symbol engine works on (EAX). Nothing in 1.14d calls it.
+static void DEBUG_SetCurrentProcessHandle(HANDLE hProcess) {
+    ghCurrentProcessHandle = hProcess;
 }
 #endif
 
@@ -1181,23 +1205,30 @@ void __fastcall FormatAddressDebugString(D2CrashFrameStrc * pAddrInfo, D2FogAddr
 
 #if defined(_WIN32)
 void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, ::Report * pReport) {
-    char* pszLine;
-    uint32_t nLineLen;
-    D2FogDebugModuleEntryStrc* pModuleEntry;
     D2FogDebugModuleTableStrc sModuleTable;
-    char szLineBuffer[1024];
-    char cScanChar;
+    char szLine[1024];
     InitializeDebugInfoTable(&sModuleTable);
-    char bPsapiEnumOk = Engine::Application::DEBUG_EnumerateModulesViaPsapi((int*)&sModuleTable);
-    if (!(bool)bPsapiEnumOk) {
-      bool bToolhelpEnumOk;
-      bToolhelpEnumOk = Engine::Application::DEBUG_EnumerateModulesViaToolhelp32((int*)&sModuleTable);
-      if (!bToolhelpEnumOk) {
+    sModuleTable.nCount = 0;
+    if (!Engine::Application::DEBUG_EnumerateModulesViaPsapi((int*)&sModuleTable)) {
+      if (!Engine::Application::DEBUG_EnumerateModulesViaToolhelp32((int*)&sModuleTable)) {
         Engine::Application::DEBUG_EnumerateModulesViaPEB((int*)&sModuleTable);
       }
     }
 
-    qsort(sModuleTable.aEntries, 0, sizeof(D2FogDebugModuleEntryStrc), CompareUintDescending);
+    qsort(sModuleTable.aEntries, sModuleTable.nCount, sizeof(D2FogDebugModuleEntryStrc), CompareUintDescending);
+    for (uint32_t i = 0; i < sModuleTable.nCount; i++) {
+      FormatModuleDebugString(szLine, &sModuleTable.aEntries[i]);
+      size_t nLength = strlen(szLine);
+      if (nLength >= sizeof(szLine) - 1) {
+        szLine[sizeof(szLine) - 2] = '\n';
+        szLine[sizeof(szLine) - 1] = '\0';
+      } else {
+        szLine[nLength] = '\n';
+        szLine[nLength + 1] = '\0';
+      }
+
+      pOutputCallback(pReport, szLine);
+    }
 }
 #endif
 
@@ -1224,30 +1255,30 @@ static void InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
 }
 
 #if defined(_WIN32)
-void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) {
-    D2CrashFrameStrc aFrames[128];
-    int nFrameCountClamped = 0x7f;
-    D2CrashFrameStrc* pFrame = aFrames;
-    do {
-      pFrame->dwReturnAddr = 0;
-      pFrame->dw04 = 0;
-      pFrame->dw08 = 0;
-      pFrame->dw0C = 0;
-      pFrame->b10 = 0;
-      memset(pFrame->a14, 0, sizeof(pFrame->a14));
-      pFrame++;
-      nFrameCountClamped--;
-    } while (nFrameCountClamped >= 0);
+void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) { __assume(0);
 
-    int32_t nFrameCount = vc8_thiscall(Engine::Application::DEBUG_UnwindStackFrames)((CONTEXT*)pContext, dwThreadId, aFrames, nMaxFrames);
-    if (nFrameCount <= 0) {
-      return;
-    }
-    if (nFrameCount > 0x80) {
-      nFrameCount = 0x80;
-    }
 
-    CRASH_FormatStackTrace(dwThreadId, aFrames, nFrameCount, pOutputCallback, pReport, bIncludeThreadName, bIncludeStackInfo);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 #endif
 
@@ -2719,5 +2750,8 @@ _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca6c5(EHExceptionRecord * pException
 
 static void * keep_00402b80 = (0 ? (ZeroStruct16Bytes(*(void * *)0), (void *)0) : (void *)0);
 static void * keep_00402ba0 = (0 ? (ZeroStruct16BytesDuplicate(*(void * *)0), (void *)0) : (void *)0);
+#if defined(_WIN32)
+static void * keep_00402b50 = (0 ? (DEBUG_SetCurrentProcessHandle(*(HANDLE *)0), (void *)0) : (void *)0);
+#endif
 
 }} // namespace Fog::Debug

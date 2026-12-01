@@ -123,6 +123,15 @@ static int32_t ComputeSizeClassIndex(int32_t nSize) {
     return ComputeSizeClassIndexInline(nSize);
 }
 
+// The slot size of pool nPoolIndex (EAX): 16 bytes for pool 0, then 1 << (index + 4). Nothing in 1.14d calls it.
+static int32_t GetPoolBlockSize(int32_t nPoolIndex) {
+    if (!nPoolIndex) {
+      return 0x10;
+    }
+
+    return 1 << (nPoolIndex + 4);
+}
+
 int32_t __fastcall FindFirstFreeBit(uint32_t dwBits) {
 #if defined(_MSC_VER) && defined(_M_IX86)
     __asm {
@@ -486,6 +495,15 @@ void * __fastcall ReallocTrackedAllocation(D2PoolManagerStrc * pManager, void * 
 
     LeaveCriticalSection(&pManager->pSync);
     return nullptr;
+}
+
+// pManager (EAX), or the global pool system's first manager when it is null. Nothing in 1.14d calls it.
+static D2PoolManagerStrc * GetPoolManagerOrGlobal(D2PoolManagerStrc * pManager) {
+    if (!pManager) {
+      pManager = pGlobalPoolSystem.pManagers;
+    }
+
+    return pManager;
 }
 
 static D2PoolBlockStrc * __stdcall FindBlockContainingAddress(void * nAddress, D2PoolManagerStrc * nManager) {
@@ -991,5 +1009,8 @@ int32_t MEMORY_HookReturnsZeroB() {
     return 0;
 }
 #endif
+
+static void * keep_00409200 = (0 ? (GetPoolBlockSize(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004099c0 = (0 ? (GetPoolManagerOrGlobal(*(D2PoolManagerStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace Fog::Memory

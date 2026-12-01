@@ -549,6 +549,11 @@ uint32_t __fastcall LINKEDLIST_GetNextOffset(int * pList) {
     return pList[1];
 }
 
+void __fastcall Unreferenced_00426920(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+}
+
 // Calculates the offset position of a node within a linked list structure. Handles both forward and backward traversal using signed offset values. Returns the absolute position when given a node pointer and its offset metadata.
 uintptr_t __fastcall LINKEDLIST_GetNodeOffset(StormLinkStrc * pListInfo, int, intptr_t pNode) {
     uintptr_t nOffset = pListInfo->pNext;
@@ -767,6 +772,12 @@ intptr_t __fastcall LINKEDLIST_GetValueAtIndex(StormLinkedListStrc * pListHead, 
     }
 
     return pListHead->head.pNext;
+}
+
+StormLinkStrc * __fastcall TSLink_Construct_00426ca0(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+    return pLink;
 }
 
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426cb0(StormLinkStrc * pNode) {
@@ -1223,6 +1234,12 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e3b0(StormLinkStrc * pNode) {
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
+}
+
+StormLinkStrc * __fastcall TSLink_Construct_0060e3f0(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+    return pLink;
 }
 
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e400(StormLinkStrc * pNode) {

@@ -266,6 +266,17 @@
       ]
     },
     {
+      "name": "QSSOCKET_FreeSafesock",
+      "address": "006bc370",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bc370"
+        }
+      ],
+      "namespace": "Fog::Src::D2QSSocket"
+    },
+    {
       "name": "ReceiveLoopCallback",
       "address": "006bc3a0",
       "lines": [

@@ -1442,6 +1442,17 @@
       ]
     },
     {
+      "name": "SendToClient",
+      "address": "006bf500",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bf500"
+        }
+      ],
+      "namespace": "Fog::Src"
+    },
+    {
       "name": "Listen98Nt",
       "address": "006bf520",
       "lines": [
@@ -1679,6 +1690,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "_NullSub_Unref_006bf740",
+      "address": "006bf740",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bf740"
+        }
+      ],
+      "namespace": "Fog::Src"
     },
     {
       "name": "_NullSub",
@@ -1990,6 +2012,17 @@
           "Stack[0x8]:4"
         ]
       ]
+    },
+    {
+      "name": "SendToClientById",
+      "address": "006c0140",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c0140"
+        }
+      ],
+      "namespace": "Fog::Src"
     },
     {
       "name": "Shutdown",

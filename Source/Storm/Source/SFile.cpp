@@ -403,6 +403,20 @@ void __fastcall Unreferenced_00415730(D2ArchiveStrc * pArchive) {
     pArchive->nRefCount++;
 }
 
+// Takes one reference on an MPQ file record (EAX); nothing in 1.14d calls it.
+static void SFILE_AddRefFileRecord(D2MPQFileStrc * pFile) {
+    if (pFile) {
+      pFile->nRefCount++;
+    }
+}
+
+// Takes one reference on an audio-stream record (EAX); nothing in 1.14d calls it.
+static void SFILE_AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
+    if (pAudioStream) {
+      pAudioStream->nRefCount++;
+    }
+}
+
 static int32_t SFILE_GetStreamPosition(D2StormAudioStreamRec * pStream) {
     // Frame slots -12..-4 are ONE object: &nPosHigh is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
@@ -2968,6 +2982,14 @@ void __thiscall TSList_UnlinkNode_004185f0(StormLinkedListStrc * pThis, StormLin
     pLink->pNext = 0;
 }
 
+StormLinkedListStrc * __fastcall TSList_Construct_00418640(StormLinkedListStrc * pList) {
+    StormLink_Construct(&pList->head);
+    pList->head.pPrevLink = &pList->head;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)&pList->head;
+    return pList;
+}
+
 void __thiscall TSList_UnlinkNode_00418660(StormLinkedListStrc * pThis, StormLinkStrc * pLink) {
     StormLinkStrc** pTargetLink;
     if (!pLink) {
@@ -2984,6 +3006,14 @@ void __thiscall TSList_UnlinkNode_00418660(StormLinkedListStrc * pThis, StormLin
     pLink->pPrevLink->pNext = pLink->pNext;
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
+}
+
+StormLinkedListStrc * __fastcall TSList_Construct_004186b0(StormLinkedListStrc * pList) {
+    StormLink_Construct(&pList->head);
+    pList->head.pPrevLink = &pList->head;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)&pList->head;
+    return pList;
 }
 
 intptr_t __thiscall TSList_RawNext_004186d0(StormLinkedListStrc * pThis, StormLinkStrc * pLink) {
@@ -3018,6 +3048,11 @@ void __thiscall TSList_UnlinkNode_00418710(StormLinkedListStrc * pThis, StormLin
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
+}
+
+StormLinkStrc * __fastcall TSLink_Construct_00418760(StormLinkStrc * pLink) {
+    StormLink_Construct(pLink);
+    return pLink;
 }
 
 uint32_t * __fastcall Unreferenced_00418770(uint32_t * pData) {
@@ -3428,6 +3463,14 @@ void __fastcall SFILE_CloseStream1(StormLinkedListStrc * pListHead) {
     pSVar1->pPrevLink->pNext = pSVar1->pNext;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
+}
+
+StormLinkedListStrc * __fastcall TSList_Construct_00418ca0(StormLinkedListStrc * pList) {
+    StormLink_Construct(&pList->head);
+    pList->head.pPrevLink = &pList->head;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)&pList->head;
+    return pList;
 }
 
 void __fastcall SFILE_CloseStream2(StormLinkedListStrc * pListHead) {
@@ -3986,6 +4029,14 @@ D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord4(int * * ppArchive, int32_t n
     }
 
     return pFileRecord;
+}
+
+// Drops one reference on an MPQ file record (ESI); at zero frees it. Nothing in 1.14d calls it.
+static void SFILE_ReleaseFileRecord(D2MPQFileStrc * pFile) {
+    if (pFile && !--pFile->nRefCount) {
+      SFILE_FreeFileRecord(pFile);
+      SMem::SMemFree(pFile, "delete", -1, 0);
+    }
 }
 
 // @blizzard IssueRequest (SFILE.CPP)
@@ -5753,5 +5804,8 @@ void StaticFini_gSFileStreamRecordList() {
 }
 
 static void * keep_00419bd0 = (0 ? (SFILE_ReleaseAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
+static void * keep_00415740 = (0 ? (SFILE_AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00415750 = (0 ? (SFILE_AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
+static void * keep_00419760 = (0 ? (SFILE_ReleaseFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::Source::SFile

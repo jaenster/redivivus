@@ -222,6 +222,17 @@
       ]
     },
     {
+      "name": "TSLink_RawNext_006c4020",
+      "address": "006c4020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c4020"
+        }
+      ],
+      "namespace": "Storm::Source"
+    },
+    {
       "name": "Unreferenced_006c40b0",
       "address": "006c40b0",
       "lines": [
@@ -269,6 +280,50 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "TSList_Head_006c40e0",
+      "address": "006c40e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c40e0"
+        }
+      ],
+      "namespace": "Storm::Source"
+    },
+    {
+      "name": "TSLink_Construct_006c40f0",
+      "address": "006c40f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c40f0"
+        }
+      ],
+      "namespace": "Storm::Source"
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4100",
+      "address": "006c4100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c4100"
+        }
+      ],
+      "namespace": "Storm::Source"
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4250",
+      "address": "006c4250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c4250"
+        }
+      ],
+      "namespace": "Storm::Source"
     },
     {
       "name": "SCMD_FindFlagDef",
@@ -331,6 +386,28 @@
       ]
     },
     {
+      "name": "TSLink_Construct_006c43a0",
+      "address": "006c43a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c43a0"
+        }
+      ],
+      "namespace": "Storm::Source"
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_006c43b0",
+      "address": "006c43b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c43b0"
+        }
+      ],
+      "namespace": "Storm::Source"
+    },
+    {
       "name": "Unreferenced_006c4470",
       "address": "006c4470",
       "lines": [
@@ -353,6 +430,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4480",
+      "address": "006c4480",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c4480"
+        }
+      ],
+      "namespace": "Storm::Source"
     },
     {
       "name": "SCMD_FreeNode",

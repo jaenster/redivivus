@@ -95,6 +95,11 @@ uint32_t __stdcall TXT_GetLinesCountFromBinFieldExcel(D2BinFieldExcelStrc * pBin
     return pBinFieldExcel->nLinesCount;
 }
 
+// The Storm hash of szName (EAX), as FOG_ParseBinField keys its columns. Nothing in 1.14d calls it.
+static uint32_t EXCEL_HashFieldName(char * szName) {
+    return Storm::Source::SSTR::SStrHash(szName, 0, 0);
+}
+
 int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldInputStrc* pBoolFieldPrev;
     uint32_t nHashKey;
@@ -1147,5 +1152,7 @@ int FOG_GetStringFromLinkIndex(D2ExcelLinkerStrc* pLinker, int nIndex, char* szC
     return bResult;
 }
 #endif
+
+static void * keep_006bcdf0 = (0 ? (EXCEL_HashFieldName(*(char * *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src::Excel

@@ -410,6 +410,11 @@ void EXIT_AtExit() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0074d848);
 }
 
+// A crash-report line sink that writes the line to the module trace log. Nothing in 1.14d calls it.
+void __fastcall ERRORMANAGER_TraceOutputLine(::Report * pReport, char * szLine) {
+    LogManager::LOGMANAGER_TraceToModuleLog("", szLine);
+}
+
 // Registers: dwThreadId (ECX) and hThread (EDX) are passed by the callers but not read.
 // 1.14d mac: 002ef0f2
 void __fastcall StubHook1(uint32_t dwThreadId, HANDLE hThread) {

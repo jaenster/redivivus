@@ -214,6 +214,10 @@ intptr_t __fastcall Unreferenced_006c4010(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
+uintptr_t __fastcall TSLink_RawNext_006c4020(StormLinkStrc * pLink) {
+    return pLink->pNext;
+}
+
 intptr_t __fastcall Unreferenced_006c40b0(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
@@ -223,6 +227,44 @@ intptr_t __fastcall Unreferenced_006c40b0(StormLinkedListStrc * pList) {
 
 intptr_t __fastcall Unreferenced_006c40d0(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
+}
+
+uintptr_t __fastcall TSList_Head_006c40e0(StormLinkedListStrc * pList) {
+    return (intptr_t)pList->head.pNext > 0 ? pList->head.pNext : 0;
+}
+
+StormLinkStrc * __fastcall TSLink_Construct_006c40f0(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+    return pLink;
+}
+
+void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4100(StormLinkStrc * pNode) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrev = pNode->pPrevLink;
+    if (!pPrev) {
+      return;
+    }
+
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrev;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
+}
+
+void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4250(StormLinkStrc * pNode) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrev = pNode->pPrevLink;
+    if (!pPrev) {
+      return;
+    }
+
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrev;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
 }
 
 // @blizzard FindFlagDef (SCMD.CPP)
@@ -264,10 +306,44 @@ StormLinkedListStrc * __fastcall Unreferenced_006c4360(StormLinkedListStrc * pLi
     return pList;
 }
 
+StormLinkStrc * __fastcall TSLink_Construct_006c43a0(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+    return pLink;
+}
+
+void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c43b0(StormLinkStrc * pNode) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrev = pNode->pPrevLink;
+    if (!pPrev) {
+      return;
+    }
+
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrev;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
+}
+
 StormLinkStrc * __fastcall Unreferenced_006c4470(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
+}
+
+void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4480(StormLinkStrc * pNode) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrev = pNode->pPrevLink;
+    if (!pPrev) {
+      return;
+    }
+
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrev;
+    pNode->pPrevLink->pNext = pNode->pNext;
+    pNode->pPrevLink = 0;
+    pNode->pNext = 0;
 }
 
 CMDDEF * __thiscall SCMD_FreeNode(CMDDEF * pThis, uint8_t bFreeMemory) {

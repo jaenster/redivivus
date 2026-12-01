@@ -19,6 +19,17 @@
       "dh": "2b0249ad"
     },
     {
+      "name": "DEBUG_GetFileNamePart",
+      "address": "004046e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004046e0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
       "name": "DEBUG_GetPEImageType",
       "address": "00404730",
       "lines": [
@@ -41,6 +52,28 @@
           "EAX:4"
         ]
       ]
+    },
+    {
+      "name": "DEBUG_IsValidDosHeader",
+      "address": "00404760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404760"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_IsValidNtHeaders",
+      "address": "00404780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404780"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
     },
     {
       "name": "DEBUG_ParsePEDebugDirectory",
@@ -97,6 +130,28 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "DEBUG_SetNB10Signature",
+      "address": "00404860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404860"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_SetRSDSSignature",
+      "address": "00404890",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404890"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
     },
     {
       "name": "DEBUG_ParseDebugInfoFromMemory",

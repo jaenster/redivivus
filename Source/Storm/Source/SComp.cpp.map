@@ -1177,6 +1177,17 @@
       "dh": "9f6f2639"
     },
     {
+      "name": "Unreferenced_0041e8f0",
+      "address": "0041e8f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041e8f0"
+        }
+      ],
+      "namespace": "Storm::Source::SComp"
+    },
+    {
       "name": "HUFFMAN_GetDecodedOffset",
       "address": "0041e900",
       "lines": [

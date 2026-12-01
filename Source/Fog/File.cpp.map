@@ -384,6 +384,17 @@
       ]
     },
     {
+      "name": "STRING_FormatVaList",
+      "address": "004041d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004041d0"
+        }
+      ],
+      "namespace": "Fog::File"
+    },
+    {
       "name": "STRING_FormatVarArgs",
       "address": "004041f0",
       "lines": [

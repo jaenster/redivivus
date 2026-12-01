@@ -54,6 +54,17 @@
       ]
     },
     {
+      "name": "EXCEL_HashFieldName",
+      "address": "006bcdf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bcdf0"
+        }
+      ],
+      "namespace": "Fog::Src::Excel"
+    },
+    {
       "name": "FOG_ParseBinField",
       "address": "006bce20",
       "lines": [

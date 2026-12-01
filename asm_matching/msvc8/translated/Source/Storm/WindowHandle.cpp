@@ -268,6 +268,12 @@ intptr_t __fastcall WND_GetNodeData(StormLinkedListStrc * pThis, int, StormLinkS
     return pThis->head.pNext;
 }
 
+StormLinkStrc * __fastcall TSLink_Construct_00420700(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+    return pLink;
+}
+
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_00420710(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
