@@ -512,7 +512,7 @@ template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATAL
 template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::NewLock(uint32_t * pHandle, int32_t * pLockedHandle);
 
 // TSGrowableArray<CELLIST>
-template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Destructor();
+template<> __attribute__((noinline)) inline TSGrowableArray<CELLIST>::~TSGrowableArray();
 template<> uint32_t TSGrowableArray<CELLIST>::CalcChunkSize(uint32_t nCount);
 // Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
 template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc);
@@ -521,7 +521,7 @@ template<> __attribute__((noinline)) inline ::CELLIST * TSGrowableArray<CELLIST>
 template<> void TSGrowableArray<CELLIST>::ReserveNoRound(uint32_t nCount);
 
 // TSGrowableArray<SGAMEDATA>
-template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Destructor();
+template<> __attribute__((noinline)) inline TSGrowableArray<SGAMEDATA>::~TSGrowableArray();
 template<> uint32_t TSGrowableArray<SGAMEDATA>::CalcChunkSize(uint32_t nCount);
 // Static: rounds nValue up to a multiple of nMultiple.
 // Byte-identical to 0060e2e0; T by adjacency to this instantiation's CalcChunkSize 00450810 (no xrefs).
@@ -538,7 +538,7 @@ template<> TSExplicitList<::CELLIST, -572662307>* TSGrowableArray<TSExplicitList
 template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unreferenced_00601cf0();
 template<> uint32_t TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::CalcChunkSize(uint32_t nCount);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc);
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor();
+template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::~TSGrowableArray();
 template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Reserve(uint32_t nCount, int32_t bRound);
 template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00603270();
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::SetCount(uint32_t nCount);
@@ -554,7 +554,7 @@ template<> TSExplicitList<::MappingEntryNode, -572662307>* TSGrowableArray<TSExp
 template<> uint32_t TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc);
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor();
+template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::~TSGrowableArray();
 template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Reserve(uint32_t nCount, int32_t bRound);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount(uint32_t nCount);
 template<> TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags);
@@ -570,7 +570,7 @@ template<> inline uint32_t TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>
 // Byte-identical to 0060e2e0; T by adjacency to this instantiation's CalcChunkSize 0044df30 (no xrefs).
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::ReallocData(uint32_t nAlloc);
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor();
+template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::~TSGrowableArray();
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044ffe0();
 template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044fff0(TSGrowableArray<::SGAMEDATA>* pArray);
 template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_00450030(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1);
@@ -588,7 +588,7 @@ template<> TSExplicitList<::StringEntryNode, -572662307>* TSGrowableArray<TSExpl
 template<> uint32_t TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc);
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor();
+template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::~TSGrowableArray();
 template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Reserve(uint32_t nCount, int32_t bRound);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount(uint32_t nCount);
 template<> TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags);

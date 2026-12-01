@@ -1233,7 +1233,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(u
     return pEntry;
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
+template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::~TSGrowableArray() {
     TSExplicitList<::StringEntryNode, -572662307>* pBucket;
     TSLink<::StringEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
@@ -1419,7 +1419,7 @@ void __thiscall thunk_Destructor(TSGrowableArray<TSExplicitList<StringEntryNode,
     pThis->Destructor();
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
+template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::~TSGrowableArray() {
     TSExplicitList<::MappingEntryNode, -572662307>* pBucket;
     TSLink<::MappingEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
@@ -1645,25 +1645,7 @@ int32_t __thiscall CheckCharNameIgnored(::IgnoreList * pThis, char * szCharName)
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> __attribute__((noinline)) inline TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable() {
-    pfnEHHandlerRoutine pExHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca326;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    int32_t nExState = 1;
     this->InternalClear(1);
-    this->tSlotListArray.Destructor();
-    this->tFullList.UnlinkAll();
-    TSLink<::StringEntryNode>* pHead = this->tFullList.m_terminator.m_prevlink;
-    TSLink<::StringEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    if (pHead) {
-      TSLink<::StringEntryNode>** pListHead;
-      pListHead = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1);
-      *pListHead = pHead;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    ExceptionList = pExSave;
 }
 
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -1746,7 +1728,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy() {
     this->nFullnessIndicator = 0;
     this->nSlotMask = 0;
     TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>* pArray = &this->tSlotListArray;
-    pArray->Destructor();
+    pArray->~TSGrowableArray();
     pArray->m_alloc = 0;
     pArray->m_count = 0;
     pArray->m_data = 0;
@@ -2016,25 +1998,7 @@ template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::TSHashTable() {
 }
 
 template<> __attribute__((noinline)) inline TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable() {
-    pfnEHHandlerRoutine pExHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca366;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    int32_t nExState = 1;
     this->InternalClear(1);
-    this->tSlotListArray.Destructor();
-    this->tFullList.UnlinkAll();
-    TSLink<::MappingEntryNode>* pHead = this->tFullList.m_terminator.m_prevlink;
-    TSLink<::MappingEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    if (pHead) {
-      TSLink<::MappingEntryNode>** pListHead;
-      pListHead = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTVar1, -1);
-      *pListHead = pHead;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    ExceptionList = pExSave;
 }
 
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -2137,7 +2101,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy() {
     this->nFullnessIndicator = 0;
     this->nSlotMask = 0;
     TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>* pArray = &this->tSlotListArray;
-    pArray->Destructor();
+    pArray->~TSGrowableArray();
     pArray->m_alloc = 0;
     pArray->m_count = 0;
     pArray->m_data = 0;

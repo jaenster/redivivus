@@ -698,37 +698,6 @@
       ]
     },
     {
-      "name": "`scalar deleting dtor`",
-      "address": "00450550",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00450550"
-        }
-      ],
-      "namespace": "TSHashTable<SGAMEDATA, HASHKEY_NONE>",
-      "calledFunctions": [
-        "ScalarDeletingDestructor",
-        "Destructor",
-        "SMemFree"
-      ],
-      "usedTypes": [
-        "TSHashTable<SGAMEDATA, HASHKEY_NONE>",
-        "uint32_t"
-      ],
-      "dh": "35630256",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4 (auto)"
-        ],
-        [
-          "dwFlags",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "Clear",
       "address": "00450580",
       "lines": [

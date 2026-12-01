@@ -419,7 +419,7 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::R
     Storm::Source::SMem::SMemFree(pBlock, D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
 }
 
-template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor() {
+template<> inline TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::~TSGrowableArray() {
     TSExplicitList<::SGAMEDATA, -572662307>* pSlot;
     TSLink<::SGAMEDATA>* pNext;
     uint32_t nIndex = 0;
@@ -511,25 +511,7 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::S
 }
 
 template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::~TSHashTable() {
-    pfnEHHandlerRoutine pSehHandler = D2Client::GAME::Game::__GSHandlerCheck_EH_6ca026;
-    void* pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
-    uint32_t nEHState = 1;
     this->InternalClear(1);
-    this->tSlotListArray.Destructor();
-    this->tFullList.UnlinkAll();
-    TSLink<::SGAMEDATA>* pNext = this->tFullList.m_terminator.m_prevlink;
-    TSLink<::SGAMEDATA>* pTVar1 = &this->tFullList.m_terminator;
-    if (pNext) {
-      TSLink<::SGAMEDATA>** pPrevLink;
-      pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1);
-      *pPrevLink = pNext;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    ExceptionList = pSehFrame;
 }
 
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalDelete (STORM.H)
@@ -575,7 +557,7 @@ template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destroy() {
     this->nFullnessIndicator = 0;
     this->nSlotMask = 0;
     TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>* pArray = &this->tSlotListArray;
-    pArray->Destructor();
+    pArray->~TSGrowableArray();
     pArray->m_alloc = 0;
     pArray->m_count = 0;
     pArray->m_data = 0;
@@ -650,31 +632,8 @@ template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::TSHashTable() {
 }
 
 template<> inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::~TSHashTableReuse() {
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** pPrevLink;
     this->tChunkList.Clear();
     this->tReuseList.Clear();
-    this->tChunkList.UnlinkAll();
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNode = this->tChunkList.m_terminator.m_prevlink;
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &this->tChunkList.m_terminator;
-    if (pNode) {
-      pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
-      *pPrevLink = pNode;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    this->tReuseList.UnlinkAll();
-    TSLink<::SGAMEDATA>* pTVar3 = this->tReuseList.m_terminator.m_prevlink;
-    TSLink<::SGAMEDATA>* pTVar2 = &this->tReuseList.m_terminator;
-    if (pTVar3) {
-      TSLink<::SGAMEDATA>** pPrevLink2;
-      pPrevLink2 = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar2, -1);
-      *pPrevLink2 = pTVar3;
-      pTVar2->m_prevlink->m_next = pTVar2->m_next;
-      pTVar2->m_prevlink = 0;
-      pTVar2->m_next = 0;
-    }
 }
 
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalDelete (STORM.H)
