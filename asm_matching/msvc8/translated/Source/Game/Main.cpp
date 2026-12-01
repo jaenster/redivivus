@@ -682,13 +682,19 @@ void * MISC_OperatorNewShim(uint32_t nSize) {
 }
 
 #if !D2_MAC_CARBON
+// Builds the path of D2.ini beside the executable. Expanded inline by MISC_GetValueFromD2Ini;
+// 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+static inline void MISC_GetD2IniPath(char * szIniPath) {
+    Fog::Source::SFile::SFILE_GetExecutableDirectory(szIniPath, MAX_PATH);
+    Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", MAX_PATH);
+}
+
 void __stdcall MISC_GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
     UINT dwIniValue;
     char* pDestField;
     char szIniPath[260];
     uint8_t nArgType;
-    Fog::Source::SFile::SFILE_GetExecutableDirectory(szIniPath, 0x104);
-    Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", 0x104);
+    MISC_GetD2IniPath(szIniPath);
     uint32_t nEntryOffset = 0;
     do {
       nArgType = (char)D2IniConfigValues[nEntryOffset].nType;
@@ -1928,6 +1934,7 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
     return 0;
 }
 
+static void * keep_00405430 = (0 ? (MISC_GetD2IniPath(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_00406190 = (0 ? (ERRORMANAGER_TryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
 static void * keep_00406470 = (0 ? (Unreferenced_00406470(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif
