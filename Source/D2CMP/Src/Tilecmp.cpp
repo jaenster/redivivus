@@ -1056,7 +1056,7 @@ void __stdcall TILECMP_ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHd
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, pfnRGBToPaletteIndex pfnGetPaletteIndex, uint32_t dwColorKey) {
+static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile, D2GroundSubTileStrc * pSrcSubTile, pfnRGBToPaletteIndex pfnGetPaletteIndex, uint32_t dwColorKey) {
     if (!pSrcSubTile->pPixelData) {
       pDstSubTile->wFormat &= 0xfffe;
       pDstSubTile->wDataLength = 0;
@@ -1107,85 +1107,60 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pSrcSubTile,
 
 // @sourcefile .\SRC\Tilecmp.cpp
 void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcTileCmpHdr, D2TileLibraryHeaderStrc * * ppDstTileCmpHdr, void * pPaletteContext) {
-    void* nErrAddress;
-    D2TileLibraryHeaderStrc* pDstHeader;
-    D2TileLibraryEntryStrc* pTileSetArray;
-    D2TileLibraryEntryStrc* pDstTileSet;
-    int nCopyWords;
-    D2TileLibraryEntryStrc* pCopyWordSrc;
-    D2TileLibraryHeaderStrc* pCopySrc;
-    D2TileLibraryHeaderStrc* pCopyDst;
-    int iTileSet;
-    int iNode;
-    size_t nAllocSize;
     if (!pSrcTileCmpHdr) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44f);
       exit(-1);
-    } else if (!(pSrcTileCmpHdr->dwFlags & 1)) {
+    }
+
+    if (!(pSrcTileCmpHdr->dwFlags & 1)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x450);
       exit(-1);
-    } else {
-      pDstHeader = D2_NEW_AT(D2TileLibraryHeaderStrc, ".\\SRC\\Tilecmp.cpp", 0x453);
-      if (!pDstHeader) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
-        exit(-1);
-      } else {
-        memset(pDstHeader, 0, sizeof(D2TileLibraryHeaderStrc));
-        pCopySrc = pSrcTileCmpHdr;
-        pCopyDst = pDstHeader;
-        *pCopyDst = *pCopySrc;
-        pDstHeader->dwFlags &= -2;
-        nAllocSize = pDstHeader->nTiles * sizeof(D2TileLibraryEntryStrc);
-        pDstHeader->pTiles = 0;
-        pTileSetArray = (D2TileLibraryEntryStrc*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\Tilecmp.cpp", 0x45e);
-        pDstHeader->pTiles = pTileSetArray;
-        if (!pTileSetArray) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
+    }
+
+    D2TileLibraryHeaderStrc* pDstHeader = D2_NEW_AT(D2TileLibraryHeaderStrc, ".\\SRC\\Tilecmp.cpp", 0x453);
+    if (!pDstHeader) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
+      exit(-1);
+    }
+
+    memset(pDstHeader, 0, sizeof(D2TileLibraryHeaderStrc));
+    *pDstHeader = *pSrcTileCmpHdr;
+    pDstHeader->dwFlags &= ~1;
+    pDstHeader->pTiles = nullptr;
+    int nTilesSize = pDstHeader->nTiles * sizeof(D2TileLibraryEntryStrc);
+    pDstHeader->pTiles = (D2TileLibraryEntryStrc*)D2_ALLOC_AT(nTilesSize, ".\\SRC\\Tilecmp.cpp", 0x45e);
+    if (!pDstHeader->pTiles) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
+      exit(-1);
+    }
+
+    memset(pDstHeader->pTiles, 0, nTilesSize);
+    for (int iTile = 0; iTile < pSrcTileCmpHdr->nTiles; iTile++) {
+      D2TileLibraryEntryStrc* pDstTile = &pDstHeader->pTiles[iTile];
+      D2TileLibraryEntryStrc* pSrcTile = &pSrcTileCmpHdr->pTiles[iTile];
+      *pDstTile = *pSrcTile;
+      pDstTile->pSubTiles = nullptr;
+      if (pDstTile->nSubTiles) {
+        int nSubTilesSize = pDstTile->nSubTiles * sizeof(D2GroundSubTileStrc);
+        if (!nSubTilesSize) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
           exit(-1);
         }
 
-        memset(pTileSetArray, 0, nAllocSize);
-        iTileSet = 0;
-        if (pSrcTileCmpHdr->nTiles > 0) {
-          do {
-            pDstTileSet = &pDstHeader->pTiles[iTileSet];
-            pCopyWordSrc = &pSrcTileCmpHdr->pTiles[iTileSet];
-            *pDstTileSet = *pCopyWordSrc;
-            nCopyWords = 0;
-            pDstTileSet->pSubTiles = nullptr;
-            if (pDstTileSet->nSubTiles) {
-              nAllocSize = pDstTileSet->nSubTiles * sizeof(D2GroundSubTileStrc);
-              if (!nAllocSize) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
-                exit(-1);
-              }
-
-              nErrAddress = D2_ALLOC_AT(nAllocSize, ".\\SRC\\Tilecmp.cpp", 0x472);
-              pDstTileSet->pSubTiles = (D2GroundSubTileStrc*)nErrAddress;
-              if (!nErrAddress) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x473);
-                exit(-1);
-              }
-
-              memset(nErrAddress, 0, nAllocSize);
-              iNode = 0;
-              if (pCopyWordSrc->nSubTiles > 0) {
-                do {
-                  TILECMP_CompressSubTile((D2GroundSubTileStrc*)((char*)pCopyWordSrc->pSubTiles + nCopyWords), (D2GroundSubTileStrc*)((char*)pDstTileSet->pSubTiles + nCopyWords), (pfnRGBToPaletteIndex)pPaletteContext, (uint32_t)pCopyWordSrc->transparentColorRGB24);
-                  iNode++;
-                  nCopyWords += sizeof(D2GroundSubTileStrc);
-                } while (iNode < pCopyWordSrc->nSubTiles);
-              }
-            }
-
-            iTileSet++;
-          } while (iTileSet < pSrcTileCmpHdr->nTiles);
+        pDstTile->pSubTiles = (D2GroundSubTileStrc*)D2_ALLOC_AT(nSubTilesSize, ".\\SRC\\Tilecmp.cpp", 0x472);
+        if (!pDstTile->pSubTiles) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x473);
+          exit(-1);
         }
 
-        *ppDstTileCmpHdr = pDstHeader;
-        return;
+        memset(pDstTile->pSubTiles, 0, nSubTilesSize);
+        for (int iSubTile = 0; iSubTile < pSrcTile->nSubTiles; iSubTile++) {
+          TILECMP_CompressSubTile(&pDstTile->pSubTiles[iSubTile], &pSrcTile->pSubTiles[iSubTile], (pfnRGBToPaletteIndex)pPaletteContext, (uint32_t)pSrcTile->transparentColorRGB24);
+        }
       }
     }
+
+    *ppDstTileCmpHdr = pDstHeader;
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
