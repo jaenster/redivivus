@@ -1497,14 +1497,14 @@ void __fastcall TXT_AllocTxt_itemstatcost(D2PoolManagerStrc * pMemory) {
             MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].bReferencedByOpStat = 1;
 
             if (nStat == 7 || nOpStatId == 7) {
-              MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].aFlagBytes[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[6];
-              MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].aFlagBytes[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[6];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
             } else if (nStat == 9 || nOpStatId == 9) {
-              MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].aFlagBytes[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[7];
-              MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].aFlagBytes[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[7];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
             } else if (nStat == 11 || nOpStatId == 11) {
-              MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].aFlagBytes[1] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[0];
-              MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].aFlagBytes[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[1] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[0];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
             }
           }
         }

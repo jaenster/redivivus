@@ -17120,7 +17120,6 @@ export interface D2ItemStatCostTxt {
     stat: number;
     pad_02: number;
     dwItemStatFlags: number;
-    aFlagBytes: CArray<number>;
     sendBits: number;
     sendParamBits: number;
     csvbits: number;

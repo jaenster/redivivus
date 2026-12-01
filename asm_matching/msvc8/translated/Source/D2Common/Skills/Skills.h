@@ -910,10 +910,7 @@ struct D2UniqueSetItemsTxtEntry {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
-    union {
-        /* 0x004 */ D2ItemStatCostFlags dwItemStatFlags;
-        uint8_t aFlagBytes[4]; // the same flag bits as bytes, the width the code tests them at (bit n = aFlagBytes[n >> 3] & (1 << (n & 7)))
-    };
+    /* 0x004 */ D2ItemStatCostFlags dwItemStatFlags;
     /* 0x008 */ uint8_t sendBits;
     /* 0x009 */ uint8_t sendParamBits;
     /* 0x00A */ char csvbits;

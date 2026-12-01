@@ -3272,7 +3272,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xA8_UNITSTATE_ONVAL_EX(D2GSPacketSrv0xA
       }
 
       nSendBits = pItemStatCost->sendBits;
-      if (nSendBits < 0x20 && pItemStatCost->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (nSendBits < 0x20 && (char)pItemStatCost->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         eSkill = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
       } else {
         eSkill = Fog::BitBuffer::ReadUnsigned(&bitBuffer, (uint32_t)nSendBits);
@@ -3344,7 +3344,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAA_UNITSTATE_ALL_EX(D2GSPacketSrv0xAA 
           }
 
           nSendBits = pItemStatCost->sendBits;
-          if (nSendBits < 0x20 && pItemStatCost->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+          if (nSendBits < 0x20 && (char)pItemStatCost->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
             eSkill = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
           } else {
             eSkill = Fog::BitBuffer::ReadUnsigned(&bitBuffer, (uint32_t)nSendBits);
@@ -3590,7 +3590,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
       }
 
       nSendBits = pItemStatCost->sendBits;
-      if (nSendBits < 0x20 && pItemStatCost->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (nSendBits < 0x20 && (char)pItemStatCost->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         nReadBits = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
       } else {
         nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, (uint32_t)nSendBits);
