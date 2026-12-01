@@ -3,8 +3,8 @@
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/MHK2Dg9)
 [![redivivus.app](https://img.shields.io/badge/redivivus.app-site-8f2b2b)](https://redivivus.app)
 
-[![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-89.1%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
-[![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-75.22%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
+[![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-89.4%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
+[![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-75.86%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
 [![Data bytes identical](https://img.shields.io/badge/data%20bytes%20identical-99.17%25-6a1b9a?style=for-the-badge)](BYTE-MATCHING.md)
 
 Diablo II: Lord of Destruction 1.14d, reverse-engineered into C++ that builds and runs.
@@ -13,8 +13,8 @@ At this commit (Ghidra database v2139):
 
 - Builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol.
 - Single player works. A full playthrough has been completed on the Visual C++ 2005 build.
-- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 13,275 of 14,900 (89.1%), of which 3,205 hand-written.
-- Code bytes identical: 1,965,231 of 2,612,801 (75.22%).
+- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 13,319 of 14,900 (89.4%), of which 3,205 hand-written.
+- Code bytes identical: 1,981,961 of 2,612,801 (75.86%).
 - Initialised data identical (tables, globals, initialisers): 342,236 of 345,098 bytes (99.17%), 1,716 of 1,951 symbols.
 - A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
 - The game server is also a library with a C API (`redivivus_server`, [docs/server-api.md](docs/server-api.md)): a host brings its own realm through callbacks. Built for Linux, macOS and Windows (mingw); the Linux tarball ships the header, the libraries and a pkg-config file.
@@ -43,7 +43,7 @@ It can still crash, rarely. A crash writes a report with a stack trace next to t
 |Windows i686, mingw|`d2.exe`, the game|builds strict and runs|
 |Windows x86-64, mingw|pointer-width work|links, dedicated server runs under Wine|
 |Visual Studio 2022 / 2026|debugging in the IDE|builds, x86 and x64|
-|VC8 oracle (Visual C++ 2005 SP1)|byte-matching against `Game.exe`|89.1% of functions identical|
+|VC8 oracle (Visual C++ 2005 SP1)|byte-matching against `Game.exe`|89.4% of functions identical|
 |Original Mac i386 (clang 4.2.5)|instruction-matching the Mac-only code|compiles, does not link or run|
 |macOS arm64, `Diablo II.app`|running the game on a current Mac|reaches Act 1, SDL3, `-opengl` optional|
 
