@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_PopFreeHead",
+      "name": "D3DFLOOR_PopFreeHeadInline",
       "address": "006bb1c0",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_PopFreeHead"
+        "D3DFLOOR_PopFreeHeadInline"
       ],
       "usedTypes": [],
       "paramStorage": [

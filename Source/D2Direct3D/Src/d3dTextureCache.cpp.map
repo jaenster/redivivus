@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_PopFreeHead",
+      "name": "D3DTEXCACHE_PopFreeHeadInline",
       "address": "006ba630",
       "lines": [
         {
@@ -167,7 +167,7 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_PopFreeHead"
+        "D3DTEXCACHE_PopFreeHeadInline"
       ],
       "usedTypes": [],
       "paramStorage": [

@@ -231,6 +231,50 @@ void __fastcall GLSUBTILE_PromoteNodeToMRU(GlSubtileCacheStrc * pCache, int nNod
     }
 }
 
+static inline GlSubtileCacheNodeStrc* GLSUBTILE_RemoveNodeFromHeadInline(GlSubtileCacheStrc* pCache) {
+    GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
+    if (!pHeadNode) {
+      return nullptr;
+    }
+
+    GlSubtileCacheNodeStrc* pNext = pHeadNode->pNext;
+    pCache->pActiveHead = pNext;
+    if (pNext) {
+      pNext->pPrev = 0;
+    } else {
+      pCache->pActiveTail = 0;
+    }
+
+    pHeadNode->pNext = 0;
+    pHeadNode->pPrev = 0;
+    return pHeadNode;
+}
+
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+static inline void GLSUBTILE_EvictLRUInline(GlSubtileCacheStrc* pCache) {
+    if (!pCache->nUsedCount) {
+      return;
+    }
+
+    GlSubtileCacheNodeStrc* pNode = GLSUBTILE_RemoveNodeFromHeadInline(pCache);
+    if (pNode) {
+      if (pNode->pSubTile) {
+        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile = 0;
+      }
+      if (!pCache->pFreeHead) {
+        pCache->pFreeHead = pNode;
+      } else {
+        pCache->pFreeTail->pNext = pNode;
+        pNode->pPrev = pCache->pFreeTail;
+      }
+
+      pCache->pFreeTail = pNode;
+    }
+
+    pCache->nUsedCount--;
+}
+
 // Removes the subtile-cache node at 0-based nNodeIndex (GLSUBTILE_RemoveNodeByIndex), clears its
 // subtile's nTextureCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
 // node to the free list and decrements nUsedCount. No-op when the cache is empty.
@@ -257,49 +301,6 @@ void __fastcall GLSUBTILE_InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNo
       pCache->pFreeTail->pNext = pGVar1;
       pGVar1->pPrev = pCache->pFreeTail;
       pCache->pFreeTail = pGVar1;
-    }
-
-    pCache->nUsedCount--;
-}
-
-static inline GlSubtileCacheNodeStrc* GLSUBTILE_RemoveNodeFromHeadInline(GlSubtileCacheStrc* pCache) {
-    GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
-    if (!pHeadNode) {
-      return nullptr;
-    }
-
-    GlSubtileCacheNodeStrc* pNext = pHeadNode->pNext;
-    pCache->pActiveHead = pNext;
-    if (pNext) {
-      pNext->pPrev = 0;
-    } else {
-      pCache->pActiveTail = 0;
-    }
-
-    pHeadNode->pNext = 0;
-    pHeadNode->pPrev = 0;
-    return pHeadNode;
-}
-
-static inline void GLSUBTILE_EvictLRUInline(GlSubtileCacheStrc* pCache) {
-    if (!pCache->nUsedCount) {
-      return;
-    }
-
-    GlSubtileCacheNodeStrc* pNode = GLSUBTILE_RemoveNodeFromHeadInline(pCache);
-    if (pNode) {
-      if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
-        pNode->pSubTile = 0;
-      }
-      if (!pCache->pFreeHead) {
-        pCache->pFreeHead = pNode;
-      } else {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pNode;
     }
 
     pCache->nUsedCount--;
@@ -332,6 +333,7 @@ int __fastcall GLSUBTILE_EnsureCapacity(GlSubtileCacheStrc * pCache) {
     return nNodeIndex;
 }
 
+static void * keep_0050f150 = (0 ? (GLSUBTILE_EvictLRUInline(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050ef60 = (0 ? (GLSUBTILE_AppendNodeToFreeTail(*(GlSubtileCacheStrc * *)0, *(GlSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050efb0 = (0 ? (GLSUBTILE_PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glSubtileCache

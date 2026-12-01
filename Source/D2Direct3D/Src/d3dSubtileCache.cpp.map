@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_PopFreeHead",
+      "name": "D3DSUBTILE_PopFreeHeadInline",
       "address": "006baba0",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_PopFreeHead"
+        "D3DSUBTILE_PopFreeHeadInline"
       ],
       "usedTypes": [],
       "paramStorage": [

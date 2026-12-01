@@ -107,6 +107,7 @@ static void D3DSUBTILE_AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSub
     pCache->pFreeTail = pNode;
 }
 
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
 static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
     D3DSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
@@ -124,11 +125,6 @@ static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCa
     pNode->pNext = 0;
     pNode->pPrev = 0;
     return pNode;
-}
-
-// Out-of-line copy of D3DSUBTILE_PopFreeHeadInline. Unreferenced in 1.14d.
-static D3DSubtileCacheNodeStrc * D3DSUBTILE_PopFreeHead(D3DSubtileCacheStrc * pCache) {
-    return D3DSUBTILE_PopFreeHeadInline(pCache);
 }
 
 D3DSubtileCacheNodeStrc * __fastcall D3DSUBTILE_RemoveNodeByIndex(D3DSubtileCacheStrc * pCache, int nIndex) {
@@ -374,6 +370,6 @@ int32_t __fastcall D3DSUBTILE_EnsureAvailableNode(D3DSubtileCacheStrc * pCache) 
     return nAllocResult;
 }
 
-static void * keep_006baba0 = (0 ? (D3DSUBTILE_PopFreeHead(*(D3DSubtileCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006baba0 = (0 ? (D3DSUBTILE_PopFreeHeadInline(*(D3DSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006bab50 = (0 ? (D3DSUBTILE_AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dSubtileCache
