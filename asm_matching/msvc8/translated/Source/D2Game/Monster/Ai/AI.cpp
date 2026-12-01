@@ -433,7 +433,6 @@ void __fastcall AITHINK_Fn1_Bighead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
 // Blood Hawk AI tick (AI function 1). When not engaged, rolls against difficulty-scaled MonStats fields to decide: charge the target (sets dwArg0=1 and walks toward it), wander randomly, or stand still. When engaged (dwArg0==1 previously set), rolls again to decide whether to break off the charge via CalledOnEndAiFunction1 or continue walking toward the target. Uses the unit's seed RNG and pGame->nDifficulty to scale probabilities.
 // 1.14d mac: 0028d78c
 void __fastcall AITHINK_Fn1_BloodHawk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2SeedStrc DVar1;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     int nDistToTarget = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget = pAiParam->pTarget;
@@ -446,29 +445,23 @@ void __fastcall AITHINK_Fn1_BloodHawk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 
     pMonsterAiGeneral->dwArg0 = 0;
-    int64_t llSeedProduct = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5;
-    uint32_t nDifficulty = pUnit->sSeed.nSeedHigh;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     if (bEngagedInCombat) {
-      DVar1 = (D2SeedStrc)(llSeedProduct + (uint64_t)nDifficulty);
-      pUnit->sSeed = DVar1;
-      nDifficulty = (uint32_t)pGame->nDifficulty;
-      if ((int)(DVar1.nSeedLow % 100) < (int)pMonStats->aip[2][nDifficulty]) {
+      if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
         return;
       }
+
+      AITACTICS_SetPathOverrides(pUnit, 0, (int)pMonStats->aip[3][pGame->nDifficulty], '\0');
     } else {
-      DVar1 = (D2SeedStrc)(llSeedProduct + (uint64_t)nDifficulty);
-      pUnit->sSeed = DVar1;
-      if ((int)(DVar1.nSeedLow % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
+      if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
         AITACTICS_SetPathOverrides(pUnit, 0, (int)pMonStats->aip[4][pGame->nDifficulty], (uint8_t)nDistToTarget);
         pMonsterAiGeneral->dwArg0 = 1;
         MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
         return;
       }
       if (nDistToTarget > 3) {
-        DVar1 = D2_SEED_NEXT_VAL(DVar1);
-        pUnit->sSeed = DVar1;
-        if ((int)(DVar1.nSeedLow % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
+        if ((int)(D2_SeedRoll(pSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
           AITACTICS_SetPathOverrides(pUnit, 0, -0x32, '\0');
           WalkRandomOffset(pGame, pUnit, 4);
           return;
@@ -479,16 +472,12 @@ void __fastcall AITHINK_Fn1_BloodHawk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return;
       }
 
-      nDifficulty = (uint32_t)pGame->nDifficulty;
+      AITACTICS_SetPathOverrides(pUnit, 0, (int)pMonStats->aip[3][pGame->nDifficulty], '\0');
     }
 
-    AITACTICS_SetPathOverrides(pUnit, 0, (int)pMonStats->aip[3][nDifficulty], '\0');
-    int32_t bRelocated = WalkTowardsUnitOffset(pGame, pUnit, pTarget, '\x04', 1);
-    if (bRelocated) {
-      return;
+    if (!WalkTowardsUnitOffset(pGame, pUnit, pTarget, '\x04', 1)) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
     }
-
-    AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
 }
 
 // Server-side monster AI tick for the Fallen (and the shaman-revive interaction). Runs the AITHINK event timer, then scans the unit's room and adjacent rooms for a nearby (collision dist < 0xf) dead monster corpse; if found it flags the AI general (dwArg0=1), frees the current AI, applies combat/monstats, and walks toward the target — leading into a flee/revive reaction with a seeded sound chance. In Neutral mode, depending on whether already in combat and on per-difficulty MonStats columns (read off TreasureClass offsets) and seeded RNG rolls, it either spawns a minion + creates an AI command, commands a walk-to-target, does a random-offset walk, or selects an end action (CalledOnEndAiFunction1 codes 4/5/9) — including handling an existing AI command (cmd id 1). Falls through to PlanNextAiMove(10) to schedule the next think.
