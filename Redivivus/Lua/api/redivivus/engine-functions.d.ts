@@ -14509,6 +14509,7 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "DEBUG_GetDbgHelpModuleRange": EngineFunction<(this: void, ppBaseOfDll: P<T, "LPVOID"> | undefined, pdwSizeOfImage: P<T, "DWORD"> | undefined) => boolean>;
     readonly "DEBUG_LoadDbgHelp64Apis": EngineFunction<(this: void) => boolean>;
     readonly "DEBUG_LoadStackCrawlDbgHelp": EngineFunction<(this: void) => number>;
+    readonly "DEBUG_SetCurrentProcessHandle": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined) => void>;
     readonly "DEBUG_UnloadStackCrawlDbgHelp": EngineFunction<(this: void) => number>;
     readonly "DebugThread": EngineFunction<(this: void) => void>;
     readonly "DumpAnnotatedStackMemory": EngineFunction<(this: void, hSymHandle: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined, pModuleListHead: P<T, "D2FogModuleNodeStrc"> | undefined) => void>;
@@ -14541,6 +14542,7 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "QuickStackWalkWithSymbols": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined, hProcess: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
     readonly "SKILLSTXT_ZeroOutFields": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => P<T, "D2SkillsTxt"> | undefined>;
     readonly "SetSymbolSearchPath": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined) => void>;
+    readonly "ShutdownDebugSubsystem": EngineFunction<(this: void) => void>;
     readonly "TriggerManualStackDump": EngineFunction<(this: void, szCategory: P<T, "char"> | undefined) => void>;
     readonly "UnloadModuleSymbols": EngineFunction<(this: void, dwBaseOfDll: number, dwBaseHigh: number) => number>;
     readonly "Unreferenced_00401c80": EngineFunction<(this: void) => void>;
@@ -14576,14 +14578,19 @@ export interface NS_Fog_Engine_Application<T extends Tier> {
     readonly "DEBUG_ExtractDebugDirectory32": EngineFunction<(this: void, dwUnused: number, pnRVA: P<T, "uint32_t"> | undefined, pnSize: P<T, "uint32_t"> | undefined, pOptHeader: P<T, "IMAGE_OPTIONAL_HEADER32"> | undefined) => void>;
     readonly "DEBUG_ExtractDebugDirectory64": EngineFunction<(this: void, dwParam: number, pnRVA: P<T, "uint32_t"> | undefined, pnSize: P<T, "uint32_t"> | undefined, pOptHeader: P<T, "uint8_t"> | undefined) => void>;
     readonly "DEBUG_FormatAddressInfo": EngineFunction<(this: void, nAddress: number, pOutput: P<T, "D2FogAddressInfoStrc"> | undefined) => boolean>;
+    readonly "DEBUG_GetFileNamePart": EngineFunction<(this: void, szPath: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
     readonly "DEBUG_GetPEImageType": EngineFunction<(this: void, nMagic: P<T, "short"> | undefined) => number>;
     readonly "DEBUG_IsValidDebugDirectorySize": EngineFunction<(this: void, nDirSize: number) => boolean>;
+    readonly "DEBUG_IsValidDosHeader": EngineFunction<(this: void, pDosHeader: P<T, "IMAGE_DOS_HEADER"> | undefined) => boolean>;
+    readonly "DEBUG_IsValidNtHeaders": EngineFunction<(this: void, pNtHeader: P<T, "IMAGE_NT_HEADERS32"> | undefined) => boolean>;
     readonly "DEBUG_ParseDebugDataDirectory": EngineFunction<(this: void, nCount: number, nBaseAddress: P<T, "uint8_t"> | undefined, pDirEntries: P<T, "uint8_t"> | undefined, pOutput: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
     readonly "DEBUG_ParseDebugInfoFromMemory": EngineFunction<(this: void, nDataSize: number, pDebugData: P<T, "uint32_t"> | undefined, pModuleInfoOut: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
     readonly "DEBUG_ParseModuleHeaders": EngineFunction<(this: void, ppModuleBase: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pModuleBase: P<T, "short"> | undefined) => number>;
     readonly "DEBUG_ParseNB01DebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB20"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
     readonly "DEBUG_ParsePEDebugDirectory": EngineFunction<(this: void, pnSize: P<T, "uint32_t"> | undefined, pnRVA: P<T, "int"> | undefined, pOptHeader: P<T, "short"> | undefined) => boolean>;
     readonly "DEBUG_ParseRSDSDebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
+    readonly "DEBUG_SetNB10Signature": EngineFunction<(this: void, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pDebugRecord: P<T, "CV_INFO_PDB20"> | undefined) => void>;
+    readonly "DEBUG_SetRSDSSignature": EngineFunction<(this: void, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined) => void>;
     readonly "DEBUG_UnwindStackFrames": EngineFunction<(this: void, pContext: P<T, "CONTEXT"> | undefined, dwThreadId: number, pFrameArray: P<T, "D2CrashFrameStrc"> | undefined, nSkipFrames: number) => number>;
     readonly "PATH_GetKnownFolderPath": EngineFunction<(this: void, szOutPath: P<T, "LPSTR"> | undefined, nBufferSize: number) => boolean>;
     readonly "Unreferenced_004046d0": EngineFunction<(this: void) => P<T, "_TEB"> | undefined>;
@@ -14609,6 +14616,7 @@ export interface NS_Fog_File<T extends Tier> {
     readonly "STRING_AppendBlizzardErrorSubfolderToPath": EngineFunction<(this: void, nUnused: number, szPath: P<T, "char"> | undefined) => boolean>;
     readonly "STRING_AppendStringToString": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szSrc: P<T, "char"> | undefined) => number>;
     readonly "STRING_CopyStringBounded": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, szSrc: P<T, "char"> | undefined, nDestSize: number) => number>;
+    readonly "STRING_FormatVaList": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szFormat: P<T, "char"> | undefined, args: P<T, "va_list"> | undefined) => number>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "STRING_FormatVarArgs": RefusedFunction;
     readonly "Unreferenced_00404100": EngineFunction<(this: void, szString: P<T, "LPWSTR"> | undefined, wChar: number) => P<T, "LPWSTR"> | undefined>;
@@ -14629,6 +14637,8 @@ export interface NS_Fog_Memory<T extends Tier> {
     readonly "FreeMemoryPool": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined) => void>;
     readonly "FreeServerMemory": EngineFunction<(this: void, pPoolManagerStrc: P<T, "D2PoolManagerStrc"> | undefined, pMemoryToFree: P<T, "void"> | undefined, szFile: P<T, "char"> | undefined, nLine: number, nNull: number) => number>;
     readonly "FreeTrackedAllocation": EngineFunction<(this: void, nManager: P<T, "D2PoolManagerStrc"> | undefined, nUserPtr: P<T, "void"> | undefined, szFile: P<T, "char"> | undefined, nLine: number) => void>;
+    readonly "GetPoolBlockSize": EngineFunction<(this: void, nPoolIndex: number) => number>;
+    readonly "GetPoolManagerOrGlobal": EngineFunction<(this: void, pManager: P<T, "D2PoolManagerStrc"> | undefined) => P<T, "D2PoolManagerStrc"> | undefined>;
     readonly "InitializeMemoryManagers": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined) => void>;
     readonly "InitializePoolSystem": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, szName: P<T, "char"> | undefined, nMaxBlockSize: number, nUnused: number) => number>;
     readonly "InsertBlockIntoSortedArray": EngineFunction<(this: void, pBlock: P<T, "D2PoolBlockStrc"> | undefined, nManager: P<T, "D2PoolManagerStrc"> | undefined) => void>;
@@ -14688,6 +14698,7 @@ export interface NS_Fog_Source_SFile<T extends Tier> {
     readonly "GetUseDirectCommand": EngineFunction<(this: void) => number>;
     readonly "LOGFILE_StoreGameStartupInfo": EngineFunction<(this: void) => void>;
     readonly "SFILE_CalculateBufferOffset": EngineFunction<(this: void, pThis: number, nBufferOffset: number) => number>;
+    readonly "SFILE_CreateExecutableFolder": EngineFunction<(this: void, szPath: P<T, "char"> | undefined, nSize: number) => void>;
     readonly "SFILE_DeleteOldLogFiles": EngineFunction<(this: void, szLogPrefix: P<T, "char"> | undefined) => void>;
     readonly "SFILE_EnsurePathEndsWithBackslash": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, nMaxLen: number) => number>;
     readonly "SFILE_GetBlizzardAppDataPath": EngineFunction<(this: void, szOutPath: P<T, "char"> | undefined, nMaxLen: number) => number>;
@@ -14789,6 +14800,8 @@ export interface NS_Fog_Src<T extends Tier> {
     readonly "RemoveClient": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nClientToken: number) => void>;
     readonly "RemoveClientAndClearLog": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, pClient: P<T, "D2QServerClientConnectionStrc"> | undefined) => void>;
     readonly "SendPacketByClientId": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nClientId: number, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
+    readonly "SendToClient": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, pQServerClient: P<T, "D2QServerClientConnectionStrc"> | undefined, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
+    readonly "SendToClientById": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nClientId: number, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "SetClientServerTokenByClientId": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nClientId: number, nServerToken: number) => void>;
     readonly "SetHackMode": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, bUseQServerHack: number) => void>;
     readonly "SetHacklistLineHook": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, pfnHook: P<T, "fpD2QServerLineHook"> | undefined) => void>;
@@ -14808,6 +14821,7 @@ export interface NS_Fog_Src<T extends Tier> {
     readonly "_NullSubRet8_Unref_004080a0": EngineFunction<(this: void, dwArg1: P<T, "D2QServerStrc"> | undefined, dwArg2: number) => void>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "_NullSubTrace": RefusedFunction;
+    readonly "_NullSub_Unref_006bf740": EngineFunction<(this: void) => void>;
     readonly "_unused_SetupDefaultValues": EngineFunction<(this: void, pnQServerSettings: P<T, "int"> | undefined) => void>;
     readonly "thunk_CloseRemoteConnection": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nClientId: number, szText: P<T, "char"> | undefined, nLine: number) => void>;
 }
@@ -14851,6 +14865,7 @@ export interface NS_Fog_Src_D2QSSocket<T extends Tier> {
     readonly "NET_MCP_CLIENT_SendPacketToSafesocket": EngineFunction<(this: void, pSafesocket: P<T, "D2NetDataStrc"> | undefined, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "ProcessReceivedData": EngineFunction<(this: void, pQServerStrc: P<T, "D2QSSocketStrc"> | undefined, pBuffer: P<T, "void"> | undefined, nBufferSize: number) => number>;
     readonly "QSSOCKET_BlockSocket": EngineFunction<(this: void, pQSSocketStrc: P<T, "D2QSSocketStrc"> | undefined) => void>;
+    readonly "QSSOCKET_FreeSafesock": EngineFunction<(this: void, pSocket: P<T, "D2QSSocketStrc"> | undefined) => void>;
     readonly "QSSOCKET_Initialize": EngineFunction<(this: void, pQSSocket: P<T, "D2QSSocketStrc"> | undefined) => P<T, "HANDLE"> | undefined>;
     readonly "QSSOCKET_SendWithTimeout": EngineFunction<(this: void, pQSSocket: P<T, "D2QSSocketStrc"> | undefined, pBuffer: P<T, "char"> | undefined, nLength: number) => number>;
     readonly "QSSOCKET_SetCallbackHandler1": EngineFunction<(this: void, pQSSocket: P<T, "D2QSSocketStrc"> | undefined, fpCallback: P<T, "void"> | undefined, pContext: P<T, "void"> | undefined) => void>;
@@ -14879,6 +14894,7 @@ export interface NS_Fog_Src_ErrorManager<T extends Tier> {
     readonly "CrashGame": EngineFunction<(this: void) => void>;
     readonly "DumpLog": EngineFunction<(this: void, pCrashInfo: P<T, "D2CrashReportStrc"> | undefined, pUserContext: P<T, "void"> | undefined) => number>;
     readonly "ERRORMANAGER_InitErrorManager": EngineFunction<(this: void, dwUnused1: P<T, "char"> | undefined, szText: P<T, "char"> | undefined, bLogGameStrartupInfo: number) => void>;
+    readonly "ERRORMANAGER_TraceOutputLine": EngineFunction<(this: void, pReport: P<T, "Report"> | undefined, szLine: P<T, "char"> | undefined) => void>;
     readonly "ERROR_DeadlockedThread": EngineFunction<(this: void, pThread: number, nTicks: number) => void>;
     readonly "ERROR_UnrecoverableInternalError_Any": EngineFunction<(this: void, eErrorType: number, dwParam: number, nAddress: number, nLine: number) => void>;
     readonly "ERROR_UnrecoverableInternalError_AssertionFailure": EngineFunction<(this: void, szUnused: P<T, "char"> | undefined, nAddress: number, nLine: number) => void>;
@@ -14928,6 +14944,7 @@ export interface NS_Fog_Src_ErrorManager<T extends Tier> {
     readonly "WriteCrashReportProcessInfo": EngineFunction<(this: void, pReport: P<T, "Report"> | undefined) => boolean>;
 }
 export interface NS_Fog_Src_Excel<T extends Tier> {
+    readonly "EXCEL_HashFieldName": EngineFunction<(this: void, szName: P<T, "char"> | undefined) => number>;
     readonly "FOG_AddTxtLinkRecord": EngineFunction<(this: void, pTxtLink: P<T, "D2TxtLinkStrc"> | undefined, nItemCode: number) => number>;
     readonly "FOG_GetRecordField": EngineFunction<(this: void, pClientSideData: P<T, "D2TxtLinkNodeStrc"> | undefined, nLinkIndex: number) => P<T, "char"> | undefined>;
     readonly "FOG_GetTxtLinkRecord": EngineFunction<(this: void, pTxtLink: P<T, "D2TxtLinkStrc"> | undefined, nRecordId: number, pResult: P<T, "char"> | undefined) => number>;
@@ -15149,6 +15166,10 @@ export interface NS_Storm_Source<T extends Tier> {
     readonly "SSTR": NS_Storm_Source_SSTR<T>;
     readonly "SSignature": NS_Storm_Source_SSignature<T>;
     readonly "SSystem": NS_Storm_Source_SSystem<T>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_006c4100": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_006c4250": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_006c43b0": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_006c4480": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "SCMD_ConvertBool": EngineFunction<(this: void, cmdDef: P<T, "CMDDEF"> | undefined, str: P<T, "char"> | undefined, outConsumed: P<T, "uint32_t"> | undefined) => void>;
     readonly "SCMD_ConvertNumber": EngineFunction<(this: void, cmdDef: P<T, "CMDDEF"> | undefined, str: P<T, "char"> | undefined, outConsumed: P<T, "int"> | undefined) => void>;
     readonly "SCMD_ConvertString": EngineFunction<(this: void, cmdDef: P<T, "CMDDEF"> | undefined, str: P<T, "char"> | undefined, outConsumed: P<T, "uint32_t"> | undefined) => void>;
@@ -15174,6 +15195,10 @@ export interface NS_Storm_Source<T extends Tier> {
     readonly "StaticFini_gStormCmdListSlash": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gStormCmdListBackslash": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gStormCmdListSlash": EngineFunction<(this: void) => void>;
+    readonly "TSLink_Construct_006c40f0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
+    readonly "TSLink_Construct_006c43a0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
+    readonly "TSLink_RawNext_006c4020": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
+    readonly "TSList_Head_006c40e0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => number>;
     readonly "Unreferenced_006c4010": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "Unreferenced_006c40b0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => number>;
     readonly "Unreferenced_006c40d0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
@@ -15439,6 +15464,7 @@ export interface NS_Storm_Source_SComp<T extends Tier> {
     readonly "StaticFini_CriticalSection_00779214": EngineFunction<(this: void) => void>;
     readonly "StaticInit_CriticalSection_00779214": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_0041d8a0": EngineFunction<(this: void, pReader: P<T, "D2BitStreamReader32Strc"> | undefined) => number>;
+    readonly "Unreferenced_0041e8f0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "Unreferenced_0041e930": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "Unreferenced_0041e940": EngineFunction<(this: void, pHandle: P<T, "void"> | undefined) => number>;
     readonly "Unreferenced_0041e9b0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
@@ -15512,6 +15538,8 @@ export interface NS_Storm_Source_SEVT<T extends Tier> {
     readonly "StaticFini_gSevtBreakCmdList": EngineFunction<(this: void) => void>;
     readonly "StaticInit_CriticalSection_0077930c": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gSevtBreakCmdList": EngineFunction<(this: void) => void>;
+    readonly "TSLink_Construct_00426ca0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
+    readonly "TSLink_Construct_0060e3f0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
     readonly "Unreferenced_004177d0": EngineFunction<(this: void, pList: P<T, "int"> | undefined) => number>;
     readonly "Unreferenced_004177e0": EngineFunction<(this: void, pList: P<T, "int"> | undefined) => number>;
     readonly "Unreferenced_004177f0": EngineFunction<(this: void, pList: P<T, "int"> | undefined) => number>;
@@ -15520,6 +15548,7 @@ export interface NS_Storm_Source_SEVT<T extends Tier> {
     readonly "Unreferenced_0041eac0": EngineFunction<(this: void, pHandle: P<T, "void"> | undefined) => number>;
     readonly "Unreferenced_004204a0": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_00426900": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "void"> | undefined>;
+    readonly "Unreferenced_00426920": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "Unreferenced_004269a0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "Unreferenced_00426a70": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_00426c60": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
@@ -15540,6 +15569,7 @@ export interface NS_Storm_Source_SErr<T extends Tier> {
     readonly "SERR_InternalEnterCriticalSection": EngineFunction<(this: void) => void>;
     readonly "SERR_InternalLeaveCriticalSection": EngineFunction<(this: void) => void>;
     readonly "SERR_UndecorateObjectName": EngineFunction<(this: void, szMangled: P<T, "char"> | undefined, nMaxLen: number, szText: P<T, "char"> | undefined) => number>;
+    readonly "SErrDestroy": EngineFunction<(this: void) => number>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "SErrDisplayAppFatal": RefusedFunction;
     readonly "SErrDisplayError": EngineFunction<(this: void, nErrorCode: number, pStackTrace: P<T, "char"> | undefined, nTraceFlags: number, pCustomMsg: P<T, "char"> | undefined, nMessageFlags: number, nExitCode: number) => number>;
@@ -15565,6 +15595,7 @@ export interface NS_Storm_Source_SErr<T extends Tier> {
     readonly "SSYSTEM_ListUnlinkAndInsert": EngineFunction<(this: void, pList: P<T, "int"> | undefined, pNode: P<T, "int"> | undefined, nInsertMode: number, ppTarget: P<T, "int"> | undefined) => void>;
     readonly "StaticFini_gStormErrorCallbackList": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gStormErrorCallbackList": EngineFunction<(this: void) => void>;
+    readonly "TSLink_Construct_0041c720": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
     readonly "TSList_HANDLER_Clear": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "TSList_HANDLER_Destructor": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "Unreferenced_0041c410": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
@@ -15581,6 +15612,8 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "LINKEDLIST_UnlinkSelf_Unref_00417e50": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_00418780": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_00418e10": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "SFILE_AddRefAudioStream": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined) => void>;
+    readonly "SFILE_AddRefFileRecord": EngineFunction<(this: void, pFile: P<T, "D2MPQFileStrc"> | undefined) => void>;
     readonly "SFILE_AllocFileRecord": EngineFunction<(this: void, ppArchive: P<T, "int"> | undefined, nInsertMode: number, nExtraSize: number, nFlags: number) => P<T, "D2MPQFileStrc"> | undefined>;
     readonly "SFILE_AllocFileRecord1": EngineFunction<(this: void, ppArchive: P<T, "int"> | undefined, nInsertMode: number, nExtraSize: number, nFlags: number) => P<T, "D2MPQFileStrc"> | undefined>;
     readonly "SFILE_AllocFileRecord2": EngineFunction<(this: void, ppArchive: P<T, "int"> | undefined, nInsertMode: number, nExtraSize: number, nFlags: number) => P<T, "D2MPQFileStrc"> | undefined>;
@@ -15670,6 +15703,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_ReadAdditionalAttributes": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pAttributesBuffer: P<T, "D2MPQBlockEntryStrc"> | undefined, nNumEntries: number) => number>;
     readonly "SFILE_ReadFileChecked": EngineFunction<(this: void, pMPQFile: P<T, "int32_t"> | undefined, pOutputBuf: P<T, "void"> | undefined, nBytesToRead: number, pszFileName: P<T, "char"> | undefined, hFile: P<T, "HANDLE"> | undefined, pdwBytesRead: P<T, "LPDWORD"> | undefined, nFileOffset: number) => number>;
     readonly "SFILE_ReleaseAudioStream": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined) => void>;
+    readonly "SFILE_ReleaseFileRecord": EngineFunction<(this: void, pFile: P<T, "D2MPQFileStrc"> | undefined) => void>;
     readonly "SFILE_RemoveAsyncRequestFromQueue": EngineFunction<(this: void, pListContext: P<T, "void"> | undefined, pNode: P<T, "StormEventRecStrc"> | undefined) => P<T, "StormEventRecStrc"> | undefined>;
     readonly "SFILE_SearchHashTable": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, nLocale: number, cPlatform: number, szFileName: P<T, "char"> | undefined) => number>;
     readonly "SFILE_SetArchivePriority": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, bDecrement: number) => number>;
@@ -15735,6 +15769,10 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "StaticInit_gSFileAudioStreamList": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gSFileOpenFileList": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gSFileStreamRecordList": EngineFunction<(this: void) => void>;
+    readonly "TSLink_Construct_00418760": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
+    readonly "TSList_Construct_00418640": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
+    readonly "TSList_Construct_004186b0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
+    readonly "TSList_Construct_00418ca0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
     readonly "TSList_FILEREC_LinkNode": EngineFunction<(this: void, ppListContainer: P<T, "int"> | undefined, pNode: P<T, "int"> | undefined, nInsertMode: number, ppListHead: P<T, "int"> | undefined) => void>;
     readonly "TSList_RawNext_004185d0": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "TSList_RawNext_004186d0": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
@@ -15816,17 +15854,20 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "MISC_OperatorDeleteShim": EngineFunction<(this: void, p: P<T, "void"> | undefined) => void>;
     readonly "SMEM_AllocateHeap": EngineFunction<(this: void, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number, szName: P<T, "char"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMEM_AllocateHeapBlock": EngineFunction<(this: void, nSize: number, byFlags: number, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "SMEM_BlockFromObject": EngineFunction<(this: void, pObject: P<T, "void"> | undefined) => P<T, "D2FogHeapBlockHdrStrc"> | undefined>;
     readonly "SMEM_CheckValidBlock": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, bReportError: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => number>;
     readonly "SMEM_CombineFreeBlocks": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_ComputePageSize": EngineFunction<(this: void) => void>;
     readonly "SMEM_DestroyHeap": EngineFunction<(this: void, ppHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMEM_FatalError": EngineFunction<(this: void, nErrorCode: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => void>;
     readonly "SMEM_FillBlockHeaderAndSignatures": EngineFunction<(this: void, nHeap: P<T, "D2FogHeapDescStrc"> | undefined, pwHeader: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nBlockSize: number, nExtraBytes: number, byFlags: number) => void>;
+    readonly "SMEM_FreeBinIndex": EngineFunction<(this: void, nSize: number) => number>;
     readonly "SMEM_FreeEmptyHeaps": EngineFunction<(this: void) => void>;
     readonly "SMEM_FreeHeap": EngineFunction<(this: void, ppListHead: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_FreeHeapBlock": EngineFunction<(this: void, pwBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_GetHandleByCaller": EngineFunction<(this: void, pszName: P<T, "char"> | undefined, dwHashSeed: number) => number>;
     readonly "SMEM_GrowCommitSize": EngineFunction<(this: void, nTargetOffset: number, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => number>;
+    readonly "SMEM_HeapHashFromBlock": EngineFunction<(this: void, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined) => number>;
     readonly "SMEM_LockHeapByBlockPtr": EngineFunction<(this: void, pnOutBucket: P<T, "uint32_t"> | undefined, pBlockHdr: P<T, "D2FogHeapBlockHdrStrc"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMEM_SatisfyAllocRequest": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, nFlags: number, nSize: number, pnLockIndex: P<T, "int"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "SMEM_SatisfyFreeRequest": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined) => void>;
@@ -15880,6 +15921,7 @@ export interface NS_Storm_Source_SReg<T extends Tier> {
     readonly "SRegSaveValue": EngineFunction<(this: void, szRegistry: P<T, "char"> | undefined, szRegistryKey: P<T, "LPCSTR"> | undefined, nFlags: number, nValue: number) => number>;
 }
 export interface NS_Storm_Source_SSTR<T extends Tier> {
+    readonly "SSTR_EnsureInitialized": EngineFunction<(this: void) => void>;
     readonly "SSTR_FindChar": EngineFunction<(this: void, szText: P<T, "char"> | undefined, cTarget: number, bFromEnd: number) => P<T, "char"> | undefined>;
     readonly "SSTR_ISStrVPrintf": EngineFunction<(this: void, szFormat: P<T, "char"> | undefined, nSize: number, pBuffer: P<T, "char"> | undefined, pArgs: P<T, "va_list"> | undefined) => number>;
     readonly "SSTR_InitializeFloatDigits": EngineFunction<(this: void) => void>;
@@ -15970,6 +16012,7 @@ export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "StaticInit_6ca890": EngineFunction<(this: void) => void>;
     readonly "StormGetInstance": EngineFunction<(this: void) => P<T, "HMODULE"> | undefined>;
     readonly "TSFixedArray_Ui_Constructor": EngineFunction<(this: void, pNode: P<T, "void"> | undefined) => P<T, "void"> | undefined>;
+    readonly "TSLink_Next_0041c370": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "Unreferenced_0041c380": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "__break": EngineFunction<(this: void) => void>;
 }
@@ -16041,6 +16084,7 @@ export interface NS_Storm_WindowHandle<T extends Tier> {
     readonly "SMsgUnregisterMessage": EngineFunction<(this: void, hWnd: P<T, "HWND"> | undefined, dwKey: number, pfnHandler: P<T, "pfnSEvtHandler"> | undefined) => void>;
     readonly "StaticFini_gWndTrackingList": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gWndTrackingList": EngineFunction<(this: void) => void>;
+    readonly "TSLink_Construct_00420700": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
     readonly "Unreferenced_004203c0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "Unreferenced_004203d0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "Unreferenced_00420470": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
