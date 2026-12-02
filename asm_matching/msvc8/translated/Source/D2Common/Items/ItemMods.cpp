@@ -692,6 +692,16 @@ int32_t __fastcall PropertyFunc_AllMaxResistances(int32_t nType, D2UnitStrc * pU
     return eStatCode;
 }
 
+// 1.14d mac: 0016be52
+D2_INLINE D2ItemsTxt * __fastcall Unreferenced_0065e9b0(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
+      int nClassId = pUnit->nClassId;
+      return DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    }
+
+    return DATATBLS::ItemTbls::TXT_Items_GetLine(!pFallback ? -1 : pFallback->nClassId);
+}
+
 // Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RANDOM_RandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls PropertyFunc_SimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
 // 1.14d mac: 0016dab5
 int32_t __fastcall PropertyFunc_MinDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
@@ -722,7 +732,7 @@ int32_t __fastcall PropertyFunc_MinDamage(int32_t nType, D2UnitStrc * pUnit, D2U
       nValue = nMin + Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
     }
 
-    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pItemUnit);
+    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pItemUnit);
     if (!Items::ITEMS_IsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
       PropertyFunc_SimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
     }
@@ -783,7 +793,7 @@ int32_t __fastcall PropertyFunc_MaxDamage(int32_t nType, D2UnitStrc * pUnit, D2U
       nValue = nMin + Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
     }
 
-    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pItemUnit);
+    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pItemUnit);
     if (!Items::ITEMS_IsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
       PropertyFunc_SimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
     }
@@ -828,7 +838,7 @@ int32_t __fastcall PropertyFunc_EnhancedDamage(int32_t nType, D2UnitStrc * pUnit
       }
 
       int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
-      D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pItemUnit);
+      D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pItemUnit);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 960);
         exit(-1);
@@ -1069,7 +1079,7 @@ int32_t __fastcall PropertyFunc_MinMaxDamagePair(int32_t nType, D2UnitStrc * pUn
     ITEMMOD_ScaleValueForStatType(eStatCode, &nMin);
     ITEMMOD_ScaleValueForStatType(eMaxStat, &nMax);
     if (eStatCode == UNITSTAT_mindamage) {
-      D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pItemUnit);
+      D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pItemUnit);
       if (!Items::ITEMS_IsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
         PropertyFunc_SimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
         PropertyFunc_SimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
@@ -1610,11 +1620,6 @@ void __stdcall ITEMMOD_RollGemRuneType(D2UnitStrc * pUnit) {
     Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_value, nValue, 0);
 }
 
-// 1.14d mac: 0016be52
-D2ItemsTxt * __fastcall Unreferenced_0065e9b0(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
-    return Unreferenced_0065e9b0Inline(pUnit, pFallback);
-}
-
 // Rolls a random integer in [nMin, nParam] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
 // 1.14d mac: 0016be85
 int32_t __fastcall ITEMMOD_RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int32_t nMax) {
@@ -1752,7 +1757,7 @@ uint32_t __fastcall ITEMPROP_AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2
       return 0;
     }
 
-    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pUnit2);
+    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pUnit2);
     if (!pItemsTxt) {
       return 0;
     }
@@ -1806,7 +1811,7 @@ uint32_t __fastcall ITEMPROP_AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2
       return 0;
     }
 
-    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pUnit2);
+    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pUnit2);
     if (!pItemsTxt) {
       return 0;
     }

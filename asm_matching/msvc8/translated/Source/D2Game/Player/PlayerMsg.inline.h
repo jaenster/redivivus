@@ -18,8 +18,7 @@
 
 namespace D2Game { namespace PLAYER { namespace PlayerMsg {
 
-// GetWaypointsForCurrentDifficulty as its callers expanded it: forced inline where the original read the record in place.
-static D2_FORCEINLINE D2WaypointStrc * GetWaypointsForCurrentDifficultyInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2_INLINE D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return D2Common::Units::GetPlayerData(pUnit)->pWaypoint[pGame->nDifficulty];
 }
 

@@ -696,11 +696,6 @@ static uint32_t g_bWhisperDelivered = 0; D2_STATIC_GUARD(g_bWhisperDelivered, "g
 
 namespace D2Game { namespace PLAYER { namespace PlayerMsg {
 
-D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    return pPlayerData->pWaypoint[pGame->nDifficulty];
-}
-
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 001fed6c
 void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClient) {

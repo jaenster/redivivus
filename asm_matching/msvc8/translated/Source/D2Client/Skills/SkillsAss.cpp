@@ -26,8 +26,8 @@
 
 namespace D2Client { namespace SKILLS { namespace SkillsAss {
 
-// Skills_CltStFunc_CheckTargetLivingAndOutOfTown as Skills_CltDoFunc_Ass_Melee_TargetValidate expands it (the Mac calls it there).
-static inline BOOL Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+// 1.14d mac: 00085ae9
+D2_INLINE BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pUnit_00) {
       return 0;
@@ -50,14 +50,9 @@ static inline BOOL Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(D2UnitSt
     return 0;
 }
 
-// 1.14d mac: 00085ae9
-BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    return Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl);
-}
-
 // 1.14d mac: 00085b50
 BOOL __fastcall Skills_CltDoFunc_Ass_Melee_TargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    if (!Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl)) {
+    if (!Skills_CltStFunc_CheckTargetLivingAndOutOfTown(pUnit, eSkill, nSkillLvl)) {
       return 0;
     }
     if (pUnit) {

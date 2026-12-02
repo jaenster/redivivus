@@ -118,7 +118,8 @@ D2LvlWarpTxt * __fastcall DRLGROOM_GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoom
     return nullptr;
 }
 
-static inline int DRLGWARP_FindNthVisEntryForLevelInline(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
+// Finds the Nth occurrence of a level ID in the vis array. Used to resolve which vis slot corresponds to a specific warp when multiple warps connect to the same level.
+static D2_INLINE int DRLGWARP_FindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
     int* pVisArray = DRLGWARP_GetVisArrayFromLevelId(pDrlg, eLevelIdVis);
     int nMatchCount = 0;
     for (uint8_t nVisIndex = 0; nVisIndex < 8; nVisIndex++) {
@@ -154,11 +155,6 @@ static inline D2PresetUnitStrc * DRLGROOMEX_FindWarpPresetUnitInline(D2RoomExStr
     return pPresetUnit;
 }
 
-// Finds the Nth occurrence of a level ID in the vis array. Used to resolve which vis slot corresponds to a specific warp when multiple warps connect to the same level.
-static int DRLGWARP_FindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
-    return DRLGWARP_FindNthVisEntryForLevelInline(pDrlg, eLevelIdVis, eLevelId, nOccurrenceIndex);
-}
-
 void __fastcall Unreferenced_0066b010(D2RoomExStrc * pRoomEx) {
     DRLGROOMEX_FindWarpPresetUnitInline(pRoomEx);
 }
@@ -177,8 +173,8 @@ void __fastcall DRLGWARP_InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, ui
     }
 
     for (int nPairIndex = 0; nPairIndex < 8; ++nPairIndex) {
-      int nSrcVisSlot = DRLGWARP_FindNthVisEntryForLevelInline(pDrlg, eLevel, eLevelTarget, nPairIndex);
-      int nDstVisSlot = DRLGWARP_FindNthVisEntryForLevelInline(pDrlg, eLevelTarget, eLevel, nPairIndex);
+      int nSrcVisSlot = DRLGWARP_FindNthVisEntryForLevel(pDrlg, eLevel, eLevelTarget, nPairIndex);
+      int nDstVisSlot = DRLGWARP_FindNthVisEntryForLevel(pDrlg, eLevelTarget, eLevel, nPairIndex);
       if (nSrcVisSlot == -1 || nDstVisSlot == -1) {
         return;
       }

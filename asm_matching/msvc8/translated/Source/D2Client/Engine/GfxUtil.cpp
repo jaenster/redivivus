@@ -1397,19 +1397,13 @@ static BOOL __stdcall GFXUTIL_BuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc *
     }
 }
 
-// DC6_AssignParams as this file's own callers expand it (GFXUTIL_GetOverlayFrameDelay,
-// GFXUTIL_IsUnitSpriteOnScreen); callers in other files call the export.
-static inline int32_t DC6_AssignParamsInline(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit, DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode) {
+// 1.14d mac: 00069f2b
+D2_INLINE int32_t __fastcall DC6_AssignParams(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit, DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode) {
     pGfxData->pDC6 = pDC6;
     pGfxData->nDirection = nDirection;
     pGfxData->nFrameNumber = nFrameNumber;
     pGfxData->nComponentType = nComponentType;
     return GFXUTIL_BuildCofParams(pUnit, pGfxData, nMode, pnOutItemClassId);
-}
-
-// 1.14d mac: 00069f2b
-int32_t __fastcall DC6_AssignParams(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit, DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode) {
-    return DC6_AssignParamsInline(pGfxData, pUnit, pDC6, nDirection, nFrameNumber, pnOutItemClassId, nComponentType, nMode);
 }
 
 static BOOL __stdcall GFXUTIL_BuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFile, int32_t nWeaponClass, D2GfxDataStrc * pGfxData, int32_t nAnimMode, short * pComponentTable, D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow) {
@@ -1521,7 +1515,7 @@ int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pby
         }
 
         memset(&sGfxData, 0, sizeof(sGfxData));
-        nBuilt = DC6_AssignParamsInline(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);
+        nBuilt = DC6_AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);
         if (nBuilt) {
           nSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
           if (nSpriteLoaded && sGfxData.pDC6Block) {
@@ -1550,7 +1544,7 @@ int32_t __fastcall GFXUTIL_GetOverlayFrameDelay(D2UnitStrc * pUnit, D2GfxUnknown
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nOverlayId = pOverlayEntry->neOverlayId;
-    if (!DC6_AssignParamsInline(&sGfxData, nullptr, nullptr, D2Common::Units::GetDirection(pUnit), pOverlayEntry->nRandomOffset, &nOutItemClassId, 1, -1)) {
+    if (!DC6_AssignParams(&sGfxData, nullptr, nullptr, D2Common::Units::GetDirection(pUnit), pOverlayEntry->nRandomOffset, &nOutItemClassId, 1, -1)) {
       return 1;
     }
 
@@ -1565,7 +1559,7 @@ int32_t __fastcall GFXUTIL_GetOverlayFrameDelay(D2UnitStrc * pUnit, D2GfxUnknown
 void __fastcall GFXUTIL_GetOverlayDimensions(D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    BOOL nDimension = DC6_AssignParamsInline(&sGfxData, pUnit, nullptr, nPaletteShift, nAnimMode, (int*)&nAnimMode, 1, -1);
+    BOOL nDimension = DC6_AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nAnimMode, (int*)&nAnimMode, 1, -1);
     if (!nDimension) {
       return;
     }
@@ -1591,7 +1585,7 @@ uint32_t __fastcall GFXUTIL_IsUnitSpriteOnScreen(D2UnitStrc * pUnit, int32_t nWo
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrameNumber, &nFrameCount);
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
-      if (DC6_AssignParamsInline(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrameNumber, &nWorldY, 1, -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+      if (DC6_AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrameNumber, &nWorldY, 1, -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
         if (sGfxData.pDC6Block) {
           return GFXUTIL_IsDC6BlockOnScreen(sGfxData.pDC6Block, nScreenX, nScreenY, 0);
         }

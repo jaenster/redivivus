@@ -11,31 +11,4 @@
 
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Monster {
 
-// MONSTEREVENT_DefaultCallback as the game inlines it: fires the monster's timer callback for
-// eTimerType. Regeneration, traps, active and removed states and periodic skills fire always;
-// every other timer waits while the monster is frozen, unless it is in its mode-zero death.
-static inline void MONSTEREVENT_DefaultCallbackInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
-    if (eTimerType > UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN) {
-      return;
-    }
-
-    switch (eTimerType) {
-      case UNITEVENTCALLBACK_STATREGEN:
-      case UNITEVENTCALLBACK_TRAP:
-      case UNITEVENTCALLBACK_ACTIVESTATE:
-      case UNITEVENTCALLBACK_PERIODICSKILLS:
-      case UNITEVENTCALLBACK_REMOVESTATE:
-        break;
-      default:
-        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze) && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
-          return;
-        }
-        break;
-    }
-
-    if (pTimerMethods.fpFunctionExByType[eTimerType]) {
-      pTimerMethods.fpFunctionExByType[eTimerType](pGame, pUnit, nArg1, nArg2);
-    }
-}
-
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Monster

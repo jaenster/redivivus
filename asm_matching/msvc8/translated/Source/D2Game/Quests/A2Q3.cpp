@@ -96,7 +96,7 @@ BOOL __fastcall Q11_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // 1.14d mac: 00225651
 BOOL __fastcall Q11_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(buf, A2Q3, 0xd=JustCompleted) - only propagate reward if self
-                         player just completed it */ D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+                         player just completed it */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
@@ -529,7 +529,7 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       return 0;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
     if ((D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed) == 1) && (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed) == 1 || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20706976) || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368))) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
       return 0;

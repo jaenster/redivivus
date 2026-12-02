@@ -390,7 +390,7 @@ void __fastcall Q35_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
       if (nMessageIndex == 0x4ec9) {
         /* SetQuestState(RiteOfPassage, Step0x04) — altar query 0x4ec9: marks the
-                         post-completion "Worldstone portal revealed" record bit */ D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer);
+                         post-completion "Worldstone portal revealed" record bit */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RiteOfPassage, QUESTSTATE_Step0x04);
         return;
       }
@@ -433,7 +433,7 @@ void __fastcall Q35_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
     D2QuestDataA5Q5Strc* pA5Q5Data = pQuestData->pQuestSpecificData.pA5Q5;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
     const eD2MonsterClassId nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
     if (!pQuestData->bIsNotIntroduction) {

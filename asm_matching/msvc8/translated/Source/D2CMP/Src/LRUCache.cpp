@@ -94,7 +94,7 @@ static void LRUCACHE_AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStr
     pCache->pFreeTail = pNode;
 }
 
-static D2LRUCacheNodeStrc * LRUCACHE_PopOldest(D2LRUCacheStrc * pCache) {
+static D2_INLINE D2LRUCacheNodeStrc * LRUCACHE_PopOldest(D2LRUCacheStrc * pCache) {
     D2LRUCacheNodeStrc* pOldestEntry = pCache->pLRUHead;
     if (!pOldestEntry) {
       return nullptr;
@@ -220,26 +220,6 @@ static D2LRUCacheNodeStrc * LRUCACHE_AllocEntry(D2LRUCacheStrc * pCache, int32_t
     return pEntry;
 }
 
-// LRUCACHE_FreeEntry expands LRUCACHE_PopOldest inline; this is the twin it uses.
-static inline D2LRUCacheNodeStrc * LRUCACHE_PopOldestInline(D2LRUCacheStrc * pCache) {
-    D2LRUCacheNodeStrc* pOldestEntry = pCache->pLRUHead;
-    if (!pOldestEntry) {
-      return nullptr;
-    }
-
-    D2LRUCacheNodeStrc* pNextEntry = pOldestEntry->pNext;
-    pCache->pLRUHead = pNextEntry;
-    if (pNextEntry) {
-      pNextEntry->pPrev = 0;
-    } else {
-      pCache->pLRUTail = 0;
-    }
-
-    pOldestEntry->pNext = 0;
-    pOldestEntry->pPrev = 0;
-    return pOldestEntry;
-}
-
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131c88
 void __fastcall LRUCACHE_FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
@@ -247,7 +227,7 @@ void __fastcall LRUCACHE_FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc *
       return;
     }
     if (!pNode) {
-      pNode = LRUCACHE_PopOldestInline(pCache);
+      pNode = LRUCACHE_PopOldest(pCache);
     } else {
       LRUCACHE_Unlink(pCache, pNode);
     }

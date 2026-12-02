@@ -14,16 +14,4 @@ extern int32_t gaPathDirectionLookupTable[9];
 
 namespace D2Common { namespace Drlg { namespace Path {
 
-// DRLGPATH_GetSquaredDistancePacked (0067b9c0) as the game expands it at its call sites.
-static inline int32_t DRLGPATH_GetSquaredDistancePackedInline(uint32_t nPackedA, uint32_t nPackedB) {
-    int nDeltaX = (uint16_t)nPackedA - (uint16_t)nPackedB;
-    int nDeltaY = (nPackedA >> 0x10) - (nPackedB >> 0x10);
-    return nDeltaY * nDeltaY + nDeltaX * nDeltaX;
-}
-
-// DRLGPATH_GetDirectionLookupFromPacked (0067bbc0) as the game expands it at its call sites.
-static inline uint32_t DRLGPATH_GetDirectionLookupFromPackedInline(uint32_t nSrcPacked, uint32_t nDstPacked) {
-    return gaPathDirectionLookupTable[4 + ((int)(nDstPacked >> 0x10) - (int)(nSrcPacked >> 0x10)) * 3 + ((int)(uint16_t)nDstPacked - (int)(uint16_t)nSrcPacked)];
-}
-
 }}} // namespace D2Common::Drlg::Path

@@ -216,7 +216,7 @@ BOOL __fastcall Q18_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Q18_PlayerUpdateTomeState — Lam Esen's Tome. Per-player sync callback (run via IteratePlayerOrMonsterUnits). If the player has neither Completed nor RewardAwaits set, and the live quest data nStateFlag is 2 or 3 (tome found / returning), persist QUESTSTATE_Step0x02 into that player's record so the journal/UI reflects in-progress.
 // 1.14d mac: 00234f3f
 BOOL __fastcall Q18_PlayerUpdateTomeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       D2QuestDataStrc* pQuestData;
@@ -460,7 +460,7 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA3Q1Strc* pA3Q1Data = pQuestData->pQuestSpecificData.pA3Q1;
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (!(bQuestState != 1 && nNPCNo == 0xfe)) {
       return;

@@ -213,7 +213,7 @@ void __fastcall Q27_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (nMessageId == 0x2ac) {
         pGame = pQuestData->pGame;
         /* UnsetQuestState(TerrorsEnd, Step0x07) — Tyrael str 0x2ac: clear the
-                         Tyrael-gossip-pending marker */ D2Common::QuestRecord::UnsetQuestState(GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Step0x07);
+                         Tyrael-gossip-pending marker */ D2Common::QuestRecord::UnsetQuestState(GetQuestBitBuffer(pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Step0x07);
         return;
       }
       if (nMessageId == 20000 && pQuestData->pGame->bExpansion) {
@@ -229,12 +229,12 @@ void __fastcall Q27_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     } else if (nNpcId == 0xf6) {
       if (nMessageId == 0x2ad) {
         pGame = pQuestData->pGame;
-        D2Common::QuestRecord::UnsetQuestState(GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Step0x06);
+        D2Common::QuestRecord::UnsetQuestState(GetQuestBitBuffer(pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Step0x06);
         return;
       }
       if (nMessageId == 0x4e21) {
         pGame = pQuestData->pGame;
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Step0x08);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Step0x08);
       }
     }
 }
@@ -388,7 +388,7 @@ BOOL __fastcall Q27_PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     pPlayerData->bCutscenePending = 1;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
     pQuestData->pQuestSpecificData.pA4Q2->pPlayerUnit = pUnit;
-    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
+    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
       pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
@@ -543,7 +543,7 @@ void __fastcall Q27_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
 // [A4Q3 Terror's End] If this player has QUEST_TerrorsEnd JustCompleted, propagate completion to every party member (ExecuteFunctionForEveryPartyMember -> Q27_PartyMember_SetCompleted).
 // 1.14d mac: 0023989a
 BOOL __fastcall Q27_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
@@ -880,7 +880,7 @@ void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2Ques
             return;
           }
 
-          D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+          D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
           bKillerCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_Completed);
           if (!bKillerCompleted) {
             bKillerNotCompleted = true;

@@ -1546,8 +1546,8 @@ char __stdcall BNCLIENT_GetProtocolVersionChar() {
 // winsock2.h macro scans for a duplicate first, which the original never does.
 #define BNCLIENT_FD_SET(fd, set) do { if (((fd_set*)(set))->fd_count < FD_SETSIZE) ((fd_set*)(set))->fd_array[((fd_set*)(set))->fd_count++] = (fd); } while (0)
 
-// The original expands this in NET_SID_CLIENT_LogonSequence; the export calls it too.
-static inline BOOL BNCLIENT_IsSocketConnectedInline() {
+// 1.14d mac: 00050692
+D2_INLINE BOOL __stdcall BNCLIENT_IsSocketConnected() {
     intptr_t nSIDState[2];
     _net_sid::SID_GetState(nSIDState);
     BOOL nReadyFlag = _net_sid::SID_GetReadyFlag();
@@ -1558,11 +1558,6 @@ static inline BOOL BNCLIENT_IsSocketConnectedInline() {
       }
     }
     return 0;
-}
-
-// 1.14d mac: 00050692
-BOOL __stdcall BNCLIENT_IsSocketConnected() {
-    return BNCLIENT_IsSocketConnectedInline();
 }
 
 // 1.14d mac: 000512d4
@@ -1693,7 +1688,7 @@ BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
     }
 
     gbBNetSocketConnected = 1;
-    if (!BNCLIENT_IsSocketConnectedInline()) {
+    if (!BNCLIENT_IsSocketConnected()) {
       Debug::DEBUG_Trace("  Error, not connected.");
       return 0;
     }
@@ -1717,7 +1712,7 @@ BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
 
     _net_sid::NET_SID_CLIENT_ResetRequireResponse(0x50);
     _net_sid::NET_SID_CLIENT_Send_0x50_AuthInfo();
-    if (!_net_sid::NET_SID_CLIENT_WaitForPacketId(0x50) && !BNCLIENT_IsSocketConnectedInline()) {
+    if (!_net_sid::NET_SID_CLIENT_WaitForPacketId(0x50) && !BNCLIENT_IsSocketConnected()) {
       Fog::Src::Safesock::Free(pWinner);
       InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, pWinner); // steer-ok: winbase.h InterlockedCompareExchangePointer
       return 0;

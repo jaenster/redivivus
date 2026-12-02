@@ -14,15 +14,4 @@
 
 namespace D2Common { namespace Stats { namespace StatsEx {
 
-// STATLIST_GetStatBonusFromList (00625520) as the game inlines it: STATLIST_GetStatBonusFromLists 00625560.
-static inline int STATLIST_GetStatBonusFromListInline(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
-    if (!pStatList) {
-      return 0;
-    }
-
-    int32_t nMinShifted = STATLIST_GetStatValueByIdAndLayer(pStatList, eUnitStat, (uint16_t)nLayer);
-    int32_t nBaseValue = STATLIST_GetStatFromBaseArray(pStatList, eUnitStat, (uint16_t)nLayer);
-    return nMinShifted - nBaseValue;
-}
-
 }}} // namespace D2Common::Stats::StatsEx

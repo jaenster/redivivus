@@ -221,7 +221,7 @@ void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     int32_t nPlayerGUID;
     int32_t nTargetClassIdLocal = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
@@ -392,7 +392,7 @@ uint8_t __fastcall Q09_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
 // 1.14d mac: 0022ba27
 BOOL __fastcall Q09_CheckBookOfSkillAndSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitStrc* pBookItem;
-    BOOL BVar3 = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pUnit), QUEST_RadamentsLair, QUESTSTATE_Step0x05);
+    BOOL BVar3 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_RadamentsLair, QUESTSTATE_Step0x05);
     if (BVar3) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
@@ -404,7 +404,7 @@ BOOL __fastcall Q09_CheckBookOfSkillAndSound(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
 
-    BVar3 = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pUnit), QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
+    BVar3 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     if (BVar3) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x32, pUnit);
     }

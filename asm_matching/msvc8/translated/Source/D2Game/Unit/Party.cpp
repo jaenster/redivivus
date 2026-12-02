@@ -587,14 +587,16 @@ uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // 1.14d mac: 00276f4e
-uint32_t __fastcall PARTY_GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    return PARTY_GetLivingPartyMemberCountInSameLevelInline(pGame, pUnit);
+D2_INLINE uint32_t __fastcall PARTY_GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    DWORD dwCount = 0;
+    PARTY_IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)PARTY_CountLivingUnitsCallback, &dwCount);
+    return dwCount;
 }
 
 // Distributes a gold amount among party members in the same level, respecting each member's carry limit. If fewer than 2 alive party members are present, all gold goes to the source player. Otherwise, divides nAmount evenly among alive same-level members (via GoldCalculations/ChangeGoldForPlayer), then grants the remainder to the source player. Returns the amount that could not be deposited due to carry limits.
 // 1.14d mac: 00277016
 DWORD __fastcall PARTY_SplitGoldToPartyMembers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nAmount) {
-    const uint32_t nLivingMembers = PARTY_GetLivingPartyMemberCountInSameLevelInline(pGame, pUnit);
+    const uint32_t nLivingMembers = PARTY_GetLivingPartyMemberCountInSameLevel(pGame, pUnit);
     int nGoldAccepted;
     int nGoldOverflow;
     if ((int)nLivingMembers <= 1) {

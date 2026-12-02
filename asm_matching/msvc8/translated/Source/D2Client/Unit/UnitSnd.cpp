@@ -2545,19 +2545,14 @@ static int32_t GetSndUnitMode(D2UnitStrc * pUnit) {
     return nAnimMode;
 }
 
-// UNITSND_GetBaseSoundId as UNITSND_PlayPlayerSound expands it.
-static D2_FORCEINLINE int * UNITSND_GetBaseSoundIdInline(uint32_t nUnitClassId) {
+// 1.14d mac: 00129248
+static D2_INLINE int * UNITSND_GetBaseSoundId(uint32_t nUnitClassId) {
     if (nUnitClassId >= 7) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
       exit(-1);
     }
 
     return gaUnitSoundTableByClassId[nUnitClassId];
-}
-
-// 1.14d mac: 00129248
-static int * UNITSND_GetBaseSoundId(uint32_t nUnitClassId) {
-    return UNITSND_GetBaseSoundIdInline(nUnitClassId);
 }
 
 // Returns the D2MonSoundsTxt record for a unit's sound set. For monsters, resolves in priority order: super-unique boss sound override (MonSound), unique/minion UMonSound field, then base MonStats sound. Returns line 0 (silent) if pUnit is null or class ID is out of range.
@@ -2616,9 +2611,8 @@ static D2MonSoundsTxt * TxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
     }
 }
 
-// UNITSND_GetSkillCastSound as UNITSND_PlayAttackSound expands it (the Mac calls it there); forced
-// because its halts make VC8 refuse a plain inline.
-static D2_FORCEINLINE int UNITSND_GetSkillCastSoundInline(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+// 1.14d mac: 0012890d
+D2_INLINE int __fastcall UNITSND_GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5c);
       exit(-1);
@@ -2631,11 +2625,6 @@ static D2_FORCEINLINE int UNITSND_GetSkillCastSoundInline(D2UnitStrc * pUnit, ui
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb60);
       exit(-1);
     }
-}
-
-// 1.14d mac: 0012890d
-int __fastcall UNITSND_GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
-    return UNITSND_GetSkillCastSoundInline(pUnit, nAnimMode);
 }
 
 // 1.14d mac: 00128978
@@ -3652,7 +3641,7 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc * pUnit, int32_t nAttackMode,
     eUnitType = GetSndUnitType(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-      nSoundId = (eD2Sounds)UNITSND_GetSkillCastSoundInline(pUnit, nHitClass);
+      nSoundId = (eD2Sounds)UNITSND_GetSkillCastSound(pUnit, nHitClass);
       nHitClass = UNITSND_GetSkillStartSound(pUnit, nHitClass);
       if (!bPlayDelayed) {
         nHitClass = 0;
@@ -3818,7 +3807,7 @@ static void UNITSND_PlayFleeSound(D2UnitStrc * pUnit) {
 // Plays the appropriate player/character sound effect for a given animation-mode/event code (nAnimModeParam, low 16 bits). Looks up the per-class sound table (gaUnitSoundTableByClassId indexed by nClassId 0-6); aborts loudly for invalid units. Maps the code into one of three ranges: anim modes 0x19-0x20 (footstep/run sounds gated by channel availability), special scheduled sequences 0x21-0x53 (WALL2_ScheduleSoundSequence for timed multi-part sounds), and small codes 1-0x18 (cursor/UI/item sounds and the class voice/attack sounds from the table, with duplicate-suppression within ~75ms via gnSoundLastPlayerAnimModeTime). Plays via SOUND_PlaySound and routes the result to overhead-text display. Skips if the local player is dead.
 // 1.14d mac: 0012a5cd
 void __fastcall UNITSND_PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
-    int* pSoundTable = UNITSND_GetBaseSoundIdInline(D2Common::Units::GetClassIdInline(pUnit));
+    int* pSoundTable = UNITSND_GetBaseSoundId(D2Common::Units::GetClassIdInline(pUnit));
     if (!pSoundTable) {
       return;
     }

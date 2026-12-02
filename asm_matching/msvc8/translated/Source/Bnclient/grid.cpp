@@ -584,10 +584,8 @@ void __fastcall NET_SID_CLIENT_InitSHAContext(int32_t nCtxIndex) {
     pCtx->nBitCountHigh = 0;
 }
 
-// IDEA multiplication modulo 0x10001, a zero operand standing for 0x10000: the low and high
-// halves of the product are kept in the operands, as the reference IDEA code does.
-// NET_SID_CLIENT_IDEACrypt expands it inline.
-static inline uint32_t NET_SID_CLIENT_IDEAMulInline(uint32_t nA, uint32_t nB) {
+// The out-of-line copy; unreferenced in 1.14d.
+D2_INLINE uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
     if (nA) {
       if (nB) {
         const uint32_t nProduct = nA * nB;
@@ -600,11 +598,6 @@ static inline uint32_t NET_SID_CLIENT_IDEAMulInline(uint32_t nA, uint32_t nB) {
     }
 
     return 1 - nB;
-}
-
-// The out-of-line copy; unreferenced in 1.14d.
-uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
-    return NET_SID_CLIENT_IDEAMulInline(nA, nB);
 }
 
 // 1.14d mac: 0005b525
@@ -708,14 +701,14 @@ void __fastcall NET_SID_CLIENT_IDEACrypt(uint16_t * pPlaintext, short * pCiphert
     uint32_t t2;
     int nRounds = 8;
     do {
-      x1 = NET_SID_CLIENT_IDEAMulInline(x1 & 0xffff, *pSubkeys++);
+      x1 = NET_SID_CLIENT_IDEAMul(x1 & 0xffff, *pSubkeys++);
       x2 += *pSubkeys++;
       x3 += *pSubkeys++;
-      x4 = NET_SID_CLIENT_IDEAMulInline(x4 & 0xffff, *pSubkeys++);
+      x4 = NET_SID_CLIENT_IDEAMul(x4 & 0xffff, *pSubkeys++);
       t2 = x1 ^ x3;
-      t2 = NET_SID_CLIENT_IDEAMulInline(t2 & 0xffff, *pSubkeys++);
+      t2 = NET_SID_CLIENT_IDEAMul(t2 & 0xffff, *pSubkeys++);
       t1 = t2 + (x2 ^ x4);
-      t1 = NET_SID_CLIENT_IDEAMulInline(t1 & 0xffff, *pSubkeys++);
+      t1 = NET_SID_CLIENT_IDEAMul(t1 & 0xffff, *pSubkeys++);
       t2 = t1 + t2;
       x1 ^= t1;
       x4 ^= t2;
@@ -724,11 +717,11 @@ void __fastcall NET_SID_CLIENT_IDEACrypt(uint16_t * pPlaintext, short * pCiphert
       x3 = t2;
     } while (--nRounds);
 
-    x1 = NET_SID_CLIENT_IDEAMulInline(x1 & 0xffff, *pSubkeys++);
+    x1 = NET_SID_CLIENT_IDEAMul(x1 & 0xffff, *pSubkeys++);
     *pCiphertext++ = x1;
     *pCiphertext++ = x3 + *pSubkeys++;
     *pCiphertext++ = x2 + *pSubkeys++;
-    x4 = NET_SID_CLIENT_IDEAMulInline(x4 & 0xffff, *pSubkeys);
+    x4 = NET_SID_CLIENT_IDEAMul(x4 & 0xffff, *pSubkeys);
     *pCiphertext = x4;
 }
 

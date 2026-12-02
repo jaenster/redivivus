@@ -1010,8 +1010,9 @@ int gaOutPlaceAdjacentRoadIndex[81] = {
 
 namespace D2Common { namespace Drlg { namespace OutPlace {
 
-// DRLGOUTPLACE_GetRoadPresetId (006755c0) as PlaceAct1245OutdoorBorders (00675850) expands it.
-static inline int32_t DRLGOUTPLACE_GetRoadPresetIdInline(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
+// Looks up road preset ID from direction data tables.
+// 1.14d mac: 00158400
+D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
     int32_t nDirection = gaRoadPresetDirectionLookup[nDirX + nDirY * 3 + 4];
     if (nRoadType >= 4) {
       return gRoadPresetIdLookupTable[nRoadType - 4 + nDirection * 2];
@@ -1020,9 +1021,9 @@ static inline int32_t DRLGOUTPLACE_GetRoadPresetIdInline(int32_t nDirX, int32_t 
     return gnOutdoorsGridWidthByLevel[nRoadType + nDirection * 4 + 5];
 }
 
-// DRLGOUTPLACE_GetAdjacentRoadPresetId (00675600) as PlaceAct1245OutdoorBorders (00675850) expands it. The export keeps
-// its own body: calling this twin there schedules the parameter loads differently.
-static inline int32_t DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
+// Extended road preset lookup with directional offsets.
+// 1.14d mac: 00158441
+D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
     if (nDirX < 0) {
       nDirX += -2;
     } else if (0 < nDirX) {
@@ -1061,37 +1062,6 @@ D2_FORCEINLINE int32_t __fastcall DRLGOUTPLACE_GetRoadTypeInline(D2DrlgLevelStrc
     }
 
     return -1;
-}
-
-// Looks up road preset ID from direction data tables.
-// 1.14d mac: 00158400
-int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
-    return DRLGOUTPLACE_GetRoadPresetIdInline(nDirX, nDirY, nRoadType);
-}
-
-// Extended road preset lookup with directional offsets.
-// 1.14d mac: 00158441
-int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
-    if (nDirX < 0) {
-      nDirX += -2;
-    } else if (0 < nDirX) {
-      nDirX += 2;
-    }
-    if (nPrevDirX < 0) {
-      nPrevDirX += -2;
-    } else if (0 < nPrevDirX) {
-      nPrevDirX += 2;
-    }
-
-    int nTableIndex = gaOutPlaceAdjacentRoadIndex[nDirX + (nPrevDirX + nPrevDirY) * 9 + nDirY + 0x28];
-    if (nTableIndex == -1) {
-      return 0;
-    }
-    if (nRoadType >= 4) {
-      return gRoadPresetIdLookupTable[nRoadType - 6 + nTableIndex * 2];
-    }
-
-    return gnOutdoorsGridWidthByLevel[nRoadType + nTableIndex * 4 + 1];
 }
 
 // Iterates all four border edges of an outdoor DRLG level grid, scanning inward from each edge and marking contiguous non-solid cells with flag 0x100 (blank/border) until a solid cell is encountered. Used during outdoor level generation to suppress tile rendering at level boundaries.
@@ -1218,7 +1188,7 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
 
       uint8_t nDirection = pVertex->nDirection;
       int nGridFlags = nDirection != 0 ? 3 : 1;
-      int nPresetId = DRLGOUTPLACE_GetRoadPresetIdInline(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
+      int nPresetId = DRLGOUTPLACE_GetRoadPresetId(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
 
       if (!(pVertex->dwFlags & 2)) {
         while (nCurX != nNextX || nCurY != nNextY) {
@@ -1271,15 +1241,15 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
       int nRoadType = DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0);
       if (pVertex->dwFlags & 2) {
         if (pNext->dwFlags & 2) {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(nDx, nDy, nNextDx, nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx, nDy, nNextDx, nNextDy, nRoadType);
         } else {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       } else {
         if (pNext->dwFlags & 2) {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
         } else {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       }
 
@@ -1313,8 +1283,14 @@ namespace D2Common { namespace Drlg {
 
 static unsigned int gdwDrlgLevelPlacementFlags; D2_STATIC_GUARD_BSS(gdwDrlgLevelPlacementFlags, "D2Common::Drlg::gdwDrlgLevelPlacementFlags");
 
-// DRLGOUTPLACE_CalcEdgeBorderCoords as the game expands it at its call sites.
-static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsInline(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+// Computes output coordinates for edge border placement (normal orientation).
+// pLevelCoords = source rect {x, y, w, h}, nVariant = sub-variant (0-3),
+// nDirection = direction (0=South, 1=West, 2=North, 3=East),
+// pOutCoords = output rect {x, y, w, h} (its size is read, its position written).
+// Adjusts position by +/-16 or +/-8 based on sub-variant.
+// UNREFERENCED - likely dead code or cut from final build.
+// 1.14d mac: 0015b242
+static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
@@ -1357,8 +1333,13 @@ static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsInline(D2DrlgCoordsStrc * pO
     }
 }
 
-// DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped as the game expands it at its call sites.
-static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsFlippedInline(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+// Computes output coordinates for edge border placement (flipped/mirrored orientation).
+// Same signature as CalcEdgeBorderCoords but with mirrored X/Y logic per direction.
+// pLevelCoords = source rect, nVariant = sub-variant (0-3),
+// nDirection = direction (0-3), pOutCoords = output rect.
+// UNREFERENCED - likely dead code or cut from final build.
+// 1.14d mac: 0015b300
+static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x;
@@ -1398,145 +1379,6 @@ static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsFlippedInline(D2DrlgCoordsSt
             break;
         }
         break;
-    }
-}
-
-// Computes output coordinates for edge border placement (normal orientation).
-// pLevelCoords = source rect {x, y, w, h}, nVariant = sub-variant (0-3),
-// nDirection = direction (0=South, 1=West, 2=North, 3=East),
-// pOutCoords = output rect {x, y, w, h} (its size is read, its position written).
-// Adjusts position by +/-16 or +/-8 based on sub-variant.
-// UNREFERENCED - likely dead code or cut from final build.
-// 1.14d mac: 0015b242
-static void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
-    int nAdjustedPos;
-    bool bOffsetVariant;
-    switch (nDirection) {
-      case 0:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldSize.y + pLevelCoords->WorldPosition.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += -0x10;
-        return;
-      }
-
-      break;
-      case 1:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y;
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 0x10;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 2) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 8;
-      }
-
-      break;
-      case 2:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += 0x10;
-        return;
-      }
-
-      break;
-      case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y + (pLevelCoords->WorldSize.y - pOutCoords->WorldSize.y);
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 0x10;
-        return;
-      }
-      if (nVariant == 2) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 8;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 3) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 8;
-      }
-    }
-}
-
-// Computes output coordinates for edge border placement (flipped/mirrored orientation).
-// Same signature as CalcEdgeBorderCoords but with mirrored X/Y logic per direction.
-// pLevelCoords = source rect, nVariant = sub-variant (0-3),
-// nDirection = direction (0-3), pOutCoords = output rect.
-// UNREFERENCED - likely dead code or cut from final build.
-// 1.14d mac: 0015b300
-static void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
-    int nAdjustedPos;
-    bool bOffsetVariant;
-    switch (nDirection) {
-      case 0:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldSize.y + pLevelCoords->WorldPosition.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += 0x10;
-        return;
-      }
-
-      break;
-      case 1:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y + (pLevelCoords->WorldSize.y - pOutCoords->WorldSize.y);
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 0x10;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 2) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 8;
-      }
-
-      break;
-      case 2:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += -0x10;
-        return;
-      }
-
-      break;
-      case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y;
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 0x10;
-        return;
-      }
-      if (nVariant == 2) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 8;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 3) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 8;
-      }
     }
 }
 
@@ -1714,7 +1556,7 @@ BOOL __fastcall fpLDE2(D2DrlgLevelPlacementStrc * pLevelUnknown) {
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nNextDir;
     }
 
-    DRLGOUTPLACE_CalcEdgeBorderCoordsInline(&pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode], &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev], 1, pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode]);
+    DRLGOUTPLACE_CalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode], &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev], 1, pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode]);
     return 1;
 }
 
@@ -1842,9 +1684,9 @@ BOOL __fastcall fpLDE3(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     int nCurrentNode = pLevelUnknown->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoords = &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[nCurrentNode].nNodeLevelEntryIdPrev];
     if (pLevelUnknown->aStepCounter[nCurrentNode] == 1) {
-      DRLGOUTPLACE_CalcEdgeBorderCoordsInline(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
+      DRLGOUTPLACE_CalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
     } else {
-      DRLGOUTPLACE_CalcEdgeBorderCoordsFlippedInline(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
+      DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
     }
 
     return 1;

@@ -237,9 +237,9 @@ void __fastcall Q34_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       pQuestData->nQuestPacketFlags = '\0';
       QUEST_SetStateAndBroadcast(pQuestData, (uint32_t)pQuestData->nStateFlagPrev, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
       /* SetQuestState(Betrayal q0x26, Step0x04=4): on Nihlathak "return after kill"
-                         dialog (0x4eb4), mark talked-to-after-kill step */ D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_BetrayalOfHaggorath, QUESTSTATE_Step0x04);
+                         dialog (0x4eb4), mark talked-to-after-kill step */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_BetrayalOfHaggorath, QUESTSTATE_Step0x04);
       /* GetQuestState(Betrayal q0x26, JustCompleted=0xd): if Nihlathak already dead,
-                         jump straight to state-flag 5 (done) */ bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
+                         jump straight to state-flag 5 (done) */ bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
       if (bQuestState) {
         set_final_state:
         QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x12a);
@@ -468,7 +468,7 @@ void __fastcall Q34_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
 // Q34_PropagateCompleteToParty (Betrayal of Harrogath). Per-player: if this player has the Betrayal JustCompleted bit, propagates completion to every party member via Q34_SetCompleteForPartyMember. Shares the Nihlathak kill credit with the party.
 // 1.14d mac: 00244c1f
 BOOL __fastcall Q34_PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;

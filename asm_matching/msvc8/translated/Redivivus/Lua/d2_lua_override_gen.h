@@ -35,6 +35,7 @@ enum D2LuaOvRefusal {
     D2LUA_OV_NO_ENTRY = 6,       // its entry has no patch area (found at run time)
     D2LUA_OV_TOO_MANY = 7,       // more parameters than a frame holds
     D2LUA_OV_ABSENT = 8,         // compiled out on this target (an #if around it): no entry at all
+    D2LUA_OV_SPECIAL = 9,        // a constructor or destructor: several copies, inlined; no one entry
 };
 
 enum { D2LUA_OV_CDECL = 0, D2LUA_OV_STDCALL = 1, D2LUA_OV_FASTCALL = 2, D2LUA_OV_THISCALL = 3 };
@@ -459,6 +460,51 @@ inline void* EntryOfBytes(const void* p, size_t n, bool bMember) {
     return bVirtual ? nullptr : reinterpret_cast<void*>(r.nPtr);
 }
 
+// A member of a polymorphic class, virtual or not, from its pointer and the vtable of a class
+// derived from its class (the generated table's probe, whose primary vtable starts with its base's
+// slots): a virtual member's pointer holds its slot's offset from the vtable's address point, two
+// pointers (offset to top, type info) past the vtable's start. A member reached through a this
+// adjustment (a base other than the primary one) has no entry here: null.
+inline void* EntryOfVirtual(const void* p, size_t n, const void* const* pVtable) {
+    struct Rep {
+        uintptr_t nPtr;
+        intptr_t nAdj;
+    } r = { 0, 0 };
+    memcpy(&r, p, n < sizeof(r) ? n : sizeof(r));
+#if defined(__aarch64__) || defined(__arm__)
+    bool bVirtual = (r.nAdj & 1) != 0;
+    intptr_t nAdj = r.nAdj >> 1;
+    uintptr_t nOffset = r.nPtr;
+#else
+    bool bVirtual = (r.nPtr & 1) != 0;
+    intptr_t nAdj = r.nAdj;
+    uintptr_t nOffset = r.nPtr - 1;
+#endif
+    if (!bVirtual) {
+        return reinterpret_cast<void*>(r.nPtr);
+    }
+    if (nAdj != 0) {
+        return nullptr;
+    }
+    return const_cast<void*>(pVtable[2 + nOffset / sizeof(void*)]);
+}
+
+// The entry of a member from its pointer: through the probe's vtable when there is one.
+inline void* EntryOfMember(const void* p, size_t n, const void* const* pVtable) {
+    return pVtable ? EntryOfVirtual(p, n, pVtable) : EntryOfBytes(p, n, true);
+}
+
+// The class a member function pointer's type is of (the probe's base).
+template <class P>
+struct ClassOfPmf;
+template <class C, class T>
+struct ClassOfPmf<T C::*> {
+    typedef C type;
+};
+template <class P>
+using ClassOf = typename ClassOfPmf<typename std::remove_cv<P>::type>::type;
+
+// VT: the probe's vtable for a member of a polymorphic class (D2LUA_OV_V), else null.
 #define D2LUA_OV_MSIG(PCC, CC, CONV, CONST)                                                                    \
     template <class C, class R, class... A>                                                                    \
     struct Sig<R (PCC C::*)(A...) CONST> {                                                                     \
@@ -466,7 +512,7 @@ inline void* EntryOfBytes(const void* p, size_t n, bool bMember) {
         typedef R (PCC C::*Pmf)(A...) CONST;                                                                   \
         static constexpr int kConv = CONV;                                                                     \
         static constexpr const char* Kinds() { return D2LuaOv::Kinds<R, CONST C*, A...>::s; }                 \
-        template <Pmf F, int ID>                                                                               \
+        template <Pmf F, int ID, const void* const* VT = nullptr>                                              \
         static R CC Thunk(CONST C* self, A... a) {                                                             \
             D2LuaOvFrame f;                                                                                    \
             if (D2LuaOv_Begin(&f, ID)) {                                                                       \
@@ -482,12 +528,12 @@ inline void* EntryOfBytes(const void* p, size_t n, bool bMember) {
                 }                                                                                              \
             }                                                                                                  \
             Pmf pmf = F;                                                                                       \
-            return reinterpret_cast<Fn>(Skip(EntryOfBytes(&pmf, sizeof(pmf), true)))(self, a...);              \
+            return reinterpret_cast<Fn>(Skip(EntryOfMember(&pmf, sizeof(pmf), VT)))(self, a...);               \
         }                                                                                                      \
-        template <Pmf F, int ID>                                                                               \
+        template <Pmf F, int ID, const void* const* VT = nullptr>                                              \
         static int Call(lua_State* L) {                                                                        \
             Pmf pmf = F;                                                                                       \
-            return CallOriginal<Fn, R, CONST C*, A...>(L, ID, reinterpret_cast<Fn>(Skip(EntryOfBytes(&pmf, sizeof(pmf), true))), \
+            return CallOriginal<Fn, R, CONST C*, A...>(L, ID, reinterpret_cast<Fn>(Skip(EntryOfMember(&pmf, sizeof(pmf), VT))), \
                                                        std::index_sequence_for<CONST C*, A...>{});             \
         }                                                                                                      \
     };
@@ -521,6 +567,17 @@ inline void* Address(F f) {
       D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, ID>)),   \
       &D2LUA_OV_SIGOF(FN)::template Call<FN, ID>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
       ID }
+// A member of a polymorphic class: its entry found through VT, the vtable of the table's probe.
+#define D2LUA_OV_V(ID, PATH, FN, VT, SIDE, KINDS, POINTEES)                                                            \
+    { PATH, D2LuaOv::EntryOfVirtual(&FN, sizeof(FN), VT),                                                              \
+      D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, ID, VT>)), \
+      &D2LUA_OV_SIGOF(FN)::template Call<FN, ID, VT>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
+      ID }
+// The assembler's name of a symbol of the given (mangled) name: with the target's prefix ("_" on
+// Mach-O and 32-bit Windows).
+#define D2LUA_OV_STR2(X) #X
+#define D2LUA_OV_STR(X) D2LUA_OV_STR2(X)
+#define D2LUA_OV_SYMBOL(NAME) D2LUA_OV_STR(__USER_LABEL_PREFIX__) NAME
 #define D2LUA_OV_CHECK(PATH, FN, KINDS)                                          \
     static_assert(D2LuaOv::StrEq(D2LUA_OV_SIGOF(FN)::Kinds(), KINDS),            \
                   "the override table and the declaration of " PATH " disagree on its kinds")

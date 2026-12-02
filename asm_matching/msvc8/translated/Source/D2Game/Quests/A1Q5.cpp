@@ -191,7 +191,7 @@ void __fastcall Q05_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
     handle_town_npc_talk:
     if ((nNpcClassNo == 0x9a || nNpcClassNo == 0x96 || nNpcClassNo == 0x109 || nNpcClassNo == 0x9b || nNpcClassNo == 0x94 || nNpcClassNo == 0x93) && (nMsgId == 0x90 || nMsgId == 0x8c || nMsgId == 0x91 || nMsgId == 0x8d || nMsgId == 0x8f || nMsgId == 0x8e)) {
-      D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+      D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
       bResult = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
       if (bResult && pQuestSpecific->bQuestCompleted) {
         pQuestSpecific->bQuestCompleted = false;
@@ -286,7 +286,7 @@ void __fastcall Q05_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
     if (bCompleted == 1 && !bJustCompleted) {
@@ -560,7 +560,7 @@ void __fastcall Q05_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
     if (pQuestData->nStateFlag == 2) {
-      if (D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Completed) != 1) {
+      if (D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Completed) != 1) {
         QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x28d);
       }
     } else if (pQuestData->nStateFlag == 5 && pQuestData->bIsNotIntroduction) {
@@ -684,7 +684,7 @@ void __fastcall Q05_SetPartyMemberRewardStates(::SGAMEDATA * pGame, D2UnitStrc *
 
 // 1.14d mac: 00220bff
 BOOL __fastcall Q05_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;

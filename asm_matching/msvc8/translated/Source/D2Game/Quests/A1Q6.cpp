@@ -345,7 +345,7 @@ void __fastcall Q06_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1) {
       return;
     }
@@ -439,7 +439,7 @@ BOOL __fastcall Q06_OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 0021f36f
 void __fastcall Q06_RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     int nPlayerGUID;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -499,7 +499,7 @@ BOOL __fastcall Q06_SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pU
 // A1Q6 per-player callback: if this player's record has JustCompleted set and they are in a party, runs Q06_RegisterActIPlayerForCompletion over every party member to propagate quest credit/reward across the party. Read-only on quest state (gate); writes happen in the per-member callback.
 // 1.14d mac: 002207df
 BOOL __fastcall Q06_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;
@@ -587,14 +587,14 @@ void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       BOOL bQuestState;
       if (pQuestArgs->pPlayer) {
         pGame = pQuestData->pGame;
-        D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+        D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
         bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
         if (!bQuestState) {
           pGame2 = pQuestData->pGame;
-          bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame2, pQuestArgs->pPlayer), QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
+          bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame2, pQuestArgs->pPlayer), QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
           if (!bQuestState) {
             pGame2 = pQuestData->pGame;
-            Q06_SetQuestCompletedAndReward(GetQuestBitBufferInline(pGame2, pQuestArgs->pPlayer), pQuestData->pGame, pQuestArgs->pPlayer);
+            Q06_SetQuestCompletedAndReward(GetQuestBitBuffer(pGame2, pQuestArgs->pPlayer), pQuestData->pGame, pQuestArgs->pPlayer);
             iQ37DropCount = 2;
             do {
               pQuestSeed = GetQuestControlSeed(pQuestData->pGame);
