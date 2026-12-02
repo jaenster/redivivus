@@ -770,80 +770,72 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 // nLineNumber "<Inspector.LineNumber>%u", ppszAttachPaths/nAttachPathCount the attachment loop, and
 // bSilentFlag sets bit 0 of the D2BlizzardErrorArgument flags.
 // @gap The pfnBlizzardError funcdef calls the EDX slot szTitle; this body never reads it, and the
-// caller puts the reason there, so the local name follows the caller. Return type is void because
-// the slot is void - EAX at the epilogue is left over from FILETOOLS_SafeCloseFile.
-void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
+// caller puts the reason there, so the local name follows the caller. It returns bool although the
+// slot is void: AL holds ErrorReportingLaunch's result across the decrement (mov bl,al / mov al,bl),
+// and both early exits return false (xor al,al).
+bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
     // Static local variables (originally global data)
     static int32_t lpAddend_007076bc = -0x1; D2_STATIC_GUARD(lpAddend_007076bc, "Fog::Src::ErrorManager::CRASH_FillupCrashTxt::lpAddend_007076bc");
 
-    int8_t iVar1;
-    DWORD dwThreadId;
-    char (*pAttachment)[1024];
-    D2BlizzardErrorArgument errorArg;
     ::Report crashFile;
-    char** ppszAttachEnd;
-    uint32_t nAttachIndex;
     LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076bc);
-    if (!nRecursionGuard) {
-      g_dwErrorState = 1;
-      iVar1 = crashFile.Open("Crash.txt");
-      if (iVar1 != '\0') {
-        WriteCrashReportProcessInfo(&crashFile);
-        crashFile.Printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
-        if (nLineNumber > 0) {
-          crashFile.Printf("<Inspector.LineNumber>%u\n", nLineNumber);
-        }
+    if (nRecursionGuard != 0) {
+      g_dwErrorState = 0;
+      InterlockedDecrement((LONG*)&lpAddend_007076bc);
+      return false;
+    }
 
-        crashFile.Printf("<Inspector.Assertion:>\n");
-        dwThreadId = GetCurrentThreadId();
-        Debug::CRASH_DumpThreadContext(dwThreadId, nullptr, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\x01', 4);
-        crashFile.Printf("<:Inspector.Assertion>\n");
-        crashFile.Printf("Registers:\n");
-        File::CRASH_DumpRegisters(dwThreadId, FILETOOLS_WriteOneStringToFile, &crashFile);
-        crashFile.Printf("Threads:\n");
-        File::CRASH_EnumerateThreads(FILETOOLS_WriteOneStringToFile, &crashFile, dwThreadId);
-        ppszAttachEnd = ppszAttachPaths + nAttachPathCount;
-        for (; ppszAttachPaths != ppszAttachEnd; ppszAttachPaths++) {
-          crashFile.AddAttachment(*ppszAttachPaths, '\x01');
-        }
+    g_dwErrorState = 1;
+    if (!crashFile.Open("Crash.txt")) {
+      g_dwErrorState = 0;
+      InterlockedDecrement((LONG*)&lpAddend_007076bc);
+      return false;
+    }
 
-        crashFile.Close();
-        memset(&errorArg, 0, sizeof(errorArg));
-        errorArg.szProduct = szProduct;
-        if (bSilentFlag) {
-          *(uint32_t*)&errorArg.nFlags |= 1;
-        }
+    WriteCrashReportProcessInfo(&crashFile);
+    crashFile.Printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
+    if (nLineNumber > 0) {
+      crashFile.Printf("<Inspector.LineNumber>%u\n", nLineNumber);
+    }
 
-        nAttachIndex = 0;
-        if (crashFile.nAttachmentCount > 0) {
-          pAttachment = crashFile.aszAttachmentPaths;
-          do {
-            if (nAttachIndex < 0x10) {
-              errorArg.szAttachment[nAttachIndex] = *pAttachment;
-              errorArg.nAttachmentCount++;
-            }
+    crashFile.Printf("<Inspector.Assertion:>\n");
+    DWORD dwThreadId = GetCurrentThreadId();
+    Debug::CRASH_DumpThreadContext(dwThreadId, nullptr, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\x01', 4);
+    crashFile.Printf("<:Inspector.Assertion>\n");
+    crashFile.Printf("Registers:\n");
+    File::CRASH_DumpRegisters(dwThreadId, FILETOOLS_WriteOneStringToFile, &crashFile);
+    crashFile.Printf("Threads:\n");
+    File::CRASH_EnumerateThreads(FILETOOLS_WriteOneStringToFile, &crashFile, dwThreadId);
+    char** ppszAttachEnd = ppszAttachPaths + nAttachPathCount;
+    for (char** ppszAttach = ppszAttachPaths; ppszAttach != ppszAttachEnd; ++ppszAttach) {
+      crashFile.AddAttachment(*ppszAttach, '\x01');
+    }
+    crashFile.Close();
 
-            nAttachIndex++;
-            pAttachment++;
-          } while ((int)nAttachIndex < crashFile.nAttachmentCount);
-        }
-
-        _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
-        /* LONG * lpAddend for InterlockedDecrement */ g_dwErrorState = 0;
-        InterlockedDecrement((LONG*)&lpAddend_007076bc);
-        return;
+    D2BlizzardErrorArgument errorArg;
+    memset(&errorArg, 0, sizeof(errorArg));
+    errorArg.szProduct = szProduct;
+    if (bSilentFlag) {
+      *(uint32_t*)&errorArg.nFlags |= 1;
+    }
+    for (int i = 0; i < crashFile.nAttachmentCount; ++i) {
+      if (i < _countof(errorArg.szAttachment)) {
+        errorArg.szAttachment[i] = crashFile.aszAttachmentPaths[i];
+        errorArg.nAttachmentCount++;
       }
     }
 
-    /* LONG * lpAddend for InterlockedDecrement */ g_dwErrorState = 0;
+    bool bLaunched = _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+    g_dwErrorState = 0;
     InterlockedDecrement((LONG*)&lpAddend_007076bc);
+    return bLaunched;
 }
 #endif
 
 #if !defined(_WIN32) && D2_MAC_CARBON
 // 1.14d mac: 002eea97
 // Same job as the Windows body; the crash writers are crashy's CRASHY_* entry points and there is no exception frame.
-void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
+bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
     static int32_t lpAddend_003cec94 = -0x1; D2_STATIC_GUARD(lpAddend_003cec94, "Fog::Src::ErrorManager::CRASH_FillupCrashTxt::lpAddend_003cec94");
 
     D2BlizzardErrorArgument errorArg;
@@ -887,9 +879,10 @@ void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
           } while ((int)nAttachIndex < crashFile.nAttachmentCount);
         }
 
-        _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+        bool bLaunched = _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
         g_dwErrorState = 0;
         InterlockedDecrement((LONG*)&lpAddend_003cec94);
+        return bLaunched;
       } else {
         g_dwErrorState = 0;
         InterlockedDecrement((LONG*)&lpAddend_003cec94);
@@ -899,6 +892,7 @@ void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
       InterlockedDecrement((LONG*)&lpAddend_003cec94);
     }
 
+    return false;
 }
 #endif
 
@@ -912,12 +906,13 @@ static void CRASH_WriteBacktraceLine(void * pReport, const char * szLine) {
     ((::Report*)pReport)->Printf("%s\n", szLine);
 }
 
-void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
+bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
     static int32_t nReportsInProgress = -0x1; D2_STATIC_GUARD(nReportsInProgress, "Fog::Src::ErrorManager::CRASH_FillupCrashTxt::nReportsInProgress");
 
     (void)szReason;
     (void)bSilentFlag;
     ::Report crashFile;
+    bool bWritten = false;
     if (InterlockedIncrement((LONG*)&nReportsInProgress) == 0) {
       g_dwErrorState = 1;
       if (crashFile.Open((char*)"Crash.txt")) {
@@ -937,11 +932,13 @@ void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
         crashFile.Close();
         LogManager::LOGFILE_WriteStringToFile((char*)"[CRASH] report written to %s", crashFile.szFilePath);
         fprintf(stderr, "Diablo II: crash report written to %s\n", crashFile.szFilePath);
+        bWritten = true;
       }
     }
 
     g_dwErrorState = 0;
     InterlockedDecrement((LONG*)&nReportsInProgress);
+    return bWritten;
 }
 #endif
 
@@ -5248,7 +5245,7 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
 
       atexit(EXIT_AtExit);
       Debug::DEBUG_LoadStackCrawlDbgHelp();
-      Storm::Source::SErr::SErrSetBlizzardErrorFunction(CRASH_FillupCrashTxt);
+      Storm::Source::SErr::SErrSetBlizzardErrorFunction((pfnBlizzardError)CRASH_FillupCrashTxt);
     }
 }
 #endif
