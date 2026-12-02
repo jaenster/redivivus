@@ -4745,74 +4745,53 @@ void __stdcall SFileReadFileEx(D2MPQFileStrc * pMPQFile, void * pOutputBuffer, u
 // @sourcefile .\SOURCE\SFILE.CPP
 // Reads the archive's (attributes) file for SFILE_s_OpenArchive.
 // Name from the PowerPC 1.13c Storm traceback table (static ReadAdditionalAttributes @10020670).
-int __thiscall SFILE_ReadAdditionalAttributes(D2ArchiveStrc * pArchive, D2MPQBlockEntryStrc * pAttributesBuffer, int nNumEntries) {
-    uint32_t* pAttrData;
-    uint32_t* pSrcAttr;
-    uint32_t* puVar1;
-    FILETIME* pFVar2;
-    uint8_t* pDstEntry;
-    DWORD nExpectedSize;
+static int __stdcall SFILE_ReadAdditionalAttributes(D2ArchiveStrc * pArchive, D2MPQBlockEntryStrc * pBlockTable, uint32_t nNumEntries) {
+    int bResult = 0;
     D2MPQFileStrc* pMpqFile;
-    uint32_t nAttrFlags;
-    int nResult = 0;
-    int bResult = SFileOpenFileEx(pArchive, "(attributes)", 0, (void**)&pMpqFile);
-    if (bResult) {
-      DWORD nAttrFileSize;
-      nAttrFileSize = SFileGetFileSize(pMpqFile, (LPDWORD)0x0);
-      pAttrData = (uint32_t*)SMem::SMemAlloc(nAttrFileSize, ".\\SOURCE\\SFILE.CPP", 0x583, 0);
-      bResult = SFileReadFile(pMpqFile, pAttrData, nAttrFileSize, nullptr, (LPOVERLAPPED)0x0);
-      if (bResult) {
-        nExpectedSize = 8;
-        if (7 < nAttrFileSize) {
-          nAttrFlags = pAttrData[1];
-          pSrcAttr = pAttrData + 2;
+    if (SFileOpenFileEx(pArchive, "(attributes)", 0, (void**)&pMpqFile)) {
+      DWORD nAttrFileSize = SFileGetFileSize(pMpqFile, nullptr);
+      uint8_t* pAttrData = (uint8_t*)SMem::SMemAlloc(nAttrFileSize, ".\\SOURCE\\SFILE.CPP", 0x583, 0);
+      if (SFileReadFile(pMpqFile, pAttrData, nAttrFileSize, nullptr, nullptr)) {
+        // A version dword, the flags of the tables present, then one table per flag with an entry per block.
+        uint32_t nExpectedSize = 8;
+        if (nAttrFileSize >= nExpectedSize) {
+          uint32_t nAttrFlags = ((uint32_t*)pAttrData)[1];
+          uint8_t* pCursor = pAttrData + 8;
+          uint32_t bHasCrc = nAttrFlags & 1;
           if (nAttrFlags & 1) {
-            nExpectedSize = nNumEntries * 4 + 8;
+            nExpectedSize += nNumEntries * sizeof(uint32_t);
           }
-          if (nAttrFlags & 2) {
-            nExpectedSize += nNumEntries * 8;
+          uint32_t bHasFileTime = nAttrFlags & 2;
+          if (bHasFileTime) {
+            nExpectedSize += nNumEntries * sizeof(FILETIME);
           }
-          if (nAttrFlags & 4) {
-            nExpectedSize += nNumEntries * 0x10;
+          uint32_t bHasMd5 = nAttrFlags & 4;
+          if (bHasMd5) {
+            nExpectedSize += nNumEntries * sizeof(pBlockTable->abMD5);
           }
           if (nAttrFileSize == nExpectedSize) {
-            if (nAttrFlags & 1 && (uint32_t)nNumEntries > 0) {
-              puVar1 = &pAttributesBuffer->dwCRC32;
-              nResult = nNumEntries;
-              do {
-                *puVar1 = *pSrcAttr;
-                puVar1 += 0xb;
-                pSrcAttr++;
-                nResult--;
-              } while (nResult);
+            if (bHasCrc) {
+              for (uint32_t nBlock = 0; nBlock < nNumEntries; ++nBlock, pCursor += sizeof(uint32_t)) {
+                pBlockTable[nBlock].dwCRC32 = *(uint32_t*)pCursor;
+              }
             }
-            if (nAttrFlags & 2 && (uint32_t)nNumEntries > 0) {
-              pFVar2 = &pAttributesBuffer->ftFileTime;
-              nResult = nNumEntries;
-              do {
-                pFVar2->dwLowDateTime = *pSrcAttr;
-                pFVar2->dwHighDateTime = pSrcAttr[1];
-                pFVar2 = (FILETIME*)((uint8_t*)pFVar2 + sizeof(D2MPQBlockEntryStrc));
-                pSrcAttr += 2;
-                nResult--;
-              } while (nResult);
+            if (bHasFileTime) {
+              for (uint32_t nBlock = 0; nBlock < nNumEntries; ++nBlock, pCursor += sizeof(FILETIME)) {
+                pBlockTable[nBlock].ftFileTime = *(FILETIME*)pCursor;
+              }
             }
-            if (nAttrFlags & 4 && (uint32_t)nNumEntries > 0) {
-              pDstEntry = pAttributesBuffer->abMD5 + 8;
-              do {
-                ((uint32_t*)(pDstEntry - 8))[0] = *pSrcAttr;
-                ((uint32_t*)(pDstEntry - 8))[1] = pSrcAttr[1];
-                ((uint32_t*)(pDstEntry - 8))[2] = pSrcAttr[2];
-                ((uint32_t*)(pDstEntry - 8))[3] = pSrcAttr[3];
-                pDstEntry += sizeof(D2MPQBlockEntryStrc);
-                pSrcAttr += 4;
-                nNumEntries--;
-              } while (nNumEntries);
+            if (bHasMd5) {
+              for (uint32_t nBlock = 0; nBlock < nNumEntries; ++nBlock, pCursor += sizeof(pBlockTable->abMD5)) {
+                uint32_t* pDigest = (uint32_t*)pBlockTable[nBlock].abMD5;
+                const uint32_t* pSource = (const uint32_t*)pCursor;
+                pDigest[0] = pSource[0];
+                pDigest[1] = pSource[1];
+                pDigest[2] = pSource[2];
+                pDigest[3] = pSource[3];
+              }
             }
 
-            nResult = 1;
-          } else {
-            nResult = 0;
+            bResult = 1;
           }
         }
       }
@@ -4823,7 +4802,7 @@ int __thiscall SFILE_ReadAdditionalAttributes(D2ArchiveStrc * pArchive, D2MPQBlo
       SFileCloseFile(pMpqFile);
     }
 
-    return nResult;
+    return bResult;
 }
 
 // @blizzard FindChunk (SFILE.CPP)
