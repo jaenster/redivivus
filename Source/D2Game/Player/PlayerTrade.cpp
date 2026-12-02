@@ -2429,64 +2429,67 @@ void __fastcall PLRTRADE_AddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 002128ef
 void __fastcall PLRTRADE_ProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitDataPlayerStrc * pPlayerData1, D2UnitDataPlayerStrc * pPlayerData2) {
-    DWORD dwTick;
-    D2ClientStrc* pClient;
-    eD2UnitType eInteractType;
-    D2UnitDataPlayerStrc* pPartnerData;
-    D2UnitStrc* pPartnerUnit;
-    uint32_t nTradeCopy;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    eD2TradeState nTradeState = pPlayerData->dwTradeState;
-    if (nTradeState <= TRADESTATE_PLAYER_ACCEPTED) {
+    if (pPlayerData->dwTradeState <= TRADESTATE_PLAYER_ACCEPTED) {
       return;
     }
-    if (nTradeState == TRADESTATE_LOCK_BEGIN) {
-      pPlayerData->dwTradeState = 8;
-      GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
-      return;
-    }
-    if (nTradeState == TRADESTATE_LOCK2_BEGIN) {
-      pPlayerData->dwTradeState = 0xf;
+
+    if (pPlayerData->dwTradeState == TRADESTATE_LOCK_BEGIN) {
+      pPlayerData->dwTradeState = TRADESTATE_LOCK_SETTLE;
       GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
 
-    D2TradeRecordStrc* pTradeCopy = pPlayerData->pTradeCopyInventory;
-    if (nTradeState == TRADESTATE_LOCK_SETTLE) {
-      if (pUnit) {
-        pUnit->eUnitFlagsEx &= -4194305;
-      }
-      if (pTradeCopy->dwAcceptLockEndTick) {
-        pPlayerData->dwTradeState = 0xb;
-        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 0x7d, 0, 0);
-        return;
-      }
-
-      pPlayerData->dwTradeState = 3;
+    if (pPlayerData->dwTradeState == TRADESTATE_LOCK2_BEGIN) {
+      pPlayerData->dwTradeState = TRADESTATE_LOCK2_SETTLE;
+      GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
-    if (nTradeState == TRADESTATE_LOCK2_SETTLE) {
+
+    D2TradeRecordStrc* pTradeRecord = pPlayerData->pTradeCopyInventory;
+    if (pPlayerData->dwTradeState == TRADESTATE_LOCK_SETTLE) {
       if (pUnit) {
-        pUnit->eUnitFlagsEx &= -4194305;
+        pUnit->eUnitFlagsEx &= ~0x400000;
       }
 
-      pPlayerData->dwTradeState = 0x10;
+      if (pTradeRecord->dwAcceptLockEndTick) {
+        pPlayerData->dwTradeState = TRADESTATE_LOCK_WAIT;
+        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 125, 0, 0);
+      } else {
+        pPlayerData->dwTradeState = TRADESTATE_ACTIVE;
+      }
+      return;
+    }
+
+    if (pPlayerData->dwTradeState == TRADESTATE_LOCK2_SETTLE) {
+      if (pUnit) {
+        pUnit->eUnitFlagsEx &= ~0x400000;
+      }
+
+      pPlayerData->dwTradeState = TRADESTATE_LOCK2_WAIT;
       GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 5, 0, 0);
       return;
     }
-    if (nTradeState == TRADESTATE_LOCK2_WAIT) {
-      BOOL bHasInteract;
-      bHasInteract = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&nTradeCopy);
-      if (bHasInteract && eInteractType == UNIT_PLAYER) {
-        pPartnerUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nTradeCopy);
-        if (pPartnerUnit) {
-          pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-          pPartnerData = D2Common::Units::GetPlayerData(pPartnerUnit);
-          if ((pPlayerData->dwTradeState == 2 || pPlayerData->dwTradeState == 1) && (pPartnerData->dwTradeState == 2 || pPartnerData->dwTradeState == 1) || (bHasInteract = UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) , !bHasInteract && (bHasInteract = UNIT::ITEM_HasPendingInventoryUpdates(pGame, pPartnerUnit) , !bHasInteract))) {
-            PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pPartnerUnit, pPlayerData, pPartnerData, 0xc);
-            dwTick = GetTickCount();
+
+    if (pPlayerData->dwTradeState == TRADESTATE_LOCK2_WAIT) {
+      eD2UnitType eInteractType;
+      uint32_t nInteractGUID;
+      if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &nInteractGUID) && eInteractType == UNIT_PLAYER) {
+        D2UnitStrc* pPartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nInteractGUID);
+        if (pPartner) {
+          D2UnitDataPlayerStrc* pUnitData = D2Common::Units::GetPlayerData(pUnit);
+          D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pPartner);
+          if ((pUnitData->dwTradeState == TRADESTATE_INIT_SIDE_B || pUnitData->dwTradeState == TRADESTATE_INIT_SIDE_A) && (pPartnerData->dwTradeState == TRADESTATE_INIT_SIDE_B || pPartnerData->dwTradeState == TRADESTATE_INIT_SIDE_A)) {
+            PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pPartner, pUnitData, pPartnerData, TRADESTATE_ABORT_BEGIN);
+            const DWORD dwTick = GetTickCount();
             pPartnerData->nAcceptTradeTick = dwTick;
-            pPlayerData->nAcceptTradeTick = dwTick;
+            pUnitData->nAcceptTradeTick = dwTick;
+            return;
+          } else if (!UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ITEM_HasPendingInventoryUpdates(pGame, pPartner)) {
+            PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pPartner, pUnitData, pPartnerData, TRADESTATE_ABORT_BEGIN);
+            const DWORD dwTick = GetTickCount();
+            pPartnerData->nAcceptTradeTick = dwTick;
+            pUnitData->nAcceptTradeTick = dwTick;
             return;
           }
         }
@@ -2496,52 +2499,47 @@ void __fastcall PLRTRADE_ProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    switch (nTradeState) {
+    switch (pPlayerData->dwTradeState) {
       case TRADESTATE_LOCK_WAIT:
-        dwTick = GetTickCount();
-      if ((uint32_t)pTradeCopy->dwAcceptLockEndTick >= dwTick) {
-        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 0x19, 0, 0);
+        if ((uint32_t)pTradeRecord->dwAcceptLockEndTick < GetTickCount()) {
+          pPlayerData->dwTradeState = TRADESTATE_ACTIVE;
+          if (pUnit) {
+            pUnit->eUnitFlagsEx &= ~0xc00000;
+          }
+
+          pTradeRecord->dwAcceptLockEndTick = 0;
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xe95), 0xf);
+          return;
+        }
+
+        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 25, 0, 0);
         return;
-      }
-
-      pPlayerData->dwTradeState = 3;
-      if (pUnit) {
-        pUnit->eUnitFlagsEx &= -12582913;
-      }
-
-      pTradeCopy->dwAcceptLockEndTick = 0;
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xe95);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xf);
-      return;
       case TRADESTATE_CANCEL_BEGIN:
-        pPlayerData->dwTradeState = 10;
-      GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
-      return;
+        pPlayerData->dwTradeState = TRADESTATE_CANCEL_DONE;
+        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
+        return;
       case TRADESTATE_REFRESH_BEGIN:
-        pPlayerData->dwTradeState = 6;
-      GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
-      return;
+        pPlayerData->dwTradeState = TRADESTATE_REFRESH_DONE;
+        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
+        return;
       case TRADESTATE_REFRESH_DONE:
-        pPlayerData->dwTradeState = 3;
-      break;
-      default:
+        pPlayerData->dwTradeState = TRADESTATE_ACTIVE;
+        if (pUnit) {
+          pUnit->eUnitFlagsEx &= ~0xc00000;
+        }
         return;
       case TRADESTATE_ABORT_BEGIN:
-        pPlayerData->dwTradeState = 0xd;
-      GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 4, 0, 0);
-      return;
+        pPlayerData->dwTradeState = TRADESTATE_ABORT_DONE;
+        GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 4, 0, 0);
+        return;
       case TRADESTATE_CANCEL_DONE:
-
       case TRADESTATE_ABORT_DONE:
-        pPlayerData->dwTradeState = 0;
-      break;
+        pPlayerData->dwTradeState = TRADESTATE_NONE;
+        if (pUnit) {
+          pUnit->eUnitFlagsEx &= ~0xc00000;
+        }
+        return;
     }
-
-    if (!pUnit) {
-      return;
-    }
-
-    pUnit->eUnitFlagsEx &= -12582913;
 }
 
 static void * keep_005673a0 = (0 ? (PLAYERTRADE_WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
