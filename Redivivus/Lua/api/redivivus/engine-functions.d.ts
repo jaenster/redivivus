@@ -1212,7 +1212,7 @@ export interface NS_D2Client_ClientModeInGame<T extends Tier> {
     readonly "Unreferenced_0044b780": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_0044bb70": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_0044bc10": EngineFunction<(this: void, param_1: number, param_2: P<T, "char"> | undefined) => number>;
-    readonly "fAPPMODE_client_ReturnAppMode": EngineFunction<(this: void, hModule: P<T, "HMODULE"> | undefined, D2IniData: P<T, "D2IniConfigStrc"> | undefined) => number>;
+    readonly "fAPPMODE_client_ReturnAppMode": EngineFunction<(this: void, hModule: P<T, "HMODULE"> | undefined, pIniData: P<T, "D2IniConfigStrc"> | undefined) => number>;
     readonly "fAPPMODE_client_ReturnAppMode_Caller": EngineFunction<(this: void, pD2IniConfig: P<T, "D2IniConfigStrc"> | undefined) => number>;
 }
 export interface NS_D2Client_ComCallback<T extends Tier> {
@@ -11323,7 +11323,7 @@ export interface NS_D2Game_Quests_QUESTS_A3Q4<T extends Tier> {
     readonly "Q21_Callback13_PlayerStartedGame": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Q21_Callback14_PlayerJoinedGame": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Q21_InitData": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined) => void>;
-    readonly "Q21_PartySetGoldenBirdState": EngineFunction<(this: void, pThis: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
+    readonly "Q21_PartySetGoldenBirdState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "Q21_PlayerNotifyCompleted": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArg: P<T, "void"> | undefined) => number>;
     readonly "Q21_PlayerSetGoldenBirdQuestState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArg: P<T, "void"> | undefined) => void>;
     readonly "Q21_SequenceFilter": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined) => boolean>;

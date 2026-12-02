@@ -63,10 +63,6 @@ bool __fastcall Q21_StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2U
 // nGoldenBirdState 0/1/2/4) into that member's QuestRecord via SetQuestState. Keeps the whole party's
 // log step in lockstep when one member advances (talked to Meshif / gave bird to Alkor).
 void __fastcall Q21_PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// Q21_PartySetGoldenBirdState (custom regs) -- broadcast the player's current Golden Bird sub-state to
-// every party member. Gets the player's party id (SUnit::GetPartyId); if in a party, runs
-// Q21_PlayerSetGoldenBirdQuestState over all members (ExecuteFunctionForEveryPartyMember). No-op solo.
-int __fastcall Q21_PartySetGoldenBirdState(struct D2UnitStrc * pThis, int, ::SGAMEDATA * pGame);
 // Q21_Callback_11 (__fastcall) -- MAIN Golden Bird NPC-dialog state machine (quest event 0xb).
 // Dispatches on (NPC id, dialog message id). Bails if quest already Completed. Transitions:
 //   Meshif(0xf5) msg 0x20f (give Jade): SetState Step0x02; advance flag->2; sync party; cache state=2.

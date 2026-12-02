@@ -321,12 +321,12 @@ void __fastcall Q21_PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, D2UnitStr
                          sync member to leader's step */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, pQuestData->pQuestSpecificData.pA3Q4->nGoldenBirdState);
 }
 
-// Q21_PartySetGoldenBirdState (custom regs) -- broadcast the player's current Golden Bird sub-state to
+// Q21_PartySetGoldenBirdState (file-static; the Mac passes pGame, pUnit, VC8 moves pUnit to ECX) -- broadcast the player's current Golden Bird sub-state to
 // every party member. Gets the player's party id (SUnit::GetPartyId); if in a party, runs
 // Q21_PlayerSetGoldenBirdQuestState over all members (ExecuteFunctionForEveryPartyMember). No-op solo.
 // 1.14d mac: 00234a13
-D2_INLINE int __thiscall Q21_PartySetGoldenBirdState(D2UnitStrc * pThis, ::SGAMEDATA * pGame) {
-    const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pThis);
+static D2_INLINE int __stdcall Q21_PartySetGoldenBirdState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
       UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q21_PlayerSetGoldenBirdQuestState, nullptr);
     }
@@ -371,7 +371,7 @@ void __fastcall Q21_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
         QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         pA3Q4Data->nGoldenBirdState = 2;
-        Q21_PartySetGoldenBirdState(pQuestArgs->pPlayer, pQuestArgs->pGame);
+        Q21_PartySetGoldenBirdState(pQuestArgs->pGame, pQuestArgs->pPlayer);
         return;
       } else if (nMsgId == 0x213) {
         /* SetQuestState Step0x04(4) -- Meshif (msg 0x213): player showed the Golden
@@ -379,7 +379,7 @@ void __fastcall Q21_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         pA3Q4Data->bAlchemistTradedBird = '\x01';
         QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         pA3Q4Data->nGoldenBirdState = 4;
-        Q21_PartySetGoldenBirdState(pQuestArgs->pPlayer, pQuestArgs->pGame);
+        Q21_PartySetGoldenBirdState(pQuestArgs->pGame, pQuestArgs->pPlayer);
         return;
       }
     } else if (nNPCNo == 0xfe) {
@@ -402,7 +402,7 @@ void __fastcall Q21_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
               pA3Q4Data->bRewardGivenToAlchemist = '\x01';
               pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q21_Callback02_NpcDeactivate;
               pA3Q4Data->nGoldenBirdState = 1;
-              Q21_PartySetGoldenBirdState(pQuestArgs->pPlayer, pQuestArgs->pGame);
+              Q21_PartySetGoldenBirdState(pQuestArgs->pGame, pQuestArgs->pPlayer);
               return;
             }
           }
