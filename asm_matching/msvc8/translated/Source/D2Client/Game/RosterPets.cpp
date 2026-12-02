@@ -133,12 +133,11 @@ void __fastcall AddRosterPet(int32_t nRosterGUID, int32_t nOwnerGUID, int32_t nS
 void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t nSkillID, int32_t nRosterType, D2RosterMercArg * pMercArg) {
     D2MercInitArgStrc sMercInit;
     D2RosterPetStrc* pRosterPet;
-    pRosterPet = RosterPets::pRosterPet;
     if (nSkillID == 7) {
       ROSTERPETS_RemoveRosterPetsBySkillID(nRosterGUID);
-      pRosterPet = RosterPets::pRosterPet;
     }
 
+    pRosterPet = RosterPets::pRosterPet;
     for (; pRosterPet && pRosterPet->nRosterGUID != nRosterGUID; pRosterPet = pRosterPet->pNext) {}
 
     AddRosterPet(nRosterGUID, nOwnerGUID, nSkillID, nRosterType);
