@@ -1342,7 +1342,7 @@ struct D2DynamicPathCoordsStrc {
     /* 0x00 */ short nOffsetX;
     /* 0x02 */ short nPosX;
     /* 0x04 */ short nOffsetY;
-    /* 0x06 */ short nPosY;
+    /* 0x06 */ uint16_t nPosY;
 };
 #endif // D2_DEFINED_D2DynamicPathCoordsStrc
 #ifndef D2_DEFINED_D2DynamicPathCoordsUnion

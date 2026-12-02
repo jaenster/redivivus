@@ -1445,7 +1445,7 @@ static BOOL __stdcall PATH_MoveUnitToPosition(D2RoomStrc * pRoom, D2PathPointStr
         Collision::RemoveCollision_Type(pPath->pRoom, tOldPos.nX, tOldPos.nY, pPath->nCollisionPattern, pPath->nCollisionFlag);
       }
     } else if (!tTargetPos.nX && !tTargetPos.nY) {
-      Collision::RemoveCollision_Width(pPath->pRoom, (uint16_t)pPath->Coords.tSubtile.nPosX, (uint16_t)pPath->Coords.tSubtile.nPosY, pPath->nUnitSize, pPath->nCollisionFlag);
+      Collision::RemoveCollision_Width(pPath->pRoom, (uint16_t)pPath->Coords.tSubtile.nPosX, pPath->Coords.tSubtile.nPosY, pPath->nUnitSize, pPath->nCollisionFlag);
       pPath->eCollisionFlag = 0;
     } else {
       tOldPos.nX = pPath->Coords.tSubtile.nPosX;
@@ -1558,7 +1558,7 @@ BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc
     }
 
     int eCollisionResult2;
-    eCollisionResult2 = Collision::UpdateGetCollision_Type(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosY, pRoom, nTargetX, nTargetY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, pDynamicPath->nMoveTestCollisionMask);
+    eCollisionResult2 = Collision::UpdateGetCollision_Type(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, pRoom, nTargetX, nTargetY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, pDynamicPath->nMoveTestCollisionMask);
     if (eCollisionResult2) {
       return 0;
     }
