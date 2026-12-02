@@ -898,97 +898,97 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     const int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pBarricadeUnit);
     if (nGroupIndex < 0 || pA5Q2Data->abBarricadeGroupComplete[nGroupIndex] == 1) {
       return;
-    }
+    } else {
+      POINT sPortalCoords;
+      sPortalCoords.x = pA5Q2Data->aBarricadePos[nGroupIndex].x + 12;
+      sPortalCoords.y = pA5Q2Data->aBarricadePos[nGroupIndex].y;
+      D2RoomStrc* pPortalRoom = D2Common::Units::UNITS_GetRoom(pBarricadeUnit);
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      bool bPrisonerFound = false;
+      if (!pRoom) {
+        return;
+      }
 
-    POINT sPortalCoords;
-    sPortalCoords.x = pA5Q2Data->aBarricadePos[nGroupIndex].x + 12;
-    sPortalCoords.y = pA5Q2Data->aBarricadePos[nGroupIndex].y;
-    D2RoomStrc* pPortalRoom = D2Common::Units::UNITS_GetRoom(pBarricadeUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    bool bPrisonerFound = false;
-    if (!pRoom) {
-      return;
-    }
+      D2RoomStrc** ppAdjacentRooms;
+      uint32_t nRoomCount;
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
+        D2UnitStrc* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
+        while (pPrisoner) {
+          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && pPrisoner->nClassId == 0x1b2 && pPrisoner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
+            break;
+          }
 
-    D2RoomStrc** ppAdjacentRooms;
-    uint32_t nRoomCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-    for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
-      D2UnitStrc* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
-      while (pPrisoner) {
-        if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && pPrisoner->nClassId == 0x1b2 && pPrisoner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
-          break;
+          pPrisoner = pPrisoner->pRoomNext;
         }
 
-        pPrisoner = pPrisoner->pRoomNext;
-      }
-
-      if (pPrisoner) {
-        pPortalRoom = D2Common::Units::UNITS_GetRoom(pPrisoner);
-        D2Common::Units::GetCoords(pPrisoner, &sPortalCoords);
-        sPortalCoords.x += 2;
-        bPrisonerFound = true;
-      }
-    }
-
-    if (!bPrisonerFound) {
-      return;
-    }
-
-    pA5Q2Data->abBarricadeGroupComplete[nGroupIndex] = 1;
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pPortalRoom, sPortalCoords.x, sPortalCoords.y);
-    D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
-    if (!pPortal) {
-      pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x - 2, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
-      if (!pPortal && pRoom) {
-        D2RoomStrc* pFreeRoom = pRoom;
-        FindSpawnableLocation(pRoom, &sPortalCoords, 2, 0x8000, &pFreeRoom, 0x11, 100);
-        if (pFreeRoom) {
-          pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pFreeRoom, 1, 1, 0);
-        } else {
-          pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+        if (pPrisoner) {
+          pPortalRoom = D2Common::Units::UNITS_GetRoom(pPrisoner);
+          D2Common::Units::GetCoords(pPrisoner, &sPortalCoords);
+          sPortalCoords.x += 2;
+          bPrisonerFound = true;
         }
       }
-    }
 
-    if (pPortal) {
-      pA5Q2Data->abBarricadePortalSpawned[nGroupIndex] = 1;
-      pA5Q2Data->anBarricadePortalGUID[nGroupIndex] = D2Common::Units::GetGUIDInline(pPortal);
-      GAME::Event::SetEvent(pQuestData->pGame, pPortal, 7, pQuestData->pGame->dwGameFrame + 25, 0, 0);
-      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pPortal), 0);
-    }
+      if (!bPrisonerFound) {
+        return;
+      }
 
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
-    if (pA5Q2Data->nTotalPrisonersToFree == pA5Q2Data->nPrisonersKilledByMonsters + pA5Q2Data->nPrisonersFreed && pA5Q2Data->abGroupAllFreed[0] && pA5Q2Data->abGroupAllFreed[1] && pA5Q2Data->abGroupAllFreed[2]) {
-      if (pA5Q2Data->nPrisonersFreed > 11) {
-        pQuestData->nQuestPacketFlags = 0;
-        QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
-        if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Completed) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits)) {
-          D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
-          D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits);
-          if (pA5Q2Data->nPrisonersFreed == 15) {
-            D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x05);
-          } else if (pA5Q2Data->nPrisonersFreed == 14) {
-            D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x06);
+      pA5Q2Data->abBarricadeGroupComplete[nGroupIndex] = 1;
+      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pPortalRoom, sPortalCoords.x, sPortalCoords.y);
+      D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+      if (!pPortal) {
+        pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x - 2, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+        if (!pPortal && pRoom) {
+          D2RoomStrc* pFreeRoom = pRoom;
+          FindSpawnableLocation(pRoom, &sPortalCoords, 2, 0x8000, &pFreeRoom, 0x11, 100);
+          if (pFreeRoom) {
+            pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pFreeRoom, 1, 1, 0);
           } else {
-            D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x07);
+            pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
           }
         }
+      }
 
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_PropagateCompleteToParty);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_PlayCompletionSound);
+      if (pPortal) {
+        pA5Q2Data->abBarricadePortalSpawned[nGroupIndex] = 1;
+        pA5Q2Data->anBarricadePortalGUID[nGroupIndex] = D2Common::Units::GetGUIDInline(pPortal);
+        GAME::Event::SetEvent(pQuestData->pGame, pPortal, 7, pQuestData->pGame->dwGameFrame + 25, 0, 0);
+        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pPortal), 0);
+      }
+
+      D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+      if (pA5Q2Data->nTotalPrisonersToFree == pA5Q2Data->nPrisonersKilledByMonsters + pA5Q2Data->nPrisonersFreed && pA5Q2Data->abGroupAllFreed[0] && pA5Q2Data->abGroupAllFreed[1] && pA5Q2Data->abGroupAllFreed[2]) {
+        if (pA5Q2Data->nPrisonersFreed > 11) {
+          pQuestData->nQuestPacketFlags = 0;
+          QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Completed) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits)) {
+            D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
+            D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits);
+            if (pA5Q2Data->nPrisonersFreed == 15) {
+              D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x05);
+            } else if (pA5Q2Data->nPrisonersFreed == 14) {
+              D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x06);
+            } else {
+              D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x07);
+            }
+          }
+
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_PropagateCompleteToParty);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_PlayCompletionSound);
+        } else {
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
+        }
       } else {
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
-      }
-    } else {
-      D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04);
-      if (pA5Q2Data->nPrisonersKilledByMonsters < 5) {
-        pQuestData->nQuestPacketFlags = 0x20;
-        QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
-      }
+        D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04);
+        if (pA5Q2Data->nPrisonersKilledByMonsters < 5) {
+          pQuestData->nQuestPacketFlags = 0x20;
+          QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+        }
 
-      pA5Q2Data->bQuestCompleted = 0;
+        pA5Q2Data->bQuestCompleted = 0;
+      }
     }
 }
 
