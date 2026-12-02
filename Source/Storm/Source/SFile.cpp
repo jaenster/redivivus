@@ -1006,7 +1006,7 @@ void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback pfnCallback, voi
     gpSFileOpenCallbackParam = pUserParam;
 }
 
-// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
+// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(0x57) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
 BOOL __stdcall SFileDdaInitialize(IDirectSound * lpDS) {
     D2_CHECKS_BEGIN;
     D2_CHECK(lpDS);
@@ -1386,7 +1386,7 @@ void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize) {
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetFilePointer". There is no "SFileSeekFile" on the 337-name list.
 // @wasnamed SFILE_SeekFile
-// @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
+// @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with 0x57. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
 // 1.14d mac: 000129bc
 DWORD __stdcall SFileSetFilePointer(D2MPQFileStrc * pMPQFile, int32_t nDistanceToMove, int * pnDistanceToMoveHigh, DWORD dwMoveMethod) {
     if (pnDistanceToMoveHigh && *pnDistanceToMoveHigh) {
@@ -1635,7 +1635,7 @@ int __fastcall Unreferenced_00416ab0(intptr_t param_1) {
 uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen) {
     D2_CHECKS_BEGIN;
     D2_CHECK(!((pMPQFile->pArchive->nSectorSize - 1) & nFileOffset));
-    D2_CHECKS_END(SErr::SErrSetLastError(ERROR_INVALID_PARAMETER), 0);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     if (!nReadLen) {
       return 0;
@@ -2505,7 +2505,7 @@ static int __stdcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, char * sz
               BOOL bValid = (pBlockEntry->dwFlags & 0x80000000) && (!(dwSearchFlags & 4) || !(pBlockEntry->dwFlags & 0x1ff00));
               if (!bValid) {
                 nResult = 0;
-                SErr::SErrSetLastError(ERROR_FILE_INVALID);
+                SErr::SErrSetLastError(0x3ee);
               } else {
                 if (ppArchiveOut) {
                   *ppArchiveOut = pSearchArchive;
@@ -2519,7 +2519,7 @@ static int __stdcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, char * sz
           }
         }
         if (!pCurArchive || (pCurArchive = (intptr_t)pCurArchive->pNext > 0 ? pCurArchive->pNext : nullptr) == nullptr) {
-          SErr::SErrSetLastError(ERROR_FILE_NOT_FOUND);
+          SErr::SErrSetLastError(2);
           break;
         }
       }
@@ -3676,7 +3676,7 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, v
 // dwFlags & 4 the caller gets the raw handle, otherwise a file record that wraps it. Returns 2 (opened
 // from disk) or 0. SFileOpenFileEx expands it inline: the original has no out-of-line copy.
 static D2_FORCEINLINE int SFILE_OpenDiskFile(char* szFileName, uint32_t dwFlags, void** phFile, char* szDiskPath) {
-    HANDLE hFile = CreateFileA(szDiskPath, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    HANDLE hFile = CreateFileA(szDiskPath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
     if (hFile != INVALID_HANDLE_VALUE) {
       if (dwFlags & 4) {
         *phFile = hFile;
@@ -3711,7 +3711,7 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     D2_CHECKS_ASSUME_(szFileName);
     D2_CHECK(*szFileName != '\0');
     D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(ERROR_INVALID_PARAMETER), 0);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     EnterCriticalSection(&lpCriticalSection_00779068);
     SFILE_Initialize();
@@ -3725,13 +3725,13 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
       if (nFound == 2) {
         nResult = SFILE_OpenDiskFile(szFileName, dwFlags, phFile, szDiskPath);
       } else if (dwFlags & 4) {
-        HANDLE hFile = CreateFileA(pArchiveFound->szArchivePath, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+        HANDLE hFile = CreateFileA(pArchiveFound->szArchivePath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
         nResult = hFile != INVALID_HANDLE_VALUE;
         *phFile = hFile;
         if (nResult) {
           SetFilePointer(hFile, pBlockEntry->dwFilePos, nullptr, FILE_BEGIN);
         } else {
-          SErr::SErrSetLastError(ERROR_FILE_NOT_FOUND);
+          SErr::SErrSetLastError(2);
         }
       } else {
         char* szBaseName = szFileName;
@@ -4537,7 +4537,7 @@ static void SFILE_SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
 }
 
-// Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by ASYNCDATA_Free to silently cancel pending I/O during cleanup.
+// Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by ASYNCDATA_Free to silently cancel pending I/O during cleanup.
 // 1.14d mac: 00012264
 void __stdcall SFILE_CancelAsyncRequestNoReturn(void * nAsyncHandle) {
     D2_CHECKS_BEGIN;
@@ -4546,7 +4546,7 @@ void __stdcall SFILE_CancelAsyncRequestNoReturn(void * nAsyncHandle) {
     SFILE_CancelRequest(nAsyncHandle, nullptr);
 }
 
-// Cancels async request and returns status. Validates handle (returns 0 + ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0) and returns its result (1=success, 0=failure).
+// Cancels async request and returns status. Validates handle (returns 0 + 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0) and returns its result (1=success, 0=failure).
 int __stdcall SFILE_CancelAsyncRequestWithStatus(void * nRequestHandle) {
     D2_CHECKS_BEGIN;
     D2_CHECK(nRequestHandle);
@@ -5222,7 +5222,7 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
       SFILE_CreateCdThread();
     } else if ((nFlags & 1) && !bAllowEmpty) {
       SFileCloseArchive(ppArchive);
-      SErr::SErrSetLastError(ERROR_INVALID_DRIVE);
+      SErr::SErrSetLastError(0xf);
       return 0;
     }
 
@@ -5369,7 +5369,7 @@ int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFi
     }
 
     SFileCloseFile(hFile);
-    SErr::SErrSetLastError(ERROR_FILE_INVALID);
+    SErr::SErrSetLastError(0x3ee);
     LeaveCriticalSection(&lpCriticalSection_00779068);
     return 0;
 }
