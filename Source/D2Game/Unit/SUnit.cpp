@@ -1499,15 +1499,9 @@ D2RoomStrc * __fastcall UNITS_GetTargetRoom(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0027b111
-uint16_t __fastcall GetPartyId(D2UnitStrc * pUnit) {
-    uint16_t nPartyId;
-    if (pUnit) {
-      ::SGAMEDATA* pGame;
-      pGame = pUnit->uSideData.pServerSide.pGame;
-      if (pGame && pUnit->eUnitType == UNIT_PLAYER) {
-        nPartyId = Party::GetPartyIdFromUnit(pGame, pUnit);
-        return nPartyId;
-      }
+D2_INLINE uint16_t __fastcall GetPartyId(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->uSideData.pServerSide.pGame && pUnit->eUnitType == UNIT_PLAYER) {
+      return Party::GetPartyIdFromUnit(pUnit->uSideData.pServerSide.pGame, pUnit);
     }
 
     return 0xffff;
@@ -1919,8 +1913,8 @@ BOOL __fastcall SKILL_CanUnitTargetAlly(::SGAMEDATA * pGameStrc, D2UnitStrc * pU
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetTypeInline(pOther) == UNIT_PLAYER) {
-      const uint32_t nPartyId = GetPartyIdInline(pUnit);
-      const uint32_t nOtherPartyId = GetPartyIdInline(pOther);
+      const uint32_t nPartyId = GetPartyId(pUnit);
+      const uint32_t nOtherPartyId = GetPartyId(pOther);
       return nPartyId == nOtherPartyId && nOtherPartyId != 0xffff;
     }
 

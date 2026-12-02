@@ -355,16 +355,12 @@ D2MapAIStrc * * __stdcall GetMonsterMapAi(D2UnitStrc * pMonster) {
 }
 
 // 1.14d mac: 001a1c58
-void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t nParam, BOOL bTransferBoss) {
-    D2AiGeneralStrc* pAiGeneral;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+D2_INLINE void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t nParam, BOOL bTransferBoss) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
-    if (pUnit->pUnitData.pUnitDataMonster) {
-      pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    } else {
-      pAiGeneral = 0;
-    }
+
+    D2AiGeneralStrc* pAiGeneral = GetAiGeneralFromUnitInline(pUnit);
     if (bTransferBoss) {
       Monster::AI::SetUnsetAiFlag(pAiGeneral, 2, 1);
     }
@@ -655,13 +651,13 @@ static void __stdcall AddMinionToAi(D2UnitStrc * pOwner, D2AiGeneralStrc * pTarg
     for (D2MonsterDataMinionList* pLeaderNode = pMinionList; pLeaderNode; pLeaderNode = pLeaderNode->pNext) {
       D2UnitStrc* pLeader = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pLeaderNode->nMinionGUID);
       if (pLeader) {
-        AssignMinionOwnerInline(pGame, pLeader, pLeaderNode->nMinionGUID, UNIT_MONSTER, 1, 1);
-        AssignMinionOwnerInline(pGame, pOwner, pLeaderNode->nMinionGUID, UNIT_MONSTER, 0, 0);
+        AssignMinionOwner(pGame, pLeader, pLeaderNode->nMinionGUID, UNIT_MONSTER, 1, 1);
+        AssignMinionOwner(pGame, pOwner, pLeaderNode->nMinionGUID, UNIT_MONSTER, 0, 0);
         AddMinionToList(pGame, pLeader, pOwner);
         do {
           D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionList->nMinionGUID);
           if (pMinion && pMinion != pLeader) {
-            AssignMinionOwnerInline(pGame, pMinion, pLeaderNode->nMinionGUID, UNIT_MONSTER, 0, 0);
+            AssignMinionOwner(pGame, pMinion, pLeaderNode->nMinionGUID, UNIT_MONSTER, 0, 0);
             AddMinionToList(pGame, pLeader, pMinion);
           }
 
@@ -677,7 +673,7 @@ static void __stdcall DetachMinionsFromAi(D2AiGeneralStrc * pAiGeneral) {
     D2MonsterDataMinionList* pMinionList = pAiGeneral->pMinionList;
     ::SGAMEDATA* pGame = pAiGeneral->pGame;
     while (pMinionList) {
-      AssignMinionOwnerInline(pGame, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionList->nMinionGUID), -1, UNIT_MONSTER, 0, 0);
+      AssignMinionOwner(pGame, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionList->nMinionGUID), -1, UNIT_MONSTER, 0, 0);
       pMinionList = pMinionList->pNext;
     }
 }

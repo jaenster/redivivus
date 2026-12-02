@@ -45,38 +45,6 @@ static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, ui
     *pHeight = pItemsTxt->bInvHeight;
 }
 
-// GetItemQuality (00627e70) as the game inlines it: ITEM_RollSocketCount 0062bcb0.
-static D2_FORCEINLINE eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eQuality;
-    }
-
-    return QUALITY_NORMAL;
-}
-
-// ITEM_GetItemsTxt_bHasInv as the game inlines it: ITEMS_CountContainerItems 0062a900, GetItemColor 0062c100.
-static inline int32_t ITEM_GetItemsTxt_bHasInvInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
-      return 0;
-    }
-
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pUnit));
-    if (pItemsTxt) {
-      return pItemsTxt->bHasInv;
-    }
-
-    return 0;
-}
-
-// ITEMS_WriteClampedValueToBitBuffer (0062af50) as the game inlines it at the call sites with a constant width.
-static D2_FORCEINLINE void ITEMS_WriteClampedValueToBitBufferInline(int32_t nBits, uint32_t nValue, D2BitBufferStrc * pBitBuffer) {
-    if (nBits != 32) {
-      nValue = min(max(nValue, 0), (1 << D2_SHIFT_COUNT(nBits)) - 1); // steer-ok: windef.h min/max macros
-    }
-
-    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nValue, nBits);
-}
-
 static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
@@ -93,50 +61,6 @@ static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemF
     }
 
     return 0;
-}
-
-static D2_FORCEINLINE uint8_t ITEM_GetItemData_nEarLevelInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->nEarLevel;
-    }
-
-    return 1;
-}
-
-// The item-data getters SerializeComplexItem (0062fff0) expands: ITEM_GetItemData_wItemVersion
-// (0062a670) with its three halts, ITEM_GetItemData_nItemLevel (006281e0) and
-// ITEM_GetItemData_bVariant (006283f0). The writer halts, so VC8 refuses a plain inline there;
-// these and the getters above that it expands are forced.
-static D2_FORCEINLINE uint16_t ITEM_GetItemData_wItemVersionInline(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
-      exit(-1);
-    }
-
-    if (pUnit->eUnitType != UNIT_ITEM) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
-      exit(-1);
-    }
-
-    if (!pUnit->pUnitData.pUnitDataItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
-      exit(-1);
-    }
-
-    return pUnit->pUnitData.pUnitDataItem->wItemVersion;
-}
-
-static D2_FORCEINLINE int32_t ITEM_GetItemData_nItemLevelInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-      if (pItemData->nItemLevel < 1) {
-        pItemData->nItemLevel = 1;
-      }
-
-      return pItemData->nItemLevel;
-    }
-
-    return 1;
 }
 
 static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
@@ -169,16 +93,6 @@ static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2Unit
 // The bit reader of the original's item code, a thin wrapper over Fog's.
 static inline uint32_t BITMANIP_ReadInline(D2BitBufferStrc * pBitBuffer, int32_t nBits) {
     return Fog::BitBuffer::ReadUnsigned(pBitBuffer, nBits);
-}
-
-static inline void ITEM_SetItemData_nItemLevelInline(D2UnitStrc * pUnit, int32_t nLevel) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      if (nLevel < 1) {
-        nLevel = 1;
-      }
-
-      pUnit->pUnitData.pUnitDataItem->nItemLevel = nLevel;
-    }
 }
 
 static inline void SetMagixPrefixInline(D2UnitStrc * pUnit, int32_t wMagicPrefix, int32_t nIndex) {

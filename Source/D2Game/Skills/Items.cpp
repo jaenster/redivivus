@@ -574,16 +574,12 @@ uint16_t __stdcall ITEMMOD_RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnable
 
 // Version dispatcher: wItemVersion 0 -> ITEMMOD_RollMagicAffixLegacy (uniform pick), otherwise ITEMMOD_RollMagicAffix (weighted pick).
 // 1.14d mac: 001c82f0
-int16_t __fastcall ITEMMOD_RollMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix) {
-    uint16_t uVar1;
-    uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (wItemVersion >= 1) {
-      uVar1 = ITEMMOD_RollMagicAffix(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix, 0);
-      return uVar1;
+D2_INLINE int16_t __fastcall ITEMMOD_RollMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix) {
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
+      return ITEMMOD_RollMagicAffix(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix, 0);
     }
 
-    uVar1 = ITEMMOD_RollMagicAffixLegacy(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix);
-    return uVar1;
+    return ITEMMOD_RollMagicAffixLegacy(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix);
 }
 
 // Version dispatcher: tail-calls ITEMMOD_RollMagicAffix (char*, "affix index+1") or ITEMMOD_RollMagicAffixLegacy (uint32_t, "affix index") as a bare statement, dropping the result both branches compute.
@@ -819,7 +815,7 @@ static BOOL __stdcall RollPrefixes(D2ItemGenContextStrc * pItemGenContext, D2Uni
       if (!bSuffix) {
         int nAttempts = 0;
         while (true) {
-          const uint16_t nPrefix = ITEMMOD_RollMagicAffixVersionedInline(pUnit, 1, 1, 0, 1, 0);
+          const uint16_t nPrefix = ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 0, 1, 0);
           if (nPrefix <= 0) {
             break;
           }
@@ -838,7 +834,7 @@ static BOOL __stdcall RollPrefixes(D2ItemGenContextStrc * pItemGenContext, D2Uni
       } else {
         int nAttempts = 0;
         while (true) {
-          const uint16_t nSuffix = ITEMMOD_RollMagicAffixVersionedInline(pUnit, 1, 1, 0, 0, 0);
+          const uint16_t nSuffix = ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 0, 0, 0);
           if (nSuffix <= 0) {
             break;
           }
@@ -927,7 +923,7 @@ BOOL __fastcall ITEMMOD_RollRareAffixes(D2UnitStrc * pUnit, D2ItemGenContextStrc
       if (!bSuffix) {
         int nAttempts = 0;
         while (true) {
-          const uint16_t nPrefix = ITEMMOD_RollMagicAffixVersionedInline(pUnit, 1, 1, 0, 1, pItemGenContext->nForcePrefix[nPrefixes]);
+          const uint16_t nPrefix = ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 0, 1, pItemGenContext->nForcePrefix[nPrefixes]);
 
           if (ITEMMOD_HasAffixOrAffixGroupInline(pUnit, nPrefix, 1)) {
             if (nAttempts++ > 250) {
@@ -943,7 +939,7 @@ BOOL __fastcall ITEMMOD_RollRareAffixes(D2UnitStrc * pUnit, D2ItemGenContextStrc
       } else {
         int nAttempts = 0;
         while (true) {
-          const uint16_t nSuffix = ITEMMOD_RollMagicAffixVersionedInline(pUnit, 1, 1, 0, 0, pItemGenContext->nForceSuffix[nSuffixes]);
+          const uint16_t nSuffix = ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 0, 0, pItemGenContext->nForceSuffix[nSuffixes]);
 
           if (ITEMMOD_HasAffixOrAffixGroupInline(pUnit, nSuffix, 0)) {
             if (nAttempts++ > 250) {
