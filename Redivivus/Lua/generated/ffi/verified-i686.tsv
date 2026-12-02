@@ -1778,7 +1778,7 @@ V	CreateItemIronGolemItem_Slotm10	fb9e3ef0425e6b90	ok
 V	D2Act5SpecialPresetStrc	180fe1b83c70082a	ok
 V	D2AdjacentUnitCheckArgStrc	47084bfd4d7d2c6b	ok
 V	D2AiAllyHealScanStrc	21c1e39de50a3a0d	ok
-V	D2AiBloodLordScanStrc	3893f48c3314976e	ok
+V	D2AiBloodLordScanStrc	c3907089de24c49e	ok
 V	D2AiClassCountScanStrc	5ba878a9960f285b	ok
 V	D2AiCmdArgumentsStrc	4937fcf0c35b0b3b	ok
 V	D2AiCorpseScanStrc	df57fb05bc6bbe96	ok
@@ -2428,7 +2428,7 @@ V	D2MissileRandCalcStrc	1fb422a830c42e89	ok
 V	D2MissileSrvCollideCtxStrc	fe60cc9bf7e83037	ok
 V	D2MissileSrvDoFuncData	1cca6d0af7a44780	ok
 V	D2MissileStreamStrc	fa31755a2f221e31	ok
-V	D2MissilesTxt	5a63ef49c8d49b22	ok
+V	D2MissilesTxt	dbd3db4092980c9e	ok
 V	D2ModeChangeStrc	a191d51d870101f7	ok
 V	D2MonAiTxt	89e302a3d6961dbf	ok
 V	D2MonCofComponentTableStrc	b7e05638de77e0b5	ok

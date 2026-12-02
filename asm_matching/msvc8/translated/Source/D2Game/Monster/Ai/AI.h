@@ -109,6 +109,7 @@ struct D2AiBloodLordScanStrc {
     /* 0x08 */ int32_t nMaxDistance;
     /* 0x0C */ int32_t nNearestDist;
     /* 0x10 */ int32_t nWoundedDist;
+    /* 0x14 */ int32_t nUnused14[5]; // not used by this callback; the caller reserves 40 bytes
 };
 
 #endif // D2_MODULE_D2Game
