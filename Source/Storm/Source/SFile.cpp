@@ -4555,21 +4555,6 @@ void __stdcall SFILE_SetRequestPriorityByBuffer(void * pReadBuffer, int nPriorit
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
 // 1.14d mac: 00012ac1
 int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, D2StormAsyncCompletionStrc * pCompletion) {
-    uint32_t nChunkBytes;
-    uint32_t nBytesAvail;
-    uint32_t nCursor;
-    uint32_t nActualBytesRead;
-    D2StormAsyncOpStrc* pAsyncRequest;
-    bool bChecksumMatch;
-    HANDLE hAsyncIOEvent;
-    int nChunkOffset;
-    uint32_t nChunkIndex;
-    uint32_t nThisChunkSize;
-    uint32_t nReadFilePos;
-    uint32_t nTotalReadSize;
-    uint32_t nChunkCount;
-    uint8_t* pTargetBuffer;
-    pTargetBuffer = (uint8_t*)pOutputBuffer;
     if (pBytesRead) {
       *pBytesRead = 0;
     }
@@ -4578,186 +4563,130 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
     D2_CHECK(pOutputBuffer);
     D2_CHECKS_ASSUME_(pOutputBuffer);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    int nReadResult;
-    nReadResult = SFILE_CheckFileHandle(pFileHandle, &pFileHandle);
-    uint32_t nSectorRemainder;
-    nSectorRemainder = nBytesToRead;
-    D2MPQFileStrc* pValidatedFile;
-    pValidatedFile = pFileHandle;
-    if (!nReadResult) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&lpCriticalSection_00779068);
+    D2MPQFileStrc* pFile;
+    if (!SFILE_CheckFileHandle(pFileHandle, &pFile)) {
+      LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
     if (!nBytesToRead) {
       if (lpOverlapped && lpOverlapped->hEvent) {
-        /* HANDLE hEvent for SetEvent */ SetEvent(lpOverlapped->hEvent);
+        SetEvent(lpOverlapped->hEvent);
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&lpCriticalSection_00779068);
       return 1;
     }
-    if (pFileHandle->hFile != (HANDLE)-1 && !lpOverlapped) {
-      nReadResult = SFILE_SyncReadFile(pTargetBuffer, nBytesToRead, pBytesRead, -1, pFileHandle);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-      return nReadResult;
+    if (pFile->hFile != INVALID_HANDLE_VALUE && !lpOverlapped) {
+      int nResult = SFILE_SyncReadFile(pOutputBuffer, nBytesToRead, pBytesRead, -1, pFile);
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return nResult;
     }
-    if (pFileHandle->pReadBuffer) {
-      nChunkCount = pFileHandle->nBytesRead;
-      if (nChunkCount >= pFileHandle->nBufferSize || lpOverlapped) {
-        goto read_from_archive;
-      }
 
-      nChunkBytes = pFileHandle->nBufferSize - nChunkCount;
-      if (nBytesToRead < nChunkBytes) {
-        nChunkBytes = nBytesToRead;
-      }
-
-      SMem::SMemCopy(pOutputBuffer, (void*)(nChunkCount + (char*)pFileHandle->pReadBuffer), nChunkBytes);
-      pValidatedFile->nFilePos += nChunkBytes;
-      pValidatedFile->nBytesRead += nChunkBytes;
-      pTargetBuffer = (uint8_t*)((char*)pOutputBuffer + nChunkBytes);
-      nBytesToRead = nSectorRemainder - nChunkBytes;
+    // Serve what the file's read-ahead buffer still holds.
+    if (pFile->pReadBuffer && pFile->nBytesRead < pFile->nBufferSize && !lpOverlapped) {
+      uint32_t nBuffered = D2_MIN(nBytesToRead, pFile->nBufferSize - pFile->nBytesRead);
+      SMem::SMemCopy(pOutputBuffer, (uint8_t*)pFile->pReadBuffer + pFile->nBytesRead, nBuffered);
+      pFile->nFilePos += nBuffered;
+      pFile->nBytesRead += nBuffered;
+      pOutputBuffer = (uint8_t*)pOutputBuffer + nBuffered;
+      nBytesToRead -= nBuffered;
       if (pBytesRead) {
-        *pBytesRead = nChunkBytes;
+        *pBytesRead = nBuffered;
+      }
+      if (!nBytesToRead) {
+        if (pFile->bChecksumEnabled && pFile->nChecksumState == 4 && pFile->dwComputedCRC != pFile->pBlockEntry->dwCRC32) {
+          SErr::SErrDisplayError(0x85100083, pFile->szFileName, -4, nullptr, 0, 1);
+        }
+
+        LeaveCriticalSection(&lpCriticalSection_00779068);
+        return 1;
+      }
+    }
+
+    // A short synchronous read fills the read-ahead buffer up to the sector end instead.
+    uint8_t* pTarget = (uint8_t*)pOutputBuffer;
+    uint32_t nReadSize = nBytesToRead;
+    if (!lpOverlapped) {
+      uint32_t nSectorLeft = D2_MIN(0x1000, pFile->pArchive->nSectorSize - (pFile->nFilePos & (pFile->pArchive->nSectorSize - 1)));
+      if (nBytesToRead < nSectorLeft) {
+        pTarget = (uint8_t*)pFile->pReadBuffer;
+        nReadSize = nSectorLeft;
+      }
+    }
+    if (!nReadSize) {
+      if (lpOverlapped && lpOverlapped->hEvent) {
+        SetEvent(lpOverlapped->hEvent);
       }
 
-      pOutputBuffer = (void*)pTargetBuffer;
-      if (nBytesToRead) {
-        goto read_from_archive;
-      }
-      if (!pValidatedFile->bChecksumEnabled || pValidatedFile->nChecksumState != 4) {
-        goto unlock_and_succeed;
-      }
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return 1;
+    }
 
-      bChecksumMatch = pValidatedFile->dwComputedCRC == pValidatedFile->pBlockEntry->dwCRC32;
+    uint32_t nReadPos = lpOverlapped ? lpOverlapped->Offset : pFile->nFilePos;
+    uint32_t nBytesAvail = 0;
+    uint32_t nChunkSize = gnSFileDataChunkSize;
+    if (pFile->hFile == INVALID_HANDLE_VALUE && !pFile->pArchive->nArchiveType) {
+      nBytesAvail = SFILE_InternalReadUnaligned(pFile, pTarget, nReadSize, nReadPos);
+      if (pFile->bChecksumEnabled && pFile->nChecksumState == 2 && pFile->nExpectedFileSize == pFile->pBlockEntry->dwFileSize) {
+        CrcBuffer(nullptr, 0, &pFile->dwComputedCRC, 4);
+        pFile->nChecksumState = 4;
+      }
+      if (lpOverlapped && lpOverlapped->hEvent) {
+        SetEvent(lpOverlapped->hEvent);
+      }
     } else {
-      uint32_t bIsLastChunk2;
-      read_from_archive:
-      nChunkCount = gnSFileDataChunkSize;
-      nTotalReadSize = nBytesToRead;
-      if (!lpOverlapped) {
-        nSectorRemainder = pValidatedFile->pArchive->nSectorSize;
-        if (nSectorRemainder - (nSectorRemainder - 1 & pValidatedFile->nFilePos) > 0x1000) {
-          nChunkBytes = 0x1000;
-        } else {
-          nSectorRemainder = pValidatedFile->pArchive->nSectorSize;
-          nChunkBytes = nSectorRemainder - (nSectorRemainder - 1 & pValidatedFile->nFilePos);
-        }
-
-        nTotalReadSize = nBytesToRead;
-        if (nBytesToRead < nChunkBytes) {
-          pTargetBuffer = (uint8_t*)pValidatedFile->pReadBuffer;
-          nTotalReadSize = nChunkBytes;
+      SFILE_CreateCdThread();
+      D2StormAsyncOpStrc* pRequest = nullptr;
+      HANDLE hEvent = lpOverlapped ? lpOverlapped->hEvent : CreateEventA(nullptr, TRUE, FALSE, nullptr);
+      uint32_t nChunkCount = (nReadSize + nChunkSize - 1) / nChunkSize;
+      for (uint32_t nChunk = 0; nChunk < nChunkCount; ++nChunk) {
+        int bLastChunk = nChunk == nChunkCount - 1;
+        uint32_t nChunkOffset = nChunk * nChunkSize;
+        uint32_t nThisChunk = D2_MIN(nChunkSize, nReadSize - nChunkOffset);
+        pRequest = SFILE_IssueRequest(pFile, nReadPos + nChunk * nChunkSize, pTarget + nChunkOffset, pTarget, nullptr, 0, nullptr, nThisChunk, 0x7fffffff, !lpOverlapped, bLastChunk ? hEvent : nullptr, (lpOverlapped || !bLastChunk) ? 1 : 0, bLastChunk, bLastChunk ? pCompletion : nullptr);
+        if (!bLastChunk) {
+          nBytesAvail += nThisChunk;
         }
       }
-      if (!nTotalReadSize) {
-        if (lpOverlapped && lpOverlapped->hEvent) {
-          /* HANDLE hEvent for SetEvent */ SetEvent(lpOverlapped->hEvent);
-        }
 
-        goto unlock_and_succeed;
-      }
+      LeaveCriticalSection(&lpCriticalSection_00779068);
       if (lpOverlapped) {
-        nReadFilePos = lpOverlapped->Offset;
-      } else {
-        nReadFilePos = pValidatedFile->nFilePos;
+        return 1;
       }
 
-      nCursor = 0;
-      if (pValidatedFile->hFile == (HANDLE)-1 && !pValidatedFile->pArchive->nArchiveType) {
-        nBytesAvail = SFILE_InternalReadUnaligned(pValidatedFile, pTargetBuffer, nTotalReadSize, nReadFilePos);
-        if (pValidatedFile->bChecksumEnabled && pValidatedFile->nChecksumState == 2 && pValidatedFile->nExpectedFileSize == pValidatedFile->pBlockEntry->dwFileSize) {
-          CrcBuffer(nullptr, 0, &pValidatedFile->dwComputedCRC, 4);
-          pValidatedFile->nChecksumState = 4;
-        }
-
-        if (lpOverlapped && lpOverlapped->hEvent) {
-          /* HANDLE hEvent for SetEvent */ SetEvent(lpOverlapped->hEvent);
-        }
-      } else {
-        SFILE_CreateCdThread();
-        pAsyncRequest = 0;
-        if (lpOverlapped) {
-          hAsyncIOEvent = lpOverlapped->hEvent;
-        } else {
-          /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ hAsyncIOEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 0, (LPCSTR)0x0);
-        }
-
-        nChunkBytes = (nChunkCount - 1 + nTotalReadSize) / nChunkCount;
-        nChunkIndex = 0;
-        if (nChunkBytes > 0) {
-          bChecksumMatch = !lpOverlapped;
-          nChunkOffset = 0;
-          do {
-            bIsLastChunk2 = (uint32_t)(nChunkIndex == nChunkBytes - 1);
-            nThisChunkSize = nChunkCount;
-            if (nChunkCount >= nTotalReadSize - nChunkOffset) {
-              nThisChunkSize = nTotalReadSize - nChunkOffset;
-            }
-            if (!lpOverlapped && bIsLastChunk2) {
-              nSectorRemainder = 0;
-            } else {
-              nSectorRemainder = 1;
-            }
-
-            pAsyncRequest = SFILE_IssueRequest(pValidatedFile, nReadFilePos + nChunkOffset, pTargetBuffer + (nReadFilePos + nChunkOffset - nReadFilePos), pTargetBuffer, nullptr, 0, nullptr, nThisChunkSize, 0x7fffffff, (uint32_t)bChecksumMatch, bIsLastChunk2 ? hAsyncIOEvent : nullptr, nSectorRemainder, bIsLastChunk2, bIsLastChunk2 ? (D2StormAsyncCompletionStrc*)pCompletion : nullptr);
-            if (!bIsLastChunk2) {
-              nCursor += nThisChunkSize;
-            }
-
-            nChunkOffset += nChunkCount;
-            nChunkIndex++;
-          } while (nChunkIndex < nChunkBytes);
-        }
-
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-        if (lpOverlapped) {
-          return 1;
-        }
-
-        /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(hAsyncIOEvent, -1);
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hAsyncIOEvent);
-        nSectorRemainder = pAsyncRequest->nChunkBytesRead;
-        ((REQUEST*)pAsyncRequest)->~REQUEST();
-        SMem::SMemFree(pAsyncRequest, "delete", -1, 0);
-        nBytesAvail = nCursor + nSectorRemainder;
-      }
-
-      nActualBytesRead = nBytesToRead;
-      if (nBytesToRead >= nBytesAvail) {
-        nActualBytesRead = nBytesAvail;
-      }
-      if (pTargetBuffer != (unsigned char*)pOutputBuffer) {
-        SMem::SMemCopy(pOutputBuffer, pTargetBuffer, nActualBytesRead);
-        pValidatedFile->nBytesRead = nActualBytesRead;
-        pValidatedFile->nBufferSize = nBytesAvail;
-      }
-      if (!lpOverlapped) {
-        pValidatedFile->nFilePos += nActualBytesRead;
-      }
-      if (pBytesRead) {
-        *pBytesRead += nActualBytesRead;
-      }
-      if (nActualBytesRead != nBytesToRead) {
-        SErr::SErrSetLastError(0x26);
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-        return 0;
-      }
-      if (!pValidatedFile->bChecksumEnabled || pValidatedFile->nChecksumState != 4) {
-        goto unlock_and_succeed;
-      }
-
-      bChecksumMatch = pValidatedFile->dwComputedCRC == pValidatedFile->pBlockEntry->dwCRC32;
-    }
-    if (!bChecksumMatch) {
-      SErr::SErrDisplayError(0x85100083, pValidatedFile->szFileName, -4, nullptr, 0, 1);
+      WaitForSingleObject(hEvent, INFINITE);
+      EnterCriticalSection(&lpCriticalSection_00779068);
+      CloseHandle(hEvent);
+      nBytesAvail += pRequest->nChunkBytesRead;
+      ((REQUEST*)pRequest)->~REQUEST();
+      SMem::SMemFree(pRequest, "delete", -1, 0);
     }
 
-    unlock_and_succeed:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-    return 1;
+    uint32_t nCopied = D2_MIN(nBytesToRead, nBytesAvail);
+    if (pTarget != pOutputBuffer) {
+      SMem::SMemCopy(pOutputBuffer, pTarget, nCopied);
+      pFile->nBytesRead = nCopied;
+      pFile->nBufferSize = nBytesAvail;
+    }
+    if (!lpOverlapped) {
+      pFile->nFilePos += nCopied;
+    }
+    if (pBytesRead) {
+      *pBytesRead += nCopied;
+    }
+    if (nCopied == nBytesToRead) {
+      if (pFile->bChecksumEnabled && pFile->nChecksumState == 4 && pFile->dwComputedCRC != pFile->pBlockEntry->dwCRC32) {
+        SErr::SErrDisplayError(0x85100083, pFile->szFileName, -4, nullptr, 0, 1);
+      }
+
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return 1;
+    }
+
+    SErr::SErrSetLastError(0x26);
+    LeaveCriticalSection(&lpCriticalSection_00779068);
+    return 0;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFileEx2"
