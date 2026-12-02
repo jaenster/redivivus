@@ -1880,7 +1880,7 @@ static void __stdcall CLIENT_MonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc
     CLIENT_SendMonsterMoveToRandomNearbyPosMessage(4, 1, 0, pUnit);
 }
 
-static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDistance, D2UnitStrc * pTarget, D2UnitStrc * pUnit) {
+static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDistance, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     // Frame slots -12..-4 are ONE object: &nClosestDist is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -2211,111 +2211,85 @@ void __stdcall CLIENT_ClearActiveUnitSlotArray() {
 // Called from CUNIT_UpdateClientFramesAndAI
 // 1.14d mac: 00116880
 void __fastcall CLIENT_DispatchMonsterAiBehavior(D2UnitStrc * pUnit) {
-    int32_t nClosestDist;
-    int32_t* pnAiDelay;
-    pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
-    if (!pnAiDelay) {
-      return;
-    }
-    if (*pnAiDelay > 0) {
-      (*pnAiDelay)--;
+    int32_t* pAiTimer = UNIT::Monster::GetMonsterAi(pUnit);
+    if (!pAiTimer) {
       return;
     }
 
-    nClosestDist = 0x7fffffff;
-    D2UnitStrc* pTarget;
-    pTarget = CLIENT_FindClosestTrackedUnit(pUnit, &nClosestDist);
+    if (*pAiTimer > 0) {
+      *pAiTimer += -1;
+      return;
+    }
+
+    int32_t nClosestDist = 0x7fffffff;
+    D2UnitStrc* pTarget = CLIENT_FindClosestTrackedUnit(pUnit, &nClosestDist);
     if (!pTarget) {
       pTarget = UNIT::Player::GetPlayerUnit_UI();
       if (!pTarget) {
-        pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
-        if (pnAiDelay) {
-          *pnAiDelay = 0x19;
+        int32_t* pIdleTimer = UNIT::Monster::GetMonsterAi(pUnit);
+        if (pIdleTimer) {
+          *pIdleTimer = 0x19;
         }
 
         CLIENT_SendMonsterWanderMessage(pUnit);
         return;
       }
     }
+
     if (nClosestDist > 0x1e) {
       CLIENT_SetMonsterAiTimer(pUnit, nClosestDist - 0xf);
-      goto send_wander;
+      CLIENT_SendMonsterWanderMessage(pUnit);
+      return;
     }
 
-    BOOL bIsZooFlag;
-    bIsZooFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit->nClassId, zoo);
-    if (bIsZooFlag) {
+    if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit->nClassId, zoo)) {
       MONSTER_ProcessPathCallback(pUnit, pTarget);
       return;
     }
 
-    int nMonsterClassId;
-    nMonsterClassId = pUnit->nClassId;
-    if (nMonsterClassId <= 0x22c) {
-      int32_t nDistCopy;
-      nDistCopy = nClosestDist;
-      if (nMonsterClassId == 0x22c) {
+    switch (pUnit->nClassId) {
+      case 0x95:
+      case 0x10c:
+        MONSTER_FindAndChaseNearestEnemy(pUnit);
+        return;
+      case 0x9f:
+        CLIENT_MonsterAi_IdleWanderBehavior(pTarget, nClosestDist, pUnit);
+        return;
+      case 0x9d:
+      case 0x9e:
+      case 0x13f:
+        CLIENT_MonsterIdleApproach(pUnit);
+        return;
+      case 0xe3:
+        CLIENT_MonsterThinkBehavior(pUnit, pTarget);
+        return;
+      case 0x97:
+      case 0x10d:
+      case 0x11b:
+      case 0x153:
+        CLIENT_MonsterAi_CorpseSeekerBehavior(nClosestDist, pUnit, pTarget);
+        return;
+      case 0x13e:
+        CLIENT_MonsterAi_BasicChaseBehavior(nClosestDist, pUnit, pTarget);
+        return;
+      case 0x22c:
         CLIENT_MonsterSeekCorpse(pUnit);
         return;
-      }
-      if (false) {
-        send_wander:
+      case 0x23e:
+        CLIENT_SpawnWorldstoneChipDebris(pUnit);
+        return;
+      case 0x116:
+      case 0x117:
+      case 0x118:
+      case 0x119:
+      case 0x11a:
+        return;
+      case 0x140:
         CLIENT_SendMonsterWanderMessage(pUnit);
         return;
-      }
-
-      switch (nMonsterClassId) {
-        case 0x95:
-
-        case 0x10c:
-          MONSTER_FindAndChaseNearestEnemy(pUnit);
-        return;
-        default:
-          goto send_wander;
-        case 0x9f:
-          CLIENT_MonsterAi_IdleWanderBehavior(pTarget, nDistCopy, pUnit);
-        return;
-        case 0x9d:
-
-        case 0x9e:
-
-        case 0x13f:
-          CLIENT_MonsterIdleApproach(pUnit);
-        return;
-        case 0xe3:
-          CLIENT_MonsterThinkBehavior(pUnit, pTarget);
-        return;
-        case 0x116:
-
-        case 0x117:
-
-        case 0x118:
-
-        case 0x119:
-
-        case 0x11a:
-          goto done;
-        case 0x97:
-
-        case 0x10d:
-
-        case 0x11b:
-
-        case 0x153:
-          CLIENT_MonsterAi_CorpseSeekerBehavior(nDistCopy, pTarget, pUnit);
-        return;
-        case 0x13e:
-          CLIENT_MonsterAi_BasicChaseBehavior(nDistCopy, pUnit, pTarget);
-        return;
-      }
-    }
-    if (nMonsterClassId != 0x23e) {
-      goto send_wander;
     }
 
-    CLIENT_SpawnWorldstoneChipDebris(pUnit);
-    done:
-    ;
+    CLIENT_SendMonsterWanderMessage(pUnit);
 }
 
 D2OverlayTxt * __fastcall Unreferenced_0046d9c0(int nIndex) {

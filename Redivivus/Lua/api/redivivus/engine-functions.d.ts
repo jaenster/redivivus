@@ -2669,7 +2669,7 @@ export interface NS_D2Client_Source_ClientEngine<T extends Tier> {
     readonly "CLIENT_GetEffectiveUnitType": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "CLIENT_InitializeQuestStateGlobals": EngineFunction<(this: void) => void>;
     readonly "CLIENT_MonsterAi_BasicChaseBehavior": EngineFunction<(this: void, nTargetDistance: number, pUnit: U<T> | undefined, pTarget: U<T> | undefined) => void>;
-    readonly "CLIENT_MonsterAi_CorpseSeekerBehavior": EngineFunction<(this: void, nTargetDistance: number, pTarget: U<T> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "CLIENT_MonsterAi_CorpseSeekerBehavior": EngineFunction<(this: void, nTargetDistance: number, pUnit: U<T> | undefined, pTarget: U<T> | undefined) => void>;
     readonly "CLIENT_MonsterAi_IdleWanderBehavior": EngineFunction<(this: void, pTarget: U<T> | undefined, nTargetDistance: number, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_MonsterIdleApproach": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_MonsterSeekCorpse": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -3658,7 +3658,7 @@ export interface NS_D2Client_UI_QuestLog<T extends Tier> {
     readonly "QUESTLOG_GetDrawPosition": EngineFunction<(this: void, nBorderType: number) => number>;
     readonly "QUESTLOG_GetQuestIdByIcon": EngineFunction<(this: void, nQuestIconIndex: number) => number>;
     readonly "QUESTLOG_GetZooSpawnFlag": EngineFunction<(this: void) => number>;
-    readonly "QUESTLOG_HandleQuestStatePacket": EngineFunction<(this: void, dwUnused: number, pPacket: P<T, "D2GSPacketClt0x5D"> | undefined) => void>;
+    readonly "QUESTLOG_HandleQuestStatePacket": EngineFunction<(this: void, dwUnused: number, pPacket: P<T, "D2GSPacketSrv0x5D"> | undefined) => void>;
     readonly "QUESTLOG_HandleSpecialPacket": EngineFunction<(this: void, pPacket: P<T, "D2GSPacketSrv0x50"> | undefined) => void>;
     readonly "QUESTLOG_HitTestActTab": EngineFunction<(this: void, nY: number, nX: number) => number>;
     readonly "QUESTLOG_HitTestCloseButton": EngineFunction<(this: void, nPanelX: number, nPanelY: number) => boolean>;
