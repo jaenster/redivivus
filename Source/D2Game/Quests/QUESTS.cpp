@@ -2049,17 +2049,17 @@ void __fastcall QUEST_DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc *
     switch (nClassId) {
       case 0x1cb:
         {
-          A5Q3::Q33_OnPresetObjectLoad1(pGame, pMapAI);
+          A5Q3::Q33_OnPresetObjectLoad1(pGame, pUnit, pMapAI);
           return;
         }
       case 0x1cd:
         {
-          A5Q3::Q33_OnPresetObjectLoad2(pGame, pMapAI);
+          A5Q3::Q33_OnPresetObjectLoad2(pGame, pUnit, pMapAI);
           return;
         }
       case 0x21f:
         {
-          A5Q1::Q31_OnPresetObjectLoad(pGame, pMapAI);
+          A5Q1::Q31_OnPresetObjectLoad(pGame, pUnit, pMapAI);
           return;
         }
     }

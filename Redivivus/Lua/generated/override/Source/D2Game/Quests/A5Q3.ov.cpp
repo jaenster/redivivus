@@ -91,8 +91,8 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnNpcNotifyPlayers", ::D2Game::Que
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn74_FrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10268, "vp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_TransformFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10269, "npp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.OBJOP_A5Q3_RescueAnyaFromPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10270, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10271, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10272, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10271, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10272, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10229, "D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10229, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
@@ -137,8 +137,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10268, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn74_FrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10268, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV(10269, "D2Game.Quests.QUESTS.A5Q3.Q33_TransformFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10269, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
     D2LUA_OV(10270, "D2Game.Quests.QUESTS.A5Q3.OBJOP_A5Q3_RescueAnyaFromPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10270, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10271, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10271, 2, "vpp", "void|D2MapAIStrc"),
-    D2LUA_OV(10272, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10272, 2, "vpp", "void|D2MapAIStrc"),
+    D2LUA_OV(10271, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10271, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MapAIStrc"),
+    D2LUA_OV(10272, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10272, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MapAIStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

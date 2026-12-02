@@ -981,7 +981,7 @@ static int32_t TC_ExtractNextIntModifier(char cSeparator, char * * ppCursor) {
 }
 
 // Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / TC_ExtractNextIntModifier, storing them into the entry's nUniqueMod/nSetMod/nRareMod/nMagicMod/etc fields. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
-static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pParsedTC, int32_t nProb, char * szItemCode) {
+static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pParsedTC, int32_t nProb, char * szItemCode) {
     int16_t nModValue;
     D2ParsedTreasureClassEntriesStrc* pTCEntry;
     uint32_t bIsExpansionItem;
@@ -997,7 +997,7 @@ static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pPa
     char* pParsedTC2;
     char* pProb;
     if (nProb <= 0) {
-      return;
+      return 0;
     }
     if (*szItemCode == '\"') {
       szItemCode++;
@@ -1057,12 +1057,12 @@ static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pPa
     } else {
       if (!sgtDataTable.pTxtUniqueItemsLink || (nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtUniqueItemsLink, szItemCode, 0) , nNodeId <= 0)) {
         if (!sgtDataTable.pTxtSetItemsLink) {
-          return;
+          return 0;
         }
 
         nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtSetItemsLink, szItemCode, 0);
         if (nNodeId < 0) {
-          return;
+          return 0;
         }
 
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
@@ -1084,19 +1084,19 @@ static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pPa
     AdjustRarities(pParsedTC, pTCEntry, nProb, bIsExpansionItem);
     do {
       if (!pScanPtr) {
-        return;
+        return 1;
       }
 
       pProb = pScanPtr;
       pEqualsPos = strchr(pScanPtr, 0x3d);
       if (!pEqualsPos) {
-        return;
+        return 1;
       }
 
       *pEqualsPos = '\0';
       szModValue = (D2ParsedTreasureClassStrc*)(pEqualsPos + 1);
       if (!szModValue) {
-        return;
+        return 1;
       }
 
       nStrCmpLen = 4;
@@ -1176,7 +1176,7 @@ static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pPa
                   if (!bModifierMatch) {
                     bModifierMatch = !strcmp(pProb, "mg");
                     if (!bModifierMatch) {
-                      return;
+                      return 1;
                     }
                   }
 

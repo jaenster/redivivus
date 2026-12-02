@@ -49,7 +49,7 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback13_PlayerStartedGame", ::D
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_OnHoradricStaffAssembled", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9842, "vp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.A2Q4_OnJerhynCreated_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9843, "vppnn");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.A2Q4_OnAct2Guard2Created_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9844, "vppnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9845, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9845, "npw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.BlockHaremRoomForPlayerAccess", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9846, "vpw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Objects_InitFn30_HaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9847, "vp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckDistanceToHaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9848, "npwp");
@@ -78,7 +78,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9842, "D2Game.Quests.QUESTS.A2Q4.Q12_OnHoradricStaffAssembled", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9842, 2, "vp", "SGAMEDATA"),
     D2LUA_OV(9843, "D2Game.Quests.QUESTS.A2Q4.A2Q4_OnJerhynCreated_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9843, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
     D2LUA_OV(9844, "D2Game.Quests.QUESTS.A2Q4.A2Q4_OnAct2Guard2Created_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9844, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(9845, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9845, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9845, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9845, 2, "npw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9846, "D2Game.Quests.QUESTS.A2Q4.BlockHaremRoomForPlayerAccess", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9846, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
     D2LUA_OV(9847, "D2Game.Quests.QUESTS.A2Q4.Objects_InitFn30_HaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9847, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV(9848, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckDistanceToHaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9848, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),

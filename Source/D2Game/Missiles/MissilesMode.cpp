@@ -1562,7 +1562,7 @@ static void __stdcall MISSILE_SetupTargetAndRange(D2UnitStrc * pUnit, D2UnitStrc
       }
 
       int nTargetY = (short int)nOffsetY + nPos;
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
       D2Common::Units::Missile::SetTargetX(pUnit2, 6);
       nRange = D2Common::Collision::GetDistanceToXY(pUnit2, nTargetX, nTargetY);
     }

@@ -41,7 +41,7 @@ namespace Fog { namespace Src { namespace QServer { namespace QServer98 {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 void __fastcall QSERVER_CloseAllConnections(struct D2QServerStrc * pQServer);
 BOOL __fastcall SendToClientOnline(struct D2QServerStrc * pQServer, struct D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize);
-DWORD __stdcall SocketThreadMain(void * lpThreadParam);
+DWORD __stdcall SocketThreadMain(struct D2QServerStrc * pQServer);
 BOOL __fastcall CreateSocketOnline(struct D2QServerStrc * pQServer, u_short nPort);
 #endif // D2_MODULE_Fog
 // 1 internal function (defined in .cpp)

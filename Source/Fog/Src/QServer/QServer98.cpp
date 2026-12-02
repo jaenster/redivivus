@@ -45,8 +45,7 @@ static void __fastcall QSERVER_AllocateConnectionStruct(int nSocket, uint32_t nI
 }
 
 // 1.14d mac: 002f57d3
-DWORD __stdcall SocketThreadMain(void * lpThreadParam) {
-    D2QServerStrc* pQServer = (D2QServerStrc*)lpThreadParam;
+DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
     D2QServerClientConnectionStrc* aScannedClients[64];
     fd_set sReadSet;
     fd_set sExceptSet;

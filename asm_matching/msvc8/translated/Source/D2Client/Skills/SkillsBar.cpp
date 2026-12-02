@@ -422,7 +422,7 @@ int32_t __fastcall SKILL_SetupLeapPath(D2UnitStrc * pUnit, D2SkillStrc * pSkill)
     D2Common::Skills::SKILL_SetFlags(pSkill, 0x1101);
     D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0);
     D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0);
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nDestX, (int16_t)nDestY);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 9);
     const int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
     const int nClassId = pUnit->nClassId;

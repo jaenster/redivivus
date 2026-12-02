@@ -1366,8 +1366,8 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pDynamicPath) {
     uint32_t nX;
     nX = (uint32_t)(uint16_t)pLocalPath->Coords.tSubtile.nPosX;
     uint32_t nSkillFlagsLocal;
-    nSkillFlagsLocal = (uint32_t)(uint16_t)pLocalPath->Coords.tSubtile.nPosY;
-    if (nX != (uint16_t)pCurPath->Coords.tSubtile.nPosX || nSkillFlagsLocal != (uint16_t)pCurPath->Coords.tSubtile.nPosY) {
+    nSkillFlagsLocal = (uint32_t)pLocalPath->Coords.tSubtile.nPosY;
+    if (nX != (uint16_t)pCurPath->Coords.tSubtile.nPosX || nSkillFlagsLocal != pCurPath->Coords.tSubtile.nPosY) {
       pBetterRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nSkillFlagsLocal);
       if (!pBetterRoom) {
         return;

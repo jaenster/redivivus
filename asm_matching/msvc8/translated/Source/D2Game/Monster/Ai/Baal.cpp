@@ -439,7 +439,7 @@ static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiG
       anWeights[0xd] = 0x28;
     }
 
-    anWeights[0xf] = (2 - nParam1->dwArg1) * 10;
+    anWeights[0xf] = (2 - nParam1->nArgs[1]) * 10;
     if (anWeights[0xf] < 0) {
       anWeights[0xf] = 0;
     }
@@ -533,7 +533,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
     BOOL bVeryFarFromAnchor;
     eD2UnitType eUnitType;
     eD2CollisionShapeType nCollisionWidth;
-    int nCombatAiState = pAiGeneral->dwArg0;
+    int nCombatAiState = pAiGeneral->nArgs[0];
     if (nCombatAiState) {
       return nCombatAiState;
     }
@@ -666,7 +666,7 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
     D2Common::Units::StoreOwner(pClone, pUnit);
     D2Common::Units::StoreOwner(pUnit, pClone);
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
-    ++pAiGeneral->dwArg1;
+    ++pAiGeneral->nArgs[1];
     return true;
 }
 
@@ -804,7 +804,7 @@ void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitSt
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pInfernoCommand && storedCommandArg1 && storedCommandArg2) {
-      D2AiCmdArgumentsStrc cmdArgs;
+      D2MonsterAiCmdStrc cmdArgs;
       cmdArgs.nCmdArg[0] = 10;
       cmdArgs.nCmdArg[1] = storedCommandArg1;
       cmdArgs.nCmdArg[2] = storedCommandArg2;
@@ -824,7 +824,7 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2UnitStrc* pBestTarget = SelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)AI_BAAL_IsUnitInRange, pUnit);
     D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pAnchorCmd) {
-      D2AiCmdArgumentsStrc anchorCmdArgs;
+      D2MonsterAiCmdStrc anchorCmdArgs;
       eUnitType = pUnit->eUnitType;
       anchorCmdArgs.nCmdArg[0] = 10;
       int nCmdArg1Value;
@@ -924,7 +924,7 @@ void __fastcall AI_Fn1_UberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
 void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsDead;
     int nAction;
-    D2AiCmdArgumentsStrc anchorCmdArgs;
+    D2MonsterAiCmdStrc anchorCmdArgs;
     D2UnitStrc* pBestTarget;
     int nCandidateCount;
     int nBestScore;

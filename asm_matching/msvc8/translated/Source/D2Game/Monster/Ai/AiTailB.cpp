@@ -296,7 +296,7 @@ BOOL __fastcall MONSTERAI_FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * 
       nY = DVar2.nSeedLow % 0x28 - 0x14 + nUnitY;
       eCollisionResult = D2Common::Collision::CheckCollision_BlockAll_Type(pRoom, nX, nY, nType, eCollisionFlag);
       if (eCollisionResult == COLLIDE_NONE) {
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nX, (int16_t)nY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
         return 1;
       }
 
@@ -337,7 +337,7 @@ BOOL __fastcall AI_Monster_AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nParam1/nParam2), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pnParam,pnParam1,pnParam2). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
-int32_t __fastcall AI_Monster_CastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pUnit2, int16_t nTargetX, int16_t nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t nParam) {
+int32_t __fastcall AI_Monster_CastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pUnit2, int nTargetX, int nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t nParam) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (eSkill == SKILL_Attack) {
       return 0;
@@ -489,7 +489,7 @@ BOOL __fastcall MONSTERAI_CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSki
     int32_t nOutGUID;
     uint32_t nOutX = 0;
     uint32_t nOutY = 0;
-    if (!AI_Monster_CastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, (int16_t)nCoordX, (int16_t)nCoordY, &eOutUnitType, &nOutGUID, &nOutX, &nOutY, nParam2)) {
+    if (!AI_Monster_CastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, nCoordX, nCoordY, &eOutUnitType, &nOutGUID, &nOutX, &nOutY, nParam2)) {
       return 0;
     }
 

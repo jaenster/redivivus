@@ -236,7 +236,7 @@ BOOL __stdcall D2GFX_GetFixAspect() {
 
 // 1.14d mac: 002b4b51
 void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
-    if ((int)eRendererMode < 4) {
+    if (eRendererMode < 4) {
       bResult = FALSE;
     }
 
@@ -244,7 +244,7 @@ void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
 }
 
 uint32_t __stdcall IsWindowMode() {
-    return (uint32_t)((int)eRendererMode >= 4);
+    return (uint32_t)(eRendererMode >= 4);
 }
 
 // 1.14d mac: 002b4dae
@@ -322,9 +322,9 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     /* .nfpDrawVisTile = */ &D2gfx::fpDrawVisTile,
     /* .nfpDrawVisTileLit = */ (fpUnknown)&D2gfx::DRAW_DrawWallTileWithLighting,
     /* .nfpDrawGroundTile = */ (::fpDrawGroundTile)&D2gfx::fpDrawGroundTile,
-    /* .nfpDrawWallTile = */ (::fpDrawWallTile)&D2gfx::fpDrawWallTile,
-    /* .nfpDrawBlendedVisTile = */ (::fpDrawBlendedVisTile)&D2gfx::fpDrawBlendedVisTile,
-    /* .nfpDrawRoofTile = */ (::fpDrawRoofTile)&D2gfx::fpDrawRoofTile
+    /* .nfpDrawWallTile = */ &D2gfx::fpDrawWallTile,
+    /* .nfpDrawBlendedVisTile = */ &D2gfx::fpDrawBlendedVisTile,
+    /* .nfpDrawRoofTile = */ &D2gfx::fpDrawRoofTile
 }; D2_STATIC_GUARD(D2GfxHelperStrc_0072da60, "D2gfx::D2GFX::D2GFX_Initialize::D2GfxHelperStrc_0072da60");
     // The video drivers, indexed by eD2RendererMode (the binaries' DISPLAYTYPE_*: SOFTWARE 2,
     // GLIDE 4, OPENGL 5, RAVE 7 are attested). Each target lists the rows it ships.
@@ -438,7 +438,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       return 0;
 #endif
     }
-    if ((int)eRendererMode < 4) {
+    if (eRendererMode < 4) {
       D2GFXRenderedData.bPerspectiveCapable = 0;
     }
 
@@ -1263,7 +1263,7 @@ BOOL __stdcall D2GFX_GetBackBuffer(BYTE * pBuffer) {
 
 // 1.14d mac: 002b50a7
 uint32_t __stdcall D2GFX_IsWindowActive() {
-    return (uint32_t)((int)eRendererMode >= 4);
+    return (uint32_t)(eRendererMode >= 4);
 }
 
 void __stdcall D2GFX_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
@@ -1462,7 +1462,7 @@ uint32_t __stdcall D2GFX_IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
 
 // 1.14d mac: 002b5415
 void __stdcall D2GFX_AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t nBais, int * pXAdjust, int * pYAdjust) {
-    if ((int)eRendererMode < 4) {
+    if (eRendererMode < 4) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     } else {
@@ -2269,7 +2269,7 @@ void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nS
     DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, (uint8_t)pnLightCorners[0]);
 }
 
-void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t nLightVal) {
+void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t nAlpha) {
     uint8_t* nBlendTableBase;
     uint32_t nSkip;
     uint32_t nClipRight;
@@ -2281,13 +2281,13 @@ void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int3
     uint32_t nRunLen;
     uint8_t bySkipCount;
     int32_t nErrorLine = nScreenY;
-    if ((uint8_t)nLightVal >= 0xc0) {
+    if (nAlpha >= 0xc0) {
       nBlendTableBase = *gpPaletteBlendLookupTable;
     } else {
-      if ((uint8_t)nLightVal >= 0x80) {
+      if (nAlpha >= 0x80) {
         nBlendTableBase = gpPaletteBlendLookupTable[1];
       } else {
-        if ((uint8_t)nLightVal < 0x40) {
+        if (nAlpha < 0x40) {
           return;
         }
 
@@ -2379,13 +2379,13 @@ void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int3
     } while (nScreenY < 0x20);
 }
 
-void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, int32_t nLightVal) {
+void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha) {
     uint8_t* pbBlendTable;
-    if ((uint8_t)nLightVal >= 0xc0) {
+    if (nAlpha >= 0xc0) {
       pbBlendTable = gpPaletteBlendLookupTable[0];
-    } else if ((uint8_t)nLightVal >= 0x80) {
+    } else if (nAlpha >= 0x80) {
       pbBlendTable = gpPaletteBlendLookupTable[1];
-    } else if ((uint8_t)nLightVal >= 0x40) {
+    } else if (nAlpha >= 0x40) {
       pbBlendTable = gpPaletteBlendLookupTable[2];
     } else {
       return;

@@ -52,7 +52,7 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback13_PlayerStartedGame", ::D
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10173, "vpp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_InitData", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10174, "vp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_TimerCallback_DropForgeRunes", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10175, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10176, "v");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10176, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10153, "D2Game.Quests.QUESTS.A4Q3.Q27_SpawnSealBoss", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10153, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
@@ -78,7 +78,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10173, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10173, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
     D2LUA_OV(10174, "D2Game.Quests.QUESTS.A4Q3.Q28_InitData", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10174, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV(10175, "D2Game.Quests.QUESTS.A4Q3.Q28_TimerCallback_DropForgeRunes", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10175, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10176, "D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10176, 2, "v", ""),
+    D2LUA_OV(10176, "D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10176, 2, "vpn", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A4Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

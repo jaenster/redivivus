@@ -20,7 +20,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13584, "Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13584, 6, "vp", "D2QServerStrc"),
     D2LUA_OV(13585, "Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13585, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
     D2LUA_OV(13586, "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", ::Fog::Src::QServer::QServer98::d2lua_ov_13586, 6, "vnnp", "D2QServerStrc"),
-    D2LUA_OV(13587, "Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13587, 6, "np", "void"),
+    D2LUA_OV(13587, "Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13587, 6, "np", "D2QServerStrc"),
     D2LUA_OV(13588, "Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13588, 6, "npn", "D2QServerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

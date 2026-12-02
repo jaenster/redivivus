@@ -611,7 +611,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientStrcExt {
     /* 0x00 */ uint32_t dwPingSamples[16]; // Ring buffer of recent ping RTT ticks (up to 16 samples)
     /* 0x40 */ uint32_t dwReserved0x40; // Not referenced yet
     /* 0x44 */ uint64_t qwAveragePingTicks; // 64-bit rolling/averaged ping RTT value
-    /* 0x4C */ int nHeartbeatSampleCount; // Number of heartbeat samples received (used by ping window logic)
+    /* 0x4C */ uint32_t nHeartbeatSampleCount; // Number of heartbeat samples received (used by ping window logic)
     /* 0x50 */ int nForceTimeoutDisconnect; // Set by CCmd case 0x70 when client should be force-disconnected by timeout loop
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2QServerClientStrcExt
@@ -1052,9 +1052,9 @@ struct D2GfxHelperStrc {
     /* 0x04 */ void (__fastcall *nfpDrawVisTile)(uint8_t *, int32_t, int32_t);
     /* 0x08 */ void (__fastcall *nfpDrawVisTileLit)(int, int, int, int);
     /* 0x0C */ BOOL (__fastcall *nfpDrawGroundTile)(struct D2TileLibraryEntryStrc *, int, int, struct D2GfxLightExStrc *);
-    /* 0x10 */ void (__fastcall *nfpDrawWallTile)(uint8_t *, int, int, uint32_t *);
-    /* 0x14 */ void (__fastcall *nfpDrawBlendedVisTile)(uint8_t *, int, int, int);
-    /* 0x18 */ void (__fastcall *nfpDrawRoofTile)(uint8_t *, int, int, uint32_t *, BYTE);
+    /* 0x10 */ void (__fastcall *nfpDrawWallTile)(uint8_t *, int, int, int32_t *);
+    /* 0x14 */ void (__fastcall *nfpDrawBlendedVisTile)(uint8_t *, int, int, uint8_t);
+    /* 0x18 */ void (__fastcall *nfpDrawRoofTile)(uint8_t *, int, int, int *, uint8_t);
 };
 #endif // D2_DEFINED_D2GfxHelperStrc
 #ifndef D2_DEFINED_D2GfxInfoUnkStrc

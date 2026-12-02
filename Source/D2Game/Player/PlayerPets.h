@@ -122,7 +122,7 @@ void __fastcall SKILL_ResummonPet(::SGAMEDATA * pGame, struct D2UnitStrc * pOwne
 // Re-summons a pet of nPetType for pPlayer, replacing the existing pPet. Validates player data and pet list bounds, calls KillPetOnRecast to despawn the old pet, then iterates all units via IterateAllUnits/SummonAndAssign to spawn and register the new minion with the saved seed/nameId/type arguments from pPetArgs. Aborts with a fatal error if pPlayerData is null.
 void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pPet, int32_t nPetType, struct D2PetDataStrc * pPetArgs);
 uint32_t __fastcall GetCarry1FlagOfitem(struct D2UnitStrc * pUnit);
-int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, uint32_t * pNameFirst, uint32_t * pNameLast, int * pClassId);
+int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, int * pNameFirst, int * pNameLast, int * pClassId);
 #endif // D2_MODULE_D2Game
 // 12 internal functions (defined in .cpp)
 

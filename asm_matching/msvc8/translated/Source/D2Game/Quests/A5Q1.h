@@ -77,7 +77,7 @@ void __fastcall Objects_InitFn71_LarzukStandard(struct D2ObjectInitFnArg * pInit
 // A5Q1 death hook: when a monster dies, if it is boss 0x2a (Shenk the Overseer) and quest progress<2 with intro shown, broadcast state 2 (Shenk slain) which drives the state-8 completion fan-out.
 void __fastcall Q31_OnOverseerDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A5Q1 preset-object load hook: when the Shenk preset object loads, copies its preset object list into the quest data; if Shenk was already spawned and his unit still exists, re-attaches the DRLG map file to his AI. No quest-record bit changes.
-void __fastcall Q31_OnPresetObjectLoad(void * pThis, int, struct D2MapAIStrc * pMapAI);
+void __fastcall Q31_OnPresetObjectLoad(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MapAIStrc * pMapAI);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)
 

@@ -989,7 +989,7 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
       const int32_t nNewGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + nPicked;
       if (nNewGold < 0) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
-      } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewGold > (int32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+      } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewGold > D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
       } else {
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_gold, nPicked, 0);

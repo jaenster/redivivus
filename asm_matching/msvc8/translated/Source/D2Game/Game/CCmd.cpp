@@ -97,7 +97,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
       case 'g':
         /* D2GS_GAMELOGON_SP */ bFindMeCheckResult = Server::SetupGameChecks(nClientId, &pPacket->uMsg.sGameLogonSP);
       if (bFindMeCheckResult) {
-        Server::GAME_CreateSingleplayerGame(nClientId, pPacket->uMsg.sGameLogonSP.szGameName, pPacket->uMsg.sGameLogonSP.eHostGameType, pPacket->uMsg.sGameLogonSP.ePlayerClass, pPacket->uMsg.sGameLogonSP.szCharName, (uint32_t)(uint16_t)pPacket->uMsg.sGameLogonSP.nArena, pPacket->uMsg.sGameLogonSP.eArenaFlags, pPacket->uMsg.sGameLogonSP.nTemplate, pPacket->uMsg.sGameLogonSP.field_0x2b, pPacket->uMsg.sGameLogonSP.field_0x2c, pPacket->uMsg.sGameLogonSP.nDifficulty, pPacket->uMsg.sGameLogonSP.nLanguageCode, 0, 0);
+        Server::GAME_CreateSingleplayerGame(nClientId, pPacket->uMsg.sGameLogonSP.szGameName, pPacket->uMsg.sGameLogonSP.eHostGameType, pPacket->uMsg.sGameLogonSP.ePlayerClass, pPacket->uMsg.sGameLogonSP.szCharName, pPacket->uMsg.sGameLogonSP.nArena, pPacket->uMsg.sGameLogonSP.eArenaFlags, pPacket->uMsg.sGameLogonSP.nTemplate, pPacket->uMsg.sGameLogonSP.field_0x2b, pPacket->uMsg.sGameLogonSP.field_0x2c, pPacket->uMsg.sGameLogonSP.nDifficulty, pPacket->uMsg.sGameLogonSP.nLanguageCode, 0, 0);
         return;
       }
 
@@ -134,7 +134,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
 
       break;
       case 'j':
-        /* D2GS_REQUESTHOSTEDGAMES */ bFindMeCheckResult = Server::SERVER_IsHostedGamesRequestAllowed();
+        /* D2GS_REQUESTHOSTEDGAMES */ bFindMeCheckResult = Server::SERVER_IsHostedGamesRequestAllowed(nClientId);
       if (bFindMeCheckResult) {
         Server::NET_RequestHostedGames(nClientId);
         return;
@@ -157,7 +157,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)(Fog::Src::ErrorManager::GetInstructionPointer()), (int32_t)(0x1a8));
           exit(-1);
         }
-      bFindMeCheckResult = Server::Return1_GameSetup_1();
+      bFindMeCheckResult = Server::Return1_GameSetup_1(nClientId);
       if (bFindMeCheckResult) {
         Server::CLIENT_ReceiveUploadedSave(nClientId, &pPacket->uMsg.sUploadSave);
         return;
@@ -176,7 +176,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
         /* D2GS Unknown (might be another disconnect) */ pClient = Clients::GetClientByToken(nClientId);
       if (pClient) {
         pClient->tQServerExt.nForceTimeoutDisconnect = 1;
-        Clients::LeaveCriticalSection_ClientById();
+        Clients::LeaveCriticalSection_ClientById(nClientId);
         return;
       }
     }

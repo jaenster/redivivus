@@ -72,7 +72,7 @@ DC6 * btn = 0; D2_GLOBAL_GUARD(btn, "D2Client::UI::Panel::btn");
 DC6 * overlap = 0; D2_GLOBAL_GUARD(overlap, "D2Client::UI::Panel::overlap");
 }}} // namespace D2Client::UI::Panel
 static BOOL gbPanelLeftBeltArrowClicked = 0; D2_STATIC_GUARD(gbPanelLeftBeltArrowClicked, "gbPanelLeftBeltArrowClicked");
-static uint8_t gbPanelRightBeltArrowClicked[12] = {0}; D2_STATIC_GUARD(gbPanelRightBeltArrowClicked, "gbPanelRightBeltArrowClicked");
+static BOOL gbPanelRightBeltArrowClicked = 0; D2_STATIC_GUARD(gbPanelRightBeltArrowClicked, "gbPanelRightBeltArrowClicked");
 static uint32_t gpPanelBeltSlot = 0; D2_STATIC_GUARD(gpPanelBeltSlot, "gpPanelBeltSlot");
 static uint32_t gnPanelBeltRowsExpanded = 0; D2_STATIC_GUARD(gnPanelBeltRowsExpanded, "gnPanelBeltRowsExpanded");
 static uint32_t gbPanelBeltAnimating = 0; D2_STATIC_GUARD(gbPanelBeltAnimating, "gbPanelBeltAnimating");
@@ -2013,10 +2013,7 @@ void __stdcall INPUT_PanelLeftClickDown(D2UIMouseMsgStrc * pMsg) {
         }
       } else {
         gpPanelClickedButton = 1;
-        gbPanelRightBeltArrowClicked[0] = 1;
-        gbPanelRightBeltArrowClicked[1] = 0;
-        gbPanelRightBeltArrowClicked[2] = 0;
-        gbPanelRightBeltArrowClicked[3] = 0;
+        gbPanelRightBeltArrowClicked = 1;
       }
 
       consume_panel_click:
@@ -2044,7 +2041,7 @@ void __stdcall INPUT_PanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    memset(gbPanelRightBeltArrowClicked, 0, 4 * sizeof(gbPanelRightBeltArrowClicked[0]));
+    gbPanelRightBeltArrowClicked = 0;
     gbPanelLeftBeltArrowClicked = 0;
     if (gpPanelClickedButton) {
       if (gnPanelBeltRowsExpanded) {

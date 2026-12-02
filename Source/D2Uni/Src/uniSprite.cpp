@@ -92,7 +92,7 @@ BOOL __fastcall UniDrawShadowTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
 BOOL __fastcall UniDrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight,
                                      int nScreenPanels, BYTE nAlpha) {
     BOOL bDrawn = 0;
-    uint32_t aCornerLight[4];
+    int32_t aCornerLight[4];
     if (!SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
         return 0;
     }
@@ -128,7 +128,7 @@ BOOL __fastcall UniDrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, 
 BOOL __fastcall UniDrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight,
                                 int nScreenPanels) {
     BOOL bDrawn = 0;
-    uint32_t aCornerLight[4];
+    int32_t aCornerLight[4];
     if (!SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
         return 0;
     }

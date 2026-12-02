@@ -70,7 +70,7 @@ D2BitBufferStrc * __stdcall NPCMENU_GetGameQuestRecord() {
 }
 
 // 1.14d mac: 000c8d62
-void __fastcall NPCMENU_SetSelectedMercIndex(int16_t wMercNameId) {
+void __fastcall NPCMENU_SetSelectedMercIndex(uint16_t wMercNameId) {
     D2MercForHire* pMercEntry = gNpcMenuState.aMercForHire;
     do {
       if (pMercEntry->nNameStringId == wMercNameId) {

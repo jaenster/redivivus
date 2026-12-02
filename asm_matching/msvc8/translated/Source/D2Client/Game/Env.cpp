@@ -569,7 +569,7 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
 
     bool bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::D2GFX_GetRendererMode();
-    if ((int)eRenderer <= 0 || (int)eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
+    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
       bUseSoftwareRenderer = true;
     } else {
       bUseSoftwareRenderer = false;
@@ -1354,9 +1354,9 @@ void __stdcall WeatherEffects() {
 }
 
 // 1.14d mac: 00060814
-uint32_t __fastcall WEATHER_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
-    int nAbsX = (uint32_t)abs((int)nDeltaX);
-    int nAbsY = (uint32_t)abs((int)nDeltaY);
+int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY) {
+    int nAbsX = abs(nDeltaX);
+    int nAbsY = abs(nDeltaY);
     if (nAbsX >= nAbsY) {
       return (uint32_t)(nAbsX * 0x3d7 + nAbsY * 0x197) >> 10;
     }

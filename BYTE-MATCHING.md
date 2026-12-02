@@ -91,8 +91,8 @@ the same run as [`audit.tsv.summary`](asm_matching/msvc8/evidence/audit.tsv.summ
   bytes repeat a named function. They stay in the denominator; the README's second row leaves
   the identical ones out of the identical count only.
 
-Over the whole binary, runtime included, at this commit: 14,439 of 16,021
-functions (90.1%), 2,251,481 of 2,764,832 bytes (81.43%).
+Over the whole binary, runtime included, at this commit: 14,438 of 16,021
+functions (90.1%), 2,247,945 of 2,764,832 bytes (81.30%).
 
 ## Data
 

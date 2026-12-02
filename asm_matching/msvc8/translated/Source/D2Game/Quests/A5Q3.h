@@ -197,10 +197,10 @@ BOOL __fastcall OBJOP_A5Q3_RescueAnyaFromPortal(struct D2ObjectOperateFnArg * pO
 // Q33_OnPresetObjectLoad1 (PrisonOfIce): on preset-unit load, copies the preset object list into pA5Q3->pDrlgMap; if the
 // frozen Anya is already spawned and present, hands the DRLG map file over to its monster map AI (once). Restores ice-Anya
 // visuals/AI when the level region (re)loads.
-void __fastcall Q33_OnPresetObjectLoad1(void * pThis, int, struct D2MapAIStrc * pMapAI);
+void __fastcall Q33_OnPresetObjectLoad1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MapAIStrc * pMapAI);
 // Q33_OnPresetObjectLoad2 (PrisonOfIce): same as Load1 but for the rescued-Anya monster (field_0x108 map) — copies the
 // preset list and transfers the DRLG map file to the Anya monster's AI once it is alive. Restores rescued-Anya on reload.
-void __fastcall Q33_OnPresetObjectLoad2(void * pThis, int, struct D2MapAIStrc * pMapAI);
+void __fastcall Q33_OnPresetObjectLoad2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MapAIStrc * pMapAI);
 #endif // D2_MODULE_D2Game
 // 4 internal functions (defined in .cpp)
 

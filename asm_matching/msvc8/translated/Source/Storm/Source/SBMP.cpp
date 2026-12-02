@@ -93,14 +93,13 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
       nSize = nImageSize;
     }
 
-    uint8_t byDescriptor = pHeader->byImageDescriptor;
     int nStepX = nBytesPerPixel;
-    uint8_t bRightToLeft = (byDescriptor >> 4) & 1;
+    uint8_t bRightToLeft = pHeader->bRightToLeft;
     if (bRightToLeft) {
       nStepX = -nStepX;
     }
 
-    uint8_t bTopToBottom = (byDescriptor >> 5) & 1;
+    uint8_t bTopToBottom = pHeader->bTopToBottom;
     int nRowStep;
     if (bTopToBottom) {
       nRowStep = (nBytesPerPixel - nStepX) * nWidth;
@@ -387,7 +386,10 @@ static int __stdcall SBMP_WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY
     sHeader.wHeight = (uint16_t)nHeight;
     sHeader.byPixelDepth = (uint8_t)nBpp;
     // Eight alpha bits for 32-bit pixels; rows stored top to bottom.
-    sHeader.byImageDescriptor = (nBpp == 32 ? 8 : 0) | 0x20;
+    sHeader.nAttributeBits = nBpp == 32 ? 8 : 0;
+    sHeader.bRightToLeft = 0;
+    sHeader.bTopToBottom = 1;
+    sHeader.nInterleave = 0;
     WriteFile(hFile, &sHeader, sizeof(sHeader), &dwBytesWritten, nullptr);
     if (nBpp == 8) {
       // TGA color maps are stored blue, green, red.

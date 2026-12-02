@@ -470,13 +470,12 @@ struct D2MonUModTxt {
     /* 0x00 */ short uniquemod;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ short version;
+    /* 0x04 */ uint16_t version;
     /* 0x06 */ char enabled;
     /* 0x07 */ char xfer;
     /* 0x08 */ char champion;
-    /* 0x09 */ char fpick;
-    /* 0x0A */ short exclude1;
-    /* 0x0C */ short exclude2;
+    /* 0x09 */ uint8_t fpick;
+    /* 0x0A */ short exclude[2];
     /* 0x0E */ short cpick[3];
     /* 0x14 */ short upick[3];
     /* 0x1A */ uint8_t field_0x1a;
@@ -492,18 +491,10 @@ struct D2NpcTxt {
     /* 0x04 */ int sellMult;
     /* 0x08 */ int buyMult;
     /* 0x0C */ int repMult;
-    /* 0x10 */ int questflagA;
-    /* 0x14 */ int questflagB;
-    /* 0x18 */ int questflagC;
-    /* 0x1C */ int questsellmultA;
-    /* 0x20 */ int questsellmultB;
-    /* 0x24 */ int questsellmultC;
-    /* 0x28 */ int questbuymultA;
-    /* 0x2C */ int questbuymultB;
-    /* 0x30 */ int questbuymultC;
-    /* 0x34 */ int questrepmultA;
-    /* 0x38 */ int questrepmultB;
-    /* 0x3C */ int questrepmultC;
+    /* 0x10 */ int questflag[3]; // columns questflag A/B/C
+    /* 0x1C */ int questsellmult[3]; // columns questsellmult A/B/C
+    /* 0x28 */ int questbuymult[3]; // columns questbuymult A/B/C
+    /* 0x34 */ int questrepmult[3]; // columns questrepmult A/B/C
     /* 0x40 */ int maxBuy[3];
 };
 
@@ -910,7 +901,7 @@ struct D2UniqueSetItemsTxtEntry {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
-    /* 0x004 */ D2ItemStatCostFlags dwItemStatFlags;
+    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
     /* 0x008 */ uint8_t sendBits;
     /* 0x009 */ uint8_t sendParamBits;
     /* 0x00A */ char csvbits;
@@ -1011,7 +1002,7 @@ struct D2ParsedActTreasureClassStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x000 */ short index;
     /* 0x002 */ short name;
-    /* 0x004 */ short version;
+    /* 0x004 */ uint16_t version;
     /* 0x006 */ uint8_t field_0x6;
     /* 0x007 */ uint8_t field_0x7;
     /* 0x008 */ uint8_t field_0x8;

@@ -2756,7 +2756,7 @@ void __stdcall INVENTORY_FreeNotifications(D2InventoryStrc * pInventory) {
 }
 
 // 1.14d mac: 0016983d
-int32_t __stdcall INVENTORY_GetCorpseCount(D2InventoryStrc * pInventory) {
+uint32_t __stdcall INVENTORY_GetCorpseCount(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return 0;
     }

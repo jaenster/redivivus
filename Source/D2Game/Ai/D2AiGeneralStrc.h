@@ -36,9 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x08 */ int nAiFlags;
     /* 0x0C */ int nOwnerGUID;
     /* 0x10 */ eD2UnitType eOwnerType;
-    /* 0x14 */ int dwArg0;
-    /* 0x18 */ int dwArg1;
-    /* 0x1C */ int dwArg2;
+    /* 0x14 */ int nArgs[3];
     /* 0x20 */ struct D2MonsterAiCmdStrc * pCmdCurrent;
     /* 0x24 */ struct D2MonsterAiCmdStrc * pCmdLast;
     /* 0x28 */ struct SGAMEDATA * pGame;

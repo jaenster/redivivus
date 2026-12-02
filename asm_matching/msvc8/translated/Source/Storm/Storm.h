@@ -201,7 +201,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ArchiveStrc {
     /* 0x138 */ struct D2MPQHeaderStrc * pMpqHeader; // MPQ header, SMemAlloc'd copy
     /* 0x13C */ struct D2MPQBlockEntryStrc * pBlockTable; // block table, dwBlockTableSize entries of 0x2c bytes
     /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
-    /* 0x144 */ uint32_t nHashTableSize; // Number of entries in hash table (used for modulo lookup)
+    /* 0x144 */ uint32_t nFilePos; // end of the last checked read (SFILE_ReadFileChecked position out-parameter)
     /* 0x148 */ int nRefCount;
     /* 0x14C */ struct D2MPQFileStrc * bDontCloseHandle;
     /* 0x150 */ struct D2ArchiveStrc * pBaseArchive;
