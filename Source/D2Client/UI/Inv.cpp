@@ -377,12 +377,17 @@ static BOOL __stdcall IsInTradepage1ScreenRange(int32_t nX, int32_t nY) {
     return 0;
 }
 
-static BOOL __stdcall IsInTradePage2ScreenRange(int32_t nX, int32_t nY) {
+// IsInTradePage2ScreenRange as the trade button handler expands it.
+static inline BOOL IsInTradePage2ScreenRangeInline(int32_t nX, int32_t nY) {
     if (nX > pTradePage2GridScreenCoordinates.nPixelLeft && nX < pTradePage2GridScreenCoordinates.nRight && nY >= pTradePage2GridScreenCoordinates.nTop && nY <= pTradePage2GridScreenCoordinates.nBottom) {
       return 1;
     }
 
     return 0;
+}
+
+static BOOL __stdcall IsInTradePage2ScreenRange(int32_t nX, int32_t nY) {
+    return IsInTradePage2ScreenRangeInline(nX, nY);
 }
 
 // 1.14d mac: 000b5bf7
@@ -4608,55 +4613,33 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
-    D2UnitStrc* pCursorItem_lcl;
-    pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pTradeInventory;
-    pTradeInventory = pCursorItem_lcl->pInventory;
-    BOOL nBodyLoc;
-    nBodyLoc = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (!nBodyLoc) {
-      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pTradeInventory);
-      if (!pCursorItem_lcl) {
-        nBodyLoc = INV_IsMouseOverCloseButton(nMouseX, nMouseY);
-        if (nBodyLoc) {
-          Trade::TRADE_CloseTrade();
-          return;
-        }
-      }
-    }
-    if (nMouseX > pTradePage2GridScreenCoordinates.nPixelLeft && nMouseX < pTradePage2GridScreenCoordinates.nRight && nMouseY >= pTradePage2GridScreenCoordinates.nTop && nMouseY <= pTradePage2GridScreenCoordinates.nBottom) {
-      consume_and_reset_trade:
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
-      Storm::SMsgBreakHandlerChain(pMsg);
-      if (gbTradeConfirmationPending) {
-        Trade::CancelTrade();
-      }
-
-      gShopTradeUIState = 0;
-      gbInvTradeAcceptClicked = 0;
-      gbTradeConfirmationPending = 0;
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    if (!Panel::PANEL_CalculateBeltSlotIndex(pMsg) && !D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory) && INV_IsMouseOverCloseButton(nMouseX, nMouseY)) {
+      Trade::TRADE_CloseTrade();
       return;
     }
 
-    nBodyLoc = INV_IsMouseOverAcceptTradeBtn(nMouseX, nMouseY);
-    if (nBodyLoc) {
-      if (gbTradeConfirmationPending && gbInventoryDragInProgress) {
-        Trade::AcceptTrade(0);
+    if (!IsInTradePage2ScreenRangeInline(nMouseX, nMouseY)) {
+      if (INV_IsMouseOverAcceptTradeBtn(nMouseX, nMouseY)) {
+        if (gbTradeConfirmationPending && gbInventoryDragInProgress) {
+          Trade::AcceptTrade(0);
+        }
+
+        gShopTradeUIState = 0;
+        gbInventoryDragInProgress = 0;
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
       }
 
-      gShopTradeUIState = 0;
-    } else {
-      nBodyLoc = INV_IsMouseOverCancelTradeBtn(nMouseY, nMouseX);
-      if (nBodyLoc) {
+      if (INV_IsMouseOverCancelTradeBtn(nMouseY, nMouseX)) {
         if (gbInvTradeAcceptClicked && gbInvTradeCancelClicked) {
           Trade::TRADE_CloseTrade();
           gbInvTradeAcceptClicked = 0;
@@ -4664,11 +4647,13 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
 
         gbInvTradeCancelClicked = 0;
         gShopTradeUIState = 0;
-        goto consume_message;
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
       }
 
-      nBodyLoc = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-      if (nBodyLoc == 1) {
+      if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
         gbInventoryDragInProgress = 0;
         gbTradeConfirmationPending = 0;
         gShopTradeUIState = 0;
@@ -4676,10 +4661,10 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
         return;
       }
 
-      nBodyLoc = INV_IsMouseOverGoldButton(nMouseX, nMouseY);
-      if (nBodyLoc && !gbInvGoldDialogOpen) {
+      if (INV_IsMouseOverGoldButton(nMouseX, nMouseY) && !gbInvGoldDialogOpen) {
         ui::UI_ShowGoldTransactionDialog(2);
       }
+
       if (gShopTradeUIState) {
         gShopTradeUIState = 0;
         if (gbInventoryDragInProgress) {
@@ -4687,23 +4672,29 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
             gbTradeConfirmationPending = 0;
             Trade::CancelTrade();
           }
-        } else {
-          if (gbInvTradeCancelClicked && gbInvTradeAcceptClicked) {
-            gbInvTradeAcceptClicked = 0;
-          }
+        } else if (gbInvTradeCancelClicked && gbInvTradeAcceptClicked) {
+          gbInvTradeAcceptClicked = 0;
         }
 
         gbInvTradeCancelClicked = 0;
-      } else {
-        goto consume_and_reset_trade;
+        gbInventoryDragInProgress = 0;
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
       }
     }
 
-    gbInventoryDragInProgress = 0;
-    consume_message:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
+    if (gbTradeConfirmationPending) {
+      Trade::CancelTrade();
+    }
+
+    gShopTradeUIState = 0;
+    gbInvTradeAcceptClicked = 0;
+    gbTradeConfirmationPending = 0;
 }
 
 void __stdcall INV_HandleTradeRightClick(D2UIMouseMsgStrc * pMsg) {
