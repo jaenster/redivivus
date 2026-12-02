@@ -1402,6 +1402,22 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
     }
 }
 
+// Unlock as the game-server functions in this file expand it (the Mac build calls it there).
+static D2_FORCEINLINE void UnlockInline(::SGAMEDATA * pGame) {
+    if (!pGame) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
+      exit(-1);
+    } else {
+      if (!pGame->lpCriticalSection) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
+        exit(-1);
+      }
+
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+      return;
+    }
+}
+
 // 1.14d mac: 001abdda
 void __fastcall Unlock(::SGAMEDATA * pGame) {
     if (!pGame) {
@@ -1620,18 +1636,7 @@ void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction,
 
 // 1.14d mac: 001abf5f
 void __stdcall LeaveCriticalSectionLastGameServer() {
-    if (!gpQServerLockedGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
-      exit(-1);
-    } else {
-      if (!gpQServerLockedGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(gpQServerLockedGame->lpCriticalSection);
-      return;
-    }
+    UnlockInline(gpQServerLockedGame);
 }
 
 void __stdcall GAME_SetFrameRate(int32_t nFrameRate) {
@@ -1942,12 +1947,7 @@ void __stdcall RequestHostedGames(int32_t nClientId) {
           nClientsCount = pGame->nClientsCount; // steer-ok: read under the game lock, before LeaveCriticalSection
           wServerToken = pGame->nServerToken;
           Storm::Source::SSTR::SStrCopy(szGameNameCopy, pGame->szGameName, 0x7fffffff);
-          if (!pGame->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+          UnlockInline(pGame);
           ServerCmd::SERVERCMD_SendBufferToClient(nClientId, wServerToken, (uint16_t)nClientsCount, szGameNameCopy);
         }
       }
@@ -1994,12 +1994,7 @@ void __stdcall QSERVER_ShutdownAllGames() {
           pClient = pNextClient;
         }
 
-        if (!pGame->lpCriticalSection) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-          exit(-1);
-        }
-
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+        UnlockInline(pGame);
         QSERVER_DestroyGameByToken(nToken);
       }
 
@@ -2022,12 +2017,7 @@ int32_t __stdcall QSERVER_CountExpansionGames() {
           if (pSVar1->bExpansion) {
             nCount++;
           }
-          if (!pSVar1->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pSVar1->lpCriticalSection);
+          UnlockInline(pSVar1);
         }
       }
 
@@ -2050,12 +2040,7 @@ void __stdcall QSERVER_GetGameListByPlayerCount(short * pHistogramOut, int32_t n
         pGame = QSERVER_FindAndLockGame(nToken);
         if (pGame) {
           nClientsCount = pGame->nClientsCount;
-          if (!pGame->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+          UnlockInline(pGame);
           if (nClientsCount > nMaxPlayers) {
             nClientsCount = nMaxPlayers;
           }
@@ -2080,12 +2065,7 @@ void __stdcall QSERVER_GetGameListByAge(short * pHistogramOut, int32_t nMaxMinut
         pGame = QSERVER_FindAndLockGame(nToken);
         if (pGame) {
           nAgeMinutes = pGame->dwGameFrame / 25;
-          if (!pGame->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+          UnlockInline(pGame);
           nAgeMinutes /= 300;
           if (nAgeMinutes >= nMaxMinutes) {
             nAgeMinutes = nMaxMinutes - 1;
@@ -2115,12 +2095,7 @@ uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
     } else {
       uint32_t nClientsCount;
       nClientsCount = pGame->nClientsCount;
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+      UnlockInline(pGame);
       return nClientsCount;
     }
 }
@@ -2185,12 +2160,7 @@ BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStr
     eD2ArenaFlags eArenaFlags = Arena::ARENA_GetFlags(pGame);
     pStats->eArenaFlags = eArenaFlags;
     pStats->pMemoryPool = pGame->pMemoryPool;
-    if (!pGame->lpCriticalSection) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-      exit(-1);
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+    UnlockInline(pGame);
     return 1;
 }
 
@@ -2209,12 +2179,7 @@ int32_t __stdcall QSERVER_FillServerTokenArray(uint16_t * pOutArray, int32_t nMa
         if (pGame) {
           pOutArray[nCount] = pGame->nServerToken;
           nCount++;
-          if (!pGame->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+          UnlockInline(pGame);
         }
       }
 
@@ -2238,12 +2203,7 @@ int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId) {
     int32_t nUnitCount = 0;
     if (pGame) {
       nUnitCount = GetUnitCount(pGame->pUnitList[0]);
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+      UnlockInline(pGame);
     }
 
     return nUnitCount;
@@ -2289,12 +2249,7 @@ int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServer
         nBucketIdx++;
       } while (nBucketIdx < 0x80);
 
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+      UnlockInline(pGame);
     }
 
     return nExported;
@@ -2345,24 +2300,19 @@ static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af *
       nBucketIdx++;
     } while (nBucketIdx < 0x80);
 
-    if (!pGame->lpCriticalSection) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
+    UnlockInline(pGame);
+    BOOL bBadCodePtr;
+    /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nUnitId]);
+    if (bBadCodePtr) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
       exit(-1);
-    } else {
-      BOOL bBadCodePtr;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nUnitId]);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
-        exit(-1);
-      }
-
-      for (nListCursor = pStatRoot->pNext; nListCursor; nListCursor = nListCursor->pNext) {
-        (*PFN_UnitTypeCallbackTable[nUnitId])((char*)nListCursor->pad, nListCursor->nValue);
-      }
-
-      return;
     }
+
+    for (nListCursor = pStatRoot->pNext; nListCursor; nListCursor = nListCursor->pNext) {
+      (*PFN_UnitTypeCallbackTable[nUnitId])((char*)nListCursor->pad, nListCursor->nValue);
+    }
+
+    return;
 }
 
 // Searches the game on nServerId for nCount specific units identified by (pClassIds[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QSERVER_ExportUnitListByServerId for targeted rather than bulk export.
@@ -2398,12 +2348,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
       }
     }
 
-    if (!pGame->lpCriticalSection) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-      exit(-1);
-    }
-
-    LeaveCriticalSection(pGame->lpCriticalSection);
+    UnlockInline(pGame);
     return nFound;
 }
 
@@ -2439,12 +2384,7 @@ void __stdcall QSERVER_CountObjectsAndPlayersAllGames(int32_t * pBucketCountdown
             nBucketCountdown--;
           } while (nBucketCountdown);
 
-          if (!pGame->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+          UnlockInline(pGame);
           (*pStatsCursor)++;
         }
       }
@@ -2499,12 +2439,7 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
             }
         }
 
-        if (!pGame->lpCriticalSection) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-          exit(-1);
-        }
-
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+        UnlockInline(pGame);
       }
 
       pTokenCursor++;
@@ -2536,12 +2471,7 @@ void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessa
       }
 
       PLAYER::PlayerMsg::CHAT_BroadcastMessageToAllClients(pGame, (uint32_t*)pMessageBuffer, 1);
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+      UnlockInline(pGame);
       return;
     }
 }
@@ -2588,7 +2518,6 @@ void __fastcall GAME_CreatePlayerMessageThread(int32_t nGameToken, int32_t nClie
 uint32_t __fastcall QSERVER_FindGameTokenByName(char * szGameName) {
     ::SGAMEDATA* pFoundGame;
     int32_t nCmpResult;
-    LPCRITICAL_SECTION lpCriticalSection;
     uint32_t* pTokenCursor = gaQServerGameTokens;
     do {
       uint32_t nToken;
@@ -2597,22 +2526,11 @@ uint32_t __fastcall QSERVER_FindGameTokenByName(char * szGameName) {
         pFoundGame = QSERVER_FindAndLockGame(nToken);
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(pFoundGame->szGameName, szGameName, 0x7fffffff);
-          lpCriticalSection = pFoundGame->lpCriticalSection;
           if (!nCmpResult) {
-            if (!lpCriticalSection) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-              exit(-1);
-            }
-
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+            UnlockInline(pFoundGame);
             return nToken;
           }
-          if (!lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+          UnlockInline(pFoundGame);
         }
       }
 
@@ -2639,12 +2557,7 @@ uint32_t __stdcall QSERVER_GetFirstActiveGameSeed() {
     }
 
     uint32_t nSeed = gpQServerLockedGame->pInitSeed.nSeedLow;
-    if (!gpQServerLockedGame->lpCriticalSection) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-      exit(-1);
-    }
-
-    LeaveCriticalSection(gpQServerLockedGame->lpCriticalSection);
+    UnlockInline(gpQServerLockedGame);
     return nSeed;
 }
 
@@ -2652,7 +2565,6 @@ uint32_t __stdcall QSERVER_GetFirstActiveGameSeed() {
 // 1.14d mac: 001abf7e
 BOOL __fastcall GAME_CheckIfGameNameExistsSafely(char * szGameName) {
     int32_t nCmpResult;
-    LPCRITICAL_SECTION lpCriticalSection;
     uint32_t* pTokenCursor = gaQServerGameTokens;
     do {
       ::SGAMEDATA* pFoundGame;
@@ -2661,22 +2573,11 @@ BOOL __fastcall GAME_CheckIfGameNameExistsSafely(char * szGameName) {
         pFoundGame = QSERVER_FindAndLockGame(nToken);
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(szGameName, pFoundGame->szGameName, 0x10);
-          lpCriticalSection = pFoundGame->lpCriticalSection;
           if (!nCmpResult) {
-            if (!lpCriticalSection) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-              exit(-1);
-            }
-
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+            UnlockInline(pFoundGame);
             return 0;
           }
-          if (!lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+          UnlockInline(pFoundGame);
         }
       }
 
@@ -2852,12 +2753,7 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
           }
 
           ServerGameLoop(pGame);
-          if (!pGame->lpCriticalSection) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-            exit(-1);
-          }
-
-          LeaveCriticalSection(pGame->lpCriticalSection);
+          UnlockInline(pGame);
         }
       }
     }
@@ -2966,12 +2862,7 @@ void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile
         if (bIsInGame) {
           Clients::CleanUpClient(pGame, nClientId, 1);
         }
-        if (!pGame->lpCriticalSection) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-          exit(-1);
-        }
-
-        LeaveCriticalSection(pGame->lpCriticalSection);
+        UnlockInline(pGame);
       }
     }
 
@@ -3135,12 +3026,7 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
           nClientId = Clients::GetClientNo(pClient);
         }
       }
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
+      UnlockInline(pGame);
       if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
         /* DWORD dwMilliseconds for Sleep */ Sleep(100);
       }
