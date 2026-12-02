@@ -10,6 +10,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/Storm/Source/SList.inline.h"
 static_assert(sizeof(void*) != 4 || sizeof(TCmpStruct) == 0x8dd8, "SMemAlloc(sizeof(TCmpStruct)): the 32-bit layout must be the 0x8dd8 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(TDcmpStruct) == 0x3134, "SMemAlloc(sizeof(TDcmpStruct)): the 32-bit layout must be the 0x3134 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2CompressHuffNodeStrc) == 0x18, "eh vector iterator sizeof(D2CompressHuffNodeStrc): the 32-bit layout must be the 0x18-byte element 1.14d steps by");
@@ -3725,381 +3726,126 @@ void __thiscall COMPRESS_InitEncoderContext(D2CompressEncoderStrc * pEncoder, ui
     0x0
 }; D2_STATIC_GUARD(gaCompressHuffmanWeightTables, "Storm::Source::SComp::COMPRESS_InitEncoderContext::gaCompressHuffmanWeightTables");
 
-    D2CompressHuffNodeStrc* pNewNode;
-    uint32_t nOffset;
-    D2CompressHuffNodeStrc* pDVar1;
-    D2CompressHuffNodeStrc* pSortedNext;
-    D2CompressHuffNodeStrc** pLink;
-    D2CompressHuffNodeStrc** pPrevLink;
-    D2CompressHuffNodeStrc** pUnlinkSlot2;
-    D2CompressHuffNodeStrc** piVar2;
-    D2CompressHuffNodeStrc** pLinkTarget;
-    D2CompressHuffNodeStrc** pUnlinkSlot3;
-    D2CompressHuffNodeStrc** pUnlinkSlot;
-    D2CompressHuffNodeStrc* nLinkOff;
-    uint32_t nWeightB;
-    D2CompressHuffNodeStrc* pInsertPos;
-    D2CompressHuffNodeStrc** ppListSentinel;
-    D2CompressHuffNodeStrc** ppTailLink;
-    while (true) {
-      D2CompressHuffNodeStrc* pSiblingNode;
-      pSortedNext = pEncoder->pWeightedListHead;
-      if ((intptr_t)pSortedNext <= 0) {
+    while (D2CompressHuffNodeStrc* pNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sSortedList)) {
+      STORMLIST_LinkNode(&pEncoder->sFreeList, pNode, STORMLIST_LINK_AFTER, nullptr);
+    }
+
+    SMem::SMemZero(pEncoder->apSymbolNodes, sizeof(pEncoder->apSymbolNodes));
+    uint32_t nMaxWeight = 0;
+    int nSymbol = 0;
+    for (; nSymbol < 0x100; ++nSymbol) {
+      if (!gaCompressHuffmanWeightTables[nSymbol + (uint8_t)nTableSel * 0x102]) {
+        continue;
+      }
+
+      D2CompressHuffNodeStrc* pNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
+      if (!pNode) {
+        pNode = &pEncoder->aNodePool[pEncoder->nNodeCount++];
+      }
+      STORMLIST_LinkNode(&pEncoder->sSortedList, pNode, STORMLIST_LINK_BEFORE, nullptr);
+      pNode->pParent = nullptr;
+      pNode->pSibling = nullptr;
+      pEncoder->apSymbolNodes[nSymbol] = pNode;
+      pNode->nSymbol = nSymbol;
+      pNode->nWeight = gaCompressHuffmanWeightTables[nSymbol + (uint8_t)nTableSel * 0x102];
+      if (pNode->nWeight >= nMaxWeight) {
+        nMaxWeight = pNode->nWeight;
+      } else {
+        D2CompressHuffNodeStrc* pCursor = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sSortedList);
+        while (pCursor) {
+          if (pCursor->nWeight >= pNode->nWeight) {
+            break;
+          }
+          pCursor = (intptr_t)pCursor->nPrevOffset > 0 ? pCursor->nPrevOffset : nullptr;
+        }
+        STORMLIST_LinkNode(&pEncoder->sSortedList, pNode, STORMLIST_LINK_BEFORE, pCursor);
+      }
+    }
+
+    for (; nSymbol < 0x102; ++nSymbol) {
+      D2CompressHuffNodeStrc* pNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
+      if (!pNode) {
+        pNode = &pEncoder->aNodePool[pEncoder->nNodeCount++];
+      }
+      STORMLIST_LinkNode(&pEncoder->sSortedList, pNode, STORMLIST_LINK_AFTER, nullptr);
+      pNode->pParent = nullptr;
+      pNode->pSibling = nullptr;
+      pEncoder->apSymbolNodes[nSymbol] = pNode;
+      pNode->nSymbol = nSymbol;
+      pNode->nWeight = 1;
+    }
+
+    D2CompressHuffNodeStrc* pFirst = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sSortedList);
+    while (pFirst) {
+      D2CompressHuffNodeStrc* pSecond = (intptr_t)pFirst->nPrevOffset > 0 ? pFirst->nPrevOffset : nullptr;
+      if (!pSecond) {
         break;
       }
 
-      nLinkOff = pSortedNext->pNext;
-      if (nLinkOff) {
-        pNewNode = pSortedNext->nPrevOffset;
-        pLink = (D2CompressHuffNodeStrc**)D2_StormNextLink(pSortedNext, -1);
-        *pLink = nLinkOff;
-        pSortedNext->pNext->nPrevOffset = pSortedNext->nPrevOffset;
-        pSortedNext->pNext = 0;
-        pSortedNext->nPrevOffset = 0;
+      D2CompressHuffNodeStrc* pParent = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
+      if (!pParent) {
+        pParent = &pEncoder->aNodePool[pEncoder->nNodeCount++];
       }
-
-      ppListSentinel = &pEncoder->pFreeListSentinel;
-      pSortedNext->pNext = (D2CompressHuffNodeStrc*)ppListSentinel;
-      pSortedNext->nPrevOffset = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-      ppTailLink = pEncoder->ppFreeListTailLink;
-      pSiblingNode = (D2CompressHuffNodeStrc*)pEncoder->nFreeListBack;
-      if ((intptr_t)ppTailLink < 0) {
-        *(D2CompressHuffNodeStrc**)~(uintptr_t)ppTailLink = (D2CompressHuffNodeStrc*)pSortedNext;
-        pEncoder->ppFreeListTailLink = &pSortedNext->pNext;
+      STORMLIST_LinkNode(&pEncoder->sSortedList, pParent, STORMLIST_LINK_BEFORE, nullptr);
+      pParent->pSibling = nullptr;
+      pParent->pParent = nullptr;
+      pParent->nWeight = pSecond->nWeight + pFirst->nWeight;
+      pParent->pSibling = pFirst;
+      pFirst->pParent = pParent;
+      pSecond->pParent = pParent;
+      if (pParent->nWeight >= nMaxWeight) {
+        nMaxWeight = pParent->nWeight;
       } else {
-        if ((intptr_t)pSiblingNode < 0) {
-          pSiblingNode = (D2CompressHuffNodeStrc*)((intptr_t)ppListSentinel - (intptr_t)(*ppListSentinel)->nPrevOffset);
+        D2CompressHuffNodeStrc* pCursor = (intptr_t)pSecond->nPrevOffset > 0 ? pSecond->nPrevOffset : nullptr;
+        while (pCursor) {
+          if (pCursor->nWeight >= pParent->nWeight) {
+            break;
+          }
+          pCursor = (intptr_t)pCursor->nPrevOffset > 0 ? pCursor->nPrevOffset : nullptr;
         }
-
-        *(D2CompressHuffNodeStrc**)((intptr_t)ppTailLink + (intptr_t)pSiblingNode) = (D2CompressHuffNodeStrc*)pSortedNext;
-        pEncoder->ppFreeListTailLink = &pSortedNext->pNext;
+        STORMLIST_LinkNode(&pEncoder->sSortedList, pParent, STORMLIST_LINK_BEFORE, pCursor);
       }
+
+      pFirst = (intptr_t)pSecond->nPrevOffset > 0 ? pSecond->nPrevOffset : nullptr;
     }
 
-    D2CompressHuffNodeStrc** pSymbolSlot;
-    pSymbolSlot = pEncoder->apSymbolNodes;
-    SMem::SMemZero(pSymbolSlot, sizeof(pEncoder->apSymbolNodes));
-    uint32_t nMaxWeight;
-    nMaxWeight = 0;
-    int nSymbol;
-    nSymbol = 0;
-    int nTmp;
-    nTmp = nSymbol;
-    do {
-      nSymbol = nTmp;
-      nOffset = nMaxWeight;
-      if (gaCompressHuffmanWeightTables[nSymbol + (nTableSel & 0xff) * 0x102]) {
-        pSortedNext = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-        if ((intptr_t)pSortedNext <= 0 || !pSortedNext) {
-          pSortedNext = pEncoder->aNodePool + pEncoder->nNodeCount;
-          pEncoder->nNodeCount++;
-        }
-
-        nLinkOff = pSortedNext;
-        if (!pSortedNext) {
-          nLinkOff = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-        }
-        if (nLinkOff->pNext) {
-          pNewNode = nLinkOff->nPrevOffset;
-          pPrevLink = (D2CompressHuffNodeStrc**)D2_StormNextLink(nLinkOff, -1);
-          *pPrevLink = nLinkOff->pNext;
-          nLinkOff->pNext->nPrevOffset = nLinkOff->nPrevOffset;
-          nLinkOff->pNext = 0;
-          nLinkOff->nPrevOffset = 0;
-        }
-
-        pNewNode = pEncoder->pSortedListRoot;
-        nLinkOff->pNext = pNewNode;
-        nLinkOff->nPrevOffset = pNewNode->nPrevOffset;
-        pNewNode->nPrevOffset = pSortedNext;
-        pEncoder->pSortedListRoot = nLinkOff;
-        pSortedNext->pParent = 0;
-        pSortedNext->pSibling = 0;
-        *pSymbolSlot = pSortedNext;
-        pSortedNext->nSymbol = nSymbol;
-        nOffset = (uint32_t)gaCompressHuffmanWeightTables[nSymbol + (nTableSel & 0xff) * 0x102];
-        pSortedNext->nWeight = nOffset;
-        if (nOffset < nMaxWeight) {
-          nLinkOff = pEncoder->pWeightedListHead;
-          if ((intptr_t)nLinkOff > 0) {
-            do {
-              if (nLinkOff->nWeight >= nOffset) {
-                break;
-              }
-
-              nLinkOff = nLinkOff->nPrevOffset;
-              if ((intptr_t)nLinkOff <= 0) {
-                goto no_heavier_node;
-              }
-            } while (nLinkOff);
-          } else {
-            no_heavier_node:
-            nLinkOff = 0;
-          }
-
-          pNewNode = pSortedNext->pNext;
-          if (pNewNode) {
-            pDVar1 = pSortedNext->nPrevOffset;
-            pUnlinkSlot2 = (D2CompressHuffNodeStrc**)D2_StormNextLink(pSortedNext, -1);
-            *pUnlinkSlot2 = pNewNode;
-            pSortedNext->pNext->nPrevOffset = pSortedNext->nPrevOffset;
-            pSortedNext->pNext = 0;
-            pSortedNext->nPrevOffset = 0;
-          }
-          if (!nLinkOff) {
-            nLinkOff = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-          }
-
-          pNewNode = nLinkOff->pNext;
-          pSortedNext->pNext = pNewNode;
-          pSortedNext->nPrevOffset = pNewNode->nPrevOffset;
-          pNewNode->nPrevOffset = pSortedNext;
-          nLinkOff->pNext = pSortedNext;
-          nOffset = nMaxWeight;
-        }
-      }
-
-      nMaxWeight = nOffset;
-      pSymbolSlot++;
-      nTmp = nSymbol + 1;
-    } while (nTmp < 0x100);
-
-    if (nTmp < 0x102) {
-      D2CompressHuffNodeStrc** ppSymbolCursor = pEncoder->apSymbolNodes + (nSymbol + 1);
-      nSymbol = nTmp;
-      do {
-        pSortedNext = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-        if ((intptr_t)pSortedNext <= 0 || (nLinkOff = pSortedNext , !pSortedNext)) {
-          pSortedNext = pEncoder->aNodePool + pEncoder->nNodeCount;
-          pEncoder->nNodeCount++;
-          nLinkOff = pSortedNext;
-          if (!pSortedNext) {
-            nLinkOff = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-          }
-        }
-
-        pNewNode = nLinkOff->pNext;
-        if (pNewNode) {
-          pDVar1 = nLinkOff->nPrevOffset;
-          piVar2 = (D2CompressHuffNodeStrc**)D2_StormNextLink(nLinkOff, -1);
-          *piVar2 = pNewNode;
-          nLinkOff->pNext->nPrevOffset = nLinkOff->nPrevOffset;
-          nLinkOff->pNext = 0;
-          nLinkOff->nPrevOffset = 0;
-        }
-
-        ppListSentinel = &pEncoder->pSortedListRoot;
-        nLinkOff->pNext = (D2CompressHuffNodeStrc*)ppListSentinel;
-        nLinkOff->nPrevOffset = pEncoder->pWeightedListHead;
-        pNewNode = pEncoder->pWeightedListHead;
-        nTmp = pEncoder->nFreeListLinkOff;
-        if ((intptr_t)pNewNode < 0) {
-          pLinkTarget = (D2CompressHuffNodeStrc**)~(uintptr_t)pNewNode;
-        } else {
-          if (nTmp < 0) {
-            nTmp = (int)((intptr_t)ppListSentinel - (intptr_t)(*ppListSentinel)->nPrevOffset);
-          }
-
-          pLinkTarget = (D2CompressHuffNodeStrc**)((intptr_t)&pNewNode->pNext + nTmp);
-        }
-
-        *pLinkTarget = nLinkOff;
-        pEncoder->pWeightedListHead = pSortedNext;
-        pSortedNext->pParent = 0;
-        pSortedNext->pSibling = 0;
-        *ppSymbolCursor = pSortedNext;
-        pSortedNext->nSymbol = nSymbol;
-        nSymbol++;
-        ppSymbolCursor++;
-        pSortedNext->nWeight = 1;
-      } while (nSymbol < 0x102);
-    }
-
-    pSortedNext = pEncoder->pWeightedListHead;
-    if ((intptr_t)pSortedNext <= 0) {
-      pEncoder->nRootWeight = 1;
-      return;
-    }
-
-    do {
-      nLinkOff = pSortedNext->nPrevOffset;
-      if ((intptr_t)nLinkOff <= 0) {
-        pEncoder->nRootWeight = 1;
-        return;
-      }
-
-      pNewNode = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-      if ((intptr_t)pNewNode <= 0 || !pNewNode) {
-        pNewNode = pEncoder->aNodePool + pEncoder->nNodeCount;
-        pEncoder->nNodeCount++;
-      }
-
-      pDVar1 = pNewNode;
-      if (!pNewNode) {
-        pDVar1 = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-      }
-
-      pInsertPos = pDVar1->pNext;
-      if (pInsertPos) {
-        pUnlinkSlot = (D2CompressHuffNodeStrc**)D2_StormNextLink(pDVar1, -1);
-        *pUnlinkSlot = pInsertPos;
-        pDVar1->pNext->nPrevOffset = pDVar1->nPrevOffset;
-        pDVar1->pNext = 0;
-        pDVar1->nPrevOffset = 0;
-      }
-
-      pInsertPos = pEncoder->pSortedListRoot;
-      pDVar1->pNext = pInsertPos;
-      pDVar1->nPrevOffset = pInsertPos->nPrevOffset;
-      pInsertPos->nPrevOffset = pNewNode;
-      pEncoder->pSortedListRoot = pDVar1;
-      pNewNode->pSibling = 0;
-      pNewNode->pParent = 0;
-      nOffset = nLinkOff->nWeight;
-      nWeightB = pSortedNext->nWeight;
-      pNewNode->pSibling = pSortedNext;
-      pNewNode->nWeight = nOffset + nWeightB;
-      pSortedNext->pParent = pNewNode;
-      nLinkOff->pParent = pNewNode;
-      nOffset = pNewNode->nWeight;
-      if (nOffset < nMaxWeight) {
-        pSortedNext = nLinkOff->nPrevOffset;
-        if ((intptr_t)pSortedNext > 0) {
-          do {
-            if (pSortedNext->nWeight >= nOffset) {
-              break;
-            }
-
-            pSortedNext = pSortedNext->nPrevOffset;
-            if ((intptr_t)pSortedNext <= 0) {
-              goto no_heavier_node_for_parent;
-            }
-          } while (pSortedNext);
-        } else {
-          no_heavier_node_for_parent:
-          pSortedNext = 0;
-        }
-
-        pDVar1 = pNewNode->pNext;
-        if (pDVar1) {
-          pInsertPos = pNewNode->nPrevOffset;
-          pUnlinkSlot3 = (D2CompressHuffNodeStrc**)D2_StormNextLink(pNewNode, -1);
-          *pUnlinkSlot3 = pDVar1;
-          pNewNode->pNext->nPrevOffset = pNewNode->nPrevOffset;
-          pNewNode->pNext = 0;
-          pNewNode->nPrevOffset = 0;
-        }
-        if (!pSortedNext) {
-          pSortedNext = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-        }
-
-        pDVar1 = pSortedNext->pNext;
-        pNewNode->pNext = pDVar1;
-        pNewNode->nPrevOffset = pDVar1->nPrevOffset;
-        pDVar1->nPrevOffset = pNewNode;
-        pSortedNext->pNext = pNewNode;
-        nOffset = nMaxWeight;
-      }
-
-      nMaxWeight = nOffset;
-      pSortedNext = nLinkOff->nPrevOffset;
-      if ((intptr_t)pSortedNext <= 0) {
-        pEncoder->nRootWeight = 1;
-        return;
-      }
-      if (!pSortedNext) {
-        pEncoder->nRootWeight = 1;
-        return;
-      }
-    } while (true);
+    pEncoder->nRootWeight = 1;
 }
 
 void __thiscall COMPRESS_UpdateFrequencies(D2CompressEncoderStrc * pEncoder, D2CompressHuffNodeStrc * pSymbolNode) {
-    D2CompressHuffNodeStrc* pPrev;
-    D2CompressHuffNodeStrc** pPrevLink;
-    D2CompressHuffNodeStrc** pPrevLinkSlot;
-    D2CompressHuffNodeStrc* pInsertAfter;
-    D2CompressHuffNodeStrc* nPrevOffsetVal;
-    D2CompressHuffNodeStrc* pNeighbor;
-    do {
-      if (!pSymbolNode) {
-        return;
-      }
-
+    while (pSymbolNode) {
       pSymbolNode->nWeight++;
-      nPrevOffsetVal = pSymbolNode;
+      D2CompressHuffNodeStrc* pPrev = pSymbolNode;
+      D2CompressHuffNodeStrc* pInsertAfter;
       while (true) {
-        pPrev = nPrevOffsetVal;
-        nPrevOffsetVal = pPrev->nPrevOffset;
-        if ((intptr_t)nPrevOffsetVal <= 0) {
+        pInsertAfter = (intptr_t)pPrev->nPrevOffset > 0 ? pPrev->nPrevOffset : nullptr;
+        if (!pInsertAfter || pInsertAfter->nWeight >= pSymbolNode->nWeight) {
           break;
         }
-
-        pInsertAfter = nPrevOffsetVal;
-        if (!nPrevOffsetVal || nPrevOffsetVal->nWeight >= pSymbolNode->nWeight) {
-          goto swap_and_ascend;
-        }
+        pPrev = pInsertAfter;
       }
 
-      pInsertAfter = 0;
-      swap_and_ascend:
       if (pPrev != pSymbolNode) {
-        pNeighbor = pPrev->pNext;
-        if (pNeighbor) {
-          if ((intptr_t)nPrevOffsetVal < 0) {
-            pPrevLink = (D2CompressHuffNodeStrc**)~(uintptr_t)nPrevOffsetVal;
-          } else {
-            pPrevLink = (D2CompressHuffNodeStrc**)((char*)nPrevOffsetVal + ((intptr_t)pPrev - (intptr_t)pNeighbor->nPrevOffset));
-          }
+        StormLinkedListStrc* pSortedList = &pEncoder->sSortedList;
+        STORMLIST_LinkNode(pSortedList, pPrev, STORMLIST_LINK_BEFORE, pSymbolNode);
+        STORMLIST_LinkNode(pSortedList, pSymbolNode, STORMLIST_LINK_BEFORE, pInsertAfter);
 
-          *pPrevLink = pNeighbor;
-          pPrev->pNext->nPrevOffset = pPrev->nPrevOffset;
-          pPrev->pNext = 0;
-          pPrev->nPrevOffset = 0;
-        }
-
-        nPrevOffsetVal = pSymbolNode->pNext;
-        pPrev->pNext = nPrevOffsetVal;
-        pPrev->nPrevOffset = nPrevOffsetVal->nPrevOffset;
-        nPrevOffsetVal->nPrevOffset = pPrev;
-        pSymbolNode->pNext = pPrev;
-        if (pPrev) {
-          nPrevOffsetVal = pSymbolNode->nPrevOffset;
-          if ((intptr_t)nPrevOffsetVal < 0) {
-            pPrevLinkSlot = (D2CompressHuffNodeStrc**)~(uintptr_t)nPrevOffsetVal;
-          } else {
-            pPrevLinkSlot = (D2CompressHuffNodeStrc**)((char*)nPrevOffsetVal + ((intptr_t)pSymbolNode - (intptr_t)pPrev->nPrevOffset));
-          }
-
-          *pPrevLinkSlot = pPrev;
-          pSymbolNode->pNext->nPrevOffset = pSymbolNode->nPrevOffset;
-          pSymbolNode->pNext = 0;
-          pSymbolNode->nPrevOffset = 0;
-        }
-        if (!pInsertAfter) {
-          pInsertAfter = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-        }
-
-        nPrevOffsetVal = pInsertAfter->pNext;
-        pSymbolNode->pNext = nPrevOffsetVal;
-        pSymbolNode->nPrevOffset = nPrevOffsetVal->nPrevOffset;
-        nPrevOffsetVal->nPrevOffset = pSymbolNode;
-        pInsertAfter->pNext = pSymbolNode;
-        nPrevOffsetVal = pPrev->pParent->pSibling;
+        D2CompressHuffNodeStrc* pPrevSibling = pPrev->pParent->pSibling;
         if (pSymbolNode->pParent->pSibling == pSymbolNode) {
           pSymbolNode->pParent->pSibling = pPrev;
         }
-        if (nPrevOffsetVal == pPrev) {
+        if (pPrevSibling == pPrev) {
           pPrev->pParent->pSibling = pSymbolNode;
         }
 
-        nPrevOffsetVal = pSymbolNode->pParent;
+        D2CompressHuffNodeStrc* pOldParent = pSymbolNode->pParent;
         pSymbolNode->pParent = pPrev->pParent;
-        pPrev->pParent = nPrevOffsetVal;
+        pPrev->pParent = pOldParent;
         pEncoder->nRootWeight++;
       }
+
       pSymbolNode = pSymbolNode->pParent;
-    } while (true);
+    }
 }
 
 void __fastcall COMPRESS_FlushEncoderState(StormLinkedListStrc * pEncoder) {
@@ -4135,116 +3881,46 @@ static inline void StormListConstruct(StormLinkedListStrc * pList) {
 // Initialise a Huffman encoder/decoder context: zero all linked-list sentinels, set epoch to 1, clear node-count and quick-table epoch
 D2CompressEncoderStrc * __fastcall HUFFMAN_InitContext(D2CompressEncoderStrc * pEncoder) {
     _eh_vector_constructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), 0x203, (void (__fastcall *)(void*))LINKEDLIST_LinkBefore, (void (__fastcall *)(void*))LINKEDLIST_NodeDestructor);
-    StormListConstruct((StormLinkedListStrc*)&pEncoder->nFreeListBack);
-    StormListConstruct((StormLinkedListStrc*)&pEncoder->nFreeListLinkOff);
+    StormListConstruct(&pEncoder->sFreeList);
+    StormListConstruct(&pEncoder->sSortedList);
     pEncoder->nRootWeight = 1;
     pEncoder->nNodeCount = 0;
     return pEncoder;
 }
 
 void __thiscall COMPRESS_EncodeSymbol(D2CompressEncoderStrc * pEncoder, int nSymbol) {
-    D2CompressHuffNodeStrc* pDVar1; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-    D2CompressHuffNodeStrc** pInsertSlot;
-    D2CompressHuffNodeStrc** pLink;
-    D2CompressHuffNodeStrc* pParent = (intptr_t)pEncoder->pWeightedListHead <= 0 ? nullptr : pEncoder->pWeightedListHead;
-    D2CompressHuffNodeStrc* pNodeB = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-    if ((intptr_t)pNodeB <= 0 || !pNodeB) {
-      pNodeB = pEncoder->aNodePool + pEncoder->nNodeCount;
-      pEncoder->nNodeCount++;
+    D2CompressHuffNodeStrc* pParent = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sSortedList);
+    D2CompressHuffNodeStrc* pMovedNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
+    if (!pMovedNode) {
+      pMovedNode = &pEncoder->aNodePool[pEncoder->nNodeCount++];
     }
+    STORMLIST_LinkNode(&pEncoder->sSortedList, pMovedNode, STORMLIST_LINK_AFTER, nullptr);
+    pMovedNode->pParent = nullptr;
+    pMovedNode->pSibling = nullptr;
+    pMovedNode->nSymbol = pParent->nSymbol;
+    pMovedNode->nWeight = pParent->nWeight;
+    pMovedNode->pParent = pParent;
+    pEncoder->apSymbolNodes[pMovedNode->nSymbol] = pMovedNode;
 
-    D2CompressHuffNodeStrc* pLinkB = pNodeB;
-    if (!pNodeB) {
-      pLinkB = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
+    D2CompressHuffNodeStrc* pNewNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
+    if (!pNewNode) {
+      pNewNode = &pEncoder->aNodePool[pEncoder->nNodeCount++];
     }
-
-    D2CompressHuffNodeStrc* pLinkTarget = pLinkB->pNext;
-    if (pLinkTarget) {
-      D2CompressHuffNodeStrc** pPrevLink;
-      pDVar1 = pLinkB->nPrevOffset;
-      pPrevLink = (D2CompressHuffNodeStrc**)D2_StormNextLink(pLinkB, -1);
-      *pPrevLink = pLinkTarget;
-      pLinkB->pNext->nPrevOffset = pLinkB->nPrevOffset;
-      pLinkB->pNext = 0;
-      pLinkB->nPrevOffset = 0;
-    }
-
-    D2CompressHuffNodeStrc** ppSortedListRoot = &pEncoder->pSortedListRoot;
-    pLinkB->pNext = (D2CompressHuffNodeStrc*)ppSortedListRoot;
-    pLinkB->nPrevOffset = pEncoder->pWeightedListHead;
-    pLinkTarget = pEncoder->pWeightedListHead;
-    int nOffset = pEncoder->nFreeListLinkOff;
-    if ((intptr_t)pLinkTarget < 0) {
-      pInsertSlot = (D2CompressHuffNodeStrc**)~(uintptr_t)pLinkTarget;
-    } else {
-      if (nOffset < 0) {
-        nOffset = (int)((intptr_t)ppSortedListRoot - (intptr_t)(*ppSortedListRoot)->nPrevOffset);
-        pLinkTarget = pEncoder->pWeightedListHead;
-      }
-
-      pInsertSlot = (D2CompressHuffNodeStrc**)((intptr_t)&pLinkTarget->pNext + nOffset);
-    }
-
-    *pInsertSlot = pLinkB;
-    pEncoder->pWeightedListHead = pNodeB;
-    pNodeB->pParent = 0;
-    pNodeB->pSibling = 0;
-    pNodeB->nSymbol = pParent->nSymbol;
-    uint32_t nParentWeight = pParent->nWeight;
-    pNodeB->pParent = pParent;
-    pNodeB->nWeight = nParentWeight;
-    pEncoder->apSymbolNodes[pNodeB->nSymbol] = pNodeB;
-    pNodeB = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-    if ((intptr_t)pNodeB <= 0 || !pNodeB) {
-      pNodeB = pEncoder->aNodePool + pEncoder->nNodeCount;
-      pEncoder->nNodeCount++;
-    }
-
-    pLinkB = pNodeB;
-    if (!pNodeB) {
-      pLinkB = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-    }
-
-    pLinkTarget = pLinkB->pNext;
-    if (pLinkTarget) {
-      pDVar1 = pLinkB->nPrevOffset;
-      pLink = (D2CompressHuffNodeStrc**)D2_StormNextLink(pLinkB, -1);
-      *pLink = pLinkTarget;
-      pLinkB->pNext->nPrevOffset = pLinkB->nPrevOffset;
-      pLinkB->pNext = 0;
-      pLinkB->nPrevOffset = 0;
-    }
-
-    ppSortedListRoot = &pEncoder->pSortedListRoot;
-    pLinkB->pNext = (D2CompressHuffNodeStrc*)ppSortedListRoot;
-    pLinkB->nPrevOffset = pEncoder->pWeightedListHead;
-    pLinkTarget = pEncoder->pWeightedListHead;
-    nOffset = pEncoder->nFreeListLinkOff;
-    if ((intptr_t)pLinkTarget < 0) {
-      pInsertSlot = (D2CompressHuffNodeStrc**)~(uintptr_t)pLinkTarget;
-    } else {
-      if (nOffset < 0) {
-        nOffset = (int)((intptr_t)ppSortedListRoot - (intptr_t)(*ppSortedListRoot)->nPrevOffset);
-        pLinkTarget = pEncoder->pWeightedListHead;
-      }
-
-      pInsertSlot = (D2CompressHuffNodeStrc**)((intptr_t)&pLinkTarget->pNext + nOffset);
-    }
-
-    *pInsertSlot = pLinkB;
-    pEncoder->pWeightedListHead = pNodeB;
-    pNodeB->pSibling = 0;
-    pNodeB->nWeight = 0;
-    pNodeB->nSymbol = nSymbol;
-    pNodeB->pParent = pParent;
-    pEncoder->apSymbolNodes[nSymbol] = pNodeB;
-    pParent->pSibling = pNodeB;
-    COMPRESS_UpdateFrequencies(pEncoder, pNodeB);
+    STORMLIST_LinkNode(&pEncoder->sSortedList, pNewNode, STORMLIST_LINK_AFTER, nullptr);
+    pNewNode->pParent = nullptr;
+    pNewNode->pSibling = nullptr;
+    pNewNode->nSymbol = nSymbol;
+    pNewNode->nWeight = 0;
+    pNewNode->pParent = pParent;
+    pEncoder->apSymbolNodes[nSymbol] = pNewNode;
+    pParent->pSibling = pNewNode;
+    COMPRESS_UpdateFrequencies(pEncoder, pNewNode);
 }
+
 
 void __fastcall COMPRESS_DestroyEncoderContext(D2CompressEncoderStrc * pEncoder) {
     StormLinkStrc** pPrevLink;
-    StormLinkedListStrc* pSortedList = (StormLinkedListStrc*)&pEncoder->nFreeListLinkOff;
+    StormLinkedListStrc* pSortedList = &pEncoder->sSortedList;
     ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pSortedList)->UnlinkAll();
     StormLinkStrc* pTerminator = &pSortedList->head;
     StormLinkStrc* pNode = pTerminator->pPrevLink;
@@ -4256,7 +3932,7 @@ void __fastcall COMPRESS_DestroyEncoderContext(D2CompressEncoderStrc * pEncoder)
       pTerminator->pNext = 0;
     }
 
-    StormLinkedListStrc* pFreeList = (StormLinkedListStrc*)&pEncoder->nFreeListBack;
+    StormLinkedListStrc* pFreeList = &pEncoder->sFreeList;
     ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pFreeList)->UnlinkAll();
     pTerminator = &pFreeList->head;
     pNode = pTerminator->pPrevLink;

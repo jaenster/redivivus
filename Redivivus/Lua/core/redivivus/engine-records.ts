@@ -1888,12 +1888,8 @@ export interface D2CompressEncoderStrc {
     nReserved00: number;
     nRootWeight: number;
     aNodePool: CArray<D2CompressHuffNodeStrc>;
-    nFreeListBack: number | CInt64;
-    pFreeListSentinel: Pointer<"D2CompressHuffNodeStrc">;
-    ppFreeListTailLink: Pointer<"void">;
-    nFreeListLinkOff: number | CInt64;
-    pSortedListRoot: Pointer<"D2CompressHuffNodeStrc">;
-    pWeightedListHead: Pointer<"D2CompressHuffNodeStrc">;
+    sFreeList: StormLinkedListStrc;
+    sSortedList: StormLinkedListStrc;
     nNodeCount: number;
     apSymbolNodes: CArray<Pointer<"D2CompressHuffNodeStrc">>;
 }
@@ -29509,12 +29505,12 @@ export interface StormFaultHandlerNodeStrc {
     link: StormLinkStrc;
     pfnHandler: Pointer<"void">;
 }
-/** struct StormLinkStrc (Source/Storm/Source/SFile.h). */
+/** struct StormLinkStrc (Source/Storm/Source/SComp.h). */
 export interface StormLinkStrc {
     pPrevLink: Pointer<"StormLinkStrc">;
     pNext: number | CInt64;
 }
-/** struct StormLinkedListStrc (Source/Storm/Storm.h). */
+/** struct StormLinkedListStrc (Source/Storm/Source/SComp.h). */
 export interface StormLinkedListStrc {
     nLinkOffset: number;
     head: StormLinkStrc;

@@ -232,6 +232,7 @@ S	RECT	r	16	4	-	0
 S	SOCKET	u	8	8	-	0
 S	SYSTEMTIME	r	16	2	-	0
 S	StormLinkStrc	r	16	8	-	0
+S	StormLinkedListStrc	r	24	8	-	0
 S	TSGrowableArray_Uc	r	24	8	-	0
 S	UINT	u	4	4	-	0
 S	UIWidgetVtable	r	96	8	-	0
@@ -1877,7 +1878,7 @@ V	D2CompCofCacheEntryStrc	36a8a91bdbd1262d	ok
 V	D2CompCofListNodeStrc	8e01bf276a31c5c1	ok
 V	D2CompositListStrc	47ac0746cd23d94c	ok
 V	D2CompositTxt	ef3538783048bf73	ok
-V	D2CompressEncoderStrc	8e02264645c4081c	ok
+V	D2CompressEncoderStrc	0a6752c9c24faade	ok
 V	D2CompressHuffNodeStrc	87205cdd3fecaaca	ok
 V	D2ConfigControlDescStrc	2b62c5e247f1bd96	ok
 V	D2ControlMsg	f4f4511e31b6de85	ok

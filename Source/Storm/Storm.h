@@ -220,18 +220,21 @@ struct D2CompressHuffNodeStrc {
     /* 0x14 */ struct D2CompressHuffNodeStrc * pSibling; // sibling node in Huffman tree
 };
 #endif // D2_DEFINED_D2CompressHuffNodeStrc
+#ifndef D2_DEFINED_StormLinkedListStrc
+#define D2_DEFINED_StormLinkedListStrc
+struct StormLinkedListStrc {
+    /* 0x00 */ int32_t nLinkOffset; // byte offset from an item pointer to its StormLinkStrc
+    /* 0x04 */ StormLinkStrc head; // sentinel link; empty list = {&head, ~(int)&head}
+};
+#endif // D2_DEFINED_StormLinkedListStrc
 #ifndef D2_DEFINED_D2CompressEncoderStrc
 #define D2_DEFINED_D2CompressEncoderStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CompressEncoderStrc {
     /* 0x0000 */ uint32_t nReserved00; // field at +0
     /* 0x0004 */ uint32_t nRootWeight; // set to 1 after init (root weight or ready flag)
     /* 0x0008 */ D2CompressHuffNodeStrc aNodePool[515]; // Huffman node pool: 515*24=12360 bytes, ends at +0x304f
-    /* 0x3050 */ intptr_t nFreeListBack; // +0x3050: free list intrusive back-link field
-    /* 0x3054 */ struct D2CompressHuffNodeStrc * pFreeListSentinel; // +0x3054: free list sentinel / head
-    /* 0x3058 */ struct D2CompressHuffNodeStrc * * ppFreeListTailLink; // +0x3058: ptr-to-tail link in free list
-    /* 0x305C */ intptr_t nFreeListLinkOff; // +0x305c: intrusive list link base offset (pointer-sized, like nFreeListBack)
-    /* 0x3060 */ struct D2CompressHuffNodeStrc * pSortedListRoot; // +0x3060: sorted-by-weight list root/sentinel
-    /* 0x3064 */ struct D2CompressHuffNodeStrc * pWeightedListHead; // +0x3064: sorted-by-weight list head (lowest weight)
+    /* 0x3050 */ StormLinkedListStrc sFreeList; // nodes free for reuse; COMPRESS_InitEncoderContext moves every node of sSortedList here, then takes from here before the pool
+    /* 0x305C */ StormLinkedListStrc sSortedList; // Huffman nodes in weight order, lowest first (STORMLIST_GetHead)
     /* 0x3068 */ int nNodeCount; // +0x3068: nodes allocated from pool so far
     /* 0x306C */ struct D2CompressHuffNodeStrc * apSymbolNodes[258]; // +0x306c: symbol-to-node lookup table (0x102 entries)
 }; D2_PACKED_END
@@ -666,13 +669,6 @@ struct static_tree_desc {
     /* 0x10 */ int32_t max_length; // max bit length for the codes
 };
 #endif // D2_DEFINED_static_tree_desc
-#ifndef D2_DEFINED_StormLinkedListStrc
-#define D2_DEFINED_StormLinkedListStrc
-struct StormLinkedListStrc {
-    /* 0x00 */ int32_t nLinkOffset; // byte offset from an item pointer to its StormLinkStrc
-    /* 0x04 */ StormLinkStrc head; // sentinel link; empty list = {&head, ~(int)&head}
-};
-#endif // D2_DEFINED_StormLinkedListStrc
 #ifndef D2_DEFINED_TCmpStruct
 #define D2_DEFINED_TCmpStruct
 struct TCmpStruct {

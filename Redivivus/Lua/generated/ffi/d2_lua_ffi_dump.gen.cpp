@@ -480,6 +480,7 @@
 #include "Source/D2Game/Quests/A5Q3.h"
 #include "Source/D2Game/Quests/A5Q4.h"
 #include "Source/D2Game/Quests/A5Q5.h"
+#include "Source/D2Game/Quests/A5Q5.inline.h"
 #include "Source/D2Game/Quests/A5Q6.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
@@ -4277,7 +4278,7 @@ static void R189() {
 }
 static d2_lua_ffi_dump::Add s_tR189(&R189);
 
-// D2CompressEncoderStrc: Source/Storm/Source/SComp.h:105
+// D2CompressEncoderStrc: Source/Storm/Source/SComp.h:119
 static void R190() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2CompressEncoderStrc T;
@@ -4287,15 +4288,12 @@ static void R190() {
     D2FFI_F(nReserved00);
     D2FFI_F(nRootWeight);
     D2FFI_F(aNodePool);
-    D2FFI_F(nFreeListBack);
-    D2FFI_F(pFreeListSentinel);
-    D2FFI_F(ppFreeListTailLink);
-    D2FFI_F(nFreeListLinkOff);
-    D2FFI_F(pSortedListRoot);
-    D2FFI_F(pWeightedListHead);
+    D2FFI_F(sFreeList);
+    D2FFI_F(sSortedList);
     D2FFI_F(nNodeCount);
     D2FFI_F(apSymbolNodes);
     D2FFI_S(D2CompressHuffNodeStrc);
+    D2FFI_S(StormLinkedListStrc);
 }
 static d2_lua_ffi_dump::Add s_tR190(&R190);
 
@@ -22188,7 +22186,7 @@ static void R594() {
 }
 static d2_lua_ffi_dump::Add s_tR594(&R594);
 
-// D2HuffQuickEntryStrc: Source/Storm/Source/SComp.h:121
+// D2HuffQuickEntryStrc: Source/Storm/Source/SComp.h:131
 static void R595() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HuffQuickEntryStrc T;
@@ -22202,7 +22200,7 @@ static void R595() {
 }
 static d2_lua_ffi_dump::Add s_tR595(&R595);
 
-// D2HuffmanContextStrc: Source/Storm/Source/SComp.h:130
+// D2HuffmanContextStrc: Source/Storm/Source/SComp.h:140
 static void R596() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HuffmanContextStrc T;
@@ -36338,7 +36336,7 @@ static void R1067() {
 }
 static d2_lua_ffi_dump::Add s_tR1067(&R1067);
 
-// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:407
+// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:410
 static void R1068() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
@@ -36349,7 +36347,7 @@ static void R1068() {
 }
 static d2_lua_ffi_dump::Add s_tR1068(&R1068);
 
-// D2StormAsyncOpStrc: Source/Storm/Storm.h:413
+// D2StormAsyncOpStrc: Source/Storm/Storm.h:416
 static void R1069() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
@@ -42271,7 +42269,7 @@ static void R1394() {
 }
 static d2_lua_ffi_dump::Add s_tR1394(&R1394);
 
-// StormLinkStrc: Source/Storm/Source/SFile.h:286
+// StormLinkStrc: Source/Storm/Source/SComp.h:105
 static void R1395() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormLinkStrc T;
@@ -42283,7 +42281,7 @@ static void R1395() {
 }
 static d2_lua_ffi_dump::Add s_tR1395(&R1395);
 
-// StormLinkedListStrc: Source/Storm/Storm.h:671
+// StormLinkedListStrc: Source/Storm/Source/SComp.h:112
 static void R1396() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormLinkedListStrc T;
