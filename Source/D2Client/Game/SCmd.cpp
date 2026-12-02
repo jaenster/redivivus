@@ -3686,7 +3686,7 @@ void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSiz
     uint8_t byPacketId;
     uint32_t nPacketId;
     uint8_t decodeBuffer[16];
-    uint32_t nVariableSize;
+    int nVariableSize;
     uint32_t nConsumed;
     D2NET_CLIENT_D2GS_ServerToClient* pTableEntry;
     uint8_t byPacketIdSaved;
@@ -3826,7 +3826,7 @@ void __fastcall SCMD_ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
     for (nBufferIndex = 0; nBufferIndex < pServerCmd->nUsedBuffersCount; nBufferIndex++) {
       uint8_t bVar1;
       pBytes = (uint8_t*)(pServerCmd->aBuffers + nD2PacketsClientBufferSize * nBufferIndex);
-      nPacketSize = D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, nD2PacketsClientBufferSize, (uint32_t*)nVariableSize);
+      nPacketSize = D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, nD2PacketsClientBufferSize, (int*)nVariableSize);
       if (!nPacketSize) {
         return;
       }
