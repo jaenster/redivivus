@@ -1611,49 +1611,83 @@ void __fastcall QUESTGUID_RemovePlayerFromQuest(D2QuestDataStrc * pQuestData, D2
 // Searches outward from a candidate POINT in expanding rings (up to nSearchIterations passes, stride 2) for a map tile that passes a collision-vector check (eCollisionFlags) within nScanRadius. Steps across nearby rooms via DRLGROOM_FindBetterNearbyRoom when the search position leaves the current room. On success writes the adjusted tile coordinates back into pPoint and the containing room into *pRoomsNear; on failure sets *pRoomsNear to NULL.
 // 1.14d mac: 00215b48
 void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, D2RoomStrc * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations) {
-    POINT sOrigin;
-    sOrigin.x = pPoint->x - (nScanRadius >> 1);
-    sOrigin.y = pPoint->y - (nScanRadius >> 1);
-    POINT sPos;
-    sPos.x = sOrigin.x;
+    eCollisionFlags wCollisionResult;
+    D2RoomStrc* pCandidateRoom;
+    int nYStep;
+    uint32_t nRoomYStart;
+    uint32_t nX;
+    uint32_t nY;
     D2DrlgRoomCoordsStrc sRoomCoords;
+    int nYInner;
+    int nXStep;
+    int nNegRadius;
+    D2RoomStrc* pRowRoom;
+    uint32_t nHalfRadius = nScanRadius >> 1;
+    uint32_t nCurX = pPoint->x - nHalfRadius;
+    int nScanOriginY = pPoint->y - nHalfRadius;
+    uint32_t nScanOriginX = nCurX;
+    POINT* pOutPoint = pPoint;
+    D2RoomStrc* pOrigRoom = pRoom;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    for (int nRing = 1; nRing < nSearchIterations; nRing++) {
-      const int nNegRing = -nRing;
-      for (int nY = nRing; nY > nNegRing; nY -= 2) {
-        sPos.y = nY + sOrigin.y;
-        D2RoomStrc* pRowRoom = pRoom;
-        if (sPos.y < sRoomCoords.dwYStart || sPos.y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
-          pRowRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, sPos.x, sPos.y);
+    int nRadius = 1;
+    if (1 < nSearchIterations) {
+      uint32_t nVectorX;
+      nNegRadius = -1;
+      nRoomYStart = sRoomCoords.dwYStart;
+      do {
+        nYStep = nNegRadius;
+        nYInner = nRadius;
+        if (nRadius > nNegRadius) {
+          do {
+            nY = nYInner + nScanOriginY;
+            pRowRoom = pRoom;
+            if ((int)nY < (int)nRoomYStart || (int)nY >= (int)(sRoomCoords.dwYSize + nRoomYStart)) {
+              pRowRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCurX, nY);
+              nYStep = nNegRadius;
+              nRoomYStart = sRoomCoords.dwYStart;
+            }
+            if (pRowRoom) {
+              nXStep = nYStep;
+              if (nYStep < nRadius) {
+                nX = nYStep + nScanOriginX;
+                do {
+                  pCandidateRoom = pRowRoom;
+                  D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRowRoom, &sRoomCoords);
+                  nCurX = nX;
+                  if ((int)nX < sRoomCoords.dwXStart || (int)nY >= sRoomCoords.dwXSize + sRoomCoords.dwXStart) {
+                    pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRowRoom, nX, nY);
+                  }
+                  if (pCandidateRoom) {
+                    nVectorX = nScanRadius * 2 + 1;
+                    wCollisionResult = D2Common::Collision::CheckCollision_Vector(pCandidateRoom, nX, nY, nVectorX, nVectorX, neCollisionFlags);
+                    if (wCollisionResult == COLBIT_NONE && nX >= (uint32_t)sRoomCoords.dwXStart && nX < (uint32_t)(sRoomCoords.dwXSize + sRoomCoords.dwXStart) && nY >= (uint32_t)sRoomCoords.dwYStart && nY < (uint32_t)(sRoomCoords.dwYSize + sRoomCoords.dwYStart)) {
+                      pOutPoint->x = nX + nHalfRadius;
+                      pOutPoint->y = nY + nHalfRadius;
+                      pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pOrigRoom, nX + nHalfRadius, nY + nHalfRadius);
+                      *pRoomsNear = pCandidateRoom;
+                      return;
+                    }
+                  }
+
+                  nXStep += 2;
+                  nX += 2;
+                  nYStep = nNegRadius;
+                  nRoomYStart = sRoomCoords.dwYStart;
+                  pRoom = pOrigRoom;
+                } while (nXStep < nRadius);
+              }
+            }
+
+            nYInner += -2;
+          } while (nYInner > nYStep);
         }
 
-        if (!pRowRoom) {
-          continue;
-        }
-
-        for (int nX = nNegRing; nX < nRing; nX += 2) {
-          D2RoomStrc* pCandidateRoom = pRowRoom;
-          D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pCandidateRoom, &sRoomCoords);
-          sPos.x = nX + sOrigin.x;
-          // The original tests the y coordinate against the room's x range here.
-          if (sPos.x < sRoomCoords.dwXStart || sPos.y >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
-            pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRowRoom, sPos.x, sPos.y);
-          }
-
-          // The found position is tested against the room unsigned, as the original compares it.
-          if (pCandidateRoom && !D2Common::Collision::CheckCollision_Vector(pCandidateRoom, sPos.x, sPos.y, 2 * nScanRadius + 1, 2 * nScanRadius + 1, neCollisionFlags)
-              && (uint32_t)sPos.x >= (uint32_t)sRoomCoords.dwXStart && (uint32_t)sPos.x < (uint32_t)(sRoomCoords.dwXStart + sRoomCoords.dwXSize)
-              && (uint32_t)sPos.y >= (uint32_t)sRoomCoords.dwYStart && (uint32_t)sPos.y < (uint32_t)(sRoomCoords.dwYStart + sRoomCoords.dwYSize)) {
-            pPoint->x = (nScanRadius >> 1) + sPos.x;
-            pPoint->y = (nScanRadius >> 1) + sPos.y;
-            *pRoomsNear = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
-            return;
-          }
-        }
-      }
+        nRadius++;
+        nNegRadius = nYStep - 1;
+      } while (nRadius < nSearchIterations);
     }
 
-    *pRoomsNear = nullptr;
+    *pRoomsNear = 0;
 }
 
 void __fastcall Unreferenced_005454e0(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {

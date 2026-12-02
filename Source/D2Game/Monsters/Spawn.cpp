@@ -693,7 +693,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
     return pMonster;
 }
 
-static BOOL MONSTER_CanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+static BOOL MONSTER_CanSpawnInRoom(D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevelId);
     if (!pMonsterRegion) {
@@ -736,87 +736,116 @@ BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
 // Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MONREGION_RollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (SPAWN_SpawnMonsterFormation), or a normal group with minions (SPAWN_SpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.
 // 1.14d mac: 001df152
 void __fastcall MONSTER_SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    if (!MONSTER_CanSpawnInRoom(pGame, pRoom)) {
+    int* pGroupOffsetTable;
+    D2UnitStrc* pFormationUnit;
+    uint32_t dwClassId;
+    RECT sRoomRect;
+    BOOL bAnySpawned;
+    int32_t nMinGrp;
+    int32_t nMaxGrp;
+    D2MonStatsTxt* pMonStatLine;
+    int nDensitySlots;
+    int nTmp;
+    int nDensityResult;
+    uint32_t seedNext;
+    BOOL bIsFallenOrScarab;
+    bIsFallenOrScarab = MONSTER_CanSpawnInRoom(pRoom, pGame);
+    if (!bIsFallenOrScarab) {
       return;
     }
 
-    D2RoomCoordListStrc* pCoordList = D2Common::DUNGEON::Dungeon::GetCoordList(pRoom);
+    D2RoomCoordListStrc* pCoordList;
+    pCoordList = D2Common::DUNGEON::Dungeon::GetCoordList(pRoom);
     if (!pCoordList) {
       return;
     }
 
-    D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom));
-    pMonsterRegion->nMonsterDensity = pMonsterRegion->nMonsterDensity > 10000 ? 10000 : pMonsterRegion->nMonsterDensity;
+    D2RoomCoordListStrc* pCoordListIter;
+    pCoordListIter = pCoordList;
+    eD2LevelId eLevel;
+    eLevel = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
+    D2MonsterRegionStrc* pMonsterRegion;
+    pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevel);
+    int nMonsterDensity;
+    nMonsterDensity = pMonsterRegion->nMonsterDensity;
+    if (nMonsterDensity > 10000) {
+      nMonsterDensity = 10000;
+    }
 
-    BOOL bAnySpawned = FALSE;
-    while (pCoordList) {
-      if (pCoordList->nIndex && !pCoordList->bNode) {
-        RECT sRoomRect;
+    pMonsterRegion->nMonsterDensity = nMonsterDensity;
+    bool bDidSpawn;
+    bDidSpawn = false;
+    do {
+      /* RECT * lprcSrc for CopyRect */ /* LPRECT lprcDst for CopyRect */ if (pCoordList->nIndex && !pCoordList->bNode) {
         CopyRect(&sRoomRect, &pCoordList->pRect);
         if (sRoomRect.left || sRoomRect.right) {
           D2Common::Drlg::Transform::CoordsRoomToWorld((int32_t*)&sRoomRect.left, (int32_t*)&sRoomRect.top);
           D2Common::Drlg::Transform::CoordsRoomToWorld((int32_t*)&sRoomRect.right, (int32_t*)&sRoomRect.bottom);
-          int nSlots = (sRoomRect.bottom - sRoomRect.top) / 3 * ((sRoomRect.right - sRoomRect.left) / 3);
-          while (nSlots > 0) {
-            if ((int)(D2_SeedRoll(&pGame->pGameSeed) % 100000) <= pMonsterRegion->nMonsterDensity) {
-              D2MonStatsTxt* pMonStatLine;
-              uint32_t dwClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0x14, 0);
+          for (nDensitySlots = (sRoomRect.bottom - sRoomRect.top) / 3 * ((sRoomRect.right - sRoomRect.left) / 3); nDensitySlots > 0; nDensitySlots--) {
+            seedNext = D2_SeedRoll(&pGame->pGameSeed);
+            nTmp = (int)((uint64_t)seedNext * 0x4f8b588f >> 0x20);
+            if ((int)(seedNext + ((seedNext - nTmp >> 1) + nTmp >> 0x10) * -100000) <= pMonsterRegion->nMonsterDensity) {
+              dwClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0x14, 0);
               if (!pMonStatLine) {
                 return;
               }
 
-              int nSpawnType = SKILLS::SkillItem::MONSTERREGION_CheckSpawnDensity(pMonsterRegion, pRoom);
-              if (nSpawnType == 1) {
-                nSpawnType = 2;
+              nDensityResult = SKILLS::SkillItem::MONSTERREGION_CheckSpawnDensity(pMonsterRegion, pRoom);
+              if (nDensityResult == 1) {
+                nDensityResult = 2;
               }
-
-              BOOL bSpawned = FALSE;
-              switch (nSpawnType) {
-                case 0: {
-                  uint32_t dwUniqueClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0, 1);
-                  D2UnitStrc* pBoss = SpawnUniquePack(pGame, pRoom, pCoordList, dwUniqueClassId, 1, 0, 0, 1);
-                  if (pBoss) {
-                    MONSTER_SetMinionsForBoss(pCoordList, dwUniqueClassId, pGame, pBoss);
-                    bSpawned = TRUE;
+              if (nDensityResult) {
+                if (nDensityResult != 1) {
+                  *(uint8_t*)(char*)&nMinGrp = 1;
+                  *(uint8_t*)(char*)&nMaxGrp = 1;
+                  bIsFallenOrScarab = CheckIfBaseIsFallenOrScarabAndSet(dwClassId);
+                  if (!bIsFallenOrScarab) {
+                    *(uint8_t*)(char*)&nMinGrp = pMonStatLine->MinGrp;
+                    *(uint8_t*)(char*)&nMaxGrp = pMonStatLine->MaxGrp;
                   }
-                  break;
+                  if (pMonStatLine->sparsePopulate != '\0') {
+                    seedNext = D2_SeedRoll(&pGame->pGameSeed);
+                    if ((int)(seedNext % 100) > (int)(uint32_t)(uint8_t)pMonStatLine->sparsePopulate) {
+                      goto next_density_slot;
+                    }
+                  }
+
+                  pFormationUnit = SPAWN_SpawnMonsterWithMinions(pGame, pRoom, pCoordListIter, (uint8_t)nMinGrp, (uint8_t)nMaxGrp, dwClassId);
+                  if (pFormationUnit) {
+                    bDidSpawn = true;
+                  }
+                } else {
+                  pGroupOffsetTable = SKILLS::SkillItem::RollRoomSeed(pRoom);
+                  BOOL bSpawned = SPAWN_SpawnMonsterFormation(pGame, pRoom, dwClassId, pGroupOffsetTable);
+                  if (bSpawned) {
+                    bDidSpawn = true;
+                  }
                 }
-                case 1:
-                  bSpawned = SPAWN_SpawnMonsterFormation(pGame, pRoom, dwClassId, SKILLS::SkillItem::RollRoomSeed(pRoom));
-                  break;
-                default: {
-                  uint8_t nMinGrp = 1;
-                  uint8_t nMaxGrp = 1;
-                  if (!CheckIfBaseIsFallenOrScarabAndSet(dwClassId)) {
-                    nMinGrp = pMonStatLine->MinGrp;
-                    nMaxGrp = pMonStatLine->MaxGrp;
-                  }
-                  if (!pMonStatLine->sparsePopulate || (int)(D2_SeedRoll(&pGame->pGameSeed) % 100) <= pMonStatLine->sparsePopulate) {
-                    // The original stores the spawned leader's pointer in the flag as it is.
-                    bSpawned = (BOOL)(intptr_t)SPAWN_SpawnMonsterWithMinions(pGame, pRoom, pCoordList, nMinGrp, nMaxGrp, dwClassId);
-                  }
-                  break;
+              } else {
+                dwClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0, 1);
+                pFormationUnit = SpawnUniquePack(pGame, pRoom, pCoordListIter, dwClassId, 1, 0, 0, 1);
+                if (pFormationUnit) {
+                  MONSTER_SetMinionsForBoss(pCoordListIter, dwClassId, pGame, pFormationUnit);
+                  bDidSpawn = true;
                 }
               }
-
-              if (bSpawned) {
-                bAnySpawned = TRUE;
-              }
-
-              nSlots--;
-            } else {
-              nSlots--;
             }
+
+            next_density_slot:
+            pCoordList = pCoordListIter;
           }
         }
       }
 
       pCoordList = pCoordList->pNext;
+      pCoordListIter = pCoordList;
+    } while (pCoordList);
+
+    if (!bDidSpawn) {
+      return;
     }
 
-    if (bAnySpawned) {
-      pMonsterRegion->nRoomsWithMonsters++;
-    }
+    pMonsterRegion->nRoomsWithMonsters++;
 }
 
 // Initializes a wandering monster in pRoom for the given level. Looks up act-specific wandering monster params (gaActWanderingMonsterParams), picks a random class ID from the act's pool using the room seed, finds a valid position, spawns the monster as Neutral, registers it in the game target table (slot 8), and increments pMonsterRegion->nMonsterCounter. No-ops if act >= 5 or the monster count param is 0.
