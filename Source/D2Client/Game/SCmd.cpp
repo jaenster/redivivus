@@ -2743,10 +2743,8 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x5C(D2GSPacketSrv0x5C * pBytes) {
 
 // 1.14d mac: 00078bf5
 void __fastcall NET_D2GS_CLIENT_Incoming0x5D(D2GSPacketSrv0x5D * pBytes) {
-    D2GSPacketClt0x5D nQuestId;
-    *(uint32_t*)(char*)&nQuestId = *(uint32_t*)pBytes;
-    *(uint16_t*)((char*)&nQuestId.nPlayerGUID + 1) = pBytes->nExtra;
-    UI::QuestLog::QUESTLOG_HandleQuestStatePacket(1, &nQuestId);
+    D2GSPacketSrv0x5D sPacket = *pBytes;
+    UI::QuestLog::QUESTLOG_HandleQuestStatePacket(1, &sPacket);
 }
 
 // JMP thunk

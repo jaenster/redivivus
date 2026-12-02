@@ -510,7 +510,7 @@ struct D2GSPacketSrv0x5D {
     /* 0x01 */ uint8_t nQuestId;
     /* 0x02 */ uint8_t nAlertFlags;
     /* 0x03 */ uint8_t nFilterStatus;
-    /* 0x04 */ uint16_t nExtra;
+    /* 0x04 */ int16_t nExtra;
 };
 #endif // D2_DEFINED_D2GSPacketSrv0x5D
 #ifndef D2_DEFINED_D2GSPacketSrv0x67
