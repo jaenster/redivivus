@@ -5,6 +5,16 @@
 
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
+// MessageBox styles and results.
+#define MB_OKCANCEL 0x00000001
+#define MB_YESNOCANCEL 0x00000003
+#define MB_ICONHAND 0x00000010
+#define MB_TASKMODAL 0x00002000
+#define MB_SETFOREGROUND 0x00010000
+#define MB_TOPMOST 0x00040000
+#define IDCANCEL 2
+#define IDNO 7
+
 #ifndef LOWORD
 #define LOWORD(l) ((WORD)(((DWORD_PTR)(l)) & 0xffff))
 #endif

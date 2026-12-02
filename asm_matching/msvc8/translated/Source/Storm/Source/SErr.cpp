@@ -736,7 +736,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     int nResult = IDNO;
     BOOL bShowDialog = TRUE;
     for (StormSErrHandlerNode* pHandler = (StormSErrHandlerNode*)(gnStormErrorCallbackCount.head.pNext <= 0 ? 0 : gnStormErrorCallbackCount.head.pNext); (intptr_t)pHandler > 0; pHandler = pHandler->pNext) {
-      if (!pHandler->pfnHandler(nErrorCode, szErrorText, szObjectName, nTraceFlags, pCustomMsg ? pCustomMsg : "")) {
+      if (!pHandler->pfnHandler(nErrorCode, szErrorText, szObjectName, nTraceFlags, pCustomMsg ? pCustomMsg : (char*)"")) {
         bShowDialog = FALSE;
         break;
       }
