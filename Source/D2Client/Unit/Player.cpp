@@ -1006,85 +1006,60 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Server
 
 // Dispatches a buffered skill command (pSkillCmd) to the appropriate UNITMODE_ExecuteSkillAction overload based on click type and modifier flags. Ignores input if the mouse is below the bottom UI panel. For unit-targeted commands (nActionContext==1) resolves target GUID and unit type from pSkillCmd[2], then picks left/right x normal/shift/run variants (UNITMODEACTION_LEFTSKILL_UNIT 1-4, RIGHTSKILL_UNIT 1-4). For ground-targeted commands uses LEFTSKILL_COORD/RIGHTSKILL_COORD variants with pSkillCmd[3]/[4] as X/Y.
 static void __stdcall PLAYER_ExecuteModeBasedAction(int32_t nActionContext, D2UnderMouseStrc * pUnderMouse) {
-    eD2UnitModeAction nSkillActionMode;
-    uint32_t dwFlags;
-    int32_t nX;
-    D2UnitStrc* pUnit;
-    int nMouseY = Cursor::GetMouseY();
-    int32_t nSkillId = UI::ui::DRAW_GetBottomPanelY();
-    if (nMouseY > nSkillId) {
+    if (Cursor::GetMouseY() > UI::ui::DRAW_GetBottomPanelY()) {
       return;
     }
+
     if (nActionContext == 1) {
-      eD2UnitType nTargetOrX;
-      pUnit = pUnderMouse->pTarget;
-      nTargetOrX = UNIT_COUNT;
-      if (pUnit) {
-        nTargetOrX = pUnit->eUnitType;
-        nMouseY = pUnit->nUnitGUID;
-      } else {
-        nMouseY = -1;
-      }
-
-      dwFlags = pUnderMouse->flags;
-      if (dwFlags & 1) {
-        if (dwFlags & 0x20) {
-          if (dwFlags & 8) {
-            nSkillActionMode = UNITMODEACTION_LEFTSKILL_UNIT4;
-          } else {
-            nSkillActionMode = UNITMODEACTION_LEFTSKILL_UNIT2;
-          }
-        } else {
-          nSkillActionMode = UNITMODEACTION_LEFTSKILL_UNIT3;
-          if (!(dwFlags & 8)) {
-            nSkillActionMode = UNITMODEACTION_LEFTSKILL_UNIT;
-          }
-        }
-
-        UnitMode::UNITMODE_ExecuteSkillAction(nSkillActionMode, pUnderMouse->pPlayer, nTargetOrX, nMouseY, 0);
-      }
-
-      dwFlags = pUnderMouse->flags;
-      if (dwFlags & 2) {
-        pUnit = pUnderMouse->pPlayer;
-        if (!(dwFlags & 0x20)) {
-          if (dwFlags & 8) {
-            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT3, pUnit, nTargetOrX, nMouseY, 0);
-            return;
-          }
-
-          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT, pUnit, nTargetOrX, nMouseY, 0);
-          return;
-        }
-        if (!(dwFlags & 8)) {
-          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT2, pUnit, nTargetOrX, nMouseY, 0);
-          return;
-        }
-
-        UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT4, pUnit, nTargetOrX, nMouseY, 0);
-      }
-    } else {
+      eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->pTarget);
+      int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->pTarget);
       if (pUnderMouse->flags & 1) {
-        if (pUnderMouse->flags & 8) {
-          nSkillId = pUnderMouse->nY;
-          nX = pUnderMouse->nX;
-          nSkillActionMode = UNITMODEACTION_LEFTSKILL_COORD2;
+        if (pUnderMouse->flags & 0x20) {
+          if (pUnderMouse->flags & 8) {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_LEFTSKILL_UNIT4, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          } else {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_LEFTSKILL_UNIT2, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          }
         } else {
-          nSkillId = pUnderMouse->nY;
-          nX = pUnderMouse->nX;
-          nSkillActionMode = UNITMODEACTION_LEFTSKILL_COORD;
+          if (pUnderMouse->flags & 8) {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_LEFTSKILL_UNIT3, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          } else {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_LEFTSKILL_UNIT, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          }
         }
-
-        UnitMode::UNITMODE_ExecuteSkillAction(nSkillActionMode, pUnderMouse->pPlayer, nX, nSkillId, 0);
       }
-      if (pUnderMouse->flags & 2) {
-        if (pUnderMouse->flags & 8) {
-          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_COORD2, pUnderMouse->pPlayer, pUnderMouse->nX, pUnderMouse->nY, 0);
-          return;
-        }
 
+      if (pUnderMouse->flags & 2) {
+        if (pUnderMouse->flags & 0x20) {
+          if (pUnderMouse->flags & 8) {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT4, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          } else {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT2, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          }
+        } else {
+          if (pUnderMouse->flags & 8) {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT3, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          } else {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_UNIT, pUnderMouse->pPlayer, eTargetType, nTargetGUID, 0);
+          }
+        }
+      }
+      return;
+    }
+
+    if (pUnderMouse->flags & 1) {
+      if (pUnderMouse->flags & 8) {
+        UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_LEFTSKILL_COORD2, pUnderMouse->pPlayer, pUnderMouse->nX, pUnderMouse->nY, 0);
+      } else {
+        UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_LEFTSKILL_COORD, pUnderMouse->pPlayer, pUnderMouse->nX, pUnderMouse->nY, 0);
+      }
+    }
+
+    if (pUnderMouse->flags & 2) {
+      if (pUnderMouse->flags & 8) {
+        UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_COORD2, pUnderMouse->pPlayer, pUnderMouse->nX, pUnderMouse->nY, 0);
+      } else {
         UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_RIGHTSKILL_COORD, pUnderMouse->pPlayer, pUnderMouse->nX, pUnderMouse->nY, 0);
-        return;
       }
     }
 }
