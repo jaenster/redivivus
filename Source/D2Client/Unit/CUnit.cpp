@@ -2145,14 +2145,24 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
     FreeAny(pUnit);
 }
 
+// RemoveObjectFromServerObjectTable as FinalizeCreation expands it (RemoveObject is file-static).
+static inline void RemoveObjectFromServerObjectTableInline(uint32_t nUnitGUID, eD2UnitType eUnitType) {
+    CUnit::RemoveObject(nUnitGUID, eUnitType, ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f);
+}
+
+// UNITS_RemoveFromClientHashTable as FinalizeCreation expands it.
+static inline void UNITS_RemoveFromClientHashTableInline(uint32_t dwUnitGUID, int32_t nUnitType) {
+    CUnit::RemoveObject(dwUnitGUID, nUnitType, ClientSideUnitHashTables[nUnitType], dwUnitGUID & 0x7f);
+}
+
 // 1.14d mac: 000fc70f
 void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, eD2UnitType eUnitType) {
-    CUnit::RemoveObject(nUnitGUID, eUnitType, ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f);
+    RemoveObjectFromServerObjectTableInline(nUnitGUID, eUnitType);
 }
 
 // 1.14d mac: 000fc79e
 void __fastcall UNITS_RemoveFromClientHashTable(uint32_t dwUnitGUID, int32_t nUnitType) {
-    CUnit::RemoveObject(dwUnitGUID, nUnitType, ClientSideUnitHashTables[nUnitType], dwUnitGUID & 0x7f);
+    UNITS_RemoveFromClientHashTableInline(dwUnitGUID, nUnitType);
 }
 
 // Inserts a newly allocated unit into the server-side hash table. If insertion fails due to a GUID collision, evicts the existing unit and retries. If the retry also fails, frees pUnit and returns null. Returns pUnit on success.
@@ -2165,7 +2175,11 @@ static D2UnitStrc * FinalizeCreation(D2UnitStrc * pUnit) {
         exit(-1);
       }
       if (pExisting) {
-        CUnit::RemoveObject(pExisting->nUnitGUID, pExisting->eUnitType, FlagBit_D2UnitStrc_eUnitFlags_21(pExisting) ? ClientSideUnitHashTables[pExisting->eUnitType] : ServerSideUnitHashTables[pExisting->eUnitType], pExisting->nUnitGUID & 0x7f);
+        if (FlagBit_D2UnitStrc_eUnitFlags_21(pExisting)) {
+          UNITS_RemoveFromClientHashTableInline(pExisting->nUnitGUID, pExisting->eUnitType);
+        } else {
+          RemoveObjectFromServerObjectTableInline(pExisting->nUnitGUID, pExisting->eUnitType);
+        }
         if (InsertIntoHashTable(pUnit)) {
           return pUnit;
         }
