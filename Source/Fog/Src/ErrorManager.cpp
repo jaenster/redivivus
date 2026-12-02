@@ -595,20 +595,14 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
     // Static local variables (originally global data)
     static int32_t lpAddend_007076b8 = -0x1; D2_STATIC_GUARD(lpAddend_007076b8, "Fog::Src::ErrorManager::DumpLog::lpAddend_007076b8");
 
-    int8_t iVar1;
-    bool bMinidumpCreated;
-    DWORD dwThreadId;
-    char (*pAttachment)[1024];
-    D2BlizzardErrorArgument errorArg;
-    uint32_t nAttachIndex;
     void* pExceptionContext = pCrashInfo->pExceptionPointers->ContextRecord;
     LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076b8);
-    uint32_t dwDumpFlags = 0;
-    if (!nRecursionGuard) {
+    if (nRecursionGuard == 0) {
       g_dwErrorState = 1;
       ::Report crashFile;
-      iVar1 = crashFile.Open("Crash.txt");
-      if (iVar1 != '\0') {
+      if (!crashFile.Open("Crash.txt")) {
+        g_dwErrorState = 0;
+      } else {
         WriteCrashReportProcessInfo(&crashFile);
         crashFile.Printf("<Inspector.Summary:>\n%s", pCrashInfo->pszExceptionName);
         if (*pCrashInfo->pszMessage != '\0') {
@@ -617,10 +611,10 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 
         crashFile.Printf("\n<:Inspector.Summary>\n");
         crashFile.Printf("<Inspector.Assertion:>\n");
+        uint32_t dwDumpFlags = 0;
         if (!pExceptionContext && !pCrashInfo->apFrameAddrs) {
           dwDumpFlags = pCrashInfo->nSkipFrames;
-          dwThreadId = _3rdparty::crashy::ILT_GetCurrentThreadId();
-          if (pCrashInfo->dwThreadId == dwThreadId) {
+          if (pCrashInfo->dwThreadId == _3rdparty::crashy::ILT_GetCurrentThreadId()) {
             dwDumpFlags += 2;
           }
         }
@@ -649,33 +643,25 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         crashFile.Printf("DBG-OPTIONS<>\n");
         Storm::Source::SSTR::SStrCopy(gszCrashReportProcessPath, crashFile.szReportDir, 0x800);
         Storm::Source::SSTR::SStrPack(gszCrashReportProcessPath, "/Minidump.dmp", 0x800);
-        bMinidumpCreated = Debug::CrashDumpWriterThread(gszCrashReportProcessPath, "", pCrashInfo->pExceptionPointers, 0);
-        if (bMinidumpCreated) {
+        if (Debug::CrashDumpWriterThread(gszCrashReportProcessPath, "", pCrashInfo->pExceptionPointers, 0)) {
           crashFile.AddAttachment(gszCrashReportProcessPath, '\0');
         }
 
         crashFile.Printf("<:Inspector.HashBlock>\n");
         crashFile.Close();
+        D2BlizzardErrorArgument errorArg;
         memset(&errorArg, 0, sizeof(errorArg));
         errorArg.szProduct = szProduct;
-        nAttachIndex = 0;
-        if (crashFile.nAttachmentCount > 0) {
-          pAttachment = crashFile.aszAttachmentPaths;
-          do {
-            if (nAttachIndex < 0x10) {
-              errorArg.szAttachment[nAttachIndex] = *pAttachment;
-              errorArg.nAttachmentCount++;
-            }
-
-            nAttachIndex++;
-            pAttachment++;
-          } while ((int)nAttachIndex < crashFile.nAttachmentCount);
+        for (int i = 0; i < crashFile.nAttachmentCount; ++i) {
+          if (i < _countof(errorArg.szAttachment)) {
+            errorArg.szAttachment[i] = crashFile.aszAttachmentPaths[i];
+            errorArg.nAttachmentCount++;
+          }
         }
 
         _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+        g_dwErrorState = 0;
       }
-
-      /* LONG * lpAddend for InterlockedDecrement */ g_dwErrorState = 0;
       InterlockedDecrement((LONG*)&lpAddend_007076b8);
       _3rdparty::crashy::SYSTEM_Win32TerminateProcess(-1);
     }
