@@ -284,7 +284,7 @@ static void SFILE_InitializeHashSource(uint32_t nSeed) {
 
 // @blizzard ReadFileChecked (SFILE.CPP)
 // 1.14d mac: 00014c64
-static int __stdcall SFILE_ReadFileChecked(int32_t * pMPQFile, void * pOutputBuf, uint32_t nBytesToRead, char * pszFileName, HANDLE hFile, LPDWORD pdwBytesRead, int32_t nFileOffset) {
+static int __stdcall SFILE_ReadFileChecked(int32_t nFileOffset, int32_t * pnFilePos, void * pOutputBuf, uint32_t nBytesToRead, char * pszFileName, LPDWORD pdwBytesRead, HANDLE hFile) {
     int nRetryCount = 0;
     while (true) {
       if (nFileOffset != -1) {
@@ -292,7 +292,7 @@ static int __stdcall SFILE_ReadFileChecked(int32_t * pMPQFile, void * pOutputBuf
       }
 
       BOOL bReadSuccess = ReadFile(hFile, pOutputBuf, nBytesToRead, pdwBytesRead, nullptr);
-      *pMPQFile = *pdwBytesRead + nFileOffset;
+      *pnFilePos = *pdwBytesRead + nFileOffset;
       if (bReadSuccess) {
         if (*pdwBytesRead == nBytesToRead) {
           return 1;
@@ -324,7 +324,7 @@ static int __stdcall SFILE_ReadFileChecked(int32_t * pMPQFile, void * pOutputBuf
 // 1.14d mac: 00014ffd
 static int __stdcall SFILE_SyncReadFile(void * pOutputBuf, uint32_t nBytesToRead, uint32_t * pnBytesRead, int32_t nFileOffset, D2MPQFileStrc * pFileHandle) {
     DWORD nBytesRead = 0;
-    SFILE_ReadFileChecked((int32_t*)&pOutputBuf, pOutputBuf, nBytesToRead, pFileHandle->szFileName, pFileHandle->hFile, &nBytesRead, nFileOffset);
+    SFILE_ReadFileChecked(nFileOffset, (int32_t*)&pOutputBuf, pOutputBuf, nBytesToRead, pFileHandle->szFileName, &nBytesRead, pFileHandle->hFile);
     if (pnBytesRead) {
       *pnBytesRead = nBytesRead;
     }
@@ -1632,242 +1632,126 @@ int __fastcall Unreferenced_00416ab0(intptr_t param_1) {
 
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InternalReadAligned (SFILE.CPP)
-uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pArchive, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen) {
-    // Frame slots -20..-4 are ONE object: &nBytesRead is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nBytesRead;
-      uint32_t nReadCount;
-      uint32_t nBaseOffset;
-      uint32_t* pReadBuffer;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nCount;
-    uint32_t nSectorSize;
-    uint32_t nBytesToRead;
-    uint32_t nSectorIndex;
-    BOOL BVar1;
-    uint32_t* pSectorOffsets;
-    uint32_t nFileSizeBits;
-    uint32_t* pSectorEntry;
-    uint32_t nChunkSize;
-    uint32_t nDestSize;
-    uint32_t nSectorIdx;
-    int nArchive;
-    uint32_t nCursor;
-    D2MPQFileStrc* pMPQFileSaved;
-    pMPQFileSaved = pArchive;
-    D2ArchiveStrc* pMpqArchive;
-    pMpqArchive = pArchive->pArchive;
-    if (pMpqArchive->nSectorSize - 1 & nFileOffset) {
-      SErr::SErrSetLastError(0x57);
-    } else {
-      int pBlockTable;
-      if (nReadLen) {
-        if (pArchive->pBlockEntry->dwFlags & 0xff00 && !pArchive->bSectorsLoaded) {
-          __frame0.nReadCount = 0;
-          pBlockTable = SFILE_ReadFileChecked((int32_t*)&pMpqArchive->nHashTableSize, pArchive->pSectorTable, pArchive->nSectorCount * 4 + 4, pMpqArchive->szArchivePath, pMpqArchive->hFile, (LPDWORD)&__frame0.nReadCount, pArchive->pBlockEntry->dwFilePos);
-          if (!pBlockTable) {
-            return 0;
+uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen) {
+    D2_CHECKS_BEGIN;
+    D2_CHECK(!((pMPQFile->pArchive->nSectorSize - 1) & nFileOffset));
+    D2_CHECKS_END(SErr::SErrSetLastError(ERROR_INVALID_PARAMETER), 0);
+
+    if (!nReadLen) {
+      return 0;
+    }
+    if ((pMPQFile->pBlockEntry->dwFlags & 0xff00) && !pMPQFile->bSectorsLoaded) {
+      DWORD nTableRead = 0;
+      if (!SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pMPQFile->pSectorTable, pMPQFile->nSectorCount * 4 + 4, pMPQFile->pArchive->szArchivePath, &nTableRead, pMPQFile->pArchive->hFile)) {
+        return 0;
+      }
+      if (pMPQFile->pBlockEntry->dwFlags & 0x10000) {
+        SFILE_Decrypt(pMPQFile->pSectorTable, nTableRead, pMPQFile->nDecryptKey - 1);
+      }
+      for (uint32_t nSector = 0; nSector < pMPQFile->nSectorCount; ++nSector) {
+        if (pMPQFile->pSectorTable[nSector] > pMPQFile->pSectorTable[nSector + 1]) {
+          return 0;
+        }
+      }
+      pMPQFile->bSectorsLoaded = TRUE;
+    }
+
+    uint32_t nPackedOffset = nFileOffset;
+    uint32_t nPackedSize = nReadLen;
+    if (pMPQFile->pBlockEntry->dwFlags & 0xff00) {
+      nPackedOffset = pMPQFile->pSectorTable[nFileOffset / pMPQFile->pArchive->nSectorSize];
+      nPackedSize = pMPQFile->pSectorTable[(nFileOffset + nReadLen) / pMPQFile->pArchive->nSectorSize] - nPackedOffset;
+    }
+    uint8_t* pPacked = (uint8_t*)pDstBuf;
+    if (pMPQFile->pBlockEntry->dwFlags & 0xff00) {
+      pPacked = (uint8_t*)SMem::SMemAlloc(nPackedSize + 4, ".\\SOURCE\\SFILE.CPP", 0x382, 0);
+    }
+    DWORD nBytesRead = 0;
+    SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos + nPackedOffset, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pPacked, nPackedSize, pMPQFile->pArchive->szArchivePath, &nBytesRead, pMPQFile->pArchive->hFile);
+
+    uint32_t nResult = nReadLen;
+    if (nBytesRead < nPackedSize) {
+      if (pMPQFile->pBlockEntry->dwFlags & 0xff00) {
+        uint32_t nSectorSize = pMPQFile->pArchive->nSectorSize;
+        nResult = 0;
+        for (uint32_t nSector = nFileOffset / nSectorSize + 1; nSector <= pMPQFile->nSectorCount; ++nSector) {
+          if (nBytesRead < pMPQFile->pSectorTable[nSector] - nPackedOffset) {
+            break;
           }
-          if (pArchive->pBlockEntry->dwFlags & 0x10000) {
-            SFILE_Decrypt(pArchive->pSectorTable, __frame0.nReadCount, pArchive->nDecryptKey - 1);
-          }
-
-          nCount = 0;
-          if (pArchive->nSectorCount > 0) {
-            pSectorOffsets = pArchive->pSectorTable;
-            do {
-              if (*pSectorOffsets > pSectorOffsets[1]) {
-                return 0;
-              }
-
-              nCount++;
-              pSectorOffsets++;
-            } while (nCount < pArchive->nSectorCount);
-          }
-
-          pArchive->bSectorsLoaded = 1;
+          nResult += nSectorSize;
         }
-
-        nSectorSize = pArchive->pBlockEntry->dwFlags & 0xff00;
-        __frame0.nBaseOffset = nFileOffset;
-        nBytesToRead = nReadLen;
-        if (nSectorSize) {
-          nSectorIndex = pArchive->pArchive->nSectorSize;
-          __frame0.nBaseOffset = pArchive->pSectorTable[nFileOffset / nSectorIndex];
-          nBytesToRead = pArchive->pSectorTable[(nFileOffset + nReadLen) / nSectorIndex] - __frame0.nBaseOffset;
-        }
-
-        __frame0.pReadBuffer = pDstBuf;
-        __frame0.nReadCount = nBytesToRead;
-        if (nSectorSize) {
-          __frame0.pReadBuffer = (uint32_t*)SMem::SMemAlloc(nBytesToRead + 4, ".\\SOURCE\\SFILE.CPP", 0x382, 0);
-        }
-
-        pMpqArchive = pArchive->pArchive;
-        __frame0.nBytesRead = 0;
-        SFILE_ReadFileChecked((int32_t*)&pMpqArchive->nHashTableSize, __frame0.pReadBuffer, nBytesToRead, pMpqArchive->szArchivePath, pMpqArchive->hFile, (LPDWORD)&__frame0.nBytesRead, pArchive->pBlockEntry->dwFilePos + __frame0.nBaseOffset);
-        if (__frame0.nBytesRead < __frame0.nReadCount) {
-          if (pArchive->pBlockEntry->dwFlags & 0xff00) {
-            nSectorSize = pArchive->pArchive->nSectorSize;
-            nReadLen = 0;
-            nSectorIndex = nFileOffset / nSectorSize + 1;
-            if (nSectorIndex <= pArchive->nSectorCount) {
-              pSectorEntry = pArchive->pSectorTable + nSectorIndex;
-              do {
-                if (__frame0.nBytesRead < *pSectorEntry - __frame0.nBaseOffset) {
-                  break;
-                }
-
-                nReadLen += nSectorSize;
-                nSectorIndex++;
-                pSectorEntry++;
-              } while (nSectorIndex <= pArchive->nSectorCount);
-            }
-          } else {
-            nReadLen = __frame0.nBytesRead;
-          }
-        }
-        if (pArchive->pBlockEntry->dwFlags & 0x10000) {
-          nSectorSize = pArchive->pArchive->nSectorSize;
-          __frame0.nReadCount = nFileOffset / nSectorSize;
-          nCursor = 0;
-          nSectorSize = (nSectorSize - 1 + nReadLen) / nSectorSize;
-          while (__frame0.nReadCount < pMPQFileSaved->nSectorCount) {
-            __frame0.nBaseOffset = nSectorSize - 1;
-            if (!nSectorSize) {
-              break;
-            }
-            if (pMPQFileSaved->pBlockEntry->dwFlags & 0xff00) {
-              nSectorIndex = pMPQFileSaved->pSectorTable[__frame0.nReadCount + 1] - pMPQFileSaved->pSectorTable[__frame0.nReadCount];
-            } else {
-              nSectorSize = pMPQFileSaved->pArchive->nSectorSize;
-              nSectorIndex = nReadLen - nCursor;
-              if (nSectorSize < nReadLen - nCursor) {
-                nSectorIndex = nSectorSize;
-              }
-              if (__frame0.nReadCount == pMPQFileSaved->nSectorCount - 1) {
-                nSectorSize = pMPQFileSaved->pBlockEntry->dwFileSize & nSectorSize - 1;
-                if (nSectorSize && nSectorIndex >= nSectorSize) {
-                  nSectorIndex = nSectorSize;
-                }
-              }
-            }
-
-            SFILE_Decrypt((uint32_t*)((intptr_t)__frame0.pReadBuffer + nCursor), nSectorIndex & -4, pMPQFileSaved->nDecryptKey + __frame0.nReadCount);
-            nCursor += nSectorIndex;
-            __frame0.nReadCount++;
-            nSectorSize = __frame0.nBaseOffset;
-          }
-        }
-        if (pMPQFileSaved->pBlockEntry->dwFlags & 0xff00) {
-          nSectorSize = pMPQFileSaved->pArchive->nSectorSize;
-          __frame0.nBaseOffset = 0;
-          nArchive = 0x0;
-          nSectorIndex = nFileOffset / nSectorSize;
-          nSectorSize = (nSectorSize - 1 + nReadLen) / nSectorSize;
-          while (nSectorIndex < pMPQFileSaved->nSectorCount) {
-            __frame0.nReadCount = nSectorSize - 1;
-            if (!nSectorSize) {
-              break;
-            }
-
-            nSectorSize = pMPQFileSaved->pSectorTable[nSectorIndex + 1] - pMPQFileSaved->pSectorTable[nSectorIndex];
-            if (nSectorIndex == pMPQFileSaved->nSectorCount - 1) {
-              nFileSizeBits = pMPQFileSaved->pBlockEntry->dwFileSize;
-              if (nFileSizeBits) {
-                pMpqArchive = pMPQFileSaved->pArchive;
-                nChunkSize = pMpqArchive->nSectorSize;
-                if (!(nFileSizeBits & nChunkSize - 1)) {
-                  goto unpack_sector;
-                }
-              }
-
-              pMpqArchive = pMPQFileSaved->pArchive;
-              nChunkSize = pMpqArchive->nSectorSize - 1 & nFileSizeBits;
-            } else {
-              pMpqArchive = pMPQFileSaved->pArchive;
-              nChunkSize = pMpqArchive->nSectorSize;
-            }
-
-            unpack_sector:
-            if (nChunkSize > nSectorSize) {
-              nFileSizeBits = pMPQFileSaved->pBlockEntry->dwFlags & 0xff00;
-              switch (nFileSizeBits) {
-                case 0x100:
-                  {
-                    SFILE_DecompressLzw((uint8_t*)(__frame0.nBaseOffset + (char*)pDstBuf), (uint8_t*)((char*)__frame0.pReadBuffer + nArchive + 8 - 8), nSectorSize);
-                    break;
-                  }
-                case 0x200:
-                  {
-                    /* Parameter SLOT REUSE: [EBP+0x8] (param pArchive) is reused as an INTEGER BYTE
-                         OFFSET into
-                         pReadBuffer for the whole decrypt/decompress loop; the real D2MPQFileStrc*
-                         lives in ESI
-                         (Ghidra local pMPQFileSaved). [EBP+0xc] (param nFileOffset) is likewise
-                         reused as nSectorIndex.
-                         Ghidra therefore renders "pReadBuffer + offset" as
-                         "(int)pReadBuffer + (int)(pArchive->szFileName + -8)"; szFileName is
-                         char[260] at offset 8,
-                         so szFileName-8 == (char*)pArchive == the offset. Arithmetic is CORRECT, only
-                         the rendering
-                         is wrong. It stays correct in regenerated C++ only while
-                         D2MPQFileStrc::szFileName remains a
-                         char array at offset 8 - if it ever becomes a char* the expression silently
-                         turns into a load.
-                         Cannot be fixed here without retyping the parameter, i.e. a signature change.
-                          */ if (pMPQFileSaved->bChecksumEnabled && pMPQFileSaved->nChecksumState != 1 && *(uint8_t*)((char*)__frame0.pReadBuffer + nArchive + 8 - 8) & 0xc0) {
-                      pMPQFileSaved->nChecksumState = 1;
-                    }
-
-                    nDestSize = nChunkSize;
-                    /* SCompDecompress argument evidence (pushes are right-to-left, RET 0x14 == 5
-                         args):
-                           arg1 pDst    = [EBP-0x8] + [EBP+0x10] = nBaseOffset + pDstBuf
-                         (00416f04/f09/f10)
-                           arg2 pnDst   = &[EBP-0x14] = &nDestSize, preloaded with nChunkSize
-                         (00416ed4/f0c)
-                           arg3 pSrc    = [EBP+0x8] + [EBP-0x4]  = byteOffset + pReadBuffer
-                         (00416ef8/eff/f02)
-                           arg4 nSrcLen = EBX = pSectorTable[i+1] - pSectorTable[i]
-                           arg5 dwFlags = [ESI+0x114] + 8 = &pMPQFileSaved->pArchive->szArchivePath
-                         arg5 really is a char* - it is passed straight through to the codec's 5th
-                         parameter, which
-                         every decoder ignores. Harmless, but it is NOT a flags word.
-                         Loop tail 00416f72/f75: nBaseOffset += nChunkSize (decompressed), byteOffset
-                         += nSectorSize
-                         (compressed). Destination advance is therefore bounded by nReadLen rounded up
-                         to whole
-                         sectors; SFILE_ReadSectors cannot itself walk pDstBuf out of the caller's
-                         buffer. */ BVar1 = SComp::SCompDecompress((uint32_t*)(__frame0.nBaseOffset + (char*)pDstBuf), &nDestSize, (uint32_t*)((char*)__frame0.pReadBuffer + nArchive + 8 - 8), nSectorSize, pMpqArchive->szArchivePath);
-                    if (!BVar1) {
-                      SErr::SErrDisplayError(0x85100083, pMPQFileSaved->pArchive->szArchivePath, -4, nullptr, 0, 1);
-                    }
-
-                    break;
-                  }
-              }
-            } else if (__frame0.pReadBuffer != pDstBuf) {
-              SMem::SMemCopy((void*)(__frame0.nBaseOffset + (char*)pDstBuf), (void*)((char*)__frame0.pReadBuffer + nArchive + 8 - 8), nChunkSize);
-            }
-            __frame0.nBaseOffset += nChunkSize;
-            nArchive += nSectorSize;
-            nSectorIndex++;
-            nSectorSize = __frame0.nReadCount;
-          }
-        }
-        if (__frame0.pReadBuffer != pDstBuf) {
-          SMem::SMemFree(__frame0.pReadBuffer, ".\\SOURCE\\SFILE.CPP", 0x3ef, 0);
-        }
-
-        return nReadLen;
+      } else {
+        nResult = nBytesRead;
       }
     }
 
-    return 0;
+    if (pMPQFile->pBlockEntry->dwFlags & 0x10000) {
+      uint32_t nSectorSize = pMPQFile->pArchive->nSectorSize;
+      uint32_t nSector = nFileOffset / nSectorSize;
+      uint32_t nSectorsLeft = (nSectorSize + nResult - 1) / nSectorSize;
+      uint32_t nPosition = 0;
+      while (nSector < pMPQFile->nSectorCount && nSectorsLeft--) {
+        uint32_t nSectorBytes;
+        if (pMPQFile->pBlockEntry->dwFlags & 0xff00) {
+          nSectorBytes = pMPQFile->pSectorTable[nSector + 1] - pMPQFile->pSectorTable[nSector];
+        } else {
+          nSectorBytes = D2_MIN(pMPQFile->pArchive->nSectorSize, nResult - nPosition);
+          if (nSector == pMPQFile->nSectorCount - 1 && (pMPQFile->pBlockEntry->dwFileSize & (pMPQFile->pArchive->nSectorSize - 1))) {
+            nSectorBytes = D2_MIN(nSectorBytes, pMPQFile->pBlockEntry->dwFileSize & (pMPQFile->pArchive->nSectorSize - 1));
+          }
+        }
+        SFILE_Decrypt((uint32_t*)(pPacked + nPosition), nSectorBytes & ~3u, pMPQFile->nDecryptKey + nSector);
+        ++nSector;
+        nPosition += nSectorBytes;
+      }
+    }
+
+    if (pMPQFile->pBlockEntry->dwFlags & 0xff00) {
+      uint32_t nSectorSize = pMPQFile->pArchive->nSectorSize;
+      uint32_t nDstOffset = 0;
+      uint32_t nSrcOffset = 0;
+      uint32_t nSector = nFileOffset / nSectorSize;
+      uint32_t nSectorsLeft = (nSectorSize + nResult - 1) / nSectorSize;
+      for (; nSector < pMPQFile->nSectorCount && nSectorsLeft--; ++nSector) {
+        uint32_t nSrcSize = pMPQFile->pSectorTable[nSector + 1] - pMPQFile->pSectorTable[nSector];
+        uint32_t nDstSize;
+        if (nSector == pMPQFile->nSectorCount - 1) {
+          if (!pMPQFile->pBlockEntry->dwFileSize || (pMPQFile->pBlockEntry->dwFileSize & (pMPQFile->pArchive->nSectorSize - 1))) {
+            nDstSize = pMPQFile->pBlockEntry->dwFileSize & (pMPQFile->pArchive->nSectorSize - 1);
+          } else {
+            nDstSize = pMPQFile->pArchive->nSectorSize;
+          }
+        } else {
+          nDstSize = pMPQFile->pArchive->nSectorSize;
+        }
+        if (nDstSize > nSrcSize) {
+          switch (pMPQFile->pBlockEntry->dwFlags & 0xff00) {
+            case 0x100:
+              SFILE_DecompressLzw((uint8_t*)pDstBuf + nDstOffset, pPacked + nSrcOffset, nSrcSize);
+              break;
+            case 0x200: {
+              uint32_t nOutSize = nDstSize;
+              if (pMPQFile->bChecksumEnabled && pMPQFile->nChecksumState != 1 && (pPacked[nSrcOffset] & 0xc0)) {
+                pMPQFile->nChecksumState = 1;
+              }
+              if (!SComp::SCompDecompress((uint32_t*)((uint8_t*)pDstBuf + nDstOffset), &nOutSize, (uint32_t*)(pPacked + nSrcOffset), nSrcSize, pMPQFile->pArchive->szArchivePath)) {
+                SErr::SErrDisplayError(0x85100083, pMPQFile->pArchive->szArchivePath, -4, nullptr, 0, 1);
+              }
+              break;
+            }
+          }
+        } else if (pPacked != (uint8_t*)pDstBuf) {
+          SMem::SMemCopy((uint8_t*)pDstBuf + nDstOffset, pPacked + nSrcOffset, nDstSize);
+        }
+        nDstOffset += nDstSize;
+        nSrcOffset += nSrcSize;
+      }
+    }
+
+    if (pPacked != (uint8_t*)pDstBuf) {
+      SMem::SMemFree(pPacked, ".\\SOURCE\\SFILE.CPP", 0x3ef, 0);
+    }
+    return nResult;
 }
 
 // Reads the sector-aligned run that starts at byte offset nAlignedOffset (417040 passes nFileOffset & ~(nSectorSize-1))
@@ -5310,11 +5194,11 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     ppArchive->pSectorBuffer = SMem::SMemAlloc(ppArchive->nSectorSize, ".\\SOURCE\\SFILE.CPP", 0x110b, 0);
     ppArchive->pHashTable = (D2MPQHashEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1114, 0);
     DWORD nBytesRead;
-    SFILE_ReadFileChecked((int32_t*)&ppArchive->nHashTableSize, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ppArchive->szArchivePath, ppArchive->hFile, &nBytesRead, ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset);
+    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ppArchive->szArchivePath, &nBytesRead, ppArchive->hFile);
     uint32_t nKey = SFILE_Hash(3, "(hash table)");
     SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), nKey);
     ppArchive->pBlockTable = (D2MPQBlockEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwBlockTableSize * sizeof(D2MPQBlockEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1133, 0);
-    SFILE_ReadFileChecked((int32_t*)&ppArchive->nHashTableSize, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, ppArchive->szArchivePath, ppArchive->hFile, &nBytesRead, ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset);
+    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, ppArchive->szArchivePath, &nBytesRead, ppArchive->hFile);
     nKey = SFILE_Hash(3, "(block table)");
     SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, nKey);
     SFILE_ShiftSectorTable(ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);

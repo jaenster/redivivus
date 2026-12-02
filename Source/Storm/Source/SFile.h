@@ -552,7 +552,7 @@ int __fastcall Unreferenced_00416a90(int param_1);
 int __fastcall Unreferenced_00416ab0(intptr_t param_1);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InternalReadAligned (SFILE.CPP)
-uint32_t __stdcall SFILE_InternalReadAligned(struct D2MPQFileStrc * pArchive, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen);
+uint32_t __stdcall SFILE_InternalReadAligned(struct D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen);
 void * __fastcall Unreferenced_00417770(struct StormLinkStrc * pLink);
 uint32_t * __fastcall Unreferenced_00417780(uint32_t * pData);
 void * __fastcall Unreferenced_00417790(struct StormLinkStrc * pLink);
