@@ -1425,11 +1425,11 @@ void __stdcall QSERVER_Unused_HaltLine4453() {
     exit(-1);
 }
 
-BOOL __stdcall SERVER_IsHostedGamesRequestAllowed() {
+BOOL __fastcall SERVER_IsHostedGamesRequestAllowed(uint32_t nClientId) {
     return 1;
 }
 
-BOOL __stdcall Return1_GameSetup_1() {
+BOOL __fastcall Return1_GameSetup_1(uint32_t nClientId) {
     return 1;
 }
 

@@ -207,7 +207,7 @@ D2ClientStrc * __fastcall GetClientByToken(uint32_t nToken) {
 }
 
 // 1.14d mac: 001a7e07
-void __stdcall LeaveCriticalSection_ClientById() {
+void __fastcall LeaveCriticalSection_ClientById(uint32_t nClientId) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
 }
 
