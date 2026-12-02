@@ -887,7 +887,7 @@ void __fastcall Q28_TimerCallback_DropForgeRunes(D2QuestDataStrc * pQuestData, D
 
 // A4Q3 Hell's Forge — Q28_EmptyCallback: no-op state-handler stub (placeholder for an unused quest state-function slot).
 // 1.14d mac: 0023915f
-void __stdcall Q28_EmptyCallback() {
+void __fastcall Q28_EmptyCallback(::SGAMEDATA * pGame, int32_t nSoulstoneCount) {
 
 }
 

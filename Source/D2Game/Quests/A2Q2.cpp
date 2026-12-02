@@ -100,7 +100,7 @@ static BOOL __stdcall Q10_CheckHoradricStaffState(D2UnitStrc * pUnit, ::SGAMEDAT
 // live, send quest-log update (msg 9 = The Horadric Staff) to the player. Pure
 // notification wrapper; no state changes.
 // 1.14d mac: 0022b784
-static int __stdcall Q10_NotifyHoradricStaffActive(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline int __stdcall Q10_NotifyHoradricStaffActive(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     BOOL bIsQuestLive = Q10_CheckHoradricStaffState(pUnit, pGame);
     if (bIsQuestLive) {
       QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 9);
@@ -409,57 +409,55 @@ void __fastcall Q10_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // no QuestRecord writes.
 // 1.14d mac: 00223971
 void __fastcall Q10_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    uint32_t nItemClassId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    const uint32_t nItemClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
-    BOOL bStep0x03Set = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
-    pQuestData->nQuestPacketFlags = '\0';
+    const BOOL bLeftTown = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
+    pQuestData->nQuestPacketFlags = 0;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pPlayer);
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (pQuestData->nAct == ePlayerAct) {
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    if (pQuestData->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevelId)) {
       Q10_CheckHoradricStaffState(pQuestArgs->pPlayer, pQuestArgs->pGame);
     }
 
-    int dwItemCode = pItemTxt->dwCode;
-    if (dwItemCode == 0x20317274 && !bStep0x03Set) {
+    if (pItemsTxt->dwCode == 0x20317274 && !bLeftTown) {
       pQuestData->nStateFlagPrev = 1;
-    } else if (dwItemCode == 0x20706976) {
-      if (bStep0x03Set) {
-        pQuestData->nStateFlagPrev = 2;
-      } else {
-        pQuestData->nStateFlagPrev = 6;
-      }
-    } else if (dwItemCode == 0x20786f62) {
-      if (!bStep0x03Set) {
-        pQuestData->nStateFlagPrev = 6;
-      } else {
-        pQuestData->nStateFlagPrev = 2;
-      }
-    } else {
-      if (dwItemCode != 0x2066736d) {
-        return;
-      }
-      if (!bStep0x03Set) {
-        pQuestData->nStateFlagPrev = 6;
-        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
-        return;
-      }
-
-      pQuestData->nStateFlagPrev = 2;
       Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
       return;
     }
 
-    D2UnitStrc* pUnit = pQuestArgs->pPlayer;
-    pGame = pQuestData->pGame;
-    bStep0x03Set = Q10_CheckHoradricStaffState(pUnit, pGame);
-    if (!bStep0x03Set) {
+    if (pItemsTxt->dwCode == 0x20706976) {
+      if (bLeftTown) {
+        pQuestData->nStateFlagPrev = 2;
+        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
+      } else {
+        pQuestData->nStateFlagPrev = 6;
+        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
+      }
       return;
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 9);
+    if (pItemsTxt->dwCode == 0x20786f62) {
+      if (!bLeftTown) {
+        pQuestData->nStateFlagPrev = 6;
+        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
+      } else {
+        pQuestData->nStateFlagPrev = 2;
+        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
+      }
+      return;
+    }
+
+    if (pItemsTxt->dwCode == 0x2066736d) {
+      if (!bLeftTown) {
+        pQuestData->nStateFlagPrev = 6;
+        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
+      } else {
+        pQuestData->nStateFlagPrev = 2;
+        Q10_NotifyHoradricStaffActive(pQuestData->pGame, pQuestArgs->pPlayer);
+      }
+    }
 }
 
 // Q10_Callback_05. Item-DROP/loss state handler (handler[5]). When the player drops
