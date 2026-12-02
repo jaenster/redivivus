@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1401 records, arm64: 1370 records; none on any other target.
+// i686: 1402 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -8540,6 +8540,13 @@ static const char kPart4[] =
     "struct __attribute__((packed)) D2GSPacketSrv0x5C {\n"
     "uint8_t nPacketId;\n"
     "uint32_t dwPlayerGUID;\n"
+    "};\n"
+    "struct D2GSPacketSrv0x5D {\n"
+    "uint8_t nPacketId;\n"
+    "uint8_t nQuestId;\n"
+    "uint8_t nAlertFlags;\n"
+    "uint8_t nFilterStatus;\n"
+    "int16_t nExtra;\n"
     "};\n"
     "struct D2GSPacketSrv0x5E {\n"
     "uint8_t nPacketId;\n"
@@ -30853,7 +30860,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1401;
+static const int kRecords = 1402;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
