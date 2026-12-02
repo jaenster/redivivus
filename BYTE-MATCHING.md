@@ -92,7 +92,7 @@ the same run as [`audit.tsv.summary`](asm_matching/msvc8/evidence/audit.tsv.summ
   the identical ones out of the identical count only.
 
 Over the whole binary, runtime included, at this commit: 14,430 of 16,021
-functions (90.1%), 2,241,427 of 2,764,832 bytes (81.07%).
+functions (90.1%), 2,240,894 of 2,764,832 bytes (81.05%).
 
 ## Data
 
