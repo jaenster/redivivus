@@ -84,7 +84,7 @@ void __fastcall InitUnitForClient(struct D2ClientStrc * pClient, struct D2UnitSt
 // Sends a remove-object packet to pClient for a unit that is leaving its visibility. Resolves the unit's current room, then scans the client's adjacent-room list; if the unit's room is still adjacent the packet is suppressed (unit still visible). If the room is not in the list, SendRemoveObject is called. Halts fatally if pClient is null, pClient->pRoom is null, or an adjacent-room slot is null.
 void __fastcall RemoveUnitForClient(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
 int32_t __fastcall GetClientNo(struct D2ClientStrc * pClient);
-int __stdcall ReturnFFFFFFFF();
+int __fastcall ReturnFFFFFFFF(struct D2ClientStrc * pClient);
 void __fastcall ReturnVoid(struct D2ClientStrc * pClient, int nUnused, int nParam);
 uint32_t __fastcall GetPlayerClassId(struct D2ClientStrc * pClient);
 void __fastcall SetClassOfClient(struct D2ClientStrc * pClient, int nClass);

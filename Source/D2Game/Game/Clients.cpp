@@ -938,7 +938,7 @@ int32_t __fastcall GetClientNo(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001a9ef2
-int __stdcall ReturnFFFFFFFF() {
+int __fastcall ReturnFFFFFFFF(D2ClientStrc * pClient) {
     return -1;
 }
 
