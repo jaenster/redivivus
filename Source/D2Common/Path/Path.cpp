@@ -923,7 +923,7 @@ int32_t __stdcall GetYPos(D2DynamicPathStrc * pDynamicPath) {
       exit(-1);
     }
 
-    return (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosY;
+    return (uint32_t)pDynamicPath->Coords.tSubtile.nPosY;
 }
 
 int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pDynamicPath) {
@@ -1291,7 +1291,7 @@ uint8_t __stdcall GetMaxDistance(D2DynamicPathStrc * pDynamicPath) {
 eCollisionFlags __stdcall CheckAndGetCollisionFlag(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath->dwVelocity) {
       eCollisionFlags eCollisionResult;
-      eCollisionResult = Collision::CheckCollision_BlockAll_Width(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosY, pDynamicPath->nUnitSize, 0x7fff);
+      eCollisionResult = Collision::CheckCollision_BlockAll_Width(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, pDynamicPath->nUnitSize, 0x7fff);
       pDynamicPath->eCollisionFlag = eCollisionResult;
     }
 
@@ -1687,7 +1687,7 @@ static uint8_t PATH_AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     }
 
     if (Units::CheckIfObjectOrientationIs1(pTargetUnit)) {
-      if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit)) {
+      if (pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit)) {
         pDynamicPath->nTargetY -= 2;
       } else {
         pDynamicPath->nTargetY += 2;
@@ -2066,7 +2066,7 @@ void __stdcall PATH_SetCorpseCollision(D2UnitStrc * pUnit, int32_t bServer) {
         PATH_RemoveUnitCollision(pUnit, 1);
       }
 
-      Collision::AddCollision_Vector(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosY, 3, 3, 0x8000);
+      Collision::AddCollision_Vector(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, 3, 3, 0x8000);
     }
 
     Path::PATH_SnapPositionToTile(pDynamicPath);

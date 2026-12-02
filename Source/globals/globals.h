@@ -542,10 +542,10 @@ typedef void (__fastcall *fpCelAllocDecodedByFormat)(DC6 * pDCC, DC6 * pDCCDest,
 typedef void (__fastcall *fpCelDrawFrameByFormat)(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2);
 typedef void (__fastcall *fpCelRemapFrameByFormat)(DC6Block * pFrame, BYTE * pPaletteRemap);
 typedef void (__fastcall *fpD2ShrineTableHandler)(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines);
-typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * a1, int a2, int a3, int a4);
-typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, uint32_t * a4, BYTE a5);
+typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * a1, int a2, int a3, uint8_t a4);
+typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, int * a4, uint8_t a5);
 typedef void (__fastcall *fpDrawVisTile)(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY);
-typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, uint32_t * a4);
+typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, int32_t * a4);
 typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int a4);
 typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
 typedef void (__fastcall *fpServerInitFunctions)(D2IniConfigStrc * pIni);

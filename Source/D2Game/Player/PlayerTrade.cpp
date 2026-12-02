@@ -136,7 +136,7 @@ static void __stdcall GOLD_HandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
       if (nGoldAmount > 0) {
         nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
         if (nGoldAmount <= nCurrentGold) {
-          if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) + nGoldAmount <= (int)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+          if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) + nGoldAmount <= D2Common::Units::GetInventoryGoldLimit(pUnit)) {
             ITEMS::Items::Drop::ITEM_GiveGoldOrDrop(pGame, pUnit, nGoldAmount);
             UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_goldbank, -nGoldAmount);
             return;

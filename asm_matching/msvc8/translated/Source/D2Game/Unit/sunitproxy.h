@@ -35,7 +35,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2LevelPlayerCountArgStrc {
 #ifndef D2_DEFINED_D2MercForHire
 #define D2_DEFINED_D2MercForHire
 struct D2MercForHire {
-    /* 0x00 */ short nNameStringId;
+    /* 0x00 */ uint16_t nNameStringId;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
     /* 0x04 */ int nSeed;

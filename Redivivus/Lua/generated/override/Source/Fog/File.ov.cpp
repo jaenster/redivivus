@@ -89,7 +89,7 @@ D2LUA_OV_CHECK("Fog.File.FILETOOLS_CheckIfFileExists_UTF8", ::Fog::File::d2lua_o
 D2LUA_OV_CHECK("Fog.File.FILETOOLS_OpenFile_WriteMode_UTF8", ::Fog::File::d2lua_ov_13207, "pp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13208, "vpp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13208, "bpp");
 #endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.File.FILETOOLS_GetTempPath_UTF8", ::Fog::File::d2lua_ov_13209, "bp");
@@ -141,7 +141,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13207, "Fog.File.FILETOOLS_OpenFile_WriteMode_UTF8", ::Fog::File::d2lua_ov_13207, 6, "pp", "FILE|LPCSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13208, "Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13208, 6, "vpp", "LPCSTR|LPCSTR"),
+    D2LUA_OV(13208, "Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13208, 6, "bpp", "LPCSTR|LPCSTR"),
 #endif
 #if defined(_WIN32)
     D2LUA_OV(13209, "Fog.File.FILETOOLS_GetTempPath_UTF8", ::Fog::File::d2lua_ov_13209, 6, "bp", "LPSTR"),

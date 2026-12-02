@@ -1342,7 +1342,7 @@ struct D2DynamicPathCoordsStrc {
     /* 0x00 */ short nOffsetX;
     /* 0x02 */ short nPosX;
     /* 0x04 */ short nOffsetY;
-    /* 0x06 */ short nPosY;
+    /* 0x06 */ uint16_t nPosY;
 };
 #endif // D2_DEFINED_D2DynamicPathCoordsStrc
 #ifndef D2_DEFINED_D2DynamicPathCoordsUnion
@@ -6753,13 +6753,12 @@ struct D2MonUModTxt {
     /* 0x00 */ short uniquemod;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ short version;
+    /* 0x04 */ uint16_t version;
     /* 0x06 */ char enabled;
     /* 0x07 */ char xfer;
     /* 0x08 */ char champion;
-    /* 0x09 */ char fpick;
-    /* 0x0A */ short exclude1;
-    /* 0x0C */ short exclude2;
+    /* 0x09 */ uint8_t fpick;
+    /* 0x0A */ short exclude[2];
     /* 0x0E */ short cpick[3];
     /* 0x14 */ short upick[3];
     /* 0x1A */ uint8_t field_0x1a;
@@ -7247,7 +7246,7 @@ struct D2SetsTxtPStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x000 */ short index;
     /* 0x002 */ short name;
-    /* 0x004 */ short version;
+    /* 0x004 */ uint16_t version;
     /* 0x006 */ uint8_t field_0x6;
     /* 0x007 */ uint8_t field_0x7;
     /* 0x008 */ uint8_t field_0x8;
@@ -8648,7 +8647,7 @@ void __stdcall INVENTORY_AddCorpse(struct D2InventoryStrc * pInventory, int32_t 
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall INVENTORY_RemoveCorpse(struct D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType);
 struct D2CorpseStrc * __stdcall INVENTORY_GetCorpse(struct D2InventoryStrc * pInventory);
-int32_t __stdcall INVENTORY_GetCorpseCount(struct D2InventoryStrc * pInventory);
+uint32_t __stdcall INVENTORY_GetCorpseCount(struct D2InventoryStrc * pInventory);
 // Returns pCorpse->pNext (+0xc).
 struct D2CorpseStrc * __stdcall INVENTORY_GetNextCorpse(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall ROOMCORPSE_GetGUID(struct D2CorpseStrc * pCorpse);
@@ -9390,7 +9389,7 @@ BOOL __stdcall IsInMeleeRange(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTa
 BOOL __stdcall IsInMovingMode(struct D2UnitStrc * pUnit);
 BOOL __stdcall IsInMovingModeEx(struct D2UnitStrc * pUnit);
 uint32_t __stdcall UNITS_GetHealingCost(struct D2UnitStrc * nMpDeficit);
-uint32_t __stdcall GetInventoryGoldLimit(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetInventoryGoldLimit(struct D2UnitStrc * pUnit);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall InitRightSkill(struct D2UnitStrc * pUnit);
 // @sourcefile .\UNITS\Units.cpp
@@ -9440,7 +9439,7 @@ void __stdcall AdvanceAnimFrame(struct D2UnitStrc * pUnit);
 void __stdcall UpdateAnimSpeed(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (SKILLS_GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall InitAnimMode(struct D2UnitStrc * pUnitArg);
+BOOL __stdcall InitAnimMode(struct D2UnitStrc * pUnitArg);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall ChangeAnimMode(struct D2UnitStrc * pUnit, int32_t nMode);
 } // namespace D2Common::Units

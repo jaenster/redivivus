@@ -395,9 +395,7 @@ export interface D2AiGeneralStrc {
     nAiFlags: number;
     nOwnerGUID: number;
     eOwnerType: number;
-    dwArg0: number;
-    dwArg1: number;
-    dwArg2: number;
+    nArgs: CArray<number>;
     pCmdCurrent: Pointer<"D2MonsterAiCmdStrc">;
     pCmdLast: Pointer<"D2MonsterAiCmdStrc">;
     pGame: Pointer<"SGAMEDATA">;
@@ -613,7 +611,7 @@ export interface D2ArchiveStrc {
     pMpqHeader: Pointer<"D2MPQHeaderStrc">;
     pBlockTable: Pointer<"D2MPQBlockEntryStrc">;
     pHashTable: Pointer<"D2MPQHashEntryStrc">;
-    nHashTableSize: number;
+    nFilePos: number;
     nRefCount: number;
     bDontCloseHandle: Pointer<"D2MPQFileStrc">;
     pBaseArchive: Pointer<"D2ArchiveStrc">;
@@ -7325,7 +7323,7 @@ export interface D2GSPacketSrv0x5C {
     nPacketId: number;
     dwPlayerGUID: number;
 }
-/** struct D2GSPacketSrv0x5D (Source/D2Game/D2Game.h). */
+/** struct D2GSPacketSrv0x5D (Source/D2Client/D2GSPacketSrv0x5D.h). */
 export interface D2GSPacketSrv0x5D {
     nPacketId: number;
     nQuestId: number;
@@ -22737,8 +22735,7 @@ export interface D2MonUModTxt {
     xfer: number;
     champion: number;
     fpick: number;
-    exclude1: number;
-    exclude2: number;
+    exclude: CArray<number>;
     cpick: CArray<number>;
     upick: CArray<number>;
     field_0x1a: number;
@@ -26078,10 +26075,7 @@ export interface D2SaveFileHeaderStrc {
     dwFileVersion: number;
     nFileSize: number;
     dwChecksum: number;
-    bWeaponSwapped: boolean;
-    field_0x11: number;
-    field_0x12: number;
-    field_0x13: number;
+    bWeaponSwapped: number;
     szCharacterName: CArray<number>;
     dwCharacterStatus: number;
     nPlayerClassId: number;

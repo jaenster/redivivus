@@ -128,7 +128,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12491, "D2Net.Game.Server.Unreferenced_0052b800", ::D2Net::Game::Server::d2lua_ov_12491, 6, "n", ""),
     D2LUA_OV(12492, "D2Net.Game.Server.NET_D2GS_CLIENT_SetD2GSConnectionType", ::D2Net::Game::Server::d2lua_ov_12492, 6, "vn", ""),
     D2LUA_OV(12493, "D2Net.Game.Server.WSAGetLastError", ::D2Net::Game::Server::d2lua_ov_12493, 6, "n", ""),
-    D2LUA_OV(12494, "D2Net.Game.Server.NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12494, 6, "npnp", "char|uint32_t"),
+    D2LUA_OV(12494, "D2Net.Game.Server.NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12494, 6, "npnp", "char|int"),
     D2LUA_OV(12495, "D2Net.Game.Server.NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12495, 6, "npnp", "char|int"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

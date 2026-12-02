@@ -482,54 +482,62 @@ namespace D2Game {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2MonsterEquipEntryStrc gaMonsterEquipTable[12] = {
+D2MonsterEquipEntryStrc gaMonsterEquipTable[4][3] = {
     {
-        /* .szItemCode = */ { 'b', 's', 'd', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x104
+        {
+            /* .szItemCode = */ { 'b', 's', 'd', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x104
+        },
+        {
+            /* .szItemCode = */ { 't', 'a', 'x', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x104
+        },
+        {
+            /* .szItemCode = */ { 'v', 'o', 'u', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x104
+        }
     },
     {
-        /* .szItemCode = */ { 't', 'a', 'x', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x104
+        {
+            /* .szItemCode = */ { 't', 'o', 'w', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x105
+        },
+        {
+            /* .szItemCode = */ { 't', 'a', 'x', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x105
+        },
+        {
+            /* .szItemCode = */ { 'r', 'i', 'n', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x106
+        }
     },
     {
-        /* .szItemCode = */ { 'v', 'o', 'u', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x104
+        {
+            /* .szItemCode = */ { 'f', 'l', 'd', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x103
+        },
+        {
+            /* .szItemCode = */ { 'h', 'g', 'l', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x10a
+        },
+        {
+            /* .szItemCode = */ { 'f', 'l', 'd', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x103
+        }
     },
     {
-        /* .szItemCode = */ { 't', 'o', 'w', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x105
-    },
-    {
-        /* .szItemCode = */ { 't', 'a', 'x', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x105
-    },
-    {
-        /* .szItemCode = */ { 'r', 'i', 'n', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x106
-    },
-    {
-        /* .szItemCode = */ { 'f', 'l', 'd', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x103
-    },
-    {
-        /* .szItemCode = */ { 'h', 'g', 'l', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x10a
-    },
-    {
-        /* .szItemCode = */ { 'f', 'l', 'd', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x103
-    },
-    {
-        /* .szItemCode = */ { 'h', 'b', 't', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x109
-    },
-    {
-        /* .szItemCode = */ { 'h', 'b', 't', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x109
-    },
-    {
-        /* .szItemCode = */ { 'c', 'r', 'n', ' ' },
-        /* .dwBodyLocAndFlag = */ 0x101
+        {
+            /* .szItemCode = */ { 'h', 'b', 't', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x109
+        },
+        {
+            /* .szItemCode = */ { 'h', 'b', 't', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x109
+        },
+        {
+            /* .szItemCode = */ { 'c', 'r', 'n', ' ' },
+            /* .dwBodyLocAndFlag = */ 0x101
+        }
     }
 }; D2_GLOBAL_GUARD(gaMonsterEquipTable, "D2Game::gaMonsterEquipTable");
 

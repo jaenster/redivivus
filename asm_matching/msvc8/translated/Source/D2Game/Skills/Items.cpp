@@ -1100,7 +1100,7 @@ BOOL __stdcall ITEMMOD_GenerateLegacySetItem(D2UnitStrc * pItem) {
     D2SetsTxt* pSetsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSets;
     int nSet = 0;
     for (; nSet < D2Common::ITEMS::Items::sgptDataTable->nTxtSetsSize; nSet++) {
-      if ((uint16_t)pSetsTxt[nSet].version >= 100) {
+      if (pSetsTxt[nSet].version >= 100) {
         break;
       }
     }
@@ -1111,7 +1111,7 @@ BOOL __stdcall ITEMMOD_GenerateLegacySetItem(D2UnitStrc * pItem) {
     int nFileIndex = -1;
     for (nSet = 0; nSet < nSetCount; nSet++) {
       D2SetsTxt* pSet = &pSetsTxt[(nSet + nStartSet) % nSetCount];
-      if ((uint16_t)pSet->version < 100 || wItemVersion >= 100) {
+      if (pSet->version < 100 || wItemVersion >= 100) {
         for (int nSetItem = 0; nSetItem < pSet->nTxtSetItemsCount; nSetItem++) {
           if (pItemsTxt->dwCode == pSet->pTxtSetItems[nSetItem]->dwItemCode) {
             nFileIndex = pSet->pTxtSetItems[nSetItem]->nId;

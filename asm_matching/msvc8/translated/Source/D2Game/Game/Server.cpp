@@ -1119,7 +1119,7 @@ void __stdcall CheckClientTimeouts(::SGAMEDATA * pGame, int * pbAnyDisconnected)
       pClientNext = pClient->pNext;
       dwFileFlags = Clients::CLIENT_TestFileFlags(pClient, 4);
       dwClientTimeout = pClient->dwTimeOut;
-      if (dwCurrentTick > dwClientTimeout && (dwFileFlags && dwCurrentTick - dwClientTimeout > 10000 && (uint32_t)pClient->tQServerExt.nHeartbeatSampleCount > 10 || dwCurrentTick - dwClientTimeout > 45000 || pClient->tQServerExt.nForceTimeoutDisconnect) && BattleNetServerService) {
+      if (dwCurrentTick > dwClientTimeout && (dwFileFlags && dwCurrentTick - dwClientTimeout > 10000 && pClient->tQServerExt.nHeartbeatSampleCount > 10 || dwCurrentTick - dwClientTimeout > 45000 || pClient->tQServerExt.nForceTimeoutDisconnect) && BattleNetServerService) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, Clients::CLIENTS_GetControlUnit(pClient, 0), Clients::GetCharName(pClient), 0);
         *pbAnyDisconnected = 1;
         SERVER_DisconnectClient(pGame, pClient, '\0');
@@ -1425,11 +1425,11 @@ void __stdcall QSERVER_Unused_HaltLine4453() {
     exit(-1);
 }
 
-BOOL __stdcall SERVER_IsHostedGamesRequestAllowed() {
+BOOL __fastcall SERVER_IsHostedGamesRequestAllowed(uint32_t nClientId) {
     return 1;
 }
 
-BOOL __stdcall Return1_GameSetup_1() {
+BOOL __fastcall Return1_GameSetup_1(uint32_t nClientId) {
     return 1;
 }
 
@@ -2301,7 +2301,7 @@ int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServer
 }
 
 // Dead/unused server-side helper that resolves a game token from a global server table, locks the game, selects one of the five unit-type hash-bucket arrays (player/monster/object/missile/item) by nUnitId, iterates all 128 buckets tracking statistics via GAME_TrackGameStatistics, then invokes a per-unit-type callback from PFN_UnitTypeToName_ARRAY. Not reachable in shipping 1.14d; retained for reference.
-static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, int32_t nUnitId, int * pGameStats, int32_t nGameId) {
+static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, int32_t nUnitId) {
     D2UnitStrc* pUnit;
     D2Game_Line0x13af* nListCursor;
     D2UnitStrc** ppUnitArray;
@@ -3511,6 +3511,6 @@ static void * keep_0052e260 = (0 ? (GAME_SendPendingSaveFile(*(::SGAMEDATA * *)0
 static void * keep_0052d2e0 = (0 ? (GAME_FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d090 = (0 ? (QSERVER_CleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d0c0 = (0 ? (SERVER_PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0052f160 = (0 ? (Unused_GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(int32_t *)0, *(int * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0052f160 = (0 ? (Unused_GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Server

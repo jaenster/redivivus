@@ -311,7 +311,7 @@ D2LUA_OV_CHECK("D2Common.Units.UpdateDualWieldStats", ::D2Common::Units::d2lua_o
 D2LUA_OV_CHECK("D2Common.Units.GetItemComponent", ::D2Common::Units::d2lua_ov_7035, "nww");
 D2LUA_OV_CHECK("D2Common.Units.AdvanceAnimFrame", ::D2Common::Units::d2lua_ov_7036, "vw");
 D2LUA_OV_CHECK("D2Common.Units.UpdateAnimSpeed", ::D2Common::Units::d2lua_ov_7037, "vwpn");
-D2LUA_OV_CHECK("D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7038, "vw");
+D2LUA_OV_CHECK("D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7038, "nw");
 D2LUA_OV_CHECK("D2Common.Units.ChangeAnimMode", ::D2Common::Units::d2lua_ov_7039, "nwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
@@ -467,7 +467,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7035, "D2Common.Units.GetItemComponent", ::D2Common::Units::d2lua_ov_7035, 6, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7036, "D2Common.Units.AdvanceAnimFrame", ::D2Common::Units::d2lua_ov_7036, 6, "vw", "D2UnitStrc"),
     D2LUA_OV(7037, "D2Common.Units.UpdateAnimSpeed", ::D2Common::Units::d2lua_ov_7037, 6, "vwpn", "D2UnitStrc|char"),
-    D2LUA_OV(7038, "D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7038, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7038, "D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7038, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(7039, "D2Common.Units.ChangeAnimMode", ::D2Common::Units::d2lua_ov_7039, 6, "nwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

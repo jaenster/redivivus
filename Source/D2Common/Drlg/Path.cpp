@@ -857,28 +857,28 @@ static void DRLGPATH_InsertNodeSorted(D2DrlgPathSearchCtxStrc * pSearchCtx, D2Dr
 }
 
 // Removes the best (lowest f-cost) node from the open priority list and moves it to the closed list hash table. This is the standard A* open list pop operation.
-static int32_t * DRLGPATH_PopBestNodeFromOpenList(D2DrlgPathSearchCtxStrc * nOpenListBase) {
-    D2DrlgPathNodeStrc* pNode = (D2DrlgPathNodeStrc*)nOpenListBase->pSortedHead;
+static D2DrlgPathNodeStrc * DRLGPATH_PopBestNodeFromOpenList(D2DrlgPathSearchCtxStrc * pCtx) {
+    D2DrlgPathNodeStrc* pNode = (D2DrlgPathNodeStrc*)pCtx->pSortedHead;
     if (!pNode) {
-      return (int32_t*)pNode;
+      return pNode;
     }
 
-    nOpenListBase->pSortedHead = pNode->pSortedNext;
+    pCtx->pSortedHead = pNode->pSortedNext;
     uint32_t nHashIdx = gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f] & 0x7f;
     D2DrlgPathNodeStrc* pPrev = nullptr;
-    for (D2DrlgPathNodeStrc* pCur = nOpenListBase->apOpenBuckets[nHashIdx]; pCur != pNode; pCur = pCur->pHashNext) {
+    for (D2DrlgPathNodeStrc* pCur = pCtx->apOpenBuckets[nHashIdx]; pCur != pNode; pCur = pCur->pHashNext) {
       pPrev = pCur;
     }
 
     if (!pPrev) {
-      nOpenListBase->apOpenBuckets[nHashIdx] = pNode->pHashNext;
+      pCtx->apOpenBuckets[nHashIdx] = pNode->pHashNext;
     } else {
       pPrev->pHashNext = pNode->pHashNext;
     }
 
     pNode->pHashNext = 0;
-    DRLGPATH_AddNodeToClosedListInline(nOpenListBase, pNode);
-    return (int32_t*)pNode;
+    DRLGPATH_AddNodeToClosedListInline(pCtx, pNode);
+    return pNode;
 }
 
 // Propagates improved path costs through the A* node graph. When a shorter path is found to a node, updates its g-cost and recursively updates all 8 directional neighbors that could benefit from the shorter path.
@@ -1042,83 +1042,83 @@ static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * n
 }
 
 // Already documented: "Expands all 8 directional neighbors of a node in the A* grid search. For each neighbor (diagonal and cardinal), checks collision and calls TryExpandNeighborNode. Called by PathTypeFunc_01."
-static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(uint16_t * pCurNodeCoords, D2DrlgPathSearchCtxStrc * nOpenList, uint32_t nPackedTarget, D2PathTypeArg * pPathTypeArg) {
+static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(D2DrlgPathNodeStrc * pCurNode, D2DrlgPathSearchCtxStrc * pOpenList, uint32_t nPackedTarget, D2PathTypeArg * pPathTypeArg) {
     BOOL nExpandResult2;
     eCollisionFlags eCollisionFlag;
     int32_t iVar2 = pPathTypeArg->nCollisionMask;
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
     int32_t nUnitWidth = pPathTypeArg->nCollisionPattern;
-    uint32_t nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNodeCoords[1] - 1) << 16 | (uint32_t)(uint16_t)(*pCurNodeCoords - 1));
-    int32_t iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(*pCurNodeCoords - 1), (uint32_t)(uint16_t)(pCurNodeCoords[1] - 1), nUnitWidth, iVar2);
+    uint32_t nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1));
+    int32_t iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1), nUnitWidth, iVar2);
     if (!iVar1) {
       int32_t bExpandOk;
-      bExpandOk = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      bExpandOk = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!bExpandOk) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNodeCoords[1] + 1) << 16 | (uint32_t)(uint16_t)(*pCurNodeCoords - 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(*pCurNodeCoords - 1), (uint32_t)(uint16_t)(pCurNodeCoords[1] + 1), nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1));
+    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1), nUnitWidth, iVar2);
     if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!nExpandResult2) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNodeCoords[1] - 1) << 16 | (uint32_t)(uint16_t)(*pCurNodeCoords + 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(*pCurNodeCoords + 1), (uint32_t)(uint16_t)(pCurNodeCoords[1] - 1), nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1));
+    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1), nUnitWidth, iVar2);
     if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!nExpandResult2) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNodeCoords[1] + 1) << 16 | (uint32_t)(uint16_t)(*pCurNodeCoords + 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(*pCurNodeCoords + 1), (uint32_t)(uint16_t)(pCurNodeCoords[1] + 1), nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1));
+    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1), nUnitWidth, iVar2);
     if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!nExpandResult2) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)pCurNodeCoords[1] << 16 | (uint32_t)(uint16_t)(*pCurNodeCoords - 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(*pCurNodeCoords - 1), (uint32_t)pCurNodeCoords[1], nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)pCurNode->tPoint.nY << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1));
+    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1), (uint32_t)pCurNode->tPoint.nY, nUnitWidth, iVar2);
     if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!nExpandResult2) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNodeCoords[1] - 1) << 16 | (uint32_t)(uint16_t)*pCurNodeCoords);
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)*pCurNodeCoords, (uint32_t)(uint16_t)(pCurNodeCoords[1] - 1), nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1) << 16 | (uint32_t)(uint16_t)pCurNode->tPoint.nX);
+    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pCurNode->tPoint.nX, (uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1), nUnitWidth, iVar2);
     if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!nExpandResult2) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)pCurNodeCoords[1] << 16 | (uint32_t)(uint16_t)(*pCurNodeCoords + 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(*pCurNodeCoords + 1), (uint32_t)pCurNodeCoords[1], nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)pCurNode->tPoint.nY << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1));
+    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1), (uint32_t)pCurNode->tPoint.nY, nUnitWidth, iVar2);
     if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
       if (!nExpandResult2) {
         return 0;
       }
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNodeCoords[1] + 1) << 16 | (uint32_t)(uint16_t)*pCurNodeCoords);
-    iVar2 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)*pCurNodeCoords, (uint32_t)(uint16_t)(pCurNodeCoords[1] + 1), nUnitWidth, iVar2);
+    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1) << 16 | (uint32_t)(uint16_t)pCurNode->tPoint.nX);
+    iVar2 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pCurNode->tPoint.nX, (uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1), nUnitWidth, iVar2);
     if (iVar2) {
       return 1;
     }
 
-    nExpandResult2 = DRLGPATH_TryExpandNeighborNode(nOpenList, nPackedNeighbor, nPackedTarget, (D2DrlgPathNodeStrc*)pCurNodeCoords);
+    nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
     if (nExpandResult2) {
       return 1;
     }
@@ -1260,7 +1260,7 @@ int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
     pClosestNode->nFCost = nHeuristic;
     DRLGPATH_InsertNodeSorted(&abyOpenList, pClosestNode);
     pClosestNode = 0;
-    D2DrlgPathNodeStrc* pBestNodeOut = (D2DrlgPathNodeStrc*)DRLGPATH_PopBestNodeFromOpenList(&abyOpenList);
+    D2DrlgPathNodeStrc* pBestNodeOut = DRLGPATH_PopBestNodeFromOpenList(&abyOpenList);
     if (pBestNodeOut) {
       BOOL bExpandedAny;
       do {
@@ -1271,12 +1271,12 @@ int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
           break;
         }
 
-        bExpandedAny = DRLGPATH_ExpandAllNeighbors((uint16_t*)pBestNodeOut, &abyOpenList, (uint32_t)d2_bits_of(nStartPacked), pPathTypeArg);
+        bExpandedAny = DRLGPATH_ExpandAllNeighbors(pBestNodeOut, &abyOpenList, (uint32_t)d2_bits_of(nStartPacked), pPathTypeArg);
         if (!bExpandedAny) {
           break;
         }
 
-        pBestNodeOut = (D2DrlgPathNodeStrc*)DRLGPATH_PopBestNodeFromOpenList(&abyOpenList);
+        pBestNodeOut = DRLGPATH_PopBestNodeFromOpenList(&abyOpenList);
       } while (pBestNodeOut);
 
       if (pClosestNode) {

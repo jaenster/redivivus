@@ -1813,8 +1813,8 @@ void __fastcall Q04_UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, D2UnitS
 // (field 0xA8/0xAC) into pOutCoords if the quest is active, the portal-placed flag is
 // set, and not suppressed. Returns 1 on success, 0 otherwise. Getter.
 // 1.14d mac: 0021d8bb
-BOOL __thiscall Q04_GetCainPortalCoordinates(::SGAMEDATA * pThis, int32_t * pOutCoords) {
-    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pThis, QUESTINT_TheSearchForCain);
+BOOL __fastcall Q04_GetCainPortalCoordinates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t * pOutCoords) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
       D2QuestDataA1Q4Strc* pQuestSpecific;
       pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q4;

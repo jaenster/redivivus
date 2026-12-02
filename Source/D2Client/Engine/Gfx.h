@@ -27,7 +27,7 @@ struct D2UnitStrc;
 typedef uint32_t DRAWMODE;
 #ifndef RECON_FPTD_fpDrawBlendedVisTile
 #define RECON_FPTD_fpDrawBlendedVisTile
-typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * a1, int a2, int a3, int a4);
+typedef void (__fastcall *fpDrawBlendedVisTile)(uint8_t * a1, int a2, int a3, uint8_t a4);
 #endif
 #ifndef RECON_FPTD_fpDrawGroundTile
 #define RECON_FPTD_fpDrawGroundTile
@@ -35,7 +35,7 @@ typedef BOOL (__fastcall *fpDrawGroundTile)(struct D2TileLibraryEntryStrc * a1, 
 #endif
 #ifndef RECON_FPTD_fpDrawRoofTile
 #define RECON_FPTD_fpDrawRoofTile
-typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, uint32_t * a4, BYTE a5);
+typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, int * a4, uint8_t a5);
 #endif
 #ifndef RECON_FPTD_fpDrawVisTile
 #define RECON_FPTD_fpDrawVisTile
@@ -43,7 +43,7 @@ typedef void (__fastcall *fpDrawVisTile)(uint8_t * pbTileData, int32_t nScreenX,
 #endif
 #ifndef RECON_FPTD_fpDrawWallTile
 #define RECON_FPTD_fpDrawWallTile
-typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, uint32_t * a4);
+typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, int32_t * a4);
 #endif
 #ifndef RECON_FPTD_fpFillYBufferTable
 #define RECON_FPTD_fpFillYBufferTable
@@ -89,9 +89,9 @@ struct D2GfxHelperStrc {
     /* 0x04 */ void (__fastcall *nfpDrawVisTile)(uint8_t *, int32_t, int32_t);
     /* 0x08 */ void (__fastcall *nfpDrawVisTileLit)(int, int, int, int);
     /* 0x0C */ BOOL (__fastcall *nfpDrawGroundTile)(struct D2TileLibraryEntryStrc *, int, int, struct D2GfxLightExStrc *);
-    /* 0x10 */ void (__fastcall *nfpDrawWallTile)(uint8_t *, int, int, uint32_t *);
-    /* 0x14 */ void (__fastcall *nfpDrawBlendedVisTile)(uint8_t *, int, int, int);
-    /* 0x18 */ void (__fastcall *nfpDrawRoofTile)(uint8_t *, int, int, uint32_t *, BYTE);
+    /* 0x10 */ void (__fastcall *nfpDrawWallTile)(uint8_t *, int, int, int32_t *);
+    /* 0x14 */ void (__fastcall *nfpDrawBlendedVisTile)(uint8_t *, int, int, uint8_t);
+    /* 0x18 */ void (__fastcall *nfpDrawRoofTile)(uint8_t *, int, int, int *, uint8_t);
 };
 
 #endif // D2_DEFINED_D2GfxHelperStrc

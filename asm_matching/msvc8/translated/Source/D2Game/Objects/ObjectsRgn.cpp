@@ -438,7 +438,7 @@ int32_t __fastcall OBJECTRGN_GetTrapMonsterClassId(D2ObjectModeArg * pObjectMode
       pLevelRng->nMonClassId = 0xea;
       nMonCount = pMonsterRegion->nCounter;
       for (int i = 0; i < nMonCount; i++) {
-        int nClassId = (short)pMonsterRegion->pMonData[i].nClassId;
+        int nClassId = pMonsterRegion->pMonData[i].nClassId;
         int j;
         for (j = 0; j < 1; j++) {
           if (nClassId >= pActMonIdTable[j] && nClassId < pActMonIdTable[j] + 5) {
