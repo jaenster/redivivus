@@ -1259,7 +1259,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     return 1;
 }
 
-static void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
+static inline void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
     DWORD dwVariant;
     if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(pUnit)) {
       return;
@@ -1272,201 +1272,133 @@ static void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
 // Initializes the base (pre-affix) stats of a freshly created item unit based on its item type. Gold items get a seeded random gold amount (clamped to inventory limit if owned by a player). Quivers/stackables roll a quantity between min and max stack (seeded), forced to 1 if magic-or-better; weapons/armor roll durability and max-durability (seeded, capped at 255), armor also sets block% and rolls base AC, weapons set attack/velocity rate and base damage. Rolls varinvgfx variant. If bApplyQuality and a generation context is supplied, calls ITEM_ApplyQualityAndAffixes and, for quest items, attaches a stat list storing the quest item difficulty and marks it identified. pGame/pItem=target item, pItemGenCtx=generation parameters (preset quantity etc.). Returns a BOOL in EAX.
 // Returns a BOOL: the epilogue loads EAX explicitly and two of the three callers branch on it, so every server-side item creation decided whether to keep or immediately free the item from whatever was in EAX. Parameter 2 is a D2UnitStrc** - the body dereferences it immediately and every call site passes the address of a local unit pointer; typed one level short it only worked because eUnitType sits at offset 0 and is 4 bytes wide.
 int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenCtx, int32_t bApplyQuality) {
-    uint32_t nTmp;
-    int32_t nMinStackQuiverCount;
-    BOOL bIsStackable;
-    int32_t nMinStackMiscCount;
-    D2ItemsTxt* pItemsTxt;
-    D2StatListExStrc* pStatsEx;
-    D2PoolManagerStrc* pMemory;
-    uint32_t nMaxDurability;
-    int nAmount;
-    uint32_t nCurDurability;
-    D2UnitStrc* eUnitType;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem);
-    if (eItemType == ITEMTYPE_Gold) {
-      nAmount = 1;
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem) == ITEMTYPE_Gold) {
+      int nQuantity = 1;
       if (pItemGenCtx) {
-        nAmount = pItemGenCtx->nItemLevel;
-        nTmp = D2Common::Seed::UNIT_GetModuloFromSeed(&(*ppItem)->sSeed, nAmount * 5);
-        nAmount = nTmp + nAmount;
-        if (nAmount <= 0) {
-          nAmount = 1;
+        int nItemLevel = pItemGenCtx->nItemLevel;
+        nQuantity = D2Common::Seed::UNIT_GetModuloFromSeed(&(*ppItem)->sSeed, 5 * nItemLevel) + nItemLevel;
+        if (nQuantity <= 0) {
+          nQuantity = 1;
         }
+
         if (pItemGenCtx->nPresetQuantity > 0) {
-          nAmount = pItemGenCtx->nPresetQuantity;
+          nQuantity = pItemGenCtx->nPresetQuantity;
         }
       }
 
-      eUnitType = *ppItem;
-      if (eUnitType) {
-        if (nAmount < 0) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(eUnitType, UNITSTAT_gold, 0, 0);
-        } else if (eUnitType->eUnitType == UNIT_PLAYER && (nTmp = D2Common::Units::GetInventoryGoldLimit(eUnitType) , nAmount > (int)nTmp)) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(eUnitType, UNITSTAT_gold, 0, 0);
+      D2UnitStrc* pItem = *ppItem;
+      if (pItem) {
+        if (nQuantity < 0) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
+        } else if (pItem->eUnitType == UNIT_PLAYER && nQuantity > (int)D2Common::Units::GetInventoryGoldLimit(pItem)) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
         } else {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(eUnitType, UNITSTAT_gold, nAmount, 0);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, nQuantity, 0);
         }
       }
+    } else if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppItem)) {
+      int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
+      int nQuantity = nMinStack + D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem) - nMinStack);
+      if (nQuantity < 1) {
+        nQuantity = 1;
+      }
+
+      if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
+        nQuantity = pItemGenCtx->nPresetQuantity;
+      }
+
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
     } else {
-      nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppItem);
-      eUnitType = *ppItem;
-      if (nMinStackQuiverCount) {
-        nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(eUnitType);
-        nAmount = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-        nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nAmount - nMinStackQuiverCount);
-        nAmount = nTmp + nMinStackQuiverCount;
-        if (nAmount < 1) {
-          nAmount = 1;
-        }
-        if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
-          nAmount = pItemGenCtx->nPresetQuantity;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
+      if (!pItemsTxt) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
+        exit(-1);
+      }
+
+      if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_AnyArmor)) {
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
+        uint32_t nMaxDurability = pItemsTxt->bDurability;
+        uint32_t nHalfDurability = nMaxDurability >> 1;
+        uint32_t nDurability = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nHalfDurability) + nHalfDurability;
+        if (nDurability >= 255) {
+          nDurability = 255;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nAmount, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nDurability, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
+        ITEM_RollBaseArmorClass(*ppItem);
+      } else if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_Weapon)) {
+        if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
+          int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
+          int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
+          uint32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMaxStack - nMinStack) + nMinStack;
+          if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
+            nQuantity = pItemGenCtx->nPresetQuantity;
+          }
+
+          if (nQuantity < 1) {
+            nQuantity = 1;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem)) {
+            nQuantity = 1;
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
+        }
+
+        uint32_t nMaxDurability = pItemsTxt->bDurability;
+        uint32_t nDurability = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMaxDurability >> 1) + (nMaxDurability >> 1);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nDurability >= 255 ? 255 : nDurability, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
+        ITEM_SetBaseDamageStats(*ppItem);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
       } else {
-        if (!eUnitType) {
-          nTmp = -1;
-        } else {
-          nTmp = eUnitType->nClassId;
+        if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
+          int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
+          int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
+          int32_t nSpawnStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwSpawnStack(*ppItem);
+          if (nSpawnStack < nMinStack || !nSpawnStack) {
+            nSpawnStack = nMinStack > nMaxStack ? nMinStack : nMaxStack;
+          }
+
+          uint32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nSpawnStack - nMinStack) + nMinStack;
+          if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
+            nQuantity = pItemGenCtx->nPresetQuantity;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem) || nQuantity < 1) {
+            nQuantity = 1;
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
         }
 
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nTmp);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
-          exit(-1);
-        }
-
-        nTmp = D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_AnyArmor);
-        if (nTmp) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_toblock, (uint32_t)pItemsTxt->bBlock, 0);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
-          nMaxDurability = (uint32_t)pItemsTxt->bDurability;
-          nCurDurability = (uint32_t)(pItemsTxt->bDurability >> 1);
-          nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nCurDurability);
-          nCurDurability = nTmp + nCurDurability;
-          if (nCurDurability >= 0xff) {
-            nCurDurability = 0xff;
-          }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nCurDurability, 0);
-          if (nMaxDurability >= 0xff) {
-            nMaxDurability = 0xff;
-          }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability, 0);
-          ITEM_RollBaseArmorClass(*ppItem);
-        } else {
-          nTmp = D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_Weapon);
-          if (nTmp) {
-            bIsStackable = D2Common::ITEMS::Items::IsStackable(*ppItem);
-            if (bIsStackable) {
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-              nAmount = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-              nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nAmount - nMinStackQuiverCount);
-              nAmount = nTmp + nMinStackQuiverCount;
-              if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
-                nAmount = pItemGenCtx->nPresetQuantity;
-              }
-              if (!nAmount) {
-                nAmount = 1;
-              }
-
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem);
-              if (nMinStackQuiverCount) {
-                nAmount = 1;
-              }
-
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nAmount, 0);
-            }
-
-            nMaxDurability = (uint32_t)pItemsTxt->bDurability;
-            nCurDurability = (uint32_t)(pItemsTxt->bDurability >> 1);
-            nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nCurDurability);
-            nCurDurability = nTmp + nCurDurability;
-            if (nCurDurability >= 0xff) {
-              nCurDurability = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nCurDurability, 0);
-            if (nMaxDurability >= 0xff) {
-              nMaxDurability = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability, 0);
-            ITEM_SetBaseDamageStats(*ppItem);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
-          } else {
-            bIsStackable = D2Common::ITEMS::Items::IsStackable(*ppItem);
-            if (bIsStackable) {
-              nMinStackMiscCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-              nAmount = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwSpawnStack(*ppItem);
-              if (nMinStackQuiverCount < nMinStackMiscCount || !nMinStackQuiverCount) {
-                nMinStackQuiverCount = nMinStackMiscCount;
-                if (nMinStackMiscCount <= nAmount) {
-                  nMinStackQuiverCount = nAmount;
-                }
-              }
-
-              nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMinStackQuiverCount - nMinStackMiscCount);
-              nAmount = nTmp + nMinStackMiscCount;
-              if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
-                nAmount = pItemGenCtx->nPresetQuantity;
-              }
-
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem);
-              if (nMinStackQuiverCount || !nAmount) {
-                nAmount = 1;
-              }
-
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nAmount, 0);
-            }
-
-            eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem);
-            if (eItemType == ITEMTYPE_Elixir) {
-              D2Common::ITEMS::ItemMods::ITEMMOD_RollGemRuneType(*ppItem);
-            }
-          }
+        if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem) == ITEMTYPE_Elixir) {
+          D2Common::ITEMS::ItemMods::ITEMMOD_RollGemRuneType(*ppItem);
         }
       }
     }
 
-    eUnitType = *ppItem;
-    uint8_t bVarInvGfx = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(eUnitType);
-    if (bVarInvGfx) {
-      bVarInvGfx = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(eUnitType);
-      nMinStackQuiverCount = Seed::RollBetweenMinAndMax(&eUnitType->sSeed, 0, (uint32_t)bVarInvGfx);
-      D2Common::ITEMS::Items::ITEM_SetItemData_bVariant(eUnitType, (uint8_t)nMinStackQuiverCount);
-    }
-
-    nAmount = 1;
+    ITEM_RollVariantGraphic(*ppItem);
+    int nResult = 1;
     if (bApplyQuality && pItemGenCtx) {
-      nAmount = ITEM_ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
-      if (!*ppItem) {
-        nTmp = -1;
-      } else {
-        nTmp = (*ppItem)->nClassId;
-      }
-
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nTmp);
-      if (pItemsTxt && pItemsTxt->bQuest != '\0' && pItemsTxt->bQuestDiffCheck != '\0') {
-        pStatsEx = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
-        if (!pStatsEx) {
-          eUnitType = *ppItem;
-          nMinStackQuiverCount = !eUnitType ? -1 : eUnitType->nUnitGUID;
-          pMemory = !eUnitType ? 0 : eUnitType->pMemory;
-
-          pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pMemory, 0x40, 0, UNIT_ITEM, nMinStackQuiverCount);
-          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(*ppItem, pStatsEx, 1);
+      nResult = ITEM_ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
+      if (pItemsTxt && pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
+        if (!pStatList) {
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!*ppItem ? nullptr : (*ppItem)->pMemory, 0x40, 0, UNIT_ITEM, !*ppItem ? -1 : (*ppItem)->nUnitGUID);
+          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(*ppItem, pStatList, 1);
         }
 
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_questitemdifficulty, (uint32_t)pGame->nDifficulty, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_questitemdifficulty, pGame->nDifficulty, 0);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(*ppItem, ITEMFLAG_IDENTIFIED, 1);
       }
     }
 
-    return nAmount;
+    return nResult;
 }
 
 // 1.14d mac: 001c5481
