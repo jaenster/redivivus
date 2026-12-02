@@ -106,7 +106,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13974, "Storm.Source.SCmdRegisterArgument", ::Storm::Source::d2lua_ov_13974, 6, "nnnppnnnp", "char|void|SCMDCALLBACK"),
     D2LUA_OV(13975, "Storm.Source.SCMD_PerformConversion", ::Storm::Source::d2lua_ov_13975, 6, "nppp", "char|CMDDEF|int"),
     D2LUA_OV(13976, "Storm.Source.SCMD_ProcessCurrentFlag", ::Storm::Source::d2lua_ov_13976, 6, "nppp", "StormCmdProcessingStrc|char|int"),
-    D2LUA_OV(13977, "Storm.Source.SCMD_ProcessFlags", ::Storm::Source::d2lua_ov_13977, 6, "nppp", "pfnSCmdErrorCallback|char|StormCmdProcessingStrc"),
+    D2LUA_OV(13977, "Storm.Source.SCMD_ProcessFlags", ::Storm::Source::d2lua_ov_13977, 6, "nppp", "char|StormCmdProcessingStrc|pfnSCmdErrorCallback"),
     D2LUA_OV(13978, "Storm.Source.SCMD_ProcessToken", ::Storm::Source::d2lua_ov_13978, 6, "npnpppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
     D2LUA_OV(13979, "Storm.Source.SCmdCheckId", ::Storm::Source::d2lua_ov_13979, 6, "nn", ""),
     D2LUA_OV(13980, "Storm.Source.SCmdDestroy", ::Storm::Source::d2lua_ov_13980, 6, "n", ""),

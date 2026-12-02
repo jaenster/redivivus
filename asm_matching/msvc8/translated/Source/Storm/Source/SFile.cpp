@@ -1853,61 +1853,37 @@ static uint32_t __stdcall SFILE_InternalReadUnaligned(D2MPQFileStrc * pMPQFile, 
     return nMiddleRead + nTailRead + nHeadBytes;
 }
 
+#ifndef D2_DEFINED_D2SFileSignatureKeyStrc
+#define D2_DEFINED_D2SFileSignatureKeyStrc
+// One public key an archive's "(signature)" file may select by index.
+struct D2SFileSignatureKeyStrc {
+    /* 0x00 */ char * szKeyResourceName; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
+    /* 0x04 */ uint32_t dwAuthResult; // value written to *pdwAuthResult when the signature verifies with this key (5)
+};
+
+#endif // D2_DEFINED_D2SFileSignatureKeyStrc
+
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileAuthenticateArchive (SFILE.CPP)
 int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult) {
-    // Frame slots -24..-4 are ONE object: &hKey is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      ULONG_PTR hKey;
-      D2ArchiveStrc* pArchiveHandle;
-      ULONG_PTR hProv;
-      uint8_t* pMappedView;
-      ULONG_PTR hHash;
+    // The resource names of the public keys an archive's "(signature)" file may name, and the result each reports.
+    static const D2SFileSignatureKeyStrc gaSFileSignatureKeys[] = {
+      { "BLIZZARDKEY", 5 },
     };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    HMODULE hAdvapi32;
-    pfnCryptAcquireContextA pProcAddr;
-    pfnCryptCreateHash pfnCreateHash;
-    pfnCryptDestroyHash pfnDestroyHash;
-    pfnCryptDestroyKey pfnDestroyKey;
-    pfnCryptHashData pfnHashData;
-    pfnCryptImportKey pfnImportKey;
-    pfnCryptReleaseContext pfnReleaseContext;
-    pfnCryptSignHashA pfnSignHash;
-    pfnCryptVerifySignatureA pfnVerifySignature;
-    BOOL bApiResult;
-    D2MPQBlockEntryStrc* pBlockEntry;
-    HMODULE hModule_00;
-    HRSRC hResInfo;
-    HGLOBAL hResData;
-    LPVOID pResData;
-    DWORD dwResSize;
-    void* pHashBuf;
-    uint32_t nBlockEnd;
-    D2StormCryptApiStrc* pCryptFuncs;
-    char* lpType;
-    HANDLE hFileMapping;
-    HRSRC hResInfoSaved;
-    char* lpName;
-    ULONG_PTR* phKeyOut;
-    uint32_t nResult = SFileAuthenticateArchiveEx(pArchive, pdwAuthResult, nullptr, 0, nullptr, 0);
-    if (nResult) {
+    if (SFileAuthenticateArchiveEx(pArchive, pdwAuthResult, nullptr, 0, nullptr, 0)) {
       return 1;
     }
     if (pdwAuthResult) {
       *pdwAuthResult = 0;
     }
 
-    int nRet = SFILE_CheckArchiveHandle(pArchive, &__frame0.pArchiveHandle);
-    if (!nRet) {
+    D2ArchiveStrc* pArchiveRec;
+    if (!SFILE_CheckArchiveHandle(pArchive, &pArchiveRec)) {
       return 0;
     }
 
     int bVerified = 0;
-    nResult = SFILE_SearchHashTable(__frame0.pArchiveHandle, 0, '\0', "(signature)");
-    if (nResult == -1) {
+    if (SFILE_SearchHashTable(pArchiveRec, 0, '\0', "(signature)") == -1) {
       if (pdwAuthResult) {
         *pdwAuthResult = 1;
       }
@@ -1916,113 +1892,69 @@ int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwA
       return 0;
     }
 
-    D2ArchiveStrc* pArchive_00;
-    /* LPCSTR lpLibFileName for LoadLibraryA */ pCryptFuncs = 0;
-    __frame0.hHash = 0;
-    __frame0.hKey = 0;
-    hFileMapping = (HANDLE)0x0;
-    __frame0.hProv = 0;
-    __frame0.pMappedView = 0;
-    hAdvapi32 = LoadLibraryA("advapi32.dll");
+    D2StormCryptApiStrc* pCryptFuncs = nullptr;
+    ULONG_PTR hHash = 0;
+    ULONG_PTR hKey = 0;
+    HANDLE hFileMapping = nullptr;
+    ULONG_PTR hProv = 0;
+    uint8_t* pMappedView = nullptr;
+    HMODULE hAdvapi32 = LoadLibraryA("advapi32.dll");
     if (hAdvapi32) {
       pCryptFuncs = (D2StormCryptApiStrc*)SMem::SMemAlloc(sizeof(D2StormCryptApiStrc), ".\\SOURCE\\SFILE.CPP", 0xa74, 0);
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pProcAddr = (pfnCryptAcquireContextA)GetProcAddress(hAdvapi32, "CryptAcquireContextA");
-      pCryptFuncs->pfnAcquireContext = pProcAddr;
-      if (pProcAddr) {
-        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnCreateHash = (pfnCryptCreateHash)GetProcAddress(hAdvapi32, "CryptCreateHash");
-        pCryptFuncs->pfnCreateHash = pfnCreateHash;
-        if (pfnCreateHash) {
-          /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnDestroyHash = (pfnCryptDestroyHash)GetProcAddress(hAdvapi32, "CryptDestroyHash");
-          pCryptFuncs->pfnDestroyHash = pfnDestroyHash;
-          if (pfnDestroyHash) {
-            /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnDestroyKey = (pfnCryptDestroyKey)GetProcAddress(hAdvapi32, "CryptDestroyKey");
-            pCryptFuncs->pfnDestroyKey = pfnDestroyKey;
-            if (pfnDestroyKey) {
-              /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnHashData = (pfnCryptHashData)GetProcAddress(hAdvapi32, "CryptHashData");
-              pCryptFuncs->pfnHashData = pfnHashData;
-              if (pfnHashData) {
-                /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnImportKey = (pfnCryptImportKey)GetProcAddress(hAdvapi32, "CryptImportKey");
-                pCryptFuncs->pfnImportKey = pfnImportKey;
-                if (pfnImportKey) {
-                  /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnReleaseContext = (pfnCryptReleaseContext)GetProcAddress(hAdvapi32, "CryptReleaseContext");
-                  pCryptFuncs->pfnReleaseContext = pfnReleaseContext;
-                  if (pfnReleaseContext) {
-                    /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnSignHash = (pfnCryptSignHashA)GetProcAddress(hAdvapi32, "CryptSignHashA");
-                    pCryptFuncs->pfnSignHash = pfnSignHash;
-                    if (pfnSignHash) {
-                      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnVerifySignature = (pfnCryptVerifySignatureA)GetProcAddress(hAdvapi32, "CryptVerifySignatureA");
-                      pCryptFuncs->pfnVerifySignature = pfnVerifySignature;
-                      /* LPCSTR lpName for CreateFileMappingA */ /* DWORD dwMaximumSizeLow for CreateFileMappingA */ /* DWORD dwMaximumSizeHigh for CreateFileMappingA */ /* DWORD flProtect for CreateFileMappingA */ /* LPSECURITY_ATTRIBUTES lpFileMappingAttributes for CreateFileMappingA */ /* HANDLE hFile for CreateFileMappingA */ /* SIZE_T dwNumberOfBytesToMap for MapViewOfFile */ /* DWORD dwFileOffsetLow for MapViewOfFile */ /* DWORD dwFileOffsetHigh for MapViewOfFile */ /* DWORD dwDesiredAccess for MapViewOfFile */ /* HANDLE hFileMappingObject for MapViewOfFile */ if (pfnVerifySignature) {
-                        bApiResult = pCryptFuncs->pfnAcquireContext(&__frame0.hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0);
-                        if (bApiResult || (bApiResult = pCryptFuncs->pfnAcquireContext(&__frame0.hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 8) , bApiResult != 0)) {
-                          pArchive_00 = __frame0.pArchiveHandle;
-                          hFileMapping = CreateFileMappingA(__frame0.pArchiveHandle->hFile, (LPSECURITY_ATTRIBUTES)0x0, 0x8000002, 0, 0, (LPCSTR)0x0);
-                          if (hFileMapping) {
-                            __frame0.pMappedView = (uint8_t*)MapViewOfFile(hFileMapping, 4, 0, 0, 0);
-                            if (__frame0.pMappedView) {
-                              nResult = SFILE_SearchHashTable(pArchive_00, 0, '\0', "(signature)");
-                              if (nResult != -1) {
-                                pBlockEntry = SFILE_GetBlockTableEntry(pArchive_00, nResult);
-                                if (!(pBlockEntry->dwFlags & 0x1ff00) && pBlockEntry->dwFileSize > 8 && pBlockEntry->dwFilePos) {
-                                  if (*(int*)(__frame0.pMappedView + pBlockEntry->dwFilePos)) {
-                                    if (pdwAuthResult) {
-                                      *pdwAuthResult = 3;
-                                    }
-                                  } else {
-                                    lpName = "BLIZZARDKEY";
-                                    /* LPCSTR lpType for FindResourceA */ lpType = "#256";
-                                    /* LPCSTR lpName for FindResourceA */ hModule_00 = SSystem::StormGetInstance();
-                                    /* HMODULE hModule for FindResourceA */ hResInfo = FindResourceA(hModule_00, lpName, lpType);
-                                    hResInfoSaved = hResInfo; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-                                    /* HRSRC hResInfo for LoadResource */ hModule_00 = SSystem::StormGetInstance();
-                                    /* HMODULE hModule for LoadResource */ hResData = LoadResource(hModule_00, hResInfoSaved);
-                                    /* HGLOBAL hResData for LockResource */ pResData = LockResource(hResData);
-                                    if (pResData) {
-                                      phKeyOut = &__frame0.hKey;
-                                      nResult = 0;
-                                      nRet = 0;
-                                      /* HRSRC hResInfo for SizeofResource */ hModule_00 = SSystem::StormGetInstance();
-                                      /* HMODULE hModule for SizeofResource */ dwResSize = SizeofResource(hModule_00, hResInfo);
-                                      pCryptFuncs->pfnImportKey(__frame0.hProv, pResData, dwResSize, nRet, nResult, phKeyOut);
-                                    }
+      if ((pCryptFuncs->pfnAcquireContext = (pfnCryptAcquireContextA)GetProcAddress(hAdvapi32, "CryptAcquireContextA")) != nullptr
+          && (pCryptFuncs->pfnCreateHash = (pfnCryptCreateHash)GetProcAddress(hAdvapi32, "CryptCreateHash")) != nullptr
+          && (pCryptFuncs->pfnDestroyHash = (pfnCryptDestroyHash)GetProcAddress(hAdvapi32, "CryptDestroyHash")) != nullptr
+          && (pCryptFuncs->pfnDestroyKey = (pfnCryptDestroyKey)GetProcAddress(hAdvapi32, "CryptDestroyKey")) != nullptr
+          && (pCryptFuncs->pfnHashData = (pfnCryptHashData)GetProcAddress(hAdvapi32, "CryptHashData")) != nullptr
+          && (pCryptFuncs->pfnImportKey = (pfnCryptImportKey)GetProcAddress(hAdvapi32, "CryptImportKey")) != nullptr
+          && (pCryptFuncs->pfnReleaseContext = (pfnCryptReleaseContext)GetProcAddress(hAdvapi32, "CryptReleaseContext")) != nullptr
+          && (pCryptFuncs->pfnSignHash = (pfnCryptSignHashA)GetProcAddress(hAdvapi32, "CryptSignHashA")) != nullptr
+          && (pCryptFuncs->pfnVerifySignature = (pfnCryptVerifySignatureA)GetProcAddress(hAdvapi32, "CryptVerifySignatureA")) != nullptr
+          && (pCryptFuncs->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0)
+              || pCryptFuncs->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 8))) {
+        hFileMapping = CreateFileMappingA(pArchiveRec->hFile, nullptr, PAGE_READONLY | SEC_COMMIT, 0, 0, nullptr);
+        if (hFileMapping) {
+          pMappedView = (uint8_t*)MapViewOfFile(hFileMapping, FILE_MAP_READ, 0, 0, 0);
+          if (pMappedView) {
+            int32_t nHashIndex = SFILE_SearchHashTable(pArchiveRec, 0, '\0', "(signature)");
+            if (nHashIndex != -1) {
+              D2MPQBlockEntryStrc* pBlockEntry = SFILE_GetBlockTableEntry(pArchiveRec, nHashIndex);
+              if ((pBlockEntry->dwFlags & 0x1ff00) || pBlockEntry->dwFileSize <= 8 || !pBlockEntry->dwFilePos) {
+                if (pdwAuthResult) {
+                  *pdwAuthResult = 2;
+                }
+              } else {
+                uint32_t nKeyIndex = *(uint32_t*)(pMappedView + pBlockEntry->dwFilePos);
+                if (nKeyIndex >= _countof(gaSFileSignatureKeys)) {
+                  if (pdwAuthResult) {
+                    *pdwAuthResult = 3;
+                  }
+                } else {
+                  HRSRC hResInfo = FindResourceA(SSystem::StormGetInstance(), gaSFileSignatureKeys[nKeyIndex].szKeyResourceName, "#256");
+                  HGLOBAL hResData = LoadResource(SSystem::StormGetInstance(), hResInfo);
+                  void* pKeyBlob = LockResource(hResData);
+                  if (pKeyBlob) {
+                    pCryptFuncs->pfnImportKey(hProv, pKeyBlob, SizeofResource(SSystem::StormGetInstance(), hResInfo), 0, 0, &hKey);
+                  }
 
-                                    /* HGLOBAL hResData for FreeResource */ FreeResource(hResData);
-                                    if (__frame0.hKey) {
-                                      bApiResult = pCryptFuncs->pfnCreateHash(__frame0.hProv, 0x8003, 0, 0, &__frame0.hHash);
-                                      if (bApiResult) {
-                                        bApiResult = pCryptFuncs->pfnHashData(__frame0.hHash, __frame0.pMappedView + __frame0.pArchiveHandle->nArchiveOffset, pBlockEntry->dwFilePos - __frame0.pArchiveHandle->nArchiveOffset, 0);
-                                        if (bApiResult) {
-                                          pHashBuf = SMem::SMemAlloc(pBlockEntry->dwFileSize, ".\\SOURCE\\SFILE.CPP", 0xaca, 8);
-                                          bApiResult = pCryptFuncs->pfnHashData(__frame0.hHash, pHashBuf, pBlockEntry->dwFileSize, 0);
-                                          SMem::SMemFree(pHashBuf, ".\\SOURCE\\SFILE.CPP", 0xacf, 0);
-                                          if (bApiResult) {
-                                            nResult = __frame0.pArchiveHandle->pMpqHeader->dwArchiveSize;
-                                            nBlockEnd = pBlockEntry->dwFilePos + pBlockEntry->dwFileSize;
-                                            if (nBlockEnd >= nResult + __frame0.pArchiveHandle->nArchiveOffset || (bApiResult = pCryptFuncs->pfnHashData(__frame0.hHash, __frame0.pMappedView + nBlockEnd, nResult - pBlockEntry->dwFilePos - pBlockEntry->dwFileSize + __frame0.pArchiveHandle->nArchiveOffset, 0) , bApiResult != 0)) {
-                                              bApiResult = pCryptFuncs->pfnVerifySignature(__frame0.hHash, __frame0.pMappedView + pBlockEntry->dwFilePos + 8, pBlockEntry->dwFileSize - 8, __frame0.hKey, (LPCSTR)0x0, 0);
-                                              if (bApiResult) {
-                                                bVerified = 1;
-                                                if (pdwAuthResult) {
-                                                  *pdwAuthResult = 5;
-                                                }
-                                              } else {
-                                                if (pdwAuthResult) {
-                                                  *pdwAuthResult = 2;
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                } else if (pdwAuthResult) {
-                                  *pdwAuthResult = 2;
-                                }
-                              }
-                            }
-                          }
+                  FreeResource(hResData);
+                  if (hKey
+                      && pCryptFuncs->pfnCreateHash(hProv, CALG_MD5, 0, 0, &hHash)
+                      && pCryptFuncs->pfnHashData(hHash, pMappedView + pArchiveRec->nArchiveOffset, pBlockEntry->dwFilePos - pArchiveRec->nArchiveOffset, 0)) {
+                    // The signature itself is hashed as zeroes.
+                    void* pZeroes = SMem::SMemAlloc(pBlockEntry->dwFileSize, ".\\SOURCE\\SFILE.CPP", 0xaca, 8);
+                    BOOL bHashed = pCryptFuncs->pfnHashData(hHash, pZeroes, pBlockEntry->dwFileSize, 0);
+                    SMem::SMemFree(pZeroes, ".\\SOURCE\\SFILE.CPP", 0xacf, 0);
+                    if (bHashed
+                        && (pBlockEntry->dwFilePos + pBlockEntry->dwFileSize >= pArchiveRec->pMpqHeader->dwArchiveSize + pArchiveRec->nArchiveOffset
+                            || pCryptFuncs->pfnHashData(hHash, pMappedView + pBlockEntry->dwFilePos + pBlockEntry->dwFileSize, pArchiveRec->pMpqHeader->dwArchiveSize - pBlockEntry->dwFilePos - pBlockEntry->dwFileSize + pArchiveRec->nArchiveOffset, 0))) {
+                      if (pCryptFuncs->pfnVerifySignature(hHash, pMappedView + pBlockEntry->dwFilePos + 8, pBlockEntry->dwFileSize - 8, hKey, nullptr, 0)) {
+                        bVerified = 1;
+                        if (pdwAuthResult) {
+                          *pdwAuthResult = gaSFileSignatureKeys[nKeyIndex].dwAuthResult;
                         }
+                      } else if (pdwAuthResult) {
+                        *pdwAuthResult = 2;
                       }
                     }
                   }
@@ -2033,27 +1965,27 @@ int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwA
         }
       }
     }
-    if (__frame0.hHash) {
-      pCryptFuncs->pfnDestroyHash(__frame0.hHash);
+    if (hHash) {
+      pCryptFuncs->pfnDestroyHash(hHash);
     }
-    if (__frame0.hKey) {
-      pCryptFuncs->pfnDestroyKey(__frame0.hKey);
+    if (hKey) {
+      pCryptFuncs->pfnDestroyKey(hKey);
     }
-    if (__frame0.pMappedView) {
-      /* LPCVOID lpBaseAddress for UnmapViewOfFile */ UnmapViewOfFile((LPCVOID)__frame0.pMappedView);
+    if (pMappedView) {
+      UnmapViewOfFile(pMappedView);
     }
     if (hFileMapping) {
-      /* HANDLE hObject for CloseHandle */ CloseHandle(hFileMapping);
+      CloseHandle(hFileMapping);
     }
-    if (__frame0.hProv) {
-      pCryptFuncs->pfnReleaseContext(__frame0.hProv, 0);
-      pCryptFuncs->pfnAcquireContext(&__frame0.hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0x10);
+    if (hProv) {
+      pCryptFuncs->pfnReleaseContext(hProv, 0);
+      pCryptFuncs->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, CRYPT_DELETEKEYSET);
     }
     if (pCryptFuncs) {
       SMem::SMemFree(pCryptFuncs, ".\\SOURCE\\SFILE.CPP", 0xaf8, 0);
     }
     if (hAdvapi32) {
-      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hAdvapi32);
+      FreeLibrary(hAdvapi32);
     }
     if (!bVerified) {
       SErr::SErrSetLastError(0x4dc);
@@ -4623,21 +4555,6 @@ void __stdcall SFILE_SetRequestPriorityByBuffer(void * pReadBuffer, int nPriorit
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
 // 1.14d mac: 00012ac1
 int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, D2StormAsyncCompletionStrc * pCompletion) {
-    uint32_t nChunkBytes;
-    uint32_t nBytesAvail;
-    uint32_t nCursor;
-    uint32_t nActualBytesRead;
-    D2StormAsyncOpStrc* pAsyncRequest;
-    bool bChecksumMatch;
-    HANDLE hAsyncIOEvent;
-    int nChunkOffset;
-    uint32_t nChunkIndex;
-    uint32_t nThisChunkSize;
-    uint32_t nReadFilePos;
-    uint32_t nTotalReadSize;
-    uint32_t nChunkCount;
-    uint8_t* pTargetBuffer;
-    pTargetBuffer = (uint8_t*)pOutputBuffer;
     if (pBytesRead) {
       *pBytesRead = 0;
     }
@@ -4646,186 +4563,130 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
     D2_CHECK(pOutputBuffer);
     D2_CHECKS_ASSUME_(pOutputBuffer);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    int nReadResult;
-    nReadResult = SFILE_CheckFileHandle(pFileHandle, &pFileHandle);
-    uint32_t nSectorRemainder;
-    nSectorRemainder = nBytesToRead;
-    D2MPQFileStrc* pValidatedFile;
-    pValidatedFile = pFileHandle;
-    if (!nReadResult) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&lpCriticalSection_00779068);
+    D2MPQFileStrc* pFile;
+    if (!SFILE_CheckFileHandle(pFileHandle, &pFile)) {
+      LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
     if (!nBytesToRead) {
       if (lpOverlapped && lpOverlapped->hEvent) {
-        /* HANDLE hEvent for SetEvent */ SetEvent(lpOverlapped->hEvent);
+        SetEvent(lpOverlapped->hEvent);
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&lpCriticalSection_00779068);
       return 1;
     }
-    if (pFileHandle->hFile != (HANDLE)-1 && !lpOverlapped) {
-      nReadResult = SFILE_SyncReadFile(pTargetBuffer, nBytesToRead, pBytesRead, -1, pFileHandle);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-      return nReadResult;
+    if (pFile->hFile != INVALID_HANDLE_VALUE && !lpOverlapped) {
+      int nResult = SFILE_SyncReadFile(pOutputBuffer, nBytesToRead, pBytesRead, -1, pFile);
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return nResult;
     }
-    if (pFileHandle->pReadBuffer) {
-      nChunkCount = pFileHandle->nBytesRead;
-      if (nChunkCount >= pFileHandle->nBufferSize || lpOverlapped) {
-        goto read_from_archive;
-      }
 
-      nChunkBytes = pFileHandle->nBufferSize - nChunkCount;
-      if (nBytesToRead < nChunkBytes) {
-        nChunkBytes = nBytesToRead;
-      }
-
-      SMem::SMemCopy(pOutputBuffer, (void*)(nChunkCount + (char*)pFileHandle->pReadBuffer), nChunkBytes);
-      pValidatedFile->nFilePos += nChunkBytes;
-      pValidatedFile->nBytesRead += nChunkBytes;
-      pTargetBuffer = (uint8_t*)((char*)pOutputBuffer + nChunkBytes);
-      nBytesToRead = nSectorRemainder - nChunkBytes;
+    // Serve what the file's read-ahead buffer still holds.
+    if (pFile->pReadBuffer && pFile->nBytesRead < pFile->nBufferSize && !lpOverlapped) {
+      uint32_t nBuffered = D2_MIN(nBytesToRead, pFile->nBufferSize - pFile->nBytesRead);
+      SMem::SMemCopy(pOutputBuffer, (uint8_t*)pFile->pReadBuffer + pFile->nBytesRead, nBuffered);
+      pFile->nFilePos += nBuffered;
+      pFile->nBytesRead += nBuffered;
+      pOutputBuffer = (uint8_t*)pOutputBuffer + nBuffered;
+      nBytesToRead -= nBuffered;
       if (pBytesRead) {
-        *pBytesRead = nChunkBytes;
+        *pBytesRead = nBuffered;
+      }
+      if (!nBytesToRead) {
+        if (pFile->bChecksumEnabled && pFile->nChecksumState == 4 && pFile->dwComputedCRC != pFile->pBlockEntry->dwCRC32) {
+          SErr::SErrDisplayError(0x85100083, pFile->szFileName, -4, nullptr, 0, 1);
+        }
+
+        LeaveCriticalSection(&lpCriticalSection_00779068);
+        return 1;
+      }
+    }
+
+    // A short synchronous read fills the read-ahead buffer up to the sector end instead.
+    uint8_t* pTarget = (uint8_t*)pOutputBuffer;
+    uint32_t nReadSize = nBytesToRead;
+    if (!lpOverlapped) {
+      uint32_t nSectorLeft = D2_MIN(0x1000, pFile->pArchive->nSectorSize - (pFile->nFilePos & (pFile->pArchive->nSectorSize - 1)));
+      if (nBytesToRead < nSectorLeft) {
+        pTarget = (uint8_t*)pFile->pReadBuffer;
+        nReadSize = nSectorLeft;
+      }
+    }
+    if (!nReadSize) {
+      if (lpOverlapped && lpOverlapped->hEvent) {
+        SetEvent(lpOverlapped->hEvent);
       }
 
-      pOutputBuffer = (void*)pTargetBuffer;
-      if (nBytesToRead) {
-        goto read_from_archive;
-      }
-      if (!pValidatedFile->bChecksumEnabled || pValidatedFile->nChecksumState != 4) {
-        goto unlock_and_succeed;
-      }
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return 1;
+    }
 
-      bChecksumMatch = pValidatedFile->dwComputedCRC == pValidatedFile->pBlockEntry->dwCRC32;
+    uint32_t nReadPos = lpOverlapped ? lpOverlapped->Offset : pFile->nFilePos;
+    uint32_t nBytesAvail = 0;
+    uint32_t nChunkSize = gnSFileDataChunkSize;
+    if (pFile->hFile == INVALID_HANDLE_VALUE && !pFile->pArchive->nArchiveType) {
+      nBytesAvail = SFILE_InternalReadUnaligned(pFile, pTarget, nReadSize, nReadPos);
+      if (pFile->bChecksumEnabled && pFile->nChecksumState == 2 && pFile->nExpectedFileSize == pFile->pBlockEntry->dwFileSize) {
+        CrcBuffer(nullptr, 0, &pFile->dwComputedCRC, 4);
+        pFile->nChecksumState = 4;
+      }
+      if (lpOverlapped && lpOverlapped->hEvent) {
+        SetEvent(lpOverlapped->hEvent);
+      }
     } else {
-      uint32_t bIsLastChunk2;
-      read_from_archive:
-      nChunkCount = gnSFileDataChunkSize;
-      nTotalReadSize = nBytesToRead;
-      if (!lpOverlapped) {
-        nSectorRemainder = pValidatedFile->pArchive->nSectorSize;
-        if (nSectorRemainder - (nSectorRemainder - 1 & pValidatedFile->nFilePos) > 0x1000) {
-          nChunkBytes = 0x1000;
-        } else {
-          nSectorRemainder = pValidatedFile->pArchive->nSectorSize;
-          nChunkBytes = nSectorRemainder - (nSectorRemainder - 1 & pValidatedFile->nFilePos);
-        }
-
-        nTotalReadSize = nBytesToRead;
-        if (nBytesToRead < nChunkBytes) {
-          pTargetBuffer = (uint8_t*)pValidatedFile->pReadBuffer;
-          nTotalReadSize = nChunkBytes;
+      SFILE_CreateCdThread();
+      D2StormAsyncOpStrc* pRequest = nullptr;
+      HANDLE hEvent = lpOverlapped ? lpOverlapped->hEvent : CreateEventA(nullptr, TRUE, FALSE, nullptr);
+      uint32_t nChunkCount = (nReadSize + nChunkSize - 1) / nChunkSize;
+      for (uint32_t nChunk = 0; nChunk < nChunkCount; ++nChunk) {
+        int bLastChunk = nChunk == nChunkCount - 1;
+        uint32_t nChunkOffset = nChunk * nChunkSize;
+        uint32_t nThisChunk = D2_MIN(nChunkSize, nReadSize - nChunkOffset);
+        pRequest = SFILE_IssueRequest(pFile, nReadPos + nChunk * nChunkSize, pTarget + nChunkOffset, pTarget, nullptr, 0, nullptr, nThisChunk, 0x7fffffff, !lpOverlapped, bLastChunk ? hEvent : nullptr, (lpOverlapped || !bLastChunk) ? 1 : 0, bLastChunk, bLastChunk ? pCompletion : nullptr);
+        if (!bLastChunk) {
+          nBytesAvail += nThisChunk;
         }
       }
-      if (!nTotalReadSize) {
-        if (lpOverlapped && lpOverlapped->hEvent) {
-          /* HANDLE hEvent for SetEvent */ SetEvent(lpOverlapped->hEvent);
-        }
 
-        goto unlock_and_succeed;
-      }
+      LeaveCriticalSection(&lpCriticalSection_00779068);
       if (lpOverlapped) {
-        nReadFilePos = lpOverlapped->Offset;
-      } else {
-        nReadFilePos = pValidatedFile->nFilePos;
+        return 1;
       }
 
-      nCursor = 0;
-      if (pValidatedFile->hFile == (HANDLE)-1 && !pValidatedFile->pArchive->nArchiveType) {
-        nBytesAvail = SFILE_InternalReadUnaligned(pValidatedFile, pTargetBuffer, nTotalReadSize, nReadFilePos);
-        if (pValidatedFile->bChecksumEnabled && pValidatedFile->nChecksumState == 2 && pValidatedFile->nExpectedFileSize == pValidatedFile->pBlockEntry->dwFileSize) {
-          CrcBuffer(nullptr, 0, &pValidatedFile->dwComputedCRC, 4);
-          pValidatedFile->nChecksumState = 4;
-        }
-
-        if (lpOverlapped && lpOverlapped->hEvent) {
-          /* HANDLE hEvent for SetEvent */ SetEvent(lpOverlapped->hEvent);
-        }
-      } else {
-        SFILE_CreateCdThread();
-        pAsyncRequest = 0;
-        if (lpOverlapped) {
-          hAsyncIOEvent = lpOverlapped->hEvent;
-        } else {
-          /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ hAsyncIOEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 0, (LPCSTR)0x0);
-        }
-
-        nChunkBytes = (nChunkCount - 1 + nTotalReadSize) / nChunkCount;
-        nChunkIndex = 0;
-        if (nChunkBytes > 0) {
-          bChecksumMatch = !lpOverlapped;
-          nChunkOffset = 0;
-          do {
-            bIsLastChunk2 = (uint32_t)(nChunkIndex == nChunkBytes - 1);
-            nThisChunkSize = nChunkCount;
-            if (nChunkCount >= nTotalReadSize - nChunkOffset) {
-              nThisChunkSize = nTotalReadSize - nChunkOffset;
-            }
-            if (!lpOverlapped && bIsLastChunk2) {
-              nSectorRemainder = 0;
-            } else {
-              nSectorRemainder = 1;
-            }
-
-            pAsyncRequest = SFILE_IssueRequest(pValidatedFile, nReadFilePos + nChunkOffset, pTargetBuffer + (nReadFilePos + nChunkOffset - nReadFilePos), pTargetBuffer, nullptr, 0, nullptr, nThisChunkSize, 0x7fffffff, (uint32_t)bChecksumMatch, bIsLastChunk2 ? hAsyncIOEvent : nullptr, nSectorRemainder, bIsLastChunk2, bIsLastChunk2 ? (D2StormAsyncCompletionStrc*)pCompletion : nullptr);
-            if (!bIsLastChunk2) {
-              nCursor += nThisChunkSize;
-            }
-
-            nChunkOffset += nChunkCount;
-            nChunkIndex++;
-          } while (nChunkIndex < nChunkBytes);
-        }
-
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-        if (lpOverlapped) {
-          return 1;
-        }
-
-        /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(hAsyncIOEvent, -1);
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hAsyncIOEvent);
-        nSectorRemainder = pAsyncRequest->nChunkBytesRead;
-        ((REQUEST*)pAsyncRequest)->~REQUEST();
-        SMem::SMemFree(pAsyncRequest, "delete", -1, 0);
-        nBytesAvail = nCursor + nSectorRemainder;
-      }
-
-      nActualBytesRead = nBytesToRead;
-      if (nBytesToRead >= nBytesAvail) {
-        nActualBytesRead = nBytesAvail;
-      }
-      if (pTargetBuffer != (unsigned char*)pOutputBuffer) {
-        SMem::SMemCopy(pOutputBuffer, pTargetBuffer, nActualBytesRead);
-        pValidatedFile->nBytesRead = nActualBytesRead;
-        pValidatedFile->nBufferSize = nBytesAvail;
-      }
-      if (!lpOverlapped) {
-        pValidatedFile->nFilePos += nActualBytesRead;
-      }
-      if (pBytesRead) {
-        *pBytesRead += nActualBytesRead;
-      }
-      if (nActualBytesRead != nBytesToRead) {
-        SErr::SErrSetLastError(0x26);
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-        return 0;
-      }
-      if (!pValidatedFile->bChecksumEnabled || pValidatedFile->nChecksumState != 4) {
-        goto unlock_and_succeed;
-      }
-
-      bChecksumMatch = pValidatedFile->dwComputedCRC == pValidatedFile->pBlockEntry->dwCRC32;
-    }
-    if (!bChecksumMatch) {
-      SErr::SErrDisplayError(0x85100083, pValidatedFile->szFileName, -4, nullptr, 0, 1);
+      WaitForSingleObject(hEvent, INFINITE);
+      EnterCriticalSection(&lpCriticalSection_00779068);
+      CloseHandle(hEvent);
+      nBytesAvail += pRequest->nChunkBytesRead;
+      ((REQUEST*)pRequest)->~REQUEST();
+      SMem::SMemFree(pRequest, "delete", -1, 0);
     }
 
-    unlock_and_succeed:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-    return 1;
+    uint32_t nCopied = D2_MIN(nBytesToRead, nBytesAvail);
+    if (pTarget != pOutputBuffer) {
+      SMem::SMemCopy(pOutputBuffer, pTarget, nCopied);
+      pFile->nBytesRead = nCopied;
+      pFile->nBufferSize = nBytesAvail;
+    }
+    if (!lpOverlapped) {
+      pFile->nFilePos += nCopied;
+    }
+    if (pBytesRead) {
+      *pBytesRead += nCopied;
+    }
+    if (nCopied == nBytesToRead) {
+      if (pFile->bChecksumEnabled && pFile->nChecksumState == 4 && pFile->dwComputedCRC != pFile->pBlockEntry->dwCRC32) {
+        SErr::SErrDisplayError(0x85100083, pFile->szFileName, -4, nullptr, 0, 1);
+      }
+
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return 1;
+    }
+
+    SErr::SErrSetLastError(0x26);
+    LeaveCriticalSection(&lpCriticalSection_00779068);
+    return 0;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFileEx2"
@@ -4884,74 +4745,53 @@ void __stdcall SFileReadFileEx(D2MPQFileStrc * pMPQFile, void * pOutputBuffer, u
 // @sourcefile .\SOURCE\SFILE.CPP
 // Reads the archive's (attributes) file for SFILE_s_OpenArchive.
 // Name from the PowerPC 1.13c Storm traceback table (static ReadAdditionalAttributes @10020670).
-int __fastcall SFILE_ReadAdditionalAttributes(D2ArchiveStrc * pArchive, int, D2MPQBlockEntryStrc * pAttributesBuffer, int nNumEntries) {
-    uint32_t* pAttrData;
-    uint32_t* pSrcAttr;
-    uint32_t* puVar1;
-    FILETIME* pFVar2;
-    uint8_t* pDstEntry;
-    DWORD nExpectedSize;
+static int __stdcall SFILE_ReadAdditionalAttributes(D2ArchiveStrc * pArchive, D2MPQBlockEntryStrc * pBlockTable, uint32_t nNumEntries) {
+    int bResult = 0;
     D2MPQFileStrc* pMpqFile;
-    uint32_t nAttrFlags;
-    int nResult = 0;
-    int bResult = SFileOpenFileEx(pArchive, "(attributes)", 0, (void**)&pMpqFile);
-    if (bResult) {
-      DWORD nAttrFileSize;
-      nAttrFileSize = SFileGetFileSize(pMpqFile, (LPDWORD)0x0);
-      pAttrData = (uint32_t*)SMem::SMemAlloc(nAttrFileSize, ".\\SOURCE\\SFILE.CPP", 0x583, 0);
-      bResult = SFileReadFile(pMpqFile, pAttrData, nAttrFileSize, nullptr, (LPOVERLAPPED)0x0);
-      if (bResult) {
-        nExpectedSize = 8;
-        if (7 < nAttrFileSize) {
-          nAttrFlags = pAttrData[1];
-          pSrcAttr = pAttrData + 2;
+    if (SFileOpenFileEx(pArchive, "(attributes)", 0, (void**)&pMpqFile)) {
+      DWORD nAttrFileSize = SFileGetFileSize(pMpqFile, nullptr);
+      uint8_t* pAttrData = (uint8_t*)SMem::SMemAlloc(nAttrFileSize, ".\\SOURCE\\SFILE.CPP", 0x583, 0);
+      if (SFileReadFile(pMpqFile, pAttrData, nAttrFileSize, nullptr, nullptr)) {
+        // A version dword, the flags of the tables present, then one table per flag with an entry per block.
+        uint32_t nExpectedSize = 8;
+        if (nAttrFileSize >= nExpectedSize) {
+          uint32_t nAttrFlags = ((uint32_t*)pAttrData)[1];
+          uint8_t* pCursor = pAttrData + 8;
+          uint32_t bHasCrc = nAttrFlags & 1;
           if (nAttrFlags & 1) {
-            nExpectedSize = nNumEntries * 4 + 8;
+            nExpectedSize += nNumEntries * sizeof(uint32_t);
           }
-          if (nAttrFlags & 2) {
-            nExpectedSize += nNumEntries * 8;
+          uint32_t bHasFileTime = nAttrFlags & 2;
+          if (bHasFileTime) {
+            nExpectedSize += nNumEntries * sizeof(FILETIME);
           }
-          if (nAttrFlags & 4) {
-            nExpectedSize += nNumEntries * 0x10;
+          uint32_t bHasMd5 = nAttrFlags & 4;
+          if (bHasMd5) {
+            nExpectedSize += nNumEntries * sizeof(pBlockTable->abMD5);
           }
           if (nAttrFileSize == nExpectedSize) {
-            if (nAttrFlags & 1 && (uint32_t)nNumEntries > 0) {
-              puVar1 = &pAttributesBuffer->dwCRC32;
-              nResult = nNumEntries;
-              do {
-                *puVar1 = *pSrcAttr;
-                puVar1 += 0xb;
-                pSrcAttr++;
-                nResult--;
-              } while (nResult);
+            if (bHasCrc) {
+              for (uint32_t nBlock = 0; nBlock < nNumEntries; ++nBlock, pCursor += sizeof(uint32_t)) {
+                pBlockTable[nBlock].dwCRC32 = *(uint32_t*)pCursor;
+              }
             }
-            if (nAttrFlags & 2 && (uint32_t)nNumEntries > 0) {
-              pFVar2 = &pAttributesBuffer->ftFileTime;
-              nResult = nNumEntries;
-              do {
-                pFVar2->dwLowDateTime = *pSrcAttr;
-                pFVar2->dwHighDateTime = pSrcAttr[1];
-                pFVar2 = (FILETIME*)((uint8_t*)pFVar2 + sizeof(D2MPQBlockEntryStrc));
-                pSrcAttr += 2;
-                nResult--;
-              } while (nResult);
+            if (bHasFileTime) {
+              for (uint32_t nBlock = 0; nBlock < nNumEntries; ++nBlock, pCursor += sizeof(FILETIME)) {
+                pBlockTable[nBlock].ftFileTime = *(FILETIME*)pCursor;
+              }
             }
-            if (nAttrFlags & 4 && (uint32_t)nNumEntries > 0) {
-              pDstEntry = pAttributesBuffer->abMD5 + 8;
-              do {
-                ((uint32_t*)(pDstEntry - 8))[0] = *pSrcAttr;
-                ((uint32_t*)(pDstEntry - 8))[1] = pSrcAttr[1];
-                ((uint32_t*)(pDstEntry - 8))[2] = pSrcAttr[2];
-                ((uint32_t*)(pDstEntry - 8))[3] = pSrcAttr[3];
-                pDstEntry += sizeof(D2MPQBlockEntryStrc);
-                pSrcAttr += 4;
-                nNumEntries--;
-              } while (nNumEntries);
+            if (bHasMd5) {
+              for (uint32_t nBlock = 0; nBlock < nNumEntries; ++nBlock, pCursor += sizeof(pBlockTable->abMD5)) {
+                uint32_t* pDigest = (uint32_t*)pBlockTable[nBlock].abMD5;
+                const uint32_t* pSource = (const uint32_t*)pCursor;
+                pDigest[0] = pSource[0];
+                pDigest[1] = pSource[1];
+                pDigest[2] = pSource[2];
+                pDigest[3] = pSource[3];
+              }
             }
 
-            nResult = 1;
-          } else {
-            nResult = 0;
+            bResult = 1;
           }
         }
       }
@@ -4962,7 +4802,7 @@ int __fastcall SFILE_ReadAdditionalAttributes(D2ArchiveStrc * pArchive, int, D2M
       SFileCloseFile(pMpqFile);
     }
 
-    return nResult;
+    return bResult;
 }
 
 // @blizzard FindChunk (SFILE.CPP)
@@ -5195,12 +5035,10 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     ppArchive->pHashTable = (D2MPQHashEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1114, 0);
     DWORD nBytesRead;
     SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), &nBytesRead, ppArchive->szArchivePath);
-    uint32_t nKey = SFILE_Hash(3, "(hash table)");
-    SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), nKey);
+    SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), SFILE_Hash(3, "(hash table)"));
     ppArchive->pBlockTable = (D2MPQBlockEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwBlockTableSize * sizeof(D2MPQBlockEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1133, 0);
     SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, &nBytesRead, ppArchive->szArchivePath);
-    nKey = SFILE_Hash(3, "(block table)");
-    SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, nKey);
+    SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, SFILE_Hash(3, "(block table)"));
     vc8_thiscall(SFILE_ShiftSectorTable)(ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);
     if (ppArchive->nArchiveOffset) {
       for (uint32_t nBlock = 0; nBlock < ppArchive->pMpqHeader->dwBlockTableSize; ++nBlock) {
@@ -5228,7 +5066,7 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
 
     *ppArchiveOut = ppArchive;
     LeaveCriticalSection(&lpCriticalSection_00779068);
-    vc8_thiscall(SFILE_ReadAdditionalAttributes)(ppArchive, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);
+    SFILE_ReadAdditionalAttributes(ppArchive, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);
     EnterCriticalSection(&lpCriticalSection_00779068);
     return 1;
 }

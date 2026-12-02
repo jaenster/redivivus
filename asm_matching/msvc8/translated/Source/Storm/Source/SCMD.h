@@ -122,8 +122,6 @@ intptr_t __fastcall Unreferenced_006c40d0(struct StormLinkStrc * pLink);
 struct StormLinkedListStrc * __fastcall Unreferenced_006c4360(struct StormLinkedListStrc * pList);
 struct StormLinkStrc * __fastcall Unreferenced_006c4470(struct StormLinkStrc * pLink);
 CMDDEF * __fastcall SCMD_FreeNode(CMDDEF * pThis, int, uint8_t bFreeMemory);
-// @blizzard ProcessFlags (SCMD.CPP)
-BOOL __fastcall SCMD_ProcessFlags(pfnSCmdErrorCallback pfnErrorCallback, char * szText, struct StormCmdProcessingStrc * pProcessing);
 // @blizzard SCmdCheckId (SCMD.CPP)
 uint32_t __stdcall SCmdCheckId(int nCmdId);
 // Tears the SCmd module down: frees the allocated string value at +0x3c of every string-typed command node in both lists, frees every node in both lists, and clears gbScmdHasPriorityCommand. No arguments.
