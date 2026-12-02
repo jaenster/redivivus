@@ -2573,7 +2573,7 @@ void __fastcall D2COMP_DrawUnitShadow(D2CharSelCompStrc * pCompUnit) {
 }
 
 // 1.14d mac: 0003f4db
-void __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t nDrawColor) {
+BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t nDrawColor) {
     // Static local variables (originally global data)
     static uint32_t gnUniqueCursorAnimTick; D2_STATIC_GUARD_BSS(gnUniqueCursorAnimTick, "D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit::gnUniqueCursorAnimTick");
     static int gnUniqueCursorFrame; D2_STATIC_GUARD_BSS(gnUniqueCursorFrame, "D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit::gnUniqueCursorFrame");
@@ -2604,7 +2604,7 @@ void __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
     {
       D2CharSelCompFlags DVar1;
       if (!(Fog::BitBuffer::gadwBitMasks[0] & pCompUnit->nFlags)) {
-        return;
+        return FALSE;
       }
       if (Fog::BitBuffer::gadwBitMasks[10] & pCompUnit->nFlags) {
         if (!gpPentaSpinCursorDC6) {
@@ -2636,7 +2636,7 @@ void __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
       } else {
         pCOFEntry = D2COMP_FindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, pCompUnit->nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
         if (!pCOFEntry) {
-          return;
+          return FALSE;
         }
 
         pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
@@ -2701,7 +2701,7 @@ void __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
             }
           }
           if (!(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9])) {
-            return;
+            return TRUE;
           }
           if (!gpUniqueCursorDC6) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x671);
@@ -2713,10 +2713,11 @@ void __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
           sGfxData.pDC6 = pUniqueCursorDC6;
           sGfxData.nDirection = 0;
           D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
-          return;
+          return TRUE;
         }
       }
     }
+    return TRUE;
 }
 
 int32_t __stdcall D2COMP_TruncateStringToFitWidth(uint16_t * wszText, int32_t nMaxWidth) {
