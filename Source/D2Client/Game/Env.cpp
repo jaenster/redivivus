@@ -1354,9 +1354,9 @@ void __stdcall WeatherEffects() {
 }
 
 // 1.14d mac: 00060814
-uint32_t __fastcall WEATHER_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
-    int nAbsX = (uint32_t)abs((int)nDeltaX);
-    int nAbsY = (uint32_t)abs((int)nDeltaY);
+int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY) {
+    int nAbsX = abs(nDeltaX);
+    int nAbsY = abs(nDeltaY);
     if (nAbsX >= nAbsY) {
       return (uint32_t)(nAbsX * 0x3d7 + nAbsY * 0x197) >> 10;
     }
