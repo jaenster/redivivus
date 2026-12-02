@@ -34,7 +34,7 @@ struct D2GSPacketSrv0x5D {
     /* 0x01 */ uint8_t nQuestId;
     /* 0x02 */ uint8_t nAlertFlags;
     /* 0x03 */ uint8_t nFilterStatus;
-    /* 0x04 */ int16_t nExtra; // signed: the client reads it with movsx (Den of Evil count, sound id)
+    /* 0x04 */ uint16_t nExtra;
 };
 
 #endif // D2_DEFINED_D2GSPacketSrv0x5D

@@ -3658,7 +3658,7 @@ export interface NS_D2Client_UI_QuestLog<T extends Tier> {
     readonly "QUESTLOG_GetDrawPosition": EngineFunction<(this: void, nBorderType: number) => number>;
     readonly "QUESTLOG_GetQuestIdByIcon": EngineFunction<(this: void, nQuestIconIndex: number) => number>;
     readonly "QUESTLOG_GetZooSpawnFlag": EngineFunction<(this: void) => number>;
-    readonly "QUESTLOG_HandleQuestStatePacket": EngineFunction<(this: void, dwUnused: number, pPacket: P<T, "D2GSPacketSrv0x5D"> | undefined) => void>;
+    readonly "QUESTLOG_HandleQuestStatePacket": EngineFunction<(this: void, dwUnused: number, pPacket: P<T, "D2GSPacketClt0x5D"> | undefined) => void>;
     readonly "QUESTLOG_HandleSpecialPacket": EngineFunction<(this: void, pPacket: P<T, "D2GSPacketSrv0x50"> | undefined) => void>;
     readonly "QUESTLOG_HitTestActTab": EngineFunction<(this: void, nY: number, nX: number) => number>;
     readonly "QUESTLOG_HitTestCloseButton": EngineFunction<(this: void, nPanelX: number, nPanelY: number) => boolean>;

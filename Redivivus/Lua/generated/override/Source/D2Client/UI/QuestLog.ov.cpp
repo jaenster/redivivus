@@ -137,7 +137,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3120, "D2Client.UI.QuestLog.QUESTLOG_SelectQuestByIndex", ::D2Client::UI::QuestLog::d2lua_ov_3120, 4, "vn", ""),
     D2LUA_OV(3121, "D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile146", ::D2Client::UI::QuestLog::d2lua_ov_3121, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(3122, "D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile527", ::D2Client::UI::QuestLog::d2lua_ov_3122, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3123, "D2Client.UI.QuestLog.QUESTLOG_HandleQuestStatePacket", ::D2Client::UI::QuestLog::d2lua_ov_3123, 4, "vnp", "D2GSPacketSrv0x5D"),
+    D2LUA_OV(3123, "D2Client.UI.QuestLog.QUESTLOG_HandleQuestStatePacket", ::D2Client::UI::QuestLog::d2lua_ov_3123, 4, "vnp", "D2GSPacketClt0x5D"),
     D2LUA_OV(3124, "D2Client.UI.QuestLog.QUESTLOG_ResetNpcDialogState", ::D2Client::UI::QuestLog::d2lua_ov_3124, 4, "v", ""),
     D2LUA_OV(3125, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestFilterArrays", ::D2Client::UI::QuestLog::d2lua_ov_3125, 4, "v", ""),
     D2LUA_OV(3126, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections", ::D2Client::UI::QuestLog::d2lua_ov_3126, 4, "v", ""),

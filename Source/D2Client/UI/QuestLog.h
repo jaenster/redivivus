@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2GSPacketSrv0x5D;
+struct D2GSPacketClt0x5D;
 struct D2GSPacketSrv0x50;
 struct D2UIMouseMsgStrc;
 struct D2UnitStrc;
@@ -130,7 +130,7 @@ void __fastcall QUESTLOG_SelectQuestByIndex(int32_t nQuestId);
 void __fastcall QUESTLOG_ClearMissileFlagCb_Missile146(struct D2UnitStrc * pUnit);
 void __fastcall QUESTLOG_ClearMissileFlagCb_Missile527(struct D2UnitStrc * pUnit);
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
-void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, struct D2GSPacketSrv0x5D * pPacket);
+void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, struct D2GSPacketClt0x5D * pPacket);
 void __stdcall QUESTLOG_ResetNpcDialogState();
 void __stdcall QUESTLOG_ResetQuestFilterArrays();
 void __stdcall QUESTLOG_ResetQuestSelections();
