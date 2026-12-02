@@ -28093,6 +28093,8 @@ static void R681() {
     D2FFI_F(wInitSeed);
     D2FFI_F(wPad);
     D2FFI_F(nSeed);
+    D2FFI_F(dwUnused08);
+    D2FFI_F(dwUnused0C);
 }
 static d2_lua_ffi_dump::Add s_tR681(&R681);
 
@@ -29306,7 +29308,7 @@ static void R732() {
 }
 static d2_lua_ffi_dump::Add s_tR732(&R732);
 
-// D2MonsterAiSelectTarget: Source/D2Client/Unit/Monster.h:195
+// D2MonsterAiSelectTarget: Source/D2Client/Unit/Monster.h:197
 static void R733() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiSelectTarget T;
@@ -29408,7 +29410,7 @@ static void R739() {
 }
 static d2_lua_ffi_dump::Add s_tR739(&R739);
 
-// D2MonsterData0x2c: Source/D2Client/Unit/Monster.h:222
+// D2MonsterData0x2c: Source/D2Client/Unit/Monster.h:224
 static void R740() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterData0x2c T;
@@ -29420,7 +29422,7 @@ static void R740() {
 }
 static d2_lua_ffi_dump::Add s_tR740(&R740);
 
-// D2MonsterDataComponents: Source/D2Client/Unit/Monster.h:231
+// D2MonsterDataComponents: Source/D2Client/Unit/Monster.h:233
 static void R741() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterDataComponents T;
@@ -29497,7 +29499,7 @@ static void R745() {
 }
 static d2_lua_ffi_dump::Add s_tR745(&R745);
 
-// D2MonsterModeStrc: Source/D2Client/Unit/Monster.h:268
+// D2MonsterModeStrc: Source/D2Client/Unit/Monster.h:270
 static void R746() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterModeStrc T;

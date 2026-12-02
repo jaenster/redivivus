@@ -87,7 +87,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_3995, "nww");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_3996, "vpw");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_3997, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3998, "vnww");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3998, "vwwn");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_3999, "vwnnw");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RecalcAllEquippedItems_EBX", ::D2Client::UNIT::d2lua_ov_4000, "vw");
 D2LUA_OV_CHECK("D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0", ::D2Client::UNIT::d2lua_ov_4001, "vw");
@@ -126,7 +126,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_4034, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_4035, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemOnGround", ::D2Client::UNIT::d2lua_ov_4036, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_4037, "vwnnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_4037, "vnnnww");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPutInContainer", ::D2Client::UNIT::d2lua_ov_4038, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemRemoveFromContainer", ::D2Client::UNIT::d2lua_ov_4039, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemEquip", ::D2Client::UNIT::d2lua_ov_4040, "vp");
@@ -163,7 +163,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3995, "D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_3995, 4, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(3996, "D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_3996, 4, "vpw", "int|D2UnitStrc"),
     D2LUA_OV(3997, "D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_3997, 4, "vwp", "D2UnitStrc|int"),
-    D2LUA_OV(3998, "D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3998, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3998, "D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_3998, 4, "vwwn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(3999, "D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_3999, 4, "vwnnw", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(4000, "D2Client.UNIT.ITEM_RecalcAllEquippedItems_EBX", ::D2Client::UNIT::d2lua_ov_4000, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(4001, "D2Client.UNIT.thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0", ::D2Client::UNIT::d2lua_ov_4001, 4, "vw", "D2UnitStrc"),
@@ -202,7 +202,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4034, "D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_4034, 4, "vp", "uint8_t"),
     D2LUA_OV(4035, "D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_4035, 4, "vp", "uint8_t"),
     D2LUA_OV(4036, "D2Client.UNIT.HandleItemOnGround", ::D2Client::UNIT::d2lua_ov_4036, 4, "vp", "uint8_t"),
-    D2LUA_OV(4037, "D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_4037, 4, "vwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4037, "D2Client.UNIT.ITEM_PlaceItemInContainer", ::D2Client::UNIT::d2lua_ov_4037, 4, "vnnnww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(4038, "D2Client.UNIT.HandleItemPutInContainer", ::D2Client::UNIT::d2lua_ov_4038, 4, "vp", "uint8_t"),
     D2LUA_OV(4039, "D2Client.UNIT.HandleItemRemoveFromContainer", ::D2Client::UNIT::d2lua_ov_4039, 4, "vp", "uint8_t"),
     D2LUA_OV(4040, "D2Client.UNIT.HandleItemEquip", ::D2Client::UNIT::d2lua_ov_4040, 4, "vp", "uint8_t"),

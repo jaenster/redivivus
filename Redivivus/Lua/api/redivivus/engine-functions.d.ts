@@ -4202,7 +4202,7 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "Unreferenced_004b1970": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_004b3560": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined) => P<T, "uint8_t"> | undefined>;
     readonly "inline_NPC_IsInteractableSideNpc": EngineFunction<(this: void, nNpcClassId: number) => boolean>;
-    readonly "thunk_SetInventoryNeedsRefresh": EngineFunction<(this: void) => void>;
+    readonly "thunk_SetInventoryNeedsRefresh": EngineFunction<(this: void, pNpcUnit: U<T> | undefined) => void>;
 }
 export interface NS_D2Client_UI_npcmenu_Merc<T extends Tier> {
     readonly "AddMercForHireToGlobalList": EngineFunction<(this: void, pPacket: P<T, "D2GSPacketSrv0x4E"> | undefined) => void>;
@@ -4493,7 +4493,7 @@ export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "ITEM_HandleSwapContainerOldItem": EngineFunction<(this: void, pPacketData: P<T, "uint8_t"> | undefined, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined) => void>;
     readonly "ITEM_HandleUnsocketItems": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_HandleWeaponSwitchItems": EngineFunction<(this: void, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined, pPacketData: P<T, "uint8_t"> | undefined) => void>;
-    readonly "ITEM_PlaceItemInContainer": EngineFunction<(this: void, pItem: U<T> | undefined, nY: number, nInvPage: number, pOwner: U<T> | undefined, nX: number) => void>;
+    readonly "ITEM_PlaceItemInContainer": EngineFunction<(this: void, nX: number, nY: number, nInvPage: number, pOwner: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEM_PlayItemDropSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_PlayItemUseSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_RecalcAllEquippedItems_EBX": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -4501,7 +4501,7 @@ export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "ITEM_ReequipItemOnBody": EngineFunction<(this: void, pUnit: U<T> | undefined, bApplyEquipStats: number, nGfxComponent: number, pUnit2: U<T> | undefined) => void>;
     readonly "ITEM_RemoveClientSide": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_RemoveEquippedItemForSwap": EngineFunction<(this: void, pItem: U<T> | undefined, pOwner: U<T> | undefined) => void>;
-    readonly "ITEM_RemoveItemFromBodyAndRecalc": EngineFunction<(this: void, nGfxComponent: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "ITEM_RemoveItemFromBodyAndRecalc": EngineFunction<(this: void, pOwner: U<T> | undefined, pItem: U<T> | undefined, nGfxComponent: number) => void>;
     readonly "ITEM_RemoveItemStatsFromOwner": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, bRecalc: number, bUpdateResources: number) => void>;
     readonly "ITEM_RemoveUninterruptableState": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_ResetWeaponHandClassIds": EngineFunction<(this: void) => void>;
@@ -4925,7 +4925,7 @@ export interface NS_D2Client_UNIT_Player<T extends Tier> {
     readonly "CLIENT_OnStatChanged": EngineFunction<(this: void, dwUnused: number, pUnit: U<T> | undefined, pItem: U<T> | undefined, dwStatIdAndSubIndex: number, dwUnused2: number, nValue: number) => void>;
     readonly "CLIENT_PlayIndexedUnitSound": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundIndex: number) => void>;
     readonly "CLIENT_ResolvePlayerCollision": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
-    readonly "CLIENT_SetAnimModeAndMoveToCurrentPos": EngineFunction<(this: void, nAnimMode: number, bMovePlayerUnit: number, pUnit: U<T> | undefined) => void>;
+    readonly "CLIENT_SetAnimModeAndMoveToCurrentPos": EngineFunction<(this: void, pUnit: U<T> | undefined, nAnimMode: number, bMovePlayerUnit: number) => void>;
     readonly "CLIENT_UpdateMonsterAllegiance": EngineFunction<(this: void, pUnit: U<T> | undefined, byOldAllegiance: number, byNewAllegiance: number) => void>;
     readonly "CLIENT_UpdateUnitRoomPops": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_WarpPlayerAndContinueMove": EngineFunction<(this: void, pUnit: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nNewX: number, nNewY: number) => void>;

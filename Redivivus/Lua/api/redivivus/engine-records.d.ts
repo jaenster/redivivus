@@ -21909,12 +21909,6 @@ export interface D2MercForHire {
     bActive: number;
     field5_0xc: number;
 }
-/** struct D2MercInitArgStrc (Source/D2Client/Unit/Monster.h). */
-export interface D2MercInitArgStrc {
-    wInitSeed: number;
-    wPad: number;
-    nSeed: number;
-}
 /** struct D2MercQuaternaryStrc (Source/D2Client/D2Client.h). */
 export interface D2MercQuaternaryStrc {
     nState: number;
@@ -30559,7 +30553,6 @@ export interface EngineRecords {
     D2MercBaseStrc: D2MercBaseStrc;
     D2MercDifficultyStrc: D2MercDifficultyStrc;
     D2MercForHire: D2MercForHire;
-    D2MercInitArgStrc: D2MercInitArgStrc;
     D2MercQuaternaryStrc: D2MercQuaternaryStrc;
     D2MercQuinaryStrc: D2MercQuinaryStrc;
     D2MercRolledStatsStrc: D2MercRolledStatsStrc;
