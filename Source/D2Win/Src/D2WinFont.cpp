@@ -899,74 +899,39 @@ void __fastcall IMAGE_DrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nP
 
 // Draws text with background progress bar. If nProgressPercent is non-zero, draws filled portion in dark color. Calculates text dimensions, clamps to screen, draws layered rectangles (filled + unfilled), renders centered text.
 void __fastcall D2WINFONT_DrawTextWithProgressBar(uint16_t * wszText, uint32_t nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nAlignMode, int32_t nProgressPercent) {
-    uint32_t extraout_var;
-    uint32_t nXEnd;
-    int nScreenHeight;
-    int nScreenWidth;
-    int32_t nStrLen;
-    nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    if (!nStrLen) {
+    if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText)) {
       return;
     }
 
-    nStrLen = TEXT_CalculateTextWidth(wszText);
-    int nWidth;
-    nWidth = nStrLen + 8;
-    int nTextHeight;
-    nTextHeight = TEXT_CalculateTextHeight(wszText);
+    const int nWidth = TEXT_CalculateTextWidth(wszText) + 8;
+    int nScreenWidth;
+    int nScreenHeight;
+    int nSpan;
+    const int nTextHeight = TEXT_CalculateTextHeight(wszText);
     if (nAlignMode == 1) {
-      nX -= nWidth >> 1;
+      nSpan = nWidth >> 1;
+      nX -= nSpan;
     }
-
-    int nFilledWidth;
-    nFilledWidth = nY + 2;
+    nY += 2;
     D2gfx::D2GFX::D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
-    nAlignMode = (int)nX <= 0 ? 0 : nX;
-    if ((int)nAlignMode >= nScreenWidth - nWidth) {
-      nAlignMode = nScreenWidth - nWidth;
-    }
-
-    int nYStart;
-    nYStart = nFilledWidth;
-    if (nFilledWidth <= nTextHeight) {
-      nYStart = nTextHeight;
-    }
-
-    int nYEnd;
-    nYEnd = nScreenHeight - 0x1f;
-    if (nYStart < nYEnd) {
-      nYEnd = nFilledWidth;
-      if (nFilledWidth <= nTextHeight) {
-        nYEnd = nTextHeight;
-      }
-    }
+    const int nLeft = D2_MIN(D2_MAX((int)nX, 0), nScreenWidth - nWidth);
+    nY = D2_MIN((nY > nTextHeight ? nY : nTextHeight), nScreenHeight - 31);
     if (nProgressPercent) {
-      DWORD dwColor;
-      dwColor = (uint32_t)((uint32_t)((uint32_t)((int32_t)((uint32_t)((uint32_t)nTextHeight >> 8) << 8) >> 8) & 0xffffffu) << 8 | (uint32_t)(uint8_t)gcTooltipBarColor);
       if (!gcTooltipBarColor) {
-        gcTooltipBarColor = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x50, 0, 0);
-        dwColor = (uint32_t)((uint32_t)((uint32_t)extraout_var & 0xffffffu) << 8 | (uint32_t)(uint8_t)gcTooltipBarColor);
+        gcTooltipBarColor = D2WinPalette::D2GFX_GetColorFromCurrentPallete(80, 0, 0);
       }
-
-      nFilledWidth = nWidth * nProgressPercent >> 7;
-      nXEnd = nFilledWidth + nAlignMode;
-      nYStart = nYEnd - nTextHeight;
-      D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nAlignMode, nYStart, nXEnd, nYEnd, dwColor, DRAW_TRANSPARENT);
-      nFilledWidth = nWidth - nFilledWidth;
-      if (!nFilledWidth) {
-        goto draw_label_text;
+      const int nFilledWidth = (nWidth * nProgressPercent) >> 7;
+      const int nRight = nFilledWidth + nLeft;
+      D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, nY - nTextHeight, nRight, nY, gcTooltipBarColor, DRAW_TRANSPARENT);
+      nSpan = nWidth - nFilledWidth;
+      if (nSpan) {
+        D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nRight, nY - nTextHeight, nRight + nSpan, nY, 0, DRAW_LESSTRANSPARENT);
       }
-
-      nFilledWidth += nXEnd;
     } else {
-      nFilledWidth = nAlignMode + nWidth;
-      nYStart = nYEnd - nTextHeight;
-      nXEnd = nAlignMode;
+      D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, nY - nTextHeight, nLeft + nWidth, nY, 0, DRAW_LESSTRANSPARENT);
     }
-
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nXEnd, nYStart, nFilledWidth, nYEnd, 0, DRAW_LESSTRANSPARENT);
-    draw_label_text:
-    D2WINFONT_DrawWideString(wszText, nAlignMode, nYEnd - (uint32_t)gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight * 3 / 10, nWidth, eGlobalPalette, 1);
+    const int nInset = 3 * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10;
+    D2WINFONT_DrawWideString(wszText, nLeft, nY - nInset, nWidth, eGlobalPalette, 1);
 }
 
 // @sourcefile .\Src\D2WinFont.cpp
