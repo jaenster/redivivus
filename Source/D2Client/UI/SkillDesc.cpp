@@ -444,8 +444,8 @@ static void __stdcall SKILLDESC_CalcSkillElemDamage(D2UnitStrc * pUnit, int * pn
     *pnMaxDmgAcc += nMaxDmg;
 }
 
-// SKILLDESC_FormatIntValue as the formatters in this file expand it (the Mac calls it there).
-static inline int SKILLDESC_FormatIntValueInline(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
+// 1.14d mac: 000e1982
+static D2_INLINE int __stdcall SKILLDESC_FormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
     char szBuf[32];
     if (!bPrefixSign || nValue < 0) {
       /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
@@ -455,11 +455,6 @@ static inline int SKILLDESC_FormatIntValueInline(uint16_t * wszText, int32_t bPr
 
     D2Lang::UTF8_ConvertToWideChar(wszText, szBuf, 0x20);
     return 1;
-}
-
-// 1.14d mac: 000e1982
-static int __stdcall SKILLDESC_FormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
-    return SKILLDESC_FormatIntValueInline(wszText, bPrefixSign, nValue);
 }
 
 // 1.14d mac: 000e92c8
@@ -661,7 +656,7 @@ static BOOL __stdcall SKILLDESC_FormatSignedValue(int32_t nSignedValue, uint16_t
     if (!nSignedValue) {
       return 0;
     }
-    SKILLDESC_FormatIntValueInline(wszNumBuf, nValue, nSignedValue);
+    SKILLDESC_FormatIntValue(wszNumBuf, nValue, nSignedValue);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatLabelId);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
@@ -740,7 +735,7 @@ static int __stdcall SKILLDESC_FormatValuePercentage(int32_t nValue, uint16_t nS
     if (!nValue) {
       return 0;
     }
-    SKILLDESC_FormatIntValueInline(wszNumBuf, bPrefixSign, nValue);
+    SKILLDESC_FormatIntValue(wszNumBuf, bPrefixSign, nValue);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
@@ -809,7 +804,7 @@ static BOOL __stdcall SKILLDESC_FormatSignedRangeOrValue(int32_t nValue, uint16_
     if (!nValue) {
       return 0;
     }
-    SKILLDESC_FormatIntValueInline(wszNumBuf, bPrefixSign, nValue);
+    SKILLDESC_FormatIntValue(wszNumBuf, bPrefixSign, nValue);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
@@ -933,7 +928,7 @@ static BOOL __stdcall SKILLDESC_FormatThreeValues(int32_t pThis, uint16_t nLabel
     if (!pThis) {
       return 0;
     }
-    SKILLDESC_FormatIntValueInline(wszValueW, bPrefixSign, pThis);
+    SKILLDESC_FormatIntValue(wszValueW, bPrefixSign, pThis);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel1Id);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszValueW);
@@ -3137,7 +3132,7 @@ static BOOL __stdcall SKILLDESC_DescLine3F_SignedPctRange(int32_t nValue, uint16
         wszValueStr[iFill] = L'\0';
       }
 
-      SKILLDESC_FormatIntValueInline(wszValueStr, bPrefixSign, nValue);
+      SKILLDESC_FormatIntValue(wszValueStr, bPrefixSign, nValue);
       if (wLabelStringId != 0x1506) {
         pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);

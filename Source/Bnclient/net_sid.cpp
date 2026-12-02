@@ -1587,7 +1587,7 @@ static inline uint32_t NET_SID_CLIENT_GetCDKeyNibbleInline(uint32_t * pCdKeyData
     return (pCdKeyData[nWordIndex] & (0xf << nShift)) >> nShift;
 }
 
-static inline void NET_SID_CLIENT_SetCDKeyNibbleInline(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
+D2_INLINE void __fastcall NET_SID_CLIENT_SetCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
     int nShift = (nNibbleIndex & 7) * 4;
     uint32_t nWordIndex = 3 - (nNibbleIndex >> 3);
     pCdKeyData[nWordIndex] = (pCdKeyData[nWordIndex] & ~(0xf << nShift)) | ((nNibbleValue & 0xf) << nShift);
@@ -1597,10 +1597,6 @@ uint32_t __fastcall NET_SID_CLIENT_ExtractCDKeyNibble(uint32_t * pCdKeyData, uin
     return NET_SID_CLIENT_GetCDKeyNibbleInline(pCdKeyData, nNibbleIndex);
 }
 
-void __fastcall NET_SID_CLIENT_SetCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
-    NET_SID_CLIENT_SetCDKeyNibbleInline(pCdKeyData, nNibbleIndex, nNibbleValue);
-}
-
 // Bit nBitIndex of a 128-bit big-endian word array (word 3 holds bits 0..31). The original expands
 // both accessors inline in NET_SID_CLIENT_PermuteBitsLFSR and keeps the out-of-line copies below.
 static inline uint32_t NET_SID_CLIENT_GetCDKeyBitInline(uint32_t * pBits, uint32_t nBitIndex) {
@@ -1608,18 +1604,14 @@ static inline uint32_t NET_SID_CLIENT_GetCDKeyBitInline(uint32_t * pBits, uint32
     return (pBits[3 - (nBitIndex >> 5)] & (1 << nShift)) >> nShift;
 }
 
-static inline void NET_SID_CLIENT_SetCDKeyBitInline(uint32_t * pBits, uint32_t nBitIndex, uint8_t nBitValue) {
+D2_INLINE void __fastcall NET_SID_CLIENT_SetCDKeyBit(uint32_t * pCdKeyData, uint32_t nBitIndex, uint8_t nBitValue) {
     uint32_t nShift = nBitIndex & 0x1f;
     uint32_t nWordIndex = 3 - (nBitIndex >> 5);
-    pBits[nWordIndex] = (nBitValue & 1) << nShift | ~(1 << nShift) & pBits[nWordIndex];
+    pCdKeyData[nWordIndex] = (nBitValue & 1) << nShift | ~(1 << nShift) & pCdKeyData[nWordIndex];
 }
 
 int __fastcall Unreferenced_00522570(uint32_t * pBits, int nBitIndex) {
     return NET_SID_CLIENT_GetCDKeyBitInline(pBits, nBitIndex);
-}
-
-void __fastcall NET_SID_CLIENT_SetCDKeyBit(uint32_t * pCdKeyData, uint32_t nBitIndex, uint8_t nBitValue) {
-    NET_SID_CLIENT_SetCDKeyBitInline(pCdKeyData, nBitIndex, nBitValue);
 }
 
 uint32_t __fastcall NET_SID_CLIENT_BigNumMultiplyAccumulate(int32_t nWords, uint32_t multiplier, uint32_t * pSrc, uint32_t * pDst, uint32_t carryIn)
@@ -1921,7 +1913,7 @@ static void __fastcall NET_SID_CLIENT_PermuteBitsLFSR(uint32_t * pToken) {
     aTokenCopy[3] = pToken[3];
     uint32_t nSrcBit = 0;
     for (uint32_t nDstBit = 0; nDstBit < 120; nDstBit++) {
-      NET_SID_CLIENT_SetCDKeyBitInline(pToken, nDstBit, (uint8_t)NET_SID_CLIENT_GetCDKeyBitInline(aTokenCopy, nSrcBit));
+      NET_SID_CLIENT_SetCDKeyBit(pToken, nDstBit, (uint8_t)NET_SID_CLIENT_GetCDKeyBitInline(aTokenCopy, nSrcBit));
       nSrcBit += 11;
       if (nSrcBit >= 120) {
         nSrcBit -= 120;
@@ -1944,7 +1936,7 @@ void __stdcall NET_SID_CLIENT_SubstitutionBoxShuffle(uint32_t * pToken) {
         nValue = gaNetSidSubstitutionBox[nNibble * 16 + ((uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nOther) ^ gaNetSidSubstitutionBox[nNibble * 16 + nValue])];
       }
 
-      NET_SID_CLIENT_SetCDKeyNibbleInline(pToken, nNibble, gaNetSidSubstitutionBox[nNibble * 16 + nValue]);
+      NET_SID_CLIENT_SetCDKeyNibble(pToken, nNibble, gaNetSidSubstitutionBox[nNibble * 16 + nValue]);
     }
 }
 

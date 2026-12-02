@@ -1010,8 +1010,9 @@ int gaOutPlaceAdjacentRoadIndex[81] = {
 
 namespace D2Common::Drlg::OutPlace {
 
-// DRLGOUTPLACE_GetRoadPresetId (006755c0) as PlaceAct1245OutdoorBorders (00675850) expands it.
-static inline int32_t DRLGOUTPLACE_GetRoadPresetIdInline(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
+// Looks up road preset ID from direction data tables.
+// 1.14d mac: 00158400
+D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
     int32_t nDirection = gaRoadPresetDirectionLookup[nDirX + nDirY * 3 + 4];
     if (nRoadType >= 4) {
       return gRoadPresetIdLookupTable[nRoadType - 4 + nDirection * 2];
@@ -1020,9 +1021,9 @@ static inline int32_t DRLGOUTPLACE_GetRoadPresetIdInline(int32_t nDirX, int32_t 
     return gnOutdoorsGridWidthByLevel[nRoadType + nDirection * 4 + 5];
 }
 
-// DRLGOUTPLACE_GetAdjacentRoadPresetId (00675600) as PlaceAct1245OutdoorBorders (00675850) expands it. The export keeps
-// its own body: calling this twin there schedules the parameter loads differently.
-static inline int32_t DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
+// Extended road preset lookup with directional offsets.
+// 1.14d mac: 00158441
+D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
     if (nDirX < 0) {
       nDirX += -2;
     } else if (0 < nDirX) {
@@ -1061,37 +1062,6 @@ D2_FORCEINLINE int32_t __fastcall DRLGOUTPLACE_GetRoadTypeInline(D2DrlgLevelStrc
     }
 
     return -1;
-}
-
-// Looks up road preset ID from direction data tables.
-// 1.14d mac: 00158400
-int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
-    return DRLGOUTPLACE_GetRoadPresetIdInline(nDirX, nDirY, nRoadType);
-}
-
-// Extended road preset lookup with directional offsets.
-// 1.14d mac: 00158441
-int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
-    if (nDirX < 0) {
-      nDirX += -2;
-    } else if (0 < nDirX) {
-      nDirX += 2;
-    }
-    if (nPrevDirX < 0) {
-      nPrevDirX += -2;
-    } else if (0 < nPrevDirX) {
-      nPrevDirX += 2;
-    }
-
-    int nTableIndex = gaOutPlaceAdjacentRoadIndex[nDirX + (nPrevDirX + nPrevDirY) * 9 + nDirY + 0x28];
-    if (nTableIndex == -1) {
-      return 0;
-    }
-    if (nRoadType >= 4) {
-      return gRoadPresetIdLookupTable[nRoadType - 6 + nTableIndex * 2];
-    }
-
-    return gnOutdoorsGridWidthByLevel[nRoadType + nTableIndex * 4 + 1];
 }
 
 // Iterates all four border edges of an outdoor DRLG level grid, scanning inward from each edge and marking contiguous non-solid cells with flag 0x100 (blank/border) until a solid cell is encountered. Used during outdoor level generation to suppress tile rendering at level boundaries.
@@ -1218,7 +1188,7 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
 
       uint8_t nDirection = pVertex->nDirection;
       int nGridFlags = nDirection != 0 ? 3 : 1;
-      int nPresetId = DRLGOUTPLACE_GetRoadPresetIdInline(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
+      int nPresetId = DRLGOUTPLACE_GetRoadPresetId(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
 
       if (!(pVertex->dwFlags & 2)) {
         while (nCurX != nNextX || nCurY != nNextY) {
@@ -1271,15 +1241,15 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
       int nRoadType = DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0);
       if (pVertex->dwFlags & 2) {
         if (pNext->dwFlags & 2) {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(nDx, nDy, nNextDx, nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx, nDy, nNextDx, nNextDy, nRoadType);
         } else {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       } else {
         if (pNext->dwFlags & 2) {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
         } else {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       }
 

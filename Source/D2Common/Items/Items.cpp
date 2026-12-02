@@ -2127,18 +2127,13 @@ D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// ITEM_CheckIfItemIsNotBrokenAndNotDisabled as the game inlines it at its call sites (ITEM_IsActiveCharm 0062ff70).
-static inline BOOL ITEM_CheckIfItemIsNotBrokenAndNotDisabledInline(D2UnitStrc * pUnit) {
+// 1.14d mac: 00175c78
+D2_INLINE BOOL __stdcall ITEM_CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
     if (pUnit && !(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_BROKEN : 0) && !(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_DISABLED : 0)) {
       return 1;
     }
 
     return 0;
-}
-
-// 1.14d mac: 00175c78
-BOOL __stdcall ITEM_CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
-    return ITEM_CheckIfItemIsNotBrokenAndNotDisabledInline(pUnit);
 }
 
 // CheckItemFlag as the game inlines it at its call sites (ITEM_CanBeRepaired 0062e660).
@@ -3109,8 +3104,8 @@ int __stdcall ITEM_GetSpellIcon(D2UnitStrc * pUnit) {
     return nSpellIcon;
 }
 
-// ITEM_GetTxtItemTypes_staffmods as the game inlines it at its call sites (ITEMS_CalcStaffModsPriceModifier 0062edd0).
-static inline int32_t ITEM_GetTxtItemTypes_staffmodsInline(D2UnitStrc * pUnit) {
+// 1.14d mac: 0017411b
+D2_INLINE int32_t __stdcall ITEM_GetTxtItemTypes_staffmods(D2UnitStrc * pUnit) {
     if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
       return CLASS_COUNT;
     }
@@ -3122,11 +3117,6 @@ static inline int32_t ITEM_GetTxtItemTypes_staffmodsInline(D2UnitStrc * pUnit) {
     }
 
     return CLASS_COUNT;
-}
-
-// 1.14d mac: 0017411b
-int32_t __stdcall ITEM_GetTxtItemTypes_staffmods(D2UnitStrc * pUnit) {
-    return ITEM_GetTxtItemTypes_staffmodsInline(pUnit);
 }
 
 // TXT_Items_GetGemSockets as its callers inlined it: the byte, or 0 without a record.
@@ -5093,7 +5083,7 @@ int32_t __stdcall ITEMS_CheckBodyLocationFit(D2UnitStrc * pItem, uint32_t eBodyL
 // 1.14d mac: 00173a13
 static void __stdcall ITEMS_CalcStaffModsPriceModifier(D2UnitStrc * pItem, int * pSellPrice, int * pBuyPrice, int * pRepairPrice, uint32_t nDivisor) {
     D2StatStrc aStats[64];
-    if (ITEM_GetTxtItemTypes_staffmodsInline(pItem) != CLASS_COUNT) {
+    if (ITEM_GetTxtItemTypes_staffmods(pItem) != CLASS_COUNT) {
       uint32_t nSellDelta = 0;
       uint32_t nBuyDelta = 0;
       uint32_t nRepairDelta = 0;
@@ -5574,7 +5564,7 @@ int32_t __stdcall ITEMS_CalculateRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * p
 
 // 1.14d mac: 00175cb6
 uint32_t __stdcall ITEM_IsActiveCharm(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    if (!ITEM_CheckIfItemIsNotBrokenAndNotDisabledInline(pUnit)) {
+    if (!ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit)) {
       return 0;
     }
 

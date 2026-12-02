@@ -125,8 +125,8 @@ void __stdcall FreeMCP() {
     pMCPEventHandle = (HANDLE)0x0;
 }
 
-// Whether the MCP socket has a connected peer; McpConnectionLoop expands it inline.
-static inline int32_t HasPeerNameInline() {
+// 1.14d mac: 002cca7a
+D2_INLINE int32_t __stdcall HasPeerName() {
     sockaddr sPeerAddr;
     D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock(MCPD2QSSocket);
     if (!pNetData) {
@@ -135,11 +135,6 @@ static inline int32_t HasPeerNameInline() {
 
     int nAddrLen = sizeof(sPeerAddr);
     return Fog::Src::Safesock::GetPeerNameDoesReturn(pNetData, &sPeerAddr, &nAddrLen);
-}
-
-// 1.14d mac: 002cca7a
-int32_t __stdcall HasPeerName() {
-    return HasPeerNameInline();
 }
 
 BOOL __stdcall NET_MCP_CLIENT_ReadAndParsePacket() {
@@ -417,7 +412,7 @@ void __stdcall McpConnectionLoop(int * pnParam) {
 
     DWORD dwEndTick = GetTickCount() + 60000;
     while (true) {
-      if (!HasPeerNameInline()) {
+      if (!HasPeerName()) {
         break;
       }
       if (GetTickCount() >= dwEndTick) {

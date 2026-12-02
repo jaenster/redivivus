@@ -263,8 +263,9 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(int32_t bForceActive, D2
     D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pUnit2, 1);
 }
 
-// ITEM_RemoveItemStatsFromOwner as this file's callers expand it (the Mac calls it there).
-static inline void ITEM_RemoveItemStatsFromOwnerInline(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
+// @sourcefile .\UNIT\Item.cpp
+// 1.14d mac: 001008a0
+D2_INLINE void __fastcall ITEM_RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
     if (!pUnit2) {
       return;
     }
@@ -281,12 +282,6 @@ static inline void ITEM_RemoveItemStatsFromOwnerInline(D2UnitStrc * pUnit, D2Uni
     }
 
     D2Common::Stats::StatsEx::UpdateResourceStats(pUnit2);
-}
-
-// @sourcefile .\UNIT\Item.cpp
-// 1.14d mac: 001008a0
-void __fastcall ITEM_RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
-    ITEM_RemoveItemStatsFromOwnerInline(pUnit, pUnit2, bRecalc, bUpdateResources);
 }
 
 // Creates a client-side item unit from a ground-drop network packet (pbParam). Extracts item details from the packet payload, creates the unit via UNIT_CreateWarp, loads save data via ITEM_LoadFromSaveData. On load failure, removes the item from the server object table and returns null. If the item has ITEMFLAG_BOUGHT and bSendIdentRequest is set, sends a 0x37 ident-request packet for unidentified items.
@@ -484,7 +479,7 @@ static void __stdcall ITEM_RemoveItemFromBodyAndRecalc(D2UnitStrc * pOwner, D2Un
     }
 
     D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pOwner->pInventory, pItem);
-    ITEM_RemoveItemStatsFromOwnerInline(pItem, pOwner, 1, 0);
+    ITEM_RemoveItemStatsFromOwner(pItem, pOwner, 1, 0);
     Engine::Gfx::GFX_ClearAllModeFlags(pOwner, nGfxComponent);
 }
 
@@ -633,7 +628,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
           if (!bItemFlag) {
             bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0x248, ".\\UNIT\\Item.cpp");
             if (!bItemFlag) {
-              ITEM_RemoveItemStatsFromOwnerInline(pEquipItem, pUnit, 1, 0);
+              ITEM_RemoveItemStatsFromOwner(pEquipItem, pUnit, 1, 0);
               ITEM_ApplySocketableAndEquipStats(0, pUnit, pEquipItem);
             }
           }
@@ -1002,7 +997,7 @@ static void __stdcall ITEM_RemoveEquippedItemForSwap(D2UnitStrc * pItem, D2UnitS
 
     D2UnitStrc* pOwnedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
     if (pOwnedItem) {
-      ITEM_RemoveItemStatsFromOwnerInline(pOwnedItem, pOwner, 0, 0);
+      ITEM_RemoveItemStatsFromOwner(pOwnedItem, pOwner, 0, 0);
 
       D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, nBodyLocIdx);
     }
@@ -1416,7 +1411,7 @@ void __fastcall ITEM_HandleUnsocketItems(D2UnitStrc * pUnit) {
             }
 
             D2Common::ITEM_ProcessSetItemEquip(pUnit, pNextItem, 1, 1);
-            ITEM_RemoveItemStatsFromOwnerInline(pNextItem, pUnit, 0, 0);
+            ITEM_RemoveItemStatsFromOwner(pNextItem, pUnit, 0, 0);
 
             ITEM_RecalcAllEquippedItems_EBX(pUnit);
             continue;
@@ -1569,7 +1564,7 @@ void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
             pPlayer = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
             if (pPlayer) {
               D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, (uint32_t)eBodyLoc);
-              ITEM_RemoveItemStatsFromOwnerInline(pPlayer, pUnit, 0, 0);
+              ITEM_RemoveItemStatsFromOwner(pPlayer, pUnit, 0, 0);
             }
 
             ITEM_RecalcAllEquippedItems_EBX(pUnit);
@@ -1643,7 +1638,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
           int32_t nRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pPlayerUnit_lcl, eInvPage, GAME::Game::CLIENT_CheckExpansion());
           D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x456, pPlayerUnit_lcl->pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nRecordId, 1, eInvPage);
           UI::Inv::INV_ResetHoverAndContextState();
-          ITEM_RemoveItemStatsFromOwnerInline(pItem, pPlayerUnit_lcl, 0, 0);
+          ITEM_RemoveItemStatsFromOwner(pItem, pPlayerUnit_lcl, 0, 0);
         }
 
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
@@ -1733,7 +1728,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
     int32_t nInventoryRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pOwnerUnit, nInvPage, bIsExpansion);
     D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x4cf, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nInventoryRecordId, 1, nInvPage);
     UI::Inv::INV_ResetHoverAndContextState();
-    ITEM_RemoveItemStatsFromOwnerInline(pItem, pOwnerUnit, 0, 0);
+    ITEM_RemoveItemStatsFromOwner(pItem, pOwnerUnit, 0, 0);
 
     if (!D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED)) {
       if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
@@ -1935,7 +1930,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f7);
         exit(-1);
       }
-      ITEM_RemoveItemStatsFromOwnerInline(pRemovedItem, pCharmItem, 0, 0);
+      ITEM_RemoveItemStatsFromOwner(pRemovedItem, pCharmItem, 0, 0);
 
       D2Common::INVENTORY::Inventory::NullSub_2Arg(pInvTmp, nSwappedBodyLoc);
       Engine::Gfx::GFX_LoadUnitModeCof(pCharmItem, 0);
@@ -2043,7 +2038,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
     D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
     D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, stItemDetails.nBodyLoc);
     D2Common::ITEM_ProcessSetItemEquip(pOwnerUnit, pRemoved, 1, 1);
-    ITEM_RemoveItemStatsFromOwnerInline(pRemoved, pOwnerUnit, 0, 0);
+    ITEM_RemoveItemStatsFromOwner(pRemoved, pOwnerUnit, 0, 0);
 
     ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
     Engine::Gfx::GFX_LoadUnitModeCof(pOwnerUnit, 0);
@@ -2177,7 +2172,7 @@ static void __stdcall ITEM_HandleSwapBodyUnequipItem(uint8_t * pPacketData, D2Un
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f8);
       exit(-1);
     }
-    ITEM_RemoveItemStatsFromOwnerInline(pRemovedItem, pOwnerUnit, 0, 0);
+    ITEM_RemoveItemStatsFromOwner(pRemovedItem, pOwnerUnit, 0, 0);
 
     D2Common::ITEM_ProcessSetItemEquip(pOwnerUnit, pRemovedItem, 1, 1);
     D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, (uint32_t)pUnitDataItemDetails->nBodyLoc);
@@ -2499,7 +2494,7 @@ static void __stdcall ITEM_HandleSwapContainerOldItem(uint8_t * pPacketData, D2U
       exit(-1);
     }
 
-    ITEM_RemoveItemStatsFromOwnerInline(pItem, pPlayer, 0, 0);
+    ITEM_RemoveItemStatsFromOwner(pItem, pPlayer, 0, 0);
 
     D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
     if (!pRemovedItem) {
@@ -2652,7 +2647,7 @@ void __fastcall HandleItemRemoveFromBelt(uint8_t * pPacket) {
       D2Common::INVENTORY::Inventory::INVENTORY_OnBeltChanged_NoOp(pInventory, (uint32_t)stItemDetails.x);
       UI::Panel::PANEL_ClearBeltSlotHover();
       UI::Panel::PANEL_SetBeltSlotHasItem((uint32_t)stItemDetails.x, 0);
-      ITEM_RemoveItemStatsFromOwnerInline(pUnit, pPlayerUnit_lcl, 0, 0);
+      ITEM_RemoveItemStatsFromOwner(pUnit, pPlayerUnit_lcl, 0, 0);
 
       bIsRemoved = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED);
       if (!bIsRemoved) {
@@ -2736,7 +2731,7 @@ void __stdcall ITEM_HandleSwapBeltOldItem(uint8_t * pBytes, D2UnitDataItemDetail
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x990);
           exit(-1);
         }
-        ITEM_RemoveItemStatsFromOwnerInline(pUnit, pPlayer, 0, 0);
+        ITEM_RemoveItemStatsFromOwner(pUnit, pPlayer, 0, 0);
 
         D2Common::INVENTORY::Inventory::INVENTORY_OnBeltChanged_NoOp(pInventory, (uint32_t)itemDetails->x);
         ITEM_DropItemToGroundWithMode(pUnit, 0, 0, (uint32_t)itemDetails->nAnimMode, 0, itemDetails->nInvPage);
@@ -2864,7 +2859,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab0);
             exit(-1);
           }
-          ITEM_RemoveItemStatsFromOwnerInline(pItem, pOwnerUnit, 0, 0);
+          ITEM_RemoveItemStatsFromOwner(pItem, pOwnerUnit, 0, 0);
 
           D2Common::ITEM_ProcessSetItemEquip(pOwnerUnit, pItem, 1, 1);
           ITEM_RemoveUninterruptableState(pItem);
@@ -3083,7 +3078,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
           exit(-1);
         }
 
-        ITEM_RemoveItemStatsFromOwnerInline(pRemovedItem, pUnit, 0, 0);
+        ITEM_RemoveItemStatsFromOwner(pRemovedItem, pUnit, 0, 0);
 
         CUnit::RemoveObjectFromServerObjectTable(pItem->nUnitGUID, pItem->eUnitType);
       }
@@ -3118,7 +3113,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
         exit(-1);
       }
 
-      ITEM_RemoveItemStatsFromOwnerInline(pRemovedItem, pUnit, 0, 0);
+      ITEM_RemoveItemStatsFromOwner(pRemovedItem, pUnit, 0, 0);
 
       D2Common::ITEM_ProcessSetItemEquip(pUnit, pRemovedItem, 1, 1);
       D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, stItemDetails.nBodyLoc);
@@ -3180,7 +3175,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
 
           D2Common::INVENTORY::Inventory::INVENTORY_OnBeltChanged_NoOp(pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem));
           UI::Panel::PANEL_SetBeltSlotHasItem(D2Common::Units::GetXPosFromDynamicPathUnit(pItem), 0);
-          ITEM_RemoveItemStatsFromOwnerInline(pItem, pUnit, 0, 0);
+          ITEM_RemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
 
           CUnit::RemoveObjectFromServerObjectTable(pItem->nUnitGUID, pItem->eUnitType);
         }

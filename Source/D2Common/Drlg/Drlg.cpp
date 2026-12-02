@@ -945,8 +945,9 @@ D2DrlgLevelStrc * __fastcall DRLGACTMISC_AllocDrlgLevel(D2DrlgStrc * pDrlg, eD2L
     return pLevel;
 }
 
-// GetLevelAndAlloc as its callers expanded it: DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel 00642d10.
-static inline D2DrlgLevelStrc * GetLevelAndAllocInline(D2DrlgStrc * pDrlg, int eLevelId) {
+// Finds a D2DrlgLevelStrc by level ID in the pDrlg->pLevel linked list. If not found, allocates a new level via DRLGACTMISC_AllocDrlgLevel.
+// 1.14d mac: 0014c639
+D2_INLINE D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(D2DrlgStrc * pDrlg, int eLevelId) {
     for (D2DrlgLevelStrc* pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
       if (pLevel->eD2LevelId == eLevelId) {
         return pLevel;
@@ -954,12 +955,6 @@ static inline D2DrlgLevelStrc * GetLevelAndAllocInline(D2DrlgStrc * pDrlg, int e
     }
 
     return DRLGACTMISC_AllocDrlgLevel(pDrlg, eLevelId);
-}
-
-// Finds a D2DrlgLevelStrc by level ID in the pDrlg->pLevel linked list. If not found, allocates a new level via DRLGACTMISC_AllocDrlgLevel.
-// 1.14d mac: 0014c639
-D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(D2DrlgStrc * pDrlg, int eLevelId) {
-    return GetLevelAndAllocInline(pDrlg, eLevelId);
 }
 
 int32_t __fastcall ACTMISC_CountLevelRooms(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
@@ -1034,7 +1029,7 @@ void __fastcall DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel(D2DrlgStrc * pDrl
     pLevel->sCoordinatesAndSize.WorldSize.x = pLevelDef->SizeX[pDrlg->nDifficulty];
     pLevel->sCoordinatesAndSize.WorldSize.y = pLevelDef->SizeY[pDrlg->nDifficulty];
     if (nDependLevelId) {
-      D2DrlgLevelStrc* pDependLevel = GetLevelAndAllocInline(pDrlg, nDependLevelId);
+      D2DrlgLevelStrc* pDependLevel = GetLevelAndAlloc(pDrlg, nDependLevelId);
       nDependX = pDependLevel->sCoordinatesAndSize.WorldPosition.x;
       nDependY = pDependLevel->sCoordinatesAndSize.WorldPosition.y;
     }

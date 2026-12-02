@@ -154,8 +154,8 @@ char * __stdcall DNS(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
     return pGatewayEntry;
 }
 
-// GMT as PickClosestZone expands it (the Mac calls it there).
-static inline int32_t GMTInline(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
+// 1.14d mac: 00054efc
+D2_INLINE int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
     char* szGatewayEntry = Nth(pGatewayAccess, nIndex);
     if (*szGatewayEntry != '\0') {
       uint32_t nDnsStrLen;
@@ -166,11 +166,6 @@ static inline int32_t GMTInline(D2BNetGatewayAccessStr * pGatewayAccess, int nIn
     char* pGmtEnd;
     long int nGmtBias = strtol(szGatewayEntry, &pGmtEnd, 10);
     return nGmtBias;
-}
-
-// 1.14d mac: 00054efc
-int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
-    return GMTInline(pGatewayAccess, nIndex);
 }
 
 // 1.14d mac: 00054ff6
@@ -418,7 +413,7 @@ void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinu
     if (0 < pThis->nGatewayCount) {
       uint32_t nDiff;
       do {
-        nGmtOffset = GMTInline(pThis, nCurGatewayIdx);
+        nGmtOffset = GMT(pThis, nCurGatewayIdx);
         nDiff = nGmtOffset * 0x3c - nGmtMinutes;
         nDiffSign = (int)nDiff >> 0x1f;
         nGmtAbsDiff = (nDiff ^ nDiffSign) - nDiffSign;
@@ -431,7 +426,7 @@ void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinu
       } while (nCurGatewayIdx <= pThis->nGatewayCount);
     }
 
-    nGmtOffset = GMTInline(pThis, nBestGatewayIdx);
+    nGmtOffset = GMT(pThis, nBestGatewayIdx);
     char* szBestEntry = Nth(pThis, nBestGatewayIdx);
     Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nGmtOffset, nGmtMinutes / 0x3c, nMinutes);
     Bnet::BNET_LogIndent(2, -4);
