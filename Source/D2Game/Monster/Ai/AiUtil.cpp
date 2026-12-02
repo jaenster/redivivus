@@ -1337,7 +1337,7 @@ static BOOL __stdcall MONSTERAI_ValidateSwitchTarget(D2UnitStrc * * ppUnit, int 
         D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 2);
         D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pPrevTarget);
-        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nPathSP1X, (int16_t)nPathSP1Y);
+        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nPathSP1X, nPathSP1Y);
         D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, nSavedPathType);
         int32_t nPathPointsSize = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
         if (!nPathPointsSize) {

@@ -1382,7 +1382,7 @@ static BOOL __stdcall SKILL_InitTransportPath(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nDestX, (int16_t)nDestY);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 9);
     int nVelocity;
     if ((!pUnit ? UNIT_COUNT : pUnit->eUnitType) == UNIT_MONSTER) {
@@ -1438,7 +1438,7 @@ static BOOL __stdcall SKILLBAR_CalculateChargePath(::SGAMEDATA * pGame, int32_t 
       }
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nX, (int16_t)nPosY);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nX, nPosY);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 8);
     D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
     D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);

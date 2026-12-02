@@ -1680,8 +1680,8 @@ uint32_t __fastcall SKILLS_CltSetSkillFromCurrent(D2UnitStrc * pUnit) {
 // 1.14d mac: 00082d86
 void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nTargetX, int32_t nTargetY, uint8_t bDirection) {
     D2UnitStrc* pOverlayTarget;
-    int16_t aSavedSP1Y[2];
-    int16_t aSavedSP1X[2];
+    int32_t nSavedSP1X;
+    int32_t nSavedSP1Y;
     short int nCltPrgFunc;
     if (!pUnit) {
       return;
@@ -1702,7 +1702,7 @@ void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc *
     int nCltPrgFuncIdx;
     nCltPrgFuncIdx = pUnit->nInitSeed;
     BOOL bHadTarget;
-    bHadTarget = GetCooordinates(pUnit, (int32_t*)aSavedSP1Y, (int32_t*)aSavedSP1X);
+    bHadTarget = GetCooordinates(pUnit, &nSavedSP1X, &nSavedSP1Y);
     D2UnitStrc* pSavedTarget;
     pSavedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pUnit2) {
@@ -1713,7 +1713,7 @@ void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc *
         goto run_progress_func;
       }
       if (nTargetY) {
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nTargetX, nTargetY);
         pUnit->nInitSeed = (uint32_t)bDirection;
       }
     }
@@ -1747,7 +1747,7 @@ void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc *
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pSavedTarget);
     if (bHadTarget && !pSavedTarget) {
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, aSavedSP1Y[0], aSavedSP1X[0]);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nSavedSP1X, nSavedSP1Y);
     }
 
     pUnit->nInitSeed = nCltPrgFuncIdx;
@@ -1759,8 +1759,8 @@ void __fastcall SKILL_ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitSt
     BOOL bPrgFuncResult;
     D2UnitStrc* pOverlayTarget;
     int nPrgStep;
-    int16_t aSavedSP1X[2];
-    int16_t aSavedSP1Y[2];
+    int32_t nSavedSP1X;
+    int32_t nSavedSP1Y;
     D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return;
@@ -1783,13 +1783,13 @@ void __fastcall SKILL_ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitSt
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->aurastat[0], nProgressIndex, 0);
     }
 
-    BOOL bHadTarget = GetCooordinates(pUnit, (int32_t*)aSavedSP1X, (int32_t*)aSavedSP1Y);
+    BOOL bHadTarget = GetCooordinates(pUnit, &nSavedSP1X, &nSavedSP1Y);
     D2UnitStrc* pSavedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pUnit2) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit2);
     } else {
       if (nTargetX && nTargetY) {
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nTargetX, nTargetY);
       }
     }
 
@@ -1854,7 +1854,7 @@ void __fastcall SKILL_ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitSt
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pSavedTarget);
     if (bHadTarget) {
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, aSavedSP1X[0], aSavedSP1Y[0]);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nSavedSP1X, nSavedSP1Y);
     }
     if (!(nTargetX && !nTargetY)) {
       return;
@@ -1944,7 +1944,7 @@ int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastA
       SKILLS_HandleDualWieldWeaponSwap(pnCastArgs, pUnit);
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nX, (int16_t)nTargetY);
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nTargetY);
     D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nTargetY);
     if (pUnit->eUnitType == UNIT_MONSTER) {
       uint8_t bNewDir;

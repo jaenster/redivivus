@@ -168,7 +168,7 @@ BOOL __fastcall Skills_SrvDoFunc_126_ImpInferno(::SGAMEDATA * pGame, D2UnitStrc 
     if (pTarget) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
       if (pDynamicPath) {
-        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), (int16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
+        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
       }
     }

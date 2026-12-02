@@ -4340,7 +4340,7 @@ static uint32_t __stdcall ValidateSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc *
     D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0x409);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0xf);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 0x4d);
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nX, (int16_t)nY);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nX, nY);
     uint32_t bPathReachable = D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
     if (bPathReachable) {
       if (nX == D2Common::PATH::DynamicPath::GetLastPathPointX(pDynamicPath) && nY == D2Common::PATH::DynamicPath::GetLastPathPointY(pDynamicPath)) {
@@ -4358,7 +4358,7 @@ static uint32_t __stdcall ValidateSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc *
       return bPathReachable;
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nSavedSP1X, (int16_t)nSavedSP1Y);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nSavedSP1X, nSavedSP1Y);
     return bPathReachable;
 }
 
