@@ -12,21 +12,4 @@
 
 namespace D2Game::Objects::ObjectsMode {
 
-// OBJMODE_ClearObjectUnitLink as OBJMODE_OnWaypointFinish expands it (with no player to match).
-// The exported OBJMODE_ClearObjectUnitLink keeps its own body, built on this twin.
-static inline void OBJMODE_ClearObjectUnitLinkInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
-    if (!pObject || pObject->nClassId != 0x151) {
-      return;
-    }
-
-    uint32_t* pnLinkedGUID = (uint32_t*)D2Common::Units::GetTimerArg(pObject)->pTimerList;
-    if (pUnit && (!pnLinkedGUID || UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, *pnLinkedGUID) != pUnit)) {
-      return;
-    }
-
-    if (pnLinkedGUID) {
-      *pnLinkedGUID = -1;
-    }
-}
-
 } // namespace D2Game::Objects::ObjectsMode

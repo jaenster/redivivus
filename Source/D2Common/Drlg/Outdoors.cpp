@@ -391,8 +391,9 @@ BOOL __fastcall DRLGOUTDOOR_IsGridCellPresetFree(D2DrlgLevelStrc * pLevel, int32
 
 // Tests grid flags against 0x1b81, returns 1 if cell is available.
 // 1.14d mac: 0015467f
-BOOL __fastcall DRLGOUTDOOR_IsGridCellEmpty(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
-    return DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nX, nY);
+D2_INLINE BOOL __fastcall DRLGOUTDOOR_IsGridCellEmpty(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    return !(DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x1b81);
 }
 
 // Tests whether a rectangular area (sized from lvlprest txt SizeX/SizeY, optionally expanded by nOffset in the directions indicated by nFlags bits 0–3) can be placed at grid position (nX, nY) in the outdoor level. Returns 0 immediately if any cell falls outside the grid area or has any of the occupied/blocked grid flags (0x1b81); returns 1 if all cells are free.
@@ -430,7 +431,7 @@ BOOL __fastcall TestOutdoorLevelPreset(D2DrlgLevelStrc * pLevel, int32_t nX, int
     int nYEnd = nY + nSizeY;
     for (int nCurY = nY; nCurY < nYEnd; ++nCurY) {
       for (int nCurX = nX; nCurX < nX + nSizeX; ++nCurX) {
-        if (!DrlgGrid::IsPointInsideGridArea(&pOutdoors->sGridOutdoor, nCurX, nCurY) || !DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nCurX, nCurY)) {
+        if (!DrlgGrid::IsPointInsideGridArea(&pOutdoors->sGridOutdoor, nCurX, nCurY) || !DRLGOUTDOOR_IsGridCellEmpty(pLevel, nCurX, nCurY)) {
           return FALSE;
         }
       }
@@ -689,7 +690,7 @@ void __fastcall SpawnAct12Waypoint(D2DrlgLevelStrc * pLevel) {
       for (int i = 0; i < nArea; ++i) {
         int nX = aCells[i].nX + 1;
         int nY = aCells[i].nY + 1;
-        if (DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nX, nY)) {
+        if (DRLGOUTDOOR_IsGridCellEmpty(pLevel, nX, nY)) {
           DrlgGrid::AlterGridFlag(&pOutdoors->sGridLink, nX, nY, 0x10000, 0);
           DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x800, 0);
           break;
@@ -727,7 +728,7 @@ void __fastcall SpawnAct12Shrines(D2DrlgLevelStrc * pLevel, int32_t nShrines) {
 
         int nX = aCells[i].nX + 1;
         int nY = aCells[i].nY + 1;
-        if (DRLGOUTDOOR_IsGridCellEmptyInline(pLevel, nX, nY)) {
+        if (DRLGOUTDOOR_IsGridCellEmpty(pLevel, nX, nY)) {
           DrlgGrid::AlterGridFlag(&pOutdoors->sGridLink, nX, nY, gnOutdoorsGridWidthByLevel[nStyleIdx], 0);
           DrlgGrid::AlterGridFlag(&pOutdoors->sGridOutdoor, nX, nY, 0x1000, 0);
           nStyleIdx = (nStyleIdx + 1) % 4;

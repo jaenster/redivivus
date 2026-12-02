@@ -13,14 +13,4 @@
 
 namespace D2Game::PLAYER::PlayerPets {
 
-// GetPetListFromId as its callers expanded it: the pet type's list in the player's pet table, or
-// null when the type is out of PetType.txt's range.
-static inline D2PetListStrc * GetPetListFromIdInline(D2UnitDataPlayerPetsStrc * pPets, int32_t nPetType) {
-    if (nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
-      return pPets->pPetList + nPetType;
-    }
-
-    return nullptr;
-}
-
 } // namespace D2Game::PLAYER::PlayerPets

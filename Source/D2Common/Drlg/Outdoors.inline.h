@@ -37,10 +37,4 @@ static inline int DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(int32_t nGridX, int3
 }
 
 
-// DRLGOUTDOOR_IsGridCellEmpty (00674200) as the game expands it in TestOutdoorLevelPreset.
-static inline BOOL DRLGOUTDOOR_IsGridCellEmptyInline(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
-    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    return !(DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x1b81);
-}
-
 } // namespace D2Common::Drlg::Outdoors

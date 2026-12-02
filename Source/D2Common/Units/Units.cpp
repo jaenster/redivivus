@@ -1520,8 +1520,9 @@ static int32_t GetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
 }
 
 // 1.14d mac: 00190750
-void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
-    SetAnimationSpeedInline(pUnit, nSpeed);
+D2_INLINE void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
+    uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
+    pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
 }
 
 // 1.14d mac: 00190773
@@ -3690,7 +3691,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
         nRate = 0xaf;
       }
 
-      SetAnimationSpeedInline(pUnit, nRate * pAnimData->nAnimSpeed / 100);
+      SetAnimationSpeed(pUnit, nRate * pAnimData->nAnimSpeed / 100);
       pUnit->nSeqAnimSpeed = pUnit->nAnimSpeed;
       return;
     }
@@ -3707,18 +3708,18 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       if (nSpeed < 1) {
         nSpeed = 1;
       }
-      SetAnimationSpeedInline(pUnit, nSpeed);
+      SetAnimationSpeed(pUnit, nSpeed);
       return;
     }
 
     if (UNITS_IsGetHitMode(eUnitType, nAnimMode)) {
       int32_t nRate = GetDiminishedStat(pUnit, 1) + 50;
-      SetAnimationSpeedInline(pUnit, nRate * pAnimData->nAnimSpeed / 100);
+      SetAnimationSpeed(pUnit, nRate * pAnimData->nAnimSpeed / 100);
       return;
     }
 
     if (UNITS_IsKnockbackMode(eUnitType, nAnimMode)) {
-      SetAnimationSpeedInline(pUnit, UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode));
+      SetAnimationSpeed(pUnit, UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode));
       PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, 0x1000, ".\\UNITS\\Units.cpp", 0xce9);
       return;
     }
@@ -3731,7 +3732,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
           nVelocityPercent = 25;
         }
 
-        SetAnimationSpeedInline(pUnit, nVelocityPercent * UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100);
+        SetAnimationSpeed(pUnit, nVelocityPercent * UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100);
         PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, nVelocityPercent * UNITS_GetBaseWalkVelocity(eUnitType, nClassId) / 100, ".\\UNITS\\Units.cpp", 0xd0a);
       }
       return;
@@ -3790,7 +3791,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
     }
 
     if (UNITS_IsAnimModeSpeedFixed(nAnimMode, nClassId, eUnitType)) {
-      SetAnimationSpeedInline(pUnit, pAnimData->nAnimSpeed);
+      SetAnimationSpeed(pUnit, pAnimData->nAnimSpeed);
       return;
     }
 
@@ -3801,7 +3802,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       nOtherAnimRate = 0xaf;
     }
 
-    SetAnimationSpeedInline(pUnit, nOtherAnimRate * pAnimData->nAnimSpeed / 100);
+    SetAnimationSpeed(pUnit, nOtherAnimRate * pAnimData->nAnimSpeed / 100);
 }
 
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (SKILLS_GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.

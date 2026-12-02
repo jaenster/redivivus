@@ -12,13 +12,6 @@
 
 namespace D2Game::UNIT::Party {
 
-// PARTY_GetLivingPartyMemberCountInSameLevel as PARTY_SplitGoldToPartyMembers expands it.
-static inline uint32_t PARTY_GetLivingPartyMemberCountInSameLevelInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    DWORD dwCount = 0;
-    PARTY_IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)PARTY_CountLivingUnitsCallback, &dwCount);
-    return dwCount;
-}
-
 // ChangeGoldForPlayer as PARTY_SplitGoldToPartyMembers expands it for the lone-player share.
 // The exported ChangeGoldForPlayer keeps its own body: built on this twin, VC8 emits it as a call.
 static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nGoldDifference) {

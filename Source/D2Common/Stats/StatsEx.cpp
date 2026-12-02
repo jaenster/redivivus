@@ -555,7 +555,7 @@ int32_t __stdcall STATLIST_UnitGetStatValueUnchecked(D2UnitStrc * pUnit, eD2Unit
 }
 
 // 1.14d mac: 001964e5
-int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
+D2_INLINE int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
     if (!pStatList) {
       return 0;
     }
@@ -567,7 +567,7 @@ int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2Uni
 
 // 1.14d mac: 00196534
 int32_t __stdcall STATLIST_GetStatBonusFromLists(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer) {
-    return STATLIST_GetStatBonusFromListInline(pUnit->pStatsEx, eUnitStat, nLayer);
+    return STATLIST_GetStatBonusFromList(pUnit->pStatsEx, eUnitStat, nLayer);
 }
 
 int32_t __stdcall STATLIST_CalcStatWithPercentBonus(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, eD2UnitStat eStat, int32_t bIncludeBonus) {

@@ -2669,8 +2669,19 @@ BOOL __fastcall Objects_OperateFn46_PortalToAct4(D2ObjectOperateFnArg * pOperati
 }
 
 // 1.14d mac: 001efce0
-void __fastcall OBJMODE_ClearObjectUnitLink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
-    OBJMODE_ClearObjectUnitLinkInline(pGame, pUnit, pObject);
+D2_INLINE void __fastcall OBJMODE_ClearObjectUnitLink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
+    if (!pObject || pObject->nClassId != 0x151) {
+      return;
+    }
+
+    uint32_t* pnLinkedGUID = (uint32_t*)D2Common::Units::GetTimerArg(pObject)->pTimerList;
+    if (pUnit && (!pnLinkedGUID || UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, *pnLinkedGUID) != pUnit)) {
+      return;
+    }
+
+    if (pnLinkedGUID) {
+      *pnLinkedGUID = -1;
+    }
 }
 
 // Object operate-handler #15: a player activating a town/level portal object. Validates the attacker (not trading/busy, hostility/party checks vs portal owner, 5s hostile-attack cooldown). For a blue town portal (objclass 0x3b) it spawns/locates the destination level via Dungeon::SpawnUnit and checks the matching quest-completion flag; otherwise teleports to the linked portal unit's position. Finds free destination coordinates (GetFreeCoordinates_WithNeighboorRooms), relocates the attacker (SUNIT_RelocateUnit) and broadcasts a 0x0D PlayerStop. For a red portal (objclass 0x3c) consumes/frees both portal endpoints (Arreat-summit special-case) or schedules a close event. Sets STATE_just_portaled and a 0x4b-frame stat-list cooldown. Halts with an unrecoverable error if relocation fails. Always returns FALSE.
@@ -3260,7 +3271,7 @@ void __fastcall OBJMODE_HandleObjectDeactivation(::SGAMEDATA * pGame, D2UnitStrc
 // 1.14d mac: 001f04b2
 void __fastcall OBJMODE_OnWaypointFinish(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
     if (GetClassIdInline(pUnit) == 0x151) {
-      OBJMODE_ClearObjectUnitLinkInline(pGameStrc, nullptr, pUnit);
+      OBJMODE_ClearObjectUnitLink(pGameStrc, nullptr, pUnit);
       return;
     }
 

@@ -807,8 +807,44 @@ BOOL __fastcall SERVER_UNIT_CastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
 
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 // 1.14d mac: 001a2d8a
-int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint8_t nFlags) {
-    return StartMonsterMoveInline(pGame, pUnit, pTarget, nAnimMode, nX, nY, nSteps, nFlags);
+D2_INLINE int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint8_t nFlags) {
+    if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_decrepify)) {
+      MonsterMode::ResetEngagedCombatAndStats(pUnit);
+      nAnimMode = Walk;
+    }
+
+    D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, nSteps);
+    D2ModeChangeStrc sModeChange;
+    MonsterMode::MONMODE_InitModeChange(pUnit, nAnimMode, &sModeChange);
+    if (pTarget) {
+      sModeChange.pTargetUnit = pTarget;
+    } else {
+      sModeChange.nTargetX = nX;
+      sModeChange.nTargetY = nY;
+    }
+
+    int32_t nResult = MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    if (nResult) {
+      return nResult;
+    }
+    if (nFlags & 4) {
+      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    }
+    if (nFlags & 1 && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      D2AiGeneralStrc* pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+      if (pAiGeneral) {
+        SetUnsetAiFlag(pAiGeneral, 0x40, 1);
+      }
+    }
+    if (nFlags & 2) {
+      nResult = 1;
+      if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < 70) {
+        WalkRandomOffset(pGame, pUnit, 4);
+      } else {
+        PlanNextAiMove(pGame, pUnit, 10);
+      }
+    }
+    return nResult;
 }
 
 // Thin wrapper tail-calling StartMonsterMove (already fixed to return int32_t), dropping the result.
@@ -1079,7 +1115,7 @@ void __fastcall MONSTERAI_CommandWalkAwayFromUnit(::SGAMEDATA * pGame, D2UnitStr
 
     nPosX += nFleeDistance * nDeltaX;
     nPosY += nFleeDistance * nDeltaY;
-    StartMonsterMoveInline(pGame, pUnit, nullptr, Walk, nPosX, nPosY, 1, 0);
+    StartMonsterMove(pGame, pUnit, nullptr, Walk, nPosX, nPosY, 1, 0);
 }
 
 // Tail-calls MONSTERAI_ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
@@ -1108,7 +1144,7 @@ int32_t __fastcall MONSTERAI_CommandWalkRandomOffset(::SGAMEDATA * pGame, D2Unit
 
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    return StartMonsterMoveInline(pGame, pUnit, nullptr, Walk, nTargetX, nTargetY, 1, 0);
+    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nTargetX, nTargetY, 1, 0);
 }
 
 // Both branches tail-call an already-fixed int32_t-returning function (MONSTERAI_ExecuteLifecycleTransition, or WalkRandomOffset when pOther is null), dropping the result.
@@ -1141,7 +1177,7 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * 
 
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    return StartMonsterMoveInline(pGame, pUnit, nullptr, Walk, nTargetX, nTargetY, 1, 0);
+    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nTargetX, nTargetY, 1, 0);
 }
 
 } // namespace D2Game::Monster::AI
