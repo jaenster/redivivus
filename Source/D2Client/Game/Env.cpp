@@ -569,7 +569,7 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
 
     bool bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::D2GFX_GetRendererMode();
-    if ((int)eRenderer <= 0 || (int)eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
+    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
       bUseSoftwareRenderer = true;
     } else {
       bUseSoftwareRenderer = false;
