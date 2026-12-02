@@ -42,27 +42,20 @@ void __stdcall CoordsMiniMapToScreen(int32_t * pX, int32_t * pY) {
 
 // Converts orthogonal (width, height) to isometric tile coordinates divided by 160 (0xA0). Formula: isoX = (h*2 + w) / 160, isoY = (h*2 - w) / 160. Used by drawing/automap code.
 // 1.14d mac: 0016681b
-int32_t __stdcall DRLG_OrthToIsoCoordsDiv160(int32_t nX, int32_t nY, int32_t * pX, int32_t * pY) {
-    *pX = nY * 2 + nX;
-    *pY = nY * 2 - nX;
-    int nIsoX = *pX;
-    if (nIsoX < 0) {
-      *pX = nIsoX / 0xa0 - 1;
+void __stdcall DRLG_OrthToIsoCoordsDiv160(int32_t nX, int32_t nY, int32_t * pX, int32_t * pY) {
+    *pX = 2 * nY + nX;
+    *pY = 2 * nY - nX;
+    if (*pX < 0) {
+      *pX = *pX / 160 - 1;
     } else {
-      *pX = nIsoX / 0xa0;
+      *pX /= 160;
     }
 
-    nIsoX = *pY;
-    int nSignBit = nIsoX >> 0x1f;
-    int nTmp = nIsoX / 0xa0 + nSignBit;
-    if (nIsoX < 0) {
-      *pY = nTmp - 1 - nSignBit;
-      return nIsoX * 0x66666667;
+    if (*pY < 0) {
+      *pY = *pY / 160 - 1;
+    } else {
+      *pY /= 160;
     }
-
-    nTmp -= nSignBit;
-    *pY = nTmp;
-    return nTmp;
 }
 
 void __stdcall SizeMiniMapToScreen(int32_t nWidth, int32_t nHeight, int32_t * pX, int32_t * pY) {
