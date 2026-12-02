@@ -95,7 +95,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5681, "D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5681, 6, "ppnn", "D2TileLibraryEntryStrc|D2RoomExStrc"),
     D2LUA_OV(5682, "D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5682, 6, "vpnnpnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
     D2LUA_OV(5683, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5683, 6, "vpnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
-    D2LUA_OV(5684, "D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5684, 6, "vppnn", "int|D2RoomExStrc"),
+    D2LUA_OV(5684, "D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5684, 6, "vppnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
     D2LUA_OV(5685, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5685, 6, "pppnnnpn", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
     D2LUA_OV(5686, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FillTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5686, 6, "vppnnnp", "D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
     D2LUA_OV(5687, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateFloorTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5687, 6, "pppnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),

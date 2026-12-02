@@ -33,11 +33,13 @@ namespace D2Game::GAME::Arena { constexpr auto d2lua_ov_7382 = &ARENA_IsArenaMod
 namespace D2Game::GAME::Arena { constexpr auto d2lua_ov_7383 = &ARENA_GetTemplate; }
 namespace D2Game::GAME::Arena { constexpr auto d2lua_ov_7384 = &ARENA_IsFlag0x200Set; }
 
+D2LUA_OV_CHECK("D2Game.GAME.Arena.ARENA_TestFlag", ::D2Game::GAME::Arena::d2lua_ov_7357, "bpn");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.AllocArenaControl", ::D2Game::GAME::Arena::d2lua_ov_7358, "vpnnn");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.FreeArenaControl", ::D2Game::GAME::Arena::d2lua_ov_7359, "vp");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.AllocPlayerArena", ::D2Game::GAME::Arena::d2lua_ov_7360, "vpw");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.FreePlayerArena", ::D2Game::GAME::Arena::d2lua_ov_7361, "vpw");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.GetTownLevelFromArenaCtrl", ::D2Game::GAME::Arena::d2lua_ov_7362, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Arena.ARENA_ApplyScoreModifier", ::D2Game::GAME::Arena::d2lua_ov_7364, "vpwwnn");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.SERVER_ARENA_KillHandler", ::D2Game::GAME::Arena::d2lua_ov_7365, "vpww");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.ARENA_ClearScoreDirty", ::D2Game::GAME::Arena::d2lua_ov_7366, "vpw");
 D2LUA_OV_CHECK("D2Game.GAME.Arena.ARENA_ClearUpdateFlag", ::D2Game::GAME::Arena::d2lua_ov_7367, "vp");
@@ -60,14 +62,14 @@ D2LUA_OV_CHECK("D2Game.GAME.Arena.ARENA_GetTemplate", ::D2Game::GAME::Arena::d2l
 D2LUA_OV_CHECK("D2Game.GAME.Arena.ARENA_IsFlag0x200Set", ::D2Game::GAME::Arena::d2lua_ov_7384, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV_REFUSED(7357, "D2Game.GAME.Arena.ARENA_TestFlag", D2LuaOv::EntryOfBytes(&::D2Game::GAME::Arena::d2lua_ov_7357, sizeof(::D2Game::GAME::Arena::d2lua_ov_7357), std::is_member_function_pointer<decltype(::D2Game::GAME::Arena::d2lua_ov_7357)>::value), 2, "bpn", 3),
+    D2LUA_OV(7357, "D2Game.GAME.Arena.ARENA_TestFlag", ::D2Game::GAME::Arena::d2lua_ov_7357, 2, "bpn", "SGAMEDATA"),
     D2LUA_OV(7358, "D2Game.GAME.Arena.AllocArenaControl", ::D2Game::GAME::Arena::d2lua_ov_7358, 2, "vpnnn", "SGAMEDATA"),
     D2LUA_OV(7359, "D2Game.GAME.Arena.FreeArenaControl", ::D2Game::GAME::Arena::d2lua_ov_7359, 2, "vp", "SGAMEDATA"),
     D2LUA_OV(7360, "D2Game.GAME.Arena.AllocPlayerArena", ::D2Game::GAME::Arena::d2lua_ov_7360, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7361, "D2Game.GAME.Arena.FreePlayerArena", ::D2Game::GAME::Arena::d2lua_ov_7361, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7362, "D2Game.GAME.Arena.GetTownLevelFromArenaCtrl", ::D2Game::GAME::Arena::d2lua_ov_7362, 2, "np", "SGAMEDATA"),
     D2LUA_OV_REFUSED(7363, "D2Game.GAME.Arena.ARENA_GetArenaTxtRecord", D2LuaOv::EntryOfBytes(&::D2Game::GAME::Arena::d2lua_ov_7363, sizeof(::D2Game::GAME::Arena::d2lua_ov_7363), std::is_member_function_pointer<decltype(::D2Game::GAME::Arena::d2lua_ov_7363)>::value), 2, "np", 3),
-    D2LUA_OV_REFUSED(7364, "D2Game.GAME.Arena.ARENA_ApplyScoreModifier", D2LuaOv::EntryOfBytes(&::D2Game::GAME::Arena::d2lua_ov_7364, sizeof(::D2Game::GAME::Arena::d2lua_ov_7364), std::is_member_function_pointer<decltype(::D2Game::GAME::Arena::d2lua_ov_7364)>::value), 2, "vpwwnn", 3),
+    D2LUA_OV(7364, "D2Game.GAME.Arena.ARENA_ApplyScoreModifier", ::D2Game::GAME::Arena::d2lua_ov_7364, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7365, "D2Game.GAME.Arena.SERVER_ARENA_KillHandler", ::D2Game::GAME::Arena::d2lua_ov_7365, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7366, "D2Game.GAME.Arena.ARENA_ClearScoreDirty", ::D2Game::GAME::Arena::d2lua_ov_7366, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7367, "D2Game.GAME.Arena.ARENA_ClearUpdateFlag", ::D2Game::GAME::Arena::d2lua_ov_7367, 2, "vp", "SGAMEDATA"),
