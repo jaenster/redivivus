@@ -442,6 +442,18 @@ target_include_directories(d2_smem_test PRIVATE ${D2_MODERN_INCLUDE_DIRS})
 target_compile_options(d2_smem_test PRIVATE
     "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
 
+# d2_fogmem_test  Fog's pool allocator (Source/Fog/Memory.cpp) on the kernel: a malloc'd block
+#                 whose slot quotient above a pool region does not fit 32 bits stays a tracked
+#                 block through ReAlloc and Free.
+add_executable(d2_fogmem_test EXCLUDE_FROM_ALL
+    "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/FogMemoryTest.cpp"
+    "${CMAKE_SOURCE_DIR}/Source/Fog/Memory.cpp"
+    $<TARGET_OBJECTS:d2_win32posix_kernel>)
+d2_win32posix_setup(d2_fogmem_test)
+target_include_directories(d2_fogmem_test PRIVATE ${D2_MODERN_INCLUDE_DIRS})
+target_compile_options(d2_fogmem_test PRIVATE
+    "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
+
 # d2_scomp_test  Storm's codecs (Source/Storm/Source/SComp.cpp) with zlib and PKWARE: an MPQ
 #                sector compressed by the reference zlib (method 0x02) through SCompDecompress,
 #                and round trips through SCompCompress, on a 64-bit target.
