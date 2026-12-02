@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1400 records, arm64: 1368 records; none on any other target.
+// i686: 1403 records, arm64: 1371 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -253,6 +253,7 @@ static const char kPart0[] =
     "struct D2BoundingBoxStrc;\n"
     "struct D2CDKeyHashStrc;\n"
     "struct D2CUnitEventStrc;\n"
+    "struct D2CalcValueStackStrc;\n"
     "struct D2CelCacheBlockStrc;\n"
     "struct D2CelDataHashEntryStrc;\n"
     "struct D2CelDataHashTableStrc;\n"
@@ -1840,6 +1841,13 @@ static const char kPart1[] =
     "int32_t nUnused20;\n"
     "int32_t nUnused24;\n"
     "};\n"
+    "struct D2AiBloodLordScanStrc {\n"
+    "struct D2UnitStrc *pNearestBloodLord;\n"
+    "struct D2UnitStrc *pWoundedBloodLord;\n"
+    "int32_t nMaxDistance;\n"
+    "int32_t nNearestDist;\n"
+    "int32_t nWoundedDist;\n"
+    "};\n"
     "struct D2AiClassCountScanStrc {\n"
     "int32_t nClassId;\n"
     "int32_t nMaxScanRadius;\n"
@@ -2619,6 +2627,10 @@ static const char kPart1[] =
     "void *pfnCallback;\n"
     "struct D2CUnitEventStrc *pNext;\n"
     "struct D2CUnitEventStrc *pPrev;\n"
+    "};\n"
+    "struct D2CalcValueStackStrc {\n"
+    "int aValues[64];\n"
+    "int nCount;\n"
     "};\n"
     "struct D2CelDecodeStateStrc {\n"
     "uint8_t nFlags;\n"
@@ -8533,6 +8545,13 @@ static const char kPart4[] =
     "struct __attribute__((packed)) D2GSPacketSrv0x5C {\n"
     "uint8_t nPacketId;\n"
     "uint32_t dwPlayerGUID;\n"
+    "};\n"
+    "struct D2GSPacketSrv0x5D {\n"
+    "uint8_t nPacketId;\n"
+    "uint8_t nQuestId;\n"
+    "uint8_t nAlertFlags;\n"
+    "uint8_t nFilterStatus;\n"
+    "uint16_t nExtra;\n"
     "};\n"
     "struct D2GSPacketSrv0x5E {\n"
     "uint8_t nPacketId;\n"
@@ -30848,7 +30867,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1400;
+static const int kRecords = 1403;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -31097,6 +31116,7 @@ static const char kPart0[] =
     "struct D2BoundingBoxStrc;\n"
     "struct D2CDKeyHashStrc;\n"
     "struct D2CUnitEventStrc;\n"
+    "struct D2CalcValueStackStrc;\n"
     "struct D2CelCacheBlockStrc;\n"
     "struct D2CelDataHashEntryStrc;\n"
     "struct D2CelDataHashTableStrc;\n"
@@ -32648,6 +32668,13 @@ static const char kPart1[] =
     "int32_t nUnused20;\n"
     "int32_t nUnused24;\n"
     "};\n"
+    "struct D2AiBloodLordScanStrc {\n"
+    "struct D2UnitStrc *pNearestBloodLord;\n"
+    "struct D2UnitStrc *pWoundedBloodLord;\n"
+    "int32_t nMaxDistance;\n"
+    "int32_t nNearestDist;\n"
+    "int32_t nWoundedDist;\n"
+    "};\n"
     "struct D2AiClassCountScanStrc {\n"
     "int32_t nClassId;\n"
     "int32_t nMaxScanRadius;\n"
@@ -33432,6 +33459,10 @@ static const char kPart1[] =
     "void *pfnCallback;\n"
     "struct D2CUnitEventStrc *pNext;\n"
     "struct D2CUnitEventStrc *pPrev;\n"
+    "};\n"
+    "struct D2CalcValueStackStrc {\n"
+    "int aValues[64];\n"
+    "int nCount;\n"
     "};\n"
     "struct D2CelDecodeStateStrc {\n"
     "uint8_t nFlags;\n"
@@ -39302,6 +39333,13 @@ static const char kPart4[] =
     "struct __attribute__((packed)) D2GSPacketSrv0x5C {\n"
     "uint8_t nPacketId;\n"
     "uint32_t dwPlayerGUID;\n"
+    "};\n"
+    "struct D2GSPacketSrv0x5D {\n"
+    "uint8_t nPacketId;\n"
+    "uint8_t nQuestId;\n"
+    "uint8_t nAlertFlags;\n"
+    "uint8_t nFilterStatus;\n"
+    "uint16_t nExtra;\n"
     "};\n"
     "struct D2GSPacketSrv0x5E {\n"
     "uint8_t nPacketId;\n"
@@ -61227,7 +61265,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1371;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

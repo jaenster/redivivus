@@ -443,6 +443,7 @@ C	D2BooksTxt	0	struct
 C	D2BoundingBoxStrc	0	struct
 C	D2CDKeyHashStrc	0	struct
 C	D2CUnitEventStrc	0	struct
+C	D2CalcValueStackStrc	0	struct
 C	D2CelCacheBlockStrc	0	struct
 C	D2CelDataHashEntryStrc	0	struct
 C	D2CelDataHashTableStrc	0	struct
@@ -1735,7 +1736,7 @@ V	CreateItemIronGolemItem_Slotm10	fb9e3ef0425e6b90	ok
 V	D2Act5SpecialPresetStrc	180fe1b83c70082a	ok
 V	D2AdjacentUnitCheckArgStrc	47084bfd4d7d2c6b	ok
 V	D2AiAllyHealScanStrc	21c1e39de50a3a0d	ok
-V	D2AiBloodLordScanStrc	c3907089de24c49e	ok
+V	D2AiBloodLordScanStrc	3893f48c3314976e	ok
 V	D2AiClassCountScanStrc	5ba878a9960f285b	ok
 V	D2AiCmdArgumentsStrc	4937fcf0c35b0b3b	ok
 V	D2AiCorpseScanStrc	df57fb05bc6bbe96	ok
@@ -1819,6 +1820,7 @@ V	D2BooksTxt	8cf4e74d67e186a2	ok
 V	D2BoundingBoxStrc	1ea09433f1c93fc8	ok
 V	D2CDKeyHashStrc	4932cc79dfce0ef7	ok
 V	D2CUnitEventStrc	58e25d19375cd89c	ok
+V	D2CalcValueStackStrc	650f26bacc1600db	ok
 V	D2CelCacheBlockStrc	b8d401f1038e37e5	ok
 V	D2CelDataHashEntryStrc	408d47d3412634d4	ok
 V	D2CelDataHashTableStrc	366a3b75a66e7121	ok
@@ -2161,7 +2163,7 @@ V	D2GSPacketSrv0x57	3abe95c372eb330f	ok
 V	D2GSPacketSrv0x58	5c53d4e6fb8ac162	ok
 V	D2GSPacketSrv0x5B	303ab24c76244fb5	ok
 V	D2GSPacketSrv0x5C	13c2b61ff9d0831e	ok
-V	D2GSPacketSrv0x5D	3ac1073897ea792f	ok
+V	D2GSPacketSrv0x5D	3711b60a6d32220e	ok
 V	D2GSPacketSrv0x5E	5ad78fab2388097f	ok
 V	D2GSPacketSrv0x5F	68f2adeb7e5f58aa	ok
 V	D2GSPacketSrv0x60	9643a58ba2c279dc	ok
