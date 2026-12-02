@@ -367,7 +367,7 @@ int32_t __fastcall GetCollisionDistanceFromXY(D2UnitStrc * pUnit, int32_t nTarge
 }
 
 // 1.14d mac: 001a53d2
-int32_t __fastcall MONSTERAI_GetDistanceToCoords(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+uint32_t __fastcall MONSTERAI_GetDistanceToCoords(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     int nAbsDiffY;
     int nDiffX;
     D2DynamicPathStrc* pDynamicPath;

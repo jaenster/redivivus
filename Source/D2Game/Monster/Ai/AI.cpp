@@ -2048,7 +2048,8 @@ void __fastcall AITHINK_Fn1_Vulture(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
         } else if (nMinDistance > 36) {
           nMinDistance = 36;
         }
-        while (MONSTERAI_GetDistanceToCoords(pUnit, nMoveX, nMoveY) < nMinDistance) {
+        int32_t nDistance = MONSTERAI_GetDistanceToCoords(pUnit, nMoveX, nMoveY);
+        while (nDistance < nMinDistance) {
           if (nMoveX < nPosX) {
             --nMoveX;
           } else if (nMoveX > nPosX) {
@@ -2063,6 +2064,7 @@ void __fastcall AITHINK_Fn1_Vulture(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
             ++nMoveX;
             ++nMoveY;
           }
+          nDistance = MONSTERAI_GetDistanceToCoords(pUnit, nMoveX, nMoveY);
         }
         pAiGeneral->nArgs[1] = nMoveX;
         pAiGeneral->nArgs[2] = nMoveY;
@@ -2290,7 +2292,7 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
       int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anFormationPos[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][0];
       int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anFormationPos[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][1];
-      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
+      if (MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
         if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
           WalkRandomOffset(pGame, pUnit, 4);
           return;
@@ -2349,7 +2351,7 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
       int32_t nX = anCirclePos[pAiGeneral->nArgs[2] - 1][0] + D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
       int32_t nY = anCirclePos[pAiGeneral->nArgs[2] - 1][1] + D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
+      if (MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
         if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
           WalkRandomOffset(pGame, pUnit, 4);
           return;

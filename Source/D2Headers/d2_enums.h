@@ -3836,7 +3836,7 @@ using eD2MonsterAnimMode_ns::Death;
 using eD2MonsterAnimMode_ns::Walk;
 using eD2MonsterAnimMode_ns::Knockback;
 
-typedef uint32_t eD2MonsterClassId;
+typedef int32_t eD2MonsterClassId;
 namespace eD2MonsterClassId_ns {
 constexpr eD2MonsterClassId MonsterUnitSkeleton1 = 0;
 constexpr eD2MonsterClassId MonsterUnitReturned1 = 1;
