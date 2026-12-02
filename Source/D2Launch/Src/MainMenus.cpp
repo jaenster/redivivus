@@ -5805,108 +5805,90 @@ void Unreferenced_00431040() {
 // Registers: nReserved (ECX) is 0 at the only call site and not read.
 // 1.14d mac: 002c96e5
 int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
-    uint16_t* bCopied1;
-    int i;
-    ::D2WinTextBox* pTargetBox;
-    uint32_t nRemaining;
-    uint16_t awLineBuf[1024];
-    uint16_t awCol2[256];
-    uint16_t awCol1[256];
-    int32_t nLine;
     uint32_t nCharCount = 0;
-    uint16_t* pwCursor = MAINMENU_LoadCreditsFile(&nCharCount);
-    uint16_t* pwTextBuf = pwCursor;
-    for (i = 0; i < (int)_countof(awLineBuf); i++) {
-      awLineBuf[i] = L'\0';
+    uint16_t* pwText = MAINMENU_LoadCreditsFile(&nCharCount);
+    uint16_t awLine[1024];
+    for (int i = 0; i < (int)_countof(awLine); i++) {
+      awLine[i] = L'\0';
     }
-
-    if (!pwCursor) {
+    if (!pwText) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
       exit(-1);
     }
 
-    i = 0x32;
-    do {
+    for (int i = 0; i < 50; i++) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsLineTextBox, "");
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairLeftTextBox, "");
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairRightTextBox, "");
-      i--;
-      nRemaining = nCharCount;
-    } while (i);
+    }
 
-    do {
-      if (!nRemaining) {
-        MAINMENU_AppendCreditsEnd();
-        D2_FREE_AT(pwTextBuf, ".\\Src\\MainMenus.cpp", 0x146f);
-        return 1;
-      }
+    uint32_t nRemaining = nCharCount;
+    uint16_t* pwCursor = pwText;
+    while (nRemaining) {
       if (*pwCursor == L'*') {
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairLeftTextBox, "");
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairRightTextBox, "");
-        bCopied1 = D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLineBuf, pwCursor + 1);
-        if (bCopied1) {
-          D2Win::Src::D2WinTextBox::SetText(gpMainMenuCreditsLineTextBox, awLineBuf, 1, false, 0);
+        ++pwCursor;
+        if (D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+          D2Win::Src::D2WinTextBox::SetText(gpMainMenuCreditsLineTextBox, awLine, 1, false, 0);
         } else {
           nRemaining = 0;
         }
-
-        nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLineBuf);
-        nRemaining -= nLine + 2;
-        pwCursor = pwCursor + 1 + nLine + 2;
+        int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+        nRemaining -= nSkip;
+        pwCursor += nSkip;
       } else {
         do {
           if (!nRemaining) {
             break;
           }
 
-          for (i = 0; i < (int)_countof(awCol1); i++) {
-            awCol1[i] = L'\0';
+          uint16_t awLeft[256];
+          uint16_t awRight[256];
+          for (int i = 0; i < (int)_countof(awLeft); i++) {
+            awLeft[i] = L'\0';
           }
-
-          bCopied1 = awCol2;
-          for (i = 0x80; i; i--) {
-            bCopied1[0] = L'\0';
-            bCopied1[1] = L'\0';
-            bCopied1 += 2;
+          for (int i = 0; i < (int)_countof(awRight); i++) {
+            awRight[i] = L'\0';
           }
-
-          awCol1[0] = L'\0';
-          awCol2[0] = L'\0';
-          if ((uint16_t)*pwCursor < 0x80 && (i = isalpha((int)(char)*pwCursor) , i != 0) && (bCopied1 = D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLineBuf, pwCursor) , bCopied1 != 0)) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(awCol1, awLineBuf);
-            nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLineBuf);
-            nRemaining -= nLine + 2;
-            pwCursor += nLine + 2;
-            if (nRemaining && *pwCursor != L'*') {
-              bCopied1 = D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLineBuf, pwCursor);
-              if (!bCopied1) {
-                nRemaining = 0;
-              } else {
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(awCol2, awLineBuf);
-                nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLineBuf);
-                nRemaining -= nLine + 2;
-                pwCursor += nLine + 2;
-              }
-            }
+          awLeft[0] = L'\0';
+          awRight[0] = L'\0';
+          if (*pwCursor < 0x80 && isalpha((char)*pwCursor) && D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLeft, awLine);
+            int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+            nRemaining -= nSkip;
+            pwCursor += nSkip;
           } else {
             nRemaining = 0;
           }
-          if (awCol1[0] == L'\0' || awCol2[0] == L'\0') {
-            bCopied1 = awCol1;
-            pTargetBox = gpMainMenuCreditsLineTextBox;
-          } else {
-            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsPairLeftTextBox, awCol1);
-            bCopied1 = awCol2;
-            pTargetBox = gpMainMenuCreditsPairRightTextBox;
+
+          if (nRemaining && *pwCursor != L'*') {
+            if (D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(awRight, awLine);
+              int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+              nRemaining -= nSkip;
+              pwCursor += nSkip;
+            } else {
+              nRemaining = 0;
+            }
           }
 
-          D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTargetBox, bCopied1);
+          if (awLeft[0] && awRight[0]) {
+            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsPairLeftTextBox, awLeft);
+            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsPairRightTextBox, awRight);
+          } else {
+            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsLineTextBox, awLeft);
+          }
           D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsLineTextBox, "");
         } while (*pwCursor != L'*');
       }
 
       MAINMENU_SyncCreditsColumns();
-    } while (true);
+    }
+
+    MAINMENU_AppendCreditsEnd();
+    D2_FREE_AT(pwText, ".\\Src\\MainMenus.cpp", 0x146f);
+    return 1;
 }
 
 // 1.14d mac: 002c16a6
