@@ -3257,33 +3257,33 @@ void __fastcall AITHINK_Fn1_SpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pU
     PlanNextAiMove(pGameLocal, pUnit, (int)pMonStats->aip[1][nDifficulty]);
 }
 
-// Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId into pAiGeneral->nFunctionId. Returns 1 on success.
+// Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nGenericSpawnerSpecific). Always returns true.
 // 1.14d mac: 002a3c73
-uint8_t __fastcall AI_GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral) {
+bool __fastcall AI_GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pClassId) {
     int nFallbackClassId;
     D2MonsterRegionFieldStrc* pMonData;
-    pAiGeneral->nFunctionId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1c5 ? -1 : 0x1c5;
+    *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1c5 ? -1 : 0x1c5;
     eD2LevelId eLevel = GetMonsterArea(pUnit);
     D2MonsterRegionStrc* pMonsterRegion = MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevel);
     uint32_t nRandMonIdx = (uint32_t)pMonsterRegion->nCounter;
     nRandMonIdx = D2_SeedRollLimited(&pUnit->sSeed, (int)nRandMonIdx);
 
-    int nClassId = (int)(short int)pMonsterRegion->pMonData[nRandMonIdx].nClassId;
+    int nClassId = pMonsterRegion->pMonData[nRandMonIdx].nClassId;
     D2MonStatsTxt* pMonStatsTxt;
     if ((pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[5]) {
-      pAiGeneral->nFunctionId = nClassId;
-      return '\x01';
+      *pClassId = nClassId;
+      return true;
     }
 
     nClassId = 0;
     if (pMonsterRegion->nCounter) {
       pMonData = pMonsterRegion->pMonData;
       do {
-        nFallbackClassId = (int)(short int)pMonData->nClassId;
+        nFallbackClassId = pMonData->nClassId;
         D2MonStatsTxt* pMonStatsTxt2;
         if ((pMonStatsTxt2 = nFallbackClassId >= 0 && nFallbackClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nFallbackClassId : nullptr) && pMonStatsTxt2->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[5]) {
-          pAiGeneral->nFunctionId = nFallbackClassId;
-          return '\x01';
+          *pClassId = nFallbackClassId;
+          return true;
         }
 
         nClassId++;
@@ -3291,8 +3291,8 @@ uint8_t __fastcall AI_GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitS
       } while (nClassId < (int)(uint32_t)pMonsterRegion->nCounter);
     }
 
-    pAiGeneral->nFunctionId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1f0 ? -1 : 0x1f0;
-    return '\x01';
+    *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1f0 ? -1 : 0x1f0;
+    return true;
 }
 
 // 1.14d mac: 002a3dcc
@@ -3310,10 +3310,10 @@ void __fastcall AI_Fn1_GenericSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (pTarget) {
-      uint8_t uVar1;
+      bool bFound;
       if (pAiGeneral->nGenericSpawnerSpecific == -1) {
-        uVar1 = AI_GetRandomMonsterClassForLevel(pGame, pUnit, (D2AiGeneralStrc*)&pAiGeneral->nGenericSpawnerSpecific);
-        if (uVar1 == '\0') {
+        bFound = AI_GetRandomMonsterClassForLevel(pGame, pUnit, &pAiGeneral->nGenericSpawnerSpecific);
+        if (!bFound) {
           if (pUnit) {
             pUnit->eUnitFlags |= UNITFLAG_NOTC;
           }

@@ -3954,7 +3954,7 @@ BOOL __fastcall OBJOP_OpenBossChestSpawnUniques(D2ObjectOperateFnArg * pOperatio
       pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pOperation->sArg.pGame->pMonsterRegion, eLevel);
       int nMonCount = pMonsterRegion->nCounter;
       for (int nMonIdx = 0; nMonIdx < nMonCount; nMonIdx++) {
-        int nClassId = (short int)pMonsterRegion->pMonData[nMonIdx].nClassId;
+        int nClassId = pMonsterRegion->pMonData[nMonIdx].nClassId;
         if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 2)) {
           Monsters::SpawnUniquePack(pOperation->sArg.pGame, D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), 0, nClassId, 1, 0, 0, 1);
           break;
