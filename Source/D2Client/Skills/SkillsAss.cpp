@@ -26,8 +26,8 @@
 
 namespace D2Client::SKILLS::SkillsAss {
 
-// 1.14d mac: 00085ae9
-BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+// Skills_CltStFunc_CheckTargetLivingAndOutOfTown as Skills_CltDoFunc_Ass_Melee_TargetValidate expands it (the Mac calls it there).
+static inline BOOL Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pUnit_00) {
       return 0;
@@ -50,27 +50,14 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUni
     return 0;
 }
 
+// 1.14d mac: 00085ae9
+BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    return Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl);
+}
+
 // 1.14d mac: 00085b50
 BOOL __fastcall Skills_CltDoFunc_Ass_Melee_TargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (!pUnit_00) {
-      return 0;
-    }
-
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bIsInTown) {
-      return 0;
-    }
-
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
-    bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!(!bIsInTown && pUnit_00->eUnitType <= UNIT_MONSTER)) {
-      return 0;
-    }
-
-    uint32_t bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
-    if (!bCanInteract) {
+    if (!Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl)) {
       return 0;
     }
     if (pUnit) {

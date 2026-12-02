@@ -124,7 +124,7 @@ D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateAndApplyDamage", ::D2Game::
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetPassiveWeaponBlock", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11292, "nw");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckDefenseEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11293, "nnww");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckBlockAndEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11294, "npwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11295, "vpwnnnpnnpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11295, "npwnnnpnnpn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AddSkillBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11296, "vwnnp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SKILL_CalculateDamageForEvent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11297, "vpwwnnp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.EXPERIENCE_ApplyLevelDiffPenaulty", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11298, "nnnn");
@@ -195,7 +195,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11292, "D2Game.UNIT.SUnitDmg.DAMAGE_GetPassiveWeaponBlock", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11292, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(11293, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckDefenseEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11293, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(11294, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckBlockAndEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11294, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11295, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11295, 2, "vpwnnnpnnpn", "SGAMEDATA|D2UnitStrc|D2DamageStrc|pfnAoEDamageFilter"),
+    D2LUA_OV(11295, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11295, 2, "npwnnnpnnpn", "SGAMEDATA|D2UnitStrc|D2DamageStrc|pfnAoEDamageFilter"),
     D2LUA_OV(11296, "D2Game.UNIT.SUnitDmg.DAMAGE_AddSkillBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11296, 2, "vwnnp", "D2UnitStrc|D2DamageStrc"),
     D2LUA_OV(11297, "D2Game.UNIT.SUnitDmg.SKILL_CalculateDamageForEvent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11297, 2, "vpwwnnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
     D2LUA_OV(11298, "D2Game.UNIT.SUnitDmg.EXPERIENCE_ApplyLevelDiffPenaulty", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11298, 2, "nnnn", ""),

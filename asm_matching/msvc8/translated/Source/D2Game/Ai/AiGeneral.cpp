@@ -66,17 +66,17 @@ void __fastcall SetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber, int32_t
     switch (nArgNumber) {
       case 1:
         {
-          pAiGeneral->dwArg0 = nValue;
+          pAiGeneral->nArgs[0] = nValue;
           break;
         }
       case 2:
         {
-          pAiGeneral->dwArg1 = nValue;
+          pAiGeneral->nArgs[1] = nValue;
           return;
         }
       case 3:
         {
-          pAiGeneral->dwArg2 = nValue;
+          pAiGeneral->nArgs[2] = nValue;
           return;
         }
     }
@@ -96,15 +96,15 @@ int __fastcall GetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber) {
     switch (nArgNumber) {
       case 1:
         {
-          return pAiGeneral->dwArg0;
+          return pAiGeneral->nArgs[0];
         }
       case 2:
         {
-          return pAiGeneral->dwArg1;
+          return pAiGeneral->nArgs[1];
         }
       case 3:
         {
-          return pAiGeneral->dwArg2;
+          return pAiGeneral->nArgs[2];
         }
     }
 
@@ -254,6 +254,41 @@ D2MonsterAiCmdStrc * __fastcall GetAiCmd(D2UnitStrc * pUnit) {
     return pAiGeneral->pCmdCurrent;
 }
 
+// AI_SetCurrentAiCommand as its callers in this file expand it (the Mac build calls it there).
+static inline void AI_SetCurrentAiCommandInline(D2UnitStrc * pUnit, int32_t nStepDelta, D2MonsterAiCmdStrc * pAiCmd) {
+    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+      return;
+    }
+
+    D2AiGeneralStrc* pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (!pAiGeneral) {
+      return;
+    }
+    if (!pAiCmd) {
+      int nStep;
+      pAiCmd = pAiGeneral->pCmdCurrent;
+      if (!pAiCmd) {
+        return;
+      }
+      if (nStepDelta < 0) {
+        nStep = -nStepDelta;
+        do {
+          nStep--;
+          pAiCmd = pAiCmd->pPrev;
+        } while (nStep);
+
+        pAiGeneral->pCmdCurrent = pAiCmd;
+        return;
+      }
+
+      for (; nStepDelta; nStepDelta--) {
+        pAiCmd = pAiCmd->pNext;
+      }
+    }
+
+    pAiGeneral->pCmdCurrent = pAiCmd;
+}
+
 // 1.14d mac: 001a187d
 void __fastcall AI_SetCurrentAiCommand(D2UnitStrc * pUnit, int32_t nStepDelta, D2MonsterAiCmdStrc * pAiCmd) {
     if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
@@ -324,29 +359,20 @@ D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdArg
 }
 
 // 1.14d mac: 001a1a32
-void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pmonster, D2AiCmdArgumentsStrc * pArgs) {
-    D2MonsterAiCmdStrc* pNewCmd = CreateAiCmdStrc(pGame, pmonster);
+void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pMonster, D2MonsterAiCmdStrc * pArgs) {
+    D2MonsterAiCmdStrc* pNewCmd = CreateAiCmdStrc(pGame, pMonster);
     pNewCmd->nCmdArg[0] = pArgs->nCmdArg[0];
     pNewCmd->nCmdArg[1] = pArgs->nCmdArg[1];
     pNewCmd->nCmdArg[2] = pArgs->nCmdArg[2];
     pNewCmd->nCmdArg[3] = pArgs->nCmdArg[3];
     pNewCmd->nCmdArg[4] = pArgs->nCmdArg[4];
-    if (!(pmonster && pmonster->eUnitType == UNIT_MONSTER && pmonster->pUnitData.pUnitDataMonster)) {
-      return;
-    }
-
-    D2AiGeneralStrc* pAiGeneral = pmonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!pAiGeneral) {
-      return;
-    }
-
-    pAiGeneral->pCmdCurrent = pNewCmd;
+    AI_SetCurrentAiCommandInline(pMonster, 0, pNewCmd);
 }
 
 // 1.14d mac: 001a1a86
 D2MonsterAiCmdStrc * __fastcall AI_CreateCmdIfNotExists(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nId, int32_t nId2) {
     if (!FindMonsterAiCmd(pUnit, nId, nId2)) {
-      D2AiCmdArgumentsStrc aiCmdArgs;
+      D2MonsterAiCmdStrc aiCmdArgs;
       aiCmdArgs.nCmdArg[0] = nId;
       aiCmdArgs.nCmdArg[1] = 0;
       aiCmdArgs.nCmdArg[2] = 0;
@@ -414,9 +440,8 @@ static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// Returns the owner unit for a monster. Walks pMonsterData->pAiGeneralOrClientFlags.pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
-// 1.14d mac: 001a19ec D2Game::Ai::AiGeneral::GetOwnerUnit
-D2UnitStrc * __fastcall GetOwnerUnit(D2UnitStrc * pUnit) {
+// GetOwnerUnit as its callers in this file expand it (the Mac build calls it there).
+static inline D2UnitStrc * GetOwnerUnitInline(D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
@@ -431,6 +456,12 @@ D2UnitStrc * __fastcall GetOwnerUnit(D2UnitStrc * pUnit) {
     }
 
     return UNIT::SUnit::FindUnitFromTable(pAiGeneral->pGame, pAiGeneral->eOwnerTypeEx, pAiGeneral->nOwnerGUIDEx);
+}
+
+// Returns the owner unit for a monster. Walks pMonsterData->pAiGeneralOrClientFlags.pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
+// 1.14d mac: 001a19ec D2Game::Ai::AiGeneral::GetOwnerUnit
+D2UnitStrc * __fastcall GetOwnerUnit(D2UnitStrc * pUnit) {
+    return GetOwnerUnitInline(pUnit);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -478,16 +509,7 @@ void __fastcall AddMinionToList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
 void __fastcall FreeAiOfMinions(D2UnitStrc * pUnit) {
     D2AiGeneralStrc* pOtherMonster;
     D2MonsterDataMinionList** ppNextNode;
-    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
-      return;
-    }
-
-    D2AiGeneralStrc* pMonster = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!(pMonster && pMonster->pGame)) {
-      return;
-    }
-
-    D2UnitStrc* pMinionUnit = UNIT::SUnit::FindUnitFromTable(pMonster->pGame, pMonster->eOwnerTypeEx, pMonster->nOwnerGUIDEx);
+    D2UnitStrc* pMinionUnit = GetOwnerUnitInline(pUnit);
     if ((pMinionUnit ? pMinionUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
@@ -536,16 +558,7 @@ void __fastcall FreeAiOfMinionsLessSafe(D2UnitStrc * pUnit) {
     D2AiGeneralStrc* pMinionAiGeneral;
     D2AiGeneralStrc* pAiOwner;
     D2MonsterDataMinionList* pNext = 0;
-    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
-      return;
-    }
-
-    D2AiGeneralStrc* pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!(pAiGeneral && pAiGeneral->pGame)) {
-      return;
-    }
-
-    D2UnitStrc* pOwner = UNIT::SUnit::FindUnitFromTable(pAiGeneral->pGame, pAiGeneral->eOwnerTypeEx, pAiGeneral->nOwnerGUIDEx);
+    D2UnitStrc* pOwner = GetOwnerUnitInline(pUnit);
     if (!(pOwner && pOwner == pUnit && pOwner->eUnitType == UNIT_MONSTER)) {
       return;
     }
@@ -599,16 +612,7 @@ void __fastcall CallForEachMinion(D2UnitStrc * pUnit, void * pContext, void * pA
       exit(-1);
     }
 
-    if (!(GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
-      return;
-    }
-
-    D2AiGeneralStrc* pAi = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!(pAi && pAi->pGame)) {
-      return;
-    }
-
-    D2UnitStrc* pOwnerUnit = UNIT::SUnit::FindUnitFromTable(pAi->pGame, pAi->eOwnerTypeEx, pAi->nOwnerGUIDEx);
+    D2UnitStrc* pOwnerUnit = GetOwnerUnitInline(pUnit);
     if (GetTypeInline(pOwnerUnit) != UNIT_MONSTER) {
       return;
     }
@@ -743,17 +747,8 @@ int32_t __fastcall MONSTER_GetUnitData_AiGeneral_Offset0x3C(D2UnitStrc * pUnit) 
 
 // Propagates an AI command (from pAiArguments) to every minion in pOwner's owner's pMinionList. For each resolved minion, allocates a D2MonsterAiCmdStrc via CreateAiCmdStrc, copies the 5 command args from pAiArguments, and sets the minion's pCmdCurrent to the new node. Effectively issues a coordinated AI command to all minions of the owner chain.
 // 1.14d mac: 001a192b
-void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2AiCmdArgumentsStrc * pAiArguments) {
-    if (GetTypeInline(pOwner) != UNIT_MONSTER || !pOwner->pUnitData.pUnitDataMonster) {
-      return;
-    }
-
-    D2AiGeneralStrc* pAi = pOwner->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!pAi || !pAi->pGame) {
-      return;
-    }
-
-    D2UnitStrc* pOwnerUnit = UNIT::SUnit::FindUnitFromTable(pAi->pGame, pAi->eOwnerTypeEx, pAi->nOwnerGUIDEx);
+void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2MonsterAiCmdStrc * pAiArguments) {
+    D2UnitStrc* pOwnerUnit = GetOwnerUnitInline(pOwner);
     if (GetTypeInline(pOwnerUnit) != UNIT_MONSTER) {
       return;
     }
@@ -769,12 +764,7 @@ void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2AiCmdAr
         D2MonsterAiCmdStrc* pCmd = CreateAiCmdStrc(pGame, pMinion);
         if (pCmd) {
           memcpy(pCmd->nCmdArg, pAiArguments->nCmdArg, sizeof(pCmd->nCmdArg));
-          if (pMinion->eUnitType == UNIT_MONSTER && pMinion->pUnitData.pUnitDataMonster) {
-            D2AiGeneralStrc* pAiMinion = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-            if (pAiMinion) {
-              pAiMinion->pCmdCurrent = pCmd;
-            }
-          }
+          AI_SetCurrentAiCommandInline(pMinion, 0, pCmd);
         }
       }
     }

@@ -178,7 +178,7 @@ D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_Initialize", ::D2Client::UI::npcmenu
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_Cleanup", ::D2Client::UI::npcmenu::d2lua_ov_3600, "v");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetTransactionMode", ::D2Client::UI::npcmenu::d2lua_ov_3601, "vp");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ReadGameQuestRecord", ::D2Client::UI::npcmenu::d2lua_ov_3602, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3603, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3603, "vw");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ExecuteShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3604, "vnn");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CancelShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3605, "v");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTransactionComplete", ::D2Client::UI::npcmenu::d2lua_ov_3606, "v");
@@ -311,7 +311,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3600, "D2Client.UI.npcmenu.NPCMENU_Cleanup", ::D2Client::UI::npcmenu::d2lua_ov_3600, 4, "v", ""),
     D2LUA_OV(3601, "D2Client.UI.npcmenu.NPCMENU_SetTransactionMode", ::D2Client::UI::npcmenu::d2lua_ov_3601, 4, "vp", "D2GSPacketSrv0x50"),
     D2LUA_OV(3602, "D2Client.UI.npcmenu.NPCMENU_ReadGameQuestRecord", ::D2Client::UI::npcmenu::d2lua_ov_3602, 4, "vp", "uint8_t"),
-    D2LUA_OV(3603, "D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3603, 4, "v", ""),
+    D2LUA_OV(3603, "D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3603, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(3604, "D2Client.UI.npcmenu.NPCMENU_ExecuteShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3604, 4, "vnn", ""),
     D2LUA_OV(3605, "D2Client.UI.npcmenu.NPCMENU_CancelShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3605, 4, "v", ""),
     D2LUA_OV(3606, "D2Client.UI.npcmenu.NPCMENU_HandleTransactionComplete", ::D2Client::UI::npcmenu::d2lua_ov_3606, 4, "v", ""),

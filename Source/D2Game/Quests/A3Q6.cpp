@@ -659,7 +659,7 @@ void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       } while ((intptr_t)uSlot8.pBridgeObject < pQuestSpecificData->nPlayerCount);
     }
 
-    A4Q3::Q28_EmptyCallback();
+    A4Q3::Q28_EmptyCallback(pQuestData->pGame, pQuestSpecificData->nMephistoSoulstoneCount);
     NotifyPlayersAboutEvent(pQuestData->pGame, 0xb);
 }
 

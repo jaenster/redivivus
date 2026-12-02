@@ -48,7 +48,7 @@ namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12592 = &SOUNDSMP_I
 namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12593 = &SOUNDSMP_ParseWavHeader; }
 namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12594 = &SOUNDSMP_CalculateVolumeAndPan; }
 
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12554, "vpnnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12554, "npnnn");
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12555, "npnn");
 #if !defined(_WIN32) && D2_MAC_CARBON
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12556, "nnp");
@@ -93,7 +93,7 @@ D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ParseWavHeader", ::D2Sound::Src:
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CalculateVolumeAndPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12594, "vppnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12554, "D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12554, 4, "vpnnn", "D2SoundSmpStrc"),
+    D2LUA_OV(12554, "D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12554, 4, "npnnn", "D2SoundSmpStrc"),
     D2LUA_OV(12555, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12555, 4, "npnn", "IDirectSoundBuffer"),
 #if !defined(_WIN32) && D2_MAC_CARBON
     D2LUA_OV(12556, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12556, 4, "nnp", "D2SoundSmpStrc"),

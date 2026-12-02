@@ -57,8 +57,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ShrinesTableEntryStrc {
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 namespace D2Game {
-// Indexed by monster class id - 540. MONSTER_EquipFromClassTable 005b1c7a uses LEA ESI,[ESI*8+0x6e1bb0], a base 540 rows before the table that lands inside an unrelated string; the decompiler cannot fold that bias.
-extern D2MonsterEquipEntryStrc gaMonsterEquipTable[12];
+// [item][monster class id - 540]: four items for each of the three ancients. MONSTER_EquipFromClassTable 005b1c7a uses LEA ESI,[ESI*8+0x6e1bb0] (the inner index scaled by 8, biased 540 entries back) and steps add esi,0x18, one row per item.
+extern D2MonsterEquipEntryStrc gaMonsterEquipTable[4][3];
 extern uint8_t gbQuestReconnectMode;
 } // namespace D2Game
 namespace D2Game { namespace GAME { namespace Clients {

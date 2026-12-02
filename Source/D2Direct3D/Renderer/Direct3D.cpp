@@ -1041,136 +1041,113 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
     static uint32_t gnD3DEnumDisplayModeCacheFormat = 0x1e0; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheFormat, "D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheFormat");
     static uint32_t gnD3DEnumDisplayModeCacheRefreshRate = 0x258; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheRefreshRate, "D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheRefreshRate");
 
-    // Frame slots -16..-4 are ONE object: &pTestSurface is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      IDirectDrawSurface7* pTestSurface;
-      IDirectDrawSurface7* pEnumBackbuffer;
-      IDirect3DDevice* pTestDevice;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    DWORD nDDCallResult;
-    uint32_t dwModeFlags;
-    DDSURFACEDESC2 nDDSurfDescSize;
-    uint32_t uModeFlags;
-    uModeFlags = 0;
-    __frame0.pTestSurface = 0;
-    __frame0.pEnumBackbuffer = 0;
-    __frame0.pTestDevice = 0;
-    if (!pModeList) {
-      return 1;
-    }
-    if (!pDisplayModeDesc || *pDisplayModeDesc != 0x7c) {
-      return 0;
-    }
-    if (pModeList->nModeCount >= 0x20) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Mode Count (%d >= %d)", pModeList->nModeCount, 0x20);
-      if (__frame0.pTestDevice) {
-        __frame0.pTestDevice->Release();
-        __frame0.pTestDevice = 0;
+    IDirectDrawSurface7* pTestSurface = 0;
+    IDirectDrawSurface7* pEnumBackbuffer = 0;
+    IDirect3DDevice* pTestDevice = 0;
+    DDSCAPS2 sAttachCaps;
+    DDSURFACEDESC2 sSurfaceDesc;
+    uint32_t dwModeFlags = 0;
+    HRESULT hResult;
+    if (pModeList) {
+      if (!pDisplayModeDesc || pDisplayModeDesc[0] != 0x7c) {
+        return 0;
       }
-      if (__frame0.pEnumBackbuffer) {
-        __frame0.pEnumBackbuffer = 0;
-      }
-      if (!__frame0.pTestSurface) {
+      if (pModeList->nModeCount >= 0x20) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Mode Count (%d >= %d)", pModeList->nModeCount, 0x20);
+        if (pTestDevice) {
+          pTestDevice->Release();
+          pTestDevice = 0;
+        }
+        if (pEnumBackbuffer) {
+          pEnumBackbuffer = 0;
+        }
+        if (pTestSurface) {
+          pTestSurface->Release();
+        }
         return 0;
       }
 
-      __frame0.pTestSurface->Release();
-      return 0;
-    }
-
-    int nBitDepth;
-    nBitDepth = pDisplayModeDesc[0x15];
-    if (nBitDepth != 0x20 || pDisplayModeDesc[3] != 0x280 || (dwModeFlags = Fog::BitBuffer::gadwBitMasks[2] , pDisplayModeDesc[2] != 0x1e0)) {
-      dwModeFlags = uModeFlags;
-      if (nBitDepth == 0x18 && pDisplayModeDesc[3] == 0x280 && pDisplayModeDesc[2] == 0x1e0) {
+      if (pDisplayModeDesc[0x15] == 0x20 && pDisplayModeDesc[3] == 0x280 && pDisplayModeDesc[2] == 0x1e0) {
+        dwModeFlags = Fog::BitBuffer::gadwBitMasks[2];
+      } else if (pDisplayModeDesc[0x15] == 0x18 && pDisplayModeDesc[3] == 0x280 && pDisplayModeDesc[2] == 0x1e0) {
         dwModeFlags = Fog::BitBuffer::gadwBitMasks[3];
       }
-    }
-    if (nBitDepth == 0x20) {
-      if (pDisplayModeDesc[3] == gnD3DEnumDisplayModeCacheWidth && pDisplayModeDesc[2] == gnD3DEnumDisplayModeCacheFormat) {
+      if (pDisplayModeDesc[0x15] == 0x20 && pDisplayModeDesc[3] == gnD3DEnumDisplayModeCacheWidth && pDisplayModeDesc[2] == gnD3DEnumDisplayModeCacheFormat) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[1];
       }
-      if (true && pDisplayModeDesc[3] == gnD3DEnumDisplayModeCacheHeight && pDisplayModeDesc[2] == gnD3DEnumDisplayModeCacheRefreshRate) {
+      if (pDisplayModeDesc[0x15] == 0x20 && pDisplayModeDesc[3] == gnD3DEnumDisplayModeCacheHeight && pDisplayModeDesc[2] == gnD3DEnumDisplayModeCacheRefreshRate) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[0];
       }
-    }
-    if (!dwModeFlags) {
-      return 1;
-    }
+      if (dwModeFlags) {
 
-    HRESULT nDDResult;
-    nDDResult = g_pDirectDraw7->SetCooperativeLevel(ghD3DEnumWindowHandle, 0x11);
-    if (!nDDResult || nDDResult == -0x7789fdbb) {
-      D2D3DDisplayModeStrc* pDVar1;
-      nDDCallResult = g_pDirectDraw7->SetDisplayMode(pDisplayModeDesc[3], pDisplayModeDesc[2], pDisplayModeDesc[0x15], pDisplayModeDesc[6], 0);
-      if (nDDCallResult) {
-        DIRECTD3D_LogError("SetDisplayMode (mode enumeration) failed!", nDDCallResult);
-      } else {
-        if (!(Fog::BitBuffer::gadwBitMasks[0] & dwModeFlags) && !(Fog::BitBuffer::gadwBitMasks[1] & dwModeFlags)) {
-          nDDSurfDescSize.dwSize = sizeof(nDDSurfDescSize);
-          memset(&nDDSurfDescSize.dwFlags, 0, sizeof(nDDSurfDescSize) - sizeof(nDDSurfDescSize.dwSize));
-          nDDSurfDescSize.dwFlags = 1;
-          nDDSurfDescSize.dwCaps = 0x4200;
-          nDDCallResult = g_pDirectDraw7->CreateSurface(&nDDSurfDescSize, (void**)&__frame0.pTestSurface, nullptr);
-          if (nDDCallResult) {
-            DIRECTD3D_LogError("Failed to create primary surface for cutscenes", nDDCallResult);
-            goto release_test_objects;
+        hResult = g_pDirectDraw7->SetCooperativeLevel(ghD3DEnumWindowHandle, 0x11);
+        if (hResult && hResult != -0x7789fdbb) {
+          DIRECTD3D_LogError("SetCooperativeLevel (mode enumeration) failed!", hResult);
+          goto cleanup;
+        }
+        hResult = g_pDirectDraw7->SetDisplayMode(pDisplayModeDesc[3], pDisplayModeDesc[2], pDisplayModeDesc[0x15], pDisplayModeDesc[6], 0);
+        if (hResult) {
+          DIRECTD3D_LogError("SetDisplayMode (mode enumeration) failed!", hResult);
+          goto cleanup;
+        }
+        if (!(dwModeFlags & Fog::BitBuffer::gadwBitMasks[0]) && !(dwModeFlags & Fog::BitBuffer::gadwBitMasks[1])) {
+          sSurfaceDesc.dwSize = sizeof(sSurfaceDesc);
+          memset(&sSurfaceDesc.dwFlags, 0, sizeof(sSurfaceDesc) - sizeof(sSurfaceDesc.dwSize));
+          sSurfaceDesc.dwFlags = 1;
+          sSurfaceDesc.dwCaps = 0x4200;
+          hResult = g_pDirectDraw7->CreateSurface(&sSurfaceDesc, (void**)&pTestSurface, nullptr);
+          if (hResult) {
+            DIRECTD3D_LogError("Failed to create primary surface for cutscenes", hResult);
+            goto cleanup;
           }
         } else {
-          nDDSurfDescSize.dwSize = sizeof(nDDSurfDescSize);
-          memset(&nDDSurfDescSize.dwFlags, 0, sizeof(nDDSurfDescSize) - sizeof(nDDSurfDescSize.dwSize));
-          nDDSurfDescSize.dwFlags = 0x21;
-          nDDSurfDescSize.dwCaps = 0x6218;
-          nDDSurfDescSize.dwBackBufferCount = 1;
-          nDDCallResult = g_pDirectDraw7->CreateSurface(&nDDSurfDescSize, (void**)&__frame0.pTestSurface, nullptr);
-          if (nDDCallResult) {
-            DIRECTD3D_LogError("CreateSurface (primary, mode enumeration) failed!", nDDCallResult);
-            goto release_test_objects;
+          sSurfaceDesc.dwSize = sizeof(sSurfaceDesc);
+          memset(&sSurfaceDesc.dwFlags, 0, sizeof(sSurfaceDesc) - sizeof(sSurfaceDesc.dwSize));
+          sSurfaceDesc.dwFlags = 0x21;
+          sSurfaceDesc.dwCaps = 0x6218;
+          sSurfaceDesc.dwBackBufferCount = 1;
+          hResult = g_pDirectDraw7->CreateSurface(&sSurfaceDesc, (void**)&pTestSurface, nullptr);
+          if (hResult) {
+            DIRECTD3D_LogError("CreateSurface (primary, mode enumeration) failed!", hResult);
+            goto cleanup;
           }
-
-          DDSCAPS2 ddscaps2Caps;
-          memset(&ddscaps2Caps, 0, sizeof(ddscaps2Caps));
-          ddscaps2Caps.dwCaps = 4;
-          nDDCallResult = __frame0.pTestSurface->GetAttachedSurface(&ddscaps2Caps, (void**)&__frame0.pEnumBackbuffer);
-          if (nDDCallResult) {
-            DIRECTD3D_LogError("GetAttachedSurface (mode enumeration) failed!", nDDCallResult);
-            goto release_test_objects;
+          memset(&sAttachCaps, 0, sizeof(sAttachCaps));
+          sAttachCaps.dwCaps = 4;
+          hResult = pTestSurface->GetAttachedSurface(&sAttachCaps, (void**)&pEnumBackbuffer);
+          if (hResult) {
+            DIRECTD3D_LogError("GetAttachedSurface (mode enumeration) failed!", hResult);
+            goto cleanup;
           }
-
-          g_pDirect3D7->CreateDevice(&IID_IDirect3DHALDevice, __frame0.pEnumBackbuffer, &__frame0.pTestDevice, nullptr);
-          if (!__frame0.pTestDevice) {
+          g_pDirect3D7->CreateDevice(&IID_IDirect3DHALDevice, pEnumBackbuffer, &pTestDevice, nullptr);
+          if (!pTestDevice) {
             RENDERER_DIRECT3D_ErrorLog("Create 3D HAL Device (mode enumeration) failed!", 0);
-            goto release_test_objects;
+            goto cleanup;
           }
         }
 
-        pDVar1 = pModeList->aModes + pModeList->nModeCount;
-        pDVar1->dwModeFlags = dwModeFlags;
-        pDVar1->dwWidth = pDisplayModeDesc[3];
-        pDVar1->dwHeight = pDisplayModeDesc[2];
-        pDVar1->dwBitsPerPixel = pDisplayModeDesc[0x15];
-        pDVar1->dwRefreshRate = pDisplayModeDesc[6];
-        pModeList->nModeCount++;
+        {
+          D2D3DDisplayModeStrc* pMode = &pModeList->aModes[pModeList->nModeCount];
+          pMode->dwModeFlags = dwModeFlags;
+          pMode->dwWidth = pDisplayModeDesc[3];
+          pMode->dwHeight = pDisplayModeDesc[2];
+          pMode->dwBitsPerPixel = pDisplayModeDesc[0x15];
+          pMode->dwRefreshRate = pDisplayModeDesc[6];
+          pModeList->nModeCount++;
+        }
+
+    cleanup:
+        if (pTestDevice) {
+          pTestDevice->Release();
+          pTestDevice = 0;
+        }
+        if (pEnumBackbuffer) {
+          pEnumBackbuffer = 0;
+        }
+        if (pTestSurface) {
+          pTestSurface->Release();
+        }
       }
-    } else {
-      DIRECTD3D_LogError("SetCooperativeLevel (mode enumeration) failed!", nDDResult);
     }
-
-    release_test_objects:
-    if (__frame0.pTestDevice) {
-      __frame0.pTestDevice->Release();
-      __frame0.pTestDevice = 0;
-    }
-    if (__frame0.pEnumBackbuffer) {
-      __frame0.pEnumBackbuffer = 0;
-    }
-    if (__frame0.pTestSurface) {
-      __frame0.pTestSurface->Release();
-    }
-
     return 1;
 }
 

@@ -80,7 +80,7 @@ void __fastcall Q28_InitData(struct D2QuestDataStrc * pQuestData);
 // A4Q3 Hell's Forge — Q28_TimerCallback_DropForgeRunes: the forge reward drop, fired by a scheduled event after the smash. Drops nItemsToDrop gems each pass — gem code chosen per difficulty (Act3/Act2/Act1 gem-code tables = hell/nm/normal) from the quest control seed — decrementing the gem-quality counter each pass and re-scheduling itself until exhausted; on the final pass (expansion only) also drops one rune from the per-difficulty rune table (normal r01-r11, nightmare r12-r22, hell r15-r25). This is the classic Hell's Forge gem+rune reward. No QuestRecord writes (drops only).
 void __fastcall Q28_TimerCallback_DropForgeRunes(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // A4Q3 Hell's Forge — Q28_EmptyCallback: no-op state-handler stub (placeholder for an unused quest state-function slot).
-void __stdcall Q28_EmptyCallback();
+void __fastcall Q28_EmptyCallback(::SGAMEDATA * pGame, int32_t nSoulstoneCount);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game::Quests::QUESTS::A4Q3

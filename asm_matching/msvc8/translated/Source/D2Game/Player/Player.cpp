@@ -326,7 +326,7 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     __frame0.i = 0;
-    if ((uint8_t)pCharItem->nItemCount <= '\0') {
+    if (pCharItem->nItemCount <= 0) {
       return;
     }
 
@@ -400,7 +400,7 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
 
       __frame0.i++;
-    } while (__frame0.i < (int)(uint32_t)(uint8_t)pCharItem->nItemCount);
+    } while (__frame0.i < pCharItem->nItemCount);
 }
 
 // 1.14d mac: 001f7760
@@ -689,7 +689,7 @@ BOOL __fastcall GOLD_DropGoldFromInventory(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    if (nGoldAmount > (int)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+    if (nGoldAmount > D2Common::Units::GetInventoryGoldLimit(pUnit)) {
       return 0;
     }
 

@@ -140,7 +140,7 @@ void __stdcall NPCMENU_Initialize();
 void __stdcall NPCMENU_Cleanup();
 void __fastcall NPCMENU_SetTransactionMode(struct D2GSPacketSrv0x50 * pMsg);
 void __fastcall NPCMENU_ReadGameQuestRecord(uint8_t * pQuestBits);
-void __stdcall thunk_SetInventoryNeedsRefresh();
+void __fastcall thunk_SetInventoryNeedsRefresh(struct D2UnitStrc * pNpcUnit);
 void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode);
 void __stdcall NPCMENU_CancelShopTransaction();
 void __stdcall NPCMENU_HandleTransactionComplete();

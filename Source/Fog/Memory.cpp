@@ -47,9 +47,9 @@ typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, ch
 // overflow block can lie far above the last pool block on x64, where the slot quotient does not fit the
 // 32-bit index, so the x64 test compares it at full width.
 #if D2_ARCH_X86
-#define D2_POOL_SLOT_IN_RANGE(nSlot, pAddr, pCommit, pPool) ((int)(nSlot) < (int)(pPool)->nBlocks)
+#define D2_POOL_SLOT_IN_RANGE(nSlot, pAddr, pCommit, pPool) ((int)(nSlot) < (pPool)->nBlocks)
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-#define D2_POOL_SLOT_IN_RANGE(nSlot, pAddr, pCommit, pPool) (((intptr_t)(pAddr) - (intptr_t)(pCommit)) / (int)(pPool)->nBlockSize < (intptr_t)(int)(pPool)->nBlocks)
+#define D2_POOL_SLOT_IN_RANGE(nSlot, pAddr, pCommit, pPool) (((intptr_t)(pAddr) - (intptr_t)(pCommit)) / (int)(pPool)->nBlockSize < (intptr_t)(pPool)->nBlocks)
 #endif
 
 namespace Fog::Memory {
@@ -263,7 +263,7 @@ static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Poo
       }
     }
 
-    nManager->dwMemory = nManager->dwMemory + pBlock->pPool->nSize + 0x18 + ((int)(pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
+    nManager->dwMemory = nManager->dwMemory + pBlock->pPool->nSize + 0x18 + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
     nHi = nManager->nBlocks;
     pSortedArray = nManager->pBlocks;
     BYTE* pCommit = pBlock->pCommit;
@@ -310,7 +310,7 @@ static void __stdcall RemoveBlockFromSortedArray(D2PoolBlockStrc * pBlock, D2Poo
           }
 
           nManager->nBlocks--;
-          nManager->dwMemory += -(((int)(pBlock->pPool->nBlocks + 0x1f) >> 5) * 4 + 0x18) - pBlock->pPool->nSize;
+          nManager->dwMemory += -(((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4 + 0x18) - pBlock->pPool->nSize;
           if ((int)(nManager->nBlocks + 0x40) < (int)nManager->nTotalBlocks) {
             nCount = nManager->nTotalBlocks - 0x20;
             nManager->nTotalBlocks = nCount;
@@ -355,7 +355,7 @@ static LPVOID * __stdcall AllocatePoolBlock(D2PoolStrc * pPool, D2PoolManagerStr
       }
     }
 
-    nNewCapacity = ((int)(pPool->nBlocks + 0x1f) >> 5) * 4;
+    nNewCapacity = ((pPool->nBlocks + 0x1f) >> 5) * 4;
     D2PoolBlockStrc* pBlockHeader = (D2PoolBlockStrc*)malloc(nNewCapacity + sizeof(D2PoolBlockStrc));
     uint8_t* pRegion = (uint8_t*)VirtualAlloc((LPVOID)0x0, pPool->nSize, 0x1000, 4);
     if (pBlockHeader && pRegion) {
@@ -388,7 +388,7 @@ static int32_t __stdcall FindOrCreateBlockWithFreeSlots(D2PoolBlockStrc * * ppOu
       return 0;
     }
 
-    if ((int)pBlock->nBlocks < (int)pPool->nBlocks) {
+    if ((int)pBlock->nBlocks < pPool->nBlocks) {
       int32_t nSlotIndex = FindFreeSlotInBitmap((uint32_t*)pBlock->pUsage, pPool->nBlocks);
       if (nSlotIndex >= 0) {
         *ppOutBlock = pBlock;
@@ -528,7 +528,7 @@ static D2PoolBlockStrc * __stdcall FindBlockContainingAddress(void * nAddress, D
 
 static void PromoteBlockToFreeListHead(D2PoolStrc * pPool, D2PoolBlockStrc * pBlock) {
     D2PoolBlockStrc* nPrevBlock = pBlock->pPrev;
-    if (!(nPrevBlock && (int)nPrevBlock->nBlocks >= (int)pPool->nBlocks)) {
+    if (!(nPrevBlock && (int)nPrevBlock->nBlocks >= pPool->nBlocks)) {
       return;
     }
 
@@ -822,7 +822,7 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
     EnterCriticalSection(&pPool->pSync);
     D2PoolBlockStrc* pPoolBlock;
     int nSlotIndex = FindOrCreateBlockWithFreeSlots(&pPoolBlock, pMemory, pPool);
-    if (nSlotIndex >= (int)pPool->nBlocks) {
+    if (nSlotIndex >= pPool->nBlocks) {
       Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4f3);
       exit(-1);
     }
@@ -839,7 +839,7 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
     }
 
     pPoolBlock->pUsage[nSlotIndex >> 5] |= BitBuffer::gadwBitMasks[nSlotIndex & 0x1f];
-    if ((int)pPoolBlock->nBlocks >= (int)pPool->nBlocks && pPoolBlock->pNext && (int)pPoolBlock->pNext->nBlocks < (int)pPool->nBlocks) {
+    if ((int)pPoolBlock->nBlocks >= pPool->nBlocks && pPoolBlock->pNext && (int)pPoolBlock->pNext->nBlocks < pPool->nBlocks) {
       if (!pPoolBlock->pPrev) {
         pPool->pBlocks = pPoolBlock->pNext;
       } else {
@@ -901,7 +901,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
 
     D2PoolStrc* pPool = pBlock->pPool;
     int nSlotIndex = (int)(((char*)pMemoryToRealloc - (char*)pBlock->pCommit) / (int)pPool->nBlockSize);
-    if (nSlotIndex >= (int)pPool->nBlocks) {
+    if (!(D2_POOL_SLOT_IN_RANGE(nSlotIndex, pMemoryToRealloc, pBlock->pCommit, pPool))) {
       void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
       if (!pNew) {
         Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x648);

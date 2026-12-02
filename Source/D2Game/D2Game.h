@@ -149,9 +149,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x08 */ int nAiFlags;
     /* 0x0C */ int nOwnerGUID;
     /* 0x10 */ eD2UnitType eOwnerType;
-    /* 0x14 */ int dwArg0;
-    /* 0x18 */ int dwArg1;
-    /* 0x1C */ int dwArg2;
+    /* 0x14 */ int nArgs[3];
     /* 0x20 */ struct D2MonsterAiCmdStrc * pCmdCurrent;
     /* 0x24 */ struct D2MonsterAiCmdStrc * pCmdLast;
     /* 0x28 */ struct SGAMEDATA * pGame;
@@ -222,7 +220,7 @@ struct D2CharItemStrc {
 
     /* 0x00 */ int dwItemCode;
     /* 0x04 */ char nBodyLoc;
-    /* 0x05 */ char nItemCount;
+    /* 0x05 */ uint8_t nItemCount;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
 };
@@ -404,7 +402,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
     /* 0x13 */ uint8_t nTemplate;
     /* 0x14 */ uint8_t nDifficulty;
     /* 0x15 */ char szCharName[16];
-    /* 0x25 */ int16_t nArena;
+    /* 0x25 */ uint16_t nArena;
     /* 0x27 */ eD2ArenaFlags eArenaFlags;
     /* 0x2B */ uint8_t field_0x2b;
     /* 0x2C */ uint8_t field_0x2c;
@@ -512,7 +510,7 @@ struct D2GSPacketSrv0x5D {
     /* 0x01 */ uint8_t nQuestId;
     /* 0x02 */ uint8_t nAlertFlags;
     /* 0x03 */ uint8_t nFilterStatus;
-    /* 0x04 */ uint16_t nExtra;
+    /* 0x04 */ int16_t nExtra;
 };
 #endif // D2_DEFINED_D2GSPacketSrv0x5D
 #ifndef D2_DEFINED_D2GSPacketSrv0x67
@@ -715,7 +713,7 @@ struct D2MapAIStrc {
 #ifndef D2_DEFINED_D2MercForHire
 #define D2_DEFINED_D2MercForHire
 struct D2MercForHire {
-    /* 0x00 */ short nNameStringId;
+    /* 0x00 */ uint16_t nNameStringId;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
     /* 0x04 */ int nSeed;
@@ -880,7 +878,7 @@ struct D2MonsterRegionFieldSubStrc {
 #ifndef D2_DEFINED_D2MonsterRegionFieldStrc
 #define D2_DEFINED_D2MonsterRegionFieldStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2MonsterRegionFieldStrc {
-    /* 0x00 */ uint16_t nClassId; // Monster class ID from MonStats.txt
+    /* 0x00 */ int16_t nClassId; // Monster class ID from MonStats.txt
     /* 0x02 */ uint8_t nRarity; // Rarity from MonStats.txt
     /* 0x03 */ uint8_t pad;
     /* 0x04 */ D2MonsterRegionFieldSubStrc aArray[3]; // Shuffled by SEED_RollChampionPack
@@ -1025,7 +1023,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x0D8 */ uint32_t FrameCnt[8]; // per-mode frame count, 24.8 fixed point; read with an unsigned >> 8
     /* 0x0F8 */ short FrameDelta[8];
     /* 0x108 */ bool CycleAnim[8];
-    /* 0x110 */ char Lit[8];
+    /* 0x110 */ uint8_t Lit[8];
     /* 0x118 */ bool BlocksLight[8];
     /* 0x120 */ bool HasCollision[8];
     /* 0x128 */ bool IsAttackable;
@@ -1239,7 +1237,7 @@ struct D2PetListStrc {
 #ifndef D2_DEFINED_D2PetStrc
 #define D2_DEFINED_D2PetStrc
 struct D2PetStrc {
-    /* 0x00 */ uint8_t nFlags;
+    /* 0x00 */ uint32_t nFlags; // bit 0: the pet is dead and waits to be revived
     /* 0x04 */ int nPetGUID;
     /* 0x08 */ D2PetDataStrc pPetData;
     /* 0x14 */ struct D2PetStrc * pNext;

@@ -152,68 +152,54 @@ void __stdcall D3D_RenderTileComponentsToPixelBuffer(D2TileLibraryEntryStrc * pT
 }
 
 BOOL __fastcall D3D_RenderFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    int32_t nAllocatedNode;
-    int nNodeIndex;
-    DWORD dwSurfaceOpResult;
-    IDirect3DTexture2* pTexture;
-    DDSURFACEDESC2 sSurfaceDesc;
-    short int sCacheSlotIndex;
-    BOOL bResult = 0;
-    BOOL nTextureCacheIndex = D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTileLibraryEntry, 1, 0);
-    D3DFloorCacheNodeStrc* pFloorCacheNodes = gD3DFloorTextureCache.pNodeBuffer;
-    if (nTextureCacheIndex) {
-      sCacheSlotIndex = pTileLibraryEntry->nTextureCacheIndex;
-      if (sCacheSlotIndex < 0) {
+    BOOL bResult = FALSE;
+    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTileLibraryEntry, 1, 0)) {
+      if (pTileLibraryEntry->nTextureCacheIndex < 0) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x191);
         exit(-1);
       }
-      if (!sCacheSlotIndex) {
-        nAllocatedNode = D3DFLOOR_EnsureAvailableNode(&gD3DFloorTextureCache);
-        pTileLibraryEntry->nTextureCacheIndex = (short int)nAllocatedNode;
-        pFloorCacheNodes = gD3DFloorTextureCache.pNodeBuffer;
-        nNodeIndex = (int)(short int)nAllocatedNode;
-        if (nNodeIndex - 1 < 0) {
+      if (pTileLibraryEntry->nTextureCacheIndex == 0) {
+        pTileLibraryEntry->nTextureCacheIndex = D3DFLOOR_EnsureAvailableNode(&gD3DFloorTextureCache);
+        const int nNodeIndex = pTileLibraryEntry->nTextureCacheIndex - 1;
+        if (nNodeIndex < 0) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c);
           exit(-1);
         }
-        if (nNodeIndex - 1 >= gD3DFloorTextureCache.nMaxNodes) {
+        if (nNodeIndex >= gD3DFloorTextureCache.nMaxNodes) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19d);
           exit(-1);
         }
-
-        gD3DFloorTextureCache.pNodeBuffer[nNodeIndex - 1].pTile = pTileLibraryEntry;
-        sSurfaceDesc.dwSize = sizeof(sSurfaceDesc);
-        memset(&sSurfaceDesc.dwFlags, 0, sizeof(sSurfaceDesc) - sizeof(sSurfaceDesc.dwSize));
-        dwSurfaceOpResult = gpD3DFloorTileSystemSurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
-        if (dwSurfaceOpResult) {
-          Renderer::DIRECTD3D_LogError("Failed to lock memory surface", dwSurfaceOpResult);
-        }
-        if (!((uint8_t)sSurfaceDesc.dwFlags & 8)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-          exit(-1);
-        }
-
-        D3D_RenderTileComponentsToPixelBuffer(pTileLibraryEntry, (uint16_t*)sSurfaceDesc.lpSurface, sSurfaceDesc.lPitch >> 1);
-        dwSurfaceOpResult = gpD3DFloorTileSystemSurface->Unlock(nullptr);
-        if (dwSurfaceOpResult) {
-          Renderer::DIRECTD3D_LogError("Failed to unlock memory surface", dwSurfaceOpResult);
+        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.pNodeBuffer[pTileLibraryEntry->nTextureCacheIndex - 1];
+        pNode->pTile = pTileLibraryEntry;
+        {
+          DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
+          DWORD dwResult = gpD3DFloorTileSystemSurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
+          if (dwResult) {
+            Renderer::DIRECTD3D_LogError("Failed to lock memory surface", dwResult);
+          }
+          if (!(sSurfaceDesc.dwFlags & 8)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
+            exit(-1);
+          }
+          D3D_RenderTileComponentsToPixelBuffer(pTileLibraryEntry, (uint16_t*)sSurfaceDesc.lpSurface, sSurfaceDesc.lPitch >> 1);
+          dwResult = gpD3DFloorTileSystemSurface->Unlock(nullptr);
+          if (dwResult) {
+            Renderer::DIRECTD3D_LogError("Failed to unlock memory surface", dwResult);
+          }
         }
         if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-          Renderer::RENDERER_D3D_CopySurfacePixels(pFloorCacheNodes[nNodeIndex - 1].pSurface, gpD3DFloorTileSystemSurface, gnD3DTextureCacheCount);
-          pTexture = pFloorCacheNodes[nNodeIndex - 1].pTexture;
+          Renderer::RENDERER_D3D_CopySurfacePixels(pNode->pSurface, gpD3DFloorTileSystemSurface, gnD3DTextureCacheCount);
         } else {
-          pFloorCacheNodes[nNodeIndex - 1].pTexture->Load(gpD3DFloorTileMemoryTexture);
-          pTexture = pFloorCacheNodes[nNodeIndex - 1].pTexture;
+          pNode->pTexture->Load(gpD3DFloorTileMemoryTexture);
         }
+        g_pD3DDevice->SetTexture(0, pNode->pTexture);
       } else {
-        D3DFLOOR_PromoteNodeToMRU(&gD3DFloorTextureCache, (int)sCacheSlotIndex);
-        pTexture = pFloorCacheNodes[sCacheSlotIndex - 1].pTexture;
+        D3DFloorCacheNodeStrc* pNode = &gD3DFloorTextureCache.pNodeBuffer[pTileLibraryEntry->nTextureCacheIndex - 1];
+        D3DFLOOR_PromoteNodeToMRU(&gD3DFloorTextureCache, pTileLibraryEntry->nTextureCacheIndex);
+        g_pD3DDevice->SetTexture(0, pNode->pTexture);
       }
-
-      g_pD3DDevice->SetTexture(0, pTexture);
-      bResult = 1;
+      bResult = TRUE;
     }
-
     return bResult;
 }
 
@@ -221,60 +207,53 @@ void __fastcall D3D_RenderSubtileToTexture(D2GroundSubTileStrc * pSubTile) {
     // Static local variables (originally global data)
     static uint8_t gfD3DSmackerVertex1RhwOrZ[1024] = {}; D2_STATIC_GUARD(gfD3DSmackerVertex1RhwOrZ, "D2Direct3D::d3dFloorCache::D3D_RenderSubtileToTexture::gfD3DSmackerVertex1RhwOrZ");
 
-    int nNodeIndex;
-    DWORD dwSurfaceResult;
-    DDSURFACEDESC2 sSurfaceDesc;
-    D3DSubtileCacheNodeStrc* pSubtileNodeBuffer = gD3DSubtileTextureCache.pNodeBuffer;
-    short int wSubtileCacheIndex = pSubTile->nTextureCacheIndex;
-    if (wSubtileCacheIndex < 0) {
+    if (pSubTile->nTextureCacheIndex < 0) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ef);
       exit(-1);
-    } else {
-      int32_t nAllocatedNode;
-      if (!wSubtileCacheIndex) {
-        D3D_DecompressRLESubtileToBuffer(pSubTile->pPixelData, gfD3DSmackerVertex1RhwOrZ);
-        nAllocatedNode = d3dSubtileCache::D3DSUBTILE_EnsureAvailableNode(&gD3DSubtileTextureCache);
-        pSubTile->nTextureCacheIndex = (short int)nAllocatedNode;
-        pSubtileNodeBuffer = gD3DSubtileTextureCache.pNodeBuffer;
-        nNodeIndex = (int)(short int)nAllocatedNode;
-        if (nNodeIndex - 1 < 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fc);
-          exit(-1);
-        } else if (!(nNodeIndex - 1 < gD3DSubtileTextureCache.nMaxNodes)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fd);
-          exit(-1);
-        } else {
-          gD3DSubtileTextureCache.pNodeBuffer[nNodeIndex - 1].pSubTile = pSubTile;
-          sSurfaceDesc.dwSize = sizeof(sSurfaceDesc);
-          memset(&sSurfaceDesc.dwFlags, 0, sizeof(sSurfaceDesc) - sizeof(sSurfaceDesc.dwSize));
-          dwSurfaceResult = gpD3DSubtileSystemSurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
-          if (dwSurfaceResult) {
-            Renderer::DIRECTD3D_LogError("Failed to lock memory surface", dwSurfaceResult);
-          }
-          if (!((uint8_t)sSurfaceDesc.dwFlags & 8)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20b);
-            exit(-1);
-          }
+    }
 
-          Renderer::RENDERER_D3D_ConvertPalettedTo16Bit(gfD3DSmackerVertex1RhwOrZ, (uint16_t*)sSurfaceDesc.lpSurface, 0x20, 0x20, sSurfaceDesc.lPitch >> 1, 0x20);
-          dwSurfaceResult = gpD3DSubtileSystemSurface->Unlock(nullptr);
-          if (dwSurfaceResult) {
-            Renderer::DIRECTD3D_LogError("Failed to unlock memory surface", dwSurfaceResult);
-          }
-          if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-            Renderer::RENDERER_D3D_CopySurfacePixels(pSubtileNodeBuffer[nNodeIndex - 1].pSurface, gpD3DSubtileSystemSurface, 0x20);
-          } else {
-            pSubtileNodeBuffer[nNodeIndex - 1].pTexture->Load(gpD3DSubtileMemoryTexture);
-          }
-
-          g_pD3DDevice->SetTexture(0, pSubtileNodeBuffer[nNodeIndex - 1].pTexture);
-          return;
-        }
+    if (!pSubTile->nTextureCacheIndex) {
+      D3D_DecompressRLESubtileToBuffer(pSubTile->pPixelData, gfD3DSmackerVertex1RhwOrZ);
+      pSubTile->nTextureCacheIndex = d3dSubtileCache::D3DSUBTILE_EnsureAvailableNode(&gD3DSubtileTextureCache);
+      const int nNodeIndex = pSubTile->nTextureCacheIndex - 1;
+      if (nNodeIndex < 0) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fc);
+        exit(-1);
+      }
+      if (nNodeIndex >= gD3DSubtileTextureCache.nMaxNodes) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fd);
+        exit(-1);
       }
 
-      d3dSubtileCache::D3DSUBTILE_PromoteNodeToMRU(&gD3DSubtileTextureCache, (int)wSubtileCacheIndex);
-      g_pD3DDevice->SetTexture(0, pSubtileNodeBuffer[wSubtileCacheIndex - 1].pTexture);
-      return;
+      D3DSubtileCacheNodeStrc* pNode = &gD3DSubtileTextureCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
+      pNode->pSubTile = pSubTile;
+
+      DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
+      DWORD dwResult = gpD3DSubtileSystemSurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
+      if (dwResult) {
+        Renderer::DIRECTD3D_LogError("Failed to lock memory surface", dwResult);
+      }
+      if (!(sSurfaceDesc.dwFlags & 8)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20b);
+        exit(-1);
+      }
+
+      Renderer::RENDERER_D3D_ConvertPalettedTo16Bit(gfD3DSmackerVertex1RhwOrZ, (uint16_t*)sSurfaceDesc.lpSurface, 0x20, 0x20, sSurfaceDesc.lPitch >> 1, 0x20);
+      dwResult = gpD3DSubtileSystemSurface->Unlock(nullptr);
+      if (dwResult) {
+        Renderer::DIRECTD3D_LogError("Failed to unlock memory surface", dwResult);
+      }
+
+      if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+        Renderer::RENDERER_D3D_CopySurfacePixels(pNode->pSurface, gpD3DSubtileSystemSurface, 0x20);
+      } else {
+        pNode->pTexture->Load(gpD3DSubtileMemoryTexture);
+      }
+      g_pD3DDevice->SetTexture(0, pNode->pTexture);
+    } else {
+      D3DSubtileCacheNodeStrc* pNode = &gD3DSubtileTextureCache.pNodeBuffer[pSubTile->nTextureCacheIndex - 1];
+      d3dSubtileCache::D3DSUBTILE_PromoteNodeToMRU(&gD3DSubtileTextureCache, pSubTile->nTextureCacheIndex);
+      g_pD3DDevice->SetTexture(0, pNode->pTexture);
     }
 }
 

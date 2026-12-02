@@ -29,6 +29,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1015,67 +1016,52 @@ static D2UnitStrc * __stdcall SKILLSOR_CreateMissileAtTarget(::SGAMEDATA * pGame
 // Server-side do-function for the Sorceress Thunder Storm skill. On first cast (param2==0 or no active state), applies the aura state with a timed stat list (modifierlist_skill + modifierlist_level). On subsequent ticks (param2!=0), searches the area for a target via SKILLS_FindNextUnitInAreaByGUID, fires SKILLSOR_CreateMissileAtTarget toward it, immediately processes the missile hit, frees the missile unit, and sends a unit-message packet. Stores the last target GUID in skill param1; clears param2 each tick. Returns 0 if skill/missile/state data is invalid.
 // 1.14d mac: 00271298
 BOOL __fastcall Skills_SrvDoFunc_029_ThunderStorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int32_t nSkillParam2;
-    int32_t nAreaRange;
-    D2UnitStrc* pThunderTarget;
-    D2StatListExStrc* pStatsEx;
-    Skills_SrvDoFunc_029_ThunderStorm_Slotmc uSlotC;
-    D2SkillsTxt* pSkillTxt2;
-    D2SkillsTxt* pDVar1 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pDVar1) {
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
 
-    uSlotC.eMissileId = (eMissilesId)pDVar1->srvmissile[1];
-    if ((int)uSlotC.eMissileId < 0 || (int)uSlotC.eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      return 0;
-    }
-    if (pDVar1->aurastate < 0) {
-      return 0;
-    }
-    if ((int)pDVar1->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    const eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
+    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || pSkillsTxt->aurastate < 0 || pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
     }
 
-    ::SGAMEDATA* pGameCtx = pGame;
     D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
     if (!pSkill) {
       return 0;
     }
 
-    BOOL eThunderState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pDVar1->aurastate);
-    if (!eThunderState || (nSkillParam2 = D2Common::Skills::SKILL_GetParam2(pSkill) , nSkillParam2 != 0)) {
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillsTxt->aurastate) && !D2Common::Skills::SKILL_GetParam2(pSkill)) {
+      const uint32_t nPrevTargetGUID = D2Common::Skills::SKILL_GetParam1(pSkill);
+      const int32_t nAreaRange = GetTxtTableParam6(eSkill);
+      D2UnitStrc* pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAreaRange, 3, nPrevTargetGUID, nullptr);
+      if (pTarget) {
+        D2UnitStrc* pMissile = SKILLSOR_CreateMissileAtTarget(pGame, eMissileId, eSkill, nSkillLvl, pTarget, pUnit);
+        if (pMissile) {
+          MISSILES::MissilesMode::Hits(pGame, pMissile, pTarget, 1);
+          UNIT::SUnit::FreeServerUnit(pGame, pMissile);
+          UNIT::SUnitMsg::SERVER_SendUnitMessagePacket(pUnit, pTarget, (uint16_t)eSkill, (uint16_t)nSkillLvl, 0, 0, 0);
+        }
+
+        D2Common::Skills::SKILL_SetParam1(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+      } else {
+        D2Common::Skills::SKILL_SetParam1(pSkill, -1);
+      }
+    } else {
       D2StateExArgStrc sStateArgs;
       memset(&sStateArgs, 0, sizeof(sStateArgs));
       sStateArgs.pUnit = pUnit;
       sStateArgs.pTarget = pUnit;
       sStateArgs.eSkill = eSkill;
       sStateArgs.nSkillLvl = nSkillLvl;
-      sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pDVar1->auralencalc, eSkill, nSkillLvl);
+      sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
       sStateArgs.eStat = ~UNITSTAT_strength;
       sStateArgs.nSkillCalc = 0;
-      sStateArgs.eAuraState = (eD2States)pDVar1->aurastate;
-      pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
+      sStateArgs.eAuraState = (eD2States)pSkillsTxt->aurastate;
+      D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
       if (pStatsEx) {
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
-      }
-    } else {
-      uint32_t nPrevTargetGUID;
-      nPrevTargetGUID = D2Common::Skills::SKILL_GetParam1(pSkill);
-      nAreaRange = GetTxtTableParam6(eSkill);
-      pThunderTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGameCtx, pUnit, 0, 0, nAreaRange, 3, nPrevTargetGUID, nullptr);
-      if (pThunderTarget) {
-        uSlotC.pMissile = SKILLSOR_CreateMissileAtTarget(pGameCtx, uSlotC.eMissileId, eSkill, nSkillLvl, pThunderTarget, pUnit);
-        if (uSlotC.pMissile) {
-          MISSILES::MissilesMode::Hits(pGameCtx, uSlotC.pMissile, pThunderTarget, 1);
-          UNIT::SUnit::FreeServerUnit(pGameCtx, uSlotC.pMissile);
-          UNIT::SUnitMsg::SERVER_SendUnitMessagePacket(pUnit, pThunderTarget, (uint16_t)eSkill, (uint16_t)nSkillLvl, 0, 0, 0);
-        }
-
-        D2Common::Skills::SKILL_SetParam1(pSkill, pThunderTarget->nUnitGUID);
-      } else {
-        D2Common::Skills::SKILL_SetParam1(pSkill, -1);
       }
     }
 

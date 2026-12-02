@@ -327,9 +327,31 @@ fn quarantineRows(rel: []const u8) ![]const []const u8 {
     return out.items;
 }
 
+/// `lines` without the rows of TU `rel` (a header line is kept).
+fn withoutRows(lines: []const []const u8, rel: []const u8) ![]const []const u8 {
+    var keep: std.ArrayList([]const u8) = .empty;
+    for (lines) |l| if (!std.mem.eql(u8, firstField(l), rel)) try keep.append(gpa, l);
+    return keep.items;
+}
+
+/// A shipped translation blanks nothing, so a TU that compiled from it has no quarantined
+/// function, whatever an earlier translating build recorded for it in quarantine.tsv.
+fn clearShippedQuarantine(rel: []const u8) !void {
+    if (TS.shipped == null) return;
+    qlock.lock();
+    defer qlock.unlock();
+    if (!util.exists(QUARANTINE_TSV)) return;
+    const lines = try quarantineLines();
+    const keep = try withoutRows(lines, rel);
+    if (keep.len == lines.len) return;
+    try writeQuarantine(keep);
+    try loadQuarantine();
+}
+
 /// Make the TU's rows in quarantine.tsv exactly `rows`, and its translation follow them.
 fn setQuarantine(t: *TU, rows: []const []const u8) !void {
-    if (TS.shipped != null) return; // nothing is blanked; restore() takes no quarantined entry
+    // Nothing is blanked in a shipped translation; restore() takes no quarantined entry.
+    if (TS.shipped != null) return clearShippedQuarantine(t.rel);
     qlock.lock();
     defer qlock.unlock();
     const lines = try quarantineLines();
@@ -363,10 +385,9 @@ fn unquarantine(t: *TU) !void {
     defer qlock.unlock();
     if (!util.exists(QUARANTINE_TSV)) return;
     const lines = try quarantineLines();
-    var keep: std.ArrayList([]const u8) = .empty;
-    for (lines) |l| if (!std.mem.eql(u8, firstField(l), t.rel)) try keep.append(gpa, l);
-    if (keep.items.len == lines.len) return;
-    try writeQuarantine(keep.items);
+    const keep = try withoutRows(lines, t.rel);
+    if (keep.len == lines.len) return;
+    try writeQuarantine(keep);
     try loadQuarantine();
     try util.writeFile(t.src, try TS.translate(t.rel, qlines(t.rel)));
 }
@@ -601,6 +622,7 @@ fn store(t: *TU, base: []const u8) !void {
     try objcache.put("obj", key, &.{ .{ .name = "obj", .path = try t.path(".obj") }, .{ .name = "log", .path = try t.path(".log") } }, info.items);
     try objcache.record(base, deps, key);
     try writeText(try t.path(".key"), key);
+    try clearShippedQuarantine(t.rel);
 }
 
 // ---- the compiler's output
@@ -1372,6 +1394,7 @@ pub fn main(args: []const []const u8) !void {
         if (key) |k| {
             const sk = try readKey(try t.path(".key"));
             if (sk != null and std.mem.eql(u8, sk.?, k) and util.exists(try t.path(".obj")) and util.exists(try t.path(".d"))) {
+                try clearShippedQuarantine(t.rel);
                 current += 1;
                 try ready.append(gpa, t);
                 continue;
@@ -1497,4 +1520,13 @@ fn fixedN(v: f64) ![]const u8 {
     var o: std.ArrayList(u8) = .empty;
     try util.fixed(&o, "%.1f", v);
     return o.items;
+}
+
+test "withoutRows drops one TU's quarantine rows and keeps the rest" {
+    const lines = [_][]const u8{ QHEADER, "Source/Fog/Debug.cpp\t10\t5\tf\tC2065 x\n", "Source/Fog/Debug.cpp\t20\t15\tg\tC2065 y\n", "Source/Fog/File.cpp\t7\t3\th\tC2065 z\n" };
+    const keep = try withoutRows(&lines, "Source/Fog/Debug.cpp");
+    try std.testing.expectEqual(@as(usize, 2), keep.len);
+    try std.testing.expectEqualStrings(QHEADER, keep[0]);
+    try std.testing.expectEqualStrings(lines[3], keep[1]);
+    try std.testing.expectEqual(@as(usize, 4), (try withoutRows(&lines, "Source/Fog/Other.cpp")).len);
 }

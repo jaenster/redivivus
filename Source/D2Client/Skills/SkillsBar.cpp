@@ -24,6 +24,13 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 
 namespace D2Client::SKILLS::SkillsBar {
 
@@ -239,119 +246,64 @@ BOOL __fastcall Skills_CltDoFunc_Bar_GrimWard(D2UnitStrc * pUnit, eD2Skills eSki
 
 // Resolves a valid teleport/move-skill landing tile for pUnit toward the requested destination (*pnParam1,*pnParam2). Clamps the destination to the skill's aurarangecalc max range, then probes up to 3 candidate tiles (the clamped point and two offsets), each requiring: a free collision coordinate in the room/neighbors, no blocking collision, line-of-sight from the unit, and distance within range. On success writes the accepted tile back into *pnParam1/*pnParam2 and returns 1. On failure plays the player's "cannot move there" sound (0x13) and returns 0. eSkill passed in EAX.
 static BOOL __stdcall SKILL_ValidateTeleportDestination(D2UnitStrc * pUnit, int32_t nSkillLevel, int * pnDestX, int * pnDestY, eD2Skills eSkill) {
-    uint16_t nCollisionHigh;
-    uint32_t bHasLOS;
-    POINT ptCandidatePos;
-    int nTriesLeft;
-    int32_t nUnitY;
-    int32_t nUnitX;
-    LONG nCandidateX;
-    LONG nCandidateY;
-    int nClampedDestY;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitY = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitY = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitY = 0;
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+    int32_t nDistance = D2Common::Collision::GetDistanceToXY(pUnit, *pnDestX, *pnDestY);
+    if (nDistance <= 1) {
+      nDistance = 1;
     }
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitX = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitX = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitX = 0;
+    if (nDistance > nRange) {
+      const int32_t nDeltaX = *pnDestX - nUnitX;
+      const int32_t nDeltaY = *pnDestY - nUnitY;
+      *pnDestX = nUnitX + nDeltaX * nRange / nDistance;
+      *pnDestY = nUnitY + nDeltaY * nRange / nDistance;
     }
 
-    int32_t nRangeCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
-    int nMaxTeleportRange = nRangeCalc;
-    int32_t nDistToDestination = D2Common::Collision::GetDistanceToXY(pUnit, *pnDestX, *pnDestY);
-    if (nDistToDestination <= 1) {
-      nDistToDestination = 1;
-    }
-    if (nDistToDestination > nRangeCalc) {
-      nClampedDestY = *pnDestY;
-      *pnDestX = (*pnDestX - nUnitY) * nMaxTeleportRange / nDistToDestination + nUnitY;
-      *pnDestY = (nClampedDestY - nUnitX) * nMaxTeleportRange / nDistToDestination + nUnitX;
-    }
+    int32_t nStepX = *pnDestY - nUnitY;
+    nStepX = min(max(nStepX, -2), 2);
+    int32_t nStepY = nUnitX - *pnDestX;
+    nStepY = min(max(nStepY, -2), 2);
 
-    ptCandidatePos.y = *pnDestY;
-    nSkillLevel = ptCandidatePos.y - nUnitX;
-    if (nSkillLevel >= -1) {
-      if (nSkillLevel >= 2) {
-        nSkillLevel = 2;
-      }
-    } else {
-      nSkillLevel = -2;
-    }
-
-    ptCandidatePos.x = *pnDestX;
-    int nStepDeltaX = nUnitY - ptCandidatePos.x;
-    if (nStepDeltaX >= -1) {
-      if (nStepDeltaX >= 2) {
-        nStepDeltaX = 2;
+    POINT ptCandidate;
+    ptCandidate.x = *pnDestX;
+    ptCandidate.y = *pnDestY;
+    int32_t nTriesLeft = 3;
+    while (nTriesLeft) {
+      D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), ptCandidate.x, ptCandidate.y);
+      pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptCandidate, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
+      const int32_t nCandidateX = ptCandidate.x;
+      const int32_t nCandidateY = ptCandidate.y;
+      if (pRoom
+          && !D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nCandidateX, nCandidateY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x1c09)
+          && D2Common::Skills::SKILLS_HasLineOfSight(nUnitX, nUnitY, nCandidateX, nCandidateY, pRoom, 0x804)
+          && D2Common::Collision::GetDistanceToXY(pUnit, nCandidateX, nCandidateY) <= nRange) {
+        *pnDestX = nCandidateX;
+        *pnDestY = nCandidateY;
+        return 1;
       }
 
-      nTriesLeft = 3;
-    } else {
-      nStepDeltaX = -2;
-      nTriesLeft = 3;
+      --nTriesLeft;
+      if (nTriesLeft == 2) {
+        ptCandidate.x = *pnDestX + nStepX;
+        ptCandidate.y = *pnDestY + nStepY;
+      } else if (nTriesLeft == 1) {
+        ptCandidate.x = *pnDestX - nStepX;
+        ptCandidate.y = *pnDestY - nStepY;
+      }
     }
 
-    do {
-      D2RoomStrc* pRoom;
-      nCandidateX = ptCandidatePos.y;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), ptCandidatePos.x, nCandidateX);
-      pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptCandidatePos, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
-      nCandidateY = ptCandidatePos.y;
-      nCandidateX = ptCandidatePos.x;
-      if (pRoom) {
-        nCollisionHigh = D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nCandidateX, nCandidateY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x1c09);
-        if (!nCollisionHigh) {
-          bHasLOS = D2Common::Skills::SKILLS_HasLineOfSight(nUnitY, nUnitX, nCandidateX, nCandidateY, pRoom, 0x804);
-          if (bHasLOS) {
-            nRangeCalc = D2Common::Collision::GetDistanceToXY(pUnit, nCandidateX, nCandidateY);
-            if (nRangeCalc <= nMaxTeleportRange) {
-              *pnDestX = nCandidateX;
-              *pnDestY = nCandidateY;
-              return 1;
-            }
-          }
-        }
-      }
+    if (pUnit->eUnitType == UNIT_PLAYER) {
+      UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
+    }
 
-      nTriesLeft--;
-      switch (nTriesLeft) {
-        case 2:
-          {
-            ptCandidatePos.x = *pnDestX + nSkillLevel;
-            ptCandidatePos.y = *pnDestY + nStepDeltaX;
-            break;
-          }
-        case 1:
-          {
-            ptCandidatePos.x = *pnDestX - nSkillLevel;
-            ptCandidatePos.y = *pnDestY - nStepDeltaX;
-            break;
-          }
-        case 0:
-          {
-            if (pUnit->eUnitType == UNIT_PLAYER) {
-              UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
-            }
-
-            return 0;
-          }
-      }
-    } while (true);
+    return 0;
 }
 
 static BOOL __stdcall SKILL_CanUseAtLocation(D2UnitStrc * pUnit, int32_t nX, int32_t nY, eD2Skills eSkill) {
@@ -470,7 +422,7 @@ int32_t __fastcall SKILL_SetupLeapPath(D2UnitStrc * pUnit, D2SkillStrc * pSkill)
     D2Common::Skills::SKILL_SetFlags(pSkill, 0x1101);
     D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0);
     D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0);
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nDestX, (int16_t)nDestY);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 9);
     const int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
     const int nClassId = pUnit->nClassId;

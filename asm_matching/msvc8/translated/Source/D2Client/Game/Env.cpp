@@ -569,7 +569,7 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
 
     bool bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::D2GFX_GetRendererMode();
-    if ((int)eRenderer <= 0 || (int)eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
+    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
       bUseSoftwareRenderer = true;
     } else {
       bUseSoftwareRenderer = false;
@@ -912,7 +912,8 @@ static void WEATHER_DrawBlizzardWhiteout() {
     D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, 0, nRight, nBottom, 0xff, DRAW_SOLID);
 }
 
-static void Unreferenced_00473720(BOOL * pbCanRain, BOOL * pbCanMud) {
+// WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
+static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMud) {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
     *pbCanRain = 0;
     *pbCanMud = 0;
@@ -922,28 +923,20 @@ static void Unreferenced_00473720(BOOL * pbCanRain, BOOL * pbCanMud) {
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    uint8_t uVar1 = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel);
-    *pbCanRain = (uint32_t)(uVar1 != '\0');
-    uVar1 = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel);
-    *pbCanMud = (uint32_t)(uVar1 != '\0');
+    *pbCanRain = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel) != 0;
+    *pbCanMud = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel) != 0;
+}
+
+static void Unreferenced_00473720(BOOL * pbCanRain, BOOL * pbCanMud) {
+    WEATHER_GetLevelWeatherFlags(pbCanRain, pbCanMud);
 }
 
 // 1.14d mac: 0006d327
 uint32_t __stdcall WEATHER_GetCurrentLevelWeatherFlags() {
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevel;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
-    uint32_t dwFlags = 0;
-    if (pUnit) {
-      uint8_t bCanHaveMud;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel);
-      bCanHaveMud = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel);
-      dwFlags = (uint32_t)(bCanHaveMud != '\0');
-    }
-
-    return dwFlags;
+    BOOL bCanRain;
+    BOOL bCanMud;
+    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    return bCanMud;
 }
 
 static void WEATHER_UpdateParticleCount(D2SeedStrc * pSeed) {
@@ -997,15 +990,10 @@ static void WEATHER_UpdateParticleCount(D2SeedStrc * pSeed) {
 
 // 1.14d mac: 0006d8f8
 void __stdcall DRAW_Overlay_Weather() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
-    BOOL bIsRainLevel = FALSE;
-    if (pPlayer) {
-      eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pPlayer));
-      bIsRainLevel = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel) != 0;
-      D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel);
-    }
-
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    BOOL bIsRainLevel;
+    BOOL bIsMudLevel;
+    WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
       exit(-1);
@@ -1113,23 +1101,13 @@ void __stdcall DRAW_WORLD_RainEffectOnFloor() {
 
 // 1.14d mac: 0006e077
 uint32_t __stdcall WEATHER_CanHaveRain() {
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevel;
     if (nWeatherParticleCountAct5) {
       return 0;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
-    uint32_t bCanRain = 0;
-    if (pUnit) {
-      uint8_t bCanRainResult;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      bCanRainResult = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel);
-      bCanRain = (uint32_t)(bCanRainResult != '\0');
-      D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel);
-    }
-
+    BOOL bCanRain;
+    BOOL bCanMud;
+    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
     return bCanRain;
 }
 
@@ -1286,28 +1264,10 @@ void __stdcall WeatherEffects() {
     static BOOL WEATHER_bCanMud; D2_STATIC_GUARD_BSS(WEATHER_bCanMud, "D2Client::Draw::Weather::WeatherEffects::WEATHER_bCanMud");
     static BOOL WEATHER_bCanRain; D2_STATIC_GUARD_BSS(WEATHER_bCanRain, "D2Client::Draw::Weather::WeatherEffects::WEATHER_bCanRain");
 
-    uint8_t bMudResult;
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevel;
-    D2UnitStrc* pPlayer;
-    pPlayer = UNIT::Player::GetPlayerUnit_Net();
     BOOL bCanRain;
-    bCanRain = 0;
     BOOL bCanMud;
-    bCanMud = 0;
-    if (pPlayer) {
-      bool bRainResult;
-      pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      bRainResult = (bool)D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel);
-      bCanRain = (BOOL)bRainResult;
-      bMudResult = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel);
-      bCanMud = (BOOL)(bMudResult != '\0');
-      if (bCanRain) {
-        goto clear_mud_and_update;
-      }
-    }
-    if (WEATHER_bCanRain) {
+    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    if (!bCanRain && WEATHER_bCanRain) {
       if (pEnvironmentParticles->nUsedCount) {
         Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentParticles);
       }
@@ -1316,14 +1276,13 @@ void __stdcall WeatherEffects() {
       }
     }
 
-    clear_mud_and_update:
     if (!bCanMud && WEATHER_bCanMud && pEnvironmentBubbles->nUsedCount) {
       Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentBubbles);
     }
     WEATHER_bCanRain = bCanRain;
     WEATHER_bCanMud = bCanMud;
     uint32_t nRecordingIndex = GAME::Game::gnRecordingIndex();
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);
@@ -1354,9 +1313,9 @@ void __stdcall WeatherEffects() {
 }
 
 // 1.14d mac: 00060814
-uint32_t __fastcall WEATHER_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
-    int nAbsX = (uint32_t)abs((int)nDeltaX);
-    int nAbsY = (uint32_t)abs((int)nDeltaY);
+int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY) {
+    int nAbsX = abs(nDeltaX);
+    int nAbsY = abs(nDeltaY);
     if (nAbsX >= nAbsY) {
       return (uint32_t)(nAbsX * 0x3d7 + nAbsY * 0x197) >> 10;
     }

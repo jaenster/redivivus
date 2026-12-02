@@ -56,6 +56,8 @@ unsigned int gnFieldDataTableHeight = {0}; D2_GLOBAL_GUARD(gnFieldDataTableHeigh
 static int gnFieldDataTableSize = 0; D2_STATIC_GUARD(gnFieldDataTableSize, "gnFieldDataTableSize");
 static unsigned int gnFieldTableHalfWidth = {0}; D2_STATIC_GUARD(gnFieldTableHalfWidth, "gnFieldTableHalfWidth");
 static unsigned int gnFieldTableHalfHeight = {0}; D2_STATIC_GUARD(gnFieldTableHalfHeight, "gnFieldTableHalfHeight");
+// The field offset of each of the nine steps in gaFieldStepDeltaX/Y, for the loaded width.
+static int gaFieldStepOffsets[9] = {0}; D2_STATIC_GUARD(gaFieldStepOffsets, "gaFieldStepOffsets");
 
 namespace D2Common { namespace DATATBLS { namespace FieldTbls {
 
@@ -65,44 +67,33 @@ namespace D2Common { namespace DATATBLS { namespace FieldTbls {
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140e1e
-int __stdcall FIELDTBLS_InitFieldData(D2ExpFieldFileStrc * pArchive, uint32_t dwUnused) {
-    // Static local variables (originally global data)
-    static int gnFieldDataTableDirectionOffset0; D2_STATIC_GUARD_BSS(gnFieldDataTableDirectionOffset0, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldDataTableDirectionOffset0");
-    static int gnFieldStepOffset_N; D2_STATIC_GUARD_BSS(gnFieldStepOffset_N, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_N");
-    static int gnFieldStepOffset_S; D2_STATIC_GUARD_BSS(gnFieldStepOffset_S, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_S");
-    static int gnFieldStepOffset_SW; D2_STATIC_GUARD_BSS(gnFieldStepOffset_SW, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_SW");
-    static int gnFieldStepOffset_SE; D2_STATIC_GUARD_BSS(gnFieldStepOffset_SE, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_SE");
-    static int gnFieldStepOffset_SE2; D2_STATIC_GUARD_BSS(gnFieldStepOffset_SE2, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_SE2");
-    static int gnFieldStepOffset_E; D2_STATIC_GUARD_BSS(gnFieldStepOffset_E, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_E");
-    static int gnFieldStepOffset_NW; D2_STATIC_GUARD_BSS(gnFieldStepOffset_NW, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_NW");
-    static int gnFieldStepOffset_NE; D2_STATIC_GUARD_BSS(gnFieldStepOffset_NE, "D2Common::DATATBLS::FieldTbls::FIELDTBLS_InitFieldData::gnFieldStepOffset_NE");
-
-    uint32_t nHeight = pArchive->nHeight;
-    uint32_t nWidth = pArchive->nWidth;
-    uint32_t nAllocSize = nWidth * nHeight;
-    uint8_t* pFieldData = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\FieldTbls.cpp", 0x3e);
+int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
+    // expfield.d2 is a D2ExpFieldFileStrc header followed by width * height field bytes.
+    uint8_t* pFile = pExpField;
+    pExpField += sizeof(uint16_t);
+    int nHeight = *(int*)pExpField;
+    pExpField += sizeof(int);
+    int nWidth = *(int*)pExpField;
+    pExpField += sizeof(int);
+    int nSize = nWidth * nHeight;
+    uint8_t* pFieldData = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nSize, ".\\DATATBLS\\FieldTbls.cpp", 0x3e);
     if (!pFieldData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
 
-    memcpy(pFieldData, pArchive + 1, nAllocSize);
-    gnFieldDataTableDirectionOffset0 = gaFieldStepDeltaY[0] * nWidth + gaFieldStepDeltaX[0];
-    gnFieldStepOffset_N = gaFieldStepDeltaY[1] * nWidth + gaFieldStepDeltaX[1];
-    gnFieldTableHalfWidth = (int)nWidth >> 1;
-    gnFieldStepOffset_S = gaFieldStepDeltaY[2] * nWidth + gaFieldStepDeltaX[2];
-    gnFieldStepOffset_SW = gaFieldStepDeltaY[3] * nWidth + gaFieldStepDeltaX[3];
-    gnFieldStepOffset_SE2 = gaFieldStepDeltaY[5] * nWidth + gaFieldStepDeltaX[5];
-    gnFieldStepOffset_SE = gaFieldStepDeltaY[4] * nWidth + gaFieldStepDeltaX[4];
-    gnFieldStepOffset_E = gaFieldStepDeltaY[6] * nWidth + gaFieldStepDeltaX[6];
-    gnFieldStepOffset_NE = gaFieldStepDeltaY[8] * nWidth + gaFieldStepDeltaX[8];
-    gnFieldStepOffset_NW = gaFieldStepDeltaY[7] * nWidth + gaFieldStepDeltaX[7];
-    gnFieldTableHalfHeight = (int)nHeight >> 1;
+    memcpy(pFieldData, pExpField, nSize);
     gpFieldDataTable = pFieldData;
     gnFieldDataTableWidth = nWidth;
     gnFieldDataTableHeight = nHeight;
-    gnFieldDataTableSize = nAllocSize;
-    D2_FREE_AT(pArchive, ".\\DATATBLS\\FieldTbls.cpp", 0x50);
+    gnFieldDataTableSize = nSize;
+    gnFieldTableHalfWidth = nWidth >> 1;
+    gnFieldTableHalfHeight = nHeight >> 1;
+    for (int i = 0; i < 9; i++) {
+      gaFieldStepOffsets[i] = gaFieldStepDeltaX[i] + nWidth * gaFieldStepDeltaY[i];
+    }
+
+    D2_FREE_AT(pFile, ".\\DATATBLS\\FieldTbls.cpp", 0x50);
     return 1;
 }
 
@@ -239,8 +230,8 @@ void __fastcall FIELDTBLS_LoadExpFieldFile(D2PoolManagerStrc * pMemory) {
     uint32_t nFileSize;
     char szFilePath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\expfield.d2", "DATA\\GLOBAL");
-    D2ExpFieldFileStrc* pArchive = (D2ExpFieldFileStrc*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\DATATBLS\\FieldTbls.cpp", 0x28);
-    FIELDTBLS_InitFieldData(pArchive, nFileSize);
+    uint8_t* pExpField = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\DATATBLS\\FieldTbls.cpp", 0x28);
+    FIELDTBLS_InitFieldData(pExpField, nFileSize);
 }
 
 }}} // namespace D2Common::DATATBLS::FieldTbls

@@ -579,142 +579,152 @@ int __stdcall WSAGetLastError() {
     return ::WSAGetLastError();
 }
 
+// The string that follows szString in a packet's run of NUL-terminated strings.
+static inline char* NET_D2GS_NextPacketString(char* szString) {
+    return szString + Storm::Source::SSTR::SStrLen(szString) + 1;
+}
+
 // Determines the expected wire size of an inbound D2GS client packet. Reads opcode = pBytes[0]; if 0 bytes or opcode > 0xB4 returns 0 (invalid). Looks up NET_D2GS_CLIENT_INCOMING_SIZE[opcode] into *pExpectedSize: 0 = unknown (return 0), positive = fixed size (return 1). A negative (sentinel) table entry means variable-length: switches on opcode to compute the true size from header fields (e.g. 0x16/0x5b ushort@+1, 0x3e byte@+1, 0xae clamped ushort+3, 0xaf name-length, 0x94 (count+2)*3, 0x26 three SSTR string lengths). Returns 1 if the size was resolved (and the full packet is present in pBytesSize), 0 if truncated/invalid.
 // 1.14d mac: 002dd8fe
-size_t __fastcall NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, uint32_t * pExpectedSize) {
-    uint16_t wRawLen;
-    uint32_t nStrLen1;
-    char* pcStrBase;
+size_t __fastcall NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, int * pExpectedSize) {
     if (pBytesSize < 1) {
       return 0;
     }
 
-    uint8_t byOpcode = *pBytes;
+    const uint8_t byOpcode = (uint8_t)pBytes[0];
     if (byOpcode >= 0xb5) {
       return 0;
     }
 
-    uint32_t nStrLen2 = NET_D2GS_CLIENT_INCOMING_SIZE[byOpcode];
-    *pExpectedSize = nStrLen2;
-    if (!nStrLen2) {
+    *pExpectedSize = NET_D2GS_CLIENT_INCOMING_SIZE[byOpcode];
+    if (*pExpectedSize == 0) {
       return 0;
     }
-    if ((int)nStrLen2 < 0) {
-      switch ((uint32_t)byOpcode) {
+
+    if (*pExpectedSize < 0) {
+      switch (byOpcode) {
         case 0x16:
-          if (pBytesSize >= 0xd) {
-            *pExpectedSize = (uint32_t)*(uint16_t*)(pBytes + 1);
-            return 1;
+          if (pBytesSize < 13) {
+            return 0;
           }
-        break;
-        case 0x26:
-          if ((int)pBytesSize >= 10) {
-            pcStrBase = pBytes + 10;
-            nStrLen1 = Storm::Source::SSTR::SStrLen(pcStrBase);
-            if ((int)pBytesSize >= (int)(nStrLen1 + 0xb)) {
-              nStrLen2 = Storm::Source::SSTR::SStrLen(pcStrBase);
-              nStrLen2 = Storm::Source::SSTR::SStrLen(pcStrBase + (nStrLen2 + 1));
-              nStrLen2 = nStrLen1 + 0xc + nStrLen2;
-              if ((int)pBytesSize >= (int)nStrLen2) {
-                *pExpectedSize = nStrLen2;
-                return 1;
-              }
-            }
+          *pExpectedSize = *(uint16_t*)&pBytes[1];
+          break;
+
+        case 0x26: {
+          if ((int)pBytesSize < 10) {
+            return 0;
           }
-        break;
+          char* szName = &pBytes[10];
+          int nPacketSize = Storm::Source::SSTR::SStrLen(szName) + 11;
+          if ((int)pBytesSize < nPacketSize) {
+            return 0;
+          }
+          char* szMessage = NET_D2GS_NextPacketString(szName);
+          nPacketSize += Storm::Source::SSTR::SStrLen(szMessage) + 1;
+          if ((int)pBytesSize < nPacketSize) {
+            return 0;
+          }
+          *pExpectedSize = nPacketSize;
+          break;
+        }
+
         case 0x5b:
-          if (pBytesSize >= 0x22) {
-            *pExpectedSize = (uint32_t)*(uint16_t*)(pBytes + 1);
-            return 1;
+          if (pBytesSize < 34) {
+            return 0;
           }
-        break;
+          *pExpectedSize = *(uint16_t*)&pBytes[1];
+          break;
+
         case 0x94:
-          if (pBytesSize >= 9) {
-            nStrLen2 = ((uint8_t)pBytes[1] + 2) * 3;
-            *pExpectedSize = nStrLen2;
-            return 1;
+          if (pBytesSize < 9) {
+            return 0;
           }
-        break;
+          *pExpectedSize = 3 * ((uint8_t)pBytes[1] + 2);
+          break;
+
         case 0x9c:
-          if (pBytesSize >= 3) {
-            *pExpectedSize = (uint32_t)(uint8_t)pBytes[2];
-            return 1;
+          if (pBytesSize < 3) {
+            return 0;
           }
-        break;
+          *pExpectedSize = (uint8_t)pBytes[2];
+          break;
+
         case 0x3e:
-          if (pBytesSize >= 2) {
-            *pExpectedSize = (uint32_t)(uint8_t)pBytes[1];
-            return 1;
+          if (pBytesSize < 2) {
+            return 0;
           }
-        break;
+          *pExpectedSize = (uint8_t)pBytes[1];
+          break;
+
         case 0x9d:
-          if (pBytesSize >= 3) {
-            *pExpectedSize = (uint32_t)(uint8_t)pBytes[2];
-            return 1;
+          if (pBytesSize < 3) {
+            return 0;
           }
-        break;
+          *pExpectedSize = (uint8_t)pBytes[2];
+          break;
+
         case 0xa6:
-          if (pBytesSize >= 4) {
-            *pExpectedSize = (uint32_t)*(uint16_t*)(pBytes + 2);
-            return 1;
+          if (pBytesSize < 4) {
+            return 0;
           }
-        break;
+          *pExpectedSize = *(uint16_t*)&pBytes[2];
+          break;
+
         case 0xa8:
-          if (pBytesSize >= 7) {
-            *pExpectedSize = (uint32_t)(uint8_t)pBytes[6];
-            return 1;
+          if (pBytesSize < 7) {
+            return 0;
           }
-        break;
+          *pExpectedSize = (uint8_t)pBytes[6];
+          break;
+
         case 0xaa:
-          if (pBytesSize >= 7) {
-            *pExpectedSize = (uint32_t)(uint8_t)pBytes[6];
-            return 1;
+          if (pBytesSize < 7) {
+            return 0;
           }
-        break;
+          *pExpectedSize = (uint8_t)pBytes[6];
+          break;
+
         case 0xac:
-          if (pBytesSize >= 0xd) {
-            *pExpectedSize = (uint32_t)(uint8_t)pBytes[0xc];
-            return 1;
+          if (pBytesSize < 13) {
+            return 0;
           }
-        break;
-        case 0xae:
-          if (pBytesSize >= 3) {
-            wRawLen = *(uint16_t*)(pBytes + 1);
-            if (wRawLen > 0x1fd) {
-              wRawLen = 0;
-            }
+          *pExpectedSize = (uint8_t)pBytes[12];
+          break;
 
-            *pExpectedSize = wRawLen + 3;
-            return 1;
+        case 0xae: {
+          if (pBytesSize < 3) {
+            return 0;
           }
-        break;
+          uint16_t nDataSize = *(uint16_t*)&pBytes[1];
+          if (nDataSize > 0x1fd) {
+            nDataSize = 0;
+          }
+          *pExpectedSize = nDataSize + 3;
+          break;
+        }
+
         case 0xaf:
-          if (pBytesSize >= 2) {
-            if (!pBytes[1]) {
-              *pExpectedSize = 2;
-              return 1;
-            }
-
+          if (pBytesSize < 2) {
+            return 0;
+          }
+          if (!pBytes[1]) {
+            *pExpectedSize = 2;
+          } else {
             *pExpectedSize = (uint8_t)pBytes[1] + 1;
-            return 1;
           }
-        break;
-        case 0xb3:
-          if (pBytesSize >= 8) {
-            *pExpectedSize = (uint8_t)pBytes[1] + 7;
-            return 1;
-          }
-        break;
-        default:
-          {
-            *pExpectedSize = 0;
-            return 1;
-          }
-      }
+          break;
 
-      return 0;
-      *pExpectedSize = 0;
-      return 1;
+        case 0xb3:
+          if (pBytesSize < 8) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[1] + 7;
+          break;
+
+        default:
+          *pExpectedSize = 0;
+          break;
+      }
     }
 
     return 1;
@@ -839,81 +849,74 @@ int32_t __fastcall NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize
     0x1
 }; D2_STATIC_GUARD(NET_D2GS_CLIENT_OUTGOING_SIZE, "D2Net::Game::Server::NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize::NET_D2GS_CLIENT_OUTGOING_SIZE");
 
-    uint16_t wRawLen;
-    uint32_t nStrLen1;
-    uint32_t nStrLen2;
-    char* pszStr;
     if (nSize < 1) {
       return 0;
     }
 
-    uint8_t byStrLenByte;
-    byStrLenByte = *pBytes;
-    if (byStrLenByte == 0xff) {
-      *pSize = 0x10;
+    const uint8_t byOpcode = (uint8_t)pBytes[0];
+    if (byOpcode == 0xff) {
+      *pSize = 16;
       return 1;
     }
-    if (byStrLenByte >= 0x71) {
+    if (byOpcode >= 0x71) {
       return 0;
     }
 
-    int nTableSize;
-    nTableSize = NET_D2GS_CLIENT_OUTGOING_SIZE[byStrLenByte];
-    *pSize = nTableSize;
-    if (!nTableSize) {
+    *pSize = NET_D2GS_CLIENT_OUTGOING_SIZE[byOpcode];
+    if (!*pSize) {
       return 0;
     }
-    if (nTableSize >= 0) {
-      return *pSize;
+
+    if (*pSize < 0) {
+      switch (byOpcode) {
+        case 0x14:
+        case 0x15: {
+          if ((int)nSize < 3) {
+            return 0;
+          }
+          char* szName = pBytes + 3;
+          int nPacketSize = Storm::Source::SSTR::SStrLen(szName) + 4;
+          if ((int)nSize < nPacketSize) {
+            return 0;
+          }
+          char* szMessage = NET_D2GS_NextPacketString(szName);
+          nPacketSize += Storm::Source::SSTR::SStrLen(szMessage) + 1;
+          if ((int)nSize < nPacketSize) {
+            return 0;
+          }
+          nPacketSize += *NET_D2GS_NextPacketString(szMessage) + 1;
+          if ((int)nSize < nPacketSize) {
+            return 0;
+          }
+          *pSize = nPacketSize;
+          break;
+        }
+
+        case 0x66: {
+          if (nSize < 3) {
+            return 0;
+          }
+          uint16_t nLength = *(uint16_t*)(pBytes + 1);
+          if (nLength > 0x1fd) {
+            nLength = 0;
+          }
+          *pSize = nLength + 3;
+          break;
+        }
+
+        case 0x6c:
+          if (nSize < 6) {
+            return 0;
+          }
+          *pSize = (uint8_t)pBytes[1] + 7;
+          break;
+
+        default:
+          *pSize = 0;
+          break;
+      }
     }
 
-    switch ((uint32_t)byStrLenByte) {
-      case 0x14:
-
-      case 0x15:
-        if ((int)nSize >= 3) {
-          pszStr = pBytes + 3;
-          nStrLen1 = Storm::Source::SSTR::SStrLen(pszStr);
-          if ((int)nSize >= (int)(nStrLen1 + 4)) {
-            nStrLen2 = Storm::Source::SSTR::SStrLen(pszStr);
-            pszStr += nStrLen2 + 1;
-            nStrLen2 = Storm::Source::SSTR::SStrLen(pszStr);
-            nTableSize = nStrLen1 + 5 + nStrLen2;
-            if ((int)nSize >= nTableSize) {
-              nStrLen1 = Storm::Source::SSTR::SStrLen(pszStr);
-              nTableSize = nTableSize + 1 + (int)pszStr[nStrLen1 + 1];
-              if ((int)nSize >= nTableSize) {
-                *pSize = nTableSize;
-                return *pSize;
-              }
-            }
-          }
-        }
-      break;
-      default:
-        goto default_case;
-      case 0x66:
-        if (nSize >= 3) {
-          wRawLen = *(uint16_t*)(pBytes + 1);
-          if (wRawLen > 0x1fd) {
-            wRawLen = 0;
-          }
-
-          *pSize = wRawLen + 3;
-          return wRawLen + 3;
-        }
-      break;
-      case 0x6c:
-        if (nSize >= 6) {
-          byStrLenByte = pBytes[1];
-          *pSize = byStrLenByte + 7;
-          return byStrLenByte + 7;
-        }
-    }
-
-    return 0;
-    default_case:
-    *pSize = 0;
     return *pSize;
 }
 

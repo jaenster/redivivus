@@ -850,12 +850,12 @@ static BOOL __stdcall MONSTER_CanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTx
     if (pD2MonUModTxt->enabled == '\0') {
       return 0;
     }
-    if (!bExpansion && (uint16_t)pD2MonUModTxt->version >= 100) {
+    if (!bExpansion && pD2MonUModTxt->version >= 100) {
       return 0;
     }
 
     int nExcludeIdx = 0;
-    short int* pExclude = &pD2MonUModTxt->exclude1;
+    short int* pExclude = pD2MonUModTxt->exclude;
     do {
       if (*pExclude <= 0) {
         break;
@@ -3972,239 +3972,162 @@ int32_t __fastcall MONSTER_CalculateCorpseBombDamage(::SGAMEDATA * pGame, int32_
 
 // Recomputes a monster unit's combat damage/to-hit stats and elemental on-hit damage from monstats.txt, scaling by monster level, difficulty, multiplayer player-count, and the monster animation mode eMode (callers pass Attack1/Attack2/Skill1; it selects which damage/to-hit columns apply). Adds pet-skill damage bonuses, applies the classic (non-expansion) difficulty damage/to-hit penalty divisors, and an expansion corpse-bomb/playercount damage multiplier. Writes mindamage/maxdamage/tohit into the unit's flag-1 stat list, then iterates the three elemental damage slots (El1/El2/El3 mode/type/chance) rolling chance from the unit seed and adding the matching elemental min/max/length stats (fire, lightning, magic, cold, poison, drains, stun, burning). Server/common monster setup; no-op for non-monster units.
 // 1.14d mac: 001d9c45
-void __fastcall MONSTER_RecalculateCombatStats(D2UnitStrc * pUnit, eD2MonsterAnimMode eMode) {
-    // Frame slots -64..-4 are ONE object: &nPetBonusMinDmg is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nPetBonusMinDmg;
-      int nPetBonusMaxDmg;
-      int nPetBonusToHit;
-      intptr_t nElModeFieldOffset; // -0xbe - pMonStats: added to pElMode it leaves 0x40 + element slot, the nStatFlags argument
-      union {
-        int bExpansion;
-        intptr_t nElTypeFieldOffset; // the same slot after the game flag is consumed: -0xfe - pMonStats, rebases pElModeCur onto aElType
-      };
-      ::SGAMEDATA* pGame;
-      int nScalingMode;
-      uint8_t* pElModeCur;
-      D2UnitStrc* pUnitSaved;
-      D2MonStatsTxt* pMonStats;
-      uint8_t* pElChance;
-      int32_t bIsMultiplayer;
-      uint32_t nDifficultyIdx;
-      int nElLengthScaled;
-      int32_t nExpansionMod;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 60, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    eD2ElementalDamageType eElementType;
-    int nLevel;
-    int32_t nElClassId;
-    uint8_t* pElMode;
-    int nToHit;
-    int nDamage;
-    D2MonStatsInitStrc sMonStats;
-    eD2UnitStat eUnitStat;
-    uint32_t nElDifficultyIdx;
-    D2MonStatsInitStrc* pScaledStats;
-    D2UnitStrc* pUnitEl;
-    if (!pUnit) {
-      return;
+void __fastcall MONSTER_RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
+    D2MonStatsTxt* pMonStats = nullptr;
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      pMonStats = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
     }
-    if (pUnit->eUnitType != UNIT_MONSTER) {
-      return;
-    }
-    if (!pUnit->pUnitData.pUnitDataMonster) {
+
+    if (!pMonStats) {
       return;
     }
 
-    __frame0.pMonStats = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
-    if (!__frame0.pMonStats) {
+    int anPetDamage[3] = {};
+    SKILLS::SkillsServer::SKILLS_CalcPetSkillDamage(pUnit, anPetDamage);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
+    if (!pStatList) {
       return;
     }
 
-    __frame0.nPetBonusMinDmg = 0;
-    __frame0.nPetBonusMaxDmg = 0;
-    __frame0.nPetBonusToHit = 0;
-    __frame0.nScalingMode = eMode;
-    SKILLS::SkillsServer::SKILLS_CalcPetSkillDamage(pUnit, &__frame0.nPetBonusMinDmg);
-    D2StatListExStrc* pStatsEx;
-    pStatsEx = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
-    if (!pStatsEx) {
-      return;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_RemoveAllStats(pStatsEx);
-    ::SGAMEDATA* pGameFromUnit;
-    pGameFromUnit = UNIT::SUnit::GetGamePointer(pUnit);
-    __frame0.nDifficultyIdx = (uint32_t)pGameFromUnit->nDifficulty;
-    if (pGameFromUnit->nGameType != SGAMETYPE_BNET_HOST || (__frame0.bIsMultiplayer = 0 , pGameFromUnit->eGameType != GAMETYPE_SINGLEPLAYER)) {
-      __frame0.bIsMultiplayer = 1;
-    }
-
-    __frame0.nExpansionMod = 0;
-    __frame0.pGame = pGameFromUnit;
-    int32_t nClassId;
-    nClassId = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-    if (!nClassId) {
-      nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
-      if (nClassId < 1) {
-        nClassId = 1;
+    D2Common::Stats::StatsEx::STATLIST_RemoveAllStats(pStatList);
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    int32_t nDifficulty = pGame->nDifficulty;
+    int32_t bMultiplayer = pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER;
+    int32_t nPlayerBonus = 0;
+    if (!D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit)) {
+      int32_t nPlayerCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
+      if (nPlayerCount < 1) {
+        nPlayerCount = 1;
       }
 
-      __frame0.nExpansionMod = MONSTER_CalculateCorpseBombDamage(pGameFromUnit, nClassId);
-    }
-    if (__frame0.nScalingMode != 5) {
-      if (__frame0.nScalingMode > 6 && __frame0.nScalingMode <= 8) {
-        memset(&sMonStats, 0, sizeof(sMonStats));
-        nClassId = pUnit->nClassId;
-        pScaledStats = &sMonStats;
-        nElDifficultyIdx = 0x20;
-        D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nClassId, __frame0.bIsMultiplayer, __frame0.nDifficultyIdx, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), nElDifficultyIdx, pScaledStats);
-        nLevel = sMonStats.nS1MinD + __frame0.nPetBonusMinDmg;
-        nDamage = sMonStats.nS1MaxD + __frame0.nPetBonusMaxDmg;
-        nToHit = sMonStats.nTH;
-        sMonStats.nTH = __frame0.nPetBonusToHit;
-      } else {
-        memset(&sMonStats, 0, sizeof(sMonStats));
-        nClassId = pUnit->nClassId;
-        pScaledStats = &sMonStats;
-        nElDifficultyIdx = 8;
-        D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nClassId, __frame0.bIsMultiplayer, __frame0.nDifficultyIdx, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), nElDifficultyIdx, pScaledStats);
-        nLevel = __frame0.nPetBonusMinDmg + sMonStats.nA1MinD;
-        nDamage = __frame0.nPetBonusMaxDmg + sMonStats.nA1MaxD;
-        nToHit = __frame0.nPetBonusToHit;
-      }
-    } else {
-      memset(&sMonStats, 0, sizeof(sMonStats));
-      nClassId = pUnit->nClassId;
-      pScaledStats = &sMonStats;
-      nElDifficultyIdx = 0x10;
-      D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nClassId, __frame0.bIsMultiplayer, __frame0.nDifficultyIdx, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), nElDifficultyIdx, pScaledStats);
-      nLevel = sMonStats.nA2MinD + __frame0.nPetBonusMinDmg;
-      sMonStats.nS1MaxD = sMonStats.nA2MaxD;
-      nDamage = sMonStats.nS1MaxD + __frame0.nPetBonusMaxDmg;
-      nToHit = sMonStats.nTH;
-      sMonStats.nTH = __frame0.nPetBonusToHit;
+      nPlayerBonus = MONSTER_CalculateCorpseBombDamage(pGame, nPlayerCount);
     }
 
-    nToHit += sMonStats.nTH;
-    __frame0.bExpansion = __frame0.pGame->bExpansion;
-    if (!__frame0.bExpansion) {
-      if (__frame0.pGame->nDifficulty && __frame0.pMonStats->Align != '\x01') {
-        nLevel = nLevel * 10 / 0xc;
-        nDamage = nDamage * 10 / 0xc;
-        nToHit = nToHit * 10 / 0xf;
-      }
-
-      goto add_damage_stats;
-    }
-    if (__frame0.nExpansionMod) {
-      nLevel += nLevel * __frame0.nExpansionMod / 128;
-      nDamage += nDamage * __frame0.nExpansionMod / 128;
-      nToHit += nToHit * __frame0.nExpansionMod / 128;
-    }
-
-    add_damage_stats:
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_mindamage, nLevel, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxdamage, nDamage, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_tohit, nToHit, 0);
-    __frame0.pElChance = __frame0.pMonStats->aElPct[0] + __frame0.nDifficultyIdx;
-    __frame0.nElModeFieldOffset = -0xbe - (intptr_t)__frame0.pMonStats;
-    pElMode = __frame0.pMonStats->aElMode;
-    __frame0.nElTypeFieldOffset = -0xfe - (intptr_t)__frame0.pMonStats;
-    do {
-      __frame0.pUnitSaved = pUnit;
-      pUnitEl = __frame0.pUnitSaved;
-      __frame0.pElModeCur = pElMode;
-      if (*pElMode > 0 && __frame0.nScalingMode == (uint32_t)*pElMode && *__frame0.pElChance > 0 && (*__frame0.pElChance >= 100 || (nElDifficultyIdx = D2Common::Seed::UNIT_GetModuloFromSeed(&__frame0.pUnitSaved->sSeed, 100) , (int)nElDifficultyIdx < (int)(uint32_t)*__frame0.pElChance))) {
-        memset(&sMonStats, 0, sizeof(sMonStats));
-        pScaledStats = &sMonStats;
-        pElMode += __frame0.nElModeFieldOffset;
-        nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitEl, UNITSTAT_level, 0);
-        nClassId = __frame0.bIsMultiplayer;
-        nElDifficultyIdx = __frame0.nDifficultyIdx;
-        nElClassId = D2Common::Units::GetClassId(pUnitEl);
-        D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nElClassId, nClassId, nElDifficultyIdx, nLevel, (uint32_t)(uintptr_t)pElMode, pScaledStats); // pElMode holds 0x40 + slot here, not an address
-        __frame0.nElLengthScaled = sMonStats.nElDur;
-        nLevel = sMonStats.nElMaxD;
-        nDamage = sMonStats.nElMinD;
-        if (__frame0.pGame->bExpansion && __frame0.nExpansionMod) {
-          nDamage = sMonStats.nElMinD * __frame0.nExpansionMod / 128 + sMonStats.nElMinD;
-          nLevel = sMonStats.nElMaxD * __frame0.nExpansionMod / 128 + sMonStats.nElMaxD;
-          __frame0.nElLengthScaled = sMonStats.nElDur * __frame0.nExpansionMod / 128 + sMonStats.nElDur;
+    int32_t nMinDamage;
+    int32_t nMaxDamage;
+    int32_t nToHit;
+    switch (eMode) {
+      default:
+        {
+          D2MonStatsInitStrc sMonStatsInit;
+          memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
+          int32_t nClassId = pUnit->nClassId;
+          D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nClassId, bMultiplayer, nDifficulty, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), 8, &sMonStatsInit);
+          nMinDamage = sMonStatsInit.nA1MinD + anPetDamage[0];
+          nMaxDamage = sMonStatsInit.nA1MaxD + anPetDamage[1];
+          nToHit = sMonStatsInit.nTH + anPetDamage[2];
+          break;
         }
+      case eD2MonsterAnimMode_ns::Cast:
+      case eD2MonsterAnimMode_ns::Skill1:
+        {
+          D2MonStatsInitStrc sMonStatsInit;
+          memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
+          int32_t nClassId = pUnit->nClassId;
+          D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nClassId, bMultiplayer, nDifficulty, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), 0x20, &sMonStatsInit);
+          nMinDamage = anPetDamage[0] + sMonStatsInit.nS1MinD;
+          nMaxDamage = anPetDamage[1] + sMonStatsInit.nS1MaxD;
+          nToHit = anPetDamage[2] + sMonStatsInit.nTH;
+          break;
+        }
+      case eD2MonsterAnimMode_ns::Attack2:
+        {
+          D2MonStatsInitStrc sMonStatsInit;
+          memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
+          int32_t nClassId = pUnit->nClassId;
+          D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nClassId, bMultiplayer, nDifficulty, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), 0x10, &sMonStatsInit);
+          nMinDamage = sMonStatsInit.nA2MinD + anPetDamage[0];
+          nMaxDamage = sMonStatsInit.nA2MaxD + anPetDamage[1];
+          nToHit = sMonStatsInit.nTH + anPetDamage[2];
+          break;
+        }
+    }
 
-        eElementType = __frame0.pElModeCur[(intptr_t)(__frame0.pMonStats->aElType + __frame0.nElTypeFieldOffset)];
-        if (eElementType == ELEMENTAL_RANDOM) {
-          nElDifficultyIdx = D2Common::Seed::UNIT_GetModuloFromSeed(&__frame0.pUnitSaved->sSeed, 5);
-          eElementType = (eD2ElementalDamageType)nElDifficultyIdx;
-          eElementType += ELEMENTAL_FIRE;
-          if (!__frame0.nElLengthScaled) {
-            __frame0.nElLengthScaled = 0x19;
+    if (!pGame->bExpansion && pGame->nDifficulty && pMonStats->Align != 1) {
+      nMinDamage = 10 * nMinDamage / 12;
+      nMaxDamage = 10 * nMaxDamage / 12;
+      nToHit = 10 * nToHit / 15;
+    }
+
+    if (pGame->bExpansion && nPlayerBonus) {
+      nMinDamage += nMinDamage * nPlayerBonus / 128;
+      nMaxDamage += nMaxDamage * nPlayerBonus / 128;
+      nToHit += nToHit * nPlayerBonus / 128;
+    }
+
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_mindamage, nMinDamage, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_maxdamage, nMaxDamage, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_tohit, nToHit, 0);
+    for (int32_t i = 0; i < 3; ++i) {
+      if (pMonStats->aElMode[i] > 0 && eMode == pMonStats->aElMode[i]) {
+        if (pMonStats->aElPct[i][nDifficulty] > 0 && (pMonStats->aElPct[i][nDifficulty] >= 100 || (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aElPct[i][nDifficulty])) {
+          D2MonStatsInitStrc sMonStatsInit;
+          memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
+          D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(D2Common::Units::GetClassId(pUnit), bMultiplayer, nDifficulty, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), 0x40 + i, &sMonStatsInit);
+          int32_t nElemMin = sMonStatsInit.nElMinD;
+          int32_t nElemMax = sMonStatsInit.nElMaxD;
+          int32_t nElemLength = sMonStatsInit.nElDur;
+          if (pGame->bExpansion && nPlayerBonus) {
+            nElemMin += nElemMin * nPlayerBonus / 128;
+            nElemMax += nElemMax * nPlayerBonus / 128;
+            nElemLength += nElemLength * nPlayerBonus / 128;
+          }
+
+          uint8_t nElemType = pMonStats->aElType[i];
+          if (nElemType == ELEMENTAL_RANDOM) {
+            nElemType = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 5) + ELEMENTAL_FIRE;
+            if (!nElemLength) {
+              nElemLength = 25;
+            }
+          }
+
+          switch (nElemType) {
+            case ELEMENTAL_FIRE:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_firemindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_firemaxdam, nElemMax, 0);
+              break;
+            case ELEMENTAL_LIGHTNING:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_lightmindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_lightmaxdam, nElemMax, 0);
+              break;
+            case ELEMENTAL_MAGIC:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_magicmindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_magicmaxdam, nElemMax, 0);
+              break;
+            case ELEMENTAL_COLD:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_coldmindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_coldmaxdam, nElemMax, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_coldlength, nElemLength, 0);
+              break;
+            case ELEMENTAL_POISON:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_poisonmindam, 10 * nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_poisonmaxdam, 10 * nElemMax, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_poisonlength, 2 * nElemLength, 0);
+              break;
+            case ELEMENTAL_LIFEDRAIN:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_lifedrainmindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_lifedrainmaxdam, nElemMax, 0);
+              break;
+            case ELEMENTAL_MANADRAIN:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_manadrainmindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_manadrainmaxdam, nElemMax, 0);
+              break;
+            case ELEMENTAL_STAMDRAIN:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_stamdrainmindam, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_stamdrainmaxdam, nElemMax, 0);
+              break;
+            case ELEMENTAL_STUN:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_stunlength, nElemLength, 0);
+              break;
+            case ELEMENTAL_BURNING:
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_burningmin, nElemMin, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_burningmax, nElemMax, 0);
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_firelength, nElemLength, 0);
+              break;
           }
         }
-
-        switch (eElementType) {
-          case ELEMENTAL_FIRE:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemindam, nDamage, 0);
-          eUnitStat = UNITSTAT_firemaxdam;
-          break;
-          case ELEMENTAL_LIGHTNING:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmindam, nDamage, 0);
-          eUnitStat = UNITSTAT_lightmaxdam;
-          break;
-          case ELEMENTAL_MAGIC:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmindam, nDamage, 0);
-          eUnitStat = UNITSTAT_magicmaxdam;
-          break;
-          case ELEMENTAL_COLD:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmindam, nDamage, 0);
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmaxdam, nLevel, 0);
-          eUnitStat = UNITSTAT_coldlength;
-          nLevel = __frame0.nElLengthScaled;
-          break;
-          case ELEMENTAL_POISON:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmindam, nDamage * 10, 0);
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmaxdam, nLevel * 10, 0);
-          eUnitStat = UNITSTAT_poisonlength;
-          nLevel = __frame0.nElLengthScaled * 2;
-          break;
-          case ELEMENTAL_LIFEDRAIN:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lifedrainmindam, nDamage, 0);
-          eUnitStat = UNITSTAT_lifedrainmaxdam;
-          break;
-          case ELEMENTAL_MANADRAIN:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_manadrainmindam, nDamage, 0);
-          eUnitStat = UNITSTAT_manadrainmaxdam;
-          break;
-          case ELEMENTAL_STAMDRAIN:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_stamdrainmindam, nDamage, 0);
-          eUnitStat = UNITSTAT_stamdrainmaxdam;
-          break;
-          case ELEMENTAL_STUN:
-            eUnitStat = UNITSTAT_stunlength;
-          nLevel = __frame0.nElLengthScaled;
-          break;
-          default:
-            goto next_element;
-          case ELEMENTAL_BURNING:
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_burningmin, nDamage, 0);
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_burningmax, nLevel, 0);
-          eUnitStat = UNITSTAT_firelength;
-          nLevel = __frame0.nElLengthScaled;
-        }
-
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eUnitStat, nLevel, 0);
       }
-
-      next_element:
-      __frame0.pElChance += 3;
-      pElMode = __frame0.pElModeCur + 1;
-      if ((intptr_t)(pElMode + __frame0.bExpansion) >= 3) {
-        return;
-      }
-    } while (true);
+    }
 }
 
 void __fastcall MONSTER_CalculateHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused) {
@@ -4226,7 +4149,7 @@ void __fastcall MONSTER_AttackTarget(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 001da58e
-void __stdcall MONSTER_SetSandLeaperHitResultFlag(D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
+void __fastcall MONSTER_SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
     if (!(pDamage->wResultFlags & 4)) {
       return;
     }

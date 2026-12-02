@@ -12,7 +12,7 @@ namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7243 = &RENDERER_DIRECT
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7244 = &RENDERER_D3D_DrawShadowQuad; }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7245 = &RENDERER_DIRECT3D_DrawPalettedQuad; }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7246 = &SetDrawModeAndGetAlpha; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7247 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int, BYTE *)>(&DrawPerspectiveImage); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7247 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int, BYTE *)>(&DrawPerspectiveImage); }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7248 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, BYTE *)>(&DrawImage); }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7249 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int)>(&DrawShiftedImage); }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7250 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, int, int, int)>(&DrawVerticalCropImage); }
@@ -31,7 +31,7 @@ D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_UploadTextureToCache", ::D
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawShadowQuad", ::D2Direct3D::Renderer::d2lua_ov_7244, "vpnnn");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_DrawPalettedQuad", ::D2Direct3D::Renderer::d2lua_ov_7245, "vpnnnnnn");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDrawModeAndGetAlpha", ::D2Direct3D::Renderer::d2lua_ov_7246, "nn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7247, "vpnnnnnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7247, "npnnnnnp");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawImage", ::D2Direct3D::Renderer::d2lua_ov_7248, "npnnnnp");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShiftedImage", ::D2Direct3D::Renderer::d2lua_ov_7249, "npnnnnn");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawVerticalCropImage", ::D2Direct3D::Renderer::d2lua_ov_7250, "vpnnnnn");
@@ -51,7 +51,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7244, "D2Direct3D.Renderer.RENDERER_D3D_DrawShadowQuad", ::D2Direct3D::Renderer::d2lua_ov_7244, 4, "vpnnn", "D2D3DSpriteInfoStrc"),
     D2LUA_OV(7245, "D2Direct3D.Renderer.RENDERER_DIRECT3D_DrawPalettedQuad", ::D2Direct3D::Renderer::d2lua_ov_7245, 4, "vpnnnnnn", "D2D3DSpriteInfoStrc"),
     D2LUA_OV(7246, "D2Direct3D.Renderer.SetDrawModeAndGetAlpha", ::D2Direct3D::Renderer::d2lua_ov_7246, 4, "nn", ""),
-    D2LUA_OV(7247, "D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7247, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(7247, "D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7247, 4, "npnnnnnp", "D2GfxDataStrc|BYTE"),
     D2LUA_OV(7248, "D2Direct3D.Renderer.DrawImage", ::D2Direct3D::Renderer::d2lua_ov_7248, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
     D2LUA_OV(7249, "D2Direct3D.Renderer.DrawShiftedImage", ::D2Direct3D::Renderer::d2lua_ov_7249, 4, "npnnnnn", "D2GfxDataStrc"),
     D2LUA_OV(7250, "D2Direct3D.Renderer.DrawVerticalCropImage", ::D2Direct3D::Renderer::d2lua_ov_7250, 4, "vpnnnnn", "D2GfxDataStrc"),

@@ -117,7 +117,7 @@ namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7496 = &ReturnVoid_Unr
 D2LUA_OV_CHECK("D2Game.GAME.Clients.QServerClearAll", ::D2Game::GAME::Clients::d2lua_ov_7388, "v");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.DeleteCriticalSections", ::D2Game::GAME::Clients::d2lua_ov_7389, "v");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientByToken", ::D2Game::GAME::Clients::d2lua_ov_7390, "pn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7391, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7391, "vn");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_GetClientFromGmeByClientId", ::D2Game::GAME::Clients::d2lua_ov_7392, "ppn");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_GetControlUnit", ::D2Game::GAME::Clients::d2lua_ov_7393, "wpn");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_LinkServerPlayerUnitToClient", ::D2Game::GAME::Clients::d2lua_ov_7394, "vpw");
@@ -146,7 +146,7 @@ D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetUnk0x1AD", ::D2Game::GAME::Clients
 D2LUA_OV_CHECK("D2Game.GAME.Clients.InitUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7417, "vpw");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.RemoveUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7418, "vpw");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientNo", ::D2Game::GAME::Clients::d2lua_ov_7419, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7420, "n");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7420, "np");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnVoid", ::D2Game::GAME::Clients::d2lua_ov_7421, "vpnn");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.GetPlayerClassId", ::D2Game::GAME::Clients::d2lua_ov_7422, "np");
 D2LUA_OV_CHECK("D2Game.GAME.Clients.SetClassOfClient", ::D2Game::GAME::Clients::d2lua_ov_7423, "vpn");
@@ -228,7 +228,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7388, "D2Game.GAME.Clients.QServerClearAll", ::D2Game::GAME::Clients::d2lua_ov_7388, 2, "v", ""),
     D2LUA_OV(7389, "D2Game.GAME.Clients.DeleteCriticalSections", ::D2Game::GAME::Clients::d2lua_ov_7389, 2, "v", ""),
     D2LUA_OV(7390, "D2Game.GAME.Clients.GetClientByToken", ::D2Game::GAME::Clients::d2lua_ov_7390, 2, "pn", "D2ClientStrc"),
-    D2LUA_OV(7391, "D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7391, 2, "v", ""),
+    D2LUA_OV(7391, "D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7391, 2, "vn", ""),
     D2LUA_OV(7392, "D2Game.GAME.Clients.SERVER_GetClientFromGmeByClientId", ::D2Game::GAME::Clients::d2lua_ov_7392, 2, "ppn", "D2ClientStrc|SGAMEDATA"),
     D2LUA_OV(7393, "D2Game.GAME.Clients.CLIENTS_GetControlUnit", ::D2Game::GAME::Clients::d2lua_ov_7393, 2, "wpn", "D2UnitStrc|D2ClientStrc"),
     D2LUA_OV(7394, "D2Game.GAME.Clients.SERVER_LinkServerPlayerUnitToClient", ::D2Game::GAME::Clients::d2lua_ov_7394, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
@@ -257,7 +257,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7417, "D2Game.GAME.Clients.InitUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7417, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
     D2LUA_OV(7418, "D2Game.GAME.Clients.RemoveUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7418, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
     D2LUA_OV(7419, "D2Game.GAME.Clients.GetClientNo", ::D2Game::GAME::Clients::d2lua_ov_7419, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7420, "D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7420, 2, "n", ""),
+    D2LUA_OV(7420, "D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7420, 2, "np", "D2ClientStrc"),
     D2LUA_OV(7421, "D2Game.GAME.Clients.ReturnVoid", ::D2Game::GAME::Clients::d2lua_ov_7421, 2, "vpnn", "D2ClientStrc"),
     D2LUA_OV(7422, "D2Game.GAME.Clients.GetPlayerClassId", ::D2Game::GAME::Clients::d2lua_ov_7422, 2, "np", "D2ClientStrc"),
     D2LUA_OV(7423, "D2Game.GAME.Clients.SetClassOfClient", ::D2Game::GAME::Clients::d2lua_ov_7423, 2, "vpn", "D2ClientStrc"),

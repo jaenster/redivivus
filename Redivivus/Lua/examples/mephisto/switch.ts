@@ -1,6 +1,6 @@
 // Mephisto's AI, first pass: AITHINK_Fn1_Mephisto (D2Game Monster/Ai/AI.cpp, 1.14d 005f78b0) ported
 // mechanically. The C++ is one think per call with gotos and three words of state that outlive the
-// call (dwArg0, dwArg1, dwArg2 of its D2AiGeneralStrc). Here the gotos are a switch in a loop
+// call (nArgs[0], nArgs[1], nArgs[2] of its D2AiGeneralStrc). Here the gotos are a switch in a loop
 // (a label is a case, a goto sets the label and continues), and the three words are locals of the
 // script that live as long as it does. One pass of the outer loop is one think; every way out of a
 // think is an action, after which the engine thinks again.
@@ -28,7 +28,7 @@ export function* mephistoSwitch(monster: Monster, think: Think): Script<void> {
     const modes = row.skillModes;
     const difficulty = monster.game.difficulty;
 
-    // dwArg2: the state the next think starts from; dwArg0: casts left in a rotation; dwArg1: the
+    // nArgs[2]: the state the next think starts from; nArgs[0]: casts left in a rotation; nArgs[1]: the
     // rotation's sub-phase (0: approach first, then a cast each think).
     let next = 0;
     let rotation = 0;

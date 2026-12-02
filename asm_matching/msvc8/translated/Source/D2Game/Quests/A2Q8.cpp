@@ -4,6 +4,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Game/Quests/A2Q7.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -43,12 +44,11 @@ void __fastcall Q16_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-    if (!(pPlayerData && pPlayerData->bIsNotIntroduction != '\0' && pPlayerData->nStateFlag < 2)) {
+    if (A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
       return;
     }
 
-    pPlayerData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
+    D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
     if (!(!pPlayerData || pPlayerData->bIsNotIntroduction == '\0' || pPlayerData->nStateFlag >= 4)) {
       return;
     }
@@ -76,7 +76,6 @@ bool __fastcall Q16_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
 // 1.14d mac: 0022ab0a
 bool __fastcall Q16_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     D2UnitDataPlayerStrc* pPlayerData;
-    D2QuestDataStrc* pSevenTombsQuest;
     int nTaintedSunState;
     BOOL bQuestStateCheck;
     ::SGAMEDATA* pGame;
@@ -85,8 +84,7 @@ bool __fastcall Q16_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
       pGame = pQuestData->pGame;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
       pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      pSevenTombsQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-      if (pSevenTombsQuest && pSevenTombsQuest->bIsNotIntroduction != '\0' && pSevenTombsQuest->nStateFlag < 2) {
+      if (!A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
         /* QUEST_GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
                          Tainted Sun just-finished before guard will gossip */ nTaintedSunState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, 0xd);
         if (nTaintedSunState) {

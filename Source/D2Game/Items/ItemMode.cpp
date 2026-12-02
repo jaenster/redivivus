@@ -989,7 +989,7 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
       const int32_t nNewGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + nPicked;
       if (nNewGold < 0) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
-      } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewGold > (int32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+      } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewGold > D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
       } else {
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_gold, nPicked, 0);
@@ -2143,12 +2143,12 @@ void __fastcall ITEMMODE_DeleteItemFromInventory(::SGAMEDATA * pGame, D2UnitStrc
 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd250
-static void __stdcall ITEMMODE_ConsumeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0xf88);
+static void __stdcall ITEMMODE_ConsumeItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0xf88);
     eD2ItemFlag eItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
     D2Common::ITEMS::Items::ITEM_SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
-    GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit2, pUnit, eItemFlags);
-    ITEMMODE_DeleteItemFromInventory(pGame, pUnit2, pUnit, 0);
+    GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pPlayer, pItem, eItemFlags);
+    ITEMMODE_DeleteItemFromInventory(pGame, pPlayer, pItem, 0);
 }
 
 // 1.14d mac: 001bd08c
@@ -2282,7 +2282,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         }
 
         SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c9);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
       }
 
       return 1;
@@ -2296,7 +2296,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, 1, 0);
         Quests::QUESTS::SendQuestState(pUnit, 8);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
       }
 
@@ -2310,7 +2310,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxhp, 0x1400, 0);
         Quests::QUESTS::SendQuestState(pUnit, 0x12);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
       }
 
@@ -2324,7 +2324,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
         Quests::QUESTS::A5Q3::CalculateBonusResistances(pGame, pUnit);
         Quests::QUESTS::SendQuestState(pUnit, 0x21);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
       }
 
@@ -2336,7 +2336,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x110d);
       SKILLS::SkillsServer::ClearSkills(pGame, pUnit);
       UNIT::SUnitMsg::ClearStats(pGame, pUnit);
-      ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+      ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
       return 1;
     }
@@ -2928,7 +2928,7 @@ BOOL __fastcall ITEMMODE_ConsumeKey(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
             D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pKey, UNITSTAT_quantity, -1, 0);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1605), pKey, '\x01', 0x46, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pKey, UNITSTAT_quantity, 0), 0);
           } else {
-            ITEMMODE_ConsumeItem(pGame, pKey, pUnit);
+            ITEMMODE_ConsumeItem(pGame, pUnit, pKey);
           }
 
           return 1;
@@ -4153,13 +4153,6 @@ BOOL __fastcall ITEMMODE_TakeItemFromBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * p
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bb08b
 BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, eD2BodyLoc eTargetBodyLoc, int32_t nForceEquip, uint32_t * pbBadParams) {
-    BOOL bIsDisabled;
-    int32_t pEquippedWeapon;
-    D2UnitStrc* pPrimaryWeapon;
-    BOOL nPutResult;
-    eD2ItemTypes eItemType;
-    D2UnitStrc* pBodyLocItem;
-    D2InventoryStrc* pInventory;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca7);
       exit(-1);
@@ -4180,110 +4173,97 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
       return 0;
     }
 
-    eD2BodyLocDWORD nBodyLoc;
-    if (pItem->eUnitType == UNIT_ITEM) {
-      if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
-        *pbBadParams = 0;
-        return 0;
-      }
+    if (pItem->eUnitType != UNIT_ITEM) {
+      return 0;
+    }
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+      *pbBadParams = 0;
+      return 0;
+    }
 
-      nBodyLoc = (eD2BodyLocDWORD)eTargetBodyLoc;
-      pEquippedWeapon = D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodyLoc, pItem, nForceEquip);
-      if (pEquippedWeapon != 5) {
-        *pbBadParams = 0;
-        return 0;
-      }
+    const eD2BodyLocDWORD nBodyLoc = eTargetBodyLoc;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodyLoc, pItem, nForceEquip) != 5) {
+      *pbBadParams = 0;
+      return 0;
+    }
 
-      pInventory = pUnit->pInventory;
-      pPrimaryWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-      if (pPrimaryWeapon) {
-        D2Common::Units::SetWeaponGUID(pUnit, pPrimaryWeapon);
-      }
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    D2UnitStrc* pPrimaryWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+    if (pPrimaryWeapon) {
+      D2Common::Units::SetWeaponGUID(pUnit, pPrimaryWeapon);
+    }
 
-      pBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
-      D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyLocItem, nBodyLoc);
-      if (pBodyLocItem && pBodyLocItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
-        ITEMMODE_UnequipItemStats(pGame, pBodyLocItem, pUnit, 0, 1);
-        if (!nForceEquip) {
-          nPutResult = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pUnit, 0, nullptr, nullptr, nullptr);
-          if (!nPutResult) {
-            ITEMMODE_AddStatsList(pGame, pBodyLocItem, pUnit, 0);
-            UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x14, nullptr);
-            return 0;
-          }
-        }
-
-        eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-        if (eItemType == ITEMTYPE_Belt) {
-          ITEMMODE_RemoveItemFromBelt(pGame, pUnit, pItem);
-        }
-
-        D2Common::ITEMS::Items::ReturnFalse(pUnit, pBodyLocItem);
-        D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, pBodyLocItem);
-        pPrimaryWeapon = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pBodyLocItem);
-        if (!pPrimaryWeapon) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcee);
-          exit(-1);
-        } else {
-          if (pBodyLocItem != pPrimaryWeapon) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcef);
-            exit(-1);
-          }
-
-          D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, nBodyLoc);
-          D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pBodyLocItem);
-          if (pBodyLocItem) {
-            pBodyLocItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-          }
-
-          D2Common::Units::ChangeAnimMode(pBodyLocItem, 4);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pBodyLocItem, ITEMFLAG_TAKEN, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pBodyLocItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pBodyLocItem, ITEMFLAG_RELOAD, 1);
-          nPutResult = D2Common::ITEMS::Items::CheckItemFlag(pBodyLocItem, ITEMFLAG_DISABLED, 0xcf7, ".\\ITEMS\\ItemMode.cpp");
-          if (nPutResult) {
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pBodyLocItem, ITEMFLAG_DISABLED, 0);
-          }
-
-          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pBodyLocItem);
-          nPutResult = D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventory, pItem, nBodyLoc);
-          if (nPutResult) {
-            nPutResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 3);
-            if (nPutResult) {
-              D2Common::ITEMS::Items::SetBodyLoc(pItem, eTargetBodyLoc);
-              D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
-              ITEMMODE_AddStatsList(pGame, pItem, pUnit, 0);
-              pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-              D2Common::Units::ChangeAnimMode(pItem, 1);
-              D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_ADDED, 1);
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
-              D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
-              nPutResult = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0xd12, ".\\ITEMS\\ItemMode.cpp");
-              if (nPutResult) {
-                D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
-              }
-
-              D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
-              ITEMMODE_ValidateWeaponSkills(pUnit);
-              ITEMS_RecalcEquippedItemStates(pGame, pUnit, 0);
-              return 1;
-            }
-
-            *pbBadParams = 1;
-            return 0;
-          }
-
-          *pbBadParams = 1;
-          return 0;
-        }
-      }
-
+    D2UnitStrc* pBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
+    D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyLocItem, nBodyLoc);
+    if (!pBodyLocItem || pBodyLocItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
       *pbBadParams = 1;
       return 0;
     }
 
+    ITEMMODE_UnequipItemStats(pGame, pBodyLocItem, pUnit, 0, 1);
+    if (!nForceEquip && !D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pUnit, 0, nullptr, nullptr, nullptr)) {
+      ITEMMODE_AddStatsList(pGame, pBodyLocItem, pUnit, 0);
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x14, nullptr);
+      return 0;
+    }
+
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Belt) {
+      ITEMMODE_RemoveItemFromBelt(pGame, pUnit, pItem);
+    }
+
+    D2Common::ITEMS::Items::ReturnFalse(pUnit, pBodyLocItem);
+    D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, pBodyLocItem);
+    D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pBodyLocItem);
+    if (!pRemovedItem) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcee);
+      exit(-1);
+    }
+    if (pBodyLocItem != pRemovedItem) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcef);
+      exit(-1);
+    }
+
+    D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, nBodyLoc);
+    D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pBodyLocItem);
+    if (pBodyLocItem) {
+      pBodyLocItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+    }
+
+    D2Common::Units::ChangeAnimMode(pBodyLocItem, eD2ItemAnimMode_ns::Cursor);
+    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pBodyLocItem, ITEMFLAG_TAKEN, 1);
+    D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pBodyLocItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
+    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pBodyLocItem, ITEMFLAG_RELOAD, 1);
+    if (D2Common::ITEMS::Items::CheckItemFlag(pBodyLocItem, ITEMFLAG_DISABLED, 0xcf7, ".\\ITEMS\\ItemMode.cpp")) {
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pBodyLocItem, ITEMFLAG_DISABLED, 0);
+    }
+
+    D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pBodyLocItem);
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventory, pItem, nBodyLoc)) {
+      *pbBadParams = 1;
+      return 0;
+    }
+    if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 3)) {
+      D2Common::ITEMS::Items::SetBodyLoc(pItem, eTargetBodyLoc);
+      D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
+      ITEMMODE_AddStatsList(pGame, pItem, pUnit, 0);
+      pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Equipment);
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_ADDED, 1);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+      if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0xd12, ".\\ITEMS\\ItemMode.cpp")) {
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
+      }
+
+      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
+      ITEMMODE_ValidateWeaponSkills(pUnit);
+      ITEMS_RecalcEquippedItemStates(pGame, pUnit, 0);
+      return 1;
+    }
+
+    *pbBadParams = 1;
     return 0;
 }
 
@@ -4919,7 +4899,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (eItemType == ITEMTYPE_Book) {
         eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
         if (eSkillId == ~SKILL_Attack || (nChargesLeft = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) , nChargesLeft <= 0)) {
-          ITEMMODE_ConsumeItem(pGame, pScrollItem, pUnit);
+          ITEMMODE_ConsumeItem(pGame, pUnit, pScrollItem);
         } else {
           D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pScrollItem, UNITSTAT_quantity, -1, 0);
           nStatLayerOrCount = 0;
@@ -4939,7 +4919,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
         }
 
-        ITEMMODE_ConsumeItem(pGame, pScrollItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pScrollItem);
       }
 
       nLine = 0x104c;
@@ -6319,7 +6299,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
     }
 
     ITEMMODE_InitItemCreateContext(nTmogClassId, pItem, &sItemGenCtx, pGame);
-    ITEMMODE_ConsumeItem(pGame, pItem, pUnitSaved);
+    ITEMMODE_ConsumeItem(pGame, pUnitSaved, pItem);
     pNewItem = Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
     pTargetUnit = pUnitSaved;
     if (!pNewItem) {

@@ -88,7 +88,6 @@ S	D2GridScreenCoordinates	r	24	4	-	0
 S	D2InventoryBodyStrc	r	200	1	-	0
 S	D2InventoryEntryStrc	r	20	4	-	0
 S	D2ItemInventoryNodeStrc	r	24	1	-	0
-S	D2ItemStatCostFlags	u	4	4	-	0
 S	D2ItemStatCostOpRelationStrc	r	6	2	-	0
 S	D2KeyBindStrc	r	10	1	-	0
 S	D2LevelDefsColor	r	4	1	-	0
@@ -453,6 +452,7 @@ C	D2BooksTxt	0	struct
 C	D2BoundingBoxStrc	0	struct
 C	D2CDKeyHashStrc	0	struct
 C	D2CUnitEventStrc	0	struct
+C	D2CalcValueStackStrc	0	struct
 C	D2CelCacheBlockStrc	0	struct
 C	D2CelDataHashEntryStrc	0	struct
 C	D2CelDataHashTableStrc	0	struct
@@ -1294,6 +1294,7 @@ C	D2SUnitMsgArgsUnion	0	union
 C	D2SUnitMsgStrc	0	struct
 C	D2SUnitProxyStrc_Line0x85	0	struct
 C	D2SUnitStairs	0	struct
+C	D2SaveCorpseStrc	0	struct
 C	D2SaveFileBufferStrc	0	struct
 C	D2SaveFileHeaderStrc	0	struct
 C	D2SaveFileNpcStrc	0	struct
@@ -1782,7 +1783,7 @@ V	D2AiBloodLordScanStrc	3893f48c3314976e	ok
 V	D2AiClassCountScanStrc	5ba878a9960f285b	ok
 V	D2AiCmdArgumentsStrc	4937fcf0c35b0b3b	ok
 V	D2AiCorpseScanStrc	df57fb05bc6bbe96	ok
-V	D2AiGeneralStrc	a79c024cbd5c690d	ok
+V	D2AiGeneralStrc	994f85cb4e5a7e07	ok
 V	D2AiImpScanStrc	208952b21bba3ae7	ok
 V	D2AiListStrc	c66ab97ba8a2cf7e	ok
 V	D2AiLowLifeScanStrc	9f42e0360545335f	ok
@@ -1803,7 +1804,7 @@ V	D2AnimDataBucketStrc	31a1b13f7f55c2ed	ok
 V	D2AnimDataRecordStrc	2585c67e965ee1dc	ok
 V	D2AnimDataStrc	25f43bbc0060645b	ok
 V	D2AppModeBootstrapStrc	f92a29267088dc08	ok
-V	D2ArchiveStrc	75fa0cac557e2eb1	ok
+V	D2ArchiveStrc	7c714bcd07f0a616	ok
 V	D2AreaHitNearestCtx	c17d5875cb8be48a	ok
 V	D2AreaHitNextGUIDCtx	c81308432fb414b9	ok
 V	D2ArenaControlStrc	1ad5c6baba4052f0	ok
@@ -1861,15 +1862,16 @@ V	D2BooksTxt	8cf4e74d67e186a2	ok
 V	D2BoundingBoxStrc	1ea09433f1c93fc8	ok
 V	D2CDKeyHashStrc	4932cc79dfce0ef7	ok
 V	D2CUnitEventStrc	58e25d19375cd89c	ok
+V	D2CalcValueStackStrc	650f26bacc1600db	ok
 V	D2CelCacheBlockStrc	b8d401f1038e37e5	ok
 V	D2CelDataHashEntryStrc	408d47d3412634d4	ok
 V	D2CelDataHashTableStrc	366a3b75a66e7121	ok
 V	D2CelDecodeStateStrc	04450341cc252073	ok
-V	D2CelFileCacheEntryStrc	80259d55c2ba548d	ok
+V	D2CelFileCacheEntryStrc	4d52cb461f1d1164	ok
 V	D2ChangedStatArrayStrc	2fc159b2ace0f8a0	ok
 V	D2ChannelUserNameNodeStrc	053b6272d2718d47	ok
 V	D2ChannelUserStrc	2997412257e128e2	ok
-V	D2CharItemStrc	6985da769d68ab6d	ok
+V	D2CharItemStrc	310910e261649d10	ok
 V	D2CharPortraitTextStrc	2ce95d29d9eb9deb	ok
 V	D2CharSelCompStrc	0b29b655cc03b5e1	ok
 V	D2CharSelLineBufStrc	fdfc9d47f5cd335e	ok
@@ -2021,9 +2023,9 @@ V	D2DrlgTileGridStrc	ae5b4915daca125d	ok
 V	D2DrlgTileLinkStrc	34c562ff45f9ae72	ok
 V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
-V	D2DynamicPathCoordsStrc	c1712117fb2cd036	ok
+V	D2DynamicPathCoordsStrc	2f013018ffa14d11	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	d9d0cb429868202c	ok
+V	D2DynamicPathStrc	06c2f4653a6f3e18	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok
@@ -2056,7 +2058,7 @@ V	D2FontTableHeaderStrc	c1f8ede8af77ce8e	ok
 V	D2GFXWindowPlacementStrc	a51095a2c178f4d6	ok
 V	D2GSClientMsgEnvelopeStrc	88c49e9102c7bd72	ok
 V	D2GSGameSetupMsgUnion	73cc193bc5e3fa80	ok
-V	D2GSMsg67GameLogonSPStrc	acc3448275bc44b7	ok
+V	D2GSMsg67GameLogonSPStrc	638b6f35e61c9e99	ok
 V	D2GSMsg68GameLogonMultiStrc	4c899f96ef6ac0c3	ok
 V	D2GSMsg6CUploadSaveStrc	1b53365c60e05bd8	ok
 V	D2GSMsg6DPingStrc	632b311cb2e9a41c	ok
@@ -2208,7 +2210,7 @@ V	D2GSPacketSrv0x57	3abe95c372eb330f	ok
 V	D2GSPacketSrv0x58	5c53d4e6fb8ac162	ok
 V	D2GSPacketSrv0x5B	303ab24c76244fb5	ok
 V	D2GSPacketSrv0x5C	13c2b61ff9d0831e	ok
-V	D2GSPacketSrv0x5D	3711b60a6d32220e	ok
+V	D2GSPacketSrv0x5D	3ac1073897ea792f	ok
 V	D2GSPacketSrv0x5E	5ad78fab2388097f	ok
 V	D2GSPacketSrv0x5F	68f2adeb7e5f58aa	ok
 V	D2GSPacketSrv0x60	9643a58ba2c279dc	ok
@@ -2354,7 +2356,7 @@ V	D2ItemRatioTxt	848063428f9d4bfc	ok
 V	D2ItemSpellStrc	dcd116bd4b87c2e7	ok
 V	D2ItemStatCostDescPriorityStrc	ee8abf1ee17833b1	ok
 V	D2ItemStatCostOpRelationStrc	43dbd79095331220	ok
-V	D2ItemStatCostTxt	18634c4c3ef995b8	ok
+V	D2ItemStatCostTxt	b676d6da1f7ce0bb	ok
 V	D2ItemTypeBaseIdEntryStrc	89d1eb52a3a75c79	ok
 V	D2ItemTypeDefaultSlotStrc	23c5edc0b590e8e1	ok
 V	D2ItemTypesTxt	084e15c6b7c39856	ok
@@ -2406,8 +2408,8 @@ V	D2McpGameInfoStrc	05d3ccd084b27c26	ok
 V	D2MemoryManagerStrc	a9b3f9dd5208f72f	ok
 V	D2MercBaseStrc	9f532ba637bc44d6	ok
 V	D2MercDifficultyStrc	2cc35009e2246306	ok
-V	D2MercForHire	991998034c0e65f3	ok
-V	D2MercInitArgStrc	a1b1db03f9c9a4b7	ok
+V	D2MercForHire	7d059da96d14df75	ok
+V	D2MercInitArgStrc	8f2d8b83623e26e7	ok
 V	D2MercQuaternaryStrc	7bfc32dbe4ac285e	ok
 V	D2MercQuinaryStrc	fecb712f1a153ce0	ok
 V	D2MercRolledStatsStrc	bb85d64659097a57	ok
@@ -2428,7 +2430,7 @@ V	D2MissileRandCalcStrc	1fb422a830c42e89	ok
 V	D2MissileSrvCollideCtxStrc	fe60cc9bf7e83037	ok
 V	D2MissileSrvDoFuncData	1cca6d0af7a44780	ok
 V	D2MissileStreamStrc	fa31755a2f221e31	ok
-V	D2MissilesTxt	5a63ef49c8d49b22	ok
+V	D2MissilesTxt	dbd3db4092980c9e	ok
 V	D2ModeChangeStrc	a191d51d870101f7	ok
 V	D2MonAiTxt	89e302a3d6961dbf	ok
 V	D2MonCofComponentTableStrc	b7e05638de77e0b5	ok
@@ -2452,10 +2454,10 @@ V	D2MonStatAnimEntryStrc	7a000dcad8978c30	ok
 V	D2MonStats2Txt	366015a8dc882427	ok
 V	D2MonStatsExTxtSlot	9257c6c2ca07bfd5	ok
 V	D2MonStatsInitStrc	b414e5cfb16718c9	ok
-V	D2MonStatsTxt	65cda7999c48d4f1	ok
+V	D2MonStatsTxt	7d49abe1c4a75e8b	ok
 V	D2MonStatsTxtTC	0773907f1d50901c	ok
 V	D2MonTypeTxt	e0377f82bcf39f77	ok
-V	D2MonUModTxt	aa2a1e4be598a398	ok
+V	D2MonUModTxt	07bfcffd6c5e7a3b	ok
 V	D2MonsterAiCmdStrc	f4486ed367d39a6f	ok
 V	D2MonsterAiGeneralOrClientFlagsUnion	4faf46c92b6ebebc	ok
 V	D2MonsterAiParameterStruct	42b56ef185f87519	ok
@@ -2477,7 +2479,7 @@ V	D2MonsterNameStrc	669a3ea8108a6e7f	ok
 V	D2MonsterPalShiftSlotStrc	4b878ee851b97ffc	ok
 V	D2MonsterPathParamOrNameUnion	d7ed4e3656518c09	ok
 V	D2MonsterPathParamStrc	8d09a95a04c63901	ok
-V	D2MonsterRegionFieldStrc	32f00aedc64a8f81	ok
+V	D2MonsterRegionFieldStrc	e7ba06c69476f545	ok
 V	D2MonsterRegionFieldSubStrc	af1a883c17c6d80d	ok
 V	D2MonsterRegionStrc	2aee5373de79370b	ok
 V	D2MonsterUModHandlerRowStrc	37f343fbe76f97bb	ok
@@ -2502,7 +2504,7 @@ V	D2NpcShopButtonStrc	658ea2df6a6aace1	ok
 V	D2NpcShopTabStrc	71da22e4f897033f	ok
 V	D2NpcTradeItemStrc	6f3db116ecf27445	ok
 V	D2NpcTradeStateStrc	ecc161371900f36a	ok
-V	D2NpcTxt	9fb49abfd689790d	ok
+V	D2NpcTxt	b981d21443c29f5b	ok
 V	D2ObjGroupTxt	5e168cf468f3172f	ok
 V	D2ObjModeFuncEntryStrc	8e313e01fd1a185e	ok
 V	D2ObjModeTxt	ecd0d3c909a64d86	ok
@@ -2518,7 +2520,7 @@ V	D2ObjectRngArray	430073596854ad59	ok
 V	D2ObjectRngShrines	8e82d19a5d709a97	ok
 V	D2ObjectRngStrc	f2f6624926675716	ok
 V	D2ObjectSpawnOffsetGroupStrc	30c6c38a1db19279	ok
-V	D2ObjectsTxt	fce83e652f42043f	ok
+V	D2ObjectsTxt	a4dac343789e8781	ok
 V	D2OldSaveHeaderStrc	e738820bc641c32c	ok
 V	D2OnePacketClientStrc	29f0db74d400b6ef	ok
 V	D2OogErrorDataStrc	46b532357d43b6c7	ok
@@ -2553,7 +2555,7 @@ V	D2PetArgStrc	6ffa3f0e7be592a1	ok
 V	D2PetArguments	7b722d7e515f9667	ok
 V	D2PetDataStrc	96cfe154c06e6990	ok
 V	D2PetListStrc	5ed1720463f2fd1f	ok
-V	D2PetStrc	bacdf03a9cabf13a	ok
+V	D2PetStrc	eccc96cdd4d60220	ok
 V	D2PetTypeTxt	0e803f55d0b04c80	ok
 V	D2PickableStrc	14a77b0e9b679e60	ok
 V	D2PlayerBasicsData	05d37043e7b1376d	ok
@@ -2573,7 +2575,7 @@ V	D2PlrTypeModeTxt	d69e00b78db1c5d3	ok
 V	D2PoolBlockEntryStrc	d0eeb5d3324192ed	ok
 V	D2PoolBlockStrc	b33d00f22b082f4f	ok
 V	D2PoolManagerStrc	8397f2418fc37b55	ok
-V	D2PoolStrc	56f888c472cf1186	ok
+V	D2PoolStrc	49e077b3739ae322	ok
 V	D2PresetUnitStrc	f038c4206c65f512	ok
 V	D2ProfilingDumpFrequency	881f93b0177935ea	ok
 V	D2PropertiesTxt	dd1e273e02dc3b8c	ok
@@ -2585,7 +2587,7 @@ V	D2QServerClientConnectionStrc	b72615557c64f30d	ok
 V	D2QServerClientContainerStrc	2045bbbc5e0ea976	ok
 V	D2QServerClientListStrc	7b05a6d9d0dc8559	ok
 V	D2QServerClientPacketStrc	b153abfadde9b866	ok
-V	D2QServerClientStrcExt	aa19d43c29c28abf	ok
+V	D2QServerClientStrcExt	4feed5e2269ea7b6	ok
 V	D2QServerField0x20	2315e220c3210859	ok
 V	D2QServerField17Strc	f3b9761a5a71d87e	ok
 V	D2QServerField7StrcWrapper	ffe967c412cd53ff	ok
@@ -2702,8 +2704,9 @@ V	D2SUnitMsgArgsUnion	be617519efe15581	ok
 V	D2SUnitMsgStrc	0c60fcfd49707d33	ok
 V	D2SUnitProxyStrc_Line0x85	4e40ff66afec56a3	ok
 V	D2SUnitStairs	8114a3361abb3eac	ok
+V	D2SaveCorpseStrc	c33399749a849a57	ok
 V	D2SaveFileBufferStrc	44b85af8a4b103cd	ok
-V	D2SaveFileHeaderStrc	d19dc236b384a191	ok
+V	D2SaveFileHeaderStrc	10f23c3d5d943940	ok
 V	D2SaveFileNpcStrc	019a962d883dc3a5	ok
 V	D2SaveFileQuestsStrc	acf2eb9b50a70c1f	ok
 V	D2SaveFileWaypointsStrc	a63d5448b91c4a00	ok
@@ -2719,7 +2722,7 @@ V	D2ServerCmdStrc	9eda9fa9a108f2cc	ok
 V	D2ServerMessageHandleStrc	8686ae9227b1f5ca	ok
 V	D2SetItemsTxt	35567ac02d63b7f8	ok
 V	D2SetItemsTxtEntry	1b08a55003543708	ok
-V	D2SetsTxt	d023375cb994ecff	ok
+V	D2SetsTxt	0577849cba1ae859	ok
 V	D2SetsTxtFStrc	e679d79cd89530dc	ok
 V	D2SetsTxtPStrc	6f182aee9d29ea83	ok
 V	D2SevtHandlerNodeStrc	f1ee7b2c39ff6cc1	ok
@@ -2779,7 +2782,7 @@ V	D2SrpServerSessionStrc	6a861f4955dcb486	ok
 V	D2SsigContextStrc	ea66005bc4de5132	ok
 V	D2StatDescRowStrc	2ec00a320aa30524	ok
 V	D2StatInfoStrc	a62733dfa759b122	ok
-V	D2StatKeyStrc	8578a281197e3b56	ok
+V	D2StatKeyStrc	52ba18bd3513438b	ok
 V	D2StatKeyUnion	1d2d042b73310040	ok
 V	D2StatListExStrc	d6c21e440834767f	ok
 V	D2StatListStrc	50948d0968e9ac7a	ok
@@ -2808,7 +2811,7 @@ V	D2TaskNodeStrc	87c8b8a5f5e3390b	ok
 V	D2TaskQueueSlotStrc	1b1ef63582ec5bbd	ok
 V	D2TextBoxStrc	0def278eb7326613	ok
 V	D2TextLineStrc	3c2f07b07c124e3f	ok
-V	D2TgaHeaderStrc	d5eedeedd8fa5129	ok
+V	D2TgaHeaderStrc	2592e8f409dc0444	ok
 V	D2TileCmpSubTileOffset	becfa040467041d7	ok
 V	D2TileCmpTileNodeStrc	0d14747ffce7e1a8	ok
 V	D2TileCmpTileSetListStrc	b994acc6425e9883	ok
@@ -2933,7 +2936,7 @@ V	D2XSHA1ContextStrc	0d508eadab250e4d	ok
 V	D2XSHA1Strc	ef8faa26bbb863a1	ok
 V	D2ZlibExtraLBitsBlOrderStrc	b65aff6c5fd82105	ok
 V	D2ddDebugFont	13b9dbbeed7ba5a6	ok
-V	D2fpSkillFuncArg	beccf717929252ec	ok
+V	D2fpSkillFuncArg	48c5131e90402f3c	ok
 V	D2fpSkillFuncSub	6d3abf9cba66fad4	ok
 V	D3DDEVICEDESC	9ec316d77da533d9	ok
 V	D3DFloorCacheNodeStrc	4d542ed4c056a364	ok

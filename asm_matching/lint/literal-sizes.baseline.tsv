@@ -82,7 +82,8 @@
 2	Source/D2Common/Text/Text.cpp
 2	Source/D2Common/Txt/Cube.cpp
 1	Source/D2Common/Units/Missile.cpp
-7	Source/D2DDraw/Renderer/DirectDraw.cpp
+6	Source/D2DDraw/Renderer/DirectDraw.cpp
+1	Source/D2DDraw/Src/ddDebugFont.cpp
 5	Source/D2Direct3D/Renderer/Direct3D.cpp
 5	Source/D2Direct3D/Src/d3dBlocks.cpp
 4	Source/D2Direct3D/Src/d3dSmack.cpp
@@ -114,7 +115,8 @@
 3	Source/D2Game/Skills/SkillNec.cpp
 15	Source/D2Game/Unit/SUNITNPC.cpp
 1	Source/D2Game/Unit/SUnitDmg.cpp
-4	Source/D2Gdi/Renderer/Windowed.cpp
+3	Source/D2Gdi/Renderer/Windowed.cpp
+1	Source/D2Gdi/Src/gdiDebugFont.cpp
 1	Source/D2Glide/Renderer/Glide.cpp
 10	Source/D2Glide/Src/glBlocks.cpp
 1	Source/D2Glide/Src/glCore.cpp

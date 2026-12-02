@@ -67,7 +67,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TgaHeaderStrc {
     /* 0x0C */ uint16_t wWidth;
     /* 0x0E */ uint16_t wHeight;
     /* 0x10 */ uint8_t byPixelDepth;
-    /* 0x11 */ uint8_t byImageDescriptor;
+    /* 0x11 */ uint8_t nAttributeBits : 4; // alpha bits per pixel (8 for 32bpp)
+    /* 0x11 */ uint8_t bRightToLeft : 1;
+    /* 0x11 */ uint8_t bTopToBottom : 1;
+    /* 0x11 */ uint8_t nInterleave : 2;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_Storm

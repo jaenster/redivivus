@@ -385,6 +385,22 @@ void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + nDelayFrames, 0, 0);
 }
 
+// AITACTICS_SetPathOverrides as the move commands in this file expand it (the Mac build calls it there).
+static D2_FORCEINLINE void AITACTICS_SetPathOverridesInline(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
+    if (nVelocity + 0x7eU <= 0xfc) {
+      if (nPathType == 1) {
+        nPathType = 7;
+      }
+      D2UnitDataMonsterStrc* pMonsterData = pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+      D2MonsterPathParamStrc* pPathParams = pMonsterData ? pMonsterData->pPathParamOrName.pPathParam : nullptr;
+      MonsterMode::MONSTERMODE_SetPathOverrides(pPathParams, nPathType, nVelocity, nSteps);
+      return;
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x110);
+    exit(-1);
+}
+
 // 1.14d mac: 001a2cc0
 void __fastcall AITACTICS_SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
     if (nVelocity + 0x7eU <= 0xfc) {
@@ -846,8 +862,7 @@ void __fastcall MONSTERAI_CommandRunToUnitDirect(::SGAMEDATA * pGame, D2UnitStrc
 // Sets combat state then tail-calls StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a2fbd
 int32_t __fastcall MONSTERAI_CommandWalkToUnitPathType13(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nFlags) {
-    D2MonsterPathParamStrc* pAiParam = !pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
-    MonsterMode::MONSTERMODE_SetPathOverrides(pAiParam, 0xd, 0, '\0');
+    AITACTICS_SetPathOverridesInline(pUnit, 0xd, 0, 0);
     int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nFlags);
     return nResult;
 }
@@ -1049,8 +1064,7 @@ int32_t __fastcall MONSTERAI_CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitS
       nDeltaY = 1;
     }
     if (nFleeDistance > 5) {
-      D2MonsterPathParamStrc* pAiParam = pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : 0;
-      MonsterMode::MONSTERMODE_SetPathOverrides(pAiParam, 0, 0, nFleeDistance);
+      AITACTICS_SetPathOverridesInline(pUnit, 0, 0, nFleeDistance);
     }
 
     int32_t nResult = StartMonsterMove(pGame, pUnit, nullptr, eD2MonsterAnimMode_ns::Run, nPosX + (uint32_t)nFleeDistance * nDeltaX, nPosY + (uint32_t)nFleeDistance * nDeltaY, '\x01', nParam ? 4 : 0);
@@ -1115,7 +1129,7 @@ int32_t __fastcall MONSTERAI_CommandWalkRandomOffset(::SGAMEDATA * pGame, D2Unit
 
 // Both branches tail-call an already-fixed int32_t-returning function (MONSTERAI_ExecuteLifecycleTransition, or WalkRandomOffset when pOther is null), dropping the result.
 // 1.14d mac: 001a3638
-int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint32_t nRadius) {
+int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint8_t nRadius) {
     if (!pOther) {
       return WalkRandomOffset(pGame, pUnit, 2);
     }
@@ -1126,11 +1140,11 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * 
     int32_t nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
-      nOffsetX = (uint8_t)nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
+      nOffsetX = nRadius;
+      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
-      nOffsetY = (uint8_t)nRadius;
+      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetY = nRadius;
     }
 
     if (D2_SeedRoll(pSeed) & 1) {

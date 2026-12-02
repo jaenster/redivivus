@@ -77,7 +77,7 @@ struct D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerCl
 void __fastcall D2COMP_PopulateComponentFromCOF(struct D2CharSelCompStrc * pCOFData, struct D2GfxDataStrc * pGfxData);
 uint8_t * __fastcall D2COMP_GetPaletteTransformTable(uint32_t nPaletteShift);
 void __fastcall D2COMP_DrawUnitShadow(struct D2CharSelCompStrc * pCompUnit);
-void __fastcall D2COMP_DrawCompositeUnit(struct D2CharSelCompStrc * pCompUnit, int32_t nDrawColor);
+BOOL __fastcall D2COMP_DrawCompositeUnit(struct D2CharSelCompStrc * pCompUnit, int32_t nDrawColor);
 int32_t __stdcall D2COMP_TruncateStringToFitWidth(uint16_t * wszText, int32_t nMaxWidth);
 void __stdcall D2COMP_AddTextLineToLayout(uint16_t * wszText, uint8_t * pLayoutBase, int * pnLineCount, int * pnMaxWidth, int * pnTotalHeight);
 void * __fastcall D2COMP_ZeroBuffer512(void * pBuffer);

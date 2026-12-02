@@ -263,7 +263,7 @@ public:
     }
 
     // AITHINK_Fn1_Mephisto (D2Game Monster/Ai/AI.cpp, 1.14d 005f78b0) over this stand-in, goto for
-    // goto, with dwArg0/1/2 in nArg0/1/2; DecideMephistoAlternateTarget inlined.
+    // goto, with nArgs[0..2] in nArg0/1/2; DecideMephistoAlternateTarget inlined.
     void StockMephisto(D2UnitStrc* p) {
         p->nStockThinks++;
         int nDistance = 0;

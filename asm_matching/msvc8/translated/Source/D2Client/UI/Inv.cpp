@@ -347,7 +347,7 @@ static void __stdcall DrawItemSolidBackground(D2GridScreenCoordinates * pCoords,
 }
 
 // 1.14d mac: 000ba247
-static void INV_DrawBodySlotHighlight(D2InventoryEntryStrc * pSlotRect, int32_t nColorIndex) {
+static inline void INV_DrawBodySlotHighlight(D2InventoryEntryStrc * pSlotRect, int32_t nColorIndex) {
     if (nColorIndex == 2) {
       return;
     }
@@ -1261,244 +1261,129 @@ static uint32_t __fastcall ITEM_CanTheseBeSocketed(D2UnitStrc * pUnit, D2UnitStr
 }
 
 static void INV_DrawBodySlotCursorHighlight(D2InventoryStrc * pInventory) {
-    int nResult;
-    BOOL BVar1;
-    uint32_t bCanSocket;
-    char nItemWidth;
-    char nItemHeight;
-    if (g_nCurrentInventoryPage == 1) {
-      nResult = Cursor::GetMouseX();
-      if (nResult < ui::ScreenSizeX / 2) {
-        return;
-      }
-    }
-
-    nResult = Cursor::GetMouseY();
-    if (nResult >= ScreenSizeY - 0x27) {
+    if (g_nCurrentInventoryPage == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       return;
     }
-
-    nResult = Cursor::GetMouseX();
-    if (nResult < ui::ScreenSizeX / 2) {
+    if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
+      return;
+    }
+    if (Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       gnInvBodySlotUnderCursor = 0;
       return;
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    if (!pUnit) {
-      return;
-    }
-    if (!gbInvBodySlotUnderCursorExists) {
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    if (!pCursorItem || !gbInvBodySlotUnderCursorExists) {
       return;
     }
 
-    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, &nItemWidth, &nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    int32_t bHighlightValid;
-    bHighlightValid = D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pUnit, gnInvBodySlotUnderCursor);
-    if (bHighlightValid) {
-      BVar1 = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit, UNIT::Player::GetPlayerUnit_UI(), 0, 0, 0, 0);
-      if (!BVar1) {
-        goto try_socket_fit;
-      }
+    char nItemWidth;
+    char nItemHeight;
+    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItem, &nItemWidth, &nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+    if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pCursorItem, gnInvBodySlotUnderCursor) && D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pCursorItem, UNIT::Player::GetPlayerUnit_UI(), 0, nullptr, nullptr, nullptr)) {
+      INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 1);
+    } else if (ITEM_CanTheseBeSocketed(pCursorItem, D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, gnInvBodySlotUnderCursor))) {
+      INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 1);
     } else {
-      D2UnitStrc* pPlayerUnit_lcl;
-      try_socket_fit:
-      pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, gnInvBodySlotUnderCursor);
-      bCanSocket = ITEM_CanTheseBeSocketed(pUnit, pPlayerUnit_lcl);
-      if (!bCanSocket) {
-        bHighlightValid = 0;
-        goto draw_highlight;
-      }
+      INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 0);
     }
-
-    bHighlightValid = 1;
-    draw_highlight:
-    INV_DrawBodySlotHighlight(gaPlayerBodySlotScreenCoords + gnInvBodySlotUnderCursor, bHighlightValid);
 }
 
 void __fastcall InitInventory() {
-    uint8_t nMaxSockets;
-    D2UnitStrc* pSlotItem;
-    int nHandedness;
-    int nCursorItemType;
-    int32_t bIsRangedOrQuiver;
-    int nSlotScreenY;
-    int32_t nSlotDrawY;
-    int32_t nSlotDrawX;
-    D2UnitStrc* pPairedArmItem;
-    uint8_t nItemHeight;
     uint8_t nItemWidth;
-    uint8_t bySlotRectHeight;
-    int nXpacOffsetX;
-    nXpacOffsetX = 0;
-    int nXpacOffsetY;
-    nXpacOffsetY = 0;
-    BOOL bFlagResult;
-    bFlagResult = GAME::Game::CLIENT_CheckExpansion();
-    if (bFlagResult && gbInvExpansionTabVisible) {
+    uint8_t nItemHeight;
+    D2UnitStrc* pSlotItem;
+    D2UnitStrc* pOtherHandItem;
+    int nBodyLoc;
+    int nXpacOffsetX = 0;
+    int nXpacOffsetY = 0;
+    if (GAME::Game::CLIENT_CheckExpansion() && gbInvExpansionTabVisible) {
       nXpacOffsetX = 4;
       nXpacOffsetY = -4;
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pInventory;
-    pInventory = pUnit->pInventory;
-    bFlagResult = GAME::Game::CLIENT_CheckExpansion();
-    D2Common::Units::UNITS_GetInventoryRecordId(pUnit, '\0', bFlagResult);
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
+    D2Common::Units::UNITS_GetInventoryRecordId(pPlayer, 0, GAME::Game::CLIENT_CheckExpansion());
     InitializeiInventoryPages();
-    int nBodySlot;
-    nBodySlot = 0;
-    do {
-      pPairedArmItem = 0;
-      pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodySlot);
-      if (pSlotItem) {
-        D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pSlotItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-        nHandedness = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory);
-        switch (nBodySlot) {
-          case 4:
-            {
-              pPairedArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-              if (nHandedness == 2) {
-                nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pPairedArmItem);
-                if (!nSlotDrawY) {
-                  nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem);
-                  if (!nSlotDrawY) {
-                    Engine::Gfx::DrawItemGfx(pSlotItem, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[4].nWidth - (uint32_t)pInventoryGridScreenCoordinated.nCellWidth * (uint32_t)nItemWidth) >> 1) + gaPlayerBodySlotScreenCoords[5].nLeft + nXpacOffsetX, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[4].nHeight - (uint32_t)pInventoryGridScreenCoordinated.nCellHeight * (uint32_t)nItemHeight) >> 1) + gaPlayerBodySlotScreenCoords[5].nTop + nXpacOffsetY);
-                    if (gaPlayerBodySlotScreenCoords[5].nLeft >= 0 && gaPlayerBodySlotScreenCoords[5].nLeft < SpellSel::WindowSizeX && gaPlayerBodySlotScreenCoords[5].nTop >= 0) {
-                      nHandedness = gaPlayerBodySlotScreenCoords[5].nLeft;
-                      nSlotScreenY = gaPlayerBodySlotScreenCoords[5].nTop;
-                      nMaxSockets = gaPlayerBodySlotScreenCoords[5].nWidth;
-                      bySlotRectHeight = gaPlayerBodySlotScreenCoords[5].nHeight;
-                      if (gaPlayerBodySlotScreenCoords[5].nTop < ui::WindowSizeY) {
-                        goto LAB_004847e1;
-                      }
-                    }
-                  }
-                }
-              }
+    for (nBodyLoc = 0; nBodyLoc < 11; nBodyLoc++) {
+      pOtherHandItem = nullptr;
+      pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
+      if (!pSlotItem) {
+        continue;
+      }
 
-              break;
-            }
-          case 5:
-            {
-              pPairedArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-              if (nHandedness == 2) {
-                nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pPairedArmItem);
-                if (!nSlotDrawY) {
-                  nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem);
-                  if (!nSlotDrawY) {
-                    Engine::Gfx::DrawItemGfx(pSlotItem, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[5].nWidth - (uint32_t)pInventoryGridScreenCoordinated.nCellWidth * (uint32_t)nItemWidth) >> 1) + gaPlayerBodySlotScreenCoords[4].nLeft + nXpacOffsetX, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[5].nHeight - (uint32_t)pInventoryGridScreenCoordinated.nCellHeight * (uint32_t)nItemHeight) >> 1) + gaPlayerBodySlotScreenCoords[4].nTop + nXpacOffsetY);
-                    if (gaPlayerBodySlotScreenCoords[4].nLeft >= 0) {
-                      if (gaPlayerBodySlotScreenCoords[4].nLeft < SpellSel::WindowSizeX) {
-                        if (gaPlayerBodySlotScreenCoords[4].nTop >= 0) {
-                          nHandedness = gaPlayerBodySlotScreenCoords[4].nLeft;
-                          nSlotScreenY = gaPlayerBodySlotScreenCoords[4].nTop;
-                          nMaxSockets = gaPlayerBodySlotScreenCoords[4].nWidth;
-                          bySlotRectHeight = gaPlayerBodySlotScreenCoords[4].nHeight;
-                          if (gaPlayerBodySlotScreenCoords[4].nTop < ui::WindowSizeY) {
-                            LAB_004847e1:
-                            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nHandedness, nSlotScreenY, (uint32_t)nMaxSockets, (uint32_t)bySlotRectHeight, (uint32_t)gaInvHighlightColors[0], DRAW_VERYTRANSPARENT);
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-
-              break;
-            }
-        }
-
-        nSlotDrawX = ((int)((uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nWidth - (uint32_t)pInventoryGridScreenCoordinated.nCellWidth * (uint32_t)nItemWidth) >> 1) + gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-        nSlotDrawY = ((int)((uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nHeight - (uint32_t)pInventoryGridScreenCoordinated.nCellHeight * (uint32_t)nItemHeight) >> 1) + gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-        switch (nBodySlot) {
-          case 8:
-            nSlotDrawX += 2;
-          case 2:
-
-          case 6:
-
-          case 7:
-
-          case 10:
-            nSlotDrawY += -2;
-          break;
-          case 3:
-            nSlotDrawX += 3;
-          break;
-          case 9:
-            nSlotDrawX += 2;
-          nSlotDrawY += -4;
-          break;
-          case 4:
-
-          case 5:
-            nSlotDrawX += nXpacOffsetX;
-          nSlotDrawY += nXpacOffsetY;
-          break;
-        }
-
-        if (pSlotItem == pItemToDescribe && gbInvBodySlotUnderCursorExists) {
-          nCursorItemType = Cursor::GetItemType();
-          nHandedness = gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-          nSlotScreenY = gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-          nMaxSockets = gaInvHighlightColors[1];
-          if (nCursorItemType == 8) {
-            nMaxSockets = gaInvHighlightColors[0];
+      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pSlotItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+      int bDualWield = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pPlayer, pInventory) == 2;
+      switch (nBodyLoc) {
+        case 5:
+          pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+          if (bDualWield && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pOtherHandItem) && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem)) {
+            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[4].nLeft + ((gaPlayerBodySlotScreenCoords[5].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[4].nTop + ((gaPlayerBodySlotScreenCoords[5].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
+            INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[4], 0);
           }
-          if (nHandedness >= 0 && nHandedness < SpellSel::WindowSizeX && nSlotScreenY >= 0 && nSlotScreenY < ui::WindowSizeY) {
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nHandedness, nSlotScreenY, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nWidth, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nHeight, (uint32_t)nMaxSockets, DRAW_VERYTRANSPARENT);
+          break;
+        case 4:
+          pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+          if (bDualWield && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pOtherHandItem) && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem)) {
+            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[5].nLeft + ((gaPlayerBodySlotScreenCoords[4].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[5].nTop + ((gaPlayerBodySlotScreenCoords[4].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
+            INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[5], 0);
           }
+          break;
+      }
 
-          Engine::Gfx::DrawItemGfx(pSlotItem, nSlotDrawX, nSlotDrawY);
-          bIsRangedOrQuiver = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pSlotItem);
-          if (bIsRangedOrQuiver) {
-            nMaxSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pSlotItem);
-            if (nMaxSockets > 0) {
-              bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_SOCKETED, 0x673, ".\\UI\\inv.cpp");
-              if (bFlagResult) {
-                INV_DrawSocketedItems(pSlotItem, &pInventoryGridScreenCoordinated, nSlotDrawX, nSlotDrawY);
-              }
-            }
-          }
+      int nX = gaPlayerBodySlotScreenCoords[nBodyLoc].nLeft + ((gaPlayerBodySlotScreenCoords[nBodyLoc].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1);
+      int nY = gaPlayerBodySlotScreenCoords[nBodyLoc].nTop + ((gaPlayerBodySlotScreenCoords[nBodyLoc].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1);
+      switch (nBodyLoc) {
+        case 8:
+          nX += 2;
+        case 2:
+        case 6:
+        case 7:
+        case 10:
+          nY -= 2;
+          break;
+        case 3:
+          nX += 3;
+          break;
+        case 9:
+          nX += 2;
+          nY -= 4;
+          break;
+        case 4:
+        case 5:
+          nX += nXpacOffsetX;
+          nY += nXpacOffsetY;
+          break;
+      }
+
+      if (pSlotItem == pItemToDescribe && gbInvBodySlotUnderCursorExists) {
+        if (Cursor::GetItemType() == 8) {
+          INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 0);
         } else {
-          if (!pPairedArmItem && (bIsRangedOrQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pSlotItem) , bIsRangedOrQuiver || (bIsRangedOrQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem) , bIsRangedOrQuiver != 0)) || (bFlagResult = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pSlotItem, pUnit, 0, nullptr, nullptr, nullptr) , !bFlagResult) || (bFlagResult = UNIT::PlayerIsUnInterruptable(pSlotItem) , bFlagResult || (bFlagResult = D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSlotItem) , !bFlagResult))) {
-            nHandedness = gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-            nSlotScreenY = gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-            if (nHandedness >= 0 && nHandedness < SpellSel::WindowSizeX && nSlotScreenY >= 0) {
-              nMaxSockets = gaInvHighlightColors[0];
-              if (nSlotScreenY < ui::WindowSizeY) {
-                draw_slot_tint:
-                Engine::Gfx::D2GFX_DrawSolidRectExBySize(nHandedness, nSlotScreenY, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nWidth, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nHeight, (uint32_t)nMaxSockets, DRAW_VERYTRANSPARENT);
-              }
+          INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 1);
+        }
+        Engine::Gfx::DrawItemGfx(pSlotItem, nX, nY);
+        if (D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pSlotItem) && D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pSlotItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_SOCKETED, 0x673, ".\\UI\\inv.cpp")) {
+          INV_DrawSocketedItems(pSlotItem, &pInventoryGridScreenCoordinated, nX, nY);
+        }
+      } else {
+        if (pOtherHandItem || (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pSlotItem) && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem))) {
+          if (D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pSlotItem, pPlayer, 0, nullptr, nullptr, nullptr) && !UNIT::PlayerIsUnInterruptable(pSlotItem) && D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSlotItem)) {
+            if (!D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_IDENTIFIED, 0x682, ".\\UI\\inv.cpp")) {
+              INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 4);
             }
           } else {
-            bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_IDENTIFIED, 0x682, ".\\UI\\inv.cpp");
-            if (!bFlagResult) {
-              nHandedness = gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-              nSlotScreenY = gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-              if (nHandedness >= 0 && nHandedness < SpellSel::WindowSizeX && nSlotScreenY >= 0) {
-                nMaxSockets = gaInvHighlightColors[4];
-                if (nSlotScreenY < ui::WindowSizeY) {
-                  goto draw_slot_tint;
-                }
-              }
-            }
+            INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 0);
           }
-
-          Engine::Gfx::DrawItemGfx(pSlotItem, nSlotDrawX, nSlotDrawY);
+        } else {
+          INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 0);
         }
+        Engine::Gfx::DrawItemGfx(pSlotItem, nX, nY);
       }
+    }
 
-      nBodySlot++;
-      if (nBodySlot >= 11) {
-        INV_DrawBodySlotCursorHighlight(pInventory);
-        return;
-      }
-    } while (true);
+    INV_DrawBodySlotCursorHighlight(pInventory);
 }
 
 static uint16_t * INV_GetInventoryPageName(uint32_t nPageIndex) {
@@ -1583,7 +1468,7 @@ static void __stdcall INV_FormatEtherealSocketedText(D2UnitStrc * pUnit, uint16_
 }
 
 // Formats personalized item text by appending the player's name in possessive form (e.g., "John's Sword"). Checks if item has PLAYERNAME flag and quality is NOT Set/Unique, then converts the stored char* player name to wide string and applies language-specific possessive formatting.
-static BOOL INV_FormatPlayerNameOnItem(uint16_t * wszText, D2UnitStrc * pUnit) {
+static BOOL INV_FormatPlayerNameOnItem(D2UnitStrc * pUnit, uint16_t * wszText) {
     uint16_t* pwIterator;
     uint16_t wszPossessiveBuffer[512];
     uint16_t wszPlayerNameBuffer[512];
@@ -1615,7 +1500,7 @@ static BOOL INV_FormatPlayerNameOnItem(uint16_t * wszText, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000acb60
-static BOOL __stdcall INV_FormatPlayerNameWithBase(uint16_t * wszText1, uint16_t * wszText2, D2UnitStrc * pUnit) {
+static BOOL __stdcall INV_FormatPlayerNameWithBase(D2UnitStrc * pUnit, uint16_t * wszText1, uint16_t * wszText2) {
     int i;
     uint16_t* pwFillIter;
     uint16_t wszPlayerNameBuffer[512];
@@ -2717,8 +2602,8 @@ static D2UnitStrc * GetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
     return pCarriedItem;
 }
 
-// 1.14d mac: 000b679b
-static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
+// INV_IsMouseInRect as the item tooltip expands it.
+static inline BOOL INV_IsMouseInRectInline(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nLeftX && nMouseX <= nLeftX + nWidth && nMouseY >= nBottomY - nHeight && nMouseY <= nBottomY) {
@@ -2726,6 +2611,11 @@ static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_
     }
 
     return 0;
+}
+
+// 1.14d mac: 000b679b
+static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
+    return INV_IsMouseInRectInline(nLeftX, nBottomY, nWidth, nHeight);
 }
 
 // 1.14d mac: 000b507a
@@ -3025,13 +2915,18 @@ static BOOL INV_IsMouseOverGoldButton(int32_t nX, int32_t nY) {
     return 0;
 }
 
-// 1.14d mac: 000b442d
-BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
+// INV_IsMouseOverCloseButton as the inventory and stash click handlers expand it (the Mac calls it there).
+static D2_FORCEINLINE BOOL INV_IsMouseOverCloseButtonInline(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nMouseX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
       return 1;
     }
 
     return 0;
+}
+
+// 1.14d mac: 000b442d
+BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
+    return INV_IsMouseOverCloseButtonInline(nMouseX, nMouseY);
 }
 
 // 1.14d mac: 000b5172
@@ -3077,7 +2972,7 @@ void __stdcall INV_HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL nResult = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
     if (!nResult) {
-      if (nX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
+      if (INV_IsMouseOverCloseButtonInline(nX, nY)) {
         ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
         return;
       }
@@ -3632,8 +3527,8 @@ static inline void __stdcall INV_HandleShopAction(DWORD nAction, D2UnitStrc * pT
     Cursor::ITEM_SetItemOnHand(nullptr);
 }
 
-// 1.14d mac: 000b60ae
-int __stdcall INV_EnterShopMode() {
+// INV_EnterShopMode as the shop-mode switches expand it (the Mac calls it there).
+static inline int INV_EnterShopModeInline() {
     gaNpcShopButtons[0].nDrawCallback = 0;
     gaNpcShopButtons[1].nDrawCallback = 0;
     gaNpcShopButtons[2].nDrawCallback = 0;
@@ -3645,20 +3540,38 @@ int __stdcall INV_EnterShopMode() {
     return 1;
 }
 
+// INV_CanReturnToShop as INV_HandleShopReturnAction expands it (the Mac calls it there).
+static inline BOOL INV_CanReturnToShopInline() {
+    if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3) {
+      D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
+      if (pCursorItem_lcl) {
+        return 0;
+      }
+
+      int nItemType = Cursor::GetItemType();
+      if (!(nItemType == 7 || nItemType == 1 || nItemType == 4)) {
+        return 0;
+      }
+
+      return 1;
+    } else {
+      return 0;
+    }
+}
+
+// 1.14d mac: 000b60ae
+int __stdcall INV_EnterShopMode() {
+    return INV_EnterShopModeInline();
+}
+
 // 1.14d mac: 000b6676
 void __stdcall INV_ReturnToShopFromRepair() {
     if (g_nCurrentInventoryPage != 5) {
       return;
     }
 
-    gaNpcShopButtons[0].nDrawCallback = 0;
-    gaNpcShopButtons[1].nDrawCallback = 0;
-    gaNpcShopButtons[2].nDrawCallback = 0;
-    gaNpcShopButtons[3].nDrawCallback = 0;
-    g_nCurrentInventoryPage = 1;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    INV_EnterShopModeInline();
 }
 
 // 1.14d mac: 000b6693
@@ -3691,14 +3604,7 @@ void __stdcall INV_SelectDefaultNpcButton() {
       }
     }
 
-    gaNpcShopButtons[0].nDrawCallback = 0;
-    gaNpcShopButtons[1].nDrawCallback = 0;
-    gaNpcShopButtons[2].nDrawCallback = 0;
-    gaNpcShopButtons[3].nDrawCallback = 0;
-    g_nCurrentInventoryPage = 1;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    INV_EnterShopModeInline();
 }
 
 // 1.14d mac: 000b6744
@@ -3713,14 +3619,7 @@ void __stdcall INV_ExitIdentifyMode() {
       exit(-1);
     }
 
-    gaNpcShopButtons[0].nDrawCallback = 0;
-    gaNpcShopButtons[1].nDrawCallback = 0;
-    gaNpcShopButtons[2].nDrawCallback = 0;
-    gaNpcShopButtons[3].nDrawCallback = 0;
-    g_nCurrentInventoryPage = 1;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    INV_EnterShopModeInline();
 }
 
 // Makes the button Repair All.
@@ -4095,22 +3994,7 @@ int Unreferenced_00488890() {
 
 // 1.14d mac: 000b6afc
 BOOL __stdcall INV_CanReturnToShop() {
-    if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3) {
-      D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-      if (pCursorItem_lcl) {
-        return 0;
-      }
-
-      int nItemType = Cursor::GetItemType();
-      if (!(nItemType == 7 || nItemType == 1 || nItemType == 4)) {
-        return 0;
-      }
-
-      return 1;
-    } else {
-      return 0;
-    }
+    return INV_CanReturnToShopInline();
 }
 
 // 1.14d mac: 000b6b5a
@@ -4375,24 +4259,11 @@ void __stdcall INV_HandleShopRightClick(D2UIMouseMsgStrc * pMsg) {
 void __stdcall INV_HandleShopReturnAction() {
     int nItemType;
     int32_t nInteractedUnitGuid;
-    if (!(g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3)) {
+    if (!INV_CanReturnToShopInline()) {
       return;
     }
 
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    if (!(!pCursorItem_lcl && ((nItemType = Cursor::GetItemType() , nItemType == 7 || nItemType == 1) || nItemType == 4))) {
-      return;
-    }
-
-    gaNpcShopButtons[0].nDrawCallback = 0;
-    gaNpcShopButtons[1].nDrawCallback = 0;
-    gaNpcShopButtons[2].nDrawCallback = 0;
-    gaNpcShopButtons[3].nDrawCallback = 0;
-    g_nCurrentInventoryPage = 1;
-    pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    INV_EnterShopModeInline();
     nItemType = gnInvShopButton;
     if (gnInvShopButton >= 0 && gnInvShopButton < gaNpcShopButtonTable[0] && gaNpcShopButtons[gnInvShopButton].wStringId != 0x276f) {
       INV_UpdateNpcButtonHighlightState(gnInvShopButton2);
@@ -4405,7 +4276,7 @@ void __stdcall INV_HandleShopReturnAction() {
       return;
     }
 
-    pCursorItem_lcl = UNIT::CUnit::UNITS_FindClientSideUnit(nInteractedUnitGuid, UNIT_MONSTER);
+    D2UnitStrc* pCursorItem_lcl = UNIT::CUnit::UNITS_FindClientSideUnit(nInteractedUnitGuid, UNIT_MONSTER);
     if (!pCursorItem_lcl) {
       return;
     }
@@ -4443,7 +4314,7 @@ BOOL __stdcall INV_HandleInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom) {
-      if (nMouseX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nMouseX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY && gbInvPanelButtonPressed) {
+      if (INV_IsMouseOverCloseButtonInline(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -5120,13 +4991,18 @@ void __stdcall CloseStash() {
     gpInvStashImage2 = 0;
 }
 
-// 1.14d mac: 000b0660
-static BOOL __stdcall INV_IsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
+// INV_IsMouseOverTransmuteBtn as INV_HandleCubeLeftClick expands it (the Mac calls it there).
+static inline BOOL INV_IsMouseOverTransmuteBtnInline(int32_t nX, int32_t nY) {
     if (nX > gnPanelOffsetX + 0x113 && nX < gnPanelOffsetX + 0x13b && nY > gnPanelOffsetY - 100 + ScreenSizeY && nY < gnPanelOffsetY - 0x3c + ScreenSizeY) {
       return 1;
     }
 
     return 0;
+}
+
+// 1.14d mac: 000b0660
+static BOOL __stdcall INV_IsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
+    return INV_IsMouseOverTransmuteBtnInline(nX, nY);
 }
 
 // 1.14d mac: 000b06b2
@@ -5220,7 +5096,7 @@ void __stdcall INV_HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         }
       }
     }
-    if (uMouseX > gnPanelOffsetX + 0x113 && uMouseX < gnPanelOffsetX + 0x13b && uMouseY > gnPanelOffsetY - 100 + ScreenSizeY && uMouseY < gnPanelOffsetY - 0x3c + ScreenSizeY) {
+    if (INV_IsMouseOverTransmuteBtnInline(uMouseX, uMouseY)) {
       if (gbInvCubePageOpen) {
         gbInvCubePageOpen = 0;
         CloseCube();
@@ -6162,15 +6038,12 @@ static int32_t __stdcall INV_CanHirelingEquipItem(D2UnitStrc * pUnit, D2UnitStrc
 void __fastcall INV_DrawHirelingCursorHighlight(D2UnitStrc * pUnit) {
     int nMouseX;
     int nMouseY;
-    int32_t bCanEquip;
-    BOOL BVar1;
     int nEntryLeft;
     int nSlotBottom;
     int nSlotTop;
     int nSlotRight;
     char byItemWidth;
     char byItemHeight;
-    uint8_t byHighlightColor;
     D2UnitStrc* pPlayerOrCursorItem;
     pPlayerOrCursorItem = UNIT::Player::GetPlayerUnit_UI();
     D2UnitStrc* pCursorItemUnit;
@@ -6194,26 +6067,11 @@ void __fastcall INV_DrawHirelingCursorHighlight(D2UnitStrc * pUnit) {
         pPlayerOrCursorItem = pCursorItemUnit;
         if (nMouseX >= nEntryLeft && nMouseX <= nSlotRight && nMouseY >= nSlotTop && nMouseY <= nSlotBottom) {
           D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItemUnit, &byItemWidth, &byItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-          bCanEquip = D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pPlayerOrCursorItem, nBodySlotIdx);
-          if (!bCanEquip || (bCanEquip = INV_CanHirelingEquipItem(pMercUnit, pPlayerOrCursorItem, (bool*)&nSlotBottom) , !bCanEquip) || (BVar1 = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pPlayerOrCursorItem, pMercUnit, 0, nullptr, nullptr, nullptr) , !BVar1)) {
-            nEntryLeft = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nLeft;
-            nMouseX = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nTop;
-            if (nEntryLeft >= 0 && nEntryLeft < SpellSel::WindowSizeX && nMouseX >= 0) {
-              byHighlightColor = gaInvHighlightColors[0];
-              if (nMouseX < ui::WindowSizeY) {
-                goto draw_slot_tint;
-              }
-            }
+          bool bSlotMatch = false;
+          if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pPlayerOrCursorItem, nBodySlotIdx) && INV_CanHirelingEquipItem(pMercUnit, pPlayerOrCursorItem, &bSlotMatch) && D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pPlayerOrCursorItem, pMercUnit, 0, nullptr, nullptr, nullptr)) {
+            INV_DrawBodySlotHighlight(&gaHirelingBodySlotScreenCoords[nBodySlotIdx], 1);
           } else {
-            nEntryLeft = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nLeft;
-            nMouseX = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nTop;
-            if (nEntryLeft >= 0 && nEntryLeft < SpellSel::WindowSizeX && nMouseX >= 0) {
-              byHighlightColor = gaInvHighlightColors[1];
-              if (nMouseX < ui::WindowSizeY) {
-                draw_slot_tint:
-                Engine::Gfx::D2GFX_DrawSolidRectExBySize(nEntryLeft, nMouseX, (uint32_t)gaHirelingBodySlotScreenCoords[nBodySlotIdx].nWidth, (uint32_t)gaHirelingBodySlotScreenCoords[nBodySlotIdx].nHeight, (uint32_t)byHighlightColor, DRAW_VERYTRANSPARENT);
-              }
-            }
+            INV_DrawBodySlotHighlight(&gaHirelingBodySlotScreenCoords[nBodySlotIdx], 0);
           }
         }
       }
@@ -6696,499 +6554,329 @@ void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
 }
 
 void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
-    // Frame slots -988..-56 are ONE object: &wszRareName is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint16_t wszRareName;
-      uint8_t wszRareNameBuf[198];
-      uint16_t wszPossessive[100];
-      uint8_t szUtf8Buf[512];
-      char szPlayerNameCopy[20];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 932, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint16_t wStringId;
-    uint8_t byEarLevel;
-    uint16_t* pwLocaleStr;
-    D2LowQualityItemsTxt* pDVar1;
-    uint32_t nIsOfType;
-    char* pcNameSrc;
-    D2MonStatsTxt* pMonStatsTxt;
-    uint16_t nAffixId;
-    D2MagicAffixTxt* pPrefixAffix;
-    uint8_t* pwRareNameSuffix;
-    uint8_t* pcNameDst;
-    char* pwLocaleStr2;
-    uint16_t* pwFormatStr;
-    D2UniqueItemsTxt* pUniqueItemsTxt;
-    D2SetItemsTxt* pSetItemsTxt;
-    uint16_t* pwFmtStr;
-    char* pAffixNameTail;
-    uint8_t* pbyUtf8Scan;
-    int iScratch;
-    uint32_t nCopyLen;
-    uint16_t* pwOutCursor;
-    char* pAffixCopyPtr;
-    uint16_t wszLargeWorkBuf[512];
-    uint16_t wszPrefix[512];
-    uint16_t wszBaseName[512];
-    uint16_t wszSuffix[512];
-    uint16_t wszScratch[512];
-    uint16_t wszNameScratch[512];
-    char szEarLevelStr[20];
-    uint8_t* wszEarLevel[2];
-    D2MagicAffixTxt* pPrefixAffix2;
-    D2RareAffixTxt* pRareAffix;
-    uint16_t* dwArgsEnd;
-    D2InventoryStrc* pInventory;
     if (!pUnit) {
       return;
     }
 
-    for (iScratch = 0; iScratch < 0x200; iScratch++) {
-      wszPrefix[iScratch] = L'\0';
+    D2ItemsTxt* pItemsTxt;
+    uint16_t* wszEmptyAffix;
+    uint16_t* wszNewLine;
+    eD2ItemTypes eItemType;
+    int32_t nLength;
+    uint16_t wszPrefix[0x200];
+    uint16_t wszSuffix[0x200];
+    uint16_t wszLine[0x200];
+    for (int32_t i = 0; i < 0x200; i++) {
+      wszPrefix[i] = L'\0';
+    }
+    for (int32_t i = 0; i < 0x200; i++) {
+      wszSuffix[i] = L'\0';
+    }
+    for (int32_t i = 0; i < 0x200; i++) {
+      wszLine[i] = L'\0';
     }
 
-    D2UnitStrc* pUnitSaved = pUnit;
-    uint16_t* pwOutBuffer = wBuffer;
-    for (iScratch = 0; iScratch < 0x200; iScratch++) {
-      wszSuffix[iScratch] = L'\0';
-    }
-
-    for (iScratch = 0; iScratch < 0x200; iScratch++) {
-      wszLargeWorkBuf[iScratch] = L'\0';
-    }
-
-    D2RareAffixTxt* pSuffixAffix = (D2RareAffixTxt*)D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* pwSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    wszEarLevel[0] = 0;
-    int32_t nErrorLine = 0x48c0d2;
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-    D2ItemsTxt* pItemsTxtSaved = pItemsTxt;
+    wszEmptyAffix = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    wszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    nLength = 0;
+    pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
     if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nErrorLine);
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x732);
       exit(-1);
     }
 
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    BOOL bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_RUNEWORD, 0x735, ".\\UI\\inv.cpp");
-    if (bFlagCheck) {
-      D2RareAffixTxt* wSource;
-      Fog::File::CONTAINER_InitializeBuffer(wszNameScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNameScratch, pwLocaleStr);
-      pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszNameScratch);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPrefix, pwLocaleStr);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszPrefix, pwSeparator);
-      wStringId = D2Common::ITEMS::Items::GetMagicPrefix(pUnit, 0);
-      wSource = (D2RareAffixTxt*)D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-      if (!wSource) {
-        wSource = pSuffixAffix;
+    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_RUNEWORD, 0x735, ".\\UI\\inv.cpp")) {
+      uint16_t wszName[0x200];
+      Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPrefix, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszPrefix, wszNewLine);
+      uint16_t* wszRunewordName = D2Lang::StrTable::strtable::GetLocaleString(D2Common::ITEMS::Items::GetMagicPrefix(pUnit, 0));
+      if (wszRunewordName) {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, wszRunewordName);
+      } else {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, wszEmptyAffix);
       }
-
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, (uint16_t*)wSource);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLargeWorkBuf, wszSuffix);
-      ui::AppendAsWideChar(wszLargeWorkBuf, 4);
-      pwOutCursor = pwOutBuffer;
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutBuffer, wszPrefix);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, wszLargeWorkBuf);
-    } else {
-      bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x748, ".\\UI\\inv.cpp");
-      if (bFlagCheck) {
-        iScratch = D2Common::ITEMS::Items::GetItemQuality(pUnit);
-        switch (iScratch) {
-          case 1:
-            iScratch = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-          pDVar1 = D2Common::DATATBLS::ItemTbls::TXT_LowQualityItems_GetLine(iScratch);
-          if (!pDVar1) {
-            break;
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszSuffix);
+      ui::AppendAsWideChar(wszLine, 4);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszPrefix);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszLine);
+    } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x748, ".\\UI\\inv.cpp")) {
+      switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
+        case QUALITY_LOW: {
+          D2LowQualityItemsTxt* pLowQualityItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_LowQualityItems_GetLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit));
+          if (pLowQualityItemsTxt) {
+            wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b0), D2Lang::StrTable::strtable::GetLocaleString(pLowQualityItemsTxt->wNameStringId), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
           }
-
-          dwArgsEnd = 0;
-          pwFmtStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pDVar1->wNameStringId);
-          wStringId = 0x6b0;
-          pwFormatStr = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-          wsprintf(pwOutBuffer, pwFormatStr, pwLocaleStr, pwFmtStr, dwArgsEnd);
           break;
-          case 2:
-            nIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Scroll);
-          if (nIsOfType || (nIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Book) , nIsOfType != 0)) {
-            nAffixId = D2Common::ITEMS::Items::GetMagicSuffix(pUnit, 0);
-            switch (nAffixId) {
-              case 0:
-                {
-                  pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(eItemType != ITEMTYPE_Book ? 0x898 : 0x897);
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-                  break;
+        }
+        case QUALITY_NORMAL: {
+          if (!D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Scroll) && !D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Book)) {
+            if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_PlayerBodyPart)) {
+              char szLevel[18] = {0};
+              uint16_t wszOwnerName[0x100];
+              Fog::File::CONTAINER_InitializeBuffer(wszOwnerName, sizeof(wszOwnerName[0]), _countof(wszOwnerName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              uint16_t wszLevel[3];
+              Fog::File::CONTAINER_InitializeBuffer(wszLevel, sizeof(wszLevel[0]), _countof(wszLevel), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              Storm::Source::SSTR::SStrPrintf(szLevel, 3, "%d", D2Common::ITEMS::Items::ITEM_GetItemData_nEarLevel(pUnit));
+              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevel, szLevel, 3);
+              uint16_t wszUnused[0x100];
+              Fog::File::CONTAINER_InitializeBuffer(wszUnused, sizeof(wszUnused[0]), _countof(wszUnused), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              char szOwnerName[20];
+              strcpy(szOwnerName, D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pUnit));
+              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszOwnerName, szOwnerName, _countof(wszOwnerName));
+              if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_HARDCORE, 0x775, ".\\UI\\inv.cpp")) {
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x1406));
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x102d));
+              } else {
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x102d));
+              }
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszEmptyAffix);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszLevel);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, INV_GetInventoryPageName(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit)));
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
+              uint16_t wszEarName[100];
+              wszEarName[0] = L'\0';
+              Fog::File::CONTAINER_InitializeBuffer(wszEarName + 1, sizeof(wszEarName[0]), _countof(wszEarName) - 1, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              uint16_t wszBaseName[0x200];
+              Fog::File::CONTAINER_InitializeBuffer(wszBaseName, sizeof(wszBaseName[0]), _countof(wszBaseName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszBaseName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+              D2Lang::Unicode::UNISYS::UNICODE_FormatPossessiveName(wszEarName, wszOwnerName, wszBaseName, _countof(wszEarName), D2Lang::StrTable::strtable::MISC_GetLanguageCode());
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszEarName);
+            } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_BodyPart)) {
+              D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit));
+              wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b4), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
+            } else {
+              D2InventoryStrc* pInventory = pUnit->pInventory;
+              if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x799, ".\\UI\\inv.cpp") && pInventory && D2Common::INVENTORY::Inventory::ITEM_ItemsInItem(pInventory)) {
+                wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b3), D2Lang::StrTable::strtable::GetLocaleString(0x6c0), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
+              } else {
+                uint16_t wszName[0x200];
+                Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+              }
+            }
+          } else {
+            switch (D2Common::ITEMS::Items::GetMagicSuffix(pUnit, 0)) {
+              case 0: {
+                uint16_t nStringId = 0x897;
+                if (eItemType != ITEMTYPE_Book) {
+                  nStringId = 0x898;
                 }
-              case 1:
-                {
-                  pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(eItemType != ITEMTYPE_Book ? 0x89a : 0x899);
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-                  break;
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
+                break;
+              }
+              case 1: {
+                uint16_t nStringId = 0x899;
+                if (eItemType != ITEMTYPE_Book) {
+                  nStringId = 0x89a;
                 }
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
+                break;
+              }
             }
-
-            break;
           }
-
-          nIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_PlayerBodyPart);
-          if (nIsOfType) {
-            memset(szEarLevelStr, 0, 18 * sizeof(szEarLevelStr[0]));
-            Fog::File::CONTAINER_InitializeBuffer(__frame0.szUtf8Buf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            Fog::File::CONTAINER_InitializeBuffer(wszEarLevel, 2, 3, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            byEarLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nEarLevel(pUnit);
-            Storm::Source::SSTR::SStrPrintf(szEarLevelStr, 3, "%d", (uint32_t)byEarLevel);
-            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize((uint16_t*)wszEarLevel, szEarLevelStr, 3);
-            Fog::File::CONTAINER_InitializeBuffer(wszNameScratch + 0x100, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            pcNameSrc = D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pUnit);
-            strcpy(__frame0.szPlayerNameCopy, pcNameSrc);
-            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize((uint16_t*)__frame0.szUtf8Buf, __frame0.szPlayerNameCopy, 0x100);
-            bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_HARDCORE, 0x775, ".\\UI\\inv.cpp");
-            if (bFlagCheck) {
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x1406);
-              pwOutCursor = pwOutBuffer;
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwSeparator);
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x102d);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwLocaleStr);
-            } else {
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x102d);
-              pwOutCursor = pwOutBuffer;
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-            }
-
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, (uint16_t*)pSuffixAffix);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, (uint16_t*)wszEarLevel);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwSeparator);
-            nCopyLen = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-            pwLocaleStr = INV_GetInventoryPageName(nCopyLen);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwLocaleStr);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwSeparator);
-            __frame0.wszPossessive[0] = L'\0';
-            Fog::File::CONTAINER_InitializeBuffer(__frame0.wszPossessive + 1, 2, 99, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            Fog::File::CONTAINER_InitializeBuffer(wszBaseName, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszBaseName, pwLocaleStr);
-            nIsOfType = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
-            D2Lang::Unicode::UNISYS::UNICODE_FormatPossessiveName(__frame0.wszPossessive, (uint16_t*)__frame0.szUtf8Buf, wszBaseName, 100, nIsOfType);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, __frame0.wszPossessive);
-            break;
-          }
-
-          nIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_BodyPart);
-          if (!nIsOfType) {
-            pInventory = pUnit->pInventory;
-            bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x799, ".\\UI\\inv.cpp");
-            if (!bFlagCheck || !pInventory || (nErrorLine = D2Common::INVENTORY::Inventory::ITEM_ItemsInItem(pInventory) , !nErrorLine)) {
-              Fog::File::CONTAINER_InitializeBuffer(wszBaseName, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszBaseName, pwLocaleStr);
-              pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszBaseName);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-            } else {
-              wsprintf(pwOutBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b3), D2Lang::StrTable::strtable::GetLocaleString(0x6c0), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
-            }
-
-            break;
-          }
-
-          iScratch = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-          pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(iScratch);
-          dwArgsEnd = 0;
-          pwFmtStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
-          wStringId = 0x6b4;
-          pwFormatStr = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-          wsprintf(pwOutBuffer, pwFormatStr, pwLocaleStr, pwFmtStr, dwArgsEnd);
           break;
-          case 3:
-            dwArgsEnd = 0;
-          pwFmtStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x6bf);
-          wStringId = 0x6af;
-          pwFormatStr = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-          wsprintf(pwOutBuffer, pwFormatStr, pwLocaleStr, pwFmtStr, dwArgsEnd);
+        }
+        case QUALITY_SUPERIOR:
+          wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6af), D2Lang::StrTable::strtable::GetLocaleString(0x6bf), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
           break;
-          case 6:
-
-          case 8:
-
-          case 9:
-            nAffixId = D2Common::ITEMS::Items::GetRarePrefix(pUnit);
-          pRareAffix = D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine((uint32_t)nAffixId);
-          nAffixId = D2Common::ITEMS::Items::GetRareSuffix(pUnit);
-          pSuffixAffix = D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine((uint32_t)nAffixId);
-          if (pRareAffix) {
-            if (pRareAffix->wNameStrId) {
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pRareAffix->wNameStrId);
-              pwRareNameSuffix = (uint8_t*)(intptr_t)D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwLocaleStr);
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pRareAffix->wNameStrId);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPrefix, pwLocaleStr);
+        case QUALITY_RARE:
+        case QUALITY_CRAFTED:
+        case QUALITY_TAMPERED: {
+          D2RareAffixTxt* pRarePrefix = D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine(D2Common::ITEMS::Items::GetRarePrefix(pUnit));
+          D2RareAffixTxt* pRareSuffix = D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine(D2Common::ITEMS::Items::GetRareSuffix(pUnit));
+          if (pRarePrefix) {
+            if (pRarePrefix->wNameStrId) {
+              nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pRarePrefix->wNameStrId));
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pRarePrefix->wNameStrId));
             } else {
-              pwLocaleStr2 = pRareAffix->name;
-              __frame0.szUtf8Buf[0] = 0x28;
-              __frame0.szUtf8Buf[1] = 0;
-              strcat((char*)__frame0.szUtf8Buf, pwLocaleStr2);
-              pcNameDst = __frame0.szUtf8Buf;
-              strcat((char*)__frame0.szUtf8Buf, ")");
-              pcNameDst = pcNameDst + strlen((char*)pcNameDst) + 1;
-              D2Lang::UTF8_ConvertToWideChar(wszPrefix, (char*)__frame0.szUtf8Buf, 0x200);
-              pwRareNameSuffix = pcNameDst - (intptr_t)(__frame0.szUtf8Buf + 1);
-              pUnit = pUnitSaved;
-              pItemsTxt = pItemsTxtSaved;
+              char szName[0x200];
+              strcpy(szName, "(");
+              strcat(szName, pRarePrefix->name);
+              strcat(szName, ")");
+              nLength = strlen(szName);
+              D2Lang::UTF8_ConvertToWideChar(wszPrefix, szName, _countof(wszPrefix));
             }
           } else {
             wszPrefix[0] = L'\0';
-            pwRareNameSuffix = wszEarLevel[0];
           }
-          if (pSuffixAffix) {
-            if (pSuffixAffix->wNameStrId) {
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pSuffixAffix->wNameStrId);
-              nErrorLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwLocaleStr);
-              pwRareNameSuffix += nErrorLine;
-              if (pRareAffix) {
-                pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pSuffixAffix->wNameStrId);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, pwLocaleStr);
+
+          if (pRareSuffix) {
+            if (pRareSuffix->wNameStrId) {
+              nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pRareSuffix->wNameStrId));
+              if (pRarePrefix) {
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, D2Lang::StrTable::strtable::GetLocaleString(pRareSuffix->wNameStrId));
               } else {
-                pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pSuffixAffix->wNameStrId);
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, pwLocaleStr);
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, D2Lang::StrTable::strtable::GetLocaleString(pRareSuffix->wNameStrId));
               }
             } else {
-              Fog::File::CONTAINER_InitializeBuffer(wszNameScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              pcNameSrc = pSuffixAffix->name;
-              __frame0.szUtf8Buf[0] = 0x28;
-              __frame0.szUtf8Buf[1] = 0;
-              strcat((char*)__frame0.szUtf8Buf, pSuffixAffix->name);
-              strcat((char*)__frame0.szUtf8Buf, ")");
-              D2Lang::UTF8_ConvertToWideChar(wszNameScratch, (char*)__frame0.szUtf8Buf, 0x200);
-              nErrorLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNameScratch);
-              pwRareNameSuffix += nErrorLine;
-              if (pRareAffix) {
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, wszNameScratch);
-                pUnit = pUnitSaved;
-                pItemsTxt = pItemsTxtSaved;
+              uint16_t wszName[0x200];
+              Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              char szName[0x200];
+              strcpy(szName, "(");
+              strcat(szName, pRareSuffix->name);
+              strcat(szName, ")");
+              D2Lang::UTF8_ConvertToWideChar(wszName, szName, _countof(wszName));
+              nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszName);
+              if (pRarePrefix) {
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, wszName);
               } else {
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, wszNameScratch);
-                pUnit = pUnitSaved;
-                pItemsTxt = pItemsTxtSaved;
+                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSuffix, wszName);
               }
             }
           } else {
             wszSuffix[0] = L'\0';
           }
 
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-          nErrorLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwLocaleStr);
-          if ((intptr_t)(pwRareNameSuffix + (nErrorLine + 3)) >= nSize) {
+          nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr)) + 3;
+          if (nLength >= nSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
             exit(-1);
           }
 
-          Fog::File::CONTAINER_InitializeBuffer(wszBaseName, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszBaseName, pwLocaleStr);
-          pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszBaseName);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLargeWorkBuf, pwLocaleStr);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLargeWorkBuf, pwSeparator);
-          __frame0.wszRareName = L'\0';
-          Fog::File::CONTAINER_InitializeBuffer(__frame0.wszRareNameBuf, 2, 199, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          wsprintf(&__frame0.wszRareName, D2Lang::StrTable::strtable::GetLocaleString(0x6b6), wszPrefix, wszSuffix, nullptr);
-          Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          bFlagCheck = INV_FormatPlayerNameWithBase(wszScratch, &__frame0.wszRareName, pUnit);
-          pwLocaleStr = wszScratch;
-          if (!bFlagCheck) {
-            pwLocaleStr = &__frame0.wszRareName;
+          uint16_t wszName[0x200];
+          Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszNewLine);
+          uint16_t wszRareName[200];
+          wszRareName[0] = L'\0';
+          Fog::File::CONTAINER_InitializeBuffer(wszRareName + 1, sizeof(wszRareName[0]), _countof(wszRareName) - 1, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          wsprintf(wszRareName, D2Lang::StrTable::strtable::GetLocaleString(0x6b6), wszPrefix, wszSuffix, nullptr);
+          uint16_t wszOwnedName[0x200];
+          Fog::File::CONTAINER_InitializeBuffer(wszOwnedName, sizeof(wszOwnedName[0]), _countof(wszOwnedName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          if (INV_FormatPlayerNameWithBase(pUnit, wszOwnedName, wszRareName)) {
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszOwnedName);
+          } else {
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszRareName);
           }
-
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLargeWorkBuf, pwLocaleStr);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutBuffer, wszLargeWorkBuf);
-          pUnit = pUnitSaved;
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszLine);
           break;
-          case 7:
-            Fog::File::CONTAINER_InitializeBuffer(wszNameScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNameScratch, pwLocaleStr);
-          iScratch = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-          if (iScratch >= 0) {
-            iScratch = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-            pUniqueItemsTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(iScratch);
-            if (pUniqueItemsTxt) {
-              if (pItemsTxt->bSkipName == '\0') {
-                pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszNameScratch);
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutBuffer, pwSeparator);
-              }
-
-              Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr);
-              pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(pwLocaleStr);
-              bFlagCheck = INV_FormatPlayerNameWithBase(wszScratch, pwLocaleStr, pUnit);
-              if (bFlagCheck) {
-                D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutBuffer, wszScratch);
-              } else {
-                pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr);
-                pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(pwLocaleStr);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutBuffer, pwLocaleStr);
-              }
-
-              break;
-            }
+        }
+        case QUALITY_UNIQUE: {
+          uint16_t wszName[0x200];
+          Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+          if (D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit) < 0) {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            break;
           }
-
-          pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszNameScratch);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
+          D2UniqueItemsTxt* pUniqueItemsTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit));
+          if (!pUniqueItemsTxt) {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            break;
+          }
+          if (!pItemsTxt->bSkipName) {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
+          }
+          uint16_t wszOwnedName[0x200];
+          Fog::File::CONTAINER_InitializeBuffer(wszOwnedName, sizeof(wszOwnedName[0]), _countof(wszOwnedName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          if (INV_FormatPlayerNameWithBase(pUnit, wszOwnedName, _SkillHelpers::INV_SkipColorCodeSuffix(D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr)))) {
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszOwnedName);
+          } else {
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr)));
+          }
           break;
-          case 5:
-            iScratch = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-          pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(iScratch);
-          pItemsTxt = pItemsTxtSaved;
+        }
+        case QUALITY_SET: {
+          D2SetItemsTxt* pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit));
           if (pSetItemsTxt) {
-            Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxtSaved->wNameStr);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszScratch, pwLocaleStr);
-            pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszScratch);
-            pwOutCursor = pwOutBuffer;
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwSeparator);
-            pItemsTxt = pItemsTxtSaved;
+            uint16_t wszName[0x200];
+            Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
             if (pSetItemsTxt->stringId) {
-              Fog::File::CONTAINER_InitializeBuffer(wszBaseName, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              Fog::File::CONTAINER_InitializeBuffer(wszNameScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pSetItemsTxt->stringId);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNameScratch, pwLocaleStr);
-              bFlagCheck = INV_FormatPlayerNameWithBase(wszBaseName, wszNameScratch, pUnit);
-              if (bFlagCheck) {
-                pwLocaleStr = wszBaseName;
+              uint16_t wszOwnedName[0x200];
+              Fog::File::CONTAINER_InitializeBuffer(wszOwnedName, sizeof(wszOwnedName[0]), _countof(wszOwnedName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              uint16_t wszSetName[0x200];
+              Fog::File::CONTAINER_InitializeBuffer(wszSetName, sizeof(wszSetName[0]), _countof(wszSetName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSetName, D2Lang::StrTable::strtable::GetLocaleString(pSetItemsTxt->stringId));
+              if (INV_FormatPlayerNameWithBase(pUnit, wszOwnedName, wszSetName)) {
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszOwnedName);
               } else {
-                __frame0.wszPossessive[0] = L'\0';
-                Fog::File::CONTAINER_InitializeBuffer(__frame0.wszPossessive + 1, 2, 99, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-                wsprintf(__frame0.wszPossessive, D2Lang::StrTable::strtable::GetLocaleString(0x2769), wszNameScratch, nullptr);
-                pwLocaleStr = __frame0.wszPossessive;
+                uint16_t wszSetText[100];
+                wszSetText[0] = L'\0';
+                Fog::File::CONTAINER_InitializeBuffer(wszSetText + 1, sizeof(wszSetText[0]), _countof(wszSetText) - 1, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+                wsprintf(wszSetText, D2Lang::StrTable::strtable::GetLocaleString(0x2769), wszSetName, nullptr);
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszSetText);
               }
-
-              D2Lang::Unicode::UNISYS::AppendToBuffer(pwOutCursor, pwLocaleStr);
-              pItemsTxt = pItemsTxtSaved;
             }
           }
-
           break;
-          case 4:
-            nAffixId = D2Common::ITEMS::Items::GetMagicPrefix(pUnit, 0);
-          pPrefixAffix = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nAffixId);
-          nAffixId = D2Common::ITEMS::Items::GetMagicSuffix(pUnit, 0);
-          pPrefixAffix2 = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nAffixId);
-          if (pPrefixAffix) {
-            if (pPrefixAffix->wNameStr) {
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pPrefixAffix->wNameStr);
-              pwRareNameSuffix = (uint8_t*)(intptr_t)D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwLocaleStr);
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pPrefixAffix->wNameStr);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPrefix, pwLocaleStr);
+        }
+        case QUALITY_MAGIC: {
+          D2MagicAffixTxt* pMagicPrefix = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(D2Common::ITEMS::Items::GetMagicPrefix(pUnit, 0));
+          D2MagicAffixTxt* pMagicSuffix = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(D2Common::ITEMS::Items::GetMagicSuffix(pUnit, 0));
+          if (pMagicPrefix) {
+            if (pMagicPrefix->wNameStr) {
+              nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pMagicPrefix->wNameStr));
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pMagicPrefix->wNameStr));
             } else {
-              __frame0.szUtf8Buf[0] = 0x28;
-              __frame0.szUtf8Buf[1] = 0;
-              strcat((char*)__frame0.szUtf8Buf, pPrefixAffix->name);
-              pwRareNameSuffix = __frame0.szUtf8Buf;
-              strcat((char*)__frame0.szUtf8Buf, ")");
-              pwRareNameSuffix = pwRareNameSuffix + strlen((char*)pwRareNameSuffix) + 1;
-              D2Lang::UTF8_ConvertToWideChar(wszPrefix, (char*)__frame0.szUtf8Buf, 0x200);
-              pwRareNameSuffix += -(intptr_t)(__frame0.szUtf8Buf + 1);
-              pUnit = pUnitSaved;
+              char szName[0x200];
+              strcpy(szName, "(");
+              strcat(szName, pMagicPrefix->name);
+              strcat(szName, ")");
+              nLength = strlen(szName);
+              D2Lang::UTF8_ConvertToWideChar(wszPrefix, szName, _countof(wszPrefix));
             }
           } else {
             wszPrefix[0] = L'\0';
-            pwRareNameSuffix = wszEarLevel[0];
           }
 
-          pPrefixAffix = pPrefixAffix2;
-          if (pPrefixAffix2) {
-            if (pPrefixAffix2->wNameStr) {
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pPrefixAffix2->wNameStr);
-              nErrorLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwLocaleStr);
-              pwRareNameSuffix += nErrorLine;
-              pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pPrefixAffix->wNameStr);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, pwLocaleStr);
+          if (pMagicSuffix) {
+            if (pMagicSuffix->wNameStr) {
+              nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pMagicSuffix->wNameStr));
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, D2Lang::StrTable::strtable::GetLocaleString(pMagicSuffix->wNameStr));
             } else {
-              Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              __frame0.szUtf8Buf[0] = 0x28;
-              __frame0.szUtf8Buf[1] = 0;
-              pAffixNameTail = pPrefixAffix->name;
-              pAffixNameTail = pAffixNameTail + strlen(pAffixNameTail) + 1;
-              pwLocaleStr2 = (char*)((char*)__frame0.wszPossessive + 199);
-              do {
-                pcNameSrc = pwLocaleStr2 + 1;
-                pwLocaleStr2++;
-              } while (*pcNameSrc != '\0');
-
-              nCopyLen = (uint32_t)((intptr_t)pAffixNameTail - (intptr_t)pPrefixAffix) >> 2;
-              pAffixCopyPtr = pPrefixAffix->name;
-              for (; nCopyLen; nCopyLen--) {
-                *(uint32_t*)pwLocaleStr2 = *(uint32_t*)((D2MagicAffixTxt*)pAffixCopyPtr)->name;
-                pAffixCopyPtr = (char*)(((D2MagicAffixTxt*)pAffixCopyPtr)->name + 4);
-                pwLocaleStr2 += 4;
-              }
-
-              for (nCopyLen = (uint32_t)((intptr_t)pAffixNameTail - (intptr_t)pPrefixAffix) & 3; nCopyLen; nCopyLen--) {
-                *pwLocaleStr2 = *pAffixCopyPtr;
-                pAffixCopyPtr++;
-                pwLocaleStr2++;
-              }
-
-              pbyUtf8Scan = __frame0.szUtf8Buf;
-              strcat((char*)__frame0.szUtf8Buf, ")");
-              pbyUtf8Scan = pbyUtf8Scan + strlen((char*)pbyUtf8Scan) + 1;
-              pwRareNameSuffix = pbyUtf8Scan + ((intptr_t)pwRareNameSuffix - (intptr_t)(__frame0.szUtf8Buf + 1));
-              D2Lang::UTF8_ConvertToWideChar(wszScratch, (char*)__frame0.szUtf8Buf, 0x200);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, wszScratch);
-              pUnit = pUnitSaved;
+              uint16_t wszName[0x200];
+              Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              char szName[0x200];
+              strcpy(szName, "(");
+              strcat(szName, pMagicSuffix->name);
+              strcat(szName, ")");
+              nLength += strlen(szName);
+              D2Lang::UTF8_ConvertToWideChar(wszName, szName, _countof(wszName));
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszSuffix, wszName);
             }
           } else {
             wszSuffix[0] = L'\0';
           }
 
-          pItemsTxt = pItemsTxtSaved;
-          pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxtSaved->wNameStr);
-          nErrorLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwLocaleStr);
-          if ((intptr_t)(pwRareNameSuffix + (nErrorLine + 3)) >= nSize) {
+          nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr)) + 3;
+          if (nLength >= nSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c5);
             exit(-1);
           }
-
-          wsprintf(pwOutBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b2), wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), wszSuffix, nullptr);
+          wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b2), wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), wszSuffix, nullptr);
           break;
-          default:
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ce);
-          exit(-1);
         }
-      } else {
-        Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszScratch, pwLocaleStr);
-        pwLocaleStr = _SkillHelpers::INV_SkipColorCodeSuffix(wszScratch);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwOutBuffer, pwLocaleStr);
+        default:
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ce);
+          exit(-1);
       }
+    } else {
+      uint16_t wszName[0x200];
+      Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
     }
 
-    pwOutCursor = pwOutBuffer;
-    INV_FormatPlayerNameOnItem(pwOutBuffer, pUnit);
-    ui::MoveArgumentToEAX(pwOutCursor);
-    if (pItemsTxt->bQuest == '\0') {
-      return;
-    }
-    if (pItemsTxt->bQuestDiffCheck != '\0') {
-      iScratch = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitSaved, UNITSTAT_questitemdifficulty, 0);
-      byEarLevel = GAME::Game::GetDificulity();
-      if (iScratch < (int)(uint32_t)byEarLevel) {
-        ui::AppendAsWideChar(pwOutBuffer, 1);
-        return;
+    INV_FormatPlayerNameOnItem(pUnit, wBuffer);
+    ui::MoveArgumentToEAX(wBuffer);
+    if (pItemsTxt->bQuest) {
+      if (pItemsTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_questitemdifficulty, 0) < GAME::Game::GetDificulity()) {
+        ui::AppendAsWideChar(wBuffer, 1);
+      } else if (pItemsTxt->dwCode != 0x2067656c) {
+        ui::AppendAsWideChar(wBuffer, 4);
       }
     }
-    if (pItemsTxt->dwCode == 0x2067656c) {
-      return;
-    }
-
-    ui::AppendAsWideChar(pwOutBuffer, 4);
 }
 
 // 1.14d mac: 000bcf68
@@ -7822,29 +7510,17 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
     BOOL bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
     if (!bBeltHover) {
       if (ui::GetUIFlag(UI_MERCINV)) {
-        int nBottom = ScreenSizeY + gnPanelOffsetY - 0x3f;
-        int nLeft = gnPanelOffsetX + 0x110;
-        int nMouseX = Cursor::GetMouseX();
-        int nMouseY = Cursor::GetMouseY();
-        if (nMouseX >= nLeft && nMouseX <= nLeft + 0x20 && nMouseY >= nBottom - 0x20 && nMouseY <= nBottom) {
+        if (INV_IsMouseInRectInline(gnPanelOffsetX + 0x110, ScreenSizeY + gnPanelOffsetY - 0x3f, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), gnPanelOffsetX + 0x11f, gnPanelOffsetY + ScreenSizeY - 0x62, 0, 1);
         }
       }
 
       if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_ANVIL) || ui::GetUIFlag(UI_CUBE)) {
-        int nBottom = ScreenSizeY + gnPanelOffsetY - 0x40;
-        int nLeft = ui::ScreenSizeX - gnPanelOffsetX - 0x12e;
-        int nMouseX = Cursor::GetMouseX();
-        int nMouseY = Cursor::GetMouseY();
-        if (nMouseX >= nLeft && nMouseX <= nLeft + 0x20 && nMouseY >= nBottom - 0x20 && nMouseY <= nBottom) {
+        if (INV_IsMouseInRectInline(ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - gnPanelOffsetX - 0x11f, ScreenSizeY + (gnPanelOffsetY - 0x63), 0, 1);
         }
 
-        nBottom = gnPanelOffsetY + ScreenSizeY - 0x45;
-        nLeft = ui::ScreenSizeX - gnPanelOffsetX - 0xed;
-        nMouseX = Cursor::GetMouseX();
-        nMouseY = Cursor::GetMouseY();
-        if (nMouseX >= nLeft && nMouseX <= nLeft + 0x14 && nMouseY >= nBottom - 0x12 && nMouseY <= nBottom && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
+        if (INV_IsMouseInRectInline(ui::ScreenSizeX - gnPanelOffsetX - 0xed, gnPanelOffsetY + ScreenSizeY - 0x45, 0x14, 0x12) && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
           uint16_t wStringId = 0x101d;
           switch (g_nCurrentInventoryPage) {
             case 1:
@@ -8149,8 +7825,8 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
         }
 
         ui::MoveArgumentToEAX(szItemDescription);
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szItemDescription) >= 0x3ff) {
-          szItemDescription[0x3ff] = L'\0';
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szItemDescription) >= _countof(szItemDescription) - 1) {
+          szItemDescription[_countof(szItemDescription) - 1] = L'\0';
         }
 
         D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(szItemDescription, &nTextWidth, &nTextHeight);
@@ -8632,10 +8308,7 @@ static BOOL __stdcall ClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInven
             UNIT::ITEM_RemoveClientSide(pItem);
           }
         } else if (g_nCurrentInventoryPage < 0x13) {
-          if (npcmenu::ShopAction(pUnit, pItem, bIsPlayer, x, y, 0, 0, 0)) {
-            g_nCurrentInventoryPage = 5;
-            Cursor::ITEM_SetItemOnHand(nullptr);
-          }
+          INV_HandleShopAction(y, pItem, pUnit, bIsPlayer, x, 0, 0);
         }
       }
     } else {
@@ -8956,7 +8629,6 @@ uint32_t __fastcall EQUIP_ItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInv
     BOOL bInteractiveMode;
     eD2PlayerClassIDDWORD eUnitClass;
     int nItemGuid2;
-    int bShopHandled;
     int nItemType2;
     int nItemGuid;
     int bCanAct;
@@ -9051,14 +8723,7 @@ uint32_t __fastcall EQUIP_ItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInv
           } else {
             if (g_nCurrentInventoryPage < 0x13) {
               pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, bodyLocation);
-              if (pItem) {
-                bShopHandled = npcmenu::ShopAction(pUnit, pItem, 1, gnInvMouseX, gnInvMouseY, 0, 0, 0);
-                if (bShopHandled) {
-                  g_nCurrentInventoryPage = 5;
-                  Cursor::ITEM_SetItemOnHand(nullptr);
-                  return 0;
-                }
-              }
+              INV_HandleShopAction(gnInvMouseY, pItem, pUnit, 1, gnInvMouseX, 0, 0);
             }
           }
 
@@ -9561,12 +9226,7 @@ void __stdcall INV_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
         if (bResult) {
           pMyUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMsg, UNIT_MONSTER);
           if (pMyUnit) {
-            if (pItemToDescribe) {
-              nCallResult = npcmenu::ShopAction(pMyUnit, pItemToDescribe, 0, nMouseX, nMouseY, (DWORD)pMouseMsg->nWParam, 1, 0);
-              if (nCallResult) {
-                Cursor::ITEM_SetItemOnHand(nullptr);
-              }
-            }
+            INV_HandleShopAction(nMouseY, pItemToDescribe, pMyUnit, 0, nMouseX, 1, (DWORD)pMouseMsg->nWParam);
 
             goto consume_click;
           }
@@ -9633,11 +9293,9 @@ void __stdcall INPUT_InventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
         return;
       }
 
-      const DWORD dwMode = (DWORD)pMsg->nWParam;
-      D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
-      if (pCursorItem && npcmenu::ShopAction(pNpc, pCursorItem, 1, x, y, dwMode, 1, 0)) {
-        Cursor::ITEM_SetItemOnHand(nullptr);
-      }
+      
+      
+      INV_HandleShopAction(y, (D2UnitStrc*)(Cursor::GetCursorItem()), pNpc, 1, x, 1, (const DWORD)((DWORD)pMsg->nWParam));
       return;
     }
 
@@ -9788,82 +9446,42 @@ void __stdcall INPUT_TradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
-    BOOL nHitTest;
-    nHitTest = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (!nHitTest) {
-      nHitTest = INV_IsMouseOverCloseButton(nMouseX, nMouseY);
-      if (nHitTest) {
-        gbInvPanelButtonPressed = 1;
-        consume_button_click:
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-        Storm::SMsgBreakHandlerChain(pMsg);
-        return;
-      }
-    }
-
-    nHitTest = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (nHitTest == 1) {
+    if (!Panel::PANEL_CalculateBeltSlotIndex(pMsg) && INV_IsMouseOverCloseButton(nMouseX, nMouseY)) {
+      gbInvPanelButtonPressed = 1;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
-    if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom || (nHitTest = IsInTradePage2ScreenRange(nMouseX, nMouseY) , nHitTest != 0)) {
+
+    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
+      return;
+    }
+
+    if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom
+        || IsInTradePage2ScreenRange(nMouseX, nMouseY)) {
       ClickItemHandler(pMsg);
       return;
     }
 
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    if (pCursorItem_lcl) {
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
       gbInventoryDragInProgress = 0;
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
       gbInvTradeAcceptClicked = 0;
       Trade::CancelTrade();
-    } else {
-      nHitTest = INV_IsMouseOverAcceptTradeBtn(nMouseX, nMouseY);
-      if (!nHitTest) {
-        nHitTest = INV_IsMouseOverCancelTradeBtn(nMouseY, nMouseX);
-        if (nHitTest) {
-          gbInvTradeCancelClicked = 1;
-          gbInvTradeAcceptClicked = 1;
-          gShopTradeUIState = 1;
-          goto consume_button_click;
-        }
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
 
-        nHitTest = INV_IsMouseOverGoldButton(nMouseX, nMouseY);
-        if (nHitTest) {
-          gnInvInventoryGold = 1;
-          gbInventoryDragInProgress = 0;
-          gbTradeConfirmationPending = 0;
-          gShopTradeUIState = 0;
-          gbInvTradeAcceptClicked = 0;
-          Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-        } else {
-          nHitTest = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-          if (nHitTest == 1) {
-            gbTradeConfirmationPending = 0;
-            gShopTradeUIState = 0;
-            gbInvTradeAcceptClicked = 0;
-            gbInventoryDragInProgress = 0;
-            return;
-          }
-        }
-
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
-        Storm::SMsgBreakHandlerChain(pMsg);
-        gbInventoryDragInProgress = 0;
-        gbInvTradeCancelClicked = 0;
-        return;
-      }
-
+    if (INV_IsMouseOverAcceptTradeBtn(nMouseX, nMouseY)) {
       gbInventoryDragInProgress = 1;
       if (gbTradeConfirmationPending == 1) {
         gbTradeConfirmationPending = 0;
@@ -9873,11 +9491,44 @@ void __stdcall INPUT_TradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
         gShopTradeUIState = 1;
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
+
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+
+    if (INV_IsMouseOverCancelTradeBtn(nMouseY, nMouseX)) {
+      gbInvTradeCancelClicked = 1;
+      gbInvTradeAcceptClicked = 1;
+      gShopTradeUIState = 1;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+
+    if (INV_IsMouseOverGoldButton(nMouseX, nMouseY)) {
+      gnInvInventoryGold = 1;
+      gbInventoryDragInProgress = 0;
+      gbTradeConfirmationPending = 0;
+      gShopTradeUIState = 0;
+      gbInvTradeAcceptClicked = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+    } else if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
+      gbTradeConfirmationPending = 0;
+      gShopTradeUIState = 0;
+      gbInvTradeAcceptClicked = 0;
+      gbInventoryDragInProgress = 0;
+      return;
     }
 
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
+    gbInvTradeCancelClicked = 0;
+    gbInventoryDragInProgress = 0;
 }
 
 // Input handler for stash left-click. Maps mouse coords to stash grid, calls INV_HandleStashLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start. Handles page switching.
@@ -9893,7 +9544,7 @@ void __stdcall INPUT_StashLeftClick(D2UIMouseMsgStrc * pMsg) {
     gnInvMouseX = nX;
     gnInvMouseY = nY;
     uint32_t bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
-    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && nX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
+    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && INV_IsMouseOverCloseButtonInline(nX, nY)) {
       gbInvPanelButtonPressed = 1;
     } else {
       bInRange = INV_IsMouseOverStashCloseBtn(nX, nY);

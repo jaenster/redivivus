@@ -25,4 +25,18 @@ static inline D2SkillDescTxt * GetSkillDescriptionInline(eD2Skills eSkillId) {
     return nullptr;
 }
 
+// MISSILE_GetBoltSpeed as the game inlines it at its call sites (the client's meteor hit function
+// computes the centre missile's frame count with it in place).
+static inline int32_t MISSILE_GetBoltSpeedInline(eD2Skills eSkill, int32_t nSkillLevel) {
+    D2SkillsTxt* pSkillsTxtLine = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxtLine) {
+      return 0;
+    }
+    if (nSkillLevel <= 0) {
+      return 0;
+    }
+
+    return (nSkillLevel - 1) * pSkillsTxtLine->Param[3] + pSkillsTxtLine->Param[2];
+}
+
 }} // namespace D2Common::Skills

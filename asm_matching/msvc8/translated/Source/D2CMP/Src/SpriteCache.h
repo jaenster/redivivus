@@ -63,7 +63,7 @@ struct D2CelDecodeStateStrc {
 #ifndef D2_DEFINED_D2CelFileCacheEntryStrc
 #define D2_DEFINED_D2CelFileCacheEntryStrc
 struct D2CelFileCacheEntryStrc {
-    /* 0x00 */ uint32_t dwCacheFlags; // bit 0: header could not be loaded (set when the file open/palette load fails)
+    /* 0x00 */ uint8_t byCacheFlags; // bit 0: header could not be loaded (set when the file open/palette load fails); bit 1: has a palette
     /* 0x04 */ uint32_t dwVersion; // DC6 header +0x00
     /* 0x08 */ uint32_t dwFlags; // DC6 header +0x04
     /* 0x0C */ uint32_t dwEncoding; // DC6 header +0x08

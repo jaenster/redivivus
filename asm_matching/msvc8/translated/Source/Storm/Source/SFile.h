@@ -552,7 +552,7 @@ int __fastcall Unreferenced_00416a90(int param_1);
 int __fastcall Unreferenced_00416ab0(intptr_t param_1);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InternalReadAligned (SFILE.CPP)
-uint32_t __stdcall SFILE_InternalReadAligned(struct D2MPQFileStrc * pArchive, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen);
+uint32_t __stdcall SFILE_InternalReadAligned(struct D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen);
 void * __fastcall Unreferenced_00417770(struct StormLinkStrc * pLink);
 uint32_t * __fastcall Unreferenced_00417780(uint32_t * pData);
 void * __fastcall Unreferenced_00417790(struct StormLinkStrc * pLink);
@@ -585,10 +585,9 @@ void __fastcall SFILE_InsertFileRecordIntoList4(int * * ppListContainer, int, in
 uintptr_t __fastcall SFILE_CompareFileRecord3(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pLink);
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417e50(struct StormLinkStrc * pNode);
 void __fastcall TSList_UnlinkNode_00417e90(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pLink);
-int __fastcall SFILE_GetFileBlockEntry(struct D2ArchiveStrc * pArchive, struct D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, struct D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut);
 BOOL __stdcall SFileDdaGetVolume(struct D2MPQFileStrc * hFile, int32_t * plVolume, int32_t * plPan);
 BOOL __stdcall SFileDdaSetVolume(struct D2MPQFileStrc * hFile, int32_t lVolume, int32_t lPan);
-int __stdcall SFileFileExistsEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags);
+int __stdcall SFileFileExistsEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_004183f0(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418430(struct D2ArchiveStrc * pArchive);
 struct StormLinkedListStrc * __fastcall Unreferenced_00418470(struct StormLinkedListStrc * pList);
@@ -688,17 +687,13 @@ uint32_t __stdcall SFileLoadFileEx2(struct D2ArchiveStrc * pArchive, char * pFil
 void __stdcall SFileReadFileEx(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx, struct D2StormAsyncCompletionStrc * pCompletion);
 // Load MPQ attributes from (attributes) file in archive
 // @sourcefile .\SOURCE\SFILE.CPP
-// Reads the archive's (attributes) file for SFILE_s_OpenArchive.
-// Name from the PowerPC 1.13c Storm traceback table (static ReadAdditionalAttributes @10020670).
-int __fastcall SFILE_ReadAdditionalAttributes(struct D2ArchiveStrc * pArchive, int, struct D2MPQBlockEntryStrc * pAttributesBuffer, int nNumEntries);
-// @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard s_OpenArchive (SFILE.CPP, Storm 1.10b PPC)
 int __fastcall SFILE_s_OpenArchive(struct D2ArchiveStrc * ppArchive, uint32_t nFlags, int32_t bAllowEmpty, struct D2ArchiveStrc * * ppArchiveOut);
 BOOL __stdcall SFileDdaBegin(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags);
 // @sourcefile .\SOURCE\SFILE.CPP
 // Opens an MPQ that is stored as a file inside another archive.
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileOpenFileAsArchive @1001a4a0).
-void __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * nParentArchive, char * szFileName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * pParentArchive, char * szFileName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 // CRC-32 over a buffer, chained through a running value.
 // Name from the PowerPC 1.13c Storm traceback table (CrcBuffer @100a2330).
 void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, uint8_t byFlags);

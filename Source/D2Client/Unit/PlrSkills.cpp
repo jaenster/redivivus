@@ -720,10 +720,8 @@ void __fastcall PLRSKILLS_StateSetFn15_Revive(D2UnitStrc * pUnit, eD2States eSta
 // State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (UNITSTAT_skill_frenzy) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
 // 1.14d mac: 00125a81
 void __fastcall PLRSKILLS_StateSetFn16_StackOverlay(D2UnitStrc * pUnit, eD2States eState) {
-    int bHasOverlay;
-    int nOverlayIdx;
-    D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!pDVar1) {
+    D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
+    if (!pStatesTxt) {
       return;
     }
 
@@ -740,63 +738,43 @@ void __fastcall PLRSKILLS_StateSetFn16_StackOverlay(D2UnitStrc * pUnit, eD2State
       return;
     }
 
-    int32_t nMaxOverlays = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
+    int nMaxOverlays = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
     if (nMaxOverlays <= 0) {
       return;
     }
 
-    eOverlayId eOverlay = (eOverlayId)pDVar1->overlay[0];
-    nSkillLvl = (int)pDVar1->overlay[1] - eOverlay + 1;
-    if (nMaxOverlays >= nSkillLvl) {
-      nMaxOverlays = nSkillLvl;
+    int nEnd = pStatesTxt->overlay[1];
+    int nStart = pStatesTxt->overlay[0];
+    if (nMaxOverlays >= nEnd - nStart + 1) {
+      nMaxOverlays = nEnd - nStart + 1;
     }
-    if (nStackCount >= nSkillLvl) {
-      nStackCount = nSkillLvl;
+    if (nStackCount >= nEnd - nStart + 1) {
+      nStackCount = nEnd - nStart + 1;
     }
-    if ((int)eOverlay >= 0 && (int)pDVar1->overlay[1] >= (int)eOverlay) {
-      BOOL BVar2;
-      nOverlayIdx = 0;
-      if (nSkillLvl > 0) {
-        do {
-          if (nOverlayIdx != (nStackCount - 1) * nSkillLvl / nMaxOverlays) {
-            Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, eOverlay);
-          } else {
-            BVar2 = Engine::Gfx::GFX_HasOverlayOfType(pUnit, eOverlay);
-            if (!BVar2) {
-              Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 3, 0, 0, 0, 0, 0);
-            }
-          }
-
-          nOverlayIdx++;
-          eOverlay += OVERLAY_lightning;
-        } while (nOverlayIdx < nSkillLvl);
-      }
-    }
-
-    eOverlayId eOverlay_00 = (eOverlayId)pDVar1->overlay[2];
-    if (!((int)eOverlay_00 >= 0 && (int)pDVar1->overlay[3] >= (int)eOverlay_00)) {
-      return;
-    }
-
-    int nModLvl = (int)pDVar1->overlay[3] - eOverlay_00 + 1;
-    nSkillLvl = 0;
-    if (nModLvl <= 0) {
-      return;
-    }
-
-    do {
-      if (nSkillLvl != (nStackCount - 1) * nModLvl / nMaxOverlays) {
-        Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, eOverlay_00);
-      } else {
-        bHasOverlay = Engine::Gfx::GFX_HasOverlayOfType(pUnit, eOverlay_00);
-        if (!bHasOverlay) {
-          Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay_00, 3, 0, 0, 0, 0, 0);
+    if (nStart >= 0 && nEnd >= nStart) {
+      int nShown = (nStackCount - 1) * (nEnd - nStart + 1) / nMaxOverlays;
+      for (int i = 0; i < nEnd - nStart + 1; ++i) {
+        if (i != nShown) {
+          Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, (eOverlayId)(nStart + i));
+        } else if (!Engine::Gfx::GFX_HasOverlayOfType(pUnit, (eOverlayId)(nStart + i))) {
+          Engine::Gfx::GFX_AddOverlayToUnit(pUnit, (eOverlayId)(nStart + i), 3, 0, 0, 0, 0, 0);
         }
       }
+    }
 
-      nSkillLvl++;
-      eOverlay_00 += OVERLAY_lightning;
-    } while (nSkillLvl < nModLvl);
+    int nModStart = pStatesTxt->overlay[2];
+    int nModEnd = pStatesTxt->overlay[3];
+    if (nModStart >= 0 && nModEnd >= nModStart) {
+      int nRange = nModEnd - nModStart + 1;
+      int nShown = (nStackCount - 1) * nRange / nMaxOverlays;
+      for (int i = 0; i < nRange; ++i, ++nModStart) {
+        if (i != nShown) {
+          Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, (eOverlayId)nModStart);
+        } else if (!Engine::Gfx::GFX_HasOverlayOfType(pUnit, (eOverlayId)nModStart)) {
+          Engine::Gfx::GFX_AddOverlayToUnit(pUnit, (eOverlayId)nModStart, 3, 0, 0, 0, 0, 0);
+        }
+      }
+    }
 }
 
 // 1.14d mac: 00125d05
@@ -1137,7 +1115,7 @@ D2StatListExStrc * __fastcall NET_D2GS_CLIENT_HandleAddSTatUnit(D2UnitStrc * pUn
     }
 
     D2ItemStatCostTxt* pItemStatCostTxt;
-    if ((pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr) && *(uint8_t*)((intptr_t)&pItemStatCostTxt->dwItemStatFlags + 1) & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if ((pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr) && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
       D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\PlrSkills.cpp", 0x5d2);
     }
 

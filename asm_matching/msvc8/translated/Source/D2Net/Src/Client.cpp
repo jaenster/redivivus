@@ -175,19 +175,20 @@ int __stdcall NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues() {
     char* pCursor = pD2PacketsClientBuffer->pBytes;
     int bHasCompressionPacket = 0;
     while (nRemaining >= 1) {
-      uint32_t nPacketSize;
+      int nPacketSize;
+      D2OnePacketClientStrc* pNewPacket;
       if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pCursor, nRemaining, &nPacketSize)) {
         break;
       }
-      if (nPacketSize > 0x204) {
+      if (nPacketSize > sizeof(pNewPacket->pBytes)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
         exit(-1);
       }
-      if ((int)nPacketSize > (int)nRemaining) {
+      if (nPacketSize > (int)nRemaining) {
         break;
       }
 
-      D2OnePacketClientStrc* pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 300);
+      pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 300);
       pNewPacket->nSize = nPacketSize;
       pNewPacket->nTickCount = 0;
       pNewPacket->pD2PacketClientNext = 0;
@@ -259,130 +260,100 @@ void Unreferenced_0052aad0() {
 // lpStartAddress parameter of CreateThread
 // 1.14d mac: 002dcd68
 DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
-    int nSelectResult;
-    BOOL BVar1;
-    int32_t pbDecompressResult;
-    int32_t pCompressedConsumed;
-    fd_set fdSetRead;
-    timeval tvSelectTimeout;
-    uint32_t pCompressedEnd;
+    BOOL bCompressedMode = FALSE;
+    uint32_t nBuffered = 0;
     uint8_t aCompressedBuf[2496];
-    uint8_t bLenHeaderByte;
-    char* lpOutputString;
-    int32_t pCompressedRead;
-    pCompressedRead = 0;
-    int bCompressedMode;
-    bCompressedMode = 0;
-    do {
-      do {
-        while (true) {
-          do {
-            if (gbClientConnectionShutdown) {
-              lpOutputString = "Client thread close #2\n";
-              goto exit_thread;
-            }
-
-            pCompressedConsumed = 0;
-            /* timeval * timeout for select */ /* fd_set * exceptfds for select */ /* fd_set * writefds for select */ /* fd_set * readfds for select */ /* int nfds for select */ fdSetRead.fd_count = 1;
-            tvSelectTimeout.tv_sec = 0;
-            tvSelectTimeout.tv_usec = 100000;
-            fdSetRead.fd_array[0] = ::D2Net::SRC::Client::CLIENT_SocketToServer;
-            nSelectResult = select(0x40, &fdSetRead, nullptr, nullptr, &tvSelectTimeout);
-          } while (!nSelectResult);
-
-          if (nSelectResult != -1) {
-            break;
-          }
-
-          WSAGetLastError();
-          BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
-          if (!BVar1) {
-            /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ::D2Net::SRC::Client::gbClientConnected = 0;
-            LeaveCriticalSection(&lpCriticalSection_00882ce8);
-          }
-        }
-
-        /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ nSelectResult = __WSAFDIsSet(::D2Net::SRC::Client::CLIENT_SocketToServer, &fdSetRead);
-      } while (!nSelectResult);
-
+    for (;;) {
       if (gbClientConnectionShutdown) {
-        lpOutputString = "Client thread close #3\n";
-        goto exit_thread;
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
-      /* int flags for recv */ /* int len for recv */ if (bCompressedMode) {
-        /* char * buf for recv */ /* SOCKET s for recv */ nSelectResult = recv(::D2Net::SRC::Client::CLIENT_SocketToServer, (char*)(aCompressedBuf + pCompressedRead), 0x5b4, 0);
-        if (nSelectResult > 0) {
-          pCompressedRead += nSelectResult;
-          while (true) {
-            pCompressedEnd = pCompressedRead;
-            if ((uint32_t)pCompressedRead < 2) {
-              break;
-            }
-
-            bLenHeaderByte = aCompressedBuf[pCompressedConsumed];
-            if (bLenHeaderByte < 0xf0) {
-              pbDecompressResult = (int32_t)bLenHeaderByte;
-            } else {
-              pbDecompressResult = ((bLenHeaderByte & 0xf) << 8) + (uint32_t)aCompressedBuf[pCompressedConsumed + 1];
-            }
-            if ((uint32_t)pCompressedRead < (uint32_t)pbDecompressResult) {
-              break;
-            }
-
-            nSelectResult = (uint32_t)pbDecompressResult < 0xf0 ? 0x1U : 0x2U;
-            nSelectResult = Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket(pD2PacketsClientBuffer->pBytes + pD2PacketsClientBuffer->nCount, 0x7b8 - pD2PacketsClientBuffer->nCount, (char*)(aCompressedBuf + (nSelectResult + pCompressedConsumed)), pbDecompressResult - nSelectResult);
-            pCompressedEnd -= pbDecompressResult;
-            pCompressedConsumed += pbDecompressResult;
-            pCompressedRead = pCompressedEnd;
-            if (nSelectResult > 0) {
-              pD2PacketsClientBuffer->nCount += nSelectResult;
-              NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues();
-              pCompressedRead = pCompressedEnd;
-            }
-          }
-
-          if (pCompressedRead && pCompressedConsumed) {
-            memmove(aCompressedBuf, aCompressedBuf + pCompressedConsumed, pCompressedRead);
-          }
-        }
-      } else {
-        /* char * buf for recv */ /* SOCKET s for recv */ nSelectResult = recv(::D2Net::SRC::Client::CLIENT_SocketToServer, pD2PacketsClientBuffer->pBytes + pD2PacketsClientBuffer->nCount, 0x5b4, 0);
-        if (nSelectResult > 0) {
-          pD2PacketsClientBuffer->nCount += nSelectResult;
-          bCompressedMode = NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues();
-        }
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882ce8);
-      if (nSelectResult == -1) {
-        WSAGetLastError();
-        BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
-        if (!BVar1) {
-          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ::D2Net::SRC::Client::gbClientConnected = 0;
-          LeaveCriticalSection(&lpCriticalSection_00882ce8);
-        }
-
-        lpOutputString = "Client thread close #5\n";
-        goto exit_thread;
-      }
-      if (!nSelectResult) {
-        BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
-        if (!BVar1) {
-          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ::D2Net::SRC::Client::gbClientConnected = 0;
-          LeaveCriticalSection(&lpCriticalSection_00882ce8);
-        }
-
-        /* LPCSTR lpOutputString for OutputDebugStringA */ lpOutputString = "Client thread close #6\n";
-        exit_thread:
-        OutputDebugStringA(lpOutputString);
+        OutputDebugStringA("Client thread close #2\n");
         return 0;
       }
-    } while (true);
+
+      fd_set fdSetRead;
+      fdSetRead.fd_array[0] = ::D2Net::SRC::Client::CLIENT_SocketToServer;
+      fdSetRead.fd_count = 1;
+      timeval tvSelectTimeout;
+      tvSelectTimeout.tv_sec = 0;
+      tvSelectTimeout.tv_usec = 100000;
+
+      int nResult = select(0x40, &fdSetRead, nullptr, nullptr, &tvSelectTimeout);
+      if (nResult) {
+        if (nResult == -1) {
+          WSAGetLastError();
+          if (!::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+            EnterCriticalSection(&lpCriticalSection_00882ce8);
+            ::D2Net::SRC::Client::gbClientConnected = 0;
+            LeaveCriticalSection(&lpCriticalSection_00882ce8);
+          }
+        } else if (__WSAFDIsSet(::D2Net::SRC::Client::CLIENT_SocketToServer, &fdSetRead)) {
+          if (gbClientConnectionShutdown) {
+            OutputDebugStringA("Client thread close #3\n");
+            return 0;
+          }
+
+          EnterCriticalSection(&lpCriticalSection_00882ce8);
+          if (bCompressedMode) {
+            nResult = recv(::D2Net::SRC::Client::CLIENT_SocketToServer, (char*)&aCompressedBuf[nBuffered], 1460, 0);
+            if (nResult > 0) {
+              nBuffered += nResult;
+              int nOffset = 0;
+              while (nBuffered >= 2) {
+                const uint8_t nFirst = aCompressedBuf[nOffset];
+                uint32_t nPacketSize;
+                if (nFirst < 0xf0) {
+                  nPacketSize = nFirst;
+                } else {
+                  nPacketSize = aCompressedBuf[nOffset + 1] + ((nFirst & 0xf) << 8);
+                }
+                if (nBuffered < nPacketSize) {
+                  break;
+                }
+
+                const int nHeaderSize = nPacketSize < 0xf0 ? 1 : 2;
+                const int nUsedBytes = pD2PacketsClientBuffer->nCount;
+                nResult = Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket(&pD2PacketsClientBuffer->pBytes[nUsedBytes], (int)sizeof(pD2PacketsClientBuffer->pBytes) - nUsedBytes, (char*)&aCompressedBuf[nHeaderSize + nOffset], nPacketSize - nHeaderSize);
+                nBuffered -= nPacketSize;
+                nOffset += nPacketSize;
+                if (nResult > 0) {
+                  pD2PacketsClientBuffer->nCount += nResult;
+                  NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues();
+                }
+              }
+              if (nBuffered && nOffset) {
+                memmove(aCompressedBuf, &aCompressedBuf[nOffset], nBuffered);
+              }
+            }
+          } else {
+            nResult = recv(::D2Net::SRC::Client::CLIENT_SocketToServer, &pD2PacketsClientBuffer->pBytes[pD2PacketsClientBuffer->nCount], 1460, 0);
+            if (nResult > 0) {
+              pD2PacketsClientBuffer->nCount += nResult;
+              bCompressedMode = NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues();
+            }
+          }
+          LeaveCriticalSection(&lpCriticalSection_00882ce8);
+
+          if (nResult == -1) {
+            WSAGetLastError();
+            if (!::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+              EnterCriticalSection(&lpCriticalSection_00882ce8);
+              ::D2Net::SRC::Client::gbClientConnected = 0;
+              LeaveCriticalSection(&lpCriticalSection_00882ce8);
+            }
+            OutputDebugStringA("Client thread close #5\n");
+            return 0;
+          }
+          if (!nResult) {
+            if (!::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+              EnterCriticalSection(&lpCriticalSection_00882ce8);
+              ::D2Net::SRC::Client::gbClientConnected = 0;
+              LeaveCriticalSection(&lpCriticalSection_00882ce8);
+            }
+            OutputDebugStringA("Client thread close #6\n");
+            return 0;
+          }
+        }
+      }
+    }
 }
 
 // Sends packet to server. Validates packet size <= 0x204 bytes, forwards to NET_SendPacketToClient (misnomer in callee name).
@@ -438,72 +409,56 @@ uint32_t __stdcall NET_D2GS_CLIENT_SendPacketAfterChecks(uint32_t nSize, int32_t
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd5e9
 void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pBytes, size_t pBytesSize) {
-    size_t nSizeResult;
-    DWORD nErrorLine;
-    D2OnePacketClientStrc* pTailPacket;
-    uint8_t byFirstByte;
-    uint32_t nPacketSize;
-    while (true) {
-      D2OnePacketClientStrc* pNewPacket;
-      if ((int)pBytesSize <= 0) {
-        return;
-      }
-
-      pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 0x1fd);
-      nSizeResult = ::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize);
-      if (!nSizeResult) {
-        return;
-      }
-      if (nPacketSize > 0x204) {
+    while ((int)pBytesSize > 0) {
+      D2OnePacketClientStrc* pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 0x1fd);
+      int nPacketSize;
+      if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize)) {
         break;
       }
-      if ((int)nPacketSize <= 0) {
+      if (nPacketSize > sizeof(pNewPacket->pBytes)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
+        exit(-1);
+      }
+      if (nPacketSize <= 0) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
         exit(-1);
       }
 
       memcpy(pNewPacket, pBytes, nPacketSize);
       pNewPacket->nSize = nPacketSize;
-      nErrorLine = GetTickCount();
-      pNewPacket->nTickCount = nErrorLine;
+      pNewPacket->nTickCount = GetTickCount();
       pNewPacket->pD2PacketClientNext = 0;
-      byFirstByte = *pBytes;
-      pTailPacket = pD2PacketClient_to_0xAE;
-      if (byFirstByte >= 0xaf) {
-        pTailPacket = pD2PacketClient_from_0xAF;
-        if (byFirstByte >= 0xb5) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
+
+      const uint8_t byOpcode = (uint8_t)pBytes[0];
+      D2OnePacketClientStrc* pTail;
+      if (byOpcode < 0xaf) {
+        pTail = pD2PacketClient_to_0xAE;
+      } else if (byOpcode < 0xb5) {
+        pTail = pD2PacketClient_from_0xAF;
+      } else {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
+        exit(-1);
+      }
+
+      if (!pTail) {
+        if (byOpcode < 0xaf) {
+          pD2PacketClient_to_0xAE = pNewPacket;
+        } else if (byOpcode < 0xb5) {
+          pD2PacketClient_from_0xAF = pNewPacket;
+        } else {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
           exit(-1);
         }
-      }
-      if (!pTailPacket) {
-        pTailPacket = pD2PacketClient_from_0xAF;
-        if (byFirstByte >= 0xaf) {
-          pTailPacket = pNewPacket;
-          pNewPacket = pD2PacketClient_to_0xAE;
-          if (byFirstByte >= 0xb5) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
-            exit(-1);
-          }
-        }
       } else {
-        while (pTailPacket->pD2PacketClientNext) {
-          pTailPacket = pTailPacket->pD2PacketClientNext;
+        while (pTail->pD2PacketClientNext) {
+          pTail = pTail->pD2PacketClientNext;
         }
-
-        pTailPacket->pD2PacketClientNext = pNewPacket;
-        pTailPacket = pD2PacketClient_from_0xAF;
-        pNewPacket = pD2PacketClient_to_0xAE;
+        pTail->pD2PacketClientNext = pNewPacket;
       }
 
-      pD2PacketClient_to_0xAE = pNewPacket;
-      pD2PacketClient_from_0xAF = pTailPacket;
-      pBytesSize -= nPacketSize;
       pBytes += nPacketSize;
+      pBytesSize -= nPacketSize;
     }
-
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
-    exit(-1);
 }
 
 #if !D2_OS_MAC

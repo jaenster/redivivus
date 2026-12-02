@@ -536,9 +536,13 @@ asm_matching/msvc8/oracle check Source/D2Common/Units      # re-judge those func
 asm_matching/msvc8/oracle diff InitRightSkill        # what still differs, with the source lines it comes from
 ```
 
-`oracle check` prints new matches and regressions and exits 1 on a regression;
-`--update` writes the new rows into `evidence/audit.tsv` (the summary is
-rewritten only by a full `oracle audit`). The diff's source lines come from
+`oracle check` maps afresh as CI does (`oracle map` and `oracle libmap`, each
+reused while its inputs are unchanged), audits the whole build into
+`build/check/`, and prints CI's headline ("Without the C runtime: ...") from
+it; then, for the TUs the patterns select, new matches and regressions against
+`evidence/audit.tsv`. It exits 1 on a regression; `--update` writes those TUs'
+new rows into `evidence/audit.tsv` (the summary is rewritten only by a full
+`oracle audit`). The diff's source lines come from
 CodeView line tables: every TU is compiled with `/Z7`, a tool flag that adds
 debug sections and leaves the code alone (checked with `oracle objdiff` over the
 whole tree).

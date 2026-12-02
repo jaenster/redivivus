@@ -320,6 +320,16 @@ target_compile_options(d2_smem_test PRIVATE
     "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
 target_link_libraries(d2_smem_test PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
 
+add_executable(d2_fogmem_test EXCLUDE_FROM_ALL
+    "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/FogMemoryTest.cpp"
+    "${CMAKE_SOURCE_DIR}/Source/Fog/Memory.cpp"
+    $<TARGET_OBJECTS:d2_win32posix_kernel>)
+d2_win32posix_setup(d2_fogmem_test)
+target_include_directories(d2_fogmem_test PRIVATE ${D2_MODERN_INCLUDE_DIRS})
+target_compile_options(d2_fogmem_test PRIVATE
+    "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
+target_link_libraries(d2_fogmem_test PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
+
 file(GLOB _d2_scomp_codec_sources LIST_DIRECTORIES false
     "${CMAKE_SOURCE_DIR}/Source/Storm/3rdparty/zlib/*.cpp"
     "${CMAKE_SOURCE_DIR}/Source/Storm/3rdparty/PKWARE/*.cpp")

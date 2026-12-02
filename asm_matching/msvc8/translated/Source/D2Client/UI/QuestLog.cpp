@@ -5,6 +5,7 @@
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientRoot.h"
+#include "Source/D2Client/D2GSPacketSrv0x5D.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Game/Game.h"
@@ -1856,7 +1857,7 @@ void __fastcall QUESTLOG_ClearMissileFlagCb_Missile527(D2UnitStrc * pUnit) {
 
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
 // 1.14d mac: 000d8701
-void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt0x5D * pPacket) {
+void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketSrv0x5D * pPacket) {
     DWORD nSetFlagResult;
     D2BitBufferStrc* pBitBuffer;
     BOOL bQuestState;
@@ -1869,9 +1870,9 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt
     nPrevMonsterCount = gQuestLog.MonstersleftInDenOfEvil;
     if (pPacket) {
       uint16_t* pText;
-      byToggleFlags = pPacket->bToggle;
+      byToggleFlags = pPacket->nAlertFlags;
       if (byToggleFlags & 1) {
-        switch (pPacket->nActionType) {
+        switch (pPacket->nQuestId) {
           case 0xd:
             Engine::Gfx::GFX_PrecacheMonsterAllModes(0xd3, 1);
           return;
@@ -1900,7 +1901,7 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt
         }
       }
       if (byToggleFlags & 2) {
-        switch (pPacket->nActionType) {
+        switch (pPacket->nQuestId) {
           case 0x17:
             {
               bQuestState = GAME::Game::CLIENT_CheckExpansion();
@@ -1941,21 +1942,21 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt
         }
       }
       if (byToggleFlags == 0x10) {
-        if (pPacket->nActionType == 10) {
+        if (pPacket->nQuestId == 10) {
           Sound::SOUND_PlaySound(SOUND_NECROMANCER_NEEDKEY_1, nullptr, 0, 0, 0);
           Sound::SOUND_PlaySound(SOUND_NECROMANCER_ACT1_FIND_TREE, nullptr, 0, 0, 0);
           return;
         }
-        if (pPacket->nActionType != 0x21) {
+        if (pPacket->nQuestId != 0x21) {
           return;
         }
 
-        Sound::SOUND_PlaySound((int)*(short int*)((intptr_t)&pPacket->nPlayerGUID + 1), nullptr, 0, 0, 0);
+        Sound::SOUND_PlaySound(pPacket->nExtra, nullptr, 0, 0, 0);
         return;
       }
       if (byToggleFlags & 0x20) {
-        if (pPacket->nActionType != 0x20) {
-          if (pPacket->nActionType == 0x21) {
+        if (pPacket->nQuestId != 0x20) {
+          if (pPacket->nQuestId == 0x21) {
             UNIT::CUnit::CUNIT_IterateMissilesWithCallback((fnUnitIterCallback)QUESTLOG_ClearMissileFlagCb_Missile527);
             return;
           }
@@ -1973,12 +1974,12 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt
             return;
           }
 
-          gQuestLog.MonstersleftInDenOfEvil = (int)*(short int*)((intptr_t)&pPacket->nPlayerGUID + 1);
+          gQuestLog.MonstersleftInDenOfEvil = pPacket->nExtra;
           if (gQuestLog.MonstersleftInDenOfEvil <= 5 && gQuestLog.MonstersleftInDenOfEvil >= 0) {
             if (gQuestLog.MonstersleftInDenOfEvil == 5) {
               nPrevMonsterCount = 5;
-              if (pPacket->nActionType == 0x17) {
-                nPacketValue = *(short int*)((intptr_t)&pPacket->nPlayerGUID + 1);
+              if (pPacket->nQuestId == 0x17) {
+                nPacketValue = pPacket->nExtra;
                 nQuestIndex = 1;
                 if (nPacketValue >= 1) {
                   nQuestIndex = (int32_t)nPacketValue;
@@ -1995,11 +1996,11 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt
           }
 
           nQuestIndex = QUESTLOG_FindQuestIndexById(1);
-          gQuestLog.anQuestStepArray1[nQuestIndex] = (uint8_t)pPacket->nPlayerGUID;
+          gQuestLog.anQuestStepArray1[nQuestIndex] = pPacket->nFilterStatus;
           return;
         }
 
-        gQuestLog.pQuestLogData = (int)*(short int*)((intptr_t)&pPacket->nPlayerGUID + 1);
+        gQuestLog.pQuestLogData = pPacket->nExtra;
       }
     }
 
@@ -2008,16 +2009,16 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketClt
     if (!gQuestLog.bQuestLogOpen) {
       nSetFlagResult = ui::SetUIFlag(UI_QUESTLOG, UI_SET, 0);
       if (nSetFlagResult == 1) {
-        QUESTLOG_SelectQuestByIndex((uint32_t)pPacket->nActionType);
+        QUESTLOG_SelectQuestByIndex((uint32_t)pPacket->nQuestId);
         gQuestLog.bQuestLogOpen = 1;
         return;
       }
     } else {
       bQuestState = ui::GetUIFlag(UI_QUESTSCREEN);
       if (bQuestState) {
-        nQuestIndex = QUESTLOG_FindQuestIndexById((uint32_t)pPacket->nActionType);
+        nQuestIndex = QUESTLOG_FindQuestIndexById((uint32_t)pPacket->nQuestId);
         if (nQuestIndex != -1) {
-          gQuestLog.anQuestStepArray1[nQuestIndex] = (uint8_t)pPacket->nPlayerGUID;
+          gQuestLog.anQuestStepArray1[nQuestIndex] = pPacket->nFilterStatus;
           if (gQuestLog.bQuestLogButtonDown == '\0' && (uint32_t)gaQuestInfoTable[nQuestIndex].nAct == gQuestLog.nQuestLogActiveAct_b) {
             gQuestLog.nQuestLogActiveAct = (uint32_t)gaQuestInfoTable[nQuestIndex].nQuestIndexInAct;
           }

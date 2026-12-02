@@ -22,6 +22,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -80,7 +81,7 @@ static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
     const int nClassId = !pUnit ? -1 : pUnit->nClassId;
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     const int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[nClassId - 540];
+    const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[0][nClassId - 540];
 
     int nItemId;
     int nCount = 4;
@@ -105,174 +106,147 @@ static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
 
 // Called when a server monster is created (from CreateMonster) to wire up quest behavior based on the monster's base class id (resolved through MonStats BaseId). Dispatches per boss/quest-monster: attaches the relevant quest record to the unit (QUEST_AttachToUnitByQuestId, e.g. Andariel->SistersToTheSlaughter, Radament->RadamentsLair, Summoner->TheSummoner, Diablo->TerrorsEnd, Baal->EveOfDestruction, Izual->TheFallenAngel, Hephasto->HellsForge, Nihlathak->BetrayalOfHaggorath, Anya-on-mount->RescueOnMountArreat) and/or applies fixed monster umods via InitUmods, sets unit flags (SUMMONER, NOTC), or special-cases (NM/Hell clone ids 0x2c0-0x2c5 get extra umods; act bosses get equip/umods; Q12 death dispatch by position). No-op for ordinary monsters.
 static void __fastcall MONSTER_OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestEventArg, D2UnitStrc * pMonster) {
-    eD2QuestsInternal nQuestNoInternal;
-    int32_t nRawClassId;
-    D2RoomStrc* pRoom;
-    pRoom = pQuestEventArg->pRoom;
-    int nUmodId;
-    nUmodId = pQuestEventArg->nClassId;
-    ::SGAMEDATA* pGame;
-    pGame = pQuestEventArg->pGame;
-    int nBaseId;
-    nBaseId = nUmodId;
-    if (nUmodId >= 0 && nUmodId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nUmodId) {
-      nBaseId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nUmodId].BaseId;
-    }
-    if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      if (nBaseId <= 0x1b2) {
-        if (nBaseId != 0x1b2) {
-          goto dispatch_by_base_id;
-        }
-
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_RescueOnMountArreat);
-        return;
-      }
-
-      switch (nBaseId) {
-        case 0x20e:
-          {
-            nQuestNoInternal = QUESTINT_BetrayalOfHaggorath;
-            break;
-          }
-        case 0x21c:
-          {
-            MONSTER_EquipFromClassTable(pMonster);
-            return;
-          }
-        default:
-          {
-            return;
-          }
-        case 0x220:
-          {
-            if (nUmodId != 0x2c5) {
-              nQuestNoInternal = QUESTINT_EveOfDestruction;
-              break;
-            }
-
-            Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-            nRawClassId = 0x12;
-            goto add_uber_boss_umods;
-          }
-      }
-
-      attach_quest:
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, nQuestNoInternal);
-      goto case_0x192;
+    ::SGAMEDATA* pGame = pQuestEventArg->pGame;
+    D2RoomStrc* pRoom = pQuestEventArg->pRoom;
+    int32_t nClassId = pQuestEventArg->nClassId;
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    int32_t nBaseId;
+    if (!pMonStats) {
+      nBaseId = nClassId;
+    } else {
+      nBaseId = pMonStats->BaseId;
     }
 
-    nBaseId = -1;
-    dispatch_by_base_id:
-    ;
-    switch (nBaseId) {
-      case 0xd3:
-        if (nUmodId != 0x2c4) {
+    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nBaseId)) {
+      case MonsterUnitDuriel:
+        if (nClassId != MonsterUnitUberDuriel) {
           Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSevenTombs);
           Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheHoradricStaff);
           return;
         }
-      Monsters::InitUmods(pGame, pMonster, 6, 1);
-      Monsters::InitUmods(pGame, pMonster, 0x12, 1);
-      return;
-      case 0xaf:
-        nUmodId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0xaf ? -1 : 0xaf;
-      Quests::QUESTS::QUEST_DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), nUmodId);
-      return;
-      case 0xfa:
+
+        Monsters::InitUmods(pGame, pMonster, 6, 1);
+        Monsters::InitUmods(pGame, pMonster, 0x12, 1);
+        return;
+      case MonsterUnitWarrivAct2:
+        Quests::QUESTS::QUEST_DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitWarrivAct2));
+        return;
+      case MonsterUnitSummoner:
         Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSummoner);
-      if (pMonster) {
-        pMonster->eUnitFlags |= UNITFLAG_SUMMONER;
-      }
-
-      SetUnsetSummonerFlags(pMonster, 1, 1);
-      return;
-      case 0xf3:
-        nRawClassId = 0x16;
-      if (nUmodId != 0x2c1) {
-        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TerrorsEnd);
-        return;
-      }
-
-      add_uber_boss_umods:
-      Monsters::InitUmods(pGame, pMonster, nRawClassId, 1);
-      Monsters::InitUmods(pGame, pMonster, 8, 1);
-      Monsters::InitUmods(pGame, pMonster, 6, 1);
-      return;
-      case 0x16e:
-        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheBlackenedTemple);
-      if (pMonster) {
-        pMonster->eUnitFlags |= UNITFLAG_NOTC;
-        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-        return;
-      }
-
-      case 0x192:
-        case_0x192:
-        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-      break;
-      case 0x154:
-
-      case 0x155:
-
-      case 0x156:
-
-      case 0x157:
         if (pMonster) {
-          pMonster->eUnitFlags |= UNITFLAG_NOTC;
+          pMonster->eUnitFlags |= UNITFLAG_SUMMONER;
+        }
+
+        SetUnsetSummonerFlags(pMonster, 1, 1);
+        return;
+      case MonsterUnitDiablo:
+        if (nClassId != MonsterUnitUberDiablo) {
+          Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+          Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TerrorsEnd);
           return;
         }
-      break;
-      case 0xf2:
-        if (nUmodId == 0x2c0) {
-          Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-          Monsters::InitUmods(pGame, pMonster, 0x1e, 1);
-          nRawClassId = 0x11;
-          goto add_uber_boss_umods;
+
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        Monsters::InitUmods(pGame, pMonster, 8, 1);
+        Monsters::InitUmods(pGame, pMonster, 6, 1);
+        return;
+      case MonsterUnitCompellingorb:
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheBlackenedTemple);
+        if (pMonster) {
+          pMonster->eUnitFlags |= UNITFLAG_NOTC;
         }
-      nQuestNoInternal = QUESTINT_TheGuardian;
-      goto attach_quest;
-      case 0x9c:
-        if (nUmodId != 0x2c3) {
+
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        return;
+      case 340:
+      case 341:
+      case 342:
+      case 343:
+        if (pMonster) {
+          pMonster->eUnitFlags |= UNITFLAG_NOTC;
+        }
+        return;
+      case MonsterUnitMephisto:
+        if (nClassId != MonsterUnitUberMephisto) {
+          Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheGuardian);
+          Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+          return;
+        }
+
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        Monsters::InitUmods(pGame, pMonster, 0x1e, 1);
+        Monsters::InitUmods(pGame, pMonster, 0x11, 1);
+        Monsters::InitUmods(pGame, pMonster, 8, 1);
+        Monsters::InitUmods(pGame, pMonster, 6, 1);
+        return;
+      case MonsterUnitAndariel:
+        if (nClassId != MonsterUnitLilith) {
           Monsters::InitUmods(pGame, pMonster, 0x16, 1);
           Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_SistersToTheSlaughter);
           return;
         }
-      Monsters::InitUmods(pGame, pMonster, 0x17, 1);
-      Monsters::InitUmods(pGame, pMonster, 6, 1);
-      Monsters::InitUmods(pGame, pMonster, 0x1d, 1);
-      return;
-      case 0x199:
+
+        Monsters::InitUmods(pGame, pMonster, 0x17, 1);
+        Monsters::InitUmods(pGame, pMonster, 6, 1);
+        Monsters::InitUmods(pGame, pMonster, 0x1d, 1);
+        return;
+      case 409:
         Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_HellsForge);
-      return;
-      case 0x100:
-        if (nUmodId != 0x2c2) {
+        return;
+      case MonsterUnitIzual:
+        if (nClassId != MonsterUnitUberIzual) {
           Monsters::InitUmods(pGame, pMonster, 0x16, 1);
           Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheFallenAngel);
           return;
         }
-      Monsters::InitUmods(pGame, pMonster, 6, 1);
-      Monsters::InitUmods(pGame, pMonster, 0x12, 1);
-      return;
-      case 0x197:
+
+        Monsters::InitUmods(pGame, pMonster, 6, 1);
+        Monsters::InitUmods(pGame, pMonster, 0x12, 1);
+        return;
+      case MonsterUnitRatMan4:
         Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_BladeOfTheOldReligion);
-      return;
-      case 0xe5:
+        return;
+      case MonsterUnitRadament:
         Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_RadamentsLair);
-      return;
-      case 0x10b:
+        return;
+      case MonsterUnitBloodraven:
         Monsters::InitUmods(pGame, pMonster, 0xc, 1);
-      Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_SistersBurialGrounds);
-      D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_corpse_noselect, 1);
-      return;
-      case 0x11c:
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_SistersBurialGrounds);
+        D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_corpse_noselect, 1);
+        return;
+      case MonsterUnitSandMaggotQueen:
         Monsters::InitUmods(pGame, pMonster, 0x17, 1);
-      Monsters::InitUmods(pGame, pMonster, 0x16, 1);
-      return;
-      case 0x124:
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        return;
+      case MonsterUnitFireGolem:
         Monsters::InitUmods(pGame, pMonster, 0x1f, 0);
-      return;
+        return;
+      case MonsterUnitSmith:
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        return;
+      case 434:
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_RescueOnMountArreat);
+        return;
+      case MonsterUnitNihlathakNPC:
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_BetrayalOfHaggorath);
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        return;
+      case 540:
+        MONSTER_EquipFromClassTable(pMonster);
+        return;
+      case MonsterUnitCrab:
+        if (nClassId != MonsterUnitUberBaal) {
+          Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pMonster, QUESTINT_EveOfDestruction);
+          Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+          return;
+        }
+
+        Monsters::InitUmods(pGame, pMonster, 0x16, 1);
+        Monsters::InitUmods(pGame, pMonster, 0x12, 1);
+        Monsters::InitUmods(pGame, pMonster, 8, 1);
+        Monsters::InitUmods(pGame, pMonster, 6, 1);
+        return;
     }
 }
 

@@ -229,8 +229,9 @@ typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 
 namespace D2Client::UNIT::CUnit {
 
-// 1.14d mac: 000fc60e
-static D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
+// FindUnit as CUNIT_UpdateClientFramesAndAI and CleanupInventory expand it (the Mac calls it there);
+// forced because its halt makes VC8 refuse a plain inline.
+static D2_FORCEINLINE D2UnitStrc * FindUnitInline(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
     D2UnitStrc* pCurUnit = ppUnitHashTable[nListIndex];
     while (true) {
       if (!pCurUnit) {
@@ -249,6 +250,11 @@ static D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t n
 
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
     exit(-1);
+}
+
+// 1.14d mac: 000fc60e
+static D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
+    return FindUnitInline(ppUnitHashTable, nListIndex, eUnitType, nUnitGUID);
 }
 
 // 1.14d mac: 000fc5ec
@@ -1366,8 +1372,8 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pDynamicPath) {
     uint32_t nX;
     nX = (uint32_t)(uint16_t)pLocalPath->Coords.tSubtile.nPosX;
     uint32_t nSkillFlagsLocal;
-    nSkillFlagsLocal = (uint32_t)(uint16_t)pLocalPath->Coords.tSubtile.nPosY;
-    if (nX != (uint16_t)pCurPath->Coords.tSubtile.nPosX || nSkillFlagsLocal != (uint16_t)pCurPath->Coords.tSubtile.nPosY) {
+    nSkillFlagsLocal = (uint32_t)pLocalPath->Coords.tSubtile.nPosY;
+    if (nX != (uint16_t)pCurPath->Coords.tSubtile.nPosX || nSkillFlagsLocal != pCurPath->Coords.tSubtile.nPosY) {
       pBetterRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nSkillFlagsLocal);
       if (!pBetterRoom) {
         return;
@@ -2424,7 +2430,7 @@ D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, pMonStats2Txt->MeleeRng);
     GAME::Wall2::WALL2_InitUnitGfx(pUnit);
     CLIENT_PlaySkillVisualEffect(pUnit, nClassId);
-    uint32_t nPalShiftIdx = 2;
+    int nPalShiftIdx = 2;
     if (pMonStatsTxt->TransLvl < 8) {
       nPalShiftIdx = pMonStatsTxt->TransLvl + 2;
     }
@@ -2448,7 +2454,7 @@ D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData
       }
     }
 
-    if ((int)nPalShiftIdx >= 0x1e) {
+    if (nPalShiftIdx >= 0x1e) {
       nPalShiftIdx = 2;
     }
 
@@ -2794,30 +2800,24 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
 
       pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
       nItemGUID = D2Common::INVENTORY::Inventory::ITEM_GetGUID(pItem);
-      for (pHashItem = ServerSideUnitHashTables[4][nItemGUID & 0x7f]; pItem = pNextItem , pHashItem != 0; pHashItem = pHashItem->pListNext) {
-        if (pHashItem->nUnitGUID == nItemGUID) {
-          if (pHashItem->eUnitType != UNIT_ITEM) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+      pHashItem = FindUnitInline(ServerSideUnitHashTables[UNIT_ITEM], nItemGUID & 0x7f, UNIT_ITEM, nItemGUID);
+      pItem = pNextItem;
+      if (pHashItem) {
+        if (!bCheckInventory || (bInInventory = CUNIT_IsItemInAnyInventory(pUnit, pHashItem) , !bInInventory)) {
+          ITEM_RemoveItemStatsFromOwner(pHashItem, pUnit, 0, 0);
+          pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pHashItem);
+          if (!pNextItem) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
             exit(-1);
           }
-          if (!bCheckInventory || (bInInventory = CUNIT_IsItemInAnyInventory(pUnit, pHashItem) , !bInInventory)) {
-            ITEM_RemoveItemStatsFromOwner(pHashItem, pUnit, 0, 0);
-            pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pHashItem);
-            if (!pNextItem) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
-              exit(-1);
-            }
 
-            CUnit::RemoveObject(pHashItem->nUnitGUID, pHashItem->eUnitType, ServerSideUnitHashTables[pHashItem->eUnitType], pHashItem->nUnitGUID & 0x7f);
-          } else {
-            pHashItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pHashItem);
-            if (!pHashItem) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
-              exit(-1);
-            }
+          CUnit::RemoveObject(pHashItem->nUnitGUID, pHashItem->eUnitType, ServerSideUnitHashTables[pHashItem->eUnitType], pHashItem->nUnitGUID & 0x7f);
+        } else {
+          pHashItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pHashItem);
+          if (!pHashItem) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
+            exit(-1);
           }
-
-          break;
         }
       }
     } while (true);
@@ -2907,22 +2907,11 @@ void __stdcall CUNIT_UpdateClientFramesAndAI(D2UnitStrc * * pUnitHashTable) {
         uint32_t nUnitGUID = pCurUnit->nUnitGUID;
         eD2UnitType eCurUnitType = pCurUnit->eUnitType;
         Path::CLIENT_UpdateUnitFrame(pCurUnit);
-        D2UnitStrc* pUnit;
-        for (pUnit = CUnit::ClientSideUnitHashTables[eCurUnitType][nUnitGUID & 0x7f]; pUnit; pUnit = pUnit->pListNext) {
-          if (pUnit->nUnitGUID == nUnitGUID) {
-            break;
-          }
-        }
-
+        D2UnitStrc* pUnit = CUnit::FindUnitInline(CUnit::ClientSideUnitHashTables[eCurUnitType], nUnitGUID & 0x7f, eCurUnitType, nUnitGUID);
         if (pUnit) {
-          eD2UnitType eMatchedUnitType = pUnit->eUnitType;
-          if (eMatchedUnitType != eCurUnitType) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-            exit(-1);
-          }
-          if (eMatchedUnitType == UNIT_MONSTER) {
+          if (pUnit->eUnitType == UNIT_MONSTER) {
             Source::ClientEngine::CLIENT_DispatchMonsterAiBehavior(pUnit);
-          } else if (eMatchedUnitType == UNIT_OBJECT) {
+          } else if (pUnit->eUnitType == UNIT_OBJECT) {
             Object::OBJECT_ExecuteClientFunction(pUnit);
           }
         }

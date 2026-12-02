@@ -483,7 +483,7 @@ void __fastcall A2Q4_OnAct2Guard2Created_NoOp(::SGAMEDATA * pGame, D2RoomStrc * 
 }
 
 // A2Q4 - CheckJerhynGateOpen. One-shot edge detector: returns 1 the first time Jerhyn's initial-talk flag is set and the gate has not yet been opened (then latches bJerhynGateOpened). Used to open the Lut Gholein palace harem gate once Jerhyn has been spoken to.
-BOOL __fastcall Q12_CheckJerhynGateOpen(::SGAMEDATA * pGame) {
+BOOL __fastcall Q12_CheckJerhynGateOpen(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
     if (pDVar2) {
       D2QuestDataA2Q4Strc* pDVar1;

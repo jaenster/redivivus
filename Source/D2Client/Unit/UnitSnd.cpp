@@ -2616,8 +2616,9 @@ static D2MonSoundsTxt * TxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
     }
 }
 
-// 1.14d mac: 0012890d
-int __fastcall UNITSND_GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+// UNITSND_GetSkillCastSound as UNITSND_PlayAttackSound expands it (the Mac calls it there); forced
+// because its halts make VC8 refuse a plain inline.
+static D2_FORCEINLINE int UNITSND_GetSkillCastSoundInline(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5c);
       exit(-1);
@@ -2630,6 +2631,11 @@ int __fastcall UNITSND_GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode)
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb60);
       exit(-1);
     }
+}
+
+// 1.14d mac: 0012890d
+int __fastcall UNITSND_GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+    return UNITSND_GetSkillCastSoundInline(pUnit, nAnimMode);
 }
 
 // 1.14d mac: 00128978
@@ -3646,26 +3652,16 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc * pUnit, int32_t nAttackMode,
     eUnitType = GetSndUnitType(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5c);
-        exit(-1);
-      } else {
-        if ((nHitClass & 0xf) <= 0xd) {
-          nSoundId = gaUnitSoundTable[(nHitClass & 0xf) * 2];
-          nHitClass = UNITSND_GetSkillStartSound(pUnit, nHitClass);
-          if (!bPlayDelayed) {
-            nHitClass = 0;
-          }
-
-          Sound::SOUND_PlaySound(nSoundId, pUnit, nHitClass, 0, 0);
-          nHitClass = GAME::Game::gnRecordingIndex();
-          pUnit->uSideData.pClientSide.dwSfxTicks = nHitClass;
-          return;
-        }
-
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb60);
-        exit(-1);
+      nSoundId = (eD2Sounds)UNITSND_GetSkillCastSoundInline(pUnit, nHitClass);
+      nHitClass = UNITSND_GetSkillStartSound(pUnit, nHitClass);
+      if (!bPlayDelayed) {
+        nHitClass = 0;
       }
+
+      Sound::SOUND_PlaySound(nSoundId, pUnit, nHitClass, 0, 0);
+      nHitClass = GAME::Game::gnRecordingIndex();
+      pUnit->uSideData.pClientSide.dwSfxTicks = nHitClass;
+      return;
     }
     if (eUnitType != UNIT_MONSTER) {
       return;

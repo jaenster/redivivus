@@ -171,8 +171,8 @@ void __stdcall InitializeWaypoints() {
     D2Client::Waypoint::bNeedAllocation = false;
 }
 
-// 1.14d mac: 000fbd68
-void __stdcall WAYPOINT_SendClosePacket() {
+// WAYPOINT_SendClosePacket as the callers in this file expand it (the Mac calls it there).
+static inline void WAYPOINT_SendClosePacketInline() {
     if (D2Client::Waypoint::bNeedAllocation) {
       return;
     }
@@ -192,21 +192,14 @@ void __stdcall WAYPOINT_SendClosePacket() {
     D2Client::Waypoint::bNeedAllocation = true;
 }
 
+// 1.14d mac: 000fbd68
+void __stdcall WAYPOINT_SendClosePacket() {
+    WAYPOINT_SendClosePacketInline();
+}
+
 // 1.14d mac: 000fb34a
 void __stdcall WAYPOINT_Shutdown() {
-    D2RoomStrc* pRoom;
-    if (!D2Client::Waypoint::bNeedAllocation) {
-      D2UnitStrc* pPlayerUnit_lcl;
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      if (pPlayerUnit_lcl) {
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-        pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-        if (pRoom) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x49, D2Client::Waypoint::nWaypointSignature, 0);
-          D2Client::Waypoint::bNeedAllocation = true;
-        }
-      }
-    }
+    WAYPOINT_SendClosePacketInline();
     if (D2Client::Waypoint::pWaypoint) {
       D2Common::Waypoints::Free(nullptr, D2Client::Waypoint::pWaypoint);
     }
@@ -370,10 +363,7 @@ void __stdcall DRAW_UI_Waypoint() {
     DRAW_UI_WaypointGFXLoad();
     if (UNIT::Player::IsPlayerDead()) {
       ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
-      if (!D2Client::Waypoint::bNeedAllocation && UNIT::Player::GetPlayerUnit_UI() && D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI())) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x49, D2Client::Waypoint::nWaypointSignature, 0);
-        D2Client::Waypoint::bNeedAllocation = true;
-      }
+      WAYPOINT_SendClosePacketInline();
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
@@ -506,22 +496,10 @@ void __stdcall DRAW_UI_Waypoint() {
 
 // 1.14d mac: 000fbd00
 void __stdcall INPUT_WaypointTravel(D2UIMouseMsgStrc * pMsg) {
-    D2RoomStrc* pRoom;
     if (!((pMsg->uMsg != 0x102 || pMsg->nWParam != 9) && (pMsg->uMsg != 0x104 || pMsg->nWParam != 0x73))) {
       return;
     }
-    if (!D2Client::Waypoint::bNeedAllocation) {
-      D2UnitStrc* pPlayerUnit_lcl;
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      if (pPlayerUnit_lcl) {
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-        pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-        if (pRoom) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x49, D2Client::Waypoint::nWaypointSignature, 0);
-          D2Client::Waypoint::bNeedAllocation = true;
-        }
-      }
-    }
+    WAYPOINT_SendClosePacketInline();
 
     ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 1);
     pMsg->bHandled = 1;
@@ -585,43 +563,35 @@ void __fastcall WAYPOINT_Init(uint8_t * pPacket) {
 }
 
 void __stdcall INPUT_WaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
-    int nMouseX;
-    int32_t nRelMouseY;
-    uint32_t nRawMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nRelMouseX = MiniPanel::WAYPOINT_IsMouseInMiniPanel();
-    if (nRelMouseX) {
+    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    if (MiniPanel::WAYPOINT_IsMouseInMiniPanel()) {
       return;
     }
-    if ((int)nRawMouseX <= ui::ScreenSizeX && nMouseY <= Inv::ScreenSizeY - 0x31) {
-      int32_t nWaypointIndex;
-      nMouseX = nRawMouseX - Inv::gnPanelOffsetX;
-      nRelMouseY = nMouseY + Inv::gnPanelOffsetY;
-      if (gbWaypointButtonPressed != '\0') {
-        if (WAYPOINT_IsOnCloseButton(nMouseX, nRelMouseY)) {
+
+    if (nMouseX <= ui::ScreenSizeX && nMouseY <= Inv::ScreenSizeY - 0x31) {
+      nMouseX -= Inv::gnPanelOffsetX;
+      nMouseY += Inv::gnPanelOffsetY;
+      if (gbWaypointButtonPressed) {
+        if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
           ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
           WAYPOINT_SendClosePacket();
         }
-      } else {
-        if (ClickingDownOnWaypointEntry != -1) {
-          nWaypointIndex = WAYPOINT_GetWaypointIndexFromMouse(nMouseX, nRelMouseY);
-          if (ClickingDownOnWaypointEntry == nWaypointIndex) {
-            pMsg->bHandled = 1;
-            pMsg->dwResult = 0;
-            Storm::SMsgBreakHandlerChain(pMsg);
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x49, D2Client::Waypoint::nWaypointSignature, gaWaypointListEntries[ClickingDownOnWaypointEntry].eLevelId);
-            D2Client::Waypoint::bNeedAllocation = true;
-            WAYPOINT_SendClosePacket();
-            gbWaypointButtonPressed = 0;
-            ClickingDownOnWaypointEntry = -1;
-            ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
-            Sound::SOUND_PlaySound(SOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
-            pMsg->bHandled = 1;
-            pMsg->dwResult = 0;
-            Storm::SMsgBreakHandlerChain(pMsg);
-            return;
-          }
-        }
+      } else if (ClickingDownOnWaypointEntry != -1 && ClickingDownOnWaypointEntry == WAYPOINT_GetWaypointIndexFromMouse(nMouseX, nMouseY)) {
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x49, D2Client::Waypoint::nWaypointSignature, gaWaypointListEntries[ClickingDownOnWaypointEntry].eLevelId);
+        D2Client::Waypoint::bNeedAllocation = true;
+        WAYPOINT_SendClosePacket();
+        gbWaypointButtonPressed = 0;
+        ClickingDownOnWaypointEntry = -1;
+        ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
+        Sound::SOUND_PlaySound(SOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
       }
 
       gbWaypointButtonPressed = 0;
@@ -629,11 +599,10 @@ void __stdcall INPUT_WaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
-      return;
+    } else {
+      gbWaypointButtonPressed = 0;
+      ClickingDownOnWaypointEntry = -1;
     }
-
-    gbWaypointButtonPressed = '\0';
-    ClickingDownOnWaypointEntry = -1;
 }
 
 // 1.14d mac: 000fc1e0
@@ -645,10 +614,7 @@ void __stdcall INPUT_WaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (nMouseX > ui::ScreenSizeX / 2 || nMouseY > Inv::ScreenSizeY - 0x31) {
-      if (!D2Client::Waypoint::bNeedAllocation && UNIT::Player::GetPlayerUnit_UI() && D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI())) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x49, D2Client::Waypoint::nWaypointSignature, 0);
-        D2Client::Waypoint::bNeedAllocation = true;
-      }
+      WAYPOINT_SendClosePacketInline();
 
       ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 1);
       return;

@@ -514,137 +514,150 @@ static uint16_t GetCarriedItemsCount(D2InventoryStrc * pInventory) {
     return nCount;
 }
 
-// Serializes a player's inventory into the save buffer pBuffer (cap nBufSize). Writes magic 'JM' (0x4d4a), then a 16-bit carried-item count (GetCarriedItemsCount), then each item via SerializeItem/SAVE_SerializeItemIfValid into an 8KB scratch buffer. Handles equipped weapons and L/R-arm items specially (weapon-swap aware), skips arm items already counted in the equipped set, then iterates all carried items and finally the cursor item (only if UNIT_ITEM). Decrements the count for items that serialize to 0 bytes. Returns the total bytes written via the GuardStack tail (stdcall frame). Out: pBuffer filled; the count field is back-patched at the end.
+// Serializes a player's inventory into the save buffer pData (cap nBufSize). Writes magic 'JM' (0x4d4a), then a 16-bit carried-item count (GetCarriedItemsCount), then each item via SerializeItem/SAVE_SerializeItemIfValid into an 8KB scratch buffer. Handles equipped weapons and L/R-arm items specially (weapon-swap aware), skips arm items already counted in the equipped set, then iterates all carried items and finally the cursor item (only if UNIT_ITEM). Decrements the count for items that serialize to 0 bytes. Returns the total bytes written via the GuardStack tail (stdcall frame). Out: pBuffer filled; the count field is back-patched at the end.
 // Registers: pGame (ECX) and pUnit (EDX) are forwarded to SAVE_SerializeItemIfValid.
-int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint16_t * pBuffer, int32_t nBufSize, int32_t nParam2, int32_t nParam3, int32_t nParam4) {
-    D2UnitStrc* pEquippedWeapon;
-    D2UnitStrc* pRightArmItem;
-    D2UnitStrc* pLeftArmItem;
-    D2UnitStrc* pCursorItem_lcl;
-    int32_t nWritten;
-    D2UnitStrc* pInvEntry;
-    D2UnitStrc* pCarriedItem;
-    char* pWriteCursor;
-    int16_t nTotalBytes;
-    int nRemainingBuf;
+int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t nParam2, int32_t nParam3, int32_t nParam4) {
     uint8_t aSerialBuf[8192];
+    uint8_t* pStart = pData;
     if (nBufSize < 2) {
       return 0;
     }
 
-    *pBuffer = 0x4d4a;
-    uint16_t* pCountField;
-    pCountField = pBuffer + 1;
-    uint16_t nCarriedCount;
-    nCarriedCount = GetCarriedItemsCount(pInventory);
-    int nSerializedSize;
-    nSerializedSize = (int)((intptr_t)pCountField - (intptr_t)pBuffer);
-    if (nBufSize >= nSerializedSize + 2) {
-      eD2BodyLoc eBodyLoc;
-      *pCountField = nCarriedCount;
-      pWriteCursor = (char*)(pBuffer + 2);
-      if (pInventory) {
-        pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-        pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-        pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-        pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-        pInvEntry = pLeftArmItem;
-        if (pEquippedWeapon) {
-          if (pRightArmItem == pEquippedWeapon) {
-            nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0);
-          } else {
-            nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0);
-            pInvEntry = pRightArmItem;
+    *(uint16_t*)pData = 0x4d4a;
+    pData += sizeof(uint16_t);
+    uint16_t nItemCount = GetCarriedItemsCount(pInventory);
+    if (nBufSize < pData - pStart + (int)sizeof(uint16_t)) {
+      return pData - pStart;
+    }
+
+    uint16_t* pCountField = (uint16_t*)pData;
+    *pCountField = nItemCount;
+    pData += sizeof(uint16_t);
+    if (pInventory) {
+      D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+      D2UnitStrc* pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+      D2UnitStrc* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+      D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+      if (pWeapon) {
+        if (pRightArmItem == pWeapon) {
+          if (D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+            return -1;
           }
-          if (nSerializedSize < 0) {
+          if (pLeftArmItem && D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
             return -1;
           }
         } else {
-          if (pRightArmItem) {
-            nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0);
-            if (nSerializedSize < 0) {
-              return -1;
-            }
+          if (D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+            return -1;
+          }
+          if (pRightArmItem && D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+            return -1;
           }
         }
-        if (pInvEntry && (nWritten = D2Common::ITEMS::Items::SerializeItem(pInvEntry, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0) , nWritten < 0) || pCursorItem_lcl && pCursorItem_lcl->eUnitType == UNIT_ITEM && (nWritten = D2Common::ITEMS::Items::SerializeItem(pCursorItem_lcl, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0) , nWritten < 0)) {
+      } else {
+        if (pRightArmItem && D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
           return -1;
         }
+        if (pLeftArmItem && D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+          return -1;
+        }
+      }
+      if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::SerializeItem(pCursorItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+        return -1;
+      }
 
-        for (pInvEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pInvEntry; pInvEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvEntry)) {
-          pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvEntry);
-          eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pCarriedItem);
-          nWritten = D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pInvEntry);
-          if (nWritten != 3 || eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
-            nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pCarriedItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-            if (nWritten < 0) {
+      for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
+        D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+        const eD2BodyLoc eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
+        if (D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pNode) != INVENTORY_GRID_TYPE_BODYLOC || eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
+            return -1;
+          }
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
+          }
+        }
+      }
+
+      if (pWeapon) {
+        if (pRightArmItem == pWeapon) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
+            return -1;
+          }
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
+          }
+          if (pLeftArmItem) {
+            const int32_t nLeftArmSize = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+            if (nLeftArmSize < 0) {
               return -1;
             }
-
-            pWriteCursor += nWritten;
-            if (!nWritten && nCarriedCount > 0) {
-              nCarriedCount--;
+            pData += nLeftArmSize;
+            if (!nLeftArmSize && nItemCount > 0) {
+              --nItemCount;
+            }
+          }
+        } else {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
+            return -1;
+          }
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
+          }
+          if (pRightArmItem) {
+            const int32_t nRightArmSize = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+            if (nRightArmSize < 0) {
+              return -1;
+            }
+            pData += nRightArmSize;
+            if (!nRightArmSize && nItemCount > 0) {
+              --nItemCount;
             }
           }
         }
-
-        if (!pEquippedWeapon) {
-          if (pRightArmItem) {
-            goto serialize_right_arm_item;
-          }
-        } else if (pRightArmItem != pEquippedWeapon) {
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
+      } else {
+        if (pRightArmItem) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
             return -1;
           }
-
-          pWriteCursor += nWritten;
-          pLeftArmItem = pRightArmItem;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
-          }
-        } else {
-          serialize_right_arm_item:
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
-            return -1;
-          }
-
-          pWriteCursor += nWritten;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
           }
         }
         if (pLeftArmItem) {
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
             return -1;
           }
-
-          pWriteCursor += nWritten;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
           }
         }
-        if (pCursorItem_lcl && pCursorItem_lcl->eUnitType == UNIT_ITEM) {
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pCursorItem_lcl, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
-            return -1;
-          }
-
-          pWriteCursor += nWritten;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
-          }
+      }
+      if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM) {
+        const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pCursorItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+        if (nSize < 0) {
+          return -1;
         }
-
-        *pCountField = nCarriedCount;
+        pData += nSize;
+        if (!nSize && nItemCount > 0) {
+          --nItemCount;
+        }
       }
 
-      nSerializedSize = (int)((intptr_t)pWriteCursor - (intptr_t)pBuffer);
+      *pCountField = nItemCount;
     }
 
-    return nSerializedSize;
+    return pData - pStart;
 }
 
 // 1.14d mac: 00207f3e
@@ -658,7 +671,7 @@ int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit,
     }
 
     struct D2InventoryStrc* t2_c1 = pUnit->pInventory;
-    int iVar1 = SAVE_SerializeInventoryItems(pGameStrc, pUnit, t2_c1, pBuffer, nBufSize, bParam1, bParam2, bParam3);
+    int iVar1 = SAVE_SerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bParam1, bParam2, bParam3);
     return iVar1;
 }
 
@@ -708,7 +721,7 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
         *(uint32_t*)(pCorpseBuffer + 2) = dwUninitSlot;
         *(int*)(pCorpseBuffer + 4) = nCorpsePosX;
         *(int*)(pCorpseBuffer + 6) = nCorpsePosY;
-        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, pCorpseBuffer + 8, nBufferSize - 0x10, 0, nParam, 0);
+        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, (uint8_t*)(pCorpseBuffer + 8), nBufferSize - 0x10, 0, nParam, 0);
         if (!(nInventoryBytes > 0)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
           exit(-1);
@@ -802,162 +815,120 @@ uint32_t __fastcall PLAYERSAVE_CalculateChecksum(D2SaveFileHeaderStrc * pSaveHea
 
 // BNet character save handler. Builds 8KB save file in temp buffer, validates against existing save in database, optionally re-locks and saves character via BNet callback if changed. Copies to safe buffer on success.
 // @sourcefile .\PLAYER\PlrSave.cpp
-BOOL __fastcall SaveToFileBnet(::SGAMEDATA * pGame, char * szAccountName, D2UnitStrc * pUnit, char * nUnused, int32_t nAccountFlags, uint32_t nToken, int32_t nUnused2, uint32_t nRealmId) {
-    // Static local variables (originally global data)
+static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * szCharName, char * szAccountName, BOOL bIsInteracting, uint32_t nToken, int32_t nUnused2, uint32_t nRealmId) {
     static int gnBnetSaveUnchangedCount; D2_STATIC_GUARD_BSS(gnBnetSaveUnchangedCount, "D2Game::PLAYER::PlayerSave::SaveToFileBnet::gnBnetSaveUnchangedCount");
 
-    // Frame slots -8200..-4 are ONE object: &wPacketHeader is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      short int wPacketHeader;
-      uint8_t saveTempBuffer[8190];
-      uint32_t nSecurityCookie;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8196, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int _bLockResult;
-    bool bLockResult;
-    uint32_t nExistingSize;
-    int nCompareByteIdx;
-    int nTmpDword6;
-    int nTmpDword5;
-    int savedNTimeEx;
-    int savedNTime32;
-    int nTmpDword4;
-    int nTmpDword3;
-    int savedNInitSeed;
-    int savedChecksum2;
-    int nTmpDword2;
-    int savedTimeEx;
-    int nTmpDword1;
-    int savedChecksum;
-    int savedInitSeed;
-    int savedTime32;
-    bool bSaveUnchanged;
+    // The packet: a 16-bit total size, then the save file.
+    uint8_t pPacket[0x2000];
     if (!gbSaveFileWritingEnabled) {
       return 0;
     }
 
-    int nSaveFileSize;
-    nSaveFileSize = 0;
-    PlayerSave2::MakeSaveFile(pGame, pUnit, __frame0.saveTempBuffer, &nSaveFileSize, 0x2000, nAccountFlags, nUnused2);
-    int nSaveFileBytes;
-    nSaveFileBytes = nSaveFileSize;
-    if (nSaveFileSize <= 0) {
-      return 0;
+    int nPacketSize;
+    {
+      int nSaveSize = 0;
+      PlayerSave2::MakeSaveFile(pGame, pUnit, pPacket + sizeof(uint16_t), &nSaveSize, sizeof(pPacket), bIsInteracting, nUnused2);
+      if (nSaveSize <= 0) {
+        return 0;
+      }
+
+      nPacketSize = nSaveSize + sizeof(uint16_t);
     }
 
-    int nSaveSizePlus2;
-    nSaveSizePlus2 = nSaveFileSize + 2;
-    __frame0.wPacketHeader = (short int)nSaveSizePlus2;
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
-    int nSaveSize;
-    nSaveSize = ITEMS::ItemMode::GetSaveChecksum(pClient);
-    int nExistingCrc;
-    nExistingCrc = PLAYERSAVE_CalculateChecksum((D2SaveFileHeaderStrc*)__frame0.saveTempBuffer, nSaveFileBytes);
-    if (nExistingCrc == nSaveSize) {
-      D2SaveFileHeaderStrc* pSaveBuffer;
-      pSaveBuffer = GAME::Clients::GetSaveGame(pClient);
-      nExistingSize = GAME::Clients::GetSaveGameSize(pClient);
-      if (!pSaveBuffer) {
+    *(uint16_t*)pPacket = (uint16_t)nPacketSize;
+    D2SaveFileHeaderStrc* pNewHeader = (D2SaveFileHeaderStrc*)(pPacket + sizeof(uint16_t));
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
+    int nOldChecksum = ITEMS::ItemMode::GetSaveChecksum(pClient);
+    int nChecksum = PLAYERSAVE_CalculateChecksum(pNewHeader, nPacketSize - sizeof(uint16_t));
+    BOOL bUnchanged = nChecksum == nOldChecksum;
+    if (bUnchanged) {
+      D2SaveFileHeaderStrc* pOldHeader = GAME::Clients::GetSaveGame(pClient);
+      int nOldSize = GAME::Clients::GetSaveGameSize(pClient);
+      if (!pOldHeader) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xa46);
         exit(-1);
       }
 
-      bSaveUnchanged = true;
-      if (nExistingSize == nSaveFileBytes) {
-        savedChecksum = 0;
-        savedNTime32 = 0;
-        savedTimeEx = 0;
-        savedNInitSeed = 0;
-        if (pSaveBuffer->dwFileVersion > 0x5b) {
-          savedChecksum = pSaveBuffer->dwChecksum;
-          savedNTime32 = pSaveBuffer->nTime32;
-          savedTimeEx = pSaveBuffer->nTimeEx;
-          savedNInitSeed = pSaveBuffer->nInitSeed;
-          pSaveBuffer->dwChecksum = 0;
-          pSaveBuffer->nTime32 = 0;
-          pSaveBuffer->nTimeEx = 0;
-          pSaveBuffer->nInitSeed = 0;
+      bUnchanged = TRUE;
+      if (nOldSize == nPacketSize - sizeof(uint16_t)) {
+        // The checksum, the two times and the map seed differ between saves of the same character: compare without them.
+        uint32_t dwOldVersion = pOldHeader->dwFileVersion;
+        uint32_t dwOldChecksum = 0;
+        int nOldTime32 = 0;
+        int nOldTimeEx = 0;
+        int nOldInitSeed = 0;
+        if (dwOldVersion > 0x5b) {
+          dwOldChecksum = pOldHeader->dwChecksum;
+          nOldTime32 = pOldHeader->nTime32;
+          nOldTimeEx = pOldHeader->nTimeEx;
+          nOldInitSeed = pOldHeader->nInitSeed;
+          pOldHeader->dwChecksum = 0;
+          pOldHeader->nTime32 = 0;
+          pOldHeader->nTimeEx = 0;
+          pOldHeader->nInitSeed = 0;
         }
 
-        savedChecksum2 = 0;
-        savedTime32 = 0;
-        savedNTimeEx = 0;
-        savedInitSeed = 0;
-        if ((uint32_t)*(uint32_t*)((char*)&__frame0.saveTempBuffer + 4) > 0x5b) {
-          savedChecksum2 = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0xc] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xd] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xe] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xf] << 24);
-          savedTime32 = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0x30] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x31] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x32] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x33] << 24);
-          savedNTimeEx = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0x34] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x35] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x36] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x37] << 24);
-          savedInitSeed = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0xab] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xac] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xad] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xae] << 24);
-          memset(__frame0.saveTempBuffer + 12, 0, 4 * sizeof(__frame0.saveTempBuffer[0]));
-          memset(__frame0.saveTempBuffer + 48, 0, 8 * sizeof(__frame0.saveTempBuffer[0]));
-          memset(__frame0.saveTempBuffer + 171, 0, 4 * sizeof(__frame0.saveTempBuffer[0]));
+        uint32_t dwNewVersion = pNewHeader->dwFileVersion;
+        uint32_t dwNewChecksum = 0;
+        int nNewTime32 = 0;
+        int nNewTimeEx = 0;
+        int nNewInitSeed = 0;
+        if (dwNewVersion > 0x5b) {
+          dwNewChecksum = pNewHeader->dwChecksum;
+          nNewTime32 = pNewHeader->nTime32;
+          nNewTimeEx = pNewHeader->nTimeEx;
+          nNewInitSeed = pNewHeader->nInitSeed;
+          pNewHeader->dwChecksum = 0;
+          pNewHeader->nTime32 = 0;
+          pNewHeader->nTimeEx = 0;
+          pNewHeader->nInitSeed = 0;
         }
 
-        nCompareByteIdx = 0;
-        if ((int)nExistingSize > 0) {
-          do {
-            if ((__frame0.saveTempBuffer + nCompareByteIdx)[(intptr_t)pSaveBuffer - (intptr_t)__frame0.saveTempBuffer] != __frame0.saveTempBuffer[nCompareByteIdx]) {
-              bSaveUnchanged = false;
-              goto restore_header_fields;
-            }
-
-            nCompareByteIdx++;
-          } while (nCompareByteIdx < (int)nExistingSize);
-
-          bSaveUnchanged = true;
-        }
-
-        restore_header_fields:
-        if (0x5b < pSaveBuffer->dwFileVersion) {
-          pSaveBuffer->dwChecksum = savedChecksum;
-          pSaveBuffer->nTime32 = savedNTime32;
-          pSaveBuffer->nTimeEx = savedTimeEx;
-          pSaveBuffer->nInitSeed = savedNInitSeed;
-        }
-        if (0x5b < (uint32_t)*(uint32_t*)((char*)&__frame0.saveTempBuffer + 4)) {
-          __frame0.saveTempBuffer[0xc] = (uint8_t)savedChecksum2;
-          __frame0.saveTempBuffer[0xd] = *(uint8_t*)((char*)&savedChecksum2 + 1);
-          __frame0.saveTempBuffer[0xe] = *(uint8_t*)((char*)&savedChecksum2 + 2);
-          __frame0.saveTempBuffer[0xf] = *(uint8_t*)((char*)&savedChecksum2 + 3);
-          __frame0.saveTempBuffer[0x30] = (uint8_t)savedTime32;
-          __frame0.saveTempBuffer[0x31] = *(uint8_t*)((char*)&savedTime32 + 1);
-          __frame0.saveTempBuffer[0x32] = *(uint8_t*)((char*)&savedTime32 + 2);
-          __frame0.saveTempBuffer[0x33] = *(uint8_t*)((char*)&savedTime32 + 3);
-          __frame0.saveTempBuffer[0x34] = (uint8_t)savedNTimeEx;
-          __frame0.saveTempBuffer[0x35] = *(uint8_t*)((char*)&savedNTimeEx + 1);
-          __frame0.saveTempBuffer[0x36] = *(uint8_t*)((char*)&savedNTimeEx + 2);
-          __frame0.saveTempBuffer[0x37] = *(uint8_t*)((char*)&savedNTimeEx + 3);
-          __frame0.saveTempBuffer[0xab] = (uint8_t)savedInitSeed;
-          __frame0.saveTempBuffer[0xac] = *(uint8_t*)((char*)&savedInitSeed + 1);
-          __frame0.saveTempBuffer[0xad] = *(uint8_t*)((char*)&savedInitSeed + 2);
-          __frame0.saveTempBuffer[0xae] = *(uint8_t*)((char*)&savedInitSeed + 3);
-        }
-        if (bSaveUnchanged) {
-          gnBnetSaveUnchangedCount++;
-          if (BattleNetServerService && BattleNetServerService->fpRelockDatabaseCharacter) {
-            BattleNetServerService->fpRelockDatabaseCharacter(&nRealmId, nUnused, szAccountName);
+        for (int i = 0; i < nOldSize; i++) {
+          if (((uint8_t*)pOldHeader)[i] != ((uint8_t*)pNewHeader)[i]) {
+            bUnchanged = FALSE;
+            break;
           }
-
-          GAME::Clients::SetRealm(pClient, nRealmId);
-          return 0;
         }
+
+        if (dwOldVersion > 0x5b) {
+          pOldHeader->dwChecksum = dwOldChecksum;
+          pOldHeader->nTime32 = nOldTime32;
+          pOldHeader->nTimeEx = nOldTimeEx;
+          pOldHeader->nInitSeed = nOldInitSeed;
+        }
+
+        if (dwNewVersion > 0x5b) {
+          pNewHeader->dwChecksum = dwNewChecksum;
+          pNewHeader->nTime32 = nNewTime32;
+          pNewHeader->nTimeEx = nNewTimeEx;
+          pNewHeader->nInitSeed = nNewInitSeed;
+        }
+      } else {
+        bUnchanged = FALSE;
       }
     }
 
+    if (bUnchanged) {
+      gnBnetSaveUnchangedCount++;
+      if (BattleNetServerService && BattleNetServerService->fpRelockDatabaseCharacter) {
+        BattleNetServerService->fpRelockDatabaseCharacter(&nRealmId, szCharName, szAccountName);
+      }
+
+      GAME::Clients::SetRealm(pClient, nRealmId);
+      return 0;
+    }
+
     GAME::Clients::SetRealm(pClient, nRealmId);
-    ITEMS::ItemMode::SetSaveChecksum(pClient, nExistingCrc);
+    ITEMS::ItemMode::SetSaveChecksum(pClient, nChecksum);
     if (BattleNetServerService && BattleNetServerService->fpSaveDatabaseCharacter) {
-      /* FARPROC lpfn for IsBadCodePtr */ _bLockResult = IsBadCodePtr((FARPROC)BattleNetServerService->fpSaveDatabaseCharacter);
-      if (_bLockResult) {
+      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpSaveDatabaseCharacter)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xadc);
         exit(-1);
       }
 
-      BattleNetServerService->fpSaveDatabaseCharacter(&nRealmId, nUnused, szAccountName, &__frame0.wPacketHeader, nSaveSizePlus2, nToken);
-      GAME::Clients::CopySafeBuffer(pClient, __frame0.saveTempBuffer, nSaveFileBytes);
+      BattleNetServerService->fpSaveDatabaseCharacter(&nRealmId, szCharName, szAccountName, pPacket, nPacketSize, nToken);
+      GAME::Clients::CopySafeBuffer(pClient, pNewHeader, nPacketSize - sizeof(uint16_t));
     }
 
     return 1;
@@ -1052,7 +1023,7 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
       ::SGAMEDATA* pGameCopy = pGame;
       SaveToBuffer(pGameCopy, bIsInteracting, pUnit, pClient);
     } else if (BattleNetServerService) {
-      nSaveResult = SaveToFileBnet(pGame, szAccountName, pUnit, szCharName, bIsInteracting, clientContainer, bUnknown, nRealm);
+      nSaveResult = SaveToFileBnet(pGame, pUnit, szCharName, szAccountName, bIsInteracting, clientContainer, bUnknown, nRealm);
       bSaveSucceeded = nSaveResult;
     } else {
       PlayerSave::SaveToFile(pGame, pUnit, bIsInteracting, bUnknown, szCharName);
@@ -1828,6 +1799,20 @@ int __fastcall PLRSAVE_LoadItemListFromStream(::SGAMEDATA * pGame, D2UnitStrc * 
     return 0;
 }
 
+// PLRSAVE_DispatchItemLoadByFormat as _oldSaveGameLoadingPart7_part1 expands it (the Mac build calls it there).
+static inline int PLRSAVE_DispatchItemLoadByFormatInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pItemData, uint32_t eFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnShort) {
+    int nResult;
+    if (eFormat == 0x47) {
+      nResult = PLRSAVE_RestoreItemsFromStream(pGame, pUnit, (short int*)pItemData, 0x47, nStreamEnd, bUsePageHandler, (int*)ppnShort);
+    } else {
+      if (!(eFormat >= 0x48 && eFormat <= 0x60)) {
+        return 1;
+      }
+      nResult = PLRSAVE_LoadItemListFromStream(pGame, pUnit, (uint8_t*)pItemData, eFormat, nStreamEnd, bUsePageHandler, ppnShort);
+    }
+    return nResult;
+}
+
 // 1.14d mac: 0020989c
 int __fastcall PLRSAVE_DispatchItemLoadByFormat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pItemData, uint32_t eFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnShort) {
     int nResult;
@@ -1878,15 +1863,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, u
 
     D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, nClassId);
     uSlot8.nItemBytesRead = 0;
-    if (nFormat == 0x47) {
-      nItemLoadResult = PLRSAVE_RestoreItemsFromStream(pGame, pCorpseUnit, (short int*)(pCorpseData + 0xc), 0x47, nSize - 0xc, 1, (int*)&uSlot8.nItemBytesRead);
-    } else {
-      if (nFormat - 0x48 > 0x18) {
-        return 1;
-      }
-
-      nItemLoadResult = PLRSAVE_LoadItemListFromStream(pGame, pCorpseUnit, pCorpseData + 0xc, nFormat, nSize - 0xc, 1, &uSlot8.nItemBytesRead);
-    }
+    nItemLoadResult = PLRSAVE_DispatchItemLoadByFormatInline(pGame, pCorpseUnit, pCorpseData + 0xc, nFormat, nSize - 0xc, 1, &uSlot8.nItemBytesRead);
     if (!nItemLoadResult) {
       uint32_t pCorpseBytesRead;
       pCorpseBytesRead = uSlot8.nItemBytesRead + 0xc;
@@ -2038,132 +2015,132 @@ uint32_t __fastcall _oldSaveGameLoadingPart8_part1(::SGAMEDATA * pGame, uint16_t
     return dwExperience;
 }
 
+// The merc record of the old save formats (0x47..0x5f).
+D2_PACKED_BEGIN struct __attribute__((packed)) D2OldMercSaveStrc {
+    /* 0x00 */ uint16_t wMagic;
+    /* 0x02 */ uint32_t dwFlags;
+    /* 0x06 */ uint32_t dwSeed;
+    /* 0x0A */ uint16_t wNameIndex;
+    /* 0x0C */ uint16_t wHirelingId;
+    /* 0x0E */ uint32_t dwExperience;
+}; D2_PACKED_END
+
 // Legacy-save mercenary loader: parses the merc record from an older .d2s save buffer and reconstructs the hireling. For the "JM"-tagged 0x47 layout it just calls CreateMerc from type/name fields. Otherwise reads the merc block (dead flag, type, name, gold/exp), looks up HirelingTxt, converts experience for pre-0x5a versions, creates the merc, registers it as pet slot 7, then iterates the experience table to derive the merc level and applies stats (MERC_ApplyLevelStats), creating an inventory if missing and marking dead/freeing combat if the dead flag was set. Finally dispatches the merc's saved items (PLRSAVE_DispatchItemLoadByFormat), recalcs inventory and HP, and sends merc packets. Writes bytes-consumed to *pnParam2; returns 0 on success or 0xE on premature/invalid data. Custom convention (pGame in EBX).
 static int32_t __stdcall _oldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * pdwReadPos, uint32_t nVersion, uint32_t nBytesRemaining, uint32_t * pnBytesConsumed, ::SGAMEDATA * pGame) {
-    uint32_t uVar2;
-    uint32_t dwStatValue;
-    uint8_t* pbVar4;
-    uint32_t nItemBytes; // the item section byte count (was written into the pdwReadPos parameter slot)
-    D2HirelingTxt* pHirelingTxt;
-    uint32_t nConvertedExp;
-    D2UnitStrc* pMercUnit;
-    uint32_t nCurrentExp;
-    int nLevel;
-    D2PetDataStrc sPetData;
-    int nMercLevel;
-    uint8_t* pdwSectionStart;
-    int32_t nErrorLine;
-    uint32_t* pBytesOut = pnBytesConsumed;
-    uint8_t* pbVar3 = pdwReadPos;
     *pnBytesConsumed = 0;
     if (nVersion == 0x47) {
-      if (*(short int*)pdwReadPos == 0x4d4a) {
-        if (*(uint32_t*)(pdwReadPos + 2) && *(uint16_t*)(pdwReadPos + 6)) {
-          UNIT::SUNITNPC::CreateMerc(pGame, pUnit, *(uint16_t*)(pdwReadPos + 6), *(uint32_t*)(pdwReadPos + 2), 0xffff, 0, 0);
-        }
-
-        *pBytesOut = 8;
-        return 0;
+      if (*(uint16_t*)pdwReadPos != 0x4d4a) {
+        return 0xe;
       }
+
+      const uint32_t dwSeed = *(uint32_t*)(pdwReadPos + 2);
+      if (dwSeed) {
+        const uint16_t wNameIndex = *(uint16_t*)(pdwReadPos + 6);
+        if (wNameIndex) {
+          UNIT::SUNITNPC::CreateMerc(pGame, pUnit, wNameIndex, dwSeed, 0xffff, 0, 0);
+        }
+      }
+
+      *pnBytesConsumed = 8;
     } else {
-      uint16_t* puVar1;
-      if (nBytesRemaining >= 1) {
-        if (!*pdwReadPos) {
-          *pnBytesConsumed = 1;
-          return 0;
+      if (nBytesRemaining < 1) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Premature end of save data.");
+        return 0xe;
+      }
+
+      if (!*pdwReadPos) {
+        *pnBytesConsumed = 1;
+      } else {
+        uint8_t* pStart = pdwReadPos;
+        *pnBytesConsumed = 0;
+        if (nBytesRemaining < sizeof(D2OldMercSaveStrc)) {
+          Fog::Src::LogManager::LOGFILE_WriteStringToFile("Premature end of save data.");
+          return 0xe;
         }
 
-        *pnBytesConsumed = 0;
-        if (nBytesRemaining >= 0x12) {
-          uVar2 = *(uint32_t*)(pdwReadPos + 2);
-          puVar1 = (uint16_t*)(pdwReadPos + 0xc);
-          pdwReadPos += 0x12;
-          pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)*puVar1, 1);
-          if (!pHirelingTxt) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unable to load merc.");
-            return 0xe;
-          }
-          if (nVersion <= 0x59) {
-            nConvertedExp = _oldSaveGameLoadingPart8_part1(pGame, *(uint16_t*)(pbVar3 + 0xc), *(uint32_t*)(pbVar3 + 0xe));
-            *(uint32_t*)(pbVar3 + 0xe) = nConvertedExp;
-          }
+        D2OldMercSaveStrc* pMercSave = (D2OldMercSaveStrc*)pdwReadPos;
+        pdwReadPos += sizeof(D2OldMercSaveStrc);
+        const uint32_t bDead = pMercSave->dwFlags & 0x10000;
+        D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, 1);
+        if (!pHirelingTxt) {
+          Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unable to load merc.");
+          return 0xe;
+        }
 
-          *(uint16_t*)(pbVar3 + 10) = *(short int*)(pbVar3 + 10) + pHirelingTxt->nNameFirst;
-          if (*(uint16_t*)(pbVar3 + 10) > pHirelingTxt->nNameLast) {
-            *(uint16_t*)(pbVar3 + 10) = pHirelingTxt->nNameFirst;
-          }
+        if (nVersion <= 0x59) {
+          pMercSave->dwExperience = _oldSaveGameLoadingPart8_part1(pGame, pMercSave->wHirelingId, pMercSave->dwExperience);
+        }
 
-          pMercUnit = UNIT::SUNITNPC::CreateMerc(pGame, pUnit, *(uint16_t*)(pbVar3 + 10), *(uint32_t*)(pbVar3 + 6), *(uint16_t*)(pbVar3 + 0xc), pHirelingTxt->classId, uVar2 & 0x10000);
-          if (!pMercUnit) {
-            *pnBytesConsumed = (uint32_t)(pdwReadPos - pbVar3);
-            return 0;
-          }
+        pMercSave->wNameIndex += pHirelingTxt->nNameFirst;
+        if (pMercSave->wNameIndex > pHirelingTxt->nNameLast) {
+          pMercSave->wNameIndex = pHirelingTxt->nNameFirst;
+        }
 
-          sPetData.nSeed = *(int*)(pbVar3 + 6);
-          sPetData.nNameId = (int)*(uint16_t*)(pbVar3 + 10);
-          sPetData.nType = (int)*(uint16_t*)(pbVar3 + 0xc);
-          PlayerPets::PETS_UpdatePetData(pUnit, PETTYPE_hireable, pMercUnit->nUnitGUID, &sPetData);
+        D2UnitStrc* pMerc = UNIT::SUNITNPC::CreateMerc(pGame, pUnit, pMercSave->wNameIndex, pMercSave->dwSeed, pMercSave->wHirelingId, pHirelingTxt->classId, bDead);
+        D2PetDataStrc sPetData;
+        if (!pMerc) {
+          *pnBytesConsumed = pdwReadPos - pStart;
+        } else {
+          sPetData.nSeed = pMercSave->dwSeed;
+          sPetData.nNameId = pMercSave->wNameIndex;
+          sPetData.nType = pMercSave->wHirelingId;
+          PlayerPets::PETS_UpdatePetData(pUnit, PETTYPE_hireable, D2Common::Units::GetGUIDInline(pMerc), &sPetData);
           D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-          nErrorLine = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
-          dwStatValue = *(uint32_t*)(pbVar3 + 0xe);
-          nMercLevel = 1;
-          nCurrentExp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMercUnit, UNITSTAT_experience, 0);
-          if (nCurrentExp < dwStatValue) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMercUnit, UNITSTAT_experience, dwStatValue, 0);
+          const int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+          int32_t nLevel = 1;
+          const uint32_t dwExperience = pMercSave->dwExperience;
+          if ((uint32_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMerc, UNITSTAT_experience, 0) < dwExperience) {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_experience, dwExperience, 0);
           }
 
-          UNIT::SUnitMsg::UnitQueuePacket0x9E(pMercUnit, 0xd, dwStatValue);
-          pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)*(uint16_t*)(pbVar3 + 0xc), 1);
+          UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, UNITSTAT_experience, dwExperience);
           while (true) {
-            if (!pHirelingTxt) {
+            D2HirelingTxt* pLevelTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, nLevel);
+            if (!pLevelTxt) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1660);
               exit(-1);
             }
 
-            nLevel = nMercLevel + 1;
-            if (nLevel > nErrorLine) {
+            const int32_t nNextLevel = nLevel + 1;
+            if (nNextLevel > nMaxLevel) {
               break;
             }
 
-            nCurrentExp = D2Common::Merc::GetBaseExperience(nLevel, pHirelingTxt->expPerLvl);
-            if (dwStatValue < nCurrentExp) {
+            if (dwExperience < D2Common::Merc::GetBaseExperience(nNextLevel, pLevelTxt->expPerLvl)) {
               break;
             }
 
-            pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint32_t)*(uint16_t*)(pbVar3 + 0xc), nLevel);
-            nMercLevel = nLevel;
+            nLevel = nNextLevel;
           }
 
-          Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pMercUnit, nMercLevel);
-          if (!pMercUnit->pInventory) {
-            D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pMercUnit);
-          }
-          if (uVar2 & 0x10000) {
-            PlayerPets::SERVERUNIT_RemovePetFromUnit(pGame, pUnit, pMercUnit);
-            pMercUnit->eUnitFlags |= UNITFLAG_ISDEAD;
-            UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMercUnit, 0xc);
-            Monster::MONSTER_RemoveAiAndRegenTimers(pGame, pMercUnit);
+          Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pMerc, nLevel);
+          if (!pMerc->pInventory) {
+            D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pMerc);
           }
 
-          pbVar4 = pdwReadPos;
-          nErrorLine = PLRSAVE_DispatchItemLoadByFormat(pGame, pMercUnit, pdwReadPos, nVersion, (int32_t)(pbVar3 - pdwReadPos + nBytesRemaining), 0, &nItemBytes);
-          if (!nErrorLine) {
-            ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pMercUnit, 0, 0);
-            ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pMercUnit, 0);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMercUnit, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pMercUnit), 0);
-            Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
-            *pnBytesConsumed = (uint32_t)((intptr_t)pbVar4 + ((intptr_t)nItemBytes - (intptr_t)pbVar3));
-            nErrorLine = 0;
+          if (bDead) {
+            PlayerPets::SERVERUNIT_RemovePetFromUnit(pGame, pUnit, pMerc);
+            pMerc->eUnitFlags |= UNITFLAG_ISDEAD;
+            UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, eD2MonsterAnimMode_ns::Dead);
+            Monster::MONSTER_RemoveAiAndRegenTimers(pGame, pMerc);
           }
 
-          return nErrorLine;
+          uint32_t nItemBytes;
+          const int nResult = PLRSAVE_DispatchItemLoadByFormat(pGame, pMerc, pdwReadPos, nVersion, pStart + nBytesRemaining - pdwReadPos, 0, &nItemBytes);
+          if (nResult) {
+            return nResult;
+          }
+
+          ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pMerc, 0, 0);
+          ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pMerc, 0);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pMerc), 0);
+          Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
+          *pnBytesConsumed = pdwReadPos + nItemBytes - pStart;
         }
       }
-
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Premature end of save data.");
     }
 
-    return 0xe;
+    return 0;
 }
 
 // Restores skill hotkeys and active left/right skill assignments from a legacy save stream. Reads up to 8 hotkey entries (indices 8-15) from pbParam, remapping raw skill byte values (0x9C-0xD8 range shifted +0x41, 0xFF → -1) via SetGotkeyInfo. If stream is long enough also restores shift-left/right skill slots. Outputs bytes consumed in *pnParam.
@@ -2211,168 +2188,136 @@ int __stdcall _oldSaveGameLoadingPart9(D2UnitStrc * pUnit, uint8_t * pbParam, ui
 // Loads a player from a legacy/old-format save file (D2SaveFileHeaderStrc) and creates/restores the player unit. Validates min size (0x82), parses the header via _oldSaveGameLoadingPart, then walks the file sequentially through _oldSaveGameLoadingPart2..9 (stats, then skills, items, corpse, waypoints), advancing a cursor by the byte count each part writes back through ppUnit. Clamps gold/goldbank to inventory/stash limits, restores hp/mana and re-selects left/right skills, recomputes next-level exp (TXT_Experience), and sends a weapon-switch packet (0x97) if the client had weapons swapped. Out: *ppUnit = the loaded D2UnitStrc. Returns 0 on success or a nonzero error code. NOTE: nLoadResult/nNewCharFlags are read before assignment in the decompile — likely set via the out-params of _oldSaveGameLoadingPart (stale-snapshot artifact).
 // 1.14d mac: 00209d77
 int32_t __fastcall SEVER_loadFrom_Old_Savegame(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, D2UnitStrc * * ppUnit, D2RoomStrc * dwParam6, uint32_t dwParam7, uint32_t dwParam8) {
-    // Frame slots -28..-20 are ONE object: &nSavedHp is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nSavedHp;
-      D2ClientStrc* pClientOrig;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame slots -12..-4 are ONE object: &pSavedMana is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame1_t {
-      union {
-        D2UnitStrc* pSavedMana; // the loaded unit out of _oldSaveGameLoadingPart
-        int32_t nSavedMana; // the same slot once the unit is loaded: the saved mana stat
-      };
-      ::SGAMEDATA* pGameLocal;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 8, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    BOOL nResult;
-    int32_t iVar1;
-    D2UnitDataPlayerStrc* pPlayerData;
-    int32_t nLevel;
-    uint32_t nNextExpRequired;
-    uint32_t nNewCharFlags;
-    uint8_t* pItemsData;
-    short int* pCorpseHeader;
-    uint8_t* pCorpseData;
-    int32_t nPart8Result;
-    uint32_t nSkillMin;
-    uint32_t nSkillMax;
-    eD2Skills leftSkill;
-    eD2Skills rightSkill;
-    D2ClientStrc* pClientForSwitch;
-    D2UnitStrc** ppUnitOut = ppUnit;
-    uint32_t nPartBytes; // the byte count each load part writes back (was kept in the ppUnit parameter slot)
-    uint32_t nGoldLimit = nSavefileSize;
-    __frame1.pSavedMana = 0;
-    *ppUnit = 0;
+    D2UnitStrc* pLoadedUnit = nullptr;
+    *ppUnit = nullptr;
     if (nSavefileSize < 0x82) {
       return 9;
     }
 
-    __frame0.pClientOrig = pClient;
-    __frame1.pGameLocal = pGame;
-    int nLoadResult = _oldSaveGameLoadingPart(pGame, pClient, (int*)pSavefile, &__frame1.pSavedMana, (uint32_t*)&__frame0.nSavedHp, &nSavefileSize, &nSkillMin, &nSkillMax, &rightSkill, &leftSkill, &nPartBytes);
-    D2UnitStrc* pUnit = __frame1.pSavedMana;
-    if (nLoadResult) {
-      return nLoadResult;
+    uint32_t bCreateNew;
+    uint32_t nVersion;
+    uint32_t nStatCount;
+    uint32_t nSkillCount;
+    eD2Skills eLeftSkill;
+    eD2Skills eRightSkill;
+    uint32_t nRead;
+    int nResult = _oldSaveGameLoadingPart(pGame, pClient, (int*)pSavefile, &pLoadedUnit, &bCreateNew, &nVersion, &nStatCount, &nSkillCount, &eLeftSkill, &eRightSkill, &nRead);
+    if (nResult) {
+      return nResult;
     }
-    if (__frame0.nSavedHp) {
-      nResult = SERVER_CreatePlayerUnit(__frame1.pGameLocal, pClient, ppUnitOut);
+    if (bCreateNew) {
+      return SERVER_CreatePlayerUnit(pGame, pClient, ppUnit);
+    }
+
+    D2UnitStrc* pUnit = pLoadedUnit;
+    *ppUnit = pUnit;
+    uint8_t* pSection = (uint8_t*)pSavefile + nRead;
+    nSavefileSize -= nRead;
+    nResult = _oldSaveGameLoadingPart2(pUnit, (int*)pSection, nVersion, &nRead);
+    if (nResult) {
       return nResult;
     }
 
-    *ppUnitOut = __frame1.pSavedMana;
-    uint8_t* pSaveCursor = (uint8_t*)((intptr_t)nPartBytes + (intptr_t)pSavefile);
-    int nBytesRemaining = nGoldLimit - (int)nPartBytes;
-    nLoadResult = _oldSaveGameLoadingPart2(__frame1.pSavedMana, (int*)pSaveCursor, nSavefileSize, &nPartBytes);
-    if (nLoadResult) {
-      return nLoadResult;
+    pSection += nRead;
+    nSavefileSize -= nRead;
+    nResult = _oldSaveGameLoadingPart3(pUnit, (uint32_t*)pSection, nVersion, &nRead);
+    if (nResult) {
+      return nResult;
     }
 
-    uint8_t* pDataCursor = pSaveCursor + (intptr_t)nPartBytes;
-    nBytesRemaining -= (int)nPartBytes;
-    nLoadResult = _oldSaveGameLoadingPart3(pUnit, (uint32_t*)pDataCursor, nSavefileSize, &nPartBytes);
-    if (nLoadResult) {
-      return nLoadResult;
+    pSection += nRead;
+    nSavefileSize -= nRead;
+    nResult = _oldSaveGameLoadingPart4(pUnit, (uint32_t*)pSection, nVersion, &nRead);
+    if (nResult) {
+      return nResult;
     }
 
-    pItemsData = pDataCursor + (intptr_t)nPartBytes;
-    nBytesRemaining -= (int)nPartBytes;
-    nLoadResult = _oldSaveGameLoadingPart4(pUnit, (uint32_t*)pItemsData, nSavefileSize, &nPartBytes);
-    if (nLoadResult) {
-      return nLoadResult;
+    pSection += nRead;
+    nSavefileSize -= nRead;
+    nResult = _oldSaveGameLoadingPart5(pGame, pUnit, pSection, 0x10, nVersion, (int*)&nRead);
+    if (nResult) {
+      return nResult;
     }
 
-    pItemsData += (intptr_t)nPartBytes;
-    nBytesRemaining -= (int)nPartBytes;
-    nLoadResult = _oldSaveGameLoadingPart5(__frame1.pGameLocal, pUnit, pItemsData, 0x10, nSavefileSize, (int*)&nPartBytes);
-    if (nLoadResult) {
-      return nLoadResult;
-    }
-
-    __frame0.nSavedHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    __frame1.nSavedMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    nLoadResult = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    if ((nLoadResult < 0 || (nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit) , nLoadResult > (int)nGoldLimit)) && pUnit) {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
-        D2Common::Units::GetInventoryGoldLimit(pUnit);
+    const int32_t nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    const int32_t nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    if (nGold < 0 || nGold > D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+      if (pUnit) {
+        if (pUnit->eUnitType == UNIT_PLAYER) {
+          D2Common::Units::GetInventoryGoldLimit(pUnit);
+        }
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
       }
-
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
     }
 
-    nLoadResult = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
-    if ((nLoadResult < 0 || (nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit) , nLoadResult > (int)nGoldLimit)) && pUnit) {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
-        D2Common::Units::GetStashGoldLimit(pUnit);
+    nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
+    if (nGold < 0 || nGold > (int32_t)D2Common::Units::GetStashGoldLimit(pUnit)) {
+      if (pUnit) {
+        if (pUnit->eUnitType == UNIT_PLAYER) {
+          D2Common::Units::GetStashGoldLimit(pUnit);
+        }
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
       }
-
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
     }
 
-    pItemsData += (intptr_t)nPartBytes;
-    nBytesRemaining -= (int)nPartBytes;
-    iVar1 = _oldSaveGameLoadingPart6(__frame1.pGameLocal, __frame0.pClientOrig, pUnit, pItemsData, nSkillMax, nSavefileSize, &nPartBytes);
-    if (!iVar1) {
-      uint8_t bIsWeaponSwapped;
-      PlayerSave2::PLAYERSAVE2_LoadOldSavegame_ReturnZero();
-      if (rightSkill != SKILL_Attack) {
-        SKILLS::SkillsServer::Server_SelectSkill(pUnit, 1, rightSkill, -1);
-      }
-      if (leftSkill != SKILL_Attack) {
-        SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, leftSkill, -1);
-      }
+    pSection += nRead;
+    nSavefileSize -= nRead;
+    nResult = _oldSaveGameLoadingPart6(pGame, pClient, pUnit, pSection, nSkillCount, nVersion, &nRead);
+    if (nResult) {
+      return nResult;
+    }
 
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pPlayerData->eLeftSkillId = rightSkill;
-      pPlayerData->eRightSkillId = leftSkill;
-      nBytesRemaining -= (int)nPartBytes;
-      pItemsData += (intptr_t)nPartBytes;
-      nLoadResult = PLRSAVE_DispatchItemLoadByFormat(__frame1.pGameLocal, pUnit, pItemsData, nSavefileSize, nBytesRemaining, 0, &nPartBytes);
-      if (!nLoadResult) {
-        nGoldLimit = nBytesRemaining - (int)nPartBytes;
-        pCorpseHeader = (short int*)(pItemsData + (intptr_t)nPartBytes);
-        iVar1 = _oldSaveGameLoadingPart7(__frame1.pGameLocal, pUnit, pCorpseHeader, nSavefileSize, nGoldLimit, &nPartBytes);
-        if (!iVar1) {
-          pCorpseData = (uint8_t*)((intptr_t)pCorpseHeader + (intptr_t)nPartBytes);
-          nPart8Result = _oldSaveGameLoadingPart8(pUnit, pCorpseData, nSavefileSize, nGoldLimit - (int)nPartBytes, &nPartBytes, __frame1.pGameLocal);
-          if (!nPart8Result) {
-            pCorpseData += (intptr_t)nPartBytes;
-            nPartBytes = 0;
-            _oldSaveGameLoadingPart9(pUnit, pCorpseData, nSavefileSize, (int*)&nPartBytes);
-          }
+    PlayerSave2::PLAYERSAVE2_LoadOldSavegame_ReturnZero(pGame, pUnit);
+    if (eLeftSkill != SKILL_Attack) {
+      SKILLS::SkillsServer::Server_SelectSkill(pUnit, 1, eLeftSkill, -1);
+    }
+    if (eRightSkill != SKILL_Attack) {
+      SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, eRightSkill, -1);
+    }
+
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    pPlayerData->eLeftSkillId = eLeftSkill;
+    pPlayerData->eRightSkillId = eRightSkill;
+    nSavefileSize -= nRead;
+    pSection += nRead;
+    nResult = PLRSAVE_DispatchItemLoadByFormat(pGame, pUnit, pSection, nVersion, nSavefileSize, 0, &nRead);
+    if (!nResult) {
+      nSavefileSize -= nRead;
+      pSection += nRead;
+      nResult = _oldSaveGameLoadingPart7(pGame, pUnit, (short*)pSection, nVersion, nSavefileSize, &nRead);
+      if (!nResult) {
+        nSavefileSize -= nRead;
+        pSection += nRead;
+        nResult = _oldSaveGameLoadingPart8(pUnit, pSection, nVersion, nSavefileSize, &nRead, pGame);
+        if (!nResult) {
+          pSection += nRead;
+          nRead = 0;
+          _oldSaveGameLoadingPart9(pUnit, pSection, nVersion, (int*)&nRead);
         }
       }
-
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, __frame0.nSavedHp, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, __frame1.nSavedMana, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
-      if (!pUnit) {
-        iVar1 = -1;
-      } else {
-        iVar1 = pUnit->nClassId;
-      }
-
-      nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-      nNextExpRequired = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(iVar1, nLevel);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_nextexp, nNextExpRequired, 0);
-      pClientForSwitch = __frame0.pClientOrig;
-      bIsWeaponSwapped = GAME::Clients::HasWeaponSwapped(__frame0.pClientOrig);
-      if (bIsWeaponSwapped != '\0') {
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x97_WeaponSwitch(pClientForSwitch);
-      }
-
-      iVar1 = 0;
     }
 
-    return iVar1;
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nMana, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
+    int32_t nClassId;
+    if (!pUnit) {
+      nClassId = -1;
+    } else {
+      nClassId = pUnit->nClassId;
+    }
+
+    const int32_t nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const uint32_t nNextExp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nLevel);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_nextexp, nNextExp, 0);
+    if (GAME::Clients::HasWeaponSwapped(pClient)) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x97_WeaponSwitch(pClient);
+    }
+
+    return 0;
 }
 
 // 1.14d mac: 0020a91b

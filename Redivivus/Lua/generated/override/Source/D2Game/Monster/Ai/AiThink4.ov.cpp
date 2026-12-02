@@ -47,8 +47,8 @@ namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8486 = &AI_Pet_EvaluateM
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8487 = &AI_Pet_ThinkCombatAndFollow; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8488 = &AITHINK4_PetThinkCastSkillAndFollow; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8489 = &AITHINK_Fn1_NecroPet; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8490 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int32_t, int, D2UnitStrc *, D2SeedStrc *)>(&AI_Hireling_SelectAndCastSkill); }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8491 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, int32_t, D2UnitStrc *, D2UnitStrc *, D2SeedStrc *, D2AiParamStrc *)>(&HirelingCombatThink); }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8490 = &AI_Hireling_SelectAndCastSkill; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8491 = &HirelingCombatThink; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8492 = &NihlathakMercAi_ClearInfernoState; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8493 = &AITHINK_Fn1_Hireable; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8494 = &AI_Function0_AttachedCasterInit; }
@@ -216,7 +216,7 @@ D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Function1_SummonMaster", ::D2Game::Monster:
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn1_Griswold", ::D2Game::Monster::AI::d2lua_ov_8496, "vpwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_TryCastRateLimitedSkill", ::D2Game::Monster::AI::d2lua_ov_8497, "npwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn1_SpecialCountess", ::D2Game::Monster::AI::d2lua_ov_8498, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_GetRandomMonsterClassForLevel", ::D2Game::Monster::AI::d2lua_ov_8499, "npwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_GetRandomMonsterClassForLevel", ::D2Game::Monster::AI::d2lua_ov_8499, "bpwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn0_GenericSpawner", ::D2Game::Monster::AI::d2lua_ov_8500, "vpwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Fn1_GenericSpawner", ::D2Game::Monster::AI::d2lua_ov_8501, "vpwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn0_BloodRaven", ::D2Game::Monster::AI::d2lua_ov_8502, "vpwp");
@@ -377,7 +377,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8496, "D2Game.Monster.AI.AITHINK_Fn1_Griswold", ::D2Game::Monster::AI::d2lua_ov_8496, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8497, "D2Game.Monster.AI.AI_Monster_TryCastRateLimitedSkill", ::D2Game::Monster::AI::d2lua_ov_8497, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8498, "D2Game.Monster.AI.AITHINK_Fn1_SpecialCountess", ::D2Game::Monster::AI::d2lua_ov_8498, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8499, "D2Game.Monster.AI.AI_GetRandomMonsterClassForLevel", ::D2Game::Monster::AI::d2lua_ov_8499, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2AiGeneralStrc"),
+    D2LUA_OV(8499, "D2Game.Monster.AI.AI_GetRandomMonsterClassForLevel", ::D2Game::Monster::AI::d2lua_ov_8499, 2, "bpwp", "SGAMEDATA|D2UnitStrc|int"),
     D2LUA_OV(8500, "D2Game.Monster.AI.AITHINK_Fn0_GenericSpawner", ::D2Game::Monster::AI::d2lua_ov_8500, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8501, "D2Game.Monster.AI.AI_Fn1_GenericSpawner", ::D2Game::Monster::AI::d2lua_ov_8501, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8502, "D2Game.Monster.AI.AITHINK_Fn0_BloodRaven", ::D2Game::Monster::AI::d2lua_ov_8502, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),

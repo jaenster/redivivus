@@ -312,16 +312,16 @@ void __fastcall SetDwArgsIfNotNeg0x29a(D2AiGeneralStrc * pMonsterAi, int32_t dwA
       return;
     }
     if (dwArg0 != -0x29a) {
-      pMonsterAi->dwArg0 = dwArg0;
+      pMonsterAi->nArgs[0] = dwArg0;
     }
     if (dwArg1 != -0x29a) {
-      pMonsterAi->dwArg1 = dwArg1;
+      pMonsterAi->nArgs[1] = dwArg1;
     }
     if (dwArg2 == -0x29a) {
       return;
     }
 
-    pMonsterAi->dwArg2 = dwArg2;
+    pMonsterAi->nArgs[2] = dwArg2;
 }
 
 // EDX pMonStatsTxtRecord: callers pass TXT_MonStats_GetLine(pUnit->dwClassId); not read here.
@@ -369,9 +369,9 @@ void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc
     }
     if (!pMonsterAiGeneral->fpFunction || (pAiListEntry = MONSTERAI_GetAiFunctionFromTable(pUnit, pMonsterAiGeneral->nFunctionId) , pMonsterAiGeneral->fpFunction != pAiListEntry->fpMain) || !pAiListEntry->fpSecondary) {
       AI_Main lpfn;
-      pMonsterAiGeneral->dwArg0 = 0;
-      pMonsterAiGeneral->dwArg1 = 0;
-      pMonsterAiGeneral->dwArg2 = 0;
+      pMonsterAiGeneral->nArgs[0] = 0;
+      pMonsterAiGeneral->nArgs[1] = 0;
+      pMonsterAiGeneral->nArgs[2] = 0;
       Ai::AiGeneral::ResetAiGeneralStrc(pGame, pUnit);
       pAiListEntry = MONSTERAI_GetAiFunctionFromTable(pUnit, nFunctionId);
       if (pAiListEntry) {
@@ -692,8 +692,8 @@ void __fastcall HirelingFarWander(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
-    if (nOwnerDist > 10 && !pAiGeneral->dwArg0) {
-      pAiGeneral->dwArg0 = 1;
+    if (nOwnerDist > 10 && !pAiGeneral->nArgs[0]) {
+      pAiGeneral->nArgs[0] = 1;
       WalkRandomOffsetAroundUnit(pGame, pUnit, pTarget, 0xc);
       return;
     }
@@ -709,7 +709,7 @@ void __fastcall HirelingFarWander(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     sSeed = D2_SEED_NEXT_VAL(sSeed);
     pUnit->sSeed = sSeed;
     if ((sSeed.nSeedLow & 0xff) < 0x1a) {
-      pAiGeneral->dwArg0 = 0;
+      pAiGeneral->nArgs[0] = 0;
     }
 
     PlanNextAiMove(pGame, pUnit, 10);

@@ -662,7 +662,7 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     sPetData.nSeed = pHireInfo->nSeed;
-    sPetData.nNameId = (int)(uint16_t)pHireInfo->nNameStringId;
+    sPetData.nNameId = (int)pHireInfo->nNameStringId;
     nAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireInfo->nNameStringId);
     BVar1 = D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)pGame->nDifficulty, &sMercHireData);
     if (!BVar1) {

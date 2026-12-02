@@ -130,11 +130,6 @@ struct D2ItemsTableStrc {
 #endif // D2_DEFINED_D2ItemsTableStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2ItemStatCostDescPriorityStrc {
-    D2ItemStatCostDescPriorityStrc() {}
-    D2ItemStatCostDescPriorityStrc(uint32_t v) { *reinterpret_cast<uint32_t*>(this) = v; }
-    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-    D2ItemStatCostDescPriorityStrc(short a0, short a1) : nStatId(a0), nDescPriority(a1) {}
-
     /* 0x00 */ short nStatId; // ItemStatCost row index
     /* 0x02 */ short nDescPriority; // descpriority column; qsort key (SORT_ItemDescPriority)
 };

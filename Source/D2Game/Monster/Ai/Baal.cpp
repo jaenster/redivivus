@@ -439,7 +439,7 @@ static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiG
       anWeights[0xd] = 0x28;
     }
 
-    anWeights[0xf] = (2 - nParam1->dwArg1) * 10;
+    anWeights[0xf] = (2 - nParam1->nArgs[1]) * 10;
     if (anWeights[0xf] < 0) {
       anWeights[0xf] = 0;
     }
@@ -533,7 +533,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
     BOOL bVeryFarFromAnchor;
     eD2UnitType eUnitType;
     eD2CollisionShapeType nCollisionWidth;
-    int nCombatAiState = pAiGeneral->dwArg0;
+    int nCombatAiState = pAiGeneral->nArgs[0];
     if (nCombatAiState) {
       return nCombatAiState;
     }
@@ -621,127 +621,52 @@ void __fastcall AI_BAAL_CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * 
 }
 
 // Baal-AI helper that spawns a single weakened Baal clone minion. First counts existing "powerful skill" minions via CallForEachMinion/AI_BAAL_CountPowerfulSkills and bails if any already exist (one-clone guard). Resolves Baal's current target/owner, derives a spawn position near the target (or Baal) by jittering its X/Y with the room/unit RNG (mod 0x18 offsets), finds a valid nearby room, and spawns the clone monster (class id ~0x23a) via SpawnMonster. The clone is flagged NOXP|NOTC, restarts AI thinking, is registered as Baal's minion (AssignMinionOwner/AddMinionToList, mutual StoreOwner), and gets 1/3 of Baal's max-hp/current-hp with hpregen 0. On success increments a counter at *(nParam+0x18) and returns 1 (packed in EAX high bits); returns 0 if guard hit, owner dead, or spawn failed.
-static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * nParam, D2UnitStrc * pUnit) {
-    // Frame slots -32..-24 are ONE object: &nSeedMulHi is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2UnitStrc* nSeedMulHi;
-      uint32_t nCloneClassId;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame slots -20..-4 are ONE object: &nPowerfulSkillCount is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame1_t {
-      int nPowerfulSkillCount;
-      uint32_t nSpawnYOut;
-      uint32_t pMemoryTmp;
-      int nTargetX;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 16, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    D2DynamicPathStrc* pDynamicPath;
-    int32_t nOwnerGuid;
-    eD2UnitType eOwnerType;
-    int nPosY;
-    nPosY = 0;
-    __frame1.nPowerfulSkillCount = 0;
-    __frame0.nSeedMulHi = pUnit;
-    Ai::AiGeneral::CallForEachMinion(pUnit, &__frame0.nSeedMulHi, &__frame1.nPowerfulSkillCount, (pfnMinionForEachCallback)AI_BAAL_CountLivingMinions);
-    if (__frame1.nPowerfulSkillCount) {
+static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit) {
+    D2UnitStrc* pSelf = pUnit;
+    int nLivingMinions = 0;
+    Ai::AiGeneral::CallForEachMinion(pUnit, &pSelf, &nLivingMinions, (pfnMinionForEachCallback)AI_BAAL_CountLivingMinions);
+    if (nLivingMinions) {
       return false;
     }
 
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pTargetUnit) {
-      BOOL bIsOwnerAlive;
-      bIsOwnerAlive = UNIT::SUnit::CheckForModeZeroDeath(pTargetUnit);
-      if (!bIsOwnerAlive) {
-        return false;
-      }
-    }
-
-    eD2MonsterAnimMode eSpawnAnimMode;
-    eSpawnAnimMode = eD2MonsterAnimMode_ns::Neutral;
-    __frame0.nCloneClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x23a ? -1 : 0x23a;
-    D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, (int*)&__frame0.nCloneClassId, &__frame1.pMemoryTmp, &__frame1.nSpawnYOut, &eSpawnAnimMode, (uint32_t)pGame->nDifficulty, nullptr);
-    pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pTargetUnit) {
-      eOwnerType = pTargetUnit->eUnitType;
-      if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-        __frame1.nTargetX = pTargetUnit->pPath.pStaticPath->nPosX;
-        goto spawn_near_center;
-      }
-
-      pDynamicPath = pTargetUnit->pPath.pDynamicPath;
-    } else {
-      eOwnerType = pUnit->eUnitType;
-      if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-        __frame1.nTargetX = pUnit->pPath.pStaticPath->nPosX;
-        goto spawn_near_center;
-      }
-
-      pDynamicPath = pUnit->pPath.pDynamicPath;
-    }
-    if (pDynamicPath) {
-      __frame1.nTargetX = D2Common::PATH::DynamicPath::GetXPos(pDynamicPath);
-    } else {
-      __frame1.nTargetX = 0;
-    }
-
-    spawn_near_center:
-    if (!pTargetUnit) {
-      eOwnerType = pUnit->eUnitType;
-      if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-        nPosY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      }
-    } else {
-      eOwnerType = pTargetUnit->eUnitType;
-      if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-        nPosY = pTargetUnit->pPath.pStaticPath->nPosY;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nPosY = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-      }
-    }
-    uint64_t uSeedRollX = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    __frame1.pMemoryTmp = (int)((uint32_t)uSeedRollX % 0x18) - 0xc + __frame1.nTargetX;
-    D2SeedStrc sNewSeed = D2_SEED_NEXT_VAL(uSeedRollX);
-    pUnit->sSeed = sNewSeed;
-    uint32_t nSpawnYJitter = sNewSeed.nSeedLow % 0x18 - 0xc + nPosY;
-    __frame1.nSpawnYOut = nSpawnYJitter;
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), __frame1.pMemoryTmp, nSpawnYJitter);
-    if (!pSpawnRoom) {
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (pOwner && !UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
       return false;
     }
 
-    nSpawnYJitter = __frame1.nSpawnYOut;
-    D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), __frame1.pMemoryTmp, nSpawnYJitter);
-    pTargetUnit = Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, __frame1.pMemoryTmp, __frame1.nSpawnYOut, __frame0.nCloneClassId, eSpawnAnimMode, -1, 0);
-    if (!pTargetUnit) {
+    int nCloneClassId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitClone);
+    uint32_t nSpawnX;
+    uint32_t nSpawnY;
+    eD2MonsterAnimMode eSpawnMode = eD2MonsterAnimMode_ns::Neutral;
+    D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->nDifficulty, nullptr);
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nY = pTarget ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nX += D2_SeedRoll(&pUnit->sSeed) % 24 - 12;
+    nY += D2_SeedRoll(&pUnit->sSeed) % 24 - 12;
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
+    if (!pRoom) {
       return false;
     }
 
-    pTargetUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
-    RestartAiThink(pGame, pTargetUnit, 0xf);
-    eOwnerType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
-    nOwnerGuid = !pUnit ? -1 : pUnit->nUnitGUID;
+    D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
+    D2UnitStrc* pClone = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nCloneClassId, eSpawnMode, -1, 0);
+    if (!pClone) {
+      return false;
+    }
 
-    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, nOwnerGuid, eOwnerType, 1, 0);
-    Ai::AiGeneral::AddMinionToList(pGame, pUnit, pTargetUnit);
-    eOwnerType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
-    nOwnerGuid = !pUnit ? -1 : pUnit->nUnitGUID;
-
-    Ai::AiGeneral::AssignMinionOwner(pGame, pTargetUnit, nOwnerGuid, eOwnerType, 1, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTargetUnit, UNITSTAT_maxhp, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) / 3, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTargetUnit, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTargetUnit, UNITSTAT_hpregen, 0, 0);
-    D2Common::Units::StoreOwner(pTargetUnit, pUnit);
-    D2Common::Units::StoreOwner(pUnit, pTargetUnit);
+    pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+    RestartAiThink(pGame, pClone, 15);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
+    Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) / 3, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
+    D2Common::Units::StoreOwner(pClone, pUnit);
+    D2Common::Units::StoreOwner(pUnit, pClone);
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
-    nParam->dwArg1++;
+    ++pAiGeneral->nArgs[1];
     return true;
 }
 
@@ -879,7 +804,7 @@ void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitSt
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pInfernoCommand && storedCommandArg1 && storedCommandArg2) {
-      D2AiCmdArgumentsStrc cmdArgs;
+      D2MonsterAiCmdStrc cmdArgs;
       cmdArgs.nCmdArg[0] = 10;
       cmdArgs.nCmdArg[1] = storedCommandArg1;
       cmdArgs.nCmdArg[2] = storedCommandArg2;
@@ -899,7 +824,7 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2UnitStrc* pBestTarget = SelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)AI_BAAL_IsUnitInRange, pUnit);
     D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pAnchorCmd) {
-      D2AiCmdArgumentsStrc anchorCmdArgs;
+      D2MonsterAiCmdStrc anchorCmdArgs;
       eUnitType = pUnit->eUnitType;
       anchorCmdArgs.nCmdArg[0] = 10;
       int nCmdArg1Value;
@@ -999,7 +924,7 @@ void __fastcall AI_Fn1_UberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
 void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsDead;
     int nAction;
-    D2AiCmdArgumentsStrc anchorCmdArgs;
+    D2MonsterAiCmdStrc anchorCmdArgs;
     D2UnitStrc* pBestTarget;
     int nCandidateCount;
     int nBestScore;
