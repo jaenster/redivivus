@@ -9071,7 +9071,7 @@ export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "DropItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSourceUnit: U<T> | undefined, pUnit: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, x: number, y: number) => void>;
     readonly "FindBestSpotToSpawnItem": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pPoint: P<T, "POINT"> | undefined, pNewPosition: P<T, "POINT"> | undefined, nCollisionMask: number, nMaxSearchRadius: number) => P<T, "D2RoomStrc"> | undefined>;
     readonly "FreeUnusedItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nAct: number) => void>;
-    readonly "GAME_GetItemQuality": EngineFunction<(this: void, nItemClassId: number, nVictimLevel: number, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAttacker: U<T> | undefined, pQualityMods: P<T, "uint16_t"> | undefined) => number>;
+    readonly "GAME_GetItemQuality": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAttacker: U<T> | undefined, pQualityMods: P<T, "uint16_t"> | undefined, nVictimLevel: number, nItemClassId: number) => number>;
     readonly "GetLevel": EngineFunction<(this: void, pUnit: U<T> | undefined, eLevel: number) => number>;
     readonly "HasQuestItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwItemCode: number) => U<T> | undefined>;
     readonly "INVENTORY_RemoveItemFromOwner": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined) => void>;
