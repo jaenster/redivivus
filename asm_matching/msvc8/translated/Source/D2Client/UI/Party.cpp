@@ -14,6 +14,7 @@
 #include "Source/D2Client/Unit/Player.h"
 #include "Source/D2Client/Unit/PlayerList.h"
 #include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/D2Win/D2Win.h"
 #include "Source/D2gfx/D2gfx.public.h"
 #include "Source/Fog/Fog.h"
@@ -449,7 +450,7 @@ static void __stdcall UI_DrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int3
     uint16_t* pTruncate = &wszLevelName[0xfe];
     if (D2Win::Src::D2WinFont::DRAW_text0(wszLevelName) > 0x8c) {
       int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLevelName);
-      uint16_t wLastChar = wszLevelName[nLength - 1];
+      UnicodeChar wLastChar = wszLevelName[nLength - 1];
       char szEllipsis[] = "....";
       uint16_t wszEllipsis[5];
       wszEllipsis[0] = L'\0';
@@ -458,7 +459,7 @@ static void __stdcall UI_DrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int3
       wszEllipsis[3] = L'\0';
       wszEllipsis[4] = L'\0';
       D2Lang::UTF8_ConvertToWideChar(wszEllipsis, szEllipsis, 5);
-      wszEllipsis[3] = wLastChar;
+      wszEllipsis[3] = wLastChar.wChar;
       int nMaxWidth = 0x8b - D2Win::Src::D2WinFont::DRAW_text0(wszEllipsis);
       while (D2Win::Src::D2WinFont::DRAW_text0(wszLevelName) > nMaxWidth) {
         --pTruncate;
