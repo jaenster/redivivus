@@ -698,7 +698,6 @@ BOOL __fastcall CODEC_EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block 
 
 // 1.14d mac: 0012ccbe
 int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc * pCelEntry) {
-    uint32_t nColorEntries;
     D2DccFileHeaderStrc sDccHeader;
     uint32_t nBytesRead;
     D2MPQFileStrc* pArchive;
@@ -707,9 +706,8 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
       return 0;
     }
 
-    int bReadOk = Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, &sDccHeader, 0xf, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
-    if (bReadOk && nBytesRead == 0xf && sDccHeader.nSignature == 't') {
-      DWORD nFileSize;
+    int bReadOk = 0;
+    if (Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, &sDccHeader, 0xf, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0) && nBytesRead == 0xf && sDccHeader.nSignature == 't') {
       pCelEntry->dwVersion = (uint32_t)sDccHeader.nVersion;
       pCelEntry->dwFlags = sDccHeader.nTag;
       pCelEntry->dwEncoding = 0;
@@ -719,19 +717,20 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
         sDccHeader.nDirections = 0x20;
       }
 
-      nColorEntries = (uint32_t)sDccHeader.nDirections;
-      bReadOk = Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, pCelEntry->adwDirectionOffsets, nColorEntries * 4, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
-      if (bReadOk && nBytesRead == nColorEntries * 4) {
-        nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, (LPDWORD)0x0);
-        pCelEntry->adwDirectionOffsets[sDccHeader.nDirections] = nFileSize;
-        Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
-        pCelEntry->byCacheFlags |= 2;
-        return 1;
+      uint32_t nOffsetsSize = sDccHeader.nDirections * sizeof(pCelEntry->adwDirectionOffsets[0]);
+      if (Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, pCelEntry->adwDirectionOffsets, nOffsetsSize, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0) && nBytesRead == nOffsetsSize) {
+        bReadOk = 1;
       }
     }
+    if (!bReadOk) {
+      Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
+      return 0;
+    }
 
+    pCelEntry->adwDirectionOffsets[sDccHeader.nDirections] = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, (LPDWORD)0x0);
     Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
-    return 0;
+    pCelEntry->byCacheFlags |= 2;
+    return 1;
 }
 
 // 1.14d mac: 0012ce1c

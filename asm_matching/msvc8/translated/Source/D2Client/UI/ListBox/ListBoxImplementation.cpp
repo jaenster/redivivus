@@ -623,40 +623,33 @@ int __fastcall HandleScrollTrackClick(::ListBoxImplementation * pThis, int, D2UI
 
 // 1.14d mac: 000c1540 D2Client::UI::ListBox::ListBoxImplementation::OnMouseDown
 int __fastcall OnMouseDown(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    uint16_t uMouseY;
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX <= pThis->nPosX || nMouseX >= pThis->nWidth + pThis->nPosX || nMouseY <= pThis->nPosY || nMouseY >= pThis->nHeight + pThis->nPosY) {
+    BOOL bInBounds = nMouseX > pThis->nPosX && nMouseX < pThis->nWidth + pThis->nPosX && nMouseY > pThis->nPosY && nMouseY < pThis->nHeight + pThis->nPosY;
+    if (!bInBounds) {
       return 0;
     }
 
     pThis->bMouseDown = 1;
-    uint32_t nClickX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nClickY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if ((int)nClickX > pThis->nScrollBarX && (int)nClickX < pThis->nScrollBarX + 0x10 && (int)nClickY > pThis->nScrollBarY - 0xc && (int)nClickY < pThis->nScrollBarY) {
+    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 0x10 && nMouseY > pThis->nScrollBarY - 0xc && nMouseY < pThis->nScrollBarY) {
       pThis->bScrollUpPressed = 1;
       pThis->nScrollRepeatCount = 0;
       return 1;
     }
-
-    BOOL nHitResult = vc8_thiscall(IsMouseOnScrollDown)(pThis, pMsg);
-    if (nHitResult == 1) {
+    if (vc8_thiscall(IsMouseOnScrollDown)(pThis, pMsg) == 1) {
       pThis->bScrollDownPressed = 1;
       pThis->nScrollRepeatCount = 0;
       return 1;
     }
-
-    nHitResult = vc8_thiscall(IsMouseOnScrollTrack)(pThis, pMsg);
-    if (nHitResult == 1) {
-      uMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    if (vc8_thiscall(IsMouseOnScrollTrack)(pThis, pMsg) == 1) {
+      pThis->nTrackPressMouseY = HIWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h HIWORD, the Y word is read again after the hit tests
       pThis->bScrollTrackPressed = 1;
-      pThis->nTrackPressMouseY = (uint32_t)uMouseY;
       return 1;
     }
     if (pThis->pfnOnItemActivated) {
-      int nHitItemIdx;
-      nHitItemIdx = vc8_thiscall(HitTestItem)(pThis, pMsg);
-      pThis->nPressedItemIndex = nHitItemIdx;
+      pThis->nPressedItemIndex = vc8_thiscall(HitTestItem)(pThis, pMsg);
     }
 
     return 1;
