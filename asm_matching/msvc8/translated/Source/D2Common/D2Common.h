@@ -287,7 +287,7 @@ typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(struct D2UnitStrc * pUnit
 #endif
 #ifndef RECON_FPTD_pfnStatChangedCb
 #define RECON_FPTD_pfnStatChangedCb
-typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, uint16_t nStatId, uint32_t dwValue, struct D2UnitStrc * pOwner);
+typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, int nStatId, uint32_t dwValue, struct D2UnitStrc * pOwner);
 #endif
 
 // Data types
@@ -1371,7 +1371,7 @@ struct D2DynamicPathStrc {
     /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
     /* 0x010 */ short nTargetX; // Target tile X
-    /* 0x012 */ short nTargetY; // Target tile Y
+    /* 0x012 */ uint16_t nTargetY; // Target tile Y
     /* 0x014 */ short nPrevTargetX; // Previous target tile X
     /* 0x016 */ short nPrevTargetY; // Previous target tile Y
     /* 0x018 */ short nSavedTargetX; // Saved/final target tile X
@@ -1453,11 +1453,6 @@ struct D2fpSkillFuncArg {
     /* 0x00 */ struct D2UnitStrc * pUnit;
     /* 0x04 */ int32_t nSize;
     /* 0x08 */ struct D2fpSkillFuncSub * pSub;
-    /* 0x0C */ int32_t nRadiusSq; // Squared radius for distance check (param_2 * param_2)
-    /* 0x10 */ int32_t bAvoidTownRooms; // Flag: skip town rooms (nParam & 0x2000)
-    /* 0x14 */ int32_t nRoomCount; // Number of rooms from GetAdjacentRoomsList
-    /* 0x18 */ struct D2UnitStrc * pUnit2;
-    /* 0x1C */ struct D2RoomStrc * * ppRoomList; // struct D2RoomStrc** array from GetAdjacentRoomsList
 };
 #endif // D2_DEFINED_D2fpSkillFuncArg
 #ifndef D2_DEFINED_D2fpSkillFuncSub
@@ -1738,7 +1733,7 @@ struct D2ItemStatCostOpRelationStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
-    /* 0x004 */ D2ItemStatCostFlags dwItemStatFlags;
+    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
     /* 0x008 */ uint8_t sendBits;
     /* 0x009 */ uint8_t sendParamBits;
     /* 0x00A */ char csvbits;
@@ -6773,18 +6768,10 @@ struct D2NpcTxt {
     /* 0x04 */ int sellMult;
     /* 0x08 */ int buyMult;
     /* 0x0C */ int repMult;
-    /* 0x10 */ int questflagA;
-    /* 0x14 */ int questflagB;
-    /* 0x18 */ int questflagC;
-    /* 0x1C */ int questsellmultA;
-    /* 0x20 */ int questsellmultB;
-    /* 0x24 */ int questsellmultC;
-    /* 0x28 */ int questbuymultA;
-    /* 0x2C */ int questbuymultB;
-    /* 0x30 */ int questbuymultC;
-    /* 0x34 */ int questrepmultA;
-    /* 0x38 */ int questrepmultB;
-    /* 0x3C */ int questrepmultC;
+    /* 0x10 */ int questflag[3]; // columns questflag A/B/C
+    /* 0x1C */ int questsellmult[3]; // columns questsellmult A/B/C
+    /* 0x28 */ int questbuymult[3]; // columns questbuymult A/B/C
+    /* 0x34 */ int questrepmult[3]; // columns questrepmult A/B/C
     /* 0x40 */ int maxBuy[3];
 };
 #endif // D2_DEFINED_D2NpcTxt
@@ -8955,7 +8942,7 @@ int32_t __stdcall GetLastPathPointX(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetLastPathPointY(struct D2DynamicPathStrc * pDynamicPath);
 struct D2RoomStrc * __stdcall GetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int16_t nX, int16_t nY);
+void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
 void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit);
 void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID);

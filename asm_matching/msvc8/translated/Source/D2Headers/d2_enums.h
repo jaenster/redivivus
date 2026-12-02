@@ -5628,7 +5628,7 @@ using eD2QuestState_ns::QUESTSTATE_JustCompleted;
 using eD2QuestState_ns::QUESTSTATE_CannotCompleteQuestInGame;
 using eD2QuestState_ns::QUESTSTATE_FinishedInPreviousGame;
 
-typedef uint32_t eD2RendererMode;
+typedef int32_t eD2RendererMode;
 namespace eD2RendererMode_ns {
 constexpr eD2RendererMode RENDERER_Unused0 = 0;
 constexpr eD2RendererMode RENDERER_Windowed = 1;

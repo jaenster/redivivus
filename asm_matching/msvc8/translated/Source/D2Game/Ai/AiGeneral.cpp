@@ -324,18 +324,18 @@ D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(D2UnitStrc * pUnit, int nCmdArg
 }
 
 // 1.14d mac: 001a1a32
-void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pmonster, D2AiCmdArgumentsStrc * pArgs) {
-    D2MonsterAiCmdStrc* pNewCmd = CreateAiCmdStrc(pGame, pmonster);
+void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pMonster, D2MonsterAiCmdStrc * pArgs) {
+    D2MonsterAiCmdStrc* pNewCmd = CreateAiCmdStrc(pGame, pMonster);
     pNewCmd->nCmdArg[0] = pArgs->nCmdArg[0];
     pNewCmd->nCmdArg[1] = pArgs->nCmdArg[1];
     pNewCmd->nCmdArg[2] = pArgs->nCmdArg[2];
     pNewCmd->nCmdArg[3] = pArgs->nCmdArg[3];
     pNewCmd->nCmdArg[4] = pArgs->nCmdArg[4];
-    if (!(pmonster && pmonster->eUnitType == UNIT_MONSTER && pmonster->pUnitData.pUnitDataMonster)) {
+    if (!(pMonster && pMonster->eUnitType == UNIT_MONSTER && pMonster->pUnitData.pUnitDataMonster)) {
       return;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pmonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = pMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     if (!pAiGeneral) {
       return;
     }
@@ -346,7 +346,7 @@ void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, D2UnitStrc * pmonster, D
 // 1.14d mac: 001a1a86
 D2MonsterAiCmdStrc * __fastcall AI_CreateCmdIfNotExists(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nId, int32_t nId2) {
     if (!FindMonsterAiCmd(pUnit, nId, nId2)) {
-      D2AiCmdArgumentsStrc aiCmdArgs;
+      D2MonsterAiCmdStrc aiCmdArgs;
       aiCmdArgs.nCmdArg[0] = nId;
       aiCmdArgs.nCmdArg[1] = 0;
       aiCmdArgs.nCmdArg[2] = 0;
@@ -743,7 +743,7 @@ int32_t __fastcall MONSTER_GetUnitData_AiGeneral_Offset0x3C(D2UnitStrc * pUnit) 
 
 // Propagates an AI command (from pAiArguments) to every minion in pOwner's owner's pMinionList. For each resolved minion, allocates a D2MonsterAiCmdStrc via CreateAiCmdStrc, copies the 5 command args from pAiArguments, and sets the minion's pCmdCurrent to the new node. Effectively issues a coordinated AI command to all minions of the owner chain.
 // 1.14d mac: 001a192b
-void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2AiCmdArgumentsStrc * pAiArguments) {
+void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2MonsterAiCmdStrc * pAiArguments) {
     if (GetTypeInline(pOwner) != UNIT_MONSTER || !pOwner->pUnitData.pUnitDataMonster) {
       return;
     }

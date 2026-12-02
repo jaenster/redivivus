@@ -866,7 +866,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 001fef6a
-void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, uint16_t nStatId, uint32_t dwStatValue, D2UnitStrc * pOwnerUnit) {
+void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dwStatValue, D2UnitStrc * pOwnerUnit) {
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOwnerUnit, ".\\PLAYER\\PlrMsg.cpp", 0x153);
     if (!pClient) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
@@ -1060,7 +1060,7 @@ void __fastcall SendInitUpdateAttributes(D2UnitStrc * pUnit, D2ClientStrc * pCli
     for (int nStatIdx = 0; geInitAttrStatFirst[nStatIdx] != static_cast<eD2UnitStat>(-1); ++nStatIdx) {
       const eD2UnitStat eStat = geInitAttrStatFirst[nStatIdx];
       const uint32_t nStatValue = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, eStat, 0);
-      SendAttributeUpdate(pUnit, static_cast<uint16_t>(eStat), nStatValue, pClientUnit);
+      SendAttributeUpdate(pUnit, eStat, nStatValue, pClientUnit);
     }
 }
 
@@ -3975,7 +3975,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x45_Unused(::SGAMEDATA * pGame, D2UnitS
 
 // 1.14d mac: 00205629
 static eD2ServerIncomingStatus __stdcall CanInteractWithMerc(int32_t nCmdArg1, int32_t nCmdArg2, int32_t nCmdId, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint32_t nMercGUID) {
-    D2AiCmdArgumentsStrc sAiCmdArgs;
+    D2MonsterAiCmdStrc sAiCmdArgs;
     D2UnitStrc* pMercUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nMercGUID);
     if (!pMercUnit) {
       return SERVERSTATUS_BAD_TARGET;
@@ -4340,7 +4340,7 @@ static uint32_t __stdcall ValidateSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc *
     D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0x409);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0xf);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 0x4d);
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nX, (int16_t)nY);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nX, nY);
     uint32_t bPathReachable = D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
     if (bPathReachable) {
       if (nX == D2Common::PATH::DynamicPath::GetLastPathPointX(pDynamicPath) && nY == D2Common::PATH::DynamicPath::GetLastPathPointY(pDynamicPath)) {
@@ -4358,7 +4358,7 @@ static uint32_t __stdcall ValidateSyncWarpPath(::SGAMEDATA * pGame, D2UnitStrc *
       return bPathReachable;
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nSavedSP1X, (int16_t)nSavedSP1Y);
+    D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nSavedSP1X, nSavedSP1Y);
     return bPathReachable;
 }
 
