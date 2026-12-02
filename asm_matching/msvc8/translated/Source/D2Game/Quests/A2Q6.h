@@ -22,7 +22,7 @@ struct D2QuestArgStrc;
 struct D2QuestDataStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
-typedef uint32_t eD2MonsterClassId;
+typedef int32_t eD2MonsterClassId;
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q6 {
 

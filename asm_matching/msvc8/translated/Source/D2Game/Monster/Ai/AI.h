@@ -462,7 +462,7 @@ int32_t __fastcall GetDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pU
 // Computes a weighted Chebyshev-style distance from pUnit to (nTargetX, nTargetY), subtracting half the unit's X size from each axis delta (clamped to 0). Returns (max*2 + min)/2, biasing toward the dominant axis. Used by monster AI to score approach distance accounting for unit collision size.
 int32_t __fastcall AI_GetWeightedDistanceToPoint(struct D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY);
 int32_t __fastcall GetCollisionDistanceFromXY(struct D2UnitStrc * pUnit, int32_t nTargetX, int32_t nY);
-int32_t __fastcall MONSTERAI_GetDistanceToCoords(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
+uint32_t __fastcall MONSTERAI_GetDistanceToCoords(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
 // Line-of-sight check for monster AI: returns BOOL (TRUE if pUnit has a clear shot at pTarget). Computes the tile distance via GetDistance and picks a perpendicular spread offset from a distance-indexed table (2 at dist<3, 3 mid, 4 far; default 3 beyond 0x18). Then runs three COLLISION_LOS collision tests via TestCollisionByCoordinates: the direct line to the target plus two offset rays (target +/- the perpendicular offset) so a target peeking past a wall corner still counts as hittable. Returns FALSE on null args (still wrapped through Fog::Debug::GuardStack). Read-only; no game-state mutation.
 BOOL __fastcall TestIfMonsterCanHitTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 int __fastcall Unreferenced_005dc840(struct D2UnitStrc * pUnit);

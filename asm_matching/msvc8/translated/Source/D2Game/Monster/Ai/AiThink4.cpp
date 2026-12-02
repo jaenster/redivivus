@@ -1871,7 +1871,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, D2UnitStrc * p
 
           int32_t nHistoryX = pPlayerData->aPosHistory[nHistoryIndex].nX;
           int32_t nHistoryY = pPlayerData->aPosHistory[nHistoryIndex].nY;
-          if ((uint32_t)MONSTERAI_GetDistanceToCoords(pMerc, nHistoryX, nHistoryY) > 5) {
+          if (MONSTERAI_GetDistanceToCoords(pMerc, nHistoryX, nHistoryY) > 5) {
             AITACTICS_SetPathOverrides(pMerc, 0, nSpeed, 100);
             if (bRun) {
               if (MONSTERAI_CommandWalkToCoords(pGame, pMerc, nHistoryX, nHistoryY)) {
@@ -2098,7 +2098,7 @@ int32_t __fastcall AI_Pet_ExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStr
           int32_t nHistoryY;
           int32_t nHistoryX = pPlayerData->aPosHistory[nHistoryIndex].nX;
           nHistoryY = pPlayerData->aPosHistory[nHistoryIndex].nY;
-          if (!nHistoryX || !nHistoryY || (uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, nHistoryX, nHistoryY) <= 5) {
+          if (!nHistoryX || !nHistoryY || MONSTERAI_GetDistanceToCoords(pUnit, nHistoryX, nHistoryY) <= 5) {
             continue;
           }
 
@@ -4061,7 +4061,7 @@ void __fastcall AITHINK_Fn1_JarJar(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         return;
       }
 
-      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, sSummonerCoord.nX, sSummonerCoord.nY) > 1) {
+      if (MONSTERAI_GetDistanceToCoords(pUnit, sSummonerCoord.nX, sSummonerCoord.nY) > 1) {
         WalkToCoords(pGame, pUnit, sSummonerCoord.nX, sSummonerCoord.nY);
         pHomeCmd->nCmdArg[4] = pGame->dwGameFrame;
         return;
@@ -4083,12 +4083,12 @@ void __fastcall AITHINK_Fn1_JarJar(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       BOOL bIsClose;
       D2UnitStrc* pNearest = MONSTERAI_FindNearestUnit(pGame, pUnit, &bIsClose);
       const int32_t nDistToNearest = AI::GetDistance(pUnit, pNearest);
-      if (Quests::QUESTS::A2Q4::Q12_CheckJournalState(pGame) && (uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) > 2) {
+      if (Quests::QUESTS::A2Q4::Q12_CheckJournalState(pGame) && MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) > 2) {
         WalkToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3);
         return;
       }
 
-      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) > 7) {
+      if (MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) > 7) {
         WalkToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3);
         return;
       }
