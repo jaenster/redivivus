@@ -5447,21 +5447,21 @@ int32_t __fastcall ITEMS_CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pI
     // npc.txt keeps the three quest columns of each kind as one array (the loop walks them by index);
     // D2NpcTxt names them A/B/C, so they are indexed from the first.
     for (int nQuest = 0; nQuest < 3; ++nQuest) {
-      if ((&pNpcTxt->questflagA)[nQuest] && (QuestRecord::GetQuestState(pQuestBitBuffer, (&pNpcTxt->questflagA)[nQuest], QUESTSTATE_Completed) == 1 || QuestRecord::GetQuestState(pQuestBitBuffer, (&pNpcTxt->questflagA)[nQuest], QUESTSTATE_RewardAwaits) == 1)) {
-        if (nSellPrice > 0xffff && (&pNpcTxt->questsellmultA)[nQuest]) {
-          nSellPrice = nSellPrice / 1024 * (&pNpcTxt->questsellmultA)[nQuest];
+      if (pNpcTxt->questflag[nQuest] && (QuestRecord::GetQuestState(pQuestBitBuffer, pNpcTxt->questflag[nQuest], QUESTSTATE_Completed) == 1 || QuestRecord::GetQuestState(pQuestBitBuffer, pNpcTxt->questflag[nQuest], QUESTSTATE_RewardAwaits) == 1)) {
+        if (nSellPrice > 0xffff && pNpcTxt->questsellmult[nQuest]) {
+          nSellPrice = nSellPrice / 1024 * pNpcTxt->questsellmult[nQuest];
         } else {
-          nSellPrice = (&pNpcTxt->questsellmultA)[nQuest] * nSellPrice / 1024;
+          nSellPrice = pNpcTxt->questsellmult[nQuest] * nSellPrice / 1024;
         }
-        if (nBuyPrice > 0xffff && (&pNpcTxt->questbuymultA)[nQuest]) {
-          nBuyPrice = nBuyPrice / 1024 * (&pNpcTxt->questbuymultA)[nQuest];
+        if (nBuyPrice > 0xffff && pNpcTxt->questbuymult[nQuest]) {
+          nBuyPrice = nBuyPrice / 1024 * pNpcTxt->questbuymult[nQuest];
         } else {
-          nBuyPrice = (&pNpcTxt->questbuymultA)[nQuest] * nBuyPrice / 1024;
+          nBuyPrice = pNpcTxt->questbuymult[nQuest] * nBuyPrice / 1024;
         }
-        if (nRepairPrice > 0xffff && (&pNpcTxt->questrepmultA)[nQuest]) {
-          nRepairPrice = nRepairPrice / 1024 * (&pNpcTxt->questrepmultA)[nQuest];
+        if (nRepairPrice > 0xffff && pNpcTxt->questrepmult[nQuest]) {
+          nRepairPrice = nRepairPrice / 1024 * pNpcTxt->questrepmult[nQuest];
         } else {
-          nRepairPrice = (&pNpcTxt->questrepmultA)[nQuest] * nRepairPrice / 1024;
+          nRepairPrice = pNpcTxt->questrepmult[nQuest] * nRepairPrice / 1024;
         }
       }
     }

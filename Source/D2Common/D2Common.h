@@ -6773,18 +6773,10 @@ struct D2NpcTxt {
     /* 0x04 */ int sellMult;
     /* 0x08 */ int buyMult;
     /* 0x0C */ int repMult;
-    /* 0x10 */ int questflagA;
-    /* 0x14 */ int questflagB;
-    /* 0x18 */ int questflagC;
-    /* 0x1C */ int questsellmultA;
-    /* 0x20 */ int questsellmultB;
-    /* 0x24 */ int questsellmultC;
-    /* 0x28 */ int questbuymultA;
-    /* 0x2C */ int questbuymultB;
-    /* 0x30 */ int questbuymultC;
-    /* 0x34 */ int questrepmultA;
-    /* 0x38 */ int questrepmultB;
-    /* 0x3C */ int questrepmultC;
+    /* 0x10 */ int questflag[3]; // columns questflag A/B/C
+    /* 0x1C */ int questsellmult[3]; // columns questsellmult A/B/C
+    /* 0x28 */ int questbuymult[3]; // columns questbuymult A/B/C
+    /* 0x34 */ int questrepmult[3]; // columns questrepmult A/B/C
     /* 0x40 */ int maxBuy[3];
 };
 #endif // D2_DEFINED_D2NpcTxt
