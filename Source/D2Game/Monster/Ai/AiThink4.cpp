@@ -8112,7 +8112,7 @@ void __fastcall AITHINK_Fn1_Wussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
           }
         }
 
-        Quests::QUESTS::A5Q2::Q32_IncrementWussieKillCount(pGame, pUnit);
+        Quests::QUESTS::A5Q2::Q32_IncrementWussieKillCount(pGame, 0, pUnit);
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
         GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
         nUnitGUID = pUnit->nUnitGUID;
