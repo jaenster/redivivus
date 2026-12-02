@@ -585,10 +585,9 @@ void __thiscall SFILE_InsertFileRecordIntoList4(int * * ppListContainer, int * *
 uintptr_t __thiscall SFILE_CompareFileRecord3(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417e50(struct StormLinkStrc * pNode);
 void __thiscall TSList_UnlinkNode_00417e90(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-int __fastcall SFILE_GetFileBlockEntry(struct D2ArchiveStrc * pArchive, struct D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, struct D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut);
 BOOL __stdcall SFileDdaGetVolume(struct D2MPQFileStrc * hFile, int32_t * plVolume, int32_t * plPan);
 BOOL __stdcall SFileDdaSetVolume(struct D2MPQFileStrc * hFile, int32_t lVolume, int32_t lPan);
-int __stdcall SFileFileExistsEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags);
+int __stdcall SFileFileExistsEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_004183f0(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418430(struct D2ArchiveStrc * pArchive);
 struct StormLinkedListStrc * __fastcall Unreferenced_00418470(struct StormLinkedListStrc * pList);

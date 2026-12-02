@@ -580,38 +580,25 @@ static void __stdcall SFILE_ConvertRelativePathName(int32_t bStripDir, char * sz
     _fullpath(szOutPath, szTmpPath, 0x104);
 }
 
-static uint32_t __stdcall SFILE_CheckFileExistsOnDisk(uint8_t bSearchFlags, LPCSTR szOutPath, char * szFileName) {
+static uint32_t __stdcall SFILE_CheckFileExistsOnDisk(uint32_t dwSearchFlags, char * szOutPath, char * szFileName) {
     uint32_t dwFileAttributes = 0;
-    if (!(bSearchFlags & 3)) {
-      return dwFileAttributes;
-    }
-    if (bSearchFlags & 2) {
-      SFILE_ConvertRelativePathName(1, szFileName, (char*)szOutPath);
-      dwFileAttributes = SFILE_CheckFileExists(szOutPath);
-      if (dwFileAttributes) {
-        return dwFileAttributes;
-      }
-    }
-
-    dwFileAttributes = 0;
-    if (!(bSearchFlags & 1)) {
-      return dwFileAttributes;
-    }
-    if (*szFileName != '\\') {
-      char* pFound;
-      pFound = strstr(szFileName, ":\\");
-      if (!pFound) {
-        pFound = strstr(szFileName, "\\\\");
-        if (!pFound) {
-          SFILE_ConvertRelativePathName(0, szFileName, (char*)szOutPath);
-          dwFileAttributes = SFILE_CheckFileExists(szOutPath);
+    if (dwSearchFlags & 3) {
+      if (dwSearchFlags & 2) {
+        SFILE_ConvertRelativePathName(1, szFileName, szOutPath);
+        dwFileAttributes = SFILE_CheckFileExists(szOutPath);
+        if (dwFileAttributes) {
           return dwFileAttributes;
         }
       }
+      if (dwSearchFlags & 1) {
+        if (*szFileName != '\\' && !strstr(szFileName, ":\\") && !strstr(szFileName, "\\\\")) {
+          SFILE_ConvertRelativePathName(0, szFileName, szOutPath);
+          return SFILE_CheckFileExists(szOutPath);
+        }
+        SSTR::SStrCopy(szOutPath, szFileName, MAX_PATH);
+        return SFILE_CheckFileExists(szOutPath);
+      }
     }
-
-    SSTR::SStrCopy((char*)szOutPath, szFileName, 0x104);
-    dwFileAttributes = SFILE_CheckFileExists(szOutPath);
     return dwFileAttributes;
 }
 
@@ -2617,94 +2604,72 @@ void __thiscall TSList_UnlinkNode_00417e90(StormLinkedListStrc * pThis, StormLin
     pLink->pNext = 0;
 }
 
-int __fastcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut) {
-    int nRet;
-    uint32_t nPrefixLen;
-    uint32_t nSepLen;
-    uint32_t bFoundOnDisk;
-    uint32_t nHashIndex;
-    D2MPQBlockEntryStrc* pBlockEntry;
-    D2ArchiveStrc* pSearchArchive;
-    char* szFileName_00;
-    char szDiskPath[260];
-    char szPrefixedName[260];
+static int __stdcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags, D2ArchiveStrc * * ppArchiveOut, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szDiskPathOut) {
     if (ppArchiveOut) {
-      *ppArchiveOut = 0;
+      *ppArchiveOut = nullptr;
     }
     if (ppBlockEntryOut) {
-      *ppBlockEntryOut = 0;
+      *ppBlockEntryOut = nullptr;
     }
 
-    D2ArchiveStrc* pValidatedArchive = 0;
-    if (pArchive) {
-      nRet = SFILE_CheckArchiveHandle(pArchive, &pValidatedArchive);
-      if (!nRet) {
-        return 0;
-      }
-    }
+    int nResult = 0;
+    D2ArchiveStrc* pOnlyArchive = nullptr;
+    if (!pArchive || SFILE_CheckArchiveHandle(pArchive, &pOnlyArchive)) {
+      D2ArchiveStrc* pCurArchive = (D2ArchiveStrc*)STORMLIST_GetHead(&gMpqArchiveList);
+      for (;;) {
+        if ((!pOnlyArchive || pCurArchive == pOnlyArchive) && (!pCurArchive || pCurArchive->nPriority <= 0)) {
+          D2ArchiveStrc* pSearchArchive = pCurArchive;
+          if (pCurArchive && pCurArchive->pBaseArchive) {
+            pSearchArchive = pCurArchive->pBaseArchive;
+          }
 
-    D2ArchiveStrc* pCurArchive = (D2ArchiveStrc*)(gMpqArchiveList.head.pNext <= 0 ? 0 : gMpqArchiveList.head.pNext);
-    D2ArchiveStrc* pTargetArchive = pValidatedArchive;
-    do {
-      if ((!pTargetArchive || pCurArchive == pTargetArchive) && (!pCurArchive || pCurArchive->nPriority <= 0)) {
-        pSearchArchive = pCurArchive;
-        if (pCurArchive && pCurArchive->pBaseArchive) {
-          pSearchArchive = pCurArchive->pBaseArchive;
-        }
+          char* szLookupName = szFileName;
+          char szPrefixedName[MAX_PATH];
+          if (pCurArchive && pCurArchive->szInternalPrefix[0]) {
+            char* pEnd = szPrefixedName + SSTR::SStrCopy(szPrefixedName, pCurArchive->szInternalPrefix, MAX_PATH);
+            pEnd += SSTR::SStrCopy(pEnd, "\\", MAX_PATH);
+            SSTR::SStrCopy(pEnd, szFileName, MAX_PATH);
+            szLookupName = szPrefixedName;
+          }
 
-        szFileName_00 = szFileName;
-        if (pCurArchive && pCurArchive->szInternalPrefix[0] != '\0') {
-          nPrefixLen = SSTR::SStrCopy(szPrefixedName, pCurArchive->szInternalPrefix, 0x104);
-          nSepLen = SSTR::SStrCopy(szPrefixedName + nPrefixLen, "\\", 0x104);
-          SSTR::SStrCopy(szPrefixedName + nPrefixLen + nSepLen, szFileName, 0x104);
-          szFileName_00 = szPrefixedName;
-        }
-        if (bSearchFlags & 3 && (!pSearchArchive || !pSearchArchive->nFlags)) {
-          bFoundOnDisk = SFILE_CheckFileExistsOnDisk(bSearchFlags, szDiskPath, szFileName_00);
-          if (bFoundOnDisk) {
+          char szDiskPath[MAX_PATH];
+          if ((dwSearchFlags & 3) && (!pSearchArchive || !pSearchArchive->nFlags)
+              && SFILE_CheckFileExistsOnDisk(dwSearchFlags, szDiskPath, szLookupName)) {
             if (szDiskPathOut) {
-              SSTR::SStrCopy(szDiskPathOut, szDiskPath, 0x104);
+              SSTR::SStrCopy(szDiskPathOut, szDiskPath, MAX_PATH);
             }
+            nResult = 2;
+            break;
+          }
 
-            return 2;
+          if (pCurArchive) {
+            int nHashIndex = SFILE_SearchHashTable(pSearchArchive, gnSFileSearchLocale, gnSFileSearchHashOffset, szLookupName);
+            if (nHashIndex != -1) {
+              nResult = 1;
+              D2MPQBlockEntryStrc* pBlockEntry = SFILE_GetBlockTableEntry(pSearchArchive, nHashIndex);
+              BOOL bValid = (pBlockEntry->dwFlags & 0x80000000) && (!(dwSearchFlags & 4) || !(pBlockEntry->dwFlags & 0x1ff00));
+              if (!bValid) {
+                nResult = 0;
+                SErr::SErrSetLastError(ERROR_FILE_INVALID);
+              } else {
+                if (ppArchiveOut) {
+                  *ppArchiveOut = pSearchArchive;
+                }
+                if (ppBlockEntryOut) {
+                  *ppBlockEntryOut = pBlockEntry;
+                }
+              }
+              break;
+            }
           }
         }
-        if (!pCurArchive) {
+        if (!pCurArchive || (pCurArchive = (intptr_t)pCurArchive->pNext > 0 ? pCurArchive->pNext : nullptr) == nullptr) {
+          SErr::SErrSetLastError(ERROR_FILE_NOT_FOUND);
           break;
         }
-
-        nHashIndex = SFILE_SearchHashTable(pSearchArchive, gnSFileSearchLocale, gnSFileSearchHashOffset, szFileName_00);
-        pTargetArchive = pValidatedArchive;
-        if (nHashIndex != -1) {
-          nRet = 1;
-          pBlockEntry = SFILE_GetBlockTableEntry(pSearchArchive, nHashIndex);
-          if ((int)pBlockEntry->dwFlags < 0 && (!(bSearchFlags & 4) || !(pBlockEntry->dwFlags & 0x1ff00))) {
-            if (ppArchiveOut) {
-              *ppArchiveOut = pSearchArchive;
-            }
-            if (ppBlockEntryOut) {
-              *ppBlockEntryOut = pBlockEntry;
-            }
-          } else {
-            nRet = 0;
-            SErr::SErrSetLastError(0x3ee);
-          }
-
-          return nRet;
-        }
       }
-      if (!pCurArchive) {
-        break;
-      }
-
-      pCurArchive = pCurArchive->pNext;
-      if ((intptr_t)pCurArchive <= 0 || !pCurArchive) {
-        break;
-      }
-    } while (true);
-
-    SErr::SErrSetLastError(2);
-    return 0;
+    }
+    return nResult;
 }
 
 // TSList<T>::Head(): the first node, or NULL when the next link is the terminator.
@@ -2834,7 +2799,7 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
     return 0;
 }
 
-int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags) {
+int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags) {
     D2_CHECKS_BEGIN;
     D2_CHECK(szFileName);
     D2_CHECKS_ASSUME_(szFileName);
@@ -2843,7 +2808,7 @@ int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uin
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
     SFILE_Initialize();
-    int nResult = SFILE_GetFileBlockEntry(pArchive, nullptr, szFileName, bSearchFlags, nullptr, nullptr);
+    int nResult = SFILE_GetFileBlockEntry(pArchive, szFileName, dwSearchFlags, nullptr, nullptr, nullptr);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
     return nResult;
 }
@@ -3341,7 +3306,7 @@ uint32_t __stdcall SFILE_BuildDefaultOpenFlags() {
 
 void __stdcall SFILE_CloseArchiveByName(char * szText) {
     uint32_t dwFlags = SFILE_BuildDefaultOpenFlags();
-    SFileFileExistsEx(nullptr, szText, (uint8_t)dwFlags);
+    SFileFileExistsEx(nullptr, szText, dwFlags);
 }
 
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418ba0(D2ArchiveStrc * pArchive) {
@@ -3852,6 +3817,28 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, v
     return 1;
 }
 
+// Opens szDiskPath, the loose disk file SFILE_GetFileBlockEntry found in place of an archive entry. With
+// dwFlags & 4 the caller gets the raw handle, otherwise a file record that wraps it. Returns 2 (opened
+// from disk) or 0. SFileOpenFileEx expands it inline: the original has no out-of-line copy.
+static D2_FORCEINLINE int SFILE_OpenDiskFile(char* szFileName, uint32_t dwFlags, void** phFile, char* szDiskPath) {
+    HANDLE hFile = CreateFileA(szDiskPath, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    if (hFile != INVALID_HANDLE_VALUE) {
+      if (dwFlags & 4) {
+        *phFile = hFile;
+      } else {
+        D2MPQFileStrc* pFile = SFILE_AllocFileRecord((int**)&gSFileOpenFileList, 1, 0, 0);
+        SSTR::SStrCopy(pFile->szFileName, szFileName, MAX_PATH);
+        pFile->szFilePath = SSTR::SStrDup(szDiskPath);
+        pFile->hFile = hFile;
+        pFile->nRefCount = 1;
+        pFile->bChecksumEnabled = FALSE;
+        *phFile = pFile;
+      }
+      return 2;
+    }
+    return 0;
+}
+
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenFileEx (SFILE.CPP)
 // 1.14d mac: 00013dd3
@@ -3859,23 +3846,6 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     // Static local variables (originally global data)
     static uint32_t gbSFileStreamCallbackPending; D2_STATIC_GUARD_BSS(gbSFileStreamCallbackPending, "Storm::Source::SFile::SFileOpenFileEx::gbSFileStreamCallbackPending");
 
-    int nOpenResult;
-    HANDLE hDiskFile;
-    D2MPQFileStrc* pFileRecord;
-    char* pPathCopy;
-    HANDLE hOpenedFile;
-    D2MPQFileStrc* pMpqFileRecord;
-    void* pReadBuffer;
-    uint32_t nDecryptKey;
-    D2MPQBlockEntryStrc* pBlockEntry;
-    D2ArchiveStrc* pArchiveFound;
-    char szResolvedPath[260];
-    D2MPQBlockEntryStrc* pSavedBlockEntry;
-    D2ArchiveStrc* pFileArchive;
-    uint32_t* pdwBlockFlags;
-    uint32_t nBlockEntry;
-    uint32_t nResult;
-    char* pFileName = szFileName;
     D2_CHECKS_BEGIN;
     if (!phFile) {
       d2Checks_ = 0;
@@ -3886,93 +3856,74 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     D2_CHECKS_ASSUME_(szFileName);
     D2_CHECK(*szFileName != '\0');
     D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    D2_CHECKS_END(SErr::SErrSetLastError(ERROR_INVALID_PARAMETER), 0);
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&lpCriticalSection_00779068);
     SFILE_Initialize();
-    nResult = 0;
-    nOpenResult = SFILE_GetFileBlockEntry(pArchive, &pBlockEntry, szFileName, (uint8_t)dwFlags, &pArchiveFound, szResolvedPath);
-    if (nOpenResult) {
-      if (nOpenResult == 2) {
-        /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hDiskFile = CreateFileA(szResolvedPath, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
-        szFileName = pFileName;
-        if (hDiskFile != (HANDLE)-1) {
-          if (dwFlags & 4) {
-            *phFile = hDiskFile;
-            nResult = 2;
-          } else {
-            pFileRecord = SFILE_AllocFileRecord((int**)&gSFileOpenFileList, 1, 0, 0);
-            SSTR::SStrCopy(pFileRecord->szFileName, pFileName, 0x104);
-            pPathCopy = SSTR::SStrDup(szResolvedPath);
-            pFileRecord->szFilePath = pPathCopy;
-            pFileRecord->hFile = hDiskFile;
-            pFileRecord->nRefCount = 1;
-            pFileRecord->bChecksumEnabled = 0;
-            *phFile = pFileRecord;
-            nResult = 2;
-            szFileName = pFileName;
-          }
-        } else {
-          nResult = 0;
-        }
+
+    D2MPQBlockEntryStrc* pBlockEntry;
+    D2ArchiveStrc* pArchiveFound;
+    char szDiskPath[MAX_PATH];
+    int nResult = 0;
+    int nFound = SFILE_GetFileBlockEntry(pArchive, szFileName, dwFlags, &pArchiveFound, &pBlockEntry, szDiskPath);
+    if (nFound) {
+      if (nFound == 2) {
+        nResult = SFILE_OpenDiskFile(szFileName, dwFlags, phFile, szDiskPath);
       } else if (dwFlags & 4) {
-        /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hOpenedFile = CreateFileA(pArchiveFound->szArchivePath, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
-        nResult = (uint32_t)(hOpenedFile != (HANDLE)-1);
-        *phFile = hOpenedFile;
+        HANDLE hFile = CreateFileA(pArchiveFound->szArchivePath, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+        nResult = hFile != INVALID_HANDLE_VALUE;
+        *phFile = hFile;
         if (nResult) {
-          /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(hOpenedFile, pBlockEntry->dwFilePos, (PLONG)0x0, 0);
+          SetFilePointer(hFile, pBlockEntry->dwFilePos, nullptr, FILE_BEGIN);
         } else {
-          SErr::SErrSetLastError(2);
+          SErr::SErrSetLastError(ERROR_FILE_NOT_FOUND);
         }
       } else {
-        pPathCopy = SSTR::SStrChrR(szFileName, ':');
-        if (pPathCopy) {
-          szFileName = pPathCopy + 1;
+        char* szBaseName = szFileName;
+        char* pSeparator = SSTR::SStrChrR(szBaseName, ':');
+        if (pSeparator) {
+          szBaseName = pSeparator + 1;
+        }
+        pSeparator = SSTR::SStrChrR(szBaseName, '\\');
+        if (pSeparator) {
+          szBaseName = pSeparator + 1;
         }
 
-        pPathCopy = SSTR::SStrChrR(szFileName, '\\');
-        if (pPathCopy) {
-          szFileName = pPathCopy + 1;
+        uint32_t nDecryptKey = SFILE_Hash(3, szBaseName);
+        D2MPQBlockEntryStrc* pFileBlock = pBlockEntry;
+        uint32_t dwBlockFlags = pFileBlock->dwFlags;
+        D2ArchiveStrc* pFileArchive = pArchiveFound;
+        if (dwBlockFlags & 0x20000) {
+          nDecryptKey = (pFileBlock->dwFilePos - pFileArchive->nArchiveOffset + nDecryptKey) ^ pFileBlock->dwFileSize;
         }
 
-        nDecryptKey = SFILE_Hash(3, szFileName);
-        pFileArchive = pArchiveFound;
-        pSavedBlockEntry = pBlockEntry;
-        pdwBlockFlags = &pBlockEntry->dwFlags;
-        if (*pdwBlockFlags & 0x20000) {
-          nDecryptKey = pBlockEntry->dwFilePos - pArchiveFound->nArchiveOffset + nDecryptKey ^ pBlockEntry->dwFileSize;
+        uint32_t nSectorCount = (pFileBlock->dwFileSize + pFileArchive->nSectorSize - 1) / pFileArchive->nSectorSize;
+        uint32_t* pSectorTable = nullptr;
+        if (dwBlockFlags & 0xff00) {
+          pSectorTable = (uint32_t*)SMem::SMemAlloc((nSectorCount + 1) * sizeof(uint32_t), ".\\SOURCE\\SFILE.CPP", 0x1231, 0);
         }
 
-        nBlockEntry = (pBlockEntry->dwFileSize - 1 + pArchiveFound->nSectorSize) / pArchiveFound->nSectorSize;
-        pArchiveFound = 0;
-        if (*pdwBlockFlags & 0xff00) {
-          pArchiveFound = (D2ArchiveStrc*)SMem::SMemAlloc(((int)nBlockEntry + 1) * sizeof(uint32_t), ".\\SOURCE\\SFILE.CPP", 0x1231, 0);
-        }
-
-        pMpqFileRecord = SFILE_AllocFileRecord((int**)&gSFileOpenFileList, 1, 0, 0);
-        SSTR::SStrCopy(pMpqFileRecord->szFileName, pFileName, 0x104);
-        pMpqFileRecord->hFile = (HANDLE)-1;
-        pMpqFileRecord->pArchive = pFileArchive;
-        pMpqFileRecord->pBlockEntry = pSavedBlockEntry;
-        pMpqFileRecord->nDecryptKey = nDecryptKey;
-        pMpqFileRecord->nSectorCount = nBlockEntry;
-        pMpqFileRecord->pSectorTable = (uint32_t*)pArchiveFound;
-        pReadBuffer = SMem::SMemAlloc(0x1000, ".\\SOURCE\\SFILE.CPP", 0x123c, 0);
-        pMpqFileRecord->pReadBuffer = pReadBuffer;
-        pMpqFileRecord->nRefCount = 1;
-        nResult = pSavedBlockEntry->dwCRC32 ? gbSFileStreamCallbackPending : 0;
-        pMpqFileRecord->nChecksumState = 1;
-        pMpqFileRecord->bChecksumEnabled = nResult;
-        pFileArchive->nRefCount++;
-        *phFile = pMpqFileRecord;
+        D2MPQFileStrc* pFile = SFILE_AllocFileRecord((int**)&gSFileOpenFileList, 1, 0, 0);
+        SSTR::SStrCopy(pFile->szFileName, szFileName, MAX_PATH);
+        pFile->hFile = INVALID_HANDLE_VALUE;
+        pFile->pArchive = pFileArchive;
+        pFile->pBlockEntry = pFileBlock;
+        pFile->nDecryptKey = nDecryptKey;
+        pFile->nSectorCount = nSectorCount;
+        pFile->pSectorTable = pSectorTable;
+        pFile->pReadBuffer = SMem::SMemAlloc(0x1000, ".\\SOURCE\\SFILE.CPP", 0x123c, 0);
+        pFile->nRefCount = 1;
+        pFile->bChecksumEnabled = pFileBlock->dwCRC32 ? gbSFileStreamCallbackPending : 0;
+        pFile->nChecksumState = 1;
+        ++pFileArchive->nRefCount;
+        *phFile = pFile;
         nResult = 1;
-        szFileName = pFileName;
       }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&lpCriticalSection_00779068);
     if (nResult && fpSFileOpenCallback) {
-      (*fpSFileOpenCallback)(szFileName, gpSFileOpenCallbackParam);
+      fpSFileOpenCallback(szFileName, gpSFileOpenCallbackParam);
     }
 
     return nResult;
@@ -5615,7 +5566,7 @@ void __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * nParentArchive, char * szF
       SFileCloseFile(pMPQFile);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
       nSearchFlags = SFILE_BuildDefaultOpenFlags();
-      SFILE_CheckFileExistsOnDisk((uint8_t)nSearchFlags, __frame0.szResolvedPath, szFileName);
+      SFILE_CheckFileExistsOnDisk(nSearchFlags, __frame0.szResolvedPath, szFileName);
       SFileOpenArchive(szFileName, pUserData, nFlags, ppArchive);
       return;
     }
