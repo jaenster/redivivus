@@ -10,6 +10,7 @@
 //
 // The modern macOS build plays the same blocks through an SDL3 audio stream on the default
 // device, beside the game's own sound; the clock is what the stream has handed the device.
+// SDL's audio subsystem stays up from the first stream to the process's exit (d2_pcmout.cpp).
 #pragma once
 
 #include <stdint.h>
@@ -48,7 +49,6 @@ public:
 private:
 #if !defined(_WIN32)
     SDL_AudioStream* m_pStream = nullptr;
-    bool m_bAudioInit = false;      // this stream's hold on SDL's audio subsystem
     int m_nRate = 0;
     int m_nChannels = 0;
     uint64_t m_nQueuedFrames = 0;
