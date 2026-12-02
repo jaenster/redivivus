@@ -81,7 +81,7 @@ static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
     const int nClassId = !pUnit ? -1 : pUnit->nClassId;
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     const int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[nClassId - 540];
+    const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[0][nClassId - 540];
 
     int nItemId;
     int nCount = 4;
