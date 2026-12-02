@@ -8647,7 +8647,7 @@ void __stdcall INVENTORY_AddCorpse(struct D2InventoryStrc * pInventory, int32_t 
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall INVENTORY_RemoveCorpse(struct D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType);
 struct D2CorpseStrc * __stdcall INVENTORY_GetCorpse(struct D2InventoryStrc * pInventory);
-int32_t __stdcall INVENTORY_GetCorpseCount(struct D2InventoryStrc * pInventory);
+uint32_t __stdcall INVENTORY_GetCorpseCount(struct D2InventoryStrc * pInventory);
 // Returns pCorpse->pNext (+0xc).
 struct D2CorpseStrc * __stdcall INVENTORY_GetNextCorpse(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall ROOMCORPSE_GetGUID(struct D2CorpseStrc * pCorpse);
