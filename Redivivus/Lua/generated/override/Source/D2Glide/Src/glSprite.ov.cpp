@@ -14,7 +14,7 @@ namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11587 = &RENDERER_G
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11588 = &RENDERER_GLIDE_DrawShadowQuad; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11589 = &RENDERER_GLIDE_DrawPalettedQuad; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11590 = &RENDERER_GLIDE_SetDrawMode; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11591 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t, BYTE *)>(&DrawPerspectiveImage); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11591 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t, BYTE *)>(&DrawPerspectiveImage); }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11592 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, BYTE *)>(&DrawImage); }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11593 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t)>(&DrawShiftedImage); }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11594 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, uint32_t, uint32_t, int32_t)>(&DrawVerticalCropImage); }
@@ -35,7 +35,7 @@ D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_UploadTextureToCache", ::D
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11588, "vnnp");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawPalettedQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11589, "vnnnnpn");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetDrawMode", ::D2Glide::Renderer::Glide::d2lua_ov_11590, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawPerspectiveImage", ::D2Glide::Renderer::Glide::d2lua_ov_11591, "vpnnnnnp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawPerspectiveImage", ::D2Glide::Renderer::Glide::d2lua_ov_11591, "npnnnnnp");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawImage", ::D2Glide::Renderer::Glide::d2lua_ov_11592, "npnnnnp");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawShiftedImage", ::D2Glide::Renderer::Glide::d2lua_ov_11593, "npnnnnn");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawVerticalCropImage", ::D2Glide::Renderer::Glide::d2lua_ov_11594, "vpnnnnn");
@@ -57,7 +57,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11588, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11588, 4, "vnnp", "GlideTexInfoStrc"),
     D2LUA_OV(11589, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawPalettedQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11589, 4, "vnnnnpn", "GlideTexInfoStrc"),
     D2LUA_OV(11590, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetDrawMode", ::D2Glide::Renderer::Glide::d2lua_ov_11590, 4, "vn", ""),
-    D2LUA_OV(11591, "D2Glide.Renderer.Glide.DrawPerspectiveImage", ::D2Glide::Renderer::Glide::d2lua_ov_11591, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(11591, "D2Glide.Renderer.Glide.DrawPerspectiveImage", ::D2Glide::Renderer::Glide::d2lua_ov_11591, 4, "npnnnnnp", "D2GfxDataStrc|BYTE"),
     D2LUA_OV(11592, "D2Glide.Renderer.Glide.DrawImage", ::D2Glide::Renderer::Glide::d2lua_ov_11592, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
     D2LUA_OV(11593, "D2Glide.Renderer.Glide.DrawShiftedImage", ::D2Glide::Renderer::Glide::d2lua_ov_11593, 4, "npnnnnn", "D2GfxDataStrc"),
     D2LUA_OV(11594, "D2Glide.Renderer.Glide.DrawVerticalCropImage", ::D2Glide::Renderer::Glide::d2lua_ov_11594, 4, "vpnnnnn", "D2GfxDataStrc"),
