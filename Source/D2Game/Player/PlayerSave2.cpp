@@ -180,7 +180,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     sSaveHeader.nConst16 = 0x10;
     sSaveHeader.nMaxSkillsCount = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;
     if (GAME::Clients::HasWeaponSwapped(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1dd))) {
-      sSaveHeader.bWeaponSwapped |= 1;
+      sSaveHeader.dwWeaponSwapFlags |= 1;
     }
 
     int nItemGUID;
@@ -770,7 +770,7 @@ int32_t __fastcall PLAYERSAVE_ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2Cl
       return 2;
     }
 
-    GAME::Clients::SetWeaponSwap(pClient, pSaveFile->bWeaponSwapped & 1);
+    GAME::Clients::SetWeaponSwap(pClient, pSaveFile->dwWeaponSwapFlags & 1);
     GAME::Clients::SetFileFlags(pClient, (int16_t)pSaveFile->dwCharacterStatus);
     GAME::Clients::SetCreateTime(pClient, pSaveFile->nCreateTime);
     uint8_t nDifficultyAct = pSaveFile->pDifficulty[pGame->nDifficulty];

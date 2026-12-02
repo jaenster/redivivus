@@ -83,7 +83,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SaveFileHeaderStrc {
     /* 0x04 */ uint32_t dwFileVersion;
     /* 0x08 */ uint32_t nFileSize; // total .d2s file size; file-bound (save header), 4 bytes on disk
     /* 0x0C */ uint32_t dwChecksum;
-    /* 0x10 */ uint32_t bWeaponSwapped; // flags dword: bit 0 = weapon set swapped
+    /* 0x10 */ uint32_t dwWeaponSwapFlags; // flags dword: bit 0 = weapon set swapped
     /* 0x14 */ char szCharacterName[16];
     /* 0x24 */ uint32_t dwCharacterStatus;
     /* 0x28 */ uint8_t nPlayerClassId;
