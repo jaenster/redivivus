@@ -398,102 +398,87 @@ static void OOGUTIL_ShowGameListEntryDetails(int32_t nEntryIndex) {
 // Displays game details in the lobby textbox. Shows game description, elapsed time (HH:MM:SS), level restrictions (single level or range), max players, and iterates through all players to display their names and levels with class-specific formatting (Amazon/Sorceress/Necromancer/Paladin/Barbarian/Druid/Assassin). All formatted strings are written to a 256-byte buffer before being added to the display.
 // 1.14d mac: 002d85e8
 void __fastcall OOGMENU_DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
-    uint16_t* pwCurPlayerLevel;
-    char (*szText)[16];
-    char szFormatBuffer[256];
-    char cChar;
+    char szLine[256];
     if (!gpOogGameListDetailsPanelControl) {
       return;
     }
 
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpOogGameListDetailsPanelControl);
-    char* pszCurPlayerName;
-    if (strlen(pGameInfo->szGameDescription) != 0) {
+    if (strlen(pGameInfo->szGameDescription)) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, pGameInfo->szGameDescription);
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, "");
     }
 
-    uint32_t nFmtLevel = pGameInfo->dwElapsedSeconds;
-    sprintf(szFormatBuffer, "Elapsed Time: %d:%02d:%02d", nFmtLevel / 0xe10, (int)(nFmtLevel % 0xe10 / 0x3c), nFmtLevel % 0x3c);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szFormatBuffer);
-    uint8_t byLevelMax = pGameInfo->nLevelRange;
-    if (byLevelMax < 100) {
-      int nLevelRangeLow;
-      if (byLevelMax) {
-        nLevelRangeLow = (uint32_t)pGameInfo->nLevelMin - (uint32_t)byLevelMax;
-        if (nLevelRangeLow <= 1) {
-          nLevelRangeLow = 1;
-        }
+    uint32_t nSecondsPerHour = 3600;
+    uint32_t nSecondsPerMinute = 60;
+    uint32_t dwElapsed = pGameInfo->dwElapsedSeconds;
+    sprintf(szLine, "Elapsed Time: %d:%02d:%02d", dwElapsed / nSecondsPerHour, dwElapsed % nSecondsPerHour / nSecondsPerMinute, dwElapsed % nSecondsPerMinute);
+    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szLine);
 
-        nFmtLevel = (uint32_t)byLevelMax + (uint32_t)pGameInfo->nLevelMin;
-        if ((int32_t)nFmtLevel >= 0x63) {
-          nFmtLevel = 99;
+    uint8_t nLevelRange = pGameInfo->nLevelRange;
+    if (nLevelRange < 100) {
+      if (nLevelRange) {
+        int nRange = nLevelRange;
+        int nLevel = pGameInfo->nLevelMin;
+        int nMinLevel = nLevel - nRange;
+        if (nMinLevel <= 1) {
+          nMinLevel = 1;
         }
-
-        sprintf(szFormatBuffer, "Level %d to %d", nLevelRangeLow, nFmtLevel);
+        int nMaxLevel = nRange + nLevel;
+        if (nMaxLevel >= 99) {
+          nMaxLevel = 99;
+        }
+        sprintf(szLine, "Level %d to %d", nMinLevel, nMaxLevel);
       } else {
-        sprintf(szFormatBuffer, "Level %d", (uint32_t)pGameInfo->nLevelMin);
+        sprintf(szLine, "Level %d", pGameInfo->nLevelMin);
       }
-
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szFormatBuffer);
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szLine);
     }
 
-    byLevelMax = pGameInfo->nMaxPlayers;
-    if (byLevelMax > 0 && byLevelMax < 8) {
-      sprintf(szFormatBuffer, "Up to %d Players", (uint32_t)byLevelMax);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szFormatBuffer);
+    if (pGameInfo->nMaxPlayers > 0 && pGameInfo->nMaxPlayers < 8) {
+      sprintf(szLine, "Up to %d Players", pGameInfo->nMaxPlayers);
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szLine);
     }
 
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, "");
-    int nPlayerIndex = 0;
-    if (pGameInfo->nPlayerCount > 0) {
-      pwCurPlayerLevel = pGameInfo->awPlayerLevel;
-      szText = pGameInfo->aszPlayerName;
-      do {
-        if ((*szText)[0] != '\0') {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, *szText);
-          switch (pwCurPlayerLevel[-0x10]) {
-            case 0:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Amazon";
+    for (int i = 0; i < pGameInfo->nPlayerCount; ++i) {
+      if (pGameInfo->aszPlayerName[i][0]) {
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, pGameInfo->aszPlayerName[i]);
+        switch (pGameInfo->awPlayerClass[i]) {
+          case CLASS_AMAZON:
+            sprintf(szLine, "Level %d Amazon", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 1:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Sorceress";
+          case CLASS_SORCERESS:
+            sprintf(szLine, "Level %d Sorceress", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 2:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Necromancer";
+          case CLASS_NECROMANCER:
+            sprintf(szLine, "Level %d Necromancer", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 3:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Paladin";
+          case CLASS_PALADIN:
+            sprintf(szLine, "Level %d Paladin", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 4:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Barbarian";
+          case CLASS_BARBARIAN:
+            sprintf(szLine, "Level %d Barbarian", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 5:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Druid";
+          case CLASS_DRUID:
+            sprintf(szLine, "Level %d Druid", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 6:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Assassin";
+          case CLASS_ASSASSIN:
+            sprintf(szLine, "Level %d Assassin", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            default:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d";
-          }
-
-          sprintf(szFormatBuffer, pszCurPlayerName, nFmtLevel);
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szFormatBuffer, 5);
+          default:
+            sprintf(szLine, "Level %d", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
+            break;
         }
-
-        nPlayerIndex++;
-        pwCurPlayerLevel++;
-        szText++;
-      } while (nPlayerIndex < pGameInfo->nPlayerCount);
+      }
     }
 
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOogGameListDetailsPanelControl, 0);
