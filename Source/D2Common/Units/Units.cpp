@@ -2206,7 +2206,7 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
 }
 
 
-static inline int32_t GetToHitFactorInline(D2UnitStrc * pUnit) {
+static D2_INLINE int32_t GetToHitFactor(D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return 0;
     }
@@ -2231,7 +2231,7 @@ int32_t __stdcall GetAttackRate(D2UnitStrc * pUnit) {
     int nDexterity = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
     nDexterity -= 7;
     nToHit += 5 * nDexterity;
-    return nToHit + GetToHitFactorInline(pUnit);
+    return nToHit + GetToHitFactor(pUnit);
 }
 
 // Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MONSTER_GetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.

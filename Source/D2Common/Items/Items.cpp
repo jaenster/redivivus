@@ -3110,14 +3110,7 @@ int __stdcall ITEM_GetSpellIcon(D2UnitStrc * pUnit) {
 
     uint8_t nSpellIcon;
     if (ITEMS_IsA(pUnit, ITEMTYPE_Scroll) || ITEMS_IsA(pUnit, ITEMTYPE_Book)) {
-      uint16_t wBookId;
-      if (pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-        wBookId = pUnit->pUnitData.pUnitDataItem->wMagicSuffix[0];
-      } else {
-        wBookId = 0;
-      }
-
-      D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::TXT_Books_GetLine(wBookId);
+      D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::TXT_Books_GetLine(GetMagicSuffix(pUnit, 0));
       if (!pBooksTxt) {
         return -1;
       }
