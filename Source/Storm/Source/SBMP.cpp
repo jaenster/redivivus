@@ -1195,56 +1195,59 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 // @rename-basis The PPC export vector for SBmpSaveImage points past this function to an 80-byte wrapper at 10004a90 that calls .SBmpSaveImageEx with a zero seventh argument, so the seven-argument extension-dispatching writer is the Ex, not the export. 1.14d has the identical pair: this function plus the six-argument forwarder at 006c7000, which is SBmpSaveImage.
 // @former-name SBMP_SaveImageToFile
 int __stdcall SBmpSaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp, DWORD dwStride) {
-    int iCmpResult;
-    HANDLE hFile;
-    uint32_t uValidMask = nBpp == 8 && !nPalette ? 0 : -1;
-    if (!(nHeight <= 0 ? 0 : nWidth <= 0 ? 0 : (*szText != '\0' ? (int)-1 : 0) & (szText != 0 ? (int)-1 : 0) & (pbPixels != 0 ? (uint32_t)-1 : 0) & uValidMask)) {
-      SErr::SErrSetLastError(0x57);
-    } else {
-      char* szExt;
-      szExt = SBMP_FindExtension((char*)szText);
-      if (!szExt || (iCmpResult = _stricmp(szExt, ".tga") , iCmpResult != 0)) {
-        if (nBpp != 8) {
-          return 0;
-        }
-      } else if (nBpp != 8 && nBpp != 0x18 && nBpp != 0x20) {
+    D2_CHECKS_BEGIN;
+    D2_CHECK(szText);
+    D2_CHECKS_ASSUME_(szText);
+    D2_CHECK(*szText);
+    D2_CHECKS_ASSUME_(*szText);
+    D2_CHECK(nBpp != 8 || nPalette);
+    D2_CHECKS_ASSUME_(nBpp != 8 || nPalette);
+    D2_CHECK(pbPixels);
+    D2_CHECKS_ASSUME_(pbPixels);
+    D2_CHECK(nWidth > 0);
+    D2_CHECKS_ASSUME_(nWidth > 0);
+    D2_CHECK(nHeight > 0);
+    D2_CHECKS_ASSUME_(nHeight > 0);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+
+    // Only TGA takes 24- and 32-bit pixels; every other format is 256-color.
+    char* szExt = SBMP_FindExtension((char*)szText);
+    if (szExt && !_stricmp(szExt, ".tga")) {
+      if (nBpp != 8 && nBpp != 24 && nBpp != 32) {
         return 0;
       }
-      if (!dwStride) {
-        dwStride = (nBpp + 7) / 8 * nWidth;
+    } else if (nBpp != 8) {
+      return 0;
+    }
+    if (!dwStride) {
+      dwStride = (nBpp + 7) / 8 * nWidth;
+    }
+
+    HANDLE hFile = CreateFileA(szText, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hFile == INVALID_HANDLE_VALUE) {
+      return 0;
+    }
+    if (szExt) {
+      if (!_stricmp(szExt, ".pcx")) {
+        int bResult = SBMP_EncodePcx256File(hFile, (PALETTEENTRY*)nPalette, pbPixels, nWidth, nHeight);
+        CloseHandle(hFile);
+        return bResult;
       }
-
-      /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hFile = CreateFileA(szText, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
-      if (hFile != (HANDLE)-1) {
-        if (szExt) {
-          iCmpResult = _stricmp(szExt, ".pcx");
-          if (!iCmpResult) {
-            int bResult = SBMP_EncodePcx256File(hFile, (PALETTEENTRY*)nPalette, pbPixels, nWidth, nHeight);
-            CloseHandle(hFile);
-            return bResult;
-          }
-
-          iCmpResult = _stricmp(szExt, ".gif");
-          if (!iCmpResult) {
-            int bResult = SBMP_EncodeGif256File(hFile, (PALETTEENTRY*)nPalette, pbPixels, nWidth, nHeight);
-            CloseHandle(hFile);
-            return bResult;
-          }
-
-          iCmpResult = _stricmp(szExt, ".tga");
-          if (!iCmpResult) {
-            int bResult = SBMP_WriteTGA(hFile, pbPixels, (PALETTEENTRY*)nPalette, nWidth, nHeight, nBpp, dwStride);
-            CloseHandle(hFile);
-            return bResult;
-          }
-        }
-
-        int bResult = SBMP_EncodeBmp256File(nPalette, nWidth, hFile, pbPixels, nHeight);
+      if (!_stricmp(szExt, ".gif")) {
+        int bResult = SBMP_EncodeGif256File(hFile, (PALETTEENTRY*)nPalette, pbPixels, nWidth, nHeight);
+        CloseHandle(hFile);
+        return bResult;
+      }
+      if (!_stricmp(szExt, ".tga")) {
+        int bResult = SBMP_WriteTGA(hFile, pbPixels, (PALETTEENTRY*)nPalette, nWidth, nHeight, nBpp, dwStride);
         CloseHandle(hFile);
         return bResult;
       }
     }
-    return 0;
+
+    int bResult = SBMP_EncodeBmp256File(nPalette, nWidth, hFile, pbPixels, nHeight);
+    CloseHandle(hFile);
+    return bResult;
 }
 
 // Loads an image from a named file into a buffer it allocates itself. Reads the whole file, probes width/height/bpp with a NULL-destination SBmpDecodeImage call, allocates width*height*bpp/8 through the caller's pfnAlloc (or SMemAlloc when that is NULL), decodes into it and hands the pointer back through ppBuffer.
