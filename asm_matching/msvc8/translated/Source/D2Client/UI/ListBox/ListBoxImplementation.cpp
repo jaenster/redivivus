@@ -290,8 +290,8 @@ BOOL __fastcall IsMouseOnScrollTrack(::ListBoxImplementation * pThis, int, D2UIM
     return 0;
 }
 
-// 1.14d mac: 000c1484
-BOOL __fastcall IsMouseInBounds(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+// IsMouseInBounds as OnMouseMove and OnMouseDown expand it (the Mac calls it there).
+static inline BOOL IsMouseInBoundsInline(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
     if ((int)nMouseX > pThis->nPosX && (int)nMouseX < pThis->nWidth + pThis->nPosX && (int)nMouseY > pThis->nPosY && (int)nMouseY < pThis->nHeight + pThis->nPosY) {
@@ -299,6 +299,11 @@ BOOL __fastcall IsMouseInBounds(::ListBoxImplementation * pThis, int, D2UIMouseM
     }
 
     return 0;
+}
+
+// 1.14d mac: 000c1484
+BOOL __fastcall IsMouseInBounds(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+    return IsMouseInBoundsInline(pThis, pMsg);
 }
 
 // 1.14d mac: 000c14ca
@@ -432,9 +437,7 @@ int __fastcall HitTestItem(::ListBoxImplementation * pThis, int, D2UIMouseMsgStr
 
 // 1.14d mac: 000c19f2 D2Client::UI::ListBox::ListBoxImplementation::OnMouseMove
 int __fastcall OnMouseMove(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX > pThis->nPosX && nMouseX < pThis->nWidth + pThis->nPosX && nMouseY > pThis->nPosY && nMouseY < pThis->nHeight + pThis->nPosY) {
+    if (IsMouseInBoundsInline(pThis, pMsg)) {
       vc8_thiscall(HitTestItem)(pThis, pMsg);
     }
 
@@ -624,9 +627,7 @@ int __fastcall HandleScrollTrackClick(::ListBoxImplementation * pThis, int, D2UI
 // 1.14d mac: 000c1540 D2Client::UI::ListBox::ListBoxImplementation::OnMouseDown
 int __fastcall OnMouseDown(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     uint16_t uMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX <= pThis->nPosX || nMouseX >= pThis->nWidth + pThis->nPosX || nMouseY <= pThis->nPosY || nMouseY >= pThis->nHeight + pThis->nPosY) {
+    if (!IsMouseInBoundsInline(pThis, pMsg)) {
       return 0;
     }
 

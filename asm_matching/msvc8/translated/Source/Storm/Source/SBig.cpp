@@ -1225,24 +1225,7 @@ void __fastcall SBIG_TrimToOffset(BigBuffer * pDwordArray) {
 }
 
 void __fastcall SBIG_GrowToIndexNoZero(BigBuffer * pDwordArray, int, int32_t nIndex) {
-    uint32_t nNewCapacity;
-    uint32_t nNewLen = pDwordArray->nStartWord + nIndex;
-    if (nNewLen > pDwordArray->nCount && nNewLen > pDwordArray->nCapacity) {
-      uint32_t nGranularity;
-      nGranularity = pDwordArray->nGrowStep;
-      if (!nGranularity) {
-        nGranularity = ((TSGrowableArray<uint32_t>*)pDwordArray)->CalcChunkSize(nNewLen);
-      }
-
-      nNewCapacity = nNewLen;
-      if (nNewLen % nGranularity) {
-        nNewCapacity = nGranularity - nNewLen % nGranularity + nNewLen;
-      }
-
-      vc8_thiscall(TSFixedArray_Ui_ReallocData)(pDwordArray, nNewCapacity);
-    }
-
-    pDwordArray->nCount = nNewLen;
+    BigBuffer_SetCount(pDwordArray, nIndex);
 }
 
 void __fastcall SBIG_SetOffset(BigBuffer * pBigNum, int, int32_t nOffset) {
@@ -1354,22 +1337,7 @@ static void __stdcall BigBuffer_Add(BigBuffer * pSourceA, BigBuffer * pSourceB, 
       pDest->pData[pDest->nStartWord + i] = nSum;
     }
 
-    nDestIndex = pDest->nStartWord + i;
-    if (nDestIndex > pDest->nCount && nDestIndex > pDest->nCapacity) {
-      nWordB = pDest->nGrowStep;
-      if (!nWordB) {
-        nWordB = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nDestIndex);
-      }
-
-      nGranularity = nDestIndex;
-      if (nDestIndex % nWordB) {
-        nGranularity = nWordB - nDestIndex % nWordB + nDestIndex;
-      }
-
-      vc8_thiscall(TSFixedArray_Ui_ReallocData)(pDest, nGranularity);
-    }
-
-    pDest->nCount = nDestIndex;
+    BigBuffer_SetCount(pDest, i);
 }
 
 // @renamed-from SBIG_BitwiseAnd (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1895,22 +1863,7 @@ static void __stdcall BigBuffer_Sub(BigBuffer * pResult, BigBuffer * pLhs, BigBu
       pResult->pData[pResult->nStartWord + i] = dwResultWord;
     }
 
-    dwLhsWord = pResult->nStartWord + i;
-    if (dwLhsWord > pResult->nCount && dwLhsWord > pResult->nCapacity) {
-      dwRhsWord = pResult->nGrowStep;
-      if (!dwRhsWord) {
-        dwRhsWord = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(dwLhsWord);
-      }
-
-      nChunkSize = dwLhsWord;
-      if (dwLhsWord % dwRhsWord) {
-        nChunkSize = dwRhsWord - dwLhsWord % dwRhsWord + dwLhsWord;
-      }
-
-      vc8_thiscall(TSFixedArray_Ui_ReallocData)(pResult, nChunkSize);
-    }
-
-    pResult->nCount = dwLhsWord;
+    BigBuffer_SetCount(pResult, i);
 }
 
 // @renamed-from SBIG_BitwiseXor (2026-08-28, Storm PowerPC oracle pass 4)

@@ -1799,6 +1799,20 @@ int __fastcall PLRSAVE_LoadItemListFromStream(::SGAMEDATA * pGame, D2UnitStrc * 
     return 0;
 }
 
+// PLRSAVE_DispatchItemLoadByFormat as _oldSaveGameLoadingPart7_part1 expands it (the Mac build calls it there).
+static inline int PLRSAVE_DispatchItemLoadByFormatInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pItemData, uint32_t eFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnShort) {
+    int nResult;
+    if (eFormat == 0x47) {
+      nResult = PLRSAVE_RestoreItemsFromStream(pGame, pUnit, (short int*)pItemData, 0x47, nStreamEnd, bUsePageHandler, (int*)ppnShort);
+    } else {
+      if (!(eFormat >= 0x48 && eFormat <= 0x60)) {
+        return 1;
+      }
+      nResult = PLRSAVE_LoadItemListFromStream(pGame, pUnit, (uint8_t*)pItemData, eFormat, nStreamEnd, bUsePageHandler, ppnShort);
+    }
+    return nResult;
+}
+
 // 1.14d mac: 0020989c
 int __fastcall PLRSAVE_DispatchItemLoadByFormat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pItemData, uint32_t eFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnShort) {
     int nResult;
@@ -1849,15 +1863,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, u
 
     D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, nClassId);
     uSlot8.nItemBytesRead = 0;
-    if (nFormat == 0x47) {
-      nItemLoadResult = PLRSAVE_RestoreItemsFromStream(pGame, pCorpseUnit, (short int*)(pCorpseData + 0xc), 0x47, nSize - 0xc, 1, (int*)&uSlot8.nItemBytesRead);
-    } else {
-      if (nFormat - 0x48 > 0x18) {
-        return 1;
-      }
-
-      nItemLoadResult = PLRSAVE_LoadItemListFromStream(pGame, pCorpseUnit, pCorpseData + 0xc, nFormat, nSize - 0xc, 1, &uSlot8.nItemBytesRead);
-    }
+    nItemLoadResult = PLRSAVE_DispatchItemLoadByFormatInline(pGame, pCorpseUnit, pCorpseData + 0xc, nFormat, nSize - 0xc, 1, &uSlot8.nItemBytesRead);
     if (!nItemLoadResult) {
       uint32_t pCorpseBytesRead;
       pCorpseBytesRead = uSlot8.nItemBytesRead + 0xc;

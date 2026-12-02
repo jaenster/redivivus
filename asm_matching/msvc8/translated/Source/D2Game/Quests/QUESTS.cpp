@@ -65,6 +65,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Quests/A2Q7.inline.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -1792,8 +1793,7 @@ BOOL __fastcall QUESTS_SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitS
     D2GSPacketClt0x89 DStack_8;
     DStack_8.nPacketId = 0x89;
     DStack_8.nEventType = (uint8_t)pGame->pQuestControl->nEventId;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, '\x06', 0, pBitBuffer, 0);
+    QUEST_SendQuestInfoToUnitInline(pGame, pUnit);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd0e);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER(pClient, &DStack_8);
     return 0;
@@ -2260,9 +2260,9 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     bool bNeedSpecialMsg;
     int32_t dwErrorLine;
     D2QuestDataStrc* pGameQuestData;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer2 = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    /* Send player quest states info to client */ GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, '\x06', 0, pBitBuffer2, 0);
+    D2UnitDataPlayerStrc* pPlayerData;
+    D2BitBufferStrc* pBitBuffer2;
+    /* Send player quest states info to client */ QUEST_SendQuestInfoToUnitInline(pGame, pUnit);
     D2ClientStrc* pClientData = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x49a);
     __frame0.byMsgId52 = 0x52;
     memset(__frame0.aQuestStateArray, 0, sizeof(__frame0.aQuestStateArray));
@@ -2707,9 +2707,7 @@ void __fastcall QUEST_HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUni
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_Completed);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_JustCompleted);
         QUEST_SetActNpcIntroFlags(pGame, pUnit, ACT_III);
-        pPlayerData2 = D2Common::Units::GetPlayerData(pUnit);
-        pBitBuffer = pPlayerData2->pQuestRecord[pGame->nDifficulty];
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, '\x06', 0, pBitBuffer, 0);
+        QUEST_SendQuestInfoToUnitInline(pGame, pUnit);
         pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb56);
         if (pPlayerData->bCutscenePending != 1) {
           pPlayerData->bCutscenePending = 1;
@@ -2802,8 +2800,7 @@ static void __stdcall ReplaceJerhyn(D2RoomStrc * pRoom, D2QuestDataStrc * pQuest
       return;
     }
 
-    D2QuestDataStrc* pJerhynUnit = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-    if (!pJerhynUnit || pJerhynUnit->bIsNotIntroduction == '\0' || pJerhynUnit->nStateFlag >= 2) {
+    if (A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
       pPoint->x += 0xf;
     } else {
       pPoint->x += -10;
@@ -2956,8 +2953,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
       return;
     }
 
-    D2QuestDataStrc* pJerhynUnit = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-    if (!(pJerhynUnit && pJerhynUnit->bIsNotIntroduction != '\0' && pJerhynUnit->nStateFlag < 2)) {
+    if (A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
       return;
     }
 
@@ -2998,11 +2994,9 @@ void __fastcall QUEST_PlaceGuardInFrontOfJerhyn(D2QuestDataStrc * pQuestData, D2
 
     nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_SpokeToJerhyn, 0xd);
     if (!nRecordState) {
-      D2QuestDataStrc* pSevenTombsData;
       nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, 0xd);
       if (!nRecordState) {
-        pSevenTombsData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
-        if (pSevenTombsData && pSevenTombsData->bIsNotIntroduction != '\0' && pSevenTombsData->nStateFlag < 2) {
+        if (!A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
           return;
         }
       }
