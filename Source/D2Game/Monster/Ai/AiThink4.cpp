@@ -3916,7 +3916,7 @@ void __fastcall AI_Fn1_Npc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
             return;
           }
 
-          if (Quests::QUESTS::A2Q4::Q12_CheckJerhynGateOpen(pGame)) {
+          if (Quests::QUESTS::A2Q4::Q12_CheckJerhynGateOpen(pGame, pUnit)) {
             D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
             if (pAiCmd) {
               pAiCmd->nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + 9;
@@ -3935,7 +3935,7 @@ void __fastcall AI_Fn1_Npc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
         }
         break;
       case MonsterUnitDeckardCain5:
-        if (Quests::QUESTS::A1Q4::Q04_GetCainPortalCoordinates(pGame, &sQuestCoord.nX)) {
+        if (Quests::QUESTS::A1Q4::Q04_GetCainPortalCoordinates(pGame, pUnit, &sQuestCoord.nX)) {
           if (MONSTERAI_GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY) > 2) {
             WalkToCoords(pGame, pUnit, sQuestCoord.nX, sQuestCoord.nY);
             return;
