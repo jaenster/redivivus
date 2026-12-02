@@ -1704,85 +1704,127 @@ void __fastcall DRLGPRESETUNIT_FreeDrlgPresetUnit(D2PoolManagerStrc * pMemory, D
     D2_FREE_POOL_AT(pMemory, pPresetUnit, ".\\DRLG\\Preset.cpp", 0x56b);
 }
 
-// The monster class id when it lies inside the monstats count the caller already read, else -1.
-static inline int32_t ValidateClassIdAgainstCountInline(int32_t nClassId, int32_t nMonStatsCount) {
-    if (nClassId >= 0 && nClassId < nMonStatsCount) {
-      return nClassId;
-    }
-
-    return -1;
-}
-
 // Copies preset units from the DS1 into the drlg map list, with RNG-gated inclusion for specific monster/object class ids. Converts room offset to world coords before copying and prepends each new unit to pDrlgMap->pPresetUnit.
 // 1.14d mac: 0015ee5c
 void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap, D2SeedStrc * pSeed) {
-    D2PresetUnitStrc* pPresetUnit = pDrlgMap->pDrlgFile->pPresetUnit;
-    int nWorldX = pDrlgMap->nRealOffsetX;
-    int nWorldY = pDrlgMap->nRealOffsetY;
+    D2PresetUnitStrc* pCopiedUnit;
+    int nMonClassId;
+    int32_t nMonExtraBase;
+    int nTableSize;
+    bool bInclude2;
+    int64_t nSeedLowProduct;
+    D2SeedStrc newSeed;
+    D2PresetUnitStrc* pPresetUnit;
+    pPresetUnit = pDrlgMap->pDrlgFile->pPresetUnit;
+    int nWorldX;
+    nWorldX = pDrlgMap->nRealOffsetX;
+    int nWorldY;
+    nWorldY = pDrlgMap->nRealOffsetY;
     Transform::CoordsRoomToWorld(&nWorldX, &nWorldY);
-
     for (; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
       switch (pPresetUnit->eType) {
         case UNIT_MONSTER:
-        {
-          int32_t nMonStatsCount = ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-          if (pPresetUnit->nClassId < nMonStatsCount) {
-            switch (ValidateClassIdAgainstCountInline(pPresetUnit->nClassId, nMonStatsCount)) {
-              case MonsterUnitAct2Vendor1:
-              case MonsterUnitAct2Vendor2:
-              case MonsterUnitLightningSpire:
-              case MonsterUnitFireTower:
-                if (D2_SeedRoll(pSeed) % 3) {
-                  continue;
-                }
-                break;
-            }
-          } else if (pPresetUnit->nClassId - nMonStatsCount >= DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount()) {
-            int32_t nCount = ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-            switch (pPresetUnit->nClassId - nCount - DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount()) {
-              case 33:
-                if (!(D2_SeedRoll(pSeed) & 3)) {
-                  continue;
-                }
-                break;
+          {
+            nTableSize = ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+            nMonClassId = pPresetUnit->nClassId;
+            if (nMonClassId < nTableSize) {
+              if (nMonClassId < 0) {
+                nMonClassId = -1;
+              }
 
-              case 34:
-                if (!(D2_SeedRoll(pSeed) & 1)) {
-                  continue;
-                }
-                break;
+              switch (nMonClassId) {
+                case 0xcc:
 
-              case 35:
-                if (D2_SeedRoll(pSeed) & 3) {
+                case 0xcd:
+
+                case 0x173:
+
+                case 0x174:
+                  newSeed = D2_SEED_NEXT(*pSeed);
+                *pSeed = newSeed;
+                if (newSeed.nSeedLow % 3 != 0) {
                   continue;
                 }
-                break;
+              }
+            } else {
+              nMonExtraBase = DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount();
+              if (pPresetUnit->nClassId - nTableSize >= nMonExtraBase) {
+                nTableSize = ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+                nMonExtraBase = DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount();
+                nTableSize = pPresetUnit->nClassId - nTableSize - nMonExtraBase;
+                switch (nTableSize) {
+                  case 0x21:
+                    {
+                      goto roll_quarter_skip;
+                    }
+                  case 0x22:
+                    {
+                      nSeedLowProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
+                      newSeed = (D2SeedStrc)(nSeedLowProduct + (uint64_t)pSeed->nSeedHigh);
+                      bInclude2 = !((int)nSeedLowProduct + pSeed->nSeedHigh & 1);
+                      goto commit_roll;
+                    }
+                  case 0x23:
+                    {
+                      newSeed = D2_SEED_NEXT(*pSeed);
+                      pSeed->nSeedHigh = newSeed.nSeedHigh;
+                      pSeed->nSeedLow = newSeed.nSeedLow;
+                      if (newSeed.nSeedLow & 3) {
+                        continue;
+                      }
+
+                      break;
+                    }
+                }
+              }
             }
+
+            add_preset_copy:
+            pCopiedUnit = CopyPresetUnit(pMemory, pPresetUnit, nWorldX, nWorldY);
+            pCopiedUnit->pPresetUnitNext = pDrlgMap->pPresetUnit;
+            pDrlgMap->pPresetUnit = pCopiedUnit;
+            break;
           }
-          break;
-        }
-
+        default:
+          {
+            goto add_preset_copy;
+          }
         case UNIT_OBJECT:
-          switch (pPresetUnit->nClassId) {
-            case 196:
-            case 261:
-              if (D2_SeedRoll(pSeed) & 1) {
-                continue;
-              }
-              break;
+          {
+            nTableSize = pPresetUnit->nClassId;
+            switch (nTableSize) {
+              case 0xc4:
+                case 0x105:
+                  {
+                    newSeed = D2_SEED_NEXT(*pSeed);
+                    pSeed->nSeedHigh = newSeed.nSeedHigh;
+                    pSeed->nSeedLow = newSeed.nSeedLow;
+                    if (!(newSeed.nSeedLow & 1)) {
+                      goto add_preset_copy;
+                    }
 
-            case 581:
-              if (!(D2_SeedRoll(pSeed) & 3)) {
-                continue;
-              }
-              break;
+                    break;
+                  }
+              case 0x245:
+                {
+                  roll_quarter_skip:
+                  newSeed = D2_SEED_NEXT(*pSeed);
+                  bInclude2 = !(newSeed.nSeedLow & 3);
+                  commit_roll:
+                  *pSeed = newSeed;
+                  if (bInclude2) {
+                    continue;
+                  }
+                }
+              default:
+                {
+                  goto add_preset_copy;
+                }
+            }
+
+            break;
           }
-          break;
       }
-
-      D2PresetUnitStrc* pCopiedUnit = CopyPresetUnit(pMemory, pPresetUnit, nWorldX, nWorldY);
-      pCopiedUnit->pPresetUnitNext = pDrlgMap->pPresetUnit;
-      pDrlgMap->pPresetUnit = pCopiedUnit;
     }
 }
 
