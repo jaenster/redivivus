@@ -408,24 +408,15 @@ uint32_t __stdcall NET_D2GS_CLIENT_SendPacketAfterChecks(uint32_t nSize, int32_t
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd5e9
 void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pBytes, size_t pBytesSize) {
-    size_t nSizeResult;
-    DWORD nErrorLine;
-    D2OnePacketClientStrc* pTailPacket;
-    uint8_t byFirstByte;
-    uint32_t nPacketSize;
-    while (true) {
-      D2OnePacketClientStrc* pNewPacket;
-      if ((int)pBytesSize <= 0) {
-        return;
-      }
-
-      pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 0x1fd);
-      nSizeResult = ::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize);
-      if (!nSizeResult) {
-        return;
-      }
-      if (nPacketSize > 0x204) {
+    while ((int)pBytesSize > 0) {
+      D2OnePacketClientStrc* pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 0x1fd);
+      uint32_t nPacketSize;
+      if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize)) {
         break;
+      }
+      if (nPacketSize > sizeof(pNewPacket->pBytes)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
+        exit(-1);
       }
       if ((int)nPacketSize <= 0) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
@@ -434,46 +425,39 @@ void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pByte
 
       memcpy(pNewPacket, pBytes, nPacketSize);
       pNewPacket->nSize = nPacketSize;
-      nErrorLine = GetTickCount();
-      pNewPacket->nTickCount = nErrorLine;
+      pNewPacket->nTickCount = GetTickCount();
       pNewPacket->pD2PacketClientNext = 0;
-      byFirstByte = *pBytes;
-      pTailPacket = pD2PacketClient_to_0xAE;
-      if (byFirstByte >= 0xaf) {
-        pTailPacket = pD2PacketClient_from_0xAF;
-        if (byFirstByte >= 0xb5) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
+
+      const uint8_t byOpcode = (uint8_t)pBytes[0];
+      D2OnePacketClientStrc* pTail;
+      if (byOpcode < 0xaf) {
+        pTail = pD2PacketClient_to_0xAE;
+      } else if (byOpcode < 0xb5) {
+        pTail = pD2PacketClient_from_0xAF;
+      } else {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
+        exit(-1);
+      }
+
+      if (!pTail) {
+        if (byOpcode < 0xaf) {
+          pD2PacketClient_to_0xAE = pNewPacket;
+        } else if (byOpcode < 0xb5) {
+          pD2PacketClient_from_0xAF = pNewPacket;
+        } else {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
           exit(-1);
         }
-      }
-      if (!pTailPacket) {
-        pTailPacket = pD2PacketClient_from_0xAF;
-        if (byFirstByte >= 0xaf) {
-          pTailPacket = pNewPacket;
-          pNewPacket = pD2PacketClient_to_0xAE;
-          if (byFirstByte >= 0xb5) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
-            exit(-1);
-          }
-        }
       } else {
-        while (pTailPacket->pD2PacketClientNext) {
-          pTailPacket = pTailPacket->pD2PacketClientNext;
+        while (pTail->pD2PacketClientNext) {
+          pTail = pTail->pD2PacketClientNext;
         }
-
-        pTailPacket->pD2PacketClientNext = pNewPacket;
-        pTailPacket = pD2PacketClient_from_0xAF;
-        pNewPacket = pD2PacketClient_to_0xAE;
+        pTail->pD2PacketClientNext = pNewPacket;
       }
 
-      pD2PacketClient_to_0xAE = pNewPacket;
-      pD2PacketClient_from_0xAF = pTailPacket;
-      pBytesSize -= nPacketSize;
       pBytes += nPacketSize;
+      pBytesSize -= nPacketSize;
     }
-
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
-    exit(-1);
 }
 
 #if !D2_OS_MAC

@@ -995,99 +995,61 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
     static uint32_t g_nBNetLookupAddrPad; D2_STATIC_GUARD_BSS(g_nBNetLookupAddrPad, "Bnclient::BnSend::GetDnsResults::g_nBNetLookupAddrPad");
     static hostent gsHostentBnetLookup = {0}; D2_STATIC_GUARD(gsHostentBnetLookup, "Bnclient::BnSend::GetDnsResults::gsHostentBnetLookup");
 
-    int nRandIdx;
-    char* szAddrStr;
-    uint32_t nAddrLen;
-    uint32_t nSepLen;
+    char* szOutBuf = ((char**)lpThreadParam)[0];
+    const char* szHost = ((char**)lpThreadParam)[1];
     hostent* pHostEnt;
-    uint32_t dwAddrSwapTmp;
-    int32_t nErrorAddress;
-    char* szOutBuf = *(char**)lpThreadParam;
-    char* szWriteCursor = ((char**)lpThreadParam)[1];
-    int nAddrCount = isdigit((int)*szWriteCursor);
-    /* char * cp for inet_addr */ if (nAddrCount) {
-      uint32_t dwInetAddr;
-      dwInetAddr = inet_addr(szWriteCursor);
-      if (dwInetAddr == -1) {
-        nAddrCount = WSAGetLastError();
-        Bnet::BnetLog_WriteLine("ERROR GetServersList: inet_addr failed to convert IP (%d)", nAddrCount);
+    if (isdigit(*szHost)) {
+      const uint32_t dwInetAddr = inet_addr(szHost);
+      if (dwInetAddr == INADDR_NONE) {
+        Bnet::BnetLog_WriteLine("ERROR GetServersList: inet_addr failed to convert IP (%d)", WSAGetLastError());
         return 0;
       }
-
       gsHostentBnetLookup.h_addr_list = &gInAddrBnetLookupAddrList;
       gInAddrBnetLookupAddrList = (char*)&gInAddrBnetLookupAddr;
       g_nBNetLookupAddrPad = 0;
       pHostEnt = &gsHostentBnetLookup;
       gInAddrBnetLookupAddr = dwInetAddr;
     } else {
-      pHostEnt = gethostbyname(szWriteCursor);
+      pHostEnt = gethostbyname(szHost);
       if (!pHostEnt) {
-        nAddrCount = WSAGetLastError();
-        Bnet::BnetLog_WriteLine("ERROR GetServersList: gethostbyname failed to get server list (%d)", nAddrCount);
+        Bnet::BnetLog_WriteLine("ERROR GetServersList: gethostbyname failed to get server list (%d)", WSAGetLastError());
         return 0;
       }
     }
 
     char** ppAddrList = pHostEnt->h_addr_list;
-    nAddrCount = 0;
+    int nAddrCount = 0;
     Debug::DEBUG_Trace("");
     Debug::DEBUG_Trace("Original servlist:");
-    _union_1226* pInAddr = (_union_1226*)*ppAddrList;
-    while (pInAddr) {
-      /* in_addr in for inet_ntoa */ szWriteCursor = inet_ntoa((in_addr)pInAddr->S_un_b);
-      Debug::DEBUG_Trace("%d --> %s", nAddrCount, szWriteCursor);
-      nRandIdx = nAddrCount + 1;
-      nAddrCount++;
-      pInAddr = (_union_1226*)ppAddrList[nRandIdx];
+    while (ppAddrList[nAddrCount]) {
+      Debug::DEBUG_Trace("%d --> %s", nAddrCount, inet_ntoa(*(in_addr*)ppAddrList[nAddrCount]));
+      ++nAddrCount;
     }
-
     Debug::DEBUG_Trace("");
     Debug::DEBUG_Trace("Scrambled servlist:");
-    DWORD dwTickCount = GetTickCount();
-    srand(dwTickCount);
-    int32_t nShuffleCount = nAddrCount - 1;
-    nAddrCount = 0;
-    int nLpThreadParam = nShuffleCount;
-    if (nShuffleCount > 0) {
-      do {
-        nRandIdx = rand();
-        nRandIdx = nRandIdx * nLpThreadParam / 32768 + nAddrCount;
-        if (nAddrCount > nRandIdx) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-          exit(-1);
-        }
 
-        Debug::DEBUG_Trace("%d <-> %d SWAP", nAddrCount, nRandIdx);
-        dwAddrSwapTmp = *(uint32_t*)ppAddrList[nAddrCount];
-        nLpThreadParam = (int)(nLpThreadParam - 1);
-        *(uint32_t*)ppAddrList[nAddrCount] = *(uint32_t*)ppAddrList[nRandIdx];
-        nAddrCount++;
-        *(uint32_t*)ppAddrList[nRandIdx] = dwAddrSwapTmp;
-      } while (nAddrCount < nShuffleCount);
+    srand(GetTickCount());
+    for (int i = 0; i < nAddrCount - 1; ++i) {
+      const int nSwap = rand() * (nAddrCount - 1 - i) / 0x8000 + i;
+      if (i > nSwap) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
+        exit(-1);
+      }
+      Debug::DEBUG_Trace("%d <-> %d SWAP", i, nSwap);
+      const uint32_t dwAddr = ((in_addr*)ppAddrList[i])->s_addr;
+      ((in_addr*)ppAddrList[i])->s_addr = ((in_addr*)ppAddrList[nSwap])->s_addr;
+      ((in_addr*)ppAddrList[nSwap])->s_addr = dwAddr;
     }
-
     Debug::DEBUG_Trace("");
-    ppAddrList = pHostEnt->h_addr_list;
-    pInAddr = (_union_1226*)*ppAddrList;
-    szWriteCursor = szOutBuf;
-    if (!pInAddr) {
-      return 1;
+
+    char* szWriteCursor = szOutBuf;
+    for (char** ppAddr = pHostEnt->h_addr_list; *ppAddr; ++ppAddr) {
+      szWriteCursor += Storm::Source::SSTR::SStrCopy(szWriteCursor, inet_ntoa(*(in_addr*)*ppAddr), 0x7fffffff);
+      szWriteCursor += Storm::Source::SSTR::SStrCopy(szWriteCursor, ";", 0x7fffffff);
     }
-
-    do {
-      nErrorAddress = 0x7fffffff;
-      /* in_addr in for inet_ntoa */ szAddrStr = inet_ntoa((in_addr)pInAddr->S_un_b);
-      nAddrLen = Storm::Source::SSTR::SStrCopy(szWriteCursor, szAddrStr, nErrorAddress);
-      nSepLen = Storm::Source::SSTR::SStrCopy(szWriteCursor + nAddrLen, ";", 0x7fffffff);
-      ppAddrList++;
-      szWriteCursor = szWriteCursor + nAddrLen + nSepLen;
-      pInAddr = (_union_1226*)*ppAddrList;
-    } while (pInAddr);
-
     if (szWriteCursor > szOutBuf) {
       szWriteCursor[-1] = '\0';
     }
-
     return 1;
 }
 
