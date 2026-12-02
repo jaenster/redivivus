@@ -402,21 +402,7 @@ pub const Reference = struct {
         if (!std.mem.eql(u8, s.name, ".rdata") and !std.mem.eql(u8, s.name, ".data")) return null;
         const buf = try gpa.alloc(u8, @min(512, r.img.base + s.end() - va));
         if (!r.img.read(va, buf)) return error.OutsideImage;
-        if (std.mem.indexOfScalar(u8, buf, 0)) |k| if (k >= 1) {
-            var ok = true;
-            for (buf[0..k]) |ch| if (!((32 <= ch and ch < 127) or ch == 9 or ch == 10 or ch == 13)) {
-                ok = false;
-                break;
-            };
-            if (ok) return buf[0 .. k + 1];
-        };
-        if (buf.len >= 4 and buf[1] == 0 and 32 <= buf[0] and buf[0] < 127) { // UTF-16
-            var j: usize = 0;
-            while (j + 1 < buf.len) : (j += 2) {
-                if (buf[j] == 0 and buf[j + 1] == 0) return if (j >= 2) buf[0 .. j + 2] else null;
-            }
-        }
-        return null;
+        return literalAt(buf);
     }
 
     /// refs_of: every base-relocated field and every branch/call that leaves the function.
@@ -570,4 +556,38 @@ pub fn ensureFunctions(oracle_root: []const u8, force: bool) !void {
     try util.writeFile(stamp_tmp, key);
     try proc.rename(stamp_tmp, stamp);
     util.say(try std.fmt.allocPrint(gpa, "{d} functions -> {s}\n", .{ r.starts.len, out }));
+}
+
+fn isText(ch: u8) bool {
+    return (32 <= ch and ch < 127) or ch == 9 or ch == 10 or ch == 13;
+}
+
+/// The literal at the start of buf, as the bytes it holds with its terminator: UTF-16 when
+/// its first two units are printable characters (then every unit up to 0x0000), else ASCII
+/// up to the first NUL; null when neither reads as text.
+fn literalAt(buf: []const u8) ?[]const u8 {
+    // UTF-16 first: its first unit's high byte is 0, so the ASCII reading would end after one
+    // character and return L"DbgHelp.dll" as "D". A one-character ASCII string is followed by
+    // its NUL and padding, so its third byte is no printable character.
+    if (buf.len >= 6 and buf[1] == 0 and buf[3] == 0 and 32 <= buf[0] and buf[0] < 127 and 32 <= buf[2] and buf[2] < 127) {
+        var j: usize = 0;
+        while (j + 1 < buf.len) : (j += 2) {
+            if (buf[j] == 0 and buf[j + 1] == 0) return buf[0 .. j + 2];
+            if (buf[j + 1] != 0 or !isText(buf[j])) break;
+        }
+    }
+    const k = std.mem.indexOfScalar(u8, buf, 0) orelse return null;
+    if (k == 0) return null;
+    for (buf[0..k]) |ch| if (!isText(ch)) return null;
+    return buf[0 .. k + 1];
+}
+
+test "a UTF-16 literal is read whole, not as its first character" {
+    const wide = "D\x00b\x00g\x00.\x00d\x00l\x00l\x00\x00\x00";
+    try std.testing.expectEqualSlices(u8, wide, literalAt(wide ++ "\x00\x00").?);
+    // a one-character ASCII string and its padding stay ASCII
+    try std.testing.expectEqualSlices(u8, "D\x00", literalAt("D\x00\x00\x00Ab\x00\x00").?);
+    try std.testing.expectEqualSlices(u8, "Storm\n\x00", literalAt("Storm\n\x00\x00\x00").?);
+    try std.testing.expect(literalAt("\x00\x00\x00\x00") == null);
+    try std.testing.expect(literalAt("\x8b\xff\x55\x00") == null);
 }
