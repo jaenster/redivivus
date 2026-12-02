@@ -432,10 +432,15 @@ D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSki
 }
 
 // Thin wrapper around UNIT_GetSkill. Takes (eSkill, pUnit) in fastcall register order and calls UNIT_GetSkill(pUnit, eSkill). Called from 82+ sites including skill spawn, hit calculation, etc.
-// 1.14d mac: 00186035
-D2SkillStrc * __fastcall SKILLS_GetSkillByEnum(D2UnitStrc * pUnit, eD2Skills eSkill) {
+// SKILLS_GetSkillByEnum as this file's callers expand it (the Mac calls it there).
+static inline D2SkillStrc * SKILLS_GetSkillByEnumInline(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
     return pSkill;
+}
+
+// 1.14d mac: 00186035
+D2SkillStrc * __fastcall SKILLS_GetSkillByEnum(D2UnitStrc * pUnit, eD2Skills eSkill) {
+    return SKILLS_GetSkillByEnumInline(pUnit, eSkill);
 }
 
 // 1.14d mac: 00186ead
@@ -2607,7 +2612,7 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
         break;
       case 0x29:
         if (pUnit) {
-          D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
+          D2SkillStrc* pSkill = SKILLS_GetSkillByEnumInline(pUnit, eSkill);
           if (pSkill) {
             nResult = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
             break;
@@ -2754,7 +2759,7 @@ int __fastcall SKILLS_EvalSkillDescCalc_CurrentLevel(eD2Skills eSkill, uint8_t b
     int nSkillLevel = 0;
     if (pUnit) {
       D2SkillStrc* pSkill;
-      pSkill = GetSkill(pUnit, eSkill);
+      pSkill = SKILLS_GetSkillByEnumInline(pUnit, eSkill);
       if (pSkill) {
         nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
       }
@@ -2810,7 +2815,7 @@ void __stdcall SKILLS_UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSki
       return;
     }
 
-    D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
+    D2SkillStrc* pSkill = SKILLS_GetSkillByEnumInline(pUnit, eSkill);
     if (!pSkill) {
       SKILLS_GetOrAllocStateStatList(0, pUnit, (eD2States)nPassiveState);
       return;
@@ -2854,7 +2859,7 @@ void __stdcall SKILLS_UpdateAllPassiveSkills(D2UnitStrc * pUnit) {
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       if (pSkillsTxt) {
         short nPassiveState = pSkillsTxt->passivestate;
-        if (nPassiveState > 0 && GetSkill(pUnit, eSkill) && DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nPassiveState)) {
+        if (nPassiveState > 0 && SKILLS_GetSkillByEnumInline(pUnit, eSkill) && DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nPassiveState)) {
           SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
         }
       }
@@ -3001,8 +3006,8 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
     return pSkill;
 }
 
-// 1.14d mac: 00186f78
-void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
+// AddSkill as SKILLS_SetSkillLevelBonus and SKILL_AdjustSkillLevelBonus expand it (the Mac calls it there).
+static D2_FORCEINLINE void AddSkillInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
     D2SkillStrc* pSkill;
     if (!nSkillLevel) {
       if (bRemoveAtZero) {
@@ -3030,6 +3035,11 @@ void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLeve
     }
 
     SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+}
+
+// 1.14d mac: 00186f78
+void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
+    AddSkillInline(pUnit, eSkill, nSkillLevel, bRemoveAtZero, szFile, nLine);
 }
 
 // Adds or removes an item-granted skill on a player unit's skill list, keyed by (nOwnerGUID, skill record). bRemove!=0: deselects the skill if it is the current left/right/active skill, then unlinks and frees the matching D2SkillStrc node from the player's skill list. bRemove==0: if a matching item-skill node already exists it just updates its level/charges; otherwise allocates a new 0x40-byte D2SkillStrc, sets its anim-derived mode (defaults 10), level, charges, bItemSkill=1, owner GUID, and appends it to the list. No-op for non-player units, level<1, or out-of-range eSkill.
@@ -3401,7 +3411,6 @@ void __stdcall SKILLS_SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, i
     D2SkillStrc* pFoundSkill;
     pFoundSkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (!pFoundSkill) {
-      D2SkillStrc* pVerifySkill;
       if (nLevelBonus <= 0) {
         return;
       }
@@ -3411,20 +3420,9 @@ void __stdcall SKILLS_SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, i
         return;
       }
 
-      pVerifySkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
-      if (!pVerifySkill) {
-        AllocSkill(pUnit, eSkill);
-        pVerifySkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
-        if (!pVerifySkill) {
-          goto set_level_bonus;
-        }
-      }
-
-      pVerifySkill->nLevel = 0;
-      SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+      AddSkillInline(pUnit, eSkill, 0, FALSE, __FILE__, __LINE__);
     }
 
-    set_level_bonus:
     if (pFoundSkill->nOwnerGUID == -1) {
       pFoundSkill->nLevelBonus = nLevelBonus;
       SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
@@ -3435,7 +3433,6 @@ void __stdcall SKILLS_SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, i
 // 1.14d mac: 00187d68
 void __stdcall SKILL_AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta) {
     D2SkillStrc* pFoundSkill;
-    D2SkillStrc* pVerifySkill;
     int* pLevelBonusField;
     if (pUnit->pSkillsList) {
       for (pFoundSkill = pUnit->pSkillsList->pFirstSkill; pFoundSkill; pFoundSkill = pFoundSkill->pNext) {
@@ -3457,19 +3454,8 @@ void __stdcall SKILL_AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill,
         return;
       }
 
-      pVerifySkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
-      if (!pVerifySkill) {
-        AllocSkill(pUnit, eSkill);
-        pVerifySkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
-        if (!pVerifySkill) {
-          goto adjust_level_bonus;
-        }
-      }
-
-      pVerifySkill->nLevel = 0;
-      SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+      AddSkillInline(pUnit, eSkill, 0, FALSE, __FILE__, __LINE__);
     }
-    adjust_level_bonus:
     if (pFoundSkill->nOwnerGUID == -1) {
       pLevelBonusField = &pFoundSkill->nLevelBonus;
       *pLevelBonusField += nDelta;

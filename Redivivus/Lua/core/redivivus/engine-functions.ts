@@ -12565,7 +12565,7 @@ export interface NS_D2Game_UNIT_SUnitEvent<T extends Tier> {
     readonly "UNITEVENT_FreeAllEvents": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
 }
 export interface NS_D2Game_UNIT_SUnitInactive<T extends Tier> {
-    readonly "SUNITINACTIVE_AllocInactiveListForRoom": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, bCreate: number, pRoom: P<T, "D2RoomStrc"> | undefined) => void>;
+    readonly "SUNITINACTIVE_AllocInactiveListForRoom": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, bCreate: number, pRoom: P<T, "D2RoomStrc"> | undefined) => P<T, "D2InactiveUnitListStrc"> | undefined>;
     readonly "SUNITINACTIVE_AllocOrFindInactiveList": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nAct: number, nY: number, bCreate: number, x: number) => P<T, "D2InactiveUnitListStrc"> | undefined>;
     readonly "SUNITINACTIVE_CheckDeadMonsterAtCoords": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nPosX: number, nPosY: number, nClassId: number) => number>;
     readonly "SUNITINACTIVE_DeactivateMonster": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;

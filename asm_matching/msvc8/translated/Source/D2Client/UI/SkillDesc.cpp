@@ -444,8 +444,8 @@ static void __stdcall SKILLDESC_CalcSkillElemDamage(D2UnitStrc * pUnit, int * pn
     *pnMaxDmgAcc += nMaxDmg;
 }
 
-// 1.14d mac: 000e1982
-static int __stdcall SKILLDESC_FormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
+// SKILLDESC_FormatIntValue as the formatters in this file expand it (the Mac calls it there).
+static inline int SKILLDESC_FormatIntValueInline(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
     char szBuf[32];
     if (!bPrefixSign || nValue < 0) {
       /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
@@ -455,6 +455,11 @@ static int __stdcall SKILLDESC_FormatIntValue(uint16_t * wszText, int32_t bPrefi
 
     D2Lang::UTF8_ConvertToWideChar(wszText, szBuf, 0x20);
     return 1;
+}
+
+// 1.14d mac: 000e1982
+static int __stdcall SKILLDESC_FormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
+    return SKILLDESC_FormatIntValueInline(wszText, bPrefixSign, nValue);
 }
 
 // 1.14d mac: 000e92c8
@@ -482,7 +487,7 @@ static int SKILLDESC_FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign,
 }
 
 // 1.14d mac: 000e1040
-static void __stdcall SKILLDESC_FormatDamageRange(int32_t bPrefixSign, uint16_t * wszText, int32_t bUseFormat, int32_t nMinDamage, int32_t nMaxDamage) {
+static inline void __stdcall SKILLDESC_FormatDamageRange(int32_t bPrefixSign, uint16_t * wszText, int32_t bUseFormat, int32_t nMinDamage, int32_t nMaxDamage) {
     char szBuf[32];
     if (bUseFormat && (nMinDamage >= 10000 || nMaxDamage >= 10000)) {
       if (!(nMinDamage < 10000)) {
@@ -500,7 +505,7 @@ static void __stdcall SKILLDESC_FormatDamageRange(int32_t bPrefixSign, uint16_t 
 }
 
 // 1.14d mac: 000e7a2e
-static uint32_t SKILLDESC_FormatDamageRangeWithCalc(int32_t bPrefixSign, int32_t nMinVal, int32_t nMaxVal, uint16_t * wszText) {
+static inline uint32_t SKILLDESC_FormatDamageRangeWithCalc(int32_t bPrefixSign, int32_t nMinVal, int32_t nMaxVal, uint16_t * wszText) {
     if (nMinVal == nMaxVal) {
       char szBuf[32];
       if (!bPrefixSign || nMinVal < 0) {
@@ -649,7 +654,6 @@ static int __stdcall SKILLDESC_FormatStringWithCalc(uint32_t dwSkillCalcCtx, uin
 // 1.14d mac: 000e0721
 static BOOL __stdcall SKILLDESC_FormatSignedValue(int32_t nSignedValue, uint16_t nStatLabelId, int32_t nValue, uint16_t * wszText) {
     uint16_t wszNumBuf[32];
-    char szBuf[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
@@ -657,13 +661,7 @@ static BOOL __stdcall SKILLDESC_FormatSignedValue(int32_t nSignedValue, uint16_t
     if (!nSignedValue) {
       return 0;
     }
-    if (!nValue || nSignedValue < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nSignedValue);
-    } else {
-      wsprintfA(szBuf, "+%d", nSignedValue);
-    }
-
-    D2Lang::UTF8_ConvertToWideChar(wszNumBuf, szBuf, 0x20);
+    SKILLDESC_FormatIntValueInline(wszNumBuf, nValue, nSignedValue);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatLabelId);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
@@ -735,7 +733,6 @@ static BOOL __stdcall SKILLDESC_FormatDecimalWithLabel(int32_t nDecimalPart, uin
 // 1.14d mac: 000e07c5
 static int __stdcall SKILLDESC_FormatValuePercentage(int32_t nValue, uint16_t nSuffixLabelId, int32_t bPrefixSign, uint16_t * wszText) {
     uint16_t wszNumBuf[32];
-    char szBuf[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
@@ -743,13 +740,7 @@ static int __stdcall SKILLDESC_FormatValuePercentage(int32_t nValue, uint16_t nS
     if (!nValue) {
       return 0;
     }
-    if (!bPrefixSign || nValue < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
-    } else {
-      wsprintfA(szBuf, "+%d", nValue);
-    }
-
-    D2Lang::UTF8_ConvertToWideChar(wszNumBuf, szBuf, 0x20);
+    SKILLDESC_FormatIntValueInline(wszNumBuf, bPrefixSign, nValue);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
@@ -811,7 +802,6 @@ static BOOL __stdcall SKILLDESC_FormatTwoValuesSigned(int32_t nSingularLabelId, 
 // 1.14d mac: 000e065c
 static BOOL __stdcall SKILLDESC_FormatSignedRangeOrValue(int32_t nValue, uint16_t nPrefixLabelId, uint16_t nSuffixLabelId, int32_t bPrefixSign, uint16_t * wszText) {
     uint16_t wszNumBuf[32];
-    char szBuf[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
@@ -819,13 +809,7 @@ static BOOL __stdcall SKILLDESC_FormatSignedRangeOrValue(int32_t nValue, uint16_
     if (!nValue) {
       return 0;
     }
-    if (!bPrefixSign || nValue < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
-    } else {
-      wsprintfA(szBuf, "+%d", nValue);
-    }
-
-    D2Lang::UTF8_ConvertToWideChar(wszNumBuf, szBuf, 0x20);
+    SKILLDESC_FormatIntValueInline(wszNumBuf, bPrefixSign, nValue);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
@@ -942,7 +926,6 @@ static int __stdcall SKILLDESC_FormatDamageMinMax(int32_t nMinDmg, int32_t nMaxD
 // 1.14d mac: 000e0f66
 static BOOL __stdcall SKILLDESC_FormatThreeValues(int32_t pThis, uint16_t nLabel1Id, uint16_t nLabel2Id, uint16_t nLabel3Id, int32_t bPrefixSign, uint16_t * wszText) {
     uint16_t wszValueW[32];
-    char szValueA[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       wszValueW[iFill] = L'\0';
     }
@@ -950,13 +933,7 @@ static BOOL __stdcall SKILLDESC_FormatThreeValues(int32_t pThis, uint16_t nLabel
     if (!pThis) {
       return 0;
     }
-    if (!bPrefixSign || pThis < 0) {
-      /* LPCSTR param_2 for wsprintfA */ wsprintfA(szValueA, "%d", pThis);
-    } else {
-      wsprintfA(szValueA, "+%d", pThis);
-    }
-
-    D2Lang::UTF8_ConvertToWideChar(wszValueW, szValueA, 0x20);
+    SKILLDESC_FormatIntValueInline(wszValueW, bPrefixSign, pThis);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel1Id);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszValueW);
@@ -1767,7 +1744,6 @@ static void __stdcall SKILLDESC_DrawElemDamageWithRange(D2UnitStrc * pUnit, int 
 // 1.14d mac: 000e791b
 static void __stdcall SKILLDESC_DrawDamageNumbers(int32_t nMinDamage, int32_t nMaxDamage, int32_t nColor, int32_t nXStart, int32_t nYOffset, int32_t nXEnd) {
     uint16_t wszDmgTextW16[32];
-    char szDmgTextA[32];
     if (nMinDamage >= nMaxDamage) {
       nMaxDamage = nMinDamage + 1;
     }
@@ -1776,17 +1752,7 @@ static void __stdcall SKILLDESC_DrawDamageNumbers(int32_t nMinDamage, int32_t nM
       wszDmgTextW16[iFill] = L'\0';
     }
 
-    if (nMinDamage == nMaxDamage) {
-      wsprintfA(szDmgTextA, "%d", nMinDamage);
-    } else if (nMinDamage < 10000 && nMaxDamage < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nMinDamage, nMaxDamage);
-    } else if (nMinDamage >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nMinDamage + 500) / 1000, (nMaxDamage + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nMinDamage, (nMaxDamage + 500) / 1000);
-    }
-
-    D2Lang::UTF8_ConvertToWideChar(wszDmgTextW16, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nMinDamage, nMaxDamage, wszDmgTextW16);
     int nTextWidth = 0;
     int nTextHeight = 0;
     D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszDmgTextW16, &nTextWidth, &nTextHeight);
@@ -1851,7 +1817,6 @@ static void __stdcall SKILLDESC_DrawSingleNumber(int32_t nColorIdx, int32_t nScr
 static void __stdcall SKILLDESC_DrawSkillDmgPhysical(D2UnitStrc * pUnit, D2SkillStrc * pSkillRecord, D2SkillsTxt * pSkillsTxt, int32_t nItemClassId, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t nExtraFlags, int pCompareUnit, int32_t nScreenX, int32_t nScreenY, int32_t nScreenZ, int32_t nElemDmg) {
     uint16_t wszMainDmgW[32];
     uint16_t wszOffhandDmgW[32];
-    char szDmgTextA[32];
     if (!pSkillRecord) {
       return;
     }
@@ -1895,27 +1860,9 @@ static void __stdcall SKILLDESC_DrawSkillDmgPhysical(D2UnitStrc * pUnit, D2Skill
     }
 
     Fog::File::CONTAINER_InitializeBuffer(wszMainDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nMainMinDmg == nMainMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nMainMinDmg);
-    } else if (nMainMinDmg < 10000 && nMainMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nMainMinDmg, nMainMaxDmg);
-    } else if (nMainMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nMainMinDmg + 500) / 1000, (nMainMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nMainMinDmg, (nMainMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszMainDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nMainMinDmg, nMainMaxDmg, wszMainDmgW);
     Fog::File::CONTAINER_InitializeBuffer(wszOffhandDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nOffhandMinDmg == nOffhandMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nOffhandMinDmg);
-    } else if (nOffhandMinDmg < 10000 && nOffhandMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nOffhandMinDmg, nOffhandMaxDmg);
-    } else if (nOffhandMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nOffhandMinDmg + 500) / 1000, (nOffhandMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nOffhandMinDmg, (nOffhandMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszOffhandDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nOffhandMinDmg, nOffhandMaxDmg, wszOffhandDmgW);
     SKILLDESC_DrawTwoLineText(wszMainDmgW, wszOffhandDmgW, nScreenX, nScreenY, nScreenZ, nMainColorIdx, nOffhandColorIdx);
 }
 
@@ -1923,11 +1870,9 @@ static void __stdcall SKILLDESC_DrawSkillDmgPhysical(D2UnitStrc * pUnit, D2Skill
 void __fastcall SKILLDESC_DrawSkillDmgElemental(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszElemDmgW[32];
     uint16_t wszSkillDmgW[32];
-    char szDmgTextA[32];
     int nElemMaxCopy;
     int nElemMinCopy;
     int nPhysMinDmg;
-    char* szFmt;
     if (!pSkill) {
       return;
     }
@@ -1976,47 +1921,9 @@ void __fastcall SKILLDESC_DrawSkillDmgElemental(D2UnitStrc * pUnit, D2SkillStrc 
     }
 
     Fog::File::CONTAINER_InitializeBuffer(wszElemDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nElemMinCopy == nElemMaxCopy) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDmgTextA, "%d", nElemMinCopy);
-    } else {
-      if (nElemMinCopy < 10000) {
-        if (nElemMaxCopy < 10000) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDmgTextA, "%d-%d", nElemMinCopy, nElemMaxCopy);
-          goto format_second_range;
-        }
-
-        szFmt = "%s%d-%dK";
-      } else {
-        nElemMinCopy = (nElemMinCopy + 500) / 1000;
-        szFmt = "%s%dK-%dK";
-      }
-
-      wsprintfA(szDmgTextA, szFmt, "", nElemMinCopy, (nElemMaxCopy + 500) / 1000);
-    }
-
-    format_second_range:
-    D2Lang::UTF8_ConvertToWideChar(wszElemDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nElemMinCopy, nElemMaxCopy, wszElemDmgW);
     Fog::File::CONTAINER_InitializeBuffer(wszSkillDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nPhysMinDmg == nSkillsTxt) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDmgTextA, "%d", nPhysMinDmg);
-    } else {
-      if (nPhysMinDmg < 10000) {
-        if (nSkillsTxt < 10000) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDmgTextA, "%d-%d", nPhysMinDmg, nSkillsTxt);
-          goto draw_both_ranges;
-        }
-
-        /* LPCSTR param_2 for wsprintfA */ szFmt = "%s%d-%dK";
-        wsprintfA(szDmgTextA, "%s%d-%dK", "", nPhysMinDmg, (nSkillsTxt + 500) / 1000);
-      } else {
-        nPhysMinDmg = (nPhysMinDmg + 500) / 1000;
-        szFmt = "%s%dK-%dK";
-        wsprintfA(szDmgTextA, "%s%dK-%dK", "", nPhysMinDmg, (nSkillsTxt + 500) / 1000);
-      }
-    }
-
-    draw_both_ranges:
-    D2Lang::UTF8_ConvertToWideChar(wszSkillDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nPhysMinDmg, nSkillsTxt, wszSkillDmgW);
     SKILLDESC_DrawTwoLineText(wszElemDmgW, wszSkillDmgW, nXLeft, nY, nXRight, nElemDmgType, nElemColorIdx);
 }
 
@@ -2404,7 +2311,6 @@ void __fastcall SKILLDESC_DrawSkillDmgDualWield(D2UnitStrc * pUnit, D2SkillStrc 
 void __fastcall SKILLDESC_DrawSkillDmgComplex(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszPhysDmgW[32];
     uint16_t wszElemDmgW[32];
-    char szDmgTextA[32];
     if (!pSkill) {
       return;
     }
@@ -2433,27 +2339,9 @@ void __fastcall SKILLDESC_DrawSkillDmgComplex(D2UnitStrc * pUnit, D2SkillStrc * 
     }
 
     Fog::File::CONTAINER_InitializeBuffer(wszPhysDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nPhysMinDmg == nPhysMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nPhysMinDmg);
-    } else if (nPhysMinDmg < 10000 && nPhysMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nPhysMinDmg, nPhysMaxDmg);
-    } else if (nPhysMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nPhysMinDmg + 500) / 1000, (nPhysMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nPhysMinDmg, (nPhysMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszPhysDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nPhysMinDmg, nPhysMaxDmg, wszPhysDmgW);
     Fog::File::CONTAINER_InitializeBuffer(wszElemDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nElemMinDmg == nElemMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nElemMinDmg);
-    } else if (nElemMinDmg < 10000 && nElemMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nElemMinDmg, nElemMaxDmg);
-    } else if (nElemMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nElemMinDmg + 500) / 1000, (nElemMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nElemMinDmg, (nElemMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszElemDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nElemMinDmg, nElemMaxDmg, wszElemDmgW);
     SKILLDESC_DrawTwoLineText(wszPhysDmgW, wszElemDmgW, nXLeft, nY, nXRight, nPhysColorIdx, nElemColorIdx);
 }
 
@@ -2509,7 +2397,6 @@ void __fastcall SKILLDESC_DrawSkillDmgElem2HAlt(D2UnitStrc * pUnit, D2SkillStrc 
 void __fastcall SKILLDESC_DrawSkillDmgRanged(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszPhysDmgW[32];
     uint16_t wszElemDmgW[32];
-    char szDmgTextA[32];
     if (!pSkill) {
       return;
     }
@@ -2542,27 +2429,9 @@ void __fastcall SKILLDESC_DrawSkillDmgRanged(D2UnitStrc * pUnit, D2SkillStrc * p
     }
 
     Fog::File::CONTAINER_InitializeBuffer(wszPhysDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nPhysMinDmg == nPhysMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nPhysMinDmg);
-    } else if (nPhysMinDmg < 10000 && nPhysMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nPhysMinDmg, nPhysMaxDmg);
-    } else if (nPhysMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nPhysMinDmg + 500) / 1000, (nPhysMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nPhysMinDmg, (nPhysMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszPhysDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nPhysMinDmg, nPhysMaxDmg, wszPhysDmgW);
     Fog::File::CONTAINER_InitializeBuffer(wszElemDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nElemMinDmg == nElemMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nElemMinDmg);
-    } else if (nElemMinDmg < 10000 && nElemMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nElemMinDmg, nElemMaxDmg);
-    } else if (nElemMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nElemMinDmg + 500) / 1000, (nElemMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nElemMinDmg, (nElemMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszElemDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nElemMinDmg, nElemMaxDmg, wszElemDmgW);
     SKILLDESC_DrawTwoLineText(wszPhysDmgW, wszElemDmgW, nXLeft, nY, nXRight, nPhysColorIdx, nElemColorIdx);
 }
 
@@ -2919,7 +2788,6 @@ void __fastcall SKILLDESC_DrawSkillDmgSummon(D2UnitStrc * pUnit, D2SkillStrc * p
 void __fastcall SKILLDESC_DrawSkillDmgProgressive(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszPhysDmgW[32];
     uint16_t wszElemDmgW[32];
-    char szDmgTextA[32];
     if (!pSkill) {
       return;
     }
@@ -2954,27 +2822,9 @@ void __fastcall SKILLDESC_DrawSkillDmgProgressive(D2UnitStrc * pUnit, D2SkillStr
     }
 
     Fog::File::CONTAINER_InitializeBuffer(wszPhysDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nPhysMinDmg == nPhysMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nPhysMinDmg);
-    } else if (nPhysMinDmg < 10000 && nPhysMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nPhysMinDmg, nPhysMaxDmg);
-    } else if (nPhysMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nPhysMinDmg + 500) / 1000, (nPhysMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nPhysMinDmg, (nPhysMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszPhysDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nPhysMinDmg, nPhysMaxDmg, wszPhysDmgW);
     Fog::File::CONTAINER_InitializeBuffer(wszElemDmgW, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    if (nElemMinDmg == nElemMaxDmg) {
-      wsprintfA(szDmgTextA, "%d", nElemMinDmg);
-    } else if (nElemMinDmg < 10000 && nElemMaxDmg < 10000) {
-      wsprintfA(szDmgTextA, "%d-%d", nElemMinDmg, nElemMaxDmg);
-    } else if (nElemMinDmg >= 10000) {
-      wsprintfA(szDmgTextA, "%s%dK-%dK", "", (nElemMinDmg + 500) / 1000, (nElemMaxDmg + 500) / 1000);
-    } else {
-      wsprintfA(szDmgTextA, "%s%d-%dK", "", nElemMinDmg, (nElemMaxDmg + 500) / 1000);
-    }
-    D2Lang::UTF8_ConvertToWideChar(wszElemDmgW, szDmgTextA, 0x20);
+    SKILLDESC_FormatDamageRangeWithCalc(0, nElemMinDmg, nElemMaxDmg, wszElemDmgW);
     SKILLDESC_DrawTwoLineText(wszPhysDmgW, wszElemDmgW, nXLeft, nY, nXRight, nPhysColorIdx, nElemColorIdx);
 }
 
@@ -3280,7 +3130,6 @@ static void __stdcall SKILLDESC_DescLine1A_SkillDamage(uint16_t * wszText, D2Ski
 // 1.14d mac: 000e1852
 static BOOL __stdcall SKILLDESC_DescLine3F_SignedPctRange(int32_t nValue, uint16_t wStatStringId, int32_t bPrefixSign, int32_t bAppendPercent, uint16_t wLabelStringId, uint16_t * wszText) {
     uint16_t wszValueStr[32];
-    char szFormattedA[32];
     BOOL uResult = 0;
     if (nValue) {
       uint16_t* pLocalStr;
@@ -3288,13 +3137,7 @@ static BOOL __stdcall SKILLDESC_DescLine3F_SignedPctRange(int32_t nValue, uint16
         wszValueStr[iFill] = L'\0';
       }
 
-      if (!bPrefixSign || nValue < 0) {
-        /* LPCSTR param_2 for wsprintfA */ wsprintfA(szFormattedA, "%d", nValue);
-      } else {
-        wsprintfA(szFormattedA, "+%d", nValue);
-      }
-
-      D2Lang::UTF8_ConvertToWideChar(wszValueStr, szFormattedA, 0x20);
+      SKILLDESC_FormatIntValueInline(wszValueStr, bPrefixSign, nValue);
       if (wLabelStringId != 0x1506) {
         pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);

@@ -154,8 +154,8 @@ char * __stdcall DNS(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
     return pGatewayEntry;
 }
 
-// 1.14d mac: 00054efc
-int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
+// GMT as PickClosestZone expands it (the Mac calls it there).
+static inline int32_t GMTInline(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
     char* szGatewayEntry = vc8_thiscall(Nth)(pGatewayAccess, nIndex);
     if (*szGatewayEntry != '\0') {
       uint32_t nDnsStrLen;
@@ -166,6 +166,11 @@ int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
     char* pGmtEnd;
     long int nGmtBias = strtol(szGatewayEntry, &pGmtEnd, 10);
     return nGmtBias;
+}
+
+// 1.14d mac: 00054efc
+int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
+    return GMTInline(pGatewayAccess, nIndex);
 }
 
 // 1.14d mac: 00054ff6
@@ -401,12 +406,9 @@ char * __fastcall FindKey(D2BNetGatewayAccessStr * pGatewayAccess, int, char * s
 
 // 1.14d mac: 00054d3a
 void __fastcall PickClosestZone(D2BNetGatewayAccessStr * pThis, int, int32_t nGmtMinutes) {
-    uint32_t pGatewayEntry;
     long int nGmtOffset;
     int nGmtAbsDiff;
     uint32_t nDiffSign;
-    char* szStrtolEnd;
-    char* szZoneStr;
     /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnet::BNET_LogIndent(2, 4);
     int nMinutes = nGmtMinutes % 0x3c;
     Bnet::BnetLog_WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 0x3c, nMinutes);
@@ -416,13 +418,7 @@ void __fastcall PickClosestZone(D2BNetGatewayAccessStr * pThis, int, int32_t nGm
     if (0 < pThis->nGatewayCount) {
       uint32_t nDiff;
       do {
-        szZoneStr = vc8_thiscall(Nth)(pThis, nCurGatewayIdx);
-        if (*szZoneStr != '\0') {
-          pGatewayEntry = Storm::Source::SSTR::SStrLen(szZoneStr);
-          szZoneStr += pGatewayEntry + 1;
-        }
-
-        nGmtOffset = strtol(szZoneStr, &szStrtolEnd, 10);
+        nGmtOffset = GMTInline(pThis, nCurGatewayIdx);
         nDiff = nGmtOffset * 0x3c - nGmtMinutes;
         nDiffSign = (int)nDiff >> 0x1f;
         nGmtAbsDiff = (nDiff ^ nDiffSign) - nDiffSign;
@@ -435,14 +431,8 @@ void __fastcall PickClosestZone(D2BNetGatewayAccessStr * pThis, int, int32_t nGm
       } while (nCurGatewayIdx <= pThis->nGatewayCount);
     }
 
+    nGmtOffset = GMTInline(pThis, nBestGatewayIdx);
     char* szBestEntry = vc8_thiscall(Nth)(pThis, nBestGatewayIdx);
-    if (*szBestEntry != '\0') {
-      pGatewayEntry = Storm::Source::SSTR::SStrLen(szBestEntry);
-      szBestEntry += pGatewayEntry + 1;
-    }
-
-    nGmtOffset = strtol(szBestEntry, &szStrtolEnd, 10);
-    szBestEntry = vc8_thiscall(Nth)(pThis, nBestGatewayIdx);
     Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nGmtOffset, nGmtMinutes / 0x3c, nMinutes);
     Bnet::BNET_LogIndent(2, -4);
     if (!(pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount)) {

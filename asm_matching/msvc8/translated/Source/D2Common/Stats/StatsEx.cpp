@@ -50,7 +50,7 @@ typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, D2UnitStrc 
 namespace D2Common { namespace Stats { namespace StatsEx {
 
 // Binary search for a stat entry by ID in a sorted stat array. Takes stat ID in EDI and pointer to stat array descriptor in EAX. Returns index on success, -1 if not found.
-static long STATLIST_BinarySearchStatById(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
+static inline long STATLIST_BinarySearchStatById(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
     const D2StatStrc* pEntries = pStatInfo->pStatInfo;
     int nHi = pStatInfo->wStatCount;
     int nLo = 0;
@@ -2035,8 +2035,8 @@ void __stdcall STATLIST_AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eU
 }
 
 // Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nParam==0, removes the entry entirely. Computes the delta and propagates it via STATLIST_PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via STATLIST_TrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
-// 1.14d mac: 00195fee
-BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
+// STATLIST_SetStatValue as STATLIST_RemoveAllStats expands it (the Mac calls it there).
+static D2_FORCEINLINE BOOL STATLIST_SetStatValueInline(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
     int32_t nSearchIdx;
     D2StatStrc* pStatEntry;
     int32_t nHi;
@@ -2073,6 +2073,11 @@ BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUn
     }
 
     return 1;
+}
+
+// 1.14d mac: 00195fee
+BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
+    return STATLIST_SetStatValueInline(pStatEx, eUnitStat, nValue, low);
 }
 
 // 1.14d mac: 001960cc
@@ -2190,54 +2195,12 @@ void __stdcall STATLIST_MarkUnitStatsChanged(D2UnitStrc * pUnit) {
 // Iteratively removes all stats from pStatList whose value is non-zero (treating them as child-list references). For each iteration, binary-searches the base stat array for the first stat entry, removes it via STATLIST_RemoveStatFromArray, propagates the negated value through STATLIST_PropagateStatChange, and if the owner is a player notifies the stat tracking system. Loops until no stats remain. No-op on NULL input.
 // 1.14d mac: 001965de
 void __stdcall STATLIST_RemoveAllStats(D2StatListExStrc * pStatList) {
-    int nMid;
-    int nStatCount;
-    int32_t nMidShiftedStat;
-    int nStatValue;
-    D2PoolManagerStrc* pMemory;
-    D2StatStrc* pStatArray;
     if (!pStatList) {
       return;
     }
 
-    short int wRemainingCount = pStatList->sStatList.sBaseStats.wStatCount;
-    while (wRemainingCount > 0) {
-      int nSearchIdx;
-      nStatCount = (int)pStatList->sStatList.sBaseStats.wStatCount;
-      pStatArray = pStatList->sStatList.sBaseStats.pStatInfo;
-      nMidShiftedStat = pStatList->sStatList.sBaseStats.pStatInfo->uKey.nPackedStatId;
-      nSearchIdx = 0;
-      if (nStatCount > 0) {
-        do {
-          nMid = (nStatCount - nSearchIdx) / 2 + nSearchIdx;
-          nStatValue = pStatArray[nMid].uKey.nPackedStatId;
-          if (nMidShiftedStat > nStatValue) {
-            nSearchIdx = nMid + 1;
-            nMid = nStatCount;
-          } else if (nStatValue <= nMidShiftedStat) {
-            if (nMid >= 0) {
-              pStatArray += nMid;
-              if (pStatArray) {
-                nSearchIdx = pStatArray->nStatValue;
-                if (-nSearchIdx) {
-                  pMemory = pStatList->sStatList.pMemory;
-                  STATLIST_RemoveStatFromArray(pMemory, pStatArray, pMemory, &pStatList->sStatList.sBaseStats);
-                  STATLIST_PropagateStatChange(pStatList, nMidShiftedStat, -nSearchIdx, nullptr);
-                  if (pStatList->sStatList.nFlags & 0x80000000U && pStatList->sStatList.eOwnerType == UNIT_PLAYER) {
-                    STATLIST_TrackChangedStat(nMidShiftedStat, pStatList);
-                  }
-                }
-              }
-            }
-
-            break;
-          }
-
-          nStatCount = nMid;
-        } while (nSearchIdx < nMid);
-      }
-
-      wRemainingCount = pStatList->sStatList.sBaseStats.wStatCount;
+    while (pStatList->sStatList.sBaseStats.wStatCount > 0) {
+      STATLIST_SetStatValueInline(pStatList, (eD2UnitStat)pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wStatIndex, 0, pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wSubIndex);
     }
 }
 

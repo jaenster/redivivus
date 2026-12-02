@@ -567,8 +567,9 @@ uint32_t __fastcall SOUND_GetCurrentMusic(int32_t nSoundId) {
     return 0;
 }
 
-// 1.14d mac: 00097070
-BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
+// SOUND_IsChannelAvailable as SOUND_UpdateAllChannels expands it (the Mac calls it there). Forced:
+// VC8 expands plain inline at the constant-argument sort site but not into the export below.
+static D2_FORCEINLINE BOOL SOUND_IsChannelAvailableInline(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
     if (pChanA->nPriorityByte > pChanB->nPriorityByte) {
       return 1;
     }
@@ -597,6 +598,11 @@ BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundCha
     }
 
     return (uint32_t)(pChanB < pChanA);
+}
+
+// 1.14d mac: 00097070
+BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
+    return SOUND_IsChannelAvailableInline(pChanA, pChanB, bComparePan, bCompareTime);
 }
 
 }} // namespace D2Client::Sound
@@ -717,30 +723,6 @@ void __fastcall SOUND_StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarge
     pChannel->bFadeActive = 1;
 }
 
-// SOUND_IsChannelAvailable with both comparisons on, as the channel sort inlined it.
-static inline BOOL SOUND_ChannelSortsBefore(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB) {
-    if (pChanA->nPriorityByte > pChanB->nPriorityByte) {
-      return 1;
-    }
-    if (pChanA->nPriorityByte < pChanB->nPriorityByte) {
-      return 0;
-    }
-    if (pChanA->fPanResult < pChanB->fPanResult) {
-      return 1;
-    }
-    if (pChanA->fPanResult > pChanB->fPanResult) {
-      return 0;
-    }
-    if (pChanA->nScheduledTime > pChanB->nScheduledTime) {
-      return 1;
-    }
-    if (pChanA->nScheduledTime < pChanB->nScheduledTime) {
-      return 0;
-    }
-
-    return pChanB < pChanA;
-}
-
 // A channel fading out to silence: it is let run out rather than stopped.
 static inline BOOL SOUND_IsFadingToSilence(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive && !pChannel->nFadeDir;
@@ -797,7 +779,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
     do {
       bSorted = 1;
       for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
-        if (pNode->pNext && SOUND_ChannelSortsBefore(pNode->pNext->pChannel, pNode->pChannel)) {
+        if (pNode->pNext && SOUND_IsChannelAvailableInline(pNode->pNext->pChannel, pNode->pChannel, 1, 1)) {
           D2SoundChannelStrc* pSwap = pNode->pChannel;
           pNode->pChannel = pNode->pNext->pChannel;
           pNode->pNext->pChannel = pSwap;

@@ -2688,19 +2688,24 @@ int32_t __stdcall ITEM_GetTxtSetItems_setIndex(D2UnitStrc * pUnit) {
     return -1;
 }
 
-// 1.14d mac: 0016ff60
-eD2ItemTypes __stdcall ITEM_GetItemData_wType(D2UnitStrc * pUnit) {
+// ITEM_GetItemData_wType as this file's callers expand it (the Mac calls it there).
+static D2_FORCEINLINE eD2ItemTypes ITEM_GetItemData_wTypeInline(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
     }
-    if (pUnit->eUnitType != UNIT_ITEM) {
+    if (GetTypeInline(pUnit) != UNIT_ITEM) {
       return ITEMTYPE_None1;
     }
 
     int nClassId = pUnit->nClassId;
     eD2ItemTypes eItemType = TXT_Items_GetType(nClassId);
     return eItemType;
+}
+
+// 1.14d mac: 0016ff60
+eD2ItemTypes __stdcall ITEM_GetItemData_wType(D2UnitStrc * pUnit) {
+    return ITEM_GetItemData_wTypeInline(pUnit);
 }
 
 // 1.14d mac: 00170cbc
@@ -3568,12 +3573,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_25(D2UnitStrc * p
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017533c
 BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
-      exit(-1);
-    }
-
-    if (!(GetTypeInline(pUnit) == UNIT_ITEM && TXT_Items_GetType(pUnit->nClassId) == ITEMTYPE_Gold) && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
+    if (ITEM_GetItemData_wTypeInline(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
       const int nClassId = pUnit->nClassId;
       if (!TXT_Items_GetBitFieldAnd0x01(nClassId)) {
         return 0;
@@ -3606,12 +3606,7 @@ BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 00175463
 BOOL __stdcall ITEM_CheckIfItemCanBeNamed(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
-      exit(-1);
-    }
-
-    if (!(GetTypeInline(pUnit) == UNIT_ITEM && TXT_Items_GetType(pUnit->nClassId) == ITEMTYPE_Gold) && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
+    if (ITEM_GetItemData_wTypeInline(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
       if (ITEM_GetItemData_wType(pUnit) != ITEMTYPE_PlayerBodyPart && ITEM_GetItemData_wType(pUnit) != ITEMTYPE_BowQuiver && ITEM_GetItemData_wType(pUnit) != ITEMTYPE_CrossbowQuiver && !CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x12f7, ".\\ITEMS\\Items.cpp") && !(ITEM_GetItemData_eD2ItemFlag(pUnit) & ITEMFLAG_PLAYERNAME) && !ITEMS_GetCompactSaveFlag(pUnit)) {
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
         return pItemsTxt->bNameable != 0;
@@ -3625,12 +3620,7 @@ BOOL __stdcall ITEM_CheckIfItemCanBeNamed(D2UnitStrc * pUnit) {
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017556b
 BOOL __stdcall ITEM_CheckIfItemCanHaveSockets(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
-      exit(-1);
-    }
-
-    if (!(GetTypeInline(pUnit) == UNIT_ITEM && TXT_Items_GetType(pUnit->nClassId) == ITEMTYPE_Gold) && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
+    if (ITEM_GetItemData_wTypeInline(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
       if ((!pItemsTxt->bQuest || ITEM_GetItemsTxt_szCode(pUnit) == 0x2067656c) && !CheckItemFlagInline(pUnit, ITEMFLAG_BROKEN) && !ITEMS_HasSocketedItems(pUnit) && !CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x132b, ".\\ITEMS\\Items.cpp") && ITEM_GetMaxSockCount(pUnit)) {
         return (char)ITEM_GetSocketsCount(pUnit) == '\0';
@@ -4728,28 +4718,12 @@ int32_t __stdcall ITEM_LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData,
 // Returns 1 if pUnit (item) is replenishable (throwable, stackable, non-ethereal, and its ItemTypesTxt entry has the repair flag set). Returns 0 for non-item units or items that fail any condition. Halts on null pUnit.
 // 1.14d mac: 0016ffad
 static BOOL ITEM_IsReplenishable(D2UnitStrc * pUnit) {
-    eD2ItemTypes eItemType;
-    int32_t nErrLine;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
-      exit(-1);
-    }
-    if (pUnit->eUnitType != UNIT_ITEM) {
-      eItemType = ITEMTYPE_None1;
-    } else {
-      eItemType = TXT_Items_GetType(pUnit->nClassId);
-      if ((int)eItemType < 0) {
-        return 0;
-      }
-    }
-
-    D2ItemTypesTxt* pItemTypesTxt;
-    if (!((pItemTypesTxt = (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr) && pItemTypesTxt->repair != '\0')) {
+    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLineInline(ITEM_GetItemData_wTypeInline(pUnit));
+    if (!pItemTypesTxt || !pItemTypesTxt->repair) {
       return 0;
     }
 
-    nErrLine = ITEM_GetTxtItemTypes_throwable(pUnit);
-    if (!nErrLine) {
+    if (!ITEM_GetTxtItemTypes_throwable(pUnit)) {
       return 0;
     }
     if (!IsStackable(pUnit) || ITEM_GetItemData_eD2ItemFlag_IsEthereal(pUnit)) {

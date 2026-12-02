@@ -103,7 +103,7 @@ void __fastcall LOADER_SetScreenResolutionMode(BOOL bConnectionLost) {
 }
 
 // 1.14d mac: 000aac00
-static BOOL __stdcall UI_IsMouseInRect(int32_t nRectLeftX, int32_t nRectBottomY, int32_t nRectWidth, int32_t nRectHeight) {
+static inline BOOL __stdcall UI_IsMouseInRect(int32_t nRectLeftX, int32_t nRectBottomY, int32_t nRectWidth, int32_t nRectHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nRectLeftX && nMouseX <= nRectLeftX + nRectWidth && nMouseY >= nRectBottomY - nRectHeight && nMouseY <= nRectBottomY) {
@@ -183,11 +183,7 @@ void __fastcall LOADER_DrawInsertDiscScreen(int32_t nUnused) {
 
 // 1.14d mac: 000aab72
 void __stdcall INPUT_CharScreenOkDown(D2UIMouseMsgStrc * pMsg) {
-    int nLeftX = UI::Inv::gnPanelOffsetX + 0x110;
-    int nBottomY = 0x136 - UI::Inv::gnPanelOffsetY;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX >= nLeftX && nMouseX <= nLeftX + 0x60 && nMouseY >= nBottomY - 0x20 && nMouseY <= nBottomY) {
+    if (UI_IsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
       Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
@@ -205,18 +201,9 @@ void __stdcall INPUT_CharScreenOkDown(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000aac40
 void __stdcall INPUT_CharScreenOkUp(D2UIMouseMsgStrc * pMsg) {
-    int nMouseY;
-    int nLeftEdge;
-    int nBaseY;
-    int nBaseX = UI::Inv::gnPanelOffsetX;
     gnCharScreenOkButtonPressed = 0;
     if (gnCharScreenInputState) {
-      int nMouseX;
-      nBaseY = -UI::Inv::gnPanelOffsetY;
-      nLeftEdge = UI::Inv::gnPanelOffsetX + 0x110;
-      nMouseX = Cursor::GetMouseX();
-      nMouseY = Cursor::GetMouseY();
-      if (nMouseX >= nLeftEdge && nMouseX <= nBaseX + 0x170 && nMouseY >= nBaseY + 0x116 && nMouseY <= nBaseY + 0x136) {
+      if (UI_IsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
         gbCharScreenOkPressed = 1;
         gnCharScreenInputState = 0;
         pMsg->bHandled = 1;
@@ -310,11 +297,7 @@ void __fastcall LOADER_DrawConnectionLostScreen(int32_t nUnused) {
 
 // 1.14d mac: 000ab09f
 void __stdcall INPUT_CharScreenDualButtonDown(D2UIMouseMsgStrc * pMsg) {
-    int nButtonX = UI::Inv::gnPanelOffsetX + 0xce;
-    int nButtonY = 0x136 - UI::Inv::gnPanelOffsetY;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX >= nButtonX && nMouseX <= nButtonX + 0x60 && nMouseY >= nButtonY - 0x20 && nMouseY <= nButtonY) {
+    if (UI_IsMouseInRect(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
       Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
@@ -324,11 +307,7 @@ void __stdcall INPUT_CharScreenDualButtonDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    nButtonX = UI::Inv::gnPanelOffsetX + 0x152;
-    nButtonY = 0x136 - UI::Inv::gnPanelOffsetY;
-    nMouseX = Cursor::GetMouseX();
-    nMouseY = Cursor::GetMouseY();
-    if (nMouseX >= nButtonX && nMouseX <= nButtonX + 0x60 && nMouseY >= nButtonY - 0x20 && nMouseY <= nButtonY) {
+    if (UI_IsMouseInRect(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnConnectionLostScreenState = 1;
       gnCharScreenInputState = 1;
       Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
@@ -349,20 +328,12 @@ void __stdcall INPUT_CharScreenDualButtonUp(D2UIMouseMsgStrc * pMsg) {
     gnCharScreenOkButtonPressed = 0;
     gnConnectionLostScreenState = 0;
     if (gnCharScreenInputState) {
-      int nLeft = UI::Inv::gnPanelOffsetX + 0xce;
-      int nBottom = 0x136 - UI::Inv::gnPanelOffsetY;
-      int nMouseX = Cursor::GetMouseX();
-      int nMouseY = Cursor::GetMouseY();
-      if (nMouseX >= nLeft && nMouseX <= nLeft + 0x60 && nMouseY >= nBottom - 0x20 && nMouseY <= nBottom) {
+      if (UI_IsMouseInRect(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
         gbCharScreenOkButtonConfirmed = 1;
         gnCharScreenInputState = 0;
       }
 
-      nLeft = UI::Inv::gnPanelOffsetX + 0x152;
-      nBottom = 0x136 - UI::Inv::gnPanelOffsetY;
-      nMouseX = Cursor::GetMouseX();
-      nMouseY = Cursor::GetMouseY();
-      if (nMouseX >= nLeft && nMouseX <= nLeft + 0x60 && nMouseY >= nBottom - 0x20 && nMouseY <= nBottom) {
+      if (UI_IsMouseInRect(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
         gbCharScreenCancelPressed = 1;
         gnCharScreenInputState = 0;
       }
