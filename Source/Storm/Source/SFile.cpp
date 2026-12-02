@@ -1853,61 +1853,37 @@ static uint32_t __stdcall SFILE_InternalReadUnaligned(D2MPQFileStrc * pMPQFile, 
     return nMiddleRead + nTailRead + nHeadBytes;
 }
 
+#ifndef D2_DEFINED_D2SFileSignatureKeyStrc
+#define D2_DEFINED_D2SFileSignatureKeyStrc
+// One public key an archive's "(signature)" file may select by index.
+struct D2SFileSignatureKeyStrc {
+    /* 0x00 */ char * szKeyResourceName; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
+    /* 0x04 */ uint32_t dwAuthResult; // value written to *pdwAuthResult when the signature verifies with this key (5)
+};
+
+#endif // D2_DEFINED_D2SFileSignatureKeyStrc
+
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileAuthenticateArchive (SFILE.CPP)
 int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult) {
-    // Frame slots -24..-4 are ONE object: &hKey is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      ULONG_PTR hKey;
-      D2ArchiveStrc* pArchiveHandle;
-      ULONG_PTR hProv;
-      uint8_t* pMappedView;
-      ULONG_PTR hHash;
+    // The resource names of the public keys an archive's "(signature)" file may name, and the result each reports.
+    static const D2SFileSignatureKeyStrc gaSFileSignatureKeys[] = {
+      { "BLIZZARDKEY", 5 },
     };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    HMODULE hAdvapi32;
-    pfnCryptAcquireContextA pProcAddr;
-    pfnCryptCreateHash pfnCreateHash;
-    pfnCryptDestroyHash pfnDestroyHash;
-    pfnCryptDestroyKey pfnDestroyKey;
-    pfnCryptHashData pfnHashData;
-    pfnCryptImportKey pfnImportKey;
-    pfnCryptReleaseContext pfnReleaseContext;
-    pfnCryptSignHashA pfnSignHash;
-    pfnCryptVerifySignatureA pfnVerifySignature;
-    BOOL bApiResult;
-    D2MPQBlockEntryStrc* pBlockEntry;
-    HMODULE hModule_00;
-    HRSRC hResInfo;
-    HGLOBAL hResData;
-    LPVOID pResData;
-    DWORD dwResSize;
-    void* pHashBuf;
-    uint32_t nBlockEnd;
-    D2StormCryptApiStrc* pCryptFuncs;
-    char* lpType;
-    HANDLE hFileMapping;
-    HRSRC hResInfoSaved;
-    char* lpName;
-    ULONG_PTR* phKeyOut;
-    uint32_t nResult = SFileAuthenticateArchiveEx(pArchive, pdwAuthResult, nullptr, 0, nullptr, 0);
-    if (nResult) {
+    if (SFileAuthenticateArchiveEx(pArchive, pdwAuthResult, nullptr, 0, nullptr, 0)) {
       return 1;
     }
     if (pdwAuthResult) {
       *pdwAuthResult = 0;
     }
 
-    int nRet = SFILE_CheckArchiveHandle(pArchive, &__frame0.pArchiveHandle);
-    if (!nRet) {
+    D2ArchiveStrc* pArchiveRec;
+    if (!SFILE_CheckArchiveHandle(pArchive, &pArchiveRec)) {
       return 0;
     }
 
     int bVerified = 0;
-    nResult = SFILE_SearchHashTable(__frame0.pArchiveHandle, 0, '\0', "(signature)");
-    if (nResult == -1) {
+    if (SFILE_SearchHashTable(pArchiveRec, 0, '\0', "(signature)") == -1) {
       if (pdwAuthResult) {
         *pdwAuthResult = 1;
       }
@@ -1916,113 +1892,69 @@ int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwA
       return 0;
     }
 
-    D2ArchiveStrc* pArchive_00;
-    /* LPCSTR lpLibFileName for LoadLibraryA */ pCryptFuncs = 0;
-    __frame0.hHash = 0;
-    __frame0.hKey = 0;
-    hFileMapping = (HANDLE)0x0;
-    __frame0.hProv = 0;
-    __frame0.pMappedView = 0;
-    hAdvapi32 = LoadLibraryA("advapi32.dll");
+    D2StormCryptApiStrc* pCryptFuncs = nullptr;
+    ULONG_PTR hHash = 0;
+    ULONG_PTR hKey = 0;
+    HANDLE hFileMapping = nullptr;
+    ULONG_PTR hProv = 0;
+    uint8_t* pMappedView = nullptr;
+    HMODULE hAdvapi32 = LoadLibraryA("advapi32.dll");
     if (hAdvapi32) {
       pCryptFuncs = (D2StormCryptApiStrc*)SMem::SMemAlloc(sizeof(D2StormCryptApiStrc), ".\\SOURCE\\SFILE.CPP", 0xa74, 0);
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pProcAddr = (pfnCryptAcquireContextA)GetProcAddress(hAdvapi32, "CryptAcquireContextA");
-      pCryptFuncs->pfnAcquireContext = pProcAddr;
-      if (pProcAddr) {
-        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnCreateHash = (pfnCryptCreateHash)GetProcAddress(hAdvapi32, "CryptCreateHash");
-        pCryptFuncs->pfnCreateHash = pfnCreateHash;
-        if (pfnCreateHash) {
-          /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnDestroyHash = (pfnCryptDestroyHash)GetProcAddress(hAdvapi32, "CryptDestroyHash");
-          pCryptFuncs->pfnDestroyHash = pfnDestroyHash;
-          if (pfnDestroyHash) {
-            /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnDestroyKey = (pfnCryptDestroyKey)GetProcAddress(hAdvapi32, "CryptDestroyKey");
-            pCryptFuncs->pfnDestroyKey = pfnDestroyKey;
-            if (pfnDestroyKey) {
-              /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnHashData = (pfnCryptHashData)GetProcAddress(hAdvapi32, "CryptHashData");
-              pCryptFuncs->pfnHashData = pfnHashData;
-              if (pfnHashData) {
-                /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnImportKey = (pfnCryptImportKey)GetProcAddress(hAdvapi32, "CryptImportKey");
-                pCryptFuncs->pfnImportKey = pfnImportKey;
-                if (pfnImportKey) {
-                  /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnReleaseContext = (pfnCryptReleaseContext)GetProcAddress(hAdvapi32, "CryptReleaseContext");
-                  pCryptFuncs->pfnReleaseContext = pfnReleaseContext;
-                  if (pfnReleaseContext) {
-                    /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnSignHash = (pfnCryptSignHashA)GetProcAddress(hAdvapi32, "CryptSignHashA");
-                    pCryptFuncs->pfnSignHash = pfnSignHash;
-                    if (pfnSignHash) {
-                      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnVerifySignature = (pfnCryptVerifySignatureA)GetProcAddress(hAdvapi32, "CryptVerifySignatureA");
-                      pCryptFuncs->pfnVerifySignature = pfnVerifySignature;
-                      /* LPCSTR lpName for CreateFileMappingA */ /* DWORD dwMaximumSizeLow for CreateFileMappingA */ /* DWORD dwMaximumSizeHigh for CreateFileMappingA */ /* DWORD flProtect for CreateFileMappingA */ /* LPSECURITY_ATTRIBUTES lpFileMappingAttributes for CreateFileMappingA */ /* HANDLE hFile for CreateFileMappingA */ /* SIZE_T dwNumberOfBytesToMap for MapViewOfFile */ /* DWORD dwFileOffsetLow for MapViewOfFile */ /* DWORD dwFileOffsetHigh for MapViewOfFile */ /* DWORD dwDesiredAccess for MapViewOfFile */ /* HANDLE hFileMappingObject for MapViewOfFile */ if (pfnVerifySignature) {
-                        bApiResult = pCryptFuncs->pfnAcquireContext(&__frame0.hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0);
-                        if (bApiResult || (bApiResult = pCryptFuncs->pfnAcquireContext(&__frame0.hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 8) , bApiResult != 0)) {
-                          pArchive_00 = __frame0.pArchiveHandle;
-                          hFileMapping = CreateFileMappingA(__frame0.pArchiveHandle->hFile, (LPSECURITY_ATTRIBUTES)0x0, 0x8000002, 0, 0, (LPCSTR)0x0);
-                          if (hFileMapping) {
-                            __frame0.pMappedView = (uint8_t*)MapViewOfFile(hFileMapping, 4, 0, 0, 0);
-                            if (__frame0.pMappedView) {
-                              nResult = SFILE_SearchHashTable(pArchive_00, 0, '\0', "(signature)");
-                              if (nResult != -1) {
-                                pBlockEntry = SFILE_GetBlockTableEntry(pArchive_00, nResult);
-                                if (!(pBlockEntry->dwFlags & 0x1ff00) && pBlockEntry->dwFileSize > 8 && pBlockEntry->dwFilePos) {
-                                  if (*(int*)(__frame0.pMappedView + pBlockEntry->dwFilePos)) {
-                                    if (pdwAuthResult) {
-                                      *pdwAuthResult = 3;
-                                    }
-                                  } else {
-                                    lpName = "BLIZZARDKEY";
-                                    /* LPCSTR lpType for FindResourceA */ lpType = "#256";
-                                    /* LPCSTR lpName for FindResourceA */ hModule_00 = SSystem::StormGetInstance();
-                                    /* HMODULE hModule for FindResourceA */ hResInfo = FindResourceA(hModule_00, lpName, lpType);
-                                    hResInfoSaved = hResInfo; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-                                    /* HRSRC hResInfo for LoadResource */ hModule_00 = SSystem::StormGetInstance();
-                                    /* HMODULE hModule for LoadResource */ hResData = LoadResource(hModule_00, hResInfoSaved);
-                                    /* HGLOBAL hResData for LockResource */ pResData = LockResource(hResData);
-                                    if (pResData) {
-                                      phKeyOut = &__frame0.hKey;
-                                      nResult = 0;
-                                      nRet = 0;
-                                      /* HRSRC hResInfo for SizeofResource */ hModule_00 = SSystem::StormGetInstance();
-                                      /* HMODULE hModule for SizeofResource */ dwResSize = SizeofResource(hModule_00, hResInfo);
-                                      pCryptFuncs->pfnImportKey(__frame0.hProv, pResData, dwResSize, nRet, nResult, phKeyOut);
-                                    }
+      if ((pCryptFuncs->pfnAcquireContext = (pfnCryptAcquireContextA)GetProcAddress(hAdvapi32, "CryptAcquireContextA")) != nullptr
+          && (pCryptFuncs->pfnCreateHash = (pfnCryptCreateHash)GetProcAddress(hAdvapi32, "CryptCreateHash")) != nullptr
+          && (pCryptFuncs->pfnDestroyHash = (pfnCryptDestroyHash)GetProcAddress(hAdvapi32, "CryptDestroyHash")) != nullptr
+          && (pCryptFuncs->pfnDestroyKey = (pfnCryptDestroyKey)GetProcAddress(hAdvapi32, "CryptDestroyKey")) != nullptr
+          && (pCryptFuncs->pfnHashData = (pfnCryptHashData)GetProcAddress(hAdvapi32, "CryptHashData")) != nullptr
+          && (pCryptFuncs->pfnImportKey = (pfnCryptImportKey)GetProcAddress(hAdvapi32, "CryptImportKey")) != nullptr
+          && (pCryptFuncs->pfnReleaseContext = (pfnCryptReleaseContext)GetProcAddress(hAdvapi32, "CryptReleaseContext")) != nullptr
+          && (pCryptFuncs->pfnSignHash = (pfnCryptSignHashA)GetProcAddress(hAdvapi32, "CryptSignHashA")) != nullptr
+          && (pCryptFuncs->pfnVerifySignature = (pfnCryptVerifySignatureA)GetProcAddress(hAdvapi32, "CryptVerifySignatureA")) != nullptr
+          && (pCryptFuncs->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0)
+              || pCryptFuncs->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 8))) {
+        hFileMapping = CreateFileMappingA(pArchiveRec->hFile, nullptr, PAGE_READONLY | SEC_COMMIT, 0, 0, nullptr);
+        if (hFileMapping) {
+          pMappedView = (uint8_t*)MapViewOfFile(hFileMapping, FILE_MAP_READ, 0, 0, 0);
+          if (pMappedView) {
+            int32_t nHashIndex = SFILE_SearchHashTable(pArchiveRec, 0, '\0', "(signature)");
+            if (nHashIndex != -1) {
+              D2MPQBlockEntryStrc* pBlockEntry = SFILE_GetBlockTableEntry(pArchiveRec, nHashIndex);
+              if ((pBlockEntry->dwFlags & 0x1ff00) || pBlockEntry->dwFileSize <= 8 || !pBlockEntry->dwFilePos) {
+                if (pdwAuthResult) {
+                  *pdwAuthResult = 2;
+                }
+              } else {
+                uint32_t nKeyIndex = *(uint32_t*)(pMappedView + pBlockEntry->dwFilePos);
+                if (nKeyIndex >= _countof(gaSFileSignatureKeys)) {
+                  if (pdwAuthResult) {
+                    *pdwAuthResult = 3;
+                  }
+                } else {
+                  HRSRC hResInfo = FindResourceA(SSystem::StormGetInstance(), gaSFileSignatureKeys[nKeyIndex].szKeyResourceName, "#256");
+                  HGLOBAL hResData = LoadResource(SSystem::StormGetInstance(), hResInfo);
+                  void* pKeyBlob = LockResource(hResData);
+                  if (pKeyBlob) {
+                    pCryptFuncs->pfnImportKey(hProv, pKeyBlob, SizeofResource(SSystem::StormGetInstance(), hResInfo), 0, 0, &hKey);
+                  }
 
-                                    /* HGLOBAL hResData for FreeResource */ FreeResource(hResData);
-                                    if (__frame0.hKey) {
-                                      bApiResult = pCryptFuncs->pfnCreateHash(__frame0.hProv, 0x8003, 0, 0, &__frame0.hHash);
-                                      if (bApiResult) {
-                                        bApiResult = pCryptFuncs->pfnHashData(__frame0.hHash, __frame0.pMappedView + __frame0.pArchiveHandle->nArchiveOffset, pBlockEntry->dwFilePos - __frame0.pArchiveHandle->nArchiveOffset, 0);
-                                        if (bApiResult) {
-                                          pHashBuf = SMem::SMemAlloc(pBlockEntry->dwFileSize, ".\\SOURCE\\SFILE.CPP", 0xaca, 8);
-                                          bApiResult = pCryptFuncs->pfnHashData(__frame0.hHash, pHashBuf, pBlockEntry->dwFileSize, 0);
-                                          SMem::SMemFree(pHashBuf, ".\\SOURCE\\SFILE.CPP", 0xacf, 0);
-                                          if (bApiResult) {
-                                            nResult = __frame0.pArchiveHandle->pMpqHeader->dwArchiveSize;
-                                            nBlockEnd = pBlockEntry->dwFilePos + pBlockEntry->dwFileSize;
-                                            if (nBlockEnd >= nResult + __frame0.pArchiveHandle->nArchiveOffset || (bApiResult = pCryptFuncs->pfnHashData(__frame0.hHash, __frame0.pMappedView + nBlockEnd, nResult - pBlockEntry->dwFilePos - pBlockEntry->dwFileSize + __frame0.pArchiveHandle->nArchiveOffset, 0) , bApiResult != 0)) {
-                                              bApiResult = pCryptFuncs->pfnVerifySignature(__frame0.hHash, __frame0.pMappedView + pBlockEntry->dwFilePos + 8, pBlockEntry->dwFileSize - 8, __frame0.hKey, (LPCSTR)0x0, 0);
-                                              if (bApiResult) {
-                                                bVerified = 1;
-                                                if (pdwAuthResult) {
-                                                  *pdwAuthResult = 5;
-                                                }
-                                              } else {
-                                                if (pdwAuthResult) {
-                                                  *pdwAuthResult = 2;
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                } else if (pdwAuthResult) {
-                                  *pdwAuthResult = 2;
-                                }
-                              }
-                            }
-                          }
+                  FreeResource(hResData);
+                  if (hKey
+                      && pCryptFuncs->pfnCreateHash(hProv, CALG_MD5, 0, 0, &hHash)
+                      && pCryptFuncs->pfnHashData(hHash, pMappedView + pArchiveRec->nArchiveOffset, pBlockEntry->dwFilePos - pArchiveRec->nArchiveOffset, 0)) {
+                    // The signature itself is hashed as zeroes.
+                    void* pZeroes = SMem::SMemAlloc(pBlockEntry->dwFileSize, ".\\SOURCE\\SFILE.CPP", 0xaca, 8);
+                    BOOL bHashed = pCryptFuncs->pfnHashData(hHash, pZeroes, pBlockEntry->dwFileSize, 0);
+                    SMem::SMemFree(pZeroes, ".\\SOURCE\\SFILE.CPP", 0xacf, 0);
+                    if (bHashed
+                        && (pBlockEntry->dwFilePos + pBlockEntry->dwFileSize >= pArchiveRec->pMpqHeader->dwArchiveSize + pArchiveRec->nArchiveOffset
+                            || pCryptFuncs->pfnHashData(hHash, pMappedView + pBlockEntry->dwFilePos + pBlockEntry->dwFileSize, pArchiveRec->pMpqHeader->dwArchiveSize - pBlockEntry->dwFilePos - pBlockEntry->dwFileSize + pArchiveRec->nArchiveOffset, 0))) {
+                      if (pCryptFuncs->pfnVerifySignature(hHash, pMappedView + pBlockEntry->dwFilePos + 8, pBlockEntry->dwFileSize - 8, hKey, nullptr, 0)) {
+                        bVerified = 1;
+                        if (pdwAuthResult) {
+                          *pdwAuthResult = gaSFileSignatureKeys[nKeyIndex].dwAuthResult;
                         }
+                      } else if (pdwAuthResult) {
+                        *pdwAuthResult = 2;
                       }
                     }
                   }
@@ -2033,27 +1965,27 @@ int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwA
         }
       }
     }
-    if (__frame0.hHash) {
-      pCryptFuncs->pfnDestroyHash(__frame0.hHash);
+    if (hHash) {
+      pCryptFuncs->pfnDestroyHash(hHash);
     }
-    if (__frame0.hKey) {
-      pCryptFuncs->pfnDestroyKey(__frame0.hKey);
+    if (hKey) {
+      pCryptFuncs->pfnDestroyKey(hKey);
     }
-    if (__frame0.pMappedView) {
-      /* LPCVOID lpBaseAddress for UnmapViewOfFile */ UnmapViewOfFile((LPCVOID)__frame0.pMappedView);
+    if (pMappedView) {
+      UnmapViewOfFile(pMappedView);
     }
     if (hFileMapping) {
-      /* HANDLE hObject for CloseHandle */ CloseHandle(hFileMapping);
+      CloseHandle(hFileMapping);
     }
-    if (__frame0.hProv) {
-      pCryptFuncs->pfnReleaseContext(__frame0.hProv, 0);
-      pCryptFuncs->pfnAcquireContext(&__frame0.hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, 0x10);
+    if (hProv) {
+      pCryptFuncs->pfnReleaseContext(hProv, 0);
+      pCryptFuncs->pfnAcquireContext(&hProv, "Blizzard_Storm", "Microsoft Base Cryptographic Provider v1.0", 1, CRYPT_DELETEKEYSET);
     }
     if (pCryptFuncs) {
       SMem::SMemFree(pCryptFuncs, ".\\SOURCE\\SFILE.CPP", 0xaf8, 0);
     }
     if (hAdvapi32) {
-      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hAdvapi32);
+      FreeLibrary(hAdvapi32);
     }
     if (!bVerified) {
       SErr::SErrSetLastError(0x4dc);
@@ -5195,12 +5127,10 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     ppArchive->pHashTable = (D2MPQHashEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1114, 0);
     DWORD nBytesRead;
     SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), &nBytesRead, ppArchive->szArchivePath);
-    uint32_t nKey = SFILE_Hash(3, "(hash table)");
-    SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), nKey);
+    SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), SFILE_Hash(3, "(hash table)"));
     ppArchive->pBlockTable = (D2MPQBlockEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwBlockTableSize * sizeof(D2MPQBlockEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1133, 0);
     SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, &nBytesRead, ppArchive->szArchivePath);
-    nKey = SFILE_Hash(3, "(block table)");
-    SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, nKey);
+    SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, SFILE_Hash(3, "(block table)"));
     SFILE_ShiftSectorTable(ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);
     if (ppArchive->nArchiveOffset) {
       for (uint32_t nBlock = 0; nBlock < ppArchive->pMpqHeader->dwBlockTableSize; ++nBlock) {
