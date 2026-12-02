@@ -45,6 +45,7 @@ StormLinkedListStrc gpSevtBreakCmdListHead = {
     }
 }; D2_GLOBAL_GUARD(gpSevtBreakCmdListHead, "gpSevtBreakCmdListHead");
 static uint32_t gnSevtSnapshotActive = 0; D2_STATIC_GUARD(gnSevtSnapshotActive, "gnSevtSnapshotActive");
+static D2SevtTypeEntryStrc * * gpEventHashBuckets = 0; D2_STATIC_GUARD(gpEventHashBuckets, "gpEventHashBuckets");
 static uint32_t gaEventRegistryHead = 0; D2_STATIC_GUARD(gaEventRegistryHead, "gaEventRegistryHead");
 static uint32_t gnSevtRegisteredEventCount = 0; D2_STATIC_GUARD(gnSevtRegisteredEventCount, "gnSevtRegisteredEventCount");
 static _RTL_CRITICAL_SECTION lpCriticalSection_0077930c = {0}; D2_STATIC_GUARD(lpCriticalSection_0077930c, "lpCriticalSection_0077930c");
@@ -293,157 +294,98 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
     return bSuccess;
 }
 
+// The smallest power of two above twice the current count plus one.
+static inline uint32_t SEVT_ComputeNewTableSize(uint32_t nCurrent) {
+    uint32_t nNewSize = 1;
+    while (nNewSize <= (nCurrent + 1) << 1) {
+      nNewSize <<= 1;
+    }
+
+    return nNewSize;
+}
+
 // Registers an event handler: allocates a handler node keyed by dwKey and links it into the handler table for (dwEventId, dwSubId); pfnHandler must be non-NULL and dwReserved zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
 int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, int dwReserved, pfnSEvtHandler pfnHandler) {
-    D2SevtTypeEntryStrc** pNewBuckets;
-    D2SevtHandlerTableStrc* pDVar3;
-    D2SevtHandlerNodeStrc** ppDVar4;
-    D2SevtHandlerNodeStrc*** ppNewHandlerTails;
-    D2SevtHandlerNodeStrc*** pTailSlot;
-    D2SevtHandlerNodeStrc* pNode;
-    D2SevtTypeEntryStrc* pDVar5;
-    D2SevtTypeEntryStrc** ppDVar6;
-    uint32_t nOldBucketCount;
-    uint32_t nNewHandlerCapacity;
-    uint32_t nBucketIndex;
-    uint32_t iOldBucketIndex;
-    D2SevtHandlerNodeStrc* pNextNode;
-    D2SevtHandlerNodeStrc** ppNodeNext;
-    if (!(pfnHandler ? (dwReserved != 0) - 1 : 0)) {
-      SErr::SErrSetLastError(0x57);
-      return 0;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0077930c);
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pfnHandler);
+    D2_CHECK(!dwReserved);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    EnterCriticalSection(&lpCriticalSection_0077930c);
     D2SevtTypeEntryStrc* pEvent = SEVT_FindTypeHashEntry(dwEventId, dwSubId);
     if (!pEvent) {
-      D2SevtTypeEntryStrc* pDVar2;
-      ppDVar6 = gpEventHashBuckets;
-      nOldBucketCount = gaEventRegistryHead;
+      // Grow the type hash table when it is half full.
       if (gnSevtRegisteredEventCount >= gaEventRegistryHead >> 1) {
-        nBucketIndex = 1;
-        dwReserved = 1;
-        if (gnSevtRegisteredEventCount * 2 != -2) {
-          do {
-            nBucketIndex *= 2;
-            dwReserved = nBucketIndex;
-          } while (nBucketIndex <= gnSevtRegisteredEventCount * 2 + 2);
-        }
-
-        pNewBuckets = (D2SevtTypeEntryStrc**)SMem::SMemAlloc(dwReserved * (uint32_t)sizeof(D2SevtTypeEntryStrc*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
-        ppDVar6 = pNewBuckets;
-        nOldBucketCount = dwReserved;
-        if (gpEventHashBuckets) {
-          ppDVar6 = gpEventHashBuckets;
-          if (gaEventRegistryHead) {
-            iOldBucketIndex = 0;
-            nOldBucketCount = gaEventRegistryHead;
-            if (gaEventRegistryHead > 0) {
-              do {
-                if (ppDVar6[iOldBucketIndex]) {
-                  pDVar5 = ppDVar6[iOldBucketIndex];
-                  do {
-                    pDVar2 = pDVar5->pNext;
-                    nBucketIndex = (uint32_t)((pDVar5->dwSubType ^ pDVar5->dwType) & dwReserved - 1U);
-                    pDVar5->pNext = pNewBuckets[nBucketIndex];
-                    pNewBuckets[nBucketIndex] = pDVar5;
-                    pDVar5 = pDVar2;
-                    ppDVar6 = gpEventHashBuckets;
-                    nOldBucketCount = gaEventRegistryHead;
-                  } while (pDVar2);
-                }
-
-                iOldBucketIndex++;
-              } while (iOldBucketIndex < nOldBucketCount);
+        uint32_t nNewSize = SEVT_ComputeNewTableSize(gnSevtRegisteredEventCount);
+        D2SevtTypeEntryStrc** pNewBuckets = (D2SevtTypeEntryStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtTypeEntryStrc*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
+        if (gpEventHashBuckets && gaEventRegistryHead) {
+          for (uint32_t nBucket = 0; nBucket < gaEventRegistryHead; ++nBucket) {
+            D2SevtTypeEntryStrc* pNext;
+            for (D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[nBucket]; pEntry; pEntry = pNext) {
+              uint32_t nSlot = (pEntry->dwSubType ^ pEntry->dwType) & (nNewSize - 1);
+              pNext = pEntry->pNext;
+              pEntry->pNext = pNewBuckets[nSlot];
+              pNewBuckets[nSlot] = pEntry;
             }
           }
-
-          SMem::SMemFree(ppDVar6, ".\\SOURCE\\SEVT.CPP", 0x154, 0);
-          ppDVar6 = pNewBuckets;
-          nOldBucketCount = dwReserved;
         }
+        if (gpEventHashBuckets) {
+          SMem::SMemFree(gpEventHashBuckets, ".\\SOURCE\\SEVT.CPP", 0x154, 0);
+        }
+
+        gpEventHashBuckets = pNewBuckets;
+        gaEventRegistryHead = nNewSize;
       }
 
-      gpEventHashBuckets = ppDVar6;
-      gaEventRegistryHead = nOldBucketCount;
-      nBucketIndex = (uint32_t)((dwEventId ^ dwSubId) & gaEventRegistryHead - 1);
+      uint32_t nSlot = (dwEventId ^ dwSubId) & (gaEventRegistryHead - 1);
       pEvent = (D2SevtTypeEntryStrc*)SMem::SMemAlloc(sizeof(D2SevtTypeEntryStrc), ".\\SOURCE\\SEVT.CPP", 0x15d, 8);
       pEvent->dwType = dwEventId;
       pEvent->dwSubType = dwSubId;
-      pDVar3 = (D2SevtHandlerTableStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerTableStrc), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
-      gnSevtRegisteredEventCount++;
-      pEvent->pHandlerTable = pDVar3;
-      ppDVar6 = gpEventHashBuckets;
-      pEvent->pNext = gpEventHashBuckets[nBucketIndex];
-      ppDVar6[nBucketIndex] = pEvent;
+      pEvent->pHandlerTable = (D2SevtHandlerTableStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerTableStrc), ".\\SOURCE\\SEVT.CPP", 0x160, 8);
+      ++gnSevtRegisteredEventCount;
+      pEvent->pNext = gpEventHashBuckets[nSlot];
+      gpEventHashBuckets[nSlot] = pEvent;
     }
 
-    nBucketIndex = pEvent->pHandlerTable->nBucketCount;
-    if (pEvent->pHandlerTable->nHandlerCount >= nBucketIndex >> 1) {
-      nNewHandlerCapacity = 1;
-      dwEventId = 1;
-      if ((nBucketIndex & 0x7fffffff) != 0x7fffffff) {
-        do {
-          nNewHandlerCapacity *= 2;
-          dwEventId = nNewHandlerCapacity;
-        } while (nNewHandlerCapacity <= pEvent->pHandlerTable->nBucketCount * 2 + 2);
+    // Grow the event's handler table when it is half full; rehashing keeps each chain's order.
+    if (pEvent->pHandlerTable->nHandlerCount >= pEvent->pHandlerTable->nBucketCount >> 1) {
+      uint32_t nNewSize = SEVT_ComputeNewTableSize(pEvent->pHandlerTable->nBucketCount);
+      D2SevtHandlerNodeStrc** pNewBuckets = (D2SevtHandlerNodeStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtHandlerNodeStrc*), ".\\SOURCE\\SEVT.CPP", 0x16e, 8);
+      D2SevtHandlerNodeStrc*** pNewTails = (D2SevtHandlerNodeStrc***)SMem::SMemAlloc(nNewSize * sizeof(D2SevtHandlerNodeStrc**), ".\\SOURCE\\SEVT.CPP", 0x16f, 8);
+      for (uint32_t nBucket = 0; nBucket < nNewSize; ++nBucket) {
+        pNewTails[nBucket] = &pNewBuckets[nBucket];
       }
-
-      ppDVar4 = (D2SevtHandlerNodeStrc**)SMem::SMemAlloc(dwEventId * (uint32_t)sizeof(D2SevtHandlerNodeStrc*), ".\\SOURCE\\SEVT.CPP", 0x16e, 8);
-      ppNewHandlerTails = (D2SevtHandlerNodeStrc***)SMem::SMemAlloc(dwEventId * (uint32_t)sizeof(D2SevtHandlerNodeStrc**), ".\\SOURCE\\SEVT.CPP", 0x16f, 8);
-      if (dwEventId > 0) {
-        pTailSlot = ppNewHandlerTails;
-        dwSubId = dwEventId;
-        do {
-          *pTailSlot = (D2SevtHandlerNodeStrc**)((intptr_t)ppDVar4 - (intptr_t)ppNewHandlerTails + (char*)pTailSlot);
-          pTailSlot++;
-          dwSubId--;
-        } while (dwSubId);
-      }
-      if (pEvent->pHandlerTable->pBuckets) {
-        nOldBucketCount = pEvent->pHandlerTable->nBucketCount;
-        if (nOldBucketCount) {
-          dwSubId = 0;
-          if (nOldBucketCount > 0) {
-            do {
-              pNode = pEvent->pHandlerTable->pBuckets[dwSubId];
-              while (pNode) {
-                ppNodeNext = &pNode->pNext;
-                nBucketIndex = pNode->dwKey & dwEventId - 1;
-                pNextNode = *ppNodeNext;
-                *ppNodeNext = 0;
-                *ppNewHandlerTails[nBucketIndex] = pNode;
-                ppNewHandlerTails[nBucketIndex] = ppNodeNext;
-                pNode = pNextNode;
-              }
-
-              dwSubId++;
-            } while (dwSubId < pEvent->pHandlerTable->nBucketCount);
+      if (pEvent->pHandlerTable->pBuckets && pEvent->pHandlerTable->nBucketCount) {
+        for (uint32_t nBucket = 0; nBucket < pEvent->pHandlerTable->nBucketCount; ++nBucket) {
+          D2SevtHandlerNodeStrc* pNext;
+          for (D2SevtHandlerNodeStrc* pNode = pEvent->pHandlerTable->pBuckets[nBucket]; pNode; pNode = pNext) {
+            uint32_t nSlot = pNode->dwKey & (nNewSize - 1);
+            pNext = pNode->pNext;
+            pNode->pNext = nullptr;
+            *pNewTails[nSlot] = pNode;
+            pNewTails[nSlot] = &pNode->pNext;
           }
         }
       }
 
-      SMem::SMemFree(ppNewHandlerTails, ".\\SOURCE\\SEVT.CPP", 0x182, 0);
+      SMem::SMemFree(pNewTails, ".\\SOURCE\\SEVT.CPP", 0x182, 0);
       if (pEvent->pHandlerTable->pBuckets) {
         SMem::SMemFree(pEvent->pHandlerTable->pBuckets, ".\\SOURCE\\SEVT.CPP", 0x184, 0);
       }
 
-      pEvent->pHandlerTable->pBuckets = ppDVar4;
-      pEvent->pHandlerTable->nBucketCount = dwEventId;
+      pEvent->pHandlerTable->pBuckets = pNewBuckets;
+      pEvent->pHandlerTable->nBucketCount = nNewSize;
     }
 
-    nBucketIndex = pEvent->pHandlerTable->nBucketCount - 1 & dwKey;
-    pNode = (D2SevtHandlerNodeStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerNodeStrc), ".\\SOURCE\\SEVT.CPP", 0x18d, 8);
+    uint32_t nSlot = (pEvent->pHandlerTable->nBucketCount - 1) & dwKey;
+    D2SevtHandlerNodeStrc* pNode = (D2SevtHandlerNodeStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerNodeStrc), ".\\SOURCE\\SEVT.CPP", 0x18d, 8);
     pNode->dwKey = dwKey;
-    pEvent->dwSequence++;
-    pNode->nPriority = pEvent->dwSequence;
+    pNode->nPriority = ++pEvent->dwSequence;
     pNode->pfnHandler = pfnHandler;
-    pNode->pNext = pEvent->pHandlerTable->pBuckets[nBucketIndex];
-    pEvent->pHandlerTable->pBuckets[nBucketIndex] = pNode;
-    uint32_t* puVar1 = &pEvent->pHandlerTable->nHandlerCount;
-    (*puVar1)++;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnSevtSnapshotActive = 1;
+    pNode->pNext = pEvent->pHandlerTable->pBuckets[nSlot];
+    pEvent->pHandlerTable->pBuckets[nSlot] = pNode;
+    ++pEvent->pHandlerTable->nHandlerCount;
+    gnSevtSnapshotActive = 1;
     LeaveCriticalSection(&lpCriticalSection_0077930c);
     return 1;
 }
@@ -1347,17 +1289,5 @@ void StaticFini_gSevtBreakCmdList() {
     gpSevtBreakCmdListHead.head.pPrevLink = 0;
     gpSevtBreakCmdListHead.head.pNext = 0;
 }
-
-}}} // namespace Storm::Source::SEVT
-
-// =============================================================================
-// Co-located global data definitions
-// =============================================================================
-
-namespace Storm { namespace Source { namespace SEVT {
-
-// Initialized scalars
-
-D2SevtTypeEntryStrc * * gpEventHashBuckets = 0; D2_GLOBAL_GUARD(gpEventHashBuckets, "Storm::Source::SEVT::gpEventHashBuckets");
 
 }}} // namespace Storm::Source::SEVT

@@ -3,9 +3,11 @@
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/Storm/H/stpl.h"
+#include "Source/Storm/Source/SList.inline.h"
 #include "Source/Storm/Source/SSystem.h"
 #include "Source/Storm/Storm.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SCMD.data.h"
 static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CMDDEF)): the 32-bit layout must be the 0x40 bytes 1.14d allocates");
 
@@ -555,82 +557,52 @@ static BOOL __fastcall SCMD_ProcessCurrentFlag(StormCmdProcessingStrc * pProcess
 }
 
 // @blizzard ProcessFlags (SCMD.CPP)
-BOOL __fastcall SCMD_ProcessFlags(pfnSCmdErrorCallback pfnErrorCallback, char * szText, StormCmdProcessingStrc * pProcessing) {
-    uint32_t nPrefixLen;
-    intptr_t nMatchNameLen;
-    char* pcDelimChar;
-    BOOL BVar1;
-    char* szArgLine;
-    uint32_t uVar2;
-    int nFlagNameLen;
-    CMDDEF* pCmdEntry;
-    int nConsumed;
-    intptr_t nMatchLen;
-    char szMatchBuf[256];
-    szMatchBuf[0] = '\0';
-    char cCurChar;
-    cCurChar = *szText;
-    StormCmdProcessingStrc* pProcessingCopy;
-    pProcessingCopy = pProcessing;
-    while (cCurChar != '\0') {
-      nMatchLen = SSTR::SStrLen(szText);
-      nPrefixLen = SSTR::SStrLen(szMatchBuf);
-      if (nPrefixLen < 1) {
-        nPrefixLen = 1;
-      } else {
-        nPrefixLen = SSTR::SStrLen(szMatchBuf);
-      }
-
-      pCmdEntry = 0;
-      if (nPrefixLen) {
-        nMatchNameLen = nMatchLen - (intptr_t)szMatchBuf;
-        nMatchLen = nMatchNameLen;
-        do {
-          uVar2 = nPrefixLen - 1;
-          if ((intptr_t)(szMatchBuf + (nMatchNameLen + uVar2)) < 0x100) {
-            SSTR::SStrCopy(szMatchBuf + (nPrefixLen - 1), szText, 0x100);
-            pCmdEntry = SCMD_FindFlagDef((CMDDEF*)(gStormCmdListHeadSlash.head.pNext <= 0 ? 0 : gStormCmdListHeadSlash.head.pNext), szMatchBuf, 0);
-            nMatchNameLen = nMatchLen;
-            if (pCmdEntry) {
-              nFlagNameLen = pCmdEntry->nTextLen;
-              szMatchBuf[nFlagNameLen] = '\0';
-              goto process_matched_flag;
-            }
+static BOOL __stdcall SCMD_ProcessFlags(char * szText, StormCmdProcessingStrc * pProcessing, pfnSCmdErrorCallback pfnErrorCallback) {
+    char szLastFlag[256];
+    szLastFlag[0] = '\0';
+    while (*szText) {
+      // Find the best matching flag, combining it with the leading characters of the token's last flag where possible.
+      int nTextLen = SSTR::SStrLen(szText);
+      int nFlagLen = D2_MAX(1, SSTR::SStrLen(szLastFlag));
+      CMDDEF* pCmdDef = nullptr;
+      while (nFlagLen--) {
+        if (nTextLen + nFlagLen < (int)sizeof(szLastFlag)) {
+          SSTR::SStrCopy(szLastFlag + nFlagLen, szText, sizeof(szLastFlag));
+          pCmdDef = SCMD_FindFlagDef((CMDDEF*)STORMLIST_GetHead(&gStormCmdListHeadSlash), szLastFlag, 0);
+          if (pCmdDef) {
+            nFlagLen = pCmdDef->nTextLen;
+            szLastFlag[nFlagLen] = '\0';
+            break;
           }
-
-          nPrefixLen = uVar2;
-        } while (uVar2);
+        }
       }
-
-      nFlagNameLen = -1;
-      process_matched_flag:
-      if (!pCmdEntry) {
+      if (!pCmdDef) {
         if (pfnErrorCallback) {
           SCMD_GenerateError(0x85100065, pfnErrorCallback, szText);
         }
 
         return 0;
       }
-      szArgLine = szText + nFlagNameLen;
-      for (pcDelimChar = SSTR::SStrChr("=:", szText[nFlagNameLen]); pcDelimChar; pcDelimChar = SSTR::SStrChr("=:", *pcDelimChar)) {
-        pcDelimChar = szArgLine + 1;
-        szArgLine++;
+
+      szText += nFlagLen;
+      while (SSTR::SStrChr("=:", *szText)) {
+        ++szText;
       }
 
-      pProcessingCopy->pCmdDef = pCmdEntry;
-      pProcessingCopy->nNameLen = nFlagNameLen;
-      SSTR::SStrCopy(pProcessingCopy->szName, szMatchBuf, 0x7fffffff);
-      if (*szArgLine == '\0' && pCmdEntry->nArgTypeFlags & 0x30000) {
-        break;
+      pProcessing->pCmdDef = pCmdDef;
+      pProcessing->nNameLen = nFlagLen;
+      SSTR::SStrCopy(pProcessing->szName, szLastFlag, 0x7fffffff);
+      // A flag that takes data and has none here waits for the next token.
+      if (!*szText && (pCmdDef->nArgTypeFlags & 0x30000)) {
+        return 1;
       }
 
-      BVar1 = SCMD_ProcessCurrentFlag(pProcessingCopy, 0, szArgLine, &nConsumed);
-      if (!BVar1) {
+      int nConsumed;
+      if (!SCMD_ProcessCurrentFlag(pProcessing, 0, szText, &nConsumed)) {
         return 0;
       }
 
-      szText = szArgLine + nConsumed;
-      cCurChar = *szText;
+      szText += nConsumed;
     }
 
     return 1;
@@ -644,7 +616,7 @@ static BOOL __fastcall SCMD_ProcessToken(char * str, int noFileExpand, StormCmdP
 
     if (SSTR::SStrChr("-/", *str) && !noFileExpand) {
       pProcessing->pCmdDef = 0;
-      return SCMD_ProcessFlags(errorCb, str + 1, pProcessing);
+      return SCMD_ProcessFlags(str + 1, pProcessing, errorCb);
     }
 
     if (pProcessing->pCmdDef) {

@@ -901,7 +901,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
 
     D2PoolStrc* pPool = pBlock->pPool;
     int nSlotIndex = (int)(((char*)pMemoryToRealloc - (char*)pBlock->pCommit) / (int)pPool->nBlockSize);
-    if (nSlotIndex >= (int)pPool->nBlocks) {
+    if (!(D2_POOL_SLOT_IN_RANGE(nSlotIndex, pMemoryToRealloc, pBlock->pCommit, pPool))) {
       void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
       if (!pNew) {
         Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x648);

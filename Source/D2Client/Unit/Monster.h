@@ -86,6 +86,8 @@ struct D2MercInitArgStrc {
     /* 0x00 */ uint16_t wInitSeed;
     /* 0x02 */ uint16_t wPad; // never written
     /* 0x04 */ uint32_t nSeed;
+    /* 0x08 */ uint32_t dwUnused08; // never read by MERC_InitializeFromPacket
+    /* 0x0C */ uint32_t dwUnused0C;
 };
 
 #endif // D2_MODULE_D2Client

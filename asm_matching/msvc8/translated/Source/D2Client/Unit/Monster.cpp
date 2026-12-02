@@ -1147,49 +1147,43 @@ static D2ClientMonAnimModeEntryStrc * MONSTER_GetAnimModeDataEntry(D2UnitStrc * 
     if (!pUnit) {
       return nullptr;
     }
+
     if (pUnit->eUnitType != UNIT_MONSTER) {
       return nullptr;
     }
 
-    eD2MonsterAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if ((int)eAnimMode >= 0x10) {
+    const int nMode = pUnit->eAnimMode.eMonsterMode;
+    if (nMode >= 0x10) {
       return nullptr;
     }
 
-    int nClassId_00 = pUnit->nClassId;
-    if (nClassId_00 == 0xf3 && eAnimMode == eD2MonsterAnimMode_ns::Skill4 || nClassId_00 == 0x14d && eAnimMode == eD2MonsterAnimMode_ns::Skill4) {
+    if (pUnit->nClassId == 0xf3 && nMode == eD2MonsterAnimMode_ns::Skill4 || pUnit->nClassId == 0x14d && nMode == eD2MonsterAnimMode_ns::Skill4) {
       return gaMonsterAnimModeData + 6;
     }
-    if (nClassId_00 == 0x21f && eAnimMode == eD2MonsterAnimMode_ns::Skill3 || nClassId_00 == 0x220 && eAnimMode == eD2MonsterAnimMode_ns::Skill3 || nClassId_00 == 0x23a && eAnimMode == eD2MonsterAnimMode_ns::Skill3) {
+
+    if (pUnit->nClassId == 0x21f && nMode == eD2MonsterAnimMode_ns::Skill3 || pUnit->nClassId == 0x220 && nMode == eD2MonsterAnimMode_ns::Skill3 || pUnit->nClassId == 0x23a && nMode == eD2MonsterAnimMode_ns::Skill3) {
       return gaMonsterAnimModeData + 7;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId_00);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
     if (!pMonStats2) {
       return nullptr;
     }
-    if ((uint8_t)Fog::BitBuffer::gadwBitMasks[eAnimMode & eD2MonsterAnimMode_ns::Cast] & pMonStats2->A1mv[(int)eAnimMode >> 3]) {
-      return gaMonsterAnimModeData + eAnimMode;
-    }
-    if (eAnimMode != Death) {
-      return gMonsterAnimModeDataGap + pUnit->eAnimMode.ePlayerMode;
+
+    if (pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7]) {
+      return gaMonsterAnimModeData + nMode;
     }
 
-    BOOL nClassId = D2Common::Monsters::MONSTERS::MONSTER_IsSandLeaper(pUnit, 0);
-    if (nClassId) {
+    if (!nMode && D2Common::Monsters::MONSTERS::MONSTER_IsSandLeaper(pUnit, nMode)) {
       return gaMonsterAnimModeData;
     }
 
-    return gMonsterAnimModeDataGap + pUnit->eAnimMode.ePlayerMode;
+    return gMonsterAnimModeDataGap + pUnit->eAnimMode.eMonsterMode;
 }
 
 // Client-side per-frame animation driver for monster skill casting. Advances trail effects (PATH_StepAndCreateTrailEffects) when the skill has the movement flag set, and calls SKILLS_CltSetSkillFromCurrent at appropriate action frames (1-4) or on UNITFLAG_SKSRVDOFUNC clearance. Handles three special srvdofunc overrides (0x5F looping animation clamp, 0x7E frame wrap at 0xBFF, 0x98 inferno-state frame randomisation using MonStats2 frame bounds).
 static void MONSTER_ProcessSkillAnimation(D2UnitStrc * pUnit) {
-    uint32_t bResult;
-    BOOL eState;
-    int nCurrentFrame;
-    short int nSrvDoFunc;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1205,71 +1199,61 @@ static void MONSTER_ProcessSkillAnimation(D2UnitStrc * pUnit) {
     }
 
     uint32_t nSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
-    BOOL bCastHandled = 1;
-    if (nSkillFlags & 1) {
-      bResult = Path::PATH_StepAndCreateTrailEffects(pUnit);
-      if (bResult) {
-        if (pSkillTxt->srvdofunc != 0x43) {
-          D2Common::Skills::SKILL_SetFlags(pSkill, nSkillFlags | 2);
-        }
-
-        SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
-        bCastHandled = 0;
+    BOOL bCheckFrame = 1;
+    if ((nSkillFlags & 1) && Path::PATH_StepAndCreateTrailEffects(pUnit)) {
+      if (pSkillTxt->srvdofunc != 0x43) {
+        nSkillFlags |= 2;
+        D2Common::Skills::SKILL_SetFlags(pSkill, nSkillFlags);
       }
+
+      SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
+      bCheckFrame = 0;
     }
 
     int32_t nActionFrame = pUnit->nActionFrame;
-    if (nActionFrame == 4 || bCastHandled && (bResult = D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) , !bResult) && (nActionFrame == 1 || nActionFrame == 2 || nActionFrame == 3)) {
-      SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
-    } else {
-      D2MonStats2Txt* pMonStats2;
-      nSrvDoFunc = pSkillTxt->srvdofunc;
-      switch (nSrvDoFunc) {
-        case 0x5f:
-          {
-            pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
-            if (pMonStats2) {
-              SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
-              if (pUnit->nGfxCurrentFrame >> 8 > (int)(uint32_t)pMonStats2->byInfernoAnim) {
-                pUnit->nGfxCurrentFrame = (uint32_t)pMonStats2->byInfernoRollback << 8;
-                return;
-              }
-            }
-
-            break;
-          }
-        case 0x7e:
-          {
-            SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
-            if ((int)(pUnit->nGfxCurrentFrame & 0xffffff00U) >= 0xc00) {
-              pUnit->nGfxCurrentFrame = 0x800;
+    if (nActionFrame != 4) {
+      if (!bCheckFrame || D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) || nActionFrame != 1 && nActionFrame != 2 && nActionFrame != 3) {
+        switch (pSkillTxt->srvdofunc) {
+          case 0x5f: {
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+            if (!pMonStats2) {
               return;
             }
 
-            break;
+            SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
+            if (pUnit->nGfxCurrentFrame >> 8 > pMonStats2->byInfernoAnim) {
+              pUnit->nGfxCurrentFrame = pMonStats2->byInfernoRollback << 8;
+            }
+            return;
           }
-        case 0x98:
-          {
-            pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
-            if (pMonStats2) {
-              eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
-              if (eState) {
-                nCurrentFrame = pUnit->nGfxCurrentFrame >> 8;
-                if (nCurrentFrame >= (int)(uint32_t)pMonStats2->byInfernoAnim) {
-                  SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
-                }
-                if (nCurrentFrame >= (int)(uint32_t)pMonStats2->byInfernoRollback) {
-                  bResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4);
-                  pUnit->nGfxCurrentFrame = bResult - 4 + (uint32_t)pMonStats2->byInfernoRollback << 8;
-                  return;
-                }
+
+          case 0x7e:
+            SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
+            if ((int)(pUnit->nGfxCurrentFrame & ~0xff) >= 0xc00) {
+              pUnit->nGfxCurrentFrame = 0x800;
+            }
+            return;
+
+          case 0x98: {
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(D2Common::Units::GetClassIdInline(pUnit));
+            if (pMonStats2 && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno)) {
+              int nCurrentFrame = pUnit->nGfxCurrentFrame >> 8;
+              if (nCurrentFrame >= pMonStats2->byInfernoAnim) {
+                SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
+              }
+
+              if (nCurrentFrame >= pMonStats2->byInfernoRollback) {
+                pUnit->nGfxCurrentFrame = (D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4) + pMonStats2->byInfernoRollback - 4) << 8;
               }
             }
-
-            break;
+            return;
           }
+        }
+        return;
       }
     }
+
+    SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.

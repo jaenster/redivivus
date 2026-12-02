@@ -1208,6 +1208,11 @@ export interface D2CUnitEventStrc {
     pNext: Pointer<"D2CUnitEventStrc">;
     pPrev: Pointer<"D2CUnitEventStrc">;
 }
+/** struct D2CalcValueStackStrc (Source/Fog/Skills.h). */
+export interface D2CalcValueStackStrc {
+    aValues: CArray<number>;
+    nCount: number;
+}
 /** struct D2CelCacheBlockStrc (Source/D2CMP/D2CMP.h). */
 export interface D2CelCacheBlockStrc {
     eUnitType: number;
@@ -21905,6 +21910,8 @@ export interface D2MercInitArgStrc {
     wInitSeed: number;
     wPad: number;
     nSeed: number;
+    dwUnused08: number;
+    dwUnused0C: number;
 }
 /** struct D2MercQuaternaryStrc (Source/D2Client/D2Client.h). */
 export interface D2MercQuaternaryStrc {
@@ -26045,6 +26052,12 @@ export interface D2SUnitStairs {
     pRoom: Pointer<"D2RoomStrc">;
     pGame: Pointer<"SGAMEDATA">;
 }
+/** struct D2SaveCorpseStrc (Source/D2Game/Player/PlayerSave2.h). */
+export interface D2SaveCorpseStrc {
+    dwUnused: number;
+    nPosX: number;
+    nPosY: number;
+}
 /** struct D2SaveFileBufferStrc (Source/D2Launch/Launcher.h). */
 export interface D2SaveFileBufferStrc {
     sHeader: D2SaveFileHeaderStrc;
@@ -30017,6 +30030,7 @@ export interface EngineRecords {
     D2BoundingBoxStrc: D2BoundingBoxStrc;
     D2CDKeyHashStrc: D2CDKeyHashStrc;
     D2CUnitEventStrc: D2CUnitEventStrc;
+    D2CalcValueStackStrc: D2CalcValueStackStrc;
     D2CelCacheBlockStrc: D2CelCacheBlockStrc;
     D2CelDataHashEntryStrc: D2CelDataHashEntryStrc;
     D2CelDataHashTableStrc: D2CelDataHashTableStrc;
@@ -30844,6 +30858,7 @@ export interface EngineRecords {
     D2SUnitMsgStrc: D2SUnitMsgStrc;
     D2SUnitProxyStrc_Line0x85: D2SUnitProxyStrc_Line0x85;
     D2SUnitStairs: D2SUnitStairs;
+    D2SaveCorpseStrc: D2SaveCorpseStrc;
     D2SaveFileBufferStrc: D2SaveFileBufferStrc;
     D2SaveFileHeaderStrc: D2SaveFileHeaderStrc;
     D2SaveFileNpcStrc: D2SaveFileNpcStrc;

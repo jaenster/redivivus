@@ -160,9 +160,10 @@ int __fastcall DumpLog(struct D2CrashReportStrc * pCrashInfo, void * pUserContex
 // nLineNumber "<Inspector.LineNumber>%u", ppszAttachPaths/nAttachPathCount the attachment loop, and
 // bSilentFlag sets bit 0 of the D2BlizzardErrorArgument flags.
 // @gap The pfnBlizzardError funcdef calls the EDX slot szTitle; this body never reads it, and the
-// caller puts the reason there, so the local name follows the caller. Return type is void because
-// the slot is void - EAX at the epilogue is left over from FILETOOLS_SafeCloseFile.
-void __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag);
+// caller puts the reason there, so the local name follows the caller. It returns bool although the
+// slot is void: AL holds ErrorReportingLaunch's result across the decrement (mov bl,al / mov al,bl),
+// and both early exits return false (xor al,al).
+bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag);
 BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szReason);
 void ERROR_UnrecoverableInternalError_AssertionFailure(char * szUnused, int32_t nAddress, int32_t nLine);
 void ERROR_UnrecoverableInternalError_Warning(char * szUnused, int32_t nAddress, int32_t nLine);

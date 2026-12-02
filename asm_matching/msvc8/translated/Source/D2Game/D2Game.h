@@ -1025,7 +1025,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ObjectsTxt {
     /* 0x0D8 */ uint32_t FrameCnt[8]; // per-mode frame count, 24.8 fixed point; read with an unsigned >> 8
     /* 0x0F8 */ short FrameDelta[8];
     /* 0x108 */ bool CycleAnim[8];
-    /* 0x110 */ char Lit[8];
+    /* 0x110 */ uint8_t Lit[8];
     /* 0x118 */ bool BlocksLight[8];
     /* 0x120 */ bool HasCollision[8];
     /* 0x128 */ bool IsAttackable;
@@ -1239,7 +1239,7 @@ struct D2PetListStrc {
 #ifndef D2_DEFINED_D2PetStrc
 #define D2_DEFINED_D2PetStrc
 struct D2PetStrc {
-    /* 0x00 */ uint8_t nFlags;
+    /* 0x00 */ uint32_t nFlags; // bit 0: the pet is dead and waits to be revived
     /* 0x04 */ int nPetGUID;
     /* 0x08 */ D2PetDataStrc pPetData;
     /* 0x14 */ struct D2PetStrc * pNext;

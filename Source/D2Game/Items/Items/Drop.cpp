@@ -24,6 +24,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 
@@ -1258,7 +1259,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     return 1;
 }
 
-static void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
+static inline void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
     DWORD dwVariant;
     if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(pUnit)) {
       return;
@@ -1271,201 +1272,133 @@ static void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
 // Initializes the base (pre-affix) stats of a freshly created item unit based on its item type. Gold items get a seeded random gold amount (clamped to inventory limit if owned by a player). Quivers/stackables roll a quantity between min and max stack (seeded), forced to 1 if magic-or-better; weapons/armor roll durability and max-durability (seeded, capped at 255), armor also sets block% and rolls base AC, weapons set attack/velocity rate and base damage. Rolls varinvgfx variant. If bApplyQuality and a generation context is supplied, calls ITEM_ApplyQualityAndAffixes and, for quest items, attaches a stat list storing the quest item difficulty and marks it identified. pGame/pItem=target item, pItemGenCtx=generation parameters (preset quantity etc.). Returns a BOOL in EAX.
 // Returns a BOOL: the epilogue loads EAX explicitly and two of the three callers branch on it, so every server-side item creation decided whether to keep or immediately free the item from whatever was in EAX. Parameter 2 is a D2UnitStrc** - the body dereferences it immediately and every call site passes the address of a local unit pointer; typed one level short it only worked because eUnitType sits at offset 0 and is 4 bytes wide.
 int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenCtx, int32_t bApplyQuality) {
-    uint32_t nTmp;
-    int32_t nMinStackQuiverCount;
-    BOOL bIsStackable;
-    int32_t nMinStackMiscCount;
-    D2ItemsTxt* pItemsTxt;
-    D2StatListExStrc* pStatsEx;
-    D2PoolManagerStrc* pMemory;
-    uint32_t nMaxDurability;
-    int nAmount;
-    uint32_t nCurDurability;
-    D2UnitStrc* eUnitType;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem);
-    if (eItemType == ITEMTYPE_Gold) {
-      nAmount = 1;
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem) == ITEMTYPE_Gold) {
+      int nQuantity = 1;
       if (pItemGenCtx) {
-        nAmount = pItemGenCtx->nItemLevel;
-        nTmp = D2Common::Seed::UNIT_GetModuloFromSeed(&(*ppItem)->sSeed, nAmount * 5);
-        nAmount = nTmp + nAmount;
-        if (nAmount <= 0) {
-          nAmount = 1;
+        int nItemLevel = pItemGenCtx->nItemLevel;
+        nQuantity = D2Common::Seed::UNIT_GetModuloFromSeed(&(*ppItem)->sSeed, 5 * nItemLevel) + nItemLevel;
+        if (nQuantity <= 0) {
+          nQuantity = 1;
         }
+
         if (pItemGenCtx->nPresetQuantity > 0) {
-          nAmount = pItemGenCtx->nPresetQuantity;
+          nQuantity = pItemGenCtx->nPresetQuantity;
         }
       }
 
-      eUnitType = *ppItem;
-      if (eUnitType) {
-        if (nAmount < 0) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(eUnitType, UNITSTAT_gold, 0, 0);
-        } else if (eUnitType->eUnitType == UNIT_PLAYER && (nTmp = D2Common::Units::GetInventoryGoldLimit(eUnitType) , nAmount > (int)nTmp)) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(eUnitType, UNITSTAT_gold, 0, 0);
+      D2UnitStrc* pItem = *ppItem;
+      if (pItem) {
+        if (nQuantity < 0) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
+        } else if (pItem->eUnitType == UNIT_PLAYER && nQuantity > (int)D2Common::Units::GetInventoryGoldLimit(pItem)) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
         } else {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(eUnitType, UNITSTAT_gold, nAmount, 0);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, nQuantity, 0);
         }
       }
+    } else if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppItem)) {
+      int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
+      int nQuantity = nMinStack + D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem) - nMinStack);
+      if (nQuantity < 1) {
+        nQuantity = 1;
+      }
+
+      if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
+        nQuantity = pItemGenCtx->nPresetQuantity;
+      }
+
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
     } else {
-      nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppItem);
-      eUnitType = *ppItem;
-      if (nMinStackQuiverCount) {
-        nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(eUnitType);
-        nAmount = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-        nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nAmount - nMinStackQuiverCount);
-        nAmount = nTmp + nMinStackQuiverCount;
-        if (nAmount < 1) {
-          nAmount = 1;
-        }
-        if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
-          nAmount = pItemGenCtx->nPresetQuantity;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
+      if (!pItemsTxt) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
+        exit(-1);
+      }
+
+      if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_AnyArmor)) {
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
+        uint32_t nMaxDurability = pItemsTxt->bDurability;
+        uint32_t nHalfDurability = nMaxDurability >> 1;
+        uint32_t nDurability = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nHalfDurability) + nHalfDurability;
+        if (nDurability >= 255) {
+          nDurability = 255;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nAmount, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nDurability, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
+        ITEM_RollBaseArmorClass(*ppItem);
+      } else if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_Weapon)) {
+        if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
+          int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
+          int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
+          uint32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMaxStack - nMinStack) + nMinStack;
+          if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
+            nQuantity = pItemGenCtx->nPresetQuantity;
+          }
+
+          if (nQuantity < 1) {
+            nQuantity = 1;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem)) {
+            nQuantity = 1;
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
+        }
+
+        uint32_t nMaxDurability = pItemsTxt->bDurability;
+        uint32_t nDurability = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMaxDurability >> 1) + (nMaxDurability >> 1);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nDurability >= 255 ? 255 : nDurability, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
+        ITEM_SetBaseDamageStats(*ppItem);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
       } else {
-        if (!eUnitType) {
-          nTmp = -1;
-        } else {
-          nTmp = eUnitType->nClassId;
+        if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
+          int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
+          int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
+          int32_t nSpawnStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwSpawnStack(*ppItem);
+          if (nSpawnStack < nMinStack || !nSpawnStack) {
+            nSpawnStack = nMinStack > nMaxStack ? nMinStack : nMaxStack;
+          }
+
+          uint32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nSpawnStack - nMinStack) + nMinStack;
+          if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
+            nQuantity = pItemGenCtx->nPresetQuantity;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem) || nQuantity < 1) {
+            nQuantity = 1;
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
         }
 
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nTmp);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
-          exit(-1);
-        }
-
-        nTmp = D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_AnyArmor);
-        if (nTmp) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_toblock, (uint32_t)pItemsTxt->bBlock, 0);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
-          nMaxDurability = (uint32_t)pItemsTxt->bDurability;
-          nCurDurability = (uint32_t)(pItemsTxt->bDurability >> 1);
-          nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nCurDurability);
-          nCurDurability = nTmp + nCurDurability;
-          if (nCurDurability >= 0xff) {
-            nCurDurability = 0xff;
-          }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nCurDurability, 0);
-          if (nMaxDurability >= 0xff) {
-            nMaxDurability = 0xff;
-          }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability, 0);
-          ITEM_RollBaseArmorClass(*ppItem);
-        } else {
-          nTmp = D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_Weapon);
-          if (nTmp) {
-            bIsStackable = D2Common::ITEMS::Items::IsStackable(*ppItem);
-            if (bIsStackable) {
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-              nAmount = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-              nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nAmount - nMinStackQuiverCount);
-              nAmount = nTmp + nMinStackQuiverCount;
-              if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
-                nAmount = pItemGenCtx->nPresetQuantity;
-              }
-              if (!nAmount) {
-                nAmount = 1;
-              }
-
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem);
-              if (nMinStackQuiverCount) {
-                nAmount = 1;
-              }
-
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nAmount, 0);
-            }
-
-            nMaxDurability = (uint32_t)pItemsTxt->bDurability;
-            nCurDurability = (uint32_t)(pItemsTxt->bDurability >> 1);
-            nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nCurDurability);
-            nCurDurability = nTmp + nCurDurability;
-            if (nCurDurability >= 0xff) {
-              nCurDurability = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nCurDurability, 0);
-            if (nMaxDurability >= 0xff) {
-              nMaxDurability = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability, 0);
-            ITEM_SetBaseDamageStats(*ppItem);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
-          } else {
-            bIsStackable = D2Common::ITEMS::Items::IsStackable(*ppItem);
-            if (bIsStackable) {
-              nMinStackMiscCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-              nAmount = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwSpawnStack(*ppItem);
-              if (nMinStackQuiverCount < nMinStackMiscCount || !nMinStackQuiverCount) {
-                nMinStackQuiverCount = nMinStackMiscCount;
-                if (nMinStackMiscCount <= nAmount) {
-                  nMinStackQuiverCount = nAmount;
-                }
-              }
-
-              nTmp = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMinStackQuiverCount - nMinStackMiscCount);
-              nAmount = nTmp + nMinStackMiscCount;
-              if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
-                nAmount = pItemGenCtx->nPresetQuantity;
-              }
-
-              nMinStackQuiverCount = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem);
-              if (nMinStackQuiverCount || !nAmount) {
-                nAmount = 1;
-              }
-
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nAmount, 0);
-            }
-
-            eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem);
-            if (eItemType == ITEMTYPE_Elixir) {
-              D2Common::ITEMS::ItemMods::ITEMMOD_RollGemRuneType(*ppItem);
-            }
-          }
+        if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem) == ITEMTYPE_Elixir) {
+          D2Common::ITEMS::ItemMods::ITEMMOD_RollGemRuneType(*ppItem);
         }
       }
     }
 
-    eUnitType = *ppItem;
-    uint8_t bVarInvGfx = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(eUnitType);
-    if (bVarInvGfx) {
-      bVarInvGfx = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(eUnitType);
-      nMinStackQuiverCount = Seed::RollBetweenMinAndMax(&eUnitType->sSeed, 0, (uint32_t)bVarInvGfx);
-      D2Common::ITEMS::Items::ITEM_SetItemData_bVariant(eUnitType, (uint8_t)nMinStackQuiverCount);
-    }
-
-    nAmount = 1;
+    ITEM_RollVariantGraphic(*ppItem);
+    int nResult = 1;
     if (bApplyQuality && pItemGenCtx) {
-      nAmount = ITEM_ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
-      if (!*ppItem) {
-        nTmp = -1;
-      } else {
-        nTmp = (*ppItem)->nClassId;
-      }
-
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nTmp);
-      if (pItemsTxt && pItemsTxt->bQuest != '\0' && pItemsTxt->bQuestDiffCheck != '\0') {
-        pStatsEx = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
-        if (!pStatsEx) {
-          eUnitType = *ppItem;
-          nMinStackQuiverCount = !eUnitType ? -1 : eUnitType->nUnitGUID;
-          pMemory = !eUnitType ? 0 : eUnitType->pMemory;
-
-          pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pMemory, 0x40, 0, UNIT_ITEM, nMinStackQuiverCount);
-          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(*ppItem, pStatsEx, 1);
+      nResult = ITEM_ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
+      if (pItemsTxt && pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
+        if (!pStatList) {
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!*ppItem ? nullptr : (*ppItem)->pMemory, 0x40, 0, UNIT_ITEM, !*ppItem ? -1 : (*ppItem)->nUnitGUID);
+          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(*ppItem, pStatList, 1);
         }
 
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_questitemdifficulty, (uint32_t)pGame->nDifficulty, 0);
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_questitemdifficulty, pGame->nDifficulty, 0);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(*ppItem, ITEMFLAG_IDENTIFIED, 1);
       }
     }
 
-    return nAmount;
+    return nResult;
 }
 
 // 1.14d mac: 001c5481
@@ -1920,170 +1853,149 @@ int32_t __fastcall ITEMDROP_AdjustDrop(int32_t nMagicFind, int32_t nDiminishFact
 }
 
 // Item quality selector. QualityRatio.txt cascading rolls: Unique(128/idx) -> Set(128/idx) -> Rare(128/idx if allowed) -> Magic(128/idx) -> Superior(128/idx) else Normal. MF applies diminishing returns via ITEMDROP_AdjustDrop. The quality modifiers in pMagicFindUnit ([0]=magic, [1]=rare, [2]=set, [3]=unique, in 1024ths) reduce each roll chance. Returns eD2ItemTypes quality enum.
-static int32_t __stdcall GAME_GetItemQuality(uint32_t nItemClassId, int32_t nVictimLevel, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods) {
-    BOOL bHasMF;
-    bHasMF = FALSE;
-    D2ItemsTxt* pItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods, int32_t nVictimLevel, uint32_t nItemClassId) {
+    BOOL bHasMagicFind = FALSE;
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
     if (!pItemTxt) {
       return 0;
     }
 
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::TXT_Items_GetType(nItemClassId);
-    if ((int)eItemType < 0) {
-      return 0;
-    }
-    if ((int)eItemType >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemTypesSize) {
-      return 0;
-    }
-
-    D2ItemTypesTxt* pItemTypeTxt;
-    pItemTypeTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtItemTypes + eItemType;
+    D2ItemTypesTxt* pItemTypeTxt = D2Common::ITEMS::Items::ItemTypes_GetLineInline(D2Common::ITEMS::Items::TXT_Items_GetType(nItemClassId));
     if (!pItemTypeTxt) {
       return 0;
     }
-    if (pItemTypeTxt->normal != '\0') {
-      return 2;
-    }
-    if (pItemTxt->bUnique != '\0') {
-      return 7;
-    }
-    if (pItemTypeTxt->magic != '\0' && pItemTxt->bQuest != '\0') {
-      return 7;
+
+    if (pItemTypeTxt->normal) {
+      return QUALITY_NORMAL;
     }
 
-    D2ItemRatioTxt* pQualityRatio;
-    pQualityRatio = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nItemClassId, (uint32_t)pGame->nDifficulty, 100);
+    if (pItemTxt->bUnique) {
+      return QUALITY_UNIQUE;
+    }
+
+    if (pItemTypeTxt->magic && pItemTxt->bQuest) {
+      return QUALITY_UNIQUE;
+    }
+
+    D2ItemRatioTxt* pQualityRatio = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nItemClassId, pGame->nDifficulty, 100);
     if (!pQualityRatio) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8d);
       exit(-1);
     }
 
-    int nLevelDiff;
-    nLevelDiff = nVictimLevel - (uint32_t)(uint8_t)pItemTxt->nLevel;
-    int32_t nAdjustedChance;
-    nAdjustedChance = ITEM_GetTotalMagicFind(pAttacker);
-    if (nAdjustedChance) {
-      if (nAdjustedChance <= -100) {
-        goto roll_superior;
+    int32_t nLevelDiff = nVictimLevel - pItemTxt->nLevel;
+    int32_t nMagicFind = ITEM_GetTotalMagicFind(pAttacker);
+    int32_t nChance;
+    if (!nMagicFind || nMagicFind > -100) {
+      if (nMagicFind) {
+        bHasMagicFind = TRUE;
       }
 
-      bHasMF = TRUE;
-    }
+      nMagicFind += 100;
 
-    int nMFWithBase;
-    nMFWithBase = nAdjustedChance + 100;
-    int nBaseRollChance;
-    nBaseRollChance = pQualityRatio->Unique - nLevelDiff / pQualityRatio->UniqueDivisor;
-    int nScaledRollChance;
-    nScaledRollChance = nBaseRollChance * 0x80;
-    if (bHasMF) {
-      nAdjustedChance = ITEMDROP_AdjustDrop(nMFWithBase, 0xfa, 0xfa);
-      if (nAdjustedChance) {
-        nScaledRollChance = nBaseRollChance * 0x3200 / nAdjustedChance;
-      }
-    }
-    if (nScaledRollChance <= pQualityRatio->UniqueMin) {
-      nScaledRollChance = pQualityRatio->UniqueMin;
-    }
-
-    uint32_t nRoll;
-    nRoll = nScaledRollChance - (int)((uint32_t)pQualityMods[3] * nScaledRollChance) / 1024;
-    if ((int)nRoll <= 0) {
-      return 7;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 7;
-    }
-
-    nBaseRollChance = pQualityRatio->Set - nLevelDiff / pQualityRatio->SetDivisor;
-    nScaledRollChance = nBaseRollChance * 0x80;
-    if (bHasMF) {
-      nAdjustedChance = ITEMDROP_AdjustDrop(nMFWithBase, 500, 500);
-      if (nAdjustedChance) {
-        nScaledRollChance = nBaseRollChance * 0x3200 / nAdjustedChance;
-      }
-    }
-    if (nScaledRollChance <= pQualityRatio->SetMin) {
-      nScaledRollChance = pQualityRatio->SetMin;
-    }
-
-    nRoll = nScaledRollChance - (int)((uint32_t)pQualityMods[2] * nScaledRollChance) / 1024;
-    if ((int)nRoll <= 0) {
-      return 5;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 5;
-    }
-    if (pItemTypeTxt->rare != '\0') {
-      nBaseRollChance = pQualityRatio->Rare - nLevelDiff / pQualityRatio->RareDivisor;
-      nScaledRollChance = nBaseRollChance * 0x80;
-      if (bHasMF) {
-        nAdjustedChance = ITEMDROP_AdjustDrop(nMFWithBase, 600, 600);
-        if (nAdjustedChance) {
-          nScaledRollChance = nBaseRollChance * 0x3200 / nAdjustedChance;
+      nChance = (pQualityRatio->Unique - nLevelDiff / pQualityRatio->UniqueDivisor) * 128;
+      if (bHasMagicFind) {
+        int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 250, 250);
+        if (nAdjustedMagicFind) {
+          nChance = nChance * 100 / nAdjustedMagicFind;
         }
       }
-      if (nScaledRollChance <= pQualityRatio->RareMin) {
-        nScaledRollChance = pQualityRatio->RareMin;
+
+      if (nChance <= pQualityRatio->UniqueMin) {
+        nChance = pQualityRatio->UniqueMin;
       }
 
-      nRoll = nScaledRollChance - (int)((uint32_t)pQualityMods[1] * nScaledRollChance) / 1024;
-      if ((int)nRoll <= 0) {
-        return 6;
+      nChance -= nChance * pQualityMods[3] / 1024;
+      if (nChance <= 0) {
+        return QUALITY_UNIQUE;
       }
 
-      nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-      if (nRoll < 0x80) {
-        return 6;
+      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        return QUALITY_UNIQUE;
+      }
+
+      nChance = (pQualityRatio->Set - nLevelDiff / pQualityRatio->SetDivisor) * 128;
+      if (bHasMagicFind) {
+        int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 500, 500);
+        if (nAdjustedMagicFind) {
+          nChance = nChance * 100 / nAdjustedMagicFind;
+        }
+      }
+
+      if (nChance <= pQualityRatio->SetMin) {
+        nChance = pQualityRatio->SetMin;
+      }
+
+      nChance -= nChance * pQualityMods[2] / 1024;
+      if (nChance <= 0) {
+        return QUALITY_SET;
+      }
+
+      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        return QUALITY_SET;
+      }
+
+      if (pItemTypeTxt->rare) {
+        nChance = (pQualityRatio->Rare - nLevelDiff / pQualityRatio->RareDivisor) * 128;
+        if (bHasMagicFind) {
+          int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 600, 600);
+          if (nAdjustedMagicFind) {
+            nChance = nChance * 100 / nAdjustedMagicFind;
+          }
+        }
+
+        if (nChance <= pQualityRatio->RareMin) {
+          nChance = pQualityRatio->RareMin;
+        }
+
+        nChance -= nChance * pQualityMods[1] / 1024;
+        if (nChance <= 0) {
+          return QUALITY_RARE;
+        }
+
+        if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+          return QUALITY_RARE;
+        }
+      }
+
+      if (pItemTypeTxt->magic) {
+        return QUALITY_MAGIC;
+      }
+
+      nChance = (pQualityRatio->Magic - nLevelDiff / pQualityRatio->MagicDivisor) * 128;
+      if (bHasMagicFind) {
+        nChance = nChance * 100 / nMagicFind;
+      }
+
+      if (nChance <= pQualityRatio->MagicMin) {
+        nChance = pQualityRatio->MagicMin;
+      }
+
+      nChance -= nChance * pQualityMods[0] / 1024;
+      if (nChance <= 0) {
+        return QUALITY_MAGIC;
+      }
+
+      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        return QUALITY_MAGIC;
       }
     }
-    if (pItemTypeTxt->magic != '\0') {
-      return 4;
+
+    nChance = (pQualityRatio->HiQuality - nLevelDiff / pQualityRatio->HiQualityDivisor) * 128;
+    if (nChance <= 0) {
+      return QUALITY_SUPERIOR;
     }
 
-    nBaseRollChance = pQualityRatio->Magic - nLevelDiff / pQualityRatio->MagicDivisor;
-    nScaledRollChance = nBaseRollChance * 0x80;
-    if (bHasMF) {
-      nScaledRollChance = nBaseRollChance * 0x3200 / nMFWithBase;
-    }
-    if (nScaledRollChance <= pQualityRatio->MagicMin) {
-      nScaledRollChance = pQualityRatio->MagicMin;
+    if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+      return QUALITY_SUPERIOR;
     }
 
-    nRoll = nScaledRollChance - (int)((uint32_t)*pQualityMods * nScaledRollChance) / 1024;
-    if ((int)nRoll <= 0) {
-      return 4;
+    nChance = (pQualityRatio->Normal - nLevelDiff / pQualityRatio->NormalDivisor) * 128;
+    if (nChance <= 0) {
+      return QUALITY_NORMAL;
     }
 
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 4;
-    }
-
-    roll_superior:
-    nRoll = (pQualityRatio->HiQuality - nLevelDiff / pQualityRatio->HiQualityDivisor) * 0x80;
-    if ((int)nRoll <= 0) {
-      return 3;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 3;
-    }
-
-    nRoll = (pQualityRatio->Normal - nLevelDiff / pQualityRatio->NormalDivisor) * 0x80;
-    if ((int)nRoll <= 0) {
-      return 2;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    return nRoll < 0x80 ? 2 : 1;
+    return D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128 ? QUALITY_NORMAL : QUALITY_LOW;
 }
 
 static void ITEM_ApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -3568,7 +3480,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
                       } else {
                         eRolledQuality = eQuality;
                         if (eQuality == QUALITY_INVALID) {
-                          eRolledQuality = GAME_GetItemQuality(nRolledItemClassId, nVictimLevel, pGame, pUnit, pAttacker, (uint16_t*)((char*)pTCStack[0].aQualityRatios + nStackOffset));
+                          eRolledQuality = GAME_GetItemQuality(pGame, pUnit, pAttacker, (uint16_t*)((char*)pTCStack[0].aQualityRatios + nStackOffset), nVictimLevel, nRolledItemClassId);
                         }
                       }
                     }

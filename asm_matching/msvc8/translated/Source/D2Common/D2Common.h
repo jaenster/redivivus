@@ -6322,7 +6322,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MissilesTxt {
     /* 0x098 */ short LevRange;
     /* 0x09A */ uint8_t Vel;
     /* 0x09B */ uint8_t VelLev;
-    /* 0x09C */ char MaxVel;
+    /* 0x09C */ uint8_t MaxVel;
     /* 0x09D */ uint8_t field_0x9d;
     /* 0x09E */ short Accel;
     /* 0x0A0 */ short animrate;
@@ -6659,7 +6659,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonStatsTxt {
     /* 0x02E */ char Rarity;
     /* 0x02F */ uint8_t MinGrp;
     /* 0x030 */ char MaxGrp;
-    /* 0x031 */ char sparsePopulate;
+    /* 0x031 */ uint8_t sparsePopulate;
     /* 0x032 */ short Velocity;
     /* 0x034 */ short Run;
     /* 0x036 */ short wWalkAnimSpeed;
@@ -7725,7 +7725,7 @@ struct D2StatInfoStrc {
 struct D2StatKeyStrc {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ short wSubIndex;
+    /* 0x00 */ uint16_t wSubIndex;
     /* 0x02 */ uint16_t wStatIndex;
 };
 #endif // D2_DEFINED_D2StatKeyStrc
@@ -8444,7 +8444,7 @@ void __stdcall CoordsMapToScreen(int32_t * pX, int32_t * pY);
 void __stdcall DRLG_MapWorldToScreenCoords(int32_t * pX, int32_t * pY);
 void __stdcall CoordsMiniMapToScreen(int32_t * pX, int32_t * pY);
 // Converts orthogonal (width, height) to isometric tile coordinates divided by 160 (0xA0). Formula: isoX = (h*2 + w) / 160, isoY = (h*2 - w) / 160. Used by drawing/automap code.
-int32_t __stdcall DRLG_OrthToIsoCoordsDiv160(int32_t nX, int32_t nY, int32_t * pX, int32_t * pY);
+void __stdcall DRLG_OrthToIsoCoordsDiv160(int32_t nX, int32_t nY, int32_t * pX, int32_t * pY);
 // Converts orthogonal (width, height) to isometric tile coordinates divided by 32 (>>5). Formula: isoX = (h*2 + w) >> 5, isoY = (h*2 - w) >> 5. Used by rendering code.
 void __stdcall DRLG_OrthToIsoCoordsDiv32(int32_t nX, int32_t nY, int32_t * pX, int32_t * pY);
 // Isometric transform with >>5 shift (divide by 32).

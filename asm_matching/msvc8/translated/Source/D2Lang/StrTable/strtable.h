@@ -52,18 +52,6 @@ struct D2UntranslatedStringCacheNodeStrc {
 };
 
 #endif // D2_DEFINED_D2UntranslatedStringCacheNodeStrc
-// =============================================================================
-// Global data (co-located with struct definitions)
-// =============================================================================
-
-namespace D2Lang { namespace StrTable { namespace strtable {
-
-extern struct D2StringTableTblFileStrc * gpStringTableBase;
-extern struct D2StringTableTblFileStrc * gpStringTablePatchD2;
-extern struct D2StringTableTblFileStrc * gpStringTableExpansion;
-
-}}} // namespace D2Lang::StrTable::strtable
-
 namespace D2Lang { namespace StrTable { namespace strtable {
 
 // Function declarations

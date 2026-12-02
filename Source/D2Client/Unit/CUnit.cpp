@@ -2424,7 +2424,7 @@ D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, pMonStats2Txt->MeleeRng);
     GAME::Wall2::WALL2_InitUnitGfx(pUnit);
     CLIENT_PlaySkillVisualEffect(pUnit, nClassId);
-    uint32_t nPalShiftIdx = 2;
+    int nPalShiftIdx = 2;
     if (pMonStatsTxt->TransLvl < 8) {
       nPalShiftIdx = pMonStatsTxt->TransLvl + 2;
     }
@@ -2448,7 +2448,7 @@ D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData
       }
     }
 
-    if ((int)nPalShiftIdx >= 0x1e) {
+    if (nPalShiftIdx >= 0x1e) {
       nPalShiftIdx = 2;
     }
 

@@ -43,17 +43,22 @@ struct D2SkillCalcOperandStackStrc {
     /* 0x144 */ int32_t nPrecedenceDepth;
 };
 
+// FOG_EvaluateCalcExpression's value stack: 64 entries, then the count at +0x100.
+struct D2CalcValueStackStrc {
+    /* 0x000 */ int aValues[64];
+    /* 0x100 */ int nCount;
+};
+
 #endif // D2_MODULE_Fog
 namespace Fog::Skills {
 
 // Function declarations
-// Stack-based bytecode evaluator for compiled skill and missile calc formulas. The 64-entry value stack keeps its count in the 65th slot, at byte offset 0x100 from the base, which is why it is one int[65] local and not a head plus a separate counter. Consecutive SKILLS_PopValue calls reuse the stack pointer in ECX without reloading it, so that callee is typed __fastcall_ecxsafe.
+// Stack-based bytecode evaluator for compiled skill and missile calc formulas. The value stack is a D2CalcValueStackStrc local (64 entries, count at +0x100). SKILLS_PopValue is a file static, so consecutive calls keep the stack pointer in ECX; the arithmetic cases expand it inline, the function-table case calls it.
 uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaSize, fnSkillCalcMethod pFunction, struct D2ItemsEventMethodStrc * pFunctionArray, int32_t nFunctionArraySize, void * pContext);
 // Parse calc expression from skill desc into bytecode formula
 int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pbByteCodeOutput, int nMaxOutputSize, CalcGetKeyWordToNumber_t pDescTable, CalcGetFunctionParameterCount_t pOpcodeInfo, CalcGetLinkerIndex_t pfnGetLinkerIndex);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-int __fastcall SKILLS_PopValue(int * pValueStack);
 // *pTokenType out is eD2SkillCalcToken:
 // 0=TOKEN_PAREN_OPEN '(' 1=TOKEN_PAREN_CLOSE ')' 2=TOKEN_COMMA ',' 3=TOKEN_PLUS '+'
 // 4=TOKEN_MINUS '-' 5=TOKEN_ASTERISK '*' 6=TOKEN_SLASH '/' 7=TOKEN_QUESTION_MARK '?'
@@ -61,7 +66,6 @@ int __fastcall SKILLS_PopValue(int * pValueStack);
 // 12=TOKEN_GREATER_OR_EQ '>=' 13=TOKEN_GREATER '>' 14=TOKEN_LOGIC_EQUALS '==' 15=TOKEN_LOGIC_DIFFERENT '!='
 // 16=TOKEN_CUSTOM_RAW_CONSTANT (int literal / '.'id / 'string') 17=TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT (identifier)
 // 18=TOKEN_CUSTOM_FUNCTION_TABLE (identifier followed by '(').
-char * __fastcall SKILLS_ParseSkillDescription(CalcGetKeyWordToNumber_t pFuncLookup, CalcGetLinkerIndex_t pfnSkillLookup, struct D2SkillCalcOperandStackStrc * nParserContext, char * szToken, uint8_t * pTokenType, int * pnTokenValue);
 #endif // D2_MODULE_Fog
 // 5 internal functions (defined in .cpp)
 

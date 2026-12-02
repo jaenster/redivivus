@@ -14,6 +14,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -142,77 +143,57 @@ BOOL __fastcall SPAWN_FindRandomPositionForMonster(::SGAMEDATA * pGame, D2RoomSt
 
 // Spawns a group/pack of monsters at a random valid position within a room. Computes the room's spawnable corner bounds (GetRoomCorners), then uses the room's seed RNG to pick a random base (X,Y) inside those bounds. For each member in the group (count = *pnParam, with per-member offsets read from the pnParam offset list at +3/+4) it calls SpawnMonster with the given class id (Neutral alignment); when a coord-list is supplied it confirms each offset maps to the same grid cell. On any spawn failure it retries with a new random base up to 20 times. On success writes the chosen base position to *pOffsetX/*pOffsetY and returns 1; returns 0 if all retries fail.
 BOOL __stdcall SPAWN_SpawnMonsterGroupAtRandom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nClassId, int * pnGroupLayout, int32_t * pOffsetX, int32_t * pOffsetY) {
-    int32_t nGridIdx;
-    D2UnitStrc* pSpawnedUnit;
-    int32_t* pOffsetEntry;
-    D2SeedStrc* pRoomSeed;
+    int nRoomWidth;
+    int nRoomLeft;
     int nRoomTop;
     int nRoomHeight;
-    int nRoomLeft;
-    int nRoomWidth;
-    int32_t nSpawnedCount;
-    int nBaseX;
-    int nBaseY;
-    int32_t* pGroupOffsets;
     GetRoomCorners(pRoom, &nRoomWidth, &nRoomLeft, &nRoomTop, &nRoomHeight, pCoordList);
+
+    BOOL bUseCoordList = FALSE;
     int nCoordListIdx = 0;
     if (pCoordList) {
       nCoordListIdx = pCoordList->nIndex;
+      bUseCoordList = TRUE;
     }
 
-    uint32_t bUseCoordList = (uint32_t)(pCoordList != 0);
-    if (pRoom) {
-      pRoomSeed = &pRoom->sSeed;
-    } else {
-      pRoomSeed = 0;
-    }
+    D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
+    // The layout is the member count and two more words, then an (x, y, unused) offset per member.
+    int nGroupSize = pnGroupLayout[0];
+    pnGroupLayout += 3;
+    for (int nTry = 0; nTry < 20; nTry++) {
+      int nBaseX = D2_SeedRollLimited(pRoomSeed, nRoomWidth) + nRoomLeft;
+      int nBaseY = D2_SeedRollLimited(pRoomSeed, nRoomHeight) + nRoomTop;
+      int* pOffset = pnGroupLayout;
+      BOOL bPlaced = TRUE;
+      for (int i = 0; i < nGroupSize; i++) {
+        D2UnitStrc* pMonster;
+        if (bUseCoordList) {
+          if (D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, pOffset[0] + nBaseX, pOffset[1]) != nCoordListIdx) {
+            bPlaced = FALSE;
+            break;
+          }
 
-    int32_t nGroupSize = *pnGroupLayout;
-    int nTryCount = 0;
-    while (true) {
-      uint32_t nRand;
-      nRand = D2_SeedRollLimited(pRoomSeed, nRoomWidth);
-      nBaseX = nRand + nRoomLeft;
-      nRand = D2_SeedRollLimited(pRoomSeed, nRoomHeight);
-      nBaseY = nRand + nRoomTop;
-      nSpawnedCount = 0;
-      pGroupOffsets = (int32_t*)pnGroupLayout;
-      if (nGroupSize <= 0) {
+          pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, pOffset[0] + nBaseX, pOffset[1] + nBaseY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
+        } else {
+          pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, pOffset[0] + nBaseX, pOffset[1] + nBaseY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
+        }
+
+        if (!pMonster) {
+          bPlaced = FALSE;
+          break;
+        }
+
+        pOffset += 3;
+      }
+
+      if (bPlaced) {
         *pOffsetX = nBaseX;
         *pOffsetY = nBaseY;
         return 1;
       }
-
-      do {
-        pOffsetEntry = pGroupOffsets + 3;
-        if (bUseCoordList) {
-          nGridIdx = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, *pOffsetEntry + nBaseX, pGroupOffsets[4]);
-          if (nGridIdx != nCoordListIdx) {
-            break;
-          }
-
-          pSpawnedUnit = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, *pOffsetEntry + nBaseX, pGroupOffsets[4] + nBaseY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
-        } else {
-          pSpawnedUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, *pOffsetEntry + nBaseX, pGroupOffsets[4] + nBaseY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 1);
-        }
-        if (!pSpawnedUnit) {
-          break;
-        }
-
-        nSpawnedCount++;
-        pGroupOffsets = pOffsetEntry;
-        if (nSpawnedCount >= nGroupSize) {
-          *pOffsetX = nBaseX;
-          *pOffsetY = nBaseY;
-          return 1;
-        }
-      } while (true);
-
-      nTryCount++;
-      if (nTryCount >= 0x14) {
-        return 0;
-      }
     }
+
+    return 0;
 }
 
 // Spawns a monster of nClassId at a random valid position in pRoom/pCoordList, then spawns a random number of minions around it (count drawn from [bParam1-1, bParam2-1]). Also places an object (0x232) near the boss if it has the ObjCol flag and ValidateClassId returns 0x210. Returns the spawned boss unit, or NULL if no position found or params are invalid.
@@ -748,17 +729,8 @@ static BOOL MONSTER_CanSpawnInRoom(D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
 }
 
 BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
-    if (nMonstatId >= 0) {
-      D2MonStatsTxt* pMonStatsTxt = nMonstatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
-      if (pMonStatsTxt) {
-        nMonstatId = (int32_t)pMonStatsTxt->BaseId;
-      }
-      if (nMonstatId >= 0 && nMonstatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nMonstatId == 19 || nMonstatId == 91)) {
-        return 1;
-      }
-    }
-
-    return 0;
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(nMonstatId));
+    return nBaseId == MonsterUnitFallen || nBaseId == MonsterUnitDungSoldier;
 }
 
 // Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MONREGION_RollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (SPAWN_SpawnMonsterFormation), or a normal group with minions (SPAWN_SpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.

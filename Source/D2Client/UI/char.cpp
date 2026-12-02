@@ -408,35 +408,35 @@ static uint8_t gbUIStatWindowDrawFlag = 0; D2_STATIC_GUARD(gbUIStatWindowDrawFla
 namespace D2Client::UI::ui {
 
 static int32_t UI_GetStatDescriptionStringId(D2UnitStrc * nUnit) {
-    eD2ItemTypes eItemType;
-    D2StatStrc aBonusStringIds[32];
-    int nCandidateStringId;
-    int i = 0;
     if (!nUnit) {
       return 0;
     }
 
-    D2InventoryStrc* pPlayerInventory = nUnit->pInventory;
-    D2UnitStrc* pRightHandItem = 0;
-    D2UnitStrc* pLeftHandItem = 0;
-    if (pPlayerInventory) {
-      pRightHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPlayerInventory, 4);
-      pLeftHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPlayerInventory, 5);
+    D2InventoryStrc* pInventory = nUnit->pInventory;
+    D2UnitStrc* pRightHandItem = nullptr;
+    D2UnitStrc* pLeftHandItem = nullptr;
+    if (pInventory) {
+      pRightHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      pLeftHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
     }
 
-    int32_t iVar1 = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(nUnit, 0x15c, aBonusStringIds, 0x20);
+    D2StatStrc aStats[32];
+    const int nStatCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(nUnit, 0x15c, aStats, _countof(aStats));
     int nBestStringId = 0;
-    if (iVar1 > 0) {
-      uint32_t bIsOfType;
-      do {
-        eItemType = (eD2ItemTypes)(uint16_t)aBonusStringIds[i].uKey.sKey.wSubIndex;
-        nCandidateStringId = aBonusStringIds[i].nStatValue;
-        if (eItemType == ITEMTYPE_None1 || (pLeftHandItem && (bIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pLeftHandItem, eItemType) , bIsOfType != 0) || pRightHandItem && (bIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pRightHandItem, eItemType) , bIsOfType != 0)) && nCandidateStringId > nBestStringId) {
-          nBestStringId = nCandidateStringId;
+    for (int i = 0; i < nStatCount; ++i) {
+      const int nItemType = aStats[i].uKey.sKey.wSubIndex;
+      const int nStringId = aStats[i].nStatValue;
+      if (nItemType <= 0) {
+        nBestStringId = nStringId;
+      } else if (pLeftHandItem && D2Common::ITEMS::Items::ITEMS_IsA(pLeftHandItem, (eD2ItemTypes)nItemType)) {
+        if (nStringId > nBestStringId) {
+          nBestStringId = nStringId;
         }
-
-        i++;
-      } while (i < iVar1);
+      } else if (pRightHandItem && D2Common::ITEMS::Items::ITEMS_IsA(pRightHandItem, (eD2ItemTypes)nItemType)) {
+        if (nStringId > nBestStringId) {
+          nBestStringId = nStringId;
+        }
+      }
     }
 
     return nBestStringId;

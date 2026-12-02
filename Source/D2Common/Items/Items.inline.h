@@ -154,6 +154,16 @@ static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc 
     return 0;
 }
 
+// An item-data flag test as the game inlines it: ITEMS_CalcTransactionCost 0062efb0 reads the
+// flags without a null check on the unit.
+static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemFlag eItemFlag) {
+    if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
+      return pItem->pUnitData.pUnitDataItem->dwItemFlags & eItemFlag;
+    }
+
+    return 0;
+}
+
 static D2_FORCEINLINE char * ITEM_GetItemData_szPlayerNameInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->szPlayerName;
@@ -312,6 +322,15 @@ static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
     }
 
     return FALSE;
+}
+
+// ItemTypes_GetLine (D2Common::ITEMS::Items) as the game inlines it: GAME_GetItemQuality 00558640.
+static inline D2ItemTypesTxt * ItemTypes_GetLineInline(int32_t nItemType) {
+    if (nItemType >= 0 && nItemType < sgptDataTable->nTxtItemTypesSize) {
+      return sgptDataTable->pTxtItemTypes + nItemType;
+    }
+
+    return nullptr;
 }
 
 } // namespace D2Common::ITEMS::Items

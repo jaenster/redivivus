@@ -234,23 +234,23 @@ int __fastcall Unreferenced_00442a70(uint32_t * pFlags, int nValue) {
     return uVar1;
 }
 
-// 1.14d mac: 002d7894
-char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
+// The string after szText in a NUL-separated list. OOGUTIL_RequestGameListFromServer expands it;
+// the export below is the out-of-line copy. It halts, so it is forced inline.
+static D2_FORCEINLINE char * OOGUTIL_GetStringEndInline(char * szText) {
     if (!szText) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
       exit(-1);
     }
 
-    {
-      char cChar;
-      cChar = *szText;
-      while (cChar != '\0') {
-        szText++;
-        cChar = *szText;
-      }
-
-      return szText + 1;
+    while (*szText) {
+      ++szText;
     }
+    return szText + 1;
+}
+
+// 1.14d mac: 002d7894
+char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
+    return OOGUTIL_GetStringEndInline(szText);
 }
 
 // 1.14d mac: 002d78d7
@@ -291,71 +291,49 @@ void __fastcall OOGMENU_AddGameToCache(D2McpGameInfoStrc * pGameInfo) {
 
 // 1.14d mac: 002d7a8f
 void __stdcall OOGMENU_RefreshGameListDisplay() {
-    D2GameListEntryStrc* pEntry;
-    uint8_t szSelectedName[256];
+    char szSelectedName[256];
     char szPortText[16];
-    int32_t nLastLineIndex;
-    int nEntryIndex = 0;
     if (!gpOOGGameListTextBox) {
       return;
     }
 
     uint16_t* pwszSelectedText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpOOGGameListTextBox);
-    uint32_t bHasSelection = 0;
+    BOOL bHasSelection = FALSE;
     if (pwszSelectedText) {
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte((char*)szSelectedName, (uint16_t*)pwszSelectedText, 0x100);
+      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szSelectedName, pwszSelectedText, 0x100);
+      bHasSelection = TRUE;
     }
 
-    bHasSelection = (uint32_t)(pwszSelectedText != 0);
     int32_t nScrollPos = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollPosition(gpOOGGameListTextBox);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpOOGGameListTextBox);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpOogGameListDetailsPanelControl);
     gnFilteredGameListCount = nGameListDifficultyFilter;
-    if (!nGameListDifficultyFilter) {
+    if (!gnFilteredGameListCount) {
       return;
     }
 
-    int32_t bHasPeer = D2MCPClient::McpConnect::HasPeerName();
-    memcpy(gbLanGameListEntryNamePadding, gbLanGameListEntryNamePadding2, nGameListDifficultyFilter * 0x3b);
-    if (gnFilteredGameListCount > 0) {
-      pEntry = &gbLanGameListEntryNamePadding[0];
-      do {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOOGGameListTextBox, pEntry->szName);
-        nLastLineIndex = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLastLineIndex(gpOOGGameListTextBox);
-        if (bHasPeer) {
-          _itoa((uint32_t)pEntry->wDisplayedCount, szPortText, 10);
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(gpOOGGameListTextBox, szPortText, nLastLineIndex, 1);
-        }
-
-        nEntryIndex++;
-        pEntry++;
-      } while (nEntryIndex < gnFilteredGameListCount);
-    }
-    if (bHasSelection) {
-      int nCmpResult;
-      nEntryIndex = 0;
-      if (gnFilteredGameListCount <= 0) {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOOGGameListTextBox, nScrollPos);
-        return;
+    BOOL bNoPlayerCounts = !D2MCPClient::McpConnect::HasPeerName();
+    memcpy(gbLanGameListEntryNamePadding, gbLanGameListEntryNamePadding2, nGameListDifficultyFilter * sizeof(D2GameListEntryStrc));
+    for (int i = 0; i < gnFilteredGameListCount; ++i) {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOOGGameListTextBox, gbLanGameListEntryNamePadding[i].szName);
+      int32_t nLastLineIndex = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLastLineIndex(gpOOGGameListTextBox);
+      if (!bNoPlayerCounts) {
+        _itoa(gbLanGameListEntryNamePadding[i].wDisplayedCount, szPortText, 10);
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(gpOOGGameListTextBox, szPortText, nLastLineIndex, 1);
       }
-
-      do {
-        nCmpResult = strcmp((char*)szSelectedName, gbLanGameListEntryNamePadding[nEntryIndex].szName);
-        if (!nCmpResult) {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetSelectedLine(gpOOGGameListTextBox, nEntryIndex);
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOOGGameListTextBox, nScrollPos);
-          return;
-        }
-
-        nEntryIndex++;
-        if (nEntryIndex >= gnFilteredGameListCount) {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOOGGameListTextBox, nScrollPos);
-          return;
-        }
-      } while (true);
     }
 
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOOGGameListTextBox, 0);
+    if (bHasSelection) {
+      for (int i = 0; i < gnFilteredGameListCount; ++i) {
+        if (!strcmp(szSelectedName, gbLanGameListEntryNamePadding[i].szName)) {
+          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetSelectedLine(gpOOGGameListTextBox, i);
+          break;
+        }
+      }
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOOGGameListTextBox, nScrollPos);
+    } else {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOOGGameListTextBox, 0);
+    }
 }
 
 void __fastcall OOGUTIL_SetPendingJoinGame(char * szText, uint16_t wRequestId) {
@@ -398,102 +376,87 @@ static void OOGUTIL_ShowGameListEntryDetails(int32_t nEntryIndex) {
 // Displays game details in the lobby textbox. Shows game description, elapsed time (HH:MM:SS), level restrictions (single level or range), max players, and iterates through all players to display their names and levels with class-specific formatting (Amazon/Sorceress/Necromancer/Paladin/Barbarian/Druid/Assassin). All formatted strings are written to a 256-byte buffer before being added to the display.
 // 1.14d mac: 002d85e8
 void __fastcall OOGMENU_DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
-    uint16_t* pwCurPlayerLevel;
-    char (*szText)[16];
-    char szFormatBuffer[256];
-    char cChar;
+    char szLine[256];
     if (!gpOogGameListDetailsPanelControl) {
       return;
     }
 
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpOogGameListDetailsPanelControl);
-    char* pszCurPlayerName;
-    if (strlen(pGameInfo->szGameDescription) != 0) {
+    if (strlen(pGameInfo->szGameDescription)) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, pGameInfo->szGameDescription);
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, "");
     }
 
-    uint32_t nFmtLevel = pGameInfo->dwElapsedSeconds;
-    sprintf(szFormatBuffer, "Elapsed Time: %d:%02d:%02d", nFmtLevel / 0xe10, (int)(nFmtLevel % 0xe10 / 0x3c), nFmtLevel % 0x3c);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szFormatBuffer);
-    uint8_t byLevelMax = pGameInfo->nLevelRange;
-    if (byLevelMax < 100) {
-      int nLevelRangeLow;
-      if (byLevelMax) {
-        nLevelRangeLow = (uint32_t)pGameInfo->nLevelMin - (uint32_t)byLevelMax;
-        if (nLevelRangeLow <= 1) {
-          nLevelRangeLow = 1;
-        }
+    uint32_t nSecondsPerHour = 3600;
+    uint32_t nSecondsPerMinute = 60;
+    uint32_t dwElapsed = pGameInfo->dwElapsedSeconds;
+    sprintf(szLine, "Elapsed Time: %d:%02d:%02d", dwElapsed / nSecondsPerHour, dwElapsed % nSecondsPerHour / nSecondsPerMinute, dwElapsed % nSecondsPerMinute);
+    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szLine);
 
-        nFmtLevel = (uint32_t)byLevelMax + (uint32_t)pGameInfo->nLevelMin;
-        if ((int32_t)nFmtLevel >= 0x63) {
-          nFmtLevel = 99;
+    uint8_t nLevelRange = pGameInfo->nLevelRange;
+    if (nLevelRange < 100) {
+      if (nLevelRange) {
+        int nRange = nLevelRange;
+        int nLevel = pGameInfo->nLevelMin;
+        int nMinLevel = nLevel - nRange;
+        if (nMinLevel <= 1) {
+          nMinLevel = 1;
         }
-
-        sprintf(szFormatBuffer, "Level %d to %d", nLevelRangeLow, nFmtLevel);
+        int nMaxLevel = nRange + nLevel;
+        if (nMaxLevel >= 99) {
+          nMaxLevel = 99;
+        }
+        sprintf(szLine, "Level %d to %d", nMinLevel, nMaxLevel);
       } else {
-        sprintf(szFormatBuffer, "Level %d", (uint32_t)pGameInfo->nLevelMin);
+        sprintf(szLine, "Level %d", pGameInfo->nLevelMin);
       }
-
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szFormatBuffer);
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szLine);
     }
 
-    byLevelMax = pGameInfo->nMaxPlayers;
-    if (byLevelMax > 0 && byLevelMax < 8) {
-      sprintf(szFormatBuffer, "Up to %d Players", (uint32_t)byLevelMax);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szFormatBuffer);
+    if (pGameInfo->nMaxPlayers > 0 && pGameInfo->nMaxPlayers < 8) {
+      sprintf(szLine, "Up to %d Players", pGameInfo->nMaxPlayers);
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, szLine);
     }
 
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, "");
-    int nPlayerIndex = 0;
-    if (pGameInfo->nPlayerCount > 0) {
-      pwCurPlayerLevel = pGameInfo->awPlayerLevel;
-      szText = pGameInfo->aszPlayerName;
-      do {
-        if ((*szText)[0] != '\0') {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, *szText);
-          switch (pwCurPlayerLevel[-0x10]) {
-            case 0:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Amazon";
+    for (int i = 0; i < pGameInfo->nPlayerCount; ++i) {
+      if (pGameInfo->aszPlayerName[i][0]) {
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, pGameInfo->aszPlayerName[i]);
+        switch (pGameInfo->awPlayerClass[i]) {
+          case CLASS_AMAZON:
+            sprintf(szLine, "Level %d Amazon", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 1:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Sorceress";
+          case CLASS_SORCERESS:
+            sprintf(szLine, "Level %d Sorceress", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 2:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Necromancer";
+          case CLASS_NECROMANCER:
+            sprintf(szLine, "Level %d Necromancer", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 3:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Paladin";
+          case CLASS_PALADIN:
+            sprintf(szLine, "Level %d Paladin", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 4:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Barbarian";
+          case CLASS_BARBARIAN:
+            sprintf(szLine, "Level %d Barbarian", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 5:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Druid";
+          case CLASS_DRUID:
+            sprintf(szLine, "Level %d Druid", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            case 6:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d Assassin";
+          case CLASS_ASSASSIN:
+            sprintf(szLine, "Level %d Assassin", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-            default:
-              nFmtLevel = (uint32_t)*pwCurPlayerLevel;
-            pszCurPlayerName = "Level %d";
-          }
-
-          sprintf(szFormatBuffer, pszCurPlayerName, nFmtLevel);
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szFormatBuffer, 5);
+          default:
+            sprintf(szLine, "Level %d", pGameInfo->awPlayerLevel[i]);
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
+            break;
         }
-
-        nPlayerIndex++;
-        pwCurPlayerLevel++;
-        szText++;
-      } while (nPlayerIndex < pGameInfo->nPlayerCount);
+      }
     }
 
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpOogGameListDetailsPanelControl, 0);
@@ -1505,116 +1468,47 @@ int __stdcall OOGUTIL_DestroyChatCommandsDialog() {
 
 // 1.14d mac: 002d7931
 void __stdcall OOGUTIL_RequestGameListFromServer() {
-    uint32_t bLevelOk;
-    uint8_t* pbCursor;
-    uint32_t* pCacheSlot;
-    bool bDiffMatch;
-    int nAcceptedCount;
-    uint8_t byScan;
-    intptr_t nLevelCopyOffset;
-    eD2PlayerStatus ePlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
     uint32_t dwFilterMin = 0;
     uint32_t dwFilterMax = 0;
-    if (ePlayerStatus & PLAYERSTATUS_Hardcore) {
+    if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
       dwFilterMin = 4;
       dwFilterMax = 4;
     }
-    if (ePlayerStatus & PLAYERSTATUS_Expansion) {
+    if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
       dwFilterMin |= 8;
       dwFilterMax |= 8;
     }
-    if (ePlayerStatus & PLAYERSTATUS_Expansion) {
-      bDiffMatch = (ePlayerStatus & 0x1f00) < 0xa00;
-    } else {
-      bDiffMatch = (ePlayerStatus & 0x1f00) < 0x800;
-    }
-    if (bDiffMatch) {
-      if (ePlayerStatus & PLAYERSTATUS_Expansion) {
-        bDiffMatch = (ePlayerStatus & 0x1f00) < 0x500;
-      } else {
-        bDiffMatch = (ePlayerStatus & 0x1f00) < 0x400;
-      }
-      if (!bDiffMatch) {
+    if (!OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x800, 0xa00)) {
+      if (OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x400, 0x500)) {
         dwFilterMax |= 2;
       } else {
         dwFilterMax |= 3;
       }
     }
 
-    int* pnQueryResult = (int*)pNetworkUnknown->pfnSendGetAdvListEx(nullptr, nullptr, dwFilterMin, dwFilterMax);
-    if (pnQueryResult) {
-      uint8_t* pbField;
-      nGameListDifficultyFilter = *pnQueryResult;
-      pbCursor = (uint8_t*)(pnQueryResult + 1);
-      nAcceptedCount = 0;
-      if (nGameListDifficultyFilter > 0) {
-        pCacheSlot = &gbLanGameListEntryNamePadding2[0].dwIpAddr;
-        do {
-          *(uint16_t*)(pCacheSlot - 1) = 1;
-          pbField = pbCursor + 0x20;
-          *pCacheSlot = *(uint32_t*)(pbCursor + 0xc);
-          pbCursor = pbField;
-          do {
-            byScan = *pbCursor;
-            pbCursor[(intptr_t)pCacheSlot + (-0x36 - (intptr_t)pbField)] = byScan;
-            pbCursor++;
-          } while (byScan);
-
-          if (gpOOGGameListTextBox) {
-            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOOGGameListTextBox, (char*)pbField);
-          }
-          if (!pbField) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
-            exit(-1);
-          }
-
-          byScan = *pbField;
-          while (byScan) {
-            pbField++;
-            byScan = *pbField;
-          }
-
-          pbField++;
-          if (!pbField) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
-            exit(-1);
-          }
-
-          byScan = *pbField;
-          while (byScan) {
-            pbField++;
-            byScan = *pbField;
-          }
-
-          pbCursor = pbField + 1;
-          bLevelOk = OOGUTIL_CheckCharacterLevel(pbCursor);
-          if (bLevelOk) {
-            nGameListDifficultyFilter--;
-          } else {
-            pbField += 2;
-            nLevelCopyOffset = -0x26 - (intptr_t)pbField;
-            do {
-              byScan = *pbField;
-              pbField[(intptr_t)pCacheSlot + nLevelCopyOffset] = byScan;
-              pbField++;
-            } while (byScan);
-
-            nAcceptedCount++;
-            pCacheSlot = (uint32_t*)((char*)pCacheSlot + 0x3b);
-          }
-          if (!pbCursor) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
-            exit(-1);
-          }
-
-          byScan = *pbCursor;
-          while (byScan) {
-            pbCursor++;
-            byScan = *pbCursor;
-          }
-
-          pbCursor++;
-        } while (nAcceptedCount < nGameListDifficultyFilter);
+    char* pQueryResult = (char*)pNetworkUnknown->pfnSendGetAdvListEx(nullptr, nullptr, dwFilterMin, dwFilterMax);
+    if (pQueryResult) {
+      nGameListDifficultyFilter = *(int*)pQueryResult;
+      pQueryResult += 4;
+      int i = 0;
+      while (i < nGameListDifficultyFilter) {
+        pQueryResult += 0xc;
+        gbLanGameListEntryNamePadding2[i].nJoinId = 1;
+        gbLanGameListEntryNamePadding2[i].dwIpAddr = *(uint32_t*)pQueryResult;
+        pQueryResult += 0x14;
+        strcpy(gbLanGameListEntryNamePadding2[i].szName, pQueryResult);
+        if (gpOOGGameListTextBox) {
+          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOOGGameListTextBox, pQueryResult);
+        }
+        pQueryResult = OOGUTIL_GetStringEndInline(pQueryResult);
+        pQueryResult = OOGUTIL_GetStringEndInline(pQueryResult);
+        if (OOGUTIL_CheckCharacterLevel((uint8_t*)pQueryResult)) {
+          --nGameListDifficultyFilter;
+        } else {
+          strcpy(gbLanGameListEntryNamePadding2[i].szDescription, pQueryResult + 1);
+          ++i;
+        }
+        pQueryResult = OOGUTIL_GetStringEndInline(pQueryResult);
       }
     }
 

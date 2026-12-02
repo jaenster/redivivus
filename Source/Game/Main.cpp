@@ -724,13 +724,18 @@ void __stdcall MISC_GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
 }
 #endif
 
-void __fastcall Unreferenced_00405550(char * szString) {
-    while (*szString) {
-      if (*szString >= 'A' && *szString <= 'Z') {
-        *szString += ' ';
+// Lower-cases an ASCII string in place. INI_ParseCommandLineArg expands it; the copy below is
+// unreferenced in 1.14d.
+static inline void INI_ToLowerInline(char * szString) {
+    for (int i = 0; szString[i]; i++) {
+      if (szString[i] >= 'A' && szString[i] <= 'Z') {
+        szString[i] += 'a' - 'A';
       }
-      szString++;
     }
+}
+
+void __fastcall Unreferenced_00405550(char * szString) {
+    INI_ToLowerInline(szString);
 }
 
 int32_t __stdcall INI_FindConfigValueIndex(uint8_t * pbArgName) {
@@ -811,70 +816,37 @@ static void INI_StripDelimiters(char * szText) {
 }
 
 int __fastcall INI_ParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue) {
-    char szArgNameBuf[256];
-    char cChar;
-    char* pCursor;
-    int nCmdLen = (int)strlen(szCmdLine);
-    int nNameLen = 0;
-    int32_t nConfigIdx = -1;
+    char szArgName[256];
+    const int nCmdLen = strlen(szCmdLine);
+    int nConfigIdx = -1;
+    int i = 0;
     if (nCmdLen >= 0x100) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
       exit(-1);
     }
-    if (nCmdLen > 0) {
-      do {
-        cChar = *szCmdLine;
-        if (cChar == '-' || cChar == '\0') {
-          break;
-        }
-
-        szArgNameBuf[nNameLen] = cChar;
-        nNameLen++;
-        szCmdLine++;
-      } while (nNameLen < nCmdLen);
+    while (i < nCmdLen && szCmdLine[i] != '-' && szCmdLine[i] != '\0') {
+      szArgName[i] = szCmdLine[i];
+      i++;
     }
-
-    pCursor = szArgNameBuf;
-    szArgNameBuf[nNameLen] = '\0';
-    szArgNameBuf[nNameLen + 1] = '\0';
-    strcpy((char*)pbArgName, pCursor);
-    uint8_t* pbScan = pbArgName;
-    pbScan = pbScan + strlen((char*)pbScan) + 1;
-    nCmdLen = (int)(pbScan - (pbArgName + 1));
-    uint8_t byChar = *pbArgName;
-    pbScan = pbArgName;
-    while (byChar) {
-      byChar = *pbScan;
-      if ((char)byChar >= 'A' && (char)byChar <= 'Z') {
-        *pbScan = byChar + 0x20;
-      }
-
-      pbScan++;
-      byChar = *pbScan;
-    }
-
-    bool bStillSearching = true;
-    while (nCmdLen && bStillSearching) {
-      pbArgName[nCmdLen] = 0;
+    szArgName[i] = '\0';
+    szArgName[i + 1] = '\0';
+    strcpy((char*)pbArgName, szArgName);
+    int nNameLen = strlen((char*)pbArgName);
+    BOOL bSearching = TRUE;
+    INI_ToLowerInline((char*)pbArgName);
+    for (; nNameLen != 0 && bSearching; nNameLen--) {
+      pbArgName[nNameLen] = '\0';
       nConfigIdx = INI_FindConfigValueIndex(pbArgName);
       if (nConfigIdx != -1) {
-        bStillSearching = false;
+        bSearching = FALSE;
       }
-
-      nCmdLen--;
     }
-
-    pbScan = pbArgName + 1;
-    pbArgName = pbArgName + strlen((char*)pbArgName) + 1;
-    nCmdLen = 0;
-    char cNext = szArgNameBuf[0];
-    while (cNext != '\0') {
-      cNext = szArgNameBuf[nCmdLen + 1];
-      pOutValue[nCmdLen] = pbArgName[(int)((char*)szArgNameBuf - (char*)pbScan + nCmdLen)];
-      nCmdLen++;
+    const int nValueOffset = strlen((char*)pbArgName);
+    int nValueIdx = 0;
+    for (; szArgName[nValueIdx]; nValueIdx++) {
+      pOutValue[nValueIdx] = szArgName[nValueOffset + nValueIdx];
     }
-
-    pOutValue[nCmdLen] = '\0';
+    pOutValue[nValueIdx] = '\0';
     INI_StripDelimiters(pOutValue);
     return nConfigIdx;
 }

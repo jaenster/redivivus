@@ -604,13 +604,7 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
 // @sourcefile .\UNIT\UnitMode.cpp
 // 1.14d mac: 00128016
 void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2UnitStrc * pUnit, int32_t nTargetOrX, int32_t nTargetGUIDOrY, uint32_t dwUnused) {
-    D2UnitStrc* pItemUnit;
-    D2SkillStrc* pSkill;
-    int32_t nAction;
-    int32_t nLine;
-    char* szFile;
-    uint32_t bCanProceed = UNITMODE_CanInterruptSkill(pUnit);
-    if (!bCanProceed) {
+    if (!UNITMODE_CanInterruptSkill(pUnit)) {
       return;
     }
 
@@ -618,137 +612,113 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
     memset(&msgSkillId, 0, sizeof(msgSkillId));
     msgSkillId.nSkillId = nTargetOrX;
     msgSkillId.nItemId = nTargetGUIDOrY;
+
+    int32_t nMessageType;
     switch (nActionType) {
       case UNITMODEACTION_INTERACT:
-        nLine = 1;
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId == 0x13) {
-        return;
-      }
+        nMessageType = 1;
+        break;
 
-      break;
       case UNITMODEACTION_ATTACK:
-        nLine = 0;
-      break;
+        nMessageType = 0;
+        break;
+
       case UNITMODEACTION_INTERACT_ALT:
-        nLine = 0x17;
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId == 0x13) {
-        return;
-      }
+        nMessageType = 0x17;
+        break;
 
-      break;
       case UNITMODEACTION_ATTACK_ALT:
-        nLine = 0x18;
-      break;
+        nMessageType = 0x18;
+        break;
+
       case UNITMODEACTION_ITEM_INTERACT:
-        if (nTargetOrX == 4 && (pItemUnit = CUnit::UNITS_FindClientSideUnit(nTargetGUIDOrY, UNIT_ITEM) , pItemUnit != 0) && pItemUnit->eUnitType == UNIT_ITEM && (bCanProceed = D2Common::Units::CheckFlags(pItemUnit, UNITFLAG_TARGETABLE) , !bCanProceed)) {
-          return;
+        if (nTargetOrX == UNIT_ITEM) {
+          D2UnitStrc* pItemUnit = CUnit::UNITS_FindClientSideUnit(nTargetGUIDOrY, UNIT_ITEM);
+          if (pItemUnit && pItemUnit->eUnitType == UNIT_ITEM && !D2Common::Units::CheckFlags(pItemUnit, UNITFLAG_TARGETABLE)) {
+            return;
+          }
         }
-      nLine = 2;
-      break;
+        nMessageType = 2;
+        break;
+
       case UNITMODEACTION_LEFTSKILL_COORD:
-
       case UNITMODEACTION_LEFTSKILL_COORD2:
-        nLine = 0x32c;
-      szFile = ".\\UNIT\\UnitMode.cpp";
-      msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), szFile, nLine);
-      pSkill = D2Common::Units::GetLeftSkill(pUnit);
-      msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(pSkill);
-      msgSkillId.nTargetUnitType = nTargetOrX;
-      msgSkillId.nTargetUnitId = nTargetGUIDOrY;
-      nLine = 0x15;
-      break;
+        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x32c);
+        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetLeftSkill(pUnit));
+        msgSkillId.nTargetUnitType = nTargetOrX;
+        msgSkillId.nTargetUnitId = nTargetGUIDOrY;
+        nMessageType = 0x15;
+        break;
+
       case UNITMODEACTION_LEFTSKILL_UNIT:
-
       case UNITMODEACTION_LEFTSKILL_UNIT2:
-
       case UNITMODEACTION_LEFTSKILL_UNIT3:
-
       case UNITMODEACTION_LEFTSKILL_UNIT4:
-        nLine = 0x336;
-      szFile = ".\\UNIT\\UnitMode.cpp";
-      msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), szFile, nLine);
-      pSkill = D2Common::Units::GetLeftSkill(pUnit);
-      msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(pSkill);
-      msgSkillId.nTargetUnitType = nTargetOrX;
-      msgSkillId.nTargetUnitId = nTargetGUIDOrY;
-      nLine = 0x16;
-      break;
+        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x336);
+        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetLeftSkill(pUnit));
+        msgSkillId.nTargetUnitType = nTargetOrX;
+        msgSkillId.nTargetUnitId = nTargetGUIDOrY;
+        nMessageType = 0x16;
+        break;
+
       case UNITMODEACTION_RIGHTSKILL_COORD:
-
       case UNITMODEACTION_RIGHTSKILL_COORD2:
-        nLine = 0x33e;
-      szFile = ".\\UNIT\\UnitMode.cpp";
-      msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, nLine);
-      pSkill = D2Common::Units::GetRightSkill(pUnit);
-      msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(pSkill);
-      msgSkillId.nTargetUnitType = nTargetOrX;
-      msgSkillId.nTargetUnitId = nTargetGUIDOrY;
-      nLine = 0x15;
-      break;
+        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x33e);
+        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetRightSkill(pUnit));
+        msgSkillId.nTargetUnitType = nTargetOrX;
+        msgSkillId.nTargetUnitId = nTargetGUIDOrY;
+        nMessageType = 0x15;
+        break;
+
       case UNITMODEACTION_RIGHTSKILL_UNIT:
-
       case UNITMODEACTION_RIGHTSKILL_UNIT2:
-
       case UNITMODEACTION_RIGHTSKILL_UNIT3:
-
       case UNITMODEACTION_RIGHTSKILL_UNIT4:
-        nLine = 0x348;
-      szFile = ".\\UNIT\\UnitMode.cpp";
-      msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, nLine);
-      pSkill = D2Common::Units::GetRightSkill(pUnit);
-      msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(pSkill);
-      nLine = 0x16;
-      msgSkillId.nTargetUnitType = nTargetOrX;
-      msgSkillId.nTargetUnitId = nTargetGUIDOrY;
-      break;
+        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x348);
+        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetRightSkill(pUnit));
+        msgSkillId.nTargetUnitType = nTargetOrX;
+        msgSkillId.nTargetUnitId = nTargetGUIDOrY;
+        nMessageType = 0x16;
+        break;
+
       default:
-        {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x352);
-          exit(-1);
-        }
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x352);
+        exit(-1);
     }
 
-    BOOL nMsgResult = HandleMessage(nLine, pUnit, &msgSkillId, 0);
-    if (nMsgResult) {
-      uint16_t nLayer;
+    if (nMessageType == 1 || nMessageType == 0x17) {
+      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId == UNITMODEACTION_ITEM_INTERACT) {
+        return;
+      }
+    }
+
+    if (HandleMessage(nMessageType, pUnit, &msgSkillId, 0)) {
       switch (nActionType) {
         case UNITMODEACTION_LEFTSKILL_COORD:
-
         case UNITMODEACTION_LEFTSKILL_UNIT:
-
         case UNITMODEACTION_LEFTSKILL_UNIT2:
-
         case UNITMODEACTION_LEFTSKILL_COORD2:
-
         case UNITMODEACTION_LEFTSKILL_UNIT3:
-
         case UNITMODEACTION_LEFTSKILL_UNIT4:
-
         case UNITMODEACTION_RIGHTSKILL_COORD:
-
         case UNITMODEACTION_RIGHTSKILL_UNIT:
-
         case UNITMODEACTION_RIGHTSKILL_UNIT2:
-
         case UNITMODEACTION_RIGHTSKILL_COORD2:
-
         case UNITMODEACTION_RIGHTSKILL_UNIT3:
-
         case UNITMODEACTION_RIGHTSKILL_UNIT4:
-          nLayer = 0;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, nLayer);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+          break;
       }
 
       ClickWithSkillOnUnitOrCoord(nActionType, pUnit, nTargetOrX, nTargetGUIDOrY, dwUnused);
     }
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
-      return;
-    }
 
-    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-    pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-    pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-    pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
+      pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
+      pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+    }
 }
 
 // Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call UNITMODE_CanInterruptSkill first; if the skill cannot be interrupted the pending-interact state is queued (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID). Clears pending-interact on successful dispatch.

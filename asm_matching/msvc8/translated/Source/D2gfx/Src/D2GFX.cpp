@@ -624,125 +624,100 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
 }
 #else
 BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
-    int nSystemResolutionXY;
-    int nSystemMetricsX;
-    DWORD nErrorCode;
-    BOOL BVar1;
-    char szMessage[256];
-    char szCaption[100];
-    DEVMODEA sDevMode;
-    tagRECT rcDesktop;
-    tagRECT WindowRectangle;
-    tagRECT* lpRect;
-    int nWindowX = 0;
-    HWND hWnd = FindWindowA(szWindowClassName, (LPCSTR)0x0);
-    if (hWnd) {
+    if (FindWindowA(szWindowClassName, nullptr)) {
+      char szCaption[256];
+      char szMessage[256];
       sprintf(szCaption, "Diablo II Critical Error");
       sprintf(szMessage, "Only one copy of Diablo II may run at a time.");
-      /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szMessage, szCaption, 0x30);
+      MessageBoxA(nullptr, szMessage, szCaption, 0x30 /* MB_ICONEXCLAMATION */);
       return 0;
     }
+
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
-    } else {
-      int nSystemResolutionX;
-      if (hwndD2GFX_Window) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
-        exit(-1);
-      }
-
-      bD2GFX_Windowed = bWindowed;
-      gnD2GFXResolutionMode = nResolution;
-      WindowRectangle.left = 0;
-      WindowRectangle.top = 0;
-      D2GFX_GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
-      /* Reused parameter to assign dwStyle for window
-                         For reference check in here:
-                         {@url https://docs.microsoft.com/en-us/windows/win32/winmsg/window-styles} */ nWindowSizeY = WindowRectangle.bottom;
-      if (bD2GFX_Windowed == 1) {
-        /* windowed dwStyle */ nResolution = 0xcb0000;
-      } else {
-        /* full screen dwStyle */ nResolution = -0x7ff80000;
-        if (eRendererMode == RENDERED_Unused5) {
-          nResolution = -0x79f80000;
-        }
-      }
-
-      /* DWORD dwExStyle for AdjustWindowRectEx */ /* BOOL bMenu for AdjustWindowRectEx */ /* DWORD dwStyle for AdjustWindowRectEx */ /* LPRECT lpRect for AdjustWindowRectEx */ AdjustWindowRectEx(&WindowRectangle, nResolution, 0, 0x40000);
-      nSystemResolutionXY = WindowRectangle.bottom - WindowRectangle.top;
-      nSystemResolutionX = WindowRectangle.right - WindowRectangle.left;
-      nWindowSizeY = nSystemResolutionXY - nWindowSizeY;
-      /* Code to execute if Windowed mode is active
-                         Same situation here, game reuses variable */ bWindowed = 0;
-      if (bD2GFX_Windowed == 1) {
-        lpRect = &rcDesktop;
-        /* LPRECT lpRect for GetClientRect */ hWnd = GetDesktopWindow();
-        /* HWND hWnd for GetClientRect */ GetClientRect(hWnd, lpRect);
-        bWindowed = rcDesktop.right - nSystemResolutionX >> 1;
-        if (bWindowed < 0) {
-          bWindowed = 0;
-        }
-
-        nWindowX = rcDesktop.bottom - nSystemResolutionXY >> 1;
-        if (nWindowX < 0) {
-          nWindowX = 0;
-        }
-      } else if (eRendererMode == RENDERER_Glide) {
-        /* int nIndex for GetSystemMetrics */ bWindowed = 0;
-        nWindowX = 0;
-        nSystemResolutionX = GetSystemMetrics(0);
-        if (nSystemResolutionX > 0x320) {
-          /* int nIndex for GetSystemMetrics */ nSystemResolutionX = GetSystemMetrics(0);
-        } else {
-          nSystemResolutionX = 800;
-        }
-
-        /* int nIndex for GetSystemMetrics */ nSystemResolutionXY = GetSystemMetrics(1);
-        if (nSystemResolutionXY > 0x258) {
-          /* int nIndex for GetSystemMetrics */ nSystemResolutionXY = GetSystemMetrics(1);
-        } else {
-          nSystemResolutionXY = 600;
-        }
-      }
-
-      /* int nIndex for GetSystemMetrics */ nSystemMetricsX = GetSystemMetrics(0);
-      if (nSystemMetricsX < 800) {
-        memset(&sDevMode, 0, sizeof(sDevMode));
-        /* DWORD dwFlags for ChangeDisplaySettingsA */ /* DEVMODEA * lpDevMode for ChangeDisplaySettingsA */ sDevMode.dmSize = 0x9c;
-        sDevMode.dmBitsPerPel = 8;
-        sDevMode.dmPelsWidth = 800;
-        sDevMode.dmPelsHeight = 600;
-        sDevMode.dmFields = 0x1c0000;
-        ChangeDisplaySettingsA(&sDevMode, 0);
-      }
-
-      /* LPVOID lpParam for CreateWindowExA */ /* HINSTANCE hInstance for CreateWindowExA */ /* HMENU hMenu for CreateWindowExA */ /* HWND hWndParent for CreateWindowExA */ /* int nHeight for CreateWindowExA */ /* int nWidth for CreateWindowExA */ /* int Y for CreateWindowExA */ /* int X for CreateWindowExA */ /* DWORD dwStyle for CreateWindowExA */ /* LPCSTR lpWindowName for CreateWindowExA */ /* LPCSTR lpClassName for CreateWindowExA */ /* DWORD dwExStyle for CreateWindowExA */ /* Create full screen window */ hwndD2GFX_Window = CreateWindowExA(0x40008, szWindowClassName, gpszWindowTitle, nResolution, bWindowed, nWindowX, nSystemResolutionX, nSystemResolutionXY, (HWND)0x0, (HMENU)0x0, ghD2GFXInstance, (LPVOID)0x0);
-      if (!hwndD2GFX_Window) {
-        nErrorCode = GetLastError();
-        D2Hell::FAULT_ShowFormattedErrorWithArgs(nErrorCode);
-        return 0;
-      }
-
-      /* int nCmdShow for ShowWindow */ /* HWND hWnd for ShowWindow */ ShowWindow(hwndD2GFX_Window, 1);
-      /* HWND hWnd for UpdateWindow */ UpdateWindow(hwndD2GFX_Window);
-      /* HWND hWnd for SetFocus */ SetFocus(hwndD2GFX_Window);
-      /* DWORD dw for GdiSetBatchLimit */ GdiSetBatchLimit(1);
-      HideOSCursor();
-      BVar1 = RENDERER_CurrentRenderedFunctions->nfpCreateWindow(hwndD2GFX_Window, gnD2GFXResolutionMode);
-      if (!BVar1) {
-        ghWndMain = 1;
-        ShowOSCursor();
-        if (hwndD2GFX_Window) {
-          /* HWND hWnd for DestroyWindow */ DestroyWindow(hwndD2GFX_Window);
-          hwndD2GFX_Window = (HWND)0x0;
-        }
-      }
-
-      D2GFX_InitializeWindowSize();
-      /* UINT uFlags for SetWindowPos */ /* int cy for SetWindowPos */ /* int cx for SetWindowPos */ /* int Y for SetWindowPos */ /* int X for SetWindowPos */ /* HWND hWndInsertAfter for SetWindowPos */ /* HWND hWnd for SetWindowPos */ SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nSystemResolutionX, nSystemResolutionXY, 2);
-      return BVar1;
     }
+    if (hwndD2GFX_Window) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
+      exit(-1);
+    }
+
+    bD2GFX_Windowed = bWindowed;
+    gnD2GFXResolutionMode = nResolution;
+    tagRECT WindowRectangle;
+    WindowRectangle.left = 0;
+    WindowRectangle.top = 0;
+    D2GFX_GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
+    nWindowSizeY = WindowRectangle.bottom;
+    DWORD dwStyle;
+    if (bD2GFX_Windowed == 1) {
+      dwStyle = 0xcb0000; // WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
+    } else {
+      dwStyle = 0x80080000; // WS_POPUP | WS_SYSMENU
+      if (eRendererMode == RENDERED_Unused5) {
+        dwStyle = 0x86080000; // WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_SYSMENU
+      }
+    }
+
+    AdjustWindowRectEx(&WindowRectangle, dwStyle, 0, 0x40000 /* WS_EX_APPWINDOW */);
+    int nWindowWidth = WindowRectangle.right - WindowRectangle.left;
+    int nWindowHeight = WindowRectangle.bottom - WindowRectangle.top;
+    nWindowSizeY = nWindowHeight - nWindowSizeY;
+    int nWindowY = 0;
+    int nWindowX = 0;
+    if (bD2GFX_Windowed == 1) {
+      tagRECT rcDesktop;
+      GetClientRect(GetDesktopWindow(), &rcDesktop);
+      nWindowX = (rcDesktop.right - nWindowWidth) >> 1;
+      if (nWindowX < 0) {
+        nWindowX = 0;
+      }
+      nWindowY = (rcDesktop.bottom - nWindowHeight) >> 1;
+      if (nWindowY < 0) {
+        nWindowY = 0;
+      }
+    } else if (eRendererMode == RENDERER_Glide) {
+      nWindowX = 0;
+      nWindowY = 0;
+      nWindowWidth = GetSystemMetrics(0 /* SM_CXSCREEN */) > 800 ? GetSystemMetrics(0 /* SM_CXSCREEN */) : 800;
+      nWindowHeight = GetSystemMetrics(1 /* SM_CYSCREEN */) > 600 ? GetSystemMetrics(1 /* SM_CYSCREEN */) : 600;
+    }
+
+    if (GetSystemMetrics(0 /* SM_CXSCREEN */) < 800) {
+      DEVMODEA sDevMode;
+      memset(&sDevMode, 0, sizeof(sDevMode));
+      sDevMode.dmSize = sizeof(sDevMode);
+      sDevMode.dmBitsPerPel = 8;
+      sDevMode.dmPelsWidth = 800;
+      sDevMode.dmPelsHeight = 600;
+      sDevMode.dmFields = 0x1c0000; // DM_BITSPERPEL | DM_PELSWIDTH | DM_PELSHEIGHT
+      ChangeDisplaySettingsA(&sDevMode, 0);
+    }
+
+    hwndD2GFX_Window = CreateWindowExA(0x40008 /* WS_EX_APPWINDOW | WS_EX_TOPMOST */, szWindowClassName, gpszWindowTitle, dwStyle, nWindowX, nWindowY, nWindowWidth, nWindowHeight, nullptr, nullptr, ghD2GFXInstance, nullptr);
+    if (!hwndD2GFX_Window) {
+      D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
+      return 0;
+    }
+
+    ShowWindow(hwndD2GFX_Window, 1 /* SW_SHOWNORMAL */);
+    UpdateWindow(hwndD2GFX_Window);
+    SetFocus(hwndD2GFX_Window);
+    GdiSetBatchLimit(1);
+    HideOSCursor();
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpCreateWindow(hwndD2GFX_Window, gnD2GFXResolutionMode);
+    if (!bResult) {
+      ghWndMain = 1;
+      ShowOSCursor();
+      if (hwndD2GFX_Window) {
+        DestroyWindow(hwndD2GFX_Window);
+        hwndD2GFX_Window = nullptr;
+      }
+    }
+
+    D2GFX_InitializeWindowSize();
+    SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 2 /* SWP_NOMOVE */);
+    return bResult;
 }
 #endif
 
