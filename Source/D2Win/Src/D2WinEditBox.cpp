@@ -750,154 +750,84 @@ int __stdcall D2WINEDITBOX_FilterLetterChar(::D2WinEditBox * pEditBox, int nText
 
 // 1.14d mac: 00045b77
 static void D2WINEDITBOX_UpdateCursorPosition(::D2WinEditBox * pEditBox) {
-    int nScrollStart;
-    int nLoopCount;
-    uint32_t nCursorPos;
-    uint16_t* pWideIter;
-    uint16_t wszDisplayText[300];
-    char szMaskChar[2];
-    char szCursorChar[2];
-    uint16_t wszCursorChar[2];
-    uint16_t wszMaskChar[2];
     D2WinFont::SetAndReturnLastFont(pEditBox->nFontId);
-    int nMaxLinePixels = pEditBox->sControl.dwSizeX + pEditBox->nInsetX * -2;
-    uint32_t nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText);
-    uint32_t dwFlags = pEditBox->nFlags;
-    for (nLoopCount = 0; nLoopCount < (int)_countof(wszDisplayText); nLoopCount++) {
-      wszDisplayText[nLoopCount] = L'\0';
+    int nMaxWidth = pEditBox->sControl.dwSizeX - 2 * pEditBox->nInsetX;
+    const int nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText);
+    uint16_t wszDisplayText[300];
+    for (int i = 0; i < 300; ++i) {
+      wszDisplayText[i] = 0;
     }
-
-    if (dwFlags & 1) {
-      int wWideCursorChar;
-      szMaskChar[0] = '*';
-      szMaskChar[1] = '\0';
-      wszMaskChar[0] = L'\0';
-      wszMaskChar[1] = L'\0';
+    if (pEditBox->nFlags & 1) {
+      char szMaskChar[] = "*";
+      uint16_t wszMaskChar[2];
+      wszMaskChar[0] = 0;
+      wszMaskChar[1] = 0;
       D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszMaskChar, szMaskChar, 2);
-      if ((int)nTextLen > 0) {
-        wWideCursorChar = wszMaskChar[0];
-        pWideIter = wszDisplayText;
-        for (nCursorPos = nTextLen >> 1; nCursorPos; nCursorPos--) {
-          *(uint32_t*)pWideIter = (uint32_t)((uint32_t)(uint16_t)wWideCursorChar << 16 | (uint32_t)(uint16_t)wWideCursorChar);
-          pWideIter += 2;
-        }
-
-        for (nCursorPos = (uint32_t)((nTextLen & 1) != 0); nCursorPos; nCursorPos--) {
-          *pWideIter = wWideCursorChar;
-          pWideIter++;
+      if (nTextLen > 0) {
+        for (int i = 0; i < nTextLen; ++i) {
+          wszDisplayText[i] = wszMaskChar[0];
         }
       }
     } else {
       D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDisplayText, pEditBox->wszText);
     }
-
-    int32_t nTextPixels = D2WinFont::DRAW_text0(wszDisplayText);
-    szCursorChar[0] = '_';
-    szCursorChar[1] = '\0';
-    wszCursorChar[0] = L'\0';
-    wszCursorChar[1] = L'\0';
+    const int nTextWidth = D2WinFont::DRAW_text0(wszDisplayText);
+    char szCursorChar[] = "_";
+    uint16_t wszCursorChar[2];
+    wszCursorChar[0] = 0;
+    wszCursorChar[1] = 0;
     D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCursorChar, szCursorChar, 2);
-    int32_t nCursorPixels = D2WinFont::DRAW_text0(wszCursorChar);
-    nCursorPos = pEditBox->nCursorIndex;
-    nLoopCount = nCursorPixels + nTextPixels;
-    if (nCursorPos != nTextLen) {
-      nLoopCount = nTextPixels;
-    }
-    if (!(nLoopCount <= nMaxLinePixels)) {
-      nLoopCount = nMaxLinePixels;
-      if (nCursorPos == nTextLen) {
-        nLoopCount = nMaxLinePixels - nCursorPixels;
+    const int nCursorWidth = D2WinFont::DRAW_text0(wszCursorChar);
+    const int nWidth = pEditBox->nCursorIndex == nTextLen ? nTextWidth + nCursorWidth : nTextWidth;
+    if (nWidth > nMaxWidth) {
+      if (pEditBox->nCursorIndex == nTextLen) {
+        nMaxWidth -= nCursorWidth;
       }
-      if ((int)nCursorPos > pEditBox->nScrollEnd) {
-        nScrollStart = nCursorPos - 1;
-        pEditBox->nScrollEnd = nCursorPos;
-        pEditBox->nScrollStart = nScrollStart;
-        while (true) {
-          if (!nScrollStart) {
+      if (pEditBox->nCursorIndex > pEditBox->nScrollEnd) {
+        pEditBox->nScrollEnd = pEditBox->nCursorIndex;
+        pEditBox->nScrollStart = pEditBox->nCursorIndex - 1;
+        while (pEditBox->nScrollStart) {
+          if (D2WinFont::D2WINFONT_GetStringPixelWidth(&wszDisplayText[pEditBox->nScrollStart], pEditBox->nScrollEnd - pEditBox->nScrollStart + 1) >= nMaxWidth) {
             break;
           }
-
-          nTextPixels = D2WinFont::D2WINFONT_GetStringPixelWidth(wszDisplayText + pEditBox->nScrollStart, pEditBox->nScrollEnd - pEditBox->nScrollStart + 1);
-          if (nTextPixels >= nLoopCount) {
-            break;
-          }
-
-          pEditBox->nScrollStart--;
-          nScrollStart = pEditBox->nScrollStart;
+          --pEditBox->nScrollStart;
         }
-
-        pEditBox->nScrollStart++;
-        return;
-      }
-      if ((int)nCursorPos <= pEditBox->nScrollStart + 1) {
-        nCursorPos = (int)(nCursorPos - 1) < 0 ? 0 : nCursorPos - 1;
-        pEditBox->nScrollStart = nCursorPos;
-        nScrollStart = nCursorPos + 1;
-        pEditBox->nScrollEnd = nScrollStart;
-        while (true) {
-          if (nScrollStart >= (int)nTextLen) {
+        ++pEditBox->nScrollStart;
+      } else if (pEditBox->nCursorIndex <= pEditBox->nScrollStart + 1) {
+        const int nFirst = pEditBox->nCursorIndex - 1;
+        pEditBox->nScrollStart = nFirst < 0 ? 0 : nFirst;
+        pEditBox->nScrollEnd = pEditBox->nScrollStart + 1;
+        while (pEditBox->nScrollEnd < nTextLen) {
+          if (D2WinFont::D2WINFONT_GetStringPixelWidth(&wszDisplayText[pEditBox->nScrollStart], pEditBox->nScrollEnd - pEditBox->nScrollStart + 1) >= nMaxWidth) {
             break;
           }
-
-          nTextPixels = D2WinFont::D2WINFONT_GetStringPixelWidth(wszDisplayText + pEditBox->nScrollStart, pEditBox->nScrollEnd - pEditBox->nScrollStart + 1);
-          if (nTextPixels >= nLoopCount) {
-            break;
-          }
-
-          pEditBox->nScrollEnd++;
-          nScrollStart = pEditBox->nScrollEnd;
+          ++pEditBox->nScrollEnd;
         }
-
-        pEditBox->nScrollEnd--;
-        return;
-      }
-
-      nTextPixels = D2WinFont::DRAW_text0(wszDisplayText + pEditBox->nScrollStart);
-      if (nTextPixels < nLoopCount) {
-        nScrollStart = nTextLen - 2;
+        --pEditBox->nScrollEnd;
+      } else if (D2WinFont::DRAW_text0(&wszDisplayText[pEditBox->nScrollStart]) < nMaxWidth) {
         pEditBox->nScrollEnd = nTextLen - 1;
-        pEditBox->nScrollStart = nScrollStart;
-        while (true) {
-          if (!nScrollStart) {
+        pEditBox->nScrollStart = pEditBox->nScrollEnd - 1;
+        while (pEditBox->nScrollStart) {
+          if (D2WinFont::DRAW_text0(&wszDisplayText[pEditBox->nScrollStart]) >= nMaxWidth) {
             break;
           }
-
-          nTextPixels = D2WinFont::DRAW_text0(wszDisplayText + pEditBox->nScrollStart);
-          if (nTextPixels >= nLoopCount) {
+          --pEditBox->nScrollStart;
+        }
+        ++pEditBox->nScrollStart;
+      } else {
+        pEditBox->nScrollEnd = pEditBox->nScrollStart + 1;
+        while (pEditBox->nScrollEnd < nTextLen) {
+          if (D2WinFont::D2WINFONT_GetStringPixelWidth(&wszDisplayText[pEditBox->nScrollStart], pEditBox->nScrollEnd - pEditBox->nScrollStart + 1) >= nMaxWidth) {
             break;
           }
-
-          pEditBox->nScrollStart--;
-          nScrollStart = pEditBox->nScrollStart;
+          ++pEditBox->nScrollEnd;
         }
-
-        pEditBox->nScrollStart++;
-        return;
+        --pEditBox->nScrollEnd;
       }
-
-      nScrollStart = pEditBox->nScrollStart + 1;
-      pEditBox->nScrollEnd = nScrollStart;
-      while (true) {
-        if (nScrollStart >= (int)nTextLen) {
-          break;
-        }
-
-        nTextPixels = D2WinFont::D2WINFONT_GetStringPixelWidth(wszDisplayText + pEditBox->nScrollStart, pEditBox->nScrollEnd - pEditBox->nScrollStart + 1);
-        if (nTextPixels >= nLoopCount) {
-          break;
-        }
-
-        pEditBox->nScrollEnd++;
-        nScrollStart = pEditBox->nScrollEnd;
-      }
-
-      pEditBox->nScrollEnd--;
-      return;
+    } else {
+      pEditBox->nScrollEnd = nTextLen - 1;
+      pEditBox->nScrollStart = 0;
     }
-
-    pEditBox->nScrollEnd = nTextLen - 1;
-    pEditBox->nScrollStart = 0;
-    return;
 }
 
 // Deletes the selected text: nDelStart = min(nSelAnchor +0x54, nSelCursor +0x58), nDelEnd = max;
@@ -1531,21 +1461,7 @@ BOOL __stdcall PushFlag0x8(D2ControlMsg * pControlMsg) {
     static void * gpLastClickedEditBoxControl; D2_STATIC_GUARD_BSS(gpLastClickedEditBoxControl, "D2Win::Src::D2WinEditBox::PushFlag0x8::gpLastClickedEditBoxControl");
     static unsigned int gdwLastEditBoxClickTick; D2_STATIC_GUARD_BSS(gdwLastEditBoxClickTick, "D2Win::Src::D2WinEditBox::PushFlag0x8::gdwLastEditBoxClickTick");
 
-    DWORD DVar1;
-    BOOL bOnPressResult;
-    int nClickHeight;
-    uint32_t nCursorPosSave;
-    int nClickWidthMax;
-    int nTextWidth;
-    BOOL bHitTest;
-    int32_t dwErrorLineOrTick;
-    OnPress pfnOnPress;
-    int nMouseY;
-    nMouseY = D2WinMain::gptMouse.y;
-    int nMouseX;
-    nMouseX = D2WinMain::gptMouse.x;
-    ::D2WinEditBox* pEditBox;
-    pEditBox = (::D2WinEditBox*)pControlMsg->pControl;
+    ::D2WinEditBox* pEditBox = (::D2WinEditBox*)pControlMsg->pControl;
     if (!pEditBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d0);
       exit(-1);
@@ -1554,115 +1470,66 @@ BOOL __stdcall PushFlag0x8(D2ControlMsg * pControlMsg) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d1);
       exit(-1);
     }
-
-    uint32_t nNewTextLen;
-    nNewTextLen = pEditBox->sControl.dwState;
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & nNewTextLen)) {
-      return 0;
-    }
-    if (!(Fog::BitBuffer::gadwBitMasks[0] & nNewTextLen)) {
+    if (!(pEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
       return 0;
     }
 
+    int nX = D2WinMain::gptMouse.x;
+    int nY = D2WinMain::gptMouse.y;
     D2WinMain::D2WINMAIN_SetFocusedControl((D2ControlStrc*)pEditBox);
-    int nInsetX;
-    nInsetX = pEditBox->nInsetX;
-    nMouseX -= pEditBox->sControl.dwPosX + nInsetX;
-    nClickHeight = pEditBox->sControl.dwSizeY - pEditBox->nInsetY;
-    nMouseY += nClickHeight - pEditBox->sControl.dwPosY;
-    nClickWidthMax = pEditBox->sControl.dwSizeX - nInsetX;
-    if (nMouseX < -nInsetX || nMouseX >= nClickWidthMax || nMouseY <= -pEditBox->nInsetY || nMouseY >= nClickHeight) {
-      bHitTest = false;
-    } else {
-      bHitTest = true;
-    }
+    nX -= pEditBox->sControl.dwPosX + pEditBox->nInsetX;
+    nY += pEditBox->sControl.dwSizeY - pEditBox->nInsetY - pEditBox->sControl.dwPosY;
+    const int nRight = pEditBox->sControl.dwSizeX - pEditBox->nInsetX;
+    const BOOL bInside = nX >= -pEditBox->nInsetX && nX < nRight && nY > -pEditBox->nInsetY && nY < pEditBox->sControl.dwSizeY - pEditBox->nInsetY;
 
-    DVar1 = GetTickCount();
-    if (bHitTest) {
-      uint16_t wShiftKeyState;
-      if (!pEditBox->bPendingPush) {
-        if ((void*)pEditBox == gpLastClickedEditBoxControl && DVar1 - gdwLastEditBoxClickTick < 300) {
-          D2WINEDITBOX_SelectAll(pEditBox);
-          goto record_click_and_notify;
+    const DWORD dwTick = GetTickCount();
+    if (bInside && !pEditBox->bPendingPush && (void*)pEditBox == gpLastClickedEditBoxControl && dwTick - gdwLastEditBoxClickTick < 300) {
+      D2WINEDITBOX_SelectAll(pEditBox);
+    } else {
+      if (pEditBox->bPendingPush || bInside) {
+        int nChars = 1;
+        D2WinFont::SetAndReturnLastFont(pEditBox->nFontId);
+        if (pEditBox->bPendingPush) {
+          if (nX < -pEditBox->nInsetX) {
+            pEditBox->nCursorIndex = max(pEditBox->nCursorIndex - 1, 0);
+            D2WINEDITBOX_UpdateCursorPosition(pEditBox);
+          } else if (nX >= nRight) {
+            const int nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText);
+            pEditBox->nCursorIndex = min(pEditBox->nCursorIndex + 1, nTextLen - 1);
+            D2WINEDITBOX_UpdateCursorPosition(pEditBox);
+          }
         }
 
-        goto place_cursor_or_arm_push;
-      }
+        while (nX > D2WinFont::D2WINFONT_GetStringPixelWidth(&pEditBox->wszText[pEditBox->nScrollStart], nChars)) {
+          if (nChars > D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&pEditBox->wszText[pEditBox->nScrollStart])) {
+            break;
+          }
+          ++nChars;
+        }
 
-      place_cursor_at_mouse:
-      nMouseY = 1;
-      D2WinFont::SetAndReturnLastFont(pEditBox->nFontId);
-      if (pEditBox->bPendingPush) {
-        if (nMouseX < -pEditBox->nInsetX) {
-          nNewTextLen = pEditBox->nCursorIndex - 1;
-          nNewTextLen = (int)nNewTextLen <= 0 ? 0 : nNewTextLen;
+        const int nOldCursor = pEditBox->nCursorIndex;
+        pEditBox->nCursorIndex = pEditBox->nScrollStart + nChars - 1;
+        if (!((uint32_t)GetKeyState(0x10) & 0x8000) && !pEditBox->bPendingPush) {  // VK_SHIFT
+          D2WINEDITBOX_ClearSelection(pEditBox);
         } else {
-          if (nMouseX < nClickWidthMax) {
-            goto find_char_under_mouse;
+          if (pEditBox->nSelAnchor == -1) {
+            pEditBox->nSelAnchor = nOldCursor;
           }
-
-          dwErrorLineOrTick = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText);
-          nCursorPosSave = pEditBox->nCursorIndex + 1;
-          nNewTextLen = dwErrorLineOrTick - 1U;
-          if ((int)nCursorPosSave < (int)(dwErrorLineOrTick - 1U)) {
-            nNewTextLen = nCursorPosSave;
-          }
+          pEditBox->nSelCursor = pEditBox->nCursorIndex;
         }
-
-        pEditBox->nCursorIndex = nNewTextLen;
-        D2WINEDITBOX_UpdateCursorPosition(pEditBox);
       }
 
-      find_char_under_mouse:
-      nTextWidth = D2WinFont::D2WINFONT_GetStringPixelWidth(pEditBox->wszText + pEditBox->nScrollStart, 1);
-      while (true) {
-        if (nMouseX <= nTextWidth) {
-          break;
-        }
-
-        dwErrorLineOrTick = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText + pEditBox->nScrollStart);
-        if (nMouseY > dwErrorLineOrTick) {
-          break;
-        }
-
-        nMouseY++;
-        nTextWidth = D2WinFont::D2WINFONT_GetStringPixelWidth(pEditBox->wszText + pEditBox->nScrollStart, nMouseY);
+      if (pControlMsg->uMsg == 0x201) {  // WM_LBUTTONDOWN
+        pEditBox->bPendingPush = 1;
       }
-
-      dwErrorLineOrTick = pEditBox->nCursorIndex;
-      /* int nVirtKey for GetKeyState */ pEditBox->nCursorIndex = pEditBox->nScrollStart - 1 + nMouseY;
-      wShiftKeyState = GetKeyState(0x10);
-      if (!(wShiftKeyState & 0x8000) && !pEditBox->bPendingPush) {
-        D2WINEDITBOX_ClearSelection(pEditBox);
-      } else {
-        if (pEditBox->nSelAnchor == -1) {
-          pEditBox->nSelAnchor = dwErrorLineOrTick;
-        }
-
-        pEditBox->nSelCursor = pEditBox->nCursorIndex;
-      }
-    } else {
-      place_cursor_or_arm_push:
-      if (pEditBox->bPendingPush || bHitTest) {
-        goto place_cursor_at_mouse;
-      }
-    }
-    if (pControlMsg->uMsg == 0x201) {
-      pEditBox->bPendingPush = 1;
-    }
-
-    record_click_and_notify:
-    pfnOnPress = pEditBox->sControl.fpOnPress;
-    if (!pfnOnPress) {
-      gpLastClickedEditBoxControl = pEditBox;
-      gdwLastEditBoxClickTick = DVar1;
-      return 0;
     }
 
     gpLastClickedEditBoxControl = pEditBox;
-    gdwLastEditBoxClickTick = DVar1;
-    bOnPressResult = (*pfnOnPress)(pControlMsg);
-    return bOnPressResult;
+    gdwLastEditBoxClickTick = dwTick;
+    if (pEditBox->sControl.fpOnPress) {
+      return pEditBox->sControl.fpOnPress(pControlMsg);
+    }
+    return 0;
 }
 
 // Sets the text of a D2Win edit box from a narrow string: widens szText into a zeroed 256-WCHAR buffer (STRING_CopyCharToWCharWithSetMaxSize) and passes it to D2WINEDITBOX_SetTextWide.
