@@ -7482,114 +7482,98 @@ int32_t __fastcall MONSTERAI_CommandWalkToUnitWithCombat(::SGAMEDATA * pGame, D2
 // Per-tick AI for the Druid Raven summon (pet). Requires an owner (GetOwnerUnit) and MonStats; missing either plans the next move and returns. Lazily initializes a remaining-attacks counter in pAiGeneral->dwArg0 from the Raven skill's Param4 (SkillLevel of MonStats->Skill1); when it reaches 0 the raven self-kills (SERVER_KillMonster). Pet-follow logic by distance to owner (teleport >0x32, run >0x1c using a Run/Velocity speed ratio). Within range it picks a target (MONSTERAI_FindBestTarget), and if able and the attack-cooldown (dwArg1) elapsed, fires an attack via CalledOnEndAiFunction1 (decrementing dwArg0, resetting cooldown) or walks to the target; otherwise does combat-walk toward the owner and partial-walks toward the average skill range. Difficulty-scaled ranges/cooldowns are read from MonStats->TreasureClass-relative shorts. __fastcall(pGame,pUnit,pAiParam).
 // 1.14d mac: 002ac8ba
 void __fastcall AITHINK_Fn1_Raven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nAttackChanceRoll;
-    int32_t bWalkResult;
-    uint32_t bWalkToggle;
-    BOOL bHasTarget;
-    int32_t nCollisionDist;
-    int32_t nDifficulty;
-    D2MonStatsTxt* pMonStats;
-    short int nAttackFrameDelay;
-    D2AiGeneralStrc* pAiGeneralWalk;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pUnit_00) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwner) {
       PlanNextAiMove(pGame, pUnit, 10);
       return;
     }
-    if (pMonStats = pAiParam->pMonStats , !pMonStats) {
+
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    if (!pMonStats) {
       PlanNextAiMove(pGame, pUnit, 10);
       return;
     }
+
     if (pAiGeneral->dwArg0 == -1) {
       pAiGeneral->dwArg0 = 3;
       if (pMonStats->aSkill[0] >= 0) {
-        bWalkResult = D2Common::Skills::GetSkillParam4((int)pMonStats->aSkill[0], D2Common::Skills::GetSkillLevel(pUnit_00, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit_00, (int)pMonStats->aSkill[0]), 1));
-        pAiGeneral->dwArg0 = bWalkResult;
+        int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pOwner, D2Common::Skills::SKILLS_GetSkillByEnum(pOwner, pMonStats->aSkill[0]), 1);
+        pAiGeneral->dwArg0 = D2Common::Skills::GetSkillParam4(pMonStats->aSkill[0], nSkillLevel);
       }
     } else if (!pAiGeneral->dwArg0) {
       UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, pUnit, 1);
       return;
     }
 
-    int32_t nDistToOwner = AI::GetDistance(pUnit, pUnit_00);
-    if (nDistToOwner > 0x32) {
-      AI_Pet_ExecuteMovementBehavior(pGame, pUnit_00, pUnit, 3, 0, 0, 0);
-      return;
-    }
-    if (pMonStats->Velocity <= 0 || (bWalkResult = pMonStats->Run * 100 / (int)pMonStats->Velocity - 100 , bWalkResult >= 100)) {
-      bWalkResult = 100;
-    }
-    if (nDistToOwner > 0x1c) {
-      AI_Pet_ExecuteMovementBehavior(pGame, pUnit_00, pUnit, 0, 0, bWalkResult, 0);
+    int32_t nDistToOwner = AI::GetDistance(pUnit, pOwner);
+    if (nDistToOwner > 50) {
+      AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 3, 0, 0, 0);
       return;
     }
 
-    D2UnitStrc* pTarget = MONSTERAI_FindBestTarget(pGame, pUnit_00, pAiParam->pMonsterAiGeneral, &nCollisionDist, &bHasTarget);
-    if (pTarget) {
-      nCollisionDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
+    int32_t nSpeedBonus;
+    if (pMonStats->Velocity <= 0) {
+      nSpeedBonus = 100;
+    } else {
+      nSpeedBonus = 100 * pMonStats->Run / pMonStats->Velocity - 100;
+      if (nSpeedBonus >= 100) {
+        nSpeedBonus = 100;
+      }
     }
 
-    int nDistToTarget = pAiParam->nDistanceToTarget;
-    int bEngaged = pAiParam->bEngagedInCombat;
-    D2UnitStrc* pCurrentTarget = pAiParam->pTarget;
-    int nAvgSkillRange = ((int)pMonStats->aip[1][pGame->nDifficulty] + (int)pMonStats->aip[0][pGame->nDifficulty]) / 2;
-    if (pCurrentTarget && pAiGeneral->dwArg1 < pGame->dwGameFrame) {
-      int nSkillLevel;
-      nDifficulty = (int32_t)pGame->nDifficulty;
-      nAttackChanceRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)nAttackChanceRoll < (int)pMonStats->aip[3][nDifficulty] && nDistToTarget < pMonStats->aip[4][nDifficulty]) {
-        if (bEngaged) {
-          AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pCurrentTarget);
-          nAttackFrameDelay = pMonStats->aip[2][pGame->nDifficulty];
-          nSkillLevel = pGame->dwGameFrame;
-          pAiGeneral->dwArg0--;
-          pAiGeneral->dwArg1 = nSkillLevel + nAttackFrameDelay * 10;
+    if (nDistToOwner > 28) {
+      AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, nSpeedBonus, 0);
+      return;
+    }
+
+    int32_t nTargetDist;
+    BOOL bHasTarget;
+    D2UnitStrc* pBestTarget = MONSTERAI_FindBestTarget(pGame, pOwner, pAiParam->pMonsterAiGeneral, &nTargetDist, &bHasTarget);
+    if (pBestTarget) {
+      nTargetDist = D2Common::Collision::GetCollisionDistance(pUnit, pBestTarget);
+    }
+
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
+    int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
+    int32_t nFollowDistance = (pMonStats->aip[1][pGame->nDifficulty] + pMonStats->aip[0][pGame->nDifficulty]) / 2;
+    if (pTarget && pAiGeneral->dwArg1 < pGame->dwGameFrame) {
+      int32_t nDifficulty = pGame->nDifficulty;
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[3][nDifficulty] && nDistanceToTarget < pMonStats->aip[4][nDifficulty]) {
+        if (bEngagedInCombat) {
+          AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+          pAiGeneral->dwArg1 = pGame->dwGameFrame + 10 * pMonStats->aip[2][pGame->nDifficulty];
+          --pAiGeneral->dwArg0;
           return;
         }
 
-        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pCurrentTarget, 0);
+        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
         return;
       }
     }
+
+    BOOL bWalkFailed;
     if (nDistToOwner > pMonStats->aip[0][pGame->nDifficulty]) {
-      pAiGeneralWalk = pAiParam->pMonsterAiGeneral;
+      bWalkFailed = !MONSTERAI_WalkPartialTowardTarget(pGame, pUnit, pAiParam->pMonsterAiGeneral, pOwner, nFollowDistance);
     } else if (nDistToOwner < pMonStats->aip[1][pGame->nDifficulty]) {
-      pAiGeneralWalk = pAiParam->pMonsterAiGeneral;
+      bWalkFailed = !MONSTERAI_WalkPartialTowardTarget(pGame, pUnit, pAiParam->pMonsterAiGeneral, pOwner, nFollowDistance);
     } else {
-      if (pAiGeneral->dwArg2) {
-        bWalkResult = 5;
-      } else {
-        bWalkResult = 6;
-      }
-
-      bWalkResult = MONSTERAI_CommandWalkToUnitWithCombat(pGame, pUnit, pUnit_00, 4, bWalkResult);
-      if (bWalkResult) {
+      if (pAiGeneral->dwArg2 ? MONSTERAI_CommandWalkToUnitWithCombat(pGame, pUnit, pOwner, 4, 5) : MONSTERAI_CommandWalkToUnitWithCombat(pGame, pUnit, pOwner, 4, 6)) {
         return;
       }
 
-      bWalkToggle = (uint32_t)!pAiGeneral->dwArg2;
-      pAiGeneral->dwArg2 = bWalkToggle;
-      if (bWalkToggle) {
-        bWalkResult = 5;
-      } else {
-        bWalkResult = 6;
-      }
-
-      bWalkResult = MONSTERAI_CommandWalkToUnitWithCombat(pGame, pUnit, pUnit_00, 4, bWalkResult);
-      if (bWalkResult) {
+      pAiGeneral->dwArg2 = pAiGeneral->dwArg2 == 0;
+      if (pAiGeneral->dwArg2 ? MONSTERAI_CommandWalkToUnitWithCombat(pGame, pUnit, pOwner, 4, 5) : MONSTERAI_CommandWalkToUnitWithCombat(pGame, pUnit, pOwner, 4, 6)) {
         return;
       }
 
-      pAiGeneralWalk = pAiParam->pMonsterAiGeneral;
+      bWalkFailed = !MONSTERAI_WalkPartialTowardTarget(pGame, pUnit, pAiParam->pMonsterAiGeneral, pOwner, nFollowDistance);
     }
 
-    bWalkResult = MONSTERAI_WalkPartialTowardTarget(pGame, pUnit, pAiGeneralWalk, pUnit_00, nAvgSkillRange);
-    if (bWalkResult) {
-      return;
+    if (bWalkFailed) {
+      AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 1, 0, 0, 0);
     }
-
-    AI_Pet_ExecuteMovementBehavior(pGame, pUnit_00, pUnit, 1, 0, 0, 0);
 }
 
 // Per-tick AI think handler for a ranged hireling/pet (e.g. Rogue Scout mercenary). Resolves the owner unit; if none, optionally casts the configured owner-buff skill at the owner's position and restarts AI think, else plans next move. Caches owner GUID. In town it just follows the owner (AI_Pet_EvaluateMovementPriority). In combat it finds a target in range (MONSTERAI_FindTargetInRange / FindBestTarget), validates line-of-sight (TestIfMonsterCanHitTarget), computes a velocity percentage from MonStats speed columns and the owner-distance. If too far from owner it buffs the owner; otherwise it executes pet movement/follow behavior keyed on owner anim-mode, then either approaches/melees the target, casts a skill at a distance offset, or wanders. Operates on a D2AiGeneralStrc table passed as ppAiGeneralTable; many per-difficulty params indexed by pGame->nDifficulty.
