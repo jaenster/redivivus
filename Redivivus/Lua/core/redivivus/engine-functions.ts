@@ -11419,7 +11419,7 @@ export interface NS_D2Game_Quests_QUESTS_A4Q3<T extends Tier> {
     readonly "Q28_Callback13_PlayerStartedGame": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Q28_Callback_14_CheckIfGotHammer": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Q28_DecrementHellforgeWeaponCount": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
-    readonly "Q28_EmptyCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nSoulstoneCount: number) => void>;
+    readonly "Q28_EmptyCallback": EngineFunction<(this: void) => void>;
     readonly "Q28_InitData": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined) => void>;
     readonly "Q28_PartyMember_SetCannotComplete": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArg: P<T, "void"> | undefined) => number>;
     readonly "Q28_PlayerCompleteForgeInAct4": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArg: P<T, "void"> | undefined) => void>;
