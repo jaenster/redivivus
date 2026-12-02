@@ -284,7 +284,7 @@ static void SFILE_InitializeHashSource(uint32_t nSeed) {
 
 // @blizzard ReadFileChecked (SFILE.CPP)
 // 1.14d mac: 00014c64
-static int __stdcall SFILE_ReadFileChecked(int32_t nFileOffset, int32_t * pnFilePos, void * pOutputBuf, uint32_t nBytesToRead, char * pszFileName, LPDWORD pdwBytesRead, HANDLE hFile) {
+static int __stdcall SFILE_ReadFileChecked(int32_t nFileOffset, int32_t * pnFilePos, HANDLE hFile, void * pOutputBuf, uint32_t nBytesToRead, LPDWORD pdwBytesRead, char * pszFileName) {
     int nRetryCount = 0;
     while (true) {
       if (nFileOffset != -1) {
@@ -324,7 +324,7 @@ static int __stdcall SFILE_ReadFileChecked(int32_t nFileOffset, int32_t * pnFile
 // 1.14d mac: 00014ffd
 static int __stdcall SFILE_SyncReadFile(void * pOutputBuf, uint32_t nBytesToRead, uint32_t * pnBytesRead, int32_t nFileOffset, D2MPQFileStrc * pFileHandle) {
     DWORD nBytesRead = 0;
-    SFILE_ReadFileChecked(nFileOffset, (int32_t*)&pOutputBuf, pOutputBuf, nBytesToRead, pFileHandle->szFileName, &nBytesRead, pFileHandle->hFile);
+    SFILE_ReadFileChecked(nFileOffset, (int32_t*)&pOutputBuf, pFileHandle->hFile, pOutputBuf, nBytesToRead, &nBytesRead, pFileHandle->szFileName);
     if (pnBytesRead) {
       *pnBytesRead = nBytesRead;
     }
@@ -1642,7 +1642,7 @@ uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t 
     }
     if ((pMPQFile->pBlockEntry->dwFlags & 0xff00) && !pMPQFile->bSectorsLoaded) {
       DWORD nTableRead = 0;
-      if (!SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pMPQFile->pSectorTable, pMPQFile->nSectorCount * 4 + 4, pMPQFile->pArchive->szArchivePath, &nTableRead, pMPQFile->pArchive->hFile)) {
+      if (!SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pMPQFile->pArchive->hFile, pMPQFile->pSectorTable, pMPQFile->nSectorCount * 4 + 4, &nTableRead, pMPQFile->pArchive->szArchivePath)) {
         return 0;
       }
       if (pMPQFile->pBlockEntry->dwFlags & 0x10000) {
@@ -1667,7 +1667,7 @@ uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t 
       pPacked = (uint8_t*)SMem::SMemAlloc(nPackedSize + 4, ".\\SOURCE\\SFILE.CPP", 0x382, 0);
     }
     DWORD nBytesRead = 0;
-    SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos + nPackedOffset, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pPacked, nPackedSize, pMPQFile->pArchive->szArchivePath, &nBytesRead, pMPQFile->pArchive->hFile);
+    SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos + nPackedOffset, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pMPQFile->pArchive->hFile, pPacked, nPackedSize, &nBytesRead, pMPQFile->pArchive->szArchivePath);
 
     uint32_t nResult = nReadLen;
     if (nBytesRead < nPackedSize) {
@@ -5194,11 +5194,11 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     ppArchive->pSectorBuffer = SMem::SMemAlloc(ppArchive->nSectorSize, ".\\SOURCE\\SFILE.CPP", 0x110b, 0);
     ppArchive->pHashTable = (D2MPQHashEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1114, 0);
     DWORD nBytesRead;
-    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ppArchive->szArchivePath, &nBytesRead, ppArchive->hFile);
+    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), &nBytesRead, ppArchive->szArchivePath);
     uint32_t nKey = SFILE_Hash(3, "(hash table)");
     SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), nKey);
     ppArchive->pBlockTable = (D2MPQBlockEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwBlockTableSize * sizeof(D2MPQBlockEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1133, 0);
-    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, ppArchive->szArchivePath, &nBytesRead, ppArchive->hFile);
+    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, &nBytesRead, ppArchive->szArchivePath);
     nKey = SFILE_Hash(3, "(block table)");
     SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, nKey);
     vc8_thiscall(SFILE_ShiftSectorTable)(ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);

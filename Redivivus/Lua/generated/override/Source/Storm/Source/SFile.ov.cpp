@@ -242,7 +242,7 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_DecompressLzw", ::Storm::Source::SFile:
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_Decrypt", ::Storm::Source::SFile::d2lua_ov_14194, "vpnn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_Hash", ::Storm::Source::SFile::d2lua_ov_14195, "nnp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_InitializeHashSource", ::Storm::Source::SFile::d2lua_ov_14196, "vn");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_ReadFileChecked", ::Storm::Source::SFile::d2lua_ov_14197, "nnppnppp");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_ReadFileChecked", ::Storm::Source::SFile::d2lua_ov_14197, "nnpppnpp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SyncReadFile", ::Storm::Source::SFile::d2lua_ov_14198, "npnpnp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetBlockTableEntry", ::Storm::Source::SFile::d2lua_ov_14199, "ppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SearchHashTable", ::Storm::Source::SFile::d2lua_ov_14200, "npnnp");
@@ -471,7 +471,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14194, "Storm.Source.SFile.SFILE_Decrypt", ::Storm::Source::SFile::d2lua_ov_14194, 6, "vpnn", "uint32_t"),
     D2LUA_OV(14195, "Storm.Source.SFile.SFILE_Hash", ::Storm::Source::SFile::d2lua_ov_14195, 6, "nnp", "char"),
     D2LUA_OV(14196, "Storm.Source.SFile.SFILE_InitializeHashSource", ::Storm::Source::SFile::d2lua_ov_14196, 6, "vn", ""),
-    D2LUA_OV(14197, "Storm.Source.SFile.SFILE_ReadFileChecked", ::Storm::Source::SFile::d2lua_ov_14197, 6, "nnppnppp", "int32_t|void|char|LPDWORD|HANDLE"),
+    D2LUA_OV(14197, "Storm.Source.SFile.SFILE_ReadFileChecked", ::Storm::Source::SFile::d2lua_ov_14197, 6, "nnpppnpp", "int32_t|HANDLE|void|LPDWORD|char"),
     D2LUA_OV(14198, "Storm.Source.SFile.SFILE_SyncReadFile", ::Storm::Source::SFile::d2lua_ov_14198, 6, "npnpnp", "void|uint32_t|D2MPQFileStrc"),
     D2LUA_OV(14199, "Storm.Source.SFile.SFILE_GetBlockTableEntry", ::Storm::Source::SFile::d2lua_ov_14199, 6, "ppn", "D2MPQBlockEntryStrc|D2ArchiveStrc"),
     D2LUA_OV(14200, "Storm.Source.SFile.SFILE_SearchHashTable", ::Storm::Source::SFile::d2lua_ov_14200, 6, "npnnp", "D2ArchiveStrc|char"),
