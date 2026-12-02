@@ -4145,7 +4145,6 @@ static void __stdcall MISSILE_CreateCircularRing(D2UnitStrc * pUnit, int32_t nTa
 // Spawns a burst of N sub-missiles (skill missile 0x15d) scattered within +-10 around the source missile's position, where N is read as the missile's TargetX. Re-seeds the missile RNG (low=TargetY, high=0x29a) for deterministic scatter; each sub-missile offset is derived from the seed via mod-20 (-10..+9). Skips spawning when the offset lands exactly on the origin. Successfully created sub-missiles get SKILLSMON_SetMissilePathLinear applied. Sub-missiles inherit owner, skill id and skill level. Returns 1.
 // 1.14d mac: 00114acf
 int32_t __fastcall MISSILE_CltHitFn37_RadamentHandOfGod(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2SeedStrc DVar1;
     D2UnitStrc* pUnit_00;
     D2SkillArgStrc sSkillArg;
     int32_t nPosY;
@@ -4156,11 +4155,9 @@ int32_t __fastcall MISSILE_CltHitFn37_RadamentHandOfGod(D2UnitStrc * pUnit, D2Un
     }
 
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    int32_t nTargetY = D2Common::Units::Missile::GetTargetY(pUnit);
-    D2Common::Seed::InitSeed_Param_666(pSeed, nTargetY);
-    int32_t nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
+    D2Common::Seed::InitSeed_Param_666(pSeed, D2Common::Units::Missile::GetTargetY(pUnit));
+    int32_t nMissileCount = D2Common::Units::Missile::GetTargetX(pUnit);
     eD2UnitType eUnitType = pUnit->eUnitType;
-    int32_t nMissileCount = nTargetX;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -4186,30 +4183,26 @@ int32_t __fastcall MISSILE_CltHitFn37_RadamentHandOfGod(D2UnitStrc * pUnit, D2Un
     sSkillArg.nMissileTxtNo = MISSILE_Radamentholybolt;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    int nIndex = 0;
-    if (nTargetX <= 0) {
-      return 1;
-    }
-
-    do {
+    for (int nIndex = 0; nIndex < nMissileCount; nIndex++) {
       int nSeedOffset;
-      uSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
+      uSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pSeed->nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(uSeedProduct >> 32);
+      pSeed->nSeedLow = (uint32_t)uSeedProduct;
       nSeedOffset = (int)((uint32_t)uSeedProduct % 0x14) - 10 + nPosX;
-      DVar1 = D2_SEED_NEXT_VAL(uSeedProduct);
-      *pSeed = DVar1;
-      sSkillArg.nUnitY = DVar1.nSeedLow % 0x14 - 10 + nPosY;
+      uSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pSeed->nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(uSeedProduct >> 32);
+      pSeed->nSeedLow = (uint32_t)uSeedProduct;
+      sSkillArg.nUnitX = nSeedOffset;
+      sSkillArg.nUnitY = (uint32_t)uSeedProduct % 0x14 - 10 + nPosY;
       if (nSeedOffset == nPosX && sSkillArg.nUnitY == nPosY) {
         nIndex--;
       } else {
-        sSkillArg.nUnitX = nSeedOffset;
         pUnit_00 = Missile::MakeMissile(&sSkillArg);
         if (pUnit_00) {
           SKILLS::SkillsMon::SKILLSMON_SetMissilePathLinear(pUnit_00, nSeedOffset);
         }
       }
-
-      nIndex++;
-    } while (nIndex < nMissileCount);
+    }
 
     return 1;
 }

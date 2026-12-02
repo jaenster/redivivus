@@ -522,24 +522,13 @@ template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCrit
 
 // Walk the chunk list and free all CelList object chunks
 template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Clear() {
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
-    TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pObject;
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* nNext;
-    while (true) {
-      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1;
-      pObject = (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)this->m_terminator.m_next;
-      if ((intptr_t)pObject <= 0) {
-        break;
-      }
-
-      nNext = pObject->m_link.m_prevlink;
-      pTVar1 = &pObject->m_link;
-      if (nNext) {
-        pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
-        *pBackLink = nNext;
-        pTVar1->m_prevlink->m_next = pTVar1->m_next;
-        pTVar1->m_prevlink = 0;
-        pTVar1->m_next = 0;
+    while (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pObject = (intptr_t)this->m_terminator.m_next > 0 ? (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)this->m_terminator.m_next : nullptr) {
+      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = &pObject->m_link;
+      if (pLink->m_prevlink) {
+        *(TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1) = pLink->m_prevlink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = nullptr;
+        pLink->m_next = 0;
       }
 
       ((TSGrowableArray<::CELLIST>*)pObject)->Destructor();
