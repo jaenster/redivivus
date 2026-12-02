@@ -4,7 +4,7 @@
 [![redivivus.app](https://img.shields.io/badge/redivivus.app-site-8f2b2b)](https://redivivus.app)
 
 [![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-92.8%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
-[![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-82.38%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
+[![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-82.16%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
 [![Data bytes identical](https://img.shields.io/badge/data%20bytes%20identical-99.17%25-6a1b9a?style=for-the-badge)](BYTE-MATCHING.md)
 
 Diablo II: Lord of Destruction 1.14d, reverse-engineered into C++ that builds and runs.
