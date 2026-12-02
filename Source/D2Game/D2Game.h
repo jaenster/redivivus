@@ -1239,7 +1239,7 @@ struct D2PetListStrc {
 #ifndef D2_DEFINED_D2PetStrc
 #define D2_DEFINED_D2PetStrc
 struct D2PetStrc {
-    /* 0x00 */ uint8_t nFlags;
+    /* 0x00 */ uint32_t nFlags; // bit 0: the pet is dead and waits to be revived
     /* 0x04 */ int nPetGUID;
     /* 0x08 */ D2PetDataStrc pPetData;
     /* 0x14 */ struct D2PetStrc * pNext;

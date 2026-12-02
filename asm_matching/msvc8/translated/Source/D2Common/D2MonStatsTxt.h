@@ -92,7 +92,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonStatsTxt {
     /* 0x02E */ char Rarity;
     /* 0x02F */ uint8_t MinGrp;
     /* 0x030 */ char MaxGrp;
-    /* 0x031 */ char sparsePopulate;
+    /* 0x031 */ uint8_t sparsePopulate;
     /* 0x032 */ short Velocity;
     /* 0x034 */ short Run;
     /* 0x036 */ short wWalkAnimSpeed;

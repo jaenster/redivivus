@@ -156,6 +156,7 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Skills/SkillsServer.inline.h"
 #include "Source/D2Game/Skills/SkillAma.h"
 #include "Source/D2Game/Skills/SkillBar.h"
 #include "Source/D2Game/Skills/SkillItem.h"
@@ -1267,17 +1268,7 @@ void __fastcall SKILLS_FreeUnitFindData(::SGAMEDATA * nGame, D2UnitFindDataStrc 
 
 // 1.14d mac: 0026962f
 BOOL __fastcall SKILLS_SetSrvDoFuncAndAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused) {
-    if (pUnit) {
-      pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-    }
-
-    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (!pTarget) {
-      return 0;
-    }
-
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
-    return 1;
+    return SKILLS_SetSrvDoFuncAndAttackTargetInline(pGame, pUnit);
 }
 
 // Decrements the quantity of a bow/throwable ammo item by 1 (floor 0), updates UNITSTAT_quantity, calls RefreshQuantity to update world state, and sends a 0x3E UpdateItemStats packet for stat 0x46 (quantity) to the owning player's client. Also resets UNITSTAT_durability to max if it differs, sending a second 0x3E for stat 0x48. Calls PLRMODES_CheckWeaponQuantityAndDurability to handle empty-quiver logic. Returns previous quantity (>=1) or 0 if already empty.
@@ -3600,102 +3591,77 @@ BOOL __fastcall Skills_SrvDoFunc_001_ShootArrow(::SGAMEDATA * pGame, D2UnitStrc 
 // Server-side skill DoFunc 2: applies on-hit aura/overlay/state effects when an attacker lands a hit. From the skill's SkillsTxt row it (a) sets srvoverlay on the target if the combat-queue entry flags a hit, (b) applies auratargetstate to the target as a timed (auralencalc-duration) stat list with an expire event, and (c) ensures the attacker's own aurastate stat list exists. Aura stats are filled via D2SetAurastatsFromSkills. Marks the attacker with UNITFLAG_SKSRVDOFUNC and processes the combat queue against the current target. Returns BOOL success (0 on missing skill row / target / alloc failure). __fastcall.
 // 1.14d mac: 0026ada8
 BOOL __fastcall Skills_SrvDoFunc_002_GenericMeleeHit(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2DamageStrc* pCombatEntry;
-    D2UnitStrc* pUnit;
-    int32_t nAuraDuration;
-    D2StatListExStrc* pTargetStatList;
-    D2StatListExStrc* pAttackerStatList;
-    eD2UnitType eAttackerType;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
-    if (pSkillsTxt->srvoverlay > 0 && (int)pSkillsTxt->srvoverlay <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
-      pUnit = UNIT::SUnit::GetTargetEx(pGame, pAttacker);
-      if (!pUnit) {
+
+    D2UnitStrc* pTarget;
+    if (pSkillsTxt->srvoverlay > 0 && pSkillsTxt->srvoverlay <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
+      pTarget = UNIT::SUnit::GetTargetEx(pGame, pAttacker);
+      if (!pTarget) {
         return 0;
       }
 
-      pCombatEntry = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pAttacker, pUnit);
+      D2DamageStrc* pCombatEntry = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pAttacker, pTarget);
       if (!pCombatEntry) {
         return 1;
       }
+
       if (pCombatEntry->wResultFlags & 1) {
-        D2Common::Units::SetOverlay(pUnit, (int)pSkillsTxt->srvoverlay, 0);
+        D2Common::Units::SetOverlay(pTarget, pSkillsTxt->srvoverlay, 0);
       }
     }
-    if (pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      int dwAuraExpiryFrame;
-      pUnit = UNIT::SUnit::GetTargetEx(pGame, pAttacker);
-      if (!pUnit) {
+
+    if (pSkillsTxt->auratargetstate >= 0 && pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      pTarget = UNIT::SUnit::GetTargetEx(pGame, pAttacker);
+      if (!pTarget) {
         return 0;
       }
 
-      pCombatEntry = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pAttacker, pUnit);
+      D2DamageStrc* pCombatEntry = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pAttacker, pTarget);
       if (!pCombatEntry) {
         return 1;
       }
-      if (pCombatEntry->wResultFlags & 1) {
-        nAuraDuration = D2Common::Skills::D2GetSkillCalc(pAttacker, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
-        dwAuraExpiryFrame = 1;
-        if (nAuraDuration >= 1) {
-          dwAuraExpiryFrame = nAuraDuration;
-        }
 
-        dwAuraExpiryFrame = pGame->dwGameFrame + dwAuraExpiryFrame;
-        pTargetStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->auratargetstate);
-        if (!pTargetStatList) {
-          pTargetStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, dwAuraExpiryFrame, pUnit->eUnitType, pUnit->nUnitGUID);
-          if (!pTargetStatList) {
+      if (pCombatEntry->wResultFlags & 1) {
+        int nAuraLength = D2Common::Skills::D2GetSkillCalc(pAttacker, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
+        int nExpireFrame = pGame->dwGameFrame + (nAuraLength < 1 ? 1 : nAuraLength);
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, pSkillsTxt->auratargetstate);
+        if (!pStatList) {
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
+          if (!pStatList) {
             return 1;
           }
         }
 
-        GAME::Event::SetEvent(pGame, pUnit, 0xc, dwAuraExpiryFrame, 0, 0);
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillsTxt->auratargetstate, 1);
-        D2Common::Stats::StatsEx::SetState(pTargetStatList, (int)pSkillsTxt->auratargetstate);
-        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pTargetStatList, 1);
-        D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pTargetStatList, DefaultExpireFunction);
-        SkillDruid::D2SetAurastatsFromSkills(pUnit, pTargetStatList, pSkillsTxt, eSkill, nSkillLvl);
+        GAME::Event::SetEvent(pGame, pTarget, 0xc, nExpireFrame, 0, 0);
+        D2Common::DATATBLS::ItemStats::SetState(pTarget, pSkillsTxt->auratargetstate, 1);
+        D2Common::Stats::StatsEx::SetState(pStatList, pSkillsTxt->auratargetstate);
+        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pStatList, 1);
+        D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, DefaultExpireFunction);
+        SkillDruid::D2SetAurastatsFromSkills(pTarget, pStatList, pSkillsTxt, eSkill, nSkillLvl);
       }
     }
 
-    short int nAuraState = pSkillsTxt->aurastate;
-    if (nAuraState > 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      pAttackerStatList = D2Common::Stats::StatsEx::GetStatsByState(pAttacker, (int)nAuraState);
-      if (!pAttackerStatList) {
-        if (!pAttacker) {
-          nAuraDuration = -1;
-          eAttackerType = UNIT_COUNT;
-        } else {
-          nAuraDuration = pAttacker->nUnitGUID;
-          eAttackerType = pAttacker->eUnitType;
-        }
-
-        pAttackerStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, eAttackerType, nAuraDuration);
-        if (!pAttackerStatList) {
+    if (pSkillsTxt->aurastate > 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pAttacker, pSkillsTxt->aurastate);
+      if (!pStatList) {
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, GetTypeInline(pAttacker), GetGUIDInline(pAttacker));
+        if (!pStatList) {
           return 1;
         }
 
-        D2Common::Stats::StatsEx::SetState(pAttackerStatList, (int)pSkillsTxt->aurastate);
-        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pAttacker, pAttackerStatList, 1);
-        D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pAttackerStatList, DefaultExpireFunction);
+        D2Common::Stats::StatsEx::SetState(pStatList, pSkillsTxt->aurastate);
+        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pAttacker, pStatList, 1);
+        D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, DefaultExpireFunction);
       }
 
-      D2Common::DATATBLS::ItemStats::SetState(pAttacker, (int)pSkillsTxt->aurastate, 1);
-      SkillDruid::D2SetAurastatsFromSkills(pAttacker, pAttackerStatList, pSkillsTxt, eSkill, nSkillLvl);
-    }
-    if (pAttacker) {
-      pAttacker->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+      D2Common::DATATBLS::ItemStats::SetState(pAttacker, pSkillsTxt->aurastate, 1);
+      SkillDruid::D2SetAurastatsFromSkills(pAttacker, pStatList, pSkillsTxt, eSkill, nSkillLvl);
     }
 
-    pUnit = UNIT::SUnit::GetTargetEx(pGame, pAttacker);
-    if (!pUnit) {
-      return 0;
-    }
-
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pAttacker, pUnit, 0);
-    return 1;
+    return SKILLS_SetSrvDoFuncAndAttackTargetInline(pGame, pAttacker);
 }
 
 // Server skill-do-func for throwing a weapon from the left hand (skill 3). Queries the equipped weapon info to determine which arm slot is active, verifies the item is throwable (via ITEM_GetTxtItemTypes_throwable or UNITSTAT_item_throwable stat). Sets UNITFLAG_SKSRVDOFUNC, reads the item's missile type, and spawns the throw missile via CreatingAMissile (normal throwable) or SKILLS_CreateMissileFromUnit (missile potion). Applies skill to-hit/damage modifiers via SKILLS_ApplySkillToHitAndDamage.

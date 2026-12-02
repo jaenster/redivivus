@@ -34,6 +34,14 @@ union CreateItemIronGolemItem_Slotm10 {
 };
 
 #endif // D2_MODULE_D2Game
+// The record after a save file's corpse count: an unused word (never initialised by the writer),
+// then the corpse's position.
+struct D2SaveCorpseStrc {
+    /* 0x00 */ uint32_t dwUnused;
+    /* 0x04 */ int32_t nPosX;
+    /* 0x08 */ int32_t nPosY;
+};
+
 namespace D2Game::PLAYER::PlayerSave2 {
 
 // Function declarations

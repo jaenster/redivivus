@@ -57,7 +57,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillingPets", ::D2Game::PLAYER::PlayerP
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetUpdateCallback", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9392, "vpwp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_UpdatePetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9393, "vwnnp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetOwnersPetType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9394, "nwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9395, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9395, "npww");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPlayersPetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9396, "pwn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_FreeAllPetsInList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9397, "vpp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_TeleportToRoom", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9398, "vwpnnp");
@@ -99,7 +99,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9392, "D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetUpdateCallback", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9392, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PetArgStrc"),
     D2LUA_OV(9393, "D2Game.PLAYER.PlayerPets.PETS_UpdatePetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9393, 2, "vwnnp", "D2UnitStrc|D2PetDataStrc"),
     D2LUA_OV(9394, "D2Game.PLAYER.PlayerPets.GetOwnersPetType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9394, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(9395, "D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9395, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9395, "D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9395, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(9396, "D2Game.PLAYER.PlayerPets.GetPlayersPetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9396, 2, "pwn", "D2PetDataStrc|D2UnitStrc"),
     D2LUA_OV(9397, "D2Game.PLAYER.PlayerPets.PLAYERPETS_FreeAllPetsInList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9397, 2, "vpp", "D2PetListStrc|SGAMEDATA"),
     D2LUA_OV(9398, "D2Game.PLAYER.PlayerPets.PETS_TeleportToRoom", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9398, 2, "vwpnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),

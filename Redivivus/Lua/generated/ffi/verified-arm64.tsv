@@ -1272,6 +1272,7 @@ C	D2SUnitMsgArgsUnion	0	union
 C	D2SUnitMsgStrc	0	struct
 C	D2SUnitProxyStrc_Line0x85	0	struct
 C	D2SUnitStairs	0	struct
+C	D2SaveCorpseStrc	0	struct
 C	D2SaveFileBufferStrc	0	struct
 C	D2SaveFileHeaderStrc	0	struct
 C	D2SaveFileNpcStrc	0	struct
@@ -2401,7 +2402,7 @@ V	D2MonStatAnimEntryStrc	7a000dcad8978c30	ok
 V	D2MonStats2Txt	366015a8dc882427	ok
 V	D2MonStatsExTxtSlot	9257c6c2ca07bfd5	ok
 V	D2MonStatsInitStrc	b414e5cfb16718c9	ok
-V	D2MonStatsTxt	65cda7999c48d4f1	ok
+V	D2MonStatsTxt	7d49abe1c4a75e8b	ok
 V	D2MonStatsTxtTC	0773907f1d50901c	ok
 V	D2MonTypeTxt	e0377f82bcf39f77	ok
 V	D2MonUModTxt	aa2a1e4be598a398	ok
@@ -2502,7 +2503,7 @@ V	D2PetArgStrc	6ffa3f0e7be592a1	ok
 V	D2PetArguments	7b722d7e515f9667	ok
 V	D2PetDataStrc	96cfe154c06e6990	ok
 V	D2PetListStrc	5ed1720463f2fd1f	ok
-V	D2PetStrc	bacdf03a9cabf13a	ok
+V	D2PetStrc	eccc96cdd4d60220	ok
 V	D2PetTypeTxt	0e803f55d0b04c80	ok
 V	D2PickableStrc	14a77b0e9b679e60	ok
 V	D2PlayerBasicsData	05d37043e7b1376d	ok
@@ -2649,6 +2650,7 @@ V	D2SUnitMsgArgsUnion	be617519efe15581	ok
 V	D2SUnitMsgStrc	0c60fcfd49707d33	ok
 V	D2SUnitProxyStrc_Line0x85	4e40ff66afec56a3	ok
 V	D2SUnitStairs	8114a3361abb3eac	ok
+V	D2SaveCorpseStrc	c33399749a849a57	ok
 V	D2SaveFileBufferStrc	44b85af8a4b103cd	ok
 V	D2SaveFileHeaderStrc	d19dc236b384a191	ok
 V	D2SaveFileNpcStrc	019a962d883dc3a5	ok

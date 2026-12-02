@@ -2837,74 +2837,53 @@ uint32_t __fastcall DAMAGE_CheckBlockAndEvasion(::SGAMEDATA * pGame, D2UnitStrc 
 
 // Applies missile hit damage to all units within nRadius of (nCenterX,nCenterY) that pass targeting checks. Builds a UnitFind result set (flags nUnitFlags, default 0x583), skips the owner and owner-owner unless bHitOwner/bHitOwnerOwner are set, requires line-of-sight (COLLISION_LOS), optionally filters through pfnProc callback, then calls MISSMODE_ApplyMissileHitDamage for each hit. Returns 1 if any unit was hit, 0 otherwise.
 // 1.14d mac: 00280611
-void __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnProc, int32_t nUnitFlags) {
-    BOOL bBadCodePtr;
-    int nCopyIdx;
-    D2DamageStrc* pDmgSrc;
-    D2DamageStrc* pDmgDst;
-    D2DamageStrc sDamage;
-    D2UnitFindArgStrc sUnitFindArg;
-    D2UnitFindDataStrc sUnitFindData;
-    int32_t nProcResult;
-    D2UnitStrc* pTargetUnit;
-    int32_t bAnyHit = 0;
-    D2UnitStrc* pMissileUnit = pUnit;
-    ::SGAMEDATA* pGameLocal = pGame;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    D2RoomStrc* pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCenterX, nCenterY);
+BOOL __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnProc, int32_t nUnitFlags) {
+    BOOL bAnyHit = FALSE;
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCenterX, nCenterY);
     if (!nUnitFlags) {
       nUnitFlags = 0x583;
     }
 
+    D2UnitFindArgStrc sUnitFindArg;
     memset(&sUnitFindArg, 0, sizeof(sUnitFindArg));
     sUnitFindArg.nFlags = nUnitFlags;
     sUnitFindArg.nDistance = nRadius;
     sUnitFindArg.nY = nCenterY;
     sUnitFindArg.nX = nCenterX;
-    D2Common::Units::UnitFinds::InitializeUnitFindData(pGame->pMemoryPool, &sUnitFindData, pBestRoom, nCenterX, nCenterY, nRadius, nullptr, &sUnitFindArg);
+    D2UnitFindDataStrc sUnitFindData;
+    D2Common::Units::UnitFinds::InitializeUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nCenterX, nCenterY, nRadius, nullptr, &sUnitFindArg);
     D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&sUnitFindData);
     D2UnitStrc* pOwner = SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pOwner) {
-      D2UnitStrc* pOwnerOwner = SUnit::GetOwnerUnit(pGame, pOwner);
-      int nUnitIdx = 0;
-      if (sUnitFindData.nCountedUnits > 0) {
-        uint32_t bCanAttack;
-        for (; nUnitIdx < sUnitFindData.nCountedUnits; nUnitIdx++) {
-          pTargetUnit = sUnitFindData.pUnitsArray->aFoundUnitsList[nUnitIdx];
-          if ((pOwnerOwner != pTargetUnit || bHitOwnerOwner) && (pOwner != pTargetUnit || bHitOwner)) {
-            bCanAttack = SUnit::UNITS_CheckIfCanAttackTarget(pGameLocal, pOwner, pTargetUnit);
-            if (bCanAttack) {
-              bCanAttack = D2Common::Skills::SKILLS_HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.pUnitsArray->aFoundUnitsList[nUnitIdx], 0x805);
-              if (bCanAttack) {
-                pDmgSrc = pDamage;
-                sDamage = *pDmgSrc;
-                if (pfnProc) {
-                  /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pfnProc);
-                  if (bBadCodePtr) {
-                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda6);
-                    exit(-1);
-                  }
+    D2UnitStrc* pOwnerOwner = pOwner ? SUnit::GetOwnerUnit(pGame, pOwner) : nullptr;
+    if (!pOwner) {
+      D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
+      return FALSE;
+    }
 
-                  nProcResult = (*pfnProc)(pGameLocal, pMissileUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[nUnitIdx]);
-                  if (!nProcResult) {
-                    continue;
-                  }
-                }
-
-                MISSILES::MissilesMode::MISSMODE_ApplyMissileHitDamage(pGameLocal, pMissileUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[nUnitIdx], &sDamage);
-                bAnyHit = 1;
-              }
-            }
+    for (int i = 0; i < sUnitFindData.nCountedUnits; i++) {
+      if ((pOwnerOwner != sUnitFindData.pUnitsArray->aFoundUnitsList[i] || bHitOwnerOwner) && (pOwner != sUnitFindData.pUnitsArray->aFoundUnitsList[i] || bHitOwner)
+          && SUnit::UNITS_CheckIfCanAttackTarget(pGame, pOwner, sUnitFindData.pUnitsArray->aFoundUnitsList[i])
+          && D2Common::Skills::SKILLS_HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 0x805)) {
+        D2DamageStrc sDamage = *pDamage;
+        if (pfnProc) {
+          if (IsBadCodePtr((FARPROC)pfnProc)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda6);
+            exit(-1);
           }
+
+          if (pfnProc(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i])) {
+            MISSILES::MissilesMode::MISSMODE_ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
+            bAnyHit = TRUE;
+          }
+        } else {
+          MISSILES::MissilesMode::MISSMODE_ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
+          bAnyHit = TRUE;
         }
       }
-
-      D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
-      return;
     }
 
     D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
-    return;
+    return bAnyHit;
 }
 
 // 1.14d mac: 00280921

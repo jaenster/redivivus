@@ -26061,6 +26061,12 @@ export interface D2SUnitStairs {
     pRoom: Pointer<"D2RoomStrc">;
     pGame: Pointer<"SGAMEDATA">;
 }
+/** struct D2SaveCorpseStrc (Source/D2Game/Player/PlayerSave2.h). */
+export interface D2SaveCorpseStrc {
+    dwUnused: number;
+    nPosX: number;
+    nPosY: number;
+}
 /** struct D2SaveFileBufferStrc (Source/D2Launch/Launcher.h). */
 export interface D2SaveFileBufferStrc {
     sHeader: D2SaveFileHeaderStrc;
@@ -30860,6 +30866,7 @@ export interface EngineRecords {
     D2SUnitMsgStrc: D2SUnitMsgStrc;
     D2SUnitProxyStrc_Line0x85: D2SUnitProxyStrc_Line0x85;
     D2SUnitStairs: D2SUnitStairs;
+    D2SaveCorpseStrc: D2SaveCorpseStrc;
     D2SaveFileBufferStrc: D2SaveFileBufferStrc;
     D2SaveFileHeaderStrc: D2SaveFileHeaderStrc;
     D2SaveFileNpcStrc: D2SaveFileNpcStrc;

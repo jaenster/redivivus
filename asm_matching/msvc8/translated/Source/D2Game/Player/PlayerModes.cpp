@@ -629,190 +629,137 @@ static int32_t __stdcall PLRMODES_CleanupInvalidCorpses(::SGAMEDATA * pGame, D2U
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fc6be
 D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, D2RoomStrc * pRoom) {
-    D2RoomStrc* pSpawnRoom;
-    D2UnitStrc* pUnit_00;
-    D2ClientStrc* pClient;
-    char* szName;
-    D2UnitStrc* pItemUnit;
-    BOOL pGridSlot;
-    uint32_t uVar2;
-    int iVar3;
-    int nExpQuotient;
-    int64_t lExpTimes75;
-    POINT* pNewPosition;
-    uint8_t nMaxSearchRadius;
-    int32_t iVar4;
-    POINT sUnitCoords;
-    POINT sDropCoords;
-    D2UnitStrc* pSavedBodyUnit;
-    int32_t nBodyLocIndex;
-    D2InventoryStrc* pCorpseInventory;
-    D2UnitStrc* pSlotItem;
-    pSlotItem = (D2UnitStrc*)pRoom;
-    D2UnitStrc* pOrigUnit;
-    pOrigUnit = pUnit;
-    ::SGAMEDATA* pSavedGame;
-    pSavedGame = pGame;
     PLRMODES_CleanupInvalidCorpses(pGame, pUnit);
-    D2InventoryStrc* pPlayerInventory;
-    pPlayerInventory = pUnit->pInventory;
-    uint32_t uVar1;
-    uVar1 = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpseCount(pPlayerInventory);
-    if (uVar1 > 0xf) {
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetCorpseCount(pInventory) > 0xf) {
       PLRMODES_DropAllEquipmentAndGold(pGame, pUnit);
       return nullptr;
     }
+
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fd);
       exit(-1);
-    } else {
-      ::SGAMEDATA* pGame_00;
-      pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom((D2RoomStrc*)pSlotItem, nX, nY);
-      if (!pSpawnRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ff);
-        exit(-1);
+    }
+
+    D2RoomStrc* pCorpseRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    if (!pCorpseRoom) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ff);
+      exit(-1);
+    }
+
+    D2UnitStrc* pCorpse = UNIT::SUnit::CreateUnit(UNIT_PLAYER, pUnit->nClassId, nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
+    if (!pCorpse) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x304);
+      exit(-1);
+    }
+
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x306);
+    pCorpse->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
+    UNIT::SUnit::SetClient(pCorpse, pClient);
+    D2Common::Units::SetNameInPlayerData(pCorpse, GAME::Clients::GetCharName(pClient));
+    UNIT::SUnit::SetSeed(pCorpse, &pGame->pGameSeed);
+    D2Common::Units::ChangeAnimMode(pCorpse, eD2PlayerAnimMode_ns::Dead);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_playerbody, 1);
+    pCorpse->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
+    pCorpse->eUnitFlags |= UNITFLAG_TARGETABLE;
+    int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
+    GAME::Clients::SetExperienceLoss(pClient, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
+    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pInventory, pCorpse->nUnitGUID, 0, UNIT_MONSTER);
+    D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
+    if (pCorpse->nUnitGUID == pUnit->nUnitGUID) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
+      exit(-1);
+    }
+
+    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, pUnit->nUnitGUID);
+    // -1 is the cursor item, then every body location.
+    for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
+      D2UnitStrc* pItem;
+      if (nBodyLoc == -1) {
+        pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
       } else {
-        pUnit_00 = UNIT::SUnit::CreateUnit(UNIT_PLAYER, pUnit->nClassId, nX, nY, pGame, pSpawnRoom, 1, 0x11, 0);
-        pSavedBodyUnit = pUnit_00;
-        if (!pUnit_00) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x304);
+        pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
+      }
+
+      if (!pItem) {
+        continue;
+      }
+
+      if (nBodyLoc == -1) {
+        PLRMODES_ClearCursorAndDeleteItem(pUnit, pItem);
+      } else {
+        if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
           exit(-1);
-        } else {
-          pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x306);
-          pUnit_00->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-          UNIT::SUnit::SetClient(pUnit_00, pClient);
-          szName = GAME::Clients::GetCharName(pClient);
-          D2Common::Units::SetNameInPlayerData(pUnit_00, szName);
-          UNIT::SUnit::SetSeed(pUnit_00, &pSavedGame->pGameSeed);
-          D2Common::Units::ChangeAnimMode(pUnit_00, 0x11);
-          D2Common::DATATBLS::ItemStats::SetState(pUnit_00, STATE_playerbody, 1);
-          pUnit_00->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
-          pUnit_00->eUnitFlags |= UNITFLAG_TARGETABLE;
-          uVar1 = GAME::Clients::GetExperienceLoss(pClient);
-          if ((int)uVar1 > 0x100000) {
-            iVar3 = (int)uVar1 >> 0x1f;
-            if ((int)(uVar1 & -16) < 0x640) {
-              lExpTimes75 = _allmul(uVar1, iVar3, 0x4b, 0);
-              lExpTimes75 = lExpTimes75 / 100;
-            } else {
-              nExpQuotient = (int)uVar1 / 100 + iVar3;
-              lExpTimes75 = (uint64_t)((uint64_t)(uint32_t)nExpQuotient << 32 | (uint64_t)(uint32_t)((nExpQuotient - iVar3) * 0x4b));
-            }
-          } else {
-            iVar3 = (int)(uVar1 * 0x4b) >> 0x1f;
-            nExpQuotient = (int)(uVar1 * 0x4b) / 100 + iVar3;
-            lExpTimes75 = (uint64_t)((uint64_t)(uint32_t)nExpQuotient << 32 | (uint64_t)(uint32_t)(nExpQuotient - iVar3));
+        }
+
+        PLRMODES_UnequipAndPrepareItemForDrop(pGame, pUnit, pItem, nBodyLoc);
+      }
+
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_INVENTORY);
+      D2UnitStrc* pCorpseItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, pUnit, 1);
+      if (nBodyLoc == -1) {
+        int nInventoryRecord = D2Common::Units::UNITS_GetInventoryRecordId(pCorpse, 0, pGame->bExpansion);
+        if (D2Common::INVENTORY::Inventory::INVENTORY_AutoPlaceItemInGrid(pCorpseInventory, pCorpseItem, nInventoryRecord, 0, 0, ".\\PLAYER\\PlrModes.cpp", 0x349)
+            && D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pCorpseItem, 1)) {
+          if (pCorpseItem) {
+            pCorpseItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
           }
 
-          GAME::Clients::SetExperienceLoss(pClient, 0);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_experience, (int32_t)lExpTimes75, 0);
-          D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pPlayerInventory, pUnit_00->nUnitGUID, 0, UNIT_MONSTER);
-          pCorpseInventory = pUnit_00->pInventory;
-          if (pUnit_00->nUnitGUID == pUnit->nUnitGUID) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
-            exit(-1);
+          D2Common::Units::ChangeAnimMode(pCorpseItem, eD2ItemAnimMode_ns::Container);
+          if (pCorpseItem) {
+            pCorpseItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
           }
 
-          D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, pUnit->nUnitGUID);
-          nBodyLocIndex = -1;
-          do {
-            iVar4 = nBodyLocIndex;
-            if (nBodyLocIndex == -1) {
-              pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayerInventory);
-            } else {
-              pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPlayerInventory, nBodyLocIndex);
-            }
-            if (pSlotItem) {
-              if (iVar4 == -1) {
-                PLRMODES_ClearCursorAndDeleteItem(pUnit, pSlotItem);
-                pUnit = pOrigUnit;
-              } else {
-                if (pSlotItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
-                  exit(-1);
-                }
+          D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCorpseItem, ITEMCMD_INVENTORY_PUT_ITEM, 1);
+          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
+          D2Common::Units::RefreshInventory(pCorpse, 1);
+          Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          continue;
+        }
+      } else if (D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pCorpseInventory, pCorpseItem, nBodyLoc)) {
+        int nPage = 3;
+        if (nBodyLoc == 0xb || nBodyLoc == 0xc) {
+          nPage = 4;
+        }
 
-                PLRMODES_UnequipAndPrepareItemForDrop(pSavedGame, pUnit, pSlotItem, iVar4);
-                pUnit_00 = pSavedBodyUnit;
-              }
+        if (D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pCorpseItem, nPage)) {
+          D2Common::ITEMS::Items::SetBodyLoc(pCorpseItem, (eD2BodyLoc)nBodyLoc);
+          if (pCorpseItem) {
+            pCorpseItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+          }
 
-              pItemUnit = pSlotItem;
-              D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pSlotItem, INVPAGE_INVENTORY);
-              pItemUnit = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pSavedGame, pItemUnit, pUnit, 1);
-              if (nBodyLocIndex == -1) {
-                iVar4 = D2Common::Units::UNITS_GetInventoryRecordId(pUnit_00, '\0', pSavedGame->bExpansion);
-                pGridSlot = D2Common::INVENTORY::Inventory::INVENTORY_AutoPlaceItemInGrid(pCorpseInventory, pItemUnit, iVar4, 0, 0, ".\\PLAYER\\PlrModes.cpp", 0x349);
-                if (pGridSlot) {
-                  pGridSlot = D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pItemUnit, 1);
-                  if (pGridSlot) {
-                    if (pItemUnit) {
-                      pItemUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-                    }
+          D2Common::Units::ChangeAnimMode(pCorpseItem, eD2ItemAnimMode_ns::Equipment);
+          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCorpseItem, INVPAGE_None);
+          D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCorpseItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
+          if (pCorpseItem) {
+            pCorpseItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
+          }
 
-                    D2Common::Units::ChangeAnimMode(pItemUnit, 0);
-                    if (pItemUnit) {
-                      pItemUnit->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
-                    }
-
-                    D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItemUnit, ITEMCMD_INVENTORY_PUT_ITEM, 1);
-                    break;
-                  }
-                }
-              } else {
-                pGridSlot = D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pCorpseInventory, pItemUnit, nBodyLocIndex);
-                if (pGridSlot) {
-                  pGridSlot = D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pItemUnit, nBodyLocIndex == 0xb || nBodyLocIndex == 0xc ? 4 : 3);
-                  if (pGridSlot) {
-                    D2Common::ITEMS::Items::SetBodyLoc(pItemUnit, (eD2BodyLoc)nBodyLocIndex);
-                    if (pItemUnit) {
-                      pItemUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-                    }
-
-                    D2Common::Units::ChangeAnimMode(pItemUnit, 1);
-                    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItemUnit, INVPAGE_None);
-                    D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItemUnit, ITEMCMD_BODYLOC_PUT_ITEM, 1);
-                    if (pItemUnit) {
-                      pItemUnit->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
-                    }
-
-                    break;
-                  }
-                }
-              }
-
-              D2Common::Units::GetCoords(pUnit, &sUnitCoords);
-              nMaxSearchRadius = 1;
-              uVar2 = 1;
-              pNewPosition = &sDropCoords;
-              pSpawnRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &sUnitCoords, pNewPosition, uVar2, nMaxSearchRadius);
-              ITEMS::Items::Drop::DropItem(pSavedGame, pUnit, pItemUnit, pSpawnRoom, sDropCoords.x, sDropCoords.y);
-              iVar4 = nBodyLocIndex;
-            }
-
-            next_body_loc:
-            nBodyLocIndex = iVar4 + 1;
-            if (nBodyLocIndex >= 0xd) {
-              uVar2 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-              if (pUnit->eUnitType == UNIT_PLAYER) {
-                D2Common::Units::GetInventoryGoldLimit(pUnit);
-              }
-
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
-              pGame_00 = pSavedGame;
-              SERVERUNIT_GoldAmmountForDeadBody(pSavedGame, pUnit, pUnit_00, uVar2, 1);
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame_00, pUnit->nUnitGUID, pUnit_00->nUnitGUID, true);
-              return pUnit_00;
-            }
-          } while (true);
-
-          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pItemUnit);
-          D2Common::Units::RefreshInventory(pUnit_00, 1);
-          Quests::QUESTS::QUEST_OnItemPickedUp(pSavedGame, pUnit_00, pItemUnit);
-          iVar4 = nBodyLocIndex;
-          goto next_body_loc;
+          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
+          D2Common::Units::RefreshInventory(pCorpse, 1);
+          Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          continue;
         }
       }
+
+      POINT sUnitCoords;
+      POINT sDropCoords;
+      D2Common::Units::GetCoords(pUnit, &sUnitCoords);
+      D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &sUnitCoords, &sDropCoords, 1, 1);
+      ITEMS::Items::Drop::DropItem(pGame, pUnit, pCorpseItem, pDropRoom, sDropCoords.x, sDropCoords.y);
     }
+
+    uint32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    if (pUnit->eUnitType == UNIT_PLAYER) {
+      D2Common::Units::GetInventoryGoldLimit(pUnit);
+    }
+
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+    SERVERUNIT_GoldAmmountForDeadBody(pGame, pUnit, pCorpse, nGold, 1);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, pUnit->nUnitGUID, pCorpse->nUnitGUID, true);
+    return pCorpse;
 }
 
 static uint32_t __stdcall PLRMODES_IsCorpseOwnedByPlayer(::SGAMEDATA * pGame, D2UnitStrc * pCorpseUnitRaw, D2UnitStrc * pUnit) {
