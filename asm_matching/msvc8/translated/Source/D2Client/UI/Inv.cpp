@@ -4520,6 +4520,11 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
       }
 
       gShopTradeUIState = 0;
+      gbInventoryDragInProgress = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     } else {
       nBodyLoc = INV_IsMouseOverCancelTradeBtn(nMouseY, nMouseX);
       if (nBodyLoc) {
@@ -4530,7 +4535,10 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
 
         gbInvTradeCancelClicked = 0;
         gShopTradeUIState = 0;
-        goto consume_message;
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
       }
 
       nBodyLoc = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
@@ -4563,10 +4571,10 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
       } else {
         goto consume_and_reset_trade;
       }
+
+      gbInventoryDragInProgress = 0;
     }
 
-    gbInventoryDragInProgress = 0;
-    consume_message:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
