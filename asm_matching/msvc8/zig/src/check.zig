@@ -3,18 +3,21 @@
 //!   oracle-zig check [--root R] [--update] PATTERN ...   (PATTERN: a path substring)
 //!   oracle-zig check [--root R]                          (the carve check alone)
 //!
-//! The inner loop and the regression gate. For every mapped function whose TU path contains
-//! a PATTERN, compares the object on disk with the original and with its row in
-//! evidence/audit.tsv, and prints new MATCHes, regressions and similarity moves. Exit status
-//! 1 if anything regressed. --update writes the new rows into evidence/audit.tsv. Every run
-//! first checks the carve against CARVE, extents the carving has got wrong before; exit
-//! status 1 if one differs.
+//! The inner loop and the regression gate. Every run first checks the carve against CARVE,
+//! extents the carving has got wrong before; exit status 1 if one differs.
+//!
+//! With a PATTERN it measures the whole build as CI does: map and libmap derived afresh from
+//! the objects on disk (evidence/funcmap.tsv and libmap.tsv, both reused while their inputs
+//! are unchanged; an experiment keeps the baseline's), then the audit into build/check/. It
+//! prints CI's headline from that audit, and for every function whose TU path contains a
+//! PATTERN the new MATCHes, the regressions and the similarity moves against
+//! evidence/audit.tsv. Exit status 1 if anything regressed. --update writes those TUs' new
+//! rows into evidence/audit.tsv.
 const std = @import("std");
 const audit = @import("audit.zig");
 const cli = @import("cli.zig");
-const compare = @import("compare.zig");
-const context = @import("context.zig");
-const ours = @import("ours.zig");
+const proc = @import("proc.zig");
+const refimage = @import("refimage.zig");
 const util = @import("util.zig");
 
 const gpa = util.gpa;
@@ -23,6 +26,8 @@ const USAGE =
     \\usage: oracle check [-h] [--update] [patterns ...]
     \\
 ;
+
+const HEADLINE = "Without the C runtime: ";
 
 const Extent = struct { s: u32, e: u32, roots: []const u32, name: []const u8 };
 
@@ -80,160 +85,159 @@ fn checkCarve(ref: anytype) ![][]const u8 {
     return bad.items;
 }
 
-pub const Judged = struct {
-    status: []const u8,
-    sim: f64,
-    ri: usize,
-    oi: usize,
-    bd: usize,
-    notes: []const u8,
-    e: u32,
-    name: []const u8,
-    tu: []const u8,
-    method: []const u8,
-    ident: usize,
-    operand: usize,
-};
 
-const Name = struct { tu: []const u8, name: []const u8 };
+/// One row of an audit.tsv: what check reads of it, and the line itself.
+const Row = struct { s: u32, e: u32, name: []const u8, tu: []const u8, status: []const u8, sim: f64, line: []const u8 };
 
-/// start -> the judgement of every mapped function of the TUs a pattern selects.
-fn judge(x: *context.Context, rows: []const audit.MapRow, pats: []const []const u8, syms: *audit.SymMap, quarantined: *std.StringHashMapUnmanaged([]const u8)) !std.AutoArrayHashMapUnmanaged(u32, Judged) {
-    var tus: std.StringArrayHashMapUnmanaged(void) = .empty;
-    for (rows) |r| for (pats) |p| if (std.mem.indexOf(u8, r.tu, p) != null) {
-        try tus.put(gpa, r.tu, {});
-        break;
-    };
-    const sorted = try gpa.dupe([]const u8, tus.keys());
-    std.mem.sort([]const u8, sorted, {}, struct {
-        fn lt(_: void, a: []const u8, b: []const u8) bool {
-            return std.mem.order(u8, a, b) == .lt;
-        }
-    }.lt);
-    var fns: std.StringHashMapUnmanaged(*const ours.OurFunc) = .empty;
-    var by_name: std.StringHashMapUnmanaged(std.ArrayList(*const ours.OurFunc)) = .empty;
-    for (sorted) |tu| {
-        const base = try std.fmt.allocPrint(gpa, "{s}/obj/{s}", .{ x.cfg.build, tu });
-        if (!util.exists(try std.fmt.allocPrint(gpa, "{s}.obj", .{base})) or !util.exists(try std.fmt.allocPrint(gpa, "{s}.d", .{base}))) continue;
-        for (try x.loadObject(tu)) |*f| {
-            try fns.put(gpa, try f.key(), f);
-            const g = try by_name.getOrPut(gpa, try audit.qkey(tu, f.f.name));
-            if (!g.found_existing) g.value_ptr.* = .empty;
-            try g.value_ptr.append(gpa, f);
-        }
+fn loadAudit(path: []const u8) ![]Row {
+    var out: std.ArrayList(Row) = .empty;
+    const text = (try util.readFileOpt(path)) orelse return out.items;
+    var lines = std.mem.splitScalar(u8, text, '\n');
+    _ = lines.next();
+    while (lines.next()) |line| {
+        const f = try util.split(line, '\t');
+        if (f.len > 9) try out.append(gpa, .{ .s = try util.hex(f[0]), .e = try util.hex(f[1]), .name = f[2], .tu = f[3], .status = f[9], .sim = try std.fmt.parseFloat(f64, f[8]), .line = line });
     }
-    var viewer = compare.Viewer{ .d = &x.d };
-    var out: std.AutoArrayHashMapUnmanaged(u32, Judged) = .empty;
-    for (rows) |r| {
-        if (!tus.contains(r.tu)) continue;
-        var f = fns.get(try std.fmt.allocPrint(gpa, "{s}|{s}", .{ r.tu, r.sym }));
-        if (f == null) if (by_name.get(try audit.qkey(r.tu, r.name))) |l| if (l.items.len == 1) {
-            f = l.items[0]; // its signature changed since the map: same function, other mangling
-        };
-        const q = quarantined.get(try audit.qkey(r.tu, audit.lastPart(r.name)));
-        var j = Judged{ .status = "", .sim = 0.0, .ri = 0, .oi = 0, .bd = 0, .notes = "", .e = r.e, .name = r.name, .tu = r.tu, .method = r.method, .ident = 0, .operand = 0 };
-        if (f == null) {
-            j.status = "MISSING";
-            j.notes = "object not compiled";
-        } else if (q) |msg| {
-            const m = x.model.getPtr(r.s) orelse return error.KeyError;
-            j.status = "QUARANTINE";
-            j.ri = m.f.insns.items.len;
-            j.notes = msg;
-        } else {
-            const m = x.model.getPtr(r.s) orelse return error.KeyError;
-            var res = try compare.compare(try viewer.ourView(f.?, syms), try viewer.refViewSpan(r.s, m.f.end, &x.model));
-            compare.withTables(&res, try compare.ourTables(f.?), try compare.refTables(&x.model, r.s, m.f.end));
-            var notes: std.ArrayList(u8) = .empty;
-            if (res.ref_diffs > 0) try notes.print(gpa, "{d} refs differ", .{res.ref_diffs});
-            if (res.unverified > 0) try notes.print(gpa, "{s}{d} refs unverified", .{ if (notes.items.len > 0) "; " else "", res.unverified });
-            if (res.table_diffs > 0) try notes.print(gpa, "{s}{d} table entries differ", .{ if (notes.items.len > 0) "; " else "", res.table_diffs });
-            j = .{ .status = res.status, .sim = res.similarity, .ri = res.ref_insns, .oi = res.our_insns, .bd = res.byte_diffs, .notes = notes.items, .e = r.e, .name = r.name, .tu = r.tu, .method = r.method, .ident = res.ident_bytes, .operand = res.operand_bytes };
-        }
-        try out.put(gpa, r.s, j);
+    return out.items;
+}
+
+fn selected(tu: []const u8, pats: []const []const u8) bool {
+    for (pats) |p| if (std.mem.indexOf(u8, tu, p) != null) return true;
+    return false;
+}
+
+/// The headline line of an audit summary, as CI prints it.
+fn headline(summary: []const u8) ?[]const u8 {
+    var it = std.mem.splitScalar(u8, summary, '\n');
+    while (it.next()) |l| if (std.mem.startsWith(u8, l, HEADLINE)) return std.mem.trimEnd(u8, l, "\r");
+    return null;
+}
+
+/// Run one oracle-zig stage; on failure its output goes to stderr and check stops.
+fn stage(argv: []const []const u8) ![]const u8 {
+    const r = try proc.run(argv, .{ .merge_stderr = true });
+    const text = try proc.universalNewlines(r.out);
+    if (r.timed_out or r.status != 0) {
+        util.say(text);
+        cli.exitMsg("check: {s} failed (rc={d})", .{ argv[1], r.status });
     }
-    return out;
+    return text;
+}
+
+fn lastLine(text: []const u8) []const u8 {
+    const t = std.mem.trimEnd(u8, text, "\n");
+    return t[if (std.mem.lastIndexOfScalar(u8, t, '\n')) |n| n + 1 else 0..];
 }
 
 pub fn main(args: []const []const u8) !void {
     const p = cli.parse(args, &.{ .{ .long = "--root" }, .{ .long = "--update", .value = false } }, USAGE);
     const root = try cli.root(p.get("--root"));
-    const x = try context.Context.open(root);
+    const cfg = try audit.Config.init(root);
     var out = cli.Out{};
-    const bad = try checkCarve(x.ref);
+    const bad = blk: {
+        const ref = try refimage.Reference.open(try util.join(root, "reference/Game.exe"));
+        try ref.load(try util.join(cfg.refcache, "functions.tsv"));
+        break :blk try checkCarve(ref);
+    };
     for (bad) |l| try out.line(l);
     try out.print("carve: {d} of {d} checked extents as expected\n", .{ CARVE.len - bad.len, CARVE.len });
     if (p.pos.len == 0) {
         try out.flush();
         std.process.exit(if (bad.len > 0) 1 else 0);
     }
-    const audit_path = try x.cfg.evidence("audit.tsv");
-    const rows = try audit.loadFuncmap(try x.cfg.evidence("funcmap.tsv"));
-    var syms = try x.symMap(rows, try x.libRows());
-    var quarantined = try audit.loadQuarantine(try util.join(x.cfg.build, "quarantine.tsv"));
-    var old: std.AutoHashMapUnmanaged(u32, struct { st: []const u8, sim: f64 }) = .empty;
-    const text = try util.readFile(audit_path);
-    {
-        var lines = std.mem.splitScalar(u8, text, '\n');
-        _ = lines.next();
-        while (lines.next()) |line| {
-            const f = try util.split(line, '\t');
-            if (f.len > 9) try old.put(gpa, try util.hex(f[0]), .{ .st = f[9], .sim = try std.fmt.parseFloat(f64, f[8]) });
-        }
+    try out.flush();
+
+    // The pairing as CI derives it: a committed funcmap.tsv goes stale as the tree moves.
+    const self = try cli.selfExe();
+    const fm = try cfg.evidence("funcmap.tsv");
+    const lm = try cfg.evidence("libmap.tsv");
+    if (!cfg.experiment) {
+        try out.print("map:    {s}\n", .{lastLine(try stage(&.{ self, "map", "--root", root }))});
+        _ = try stage(&.{ self, "libmap", "--root", root });
     }
-    var new = try judge(x, rows, p.pos, &syms, &quarantined);
-    const keys = try gpa.dupe(u32, new.keys());
-    std.mem.sort(u32, keys, {}, std.sort.asc(u32));
+    const dir = try util.join(cfg.build, "check");
+    util.makeDirs(dir);
+    const fresh_path = try util.join(dir, "audit.tsv");
+    _ = try stage(&.{ self, "audit", "--root", root, "--funcmap", fm, "--libmap", lm, "--out", fresh_path });
+    const summary = try util.readFile(try std.fmt.allocPrint(gpa, "{s}.summary", .{fresh_path}));
+    try out.line(headline(summary) orelse cli.exitMsg("check: no headline in {s}.summary", .{fresh_path}));
+
+    const audit_path = try cfg.evidence("audit.tsv");
+    const old_rows = try loadAudit(audit_path);
+    const fresh = try loadAudit(fresh_path);
+    var old: std.AutoHashMapUnmanaged(u32, Row) = .empty;
+    for (old_rows) |r| try old.put(gpa, r.s, r);
+    var now: std.AutoHashMapUnmanaged(u32, void) = .empty;
     var gained: usize = 0;
     var lost: usize = 0;
     var up: f64 = 0.0;
     var down: f64 = 0.0;
+    var n: usize = 0;
     var match: usize = 0;
-    for (keys) |s| {
-        const j = new.get(s).?;
-        const o = old.get(s) orelse @TypeOf(old.get(s).?){ .st = "?", .sim = 0.0 };
+    for (fresh) |j| {
+        if (!selected(j.tu, p.pos)) continue;
+        try now.put(gpa, j.s, {});
+        n += 1;
+        const o = old.get(j.s) orelse Row{ .s = j.s, .e = j.e, .name = j.name, .tu = j.tu, .status = "?", .sim = 0.0, .line = "" };
         const is_match = std.mem.eql(u8, j.status, "MATCH");
-        const was_match = std.mem.eql(u8, o.st, "MATCH");
+        const was_match = std.mem.eql(u8, o.status, "MATCH");
+        if (is_match) match += 1;
         if (is_match and !was_match) {
             gained += 1;
-            try out.print("  + MATCH  {x:0>8} {s}\n", .{ s, j.name });
+            try out.print("  + MATCH  {x:0>8} {s}\n", .{ j.s, j.name });
         } else if (was_match and !is_match) {
             lost += 1;
-            try out.print("  - LOST   {x:0>8} {s} ({s})\n", .{ s, j.name, j.status });
+            try out.print("  - LOST   {x:0>8} {s} ({s})\n", .{ j.s, j.name, j.status });
         } else if (@abs(j.sim - o.sim) >= 0.001) {
             up += @max(0.0, j.sim - o.sim);
             down += @max(0.0, o.sim - j.sim);
         }
     }
-    for (new.values()) |j| if (std.mem.eql(u8, j.status, "MATCH")) {
-        match += 1;
+    // A function of these TUs the fresh map no longer pairs is lost too.
+    for (old_rows) |o| if (selected(o.tu, p.pos) and !now.contains(o.s) and std.mem.eql(u8, o.status, "MATCH")) {
+        lost += 1;
+        try out.print("  - LOST   {x:0>8} {s} (no longer mapped)\n", .{ o.s, o.name });
     };
-    try out.print("{d} functions: {d} MATCH (+{d}, -{d}), similarity +", .{ new.count(), match, gained, lost });
+    try out.print("the TUs matching the patterns: {d} functions, {d} MATCH (+{d}, -{d} against evidence/audit.tsv), similarity +", .{ n, match, gained, lost });
     try util.fixed(&out.buf, "%.2f", up);
     try out.buf.appendSlice(gpa, " / -");
     try util.fixed(&out.buf, "%.2f", down);
     try out.buf.append(gpa, '\n');
     try out.flush();
-    if (p.flag("--update")) try updateRows(audit_path, text, &new);
+    if (p.flag("--update")) try updateRows(audit_path, old_rows, fresh, p.pos);
     std.process.exit(if (lost > 0 or bad.len > 0) 1 else 0);
 }
 
-/// Write the judged functions' rows into evidence/audit.tsv.
-fn updateRows(path: []const u8, text: []const u8, state: *std.AutoArrayHashMapUnmanaged(u32, Judged)) !void {
+/// evidence/audit.tsv with the selected TUs' rows replaced by the fresh audit's.
+fn updateRows(path: []const u8, old_rows: []const Row, fresh: []const Row, pats: []const []const u8) !void {
+    var rows: std.ArrayList(Row) = .empty;
+    for (old_rows) |r| if (!selected(r.tu, pats)) try rows.append(gpa, r);
+    for (fresh) |r| if (selected(r.tu, pats)) try rows.append(gpa, r);
+    std.mem.sort(Row, rows.items, {}, struct {
+        fn lt(_: void, a: Row, b: Row) bool {
+            if (a.s != b.s) return a.s < b.s;
+            if (a.e != b.e) return a.e < b.e;
+            return std.mem.order(u8, a.line, b.line) == .lt;
+        }
+    }.lt);
+    const text = try util.readFile(path);
     var o: std.ArrayList(u8) = .empty;
-    var lines = std.mem.splitScalar(u8, text, '\n');
-    try o.appendSlice(gpa, lines.next().?);
-    while (lines.next()) |line| {
+    try o.appendSlice(gpa, text[0 .. (std.mem.indexOfScalar(u8, text, '\n') orelse text.len)]);
+    try o.append(gpa, '\n');
+    for (rows.items) |r| {
+        try o.appendSlice(gpa, r.line);
         try o.append(gpa, '\n');
-        const f = try util.split(line, '\t');
-        if (f.len > 9) if (state.get(try util.hex(f[0]))) |j| {
-            const s = try util.hex(f[0]);
-            try o.print(gpa, "{x:0>8}\t{x:0>8}\t{s}\t{s}\t{s}\t{d}\t{d}\t{d}\t", .{ s, j.e, j.name, j.tu, j.method, j.ri, j.oi, j.bd });
-            try util.fixed(&o, "%.3f", j.sim);
-            try o.print(gpa, "\t{s}\t{s}\t{d}\t{d}", .{ j.status, j.notes, j.ident, j.operand });
-            continue;
-        };
-        try o.appendSlice(gpa, line);
     }
     try util.writeFile(path, o.items);
+}
+
+test "headline picks CI's line out of an audit summary" {
+    const s = "tree x; compiler sp1\nWithout the C runtime: 13830 of 14901 functions MATCH (92.81%), 2150780 of 2612809 bytes (82.32%)\r\n  runtime left out: 1\n";
+    try std.testing.expectEqualStrings("Without the C runtime: 13830 of 14901 functions MATCH (92.81%), 2150780 of 2612809 bytes (82.32%)", headline(s).?);
+    try std.testing.expect(headline("whole binary:\n") == null);
+}
+
+test "lastLine" {
+    try std.testing.expectEqualStrings("mapped 3 of 4", lastLine("  sourcemap +3\nmapped 3 of 4\n"));
+    try std.testing.expectEqualStrings("one", lastLine("one"));
 }

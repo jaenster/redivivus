@@ -236,4 +236,6 @@ test {
     _ = soleblock;
     _ = permute;
     _ = trysource;
+    _ = check;
+    _ = compile;
 }
