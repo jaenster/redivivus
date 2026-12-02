@@ -769,7 +769,7 @@ struct D2SystemInfoStrc * __stdcall SFILE_GetGlobalPointer();
 void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix);
 } // namespace Fog::Source::SFile
 namespace Fog::Source::SSComp {
-void __fastcall COMPRESS_BuildHuffmanDecodeTable(uint8_t * pCodeLengths);
+BOOL __fastcall COMPRESS_BuildHuffmanDecodeTable(uint8_t * pCodeLengths);
 } // namespace Fog::Source::SSComp
 namespace Fog::Src {
 int __stdcall SwapWorkerSlotValue(struct D2QServerStrc * pQServer, int nWorkerIndex, int nNewSlotValueOrZero);
