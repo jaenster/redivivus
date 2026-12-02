@@ -12,6 +12,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -52,25 +53,12 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUni
 
 // 1.14d mac: 00085b50
 BOOL __fastcall Skills_CltDoFunc_Ass_Melee_TargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    BOOL bValid = 0;
     D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (!pUnit_00) {
-      return 0;
+    if (pUnit_00 && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit_00)) && D2Common::Units::GetTypeInline(pUnit_00) <= UNIT_MONSTER) {
+      bValid = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
     }
-
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bIsInTown) {
-      return 0;
-    }
-
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
-    bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!(!bIsInTown && pUnit_00->eUnitType <= UNIT_MONSTER)) {
-      return 0;
-    }
-
-    uint32_t bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
-    if (!bCanInteract) {
+    if (!bValid) {
       return 0;
     }
     if (pUnit) {
