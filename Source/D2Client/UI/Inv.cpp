@@ -2915,18 +2915,13 @@ static BOOL INV_IsMouseOverGoldButton(int32_t nX, int32_t nY) {
     return 0;
 }
 
-// INV_IsMouseOverCloseButton as the inventory and stash click handlers expand it (the Mac calls it there).
-static D2_FORCEINLINE BOOL INV_IsMouseOverCloseButtonInline(int32_t nMouseX, int32_t nMouseY) {
+// 1.14d mac: 000b442d
+D2_INLINE BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nMouseX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
       return 1;
     }
 
     return 0;
-}
-
-// 1.14d mac: 000b442d
-BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
-    return INV_IsMouseOverCloseButtonInline(nMouseX, nMouseY);
 }
 
 // 1.14d mac: 000b5172
@@ -2972,7 +2967,7 @@ void __stdcall INV_HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL nResult = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
     if (!nResult) {
-      if (INV_IsMouseOverCloseButtonInline(nX, nY)) {
+      if (INV_IsMouseOverCloseButton(nX, nY)) {
         ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
         return;
       }
@@ -4314,7 +4309,7 @@ BOOL __stdcall INV_HandleInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom) {
-      if (INV_IsMouseOverCloseButtonInline(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
+      if (INV_IsMouseOverCloseButton(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -9544,7 +9539,7 @@ void __stdcall INPUT_StashLeftClick(D2UIMouseMsgStrc * pMsg) {
     gnInvMouseX = nX;
     gnInvMouseY = nY;
     uint32_t bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
-    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && INV_IsMouseOverCloseButtonInline(nX, nY)) {
+    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && INV_IsMouseOverCloseButton(nX, nY)) {
       gbInvPanelButtonPressed = 1;
     } else {
       bInRange = INV_IsMouseOverStashCloseBtn(nX, nY);

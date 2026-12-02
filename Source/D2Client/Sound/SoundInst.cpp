@@ -567,9 +567,8 @@ uint32_t __fastcall SOUND_GetCurrentMusic(int32_t nSoundId) {
     return 0;
 }
 
-// SOUND_IsChannelAvailable as SOUND_UpdateAllChannels expands it (the Mac calls it there). Forced:
-// VC8 expands plain inline at the constant-argument sort site but not into the export below.
-static D2_FORCEINLINE BOOL SOUND_IsChannelAvailableInline(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
+// 1.14d mac: 00097070
+D2_INLINE BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
     if (pChanA->nPriorityByte > pChanB->nPriorityByte) {
       return 1;
     }
@@ -598,11 +597,6 @@ static D2_FORCEINLINE BOOL SOUND_IsChannelAvailableInline(D2SoundChannelStrc * p
     }
 
     return (uint32_t)(pChanB < pChanA);
-}
-
-// 1.14d mac: 00097070
-BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
-    return SOUND_IsChannelAvailableInline(pChanA, pChanB, bComparePan, bCompareTime);
 }
 
 } // namespace D2Client::Sound
@@ -779,7 +773,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
     do {
       bSorted = 1;
       for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
-        if (pNode->pNext && SOUND_IsChannelAvailableInline(pNode->pNext->pChannel, pNode->pChannel, 1, 1)) {
+        if (pNode->pNext && SOUND_IsChannelAvailable(pNode->pNext->pChannel, pNode->pChannel, 1, 1)) {
           D2SoundChannelStrc* pSwap = pNode->pChannel;
           pNode->pChannel = pNode->pNext->pChannel;
           pNode->pNext->pChannel = pSwap;

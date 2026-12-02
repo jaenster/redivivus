@@ -3212,8 +3212,7 @@ void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_0049e800() {
 
 }
 
-// TEXT_SetTextBoxExclusionRect as TEXT_ShowNpcDialog and TEXT_ShowScrollingText expand it (the Mac calls it there).
-static D2_FORCEINLINE void TEXT_SetTextBoxExclusionRectInline() {
+D2_INLINE void __stdcall TEXT_SetTextBoxExclusionRect() {
     RECT nRectLeft;
     int nScreenBottom = Inv::ScreenSizeY - 0x35;
     nRectLeft.top = gnScrollingTextBoxTopY;
@@ -3226,10 +3225,6 @@ static D2_FORCEINLINE void TEXT_SetTextBoxExclusionRectInline() {
     nRectLeft.right = gnTextBoxExclusionX + 0x14f;
     GAME::Select::SELECT_SetExclusionRect(&nRectLeft);
     GAME::Select::ClearSelectedUnit();
-}
-
-void __stdcall TEXT_SetTextBoxExclusionRect() {
-    TEXT_SetTextBoxExclusionRectInline();
 }
 
 void Unreferenced_0049e860() {
@@ -6930,7 +6925,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
       gnTextNpcGuid = pUnit->nUnitGUID;
     }
 
-    TEXT_SetTextBoxExclusionRectInline();
+    TEXT_SetTextBoxExclusionRect();
     gnTextScrollBoxWidth = wDialogStringId;
     if (gpTextScrollingBox) {
       return;
@@ -6991,7 +6986,7 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
 
     gpTextScrollBoxBuffer = 0;
     gnTextNpcInteractGuid = 0;
-    TEXT_SetTextBoxExclusionRectInline();
+    TEXT_SetTextBoxExclusionRect();
     gnTextScrollBoxWidth = wDialogStringId;
     if (gpTextScrollingBox) {
       return;

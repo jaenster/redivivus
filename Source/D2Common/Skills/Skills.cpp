@@ -3006,8 +3006,8 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
     return pSkill;
 }
 
-// AddSkill as SKILLS_SetSkillLevelBonus and SKILL_AdjustSkillLevelBonus expand it (the Mac calls it there).
-static D2_FORCEINLINE void AddSkillInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
+// 1.14d mac: 00186f78
+D2_INLINE void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
     D2SkillStrc* pSkill;
     if (!nSkillLevel) {
       if (bRemoveAtZero) {
@@ -3035,11 +3035,6 @@ static D2_FORCEINLINE void AddSkillInline(D2UnitStrc * pUnit, eD2Skills eSkill, 
     }
 
     SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
-}
-
-// 1.14d mac: 00186f78
-void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
-    AddSkillInline(pUnit, eSkill, nSkillLevel, bRemoveAtZero, szFile, nLine);
 }
 
 // Adds or removes an item-granted skill on a player unit's skill list, keyed by (nOwnerGUID, skill record). bRemove!=0: deselects the skill if it is the current left/right/active skill, then unlinks and frees the matching D2SkillStrc node from the player's skill list. bRemove==0: if a matching item-skill node already exists it just updates its level/charges; otherwise allocates a new 0x40-byte D2SkillStrc, sets its anim-derived mode (defaults 10), level, charges, bItemSkill=1, owner GUID, and appends it to the list. No-op for non-player units, level<1, or out-of-range eSkill.
@@ -3420,7 +3415,7 @@ void __stdcall SKILLS_SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, i
         return;
       }
 
-      AddSkillInline(pUnit, eSkill, 0, FALSE, __FILE__, __LINE__);
+      AddSkill(pUnit, eSkill, 0, FALSE, __FILE__, __LINE__);
     }
 
     if (pFoundSkill->nOwnerGUID == -1) {
@@ -3454,7 +3449,7 @@ void __stdcall SKILL_AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill,
         return;
       }
 
-      AddSkillInline(pUnit, eSkill, 0, FALSE, __FILE__, __LINE__);
+      AddSkill(pUnit, eSkill, 0, FALSE, __FILE__, __LINE__);
     }
     if (pFoundSkill->nOwnerGUID == -1) {
       pLevelBonusField = &pFoundSkill->nLevelBonus;

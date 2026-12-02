@@ -2035,8 +2035,8 @@ void __stdcall STATLIST_AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eU
 }
 
 // Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nParam==0, removes the entry entirely. Computes the delta and propagates it via STATLIST_PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via STATLIST_TrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
-// STATLIST_SetStatValue as STATLIST_RemoveAllStats expands it (the Mac calls it there).
-static D2_FORCEINLINE BOOL STATLIST_SetStatValueInline(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
+// 1.14d mac: 00195fee
+D2_INLINE BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
     int32_t nSearchIdx;
     D2StatStrc* pStatEntry;
     int32_t nHi;
@@ -2073,11 +2073,6 @@ static D2_FORCEINLINE BOOL STATLIST_SetStatValueInline(D2StatListExStrc * pStatE
     }
 
     return 1;
-}
-
-// 1.14d mac: 00195fee
-BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
-    return STATLIST_SetStatValueInline(pStatEx, eUnitStat, nValue, low);
 }
 
 // 1.14d mac: 001960cc
@@ -2200,7 +2195,7 @@ void __stdcall STATLIST_RemoveAllStats(D2StatListExStrc * pStatList) {
     }
 
     while (pStatList->sStatList.sBaseStats.wStatCount > 0) {
-      STATLIST_SetStatValueInline(pStatList, (eD2UnitStat)pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wStatIndex, 0, pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wSubIndex);
+      STATLIST_SetStatValue(pStatList, (eD2UnitStat)pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wStatIndex, 0, pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wSubIndex);
     }
 }
 
