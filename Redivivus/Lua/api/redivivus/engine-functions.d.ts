@@ -8954,7 +8954,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_CheckItemRequirements": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_CheckItemTypeConflict": EngineFunction<(this: void, pnNewTypeFlags: P<T, "int"> | undefined, pnExistingTypeFlags: P<T, "int"> | undefined) => number>;
     readonly "ITEMMODE_CheckQuestItemCodePair": EngineFunction<(this: void, pItemsTxt1: P<T, "D2ItemsTxt"> | undefined, pItemsTxt2: P<T, "D2ItemsTxt"> | undefined, nCode1: number, nCode2: number) => number>;
-    readonly "ITEMMODE_ConsumeItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "ITEMMODE_ConsumeItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_ConsumeItemAndRemove": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_ConsumeKey": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "ITEMMODE_DecrementBookSkillQuantity": EngineFunction<(this: void, eSkill: number, pUnit: U<T> | undefined) => void>;
@@ -9720,7 +9720,7 @@ export interface NS_D2Game_Monster_AI_Baal<T extends Tier> {
     readonly "AI_Baal_ExecuteAction": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nParam: P<T, "D2AiGeneralStrc"> | undefined, pTarget: U<T> | undefined, nAction: number, pClientSideData: P<T, "D2MonsterAiCmdStrc"> | undefined) => void>;
     readonly "AI_Baal_IsPortalInRange": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, portal: U<T> | undefined, pAiParam: P<T, "D2MonsterAiParameterStruct"> | undefined) => U<T> | undefined>;
     readonly "AI_Baal_SelectActionWeighted": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nParam1: P<T, "D2AiGeneralStrc"> | undefined, pUnit: U<T> | undefined, nCandidateCount: number, bVeryFarFromAnchor: number, bBeyondAnchorLimit: number, nParam5: number, nBestScore: number, pUnit2: U<T> | undefined) => number>;
-    readonly "AI_Baal_SpawnClone": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nParam: P<T, "D2AiGeneralStrc"> | undefined, pUnit: U<T> | undefined) => boolean>;
+    readonly "AI_Baal_SpawnClone": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAiGeneral: P<T, "D2AiGeneralStrc"> | undefined, pUnit: U<T> | undefined) => boolean>;
     readonly "AI_Baal_SpawnTentacle": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "AI_Fn1_BaalCrab": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
     readonly "AI_Fn1_BaalCrabClone": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;

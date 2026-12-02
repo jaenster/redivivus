@@ -1115,7 +1115,7 @@ int32_t __fastcall MONSTERAI_CommandWalkRandomOffset(::SGAMEDATA * pGame, D2Unit
 
 // Both branches tail-call an already-fixed int32_t-returning function (MONSTERAI_ExecuteLifecycleTransition, or WalkRandomOffset when pOther is null), dropping the result.
 // 1.14d mac: 001a3638
-int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint32_t nRadius) {
+int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint8_t nRadius) {
     if (!pOther) {
       return WalkRandomOffset(pGame, pUnit, 2);
     }
@@ -1126,11 +1126,11 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * 
     int32_t nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
-      nOffsetX = (uint8_t)nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
+      nOffsetX = nRadius;
+      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
-      nOffsetY = (uint8_t)nRadius;
+      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetY = nRadius;
     }
 
     if (D2_SeedRoll(pSeed) & 1) {

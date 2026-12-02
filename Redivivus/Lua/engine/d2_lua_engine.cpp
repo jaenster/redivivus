@@ -530,7 +530,7 @@ public:
         return AI::WalkTowardsUnitOffset(pGame, p, pTarget, (uint8_t)nOffset, bForce ? 1 : 0) != 0;
     }
     bool AiWanderAround(D2UnitStrc* p, D2UnitStrc* pTarget, int nRadius) override {
-        return AI::WalkRandomOffsetAroundUnit(pGame, p, pTarget, (uint32_t)nRadius) != 0;
+        return AI::WalkRandomOffsetAroundUnit(pGame, p, pTarget, (uint8_t)nRadius) != 0;
     }
     bool AiWalkToDistance(D2UnitStrc* p, D2UnitStrc* pTarget, int nMaxStep, int nDistance) override {
         D2Game::GAME::Event::EVENT_RemoveUnitTimersByType(pGame, p, UNITEVENTCALLBACK_AITHINK, 0);
