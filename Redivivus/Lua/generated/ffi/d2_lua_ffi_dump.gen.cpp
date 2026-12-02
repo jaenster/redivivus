@@ -401,6 +401,7 @@
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Event.h"
 #include "Source/D2Game/Game/Event/Dispatch/Monster.h"
+#include "Source/D2Game/Game/Event/Dispatch/Monster.inline.h"
 #include "Source/D2Game/Game/Level.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Game/Server.h"
