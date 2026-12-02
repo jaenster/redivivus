@@ -374,58 +374,59 @@ static void __stdcall SELECT_ScreenToWorldCoords(int * pnX, int * pnY) {
 
 // Client-side mouse-input gate for the selection system. If the UI border type is 3 (full-screen/npc-scroll), handles NPC menu deselection and warp deselection, then returns 1 (input consumed). Otherwise reads raw mouse X/Y, clamps to the playable area excluding the HUD exclusion rect and split-screen half, projects through SELECT_ScreenToWorldCoords, and returns 0 (pass through). Clears the selected unit when the cursor is over UI chrome.
 static BOOL SELECT_HandleMouseInput(int * pnMouseX, int * pnMouseY) {
-    D2UnitStrc* pUnit;
-    eD2LevelId eLevel;
     uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
     if (nBorderType == 3) {
-      uint32_t bScrollActive;
-      if (_Selection::bCanSelectUnit) {
-        return 1;
-      }
-
-      bScrollActive = UI::Text::TEXT_IsScrollingTextActive();
-      if (bScrollActive) {
-        pUnit = UI::Text::TEXT_GetOverheadSpeakerUnit();
-        if (!pUnit) {
+      if (!_Selection::bCanSelectUnit) {
+        if (UI::Text::TEXT_IsScrollingTextActive() && !UI::Text::TEXT_GetOverheadSpeakerUnit()) {
           UI::Text::TEXT_SetNpcMenuSelection(nullptr);
           return 1;
         }
-      }
 
-      UI::Text::TEXT_ClearNpcMenuSelection();
-      if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
-        pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
-        if (pUnit) {
-          eLevel = pUnit->nClassId;
-          D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pUnit), eLevel);
-          View::SetFlag0x1(Game::D2GameView);
+        UI::Text::TEXT_ClearNpcMenuSelection();
+        if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
+          D2UnitStrc* pWarp = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
+          if (pWarp) {
+            D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pWarp), D2Common::Units::GetClassIdInline(pWarp));
+            View::SetFlag0x1(Game::D2GameView);
+          }
         }
+
+        _Selection::bHasSelectedUnit = 0;
       }
 
-      _Selection::bHasSelectedUnit = 0;
       return 1;
     }
 
-    int nMouseY = Cursor::GetMouseX();
-    *pnMouseX = nMouseY;
-    nMouseY = Cursor::GetMouseY();
-    *pnMouseY = nMouseY;
-    if (nMouseY <= UI::Inv::ScreenSizeY - 0x31 && (!gbSelectExclusionActive || *pnMouseX <= gnSelectExclusionRectLeft || *pnMouseX >= gnSelectExclusionRectRight || nMouseY <= gnSelectExclusionRectTop || nMouseY >= gnSelectExclusionRectBottom)) {
-      if (nBorderType != 1) {
-        if (nBorderType != 2 || *pnMouseX >= UI::ui::ScreenSizeX / 2) {
-          SELECT_ScreenToWorldCoords(pnMouseX, pnMouseY);
-          return 0;
-        }
-      } else {
-        if (*pnMouseX < UI::ui::ScreenSizeX / 2) {
-          SELECT_ScreenToWorldCoords(pnMouseX, pnMouseY);
-          return 0;
-        }
-      }
+    *pnMouseX = Cursor::GetMouseX();
+    *pnMouseY = Cursor::GetMouseY();
+    int nMaxY = UI::Inv::ScreenSizeY - 0x31;
+    if (*pnMouseY > nMaxY) {
+      SetSelectedUnit_I(nullptr);
+      return 1;
     }
 
-    SetSelectedUnit_I(nullptr);
-    return 1;
+    if (gbSelectExclusionActive && *pnMouseX > gnSelectExclusionRectLeft && *pnMouseX < gnSelectExclusionRectRight && *pnMouseY > gnSelectExclusionRectTop && *pnMouseY < gnSelectExclusionRectBottom) {
+      SetSelectedUnit_I(nullptr);
+      return 1;
+    }
+
+    switch (nBorderType) {
+      case 2:
+        if (*pnMouseX < UI::ui::ScreenSizeX / 2) {
+          SetSelectedUnit_I(nullptr);
+          return 1;
+        }
+        break;
+      case 1:
+        if (*pnMouseX >= UI::ui::ScreenSizeX / 2) {
+          SetSelectedUnit_I(nullptr);
+          return 1;
+        }
+        break;
+    }
+
+    SELECT_ScreenToWorldCoords(pnMouseX, pnMouseY);
+    return 0;
 }
 
 static uint32_t __stdcall SELECT_IsDoorBlockingUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
