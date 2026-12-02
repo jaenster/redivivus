@@ -196,7 +196,7 @@ void __fastcall SUNITNPC_InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClass
     uint32_t nSearchSlot;
     D2MercForHire* pSlotEntry;
     int nSlotCount;
-    uint32_t nNameLast;
+    int nNameLast;
     int nNpcUnit2;
     D2GameNpcStrc* pDVar2 = nNpcUnit;
     if (nNpcUnit->sTrade.bHirelingsInitialized) {
@@ -214,12 +214,12 @@ void __fastcall SUNITNPC_InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClass
     memset(pNpcDataBlock, 0, sizeof(D2MercForHire) * 0x45);
     D2SeedStrc* pNpcControl = sunitproxy::SUNITPROXY_GetNpcControl(pGame);
     D2MercForHire* pNpcDataRaw = pDVar2->pHirelingSlots;
-    uint32_t nHirelingCount = PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, (uint32_t*)&nNpcUnit2, &nNameLast, nullptr);
+    uint32_t nHirelingCount = PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNpcUnit2, &nNameLast, nullptr);
     if (nHirelingCount == -1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
       exit(-1);
     }
-    if (nNpcUnit2 <= (int)nNameLast) {
+    if (nNpcUnit2 <= nNameLast) {
       uint32_t DVar1;
       nSlotCount = 0;
       pSlotEntry = &pNpcDataRaw[0];
@@ -952,11 +952,11 @@ void __fastcall NPC_ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
       nNpcClassId = pNPC->nClassId;
     }
 
-    uint32_t nNameFirst;
-    uint32_t nNameLast;
+    int nNameFirst;
+    int nNameLast;
     int32_t nClassId;
     PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNameFirst, &nNameLast, &nClassId);
-    if ((int)nMarcNameId < (int)nNameFirst || (int)nMarcNameId > (int)nNameLast) {
+    if ((int)nMarcNameId < nNameFirst || (int)nMarcNameId > nNameLast) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x685), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return;
     }
