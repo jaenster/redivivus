@@ -1453,6 +1453,11 @@ struct D2fpSkillFuncArg {
     /* 0x00 */ struct D2UnitStrc * pUnit;
     /* 0x04 */ int32_t nSize;
     /* 0x08 */ struct D2fpSkillFuncSub * pSub;
+    /* 0x0C */ int32_t nRadiusSq; // Squared radius for distance check (param_2 * param_2)
+    /* 0x10 */ int32_t bAvoidTownRooms; // Flag: skip town rooms (nParam & 0x2000)
+    /* 0x14 */ int32_t nRoomCount; // Number of rooms from GetAdjacentRoomsList
+    /* 0x18 */ struct D2UnitStrc * pUnit2;
+    /* 0x1C */ struct D2RoomStrc * * ppRoomList; // struct D2RoomStrc** array from GetAdjacentRoomsList
 };
 #endif // D2_DEFINED_D2fpSkillFuncArg
 #ifndef D2_DEFINED_D2fpSkillFuncSub
