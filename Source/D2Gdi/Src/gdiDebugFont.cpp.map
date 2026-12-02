@@ -1,0 +1,557 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Gdi/Src/gdiDebugFont.cpp",
+  "functions": [
+    {
+      "name": "RENDERER_WINDOWED_CreateDebugFont",
+      "address": "006c8930",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8930"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_CreateDebugFont"
+      ],
+      "dh": "c186ce9e"
+    },
+    {
+      "name": "RENDERER_WINDOWED_DestroyDebugFont",
+      "address": "006c8960",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8960"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_DestroyDebugFont"
+      ],
+      "dh": "63307b57"
+    },
+    {
+      "name": "DrawString",
+      "address": "006c8970",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8970"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawString",
+        "RENDERER_WINDOWED_GetBitmapHandle"
+      ],
+      "usedTypes": [
+        "HBITMAP",
+        "HDC",
+        "tagRECT",
+        "va_list"
+      ],
+      "dh": "dd9c8715",
+      "paramStorage": [
+        [
+          "nPosX",
+          "ECX:4"
+        ],
+        [
+          "nPosY",
+          "EDX:4"
+        ],
+        [
+          "szFormat",
+          "Stack[0x4]:4"
+        ],
+        [
+          "va",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DrawLight",
+      "address": "006c8a40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8a40"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawLight"
+      ],
+      "dh": "8e7e0a46",
+      "paramStorage": [
+        [
+          "pLight",
+          "ECX:4"
+        ],
+        [
+          "pPlayerLight",
+          "EDX:4"
+        ],
+        [
+          "nPosX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nPosY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "RENDERER_WINDOWED_CheckBlendedShadowsEnabled",
+      "address": "006c8a50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8a50"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_CheckBlendedShadowsEnabled"
+      ],
+      "dh": "91871f38"
+    },
+    {
+      "name": "DrawSolidRectEx",
+      "address": "006c8a60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8a60"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawSolidRectEx",
+        "RENDERER_WINDOWED_GetPalettePointer",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "memset"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "0cc41f85",
+      "paramStorage": [
+        [
+          "nXStart",
+          "ECX:4"
+        ],
+        [
+          "nYStart",
+          "EDX:4"
+        ],
+        [
+          "nXEnd",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nYEnd",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwColor",
+          "Stack[0xc]:1"
+        ],
+        [
+          "nDrawMode",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DrawSolidRectAlpha",
+      "address": "006c8c00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8c00"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawSolidRectAlpha",
+        "DrawSolidRectEx"
+      ],
+      "dh": "94c3fa38",
+      "paramStorage": [
+        [
+          "nXStart",
+          "ECX:4"
+        ],
+        [
+          "nYStart",
+          "EDX:4"
+        ],
+        [
+          "nXEnd",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nYEnd",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwColor",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nAlpha",
+          "Stack[0x10]:1"
+        ]
+      ]
+    },
+    {
+      "name": "RENDERER_WINDOWED_DrawPixel",
+      "address": "006c8c50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8c50"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_DrawPixel"
+      ],
+      "dh": "96205cba",
+      "paramStorage": [
+        [
+          "nPosX",
+          "ECX:4"
+        ],
+        [
+          "nPosY",
+          "EDX:4"
+        ],
+        [
+          "byColor",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "DrawLine",
+      "address": "006c8c80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8c80"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawLine"
+      ],
+      "dh": "da970ca3",
+      "paramStorage": [
+        [
+          "nXStart",
+          "ECX:4"
+        ],
+        [
+          "nYStart",
+          "EDX:4"
+        ],
+        [
+          "nXEnd",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nYEnd",
+          "Stack[0x8]:4"
+        ],
+        [
+          "dwColor",
+          "Stack[0xc]:1"
+        ],
+        [
+          "nAlpha",
+          "Stack[0x10]:1"
+        ]
+      ]
+    },
+    {
+      "name": "RENDERER_WINDOWED_DrawLineBresenham",
+      "address": "006c8da0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8da0"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_DrawLineBresenham"
+      ],
+      "usedTypes": [
+        "POINT"
+      ],
+      "dh": "d872110d",
+      "paramStorage": [
+        [
+          "pnEndPoint",
+          "ECX:4"
+        ],
+        [
+          "pnStartPoint",
+          "EDX:4"
+        ],
+        [
+          "byColorParam",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "DrawRect",
+      "address": "006c8f70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c8f70"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawRect",
+        "RENDERER_WINDOWED_DrawLineBresenham",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "POINT",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "00af078a",
+      "paramStorage": [
+        [
+          "pRect",
+          "ECX:4"
+        ],
+        [
+          "nPaletteIndex",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DrawRectEx",
+      "address": "006c9030",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9030"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawRectEx",
+        "RENDERER_WINDOWED_DrawLineBresenham",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "POINT",
+        "int32_t"
+      ],
+      "dh": "cc1abefd",
+      "paramStorage": [
+        [
+          "pRect",
+          "ECX:4"
+        ],
+        [
+          "nPaletteIndex",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DrawSolidRect",
+      "address": "006c90e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c90e0"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawSolidRect",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "memset",
+        "DrawSolidRect_HaltTail"
+      ],
+      "usedTypes": [
+        "tagRECT",
+        "uint8_t"
+      ],
+      "dh": "5eeb5a2c",
+      "paramStorage": [
+        [
+          "pRect",
+          "ECX:4"
+        ],
+        [
+          "nPaletteIndex",
+          "DL:1"
+        ]
+      ]
+    },
+    {
+      "name": "DrawSolidRect_HaltTail",
+      "address": "006c90f5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c90f5"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawSolidRect_HaltTail",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "dh": "a0dba76c",
+      "paramStorage": [
+        [
+          "nLine",
+          "Stack[0x0]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DrawSolidSquare",
+      "address": "006c91d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c91d0"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "DrawSolidSquare",
+        "DrawSolidRect"
+      ],
+      "usedTypes": [
+        "POINT",
+        "tagRECT",
+        "uint32_t"
+      ],
+      "dh": "1ae002b1",
+      "paramStorage": [
+        [
+          "pPoint",
+          "ECX:4"
+        ],
+        [
+          "nSize",
+          "DL:1"
+        ],
+        [
+          "nPaletteIndex",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "RENDERER_WINDOWED_ClearFramebuffer",
+      "address": "006c9220",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9220"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_ClearFramebuffer",
+        "memset"
+      ],
+      "dh": "52f26113",
+      "paramStorage": [
+        [
+          "bPartial",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ClearScreen",
+      "address": "006c9270",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9270"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "ClearScreen",
+        "RENDERER_WINDOWED_ClearFramebuffer"
+      ],
+      "dh": "5d324021",
+      "paramStorage": [
+        [
+          "bPartial",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "RENDERER_WINDOWED_ClearScreen",
+      "address": "006c9280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9280"
+        }
+      ],
+      "namespace": "D2Gdi::Renderer::Windowed",
+      "calledFunctions": [
+        "RENDERER_WINDOWED_ClearScreen",
+        "RENDERER_WINDOWED_ClearFramebuffer"
+      ],
+      "dh": "fd028c04",
+      "paramStorage": [
+        [
+          "nParam",
+          "ECX:4"
+        ],
+        [
+          "nRed",
+          "DL:1"
+        ],
+        [
+          "nGreen",
+          "Stack[0x4]:1"
+        ],
+        [
+          "nBlue",
+          "Stack[0x8]:1"
+        ]
+      ]
+    }
+  ]
+}
