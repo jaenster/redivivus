@@ -5156,560 +5156,358 @@ static void __stdcall ITEMS_CalcStaffModsPriceModifier(D2UnitStrc * pItem, int *
 // Calculate NPC transaction cost (buy/sell/repair/gamble). Applies base cost, quality multipliers (magic/rare/set/unique), stack multipliers, discount (if any), NPC profit margin, quest completion discounts, and difficulty scaling.
 // @sourcefile .\ITEMS\Items.cpp
 int32_t __fastcall ITEMS_CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t nDifficulty, D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType) {
-    // Frame slots -20..-4 are ONE object: &nSellPrice is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nSellPrice;
-      int nQualityMod;
-      int nRepairPrice;
-      int nBuyPrice;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint8_t nEarLevel;
-    uint16_t nItemVersion;
-    uint32_t dwResult;
-    int32_t nResult;
-    int32_t nErrorAddress;
-    D2MagicAffixTxt* pMagicAffixTxt;
-    D2MonStatsTxt* pMonStatsTxt;
-    D2BooksTxt* pBooksTxt;
-    void* nAddress;
-    int nAffixSellDelta;
-    int nAffixBuyDelta;
-    int nAffixRepairDelta;
-    D2UniqueItemsTxt* pUniqueItemsTxt;
-    D2SetItemsTxt* pSetItemsTxt;
-    BOOL bIsStackable;
-    uint32_t uVar2;
-    int iVar3;
-    int* pQuestMultEntry;
-    int iVar4;
-    int nQuestMultIter;
-    int nAffixIter;
-    int nCostFactor;
-    int nMonStatsId;
-    int nRepairScaled;
-    int nPrice;
+    int nSellPrice;
+    int nBuyPrice;
+    int nRepairPrice;
+    int nDivisor;
+
     if (!pUnit || (pItem ? pItem->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
       return 0x7fffffff;
     }
 
-    int nPlayerLevel;
-    nPlayerLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    if (nTransactionType == 3) {
-      dwResult = ITEM_CanBeRepaired(pItem);
-      if (!dwResult) {
-        return 0;
-      }
+    const int nPlayerLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    if (nTransactionType == 3 && !ITEM_CanBeRepaired(pItem)) {
+      return 0;
     }
-    if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem && (pItem->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_BEGINNER) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
+    if (ITEM_CheckItemDataFlagInline(pItem, ITEMFLAG_BEGINNER)) {
       return 1;
     }
 
-    D2ItemsTxt* pItemsTxt;
-    pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-    int nQuantity;
-    nQuantity = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0);
+    const int nClassId = pItem->nClassId;
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    int nQuantity = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0);
     if (nQuantity <= 0) {
       nQuantity = 1;
     }
 
-    int nReducedPrices;
-    nReducedPrices = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_reducedprices, 0);
-    if (nReducedPrices >= 0x63) {
+    int nReducedPrices = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_reducedprices, 0);
+    if (nReducedPrices >= 99) {
       nReducedPrices = 99;
     }
+
     if (nTransactionType == 2) {
-      nItemVersion = ITEM_GetItemData_wItemVersion(pItem);
-      if (nItemVersion >= 1) {
-        nResult = ITEMS_CalculateGamblePrice(nPlayerLevel, pItem);
+      if (ITEM_GetItemData_wItemVersion(pItem) >= 1) {
+        int nGamblePrice = ITEMS_CalculateGamblePrice(nPlayerLevel, pItem);
         if (nReducedPrices) {
-          nErrorAddress = DATATBLS::DataTbls::D2ApplyPercent(nResult, nReducedPrices, 100);
-          return nResult - nErrorAddress;
+          nGamblePrice -= DATATBLS::DataTbls::D2ApplyPercent(nGamblePrice, nReducedPrices, 100);
         }
-
-        return nResult;
+        return nGamblePrice;
       }
 
-      dwResult = IITEM_GetItemsTxt_dwNormCode(pItem);
-      dwResult = DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(dwResult);
-      pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(dwResult);
-      return pItemsTxt->dwGambleCost;
+      const uint32_t dwNormCode = IITEM_GetItemsTxt_dwNormCode(pItem);
+      return DATATBLS::ItemTbls::TXT_Items_GetLine(DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(dwNormCode))->dwGambleCost;
     }
 
-    __frame0.nRepairPrice = 0;
-    int nMaxStack;
-    nMaxStack = 1;
-    eD2ItemFlag eItemFlags;
-    eItemFlags = ITEM_GetItemData_eD2ItemFlag(pItem);
-    if ((eItemFlags & ITEMFLAG_BODYPART) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      nEarLevel = ITEM_GetItemData_nEarLevel(pItem);
-      nPrice = (uint32_t)nEarLevel * pItemsTxt->dwCost;
-      __frame0.nSellPrice = nPrice;
-      __frame0.nBuyPrice = nPrice;
+    nRepairPrice = 0;
+    nDivisor = 1;
+    if (ITEM_GetItemData_eD2ItemFlag(pItem) & ITEMFLAG_BODYPART) {
+      nSellPrice = ITEM_GetItemData_nEarLevel(pItem) * pItemsTxt->dwCost;
+      nBuyPrice = nSellPrice;
+    } else if (ITEMS_IsA(pItem, ITEMTYPE_BodyPart)) {
+      D2MonStatsTxt* pMonStatsTxt = DATATBLS::MonsterTbls::TXT_MonStats_GetLine(ITEM_GetItemData_nFileIndex(pItem));
+      nSellPrice = pItemsTxt->dwCost + (pMonStatsTxt ? 8 * pMonStatsTxt->aLevel[nDifficulty] : 0);
+      nBuyPrice = nSellPrice;
+    } else if (ITEMS_IsA(pItem, ITEMTYPE_Book)) {
+      D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::TXT_Books_GetLine(GetMagicSuffix(pItem, 0));
+      if (!pBooksTxt) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
+        exit(-1);
+      }
+
+      nSellPrice = pBooksTxt->costpercharge * nQuantity + pItemsTxt->dwCost;
+      nBuyPrice = nSellPrice;
+    } else if (ITEM_GetTxtItemTypes_quiver(pItem)) {
+      nSellPrice = pItemsTxt->dwCost * nQuantity / 1024;
+      nBuyPrice = nSellPrice;
+      nRepairPrice = ITEM_GetMaxStack(pItem) * pItemsTxt->dwCost / 1024;
+    } else if (IsStackable(pItem)) {
+      nSellPrice = pItemsTxt->dwCost;
+      nBuyPrice = nSellPrice;
+      nRepairPrice = nSellPrice;
+      nDivisor = ITEM_GetMaxStack(pItem) > 1 ? ITEM_GetMaxStack(pItem) : 1;
     } else {
-      dwResult = ITEMS_IsA(pItem, ITEMTYPE_BodyPart);
-      if (dwResult) {
-        nMonStatsId = ITEM_GetItemData_nFileIndex(pItem);
-        pMonStatsTxt = DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonStatsId);
-        if (pMonStatsTxt) {
-          nPrice = pItemsTxt->dwCost + pMonStatsTxt->aLevel[nDifficulty] * 8;
-          __frame0.nSellPrice = nPrice;
-          __frame0.nBuyPrice = nPrice;
-        } else {
-          nPrice = pItemsTxt->dwCost;
-          __frame0.nSellPrice = nPrice;
-          __frame0.nBuyPrice = nPrice;
-        }
-      } else {
-        dwResult = ITEMS_IsA(pItem, ITEMTYPE_Book);
-        if (dwResult) {
-          nItemVersion = GetMagicSuffix(pItem, 0);
-          pBooksTxt = DATATBLS::ItemTbls::TXT_Books_GetLine((uint32_t)nItemVersion);
-          if (!pBooksTxt) {
-            nResult = 0xbba;
-            goto HaltInternalError;
-          }
+      nSellPrice = pItemsTxt->dwCost;
+      nRepairPrice = nSellPrice;
+      nBuyPrice = nSellPrice;
+    }
 
-          nPrice = pBooksTxt->costpercharge * nQuantity + pItemsTxt->dwCost;
-          __frame0.nSellPrice = nPrice;
-          __frame0.nBuyPrice = nPrice;
-        } else {
-          nResult = ITEM_GetTxtItemTypes_quiver(pItem);
-          if (nResult) {
-            iVar3 = pItemsTxt->dwCost * nQuantity;
-            nPrice = iVar3 / 1024;
-            __frame0.nSellPrice = nPrice;
-            __frame0.nBuyPrice = nPrice;
-            iVar3 = ITEM_GetMaxStack(pItem);
-            iVar3 *= pItemsTxt->dwCost;
-            __frame0.nRepairPrice = iVar3 / 1024;
-          } else {
-            bIsStackable = IsStackable(pItem);
-            nPrice = pItemsTxt->dwCost;
-            __frame0.nSellPrice = nPrice;
-            __frame0.nRepairPrice = nPrice;
-            __frame0.nBuyPrice = nPrice;
-            if (bIsStackable) {
-              iVar3 = ITEM_GetMaxStack(pItem);
-              if (iVar3 > 1) {
-                nMaxStack = ITEM_GetMaxStack(pItem);
-              } else {
-                nMaxStack = 1;
-              }
-            }
-          }
-        }
+    if (ITEMS_IsA(pItem, ITEMTYPE_AnyArmor)) {
+      const int nArmorClass = Stats::StatsEx::SERVER_GetUnitStat(pItem, UNITSTAT_armorclass, 0);
+      if (pItemsTxt->dwMaxAc - pItemsTxt->dwMinAc + 1 != 0 && pItemsTxt->dwMaxAc) {
+        nSellPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
+        nBuyPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
+        nRepairPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
       }
     }
 
-    /* ITEMS_IsA(pItem, ITEMTYPE_AnyArmor): 0x32 is ITEMTYPE_AnyArmor in
-                         eD2ItemTypes */ dwResult = ITEMS_IsA(pItem, ITEMTYPE_AnyArmor);
-    if (dwResult) {
-      nResult = Stats::StatsEx::SERVER_GetUnitStat(pItem, UNITSTAT_armorclass, 0);
-      if (pItemsTxt->dwMaxAc - pItemsTxt->dwMinAc != -1 && pItemsTxt->dwMaxAc) {
-        nPrice = pItemsTxt->dwCost * nResult / pItemsTxt->dwMaxAc;
-        __frame0.nSellPrice = nPrice;
-        __frame0.nRepairPrice = nPrice;
-        __frame0.nBuyPrice = nPrice;
-      }
+    const BOOL bIdentified = CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0xbe4, ".\\ITEMS\\Items.cpp");
+    const int bMagicOrBetter = ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem);
+    const eD2ItemQuality eItemQuality = GetItemQuality(pItem);
+    if (!bMagicOrBetter) {
+      ITEMS_CalcStaffModsPriceModifier(pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nDivisor);
     }
 
-    bIsStackable = CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0xbe4, ".\\ITEMS\\Items.cpp");
-    nResult = ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem);
-    eD2ItemQuality eItemQuality;
-    eItemQuality = GetItemQuality(pItem);
-    if (!nResult) {
-      ITEMS_CalcStaffModsPriceModifier(pItem, &__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack);
-      nPrice = __frame0.nSellPrice;
-    }
-    if (bIsStackable) {
-      int iVar1;
-      iVar3 = 0;
-      iVar4 = 0;
-      __frame0.nQualityMod = 0;
-      nItemVersion = GetAutoMagic(pItem);
-      pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nItemVersion);
-      uVar2 = nPrice >> 0x1f;
+    if (bIdentified) {
+      int nSellMod = 0;
+      int nBuyMod = 0;
+      int nRepairMod = 0;
+      D2MagicAffixTxt* pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetAutoMagic(pItem));
       if (pMagicAffixTxt) {
-        if (nPrice <= 0xffff || !pMagicAffixTxt->multiply) {
-          __frame0.nQualityMod = pMagicAffixTxt->add;
-          nAffixRepairDelta = pMagicAffixTxt->multiply;
-          iVar4 = nAffixRepairDelta * nPrice / 1024 + __frame0.nQualityMod;
-          iVar3 = nAffixRepairDelta * __frame0.nBuyPrice / 1024 + __frame0.nQualityMod;
-          __frame0.nQualityMod = nAffixRepairDelta * __frame0.nRepairPrice / 1024 + __frame0.nQualityMod;
+        if (nSellPrice > 0xffff && pMagicAffixTxt->multiply) {
+          nSellMod = pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nSellPrice / 1024);
+          nBuyMod = pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nBuyPrice / 1024);
+          nRepairMod = pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nRepairPrice / 1024);
         } else {
-          __frame0.nQualityMod = pMagicAffixTxt->add;
-          nAffixRepairDelta = pMagicAffixTxt->multiply;
-          iVar4 = ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * nAffixRepairDelta + __frame0.nQualityMod;
-          iVar3 = __frame0.nBuyPrice / 1024 * nAffixRepairDelta + __frame0.nQualityMod;
-          __frame0.nQualityMod = __frame0.nRepairPrice / 1024 * nAffixRepairDelta + __frame0.nQualityMod;
+          nSellMod = pMagicAffixTxt->add + pMagicAffixTxt->multiply * nSellPrice / 1024;
+          nBuyMod = pMagicAffixTxt->add + pMagicAffixTxt->multiply * nBuyPrice / 1024;
+          nRepairMod = pMagicAffixTxt->add + pMagicAffixTxt->multiply * nRepairPrice / 1024;
         }
       }
-      if (!false) {
-        switch (eItemQuality) {
-          case QUALITY_RARE:
 
-          case QUALITY_CRAFTED:
-            nAffixIter = 0;
-          do {
-            nItemVersion = GetMagicPrefix(pItem, nAffixIter);
-            pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nItemVersion);
+      switch (eItemQuality) {
+        case QUALITY_RARE:
+        case QUALITY_CRAFTED:
+          for (int nAffix = 0; nAffix < 3; ++nAffix) {
+            pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicPrefix(pItem, nAffix));
             if (pMagicAffixTxt) {
-              if (nPrice <= 0xffff || !pMagicAffixTxt->multiply) {
-                iVar1 = pMagicAffixTxt->multiply;
-                nAffixRepairDelta = pMagicAffixTxt->add;
-                nAffixSellDelta = iVar1 * nPrice / 1024 + nAffixRepairDelta;
-                nAffixBuyDelta = iVar1 * __frame0.nBuyPrice / 1024 + nAffixRepairDelta;
-                nAffixRepairDelta = iVar1 * __frame0.nRepairPrice / 1024 + nAffixRepairDelta;
+              if (nSellPrice > 0xffff && pMagicAffixTxt->multiply) {
+                nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nSellPrice / 1024);
+                nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nBuyPrice / 1024);
+                nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nRepairPrice / 1024);
               } else {
-                nCostFactor = pMagicAffixTxt->multiply;
-                nAffixRepairDelta = pMagicAffixTxt->add;
-                nAffixSellDelta = ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * nCostFactor + nAffixRepairDelta;
-                nAffixBuyDelta = __frame0.nBuyPrice / 1024 * nCostFactor + nAffixRepairDelta;
-                nAffixRepairDelta = __frame0.nRepairPrice / 1024 * nCostFactor + nAffixRepairDelta;
+                nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nSellPrice / 1024;
+                nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nBuyPrice / 1024;
+                nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nRepairPrice / 1024;
               }
-
-              iVar4 += nAffixSellDelta;
-              iVar3 += nAffixBuyDelta;
-              __frame0.nQualityMod += nAffixRepairDelta;
             }
 
-            nItemVersion = GetMagicSuffix(pItem, nAffixIter);
-            pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nItemVersion);
+            pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicSuffix(pItem, nAffix));
             if (pMagicAffixTxt) {
-              if (nPrice <= 0xffff || !pMagicAffixTxt->multiply) {
-                iVar1 = pMagicAffixTxt->multiply;
-                nAffixRepairDelta = pMagicAffixTxt->add;
-                nAffixBuyDelta = iVar1 * nPrice / 1024 + nAffixRepairDelta;
-                nAffixSellDelta = iVar1 * __frame0.nBuyPrice / 1024 + nAffixRepairDelta;
-                nAffixRepairDelta = iVar1 * __frame0.nRepairPrice / 1024 + nAffixRepairDelta;
+              if (nSellPrice > 0xffff && pMagicAffixTxt->multiply) {
+                nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nSellPrice / 1024);
+                nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nBuyPrice / 1024);
+                nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nRepairPrice / 1024);
               } else {
-                iVar1 = pMagicAffixTxt->multiply;
-                nAffixRepairDelta = pMagicAffixTxt->add;
-                nAffixBuyDelta = ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * iVar1 + nAffixRepairDelta;
-                nAffixSellDelta = __frame0.nBuyPrice / 1024 * iVar1 + nAffixRepairDelta;
-                nAffixRepairDelta = __frame0.nRepairPrice / 1024 * iVar1 + nAffixRepairDelta;
+                nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nSellPrice / 1024;
+                nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nBuyPrice / 1024;
+                nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nRepairPrice / 1024;
               }
-
-              iVar4 += nAffixBuyDelta;
-              iVar3 += nAffixSellDelta;
-              __frame0.nQualityMod += nAffixRepairDelta;
             }
+          }
 
-            nAffixIter++;
-          } while (nAffixIter < 3);
+          ITEM_AddStatCostsToPrices(pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nDivisor);
+          break;
 
-          goto add_stat_costs_args_pushed;
-          case QUALITY_UNIQUE:
-            nAffixRepairDelta = ITEM_GetItemData_nFileIndex(pItem);
-          if (nAffixRepairDelta >= 0) {
-            nAffixRepairDelta = ITEM_GetItemData_nFileIndex(pItem);
-            pUniqueItemsTxt = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nAffixRepairDelta);
+        case QUALITY_UNIQUE:
+          if (ITEM_GetItemData_nFileIndex(pItem) >= 0) {
+            D2UniqueItemsTxt* pUniqueItemsTxt = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(ITEM_GetItemData_nFileIndex(pItem));
             if (pUniqueItemsTxt) {
-              if (nPrice <= 0xffff || !pUniqueItemsTxt->costMult) {
-                nAffixRepairDelta = pUniqueItemsTxt->costMult;
-                iVar1 = pUniqueItemsTxt->costAdd;
-                iVar4 = iVar4 + nAffixRepairDelta * nPrice / 1024 + iVar1;
-                iVar3 = iVar3 + nAffixRepairDelta * __frame0.nBuyPrice / 1024 + iVar1;
-                __frame0.nQualityMod = __frame0.nQualityMod + nAffixRepairDelta * __frame0.nRepairPrice / 1024 + iVar1;
+              if (nSellPrice > 0xffff && pUniqueItemsTxt->costMult) {
+                nSellMod += pUniqueItemsTxt->costAdd + pUniqueItemsTxt->costMult * (nSellPrice / 1024);
+                nBuyMod += pUniqueItemsTxt->costAdd + pUniqueItemsTxt->costMult * (nBuyPrice / 1024);
+                nRepairMod += pUniqueItemsTxt->costAdd + pUniqueItemsTxt->costMult * (nRepairPrice / 1024);
               } else {
-                nAffixRepairDelta = pUniqueItemsTxt->costAdd;
-                iVar1 = pUniqueItemsTxt->costMult;
-                iVar4 += ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * iVar1 + nAffixRepairDelta;
-                iVar3 += __frame0.nBuyPrice / 1024 * iVar1 + nAffixRepairDelta;
-                __frame0.nQualityMod = __frame0.nQualityMod + __frame0.nRepairPrice / 1024 * iVar1 + nAffixRepairDelta;
+                nSellMod += pUniqueItemsTxt->costAdd + pUniqueItemsTxt->costMult * nSellPrice / 1024;
+                nBuyMod += pUniqueItemsTxt->costAdd + pUniqueItemsTxt->costMult * nBuyPrice / 1024;
+                nRepairMod += pUniqueItemsTxt->costAdd + pUniqueItemsTxt->costMult * nRepairPrice / 1024;
               }
-
               break;
             }
           }
 
-          case QUALITY_MAGIC:
-            nItemVersion = GetMagicPrefix(pItem, 0);
-          pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nItemVersion);
+        case QUALITY_MAGIC:
+          pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicPrefix(pItem, 0));
           if (pMagicAffixTxt) {
-            if (nPrice <= 0xffff || !pMagicAffixTxt->multiply) {
-              iVar1 = pMagicAffixTxt->multiply;
-              nAffixRepairDelta = pMagicAffixTxt->add;
-              nAffixBuyDelta = iVar1 * nPrice / 1024 + nAffixRepairDelta;
-              nAffixSellDelta = iVar1 * __frame0.nBuyPrice / 1024 + nAffixRepairDelta;
-              nAffixRepairDelta = iVar1 * __frame0.nRepairPrice / 1024 + nAffixRepairDelta;
+            if (nSellPrice > 0xffff && pMagicAffixTxt->multiply) {
+              nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nSellPrice / 1024);
+              nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nBuyPrice / 1024);
+              nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nRepairPrice / 1024);
             } else {
-              iVar1 = pMagicAffixTxt->multiply;
-              nAffixRepairDelta = pMagicAffixTxt->add;
-              nAffixBuyDelta = ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * iVar1 + nAffixRepairDelta;
-              nAffixSellDelta = __frame0.nBuyPrice / 1024 * iVar1 + nAffixRepairDelta;
-              nAffixRepairDelta = __frame0.nRepairPrice / 1024 * iVar1 + nAffixRepairDelta;
+              nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nSellPrice / 1024;
+              nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nBuyPrice / 1024;
+              nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nRepairPrice / 1024;
             }
-
-            iVar4 += nAffixBuyDelta;
-            iVar3 += nAffixSellDelta;
-            __frame0.nQualityMod += nAffixRepairDelta;
           }
 
-          nItemVersion = GetMagicSuffix(pItem, 0);
-          pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)nItemVersion);
+          pMagicAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicSuffix(pItem, 0));
           if (pMagicAffixTxt) {
-            if (nPrice <= 0xffff || !pMagicAffixTxt->multiply) {
-              iVar1 = pMagicAffixTxt->multiply;
-              nAffixRepairDelta = pMagicAffixTxt->add;
-              nAffixSellDelta = iVar1 * nPrice / 1024 + nAffixRepairDelta;
-              nAffixBuyDelta = iVar1 * __frame0.nBuyPrice / 1024 + nAffixRepairDelta;
-              nRepairScaled = iVar1 * __frame0.nRepairPrice / 1024;
+            if (nSellPrice > 0xffff && pMagicAffixTxt->multiply) {
+              nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nSellPrice / 1024);
+              nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nBuyPrice / 1024);
+              nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * (nRepairPrice / 1024);
             } else {
-              nAffixRepairDelta = pMagicAffixTxt->add;
-              iVar1 = pMagicAffixTxt->multiply;
-              nAffixSellDelta = ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * iVar1 + nAffixRepairDelta;
-              nAffixBuyDelta = __frame0.nBuyPrice / 1024 * iVar1 + nAffixRepairDelta;
-              nRepairScaled = __frame0.nRepairPrice / 1024 * iVar1;
+              nSellMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nSellPrice / 1024;
+              nBuyMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nBuyPrice / 1024;
+              nRepairMod += pMagicAffixTxt->add + pMagicAffixTxt->multiply * nRepairPrice / 1024;
             }
-
-            iVar4 += nAffixSellDelta;
-            iVar3 += nAffixBuyDelta;
-            __frame0.nQualityMod += nRepairScaled + nAffixRepairDelta;
           }
 
-          goto add_stat_costs;
-          case QUALITY_SET:
-            nAffixRepairDelta = ITEM_GetItemData_nFileIndex(pItem);
-          pSetItemsTxt = DATATBLS::ItemTbls::GetSetItemsLine(nAffixRepairDelta);
+          ITEM_AddStatCostsToPrices(pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nDivisor);
+          break;
+
+        case QUALITY_SET: {
+          D2SetItemsTxt* pSetItemsTxt = DATATBLS::ItemTbls::GetSetItemsLine(ITEM_GetItemData_nFileIndex(pItem));
           if (pSetItemsTxt) {
-            if (nPrice <= 0xffff || !pSetItemsTxt->costMult) {
-              nAffixRepairDelta = pSetItemsTxt->costMult;
-              iVar1 = pSetItemsTxt->costAdd;
-              iVar4 = iVar4 + nAffixRepairDelta * nPrice / 1024 + iVar1;
-              iVar3 = iVar3 + nAffixRepairDelta * __frame0.nBuyPrice / 1024 + iVar1;
-              __frame0.nQualityMod = __frame0.nQualityMod + nAffixRepairDelta * __frame0.nRepairPrice / 1024 + iVar1;
+            if (nSellPrice > 0xffff && pSetItemsTxt->costMult) {
+              nSellMod += pSetItemsTxt->costAdd + pSetItemsTxt->costMult * (nSellPrice / 1024);
+              nBuyMod += pSetItemsTxt->costAdd + pSetItemsTxt->costMult * (nBuyPrice / 1024);
+              nRepairMod += pSetItemsTxt->costAdd + pSetItemsTxt->costMult * (nRepairPrice / 1024);
             } else {
-              nAffixRepairDelta = pSetItemsTxt->costAdd;
-              iVar1 = pSetItemsTxt->costMult;
-              iVar4 += ((int)(nPrice + (uVar2 & 0x3ff)) >> 10) * iVar1 + nAffixRepairDelta;
-              iVar3 += __frame0.nBuyPrice / 1024 * iVar1 + nAffixRepairDelta;
-              __frame0.nQualityMod = __frame0.nQualityMod + __frame0.nRepairPrice / 1024 * iVar1 + nAffixRepairDelta;
+              nSellMod += pSetItemsTxt->costAdd + pSetItemsTxt->costMult * nSellPrice / 1024;
+              nBuyMod += pSetItemsTxt->costAdd + pSetItemsTxt->costMult * nBuyPrice / 1024;
+              nRepairMod += pSetItemsTxt->costAdd + pSetItemsTxt->costMult * nRepairPrice / 1024;
             }
           }
-
           break;
-          case QUALITY_LOW:
-            iVar4 = -(nPrice / 2);
-          iVar3 = -(__frame0.nBuyPrice / 2);
-          __frame0.nQualityMod = -(__frame0.nRepairPrice / 2);
-          break;
-          case QUALITY_SUPERIOR:
-
-          case QUALITY_TAMPERED:
-            goto add_stat_costs;
         }
+
+        case QUALITY_LOW:
+          nSellMod = nSellPrice / -2;
+          nBuyMod = nBuyPrice / -2;
+          nRepairMod = nRepairPrice / -2;
+          break;
+
+        case QUALITY_SUPERIOR:
+        case QUALITY_TAMPERED:
+          ITEM_AddStatCostsToPrices(pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nDivisor);
+          break;
       }
 
-      apply_price_mods:
-      __frame0.nSellPrice = nPrice + iVar4 / nMaxStack;
-      __frame0.nBuyPrice += iVar3 / nMaxStack;
-      __frame0.nRepairPrice += __frame0.nQualityMod / nMaxStack;
-      if (nResult) {
-        ITEMS_CalcStaffModsPriceModifier(pItem, &__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack);
+      nSellPrice += nSellMod / nDivisor;
+      nBuyPrice += nBuyMod / nDivisor;
+      nRepairPrice += nRepairMod / nDivisor;
+      if (bMagicOrBetter) {
+        ITEMS_CalcStaffModsPriceModifier(pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nDivisor);
       }
     }
 
-    ITEMS_AddInventoryValueToTotal(&__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, pItem);
-    bIsStackable = CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0xca3, ".\\ITEMS\\Items.cpp");
-    if (bIsStackable) {
-      __frame0.nBuyPrice = __frame0.nBuyPrice / 4;
+    ITEMS_AddInventoryValueToTotal(&nSellPrice, &nBuyPrice, &nRepairPrice, pItem);
+    if (CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0xca3, ".\\ITEMS\\Items.cpp")) {
+      nBuyPrice /= 4;
     }
-
-    iVar3 = __frame0.nBuyPrice;
-    nResult = TXT_ItemTypes_CheckClass(pItem);
-    if (nResult) {
-      iVar3 = iVar3 / 4;
-      __frame0.nBuyPrice = iVar3;
+    if (TXT_ItemTypes_CheckClass(pItem)) {
+      nBuyPrice /= 4;
     }
 
     switch (nTransactionType) {
       case 1:
-        {
-          dwResult = ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem);
-          if (dwResult) {
-            dwResult = ITEM_CheckIfItemHasDurability(pItem);
-            if (dwResult) {
-              nResult = Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
-              iVar4 = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
-              if (nResult && iVar4 <= 0) {
-                iVar3 = 0;
-              }
-            }
+        if (ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem) && ITEM_CheckIfItemHasDurability(pItem)) {
+          const int nMaxDurability = Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
+          const int nDurability = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
+          if (nMaxDurability && nDurability <= 0) {
+            nBuyPrice = 0;
           }
-
-          break;
         }
+        break;
+
       case 3:
-        {
-          nResult = ITEM_GetTxtItemTypes_quiver(pItem);
-          if (!nResult) {
-            nResult = ITEM_GetTxtItemTypes_throwable(pItem);
-            if (!nResult) {
-              dwResult = ITEM_CheckIfItemHasDurability(pItem);
-              if (dwResult) {
-                iVar4 = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
-                nResult = Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
-                if (!nResult || iVar4 >= nResult) {
-                  __frame0.nRepairPrice = 0;
-                  iVar3 = __frame0.nBuyPrice;
-                } else {
-                  nAffixRepairDelta = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_replenish_durability, 0);
-                  iVar3 = __frame0.nBuyPrice;
-                  if (nAffixRepairDelta) {
-                    if (!(iVar4 < nResult - 1)) {
-                      __frame0.nRepairPrice = 0;
-                    } else {
-                      __frame0.nRepairPrice = (nResult - 1) * __frame0.nRepairPrice / nResult;
-                    }
-                  } else {
-                    __frame0.nRepairPrice = (nResult - iVar4) * __frame0.nRepairPrice / nResult;
-                  }
-                }
+        if (!ITEM_GetTxtItemTypes_quiver(pItem) && !ITEM_GetTxtItemTypes_throwable(pItem) && ITEM_CheckIfItemHasDurability(pItem)) {
+          const int nDurability = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
+          const int nMaxDurability = Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
+          if (nMaxDurability && nDurability < nMaxDurability) {
+            if (Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_replenish_durability, 0)) {
+              if (nDurability >= nMaxDurability - 1) {
+                nRepairPrice = 0;
+              } else {
+                nRepairPrice = (nMaxDurability - 1) * nRepairPrice / nMaxDurability;
               }
-            }
-          }
-
-          break;
-        }
-    }
-
-    D2NpcTxt* pNpcTxt;
-    pNpcTxt = DATATBLS::MonsterTbls::TXT_npc_GetLine(nNpcId);
-    if (pNpcTxt) {
-      if (__frame0.nSellPrice <= 0xffff || (iVar4 = pNpcTxt->sellMult , !iVar4)) {
-        iVar4 = pNpcTxt->sellMult;
-        __frame0.nSellPrice = iVar4 * __frame0.nSellPrice / 1024;
-      } else {
-        __frame0.nSellPrice = __frame0.nSellPrice / 1024 * iVar4;
-      }
-      if (iVar3 <= 0xffff || !iVar4) {
-        iVar3 = pNpcTxt->buyMult * iVar3;
-        __frame0.nBuyPrice = iVar3 / 1024;
-      } else {
-        __frame0.nBuyPrice = iVar3 / 1024 * pNpcTxt->buyMult;
-      }
-      if (__frame0.nRepairPrice <= 0xffff || !pNpcTxt->repMult) {
-        iVar3 = pNpcTxt->repMult * __frame0.nRepairPrice;
-        iVar3 = iVar3 / 1024;
-      } else {
-        iVar3 = __frame0.nRepairPrice / 1024 * pNpcTxt->repMult;
-      }
-
-      pQuestMultEntry = &pNpcTxt->questsellmultA;
-      for (nQuestMultIter = 0; nQuestMultIter < 3; nQuestMultIter++) {
-        if (pQuestMultEntry[-3] != QUEST_SpokeToWarriv) {
-          bIsStackable = QuestRecord::GetQuestState(pQuestBitBuffer, pQuestMultEntry[-3], QUESTSTATE_Completed);
-          if (bIsStackable == 1 || (bIsStackable = QuestRecord::GetQuestState(pQuestBitBuffer, pQuestMultEntry[-3], QUESTSTATE_RewardAwaits) , bIsStackable == 1)) {
-            if (__frame0.nSellPrice <= 0xffff || !*pQuestMultEntry) {
-              __frame0.nSellPrice = *pQuestMultEntry * __frame0.nSellPrice / 1024;
             } else {
-              __frame0.nSellPrice = __frame0.nSellPrice / 1024 * *pQuestMultEntry;
+              nRepairPrice = (nMaxDurability - nDurability) * nRepairPrice / nMaxDurability;
             }
-            if (__frame0.nBuyPrice <= 0xffff || !pQuestMultEntry[3]) {
-              __frame0.nBuyPrice = pQuestMultEntry[3] * __frame0.nBuyPrice / 1024;
-            } else {
-              __frame0.nBuyPrice = __frame0.nBuyPrice / 1024 * pQuestMultEntry[3];
-            }
-            if (iVar3 <= 0xffff || !pQuestMultEntry[6]) {
-              iVar3 = pQuestMultEntry[6] * iVar3 / 1024;
-            } else {
-              iVar3 = iVar3 / 1024 * pQuestMultEntry[6];
-            }
-          }
-        }
-
-        pQuestMultEntry++;
-      }
-
-      dwResult = ITEMS_IsA(pItem, ITEMTYPE_Book);
-      if (!dwResult) {
-        nResult = ITEM_GetTxtItemTypes_quiver(pItem);
-        if (!nResult) {
-          __frame0.nSellPrice *= nQuantity;
-          bIsStackable = IsStackable(pItem);
-          if (!bIsStackable || (dwResult = ITEM_CanBeRepaired(pItem) , !dwResult)) {
-            __frame0.nBuyPrice *= nQuantity;
           } else {
-            iVar4 = ITEM_GetMaxStack(pItem);
-            if (nQuantity < iVar4 && (nAffixRepairDelta = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_replenish_quantity, 0) , !nAffixRepairDelta)) {
-              iVar3 *= iVar4 - nQuantity;
-              __frame0.nBuyPrice = iVar4 * __frame0.nBuyPrice - iVar3;
-            } else {
-              __frame0.nBuyPrice = iVar4 * __frame0.nBuyPrice;
-              iVar3 = 0;
-            }
+            nRepairPrice = 0;
           }
         }
-      }
-      if (nTransactionType == 3) {
-        dwResult = ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem);
-        if (!dwResult) {
-          nResult = ITEMS_CalcChargedSkillPriceModifier(pItem, 10000);
-          iVar3 += nResult;
-        }
-      }
-
-      iVar4 = __frame0.nSellPrice;
-      nAffixRepairDelta = __frame0.nBuyPrice;
-      if (__frame0.nBuyPrice > pNpcTxt->maxBuy[nDifficulty]) {
-        nAffixRepairDelta = pNpcTxt->maxBuy[nDifficulty];
-      }
-
-      switch (nTransactionType) {
-        case 1:
-          {
-            __frame0.nSellPrice = 1;
-            if (nAffixRepairDelta >= 1) {
-              return nAffixRepairDelta;
-            }
-
-            break;
-          }
-        case 3:
-          {
-            if (nReducedPrices) {
-              nResult = DATATBLS::DataTbls::D2ApplyPercent(iVar3, nReducedPrices, 100);
-              iVar3 -= nResult;
-            }
-
-            __frame0.nSellPrice = 1;
-            if (iVar3 >= 1) {
-              return iVar3;
-            }
-
-            break;
-          }
-        default:
-          {
-            if (nReducedPrices) {
-              nResult = DATATBLS::DataTbls::D2ApplyPercent(__frame0.nSellPrice, nReducedPrices, 100);
-              __frame0.nSellPrice = iVar4 - nResult;
-            }
-            if (__frame0.nSellPrice < 1) {
-              return 1;
-            }
-          }
-      }
-
-      return __frame0.nSellPrice;
+        break;
     }
 
-    nResult = 3292;
-    HaltInternalError:
-    /* Shared assert-halt tail (GetInstructionPointer +
-                         ERROR_UnrecoverableInternalError_Halt + _exit): the 0xbba site falls through
-                         from 0062f283 and the 0xcdc site jumps here from 0062faa7. */ nAddress = Fog::Src::ErrorManager::GetInstructionPointer();
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", nAddress, nResult);
-    exit(-1);
-    add_stat_costs:
-    add_stat_costs_args_pushed:
-    ITEM_AddStatCostsToPrices(pItem, &__frame0.nSellPrice, &__frame0.nBuyPrice, &__frame0.nRepairPrice, nMaxStack);
-    nPrice = __frame0.nSellPrice;
-    goto apply_price_mods;
+    D2NpcTxt* pNpcTxt = DATATBLS::MonsterTbls::TXT_npc_GetLine(nNpcId);
+    if (!pNpcTxt) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdc);
+      exit(-1);
+    }
+
+    if (nSellPrice > 0xffff && pNpcTxt->sellMult) {
+      nSellPrice = nSellPrice / 1024 * pNpcTxt->sellMult;
+    } else {
+      nSellPrice = pNpcTxt->sellMult * nSellPrice / 1024;
+    }
+    // The game tests sellMult, not buyMult, before the scaled buy multiply (the Mac build does too).
+    if (nBuyPrice > 0xffff && pNpcTxt->sellMult) {
+      nBuyPrice = nBuyPrice / 1024 * pNpcTxt->buyMult;
+    } else {
+      nBuyPrice = pNpcTxt->buyMult * nBuyPrice / 1024;
+    }
+    if (nRepairPrice > 0xffff && pNpcTxt->repMult) {
+      nRepairPrice = nRepairPrice / 1024 * pNpcTxt->repMult;
+    } else {
+      nRepairPrice = pNpcTxt->repMult * nRepairPrice / 1024;
+    }
+
+    // npc.txt keeps the three quest columns of each kind as one array (the loop walks them by index);
+    // D2NpcTxt names them A/B/C, so they are indexed from the first.
+    for (int nQuest = 0; nQuest < 3; ++nQuest) {
+      if ((&pNpcTxt->questflagA)[nQuest] && (QuestRecord::GetQuestState(pQuestBitBuffer, (&pNpcTxt->questflagA)[nQuest], QUESTSTATE_Completed) == 1 || QuestRecord::GetQuestState(pQuestBitBuffer, (&pNpcTxt->questflagA)[nQuest], QUESTSTATE_RewardAwaits) == 1)) {
+        if (nSellPrice > 0xffff && (&pNpcTxt->questsellmultA)[nQuest]) {
+          nSellPrice = nSellPrice / 1024 * (&pNpcTxt->questsellmultA)[nQuest];
+        } else {
+          nSellPrice = (&pNpcTxt->questsellmultA)[nQuest] * nSellPrice / 1024;
+        }
+        if (nBuyPrice > 0xffff && (&pNpcTxt->questbuymultA)[nQuest]) {
+          nBuyPrice = nBuyPrice / 1024 * (&pNpcTxt->questbuymultA)[nQuest];
+        } else {
+          nBuyPrice = (&pNpcTxt->questbuymultA)[nQuest] * nBuyPrice / 1024;
+        }
+        if (nRepairPrice > 0xffff && (&pNpcTxt->questrepmultA)[nQuest]) {
+          nRepairPrice = nRepairPrice / 1024 * (&pNpcTxt->questrepmultA)[nQuest];
+        } else {
+          nRepairPrice = (&pNpcTxt->questrepmultA)[nQuest] * nRepairPrice / 1024;
+        }
+      }
+    }
+
+    if (!ITEMS_IsA(pItem, ITEMTYPE_Book) && !ITEM_GetTxtItemTypes_quiver(pItem)) {
+      nSellPrice *= nQuantity;
+      if (IsStackable(pItem) && ITEM_CanBeRepaired(pItem)) {
+        const int nMaxStack = ITEM_GetMaxStack(pItem);
+        if (nQuantity > nMaxStack) {
+          nQuantity = nMaxStack;
+        }
+        if (nQuantity < nMaxStack && !Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_replenish_quantity, 0)) {
+          nRepairPrice *= nMaxStack - nQuantity;
+        } else {
+          nRepairPrice = 0;
+        }
+        nBuyPrice = nMaxStack * nBuyPrice - nRepairPrice;
+      } else {
+        nBuyPrice *= nQuantity;
+      }
+    }
+
+    if (nTransactionType == 3 && !ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem)) {
+      nRepairPrice += ITEMS_CalcChargedSkillPriceModifier(pItem, 10000);
+    }
+
+    if (nBuyPrice > pNpcTxt->maxBuy[nDifficulty]) {
+      nBuyPrice = pNpcTxt->maxBuy[nDifficulty];
+    }
+
+    switch (nTransactionType) {
+      case 1:
+        return nBuyPrice < 1 ? 1 : nBuyPrice;
+
+      case 3:
+        if (nReducedPrices) {
+          nRepairPrice -= DATATBLS::DataTbls::D2ApplyPercent(nRepairPrice, nReducedPrices, 100);
+        }
+        return nRepairPrice < 1 ? 1 : nRepairPrice;
+
+      default:
+        if (nReducedPrices) {
+          nSellPrice -= DATATBLS::DataTbls::D2ApplyPercent(nSellPrice, nReducedPrices, 100);
+        }
+        return nSellPrice < 1 ? 1 : nSellPrice;
+    }
 }
 
 // 1.14d mac: 00173cf7
