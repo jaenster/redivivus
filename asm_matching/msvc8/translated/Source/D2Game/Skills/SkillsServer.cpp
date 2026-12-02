@@ -877,7 +877,7 @@ void __fastcall SKILLS_ApplyDamageToTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
         pUnit = pOwnerUnit;
       }
     }
-    if (!pDamage->wResultFlags) {
+    if (!pDamage->wResultFlags & 1) {
       return;
     }
 

@@ -482,7 +482,7 @@ void __fastcall Q35_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    if (nNpcId >= 0x219 && nNpcId <= 0x21b && !pA5Q5Data->bAncientsActive) {
+    if ((int32_t)nNpcId >= 0x219 && (int32_t)nNpcId <= 0x21b && !pA5Q5Data->bAncientsActive) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 4);
     }
 
