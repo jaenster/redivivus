@@ -994,7 +994,7 @@ void __fastcall NPC_ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     }
 
     pHireSlot->bActive = 1;
-    D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pUnit, pMerc, -1, pHireSlot, 0);
+    D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pUnit, pMerc, 0xffff, pHireSlot, 0);
     SendMercForHireList(pGame, SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c5), pNPC, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNPC)) <= 1);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c6), 0x2a, 5, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), !pMerc ? -1 : pMerc->nUnitGUID, 0);
     ResetNpcHireListIfEmpty(pGame, nNpcClassId, pGameNpc);
@@ -2138,7 +2138,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
           }
         }
 
-        D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pPlayer, pMerc, -1, &pHirelingSlots[nSlot], 0);
+        D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pPlayer, pMerc, 0xffff, &pHirelingSlots[nSlot], 0);
         break;
       }
 
