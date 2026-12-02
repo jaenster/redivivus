@@ -850,12 +850,12 @@ static BOOL __stdcall MONSTER_CanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTx
     if (pD2MonUModTxt->enabled == '\0') {
       return 0;
     }
-    if (!bExpansion && (uint16_t)pD2MonUModTxt->version >= 100) {
+    if (!bExpansion && pD2MonUModTxt->version >= 100) {
       return 0;
     }
 
     int nExcludeIdx = 0;
-    short int* pExclude = &pD2MonUModTxt->exclude1;
+    short int* pExclude = pD2MonUModTxt->exclude;
     do {
       if (*pExclude <= 0) {
         break;

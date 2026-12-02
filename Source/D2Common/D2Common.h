@@ -6753,13 +6753,12 @@ struct D2MonUModTxt {
     /* 0x00 */ short uniquemod;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ short version;
+    /* 0x04 */ uint16_t version;
     /* 0x06 */ char enabled;
     /* 0x07 */ char xfer;
     /* 0x08 */ char champion;
-    /* 0x09 */ char fpick;
-    /* 0x0A */ short exclude1;
-    /* 0x0C */ short exclude2;
+    /* 0x09 */ uint8_t fpick;
+    /* 0x0A */ short exclude[2];
     /* 0x0E */ short cpick[3];
     /* 0x14 */ short upick[3];
     /* 0x1A */ uint8_t field_0x1a;
