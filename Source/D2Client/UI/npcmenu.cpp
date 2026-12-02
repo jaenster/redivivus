@@ -4005,7 +4005,7 @@ int __stdcall NPCMENU_RequestMercResurrect() {
 // 1.14d mac: 000caa58
 void __stdcall NPCMENU_HireMerc() {
     POINT ptDialogPos;
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x36, gnNpcMenuMercHireCost2, (uint32_t)(uint16_t)gNpcMenuState.aMercForHire[gnNpcMenuMercHireCost1].nNameStringId);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x36, gnNpcMenuMercHireCost2, (uint32_t)gNpcMenuState.aMercForHire[gnNpcMenuMercHireCost1].nNameStringId);
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
