@@ -3307,8 +3307,8 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_FormatEtherealSocketedText": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "INV_FormatItemSpellDescText": EngineFunction<(this: void, pItem: U<T> | undefined, pItemsTxt: P<T, "D2ItemsTxt"> | undefined, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "INV_FormatItemTooltipWithCost": EngineFunction<(this: void, wszSrc: P<T, "uint16_t"> | undefined, wszDest: P<T, "uint16_t"> | undefined) => void>;
-    readonly "INV_FormatPlayerNameOnItem": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined) => number>;
-    readonly "INV_FormatPlayerNameWithBase": EngineFunction<(this: void, wszText1: P<T, "uint16_t"> | undefined, wszText2: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined) => number>;
+    readonly "INV_FormatPlayerNameOnItem": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "INV_FormatPlayerNameWithBase": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText1: P<T, "uint16_t"> | undefined, wszText2: P<T, "uint16_t"> | undefined) => number>;
     readonly "INV_FormatQuantityText": EngineFunction<(this: void, pQualityRecord: P<T, "D2ItemsTxt"> | undefined, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "INV_FormatReqDexText": EngineFunction<(this: void, pItemsTxt: P<T, "D2ItemsTxt"> | undefined, nReqAdjust: number, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "INV_FormatReqStrText": EngineFunction<(this: void, pItemsTxt: P<T, "D2ItemsTxt"> | undefined, nReqAdjust: number, wszText: P<T, "uint16_t"> | undefined) => void>;

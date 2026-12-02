@@ -212,8 +212,8 @@ D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawBodySlotCursorHighlight", ::D2Client::UI
 D2LUA_OV_CHECK("D2Client.UI.Inv.InitInventory", ::D2Client::UI::Inv::d2lua_ov_2739, "v");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetInventoryPageName", ::D2Client::UI::Inv::d2lua_ov_2740, "pn");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatEtherealSocketedText", ::D2Client::UI::Inv::d2lua_ov_2741, "vwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2742, "npw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2743, "nppw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2742, "nwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2743, "nwpp");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatQuantityText", ::D2Client::UI::Inv::d2lua_ov_2744, "vppw");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatDurabilityText", ::D2Client::UI::Inv::d2lua_ov_2745, "vpw");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatStackCountText", ::D2Client::UI::Inv::d2lua_ov_2746, "vnp");
@@ -401,8 +401,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2739, "D2Client.UI.Inv.InitInventory", ::D2Client::UI::Inv::d2lua_ov_2739, 4, "v", ""),
     D2LUA_OV(2740, "D2Client.UI.Inv.INV_GetInventoryPageName", ::D2Client::UI::Inv::d2lua_ov_2740, 4, "pn", "uint16_t"),
     D2LUA_OV(2741, "D2Client.UI.Inv.INV_FormatEtherealSocketedText", ::D2Client::UI::Inv::d2lua_ov_2741, 4, "vwp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(2742, "D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2742, 4, "npw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(2743, "D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2743, 4, "nppw", "uint16_t|uint16_t|D2UnitStrc"),
+    D2LUA_OV(2742, "D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2742, 4, "nwp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(2743, "D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2743, 4, "nwpp", "D2UnitStrc|uint16_t|uint16_t"),
     D2LUA_OV(2744, "D2Client.UI.Inv.INV_FormatQuantityText", ::D2Client::UI::Inv::d2lua_ov_2744, 4, "vppw", "D2ItemsTxt|uint16_t|D2UnitStrc"),
     D2LUA_OV(2745, "D2Client.UI.Inv.INV_FormatDurabilityText", ::D2Client::UI::Inv::d2lua_ov_2745, 4, "vpw", "uint16_t|D2UnitStrc"),
     D2LUA_OV(2746, "D2Client.UI.Inv.INV_FormatStackCountText", ::D2Client::UI::Inv::d2lua_ov_2746, 4, "vnp", "uint16_t"),
