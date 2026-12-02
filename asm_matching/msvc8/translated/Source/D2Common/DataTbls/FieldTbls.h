@@ -37,7 +37,7 @@ namespace D2Common { namespace DATATBLS { namespace FieldTbls {
 // offset lookup tables used for automap/collision field stepping.
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-int __stdcall FIELDTBLS_InitFieldData(struct D2ExpFieldFileStrc * pArchive, uint32_t dwUnused);
+int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize);
 // Frees the global field table data and zeroes all field dimensions/offsets.
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp

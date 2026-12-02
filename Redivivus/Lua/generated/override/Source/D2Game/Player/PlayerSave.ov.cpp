@@ -104,7 +104,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9427, "D2Game.PLAYER.PlayerSave.PLRSAVE_RestoreItemToBodyLoc", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9427, 2, "nwpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(9428, "D2Game.PLAYER.PlayerSave.SAVE_SerializeItemIfValid", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9428, 2, "npwwpnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
     D2LUA_OV(9429, "D2Game.PLAYER.PlayerSave.GetCarriedItemsCount", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9429, 2, "np", "D2InventoryStrc"),
-    D2LUA_OV(9430, "D2Game.PLAYER.PlayerSave.SAVE_SerializeInventoryItems", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9430, 2, "npwppnnnn", "SGAMEDATA|D2UnitStrc|D2InventoryStrc|uint16_t"),
+    D2LUA_OV(9430, "D2Game.PLAYER.PlayerSave.SAVE_SerializeInventoryItems", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9430, 2, "npwppnnnn", "SGAMEDATA|D2UnitStrc|D2InventoryStrc|uint8_t"),
     D2LUA_OV(9431, "D2Game.PLAYER.PlayerSave.GetCopyInventory", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9431, 2, "npwpnnnn", "SGAMEDATA|D2UnitStrc|uint16_t"),
     D2LUA_OV(9432, "D2Game.PLAYER.PlayerSave.PLRSAVE_SerializeCorpseData", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9432, 2, "npwpnn", "SGAMEDATA|D2UnitStrc|uint16_t"),
     D2LUA_OV(9433, "D2Game.PLAYER.PlayerSave.PLRSAVE_MakeSaveFileReturnBuffer", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9433, 2, "pnnpwpn", "D2SaveFileHeaderStrc|SGAMEDATA|D2UnitStrc|D2SaveFileHeaderStrc"),

@@ -58,7 +58,7 @@ int32_t __fastcall FindEndOfString(char * szString, int32_t nMaxSize) {
 }
 
 // 1.14d mac: 0020ac18
-int __stdcall PLAYERSAVE2_LoadOldSavegame_ReturnZero() {
+int __fastcall PLAYERSAVE2_LoadOldSavegame_ReturnZero(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return 0;
 }
 

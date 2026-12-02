@@ -3891,138 +3891,108 @@ BOOL __fastcall SKILLS_SrvStartSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026b6c8
 int32_t __fastcall SKILL_SpawnMissileFunction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t bApplyCastCost, int32_t nParam2, int32_t nParam3) {
-    D2RoomStrc* pUnitRoom;
-    BOOL bIsInTown;
-    eD2Skills eCurSkillId;
-    uint32_t bHasMana;
-    D2MissilesTxt* pMissileTxt;
-    int32_t nSkillDelay;
-    int nSkillLevel;
-    uint32_t nOffsetY;
-    uint32_t nOffsetX;
-    uint32_t nCursorX;
-    int bIsPlayerOrMon;
-    uint32_t nCursorY;
-    uint32_t nMissileDestY;
     if (!pGame || !pUnit) {
       return 0;
     }
 
-    uint32_t nResult = 0;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    int32_t nResult = 0;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    ::SGAMEDATA* _pGame = pGame;
+    BOOL bLivingUnit;
     if (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER) {
-      D2SkillStrc* pCurrentSkill;
-      bIsPlayerOrMon = 1;
-      pCurrentSkill = D2Common::Units::GetCurrentSkill(pUnit);
-      if (pCurrentSkill) {
-        nOffsetX = D2Common::Skills::SKILL_GetFlags(pCurrentSkill);
-        if (!(nOffsetX & 1) && !(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-          pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-          if (!pUnitRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pUnitRoom) , bIsInTown != 0)) {
-            D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-            if (pUnit->eUnitType != UNIT_PLAYER) {
-              return 0;
-            }
-
-            PLAYER::PlayerModes::PLRMODES_MoveToLocation(_pGame, pUnit, nullptr, 5, 0, 0, 1);
-            return 0;
+      bLivingUnit = TRUE;
+      D2SkillStrc* pCurrentSkill = D2Common::Units::GetCurrentSkill(pUnit);
+      if (pCurrentSkill && !(D2Common::Skills::SKILL_GetFlags(pCurrentSkill) & 1) && !(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+          D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+          if (pUnit->eUnitType == UNIT_PLAYER) {
+            PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, eD2PlayerAnimMode_ns::TownNeutral, 0, 0, 1);
           }
-        }
-      }
-      if (!nParam2 && (!pCurrentSkill || (eCurSkillId = D2Common::Skills::GetSkillId(pCurrentSkill, ".\\SKILLS\\Skills.cpp", 0xb47) , eCurSkillId != eSkill) || (nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pCurrentSkill, 1) , nSkillLevel <= 0))) {
-        pCurrentSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
-        if (!pCurrentSkill) {
+
           return 0;
         }
+      }
 
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pCurrentSkill, 1);
-        if (nSkillLevel <= 0) {
+      if (!nParam2 && (!pCurrentSkill || D2Common::Skills::GetSkillId(pCurrentSkill, ".\\SKILLS\\Skills.cpp", 0xb47) != eSkill || D2Common::Skills::GetSkillLevel(pUnit, pCurrentSkill, 1) <= 0)) {
+        D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
+        if (!pSkill || D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) <= 0) {
           return 0;
         }
       }
     } else {
-      bIsPlayerOrMon = 0;
+      bLivingUnit = FALSE;
     }
-    if (pSkillsTxt->srvdofunc < 0) {
-      return 0;
-    }
-    if (pSkillsTxt->srvdofunc >= 0xbf) {
-      return 0;
-    }
-    if (!(!bIsPlayerOrMon || !(pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) || (bHasMana = SKILL_CheckManaForCast(pUnit) , bHasMana != 0))) {
+
+    if (pSkillsTxt->srvdofunc < 0 || pSkillsTxt->srvdofunc >= 191 || bLivingUnit && pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && !SKILL_CheckManaForCast(pUnit)) {
       return 0;
     }
 
-    nSkillLevel = (int)pSkillsTxt->srvdofunc;
+    int nDoFunc = pSkillsTxt->srvdofunc;
     if (nParam3 && nParam2 && pSkillsTxt->ItemEffect > 1) {
-      nSkillLevel = (int)pSkillsTxt->ItemEffect;
-    }
-    if (SKILLSRVDOFUNCS[nSkillLevel]) {
-      nResult = (*SKILLSRVDOFUNCS[nSkillLevel])(_pGame, pUnit, eSkill, nSkillLvl);
-    }
-    if (pSkillsTxt->srvmissile[0] < 0 || (pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)pSkillsTxt->srvmissile[0]) , !pMissileTxt)) {
-      if (!nResult) {
-        return 0;
-      }
-    } else {
-      pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-      nCursorX = 0;
-      nCursorY = 0;
-      nResult = 0;
-      nMissileDestY = 0;
-      nOffsetY = 0;
-      nOffsetX = 0;
-      if (nParam2 && nParam3) {
-        SKILLS_GetTargetOrCursorPos(_pGame, pUnit, &nCursorX, &nCursorY);
-        nOffsetY = nCursorY;
-        nOffsetX = nCursorX;
-        if (nCursorX && nCursorY) {
-          nResult = nCursorX;
-          nMissileDestY = nCursorY;
-          nSkillDelay = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          nOffsetX -= nSkillDelay;
-          nSkillDelay = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          nResult += nOffsetX;
-          nOffsetY -= nSkillDelay;
-          nMissileDestY += nOffsetY;
-        }
-      }
-      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-        SKILLS_CreateMissileFromUnit(_pGame, (int)pSkillsTxt->srvmissile[0], pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nResult, nMissileDestY, 0);
-        nResult = 1;
-      } else {
-        CreatingAMissile(_pGame, (int)pSkillsTxt->srvmissile[0], pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nResult, nMissileDestY, 0);
-        nResult = 1;
-      }
-    }
-    if (!bApplyCastCost) {
-      return nResult;
-    }
-    if (bIsPlayerOrMon) {
-      if (!SKILLSRVSTFUNCS[pSkillsTxt->srvstfunc] || pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-        CalculateManaUse(_pGame, pUnit, eSkill, nSkillLvl);
-      }
-      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        RemoveQuanityOnUse(_pGame, pUnit);
-      }
+      nDoFunc = pSkillsTxt->ItemEffect;
     }
 
-    nSkillDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->delay, eSkill, nSkillLvl);
-    if (!(nSkillDelay > 0 && pUnit->eUnitType == UNIT_PLAYER)) {
-      return nResult;
+    D2SkillSrvDoFunc pfnDoFunc = SKILLSRVDOFUNCS[nDoFunc];
+    if (pfnDoFunc) {
+      nResult = pfnDoFunc(pGame, pUnit, eSkill, nSkillLvl);
     }
-    if (pSkillsTxt->anim == '\x12') {
-      if (!(pUnit->nSeqFrame & 0xffffff00U)) {
-        SetTimeoutEffect(_pGame, nSkillDelay, pUnit);
-        return nResult;
+
+    if (pSkillsTxt->srvmissile[0] >= 0 && D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillsTxt->srvmissile[0])) {
+      pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+      uint32_t nOffsetX = 0;
+      uint32_t nOffsetY = 0;
+      int32_t nTargetX = 0;
+      int32_t nTargetY = 0;
+      if (nParam2 && nParam3) {
+        SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nOffsetX, &nOffsetY);
+        if (nOffsetX && nOffsetY) {
+          nTargetX = nOffsetX;
+          nTargetY = nOffsetY;
+          nOffsetX -= D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          nOffsetY -= D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          nTargetX += nOffsetX;
+          nTargetY += nOffsetY;
+        }
       }
-    } else {
-      SetTimeoutEffect(_pGame, nSkillDelay, pUnit);
+
+      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+        SKILLS_CreateMissileFromUnit(pGame, pSkillsTxt->srvmissile[0], pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nTargetX, nTargetY, 0);
+      } else {
+        CreatingAMissile(pGame, pSkillsTxt->srvmissile[0], pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nTargetX, nTargetY, 0);
+      }
+
+      nResult = 1;
+    }
+
+    if (!nResult) {
+      return 0;
+    }
+
+    if (bApplyCastCost) {
+      if (bLivingUnit) {
+        if (!SKILLSRVSTFUNCS[pSkillsTxt->srvstfunc] || pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+          CalculateManaUse(pGame, pUnit, eSkill, nSkillLvl);
+        }
+
+        if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+          RemoveQuanityOnUse(pGame, pUnit);
+        }
+      }
+
+      const int32_t nDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->delay, eSkill, nSkillLvl);
+      if (nDelay > 0 && pUnit->eUnitType == UNIT_PLAYER) {
+        if (pSkillsTxt->anim == eD2PlayerAnimMode_ns::Sequence) {
+          if (!(pUnit->nSeqFrame & 0xffffff00U)) {
+            SetTimeoutEffect(pGame, nDelay, pUnit);
+          }
+        } else {
+          SetTimeoutEffect(pGame, nDelay, pUnit);
+        }
+      }
     }
 
     return nResult;

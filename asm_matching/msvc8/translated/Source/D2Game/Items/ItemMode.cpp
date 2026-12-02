@@ -2143,12 +2143,12 @@ void __fastcall ITEMMODE_DeleteItemFromInventory(::SGAMEDATA * pGame, D2UnitStrc
 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd250
-static void __stdcall ITEMMODE_ConsumeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0xf88);
+static void __stdcall ITEMMODE_ConsumeItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0xf88);
     eD2ItemFlag eItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
     D2Common::ITEMS::Items::ITEM_SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
-    GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit2, pUnit, eItemFlags);
-    ITEMMODE_DeleteItemFromInventory(pGame, pUnit2, pUnit, 0);
+    GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pPlayer, pItem, eItemFlags);
+    ITEMMODE_DeleteItemFromInventory(pGame, pPlayer, pItem, 0);
 }
 
 // 1.14d mac: 001bd08c
@@ -2282,7 +2282,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         }
 
         SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c9);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
       }
 
       return 1;
@@ -2296,7 +2296,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, 1, 0);
         Quests::QUESTS::SendQuestState(pUnit, 8);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
       }
 
@@ -2310,7 +2310,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxhp, 0x1400, 0);
         Quests::QUESTS::SendQuestState(pUnit, 0x12);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
       }
 
@@ -2324,7 +2324,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
         Quests::QUESTS::A5Q3::CalculateBonusResistances(pGame, pUnit);
         Quests::QUESTS::SendQuestState(pUnit, 0x21);
-        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
       }
 
@@ -2336,7 +2336,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x110d);
       SKILLS::SkillsServer::ClearSkills(pGame, pUnit);
       UNIT::SUnitMsg::ClearStats(pGame, pUnit);
-      ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+      ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
       return 1;
     }
@@ -2928,7 +2928,7 @@ BOOL __fastcall ITEMMODE_ConsumeKey(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
             D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pKey, UNITSTAT_quantity, -1, 0);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1605), pKey, '\x01', 0x46, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pKey, UNITSTAT_quantity, 0), 0);
           } else {
-            ITEMMODE_ConsumeItem(pGame, pKey, pUnit);
+            ITEMMODE_ConsumeItem(pGame, pUnit, pKey);
           }
 
           return 1;
@@ -4919,7 +4919,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (eItemType == ITEMTYPE_Book) {
         eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
         if (eSkillId == ~SKILL_Attack || (nChargesLeft = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) , nChargesLeft <= 0)) {
-          ITEMMODE_ConsumeItem(pGame, pScrollItem, pUnit);
+          ITEMMODE_ConsumeItem(pGame, pUnit, pScrollItem);
         } else {
           D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pScrollItem, UNITSTAT_quantity, -1, 0);
           nStatLayerOrCount = 0;
@@ -4939,7 +4939,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
         }
 
-        ITEMMODE_ConsumeItem(pGame, pScrollItem, pUnit);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pScrollItem);
       }
 
       nLine = 0x104c;
@@ -6319,7 +6319,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
     }
 
     ITEMMODE_InitItemCreateContext(nTmogClassId, pItem, &sItemGenCtx, pGame);
-    ITEMMODE_ConsumeItem(pGame, pItem, pUnitSaved);
+    ITEMMODE_ConsumeItem(pGame, pUnitSaved, pItem);
     pNewItem = Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
     pTargetUnit = pUnitSaved;
     if (!pNewItem) {
