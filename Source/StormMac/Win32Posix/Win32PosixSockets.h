@@ -121,6 +121,12 @@ WIN32POSIX_SIZE(fd_set, 0x104, 0x208);
 #define INVALID_SOCKET ((SOCKET)(~0))
 #define SOCKET_ERROR (-1)
 #define WSAEWOULDBLOCK 10035
+#define WSAEINPROGRESS 10036
+#define TCP_NODELAY 0x0001
+#define SOL_SOCKET 0xffff
+#define SO_KEEPALIVE 0x0008
+#define SO_SNDTIMEO 0x1005
+#define FIONBIO ((long)0x8004667EU)
 
 // WSAGetLastError and WSACleanup are d2_platform.h's.
 int WSAStartup(WORD wVersionRequested, LPWSADATA lpWSAData);

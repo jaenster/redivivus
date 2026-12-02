@@ -65,10 +65,9 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
     WSADATA wsaData;
     int nNoDelayOpt;
     int nKeepAliveOpt;
-    int nSendBufSize;
+    int nSendTimeout;
     u_long nNonBlockArg;
     int nResult;
-    char* szHostNameOrSockLen = szHostName;
     D2NetDataStrc* pSafesockStrc = D2_NEW_AT(D2NetDataStrc, ".\\Src\\Safesock.cpp", 0xcc);
     memset(pSafesockStrc, 0, sizeof(*pSafesockStrc));
     if (szConnectionAlias) {
@@ -87,9 +86,9 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
       return nullptr;
     }
 
-    SOCKET hSocket = socket(2, 1, 0);
+    SOCKET hSocket = socket(AF_INET, SOCK_STREAM, 0);
     pSafesockStrc->hSocket = hSocket;
-    if (hSocket == -1) {
+    if (hSocket == INVALID_SOCKET) {
       nResult = WSAGetLastError();
       pSafesockStrc->nWSALastError = nResult;
       pSafesockStrc->nError = 2;
@@ -99,28 +98,28 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
     }
 
     nNoDelayOpt = 1;
-    setsockopt(hSocket, 6, 1, (const char*)&nNoDelayOpt, 4);
+    setsockopt(hSocket, IPPROTO_TCP, TCP_NODELAY, (const char*)&nNoDelayOpt, sizeof(nNoDelayOpt));
     nKeepAliveOpt = 1;
-    setsockopt(hSocket, 0xffff, 8, (const char*)&nKeepAliveOpt, 4);
-    nSendBufSize = 3000;
-    setsockopt(hSocket, 0xffff, 0x1005, (const char*)&nSendBufSize, 4);
+    setsockopt(hSocket, SOL_SOCKET, SO_KEEPALIVE, (const char*)&nKeepAliveOpt, sizeof(nKeepAliveOpt));
+    nSendTimeout = 3000;
+    setsockopt(hSocket, SOL_SOCKET, SO_SNDTIMEO, (const char*)&nSendTimeout, sizeof(nSendTimeout));
 
     if (dwFlags & 1) {
       nNonBlockArg = 1;
-      ioctlsocket(hSocket, -0x7ffb9982, &nNonBlockArg);
+      ioctlsocket(hSocket, FIONBIO, &nNonBlockArg);
     }
 
     pSafesockStrc->bInit = 1;
     sockaddr_in connectAddr;
     memset(&connectAddr, 0, sizeof(connectAddr));
-    connectAddr.sin_family = 2;
+    connectAddr.sin_family = AF_INET;
     u_short nPortBE = ntohs(nPort);
     connectAddr.sin_port = nPortBE;
-    /* char * cp for inet_addr */ connectAddr.sin_addr = inet_addr(szHostNameOrSockLen);
-    nResult = connect(hSocket, (sockaddr*)&connectAddr, 0x10);
-    if (nResult == -1) {
+    connectAddr.sin_addr = inet_addr(szHostName);
+    nResult = connect(hSocket, (sockaddr*)&connectAddr, sizeof(connectAddr));
+    if (nResult == SOCKET_ERROR) {
       nResult = WSAGetLastError();
-      if (!(dwFlags & 1) || (nResult != 0x2733 && nResult != 0x2734)) {
+      if (!(dwFlags & 1) || (nResult != WSAEWOULDBLOCK && nResult != WSAEINPROGRESS)) {
         pSafesockStrc->nWSALastError = nResult;
         pSafesockStrc->nError = 3;
         DeleteCriticalSection(&pSafesockStrc->pSync);
@@ -133,12 +132,12 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
       pSafesockStrc->bInit = 0;
     }
     if (cp_0075d040[0] == '\0' || !inet_addr(cp_0075d040)) {
-      sockaddr_in sockNameBuf[1];
-      int nSockNameLen = 0x10;
-      nResult = getsockname(hSocket, (sockaddr*)sockNameBuf, &nSockNameLen);
-      if (nResult != -1) {
+      sockaddr_in sockName;
+      int nSockNameLen = sizeof(sockName);
+      nResult = getsockname(hSocket, (sockaddr*)&sockName, &nSockNameLen);
+      if (nResult != SOCKET_ERROR) {
         char* pSrcIp;
-        /* in_addr in for inet_ntoa */ pSrcIp = inet_ntoa(((sockaddr_in*)sockNameBuf)->sin_addr);
+        pSrcIp = inet_ntoa(sockName.sin_addr);
         strcpy(cp_0075d040, pSrcIp);
       }
     }

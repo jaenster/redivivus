@@ -510,7 +510,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     }
 
     nEntryCount--;
-    if (nEntryCount - (nEntryCount / 3) * 3 != 0) {
+    if (nEntryCount % 3 != 0) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     }
