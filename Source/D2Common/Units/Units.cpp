@@ -3807,7 +3807,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (SKILLS_GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f4a4
-void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
+BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
     int nWeaponAnimClass;
     BOOL bIsShapeshifted;
     D2ObjectsTxt* pObjTxt;
@@ -3847,12 +3847,12 @@ void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
           pUnit_00->pAnimSeq = 0;
           UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x96a);
           pUnit_00->nFrameCount = pUnit_00->pAnimData->nFrames << 8;
-          return;
+          return 1;
         }
 
         InitializeSequence(pUnit_00);
         UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x967);
-        return;
+        return 1;
         case UNIT_MONSTER:
           if (pUnit_00->eUnitType == UNIT_PLAYER && (bIsShapeshifted = DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnit_00) , bIsShapeshifted != 0) && (nUnitArg == 0xd || nUnitArg == 0xf)) {
             UNITS_AddRunVelocityBonus(pUnit_00, pUnit_00->nClassId);
@@ -3861,12 +3861,12 @@ void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
           UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x980);
           pUnit_00->pAnimSeq = 0;
           pUnit_00->nFrameCount = pUnit_00->pAnimData->nFrames << 8;
-          return;
+          return 1;
         }
 
         InitializeSequence(pUnit_00);
         UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x97e);
-        return;
+        return 1;
         case UNIT_OBJECT:
           if (nUnitArg < 8) {
             pObjTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit_00->nClassId);
@@ -3875,7 +3875,7 @@ void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
             pUnit_00->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[pAnimMode] << 8;
             if (pObjTxt->Sync) {
               pUnit_00->nAnimSpeed = wFrameDelta;
-              return;
+              return 1;
             }
 
             nRandomSpeed = Seed::RANDOM_RandomNumberSelector(&pUnit_00->sSeed, (int)wFrameDelta >> 3);
@@ -3886,7 +3886,7 @@ void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
             }
 
             pUnit_00->nAnimSpeed = (short int)nRandomSpeed;
-            return;
+            return 1;
           }
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x98a);
         exit(-1);
@@ -3895,19 +3895,19 @@ void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
             pUnit_00->nAnimSpeed = 0;
             pUnit_00->nFrameCount = 0x1100;
             pUnit_00->nGfxCurrentFrame = 0x1000;
-            return;
+            return 1;
           }
         if (nUnitArg == 0x5) {
           pUnit_00->nAnimSpeed = 0x100;
           pUnit_00->nFrameCount = 0x1100;
-          return;
+          return 1;
         }
 
         break;
         case UNIT_MISSILE:
           pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pUnit_00->nClassId);
         if (!pMissileTxt) {
-          return;
+          return 0;
         }
 
         nAnimRate = (uint32_t)pMissileTxt->animrate;
@@ -3928,7 +3928,7 @@ void __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
         break;
       }
 
-      return;
+      return 1;
     }
 }
 
