@@ -26,5 +26,18 @@ struct D2SeedStrc {
     /* 0x00 */ uint32_t nSeedLow;
     /* 0x04 */ uint32_t nSeedHigh;
 };
+// The seed step and the limited draw for the game's own seed, as plain forced-inline
+// functions; the templates in d2_platform.h serve the other seed-shaped records.
+static D2_SEED_ROLL_INLINE uint32_t D2_SeedRoll(D2SeedStrc* pSeed) {
+    uint64_t lNext = (uint64_t)pSeed->nSeedLow * 0x6ac690c5u + (uint64_t)pSeed->nSeedHigh;
+    pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
+    pSeed->nSeedLow = (uint32_t)lNext;
+    return (uint32_t)lNext;
+}
+static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(D2SeedStrc* pSeed, int nMax) {
+    if (nMax <= 0) return 0;
+    if ((nMax - 1) & nMax) return D2_SeedRoll(pSeed) % (uint32_t)nMax;
+    return D2_SeedRoll(pSeed) & (uint32_t)(nMax - 1);
+}
 
 #endif // D2_DEFINED_D2SeedStrc
