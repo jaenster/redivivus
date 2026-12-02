@@ -8,20 +8,17 @@
 #include "Source/D2Common/Path/Path.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Drlg/Path.inline.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2PathPointStrc) == 0x4, "D2PathPointStrc is 0x4 bytes on x86");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
-// Direction from a point to one of its 8 neighbours, laid out [dy + 1][dx + 1]; -1 at the centre.
-extern int32_t gaPathDirectionLookupTable[9];
 
 
 namespace D2Common { namespace Drlg { namespace Path {
 
 // Computes the squared Euclidean distance between two packed (X|Y) coordinates. Returns dx*dx + dy*dy. No callers found - likely referenced via function pointer table or dead code.
 int32_t __stdcall DRLGPATH_GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB) {
-    int nDeltaX = (uint16_t)nPackedA - (uint16_t)nPackedB;
-    int nDeltaY = (nPackedA >> 0x10) - (nPackedB >> 0x10);
-    return nDeltaY * nDeltaY + nDeltaX * nDeltaX;
+    return DRLGPATH_GetSquaredDistancePackedInline(nPackedA, nPackedB);
 }
 
 // Builds a list of coordinate points along a Bresenham line from source to destination. Stores packed (X,Y) coordinates in the output buffer and returns the point count. Sets the initial direction in *pnInitDir. Used by PathTypeFunc_15.
@@ -131,7 +128,7 @@ static int32_t __stdcall DRLGPATH_BuildBresenhamPointList(D2PathPointStrc tStart
 
 // Direction (0-7, -1 for none) from the source to an adjacent destination: the 3x3 table at 0x6F1E18 indexed 4 + dy*3 + dx. No callers found - likely used via function pointer.
 uint32_t __stdcall DRLGPATH_GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked) {
-    return gaPathDirectionLookupTable[4 + ((int)(nDstPacked >> 0x10) - (int)(nSrcPacked >> 0x10)) * 3 + ((int)(uint16_t)nDstPacked - (int)(uint16_t)nSrcPacked)];
+    return DRLGPATH_GetDirectionLookupFromPackedInline(nSrcPacked, nDstPacked);
 }
 
 // Attempts to step in a preferred direction, falling back to alternate directions on collision. Uses direction lookup tables at 0x6F1D98 to compute the target position. Tries up to 4 directions before marking the step as failed. Used by the dual-scan pathfinder (PathTypeFunc_15).
@@ -285,11 +282,10 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
     0x4
 }; D2_STATIC_GUARD(gaPathDualScanDirTableX_A, "D2Common::Drlg::Path::DRLGPATH_FindPathDualScan::gaPathDualScanDirTableX_A");
 
-    BOOL bStepped;
-    int nAhead;
-    D2DrlgPathScannerStrc* pActiveScannerA;
+
+    D2DrlgPathScannerStrc* pOtherScanner;
+    D2DrlgPathScannerStrc* pScanner;
     D2DrlgPathScannerStrc tScannerA;
-    D2DrlgPathScannerStrc tScannerB;
     tScannerA.nWaypointCount = 0;
     tScannerA.sCurPos.nX = 0;
     tScannerA.sCurPos.nY = 0;
@@ -298,9 +294,9 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
     tScannerA.pDirTableY = gaPathDualScanDirTableY_A;
     tScannerA.nFlags = 0;
     tScannerA.nDone = 0;
-    // Clears the whole waypoint array; written as the first word then the rest, the order the original zeroes it in.
     tScannerA.anWaypoints[0].nX = 0;
     memset(&tScannerA.anWaypoints[0].nY, 0, sizeof(tScannerA.anWaypoints) - sizeof(tScannerA.anWaypoints[0].nX));
+    D2DrlgPathScannerStrc tScannerB;
     tScannerB.nWaypointCount = 0;
     tScannerB.sCurPos.nX = 0;
     tScannerB.sCurPos.nY = 0;
@@ -311,44 +307,41 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
     tScannerB.nDone = 0;
     tScannerB.anWaypoints[0].nX = 0;
     memset(&tScannerB.anWaypoints[0].nY, 0, sizeof(tScannerB.anWaypoints) - sizeof(tScannerB.anWaypoints[0].nX));
-    D2DrlgPathScannerStrc* pActiveScannerB = &tScannerB;
-    D2DrlgPathScannerStrc* pScannerB = &tScannerA;
-    const int nStartX = tStartPos.nX;
-    const D2PathPointStrc tBlocked = pPoints[*pnCurIndex];
-    const int nBlockedDir = gaPathDirectionLookupTable[4 + (tBlocked.nY - tStartPos.nY) * 3 - nStartX + tBlocked.nX];
+    pOtherScanner = &tScannerB;
+    pScanner = &tScannerA;
+
+    int32_t nBlockedDir = DRLGPATH_GetDirectionLookupFromPackedInline(tStartPos, pPoints[*pnCurIndex]);
     tScannerA.nDir = nBlockedDir + 1;
     tScannerB.nDir = nBlockedDir + 7;
+
     tScannerB.sPos = tStartPos;
     tScannerA.sPos = tStartPos;
-    D2DrlgPathScannerStrc* pScanner = pScannerB;
+
     do {
       if (!pScanner->nDone) {
-        bStepped = DRLGPATH_TryStepWithFallbackDirections(pPathTypeArg, pScanner);
-        if (bStepped) {
+        if (DRLGPATH_TryStepWithFallbackDirections(pPathTypeArg, pScanner)) {
           if (pScanner->nWaypointCount > 0) {
-            // How far the step has come back along the original line, past the start point.
+            int32_t nAhead = 0;
             switch (nInitDir) {
               case 0:
                 nAhead = tStartPos.nY - pScanner->sCurPos.nY;
-              break;
+                break;
               case 1:
-                nAhead = pScanner->sCurPos.nX - nStartX;
-              break;
+                nAhead = pScanner->sCurPos.nX - tStartPos.nX;
+                break;
               case 2:
                 nAhead = pScanner->sCurPos.nY - tStartPos.nY;
-              break;
+                break;
               case 3:
-                nAhead = nStartX - pScanner->sCurPos.nX;
-              break;
-              default:
-                goto record_step;
+                nAhead = tStartPos.nX - pScanner->sCurPos.nX;
+                break;
             }
 
             if (nAhead > 0) {
-              nAhead = nAhead - 1 + *pnCurIndex;
+              nAhead += *pnCurIndex - 1;
               if (nAhead < *pnPointCount && pScanner->sCurPos.nX == pPoints[nAhead].nX && pScanner->sCurPos.nY == pPoints[nAhead].nY) {
                 if (pScanner->nWaypointCount >= nMaxSteps) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1bb);
+                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 443);
                   exit(-1);
                 }
 
@@ -356,31 +349,31 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
                 pScanner->nWaypointCount++;
                 pScanner->anWaypoints[pScanner->nWaypointCount].nX = 0;
                 DRLGPATH_InsertWaypointsIntoBuffer(nAhead, pPoints, pnCurIndex, pnPointCount, pScanner);
-                return pScannerB->nWaypointCount;
+                return pScanner->nWaypointCount;
               }
             }
           }
 
-          record_step:
-          if (1 < pActiveScannerB->nWaypointCount) {
-            const int nMeetIdx = pScanner->nFlags;
-            if (nMeetIdx) {
-              if (pScanner->sCurPos.nX == pActiveScannerB->anWaypoints[nMeetIdx - 2].nX && pScanner->sCurPos.nY == pActiveScannerB->anWaypoints[nMeetIdx - 2].nY) {
+          if (pOtherScanner->nWaypointCount > 1) {
+            if (pScanner->nFlags) {
+              if (pScanner->sCurPos.nX == pOtherScanner->anWaypoints[pScanner->nFlags - 2].nX && pScanner->sCurPos.nY == pOtherScanner->anWaypoints[pScanner->nFlags - 2].nY) {
                 pPoints[*pnCurIndex].nX = 0;
                 *pnPointCount = *pnCurIndex;
                 return 0;
               }
-
               pScanner->nFlags = 0;
             }
-            if (pScanner->sCurPos.nX == pActiveScannerB->sPos.nX && pScanner->sCurPos.nY == pActiveScannerB->sPos.nY) {
-              pScanner->nFlags = pActiveScannerB->nWaypointCount;
+
+            if (pScanner->sCurPos.nX == pOtherScanner->sPos.nX && pScanner->sCurPos.nY == pOtherScanner->sPos.nY) {
+              pScanner->nFlags = pOtherScanner->nWaypointCount;
             }
           }
+
           pScanner->anWaypoints[pScanner->nWaypointCount] = pScanner->sCurPos;
           pScanner->nWaypointCount++;
           pScanner->sPos = pScanner->sCurPos;
           pScanner->nDir = pScanner->pDirTableX[pScanner->nDir];
+
           if (pScanner->nWaypointCount >= nMaxSteps - *pnPointCount - 1) {
             pScanner->nDone = 1;
           }
@@ -389,74 +382,48 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
         }
       }
 
-      pActiveScannerA = pScanner;
+      D2DrlgPathScannerStrc* pSwap = pOtherScanner;
       if (!pScanner->nFlags) {
-        pScannerB = pActiveScannerB;
-        pActiveScannerA = pActiveScannerB;
-        pActiveScannerB = pScanner;
+        pOtherScanner = pScanner;
+        pScanner = pSwap;
       }
-    } while (!tScannerA.nDone && (pScanner = pActiveScannerA , !tScannerB.nDone));
+    } while (!(tScannerA.nDone || tScannerB.nDone));
 
-    if (nMaxSteps > 0x50) {
+    if (nMaxSteps > 80) {
       pPoints[*pnCurIndex].nX = 0;
       *pnPointCount = *pnCurIndex;
       return 0;
     }
 
-    // Keep whichever scanner ended nearer the target, unless the start was nearer still.
-    const D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;
-    const D2PathPointStrc tEndA = tScannerA.anWaypoints[tScannerA.nWaypointCount - 1];
-    const int nDxA = tEndA.nX - tTarget.nX;
-    const int nDyA = tEndA.nY - tTarget.nY;
-    const int nDistSqScanA = nDyA * nDyA + nDxA * nDxA;
-    const D2PathPointStrc tEndB = tScannerB.anWaypoints[tScannerB.nWaypointCount - 1];
-    const int nDxB = tEndB.nX - tTarget.nX;
-    const int nDyB = tEndB.nY - tTarget.nY;
-    const int nDistSqScanB = nDyB * nDyB + nDxB * nDxB;
-    const int nDxStart = pPathTypeArg->tStartCoord.nX - tTarget.nX;
-    const int nDyStart = pPathTypeArg->tStartCoord.nY - tTarget.nY;
-    const int nDistSqStart = nDyStart * nDyStart + nDxStart * nDxStart;
-    int nCopyAt;
-    if (!(nDistSqScanB > nDistSqScanA)) {
-      if (nDistSqStart < nDistSqScanB) {
+    int32_t nDistSqA = DRLGPATH_GetSquaredDistancePackedInline(tScannerA.anWaypoints[tScannerA.nWaypointCount - 1], pPathTypeArg->tTargetCoord);
+    int32_t nDistSqB = DRLGPATH_GetSquaredDistancePackedInline(tScannerB.anWaypoints[tScannerB.nWaypointCount - 1], pPathTypeArg->tTargetCoord);
+    int32_t nDistSqStart = DRLGPATH_GetSquaredDistancePackedInline(pPathTypeArg->tStartCoord, pPathTypeArg->tTargetCoord);
+
+    if (nDistSqB <= nDistSqA) {
+      if (nDistSqStart < nDistSqB) {
         return 0;
       }
-
-      nCopyAt = *pnCurIndex;
-      if (tScannerB.nWaypointCount <= 0) {
-        goto advance_path_end;
+      int32_t nStartIdx = *pnCurIndex;
+      for (int32_t i = 0; i < tScannerB.nWaypointCount; ++i) {
+        pPoints[nStartIdx + i] = tScannerB.anWaypoints[i];
       }
-
-      pScanner = &tScannerB;
+      *pnCurIndex += tScannerB.nWaypointCount;
+      *pnPointCount = *pnCurIndex;
+      pPoints[*pnCurIndex].nX = 0;
+      return pScanner->nWaypointCount;
     } else {
-      if (nDistSqStart < nDistSqScanA) {
+      if (nDistSqStart < nDistSqA) {
         return 0;
       }
-
-      nCopyAt = *pnCurIndex;
-      tScannerB.nWaypointCount = tScannerA.nWaypointCount;
-      if (tScannerA.nWaypointCount <= 0) {
-        goto advance_path_end;
+      int32_t nStartIdx = *pnCurIndex;
+      for (int32_t i = 0; i < tScannerA.nWaypointCount; ++i) {
+        pPoints[nStartIdx + i] = tScannerA.anWaypoints[i];
       }
-
-      pScanner = &tScannerA;
+      *pnCurIndex += tScannerA.nWaypointCount;
+      *pnPointCount = *pnCurIndex;
+      pPoints[*pnCurIndex].nX = 0;
+      return pScanner->nWaypointCount;
     }
-
-    {
-      const D2PathPointStrc* pCopySrc = pScanner->anWaypoints;
-      D2PathPointStrc* pCopyDst = pPoints + nCopyAt;
-      for (int nLeft = tScannerB.nWaypointCount; nLeft; nLeft--) {
-        *pCopyDst = *pCopySrc;
-        pCopySrc++;
-        pCopyDst++;
-      }
-    }
-
-    advance_path_end:
-    *pnCurIndex += tScannerB.nWaypointCount;
-    *pnPointCount = *pnCurIndex;
-    pPoints[*pnCurIndex].nX = 0;
-    return pActiveScannerA->nWaypointCount;
 }
 
 // Simplifies a path by removing redundant collinear waypoints. Iterates through the input path, comparing consecutive direction deltas. Points that continue in the same direction are skipped. Diagonal shortcuts (where both dx and dy change simultaneously) are also compressed. Returns the simplified point count.
