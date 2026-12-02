@@ -536,87 +536,94 @@ static void OBJECT_AnimateDoorTransition(D2UnitStrc * pUnit) {
 // Advances the animation frame of an object unit for one game tick, driven by the object's D2ObjectsTxt data. Handles cyclic vs. non-cyclic animations, door-transition objects, special objects (classId 0xC reverse-playing, 0xBD torch state-machine walk→neutral), spawn-monster triggers on anim end (Neutral→Walk transition), selectable/collision/light-RGB updates, and overlay removal on specific shrine/chest IDs.
 // 1.14d mac: 0011f351
 static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
-    int nClassId;
-    int* pGfxFrame;
     D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
-    eD2ObjectAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    uint32_t nFrameCnt = pTxtLine->FrameCnt[eAnimMode];
+    eD2ObjectAnimMode eAnimMode = pUnit->eAnimMode.eObjectMode;
+    const int nFrameCnt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eAnimMode];
     if (nFrameCnt == 0x100) {
       return;
     }
 
-    bool bCycleAnim = pTxtLine->CycleAnim[eAnimMode];
+    const int bCycleAnim = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->CycleAnim[eAnimMode];
     if (!bCycleAnim) {
       if (pTxtLine->IsDoor) {
         OBJECT_AnimateDoorTransition(pUnit);
         return;
       }
-      if (pUnit->nGfxCurrentFrame >= (int)(nFrameCnt - 0x100)) {
+
+      if (pUnit->nGfxCurrentFrame >= nFrameCnt - 0x100) {
         if (pUnit->nClassId == 0xbd && (eAnimMode == Opened || eAnimMode == Special1)) {
-          pUnit->eAnimMode.ePlayerMode = eAnimMode + Operating;
-          pUnit->nGfxCurrentFrame = (uint32_t)pTxtLine->Start[eAnimMode + Operating] << 8;
+          ++eAnimMode;
+          pUnit->eAnimMode.eObjectMode = eAnimMode;
+          pUnit->nGfxCurrentFrame = pTxtLine->Start[eAnimMode] << 8;
           Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
           D2Common::Units::InitAnimMode(pUnit);
           return;
         }
+
         if (eAnimMode != Operating) {
           return;
         }
 
-        pUnit->eAnimMode.ePlayerMode = Walk;
-        if (pTxtLine->OrderFlag[2] == '\x01') {
+        pUnit->eAnimMode.eObjectMode = Opened;
+        if (pTxtLine->OrderFlag[2] == 1) {
           pUnit->eUnitFlags |= UNITFLAG_PREDRAW;
         }
+
         if (pTxtLine->Parm[7]) {
-          Source::ClientEngine::CLIENT_SpawnMonstersAroundUnit(pUnit, pTxtLine->Parm[7] != 0xff ? 0x97 : 0x153, 4);
+          if (pTxtLine->Parm[7] == 0xff) {
+            Source::ClientEngine::CLIENT_SpawnMonstersAroundUnit(pUnit, 0x153, 4);
+          } else {
+            Source::ClientEngine::CLIENT_SpawnMonstersAroundUnit(pUnit, 0x97, 4);
+          }
         }
 
-        pUnit->nGfxCurrentFrame = (uint32_t)pTxtLine->Start[2] << 8;
+        pUnit->nGfxCurrentFrame = pTxtLine->Start[Opened] << 8;
         Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
         D2Common::Units::InitAnimMode(pUnit);
-        if (pTxtLine->Overlay && ((nClassId = pUnit->nClassId , nClassId == 0x162 || nClassId == 0x163) || nClassId == 0x18d || nClassId == 0x195 || nClassId == 0x197 || nClassId == 0x196 || nClassId == 0x164)) {
-          Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, 0x47);
+        if (pTxtLine->Overlay) {
+          const int nClassId = pUnit->nClassId;
+          if (nClassId == 0x162 || nClassId == 0x163 || nClassId == 0x18d || nClassId == 0x195 || nClassId == 0x197 || nClassId == 0x196 || nClassId == 0x164) {
+            Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, 0x47);
+          }
         }
 
-        SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, (uint32_t)pTxtLine->Selectable[pUnit->eAnimMode.ePlayerMode]);
-        OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[2], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
-        if (pTxtLine->HasCollision[pUnit->eAnimMode.ePlayerMode]) {
-          return;
+        SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, pTxtLine->Selectable[pUnit->eAnimMode.eObjectMode]);
+        OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[Opened], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
+        if (!pTxtLine->HasCollision[pUnit->eAnimMode.eObjectMode] && pTxtLine->HasCollision[Operating]) {
+          D2Common::Units::RemoveCollision_Vector(pUnit);
         }
-        if (!pTxtLine->HasCollision[1]) {
-          return;
-        }
-
-        D2Common::Units::RemoveCollision_Vector(pUnit);
         return;
       }
     }
-    if (pUnit->nClassId == 0xc) {
-      pGfxFrame = &pUnit->nGfxCurrentFrame;
-      *pGfxFrame -= (int)pUnit->nAnimSpeed;
-      if (*pGfxFrame < 0) {
-        pUnit->nGfxCurrentFrame += nFrameCnt;
-        return;
-      }
-    } else if (pUnit->nClassId == 0xbd && eAnimMode == Special1) {
-      pGfxFrame = &pUnit->nGfxCurrentFrame;
-      *pGfxFrame -= (int)pUnit->nAnimSpeed;
-      if (*pGfxFrame < 0) {
-        pUnit->eAnimMode.ePlayerMode = eD2PlayerAnimMode_ns::GetHit;
-        pUnit->nGfxCurrentFrame = (uint32_t)pTxtLine->Start[4] << 8;
-        Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
-        D2Common::Units::InitAnimMode(pUnit);
-        return;
-      }
-    } else {
-      pUnit->nGfxCurrentFrame += (int)pUnit->nAnimSpeed;
-      if (pUnit->nGfxCurrentFrame >= (int)nFrameCnt) {
-        if (!bCycleAnim) {
-          pUnit->nGfxCurrentFrame = nFrameCnt - 0x100;
-          return;
-        }
 
-        pUnit->nGfxCurrentFrame = ((uint32_t)pTxtLine->Start[eAnimMode] << 8) - nFrameCnt + pUnit->nGfxCurrentFrame;
+    if (pUnit->nClassId == 0xc) {
+      pUnit->nGfxCurrentFrame -= pUnit->nAnimSpeed;
+      if (pUnit->nGfxCurrentFrame < 0) {
+        pUnit->nGfxCurrentFrame += nFrameCnt;
+      }
+      return;
+    }
+
+    if (pUnit->nClassId == 0xbd && eAnimMode == Special1) {
+      pUnit->nGfxCurrentFrame -= pUnit->nAnimSpeed;
+      if (pUnit->nGfxCurrentFrame >= 0) {
+        return;
+      }
+
+      pUnit->eAnimMode.eObjectMode = Special2;
+      pUnit->nGfxCurrentFrame = pTxtLine->Start[Special2] << 8;
+      Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+      D2Common::Units::InitAnimMode(pUnit);
+      return;
+    }
+
+    pUnit->nGfxCurrentFrame += pUnit->nAnimSpeed;
+    const int nFrame = pUnit->nGfxCurrentFrame;
+    if (nFrame >= nFrameCnt) {
+      if (!bCycleAnim) {
+        pUnit->nGfxCurrentFrame = nFrameCnt - 0x100;
+      } else {
+        pUnit->nGfxCurrentFrame = (pTxtLine->Start[pUnit->eAnimMode.eObjectMode] << 8) - nFrameCnt + nFrame;
       }
     }
 }
