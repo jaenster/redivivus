@@ -5516,10 +5516,7 @@ int __stdcall NPCMENU_CloseGossipDialog() {
     if (gNpcMenuState.pGossipDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pGossipDialog);
       gNpcMenuState.pGossipDialog = 0;
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
     }
 
     return 1;
@@ -5534,10 +5531,7 @@ int __stdcall NPCMENU_CloseConfirmDialogAndInteraction() {
     if (gNpcMenuState.pActionConfirmDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pActionConfirmDialog);
       gNpcMenuState.pActionConfirmDialog = 0;
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
     }
 
     return 1;
@@ -5548,10 +5542,7 @@ static void __stdcall NPCMENU_SendCainIdentifyItems(char bUseGossip, int32_t nSp
     D2UnitStrc* pNpcUnit;
     pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : 0;
     if (!pNpcUnit) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
       return;
     }
 
@@ -5662,10 +5653,7 @@ int __stdcall NPCMENU_TradeOptionCallback() {
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
     D2InventoryStrc* pNpcInventory = pNpcUnit ? pNpcUnit->pInventory : nullptr;
     if (!pNpcInventory) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
       return 1;
     }
 
@@ -5686,10 +5674,7 @@ void DRAW_UI_NPC_INTERACTION() {
     uint32_t bDead = UNIT::Player::IsPlayerDead();
     if (bDead || !gNpcMenuState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , pNpcUnit && (!gNpcMenuState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , pNpcUnit && pNpcUnit->eAnimMode.ePlayerMode == Kick))) || !gNpcMenuState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , !pNpcUnit)) {
       NPCMENU_CloseAllDialogs();
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
     }
     if (gNpcMenuState.pGossipDialog) {
       Dialog::DIALOG_DrawBackground(gNpcMenuState.pGossipDialog);
@@ -5786,10 +5771,7 @@ int __stdcall NPCMENU_GambleDrawCallback() {
       gNpcMenuState.pInteractionDialog = 0;
     }
 
-    gNpcMenuState.eNpcUiState = NPCUI_NONE;
-    Inv::INV_ResetHoverAndContextState();
-    NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-    ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+    NPCMENU_CloseAndResetAllInline();
     return 1;
 }
 
@@ -5800,10 +5782,7 @@ int __stdcall NPCMENU_GambleMouseCallback() {
       gNpcMenuState.pInteractionDialog = 0;
     }
 
-    gNpcMenuState.eNpcUiState = NPCUI_NONE;
-    Inv::INV_ResetHoverAndContextState();
-    NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-    ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+    NPCMENU_CloseAndResetAllInline();
     return 1;
 }
 
@@ -5815,10 +5794,7 @@ int __stdcall NPCMENU_RepairDrawCallback() {
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x31, gNpcMenuState.nCurrentInteractedNpcGUID, (uint32_t)gNpcMenuState.nRepairCostGold);
     }
 
-    gNpcMenuState.eNpcUiState = NPCUI_NONE;
-    Inv::INV_ResetHoverAndContextState();
-    NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-    ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+    NPCMENU_CloseAndResetAllInline();
     return 1;
 }
 
@@ -5830,10 +5806,7 @@ int __stdcall NPCMENU_RepairMouseCallback() {
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x31, gNpcMenuState.nCurrentInteractedNpcGUID, (uint32_t)gNpcMenuState.nRepairCostGold);
     }
 
-    gNpcMenuState.eNpcUiState = NPCUI_NONE;
-    Inv::INV_ResetHoverAndContextState();
-    NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-    ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+    NPCMENU_CloseAndResetAllInline();
     return 1;
 }
 
@@ -5847,10 +5820,7 @@ int __stdcall NPCMENU_TradeDrawCallback() {
     D2UnitStrc* pNpcUnit;
     pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : 0;
     if (!pNpcUnit) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
     } else {
       if (gNpcMenuState.bInteractingWithNpc) {
         pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
@@ -6037,10 +6007,7 @@ namespace D2Client::UI::npcmenu {
 void __stdcall NPCMENU_ShowMainMenuDialog() {
     D2UnitStrc* pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
     if (!pNpcUnit) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
       return;
     }
     if (gNpcMenuState.pMainMenuDialog) {
@@ -7311,10 +7278,7 @@ int __stdcall NPCMENU_TalkOptionCallback() {
     D2UnitStrc* pNpcUnit;
     pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : 0;
     if (!pNpcUnit) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
       return 0;
     }
     if (gNpcMenuState.pInteractionDialog) {
@@ -7336,10 +7300,7 @@ int __stdcall NPCMENU_AkaraRespecOptionCallback() {
     D2UnitStrc* pNpcUnit;
     pNpcUnit = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : 0;
     if (!pNpcUnit) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      NPCMENU_CloseAndResetAllInline();
       return 0;
     }
     if (gNpcMenuState.pInteractionDialog) {

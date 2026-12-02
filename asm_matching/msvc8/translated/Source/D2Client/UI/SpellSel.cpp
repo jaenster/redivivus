@@ -1366,8 +1366,8 @@ static int32_t SPELLSEL_GetSkillTreeRowOffset(char cSkillRow) {
     return 0;
 }
 
-// 1.14d mac: 000ebb9c
-static int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
+// SPELLSEL_GetSkillTreeColumnOffset as SKILLTREE_DrawSkillNode expands it (the Mac calls it there).
+static D2_FORCEINLINE int32_t SPELLSEL_GetSkillTreeColumnOffsetInline(char cSkillColumn) {
     if (cSkillColumn == '\x01') {
       return ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131;
     }
@@ -1379,6 +1379,11 @@ static int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
     }
 
     return 0;
+}
+
+// 1.14d mac: 000ebb9c
+static int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
+    return SPELLSEL_GetSkillTreeColumnOffsetInline(cSkillColumn);
 }
 
 static inline void __fastcall SPELLSEL_DrawTabHeader(uint16_t * pThis, int, int32_t nYOffset) {
@@ -2032,28 +2037,7 @@ void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt
     }
 
     int32_t nRowY = SPELLSEL_GetSkillTreeRowOffset(pSkillDesc->skillrow);
-    uint8_t bySkillColumn = pSkillDesc->skillcolumn;
-    switch (bySkillColumn) {
-      case 1:
-        {
-          nColumnX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131;
-          break;
-        }
-      case 2:
-        {
-          nColumnX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xec;
-          break;
-        }
-      case 3:
-        {
-          nColumnX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xa7;
-          break;
-        }
-      default:
-        {
-          nColumnX = 0;
-        }
-    }
+    nColumnX = SPELLSEL_GetSkillTreeColumnOffsetInline(pSkillDesc->skillcolumn);
 
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();

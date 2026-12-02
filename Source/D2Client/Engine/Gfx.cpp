@@ -817,8 +817,9 @@ void __stdcall DRAW_UNIT_States_HaltTail(int nLine) {
     exit(-1);
 }
 
-// 1.14d mac: 000649f0
-uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
+// GFX_GetGfxInfoCofData as this file's callers expand it (GFX_AsyncLoadUnitSprites,
+// GFX_GetUnitSpriteOffset, GFX_IsUnitInsideBounds, GFX_IsUnitOnScreen; the Mac calls it there).
+static inline uint8_t * GFX_GetGfxInfoCofDataInline(D2UnitStrc * pUnit, int32_t pAnimMode) {
     D2GfxInfoUnkStrc* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -832,6 +833,11 @@ uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode
     }
 
     return nullptr;
+}
+
+// 1.14d mac: 000649f0
+uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
+    return GFX_GetGfxInfoCofDataInline(pUnit, pAnimMode);
 }
 
 // 1.14d mac: 00064a27
@@ -1919,73 +1925,60 @@ static D2GfxInfoUnkStrc * __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlock
       sprintf(szCofName, "sAsyncLoadBlock failed on async:%d unittype:%d unitclass:%d unitmode:%d weaponclass:%d wclass:%d\n", nAsyncBlockId, pUnit->eUnitType, pUnit->nClassId, nAnimMode, __frame0.nTransformGfx, D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&__frame0.nTransformGfx, nAnimMode, 0));
     } else {
       uint8_t nDirection;
-      pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-      if (pGfxInfo) {
-        pGfxInfoUnk = pGfxInfo->pGfxInfoUnk;
-        if (pGfxInfoUnk) {
-          while (pGfxInfoUnk->nAnimMode != nAnimMode) {
-            pGfxInfoUnk = pGfxInfoUnk->pNext;
-            if (!pGfxInfoUnk) {
-              return nullptr;
+      pCofData = GFX_GetGfxInfoCofDataInline(pUnit, nAnimMode);
+      if (pCofData) {
+        pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+        if (!pCofIdentity) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
+          exit(-1);
+        } else {
+          nLayerIdx = (uint32_t)pCofIdentity[2];
+          nFrame = 0;
+          nDirection = D2Common::Units::GetDirection(pUnit);
+          eUnitType = pUnit->eUnitType;
+          __frame0.nDir = (uint32_t)nDirection;
+          __frame0.nClassId = pUnit->nClassId;
+          __frame0.nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &__frame0.nClassId, &__frame0.nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
+          GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, __frame0.nClassId, nAnimMode, &__frame0.nDir, &nFrame, &__frame0.nFrameCount, nLayerIdx, 0);
+          __frame0.pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
+          if (!__frame0.pLayerData) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);
+            exit(-1);
+          } else {
+            nLayerIdx = 0;
+            if (*pCofIdentity <= 0) {
+              return __frame0.pRetVal;
             }
-          }
 
-          pCofData = pGfxInfoUnk->pCofDataArray->pFileData;
-          if (pCofData) {
-            pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
-            if (!pCofIdentity) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
-              exit(-1);
-            } else {
-              nLayerIdx = (uint32_t)pCofIdentity[2];
-              nFrame = 0;
-              nDirection = D2Common::Units::GetDirection(pUnit);
-              eUnitType = pUnit->eUnitType;
-              __frame0.nDir = (uint32_t)nDirection;
-              __frame0.nClassId = pUnit->nClassId;
-              __frame0.nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-              D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &__frame0.nClassId, &__frame0.nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
-              GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, __frame0.nClassId, nAnimMode, &__frame0.nDir, &nFrame, &__frame0.nFrameCount, nLayerIdx, 0);
-              __frame0.pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
-              if (!__frame0.pLayerData) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);
-                exit(-1);
-              } else {
-                nLayerIdx = 0;
-                if (*pCofIdentity <= 0) {
-                  return __frame0.pRetVal;
-                }
-
-                while ((nDirection = __frame0.pLayerData[nLayerIdx]) < 0x10) {
-                  memset(&sSpriteParams, 0, sizeof(sSpriteParams));
-                  pFrameResult = &__frame0.nFrameResult;
-                  nErrLineVal = 0;
-                  nStateFlagResult = nAnimMode;
-                  nErrLineVal = GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nErrLineVal, pFrameResult, nDirection, nStateFlagResult);
-                  if (nErrLineVal) {
-                    nStateFlagResult = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId);
-                    if (!nStateFlagResult) {
-                      sSpriteParams.pDC6 = 0;
-                      nCallResult = D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sSpriteParams);
-                      if (!nCallResult) {
-                        return (D2GfxInfoUnkStrc*)-1;
-                      }
-                      if (!((uint8_t)sSpriteParams.dwRenderFlags & 4)) {
-                        __frame0.pRetVal = 0;
-                      }
-                    }
+            while ((nDirection = __frame0.pLayerData[nLayerIdx]) < 0x10) {
+              memset(&sSpriteParams, 0, sizeof(sSpriteParams));
+              pFrameResult = &__frame0.nFrameResult;
+              nErrLineVal = 0;
+              nStateFlagResult = nAnimMode;
+              nErrLineVal = GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nErrLineVal, pFrameResult, nDirection, nStateFlagResult);
+              if (nErrLineVal) {
+                nStateFlagResult = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId);
+                if (!nStateFlagResult) {
+                  sSpriteParams.pDC6 = 0;
+                  nCallResult = D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sSpriteParams);
+                  if (!nCallResult) {
+                    return (D2GfxInfoUnkStrc*)-1;
                   }
-
-                  nLayerIdx++;
-                  if ((int)nLayerIdx >= (int)(uint32_t)*pCofIdentity) {
-                    return __frame0.pRetVal;
+                  if (!((uint8_t)sSpriteParams.dwRenderFlags & 4)) {
+                    __frame0.pRetVal = 0;
                   }
                 }
+              }
 
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
-                exit(-1);
+              nLayerIdx++;
+              if ((int)nLayerIdx >= (int)(uint32_t)*pCofIdentity) {
+                return __frame0.pRetVal;
               }
             }
+
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
+            exit(-1);
           }
         }
       }
@@ -2433,25 +2426,7 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
       }
     }
 
-    int32_t nErrLine = pSeqMode;
-    D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      return;
-    }
-
-    pGfxInfoUnk = pGfxInfo->pGfxInfoUnk;
-    while (pGfxInfoUnk) {
-      if (pGfxInfoUnk->nAnimMode == nErrLine) {
-        break;
-      }
-
-      pGfxInfoUnk = pGfxInfoUnk->pNext;
-    }
-
-    if (!pGfxInfoUnk) {
-      return;
-    }
-    if (!pGfxInfoUnk->pCofDataArray->pFileData) {
+    if (!GFX_GetGfxInfoCofDataInline(pUnit, pSeqMode)) {
       return;
     }
 
@@ -2497,37 +2472,16 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
     int nClassId = pUnit->nClassId;
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
-    const int nAnimMode = pSeqMode;
-    D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      return 0;
-    }
-
-    for (pGfxInfoUnk = pGfxInfo->pGfxInfoUnk; pGfxInfoUnk; pGfxInfoUnk = pGfxInfoUnk->pNext) {
-      if (pGfxInfoUnk->nAnimMode == nAnimMode) {
-        pData = pGfxInfoUnk->pCofDataArray->pFileData;
-        if (!pData) {
-          return 0;
-        }
-
-        pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
-        if (!pCofHeader) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
-          exit(-1);
-        }
-        if (nTestX < pCofHeader->nXMin - 0x10 + nOriginX) {
-          return 0;
-        }
-        if (nTestX >= pCofHeader->nXMax + 0x10 + nOriginX) {
-          return 0;
-        }
-        if (nTestY < pCofHeader->nYMin - 0x10 + nOriginY) {
-          return 0;
-        }
-        if (nTestY < pCofHeader->nYMax + 0x10 + nOriginY) {
-          return 1;
-        }
-        break;
+    pData = GFX_GetGfxInfoCofDataInline(pUnit, pSeqMode);
+    if (pData) {
+      pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
+      if (!pCofHeader) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
+        exit(-1);
+      }
+      if (nTestX >= pCofHeader->nXMin - 0x10 + nOriginX && nTestX < pCofHeader->nXMax + 0x10 + nOriginX
+          && nTestY >= pCofHeader->nYMin - 0x10 + nOriginY && nTestY < pCofHeader->nYMax + 0x10 + nOriginY) {
+        return 1;
       }
     }
 
@@ -2558,26 +2512,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     int nClassId = pUnit->nClassId;
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
-    int nWeaponClassOrFlag = pSeqMode;
-    D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      return 0;
-    }
-
-    pGfxInfoUnk = pGfxInfo->pGfxInfoUnk;
-    while (pGfxInfoUnk) {
-      if (pGfxInfoUnk->nAnimMode == nWeaponClassOrFlag) {
-        break;
-      }
-
-      pGfxInfoUnk = pGfxInfoUnk->pNext;
-    }
-
-    if (!pGfxInfoUnk) {
-      return 0;
-    }
-
-    uint8_t* pData = pGfxInfoUnk->pCofDataArray->pFileData;
+    uint8_t* pData = GFX_GetGfxInfoCofDataInline(pUnit, pSeqMode);
     if (!pData) {
       return 0;
     }
@@ -2588,11 +2523,11 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
       exit(-1);
     }
 
-    nWeaponClassOrFlag = pCofHeader->nXMin + nOriginXAdj;
+    int nLeftX = pCofHeader->nXMin + nOriginXAdj;
     if (bCenterAdjust) {
-      nWeaponClassOrFlag -= (pCofHeader->nYMax - pCofHeader->nYMin) / 2;
+      nLeftX -= (pCofHeader->nYMax - pCofHeader->nYMin) / 2;
     }
-    if (!(nWeaponClassOrFlag < UI::ui::ScreenSizeX - 1 && pCofHeader->nXMax + nOriginXAdj >= 0 && pCofHeader->nYMax + nOriginY >= 0)) {
+    if (!(nLeftX < UI::ui::ScreenSizeX - 1 && pCofHeader->nXMax + nOriginXAdj >= 0 && pCofHeader->nYMax + nOriginY >= 0)) {
       return 0;
     }
 

@@ -105,6 +105,23 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
 }
 
 // Find collision-free coords near drop point. Offset (+2,+3), check if better room exists, then scan for free space using SPAWN_ITEM_COLLISION + COLLISION_ITEMS flags. Returns room or NULL if no space found.
+// FindBestSpotToSpawnItem as the drop spawners in this file expand it (the Mac build calls it there).
+static inline D2RoomStrc * FindBestSpotToSpawnItemInline(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
+    int nX = pPoint->x + 2;
+    int nY = pPoint->y + 3;
+    D2RoomStrc* pFoundRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    if (pFoundRoom) {
+      pNewPosition->x = nX;
+      pNewPosition->y = nY;
+    } else {
+      pNewPosition->x = pPoint->x;
+      pNewPosition->y = pPoint->y;
+    }
+
+    pFoundRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, pNewPosition, pPoint, nCollisionMask, 0x3e01, 0x801, (uint32_t)nMaxSearchRadius);
+    return pFoundRoom;
+}
+
 // 1.14d mac: 001c18b7
 D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
     int nX = pPoint->x + 2;
@@ -2335,18 +2352,7 @@ D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomSt
 
     int32_t nRolledClassId = ITEMDROP_RollItemClassByLevel(pGame, pRoomSeed, -1, 0, 0, nItemLevel);
     ptCandidatePos = *pCoordsIn;
-    LONG nCoordsIn = ptCandidatePos.x + 2;
-    int nOffsetY = ptCandidatePos.y + 3;
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCoordsIn, nOffsetY);
-    if (pSpawnRoom) {
-      ptSpawnPos.x = nCoordsIn;
-      ptSpawnPos.y = nOffsetY;
-    } else {
-      ptSpawnPos.x = ptCandidatePos.x;
-      ptSpawnPos.y = ptCandidatePos.y;
-    }
-
-    pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, &ptSpawnPos, &ptCandidatePos, 1, 0x3e01, 0x801, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItemInline(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
@@ -2398,18 +2404,7 @@ D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * p
     }
 
     ptCandidatePos = *pCoordsIn;
-    LONG nCoordsIn = ptCandidatePos.x + 2;
-    int nOffsetY = ptCandidatePos.y + 3;
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCoordsIn, nOffsetY);
-    if (pSpawnRoom) {
-      ptSpawnPos.x = nCoordsIn;
-      ptSpawnPos.y = nOffsetY;
-    } else {
-      ptSpawnPos.x = ptCandidatePos.x;
-      ptSpawnPos.y = ptCandidatePos.y;
-    }
-
-    pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, &ptSpawnPos, &ptCandidatePos, 1, 0x3e01, 0x801, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItemInline(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       D2UnitStrc* pUnit;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
@@ -2493,8 +2488,6 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
     POINT ptSpawnPos;
     D2SeedStrc* pRoomSeed;
     D2ItemGenContextStrc sItemGenCtx;
-    LONG nCoordsIn;
-    D2RoomStrc* pCoordsIn;
     D2RoomStrc* pRoomSaved = pRoom;
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     int32_t nEffectiveMonLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
@@ -2524,19 +2517,8 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
       D2RoomStrc* pSpawnRoom;
       ptCandidatePos.x = pCoords->x;
       ptCandidatePos.y = pCoords->y;
-      nCoordsIn = ptCandidatePos.x + 2;
-      nRollRetry = ptCandidatePos.y + 3;
-      pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoomSaved, nCoordsIn, nRollRetry);
+      pSpawnRoom = FindBestSpotToSpawnItemInline(pRoomSaved, &ptCandidatePos, &ptSpawnPos, 1, 1);
       if (pSpawnRoom) {
-        ptSpawnPos.x = nCoordsIn;
-        ptSpawnPos.y = nRollRetry;
-      } else {
-        ptSpawnPos.x = ptCandidatePos.x;
-        ptSpawnPos.y = ptCandidatePos.y;
-      }
-
-      pCoordsIn = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoomSaved, &ptSpawnPos, &ptCandidatePos, 1, 0x3e01, 0x801, 1);
-      if (pCoordsIn) {
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
         sItemGenCtx.pUnit = pUnit;
         sItemGenCtx.pSeed = pRoomSeed;
@@ -2547,7 +2529,7 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
         sItemGenCtx.dwMode = 3;
         sItemGenCtx.nPosX = ptSpawnPos.x;
         sItemGenCtx.nPosY = ptSpawnPos.y;
-        sItemGenCtx.pDrlgRoom = pCoordsIn;
+        sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_INVALID;
         sItemGenCtx.nItemLevel = nEffectiveMonLevel;
@@ -2597,18 +2579,7 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
 
     int32_t nRolledClassId = ITEMDROP_RollMiscItemClass(pGame, pRoomSeed, nEffectiveMonLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterFlag);
     ptCandidatePos = *pCoords;
-    int nOffsetX = ptCandidatePos.x + 2;
-    LONG nCoordsIn = ptCandidatePos.y + 3;
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nOffsetX, nCoordsIn);
-    if (pSpawnRoom) {
-      ptSpawnPos.x = nOffsetX;
-      ptSpawnPos.y = nCoordsIn;
-    } else {
-      ptSpawnPos.x = ptCandidatePos.x;
-      ptSpawnPos.y = ptCandidatePos.y;
-    }
-
-    pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, &ptSpawnPos, &ptCandidatePos, 1, 0x3e01, 0x801, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItemInline(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
@@ -2629,10 +2600,32 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
     return nullptr;
 }
 
+// GetLevel as its callers inlined it.
+static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) {
+    if (pUnit) {
+      if (pUnit->eUnitType == UNIT_MONSTER) {
+        int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        return nLevel > 1 ? nLevel : 1;
+      }
+
+      if (pUnit->eUnitType == UNIT_PLAYER) {
+        int nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+        return nLevel > 1 ? nLevel : 1;
+      }
+
+      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    } else if (eLevel == LEVEL_None) {
+      return 1;
+    }
+
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    int nLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    return nLevel > 1 ? nLevel : 1;
+}
+
 // Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls ITEM_CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 // 1.14d mac: 001c5024
 D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2UnitStrc * * ppUnit, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    ::SGAMEDATA* pGameFromUnit;
     uint32_t nItemClassId;
     D2ItemsTxt* pItemsTxtLine;
     D2RoomStrc* pSpawnRoom;
@@ -2650,29 +2643,14 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     BOOL bIsMonster = 0;
-    if (!pUnit) {
-      nItemClassId = 1;
-    } else {
-      eD2LevelId eLevelId;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        nItemClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-        bIsMonster = 1;
-      } else if (pUnit->eUnitType == UNIT_PLAYER) {
-        nItemClassId = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-      } else {
-        pSpawnRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pSpawnRoom);
-        pGameFromUnit = UNIT::SUnit::GetGamePointer(pUnit);
-        nItemClassId = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevelId, pGameFromUnit->nDifficulty, pGameFromUnit->bExpansion);
-      }
-      if ((int)nItemClassId <= 1) {
-        nItemClassId = 1;
-      }
+    if (pUnit) {
+      bIsMonster = pUnit->eUnitType == UNIT_MONSTER;
     }
 
-    *pnItemLevel = nItemClassId;
+    nItemLevel = GetLevelInline(pUnit, LEVEL_None);
+    *pnItemLevel = nItemLevel;
     if (!pUnit->dwDropItemCode) {
-      nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, &pUnit->sSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, nItemClassId);
+      nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, &pUnit->sSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, nItemLevel);
       if (eQuality == QUALITY_MAGIC) {
         nRollRetry = 0;
         pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -2726,29 +2704,6 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     return pDVar1;
-}
-
-// GetLevel as its callers inlined it.
-static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) {
-    if (pUnit) {
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-        return nLevel > 1 ? nLevel : 1;
-      }
-
-      if (pUnit->eUnitType == UNIT_PLAYER) {
-        int nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-        return nLevel > 1 ? nLevel : 1;
-      }
-
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
-    } else if (eLevel == LEVEL_None) {
-      return 1;
-    }
-
-    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    int nLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
-    return nLevel > 1 ? nLevel : 1;
 }
 
 // Explicit GuardStack((int)pCreatedItem) tail: return value is the newly-created item unit, or NULL on failure.
@@ -2906,8 +2861,6 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // 1.14d mac: 001c5d78
 void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nGoldAmount, D2UnitStrc * * pUnitTable, int * pnUnitCount, int32_t nMaxPiles) {
     D2UnitStrc* pGoldItem;
-    int nY;
-    int nX;
     POINT ptUnitCoords;
     POINT ptSpawnPos;
     int32_t nGoldClassId;
@@ -2927,7 +2880,6 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     }
 
     do {
-      D2RoomStrc* pSpawnRoom;
       if (*pnUnitCount >= nMaxPiles) {
         return;
       }
@@ -2941,17 +2893,7 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       nGoldAllocated += nPileAmount;
       nGoldAmount -= nPileAmount;
       D2Common::Units::GetCoords(pUnit, &ptUnitCoords);
-      nX = ptUnitCoords.x + 2;
-      nY = ptUnitCoords.y + 3;
-      pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pCurrentRoom, nX, nY);
-      if (pSpawnRoom) {
-        ptSpawnPos.x = nX;
-        ptSpawnPos.y = nY;
-      } else {
-        ptSpawnPos = ptUnitCoords;
-      }
-
-      pCurrentRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pCurrentRoom, &ptSpawnPos, &ptUnitCoords, 1, 0x3e01, 0x801, 0);
+      pCurrentRoom = FindBestSpotToSpawnItemInline(pCurrentRoom, &ptUnitCoords, &ptSpawnPos, 1, 0);
       if (!pCurrentRoom) {
         return;
       }

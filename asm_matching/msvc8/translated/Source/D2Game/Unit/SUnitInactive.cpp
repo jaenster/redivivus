@@ -161,7 +161,7 @@ namespace D2Game { namespace UNIT { namespace SUnitInactive {
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00283a4b
-static void SUNITINACTIVE_FreeInactiveMonster(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pUnit) {
+static inline void SUNITINACTIVE_FreeInactiveMonster(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pUnit) {
     if (pUnit->pMapAi) {
       D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pUnit->pMapAi);
     }
@@ -326,11 +326,7 @@ static void SUNITINACTIVE_RemoveInactiveMonsterByClassId(::SGAMEDATA * pGame, ui
               pPrevMonster->pNext = pCurMonster->pNext;
               Ai::AiGeneral::ClearMinionList(pGame, pCurMonster->pMinionList);
             }
-            if (pCurMonster->pMapAi) {
-              D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pCurMonster->pMapAi);
-            }
-
-            D2_FREE_POOL_AT(pGame->pMemoryPool, pCurMonster, ".\\UNIT\\SUnitInactive.cpp", 0x8c);
+            SUNITINACTIVE_FreeInactiveMonster(pGame, pCurMonster);
             return;
           }
 
@@ -351,11 +347,7 @@ static void SUNITINACTIVE_FreeInactiveMonsterList(::SGAMEDATA * pGame, D2Inactiv
       D2InactiveMonsterRecordStrc* pCurMonster = pNextMonster;
       pNextMonster = pCurMonster->pNext;
       Ai::AiGeneral::ClearMinionList(pGame, pCurMonster->pMinionList);
-      if (pCurMonster->pMapAi) {
-        D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pCurMonster->pMapAi);
-      }
-
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pCurMonster, ".\\UNIT\\SUnitInactive.cpp", 0x8c);
+      SUNITINACTIVE_FreeInactiveMonster(pGame, pCurMonster);
     }
 }
 
@@ -403,11 +395,11 @@ static D2InactiveUnitListStrc * __stdcall SUNITINACTIVE_AllocOrFindInactiveList(
 }
 
 // 1.14d mac: 002839fb
-static void __stdcall SUNITINACTIVE_AllocInactiveListForRoom(::SGAMEDATA * pGame, int32_t bCreate, D2RoomStrc * pRoom) {
+static inline D2InactiveUnitListStrc * __stdcall SUNITINACTIVE_AllocInactiveListForRoom(::SGAMEDATA * pGame, int32_t bCreate, D2RoomStrc * pRoom) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
     int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
-    SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
+    return SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
 }
 
 using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
@@ -698,10 +690,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
     pInactiveRec->nUnitGUID = pUnit->nUnitGUID;
     pInactiveRec->eUnitFlags = pUnit->eUnitFlags;
     pInactiveRec->eUnitFlagsEx = pUnit->eUnitFlagsEx;
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pUnitRoom, &sRoomCoords);
-    const int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pUnitRoom));
-    D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, 1, sRoomCoords.dwXStart);
+    D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocInactiveListForRoom(pGame, 1, pUnitRoom);
     pInactiveRec->pNext = pInactiveList->pInactiveMonsters;
     pInactiveList->pInactiveMonsters = pInactiveRec;
 }
@@ -709,10 +698,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
 // Server-side re-activation of stored ("inactive") monsters when a room is loaded/entered. Finds the inactive-unit list for the room's act and DRLG coordinates, then iterates each saved D2InactiveMonsterRecordStrc and respawns the monster: chooses spawn flags (flying/initial), picks the right spawn path (plain SpawnMonster with fallback to random/spiral free positions, SERVER_SpawnMonster for boss/superunique, or MONSTER_SpawnWithUniqueModifiers), then restores its alignment, minion list, experience/maxhp/hitpoints stats (decayed if offline > ~0x1d4c frames), AI function, saved state, unique mods, and unit flags. Handles Chaos Sanctuary seal-Diablo special case (corpse/skip), relocation of already-existing units, node-table registration, and monster-region update. Frees each record after processing. Pure side-effects on game world; no return.
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    const int32_t nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
-    D2InactiveUnitListStrc* pList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, 0, sRoomCoords.dwXStart);
+    D2InactiveUnitListStrc* pList = SUNITINACTIVE_AllocInactiveListForRoom(pGame, 0, pRoom);
     if (!pList) {
       return;
     }
@@ -857,10 +843,7 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
       }
 
 free_record:
-      if (pRecord->pMapAi) {
-        D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pRecord->pMapAi);
-      }
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pRecord, ".\\UNIT\\SUnitInactive.cpp", 0x8c);
+      SUNITINACTIVE_FreeInactiveMonster(pGame, pRecord);
     }
 }
 

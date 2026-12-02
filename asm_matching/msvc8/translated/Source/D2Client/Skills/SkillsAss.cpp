@@ -12,7 +12,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -27,8 +26,8 @@
 
 namespace D2Client { namespace SKILLS { namespace SkillsAss {
 
-// 1.14d mac: 00085ae9
-BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+// Skills_CltStFunc_CheckTargetLivingAndOutOfTown as Skills_CltDoFunc_Ass_Melee_TargetValidate expands it (the Mac calls it there).
+static inline BOOL Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pUnit_00) {
       return 0;
@@ -51,14 +50,14 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUni
     return 0;
 }
 
+// 1.14d mac: 00085ae9
+BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    return Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl);
+}
+
 // 1.14d mac: 00085b50
 BOOL __fastcall Skills_CltDoFunc_Ass_Melee_TargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL bValid = 0;
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pUnit_00 && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit_00)) && D2Common::Units::GetTypeInline(pUnit_00) <= UNIT_MONSTER) {
-      bValid = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
-    }
-    if (!bValid) {
+    if (!Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl)) {
       return 0;
     }
     if (pUnit) {

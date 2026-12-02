@@ -1356,7 +1356,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
 }
 
 // 1.14d mac: 00071eff
-static BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t bottomY, int32_t leftX, int32_t width, int32_t height) {
+static inline BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t bottomY, int32_t leftX, int32_t width, int32_t height) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= leftX && nMouseX <= leftX + width && nMouseY >= bottomY - height && nMouseY <= bottomY) {
@@ -2279,11 +2279,7 @@ void __stdcall INPUT_HandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
 void __stdcall Congratz_HandleOkButton(D2UIMouseMsgStrc * pMsg) {
     gbMinimapClickValid = 0;
-    int nBottomY = UI::Inv::ScreenSizeY - 0x50;
-    int nLeftX = UI::ui::ScreenSizeX / 2 - 0x30;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX >= nLeftX && nMouseX <= nLeftX + 0x60 && nMouseY >= nBottomY - 0x20 && nMouseY <= nBottomY) {
+    if (GAMEDATA_IsMouseInRect(UI::Inv::ScreenSizeY - 0x50, UI::ui::ScreenSizeX / 2 - 0x30, 0x60, 0x20)) {
       gEndGameUiState.congratzOkClicked = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
