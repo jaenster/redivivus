@@ -411,7 +411,7 @@ static void __stdcall MISSILE_SetupHoming(D2UnitStrc * pUnit, D2UnitStrc * pUnit
       }
 
       int nTargetY = (short int)nOffsetY + nPos;
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
       D2Common::Units::Missile::SetTargetX(pUnit2, 6);
       nClassId = D2Common::Collision::GetDistanceToXY(pUnit2, nTargetX, nTargetY);
     }
@@ -1099,7 +1099,7 @@ D2UnitStrc * __fastcall MakeMissile(D2SkillArgStrc * pSkillArg) {
     if (pTargetUnit) {
       D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTargetUnit);
     } else {
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
     }
     if (nVelocity) {
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nVelocity, ".\\UNIT\\Missile.cpp", 0x1eff);
@@ -6110,7 +6110,7 @@ void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
       nTargetY = (nFrameInterval + nTargetYDelta) / 2;
       nFrameInterval = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       nY = (short int)nFrameInterval + (short int)nTargetY;
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (short int)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + (short int)nTargetX, nY);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nTargetX, nY);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pUnit->pPath.pDynamicPath, pUnit, 0);
       D2Common::Units::Missile::SetTargetX(pUnit, nTargetX);
       D2Common::Units::Missile::SetTargetY(pUnit, nTargetY);
@@ -8094,7 +8094,7 @@ void __fastcall MISSILE_CltDoFn65_BaalFxSpirit(D2UnitStrc * pUnit) {
           nDeltaY = -nDeltaY;
         }
         if (nDeltaX || nDeltaY) {
-          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (short)(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nDeltaY), (short)(D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaX));
+          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nDeltaY, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaX);
           D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
         }
       }

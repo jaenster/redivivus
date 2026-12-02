@@ -1262,7 +1262,7 @@ export interface D2CelDecodeStateStrc {
 }
 /** struct D2CelFileCacheEntryStrc (Source/D2CMP/D2CMP.h). */
 export interface D2CelFileCacheEntryStrc {
-    dwCacheFlags: number;
+    byCacheFlags: number;
     dwVersion: number;
     dwFlags: number;
     dwEncoding: number;
@@ -17118,7 +17118,7 @@ export interface D2ItemStatCostOpRelationStrc {
 export interface D2ItemStatCostTxt {
     stat: number;
     pad_02: number;
-    dwItemStatFlags: number;
+    aItemStatFlags: CArray<number>;
     sendBits: number;
     sendParamBits: number;
     csvbits: number;
@@ -23201,18 +23201,10 @@ export interface D2NpcTxt {
     sellMult: number;
     buyMult: number;
     repMult: number;
-    questflagA: number;
-    questflagB: number;
-    questflagC: number;
-    questsellmultA: number;
-    questsellmultB: number;
-    questsellmultC: number;
-    questbuymultA: number;
-    questbuymultB: number;
-    questbuymultC: number;
-    questrepmultA: number;
-    questrepmultB: number;
-    questrepmultC: number;
+    questflag: CArray<number>;
+    questsellmult: CArray<number>;
+    questbuymult: CArray<number>;
+    questrepmult: CArray<number>;
     maxBuy: CArray<number>;
 }
 /** struct D2ObjGroupTxt (Source/D2Common/DataTbls/ObjectTbls.h). */
@@ -26075,7 +26067,7 @@ export interface D2SaveFileHeaderStrc {
     dwFileVersion: number;
     nFileSize: number;
     dwChecksum: number;
-    bWeaponSwapped: number;
+    dwWeaponSwapFlags: number;
     szCharacterName: CArray<number>;
     dwCharacterStatus: number;
     nPlayerClassId: number;
@@ -27218,7 +27210,10 @@ export interface D2TgaHeaderStrc {
     wWidth: number;
     wHeight: number;
     byPixelDepth: number;
-    byImageDescriptor: number;
+    nAttributeBits: number;
+    bRightToLeft: number;
+    bTopToBottom: number;
+    nInterleave: number;
 }
 /** struct D2TileCmpSubTileOffset (Source/globals/globals.h). */
 export interface D2TileCmpSubTileOffset {
@@ -28501,11 +28496,6 @@ export interface D2fpSkillFuncArg {
     pUnit: Pointer<"D2UnitStrc">;
     nSize: number;
     pSub: Pointer<"D2fpSkillFuncSub">;
-    nRadiusSq: number;
-    bAvoidTownRooms: number;
-    nRoomCount: number;
-    pUnit2: Pointer<"D2UnitStrc">;
-    ppRoomList: Pointer<"void">;
 }
 /** struct D2fpSkillFuncSub (Source/D2Common/D2Common.h). */
 export interface D2fpSkillFuncSub {

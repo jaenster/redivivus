@@ -26,7 +26,7 @@ struct D2SmackerContextStrc;
 struct D2TileLibraryEntryStrc;
 typedef uint32_t DRAWMODE;
 typedef uint32_t GLOBALPALLETE;
-typedef uint32_t eD2RendererMode;
+typedef int32_t eD2RendererMode;
 #ifndef RECON_FPTD_D2RendererFunctionsStrc_fpDrawGroundTile
 #define RECON_FPTD_D2RendererFunctionsStrc_fpDrawGroundTile
 typedef void (__fastcall *D2RendererFunctionsStrc_fpDrawGroundTile)(struct D2TileLibraryEntryStrc * pTile, struct D2GfxLightExStrc * pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, BYTE nAlpha, int nScreenPanels, void * pTileData);

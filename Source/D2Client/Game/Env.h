@@ -107,7 +107,7 @@ void __fastcall WEATHER_TransitionState(uint32_t nState);
 void __stdcall WEATHER_ToggleTransitionLock();
 void __stdcall WEATHER_UpdateTransition(struct D2SeedStrc * pSeed);
 void __stdcall WeatherEffects();
-uint32_t __fastcall WEATHER_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY);
+int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY);
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)
 

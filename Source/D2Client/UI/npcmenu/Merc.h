@@ -105,7 +105,7 @@ namespace D2Client::UI::npcmenu::Merc {
 void __fastcall AddMercForHireToGlobalList(struct D2GSPacketSrv0x4E * pPacket);
 void __fastcall NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST(char * pBytes);
 struct D2BitBufferStrc * __stdcall NPCMENU_GetGameQuestRecord();
-void __fastcall NPCMENU_SetSelectedMercIndex(int16_t wMercNameId);
+void __fastcall NPCMENU_SetSelectedMercIndex(uint16_t wMercNameId);
 void __fastcall NPCMENU_MercItemFoundCb(struct D2UnitStrc * pUnit);
 void __fastcall NPCMENU_HandleMercListPacket(struct D2GSPacketSrv0x8A * pPacket);
 void __stdcall NPCMENU_ResurrectMerc();

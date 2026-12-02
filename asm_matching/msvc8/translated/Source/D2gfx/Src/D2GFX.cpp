@@ -236,7 +236,7 @@ BOOL __stdcall D2GFX_GetFixAspect() {
 
 // 1.14d mac: 002b4b51
 void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
-    if ((int)eRendererMode < 4) {
+    if (eRendererMode < 4) {
       bResult = FALSE;
     }
 
@@ -244,7 +244,7 @@ void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
 }
 
 uint32_t __stdcall IsWindowMode() {
-    return (uint32_t)((int)eRendererMode >= 4);
+    return (uint32_t)(eRendererMode >= 4);
 }
 
 // 1.14d mac: 002b4dae
@@ -438,7 +438,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       return 0;
 #endif
     }
-    if ((int)eRendererMode < 4) {
+    if (eRendererMode < 4) {
       D2GFXRenderedData.bPerspectiveCapable = 0;
     }
 
@@ -1263,7 +1263,7 @@ BOOL __stdcall D2GFX_GetBackBuffer(BYTE * pBuffer) {
 
 // 1.14d mac: 002b50a7
 uint32_t __stdcall D2GFX_IsWindowActive() {
-    return (uint32_t)((int)eRendererMode >= 4);
+    return (uint32_t)(eRendererMode >= 4);
 }
 
 void __stdcall D2GFX_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
@@ -1462,7 +1462,7 @@ uint32_t __stdcall D2GFX_IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
 
 // 1.14d mac: 002b5415
 void __stdcall D2GFX_AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t nBais, int * pXAdjust, int * pYAdjust) {
-    if ((int)eRendererMode < 4) {
+    if (eRendererMode < 4) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     } else {

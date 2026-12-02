@@ -804,7 +804,7 @@ void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitSt
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pInfernoCommand && storedCommandArg1 && storedCommandArg2) {
-      D2AiCmdArgumentsStrc cmdArgs;
+      D2MonsterAiCmdStrc cmdArgs;
       cmdArgs.nCmdArg[0] = 10;
       cmdArgs.nCmdArg[1] = storedCommandArg1;
       cmdArgs.nCmdArg[2] = storedCommandArg2;
@@ -824,7 +824,7 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2UnitStrc* pBestTarget = SelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)AI_BAAL_IsUnitInRange, pUnit);
     D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pAnchorCmd) {
-      D2AiCmdArgumentsStrc anchorCmdArgs;
+      D2MonsterAiCmdStrc anchorCmdArgs;
       eUnitType = pUnit->eUnitType;
       anchorCmdArgs.nCmdArg[0] = 10;
       int nCmdArg1Value;
@@ -924,7 +924,7 @@ void __fastcall AI_Fn1_UberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
 void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsDead;
     int nAction;
-    D2AiCmdArgumentsStrc anchorCmdArgs;
+    D2MonsterAiCmdStrc anchorCmdArgs;
     D2UnitStrc* pBestTarget;
     int nCandidateCount;
     int nBestScore;
