@@ -840,7 +840,7 @@ void __stdcall MISSILE_SpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         nSpreadY = -nSpreadY;
       }
 
-      D2Common::PATH::DynamicPath::SetSP1(pDynPath, (short int)nSpreadX + (short int)nTargetX, nSpreadY + (short int)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynPath, nSpreadX + nTargetX, nSpreadY + nTargetY);
       SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_Attack, 1, 0, 0, 0, 0, 0);
       pTarget = pSavedTarget;
     }

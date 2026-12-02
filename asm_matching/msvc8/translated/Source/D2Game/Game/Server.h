@@ -376,8 +376,8 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame);
 // Body is only the halt at line 4453.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall QSERVER_Unused_HaltLine4453();
-BOOL __stdcall SERVER_IsHostedGamesRequestAllowed();
-BOOL __stdcall Return1_GameSetup_1();
+BOOL __fastcall SERVER_IsHostedGamesRequestAllowed(uint32_t nClientId);
+BOOL __fastcall Return1_GameSetup_1(uint32_t nClientId);
 BOOL __fastcall CLIENT_ReceiveUploadedSave(uint32_t nClientId, struct D2GSMsg6CUploadSaveStrc * pMsg);
 uint32_t __stdcall GAME_GetCycleLastSecond();
 void __stdcall QSERVER_GetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax);

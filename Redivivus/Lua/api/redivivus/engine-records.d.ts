@@ -395,9 +395,7 @@ export interface D2AiGeneralStrc {
     nAiFlags: number;
     nOwnerGUID: number;
     eOwnerType: number;
-    dwArg0: number;
-    dwArg1: number;
-    dwArg2: number;
+    nArgs: CArray<number>;
     pCmdCurrent: Pointer<"D2MonsterAiCmdStrc">;
     pCmdLast: Pointer<"D2MonsterAiCmdStrc">;
     pGame: Pointer<"SGAMEDATA">;
@@ -613,7 +611,7 @@ export interface D2ArchiveStrc {
     pMpqHeader: Pointer<"D2MPQHeaderStrc">;
     pBlockTable: Pointer<"D2MPQBlockEntryStrc">;
     pHashTable: Pointer<"D2MPQHashEntryStrc">;
-    nHashTableSize: number;
+    nFilePos: number;
     nRefCount: number;
     bDontCloseHandle: Pointer<"D2MPQFileStrc">;
     pBaseArchive: Pointer<"D2ArchiveStrc">;
@@ -1264,7 +1262,7 @@ export interface D2CelDecodeStateStrc {
 }
 /** struct D2CelFileCacheEntryStrc (Source/D2CMP/D2CMP.h). */
 export interface D2CelFileCacheEntryStrc {
-    dwCacheFlags: number;
+    byCacheFlags: number;
     dwVersion: number;
     dwFlags: number;
     dwEncoding: number;
@@ -7325,7 +7323,7 @@ export interface D2GSPacketSrv0x5C {
     nPacketId: number;
     dwPlayerGUID: number;
 }
-/** struct D2GSPacketSrv0x5D (Source/D2Game/D2Game.h). */
+/** struct D2GSPacketSrv0x5D (Source/D2Client/D2GSPacketSrv0x5D.h). */
 export interface D2GSPacketSrv0x5D {
     nPacketId: number;
     nQuestId: number;
@@ -17120,7 +17118,7 @@ export interface D2ItemStatCostOpRelationStrc {
 export interface D2ItemStatCostTxt {
     stat: number;
     pad_02: number;
-    dwItemStatFlags: number;
+    aItemStatFlags: CArray<number>;
     sendBits: number;
     sendParamBits: number;
     csvbits: number;
@@ -22737,8 +22735,7 @@ export interface D2MonUModTxt {
     xfer: number;
     champion: number;
     fpick: number;
-    exclude1: number;
-    exclude2: number;
+    exclude: CArray<number>;
     cpick: CArray<number>;
     upick: CArray<number>;
     field_0x1a: number;
@@ -23204,18 +23201,10 @@ export interface D2NpcTxt {
     sellMult: number;
     buyMult: number;
     repMult: number;
-    questflagA: number;
-    questflagB: number;
-    questflagC: number;
-    questsellmultA: number;
-    questsellmultB: number;
-    questsellmultC: number;
-    questbuymultA: number;
-    questbuymultB: number;
-    questbuymultC: number;
-    questrepmultA: number;
-    questrepmultB: number;
-    questrepmultC: number;
+    questflag: CArray<number>;
+    questsellmult: CArray<number>;
+    questbuymult: CArray<number>;
+    questrepmult: CArray<number>;
     maxBuy: CArray<number>;
 }
 /** struct D2ObjGroupTxt (Source/D2Common/DataTbls/ObjectTbls.h). */
@@ -26078,10 +26067,7 @@ export interface D2SaveFileHeaderStrc {
     dwFileVersion: number;
     nFileSize: number;
     dwChecksum: number;
-    bWeaponSwapped: boolean;
-    field_0x11: number;
-    field_0x12: number;
-    field_0x13: number;
+    dwWeaponSwapFlags: number;
     szCharacterName: CArray<number>;
     dwCharacterStatus: number;
     nPlayerClassId: number;
@@ -27224,7 +27210,10 @@ export interface D2TgaHeaderStrc {
     wWidth: number;
     wHeight: number;
     byPixelDepth: number;
-    byImageDescriptor: number;
+    nAttributeBits: number;
+    bRightToLeft: number;
+    bTopToBottom: number;
+    nInterleave: number;
 }
 /** struct D2TileCmpSubTileOffset (Source/globals/globals.h). */
 export interface D2TileCmpSubTileOffset {
@@ -28507,11 +28496,6 @@ export interface D2fpSkillFuncArg {
     pUnit: Pointer<"D2UnitStrc">;
     nSize: number;
     pSub: Pointer<"D2fpSkillFuncSub">;
-    nRadiusSq: number;
-    bAvoidTownRooms: number;
-    nRoomCount: number;
-    pUnit2: Pointer<"D2UnitStrc">;
-    ppRoomList: Pointer<"void">;
 }
 /** struct D2fpSkillFuncSub (Source/D2Common/D2Common.h). */
 export interface D2fpSkillFuncSub {

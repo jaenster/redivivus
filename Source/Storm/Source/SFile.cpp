@@ -1642,7 +1642,7 @@ uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t 
     }
     if ((pMPQFile->pBlockEntry->dwFlags & 0xff00) && !pMPQFile->bSectorsLoaded) {
       DWORD nTableRead = 0;
-      if (!SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pMPQFile->pArchive->hFile, pMPQFile->pSectorTable, pMPQFile->nSectorCount * 4 + 4, &nTableRead, pMPQFile->pArchive->szArchivePath)) {
+      if (!SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos, (int32_t*)&pMPQFile->pArchive->nFilePos, pMPQFile->pArchive->hFile, pMPQFile->pSectorTable, pMPQFile->nSectorCount * 4 + 4, &nTableRead, pMPQFile->pArchive->szArchivePath)) {
         return 0;
       }
       if (pMPQFile->pBlockEntry->dwFlags & 0x10000) {
@@ -1667,7 +1667,7 @@ uint32_t __stdcall SFILE_InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t 
       pPacked = (uint8_t*)SMem::SMemAlloc(nPackedSize + 4, ".\\SOURCE\\SFILE.CPP", 0x382, 0);
     }
     DWORD nBytesRead = 0;
-    SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos + nPackedOffset, (int32_t*)&pMPQFile->pArchive->nHashTableSize, pMPQFile->pArchive->hFile, pPacked, nPackedSize, &nBytesRead, pMPQFile->pArchive->szArchivePath);
+    SFILE_ReadFileChecked(pMPQFile->pBlockEntry->dwFilePos + nPackedOffset, (int32_t*)&pMPQFile->pArchive->nFilePos, pMPQFile->pArchive->hFile, pPacked, nPackedSize, &nBytesRead, pMPQFile->pArchive->szArchivePath);
 
     uint32_t nResult = nReadLen;
     if (nBytesRead < nPackedSize) {
@@ -5034,10 +5034,10 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     ppArchive->pSectorBuffer = SMem::SMemAlloc(ppArchive->nSectorSize, ".\\SOURCE\\SFILE.CPP", 0x110b, 0);
     ppArchive->pHashTable = (D2MPQHashEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1114, 0);
     DWORD nBytesRead;
-    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), &nBytesRead, ppArchive->szArchivePath);
+    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwHashTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nFilePos, ppArchive->hFile, ppArchive->pHashTable, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), &nBytesRead, ppArchive->szArchivePath);
     SFILE_Decrypt(&ppArchive->pHashTable->dwHashA, ppArchive->pMpqHeader->dwHashTableSize * sizeof(D2MPQHashEntryStrc), SFILE_Hash(3, "(hash table)"));
     ppArchive->pBlockTable = (D2MPQBlockEntryStrc*)SMem::SMemAlloc(ppArchive->pMpqHeader->dwBlockTableSize * sizeof(D2MPQBlockEntryStrc), ".\\SOURCE\\SFILE.CPP", 0x1133, 0);
-    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nHashTableSize, ppArchive->hFile, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, &nBytesRead, ppArchive->szArchivePath);
+    SFILE_ReadFileChecked(ppArchive->pMpqHeader->dwBlockTablePos + ppArchive->nArchiveOffset, (int32_t*)&ppArchive->nFilePos, ppArchive->hFile, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize << 4, &nBytesRead, ppArchive->szArchivePath);
     SFILE_Decrypt(&ppArchive->pBlockTable->dwFilePos, ppArchive->pMpqHeader->dwBlockTableSize << 4, SFILE_Hash(3, "(block table)"));
     SFILE_ShiftSectorTable(ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);
     if (ppArchive->nArchiveOffset) {

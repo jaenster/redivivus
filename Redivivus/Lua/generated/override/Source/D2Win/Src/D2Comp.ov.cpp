@@ -80,7 +80,7 @@ D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetPaletteTransformTable", ::D2Win::Src:
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12631, "nnn");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12632, "npppnnp");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawUnitShadow", ::D2Win::Src::D2Comp::d2lua_ov_12633, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12634, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12634, "npn");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_TruncateStringToFitWidth", ::D2Win::Src::D2Comp::d2lua_ov_12635, "npn");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AddTextLineToLayout", ::D2Win::Src::D2Comp::d2lua_ov_12636, "vppppp");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ZeroBuffer512", ::D2Win::Src::D2Comp::d2lua_ov_12637, "pp");
@@ -141,7 +141,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12631, "D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12631, 4, "nnn", ""),
     D2LUA_OV(12632, "D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12632, 4, "npppnnp", "uint8_t|uint8_t|int|D2CharSelCompStrc"),
     D2LUA_OV(12633, "D2Win.Src.D2Comp.D2COMP_DrawUnitShadow", ::D2Win::Src::D2Comp::d2lua_ov_12633, 4, "vp", "D2CharSelCompStrc"),
-    D2LUA_OV(12634, "D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12634, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12634, "D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12634, 4, "npn", "D2CharSelCompStrc"),
     D2LUA_OV(12635, "D2Win.Src.D2Comp.D2COMP_TruncateStringToFitWidth", ::D2Win::Src::D2Comp::d2lua_ov_12635, 4, "npn", "uint16_t"),
     D2LUA_OV(12636, "D2Win.Src.D2Comp.D2COMP_AddTextLineToLayout", ::D2Win::Src::D2Comp::d2lua_ov_12636, 4, "vppppp", "uint16_t|uint8_t|int|int|int"),
     D2LUA_OV(12637, "D2Win.Src.D2Comp.D2COMP_ZeroBuffer512", ::D2Win::Src::D2Comp::d2lua_ov_12637, 4, "pp", "void|void"),

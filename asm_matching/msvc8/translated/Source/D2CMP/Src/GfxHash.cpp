@@ -139,13 +139,13 @@ uint32_t __fastcall GFXHASH_CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_
         *pnDirectionDivisor = 1;
       }
 
-      if (!(pCelEntry->dwCacheFlags & 1)) {
+      if (!(pCelEntry->byCacheFlags & 1)) {
         nDirFrameIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
       }
       break;
 
     case UNIT_MONSTER:
-      if (!(pCelEntry->dwCacheFlags & 1)) {
+      if (!(pCelEntry->byCacheFlags & 1)) {
         *pnDirectionDivisor = pCelEntry->nDirections == 8 ? 4 : 1;
         nDirFrameIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
       }
@@ -158,7 +158,7 @@ uint32_t __fastcall GFXHASH_CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_
       } else if ((pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2)) || pGfxData->eUnitType == UNIT_ITEM || pGfxData->eUnitType == UNIT_MISSILE) {
         if (pGfxData->eUnitType == UNIT_ITEM) {
           nDirFrameIdx = pGfxData->nDirection;
-        } else if (!(pCelEntry->dwCacheFlags & 1)) {
+        } else if (!(pCelEntry->byCacheFlags & 1)) {
           nDirFrameIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
         }
       }

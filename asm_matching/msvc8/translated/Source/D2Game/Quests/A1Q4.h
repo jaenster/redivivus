@@ -266,7 +266,7 @@ void __fastcall Q04_UpdateCainPortalInTown(struct D2QuestDataStrc * pQuestData, 
 // A1Q4 — Q04_GetCainPortalCoordinates: outputs the saved Cain-area portal coords
 // (field 0xA8/0xAC) into pOutCoords if the quest is active, the portal-placed flag is
 // set, and not suppressed. Returns 1 on success, 0 otherwise. Getter.
-BOOL __fastcall Q04_GetCainPortalCoordinates(::SGAMEDATA * pThis, int, int32_t * pOutCoords);
+BOOL __fastcall Q04_GetCainPortalCoordinates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t * pOutCoords);
 // A1Q4 — Q04_SpawnCainCage: spawns the Cain cage/gibbet object (object classId 0xbd)
 // at the saved coords the first time (guarded by a one-shot flag), retrying nearby rooms
 // and nudging the spawn position if no room is found. Records the cage GUID. No quest

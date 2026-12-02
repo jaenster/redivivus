@@ -586,7 +586,7 @@ static inline char* NET_D2GS_NextPacketString(char* szString) {
 
 // Determines the expected wire size of an inbound D2GS client packet. Reads opcode = pBytes[0]; if 0 bytes or opcode > 0xB4 returns 0 (invalid). Looks up NET_D2GS_CLIENT_INCOMING_SIZE[opcode] into *pExpectedSize: 0 = unknown (return 0), positive = fixed size (return 1). A negative (sentinel) table entry means variable-length: switches on opcode to compute the true size from header fields (e.g. 0x16/0x5b ushort@+1, 0x3e byte@+1, 0xae clamped ushort+3, 0xaf name-length, 0x94 (count+2)*3, 0x26 three SSTR string lengths). Returns 1 if the size was resolved (and the full packet is present in pBytesSize), 0 if truncated/invalid.
 // 1.14d mac: 002dd8fe
-size_t __fastcall NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, uint32_t * pExpectedSize) {
+size_t __fastcall NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, int * pExpectedSize) {
     if (pBytesSize < 1) {
       return 0;
     }
@@ -601,7 +601,7 @@ size_t __fastcall NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(
       return 0;
     }
 
-    if ((int)*pExpectedSize < 0) {
+    if (*pExpectedSize < 0) {
       switch (byOpcode) {
         case 0x16:
           if (pBytesSize < 13) {

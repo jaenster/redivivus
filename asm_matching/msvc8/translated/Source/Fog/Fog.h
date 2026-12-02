@@ -240,7 +240,7 @@ struct D2HighResTimestampStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolStrc {
     /* 0x00 */ CRITICAL_SECTION pSync;
     /* 0x18 */ uint32_t nBlockSize;
-    /* 0x1C */ uint32_t nBlocks;
+    /* 0x1C */ int32_t nBlocks;
     /* 0x20 */ uint32_t nSize;
     /* 0x24 */ size_t nAllocBlock;
     /* 0x28 */ struct D2PoolBlockStrc * pBlocks;
@@ -562,10 +562,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SaveFileHeaderStrc {
     /* 0x04 */ uint32_t dwFileVersion;
     /* 0x08 */ uint32_t nFileSize; // total .d2s file size; file-bound (save header), 4 bytes on disk
     /* 0x0C */ uint32_t dwChecksum;
-    /* 0x10 */ bool bWeaponSwapped;
-    /* 0x11 */ uint8_t field_0x11;
-    /* 0x12 */ uint8_t field_0x12;
-    /* 0x13 */ uint8_t field_0x13;
+    /* 0x10 */ uint32_t dwWeaponSwapFlags; // flags dword: bit 0 = weapon set swapped
     /* 0x14 */ char szCharacterName[16];
     /* 0x24 */ uint32_t dwCharacterStatus;
     /* 0x28 */ uint8_t nPlayerClassId;
@@ -689,7 +686,7 @@ int STRING_FormatVarArgs(char * szDest, int32_t nDestSize, char * szFormat, ...)
 bool __fastcall FILETOOLS_StartApplicationWithCommandLine_UTF8(LPCSTR lpApplicationName, LPCSTR szCommandLine);
 bool __stdcall FILETOOLS_CheckIfFileExists_UTF8(LPCSTR lpMultiByteStr);
 FILE * __stdcall FILETOOLS_OpenFile_WriteMode_UTF8(LPCSTR lpMultiByteStr);
-void __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath);
+bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath);
 // Writes the process temp path into the caller's buffer and reports success. The result is a single byte in AL (XOR AL,AL / the sole caller does TEST AL,AL); EDX is never written, so declaring an 8-byte return invented a high dword out of nothing.
 bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest);
 bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
@@ -772,7 +769,7 @@ struct D2SystemInfoStrc * __stdcall SFILE_GetGlobalPointer();
 void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix);
 }}} // namespace Fog::Source::SFile
 namespace Fog { namespace Source { namespace SSComp {
-void __fastcall COMPRESS_BuildHuffmanDecodeTable(uint8_t * pCodeLengths);
+BOOL __fastcall COMPRESS_BuildHuffmanDecodeTable(uint8_t * pCodeLengths);
 }}} // namespace Fog::Source::SSComp
 namespace Fog { namespace Src {
 int __stdcall SwapWorkerSlotValue(struct D2QServerStrc * pQServer, int nWorkerIndex, int nNewSlotValueOrZero);

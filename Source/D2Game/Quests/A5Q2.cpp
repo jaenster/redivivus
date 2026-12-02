@@ -821,14 +821,14 @@ BOOL __fastcall Q32_CheckWussieBarricade(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // (group[+0x18]); when it exceeds 4 (>=5 = whole group of 5 barbarians dead) sets the group's 'all dead'
 // byte (+0x54). No QuestRecord access.
 // 1.14d mac: 0023c246
-void __thiscall Q32_IncrementWussieKillCount(::SGAMEDATA * pGameStrc, D2UnitStrc * nBarricadeGroupId) {
-    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGameStrc, QUESTINT_RescueOnMountArreat);
+void __fastcall Q32_IncrementWussieKillCount(::SGAMEDATA * pGame, int32_t nUnused, D2UnitStrc * pUnit) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
     if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
       return;
     }
 
     D2QuestDataA5Q2Strc* pA5Q2Data = (D2QuestDataA5Q2Strc*)pQuestData->pQuestSpecificData.pA5Q2;
-    int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, nBarricadeGroupId);
+    int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pUnit);
     if (nGroupIndex < 0) {
       return;
     }

@@ -723,12 +723,12 @@ static D2CelFileCacheEntryStrc * __stdcall SPRITECACHE_LoadDCC(char * szText, ch
       if (pGfxData->dwRenderFlags & 1) {
         iVar1 = Codec::CODEC_LoadPaletteFromFile(szText, pCacheEntry);
         if (!iVar1) {
-          *(uint8_t*)&pCacheEntry->dwCacheFlags = (uint8_t)pCacheEntry->dwCacheFlags | 1;
+          pCacheEntry->byCacheFlags |= 1;
         }
       } else {
         Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szText, (D2MPQFileStrc**)&szText);
         if (!szText) {
-          *(uint8_t*)&pCacheEntry->dwCacheFlags = (uint8_t)pCacheEntry->dwCacheFlags | 1;
+          pCacheEntry->byCacheFlags |= 1;
         } else {
           __frame0.nFileVersion = 0;
           __frame0.nPaletteIndex = 0;
@@ -862,7 +862,7 @@ static void __stdcall SPRITECACHE_LoadAndCacheDC6(D2CelFileCacheEntryStrc * pCel
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
       exit(-1);
     }
-    if (pCelEntry->dwCacheFlags & 1) {
+    if (pCelEntry->byCacheFlags & 1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
       exit(-1);
     }
@@ -1550,7 +1550,7 @@ static void __stdcall SPRITECACHE_LoadCelFileAndCache(char * szCelPath, D2CelFil
             nStartFrame++;
           } while (nStartFrame <= nEndFrame);
         }
-        if (pCelEntry->dwCacheFlags & 2) {
+        if (pCelEntry->byCacheFlags & 2) {
           pCacheEntry->tDecode.nFlags |= 4;
           D2SpriteDecodeRequestStrc tDecodeRequest;
           memset(&tDecodeRequest, 0, sizeof(tDecodeRequest));
@@ -1661,7 +1661,7 @@ static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2GfxDataStrc * pGfxData, 
           nStartFrame++;
         } while (nStartFrame <= nEndFrame);
       }
-      if (pCelEntry->dwCacheFlags & 2) {
+      if (pCelEntry->byCacheFlags & 2) {
         nLine = 0x3da;
         D2SpriteDecodeRequestStrc tDecodeRequest;
         memset(&tDecodeRequest, 0, sizeof(tDecodeRequest));
@@ -1899,7 +1899,7 @@ static uint32_t __stdcall SPRITECACHE_LoadDCCAndCache(D2CelFileCacheEntryStrc * 
     pCacheBlock->nArmorToken = pGfxData->nArmorToken;
     pCacheBlock->nWeaponClass = pGfxData->nWeaponClass;
     pCacheBlock->tDecode.pCacheEntry = ppLruEntry;
-    if (!(pCelEntry->dwCacheFlags & 1)) {
+    if (!(pCelEntry->byCacheFlags & 1)) {
       pCacheBlock->nClassId = pGfxData->nClassId;
       pCacheBlock->nMode = pGfxData->nMode;
       SPRITECACHE_LoadCelFileAndCache(szText, pCelEntry, pCacheBlock, pGfxData, nFrameGroupIndex, nFrameStep);
@@ -1913,7 +1913,7 @@ static uint32_t __stdcall SPRITECACHE_LoadDCCAndCache(D2CelFileCacheEntryStrc * 
 
     ppLruEntry->pOwner = pHashEntry;
     pHashEntry->pSpriteCacheEntry = ppLruEntry;
-    if (pCelEntry->dwCacheFlags & 1) {
+    if (pCelEntry->byCacheFlags & 1) {
       pCacheBlock->tDecode.nFlags |= 1;
       return 0;
     }
@@ -1938,7 +1938,7 @@ static BOOL __stdcall SPRITECACHE_LoadCelAndCache(D2CelFileCacheEntryStrc * pCel
       pCacheBlock->nWeaponClass = pGfxData->nWeaponClass;
       pCacheBlock->tDecode.pCacheEntry = pCacheEntry;
       uint32_t nLoadSize = 0;
-      if (!(pCelEntry->dwCacheFlags & 1)) {
+      if (!(pCelEntry->byCacheFlags & 1)) {
         pCacheBlock->nClassId = pGfxData->nClassId;
         pCacheBlock->nMode = pGfxData->nMode;
         nLoadSize = SPRITECACHE_LoadFromArchive(pGfxData, nFrameStep, pCacheBlock, pCelEntry, nFrameGroupIndex, szText);
@@ -1956,7 +1956,7 @@ static BOOL __stdcall SPRITECACHE_LoadCelAndCache(D2CelFileCacheEntryStrc * pCel
 
         pCacheEntry->pOwner = pGfxHashEntry;
         pGfxHashEntry->pSpriteCacheEntry = pCacheEntry;
-        if (pCelEntry->dwCacheFlags & 1) {
+        if (pCelEntry->byCacheFlags & 1) {
           pCacheBlock->tDecode.nFlags |= 1;
           return 0;
         }
@@ -2074,7 +2074,7 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
           goto load_or_use_cached;
         }
       }
-      if (!(pCodecHeader->dwCacheFlags & 1)) {
+      if (!(pCodecHeader->byCacheFlags & 1)) {
         nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * pCodecHeader->nDirections >> 6, pCodecHeader->nDirections, nFrames, pGfxData->dwFlags & 4);
         if (pCodecHeader->nDirections > 1) {
           nShiftRatio = (nPaletteShift << 6) / pCodecHeader->nDirections;
@@ -2168,7 +2168,7 @@ BOOL __stdcall SPRITECACHE_PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
 
         return 1;
       }
-      if (nDirections > 1 && (uint32_t)nFrames > 0 && !(pCodecHeader->dwCacheFlags & 1)) {
+      if (nDirections > 1 && (uint32_t)nFrames > 0 && !(pCodecHeader->byCacheFlags & 1)) {
         nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * pCodecHeader->nDirections >> 6, pCodecHeader->nDirections, nDirections, pGfxData->dwFlags & 4);
         if (pCodecHeader->nDirections > 1) {
           nDirection = (nPaletteShift << 6) / pCodecHeader->nDirections;

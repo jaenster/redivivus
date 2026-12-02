@@ -175,12 +175,12 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     sSaveHeader.bCharacterLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     sSaveHeader.nCreateTime = GAME::Clients::GetCreateTime(pClient);
     sSaveHeader.nTime32 = _time32(nullptr);
-    sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF();
+    sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF(pClient);
     sSaveHeader.nInitSeed = pGame->pInitSeed.nSeedLow;
     sSaveHeader.nConst16 = 0x10;
     sSaveHeader.nMaxSkillsCount = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;
     if (GAME::Clients::HasWeaponSwapped(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1dd))) {
-      sSaveHeader.bWeaponSwapped |= 1;
+      sSaveHeader.dwWeaponSwapFlags |= 1;
     }
 
     int nItemGUID;
@@ -356,7 +356,7 @@ BOOL __fastcall SaveStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * p
           D2ItemStatCostTxt* pStatCostTxt = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
           if (pStatCostTxt && (uint8_t)pStatCostTxt->csvbits > 0) {
             if ((uint8_t)pStatCostTxt->csvbits < 32) {
-              if (((uint8_t*)&pStatCostTxt->dwItemStatFlags)[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+              if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[5]) {
                 int nMin = -1 << ((uint8_t)pStatCostTxt->csvbits - 1);
                 nValue = min(max(nValue, nMin), (1 << ((uint8_t)pStatCostTxt->csvbits - 1)) - 1);
               } else {
@@ -770,7 +770,7 @@ int32_t __fastcall PLAYERSAVE_ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2Cl
       return 2;
     }
 
-    GAME::Clients::SetWeaponSwap(pClient, pSaveFile->bWeaponSwapped & 1);
+    GAME::Clients::SetWeaponSwap(pClient, pSaveFile->dwWeaponSwapFlags & 1);
     GAME::Clients::SetFileFlags(pClient, (int16_t)pSaveFile->dwCharacterStatus);
     GAME::Clients::SetCreateTime(pClient, pSaveFile->nCreateTime);
     uint8_t nDifficultyAct = pSaveFile->pDifficulty[pGame->nDifficulty];
@@ -920,7 +920,7 @@ int __fastcall ReadStatsLong(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * * 
       }
 
       uint32_t nValue;
-      if ((uint8_t)pStatCostTxt->csvbits < 32 && ((uint8_t*)&pStatCostTxt->dwItemStatFlags)[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+      if ((uint8_t)pStatCostTxt->csvbits < 32 && pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[5]) {
         nValue = Fog::BitBuffer::ReadSigned(&bitBuf, (uint8_t)pStatCostTxt->csvbits);
       } else {
         nValue = Fog::BitBuffer::ReadUnsigned(&bitBuf, (uint8_t)pStatCostTxt->csvbits);

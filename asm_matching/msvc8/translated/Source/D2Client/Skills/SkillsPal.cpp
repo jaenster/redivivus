@@ -541,7 +541,7 @@ BOOL __fastcall Skills_CltDoFunc_State_OpenWounds(D2UnitStrc * pUnit, eD2Skills 
 
 // Executes a skill cast triggered by an item (e.g. charged item, wand). Saves and restores the unit's current target/SP1 and SKSRVDOFUNC flag around the cast. Handles corpse-state suppression for corpse-targeting skills, plays the item cast sound and overlay, then calls SKILL_ExecuteClientDoFunc. Returns the client do-func result.
 // 1.14d mac: 00080aec
-BOOL __fastcall SKILL_ExecuteItemCast(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t pDoFuncData, D2UnitStrc * pTargetUnit, int16_t nTargetX, int16_t nTargetY, uint16_t bHasTarget) {
+BOOL __fastcall SKILL_ExecuteItemCast(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t pDoFuncData, D2UnitStrc * pTargetUnit, int nTargetX, int nTargetY, uint16_t bHasTarget) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -587,7 +587,7 @@ BOOL __fastcall SKILL_ExecuteItemCast(D2UnitStrc * pUnit, eD2Skills eSkill, int3
     if (pSavedTarget) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pSavedTarget);
     } else {
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nSavedSP1X, (int16_t)nSavedSP1Y);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nSavedSP1X, nSavedSP1Y);
     }
 
     if (bSavedSrvDoFunc) {
@@ -614,7 +614,7 @@ BOOL __fastcall SKILL_ExecuteItemCastOnUnit(D2UnitStrc * pUnit, eD2Skills eSkill
 int __fastcall SKILL_ExecuteItemCastAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t pSkillLevelData, int32_t nTargetX, int32_t nTargetY, uint16_t nItemParam) {
     if (pUnit && nTargetX && nTargetY) {
       BOOL nResult;
-      nResult = SKILL_ExecuteItemCast(pUnit, eSkill, pSkillLevelData, nullptr, (int16_t)nTargetX, (int16_t)nTargetY, nItemParam);
+      nResult = SKILL_ExecuteItemCast(pUnit, eSkill, pSkillLevelData, nullptr, nTargetX, nTargetY, nItemParam);
       return nResult;
     }
 

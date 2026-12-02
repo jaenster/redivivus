@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2IniConfigStrc;
-typedef uint32_t eD2RendererMode;
+typedef int32_t eD2RendererMode;
 
 // Data types
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows

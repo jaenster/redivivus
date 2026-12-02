@@ -21,7 +21,7 @@ struct D2WinEditBox;
 struct DC6;
 struct FORMS_PredefinedFormStrc;
 typedef uint32_t eD2FormType;
-typedef uint32_t eD2RendererMode;
+typedef int32_t eD2RendererMode;
 #ifndef RECON_FPTD_pfnFramePump
 #define RECON_FPTD_pfnFramePump
 typedef int (__stdcall *pfnFramePump)(int nFrameIndex);

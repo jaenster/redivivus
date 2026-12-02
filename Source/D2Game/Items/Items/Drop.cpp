@@ -1290,7 +1290,7 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
       if (pItem) {
         if (nQuantity < 0) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
-        } else if (pItem->eUnitType == UNIT_PLAYER && nQuantity > (int)D2Common::Units::GetInventoryGoldLimit(pItem)) {
+        } else if (pItem->eUnitType == UNIT_PLAYER && nQuantity > D2Common::Units::GetInventoryGoldLimit(pItem)) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
         } else {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, nQuantity, 0);
@@ -2311,9 +2311,9 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
     return pItem;
 }
 
-// Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via ITEMDROP_RollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via ITEM_CreateItemInstance. If ppUnitTable is non-null, copies the 0x21-slot item-gen context's unit list into it (supports multi-item drop tables). Operates server-side; uses room seed for RNG.
+// Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via ITEMDROP_RollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via ITEM_CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
 // 1.14d mac: 001c4799
-void __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, D2UnitStrc * * ppUnitTable) {
+D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, D2ItemGenContextStrc * pItemGenCtxOut) {
     POINT ptCandidatePos;
     POINT ptSpawnPos;
     D2SeedStrc* pRoomSeed;
@@ -2348,7 +2348,6 @@ void __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRo
 
     pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, &ptSpawnPos, &ptCandidatePos, 1, 0x3e01, 0x801, 1);
     if (pSpawnRoom) {
-      D2ItemGenContextStrc* pCtxIter;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
       sItemGenCtx.pSeed = pRoomSeed;
@@ -2362,13 +2361,15 @@ void __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRo
       sItemGenCtx.nItemLevel = nItemLevel;
       sItemGenCtx.nItemClassid = nRolledClassId;
       sItemGenCtx.pDrlgRoom = pSpawnRoom;
-      ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
-      if (ppUnitTable) {
-        pCtxIter = &sItemGenCtx;
-        memcpy(ppUnitTable, pCtxIter, sizeof(D2ItemGenContextStrc));
-        return;
+      D2UnitStrc* pItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+      if (pItemGenCtxOut) {
+        *pItemGenCtxOut = sItemGenCtx;
       }
+
+      return pItem;
     }
+
+    return nullptr;
 }
 
 // Spawns a gold item at or near pCoords in pRoom. Derives monster level from the room's level ID and game difficulty, resolves a nearby open tile via GetFreeCoordinates_WithFieldCoords (SPAWN_ITEM_COLLISION), then calls ITEM_CreateItemInstance with a fully populated D2ItemGenContextStrc (gold class ID, mode=3, quality=INVALID). Clears ITEMFLAG_NEW on the created unit.
@@ -2959,7 +2960,7 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       if (pGoldItem) {
         if (nPileAmount < 0) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
-        } else if (pGoldItem->eUnitType == UNIT_PLAYER && nPileAmount > static_cast<int32_t>(D2Common::Units::GetInventoryGoldLimit(pGoldItem))) {
+        } else if (pGoldItem->eUnitType == UNIT_PLAYER && nPileAmount > D2Common::Units::GetInventoryGoldLimit(pGoldItem)) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
         } else {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, nPileAmount, 0);

@@ -1491,7 +1491,7 @@ uint32_t __fastcall GetCarry1FlagOfitem(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0028529d
-int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, uint32_t * pNameFirst, uint32_t * pNameLast, int * pClassId) {
+int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, int * pNameFirst, int * pNameLast, int * pClassId) {
     int32_t nCount;
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNcpClassId, 0, nullptr);
     if (!pHirelingTxt) {
@@ -1500,8 +1500,8 @@ int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClas
       *pClassId = 0;
       nCount = -1;
     } else {
-      *pNameFirst = (uint32_t)pHirelingTxt->nNameFirst;
-      *pNameLast = (uint32_t)pHirelingTxt->nNameLast;
+      *pNameFirst = pHirelingTxt->nNameFirst;
+      *pNameLast = pHirelingTxt->nNameLast;
       if (pClassId) {
         *pClassId = pHirelingTxt->classId;
       }

@@ -411,7 +411,7 @@ static void __stdcall MISSILE_SetupHoming(D2UnitStrc * pUnit, D2UnitStrc * pUnit
       }
 
       int nTargetY = (short int)nOffsetY + nPos;
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
       D2Common::Units::Missile::SetTargetX(pUnit2, 6);
       nClassId = D2Common::Collision::GetDistanceToXY(pUnit2, nTargetX, nTargetY);
     }
@@ -1099,7 +1099,7 @@ D2UnitStrc * __fastcall MakeMissile(D2SkillArgStrc * pSkillArg) {
     if (pTargetUnit) {
       D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTargetUnit);
     } else {
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
     }
     if (nVelocity) {
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nVelocity, ".\\UNIT\\Missile.cpp", 0x1eff);
@@ -1748,7 +1748,7 @@ void __fastcall MISSILE_CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUni
 
 // Creates one client-side sub-missile at a random reachable point within nRadius tiles of pUnit2, owned by pUnit. Validates/selects the missile row (optionally randomizing within the row's CltSubMissile1 range via the unit seed). Builds a D2SkillArgStrc (owner, skill id, level from pUnit2's missile), then up to 4 times rolls a random (x,y) offset inside the circle, resolves the room and checks player-missile collision; on a clear tile it spawns the sub-missile via MakeMissile and attaches a client particle with pos/offset vectors scaled by the missile-row z-offset fields (doubled when nRadius==6). No return value; gives up after 4 failed placements.
 // 1.14d mac: 0010bdaa
-void __fastcall MISSILE_CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMissilesId pChosenMissileTxt, int32_t nRadius) {
+void __fastcall MISSILE_CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMissileId, int32_t nRadius) {
     int nPosX;
     int32_t iVar1;
     D2UnitStrc* pSubMissile;
@@ -1759,7 +1759,7 @@ void __fastcall MISSILE_CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc *
     D2SkillArgStrc sSkillArg;
     eD2UnitType eUnitType;
     uint32_t nDiameter;
-    D2MissilesTxt* pMissileTxt = (int)pChosenMissileTxt >= 0 && (int)pChosenMissileTxt < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + pChosenMissileTxt : nullptr;
+    D2MissilesTxt* pMissileTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
     if (!pMissileTxt) {
       return;
     }
@@ -1769,11 +1769,11 @@ void __fastcall MISSILE_CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc *
       return;
     }
 
-    eMissilesId eMissileId = pChosenMissileTxt;
-    if ((int)pChosenMissileTxt < (int)pMissileTxt->CltSubMissile1) {
+    eMissilesId eMissileId = nMissileId;
+    if (nMissileId < (int)pMissileTxt->CltSubMissile1) {
       uint32_t nRandSubRange;
-      nRandSubRange = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit2->sSeed, (int)pMissileTxt->CltSubMissile1 - pChosenMissileTxt + 1);
-      eMissileId = pChosenMissileTxt + nRandSubRange;
+      nRandSubRange = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit2->sSeed, (int)pMissileTxt->CltSubMissile1 - nMissileId + 1);
+      eMissileId = nMissileId + nRandSubRange;
       if ((int)eMissileId < 0) {
         return;
       }
@@ -6110,7 +6110,7 @@ void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
       nTargetY = (nFrameInterval + nTargetYDelta) / 2;
       nFrameInterval = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       nY = (short int)nFrameInterval + (short int)nTargetY;
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (short int)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + (short int)nTargetX, nY);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nTargetX, nY);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pUnit->pPath.pDynamicPath, pUnit, 0);
       D2Common::Units::Missile::SetTargetX(pUnit, nTargetX);
       D2Common::Units::Missile::SetTargetY(pUnit, nTargetY);
@@ -8094,7 +8094,7 @@ void __fastcall MISSILE_CltDoFn65_BaalFxSpirit(D2UnitStrc * pUnit) {
           nDeltaY = -nDeltaY;
         }
         if (nDeltaX || nDeltaY) {
-          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (short)(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nDeltaY), (short)(D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaX));
+          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nDeltaY, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaX);
           D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
         }
       }

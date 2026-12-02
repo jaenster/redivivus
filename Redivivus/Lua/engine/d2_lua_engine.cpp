@@ -478,7 +478,7 @@ public:
         return AI::AI_Monster_ValidateSkillAtPosition(pGame, p, nSkill, pTarget, nX, nY) != 0;
     }
     void AiOrderMinions(D2UnitStrc* p, int nOrder) override {
-        D2AiCmdArgumentsStrc tArgs;
+        D2MonsterAiCmdStrc tArgs;
         memset(&tArgs, 0, sizeof(tArgs));
         tArgs.nCmdArg[0] = nOrder;
         D2Game::Ai::AiGeneral::CreateMinion(pGame, p, &tArgs);

@@ -355,7 +355,7 @@ D2MonsterRegionFieldStrc * __fastcall InitializeSpawnCount(D2MonsterRegionStrc *
     D2MonsterRegionFieldStrc* pMonData = pMonsterRegion->pMonData;
     int nIndex;
     for (nIndex = 0; nIndex < (int)pMonsterRegion->nSpawnCount; nIndex++, pMonData++) {
-      if (pMonData->nClassId == (uint16_t)nClassId) {
+      if (pMonData->nClassId == (int16_t)nClassId) {
         return pMonData;
       }
     }
@@ -367,7 +367,7 @@ D2MonsterRegionFieldStrc * __fastcall InitializeSpawnCount(D2MonsterRegionStrc *
       int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
       D2MonStats2Txt* pMonStatsExTxt = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
       if (pMonStatsExTxt && (uint8_t)pMonStatsExTxt->TotalPieces > 2) {
-        pMonData->nClassId = (uint16_t)nClassId;
+        pMonData->nClassId = (int16_t)nClassId;
         pMonsterRegion->nSpawnCount++;
         SKILLS::SkillItem::SEED_RollChampionPack(&pUnit->sSeed, pMonData, 3);
       }

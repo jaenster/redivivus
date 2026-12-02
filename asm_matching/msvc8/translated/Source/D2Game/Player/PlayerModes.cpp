@@ -391,7 +391,7 @@ void __fastcall PLRMODES_SetMoveTargetPosition(::SGAMEDATA * pGame, D2UnitStrc *
       exit(-1);
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nPosX, (int16_t)nPosY);
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nPosX, nPosY);
     PLRMODES_StartPathAndChangeMode(pGame, eMode, pUnit);
 }
 
@@ -929,7 +929,7 @@ void __fastcall PLRMODES_ChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, D2Unit
 
 // 1.14d mac: 001feb06
 void __fastcall PLRMODES_StartCastAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nPosX, (int16_t)nPosY);
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nPosX, nPosY);
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
     UNIT::SUnit::InitAnimFrame(pUnit);

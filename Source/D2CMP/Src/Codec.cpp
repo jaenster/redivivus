@@ -725,7 +725,7 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
         nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, (LPDWORD)0x0);
         pCelEntry->adwDirectionOffsets[sDccHeader.nDirections] = nFileSize;
         Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
-        *(uint8_t*)&pCelEntry->dwCacheFlags = (uint8_t)pCelEntry->dwCacheFlags | 2;
+        pCelEntry->byCacheFlags |= 2;
         return 1;
       }
     }

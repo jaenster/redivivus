@@ -33,7 +33,7 @@ struct D2DynamicPathCoordsStrc {
     /* 0x00 */ short nOffsetX;
     /* 0x02 */ short nPosX;
     /* 0x04 */ short nOffsetY;
-    /* 0x06 */ short nPosY;
+    /* 0x06 */ uint16_t nPosY;
 };
 
 #endif // D2_DEFINED_D2DynamicPathCoordsStrc
@@ -68,7 +68,7 @@ int32_t __stdcall GetLastPathPointX(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetLastPathPointY(struct D2DynamicPathStrc * pDynamicPath);
 struct D2RoomStrc * __stdcall GetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int16_t nX, int16_t nY);
+void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
 void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit);
 void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID);

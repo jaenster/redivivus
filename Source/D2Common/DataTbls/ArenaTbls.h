@@ -39,7 +39,7 @@ struct D2CharItemStrc {
 
     /* 0x00 */ int dwItemCode;
     /* 0x04 */ char nBodyLoc;
-    /* 0x05 */ char nItemCount;
+    /* 0x05 */ uint8_t nItemCount;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
 };

@@ -41,7 +41,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PoolBlockStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2PoolStrc {
     /* 0x00 */ CRITICAL_SECTION pSync;
     /* 0x18 */ uint32_t nBlockSize;
-    /* 0x1C */ uint32_t nBlocks;
+    /* 0x1C */ int32_t nBlocks;
     /* 0x20 */ uint32_t nSize;
     /* 0x24 */ size_t nAllocBlock;
     /* 0x28 */ struct D2PoolBlockStrc * pBlocks;

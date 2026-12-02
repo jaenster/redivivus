@@ -1009,87 +1009,55 @@ static uint32_t ROOM_IsPointInRadius(D2RoomStrc * pRoom, int32_t nX, int32_t nY,
 // Iterates all units in adjacent rooms within nRadius of (nCenterX, nCenterY) and invokes fpCallback for each valid target. Builds a room list via DRLGROOM_GetAdjacentRoomsList, skips town rooms if nTargetFlags has bit 0x2000, filters by distance-squared, calls SKILL_ValidateTarget with nTargetFlags, optionally skips aura-immune monsters (bExcludeAuraImmune), and passes a D2fpSkillFuncArg to the callback. Accumulates hit count in sCallbackArg.nSize.
 // 1.14d mac: 00081868
 void __fastcall SKILL_ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags, fpSkillsFunc fpCallback, void * pCallbackData, int32_t bExcludeAuraImmune) {
-    D2UnitStrc* pUnit2;
-    uint32_t bInRadius;
-    int nUnitY;
-    int nUnitXPos;
-    int32_t nDistanceSq;
-    D2fpSkillFuncArg sCallbackArg;
-    int32_t nCenterXSaved;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pRoomUnitNext;
-    if (!(pUnit && fpCallback && nRadius)) {
+    if (!pUnit || !fpCallback || !nRadius) {
       return;
     }
 
-    sCallbackArg.pUnit2 = pUnit;
-    D2RoomStrc* pCurRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pCurRoom) {
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    if (!pRoom) {
       return;
     }
-    if (!nCenterX || (nCenterXSaved = nCenterX , !nCenterY)) {
-      nCenterXSaved = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+
+    if (!nCenterX || !nCenterY) {
+      nCenterX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       nCenterY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     }
+
     if (!nTargetFlags) {
       nTargetFlags = 0x583;
     }
 
+    D2fpSkillFuncArg sCallbackArg;
     sCallbackArg.pSub = (D2fpSkillFuncSub*)pCallbackData;
     sCallbackArg.pUnit = pUnit;
     sCallbackArg.nSize = 0;
-    sCallbackArg.nRadiusSq = nRadius * nRadius;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pCurRoom, &sCallbackArg.ppRoomList, &sCallbackArg.nRoomCount);
-    int nCallbackData = 0x0;
-    if ((uint32_t)sCallbackArg.nRoomCount <= 0) {
-      return;
-    }
-
-    sCallbackArg.bAvoidTownRooms = nTargetFlags & 0x2000;
-    do {
-      BOOL bInTown;
-      if (!sCallbackArg.bAvoidTownRooms || (bInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(sCallbackArg.ppRoomList[nCallbackData]) , !bInTown)) {
-        bInRadius = ROOM_IsPointInRadius(sCallbackArg.ppRoomList[nCallbackData], nCenterXSaved, nCenterY, nRadius);
-        if (bInRadius) {
-          pRoomUnitNext = sCallbackArg.ppRoomList[nCallbackData]->pUnitList;
-          while (pUnit2 = pRoomUnitNext) {
-            pRoomUnitNext = pUnit2->pRoomNext;
-            if (pUnit2 != sCallbackArg.pUnit2) {
-              eUnitType = pUnit2->eUnitType;
-              if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                nUnitY = pUnit2->pPath.pStaticPath->nPosY;
-              } else if (pUnit2->pPath.pDynamicPath) {
-                nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit2->pPath.pDynamicPath);
-              } else {
-                nUnitY = 0;
-              }
-
-              eUnitType = pUnit2->eUnitType;
-              if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                nUnitXPos = pUnit2->pPath.pStaticPath->nPosX;
-              } else if (pUnit2->pPath.pDynamicPath) {
-                nUnitXPos = D2Common::PATH::DynamicPath::GetXPos(pUnit2->pPath.pDynamicPath);
-              } else {
-                nUnitXPos = 0;
-              }
-
-              nDistanceSq = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterXSaved, nCenterY, nUnitXPos, nUnitY);
-              if (sCallbackArg.nRadiusSq >= nDistanceSq) {
-                bInRadius = Skills::SKILL_ValidateTarget(sCallbackArg.pUnit2, pUnit2, nTargetFlags);
-                if (bInRadius && (!bExcludeAuraImmune || pUnit2->eUnitType != UNIT_MONSTER || (bInTown = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit2->nClassId, noaura) , !bInTown))) {
-                  bInTown = (*fpCallback)(&sCallbackArg, pUnit2);
-                  if (bInTown) {
-                    sCallbackArg.nSize++;
-                  }
-                }
-              }
-            }
-          }
-        }
+    const int32_t nRadiusSq = nRadius * nRadius;
+    D2RoomStrc** ppRoomList;
+    int nRoomCount;
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, &nRoomCount);
+    for (uint32_t nRoom = 0; nRoom < (uint32_t)nRoomCount; nRoom++) {
+      if ((nTargetFlags & 0x2000) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[nRoom])) {
+        continue;
       }
 
-      nCallbackData++;
-    } while ((uintptr_t)nCallbackData < (uint32_t)sCallbackArg.nRoomCount);
+      if (!ROOM_IsPointInRadius(ppRoomList[nRoom], nCenterX, nCenterY, nRadius)) {
+        continue;
+      }
+
+      D2UnitStrc* pTarget = ppRoomList[nRoom]->pUnitList;
+      while (pTarget) {
+        D2UnitStrc* pNext = pTarget->pRoomNext;
+        if (pTarget != pUnit
+            && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget))
+            && Skills::SKILL_ValidateTarget(pUnit, pTarget, nTargetFlags)
+            && (!bExcludeAuraImmune || pTarget->eUnitType != UNIT_MONSTER || !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pTarget->nClassId, noaura))
+            && (*fpCallback)(&sCallbackArg, pTarget)) {
+          sCallbackArg.nSize++;
+        }
+
+        pTarget = pNext;
+      }
+    }
 }
 
 // 1.14d mac: 00081bab
@@ -1712,8 +1680,8 @@ uint32_t __fastcall SKILLS_CltSetSkillFromCurrent(D2UnitStrc * pUnit) {
 // 1.14d mac: 00082d86
 void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nTargetX, int32_t nTargetY, uint8_t bDirection) {
     D2UnitStrc* pOverlayTarget;
-    int16_t aSavedSP1Y[2];
-    int16_t aSavedSP1X[2];
+    int32_t nSavedSP1X;
+    int32_t nSavedSP1Y;
     short int nCltPrgFunc;
     if (!pUnit) {
       return;
@@ -1734,7 +1702,7 @@ void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc *
     int nCltPrgFuncIdx;
     nCltPrgFuncIdx = pUnit->nInitSeed;
     BOOL bHadTarget;
-    bHadTarget = GetCooordinates(pUnit, (int32_t*)aSavedSP1Y, (int32_t*)aSavedSP1X);
+    bHadTarget = GetCooordinates(pUnit, &nSavedSP1X, &nSavedSP1Y);
     D2UnitStrc* pSavedTarget;
     pSavedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pUnit2) {
@@ -1745,7 +1713,7 @@ void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc *
         goto run_progress_func;
       }
       if (nTargetY) {
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nTargetX, nTargetY);
         pUnit->nInitSeed = (uint32_t)bDirection;
       }
     }
@@ -1779,7 +1747,7 @@ void __fastcall SKILL_ExecuteClientProgressFunc(D2UnitStrc * pUnit, D2UnitStrc *
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pSavedTarget);
     if (bHadTarget && !pSavedTarget) {
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, aSavedSP1Y[0], aSavedSP1X[0]);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nSavedSP1X, nSavedSP1Y);
     }
 
     pUnit->nInitSeed = nCltPrgFuncIdx;
@@ -1791,8 +1759,8 @@ void __fastcall SKILL_ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitSt
     BOOL bPrgFuncResult;
     D2UnitStrc* pOverlayTarget;
     int nPrgStep;
-    int16_t aSavedSP1X[2];
-    int16_t aSavedSP1Y[2];
+    int32_t nSavedSP1X;
+    int32_t nSavedSP1Y;
     D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return;
@@ -1815,13 +1783,13 @@ void __fastcall SKILL_ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitSt
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->aurastat[0], nProgressIndex, 0);
     }
 
-    BOOL bHadTarget = GetCooordinates(pUnit, (int32_t*)aSavedSP1X, (int32_t*)aSavedSP1Y);
+    BOOL bHadTarget = GetCooordinates(pUnit, &nSavedSP1X, &nSavedSP1Y);
     D2UnitStrc* pSavedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pUnit2) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit2);
     } else {
       if (nTargetX && nTargetY) {
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nTargetX, nTargetY);
       }
     }
 
@@ -1886,7 +1854,7 @@ void __fastcall SKILL_ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitSt
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pSavedTarget);
     if (bHadTarget) {
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, aSavedSP1X[0], aSavedSP1Y[0]);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nSavedSP1X, nSavedSP1Y);
     }
     if (!(nTargetX && !nTargetY)) {
       return;
@@ -1976,7 +1944,7 @@ int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastA
       SKILLS_HandleDualWieldWeaponSwap(pnCastArgs, pUnit);
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nX, (int16_t)nTargetY);
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nTargetY);
     D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nTargetY);
     if (pUnit->eUnitType == UNIT_MONSTER) {
       uint8_t bNewDir;

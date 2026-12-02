@@ -96,7 +96,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_FallingMissileWithZ(D2UnitStrc * pUnit, eD
 
         D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
         if (pTarget) {
-          D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), (int16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
+          D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
           UNIT::CUnit::FaceTarget(pUnit, 1);
         }
 
@@ -696,7 +696,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtParamSP1(D2UnitStrc * pUnit, eD2S
     int32_t nY = D2Common::Skills::SKILL_GetParam2(pSkill);
     if (nX && nY) {
       eMissilesId nMissileId;
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nX, (int16_t)nY);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
       nMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
       if ((int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         UNIT::Missile::CastAttack(pUnit, nMissileId, nX, nY, eSkill, nSkillLvl);
