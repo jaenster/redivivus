@@ -476,6 +476,17 @@
       ]
     },
     {
+      "name": "SHA1_Rotl",
+      "address": "00425720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00425720"
+        }
+      ],
+      "namespace": "Storm::Source::SSignature"
+    },
+    {
       "name": "SHA1_Round1",
       "address": "00425730",
       "lines": [

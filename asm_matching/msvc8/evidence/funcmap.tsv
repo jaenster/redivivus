@@ -1153,11 +1153,12 @@ start	end	name	tu	symbol	method	detail
 004255c0	004255d5	Storm::Source::SBig::SBigIsPrime	Source/Storm/Source/SBig	?SBigIsPrime@SBig@Source@Storm@@YGXPAUBigData@@@Z	sourcemap	sourcemap SBig.cpp.map
 004255e0	004256fd	Storm::Source::SBig::BigBuffer_FindPrime	Source/Storm/Source/SBig	?BigBuffer_FindPrime@SBig@Source@Storm@@YGXHPAUBigBuffer@@0PAUBigStack@@0@Z	sourcemap	sourcemap SBig.cpp.map
 00425700	0042571f	Storm::Source::SBig::SBigFindPrime	Source/Storm/Source/SBig	?SBigFindPrime@SBig@Source@Storm@@YGXPAUBigData@@H00@Z	sourcemap	sourcemap SBig.cpp.map
-00425730	0042576a	Storm::Source::SSignature::SHA1_Round1	Source/Storm/Source/SSignature	?SHA1_Round1@SSignature@Source@Storm@@YIXIPAIIIPAH1@Z	sourcemap	sourcemap SSignature.cpp.map
-00425770	004257a4	Storm::Source::SSignature::SHA1_Round2	Source/Storm/Source/SSignature	?SHA1_Round2@SSignature@Source@Storm@@YIXIPAIIIPAH1@Z	sourcemap	sourcemap SSignature.cpp.map
-004257b0	004257ec	Storm::Source::SSignature::SHA1_Round3	Source/Storm/Source/SSignature	?SHA1_Round3@SSignature@Source@Storm@@YIXIPAIIIPAH1@Z	sourcemap	sourcemap SSignature.cpp.map
-004257f0	00425822	Storm::Source::SSignature::SHA1_Round4	Source/Storm/Source/SSignature	?SHA1_Round4@SSignature@Source@Storm@@YIXIPAIIIPAH1@Z	sourcemap	sourcemap SSignature.cpp.map
-00425830	0042584e	Storm::Source::SSignature::Unreferenced_00425830	Source/Storm/Source/SSignature	?Unreferenced_00425830@SSignature@Source@Storm@@YIHPAIPAE@Z	sourcemap	sourcemap SSignature.cpp.map
+00425720	00425727	Storm::Source::SSignature::SHA1_Rotl	Source/Storm/Source/SSignature	?SHA1_Rotl@SSignature@Source@Storm@@YIIIH@Z	sourcemap	sourcemap SSignature.cpp.map
+00425730	0042576a	Storm::Source::SSignature::SHA1_Round1	Source/Storm/Source/SSignature	?SHA1_Round1@SSignature@Source@Storm@@YIXIPAIII00@Z	sourcemap	sourcemap SSignature.cpp.map
+00425770	004257a4	Storm::Source::SSignature::SHA1_Round2	Source/Storm/Source/SSignature	?SHA1_Round2@SSignature@Source@Storm@@YIXIPAIII00@Z	sourcemap	sourcemap SSignature.cpp.map
+004257b0	004257ec	Storm::Source::SSignature::SHA1_Round3	Source/Storm/Source/SSignature	?SHA1_Round3@SSignature@Source@Storm@@YIXIPAIII00@Z	sourcemap	sourcemap SSignature.cpp.map
+004257f0	00425822	Storm::Source::SSignature::SHA1_Round4	Source/Storm/Source/SSignature	?SHA1_Round4@SSignature@Source@Storm@@YIXIPAIII00@Z	sourcemap	sourcemap SSignature.cpp.map
+00425830	0042584e	Storm::Source::SSignature::Unreferenced_00425830	Source/Storm/Source/SSignature	?Unreferenced_00425830@SSignature@Source@Storm@@YIXPAIPAE@Z	sourcemap	sourcemap SSignature.cpp.map
 00425850	00425d8b	Storm::Source::SSignature::Sha1_Pump	Source/Storm/Source/SSignature	?Sha1_Pump@SSignature@Source@Storm@@YIXPAIPAE@Z	sourcemap	sourcemap SSignature.cpp.map
 00425d90	00425dc1	Storm::Source::SSignature::Sha1_Initialize	Source/Storm/Source/SSignature	?Sha1_Initialize@SSignature@Source@Storm@@YIXPAUD2Sha1ContextStrc@@@Z	sourcemap	sourcemap SSignature.cpp.map
 00425dd0	00425e75	Storm::Source::SSignature::Sha1_Append	Source/Storm/Source/SSignature	?Sha1_Append@SSignature@Source@Storm@@YIXPAUD2Sha1ContextStrc@@HPAEI@Z	sourcemap	sourcemap SSignature.cpp.map
