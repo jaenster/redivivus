@@ -24,6 +24,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 
@@ -1920,170 +1921,149 @@ int32_t __fastcall ITEMDROP_AdjustDrop(int32_t nMagicFind, int32_t nDiminishFact
 }
 
 // Item quality selector. QualityRatio.txt cascading rolls: Unique(128/idx) -> Set(128/idx) -> Rare(128/idx if allowed) -> Magic(128/idx) -> Superior(128/idx) else Normal. MF applies diminishing returns via ITEMDROP_AdjustDrop. The quality modifiers in pMagicFindUnit ([0]=magic, [1]=rare, [2]=set, [3]=unique, in 1024ths) reduce each roll chance. Returns eD2ItemTypes quality enum.
-static int32_t __stdcall GAME_GetItemQuality(uint32_t nItemClassId, int32_t nVictimLevel, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods) {
-    BOOL bHasMF;
-    bHasMF = FALSE;
-    D2ItemsTxt* pItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods, int32_t nVictimLevel, uint32_t nItemClassId) {
+    BOOL bHasMagicFind = FALSE;
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
     if (!pItemTxt) {
       return 0;
     }
 
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::TXT_Items_GetType(nItemClassId);
-    if ((int)eItemType < 0) {
-      return 0;
-    }
-    if ((int)eItemType >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemTypesSize) {
-      return 0;
-    }
-
-    D2ItemTypesTxt* pItemTypeTxt;
-    pItemTypeTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtItemTypes + eItemType;
+    D2ItemTypesTxt* pItemTypeTxt = D2Common::ITEMS::Items::ItemTypes_GetLineInline(D2Common::ITEMS::Items::TXT_Items_GetType(nItemClassId));
     if (!pItemTypeTxt) {
       return 0;
     }
-    if (pItemTypeTxt->normal != '\0') {
-      return 2;
-    }
-    if (pItemTxt->bUnique != '\0') {
-      return 7;
-    }
-    if (pItemTypeTxt->magic != '\0' && pItemTxt->bQuest != '\0') {
-      return 7;
+
+    if (pItemTypeTxt->normal) {
+      return QUALITY_NORMAL;
     }
 
-    D2ItemRatioTxt* pQualityRatio;
-    pQualityRatio = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nItemClassId, (uint32_t)pGame->nDifficulty, 100);
+    if (pItemTxt->bUnique) {
+      return QUALITY_UNIQUE;
+    }
+
+    if (pItemTypeTxt->magic && pItemTxt->bQuest) {
+      return QUALITY_UNIQUE;
+    }
+
+    D2ItemRatioTxt* pQualityRatio = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nItemClassId, pGame->nDifficulty, 100);
     if (!pQualityRatio) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8d);
       exit(-1);
     }
 
-    int nLevelDiff;
-    nLevelDiff = nVictimLevel - (uint32_t)(uint8_t)pItemTxt->nLevel;
-    int32_t nAdjustedChance;
-    nAdjustedChance = ITEM_GetTotalMagicFind(pAttacker);
-    if (nAdjustedChance) {
-      if (nAdjustedChance <= -100) {
-        goto roll_superior;
+    int32_t nLevelDiff = nVictimLevel - pItemTxt->nLevel;
+    int32_t nMagicFind = ITEM_GetTotalMagicFind(pAttacker);
+    int32_t nChance;
+    if (!nMagicFind || nMagicFind > -100) {
+      if (nMagicFind) {
+        bHasMagicFind = TRUE;
       }
 
-      bHasMF = TRUE;
-    }
+      nMagicFind += 100;
 
-    int nMFWithBase;
-    nMFWithBase = nAdjustedChance + 100;
-    int nBaseRollChance;
-    nBaseRollChance = pQualityRatio->Unique - nLevelDiff / pQualityRatio->UniqueDivisor;
-    int nScaledRollChance;
-    nScaledRollChance = nBaseRollChance * 0x80;
-    if (bHasMF) {
-      nAdjustedChance = ITEMDROP_AdjustDrop(nMFWithBase, 0xfa, 0xfa);
-      if (nAdjustedChance) {
-        nScaledRollChance = nBaseRollChance * 0x3200 / nAdjustedChance;
-      }
-    }
-    if (nScaledRollChance <= pQualityRatio->UniqueMin) {
-      nScaledRollChance = pQualityRatio->UniqueMin;
-    }
-
-    uint32_t nRoll;
-    nRoll = nScaledRollChance - (int)((uint32_t)pQualityMods[3] * nScaledRollChance) / 1024;
-    if ((int)nRoll <= 0) {
-      return 7;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 7;
-    }
-
-    nBaseRollChance = pQualityRatio->Set - nLevelDiff / pQualityRatio->SetDivisor;
-    nScaledRollChance = nBaseRollChance * 0x80;
-    if (bHasMF) {
-      nAdjustedChance = ITEMDROP_AdjustDrop(nMFWithBase, 500, 500);
-      if (nAdjustedChance) {
-        nScaledRollChance = nBaseRollChance * 0x3200 / nAdjustedChance;
-      }
-    }
-    if (nScaledRollChance <= pQualityRatio->SetMin) {
-      nScaledRollChance = pQualityRatio->SetMin;
-    }
-
-    nRoll = nScaledRollChance - (int)((uint32_t)pQualityMods[2] * nScaledRollChance) / 1024;
-    if ((int)nRoll <= 0) {
-      return 5;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 5;
-    }
-    if (pItemTypeTxt->rare != '\0') {
-      nBaseRollChance = pQualityRatio->Rare - nLevelDiff / pQualityRatio->RareDivisor;
-      nScaledRollChance = nBaseRollChance * 0x80;
-      if (bHasMF) {
-        nAdjustedChance = ITEMDROP_AdjustDrop(nMFWithBase, 600, 600);
-        if (nAdjustedChance) {
-          nScaledRollChance = nBaseRollChance * 0x3200 / nAdjustedChance;
+      nChance = (pQualityRatio->Unique - nLevelDiff / pQualityRatio->UniqueDivisor) * 128;
+      if (bHasMagicFind) {
+        int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 250, 250);
+        if (nAdjustedMagicFind) {
+          nChance = nChance * 100 / nAdjustedMagicFind;
         }
       }
-      if (nScaledRollChance <= pQualityRatio->RareMin) {
-        nScaledRollChance = pQualityRatio->RareMin;
+
+      if (nChance <= pQualityRatio->UniqueMin) {
+        nChance = pQualityRatio->UniqueMin;
       }
 
-      nRoll = nScaledRollChance - (int)((uint32_t)pQualityMods[1] * nScaledRollChance) / 1024;
-      if ((int)nRoll <= 0) {
-        return 6;
+      nChance -= nChance * pQualityMods[3] / 1024;
+      if (nChance <= 0) {
+        return QUALITY_UNIQUE;
       }
 
-      nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-      if (nRoll < 0x80) {
-        return 6;
+      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        return QUALITY_UNIQUE;
+      }
+
+      nChance = (pQualityRatio->Set - nLevelDiff / pQualityRatio->SetDivisor) * 128;
+      if (bHasMagicFind) {
+        int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 500, 500);
+        if (nAdjustedMagicFind) {
+          nChance = nChance * 100 / nAdjustedMagicFind;
+        }
+      }
+
+      if (nChance <= pQualityRatio->SetMin) {
+        nChance = pQualityRatio->SetMin;
+      }
+
+      nChance -= nChance * pQualityMods[2] / 1024;
+      if (nChance <= 0) {
+        return QUALITY_SET;
+      }
+
+      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        return QUALITY_SET;
+      }
+
+      if (pItemTypeTxt->rare) {
+        nChance = (pQualityRatio->Rare - nLevelDiff / pQualityRatio->RareDivisor) * 128;
+        if (bHasMagicFind) {
+          int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 600, 600);
+          if (nAdjustedMagicFind) {
+            nChance = nChance * 100 / nAdjustedMagicFind;
+          }
+        }
+
+        if (nChance <= pQualityRatio->RareMin) {
+          nChance = pQualityRatio->RareMin;
+        }
+
+        nChance -= nChance * pQualityMods[1] / 1024;
+        if (nChance <= 0) {
+          return QUALITY_RARE;
+        }
+
+        if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+          return QUALITY_RARE;
+        }
+      }
+
+      if (pItemTypeTxt->magic) {
+        return QUALITY_MAGIC;
+      }
+
+      nChance = (pQualityRatio->Magic - nLevelDiff / pQualityRatio->MagicDivisor) * 128;
+      if (bHasMagicFind) {
+        nChance = nChance * 100 / nMagicFind;
+      }
+
+      if (nChance <= pQualityRatio->MagicMin) {
+        nChance = pQualityRatio->MagicMin;
+      }
+
+      nChance -= nChance * pQualityMods[0] / 1024;
+      if (nChance <= 0) {
+        return QUALITY_MAGIC;
+      }
+
+      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        return QUALITY_MAGIC;
       }
     }
-    if (pItemTypeTxt->magic != '\0') {
-      return 4;
+
+    nChance = (pQualityRatio->HiQuality - nLevelDiff / pQualityRatio->HiQualityDivisor) * 128;
+    if (nChance <= 0) {
+      return QUALITY_SUPERIOR;
     }
 
-    nBaseRollChance = pQualityRatio->Magic - nLevelDiff / pQualityRatio->MagicDivisor;
-    nScaledRollChance = nBaseRollChance * 0x80;
-    if (bHasMF) {
-      nScaledRollChance = nBaseRollChance * 0x3200 / nMFWithBase;
-    }
-    if (nScaledRollChance <= pQualityRatio->MagicMin) {
-      nScaledRollChance = pQualityRatio->MagicMin;
+    if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+      return QUALITY_SUPERIOR;
     }
 
-    nRoll = nScaledRollChance - (int)((uint32_t)*pQualityMods * nScaledRollChance) / 1024;
-    if ((int)nRoll <= 0) {
-      return 4;
+    nChance = (pQualityRatio->Normal - nLevelDiff / pQualityRatio->NormalDivisor) * 128;
+    if (nChance <= 0) {
+      return QUALITY_NORMAL;
     }
 
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 4;
-    }
-
-    roll_superior:
-    nRoll = (pQualityRatio->HiQuality - nLevelDiff / pQualityRatio->HiQualityDivisor) * 0x80;
-    if ((int)nRoll <= 0) {
-      return 3;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    if (nRoll < 0x80) {
-      return 3;
-    }
-
-    nRoll = (pQualityRatio->Normal - nLevelDiff / pQualityRatio->NormalDivisor) * 0x80;
-    if ((int)nRoll <= 0) {
-      return 2;
-    }
-
-    nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRoll);
-    return nRoll < 0x80 ? 2 : 1;
+    return D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128 ? QUALITY_NORMAL : QUALITY_LOW;
 }
 
 static void ITEM_ApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -3568,7 +3548,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
                       } else {
                         eRolledQuality = eQuality;
                         if (eQuality == QUALITY_INVALID) {
-                          eRolledQuality = GAME_GetItemQuality(nRolledItemClassId, nVictimLevel, pGame, pUnit, pAttacker, (uint16_t*)((char*)pTCStack[0].aQualityRatios + nStackOffset));
+                          eRolledQuality = GAME_GetItemQuality(pGame, pUnit, pAttacker, (uint16_t*)((char*)pTCStack[0].aQualityRatios + nStackOffset), nVictimLevel, nRolledItemClassId);
                         }
                       }
                     }
