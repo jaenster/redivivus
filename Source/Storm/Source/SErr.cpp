@@ -159,33 +159,33 @@ void __stdcall SERR_InternalLeaveCriticalSection() {
 // @was SSYSTEM_DemangleSymbolName (pass 6, 2026.08.28) - the module prefix was wrong and is corrected; SErr.cpp membership is established (its only caller is SErrDisplayError).
 // @caution The tail "DemangleSymbolName" is NOT verified. It was carried over unchanged rather than guessed at. Only the callee set was checked this pass, not the body. There is no oracle counterpart: MWCC inlined whatever this is into SErrDisplayError on the PPC, so the oracle offers no name for it. If a later pass reads the body, correct or confirm the tail here.
 // @blizzard UndecorateObjectName (SERR.CPP)
-static BOOL __stdcall SERR_UndecorateObjectName(char * szMangled, int32_t nMaxLen, char * szText) {
-    uint32_t pcMarker = SSTR::SStrLen(szMangled);
-    if (!(pcMarker >= 6 && *szMangled == '.' && szMangled[3] == 'U')) {
+static BOOL __stdcall SERR_UndecorateObjectName(LPSTR szSource, LPSTR szDest, DWORD nDestChars) {
+    uint32_t pcMarker = SSTR::SStrLen(szSource);
+    if (!(pcMarker >= 6 && *szSource == '.' && szSource[3] == 'U')) {
       return 0;
     }
 
-    char* pSeparator = strpbrk(szMangled + 4, "\?@");
+    char* pSeparator = strpbrk(szSource + 4, "\?@");
     if (!pSeparator) {
       return 0;
     }
 
-    SSTR::SStrCopy(szText, szMangled + 4, nMaxLen);
-    pSeparator = strpbrk(szText, "\?@");
+    SSTR::SStrCopy(szDest, szSource + 4, nDestChars);
+    pSeparator = strpbrk(szDest, "\?@");
     if (pSeparator) {
       *pSeparator = '\0';
       while (true) {
         pSeparator--;
-        if (!(pSeparator >= szText && *pSeparator == '_')) {
+        if (!(pSeparator >= szDest && *pSeparator == '_')) {
           break;
         }
 
         *pSeparator = '\0';
       }
 
-      SSTR::SStrPack(szText, " (", nMaxLen);
-      SSTR::SStrPack(szText, szMangled, nMaxLen);
-      SSTR::SStrPack(szText, ")", nMaxLen);
+      SSTR::SStrPack(szDest, " (", nDestChars);
+      SSTR::SStrPack(szDest, szSource, nDestChars);
+      SSTR::SStrPack(szDest, ")", nDestChars);
       return 1;
     }
 
@@ -701,7 +701,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
       __frame0.pStackTracePtr = pStackTrace;
       if (*pStackTrace != '\0' && (nTraceFlags == -2 || (__frame0.pStackTracePtr = pStackTrace , nTraceFlags == -3))) {
         __frame0.pStackTracePtr = pStackTrace;
-        bIsWindow = SERR_UndecorateObjectName(pStackTrace, 0x100, __frame0.aDemangledSymbol);
+        bIsWindow = SERR_UndecorateObjectName(pStackTrace, __frame0.aDemangledSymbol, 0x100);
         if (bIsWindow) {
           __frame0.pStackTracePtr = __frame0.aDemangledSymbol;
         }
