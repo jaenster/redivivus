@@ -6535,7 +6535,7 @@ export interface NS_D2Common_Drlg_Transform<T extends Tier> {
     readonly "CoordsRoomToWorld": EngineFunction<(this: void, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
     readonly "DRLG_CoordsScreenToWorldTile": EngineFunction<(this: void, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
     readonly "DRLG_MapWorldToScreenCoords": EngineFunction<(this: void, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
-    readonly "DRLG_OrthToIsoCoordsDiv160": EngineFunction<(this: void, nX: number, nY: number, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => number>;
+    readonly "DRLG_OrthToIsoCoordsDiv160": EngineFunction<(this: void, nX: number, nY: number, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
     readonly "DRLG_OrthToIsoCoordsDiv32": EngineFunction<(this: void, nX: number, nY: number, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
     readonly "DRLG_ScreenToWorldNoShift": EngineFunction<(this: void, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
     readonly "DRLG_ScreenToWorldShift5": EngineFunction<(this: void, pX: P<T, "int32_t"> | undefined, pY: P<T, "int32_t"> | undefined) => void>;
