@@ -629,7 +629,7 @@ symbol	address	uses	other_addresses
 ?g_nBytesPerPixel@@3IA	00970e80	6	
 ?g_nCurrentAlphaBlendMode@@3IA	00970e58	3	
 ?g_nCurrentFilterMode@@3IA	00970e5c	3	
-?g_nCurrentInventoryPage@Inv@UI@D2Client@@3HA	007bcbf0	96	
+?g_nCurrentInventoryPage@Inv@UI@D2Client@@3HA	007bcbf0	97	
 ?g_nCurrentTextureOpMode@@3IA	00970e54	3	
 ?g_nDebugLoggingFlag@?1??DEBUG_SetLoggingFlag@Debug@Bnclient@@YIXPAUD2IniConfigStrc@@@Z@4PAU4@A	0088185c	1	
 ?g_nFirstUnreadNewsIndex@@3IA	00881c40	6	
@@ -1884,7 +1884,7 @@ symbol	address	uses	other_addresses
 ?pNpcInventoryScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bcbb0	12	
 ?pPanel_inv_goldbtn@Party@UI@D2Client@@3PAUDC6@@A	007bf024	4	
 ?pPlayerUnit@CUnit@UNIT@D2Client@@3PAUD2UnitStrc@@A	007a6a70	13	
-?pRosterPet@RosterPets@GAME@D2Client@@3PAUD2RosterPetStrc@@A	007bb5bc	24	
+?pRosterPet@RosterPets@GAME@D2Client@@3PAUD2RosterPetStrc@@A	007bb5bc	26	
 ?pStackWalk@Debug@Fog@@3P6GHKPAX0000P6GPAX0K@ZP6GK0K@Z0@ZA	0075d008	2	
 ?pSymCleanup@Debug@Fog@@3P6GHPAX@ZA	0075cfdc	4	
 ?pSymEnumerateModules64@?1??DEBUG_LoadDbgHelp64Apis@Debug@Fog@@YG_NXZ@4P6GHPAX00@ZA	0098a688	1	
@@ -1906,7 +1906,7 @@ symbol	address	uses	other_addresses
 ?pTimerMethods@Player@Dispatch@Event@GAME@D2Game@@3UD2TimerTypeMethodsExStrc@@A	006e1810	1	
 ?pTradePage1GridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bcb18	9	
 ?pTradePage1ScreenCoordinates@?1??InitializeiInventoryPages@Inv@UI@D2Client@@YGXXZ@4UD2InventoryScreenCoordinates@@A	007bcae0	1	
-?pTradePage2GridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bca30	9	
+?pTradePage2GridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bca30	13	
 ?pTradePage2ScreenCoordinates@?1??InitializeiInventoryPages@Inv@UI@D2Client@@YGXXZ@4UD2InventoryScreenCoordinates@@A	007bca90	1	
 ?pTransmogrifyBoxGridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bcb70	9	
 ?pTranspogrifyBoxScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bcb30	7	
@@ -2438,7 +2438,7 @@ _gQueuedPrimaryClick	007a0650	10
 _gQueuedSecondaryClick	007a0654	13	
 _gRoadPresetIdLookupTable	006f06f0	5	
 _gRunKeyDown	007a065c	8	
-_gShopTradeUIState	007bce9c	17	007bce48:1
+_gShopTradeUIState	007bce9c	24	007bce48:1
 _gSpellSelGridRegion	007c0300	25	
 _gSpellSelLeftSkillBindings	007c0768	41	
 _gSpellSelRightSkillBindings	007c07b8	44	
@@ -2740,20 +2740,20 @@ _gbInvCubePageOpen2	007bce48	6	007bce40:1
 _gbInvCubeTransmuteClicked	007bce44	5	
 _gbInvCubeWithdrawClicked	007bce4c	4	007bce20:1
 _gbInvGambleMode	007bcc48	1	
-_gbInvGoldDialogOpen	007bce2c	5	
+_gbInvGoldDialogOpen	007bce2c	6	
 _gbInvItemUnderCursorExists	007bcbe4	13	
 _gbInvNeedsRefresh	007bcc0c	3	
 _gbInvNpcScreenCoordsInitialized	007bcbe0	4	
 _gbInvOverlayFlag	007bcaf0	4	
-_gbInvPanelButtonPressed	007bce90	6	
+_gbInvPanelButtonPressed	007bce90	7	
 _gbInvRecipeScrollOpen	007bcea4	2	
 _gbInvStashDepositClicked	007bce3c	6	
 _gbInvStashPageOpen	007bce38	8	
-_gbInvTradeAcceptClicked	007bce1c	6	
-_gbInvTradeCancelClicked	007bce24	3	
+_gbInvTradeAcceptClicked	007bce1c	12	
+_gbInvTradeCancelClicked	007bce24	7	
 _gbInvTradeWindowOpen	007bcd34	5	
 _gbInvTradeWindowOpen2	007bce14	5	
-_gbInventoryDragInProgress	007bce20	11	007bce4c:1
+_gbInventoryDragInProgress	007bce20	15	007bce4c:1
 _gbItemDescDirtyFlag	007bc9d7	2	
 _gbKeyBindingsEnabled	007a7418	5	
 _gbKeyConfigModeActive	007a7428	8	
@@ -2813,7 +2813,7 @@ _gbTextScrollBoxActive	007bf1c0	2
 _gbTextScrollBoxAnimating	007bf1bc	2	
 _gbTextScrollBoxVisible	007bf1fa	2	
 _gbTextStaticPopupActive	007bf1c4	5	
-_gbTradeConfirmationPending	007bce18	14	
+_gbTradeConfirmationPending	007bce18	20	
 _gbTradeWindowOpen	007c0e80	3	
 _gbTransparentColorEnabled	008e9028	2	
 _gbUICtrlConfigKeyBindMode	007c02b8	11	
@@ -2994,13 +2994,13 @@ _gnInvInventoryGold	007bce30	10
 _gnInvLArmSlotImageOffsetX	007220f8	4	
 _gnInvLArmSlotImageOffsetY	007220fc	4	
 _gnInvMercWeaponSlot2ImageOffsetY	007220cc	1	
-_gnInvMouseX	007bca4c	18	
-_gnInvMouseY	007bcbd8	20	
+_gnInvMouseX	007bca4c	19	
+_gnInvMouseY	007bcbd8	21	
 _gnInvShopButton	007bcc40	4	
 _gnInvShopButton2	007bcc44	1	
 _gnInvShopPage	007bcc08	3	
 _gnInvStashGold	007bce34	2	
-_gnInvUnusedClearedOnClick	007bce94	2	
+_gnInvUnusedClearedOnClick	007bce94	3	
 _gnInventoryActiveUnitId	00721e34	1	
 _gnIsFecharPalette	007795f0	3	
 _gnItemDescTitleMaxWidth	00721e38	6	

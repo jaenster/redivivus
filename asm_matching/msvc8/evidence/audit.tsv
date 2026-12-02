@@ -3338,7 +3338,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00478a90	00478aaf	D2Client::GAME::RosterPets::Unreferenced_00478a90	Source/D2Client/Game/RosterPets	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
 00478ab0	00478b05	D2Client::GAME::RosterPets::ROSTERPETS_RemoveRosterPetsBySkillID	Source/D2Client/Game/RosterPets	sourcemap	30	30	0	1.000	MATCH	2 refs unverified	85	0
 00478b10	00478ba7	D2Client::GAME::RosterPets::AddRosterPet	Source/D2Client/Game/RosterPets	sourcemap	56	57	0	0.779	OUR+1		125	19
-00478bb0	00478c8b	D2Client::GAME::RosterPets::AddRosterPetMerc	Source/D2Client/Game/RosterPets	sourcemap	81	83	0	0.866	OUR+2		215	4
+00478bb0	00478c8b	D2Client::GAME::RosterPets::AddRosterPetMerc	Source/D2Client/Game/RosterPets	sourcemap	81	81	0	0.988	MATCH	3 refs unverified	219	0
 00478c90	00478d02	D2Client::GAME::RosterPets::RemoveRosterPet	Source/D2Client/Game/RosterPets	sourcemap	45	45	0	1.000	MATCH	2 refs unverified	114	0
 00478d10	00478d81	D2Client::GAME::RosterPets::ROSTER_GetPetOwnerRelation	Source/D2Client/Game/RosterPets	sourcemap	43	43	0	1.000	MATCH	1 refs unverified	113	0
 00478d90	00478e3d	D2Client::GAME::RosterPets::ROSTER_GetPetOwnershipRelation	Source/D2Client/Game/RosterPets	sourcemap	60	60	0	1.000	MATCH	3 refs unverified	173	0
@@ -3783,7 +3783,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00489430	00489471	D2Client::UI::Inv::INV_IsMouseOverAcceptTradeBtn	Source/D2Client/UI/Inv	sourcemap	22	22	0	1.000	MATCH	3 refs unverified	65	0
 00489480	004894c1	D2Client::UI::Inv::INV_IsMouseOverCancelTradeBtn	Source/D2Client/UI/Inv	sourcemap	22	22	0	1.000	MATCH	3 refs unverified	65	0
 004894d0	00489579	D2Client::UI::Inv::INV_HandleTradeMouseMove	Source/D2Client/UI/Inv	sourcemap	46	46	0	1.000	MATCH	15 refs unverified	169	0
-00489580	0048976f	D2Client::UI::Inv::INV_HandleTradeLeftClick	Source/D2Client/UI/Inv	sourcemap	141	140	0	0.840	OUR-1		449	44
+00489580	0048976f	D2Client::UI::Inv::INV_HandleTradeLeftClick	Source/D2Client/UI/Inv	sourcemap	141	141	0	1.000	MATCH	37 refs unverified	495	0
 00489770	00489797	D2Client::UI::Inv::INV_HandleTradeRightClick	Source/D2Client/UI/Inv	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	39	0
 004897a0	004897da	D2Client::UI::Inv::INV_HandleTradeEscapeKey	Source/D2Client/UI/Inv	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	58	0
 004897e0	00489839	D2Client::UI::Inv::INV_PlayTradeStatusSound	Source/D2Client/UI/Inv	sourcemap	35	35	0	1.000	MATCH	4 refs unverified	89	0
@@ -3997,7 +3997,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0049a580	0049a635	D2Client::UI::Party::UI_DrawPlayerNameInParty	Source/D2Client/UI/Party	sourcemap	60	60	0	1.000	MATCH	2 refs unverified	181	0
 0049a640	0049a682	D2Client::UI::Party::ResetPartyUi	Source/D2Client/UI/Party	sourcemap	26	26	0	1.000	MATCH		66	0
 0049a690	0049a824	D2Client::UI::Party::UI_DrawPartyButtons	Source/D2Client/UI/Party	sourcemap	123	123	0	1.000	MATCH	5 refs unverified	388	0
-0049a830	0049a942	D2Client::UI::Party::UI_DrawPartyMemberLevelName	Source/D2Client/UI/Party	sourcemap	75	75	2	0.973	INSN_COUNT_MATCH	3 refs unverified	266	0
+0049a830	0049a942	D2Client::UI::Party::UI_DrawPartyMemberLevelName	Source/D2Client/UI/Party	sourcemap	75	75	0	0.987	MATCH	3 refs unverified	274	0
 0049a950	0049a9b0	D2Client::UI::Party::UI_DrawPartyAcceptButton	Source/D2Client/UI/Party	sourcemap	32	32	0	1.000	MATCH	3 refs unverified	96	0
 0049a9b0	0049aa4a	D2Client::UI::Party::SetEachPlayerRosterGlobalPartyId	Source/D2Client/UI/Party	sourcemap	46	46	0	1.000	MATCH	11 refs unverified	154	0
 0049aa50	0049aa9f	D2Client::UI::Party::UI_CheckMouseInRectangle	Source/D2Client/UI/Party	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	79	0
@@ -4923,7 +4923,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004c3070	004c337c	D2Client::UNIT::HandleItemIndirectSwapBodyItem	Source/D2Client/Unit/Item	sourcemap	251	257	0	0.646	OUR+6	19 table entries differ	520	146
 004c3380	004c35eb	D2Client::UNIT::HandleItemUnequip	Source/D2Client/Unit/Item	sourcemap	214	214	0	0.995	MATCH	3 refs unverified	619	0
 004c35f0	004c375e	D2Client::UNIT::ITEM_HandleSwapBodyEquipItem	Source/D2Client/Unit/Item	sourcemap	127	127	0	0.992	MATCH	1 refs unverified	366	0
-004c3760	004c3918	D2Client::UNIT::ITEM_HandleSwapBodyUnequipItem	Source/D2Client/Unit/Item	sourcemap	152	152	0	0.993	MATCH	1 refs unverified	440	0
+004c3760	004c3918	D2Client::UNIT::ITEM_HandleSwapBodyUnequipItem	Source/D2Client/Unit/Item	sourcemap	152	152	4	0.967	INSN_MATCH	1 refs unverified	428	12
 004c3920	004c397e	D2Client::UNIT::HandleItemSwapBodyItem	Source/D2Client/Unit/Item	sourcemap	41	41	0	1.000	MATCH		94	0
 004c3980	004c3af9	D2Client::UNIT::ITEM_HandleWeaponSwitchItems	Source/D2Client/Unit/Item	sourcemap	133	133	0	0.992	MATCH	1 refs unverified	377	0
 004c3b00	004c3b30	D2Client::UNIT::HandleItemWeaponSwitch	Source/D2Client/Unit/Item	sourcemap	22	22	0	1.000	MATCH		48	0
@@ -8771,7 +8771,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00573120	0057313b	D2Game::Monster::MonsterAI::AI_ClearSwitchAiTargetParams	Source/D2Game/Monster/MonsterAI	sourcemap	12	12	0	1.000	MATCH		27	0
 00573140	0057317f	D2Game::Monster::MonsterAI::NpcStateIsntZero	Source/D2Game/Monster/MonsterAI	sourcemap	28	28	0	1.000	MATCH		63	0
 00573180	00573261	D2Game::Monster::MonsterAI::ClearAISub	Source/D2Game/Monster/MonsterAI	sourcemap	79	79	0	1.000	MATCH		225	0
-00573270	00573469	D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc	Source/D2Game/Monster/MonsterAI	sourcemap	182	182	89	0.582	INSN_COUNT_MATCH		304	141
+00573270	00573469	D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc	Source/D2Game/Monster/MonsterAI	sourcemap	182	182	83	0.582	INSN_COUNT_MATCH		304	141
 00573470	005734b6	D2Game::Monster::MONSTER_GetMonPropTxtRecord	Source/D2Game/Monster/Monster	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	70	0
 005734c0	005734d4	D2Game::Monster::SetAiState	Source/D2Game/Monster/Monster	sourcemap	9	9	0	1.000	MATCH		20	0
 005734e0	005734fa	D2Game::Monster::GetAiState	Source/D2Game/Monster/Monster	sourcemap	11	11	0	1.000	MATCH		26	0
@@ -8854,7 +8854,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00576f40	00576f49	D2Game::UNIT::SUNITNPC::SUNITNPC_GiveGoldOrDrop	Source/D2Game/Unit/SUNITNPC	sourcemap	4	4	0	1.000	MATCH		9	0
 00576f50	0057700d	D2Game::UNIT::SUNITNPC::SUNITNPC_RemovePurchasedItemFromStore	Source/D2Game/Unit/SUNITNPC	sourcemap	83	83	181	0.458	INSN_COUNT_MATCH	11 refs differ	89	29
 00577010	005770d7	D2Game::UNIT::SUNITNPC::ResetNpcHireListIfEmpty	Source/D2Game/Unit/SUNITNPC	sourcemap	68	68	0	0.985	MATCH	1 refs unverified	199	0
-005770e0	005773ce	D2Game::UNIT::SUNITNPC::NPC_ProcessMercHire	Source/D2Game/Unit/SUNITNPC	sourcemap	281	281	15	0.954	INSN_MATCH		692	58
+005770e0	005773ce	D2Game::UNIT::SUNITNPC::NPC_ProcessMercHire	Source/D2Game/Unit/SUNITNPC	sourcemap	281	281	0	1.000	MATCH		750	0
 005773d0	00577463	D2Game::UNIT::SUNITNPC::SUNITNPC_UpdateHirelingPosition	Source/D2Game/Unit/SUNITNPC	sourcemap	70	70	0	1.000	MATCH		147	0
 00577470	005774e9	D2Game::UNIT::SUNITNPC::SUNITNPC_RefreshHirelingItemStats	Source/D2Game/Unit/SUNITNPC	sourcemap	57	57	0	1.000	MATCH		121	0
 005774f0	0057766a	D2Game::UNIT::SUNITNPC::CreateMerc	Source/D2Game/Unit/SUNITNPC	sourcemap	140	140	0	0.993	MATCH	1 refs unverified	378	0
@@ -8880,7 +8880,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00579030	00579089	D2Game::UNIT::SUNITNPC::SUNITNPC_DiscardTradeListRolls	Source/D2Game/Unit/SUNITNPC	sourcemap	41	41	0	1.000	MATCH		89	0
 00579090	00579125	D2Game::UNIT::SUNITNPC::SUNITNPC_HandleResurrect	Source/D2Game/Unit/SUNITNPC	sourcemap	62	63	0	0.512	OUR+1		93	43
 00579130	00579177	D2Game::UNIT::SUNITNPC::SUNITNPC_CloseNpcInteraction	Source/D2Game/Unit/SUNITNPC	sourcemap	34	34	0	1.000	MATCH		71	0
-00579180	00579352	D2Game::UNIT::SUNITNPC::HireMercFromNpc	Source/D2Game/Unit/SUNITNPC	sourcemap	159	159	13	0.937	INSN_MATCH	2 refs unverified	409	47
+00579180	00579352	D2Game::UNIT::SUNITNPC::HireMercFromNpc	Source/D2Game/Unit/SUNITNPC	sourcemap	159	159	0	0.994	MATCH	2 refs unverified	456	0
 00579360	00579428	D2Game::UNIT::SUNITNPC::SUNITNPC_OpenTradeScreen	Source/D2Game/Unit/SUNITNPC	sourcemap	84	84	0	1.000	MATCH		200	0
 00579430	0057950c	D2Game::UNIT::SUNITNPC::SUNITNPC_HandleTradeAction	Source/D2Game/Unit/SUNITNPC	sourcemap	83	83	0	1.000	MATCH		220	0
 00579510	00579a96	D2Game::UNIT::SUNITNPC::SUNITNPC_SellItem	Source/D2Game/Unit/SUNITNPC	sourcemap	505	505	0	0.998	MATCH	1 refs unverified	1414	0
@@ -11289,7 +11289,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00600790	006008c2	D2CMP::SRC::TileProjects::Alloc	Source/D2CMP/Src/TileProjects	sourcemap	108	108	0	0.991	MATCH	3 refs unverified	303	0
 006008d0	00600951	D2CMP::Pallete::TILEPROJECT_ForEachTileEntry	Source/D2CMP/Src/TileProjects	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	129	0
 00600960	006009b9	D2CMP::Pallete::TILEPROJECT_FindLibraryOfTile	Source/D2CMP/Src/TileProjects	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	78	0
-006009c0	00600b7d	D2CMP::Pallete::PALETTE_LoadFromFile	Source/D2CMP/Pallete	sourcemap	113	81	0	0.412	OUR-32		108	142
+006009c0	00600b7d	D2CMP::Pallete::PALETTE_LoadFromFile	Source/D2CMP/Pallete	sourcemap	113	81	0	0.423	OUR-32		114	129
 00600b80	00600bf8	D2CMP::Pallete::PALETTE_InitItemPalettes	Source/D2CMP/Pallete	sourcemap	24	24	0	1.000	MATCH		120	0
 00600c00	00600c17	D2CMP::Pallete::PALETTE_SetAct	Source/D2CMP/Pallete	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
 00600c20	00600c58	D2CMP::Pallete::PALETTE_GetItemPalette	Source/D2CMP/Pallete	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	56	0

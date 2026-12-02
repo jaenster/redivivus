@@ -42231,7 +42231,7 @@ static void R1391() {
 }
 static d2_lua_ffi_dump::Add s_tR1391(&R1391);
 
-// StormEventRecStrc: Source/Storm/Source/SFile.h:293
+// StormEventRecStrc: Source/Storm/Source/SFile.h:299
 static void R1392() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormEventRecStrc T;

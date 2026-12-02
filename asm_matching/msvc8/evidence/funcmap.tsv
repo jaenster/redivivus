@@ -8771,7 +8771,7 @@ start	end	name	tu	symbol	method	detail
 00573120	0057313b	D2Game::Monster::MonsterAI::AI_ClearSwitchAiTargetParams	Source/D2Game/Monster/MonsterAI	?AI_ClearSwitchAiTargetParams@MonsterAI@Monster@D2Game@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap MonsterAI.cpp.map
 00573140	0057317f	D2Game::Monster::MonsterAI::NpcStateIsntZero	Source/D2Game/Monster/MonsterAI	?NpcStateIsntZero@MonsterAI@Monster@D2Game@@YIIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap MonsterAI.cpp.map
 00573180	00573261	D2Game::Monster::MonsterAI::ClearAISub	Source/D2Game/Monster/MonsterAI	?ClearAISub@MonsterAI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@P6IX1@Z_N@Z	sourcemap	sourcemap MonsterAI.cpp.map
-00573270	00573469	D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc	Source/D2Game/Monster/MonsterAI	?MERC_HireAndReplaceMerc@MonsterAI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1FPAUD2MercForHire@@H@Z	sourcemap	sourcemap MonsterAI.cpp.map
+00573270	00573469	D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc	Source/D2Game/Monster/MonsterAI	?MERC_HireAndReplaceMerc@MonsterAI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1GPAUD2MercForHire@@H@Z	sourcemap	sourcemap MonsterAI.cpp.map
 00573470	005734b6	D2Game::Monster::MONSTER_GetMonPropTxtRecord	Source/D2Game/Monster/Monster	?MONSTER_GetMonPropTxtRecord@Monster@D2Game@@YIPAUD2MonPropTxt@@H@Z	sourcemap	sourcemap Monster.cpp.map (bare name)
 005734c0	005734d4	D2Game::Monster::SetAiState	Source/D2Game/Monster/Monster	?SetAiState@Monster@D2Game@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Monster.cpp.map (bare name)
 005734e0	005734fa	D2Game::Monster::GetAiState	Source/D2Game/Monster/Monster	?GetAiState@Monster@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map (bare name)

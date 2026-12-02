@@ -289,6 +289,12 @@ struct StormLinkStrc {
 };
 
 #endif // D2_DEFINED_StormLinkStrc
+
+// TSLink's constructor: a new link belongs to no list.
+static inline void TSLink_Construct(StormLinkStrc* pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+}
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct StormEventRecStrc {
     /* 0x00 */ StormLinkStrc link;
