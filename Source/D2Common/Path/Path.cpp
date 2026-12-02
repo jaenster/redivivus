@@ -1028,7 +1028,7 @@ void __stdcall ResetNextRoom(D2DynamicPathStrc * pDynamicPath) {
 }
 
 // 1.14d mac: 00180e91
-void __stdcall SetSP1(D2DynamicPathStrc * pDynamicPath, int16_t nX, int16_t nY) {
+void __stdcall SetSP1(D2DynamicPathStrc * pDynamicPath, int32_t nX, int32_t nY) {
     if (!pDynamicPath) {
       return;
     }
