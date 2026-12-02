@@ -866,7 +866,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 001fef6a
-void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, uint16_t nStatId, uint32_t dwStatValue, D2UnitStrc * pOwnerUnit) {
+void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dwStatValue, D2UnitStrc * pOwnerUnit) {
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOwnerUnit, ".\\PLAYER\\PlrMsg.cpp", 0x153);
     if (!pClient) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
@@ -1060,7 +1060,7 @@ void __fastcall SendInitUpdateAttributes(D2UnitStrc * pUnit, D2ClientStrc * pCli
     for (int nStatIdx = 0; geInitAttrStatFirst[nStatIdx] != static_cast<eD2UnitStat>(-1); ++nStatIdx) {
       const eD2UnitStat eStat = geInitAttrStatFirst[nStatIdx];
       const uint32_t nStatValue = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, eStat, 0);
-      SendAttributeUpdate(pUnit, static_cast<uint16_t>(eStat), nStatValue, pClientUnit);
+      SendAttributeUpdate(pUnit, eStat, nStatValue, pClientUnit);
     }
 }
 

@@ -287,7 +287,7 @@ typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(struct D2UnitStrc * pUnit
 #endif
 #ifndef RECON_FPTD_pfnStatChangedCb
 #define RECON_FPTD_pfnStatChangedCb
-typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, uint16_t nStatId, uint32_t dwValue, struct D2UnitStrc * pOwner);
+typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, int nStatId, uint32_t dwValue, struct D2UnitStrc * pOwner);
 #endif
 
 // Data types

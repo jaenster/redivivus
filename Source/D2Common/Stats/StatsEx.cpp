@@ -839,7 +839,7 @@ void __stdcall STATLIST_DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2Un
       return;
     }
 
-    (*pfnCallback)(pUnit, (uint16_t)eUnitStat, pDVar1->nStatValue, pUnit2);
+    (*pfnCallback)(pUnit, eUnitStat, pDVar1->nStatValue, pUnit2);
 }
 
 // Iterates all changed-stat IDs in pUnit's StatsEx, binary-searches each into the base stat array to get the current value, and invokes pParam as a callback(nStatValue, pUnit2) for each. Only runs if pUnit has a root StatsEx with at least one changed stat.
@@ -847,7 +847,7 @@ void __stdcall STATLIST_DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2Un
 void __stdcall STATLIST_IterateChangedStats(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, pfnStatChangedCb pfnCallback) {
     int32_t nStatKey;
     long int nStatIdx;
-    uint16_t nStatId;
+    int nStatId;
     uint32_t nSearchLo;
     if (!(pUnit && (pUnit2 || !pfnCallback))) {
       return;
@@ -869,7 +869,7 @@ void __stdcall STATLIST_IterateChangedStats(D2UnitStrc * pUnit, D2UnitStrc * pUn
       nStatIdx = STATLIST_BinarySearchStatById(nStatKey, &pDVar2->sStatList.sBaseStats);
       if (nStatIdx < 0 || (pDVar1 = pDVar2->sStatList.sBaseStats.pStatInfo + nStatIdx , !pDVar1)) {
         nSearchLo = 0;
-        nStatId = (uint16_t)((uint32_t)nStatKey >> 0x10);
+        nStatId = (nStatKey >> 0x10) & 0xffff;
       } else {
         nSearchLo = pDVar1->nStatValue;
         nStatId = pDVar1->uKey.sKey.wStatIndex;
