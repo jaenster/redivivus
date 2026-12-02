@@ -514,137 +514,150 @@ static uint16_t GetCarriedItemsCount(D2InventoryStrc * pInventory) {
     return nCount;
 }
 
-// Serializes a player's inventory into the save buffer pBuffer (cap nBufSize). Writes magic 'JM' (0x4d4a), then a 16-bit carried-item count (GetCarriedItemsCount), then each item via SerializeItem/SAVE_SerializeItemIfValid into an 8KB scratch buffer. Handles equipped weapons and L/R-arm items specially (weapon-swap aware), skips arm items already counted in the equipped set, then iterates all carried items and finally the cursor item (only if UNIT_ITEM). Decrements the count for items that serialize to 0 bytes. Returns the total bytes written via the GuardStack tail (stdcall frame). Out: pBuffer filled; the count field is back-patched at the end.
+// Serializes a player's inventory into the save buffer pData (cap nBufSize). Writes magic 'JM' (0x4d4a), then a 16-bit carried-item count (GetCarriedItemsCount), then each item via SerializeItem/SAVE_SerializeItemIfValid into an 8KB scratch buffer. Handles equipped weapons and L/R-arm items specially (weapon-swap aware), skips arm items already counted in the equipped set, then iterates all carried items and finally the cursor item (only if UNIT_ITEM). Decrements the count for items that serialize to 0 bytes. Returns the total bytes written via the GuardStack tail (stdcall frame). Out: pBuffer filled; the count field is back-patched at the end.
 // Registers: pGame (ECX) and pUnit (EDX) are forwarded to SAVE_SerializeItemIfValid.
-int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint16_t * pBuffer, int32_t nBufSize, int32_t nParam2, int32_t nParam3, int32_t nParam4) {
-    D2UnitStrc* pEquippedWeapon;
-    D2UnitStrc* pRightArmItem;
-    D2UnitStrc* pLeftArmItem;
-    D2UnitStrc* pCursorItem_lcl;
-    int32_t nWritten;
-    D2UnitStrc* pInvEntry;
-    D2UnitStrc* pCarriedItem;
-    char* pWriteCursor;
-    int16_t nTotalBytes;
-    int nRemainingBuf;
+int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t nParam2, int32_t nParam3, int32_t nParam4) {
     uint8_t aSerialBuf[8192];
+    uint8_t* pStart = pData;
     if (nBufSize < 2) {
       return 0;
     }
 
-    *pBuffer = 0x4d4a;
-    uint16_t* pCountField;
-    pCountField = pBuffer + 1;
-    uint16_t nCarriedCount;
-    nCarriedCount = GetCarriedItemsCount(pInventory);
-    int nSerializedSize;
-    nSerializedSize = (int)((intptr_t)pCountField - (intptr_t)pBuffer);
-    if (nBufSize >= nSerializedSize + 2) {
-      eD2BodyLoc eBodyLoc;
-      *pCountField = nCarriedCount;
-      pWriteCursor = (char*)(pBuffer + 2);
-      if (pInventory) {
-        pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-        pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-        pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-        pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-        pInvEntry = pLeftArmItem;
-        if (pEquippedWeapon) {
-          if (pRightArmItem == pEquippedWeapon) {
-            nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0);
-          } else {
-            nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0);
-            pInvEntry = pRightArmItem;
+    *(uint16_t*)pData = 0x4d4a;
+    pData += sizeof(uint16_t);
+    uint16_t nItemCount = GetCarriedItemsCount(pInventory);
+    if (nBufSize < pData - pStart + (int)sizeof(uint16_t)) {
+      return pData - pStart;
+    }
+
+    uint16_t* pCountField = (uint16_t*)pData;
+    *pCountField = nItemCount;
+    pData += sizeof(uint16_t);
+    if (pInventory) {
+      D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+      D2UnitStrc* pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+      D2UnitStrc* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+      D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+      if (pWeapon) {
+        if (pRightArmItem == pWeapon) {
+          if (D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+            return -1;
           }
-          if (nSerializedSize < 0) {
+          if (pLeftArmItem && D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
             return -1;
           }
         } else {
-          if (pRightArmItem) {
-            nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0);
-            if (nSerializedSize < 0) {
-              return -1;
-            }
+          if (D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+            return -1;
+          }
+          if (pRightArmItem && D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+            return -1;
           }
         }
-        if (pInvEntry && (nWritten = D2Common::ITEMS::Items::SerializeItem(pInvEntry, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0) , nWritten < 0) || pCursorItem_lcl && pCursorItem_lcl->eUnitType == UNIT_ITEM && (nWritten = D2Common::ITEMS::Items::SerializeItem(pCursorItem_lcl, aSerialBuf, 0x2000, (D2StatListExStrc*)0x1, 1, 0) , nWritten < 0)) {
+      } else {
+        if (pRightArmItem && D2Common::ITEMS::Items::SerializeItem(pRightArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
           return -1;
         }
+        if (pLeftArmItem && D2Common::ITEMS::Items::SerializeItem(pLeftArmItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+          return -1;
+        }
+      }
+      if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::SerializeItem(pCursorItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+        return -1;
+      }
 
-        for (pInvEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pInvEntry; pInvEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvEntry)) {
-          pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvEntry);
-          eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pCarriedItem);
-          nWritten = D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pInvEntry);
-          if (nWritten != 3 || eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
-            nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pCarriedItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-            if (nWritten < 0) {
+      for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
+        D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+        const eD2BodyLoc eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
+        if (D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pNode) != INVENTORY_GRID_TYPE_BODYLOC || eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
+            return -1;
+          }
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
+          }
+        }
+      }
+
+      if (pWeapon) {
+        if (pRightArmItem == pWeapon) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
+            return -1;
+          }
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
+          }
+          if (pLeftArmItem) {
+            const int32_t nLeftArmSize = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+            if (nLeftArmSize < 0) {
               return -1;
             }
-
-            pWriteCursor += nWritten;
-            if (!nWritten && nCarriedCount > 0) {
-              nCarriedCount--;
+            pData += nLeftArmSize;
+            if (!nLeftArmSize && nItemCount > 0) {
+              --nItemCount;
+            }
+          }
+        } else {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
+            return -1;
+          }
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
+          }
+          if (pRightArmItem) {
+            const int32_t nRightArmSize = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+            if (nRightArmSize < 0) {
+              return -1;
+            }
+            pData += nRightArmSize;
+            if (!nRightArmSize && nItemCount > 0) {
+              --nItemCount;
             }
           }
         }
-
-        if (!pEquippedWeapon) {
-          if (pRightArmItem) {
-            goto serialize_right_arm_item;
-          }
-        } else if (pRightArmItem != pEquippedWeapon) {
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
+      } else {
+        if (pRightArmItem) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
             return -1;
           }
-
-          pWriteCursor += nWritten;
-          pLeftArmItem = pRightArmItem;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
-          }
-        } else {
-          serialize_right_arm_item:
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pRightArmItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
-            return -1;
-          }
-
-          pWriteCursor += nWritten;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
           }
         }
         if (pLeftArmItem) {
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
+          const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          if (nSize < 0) {
             return -1;
           }
-
-          pWriteCursor += nWritten;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
+          pData += nSize;
+          if (!nSize && nItemCount > 0) {
+            --nItemCount;
           }
         }
-        if (pCursorItem_lcl && pCursorItem_lcl->eUnitType == UNIT_ITEM) {
-          nWritten = SAVE_SerializeItemIfValid(pGame, pUnit, pCursorItem_lcl, pWriteCursor, (intptr_t)pBuffer + (nBufSize - (intptr_t)pWriteCursor), nParam2, nParam3, nParam4);
-          if (nWritten < 0) {
-            return -1;
-          }
-
-          pWriteCursor += nWritten;
-          if (!nWritten && nCarriedCount > 0) {
-            nCarriedCount--;
-          }
+      }
+      if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM) {
+        const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pCursorItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+        if (nSize < 0) {
+          return -1;
         }
-
-        *pCountField = nCarriedCount;
+        pData += nSize;
+        if (!nSize && nItemCount > 0) {
+          --nItemCount;
+        }
       }
 
-      nSerializedSize = (int)((intptr_t)pWriteCursor - (intptr_t)pBuffer);
+      *pCountField = nItemCount;
     }
 
-    return nSerializedSize;
+    return pData - pStart;
 }
 
 // 1.14d mac: 00207f3e
@@ -658,7 +671,7 @@ int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit,
     }
 
     struct D2InventoryStrc* t2_c1 = pUnit->pInventory;
-    int iVar1 = SAVE_SerializeInventoryItems(pGameStrc, pUnit, t2_c1, pBuffer, nBufSize, bParam1, bParam2, bParam3);
+    int iVar1 = SAVE_SerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bParam1, bParam2, bParam3);
     return iVar1;
 }
 
@@ -708,7 +721,7 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
         *(uint32_t*)(pCorpseBuffer + 2) = dwUninitSlot;
         *(int*)(pCorpseBuffer + 4) = nCorpsePosX;
         *(int*)(pCorpseBuffer + 6) = nCorpsePosY;
-        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, pCorpseBuffer + 8, nBufferSize - 0x10, 0, nParam, 0);
+        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, (uint8_t*)(pCorpseBuffer + 8), nBufferSize - 0x10, 0, nParam, 0);
         if (!(nInventoryBytes > 0)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
           exit(-1);
