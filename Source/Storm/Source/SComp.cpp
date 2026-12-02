@@ -10,6 +10,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/Storm/Source/SList.inline.h"
 static_assert(sizeof(void*) != 4 || sizeof(TCmpStruct) == 0x8dd8, "SMemAlloc(sizeof(TCmpStruct)): the 32-bit layout must be the 0x8dd8 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(TDcmpStruct) == 0x3134, "SMemAlloc(sizeof(TDcmpStruct)): the 32-bit layout must be the 0x3134 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2CompressHuffNodeStrc) == 0x18, "eh vector iterator sizeof(D2CompressHuffNodeStrc): the 32-bit layout must be the 0x18-byte element 1.14d steps by");
@@ -4015,91 +4016,39 @@ void __thiscall COMPRESS_InitEncoderContext(D2CompressEncoderStrc * pEncoder, ui
 }
 
 void __thiscall COMPRESS_UpdateFrequencies(D2CompressEncoderStrc * pEncoder, D2CompressHuffNodeStrc * pSymbolNode) {
-    D2CompressHuffNodeStrc* pPrev;
-    D2CompressHuffNodeStrc** pPrevLink;
-    D2CompressHuffNodeStrc** pPrevLinkSlot;
-    D2CompressHuffNodeStrc* pInsertAfter;
-    D2CompressHuffNodeStrc* nPrevOffsetVal;
-    D2CompressHuffNodeStrc* pNeighbor;
-    do {
-      if (!pSymbolNode) {
-        return;
-      }
-
+    while (pSymbolNode) {
       pSymbolNode->nWeight++;
-      nPrevOffsetVal = pSymbolNode;
+      D2CompressHuffNodeStrc* pPrev = pSymbolNode;
+      D2CompressHuffNodeStrc* pInsertAfter;
       while (true) {
-        pPrev = nPrevOffsetVal;
-        nPrevOffsetVal = pPrev->nPrevOffset;
-        if ((intptr_t)nPrevOffsetVal <= 0) {
+        pInsertAfter = (intptr_t)pPrev->nPrevOffset > 0 ? pPrev->nPrevOffset : nullptr;
+        if (!pInsertAfter || pInsertAfter->nWeight >= pSymbolNode->nWeight) {
           break;
         }
-
-        pInsertAfter = nPrevOffsetVal;
-        if (!nPrevOffsetVal || nPrevOffsetVal->nWeight >= pSymbolNode->nWeight) {
-          goto swap_and_ascend;
-        }
+        pPrev = pInsertAfter;
       }
 
-      pInsertAfter = 0;
-      swap_and_ascend:
       if (pPrev != pSymbolNode) {
-        pNeighbor = pPrev->pNext;
-        if (pNeighbor) {
-          if ((intptr_t)nPrevOffsetVal < 0) {
-            pPrevLink = (D2CompressHuffNodeStrc**)~(uintptr_t)nPrevOffsetVal;
-          } else {
-            pPrevLink = (D2CompressHuffNodeStrc**)((char*)nPrevOffsetVal + ((intptr_t)pPrev - (intptr_t)pNeighbor->nPrevOffset));
-          }
+        StormLinkedListStrc* pSortedList = (StormLinkedListStrc*)&pEncoder->nFreeListLinkOff;
+        STORMLIST_LinkNode(pSortedList, pPrev, STORMLIST_LINK_BEFORE, pSymbolNode);
+        STORMLIST_LinkNode(pSortedList, pSymbolNode, STORMLIST_LINK_BEFORE, pInsertAfter);
 
-          *pPrevLink = pNeighbor;
-          pPrev->pNext->nPrevOffset = pPrev->nPrevOffset;
-          pPrev->pNext = 0;
-          pPrev->nPrevOffset = 0;
-        }
-
-        nPrevOffsetVal = pSymbolNode->pNext;
-        pPrev->pNext = nPrevOffsetVal;
-        pPrev->nPrevOffset = nPrevOffsetVal->nPrevOffset;
-        nPrevOffsetVal->nPrevOffset = pPrev;
-        pSymbolNode->pNext = pPrev;
-        if (pPrev) {
-          nPrevOffsetVal = pSymbolNode->nPrevOffset;
-          if ((intptr_t)nPrevOffsetVal < 0) {
-            pPrevLinkSlot = (D2CompressHuffNodeStrc**)~(uintptr_t)nPrevOffsetVal;
-          } else {
-            pPrevLinkSlot = (D2CompressHuffNodeStrc**)((char*)nPrevOffsetVal + ((intptr_t)pSymbolNode - (intptr_t)pPrev->nPrevOffset));
-          }
-
-          *pPrevLinkSlot = pPrev;
-          pSymbolNode->pNext->nPrevOffset = pSymbolNode->nPrevOffset;
-          pSymbolNode->pNext = 0;
-          pSymbolNode->nPrevOffset = 0;
-        }
-        if (!pInsertAfter) {
-          pInsertAfter = (D2CompressHuffNodeStrc*)&pEncoder->pSortedListRoot;
-        }
-
-        nPrevOffsetVal = pInsertAfter->pNext;
-        pSymbolNode->pNext = nPrevOffsetVal;
-        pSymbolNode->nPrevOffset = nPrevOffsetVal->nPrevOffset;
-        nPrevOffsetVal->nPrevOffset = pSymbolNode;
-        pInsertAfter->pNext = pSymbolNode;
-        nPrevOffsetVal = pPrev->pParent->pSibling;
+        D2CompressHuffNodeStrc* pPrevSibling = pPrev->pParent->pSibling;
         if (pSymbolNode->pParent->pSibling == pSymbolNode) {
           pSymbolNode->pParent->pSibling = pPrev;
         }
-        if (nPrevOffsetVal == pPrev) {
+        if (pPrevSibling == pPrev) {
           pPrev->pParent->pSibling = pSymbolNode;
         }
 
-        nPrevOffsetVal = pSymbolNode->pParent;
+        D2CompressHuffNodeStrc* pOldParent = pSymbolNode->pParent;
         pSymbolNode->pParent = pPrev->pParent;
-        pPrev->pParent = nPrevOffsetVal;
+        pPrev->pParent = pOldParent;
         pEncoder->nRootWeight++;
       }
+
       pSymbolNode = pSymbolNode->pParent;
-    } while (true);
+    }
 }
 
 void __fastcall COMPRESS_FlushEncoderState(StormLinkedListStrc * pEncoder) {
