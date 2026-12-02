@@ -192,44 +192,26 @@ D2FontGlyphStrc * __fastcall D2WINFONT_LookupGlyphEntry(uint16_t wCharCode) {
 
 // 1.14d mac: 0004781b
 int32_t __fastcall D2WINFONT_GetStringPixelWidthN(uint16_t * pwszString, int32_t nMaxChars) {
-    D2FontGlyphStrc* pGlyphEntry;
-    int nCharPos = 0;
     int nWidth = 0;
-    int32_t nLastLineWidth = 0;
-    if (!*pwszString) {
-      return nLastLineWidth;
-    }
-
-    int nColorCodeLen = 3;
-    do {
-      uint16_t wCharCode;
+    int nCharPos = 0;
+    uint16_t* pChar = pwszString;
+    while (*pChar) {
       if (nCharPos >= nMaxChars) {
-        return nWidth;
+        break;
       }
-
-      wCharCode = *pwszString;
-      if (wCharCode == 10) {
-        pwszString++;
-        nCharPos++;
-        nColorCodeLen++;
-      } else {
-        if (nColorCodeLen >= nMaxChars || wCharCode >= 0x100 || wCharCode != 0xff || pwszString[1] != 99 || pwszString[2] < 0x30 || pwszString[2] >= 0x37) {
-          pGlyphEntry = (*gpfnFontGetCharWidth)(wCharCode);
-          nWidth += (uint32_t)pGlyphEntry->abUnverified[1];
-          pwszString++;
-          nCharPos++;
-          nColorCodeLen++;
-        } else {
-          pwszString += 3;
+      const uint16_t wCharCode = *pChar;
+      if (wCharCode != '\n') {
+        if (nCharPos + 3 < nMaxChars && (wCharCode < 0x100 ? wCharCode == 0xff : 0) && pChar[1] == 'c' && pChar[2] >= '0' && pChar[2] < '7') {
+          pChar += 3;
           nCharPos += 3;
-          nColorCodeLen += 3;
+          continue;
         }
+        nWidth += (*gpfnFontGetCharWidth)(wCharCode)->abUnverified[1];
       }
-
-      nLastLineWidth = nWidth;
-    } while (*pwszString);
-
-    return nLastLineWidth;
+      ++pChar;
+      ++nCharPos;
+    }
+    return nWidth;
 }
 
 // 1.14d mac: 000478ad
