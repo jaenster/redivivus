@@ -300,6 +300,7 @@
 #include "Source/D2Common/Drlg/Outdoors.h"
 #include "Source/D2Common/Drlg/Outdoors.inline.h"
 #include "Source/D2Common/Drlg/Path.h"
+#include "Source/D2Common/Drlg/Path.inline.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Drlg/RoomTile.h"
 #include "Source/D2Common/Drlg/TileSub.h"
