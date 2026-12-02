@@ -50,7 +50,7 @@ namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4410 = &CLIENT_WarpPl
 namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4411 = &CLIENT_CancelRunAndWalk; }
 namespace D2Client::UNIT::Player { constexpr auto d2lua_ov_4412 = &PLAYER_ProcessPlayerModeSimulation; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4368, "vnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4368, "vwnn");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_OnStatChanged", ::D2Client::UNIT::Player::d2lua_ov_4369, "vnwwnnn");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.JoinRoomSetup", ::D2Client::UNIT::Player::d2lua_ov_4370, "vwpnn");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_FreePlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_4371, "vw");
@@ -97,7 +97,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_CancelRunAndWalk", ::D2Client::UNIT:
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ProcessPlayerModeSimulation", ::D2Client::UNIT::Player::d2lua_ov_4412, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4368, "D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4368, 4, "vnnw", "D2UnitStrc"),
+    D2LUA_OV(4368, "D2Client.UNIT.Player.CLIENT_SetAnimModeAndMoveToCurrentPos", ::D2Client::UNIT::Player::d2lua_ov_4368, 4, "vwnn", "D2UnitStrc"),
     D2LUA_OV(4369, "D2Client.UNIT.Player.CLIENT_OnStatChanged", ::D2Client::UNIT::Player::d2lua_ov_4369, 4, "vnwwnnn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(4370, "D2Client.UNIT.Player.JoinRoomSetup", ::D2Client::UNIT::Player::d2lua_ov_4370, 4, "vwpnn", "D2UnitStrc|D2RoomStrc"),
     D2LUA_OV(4371, "D2Client.UNIT.Player.CLIENT_FreePlayerUnit", ::D2Client::UNIT::Player::d2lua_ov_4371, 4, "vw", "D2UnitStrc"),

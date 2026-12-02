@@ -21906,6 +21906,8 @@ export interface D2MercInitArgStrc {
     wInitSeed: number;
     wPad: number;
     nSeed: number;
+    dwUnused08: number;
+    dwUnused0C: number;
 }
 /** struct D2MercQuaternaryStrc (Source/D2Client/D2Client.h). */
 export interface D2MercQuaternaryStrc {
