@@ -4333,7 +4333,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
       }
 
       D2Common::Units::Missile::SetOwner(pUnit, pTarget);
-      if (!MISSMODE_CheckCollisionMode(!pUnit ? 0 : pUnit->eAnimMode.ePlayerMode, pTarget)) {
+      if (!MISSMODE_CheckCollisionMode(D2Common::Units::GetAnimModeInline(pUnit), pTarget)) {
         return 1;
       }
       if (pOwner && !UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pOwner, pTarget) && !pMissilesTxt->CollideFriend) {
@@ -4372,34 +4372,33 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
           return 2;
         }
       }
-    } else if (!bForceHit && !pMissilesTxt->AlwaysExplode) {
-      goto check_kill_on_collide;
     }
 
-    if (nHitResult & 2) {
-      MISSMODE_ApplyNextHitState(pUnit, pTarget);
-      UNIT::SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
-      int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
-      if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
-        nKillFlags = (*MISSILESSRVHITFUNCS[nFuncIdx])(pGame, pUnit, pTarget);
-        if (nKillFlags & 4) {
-          return 1;
+    if (pTarget || bForceHit || pMissilesTxt->AlwaysExplode) {
+      if (nHitResult & 2) {
+        MISSMODE_ApplyNextHitState(pUnit, pTarget);
+        UNIT::SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
+        int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
+        if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
+          nKillFlags = (*MISSILESSRVHITFUNCS[nFuncIdx])(pGame, pUnit, pTarget);
+          if (nKillFlags & 4) {
+            return 1;
+          }
         }
       }
-    }
 
-    if (pTarget && (nKillFlags & 2)) {
-      D2DamageStrc tDamage;
-      MISSILE_SetDamage(pGame, pOwner, pUnit, pTarget, &tDamage);
-      int16_t nFuncIdx = pMissilesTxt->nSrvDmgFunc;
-      if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVDMGFUNCS_SIZE) {
-        (*MISSILESSRVDMGFUNCS[nFuncIdx])(pGame, pUnit, pTarget, &tDamage);
+      if (pTarget && (nKillFlags & 2)) {
+        D2DamageStrc tDamage;
+        MISSILE_SetDamage(pGame, pOwner, pUnit, pTarget, &tDamage);
+        int16_t nFuncIdx = pMissilesTxt->nSrvDmgFunc;
+        if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVDMGFUNCS_SIZE) {
+          (*MISSILESSRVDMGFUNCS[nFuncIdx])(pGame, pUnit, pTarget, &tDamage);
+        }
+
+        MISSMODE_HitWithArmorReduction(pGame, pUnit, pTarget, &tDamage);
       }
-
-      MISSMODE_HitWithArmorReduction(pGame, pUnit, pTarget, &tDamage);
     }
 
-    check_kill_on_collide:
     if (((nKillFlags & 1) || bForceHit) && (nHitResult & 1)) {
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (pRoom) {

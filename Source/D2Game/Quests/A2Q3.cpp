@@ -536,13 +536,13 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     }
 
     D2UnitStrc* pObject = pOperation->sArg.pVictim;
-    if (pObject && pObject->eAnimMode.ePlayerMode != Death) {
+    if (D2Common::Units::GetAnimModeInline(pObject) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
     }
 
     D2QuestDataA2Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q3;
     if (!pQuestData->bIsNotIntroduction) {
-      D2Common::Units::ChangeAnimMode(pObject, 1);
+      D2Common::Units::ChangeAnimMode(pObject, eD2ObjectAnimMode_ns::Operating);
       pQuestSpecific->nViperAmuletUpdateFlag = 2;
       pQuestSpecific->nViperAmuletDropCount = 0;
       pQuestSpecific->bTaintedSunStartedFailed = true;
@@ -576,17 +576,17 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pObject);
     pQuestSpecific->pAltarRoom = pRoom;
     pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
     pQuestSpecific->nViperAmuletUpdateFlag = 2;
     pQuestSpecific->bViperAmuletInitialized = true;
     pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.pVictim);
     pQuestSpecific->bTaintedSunStartedFailed = true;
     if (pQuestData->bIsNotIntroduction) {
-      ::SGAMEDATA* pGame3 = pQuestData->pGame;
-      if (pGame3->pAct[1]) {
+      ::SGAMEDATA* pQuestGame = pQuestData->pGame;
+      if (pQuestGame->pAct[1]) {
         pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
-        D2Common::Environment::DRLGENV_TaintedSunEnd(pGame3->pAct[1]);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame3, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
+        D2Common::Environment::DRLGENV_TaintedSunEnd(pQuestGame->pAct[1]);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
       }
 
       QUEST_DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3df);

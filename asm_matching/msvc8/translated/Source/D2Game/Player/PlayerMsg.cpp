@@ -1116,7 +1116,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
-        if ((int32_t)pObject->eAnimMode.eObjectMode >= 8) {
+        if (pObject->eAnimMode.eObjectMode > eD2ObjectAnimMode_ns::Special5) {
           return SERVERSTATUS_BAD_PARAMS;
         }
         if (D2Common::Collision::GetDistanceBetweenUnits(pUnit, pObject) > 0x32) {

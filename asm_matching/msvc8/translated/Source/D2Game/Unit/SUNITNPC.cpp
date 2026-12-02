@@ -1695,7 +1695,7 @@ void __fastcall GAMBLE_GenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     pGambleEntry->pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
-    pGambleEntry->nPlayerGUID = !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID;
+    pGambleEntry->nPlayerGUID = D2Common::Units::GetGUIDInline(pPlayerUnit);
     pGambleEntry->pNext = nNpcGameData->pProxyInventories;
     nNpcGameData->pProxyInventories = pGambleEntry;
 
