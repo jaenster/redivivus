@@ -1937,8 +1937,8 @@ int32_t __fastcall SKILLS_CltStartSkillCast(D2UnitStrc * pUnit, int * pnCastArgs
 // 1.14d mac: 0008369f
 int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastArgs) {
     int nMonClassId;
-    int32_t nX = pnCastArgs[2];
     int32_t nTargetY = pnCastArgs[3];
+    int32_t nX = pnCastArgs[2];
     BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
     if (bCanDualWield) {
       SKILLS_HandleDualWieldWeaponSwap(pnCastArgs, pUnit);
@@ -1946,19 +1946,20 @@ int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastA
 
     D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nTargetY);
     D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nTargetY);
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (pUnit->eUnitType == UNIT_MONSTER) {
       uint8_t bNewDir;
       nMonClassId = pUnit->nClassId;
       D2MonStatsTxt* pMonStatsTxt;
       if ((pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr) && *(int*)pMonStatsTxt->Code == 0x20204250) {
         bNewDir = D2Common::PATH::DynamicPath::UpdateDirection(pUnit->pPath.pDynamicPath);
-        bNewDir = (bNewDir + 0x38) % 0x40;
+        bNewDir = bNewDir + 0x38 & 0x3f;
         D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, bNewDir);
       }
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-    return SKILLS_CastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
+    nTargetY = SKILLS_CastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
+    return nTargetY;
 }
 
 // Spawns a full 360-degree ring of 64 missiles (one per 4-byte entry in ganMissileRingCosOffsets/ganMissileRingSinOffsets). When pSkillArg1 is NULL fires all from pSkillArg2 (toggling a flag for MISSILE_Diabfire). When pSkillArg1 is non-NULL, randomly assigns each missile to pSkillArg1 or pSkillArg2 using the owner's RNG seed (1-in-6 chance selects pSkillArg1). Used by Nova-style skills.
