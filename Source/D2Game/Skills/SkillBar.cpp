@@ -386,7 +386,7 @@ BOOL __fastcall Skills_SrvDoFunc_071_Taunt(::SGAMEDATA * pGame, D2UnitStrc * pUn
       if (!pItemStat) {
         break;
       }
-      if (*(uint8_t*)((intptr_t)&pItemStat->dwItemStatFlags + 1) & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pItemStat->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
         sCurseArgs.bUpdateAnimSpeed = 1;
       }
 
