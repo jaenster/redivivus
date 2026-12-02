@@ -58,11 +58,11 @@ start	end	name	tu	symbol	method	detail
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	Source/Fog/Debug	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	Source/Fog/Debug	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	Source/Fog/Debug	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap Debug.cpp.map
-00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	Source/Fog/Debug	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAUReport@@PAD@Z0@Z	sourcemap	sourcemap Debug.cpp.map
+00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	Source/Fog/Debug	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap Debug.cpp.map
 00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	Source/Fog/Debug	?InitializeDebugInfoTable@Debug@Fog@@YAXPAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
 00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	Source/Fog/File	?CONTAINER_InitializeBuffer@File@Fog@@YGXPAXHHP6IX0@Z@Z	sourcemap	sourcemap File.cpp.map
-00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	Source/Fog/Debug	?CRASH_DumpThreadContext@Debug@Fog@@YIXKPAXP6IXPAUReport@@PAD@Z1DDI@Z	sourcemap	sourcemap Debug.cpp.map
-00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	Source/Fog/Debug	?CRASH_FormatStackTrace@Debug@Fog@@YIXKPAUD2CrashFrameStrc@@HP6IXPAUReport@@PAD@Z1DD@Z	sourcemap	sourcemap Debug.cpp.map
+00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	Source/Fog/Debug	?CRASH_DumpThreadContext@Debug@Fog@@YIXKPAXP6IXPAVReport@@PAD@Z1DDI@Z	sourcemap	sourcemap Debug.cpp.map
+00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	Source/Fog/Debug	?CRASH_FormatStackTrace@Debug@Fog@@YIXKPAUD2CrashFrameStrc@@HP6IXPAVReport@@PAD@Z1DD@Z	sourcemap	sourcemap Debug.cpp.map
 004032f0	00403a15	Fog::File::CRASH_DumpRegisters	Source/Fog/File	?CRASH_DumpRegisters@File@Fog@@YIXKP6IXPAUReport@@PAD@Z0@Z	sourcemap	sourcemap File.cpp.map
 00403a20	00403ab7	Fog::File::CRASH_EnumerateThreads	Source/Fog/File	?CRASH_EnumerateThreads@File@Fog@@YIXP6IXPAUReport@@PAD@Z0K@Z	sourcemap	sourcemap File.cpp.map
 00403ac0	00403e90	Fog::File::CRASH_GetExceptionName	Source/Fog/File	?CRASH_GetExceptionName@File@Fog@@YAXPADK@Z	sourcemap	sourcemap File.cpp.map
@@ -295,7 +295,7 @@ start	end	name	tu	symbol	method	detail
 0040c620	0040c712	Fog::Debug::InitializeSymbolsWithRefcount	Source/Fog/Debug	?InitializeSymbolsWithRefcount@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
 0040c720	0040c795	Fog::Debug::CleanupSymbolsWithRefcount	Source/Fog/Debug	?CleanupSymbolsWithRefcount@Debug@Fog@@YIHH@Z	sourcemap	sourcemap Debug.cpp.map
 0040c7a0	0040cc10	Fog::Debug::QuickStackWalkWithSymbols	Source/Fog/Debug	?QuickStackWalkWithSymbols@Debug@Fog@@YIHPADPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
-0040cc10	0040d1bc	Fog::Debug::FullStackWalkWithAnnotations	Source/Fog/Debug	?FullStackWalkWithAnnotations@Debug@Fog@@YIXPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
+0040cc10	0040d1bc	Fog::Debug::FullStackWalkWithAnnotations	Source/Fog/Debug	?FullStackWalkWithAnnotations@Debug@Fog@@YIHPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
 0040d1c0	0040d28f	Fog::Debug::WriteCrashDump	Source/Fog/Debug	?WriteCrashDump@Debug@Fog@@YIXIIIHPAX@Z	sourcemap	sourcemap Debug.cpp.map
 0040d290	0040d528	Fog::Debug::LoadPreviousCrashDump	Source/Fog/Debug	?LoadPreviousCrashDump@Debug@Fog@@YIHPAEPAH@Z	sourcemap	sourcemap Debug.cpp.map
 0040d530	0040d53a	D2Client::CMD_AutomapCenterOnPlayer_Unref_0040d530	Source/D2Client/D2ClientRoot	?CMD_AutomapCenterOnPlayer_Unref_0040d530@D2Client@@YGXXZ	sourcemap	sourcemap D2ClientRoot.cpp.map

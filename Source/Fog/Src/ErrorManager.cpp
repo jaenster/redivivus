@@ -653,7 +653,7 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         memset(&errorArg, 0, sizeof(errorArg));
         errorArg.szProduct = szProduct;
         for (int i = 0; i < crashFile.nAttachmentCount; ++i) {
-          if (i < _countof(errorArg.szAttachment)) {
+          if (i < sizeof(errorArg.szAttachment) / sizeof(errorArg.szAttachment[0])) {
             errorArg.szAttachment[i] = crashFile.aszAttachmentPaths[i];
             errorArg.nAttachmentCount++;
           }
@@ -819,7 +819,7 @@ bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
       *(uint32_t*)&errorArg.nFlags |= 1;
     }
     for (int i = 0; i < crashFile.nAttachmentCount; ++i) {
-      if (i < _countof(errorArg.szAttachment)) {
+      if (i < sizeof(errorArg.szAttachment) / sizeof(errorArg.szAttachment[0])) {
         errorArg.szAttachment[i] = crashFile.aszAttachmentPaths[i];
         errorArg.nAttachmentCount++;
       }
