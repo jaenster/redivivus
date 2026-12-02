@@ -14032,7 +14032,7 @@ export interface NS_D2Sound_Src_D2SoundSmp<T extends Tier> {
     readonly "SOUNDSMP_SetVolume": EngineFunction<(this: void, ppSoundSmp: P<T, "D2SoundSmpStrc"> | undefined, nVolume: number) => void>;
     readonly "SOUNDSMP_StartFade": EngineFunction<(this: void, pSoundSmp: P<T, "D2SoundSmpStrc"> | undefined, dwTargetVolume: number, nFadeDuration: number) => void>;
     readonly "SOUNDSMP_Stop": EngineFunction<(this: void, ppnParam: P<T, "D2SoundSmpStrc"> | undefined) => void>;
-    readonly "SOUNDSMP_WriteToBuffer": EngineFunction<(this: void, ppSoundSmp: P<T, "D2SoundSmpStrc"> | undefined, nWritePos: number, nLockOffset: number, nBytesToWrite: number) => void>;
+    readonly "SOUNDSMP_WriteToBuffer": EngineFunction<(this: void, pSoundSmp: P<T, "D2SoundSmpStrc"> | undefined, nSrcPos: number, nLockOffset: number, nBytesToWrite: number) => number>;
 }
 export interface NS_D2Win<T extends Tier> {
     readonly "D2GFX": NS_D2Win_D2GFX<T>;
