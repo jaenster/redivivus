@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1402 records, arm64: 1370 records; none on any other target.
+// i686: 1401 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -1839,14 +1839,6 @@ static const char kPart1[] =
     "int32_t nUnused1C;\n"
     "int32_t nUnused20;\n"
     "int32_t nUnused24;\n"
-    "};\n"
-    "struct D2AiBloodLordScanStrc {\n"
-    "struct D2UnitStrc *pNearestBloodLord;\n"
-    "struct D2UnitStrc *pWoundedBloodLord;\n"
-    "int32_t nMaxDistance;\n"
-    "int32_t nNearestDist;\n"
-    "int32_t nWoundedDist;\n"
-    "int32_t nUnused14[5];\n"
     "};\n"
     "struct D2AiClassCountScanStrc {\n"
     "int32_t nClassId;\n"
@@ -30863,7 +30855,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1402;
+static const int kRecords = 1401;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -32662,14 +32654,6 @@ static const char kPart1[] =
     "int32_t nUnused1C;\n"
     "int32_t nUnused20;\n"
     "int32_t nUnused24;\n"
-    "};\n"
-    "struct D2AiBloodLordScanStrc {\n"
-    "struct D2UnitStrc *pNearestBloodLord;\n"
-    "struct D2UnitStrc *pWoundedBloodLord;\n"
-    "int32_t nMaxDistance;\n"
-    "int32_t nNearestDist;\n"
-    "int32_t nWoundedDist;\n"
-    "int32_t nUnused14[5];\n"
     "};\n"
     "struct D2AiClassCountScanStrc {\n"
     "int32_t nClassId;\n"
@@ -61257,7 +61241,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1370;
+static const int kRecords = 1369;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

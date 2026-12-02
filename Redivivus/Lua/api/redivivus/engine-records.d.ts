@@ -348,15 +348,6 @@ export interface D2AiAllyHealScanStrc {
     nUnused20: number;
     nUnused24: number;
 }
-/** struct D2AiBloodLordScanStrc (Source/D2Game/Monster/Ai/AI.h). */
-export interface D2AiBloodLordScanStrc {
-    pNearestBloodLord: Pointer<"D2UnitStrc">;
-    pWoundedBloodLord: Pointer<"D2UnitStrc">;
-    nMaxDistance: number;
-    nNearestDist: number;
-    nWoundedDist: number;
-    nUnused14: CArray<number>;
-}
 /** struct D2AiClassCountScanStrc (Source/D2Game/Monster/Ai/AI.h). */
 export interface D2AiClassCountScanStrc {
     nClassId: number;
@@ -29945,7 +29936,6 @@ export interface EngineRecords {
     D2Act5SpecialPresetStrc: D2Act5SpecialPresetStrc;
     D2AdjacentUnitCheckArgStrc: D2AdjacentUnitCheckArgStrc;
     D2AiAllyHealScanStrc: D2AiAllyHealScanStrc;
-    D2AiBloodLordScanStrc: D2AiBloodLordScanStrc;
     D2AiClassCountScanStrc: D2AiClassCountScanStrc;
     D2AiCmdArgumentsStrc: D2AiCmdArgumentsStrc;
     D2AiCorpseScanStrc: D2AiCorpseScanStrc;

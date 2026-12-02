@@ -1689,11 +1689,10 @@ static void R49() {
     D2FFI_F(nMaxDistance);
     D2FFI_F(nNearestDist);
     D2FFI_F(nWoundedDist);
-    D2FFI_F(nUnused14);
 }
 static d2_lua_ffi_dump::Add s_tR49(&R49);
 
-// D2AiClassCountScanStrc: Source/D2Game/Monster/Ai/AI.h:122
+// D2AiClassCountScanStrc: Source/D2Game/Monster/Ai/AI.h:121
 static void R50() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiClassCountScanStrc T;
@@ -1726,7 +1725,7 @@ static void R51() {
 }
 static d2_lua_ffi_dump::Add s_tR51(&R51);
 
-// D2AiCorpseScanStrc: Source/D2Game/Monster/Ai/AI.h:146
+// D2AiCorpseScanStrc: Source/D2Game/Monster/Ai/AI.h:145
 static void R52() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiCorpseScanStrc T;
@@ -1773,7 +1772,7 @@ static void R53() {
 }
 static d2_lua_ffi_dump::Add s_tR53(&R53);
 
-// D2AiImpScanStrc: Source/D2Game/Monster/Ai/AI.h:117
+// D2AiImpScanStrc: Source/D2Game/Monster/Ai/AI.h:116
 static void R54() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiImpScanStrc T;
@@ -1801,7 +1800,7 @@ static void R55() {
 }
 static d2_lua_ffi_dump::Add s_tR55(&R55);
 
-// D2AiLowLifeScanStrc: Source/D2Game/Monster/Ai/AI.h:171
+// D2AiLowLifeScanStrc: Source/D2Game/Monster/Ai/AI.h:170
 static void R56() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiLowLifeScanStrc T;
@@ -1821,7 +1820,7 @@ static void R56() {
 }
 static d2_lua_ffi_dump::Add s_tR56(&R56);
 
-// D2AiMephistoScanStrc: Source/D2Game/Monster/Ai/AI.h:186
+// D2AiMephistoScanStrc: Source/D2Game/Monster/Ai/AI.h:185
 static void R57() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiMephistoScanStrc T;
@@ -1841,7 +1840,7 @@ static void R57() {
 }
 static d2_lua_ffi_dump::Add s_tR57(&R57);
 
-// D2AiMinionHealScanStrc: Source/D2Game/Monster/Ai/AI.h:201
+// D2AiMinionHealScanStrc: Source/D2Game/Monster/Ai/AI.h:200
 static void R58() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiMinionHealScanStrc T;
@@ -1861,7 +1860,7 @@ static void R58() {
 }
 static d2_lua_ffi_dump::Add s_tR58(&R58);
 
-// D2AiNearbyAllyScanStrc: Source/D2Game/Monster/Ai/AI.h:220
+// D2AiNearbyAllyScanStrc: Source/D2Game/Monster/Ai/AI.h:219
 static void R59() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiNearbyAllyScanStrc T;
@@ -1881,7 +1880,7 @@ static void R59() {
 }
 static d2_lua_ffi_dump::Add s_tR59(&R59);
 
-// D2AiNearestUnitScanStrc: Source/D2Game/Monster/Ai/AI.h:216
+// D2AiNearestUnitScanStrc: Source/D2Game/Monster/Ai/AI.h:215
 static void R60() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiNearestUnitScanStrc T;
@@ -1912,7 +1911,7 @@ static void R61() {
 }
 static d2_lua_ffi_dump::Add s_tR61(&R61);
 
-// D2AiResurrectScanStrc: Source/D2Game/Monster/Ai/AI.h:235
+// D2AiResurrectScanStrc: Source/D2Game/Monster/Ai/AI.h:234
 static void R62() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiResurrectScanStrc T;
@@ -1932,7 +1931,7 @@ static void R62() {
 }
 static d2_lua_ffi_dump::Add s_tR62(&R62);
 
-// D2AiShadowMasterScanStrc: Source/D2Game/Monster/Ai/AI.h:250
+// D2AiShadowMasterScanStrc: Source/D2Game/Monster/Ai/AI.h:249
 static void R63() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiShadowMasterScanStrc T;
@@ -1952,7 +1951,7 @@ static void R63() {
 }
 static d2_lua_ffi_dump::Add s_tR63(&R63);
 
-// D2AiSkillCandidateStrc: Source/D2Game/Monster/Ai/AI.h:265
+// D2AiSkillCandidateStrc: Source/D2Game/Monster/Ai/AI.h:264
 static void R64() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiSkillCandidateStrc T;
@@ -1968,7 +1967,7 @@ static void R64() {
 }
 static d2_lua_ffi_dump::Add s_tR64(&R64);
 
-// D2AiSummonScanStrc: Source/D2Game/Monster/Ai/AI.h:275
+// D2AiSummonScanStrc: Source/D2Game/Monster/Ai/AI.h:274
 static void R65() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiSummonScanStrc T;
@@ -1988,7 +1987,7 @@ static void R65() {
 }
 static d2_lua_ffi_dump::Add s_tR65(&R65);
 
-// D2AiThreatScanStrc: Source/D2Game/Monster/Ai/AI.h:290
+// D2AiThreatScanStrc: Source/D2Game/Monster/Ai/AI.h:289
 static void R66() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiThreatScanStrc T;
@@ -2008,7 +2007,7 @@ static void R66() {
 }
 static d2_lua_ffi_dump::Add s_tR66(&R66);
 
-// D2AiWoundedAllyScanStrc: Source/D2Game/Monster/Ai/AI.h:305
+// D2AiWoundedAllyScanStrc: Source/D2Game/Monster/Ai/AI.h:304
 static void R67() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2AiWoundedAllyScanStrc T;
@@ -28240,7 +28239,7 @@ static void R690() {
 }
 static d2_lua_ffi_dump::Add s_tR690(&R690);
 
-// D2MinionForEachCtx: Source/D2Game/Monster/Ai/AI.h:320
+// D2MinionForEachCtx: Source/D2Game/Monster/Ai/AI.h:319
 static void R691() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MinionForEachCtx T;
@@ -37810,7 +37809,7 @@ static void R1145() {
 }
 static d2_lua_ffi_dump::Add s_tR1145(&R1145);
 
-// D2UnitFindArgDataStrc: Source/D2Game/Monster/Ai/AI.h:371
+// D2UnitFindArgDataStrc: Source/D2Game/Monster/Ai/AI.h:370
 static void R1146() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitFindArgDataStrc T;
@@ -38832,7 +38831,7 @@ static void R1202() {
 }
 static d2_lua_ffi_dump::Add s_tR1202(&R1202);
 
-// D2WispFindScratchUnion: Source/D2Game/Monster/Ai/AI.h:397
+// D2WispFindScratchUnion: Source/D2Game/Monster/Ai/AI.h:396
 static void R1203() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WispFindScratchUnion T;
@@ -40887,7 +40886,7 @@ static void R1308() {
 }
 static d2_lua_ffi_dump::Add s_tR1308(&R1308);
 
-// MONSTERAI_FindBestTarget_Slotm28: Source/D2Game/Monster/Ai/AI.h:378
+// MONSTERAI_FindBestTarget_Slotm28: Source/D2Game/Monster/Ai/AI.h:377
 static void R1309() {
     using namespace d2_lua_ffi_dump;
     typedef ::MONSTERAI_FindBestTarget_Slotm28 T;
@@ -40899,7 +40898,7 @@ static void R1309() {
 }
 static d2_lua_ffi_dump::Add s_tR1309(&R1309);
 
-// MONSTERAI_FindBestTarget_Slotm30: Source/D2Game/Monster/Ai/AI.h:387
+// MONSTERAI_FindBestTarget_Slotm30: Source/D2Game/Monster/Ai/AI.h:386
 static void R1310() {
     using namespace d2_lua_ffi_dump;
     typedef ::MONSTERAI_FindBestTarget_Slotm30 T;
