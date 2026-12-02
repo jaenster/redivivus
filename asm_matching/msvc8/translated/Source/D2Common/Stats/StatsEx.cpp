@@ -845,39 +845,24 @@ void __stdcall STATLIST_DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2Un
 // Iterates all changed-stat IDs in pUnit's StatsEx, binary-searches each into the base stat array to get the current value, and invokes pParam as a callback(nStatValue, pUnit2) for each. Only runs if pUnit has a root StatsEx with at least one changed stat.
 // 1.14d mac: 00196b63
 void __stdcall STATLIST_IterateChangedStats(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, pfnStatChangedCb pfnCallback) {
-    int32_t nStatKey;
-    long int nStatIdx;
-    int nStatId;
-    uint32_t nSearchLo;
     if (!(pUnit && (pUnit2 || !pfnCallback))) {
       return;
     }
 
-    D2StatListExStrc* pDVar2 = pUnit->pStatsEx;
-    if (!(pDVar2 && pDVar2->sStatList.nFlags & 0x80000000U)) {
+    D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
+    if (!(pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U)) {
       return;
     }
 
-    int nChangedIdx = 0;
-    if (pDVar2->sChangedStats.wCount <= 0) {
-      return;
-    }
-
-    do {
-      D2StatStrc* pDVar1;
-      nStatKey = pDVar2->sChangedStats.pChangedStatIds[nChangedIdx];
-      nStatIdx = STATLIST_BinarySearchStatById(nStatKey, &pDVar2->sStatList.sBaseStats);
-      if (nStatIdx < 0 || (pDVar1 = pDVar2->sStatList.sBaseStats.pStatInfo + nStatIdx , !pDVar1)) {
-        nSearchLo = 0;
-        nStatId = (nStatKey >> 0x10) & 0xffff;
+    for (int nChangedIdx = 0; nChangedIdx < pStatsEx->sChangedStats.wCount; nChangedIdx++) {
+      int32_t nStatKey = pStatsEx->sChangedStats.pChangedStatIds[nChangedIdx];
+      D2StatStrc* pStat = STATLIST_FindStatByKeyInline(nStatKey, &pStatsEx->sStatList.sBaseStats);
+      if (!pStat) {
+        (*pfnCallback)(pUnit, (nStatKey >> 0x10) & 0xffff, 0, pUnit2);
       } else {
-        nSearchLo = pDVar1->nStatValue;
-        nStatId = pDVar1->uKey.sKey.wStatIndex;
+        (*pfnCallback)(pUnit, pStat->uKey.sKey.wStatIndex, pStat->nStatValue, pUnit2);
       }
-
-      (*pfnCallback)(pUnit, nStatId, nSearchLo, pUnit2);
-      nChangedIdx++;
-    } while (nChangedIdx < pDVar2->sChangedStats.wCount);
+    }
 }
 
 // 1.14d mac: 00196c48
