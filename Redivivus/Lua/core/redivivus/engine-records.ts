@@ -28492,11 +28492,6 @@ export interface D2fpSkillFuncArg {
     pUnit: Pointer<"D2UnitStrc">;
     nSize: number;
     pSub: Pointer<"D2fpSkillFuncSub">;
-    nRadiusSq: number;
-    bAvoidTownRooms: number;
-    nRoomCount: number;
-    pUnit2: Pointer<"D2UnitStrc">;
-    ppRoomList: Pointer<"void">;
 }
 /** struct D2fpSkillFuncSub (Source/D2Common/D2Common.h). */
 export interface D2fpSkillFuncSub {
