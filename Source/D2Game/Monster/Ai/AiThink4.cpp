@@ -2820,6 +2820,8 @@ void __fastcall AITHINK_Fn1_Hireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
       BOOL bInMelee;
+      // One unsigned distance slot throughout (jbe/ja/jae in the asm); the callee's out
+      // parameter is still declared int32_t*.
       D2UnitStrc* pTarget = FindTargetAndDistance(pGame, pUnit, (int32_t*)&nDistance, &bInMelee);
       if (pTarget && nDistance < 25) {
         HirelingCombatThink(pGame, pUnit, nClassId, pOwner, pTarget, pSeed, pAiParam);
