@@ -6798,42 +6798,34 @@ void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000effb9
 void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
-    DWORD dwTickCount;
-    D2UnitStrc* pNpcUnit;
-    bool bPopupAlive;
-    int nViewLeft;
-    int nViewTop;
-    int nViewRight;
-    int nViewBottom;
-    int nCenterX;
-    int nCenterY;
-    int32_t nErrorLine;
+    RECT sViewRect;
+    D2CoordStrc sViewPos;
     gnTextOverheadCounter++;
     int nVisibleCount = 0;
-    GAME::View::VIEW_GetViewRect(pGameView, &nViewLeft, &nViewTop, &nViewRight, &nViewBottom);
-    GAME::View::GetCenterXY(pGameView, &nCenterX, &nCenterY);
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&lprcTextOverheadRect, nCenterX, nCenterY, nViewRight - nViewLeft + nCenterX, nViewBottom - nViewTop + nCenterY);
+    GAME::View::VIEW_GetViewRect(pGameView, (int*)&sViewRect.left, (int*)&sViewRect.top, (int*)&sViewRect.right, (int*)&sViewRect.bottom);
+    GAME::View::GetCenterXY(pGameView, &sViewPos.nX, &sViewPos.nY);
+    SetRect(&lprcTextOverheadRect, sViewPos.nX, sViewPos.nY, sViewPos.nX + sViewRect.right - sViewRect.left, sViewPos.nY + sViewRect.bottom - sViewRect.top);
     if (gbTextScrollBoxActive == 1) {
       gnTextBoxExclusionLeft[0].left = gnTextBoxExclusionX;
       gnTextBoxExclusionLeft[0].right = gnTextBoxExclusionX + 0x145;
       gnTextBoxExclusionLeft[0].top = gnScrollingTextBoxTopY;
+      gbTextOverheadActive = 1;
       gnTextBoxExclusionLeft[0].bottom = gnScrollingTextBoxTopY + 0x70;
+    } else {
+      gbTextOverheadActive = 0;
     }
 
-    gbTextOverheadActive = gbTextScrollBoxActive == 1;
     UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)TEXT_DrawMonsterHoverText);
     UNIT::CUnit::CUNIT_IterateMissilesWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
     UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
     if (gbTextScrollBoxActive == 1 && gpTextScrollingBox && (gpTextScrollingBox->nState == 1 || !gpTextScrollingBox->nState)) {
-      uint32_t bPlayerDead;
       nVisibleCount = TEXT_UpdateScrollingText(gbTextScrollBoxAnimating, gpTextScrollingBox);
-      pNpcUnit = 0;
+      D2UnitStrc* pNpcUnit = nullptr;
       if (gnTextNpcInteractGuid) {
         pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnTextNpcGuid, UNIT_MONSTER);
       }
 
-      bPlayerDead = UNIT::Player::IsPlayerDead();
-      if (bPlayerDead || gnTextNpcInteractGuid && pNpcUnit && pNpcUnit->eAnimMode.ePlayerMode == Kick) {
+      if (UNIT::Player::IsPlayerDead() || gnTextNpcInteractGuid && pNpcUnit && pNpcUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
         if (gnTextNpcInteractGuid) {
           GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, gnTextNpcGuid);
           npcmenu::NPCMENU_ClearHireListAndStopNpcSound(gnTextNpcGuid);
@@ -6841,53 +6833,51 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
 
         TEXT_CloseNpcInteraction();
         if (gbTextEventHandlersRegistered == 1) {
-          nErrorLine = 7;
           gbTextEventHandlersRegistered = 0;
-          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nErrorLine);
+          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
         }
       }
     }
-    if (gbTextStaticPopupActive) {
-      if (!gpTextStaticPopupBox) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02);
-        exit(-1);
-      }
 
-      dwTickCount = GetTickCount();
-      bPopupAlive = gdwTextPopupExpireTime >= dwTickCount;
-      if (!bPopupAlive) {
-        TEXT_FreeStaticTextBox();
-        gbTextStaticPopupActive = 0;
-        gnTextNpcInteractGuid = 0;
+    if (gbTextStaticPopupActive) {
+      gpTextStaticPopupBox ? (void)0 : (Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02), exit(-1));
+
+      int nDrawn = 1;
+      if (gdwTextPopupExpireTime < GetTickCount()) {
+        nDrawn = 0;
       } else {
         TEXT_DrawTextBoxWithBorderCheck(gpStaticTextPopup, gaTextStaticPopupRect);
       }
 
-      nVisibleCount += (uint32_t)bPopupAlive;
+      if (!nDrawn) {
+        TEXT_FreeStaticTextBox();
+        gbTextStaticPopupActive = 0;
+        gnTextNpcInteractGuid = 0;
+      }
+
+      nVisibleCount += nDrawn;
     }
+
     if (!nVisibleCount && gbTextScrollBoxActive == 1) {
       gbTextScrollBoxVisible = 0;
       gnTextNpcInteractGuid = 0;
       gbTextScrollBoxAnimating = 1;
       gbTextScrollBoxActive = 0;
       if (gbTextEventHandlersRegistered == 1) {
-        nErrorLine = 7;
         gbTextEventHandlersRegistered = 0;
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nErrorLine);
+        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
       }
     }
 
     gbTextScrollBoxAnimating = 0;
-    BOOL bMsgLogOpen = ui::GetUIFlag(UI_MSGLOG);
-    if (!bMsgLogOpen) {
+    if (!ui::GetUIFlag(UI_MSGLOG)) {
       TEXT_DrawChatMessages();
       TEXT_DrawPartyMessages();
     }
-    if (!Dialog::DialogHandle) {
-      return;
-    }
 
-    Dialog::DIALOG_DrawBackground(Dialog::DialogHandle);
+    if (Dialog::DialogHandle) {
+      Dialog::DIALOG_DrawBackground(Dialog::DialogHandle);
+    }
 }
 
 // 1.14d mac: 000f1648
@@ -6982,20 +6972,19 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
 
 // 1.14d mac: 000f1912
 void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPanel, int32_t bShowImage) {
-    RECT nExclusionLeft;
     if (!bAlignToPanel) {
-      gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
+      gnTextScrollBoxHeight = 0;
       gnScrollingTextBoxTopY = 0xc;
+      gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
     } else {
+      gnTextScrollBoxHeight = 1;
       gnScrollingTextBoxTopY = 0x105 - Inv::gnPanelOffsetY;
       gnTextBoxExclusionX = Inv::gnPanelOffsetX;
     }
 
-    gnTextScrollBoxHeight = (uint32_t)(bAlignToPanel != 0);
     GAME::Game::UI_ResetInputState();
     if (gpTextScrollBoxDC6 != SOUND_NONE) {
-      int nStopResult;
-      nStopResult = Sound::SOUND_StopSound(gpTextScrollBoxDC6);
+      int nStopResult = Sound::SOUND_StopSound(gpTextScrollBoxDC6);
       if (nStopResult) {
         Sound::SOUND_StopChannelGracefully(nStopResult, 0, 0, 4);
       }
@@ -7003,12 +6992,14 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
       gpTextScrollBoxDC6 = SOUND_NONE;
     }
 
-    nExclusionLeft.top = gnScrollingTextBoxTopY;
     gpTextScrollBoxBuffer = 0;
     gnTextNpcInteractGuid = 0;
+    RECT nExclusionLeft;
+    int nScreenBottom = Inv::ScreenSizeY - 0x35;
+    nExclusionLeft.top = gnScrollingTextBoxTopY;
     nExclusionLeft.bottom = gnScrollingTextBoxTopY + 0xb6;
-    if ((int)(gnScrollingTextBoxTopY + 0xb6) >= Inv::ScreenSizeY - 0x35) {
-      nExclusionLeft.bottom = Inv::ScreenSizeY - 0x35;
+    if (nExclusionLeft.bottom >= nScreenBottom) {
+      nExclusionLeft.bottom = nScreenBottom;
     }
 
     nExclusionLeft.left = gnTextBoxExclusionX - 10;
@@ -7022,19 +7013,17 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
 
     gbTextScrollBoxAnimating = 0;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
-    uint16_t* pwszDialogText = D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId);
-    gpTextScrollingBox = TEXT_AllocTextBox(pwszDialogText, 2);
+    gpTextScrollingBox = TEXT_AllocTextBox(D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId), 2);
     if (!gpTextScrollingBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
       exit(-1);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    bool bNeedRegister = !gbTextEventHandlersRegistered;
     gpTextScrollingBox->nState = 0;
     gbTextScrollBoxActive = 1;
     gbTextScrollBoxVisible = 1;
-    if (bNeedRegister) {
+    if (!gbTextEventHandlersRegistered) {
       gbTextEventHandlersRegistered = 1;
       gbTextNpcMenuActive = GetTickCount();
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
@@ -7045,11 +7034,10 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
       gpTextScrollBoxBuffer = Sound::SOUND_PlaySound(nSoundId, UNIT::Player::GetPlayerUnit_UI(), 5, 0, 0);
       gpTextScrollBoxDC6 = nSoundId;
     }
-    if (!((wDialogStringId == 0x7f || wDialogStringId == 0x4e22 || wDialogStringId == 0x4ec9 || wDialogStringId == 0x4ea3 || wDialogStringId == 0x18c) && bShowImage)) {
-      return;
-    }
 
-    gpTextScrollBoxImage = 1;
+    if ((wDialogStringId == 0x7f || wDialogStringId == 0x4e22 || wDialogStringId == 0x4ec9 || wDialogStringId == 0x4ea3 || wDialogStringId == 0x18c) && bShowImage) {
+      gpTextScrollBoxImage = 1;
+    }
 }
 
 // 1.14d mac: 000f1ada

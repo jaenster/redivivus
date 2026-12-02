@@ -7725,7 +7725,7 @@ struct D2StatInfoStrc {
 struct D2StatKeyStrc {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ short wSubIndex;
+    /* 0x00 */ uint16_t wSubIndex;
     /* 0x02 */ uint16_t wStatIndex;
 };
 #endif // D2_DEFINED_D2StatKeyStrc

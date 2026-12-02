@@ -2468,7 +2468,7 @@ V	D2ObjectRngArray	430073596854ad59	ok
 V	D2ObjectRngShrines	8e82d19a5d709a97	ok
 V	D2ObjectRngStrc	f2f6624926675716	ok
 V	D2ObjectSpawnOffsetGroupStrc	30c6c38a1db19279	ok
-V	D2ObjectsTxt	fce83e652f42043f	ok
+V	D2ObjectsTxt	a4dac343789e8781	ok
 V	D2OldSaveHeaderStrc	e738820bc641c32c	ok
 V	D2OnePacketClientStrc	29f0db74d400b6ef	ok
 V	D2OogErrorDataStrc	46b532357d43b6c7	ok
@@ -2728,7 +2728,7 @@ V	D2SrpServerSessionStrc	6a861f4955dcb486	ok
 V	D2SsigContextStrc	ea66005bc4de5132	ok
 V	D2StatDescRowStrc	2ec00a320aa30524	ok
 V	D2StatInfoStrc	a62733dfa759b122	ok
-V	D2StatKeyStrc	8578a281197e3b56	ok
+V	D2StatKeyStrc	52ba18bd3513438b	ok
 V	D2StatKeyUnion	1d2d042b73310040	ok
 V	D2StatListExStrc	d6c21e440834767f	ok
 V	D2StatListStrc	50948d0968e9ac7a	ok

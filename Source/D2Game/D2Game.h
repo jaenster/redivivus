@@ -1025,7 +1025,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x0D8 */ uint32_t FrameCnt[8]; // per-mode frame count, 24.8 fixed point; read with an unsigned >> 8
     /* 0x0F8 */ short FrameDelta[8];
     /* 0x108 */ bool CycleAnim[8];
-    /* 0x110 */ char Lit[8];
+    /* 0x110 */ uint8_t Lit[8];
     /* 0x118 */ bool BlocksLight[8];
     /* 0x120 */ bool HasCollision[8];
     /* 0x128 */ bool IsAttackable;

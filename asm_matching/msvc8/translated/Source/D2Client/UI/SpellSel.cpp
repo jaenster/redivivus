@@ -2233,20 +2233,15 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
 
 // 1.14d mac: 000e9ce0
 void __stdcall SKILLTREE_DrawAllSkillNodes() {
-    int nSkillDescIdx;
-    D2SkillStrc* pSkill;
-    int nSkillLevel;
-    uint16_t wszLevelBuf[10];
-    char szLevelBuf[12];
-    D2SkillsTxt* pSkillTxt;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pUnitCopy = pUnit;
     if (!gnSpellSelSkillTreeOffsetY) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszLevelBuf[0] = L'\0';
+      uint16_t wszLevelBuf[10];
+      char szLevelBuf[12];
+      wszLevelBuf[0] = 0;
       wszLevelBuf[1] = 0;
       wszLevelBuf[2] = 0;
       wszLevelBuf[3] = 0;
@@ -2256,47 +2251,38 @@ void __stdcall SKILLTREE_DrawAllSkillNodes() {
       wszLevelBuf[7] = 0;
       wszLevelBuf[8] = 0;
       wszLevelBuf[9] = 0;
-      wsprintfA(szLevelBuf, "%d", 0);
+      wsprintfA(szLevelBuf, "%d", gnSpellSelSkillTreeOffsetY);
       D2Lang::UTF8_ConvertToWideChar(wszLevelBuf, szLevelBuf, 9);
-      ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x41, Inv::gnPanelOffsetY - 400 + Inv::ScreenSizeY, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x19, wszLevelBuf, 0);
+      const int nRight = ui::ScreenSizeX - Inv::gnPanelOffsetX;
+      ui::UI_DrawTextCentered(nRight - 0x41, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, nRight - 0x19, wszLevelBuf, 0);
     }
 
-    int nSkillIdx = 0;
-    uint32_t nClassId = D2Common::Units::GetClassId(pUnit);
-    int32_t nSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    if (nSkillCount <= 0) {
-      return;
-    }
+    for (int nSkillIdx = 0; nSkillIdx < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pUnit)); ++nSkillIdx) {
+      eD2Skills eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(D2Common::Units::GetClassId(pUnit), nSkillIdx);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+      if (!pSkillTxt) {
+        continue;
+      }
 
-    do {
-      eD2Skills eSkill;
-      nSkillLevel = 0;
-      eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(D2Common::Units::GetClassId(pUnit), nSkillIdx);
-      pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-      if (pSkillTxt) {
-        nSkillDescIdx = (int)pSkillTxt->skilldesc;
-        D2SkillDescTxt* pSkillDescTxt;
-        if ((pSkillDescTxt = nSkillDescIdx >= 0 && nSkillDescIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescIdx : nullptr) && nSkillTreeActiveTab == pSkillDescTxt->skillpage) {
-          gaSpellSelSkillTreeState[nSkillIdx] = -1;
-          gbSpellSelSkillTreeNodeHovered[nSkillIdx] = 5;
-          pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnitCopy, eSkill, -1);
-          if (pSkill) {
-            nSkillLevel = D2Common::Skills::GetSkillLevel(pUnitCopy, pSkill, 1);
-            if (nSkillLevel > 0) {
-              gaSpellSelSkillTreeState[nSkillIdx] = 0;
-              gbSpellSelSkillTreeNodeHovered[nSkillIdx] = 0;
-            }
-          }
+      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescriptionInline(eSkill);
+      if (!pSkillDescTxt || nSkillTreeActiveTab != pSkillDescTxt->skillpage) {
+        continue;
+      }
 
-          SKILLTREE_DrawSkillNode(eSkill, pSkillTxt, nSkillLevel, gaSpellSelSkillTreeState[nSkillIdx], gbSpellSelSkillTreeNodeHovered[nSkillIdx]);
+      gaSpellSelSkillTreeState[nSkillIdx] = -1;
+      gbSpellSelSkillTreeNodeHovered[nSkillIdx] = 5;
+      int nSkillLevel = 0;
+      D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+      if (pSkill) {
+        nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+        if (nSkillLevel > 0) {
+          gaSpellSelSkillTreeState[nSkillIdx] = 0;
+          gbSpellSelSkillTreeNodeHovered[nSkillIdx] = 0;
         }
       }
 
-      nSkillIdx++;
-      nClassId = D2Common::Units::GetClassId(pUnitCopy);
-      nSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-      pUnit = pUnitCopy;
-    } while (nSkillIdx < nSkillCount);
+      SKILLTREE_DrawSkillNode(eSkill, pSkillTxt, nSkillLevel, gaSpellSelSkillTreeState[nSkillIdx], gbSpellSelSkillTreeNodeHovered[nSkillIdx]);
+    }
 }
 
 // 1.14d mac: 000e9f23

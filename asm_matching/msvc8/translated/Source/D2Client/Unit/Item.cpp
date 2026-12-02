@@ -368,26 +368,17 @@ BOOL __fastcall Unreferenced_004c10c0(D2UnitStrc * pUnit, D2SkillStrc * pSkill) 
 
 // 1.14d mac: 00100918
 int32_t __fastcall ITEM_CheckItemEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2UnitStrc* pWeaponSlot;
-    eD2ItemTypes eQuiverType;
-    uint32_t bQuiverTypeMatches;
-    D2InventoryStrc* pInventory;
     BOOL bMeetsEquipReq = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
-    int32_t bRequiresQuiver;
-    bRequiresQuiver = bMeetsEquipReq ? D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2) : 0;
-    if (!bRequiresQuiver) {
-      return bMeetsEquipReq;
-    }
+    if (bMeetsEquipReq && D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2)) {
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      D2UnitStrc* pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      if (pOtherHandItem == pUnit2) {
+        pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+      }
 
-    pInventory = pUnit->pInventory;
-    pWeaponSlot = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    if (pWeaponSlot == pUnit2) {
-      pWeaponSlot = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    }
-
-    bQuiverTypeMatches = pWeaponSlot ? (eQuiverType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2), D2Common::ITEMS::Items::ITEMS_IsA(pWeaponSlot, eQuiverType)) : 0;
-    if (!bQuiverTypeMatches) {
-      return 0;
+      if (!pOtherHandItem || !D2Common::ITEMS::Items::ITEMS_IsA(pOtherHandItem, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2))) {
+        bMeetsEquipReq = 0;
+      }
     }
 
     return bMeetsEquipReq;
