@@ -577,17 +577,18 @@ FILE * __stdcall FILETOOLS_OpenFile_WriteMode_UTF8(LPCSTR lpMultiByteStr) {
 #endif
 
 #if defined(_WIN32)
-void __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath) {
+bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath) {
     uint16_t wszSrc[260];
     uint16_t wszDest[260];
     int nConverted = MultiByteToWideChar(0xfde9, 0, szSrcPath, -1, (LPWSTR)wszSrc, 0x104);
     if (nConverted) {
       /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ nConverted = MultiByteToWideChar(0xfde9, 0, szDestPath, -1, (LPWSTR)wszDest, 0x104);
       if (nConverted) {
-        /* BOOL bFailIfExists for CopyFileW */ /* LPCWSTR lpNewFileName for CopyFileW */ /* LPCWSTR lpExistingFileName for CopyFileW */ CopyFileW((LPCWSTR)wszSrc, (LPCWSTR)wszDest, 1);
-        return;
+        /* BOOL bFailIfExists for CopyFileW */ /* LPCWSTR lpNewFileName for CopyFileW */ /* LPCWSTR lpExistingFileName for CopyFileW */ return CopyFileW((LPCWSTR)wszSrc, (LPCWSTR)wszDest, 1) != 0;
       }
     }
+
+    return false;
 }
 #endif
 

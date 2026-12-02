@@ -175,7 +175,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     sSaveHeader.bCharacterLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     sSaveHeader.nCreateTime = GAME::Clients::GetCreateTime(pClient);
     sSaveHeader.nTime32 = _time32(nullptr);
-    sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF();
+    sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF(pClient);
     sSaveHeader.nInitSeed = pGame->pInitSeed.nSeedLow;
     sSaveHeader.nConst16 = 0x10;
     sSaveHeader.nMaxSkillsCount = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;

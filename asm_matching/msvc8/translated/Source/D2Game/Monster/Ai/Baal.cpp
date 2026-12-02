@@ -439,7 +439,7 @@ static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiG
       anWeights[0xd] = 0x28;
     }
 
-    anWeights[0xf] = (2 - nParam1->dwArg1) * 10;
+    anWeights[0xf] = (2 - nParam1->nArgs[1]) * 10;
     if (anWeights[0xf] < 0) {
       anWeights[0xf] = 0;
     }
@@ -533,7 +533,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
     BOOL bVeryFarFromAnchor;
     eD2UnitType eUnitType;
     eD2CollisionShapeType nCollisionWidth;
-    int nCombatAiState = pAiGeneral->dwArg0;
+    int nCombatAiState = pAiGeneral->nArgs[0];
     if (nCombatAiState) {
       return nCombatAiState;
     }
@@ -666,7 +666,7 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
     D2Common::Units::StoreOwner(pClone, pUnit);
     D2Common::Units::StoreOwner(pUnit, pClone);
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
-    ++pAiGeneral->dwArg1;
+    ++pAiGeneral->nArgs[1];
     return true;
 }
 

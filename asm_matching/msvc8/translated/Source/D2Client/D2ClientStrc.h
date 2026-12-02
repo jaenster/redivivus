@@ -68,7 +68,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientStrcExt {
     /* 0x00 */ uint32_t dwPingSamples[16]; // Ring buffer of recent ping RTT ticks (up to 16 samples)
     /* 0x40 */ uint32_t dwReserved0x40; // Not referenced yet
     /* 0x44 */ uint64_t qwAveragePingTicks; // 64-bit rolling/averaged ping RTT value
-    /* 0x4C */ int nHeartbeatSampleCount; // Number of heartbeat samples received (used by ping window logic)
+    /* 0x4C */ uint32_t nHeartbeatSampleCount; // Number of heartbeat samples received (used by ping window logic)
     /* 0x50 */ int nForceTimeoutDisconnect; // Set by CCmd case 0x70 when client should be force-disconnected by timeout loop
 }; __pragma(pack(pop)) D2_PACKED_END
 

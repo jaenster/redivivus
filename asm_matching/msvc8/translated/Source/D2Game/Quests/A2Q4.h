@@ -61,7 +61,7 @@ void __fastcall A2Q4_OnJerhynCreated_NoOp(::SGAMEDATA * pGame, struct D2RoomStrc
 // A2Q4 - StubNoop2. Empty quest-table slot stub. No quest-state effect.
 void __fastcall A2Q4_OnAct2Guard2Created_NoOp(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
 // A2Q4 - CheckJerhynGateOpen. One-shot edge detector: returns 1 the first time Jerhyn's initial-talk flag is set and the gate has not yet been opened (then latches bJerhynGateOpened). Used to open the Lut Gholein palace harem gate once Jerhyn has been spoken to.
-BOOL __fastcall Q12_CheckJerhynGateOpen(::SGAMEDATA * pGame);
+BOOL __fastcall Q12_CheckJerhynGateOpen(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A2Q4 - BlockHaremRoomForPlayerAccess. Spawns a blocking object (classId 0x13e) just in front of the player to wall off the harem/palace room until the quest opens it. Tries player-pos offset, then a fallback offset; on success marks the substruct occupied and records the object GUID.
 void __fastcall BlockHaremRoomForPlayerAccess(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // A2Q4 - Objects_InitFn30. Object init fn: syncs a quest object's visual/update flag to the portal substate (sSub.nPortalGUID), records its GUID, and removes its collision once the portal substate == 2 (portal active). No quest-record writes.

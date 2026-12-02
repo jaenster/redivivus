@@ -2388,7 +2388,7 @@ BOOL __fastcall Skills_SrvDoFunc_112_RandomCurse(::SGAMEDATA * pGame, D2UnitStrc
 
 // Server tick function called each frame for spider-type monsters: if the unit is moving (path flags non-zero), computes a directional offset from the spider's current facing, then spawns a MISSILE_Spidergoolay missile (SKILL_SpiderLay) at the offset position behind the spider, forming a persistent web trail.
 // 1.14d mac: 00262300
-void __fastcall SKILLMONST_SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2UnitStrc * __fastcall SKILLMONST_SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t nPathFlags;
     int nPosX;
     int nPosY;
@@ -2438,10 +2438,11 @@ void __fastcall SKILLMONST_SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStrc * pUni
         sSkillArg.nVelocityOverride = 3;
         sSkillArg.eSkillNo = SKILL_SpiderLay;
         sSkillArg.nMissileTxtNo = MISSILE_Spidergoolay;
-        MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-        return;
+        return MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       }
     }
+
+    return nullptr;
 }
 
 // Monster skill server do-func: applies the Fetish Aura (STATE_fetishaura) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and SKILLNEC_ValidateAttackableTarget, then calls SKILLS_SetStateWithCurse with UNITSTAT_attackrate on each valid target.

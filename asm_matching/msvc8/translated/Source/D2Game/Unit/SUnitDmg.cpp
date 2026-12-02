@@ -2022,7 +2022,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           }
 
           pGameLocal = pGame;
-          Monsters::MONSTER_SetSandLeaperHitResultFlag(pVictim, pDamage);
+          Monsters::MONSTER_SetSandLeaperHitResultFlag(pGameLocal, pAttacker, pVictim, pDamage);
           wDmgResultFlags = pDamage->wResultFlags;
           if (wDmgResultFlags & 2) {
             SERVER_KillMonster(pGameLocal, pVictim, pAttacker, 1);
