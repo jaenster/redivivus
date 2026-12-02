@@ -2717,8 +2717,8 @@ static D2UnitStrc * GetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
     return pCarriedItem;
 }
 
-// 1.14d mac: 000b679b
-static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
+// INV_IsMouseInRect as the item tooltip expands it.
+static inline BOOL INV_IsMouseInRectInline(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nLeftX && nMouseX <= nLeftX + nWidth && nMouseY >= nBottomY - nHeight && nMouseY <= nBottomY) {
@@ -2726,6 +2726,11 @@ static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_
     }
 
     return 0;
+}
+
+// 1.14d mac: 000b679b
+static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
+    return INV_IsMouseInRectInline(nLeftX, nBottomY, nWidth, nHeight);
 }
 
 // 1.14d mac: 000b507a
@@ -7822,29 +7827,17 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
     BOOL bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
     if (!bBeltHover) {
       if (ui::GetUIFlag(UI_MERCINV)) {
-        int nBottom = ScreenSizeY + gnPanelOffsetY - 0x3f;
-        int nLeft = gnPanelOffsetX + 0x110;
-        int nMouseX = Cursor::GetMouseX();
-        int nMouseY = Cursor::GetMouseY();
-        if (nMouseX >= nLeft && nMouseX <= nLeft + 0x20 && nMouseY >= nBottom - 0x20 && nMouseY <= nBottom) {
+        if (INV_IsMouseInRectInline(gnPanelOffsetX + 0x110, ScreenSizeY + gnPanelOffsetY - 0x3f, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), gnPanelOffsetX + 0x11f, gnPanelOffsetY + ScreenSizeY - 0x62, 0, 1);
         }
       }
 
       if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_ANVIL) || ui::GetUIFlag(UI_CUBE)) {
-        int nBottom = ScreenSizeY + gnPanelOffsetY - 0x40;
-        int nLeft = ui::ScreenSizeX - gnPanelOffsetX - 0x12e;
-        int nMouseX = Cursor::GetMouseX();
-        int nMouseY = Cursor::GetMouseY();
-        if (nMouseX >= nLeft && nMouseX <= nLeft + 0x20 && nMouseY >= nBottom - 0x20 && nMouseY <= nBottom) {
+        if (INV_IsMouseInRectInline(ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - gnPanelOffsetX - 0x11f, ScreenSizeY + (gnPanelOffsetY - 0x63), 0, 1);
         }
 
-        nBottom = gnPanelOffsetY + ScreenSizeY - 0x45;
-        nLeft = ui::ScreenSizeX - gnPanelOffsetX - 0xed;
-        nMouseX = Cursor::GetMouseX();
-        nMouseY = Cursor::GetMouseY();
-        if (nMouseX >= nLeft && nMouseX <= nLeft + 0x14 && nMouseY >= nBottom - 0x12 && nMouseY <= nBottom && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
+        if (INV_IsMouseInRectInline(ui::ScreenSizeX - gnPanelOffsetX - 0xed, gnPanelOffsetY + ScreenSizeY - 0x45, 0x14, 0x12) && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
           uint16_t wStringId = 0x101d;
           switch (g_nCurrentInventoryPage) {
             case 1:
@@ -8149,8 +8142,8 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
         }
 
         ui::MoveArgumentToEAX(szItemDescription);
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szItemDescription) >= 0x3ff) {
-          szItemDescription[0x3ff] = L'\0';
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szItemDescription) >= _countof(szItemDescription) - 1) {
+          szItemDescription[_countof(szItemDescription) - 1] = L'\0';
         }
 
         D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(szItemDescription, &nTextWidth, &nTextHeight);
