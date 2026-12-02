@@ -3881,123 +3881,77 @@ bool __fastcall AI_Monster_ExecuteMapAiBehavior(::SGAMEDATA * pGame, D2UnitStrc 
 // Per-tick AI handler for friendly town/quest NPC monsters (fastcall pGame,pUnit,pAiParam). First tries AI_Monster_InitializeHomePosition; returns early if it took over. Then branches on the unit's nClassId for quest-specific scripted behavior: Cain portal walk (A1Q4 0x109), Act5 portal spawn (0x200), Mephisto/serpent (A3Q3 0xff), Jerhyn gateway logic (0xc9: QUEST_ShouldBlockJerhyn / Q12 gate, sets path target +9 X), and golden-bird quest (A3Q5 0xfe) — walking toward quest coords or casting skill 8 when in range. Falls through to _PlayerNpcInteraction, then AI command/map-behavior execution, finally PlanNextAiMove(8) idle reschedule if nothing else fired. No return value.
 // 1.14d mac: 002a53d3
 void __fastcall AI_Fn1_Npc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int nClassId;
-    BOOL BVar2;
-    D2MonsterAiCmdStrc* pHomeCmd;
-    int32_t nGatewayOpen;
-    D2CoordStrc sQuestCoord;
-    int nJerhynMove;
-    int nJerhynFlag;
-    BOOL bVar1;
-    bVar1 = AI_Monster_InitializeHomePosition(pGame, pUnit, pAiParam);
-    if (bVar1) {
+    if (AI_Monster_InitializeHomePosition(pGame, pUnit, pAiParam)) {
       return;
     }
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      uint32_t nDistToTarget;
-      nClassId = pUnit->nClassId;
-      if (nClassId > 0xff) {
-        if (nClassId != 0x109) {
-          if (nClassId == 0x200) {
-            Quests::QUESTS::A5Q4::Q34_NpcSpawnPortalInAct5(pGame, pUnit);
+
+    D2CoordStrc sQuestCoord;
+    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+      case MonsterUnitOrmus:
+        if (Quests::QUESTS::A3Q3::Q20_GetSerpentLocation(pGame, (uint32_t*)&sQuestCoord.nX)) {
+          if (MONSTERAI_GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY) > 3) {
+            WalkToCoords(pGame, pUnit, sQuestCoord.nX, sQuestCoord.nY);
+          } else {
+            MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Skill1, 0, 0);
+            Quests::QUESTS::A3Q3::Q20_ActivateSerpentObject(pGame);
           }
-        } else {
-          BVar2 = Quests::QUESTS::A1Q4::Q04_GetCainPortalCoordinates(pGame, &sQuestCoord.nX);
-          if (BVar2) {
-            nDistToTarget = MONSTERAI_GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY);
-            if (nDistToTarget > 2) {
-              WalkToCoords(pGame, pUnit, sQuestCoord.nX, sQuestCoord.nY);
+          return;
+        }
+        break;
+      case MonsterUnitJerhyn:
+        {
+          if (!Quests::QUESTS::QUEST_ShouldBlockJerhyn(pGame)) {
+            PlanNextAiMove(pGame, pUnit, 40);
+            return;
+          }
+
+          int32_t bMove;
+          int32_t bWait;
+          Quests::QUESTS::QUEST_JerhynNpcAILogic(pGame, pUnit, &bMove, &bWait);
+          if (bWait) {
+            PlanNextAiMove(pGame, pUnit, 20);
+          }
+
+          if (!bMove) {
+            return;
+          }
+
+          if (Quests::QUESTS::A2Q4::Q12_CheckJerhynGateOpen(pGame)) {
+            D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+            if (pAiCmd) {
+              pAiCmd->nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + 9;
+              pAiCmd->nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+              PlanNextAiMove(pGame, pUnit, 50);
               return;
             }
-
-            Quests::QUESTS::A1Q4::Q04_SetTristramActiveFlag(pGame);
           }
+          break;
         }
-
-        goto default_npc_behavior;
-      }
-      if (nClassId == 0xff) {
-        BVar2 = Quests::QUESTS::A3Q3::Q20_GetSerpentLocation(pGame, (uint32_t*)&sQuestCoord.nX);
-        if (BVar2) {
-          nDistToTarget = MONSTERAI_GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY);
-          if (nDistToTarget > 3) {
+      case MonsterUnitAlkor:
+        if (Quests::QUESTS::A3Q5::Q22_IsGoldenBirdQuestActive(pGame)) {
+          MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Skill1, 0, 0);
+          Quests::QUESTS::A3Q5::Q21_ClearGoldenBirdQuestFlag(pGame);
+          return;
+        }
+        break;
+      case MonsterUnitDeckardCain5:
+        if (Quests::QUESTS::A1Q4::Q04_GetCainPortalCoordinates(pGame, &sQuestCoord.nX)) {
+          if (MONSTERAI_GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY) > 2) {
             WalkToCoords(pGame, pUnit, sQuestCoord.nX, sQuestCoord.nY);
             return;
           }
 
-          MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 8, 0, 0);
-          Quests::QUESTS::A3Q3::Q20_ActivateSerpentObject(pGame);
-          return;
+          Quests::QUESTS::A1Q4::Q04_SetTristramActiveFlag(pGame);
         }
-
-        goto default_npc_behavior;
-      }
+        break;
+      case MonsterUnitDrehya1:
+        Quests::QUESTS::A5Q4::Q34_NpcSpawnPortalInAct5(pGame, pUnit);
+        break;
     }
 
-    switch (nClassId) {
-      case 0xc9:
-        {
-          BVar2 = Quests::QUESTS::QUEST_ShouldBlockJerhyn(pGame);
-          if (!BVar2) {
-            PlanNextAiMove(pGame, pUnit, 0x28);
-            return;
-          }
-
-          Quests::QUESTS::QUEST_JerhynNpcAILogic(pGame, pUnit, &nJerhynMove, &nJerhynFlag);
-          if (nJerhynFlag) {
-            PlanNextAiMove(pGame, pUnit, 0x14);
-          }
-          if (!nJerhynMove) {
-            return;
-          }
-
-          BVar2 = Quests::QUESTS::A2Q4::Q12_CheckJerhynGateOpen(pGame);
-          if (BVar2) {
-            pHomeCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
-            if (pHomeCmd) {
-              nGatewayOpen = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-              pHomeCmd->nCmdArg[1] = nGatewayOpen + 9;
-              nGatewayOpen = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-              pHomeCmd->nCmdArg[2] = nGatewayOpen;
-              PlanNextAiMove(pGame, pUnit, 0x32);
-              return;
-            }
-          }
-
-          break;
-        }
-      case 0xfe:
-        {
-          BVar2 = Quests::QUESTS::A3Q5::Q22_IsGoldenBirdQuestActive(pGame);
-          if (BVar2) {
-            MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 8, 0, 0);
-            Quests::QUESTS::A3Q5::Q21_ClearGoldenBirdQuestFlag(pGame);
-            return;
-          }
-
-          break;
-        }
+    if (!_PlayerNpcInteraction(pGame, pUnit, pAiParam) && !AI_Monster_ExecuteAiCommands(pGame, pUnit, pAiParam) && !AI_Monster_ExecuteMapAiBehavior(pGame, pUnit, pAiParam)) {
+      PlanNextAiMove(pGame, pUnit, 8);
     }
-
-    default_npc_behavior:
-    bVar1 = _PlayerNpcInteraction(pGame, pUnit, pAiParam);
-    if (bVar1) {
-      return;
-    }
-
-    bVar1 = AI_Monster_ExecuteAiCommands(pGame, pUnit, pAiParam);
-    if (bVar1) {
-      return;
-    }
-
-    bVar1 = AI_Monster_ExecuteMapAiBehavior(pGame, pUnit, pAiParam);
-    if (bVar1) {
-      return;
-    }
-
-    PlanNextAiMove(pGame, pUnit, 8);
 }
 
 // 1.14d mac: 002a56c6
