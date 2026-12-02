@@ -504,6 +504,7 @@
 #include "Source/D2Game/Unit/Item.h"
 #include "Source/D2Game/Unit/Monster.h"
 #include "Source/D2Game/Unit/Party.h"
+#include "Source/D2Game/Unit/Party.inline.h"
 #include "Source/D2Game/Unit/PlayerList.h"
 #include "Source/D2Game/Unit/SUNITNPC.h"
 #include "Source/D2Game/Unit/SUNITNPC.inline.h"
