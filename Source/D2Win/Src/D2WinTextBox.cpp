@@ -1191,140 +1191,96 @@ BOOL __fastcall FORMS_DestroyD2WinTextBox(::D2WinTextBox * pWinTextBox) {
 // @sourcefile .\Src\D2WinTextBox.cpp
 // 1.14d mac: 0004e1b5
 BOOL __fastcall SetText(::D2WinTextBox * pTextBox, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment) {
-    BOOL _uResult;
-    bool uResult;
-    int32_t nStrLen;
-    int32_t nMaxWidth;
-    uint16_t* pAllocedText;
-    int nVisibleLines;
-    uint16_t* wDestination;
-    uint16_t* pszTrimmed;
-    uint16_t wszWorkBuf[1024];
-    uint16_t wszIndent[6];
-    bool bAutoScroll;
-    int32_t nSourceLine;
-    ::D2WinScrollbar* pScrollbar;
     if (!pTextBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x132);
       exit(-1);
-    } else {
-      D2WinTextBoxLineStrc* pLineEntry;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
-        exit(-1);
-      }
-
-      pszTrimmed = wszWorkBuf;
-      for (nVisibleLines = 0x200; nVisibleLines; nVisibleLines--) {
-        pszTrimmed[0] = L'\0';
-        pszTrimmed[1] = L'\0';
-        pszTrimmed += 2;
-      }
-
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszWorkBuf, szText);
-      pszTrimmed = wszWorkBuf;
-      while (true) {
-        if (wszWorkBuf[0] == L'\0') {
-          break;
-        }
-        if ((uint16_t)*pszTrimmed >= 0x100) {
-          break;
-        }
-
-        nVisibleLines = isspace((uint32_t)(uint16_t)*pszTrimmed);
-        if (!nVisibleLines) {
-          break;
-        }
-
-        pszTrimmed++;
-        wszWorkBuf[0] = *pszTrimmed;
-      }
-
-      D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
-      if (!(pTextBox->sListState.dwStyleFlags & 0x20)) {
-        nVisibleLines = pTextBox->sControl.dwSizeX + pTextBox->sListState.nTextOffsetX * -2;
-        if (nAlignment == 2) {
-          Fog::File::CONTAINER_InitializeBuffer(wszIndent, 2, 6, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          memcpy(wszIndent, D2_U16("     "), sizeof(wszIndent));
-          nStrLen = D2WinFont::DRAW_text0(wszIndent);
-          nVisibleLines -= nStrLen;
-        }
-
-        nStrLen = D2WinFont::D2WINFONT_GetStringPixelWidth(pszTrimmed, 0xff);
-        if (nStrLen >= nVisibleLines) {
-          _uResult = D2WINTEXTBOX_WordWrapAndSetText(pTextBox, pszTrimmed, nLineStyle, nAlignment);
-          return _uResult;
-        }
-      }
-
-      pLineEntry = D2_NEW_AT(D2WinTextBoxLineStrc, ".\\Src\\D2WinTextBox.cpp", 0x15d);
-      nStrLen = 0;
-      if (nAlignment == 2) {
-        nSourceLine = 0x161;
-        nMaxWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszTrimmed);
-        pAllocedText = (uint16_t*)Fog::Memory::AllocClientMemory(nMaxWidth * 2 + 0xc, ".\\Src\\D2WinTextBox.cpp", nSourceLine, nStrLen);
-        pLineEntry->apwszCells[0] = pAllocedText;
-        pAllocedText[4] = L' ';
-        pLineEntry->apwszCells[0][3] = pLineEntry->apwszCells[0][4];
-        pLineEntry->apwszCells[0][2] = pLineEntry->apwszCells[0][3];
-        pLineEntry->apwszCells[0][1] = pLineEntry->apwszCells[0][2];
-        *pLineEntry->apwszCells[0] = pLineEntry->apwszCells[0][1];
-        wDestination = pLineEntry->apwszCells[0] + 5;
-      } else {
-        nSourceLine = 0x167;
-        nMaxWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszTrimmed);
-        wDestination = (uint16_t*)Fog::Memory::AllocClientMemory(nMaxWidth * sizeof(uint16_t) + sizeof(uint16_t), ".\\Src\\D2WinTextBox.cpp", nSourceLine, nStrLen);
-        pLineEntry->apwszCells[0] = wDestination;
-      }
-
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wDestination, pszTrimmed);
-      memset(pLineEntry->apwszCells + 1, 0, sizeof(pLineEntry->apwszCells) - sizeof(pLineEntry->apwszCells[0]));
-      pLineEntry->nLineStyle = nLineStyle;
-      pLineEntry->bIndent = bIndent;
-      pLineEntry->pNext = 0;
-      bAutoScroll = false;
-      if (!pTextBox->sListState.pLineHead) {
-        pTextBox->sListState.nLineCount++;
-        pTextBox->sListState.pLineHead = pLineEntry;
-        pTextBox->sListState.pLineTail = pLineEntry;
-        pTextBox->sListState.pTopLine = pLineEntry;
-      } else {
-        pTextBox->sListState.pLineTail->pNext = pLineEntry;
-        pTextBox->sListState.nLineCount++;
-        pTextBox->sListState.pLineTail = pLineEntry;
-        nStrLen = D2WINTEXTBOX_GetVisibleLineCount(pTextBox);
-        nMaxWidth = D2WINTEXTBOX_GetVisibleLinesFromScroll(pTextBox);
-        if (nMaxWidth > nStrLen) {
-          pScrollbar = pTextBox->pScrollbar;
-          if (pScrollbar) {
-            nStrLen = D2WinScrollbar::D2WINSCROLLBAR_GetMaxValue(pScrollbar);
-            nMaxWidth = D2WinScrollbar::D2WINSCROLLBAR_GetPosition(pScrollbar);
-            if (nMaxWidth != nStrLen) {
-              goto update_scrollbar_range;
-            }
-          }
-
-          pLineEntry = pTextBox->sListState.pTopLine->pNext;
-          bAutoScroll = true;
-          pTextBox->sListState.nTopLineIndex++;
-          pTextBox->sListState.pTopLine = pLineEntry;
-        }
-      }
-
-      update_scrollbar_range:
-      if (pTextBox->pScrollbar) {
-        nStrLen = D2WinScrollbar::D2WINSCROLLBAR_GetPosition(pTextBox->pScrollbar);
-        nMaxWidth = D2WINTEXTBOX_GetVisibleLineCount(pTextBox);
-        D2WinScrollbar::D2WINSCROLLBAR_SetMaxValue(pTextBox->pScrollbar, pTextBox->sListState.nLineCount - nMaxWidth);
-        if (bAutoScroll) {
-          D2WinScrollbar::D2WINSCROLLBAR_SetPosition(pTextBox->pScrollbar, pTextBox->sListState.nTopLineIndex);
-          return 1;
-        }
-
-        D2WinScrollbar::D2WINSCROLLBAR_SetPosition(pTextBox->pScrollbar, nStrLen);
-      }
-      return 1;
     }
+    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
+      exit(-1);
+    }
+
+    uint16_t wszWorkBuf[1024];
+    for (int i = 0; i < 1024; i++) {
+      wszWorkBuf[i] = 0;
+    }
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszWorkBuf, szText);
+
+    uint16_t* pszText = wszWorkBuf;
+    while (*pszText) {
+      if (*pszText >= 0x100 || !isspace(*pszText)) {
+        break;
+      }
+      ++pszText;
+    }
+
+    D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
+    if (!(pTextBox->sListState.dwStyleFlags & 0x20)) {
+      int nMaxWidth = pTextBox->sControl.dwSizeX - 2 * pTextBox->sListState.nTextOffsetX;
+      if (nAlignment == 2) {
+        uint16_t wszIndent[6];
+        Fog::File::CONTAINER_InitializeBuffer(wszIndent, 2, 6, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        wszIndent[0] = wszIndent[1] = wszIndent[2] = wszIndent[3] = wszIndent[4] = L' ';
+        wszIndent[5] = L'\0';
+        nMaxWidth -= D2WinFont::DRAW_text0(wszIndent);
+      }
+      if (D2WinFont::D2WINFONT_GetStringPixelWidth(pszText, 0xff) >= nMaxWidth) {
+        return D2WINTEXTBOX_WordWrapAndSetText(pTextBox, pszText, nLineStyle, nAlignment);
+      }
+    }
+
+    D2WinTextBoxLineStrc* pLineEntry = D2_NEW_AT(D2WinTextBoxLineStrc, ".\\Src\\D2WinTextBox.cpp", 0x15d);
+    if (nAlignment == 2) {
+      pLineEntry->apwszCells[0] = (uint16_t*)D2_ALLOC_AT(sizeof(uint16_t) * (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszText) + 6), ".\\Src\\D2WinTextBox.cpp", 0x161);
+      pLineEntry->apwszCells[0][4] = L' ';
+      pLineEntry->apwszCells[0][3] = pLineEntry->apwszCells[0][4];
+      pLineEntry->apwszCells[0][2] = pLineEntry->apwszCells[0][3];
+      pLineEntry->apwszCells[0][1] = pLineEntry->apwszCells[0][2];
+      pLineEntry->apwszCells[0][0] = pLineEntry->apwszCells[0][1];
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pLineEntry->apwszCells[0] + 5, pszText);
+    } else {
+      pLineEntry->apwszCells[0] = (uint16_t*)D2_ALLOC_AT(sizeof(uint16_t) * (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszText) + 1), ".\\Src\\D2WinTextBox.cpp", 0x167);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pLineEntry->apwszCells[0], pszText);
+    }
+
+    pLineEntry->apwszCells[1] = 0;
+    pLineEntry->apwszCells[2] = 0;
+    pLineEntry->apwszCells[3] = 0;
+    pLineEntry->apwszCells[4] = 0;
+    pLineEntry->nLineStyle = nLineStyle;
+    pLineEntry->bIndent = bIndent;
+    pLineEntry->pNext = 0;
+    BOOL bAutoScroll = FALSE;
+    if (!pTextBox->sListState.pLineHead) {
+      pTextBox->sListState.nLineCount++;
+      pTextBox->sListState.pLineHead = pLineEntry;
+      pTextBox->sListState.pLineTail = pLineEntry;
+      pTextBox->sListState.pTopLine = pLineEntry;
+    } else {
+      pTextBox->sListState.pLineTail->pNext = pLineEntry;
+      pTextBox->sListState.nLineCount++;
+      pTextBox->sListState.pLineTail = pLineEntry;
+      int nVisibleLines = D2WINTEXTBOX_GetVisibleLineCount(pTextBox);
+      if (D2WINTEXTBOX_GetVisibleLinesFromScroll(pTextBox) > nVisibleLines) {
+        ::D2WinScrollbar* pScrollbar = pTextBox->pScrollbar;
+        if (!pScrollbar || D2WinScrollbar::D2WINSCROLLBAR_GetPosition(pScrollbar) == D2WinScrollbar::D2WINSCROLLBAR_GetMaxValue(pTextBox->pScrollbar)) {
+          bAutoScroll = TRUE;
+          pTextBox->sListState.pTopLine = pTextBox->sListState.pTopLine->pNext;
+          pTextBox->sListState.nTopLineIndex++;
+        }
+      }
+    }
+
+    if (pTextBox->pScrollbar) {
+      int nPosition = D2WinScrollbar::D2WINSCROLLBAR_GetPosition(pTextBox->pScrollbar);
+      D2WinScrollbar::D2WINSCROLLBAR_SetMaxValue(pTextBox->pScrollbar, pTextBox->sListState.nLineCount - D2WINTEXTBOX_GetVisibleLineCount(pTextBox));
+      if (bAutoScroll) {
+        D2WinScrollbar::D2WINSCROLLBAR_SetPosition(pTextBox->pScrollbar, pTextBox->sListState.nTopLineIndex);
+      } else {
+        D2WinScrollbar::D2WINSCROLLBAR_SetPosition(pTextBox->pScrollbar, nPosition);
+      }
+    }
+    return 1;
 }
 
 // @sourcefile .\Src\D2WinTextBox.cpp
