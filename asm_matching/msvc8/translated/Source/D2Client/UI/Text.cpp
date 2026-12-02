@@ -6798,34 +6798,42 @@ void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000effb9
 void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
-    RECT sViewRect;
-    D2CoordStrc sViewPos;
+    DWORD dwTickCount;
+    D2UnitStrc* pNpcUnit;
+    bool bPopupAlive;
+    int nViewLeft;
+    int nViewTop;
+    int nViewRight;
+    int nViewBottom;
+    int nCenterX;
+    int nCenterY;
+    int32_t nErrorLine;
     gnTextOverheadCounter++;
     int nVisibleCount = 0;
-    GAME::View::VIEW_GetViewRect(pGameView, (int*)&sViewRect.left, (int*)&sViewRect.top, (int*)&sViewRect.right, (int*)&sViewRect.bottom);
-    GAME::View::GetCenterXY(pGameView, &sViewPos.nX, &sViewPos.nY);
-    SetRect(&lprcTextOverheadRect, sViewPos.nX, sViewPos.nY, sViewPos.nX + sViewRect.right - sViewRect.left, sViewPos.nY + sViewRect.bottom - sViewRect.top);
+    GAME::View::VIEW_GetViewRect(pGameView, &nViewLeft, &nViewTop, &nViewRight, &nViewBottom);
+    GAME::View::GetCenterXY(pGameView, &nCenterX, &nCenterY);
+    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&lprcTextOverheadRect, nCenterX, nCenterY, nViewRight - nViewLeft + nCenterX, nViewBottom - nViewTop + nCenterY);
     if (gbTextScrollBoxActive == 1) {
       gnTextBoxExclusionLeft[0].left = gnTextBoxExclusionX;
       gnTextBoxExclusionLeft[0].right = gnTextBoxExclusionX + 0x145;
       gnTextBoxExclusionLeft[0].top = gnScrollingTextBoxTopY;
-      gbTextOverheadActive = 1;
       gnTextBoxExclusionLeft[0].bottom = gnScrollingTextBoxTopY + 0x70;
-    } else {
-      gbTextOverheadActive = 0;
     }
 
+    gbTextOverheadActive = gbTextScrollBoxActive == 1;
     UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)TEXT_DrawMonsterHoverText);
     UNIT::CUnit::CUNIT_IterateMissilesWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
     UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
     if (gbTextScrollBoxActive == 1 && gpTextScrollingBox && (gpTextScrollingBox->nState == 1 || !gpTextScrollingBox->nState)) {
+      uint32_t bPlayerDead;
       nVisibleCount = TEXT_UpdateScrollingText(gbTextScrollBoxAnimating, gpTextScrollingBox);
-      D2UnitStrc* pNpcUnit = nullptr;
+      pNpcUnit = 0;
       if (gnTextNpcInteractGuid) {
         pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnTextNpcGuid, UNIT_MONSTER);
       }
 
-      if (UNIT::Player::IsPlayerDead() || gnTextNpcInteractGuid && pNpcUnit && pNpcUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+      bPlayerDead = UNIT::Player::IsPlayerDead();
+      if (bPlayerDead || gnTextNpcInteractGuid && pNpcUnit && pNpcUnit->eAnimMode.ePlayerMode == Kick) {
         if (gnTextNpcInteractGuid) {
           GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, gnTextNpcGuid);
           npcmenu::NPCMENU_ClearHireListAndStopNpcSound(gnTextNpcGuid);
@@ -6833,51 +6841,53 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
 
         TEXT_CloseNpcInteraction();
         if (gbTextEventHandlersRegistered == 1) {
+          nErrorLine = 7;
           gbTextEventHandlersRegistered = 0;
-          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
+          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nErrorLine);
         }
       }
     }
-
     if (gbTextStaticPopupActive) {
-      gpTextStaticPopupBox ? (void)0 : (Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02), exit(-1));
+      if (!gpTextStaticPopupBox) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02);
+        exit(-1);
+      }
 
-      int nDrawn = 1;
-      if (gdwTextPopupExpireTime < GetTickCount()) {
-        nDrawn = 0;
+      dwTickCount = GetTickCount();
+      bPopupAlive = gdwTextPopupExpireTime >= dwTickCount;
+      if (!bPopupAlive) {
+        TEXT_FreeStaticTextBox();
+        gbTextStaticPopupActive = 0;
+        gnTextNpcInteractGuid = 0;
       } else {
         TEXT_DrawTextBoxWithBorderCheck(gpStaticTextPopup, gaTextStaticPopupRect);
       }
 
-      if (!nDrawn) {
-        TEXT_FreeStaticTextBox();
-        gbTextStaticPopupActive = 0;
-        gnTextNpcInteractGuid = 0;
-      }
-
-      nVisibleCount += nDrawn;
+      nVisibleCount += (uint32_t)bPopupAlive;
     }
-
     if (!nVisibleCount && gbTextScrollBoxActive == 1) {
       gbTextScrollBoxVisible = 0;
       gnTextNpcInteractGuid = 0;
       gbTextScrollBoxAnimating = 1;
       gbTextScrollBoxActive = 0;
       if (gbTextEventHandlersRegistered == 1) {
+        nErrorLine = 7;
         gbTextEventHandlersRegistered = 0;
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, 7);
+        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nErrorLine);
       }
     }
 
     gbTextScrollBoxAnimating = 0;
-    if (!ui::GetUIFlag(UI_MSGLOG)) {
+    BOOL bMsgLogOpen = ui::GetUIFlag(UI_MSGLOG);
+    if (!bMsgLogOpen) {
       TEXT_DrawChatMessages();
       TEXT_DrawPartyMessages();
     }
-
-    if (Dialog::DialogHandle) {
-      Dialog::DIALOG_DrawBackground(Dialog::DialogHandle);
+    if (!Dialog::DialogHandle) {
+      return;
     }
+
+    Dialog::DIALOG_DrawBackground(Dialog::DialogHandle);
 }
 
 // 1.14d mac: 000f1648
