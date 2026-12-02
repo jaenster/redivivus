@@ -1085,53 +1085,34 @@ BOOL __stdcall CLIENT_MovePlayerToPosition_Extern(D2UnitStrc * pUnit, int16_t nX
 
 // Client-side handler for a player attempting to interact with a world object (by unit ID nParam1). Looks up the object, checks the just_portaled curse state for waypoints (classId 0x3b). If within range and line-of-sight, executes UNITMODEACTION_ITEM_INTERACT; otherwise moves the player toward the object's tile position. Stores last skill hit via D2Client for the interaction. Returns without action if object not found.
 static void __stdcall PLAYER_InteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc * pUnderMouse) {
-    int32_t nY;
-    int32_t nX;
-    eD2States eCurseState;
-    eD2States eState;
     D2UnitStrc* pObject = CUnit::UNITS_FindClientSideUnit(nObjectGUID, UNIT_OBJECT);
     if (!pObject) {
       return;
     }
 
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pObject->nClassId);
-    if (!pObjectsTxt) {
+    if (!D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject))) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c4);
       exit(-1);
     }
 
-    bool bCanInteract = true;
-    if (pObject->nClassId == 0x3b) {
-      eState = STATE_just_portaled;
-      eCurseState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(GetPlayerUnit_UI(), eState);
-      if (eCurseState != STATE_none) {
-        bCanInteract = false;
-      }
+    BOOL bCanInteract = TRUE;
+    if (D2Common::Units::GetClassIdInline(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(GetPlayerUnit_UI(), STATE_just_portaled)) {
+      bCanInteract = FALSE;
     }
 
-    BOOL bInRange = D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->pTarget);
-    if (bInRange) {
-      bInRange = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804);
-      if (!bInRange) {
-        if (!bCanInteract) {
-          return;
-        }
-
+    if (D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->pTarget) && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+      if (bCanInteract) {
         UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, 2, nObjectGUID, 0);
-        return;
       }
-    }
-
-    pObject = pUnderMouse->pTarget;
-    nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pObject);
-    pObject = pUnderMouse->pTarget;
-    nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pObject);
-    CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, nX, nY, pUnderMouse->pPlayer);
-    if (!bCanInteract) {
       return;
     }
 
-    D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, UNIT_OBJECT, nObjectGUID);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
+    CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, nX, nY, pUnderMouse->pPlayer);
+    if (bCanInteract) {
+      D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, UNIT_OBJECT, nObjectGUID);
+    }
 }
 
 // 1.14d mac: 001222c3
