@@ -229,9 +229,8 @@ typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 
 namespace D2Client::UNIT::CUnit {
 
-// FindUnit as CUNIT_UpdateClientFramesAndAI and CleanupInventory expand it (the Mac calls it there);
-// forced because its halt makes VC8 refuse a plain inline.
-static D2_FORCEINLINE D2UnitStrc * FindUnitInline(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
+// 1.14d mac: 000fc60e
+static D2_INLINE D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
     D2UnitStrc* pCurUnit = ppUnitHashTable[nListIndex];
     while (true) {
       if (!pCurUnit) {
@@ -250,11 +249,6 @@ static D2_FORCEINLINE D2UnitStrc * FindUnitInline(D2UnitStrc * * ppUnitHashTable
 
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
     exit(-1);
-}
-
-// 1.14d mac: 000fc60e
-static D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
-    return FindUnitInline(ppUnitHashTable, nListIndex, eUnitType, nUnitGUID);
 }
 
 // 1.14d mac: 000fc5ec
@@ -2800,7 +2794,7 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
 
       pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
       nItemGUID = D2Common::INVENTORY::Inventory::ITEM_GetGUID(pItem);
-      pHashItem = FindUnitInline(ServerSideUnitHashTables[UNIT_ITEM], nItemGUID & 0x7f, UNIT_ITEM, nItemGUID);
+      pHashItem = FindUnit(ServerSideUnitHashTables[UNIT_ITEM], nItemGUID & 0x7f, UNIT_ITEM, nItemGUID);
       pItem = pNextItem;
       if (pHashItem) {
         if (!bCheckInventory || (bInInventory = CUNIT_IsItemInAnyInventory(pUnit, pHashItem) , !bInInventory)) {
@@ -2907,7 +2901,7 @@ void __stdcall CUNIT_UpdateClientFramesAndAI(D2UnitStrc * * pUnitHashTable) {
         uint32_t nUnitGUID = pCurUnit->nUnitGUID;
         eD2UnitType eCurUnitType = pCurUnit->eUnitType;
         Path::CLIENT_UpdateUnitFrame(pCurUnit);
-        D2UnitStrc* pUnit = CUnit::FindUnitInline(CUnit::ClientSideUnitHashTables[eCurUnitType], nUnitGUID & 0x7f, eCurUnitType, nUnitGUID);
+        D2UnitStrc* pUnit = CUnit::FindUnit(CUnit::ClientSideUnitHashTables[eCurUnitType], nUnitGUID & 0x7f, eCurUnitType, nUnitGUID);
         if (pUnit) {
           if (pUnit->eUnitType == UNIT_MONSTER) {
             Source::ClientEngine::CLIENT_DispatchMonsterAiBehavior(pUnit);

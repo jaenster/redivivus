@@ -392,25 +392,9 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     pCoordList->pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
 }
 
-// Returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668) when the list is missing.
-static D2_FORCEINLINE D2RoomCoordListStrc * DRLGLOGIC_GetRoomCoordListAtInline(D2RoomExStrc * pRoomEx, int nX, int nY) {
-    if (!pRoomEx->pDrlgCoordList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 668);
-      exit(-1);
-    }
-
-    if (pRoomEx->pDrlgCoordList->eFlags & 1) {
-      return pRoomEx->pDrlgCoordList->pCoord;
-    }
-
-    nX -= pRoomEx->sCoords.WorldPosition.x;
-    nY -= pRoomEx->sCoords.WorldPosition.y;
-    return DRLGLOGIC_GetCoordIndexCell(&pRoomEx->pDrlgCoordList->sCoordIndexGrid, nX, nY);
-}
-
 // pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static D2RoomCoordListStrc * __stdcall DRLGLOGIC_GetRoomCoordListAt(D2RoomExStrc * pRoomEx, int nY, int nX) {
+static D2_INLINE D2RoomCoordListStrc * __stdcall DRLGLOGIC_GetRoomCoordListAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
     if (!pRoomEx->pDrlgCoordList) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 668);
       exit(-1);
@@ -420,15 +404,15 @@ static D2RoomCoordListStrc * __stdcall DRLGLOGIC_GetRoomCoordListAt(D2RoomExStrc
       return pRoomEx->pDrlgCoordList->pCoord;
     }
 
-    nY -= pRoomEx->sCoords.WorldPosition.y;
     nX -= pRoomEx->sCoords.WorldPosition.x;
+    nY -= pRoomEx->sCoords.WorldPosition.y;
     return DRLGLOGIC_GetCoordIndexCell(&pRoomEx->pDrlgCoordList->sCoordIndexGrid, nX, nY);
 }
 
 // pRoomEx in EDI, nX in ECX, nY in EAX: returns nIndex of the coord entry at that position (as in DRLGLOGIC_GetRoomCoordListAt), or -1. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static int __stdcall DRLGLOGIC_GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
-    D2RoomCoordListStrc* pCoordEntry = DRLGLOGIC_GetRoomCoordListAtInline(pRoomEx, nX, nY);
+    D2RoomCoordListStrc* pCoordEntry = DRLGLOGIC_GetRoomCoordListAt(pRoomEx, nX, nY);
     if (pCoordEntry) {
       return pCoordEntry->nIndex;
     }
@@ -485,8 +469,8 @@ D2RoomCoordListStrc * __fastcall GetCoordList(D2RoomExStrc * pRoomEx) {
 // Links the DRLG coordinate-list grids of two adjacent rooms at border point (nX,nY). Looks up each room's coord-list grid index at the border point, validates that both grids exist, are different, belong to the same level, and share the same node flag, then calls InitializeDrlgCoordList to merge them. Halts fatally if pSrcRoom has no coord list.
 static void __stdcall DRLGLOGIC_LinkCoordListEntry(D2RoomExStrc * pNeighborRoom, D2RoomExStrc * pSrcRoom, int32_t nX, int32_t nY) {
     if (DrlgRoom::DRLGCOORDS_IsPointInside(&pSrcRoom->sCoords, nX, nY)) {
-      D2RoomCoordListStrc* pSrcCoordEntry = DRLGLOGIC_GetRoomCoordListAtInline(pSrcRoom, nX, nY);
-      D2RoomCoordListStrc* pNeighborCoordEntry = DRLGLOGIC_GetRoomCoordListAtInline(pNeighborRoom, nX, nY);
+      D2RoomCoordListStrc* pSrcCoordEntry = DRLGLOGIC_GetRoomCoordListAt(pSrcRoom, nX, nY);
+      D2RoomCoordListStrc* pNeighborCoordEntry = DRLGLOGIC_GetRoomCoordListAt(pNeighborRoom, nX, nY);
       if (pSrcCoordEntry->nIndex && pNeighborCoordEntry->nIndex) {
         if (pSrcRoom->pLevel->eD2LevelId == pNeighborRoom->pLevel->eD2LevelId && pSrcCoordEntry->nIndex != pNeighborCoordEntry->nIndex && pSrcCoordEntry->bNode == pNeighborCoordEntry->bNode) {
           InitializeDrlgCoordList(pNeighborRoom, pNeighborCoordEntry->nIndex, pSrcCoordEntry->nIndex, pSrcCoordEntry->bNode);

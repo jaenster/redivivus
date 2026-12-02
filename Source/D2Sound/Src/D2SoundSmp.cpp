@@ -649,9 +649,8 @@ void __fastcall SOUNDSMP_CancelStream(D2SoundSmpStrc * ppnParam) {
     exit(-1);
 }
 
-// SOUNDSMP_Stop as D2SOUNDSMP_SoundUpdateThreadProc expands it (the Mac calls it there); forced
-// because its halt makes VC8 refuse a plain inline.
-static D2_FORCEINLINE void SOUNDSMP_StopInline(D2SoundSmpStrc * ppnParam) {
+// 1.14d mac: 002e8ac3
+D2_INLINE void __fastcall SOUNDSMP_Stop(D2SoundSmpStrc * ppnParam) {
     if (ppnParam && ppnParam->pDSBuffer) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
       if (ppnParam->pStreamFile) {
@@ -666,11 +665,6 @@ static D2_FORCEINLINE void SOUNDSMP_StopInline(D2SoundSmpStrc * ppnParam) {
 
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x292);
     exit(-1);
-}
-
-// 1.14d mac: 002e8ac3
-void __fastcall SOUNDSMP_Stop(D2SoundSmpStrc * ppnParam) {
-    SOUNDSMP_StopInline(ppnParam);
 }
 
 // 1.14d mac: 002e9639
@@ -902,7 +896,7 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
           if ((int)dwWaitResult < nFadeStartTick || (int)dwWaitResult > pSoundSmp->nFadeEndTick) {
             SOUNDSMP_SetVolume(pSoundSmp, pSoundSmp->nFadeTargetVolume);
             if (!pSoundSmp->nFadeTargetVolume) {
-              SOUNDSMP_StopInline(pSoundSmp);
+              SOUNDSMP_Stop(pSoundSmp);
             }
 
             pSoundSmp->bFadeActive = 0;
@@ -913,7 +907,7 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
         if (pSoundSmp->pStreamFile) {
           bMusicOn = Storm::Source::SFile::SFileDdaGetPos(pSoundSmp->pStreamFile, &__frame0.nStreamOffsetBytes, &__frame0.nStreamSizeBytes);
           if (!bMusicOn) {
-            SOUNDSMP_StopInline(pSoundSmp);
+            SOUNDSMP_Stop(pSoundSmp);
           }
         } else {
           if (pSoundSmp->bIsPlaying) {

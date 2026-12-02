@@ -632,7 +632,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
 // Hires a new mercenary unit for a player, replacing any existing one. Removes the current hired merc (fires 0x9B revive-cost packet, unassigns ownership, frees the unit), then rolls new merc stats via RollMercStats, assigns ownership and pet slot, applies level stats, and zeros name-record fields in the new merc's monster data. bSkipUnitNodeCreate skips adding the unit to the room node list (used during game-join restore).
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8214
-void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMinion, int16_t nMercLevelOverride, D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate) {
+void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMinion, uint16_t nMercLevelOverride, D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate) {
     D2UnitStrc* pExistingMerc;
     int32_t nAct;
     BOOL BVar1;
@@ -673,7 +673,7 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     PLAYER::PlayerPets::RecastPetAndAssign(pGame, pUnit, pMinion, 7, &sPetData);
     pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
     Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, pUnit->nUnitGUID, pUnit->eUnitType, 0, 0);
-    if (nMercLevelOverride == -1) {
+    if (nMercLevelOverride == 0xffff) {
       D2HirelingTxt* pHirelingTxt;
       pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, sMercHireData.nId & 0xffff, sMercHireData.nLevel);
       if (!pHirelingTxt) {

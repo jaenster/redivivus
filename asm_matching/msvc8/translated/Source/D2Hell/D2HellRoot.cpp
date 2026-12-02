@@ -492,13 +492,8 @@ void __fastcall TSLink_TMESSAGESOURCE_Unlink(StormLinkStrc * pLink) {
     pLink->pNext = 0;
 }
 
-// TSList::Link: the link of pItem, or the terminator for null. FAULT_LookupErrorString expands it inline.
-static inline StormLinkStrc * LINKEDLIST_GetOffsetInline(StormLinkedListStrc * pList, void * pItem) {
+D2_INLINE StormLinkStrc * __fastcall LINKEDLIST_GetOffset(StormLinkedListStrc * pList, int, void * pItem) {
     return pItem ? (StormLinkStrc*)(pList->nLinkOffset + (char*)pItem) : &pList->head;
-}
-
-StormLinkStrc * __fastcall LINKEDLIST_GetOffset(StormLinkedListStrc * pList, int, void * pItem) {
-    return LINKEDLIST_GetOffsetInline(pList, pItem);
 }
 
 void __fastcall LINKEDLIST_SetNodeValue(StormLinkedListStrc * pNode, int, int32_t dwValue) {
@@ -671,7 +666,7 @@ void __fastcall FAULT_RegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
 void __fastcall FAULT_LookupErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen) {
     if (gbFaultHandlerListInitialized) {
       EnterCriticalSection(&gcsErrorHandlerList);
-      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)LINKEDLIST_GetOffsetInline(&gFaultHandlerList, pErrorHandler)->pNext) {
+      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)vc8_thiscall(LINKEDLIST_GetOffset)(&gFaultHandlerList, pErrorHandler)->pNext) {
         if (pErrorHandler->pfnHandler(nErrorCode, szText, nMaxLen)) {
           LeaveCriticalSection(&gcsErrorHandlerList);
           return;

@@ -275,7 +275,7 @@ static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t n
     pfDirection[1] = (float)(nY - ptPlayer.y) * 2.0f;
 }
 
-float __fastcall SOUND_CalculateUnitDistance(int32_t pThis, int, D2UnitStrc * pUnit) {
+D2_INLINE float __fastcall SOUND_CalculateUnitDistance(int32_t pThis, int, D2UnitStrc * pUnit) {
     D2SoundEnvironTxt* pSoundEnvTxt;
     bool bIndoors;
     D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pThis);
@@ -567,9 +567,8 @@ uint32_t __fastcall SOUND_GetCurrentMusic(int32_t nSoundId) {
     return 0;
 }
 
-// SOUND_IsChannelAvailable as SOUND_UpdateAllChannels expands it (the Mac calls it there). Forced:
-// VC8 expands plain inline at the constant-argument sort site but not into the export below.
-static D2_FORCEINLINE BOOL SOUND_IsChannelAvailableInline(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
+// 1.14d mac: 00097070
+D2_INLINE BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
     if (pChanA->nPriorityByte > pChanB->nPriorityByte) {
       return 1;
     }
@@ -598,11 +597,6 @@ static D2_FORCEINLINE BOOL SOUND_IsChannelAvailableInline(D2SoundChannelStrc * p
     }
 
     return (uint32_t)(pChanB < pChanA);
-}
-
-// 1.14d mac: 00097070
-BOOL __fastcall SOUND_IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
-    return SOUND_IsChannelAvailableInline(pChanA, pChanB, bComparePan, bCompareTime);
 }
 
 }} // namespace D2Client::Sound
@@ -728,30 +722,6 @@ static inline BOOL SOUND_IsFadingToSilence(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive && !pChannel->nFadeDir;
 }
 
-// SOUND_CalculateUnitDistance as the channel update inlined it.
-static inline float SOUND_CalculateUnitDistanceInline(int32_t nSoundId, D2UnitStrc * pUnit) {
-    D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(nSoundId);
-    if (pSoundsTxt) {
-      if (pSoundsTxt->Falloff == 4) {
-        return 0.0f;
-      }
-      if (pSoundsTxt->nGroupStartIndex == 0xca) {
-        D2SoundEnvironTxt* pSoundEnvTxt = SoundHdr::GetSoundEnvironLine(SoundHdr::GetSoundEnv());
-        if (pSoundEnvTxt && (char)pSoundEnvTxt->Indoors) {
-          return 0.5f;
-        }
-
-        return 0.0f;
-      }
-    }
-
-    if (D2Common::Units::TestCollisionWithUnit(UNIT::Player::GetPlayerUnit_UI(), pUnit, 2)) {
-      return 0.5f;
-    }
-
-    return 0.0f;
-}
-
 static inline float SOUND_MinFloat(float fA, float fB) {
     return fA < fB ? fA : fB;
 }
@@ -779,7 +749,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
     do {
       bSorted = 1;
       for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
-        if (pNode->pNext && SOUND_IsChannelAvailableInline(pNode->pNext->pChannel, pNode->pChannel, 1, 1)) {
+        if (pNode->pNext && SOUND_IsChannelAvailable(pNode->pNext->pChannel, pNode->pChannel, 1, 1)) {
           D2SoundChannelStrc* pSwap = pNode->pChannel;
           pNode->pChannel = pNode->pNext->pChannel;
           pNode->pNext->pChannel = pSwap;
@@ -860,7 +830,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
             fClosestDist = fDist;
           }
 
-          fOcclusionSum += SOUND_CalculateUnitDistanceInline(pChannel->nSoundId, pUnit);
+          fOcclusionSum += vc8_thiscall(SOUND_CalculateUnitDistance)(pChannel->nSoundId, pUnit);
           ++nUnitCount;
         }
 

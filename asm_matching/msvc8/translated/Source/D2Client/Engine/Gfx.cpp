@@ -817,9 +817,8 @@ void __stdcall DRAW_UNIT_States_HaltTail(int nLine) {
     exit(-1);
 }
 
-// GFX_GetGfxInfoCofData as this file's callers expand it (GFX_AsyncLoadUnitSprites,
-// GFX_GetUnitSpriteOffset, GFX_IsUnitInsideBounds, GFX_IsUnitOnScreen; the Mac calls it there).
-static inline uint8_t * GFX_GetGfxInfoCofDataInline(D2UnitStrc * pUnit, int32_t pAnimMode) {
+// 1.14d mac: 000649f0
+D2_INLINE uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
     D2GfxInfoUnkStrc* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -833,11 +832,6 @@ static inline uint8_t * GFX_GetGfxInfoCofDataInline(D2UnitStrc * pUnit, int32_t 
     }
 
     return nullptr;
-}
-
-// 1.14d mac: 000649f0
-uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
-    return GFX_GetGfxInfoCofDataInline(pUnit, pAnimMode);
 }
 
 // 1.14d mac: 00064a27
@@ -1925,7 +1919,7 @@ static D2GfxInfoUnkStrc * __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlock
       sprintf(szCofName, "sAsyncLoadBlock failed on async:%d unittype:%d unitclass:%d unitmode:%d weaponclass:%d wclass:%d\n", nAsyncBlockId, pUnit->eUnitType, pUnit->nClassId, nAnimMode, __frame0.nTransformGfx, D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&__frame0.nTransformGfx, nAnimMode, 0));
     } else {
       uint8_t nDirection;
-      pCofData = GFX_GetGfxInfoCofDataInline(pUnit, nAnimMode);
+      pCofData = GFX_GetGfxInfoCofData(pUnit, nAnimMode);
       if (pCofData) {
         pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
         if (!pCofIdentity) {
@@ -2426,7 +2420,7 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
       }
     }
 
-    if (!GFX_GetGfxInfoCofDataInline(pUnit, pSeqMode)) {
+    if (!GFX_GetGfxInfoCofData(pUnit, pSeqMode)) {
       return;
     }
 
@@ -2472,7 +2466,7 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
     int nClassId = pUnit->nClassId;
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
-    pData = GFX_GetGfxInfoCofDataInline(pUnit, pSeqMode);
+    pData = GFX_GetGfxInfoCofData(pUnit, pSeqMode);
     if (pData) {
       pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
       if (!pCofHeader) {
@@ -2512,7 +2506,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     int nClassId = pUnit->nClassId;
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
-    uint8_t* pData = GFX_GetGfxInfoCofDataInline(pUnit, pSeqMode);
+    uint8_t* pData = GFX_GetGfxInfoCofData(pUnit, pSeqMode);
     if (!pData) {
       return 0;
     }

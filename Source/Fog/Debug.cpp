@@ -1621,7 +1621,7 @@ static D2FogModuleNodeStrc * __stdcall EnumerateAndLogModules(HANDLE hProcess, u
     return pModuleListHead;
 }
 
-static inline D2FogModuleNodeStrc* FindModuleContainingAddressInline(uintptr_t nAddress, D2FogModuleNodeStrc* pModuleList) {
+D2_INLINE D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
     for (D2FogModuleNodeStrc* pModule = pModuleList; pModule; pModule = pModule->pNext) {
       if (nAddress >= (uintptr_t)pModule->dwBaseAddress && nAddress < (uintptr_t)(pModule->dwBaseAddress + pModule->dwSize)) {
         return pModule;
@@ -1629,10 +1629,6 @@ static inline D2FogModuleNodeStrc* FindModuleContainingAddressInline(uintptr_t n
     }
 
     return nullptr;
-}
-
-D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
-    return FindModuleContainingAddressInline(nAddress, pModuleList);
 }
 
 #if defined(_WIN32)
@@ -1676,7 +1672,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
       for (nByteIdx = 0; nByteIdx < nRowBytes; nByteIdx += 4) {
         int nLen = strlen(szHexLine);
         Storm::Source::SSTR::SStrPrintf(&szHexLine[nLen], sizeof(szHexLine) - nLen, " %02X%02X%02X%02X", pStackPtr[nByteIdx], pStackPtr[nByteIdx + 1], pStackPtr[nByteIdx + 2], pStackPtr[nByteIdx + 3]);
-        if (FindModuleContainingAddressInline(*(uintptr_t*)&pStackPtr[nByteIdx], pModuleListHead)) {
+        if (FindModuleContainingAddress(*(uintptr_t*)&pStackPtr[nByteIdx], pModuleListHead)) {
           bPointsIntoModule = TRUE;
           nByteIdx += 4;
           break;
@@ -1699,7 +1695,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
 
       if (bPointsIntoModule) {
         uintptr_t nValue = *(uintptr_t*)&pStackPtr[nDumpedBytes - 4];
-        D2FogModuleNodeStrc* pValueModule = FindModuleContainingAddressInline(nValue, pModuleListHead);
+        D2FogModuleNodeStrc* pValueModule = FindModuleContainingAddress(nValue, pModuleListHead);
         if (!pValueModule) {
           Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x3a5);
           exit(-1);

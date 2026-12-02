@@ -48,7 +48,8 @@ public:
     virtual void DrawNineSlice(int nSprite, const int* anFrames, int nX, int nY, int nW, int nH, int nMode) = 0;
     virtual void FillRect(int nX, int nY, int nW, int nH, uint32_t nRgb, int nAlpha) = 0;
     virtual void DrawLine(int nX0, int nY0, int nX1, int nY1, uint32_t nRgb, int nAlpha) = 0;
-    virtual void DrawText(int nFont, const char* pszText, size_t nLen, int nX, int nY, int nColour) = 0;
+    // nMode blends the glyphs as DrawSprite does (0: opaque).
+    virtual void DrawText(int nFont, const char* pszText, size_t nLen, int nX, int nY, int nColour, int nMode) = 0;
     virtual void PushScissor(int nX, int nY, int nW, int nH) = 0;
     virtual void PopScissor() = 0;
 };

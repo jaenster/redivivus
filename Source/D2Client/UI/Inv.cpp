@@ -2602,8 +2602,8 @@ static D2UnitStrc * GetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
     return pCarriedItem;
 }
 
-// INV_IsMouseInRect as the item tooltip expands it.
-static inline BOOL INV_IsMouseInRectInline(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
+// 1.14d mac: 000b679b
+static D2_INLINE BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nLeftX && nMouseX <= nLeftX + nWidth && nMouseY >= nBottomY - nHeight && nMouseY <= nBottomY) {
@@ -2611,11 +2611,6 @@ static inline BOOL INV_IsMouseInRectInline(int32_t nLeftX, int32_t nBottomY, int
     }
 
     return 0;
-}
-
-// 1.14d mac: 000b679b
-static BOOL __stdcall INV_IsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
-    return INV_IsMouseInRectInline(nLeftX, nBottomY, nWidth, nHeight);
 }
 
 // 1.14d mac: 000b507a
@@ -2915,18 +2910,13 @@ static BOOL INV_IsMouseOverGoldButton(int32_t nX, int32_t nY) {
     return 0;
 }
 
-// INV_IsMouseOverCloseButton as the inventory and stash click handlers expand it (the Mac calls it there).
-static D2_FORCEINLINE BOOL INV_IsMouseOverCloseButtonInline(int32_t nMouseX, int32_t nMouseY) {
+// 1.14d mac: 000b442d
+D2_INLINE BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nMouseX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
       return 1;
     }
 
     return 0;
-}
-
-// 1.14d mac: 000b442d
-BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
-    return INV_IsMouseOverCloseButtonInline(nMouseX, nMouseY);
 }
 
 // 1.14d mac: 000b5172
@@ -2972,7 +2962,7 @@ void __stdcall INV_HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL nResult = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
     if (!nResult) {
-      if (INV_IsMouseOverCloseButtonInline(nX, nY)) {
+      if (INV_IsMouseOverCloseButton(nX, nY)) {
         ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
         return;
       }
@@ -3527,8 +3517,8 @@ static inline void __stdcall INV_HandleShopAction(DWORD nAction, D2UnitStrc * pT
     Cursor::ITEM_SetItemOnHand(nullptr);
 }
 
-// INV_EnterShopMode as the shop-mode switches expand it (the Mac calls it there).
-static inline int INV_EnterShopModeInline() {
+// 1.14d mac: 000b60ae
+D2_INLINE int __stdcall INV_EnterShopMode() {
     gaNpcShopButtons[0].nDrawCallback = 0;
     gaNpcShopButtons[1].nDrawCallback = 0;
     gaNpcShopButtons[2].nDrawCallback = 0;
@@ -3540,8 +3530,8 @@ static inline int INV_EnterShopModeInline() {
     return 1;
 }
 
-// INV_CanReturnToShop as INV_HandleShopReturnAction expands it (the Mac calls it there).
-static inline BOOL INV_CanReturnToShopInline() {
+// 1.14d mac: 000b6afc
+D2_INLINE BOOL __stdcall INV_CanReturnToShop() {
     if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3) {
       D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
       pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
@@ -3560,18 +3550,13 @@ static inline BOOL INV_CanReturnToShopInline() {
     }
 }
 
-// 1.14d mac: 000b60ae
-int __stdcall INV_EnterShopMode() {
-    return INV_EnterShopModeInline();
-}
-
 // 1.14d mac: 000b6676
 void __stdcall INV_ReturnToShopFromRepair() {
     if (g_nCurrentInventoryPage != 5) {
       return;
     }
 
-    INV_EnterShopModeInline();
+    INV_EnterShopMode();
 }
 
 // 1.14d mac: 000b6693
@@ -3604,7 +3589,7 @@ void __stdcall INV_SelectDefaultNpcButton() {
       }
     }
 
-    INV_EnterShopModeInline();
+    INV_EnterShopMode();
 }
 
 // 1.14d mac: 000b6744
@@ -3619,7 +3604,7 @@ void __stdcall INV_ExitIdentifyMode() {
       exit(-1);
     }
 
-    INV_EnterShopModeInline();
+    INV_EnterShopMode();
 }
 
 // Makes the button Repair All.
@@ -3992,11 +3977,6 @@ int Unreferenced_00488890() {
     return 1;
 }
 
-// 1.14d mac: 000b6afc
-BOOL __stdcall INV_CanReturnToShop() {
-    return INV_CanReturnToShopInline();
-}
-
 // 1.14d mac: 000b6b5a
 void __stdcall INV_HandleShopEscapeKey(D2UIMouseMsgStrc * pMsg) {
     if (!(g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 3 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 9)) {
@@ -4259,11 +4239,11 @@ void __stdcall INV_HandleShopRightClick(D2UIMouseMsgStrc * pMsg) {
 void __stdcall INV_HandleShopReturnAction() {
     int nItemType;
     int32_t nInteractedUnitGuid;
-    if (!INV_CanReturnToShopInline()) {
+    if (!INV_CanReturnToShop()) {
       return;
     }
 
-    INV_EnterShopModeInline();
+    INV_EnterShopMode();
     nItemType = gnInvShopButton;
     if (gnInvShopButton >= 0 && gnInvShopButton < gaNpcShopButtonTable[0] && gaNpcShopButtons[gnInvShopButton].wStringId != 0x276f) {
       INV_UpdateNpcButtonHighlightState(gnInvShopButton2);
@@ -4314,7 +4294,7 @@ BOOL __stdcall INV_HandleInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom) {
-      if (INV_IsMouseOverCloseButtonInline(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
+      if (INV_IsMouseOverCloseButton(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -4520,6 +4500,11 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
       }
 
       gShopTradeUIState = 0;
+      gbInventoryDragInProgress = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     } else {
       nBodyLoc = INV_IsMouseOverCancelTradeBtn(nMouseY, nMouseX);
       if (nBodyLoc) {
@@ -4530,7 +4515,10 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
 
         gbInvTradeCancelClicked = 0;
         gShopTradeUIState = 0;
-        goto consume_message;
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
       }
 
       nBodyLoc = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
@@ -4563,10 +4551,10 @@ void __stdcall INV_HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
       } else {
         goto consume_and_reset_trade;
       }
+
+      gbInventoryDragInProgress = 0;
     }
 
-    gbInventoryDragInProgress = 0;
-    consume_message:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -4991,18 +4979,13 @@ void __stdcall CloseStash() {
     gpInvStashImage2 = 0;
 }
 
-// INV_IsMouseOverTransmuteBtn as INV_HandleCubeLeftClick expands it (the Mac calls it there).
-static inline BOOL INV_IsMouseOverTransmuteBtnInline(int32_t nX, int32_t nY) {
+// 1.14d mac: 000b0660
+static D2_INLINE BOOL __stdcall INV_IsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
     if (nX > gnPanelOffsetX + 0x113 && nX < gnPanelOffsetX + 0x13b && nY > gnPanelOffsetY - 100 + ScreenSizeY && nY < gnPanelOffsetY - 0x3c + ScreenSizeY) {
       return 1;
     }
 
     return 0;
-}
-
-// 1.14d mac: 000b0660
-static BOOL __stdcall INV_IsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
-    return INV_IsMouseOverTransmuteBtnInline(nX, nY);
 }
 
 // 1.14d mac: 000b06b2
@@ -5096,7 +5079,7 @@ void __stdcall INV_HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         }
       }
     }
-    if (INV_IsMouseOverTransmuteBtnInline(uMouseX, uMouseY)) {
+    if (INV_IsMouseOverTransmuteBtn(uMouseX, uMouseY)) {
       if (gbInvCubePageOpen) {
         gbInvCubePageOpen = 0;
         CloseCube();
@@ -7510,17 +7493,17 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
     BOOL bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
     if (!bBeltHover) {
       if (ui::GetUIFlag(UI_MERCINV)) {
-        if (INV_IsMouseInRectInline(gnPanelOffsetX + 0x110, ScreenSizeY + gnPanelOffsetY - 0x3f, 0x20, 0x20)) {
+        if (INV_IsMouseInRect(gnPanelOffsetX + 0x110, ScreenSizeY + gnPanelOffsetY - 0x3f, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), gnPanelOffsetX + 0x11f, gnPanelOffsetY + ScreenSizeY - 0x62, 0, 1);
         }
       }
 
       if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_ANVIL) || ui::GetUIFlag(UI_CUBE)) {
-        if (INV_IsMouseInRectInline(ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, 0x20, 0x20)) {
+        if (INV_IsMouseInRect(ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - gnPanelOffsetX - 0x11f, ScreenSizeY + (gnPanelOffsetY - 0x63), 0, 1);
         }
 
-        if (INV_IsMouseInRectInline(ui::ScreenSizeX - gnPanelOffsetX - 0xed, gnPanelOffsetY + ScreenSizeY - 0x45, 0x14, 0x12) && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
+        if (INV_IsMouseInRect(ui::ScreenSizeX - gnPanelOffsetX - 0xed, gnPanelOffsetY + ScreenSizeY - 0x45, 0x14, 0x12) && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
           uint16_t wStringId = 0x101d;
           switch (g_nCurrentInventoryPage) {
             case 1:
@@ -9544,7 +9527,7 @@ void __stdcall INPUT_StashLeftClick(D2UIMouseMsgStrc * pMsg) {
     gnInvMouseX = nX;
     gnInvMouseY = nY;
     uint32_t bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
-    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && INV_IsMouseOverCloseButtonInline(nX, nY)) {
+    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && INV_IsMouseOverCloseButton(nX, nY)) {
       gbInvPanelButtonPressed = 1;
     } else {
       bInRange = INV_IsMouseOverStashCloseBtn(nX, nY);

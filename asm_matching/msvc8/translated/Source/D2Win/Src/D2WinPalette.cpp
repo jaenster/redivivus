@@ -118,14 +118,9 @@ void __fastcall D2WINPALETTE_SetPaletteIndex(int32_t bEnableGammaShift) {
     D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
 }
 
-// The palette lookup D2WINPAL_LoadPaletteFiles expands inline; the export below calls it.
-static inline uint8_t D2GFX_GetColorFromCurrentPalleteInline(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
-    return D2CMP::Draw::D2GFX_FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, nRed, nGreen, nBlue);
-}
-
 // 1.14d mac: 0004c3f8
-uint8_t __stdcall D2GFX_GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
-    return D2GFX_GetColorFromCurrentPalleteInline(nRed, nGreen, nBlue);
+D2_INLINE uint8_t __stdcall D2GFX_GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+    return D2CMP::Draw::D2GFX_FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, nRed, nGreen, nBlue);
 }
 
 void __stdcall Unreferenced_004fb1b0() {
@@ -175,8 +170,8 @@ BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
       int nScaledGreen = 170 * pEntry->peGreen / 100;
       int nGreen = D2_MIN(255, nScaledGreen);
       int nBlue = D2_MIN(255, 170 * pEntry->peBlue / 100);
-      gPaletteMenuInGame[i] = D2GFX_GetColorFromCurrentPalleteInline(nRed, nGreen, nBlue);
-      gPaletteDataMenuInGame[i] = D2GFX_GetColorFromCurrentPalleteInline(pEntry->peRed, 0, 0);
+      gPaletteMenuInGame[i] = D2GFX_GetColorFromCurrentPallete(nRed, nGreen, nBlue);
+      gPaletteDataMenuInGame[i] = D2GFX_GetColorFromCurrentPallete(pEntry->peRed, 0, 0);
       ++pEntry;
     }
 

@@ -109,18 +109,13 @@ static inline uint32_t BitLength(uint32_t nValue) {
 #endif
 }
 
-// InitializePoolSystem 00409dd0 expands this body in place.
-static inline int32_t ComputeSizeClassIndexInline(int32_t nSize) {
+static D2_INLINE int32_t ComputeSizeClassIndex(int32_t nSize) {
     if (nSize <= 0x10) {
       return 0;
     }
 
     uint32_t nBits = nSize < 3 ? 1 : BitLength(nSize - 1);
     return nBits - 4;
-}
-
-static int32_t ComputeSizeClassIndex(int32_t nSize) {
-    return ComputeSizeClassIndexInline(nSize);
 }
 
 // The slot size of pool nPoolIndex (EAX): 16 bytes for pool 0, then 1 << (index + 4). Nothing in 1.14d calls it.
@@ -742,7 +737,7 @@ int InitializePoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int3
       pNewManager->szName[sizeof(pNewManager->szName) - 1] = '\0';
     }
 
-    int nValue = ComputeSizeClassIndexInline(nMaxBlockSize);
+    int nValue = ComputeSizeClassIndex(nMaxBlockSize);
     const int nPoolCount = nValue + 1;
     if (nPoolCount > (int)_countof(pNewManager->pPools)) {
       Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x866);

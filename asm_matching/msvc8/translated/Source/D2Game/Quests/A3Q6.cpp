@@ -423,7 +423,7 @@ void __fastcall Q23_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     short int nMsgIdx = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     ::SGAMEDATA* pUnitPlayerData = pQuestArgs->pGame;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pUnitPlayerData, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pUnitPlayerData, pQuestArgs->pPlayer);
     /* GetQuestState(Guardian=0x16, Step0x11=0x0b): is quest finalized? */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Step0x11);
     /* GetQuestState(Guardian=0x16, Completed=0): if !Step0x11 && Completed -> bail
                           */ if (!_bQuestState) {
@@ -536,7 +536,7 @@ void __fastcall Q23_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 002341d1
 BOOL __fastcall Q23_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(Guardian=0x16, JustCompleted=0x0d): only propagate from a
-                         player who just completed */ D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+                         player who just completed */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;
@@ -612,15 +612,15 @@ void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA3Q6Strc* pQuestSpecificDataSaved = pQuestSpecificData;
     if (bIsNotIntroduction) {
       if (pQuestArgs->pPlayer) {
-        _bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed);
+        _bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed);
         if (!_bQuestState) {
           QUEST_StubEmpty(pQuestData, pQuestArgs, 0x3e);
-          _bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11);
+          _bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11);
           if (!_bQuestState) {
             pQuestData->pQuestSpecificData.pA3Q6->nPlayerCount++;
           }
 
-          Q23_SetGuardianQuestComplete(pQuestArgs->pGame, pQuestArgs->pPlayer, GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer));
+          Q23_SetGuardianQuestComplete(pQuestArgs->pGame, pQuestArgs->pPlayer, GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer));
         }
       }
 

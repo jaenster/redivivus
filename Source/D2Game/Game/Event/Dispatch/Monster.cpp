@@ -145,39 +145,27 @@ void __fastcall AI_ClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2Unit
 
 // Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
 // 1.14d mac: 001db9ff
-void __fastcall MONSTEREVENT_DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
-    bool bIsModeZeroDeath;
+D2_INLINE void __fastcall MONSTEREVENT_DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
     if (eTimerType > UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN) {
-      return;
-    }
-    if (false) {
-      BOOL eState;
-      skip_if_frozen:
-      eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-      if (!(!eState || (eState = UNIT::SUnit::CheckForModeZeroDeath(pUnit) , eState != 0))) {
-        return;
-      }
-
-      run_timer_callback:
-      if (Monster::pTimerMethods.fpFunctionExByType[eTimerType]) {
-        (*Monster::pTimerMethods.fpFunctionExByType[eTimerType])(pGame, pUnit, nArg1, nArg2);
-      }
       return;
     }
 
     switch (eTimerType) {
       case UNITEVENTCALLBACK_STATREGEN:
-
       case UNITEVENTCALLBACK_TRAP:
-
       case UNITEVENTCALLBACK_ACTIVESTATE:
-
       case UNITEVENTCALLBACK_PERIODICSKILLS:
-
       case UNITEVENTCALLBACK_REMOVESTATE:
-        goto run_timer_callback;
+        break;
       default:
-        goto skip_if_frozen;
+        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze) && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+          return;
+        }
+        break;
+    }
+
+    if (pTimerMethods.fpFunctionExByType[eTimerType]) {
+      pTimerMethods.fpFunctionExByType[eTimerType](pGame, pUnit, nArg1, nArg2);
     }
 }
 
@@ -223,37 +211,37 @@ void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * p
     if (pMonStatsTxt->SplEndGeneric) {
       if (nBaseId == MonsterUnitCarrionBird1) {
         if (eAnimMode == eD2MonsterAnimMode_ns::Skill1) {
-          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
           return;
         }
       } else if (nBaseId == MonsterUnitDweller) {
         if (eAnimMode == eD2MonsterAnimMode_ns::Sequence) {
-          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
           return;
         }
       } else if (nBaseId == MonsterUnitDesertWing) {
         if (eAnimMode == eD2MonsterAnimMode_ns::Skill3 || eAnimMode == eD2MonsterAnimMode_ns::Skill4) {
-          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
           return;
         }
       } else if (nBaseId == 230 || nBaseId == 231) {
         // monstats lines 230 and 231 (firebeast, iceglobe) have no enumerator
-        MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+        MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
         return;
       } else if (nBaseId == MonsterUnitGloam1) {
         if (eAnimMode == eD2MonsterAnimMode_ns::Walk) {
-          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
           return;
         }
       } else if (nBaseId == MonsterUnitTrappedSoul1) {
-        MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+        MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
         return;
       }
     }
 
     if (UnknownModeValueArray[eAnimMode]) {
       D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
-      MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+      MONSTEREVENT_DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
       return;
     }
 

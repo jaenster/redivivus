@@ -148,7 +148,9 @@ void __stdcall DRLGOUTROOM_PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
     Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, nXIter, 0x38b, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
 }
 
-static inline int32_t DRLGOUTROOM_GetGridDivisionSizeInline(D2DrlgLevelStrc * pLevel) {
+// Returns the base preset ID for Act 5 outer wall tiles. Returns 5 for the Bloody Foothills (level 0x75) or 4 for other Act 5 levels. Called by PlaceAct1245OutdoorBorders. Trivial getter.
+// 1.14d mac: 0015c55c
+D2_INLINE int32_t __fastcall DRLGOUTROOM_GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
     return pLevel->eD2LevelId == LEVEL_FrozenTundra ? 5 : 4;
 }
 
@@ -161,18 +163,12 @@ static inline void DRLGOUTROOM_MarkFrigidHighlandsExitInline(D2DrlgLevelStrc * p
     DrlgGrid::AlterGridFlag(pGrid, nX, nY, 0x400, 0);
 }
 
-// Returns the base preset ID for Act 5 outer wall tiles. Returns 5 for the Bloody Foothills (level 0x75) or 4 for other Act 5 levels. Called by PlaceAct1245OutdoorBorders. Trivial getter.
-// 1.14d mac: 0015c55c
-int32_t __fastcall DRLGOUTROOM_GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
-    return DRLGOUTROOM_GetGridDivisionSizeInline(pLevel);
-}
-
 // Lays down road presets along the DrlgVertex path chain for Act5 outdoor levels.
 void __stdcall DRLGOUTROOM_PlaceAct5RoadPath(D2DrlgLevelStrc * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgVertexStrc* pVertex = pWildData->pVertices;
     D2DrlgVertexStrc* pNext = pVertex->pNext;
-    int nBasePresetId = DRLGOUTROOM_GetGridDivisionSizeInline(pLevel);
+    int nBasePresetId = DRLGOUTROOM_GetGridDivisionSize(pLevel);
     do {
       int nDx;
       int nDy;

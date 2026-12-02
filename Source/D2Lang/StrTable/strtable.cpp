@@ -35,10 +35,8 @@ namespace D2Lang::StrTable::strtable {
 
 uint16_t * __fastcall STRTABLE_GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex);
 
-// GetLocaleString (00524a30) as the game inlines it: STRTABLE_LoadAbbreviationSymbols 00525770.
-// Indices from 20000 come from the expansion table, from 10000 the patch table, the rest (and any
-// index those tables lack) from the base table, which must be loaded. It halts, so force-inline.
-D2_FORCEINLINE uint16_t * GetLocaleStringInline(uint16_t nStringIndex) {
+// 1.14d mac: 002b914c
+D2_INLINE uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
     uint16_t* pResult;
     if (nStringIndex >= 20000) {
       if (!gpStringTableExpansion) {
@@ -577,33 +575,6 @@ uint32_t __stdcall STRTABLE_HashString(char * szText, uint32_t nBucketCount) {
     return nHash % nBucketCount;
 }
 
-// 1.14d mac: 002b914c
-uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
-    uint16_t* pResult;
-    if (nStringIndex >= 20000) {
-      if (!gpStringTableExpansion) {
-        nStringIndex = 0x2b46;
-      } else {
-        pResult = STRTABLE_GetStringByIndex(gpStringTableExpansion, gpStringIndexExpansion, nStringIndex - 20000);
-        if (pResult) {
-          return pResult;
-        }
-      }
-    }
-    if (gpStringTablePatchD2 && nStringIndex >= 10000) {
-      pResult = STRTABLE_GetStringByIndex(gpStringTablePatchD2, gpStringIndexPatchD2, nStringIndex - 10000);
-      if (pResult) {
-        return pResult;
-      }
-    }
-    if (!gpStringTableBase) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
-      exit(-1);
-    }
-
-    return STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, nStringIndex);
-}
-
 // @sourcefile .\StrTable\strtable.cpp
 // 1.14d mac: 002b9227
 uint16_t * __fastcall STRTABLE_GetTranslatedString(uint8_t * pbKey) {
@@ -1064,25 +1035,25 @@ void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nVal
 
 static void STRTABLE_LoadAbbreviationSymbols() {
     char szAbbrevBuf[8];
-    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d0), 5);
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d0), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevKilSymbol = 'K';
     } else {
       gcAbbrevKilSymbol = szAbbrevBuf[0];
     }
-    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d1), 5);
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d1), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevMilSymbol = 'M';
     } else {
       gcAbbrevMilSymbol = szAbbrevBuf[0];
     }
-    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d2), 5);
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d2), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevBilSymbol = 'B';
     } else {
       gcAbbrevBilSymbol = szAbbrevBuf[0];
     }
-    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d3), 5);
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleString(0x14d3), 5);
     if (strlen(szAbbrevBuf) > 1) {
       gcAbbrevTrilSymbol = 'T';
     } else {

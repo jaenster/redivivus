@@ -479,7 +479,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA5Q3Strc* pQuestDataEx = pQuestData->pQuestSpecificData.pA5Q3;
     uint16_t nNpcId = (uint16_t)pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     if (nNpcId == MonsterUnitMalah) {
       if (nMessageIndex == 0x4e94) {
         pQuestDataEx->bMalachaiTalked = 1;
@@ -632,7 +632,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 // to every party member via Q33_SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
 // 1.14d mac: 0023f54c
 BOOL __fastcall Q33_PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;
@@ -990,7 +990,7 @@ void __fastcall Q33_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
       pA5Q3Data->nIceItemCount = 1;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame)) {
       pA5Q3Data->nAnyaState = 2;
       pA5Q3Data->nAnyaStateExtra = 1;

@@ -414,31 +414,9 @@ void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
     }
 }
 
-// AllocateRoomEx (00670d70) as the original expands it in DRLGMAZE_AllocRoomExAndPickPreset (00670de0)
-// and DRLGMAZE_CanPlaceRoomInDirection (00672340). Forced: DRLGMAZE_GenerateSewerLevel (00672810) expands
-// all seven of its placements, and plain inline runs out of VC8's expansion budget there.
-static D2_FORCEINLINE D2RoomExStrc * AllocateRoomExInline(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
-    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pSourceRoom->pLevel, 2);
-    D2LvlMazeTxt* pMaze = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pRoomEx->sCoords.WorldSize.x = pMaze->SizeX;
-    pRoomEx->sCoords.WorldSize.y = pMaze->SizeY;
-    if (!DRLGMAZE_PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pRoomEx)) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
-      return nullptr;
-    }
-
-    DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pSourceRoom, pRoomEx, eNeighborDir);
-    if (bPickPresets) {
-      DRLGMAZE_PickRoomPresets(pRoomEx);
-    }
-
-    DrlgRoom::AddRoomExToLevel(pSourceRoom->pLevel, pRoomEx);
-    return pRoomEx;
-}
-
 // Allocates a new maze room, sets its size from LvlMaze.txt, attempts to replace the source room at the given direction, and picks presets if successful. EDI is callee-saved, not a parameter: pushed at 00670d79 and overwritten at 00670d84 before any read (1.14d asm).
 // 1.14d mac: 001535f2
-static D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
+static D2_INLINE D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
     D2RoomExStrc* pDrlgRoomExAllocated = DrlgRoom::DRLGROOMEX_AllocRoomEx(pSourceRoom->pLevel, 2);
     DRLGMAZE_SetRoomSizeFromMazeTxtInline(pDrlgRoomExAllocated);
     int bReplaced = DRLGMAZE_PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pDrlgRoomExAllocated);
@@ -458,7 +436,7 @@ static D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlg
 
 // 1.14d mac: 0015337a
 static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
-    D2RoomExStrc* pNewRoom = AllocateRoomExInline(pSourceRoom, eDir, FALSE);
+    D2RoomExStrc* pNewRoom = AllocateRoomEx(pSourceRoom, eDir, FALSE);
     if (!pNewRoom) {
       return nullptr;
     }
@@ -474,21 +452,6 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc *
     return pNewRoom;
 }
 
-// DRLGMAZE_AllocRoomAndPickPreset (00670e70) as its callers expand it; the original never calls 00670e70.
-// The direction is the last parameter: RollArcaneTypePath (006719f0) evaluates it before it loads the room.
-static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_AllocRoomAndPickPresetInline(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
-    D2RoomExStrc* pNewRoom = AllocateRoomExInline(pSourceRoom, eDirection, bPickPresets);
-    if (pNewRoom) {
-      if (bPickPresets) {
-        DRLGMAZE_PickRoomPreset(pSourceRoom, 1);
-      }
-
-      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-    }
-
-    return pNewRoom;
-}
-
 // DRLGMAZE_AllocRoomAndPickPreset - Maze.cpp
 // Allocates a new RoomEx adjacent to the given room in the specified
 // direction by calling AllocateRoomEx. If allocation succeeds:
@@ -500,7 +463,7 @@ static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_AllocRoomAndPickPresetInline(D2Roo
 // No call, jump or stored address reaches 00670e70 in 1.14d (byte scan for
 // the absolute and rel32 forms); only its sibling 00670de0 is called.
 // 1.14d mac: 001535ba
-static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomAndPickPreset(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
+static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomAndPickPreset(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
     D2RoomExStrc* pNewRoom = AllocateRoomEx(pSourceRoom, eDirection, bPickPresets);
     if (pNewRoom) {
       if (bPickPresets) {
@@ -553,28 +516,28 @@ static void __stdcall DRLGMAZE_BuildRoomGrid(int32_t nGridSize, D2DrlgLevelStrc 
     if (nCount1 > 0) {
       int i = nCount1;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 1);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 1);
       } while (--i);
     }
     int nCount0 = nGridSize - 1;
     if (nCount0 > 0) {
       int i = nCount0;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 0);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 0);
       } while (--i);
     }
     int nCount3 = nGridSize - 1;
     if (nCount3 > 0) {
       int i = nCount3;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 3);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 3);
       } while (--i);
     }
     int nCount2 = nGridSize - 2;
     if (nCount2 > 0) {
       int i = nCount2;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 2);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
       } while (--i);
     }
 
@@ -728,10 +691,10 @@ void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t 
     D2RoomExStrc* pStartRoom = pLevel->pRoomExFirst;
     D2DrlgPresetRoomStrc* pPreset;
     if (bIsCatacombsLevel1) {
-      DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 1);
-      DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 2);
-      DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 3);
-      DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 0);
+      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 1);
+      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 2);
+      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 3);
+      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 0);
       pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
       pPreset->nLevelPrest = 0x122;
       pPreset->nPickedFile = -1;
@@ -740,8 +703,8 @@ void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t 
     }
 
     if (D2_SeedRoll(&pLevel->sSeed) & 1) {
-      DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 0);
-      DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 2);
+      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 0);
+      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 2);
       pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
       pPreset->nLevelPrest = 0x120;
       pPreset->nPickedFile = -1;
@@ -749,8 +712,8 @@ void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t 
       return;
     }
 
-    DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 1);
-    DRLGMAZE_AllocRoomAndPickPresetInline(pStartRoom, TRUE, 3);
+    DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 1);
+    DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 3);
     pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
     pPreset->nLevelPrest = 0x121;
     pPreset->nPickedFile = -1;
@@ -771,7 +734,7 @@ void __stdcall GenerateWolrdstoneAndTombs(D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pRoomExStrc = pLevel->pRoomExFirst;
     uint32_t nRollValue = D2_SeedRoll(&pLevel->sSeed) & 3;
     for (int nLoopCount = 0; nLoopCount < 3; nLoopCount++) {
-      DRLGMAZE_AllocRoomAndPickPresetInline(pRoomExStrc, TRUE, nRollValue);
+      DRLGMAZE_AllocRoomAndPickPreset(pRoomExStrc, TRUE, nRollValue);
       nRollValue = (int)(nRollValue + 1) % 4;
     }
 
@@ -802,35 +765,35 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
     memset(pRooms, 0, sizeof(pRooms));
 
     for (int i = 0; i < 4; ++i) {
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pFirstRoomEx, TRUE, i % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pFirstRoomEx, TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, (i + 3) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 3) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, (i + 1) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 1) % 4);
       ++n;
-      DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, i % 4);
+      DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 2], TRUE, (i + 1) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 2], TRUE, (i + 1) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, (i + 2) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, (i + 2) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
       ++n;
-      DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, (i + 3) % 4);
+      DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 3) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 2], TRUE, (i + 2) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 2], TRUE, (i + 2) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPresetInline(pRooms[n - 1], TRUE, (i + 2) % 4);
+      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
       ++n;
     }
 
@@ -856,7 +819,7 @@ static BOOL DRLGMAZE_CanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirect
       }
     }
 
-    D2RoomExStrc* pTestRoom = AllocateRoomExInline(pRoomEx, eDirection, FALSE);
+    D2RoomExStrc* pTestRoom = AllocateRoomEx(pRoomEx, eDirection, FALSE);
     if (pTestRoom) {
       DRLGMAZE_PickRoomPreset(pTestRoom, 1);
     }
@@ -1602,15 +1565,15 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
     switch (pDrlgLevelStrc->eD2LevelId) {
       case 0x2f: {
         D2RoomExStrc* pRoomEx = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 1);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 1);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 1);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 1);
         DRLGMAZE_AllocRoomExAndPickPreset(pRoomEx, DIRECTION_SOUTHEAST, 0x14d, 0, 1);
 
         pRoomEx = DRLGMAZE_FindRightMostRoom(pDrlgLevelStrc);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 2);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPresetInline(pRoomEx, TRUE, 2);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
+        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
         pRoomEx = DRLGMAZE_AllocRoomExAndPickPreset(pRoomEx, eDir, 0x150, 0, 1);
-        D2RoomExStrc* pLastRoomEx = AllocateRoomExInline(pRoomEx, eDir, FALSE);
+        D2RoomExStrc* pLastRoomEx = AllocateRoomEx(pRoomEx, eDir, FALSE);
         if (pLastRoomEx) {
           DRLGMAZE_PickRoomPreset(pLastRoomEx, 1);
         }
@@ -2525,7 +2488,7 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
     DRLGMAZE_AllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHWEST, 0x354, -1, 1);
     pParentRoom = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
     D2RoomExStrc* pBridgeRoom1 = DRLGMAZE_AllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHEAST, 0x357, -1, 1);
-    D2RoomExStrc* pBridgeRoom2 = AllocateRoomExInline(pBridgeRoom1, DIRECTION_NORTHEAST, FALSE);
+    D2RoomExStrc* pBridgeRoom2 = AllocateRoomEx(pBridgeRoom1, DIRECTION_NORTHEAST, FALSE);
     if (pBridgeRoom2) {
       D2DrlgPresetRoomStrc* pPreset = pBridgeRoom2->pRoomExData.pRoomExDataPreset;
       pPreset->nFlags |= 2;
@@ -2533,7 +2496,7 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pPreset->nPickedFile = -1;
     }
 
-    D2RoomExStrc* pBridgeRoom3 = AllocateRoomExInline(pBridgeRoom2, DIRECTION_NORTHEAST, FALSE);
+    D2RoomExStrc* pBridgeRoom3 = AllocateRoomEx(pBridgeRoom2, DIRECTION_NORTHEAST, FALSE);
     if (pBridgeRoom3) {
       D2DrlgPresetRoomStrc* pPreset = pBridgeRoom3->pRoomExData.pRoomExDataPreset;
       pPreset->nFlags |= 2;

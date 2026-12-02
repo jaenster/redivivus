@@ -45,107 +45,6 @@ static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, ui
     *pHeight = pItemsTxt->bInvHeight;
 }
 
-// ITEM_EditItemData_eItemFlag as the game inlines it: ITEM_SetSocketCount 0062be00.
-static inline void ITEM_EditItemData_eItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
-      return;
-    }
-
-    D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-    if (!pItemData) {
-      return;
-    }
-    if (bSet) {
-      pItemData->dwItemFlags |= eItemFlag;
-      return;
-    }
-
-    pItemData->dwItemFlags &= ~eItemFlag;
-}
-
-// GetItemQuality (00627e70) as the game inlines it: ITEM_RollSocketCount 0062bcb0.
-static D2_FORCEINLINE eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eQuality;
-    }
-
-    return QUALITY_NORMAL;
-}
-
-// ITEM_GetItemsTxt_bHasInv as the game inlines it: ITEMS_CountContainerItems 0062a900, GetItemColor 0062c100.
-static inline int32_t ITEM_GetItemsTxt_bHasInvInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
-      return 0;
-    }
-
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pUnit));
-    if (pItemsTxt) {
-      return pItemsTxt->bHasInv;
-    }
-
-    return 0;
-}
-
-// ITEMS_ValidateItemQualityCode (0062a250) as the game inlines it: GetItemColor 0062c100.
-static inline char ITEMS_ValidateItemQualityCodeInline(int32_t nCode, uint32_t nQuality) {
-    if (nCode <= 0 || nCode >= 9 || (int32_t)nQuality < 0 || (int32_t)nQuality >= 0x15) {
-      return '\0';
-    }
-
-    uint8_t nPacked = nQuality & 0x1f;
-    nPacked += nCode << 5;
-    return (char)nPacked;
-}
-// GetMagicSuffix as the game inlines it: GetItemColor 0062c100.
-static D2_FORCEINLINE uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
-    }
-
-    return 0;
-}
-
-static D2_FORCEINLINE uint16_t GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
-    }
-
-    return 0;
-}
-
-static inline uint16_t GetAutoMagicInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wAutoMagic;
-    }
-
-    return 0;
-}
-
-// ITEMS_WriteClampedValueToBitBuffer (0062af50) as the game inlines it at the call sites with a constant width.
-static D2_FORCEINLINE void ITEMS_WriteClampedValueToBitBufferInline(int32_t nBits, uint32_t nValue, D2BitBufferStrc * pBitBuffer) {
-    if (nBits != 32) {
-      nValue = min(max(nValue, 0), (1 << D2_SHIFT_COUNT(nBits)) - 1); // steer-ok: windef.h min/max macros
-    }
-
-    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nValue, nBits);
-}
-
-static inline eD2BodyLoc GetBodyLocationInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eBodyLoc;
-    }
-
-    return BODYLOC_NONE;
-}
-
-static inline eInventoryPage ITEM_GetContainingInventoryPageInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->ePage;
-    }
-
-    return INVPAGE_None;
-}
-
 static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
@@ -159,66 +58,6 @@ static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc 
 static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemFlag eItemFlag) {
     if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
       return pItem->pUnitData.pUnitDataItem->dwItemFlags & eItemFlag;
-    }
-
-    return 0;
-}
-
-static D2_FORCEINLINE char * ITEM_GetItemData_szPlayerNameInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->szPlayerName;
-    }
-
-    return nullptr;
-}
-
-static D2_FORCEINLINE uint8_t ITEM_GetItemData_nEarLevelInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->nEarLevel;
-    }
-
-    return 1;
-}
-
-// The item-data getters SerializeComplexItem (0062fff0) expands: ITEM_GetItemData_wItemVersion
-// (0062a670) with its three halts, ITEM_GetItemData_nItemLevel (006281e0) and
-// ITEM_GetItemData_bVariant (006283f0). The writer halts, so VC8 refuses a plain inline there;
-// these and the getters above that it expands are forced.
-static D2_FORCEINLINE uint16_t ITEM_GetItemData_wItemVersionInline(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
-      exit(-1);
-    }
-
-    if (pUnit->eUnitType != UNIT_ITEM) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
-      exit(-1);
-    }
-
-    if (!pUnit->pUnitData.pUnitDataItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
-      exit(-1);
-    }
-
-    return pUnit->pUnitData.pUnitDataItem->wItemVersion;
-}
-
-static D2_FORCEINLINE int32_t ITEM_GetItemData_nItemLevelInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-      if (pItemData->nItemLevel < 1) {
-        pItemData->nItemLevel = 1;
-      }
-
-      return pItemData->nItemLevel;
-    }
-
-    return 1;
-}
-
-static D2_FORCEINLINE uint8_t ITEM_GetItemData_bVariantInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->bVariant;
     }
 
     return 0;
@@ -256,62 +95,9 @@ static inline uint32_t BITMANIP_ReadInline(D2BitBufferStrc * pBitBuffer, int32_t
     return Fog::BitBuffer::ReadUnsigned(pBitBuffer, nBits);
 }
 
-// The item-data setters as ITEM_DeserializeFromBitBuffer (0062cbe0) expands them.
-static inline void SetBodyLocInline(D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->eBodyLoc = eBodyLoc;
-    }
-}
-
-static inline void ITEM_SetItemData_ePageInline(D2UnitStrc * pUnit, eInventoryPage ePage) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->ePage = ePage;
-    }
-}
-
-static inline void ITEM_SetItemData_nItemLevelInline(D2UnitStrc * pUnit, int32_t nLevel) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      if (nLevel < 1) {
-        nLevel = 1;
-      }
-
-      pUnit->pUnitData.pUnitDataItem->nItemLevel = nLevel;
-    }
-}
-
-static inline void SetItemQualityInline(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->eQuality = eItemQuality;
-    }
-}
-
-static inline void ITEM_SetItemData_bVariantInline(D2UnitStrc * pUnit, BYTE bVariant) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->bVariant = bVariant;
-    }
-}
-
-static inline void SetAutoMagicInline(D2UnitStrc * pUnit, int16_t wAutoMagic) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->wAutoMagic = wAutoMagic;
-    }
-}
-
 static inline void SetMagixPrefixInline(D2UnitStrc * pUnit, int32_t wMagicPrefix, int32_t nIndex) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
-    }
-}
-
-static inline void SetMagicSuffixInline(D2UnitStrc * pUnit, int32_t wMagicSuffix, int32_t nIndex) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex] = wMagicSuffix;
-    }
-}
-
-static inline void ITEM_SetItemData_nEarLevelInline(D2UnitStrc * pUnit, uint8_t nEarLevel) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->nEarLevel = nEarLevel;
     }
 }
 

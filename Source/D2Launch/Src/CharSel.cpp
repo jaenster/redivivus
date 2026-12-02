@@ -1662,8 +1662,8 @@ int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszComm
     return 1;
 }
 
-// CHARSEL_ParseRealmCharList expands both entry builders inline.
-static inline void CHARSEL_AddCreateNewEntryInline() {
+// 1.14d mac: 002c0bdd
+D2_INLINE void __stdcall CHARSEL_AddCreateNewEntry() {
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x1419);
     uint16_t wCommandStrId = 0x141b;
     if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
@@ -1675,21 +1675,12 @@ static inline void CHARSEL_AddCreateNewEntryInline() {
     CHARSEL_CreateCharEntry(pwszTitle, pwszCommandString, 1, '\f');
 }
 
-static inline void CHARSEL_AddRetrievingEntryInline() {
+D2_INLINE void __stdcall CHARSEL_AddRetrievingEntry() {
     uint16_t wszEmptyCommand[2];
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b3b);
     wszEmptyCommand[0] = 0;
     gnCharSelLoadingEntryIndex = TotalCurrentChars;
     CHARSEL_CreateCharEntry(pwszTitle, wszEmptyCommand, 2, '\x12');
-}
-
-// 1.14d mac: 002c0bdd
-void __stdcall CHARSEL_AddCreateNewEntry() {
-    CHARSEL_AddCreateNewEntryInline();
-}
-
-void __stdcall CHARSEL_AddRetrievingEntry() {
-    CHARSEL_AddRetrievingEntryInline();
 }
 
 // @sourcefile .\Src\CharSel.cpp
@@ -1853,7 +1844,7 @@ void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int
     char* pCursor = szText + 9;
     uint32_t nCharCount = *(uint16_t*)(szText + 7);
     if (!Fog::D2CheckExpansionGame()) {
-      CHARSEL_AddCreateNewEntryInline();
+      CHARSEL_AddCreateNewEntry();
     }
 
     uint32_t nEntryCount = *(uint16_t*)(szText + 3);
@@ -1891,7 +1882,7 @@ void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int
     }
 
     if (*(uint16_t*)(szText + 3) > *(uint16_t*)(szText + 7)) {
-      CHARSEL_AddRetrievingEntryInline();
+      CHARSEL_AddRetrievingEntry();
     }
 
     CHARSEL_UpdateSelectedCharDisplay();

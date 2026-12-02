@@ -3546,7 +3546,7 @@ void __stdcall CHATDLG_DestroyAllForms() {
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
 }
 
-BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
+D2_INLINE BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
     if (!pfnCallback) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);
@@ -3744,22 +3744,11 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     return 1;
 }
 
-static inline BOOL CHATDLG_SetDestroyCallbackInline(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
-    if (!pfnCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
-      exit(-1);
-    }
-
-    CHATDLG_DestroyAllForms();
-    gpfnChatDlgCallback = pfnCallback;
-    return 1;
-}
-
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
 // 1.14d mac: 002d20b0
 BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
     OOGUtilities::gpChatFormList = 0x2;
-    CHATDLG_SetDestroyCallbackInline(0, OOGUtilities::OOG_DisableControlCallback);
+    CHATDLG_SetDestroyCallback(0, OOGUtilities::OOG_DisableControlCallback);
     OOGUtilities::D2IniData_multiplayer->nJOINID = nJoinId;
     strcpy(OOGUtilities::D2IniData_multiplayer->szGAMENAME, szGameName);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGamePassword, szPassword);

@@ -133,12 +133,11 @@ void __fastcall AddRosterPet(int32_t nRosterGUID, int32_t nOwnerGUID, int32_t nS
 void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t nSkillID, int32_t nRosterType, D2RosterMercArg * pMercArg) {
     D2MercInitArgStrc sMercInit;
     D2RosterPetStrc* pRosterPet;
-    pRosterPet = RosterPets::pRosterPet;
     if (nSkillID == 7) {
       ROSTERPETS_RemoveRosterPetsBySkillID(nRosterGUID);
-      pRosterPet = RosterPets::pRosterPet;
     }
 
+    pRosterPet = RosterPets::pRosterPet;
     for (; pRosterPet && pRosterPet->nRosterGUID != nRosterGUID; pRosterPet = pRosterPet->pNext) {}
 
     AddRosterPet(nRosterGUID, nOwnerGUID, nSkillID, nRosterType);
@@ -518,7 +517,8 @@ int32_t __fastcall GetRosterClass(int32_t nRosterGUID) {
     return pRosterPet->nRosterClass;
 }
 
-static inline DWORD GetRosterOwnerGUIDInline(DWORD nRosterGUID) {
+// 1.14d mac: 000769f0
+D2_INLINE DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID) {
     for (D2RosterPetStrc* pRosterPet = RosterPets::pRosterPet; pRosterPet; pRosterPet = pRosterPet->pNext) {
       if (pRosterPet->nRosterGUID == nRosterGUID) {
         return pRosterPet->nOwnerGUID;
@@ -526,11 +526,6 @@ static inline DWORD GetRosterOwnerGUIDInline(DWORD nRosterGUID) {
     }
 
     return -1;
-}
-
-// 1.14d mac: 000769f0
-DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID) {
-    return GetRosterOwnerGUIDInline(nRosterGUID);
 }
 
 // 1.14d mac: 00076a1a D2Client::GAME::RosterPets::GetSkillId
@@ -553,7 +548,7 @@ int32_t __fastcall GetSkillId(int32_t nRosterGUID) {
 
 // Returns 1 if pUnit is hostile to the local player, 0 if friendly. If pUnit is a known roster pet, resolves to the pet's owner GUID first. Then queries the player-list hostility flag (bit 8) between the resolved GUID and the local player's GUID via GetFlag. Halts if the local player unit is missing.
 uint32_t __fastcall ROSTER_IsUnitHostileToPlayer(D2UnitStrc * pUnit) {
-    const int nOwnerGUID = GetRosterOwnerGUIDInline(!pUnit ? -1 : pUnit->nUnitGUID);
+    const int nOwnerGUID = GetRosterOwnerGUID(!pUnit ? -1 : pUnit->nUnitGUID);
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     const int nPlayerGUID = pPlayer ? pPlayer->nUnitGUID : -1;
     if (nPlayerGUID == -1) {

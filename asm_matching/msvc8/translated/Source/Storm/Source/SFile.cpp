@@ -2628,14 +2628,8 @@ void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418430(D2ArchiveStrc * pArchive
     pArchive->pNext = 0;
 }
 
-// TSLink's constructor: a new link belongs to no list.
-static inline void StormLink_Construct(StormLinkStrc* pLink) {
-    pLink->pPrevLink = 0;
-    pLink->pNext = 0;
-}
-
 StormLinkedListStrc * __fastcall Unreferenced_00418470(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;
@@ -2735,7 +2729,7 @@ void __fastcall TSList_UnlinkNode_004185f0(StormLinkedListStrc * pThis, int, Sto
 }
 
 StormLinkedListStrc * __fastcall TSList_Construct_00418640(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;
@@ -2761,7 +2755,7 @@ void __fastcall TSList_UnlinkNode_00418660(StormLinkedListStrc * pThis, int, Sto
 }
 
 StormLinkedListStrc * __fastcall TSList_Construct_004186b0(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;
@@ -2803,7 +2797,7 @@ void __fastcall TSList_UnlinkNode_00418710(StormLinkedListStrc * pThis, int, Sto
 }
 
 StormLinkStrc * __fastcall TSLink_Construct_00418760(StormLinkStrc * pLink) {
-    StormLink_Construct(pLink);
+    TSLink_Construct(pLink);
     return pLink;
 }
 
@@ -3218,7 +3212,7 @@ void __fastcall SFILE_CloseStream1(StormLinkedListStrc * pListHead) {
 }
 
 StormLinkedListStrc * __fastcall TSList_Construct_00418ca0(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;
@@ -3274,7 +3268,7 @@ void __fastcall SFILE_CloseStream4(StormLinkedListStrc * pListHead) {
 }
 
 StormLinkedListStrc * __fastcall Unreferenced_00418d80(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;

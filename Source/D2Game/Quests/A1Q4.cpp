@@ -171,7 +171,7 @@ void __fastcall Q04_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
     const uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
 
     if (nNpcClassId == 0x94) {
       if (nMessageIndex == 0x61) {
@@ -283,7 +283,7 @@ void __fastcall Q04_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nTargetClassId = pQuestArgs->pTarget->nClassId;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
     if (nTargetClassId == 0x92) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x92, 9);
@@ -518,7 +518,7 @@ static void __stdcall Q04_SpawnDeckardCainNpc(::SGAMEDATA * pGame, D2RoomStrc * 
 // is advanced past the point a latecomer could legitimately complete it.
 // 1.14d mac: 0021d18c
 BOOL __fastcall Q04_MarkCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed);
     if (bQuestState) {
       return 0;
@@ -868,7 +868,7 @@ void __fastcall Q04_AutoCompleteForActIPlayer(::SGAMEDATA * pGame, D2UnitStrc * 
 BOOL __fastcall Q04_CompleteOnEnterTristram(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc* pRoom;
     eD2LevelId eLevelId;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed);
     if (BVar2 != 1) {
       uint16_t nPartyId;
@@ -1027,7 +1027,7 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pOperation->pAttacker);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pOperation->pAttacker);
     _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
     if (!_bQuestState && (_bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed) , !_bQuestState)) {
       D2UnitStrc* pUnit;
@@ -1390,7 +1390,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateInifussTree(D2ObjectOperateFnArg * pOperation
 
     D2BitBufferStrc* pBitBuffer;
     if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.eObjectMode != eD2ObjectAnimMode_ns::Neutral
-        || D2Common::QuestRecord::GetQuestState(pBitBuffer = GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheSearchForCain, QUESTSTATE_Completed) == 1
+        || D2Common::QuestRecord::GetQuestState(pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheSearchForCain, QUESTSTATE_Completed) == 1
         || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) == 1) {
       return 0;
     }
@@ -1537,21 +1537,21 @@ BOOL __fastcall Q04_SetSecretCowLevelDiscovered(::SGAMEDATA * pGame, D2UnitStrc 
 // 1.14d mac: 0021c0dc
 void __fastcall Q04_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (pQuestArgs->pPlayer) {
-      if (D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10)) {
+      if (D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10)) {
         return;
       }
 
       BOOL bCompleted;
       if (pQuestArgs->pGame->bExpansion) {
-        bCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_EveOfDestruction, QUESTSTATE_Completed);
+        bCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_EveOfDestruction, QUESTSTATE_Completed);
       } else {
-        bCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Completed);
+        bCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Completed);
       }
       if (!bCompleted) {
         return;
       }
 
-      D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10);
+      D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10);
     }
 
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q04_SetSecretCowLevelDiscovered);
@@ -1702,10 +1702,10 @@ BOOL __fastcall CUBE_SpecialOutput_CowPortal(::SGAMEDATA * pGame, D2UnitStrc * p
     if (!bCowLevelAlreadyUsed) {
       BOOL BVar1;
       /* GetQuestState(Step0x10): cow level already discovered (stored in A1Q4 record)
-                         -> refuse */ BVar1 = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10);
+                         -> refuse */ BVar1 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10);
       if (!BVar1) {
         if (!pGame->bExpansion) {
-          BVar1 = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Completed);
+          BVar1 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Completed);
           if (!BVar1) {
             if (!pGame->bExpansion) {
               goto refuse;
@@ -1715,7 +1715,7 @@ BOOL __fastcall CUBE_SpecialOutput_CowPortal(::SGAMEDATA * pGame, D2UnitStrc * p
           }
         } else {
           check_expansion_finished:
-          BVar1 = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pPlayer), QUEST_EveOfDestruction, QUESTSTATE_Completed);
+          BVar1 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pPlayer), QUEST_EveOfDestruction, QUESTSTATE_Completed);
           if (!BVar1) {
             goto refuse;
           }
@@ -2138,7 +2138,7 @@ void __fastcall Q04_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       }
 
       QUESTGUID_RemovePlayerFromList(&pA1Q4Sub->sQuestGUID1, nPlayerGUID);
-      pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+      pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
       if (bQuestState == 1) {
         return;
@@ -2164,7 +2164,7 @@ void __fastcall Q04_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
         }
       }
     } else if (nGossipIndex == 0x28) {
-      pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+      pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
       if (bQuestState != 1) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);

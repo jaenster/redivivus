@@ -2262,8 +2262,7 @@ void __stdcall CELCMP_DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDr
     }
 }
 
-// The validity test 0x601840 expands in place; the export at 0x601810 is its out-of-line copy.
-static inline uint32_t CELCMP_ValidateGfxDataIndexInRangeInline(D2GfxDataStrc * pGfxData) {
+D2_INLINE uint32_t __stdcall CELCMP_ValidateGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
     DC6* pDC6 = pGfxData->pDC6;
     if (!pDC6) {
       return 0;
@@ -2284,17 +2283,13 @@ static inline uint32_t CELCMP_ValidateGfxDataIndexInRangeInline(D2GfxDataStrc * 
     return 1;
 }
 
-uint32_t __stdcall CELCMP_ValidateGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
-    return CELCMP_ValidateGfxDataIndexInRangeInline(pGfxData);
-}
-
 DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
     if (!pGfxData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x566);
       exit(-1);
     }
 
-    if (!CELCMP_ValidateGfxDataIndexInRangeInline(pGfxData)) {
+    if (!CELCMP_ValidateGfxDataIndexInRange(pGfxData)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x567);
       exit(-1);
     }

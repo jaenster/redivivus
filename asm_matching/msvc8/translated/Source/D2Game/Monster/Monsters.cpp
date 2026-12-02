@@ -653,8 +653,8 @@ uint32_t __fastcall CheckMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType) 
     return (uint32_t)((pUnit->pUnitData.pUnitDataMonster->eMonsterType & eMonsterType) != 0);
 }
 
-// MONSTER_SetMonsterDataFlags as SERVER_SpawnMonster expands it.
-static inline void MONSTER_SetMonsterDataFlagsInline(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
+// 1.14d mac: 001e3436
+D2_INLINE void __fastcall MONSTER_SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
     if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
       return;
     }
@@ -681,11 +681,6 @@ static inline void MONSTER_SetBossNoInline(D2UnitStrc * pUnit, int16_t nBossNo) 
     if (pMonsterData) {
       pMonsterData->nBossNo = nBossNo;
     }
-}
-
-// 1.14d mac: 001e3436
-void __fastcall MONSTER_SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
-    MONSTER_SetMonsterDataFlagsInline(pUnit, nFlagMask, nFlagValue);
 }
 
 // 2022.01.09 - dzik
@@ -3498,7 +3493,7 @@ D2UnitStrc * __fastcall SERVER_SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
       D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       uint8_t* pUModList = pMonsterData ? pMonsterData->MonUModList : nullptr;
       if (pUModList) {
-        MONSTER_SetMonsterDataFlagsInline(pUnit, MONTYPE_CHAMPION, bIsChampion);
+        MONSTER_SetMonsterDataFlags(pUnit, MONTYPE_CHAMPION, bIsChampion);
         BOOL bAuraEnchanted = FALSE;
         for (int nSlot = 0; nSlot < (int)_countof(pMonsterData->MonUModList); nSlot++) {
           pUModList[nSlot] = mods[nSlot];
@@ -3515,7 +3510,7 @@ D2UnitStrc * __fastcall SERVER_SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
           Umod::AuraEnchanted(pUnit, 0x1e, 1);
         }
         if (bIsSuperUnique) {
-          MONSTER_SetMonsterDataFlagsInline(pUnit, MONTYPE_SUPERUNIQUE, 1);
+          MONSTER_SetMonsterDataFlags(pUnit, MONTYPE_SUPERUNIQUE, 1);
           MONSTER_SetBossNoInline(pUnit, nSuperUniqueId);
           switch (nSuperUniqueId) {
             case SUPERUNIQUE_THE_COUNTESS:

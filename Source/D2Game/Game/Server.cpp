@@ -1402,24 +1402,8 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
     }
 }
 
-// Unlock as the game-server functions in this file expand it (the Mac build calls it there).
-static D2_FORCEINLINE void UnlockInline(::SGAMEDATA * pGame) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
-      exit(-1);
-    } else {
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
-      return;
-    }
-}
-
 // 1.14d mac: 001abdda
-void __fastcall Unlock(::SGAMEDATA * pGame) {
+D2_INLINE void __fastcall Unlock(::SGAMEDATA * pGame) {
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
       exit(-1);
@@ -1636,7 +1620,7 @@ void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction,
 
 // 1.14d mac: 001abf5f
 void __stdcall LeaveCriticalSectionLastGameServer() {
-    UnlockInline(gpQServerLockedGame);
+    Unlock(gpQServerLockedGame);
 }
 
 void __stdcall GAME_SetFrameRate(int32_t nFrameRate) {
@@ -1947,7 +1931,7 @@ void __stdcall RequestHostedGames(int32_t nClientId) {
           nClientsCount = pGame->nClientsCount; // steer-ok: read under the game lock, before LeaveCriticalSection
           wServerToken = pGame->nServerToken;
           Storm::Source::SSTR::SStrCopy(szGameNameCopy, pGame->szGameName, 0x7fffffff);
-          UnlockInline(pGame);
+          Unlock(pGame);
           ServerCmd::SERVERCMD_SendBufferToClient(nClientId, wServerToken, (uint16_t)nClientsCount, szGameNameCopy);
         }
       }
@@ -1994,7 +1978,7 @@ void __stdcall QSERVER_ShutdownAllGames() {
           pClient = pNextClient;
         }
 
-        UnlockInline(pGame);
+        Unlock(pGame);
         QSERVER_DestroyGameByToken(nToken);
       }
 
@@ -2017,7 +2001,7 @@ int32_t __stdcall QSERVER_CountExpansionGames() {
           if (pSVar1->bExpansion) {
             nCount++;
           }
-          UnlockInline(pSVar1);
+          Unlock(pSVar1);
         }
       }
 
@@ -2040,7 +2024,7 @@ void __stdcall QSERVER_GetGameListByPlayerCount(short * pHistogramOut, int32_t n
         pGame = QSERVER_FindAndLockGame(nToken);
         if (pGame) {
           nClientsCount = pGame->nClientsCount;
-          UnlockInline(pGame);
+          Unlock(pGame);
           if (nClientsCount > nMaxPlayers) {
             nClientsCount = nMaxPlayers;
           }
@@ -2065,7 +2049,7 @@ void __stdcall QSERVER_GetGameListByAge(short * pHistogramOut, int32_t nMaxMinut
         pGame = QSERVER_FindAndLockGame(nToken);
         if (pGame) {
           nAgeMinutes = pGame->dwGameFrame / 25;
-          UnlockInline(pGame);
+          Unlock(pGame);
           nAgeMinutes /= 300;
           if (nAgeMinutes >= nMaxMinutes) {
             nAgeMinutes = nMaxMinutes - 1;
@@ -2095,7 +2079,7 @@ uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
     } else {
       uint32_t nClientsCount;
       nClientsCount = pGame->nClientsCount;
-      UnlockInline(pGame);
+      Unlock(pGame);
       return nClientsCount;
     }
 }
@@ -2160,7 +2144,7 @@ BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStr
     eD2ArenaFlags eArenaFlags = Arena::ARENA_GetFlags(pGame);
     pStats->eArenaFlags = eArenaFlags;
     pStats->pMemoryPool = pGame->pMemoryPool;
-    UnlockInline(pGame);
+    Unlock(pGame);
     return 1;
 }
 
@@ -2179,7 +2163,7 @@ int32_t __stdcall QSERVER_FillServerTokenArray(uint16_t * pOutArray, int32_t nMa
         if (pGame) {
           pOutArray[nCount] = pGame->nServerToken;
           nCount++;
-          UnlockInline(pGame);
+          Unlock(pGame);
         }
       }
 
@@ -2203,7 +2187,7 @@ int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId) {
     int32_t nUnitCount = 0;
     if (pGame) {
       nUnitCount = GetUnitCount(pGame->pUnitList[0]);
-      UnlockInline(pGame);
+      Unlock(pGame);
     }
 
     return nUnitCount;
@@ -2249,7 +2233,7 @@ int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServer
         nBucketIdx++;
       } while (nBucketIdx < 0x80);
 
-      UnlockInline(pGame);
+      Unlock(pGame);
     }
 
     return nExported;
@@ -2300,7 +2284,7 @@ static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af *
       nBucketIdx++;
     } while (nBucketIdx < 0x80);
 
-    UnlockInline(pGame);
+    Unlock(pGame);
     BOOL bBadCodePtr;
     /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nUnitId]);
     if (bBadCodePtr) {
@@ -2348,7 +2332,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
       }
     }
 
-    UnlockInline(pGame);
+    Unlock(pGame);
     return nFound;
 }
 
@@ -2384,7 +2368,7 @@ void __stdcall QSERVER_CountObjectsAndPlayersAllGames(int32_t * pBucketCountdown
             nBucketCountdown--;
           } while (nBucketCountdown);
 
-          UnlockInline(pGame);
+          Unlock(pGame);
           (*pStatsCursor)++;
         }
       }
@@ -2439,7 +2423,7 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
             }
         }
 
-        UnlockInline(pGame);
+        Unlock(pGame);
       }
 
       pTokenCursor++;
@@ -2471,7 +2455,7 @@ void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessa
       }
 
       PLAYER::PlayerMsg::CHAT_BroadcastMessageToAllClients(pGame, (uint32_t*)pMessageBuffer, 1);
-      UnlockInline(pGame);
+      Unlock(pGame);
       return;
     }
 }
@@ -2527,10 +2511,10 @@ uint32_t __fastcall QSERVER_FindGameTokenByName(char * szGameName) {
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(pFoundGame->szGameName, szGameName, 0x7fffffff);
           if (!nCmpResult) {
-            UnlockInline(pFoundGame);
+            Unlock(pFoundGame);
             return nToken;
           }
-          UnlockInline(pFoundGame);
+          Unlock(pFoundGame);
         }
       }
 
@@ -2557,7 +2541,7 @@ uint32_t __stdcall QSERVER_GetFirstActiveGameSeed() {
     }
 
     uint32_t nSeed = gpQServerLockedGame->pInitSeed.nSeedLow;
-    UnlockInline(gpQServerLockedGame);
+    Unlock(gpQServerLockedGame);
     return nSeed;
 }
 
@@ -2574,10 +2558,10 @@ BOOL __fastcall GAME_CheckIfGameNameExistsSafely(char * szGameName) {
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(szGameName, pFoundGame->szGameName, 0x10);
           if (!nCmpResult) {
-            UnlockInline(pFoundGame);
+            Unlock(pFoundGame);
             return 0;
           }
-          UnlockInline(pFoundGame);
+          Unlock(pFoundGame);
         }
       }
 
@@ -2753,7 +2737,7 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
           }
 
           ServerGameLoop(pGame);
-          UnlockInline(pGame);
+          Unlock(pGame);
         }
       }
     }
@@ -2862,7 +2846,7 @@ void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile
         if (bIsInGame) {
           Clients::CleanUpClient(pGame, nClientId, 1);
         }
-        UnlockInline(pGame);
+        Unlock(pGame);
       }
     }
 
@@ -3026,7 +3010,7 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
           nClientId = Clients::GetClientNo(pClient);
         }
       }
-      UnlockInline(pGame);
+      Unlock(pGame);
       if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
         /* DWORD dwMilliseconds for Sleep */ Sleep(100);
       }

@@ -81,10 +81,10 @@ namespace Bnclient::_net_sid { constexpr auto d2lua_ov_365 = &NET_SID_CLIENT_Sen
 namespace Bnclient::_net_sid { constexpr auto d2lua_ov_366 = &NET_SID_CLIENT_VerifyServerProof; }
 namespace Bnclient::_net_sid { constexpr auto d2lua_ov_367 = &NET_SID_CLIENT_GetSIDFlag2; }
 namespace Bnclient::_net_sid { constexpr auto d2lua_ov_368 = &NET_SID_ClearSrpPassword; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_369 = &NET_SID_CLIENT_ExtractCDKeyNibble; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_370 = &NET_SID_CLIENT_SetCDKeyNibble; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_371 = &Unreferenced_00522570; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_372 = &NET_SID_CLIENT_SetCDKeyBit; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_369 = &NET_SID_CLIENT_SetCDKeyNibble; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_370 = &NET_SID_CLIENT_ExtractCDKeyNibble; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_371 = &NET_SID_CLIENT_SetCDKeyBit; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_372 = &Unreferenced_00522570; }
 namespace Bnclient::_net_sid { constexpr auto d2lua_ov_373 = &NET_SID_CLIENT_BigNumMultiplyAccumulate; }
 namespace Bnclient::_net_sid { constexpr auto d2lua_ov_374 = &NET_SID_CLIENT_ExpandCdKeyToBase5; }
 namespace Bnclient::_net_sid { constexpr auto d2lua_ov_375 = &NET_SID_CLIENT_PermuteBitsLFSR; }
@@ -171,10 +171,10 @@ D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x58_AuthAccountUpgradePro
 D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_VerifyServerProof", ::Bnclient::_net_sid::d2lua_ov_366, "np");
 D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetSIDFlag2", ::Bnclient::_net_sid::d2lua_ov_367, "n");
 D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_ClearSrpPassword", ::Bnclient::_net_sid::d2lua_ov_368, "v");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_369, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_370, "vpnn");
-D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_371, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_372, "vpnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_369, "vpnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_370, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_371, "vpnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_372, "npn");
 D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_BigNumMultiplyAccumulate", ::Bnclient::_net_sid::d2lua_ov_373, "nnnppn");
 D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExpandCdKeyToBase5", ::Bnclient::_net_sid::d2lua_ov_374, "vpp");
 D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_PermuteBitsLFSR", ::Bnclient::_net_sid::d2lua_ov_375, "vp");
@@ -262,10 +262,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(366, "Bnclient._net_sid.NET_SID_CLIENT_VerifyServerProof", ::Bnclient::_net_sid::d2lua_ov_366, 4, "np", "void"),
     D2LUA_OV(367, "Bnclient._net_sid.NET_SID_CLIENT_GetSIDFlag2", ::Bnclient::_net_sid::d2lua_ov_367, 4, "n", ""),
     D2LUA_OV(368, "Bnclient._net_sid.NET_SID_ClearSrpPassword", ::Bnclient::_net_sid::d2lua_ov_368, 4, "v", ""),
-    D2LUA_OV(369, "Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_369, 4, "npn", "uint32_t"),
-    D2LUA_OV(370, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_370, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(371, "Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_371, 4, "npn", "uint32_t"),
-    D2LUA_OV(372, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_372, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(369, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_369, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(370, "Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_370, 4, "npn", "uint32_t"),
+    D2LUA_OV(371, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_371, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(372, "Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_372, 4, "npn", "uint32_t"),
     D2LUA_OV(373, "Bnclient._net_sid.NET_SID_CLIENT_BigNumMultiplyAccumulate", ::Bnclient::_net_sid::d2lua_ov_373, 4, "nnnppn", "uint32_t|uint32_t"),
     D2LUA_OV(374, "Bnclient._net_sid.NET_SID_CLIENT_ExpandCdKeyToBase5", ::Bnclient::_net_sid::d2lua_ov_374, 4, "vpp", "char|uint8_t"),
     D2LUA_OV(375, "Bnclient._net_sid.NET_SID_CLIENT_PermuteBitsLFSR", ::Bnclient::_net_sid::d2lua_ov_375, 4, "vp", "uint32_t"),

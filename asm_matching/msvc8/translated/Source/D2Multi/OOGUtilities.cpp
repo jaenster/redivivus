@@ -234,9 +234,8 @@ int __fastcall Unreferenced_00442a70(uint32_t * pFlags, int nValue) {
     return uVar1;
 }
 
-// The string after szText in a NUL-separated list. OOGUTIL_RequestGameListFromServer expands it;
-// the export below is the out-of-line copy. It halts, so it is forced inline.
-static D2_FORCEINLINE char * OOGUTIL_GetStringEndInline(char * szText) {
+// 1.14d mac: 002d7894
+D2_INLINE char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
     if (!szText) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
       exit(-1);
@@ -246,11 +245,6 @@ static D2_FORCEINLINE char * OOGUTIL_GetStringEndInline(char * szText) {
       ++szText;
     }
     return szText + 1;
-}
-
-// 1.14d mac: 002d7894
-char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
-    return OOGUTIL_GetStringEndInline(szText);
 }
 
 // 1.14d mac: 002d78d7
@@ -1500,15 +1494,15 @@ void __stdcall OOGUTIL_RequestGameListFromServer() {
         if (gpOOGGameListTextBox) {
           D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpOOGGameListTextBox, pQueryResult);
         }
-        pQueryResult = OOGUTIL_GetStringEndInline(pQueryResult);
-        pQueryResult = OOGUTIL_GetStringEndInline(pQueryResult);
+        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
+        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
         if (OOGUTIL_CheckCharacterLevel((uint8_t*)pQueryResult)) {
           --nGameListDifficultyFilter;
         } else {
           strcpy(gbLanGameListEntryNamePadding2[i].szDescription, pQueryResult + 1);
           ++i;
         }
-        pQueryResult = OOGUTIL_GetStringEndInline(pQueryResult);
+        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
       }
     }
 

@@ -939,10 +939,8 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
     }
 }
 
-// Draws all wall tiles in DRLG with alpha blending. Iterates wall tile linked list, applies alpha fading effects, checks viewport clipping, calls D2GFX_DrawTransWallTile for blended tiles.
-// WALL2_DrawWallTilesWithAlpha as dWallPass expands it (the Mac calls it there); forced because its
-// halts make VC8 refuse a plain inline.
-static D2_FORCEINLINE void WALL2_DrawWallTilesWithAlphaInline(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
+// 1.14d mac: 00062b96
+D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
     uint8_t byMaskedIntensity;
     int32_t nPosX;
     D2GfxLightStrc sLight;
@@ -1052,11 +1050,6 @@ static D2_FORCEINLINE void WALL2_DrawWallTilesWithAlphaInline(D2Wall2CellStrc * 
     exit(-1);
 }
 
-// 1.14d mac: 00062b96
-void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
-    WALL2_DrawWallTilesWithAlphaInline(pWall2Cell, eRenderPass, pCameraView);
-}
-
 // Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DRAW_CoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DRAW_WORLD_Unit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
 void __fastcall dWallPass(D2GameViewStrc * pGameView) {
     uint8_t byIntensity;
@@ -1074,7 +1067,7 @@ void __fastcall dWallPass(D2GameViewStrc * pGameView) {
     do {
       nGridCount--;
       if (pWall2Entry->pWallList) {
-        WALL2_DrawWallTilesWithAlphaInline(pWall2Entry, 0, pGameView);
+        WALL2_DrawWallTilesWithAlpha(pWall2Entry, 0, pGameView);
       }
 
       for (pUnitNode = pWall2Entry->pUnitBelowList; pUnitNode; pUnitNode = pUnitNode->pNext) {

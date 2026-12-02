@@ -204,8 +204,12 @@ static void KillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)Send0x7aSummonLog, &sPetArgs);
 }
 
-static D2PetListStrc * __stdcall GetPetListFromId(D2UnitDataPlayerPetsStrc * pPet, int32_t nMinionId) {
-    return GetPetListFromIdInline(pPet, nMinionId);
+static D2_INLINE D2PetListStrc * __stdcall GetPetListFromId(D2UnitDataPlayerPetsStrc * pPet, int32_t nMinionId) {
+    if (nMinionId >= 0 && nMinionId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+      return pPet->pPetList + nMinionId;
+    }
+
+    return nullptr;
 }
 
 // Iterates a player's pet list performing free or kill operations on each entry. If nParam1==0 calls KillHandlerPet (kill path); otherwise locates the pet monster, broadcasts a 0x7A summon-log packet, removes it from the DRLG room, and either frees the server unit (nParam2==0) or executes a Death lifecycle transition and sends a 0x9B merc-revive-cost packet to the client. Decrements nPets2/nMax and frees the D2PetStrc node from the game memory pool on removal.
@@ -1050,7 +1054,7 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     PETS_RemoveDeadPets(pUnit, pPets, pGame);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x583);
     for (int nPetType = 1; nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; nPetType++) {
-      D2PetListStrc* pPetList = GetPetListFromIdInline(pPets, nPetType);
+      D2PetListStrc* pPetList = GetPetListFromId(pPets, nPetType);
       if (pPetList) {
         D2PetTypeTxt* pPetTypeTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType];
         if (pPetTypeTxt && pPetTypeTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {

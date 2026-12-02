@@ -171,8 +171,8 @@ void __stdcall InitializeWaypoints() {
     D2Client::Waypoint::bNeedAllocation = false;
 }
 
-// WAYPOINT_SendClosePacket as the callers in this file expand it (the Mac calls it there).
-static inline void WAYPOINT_SendClosePacketInline() {
+// 1.14d mac: 000fbd68
+D2_INLINE void __stdcall WAYPOINT_SendClosePacket() {
     if (D2Client::Waypoint::bNeedAllocation) {
       return;
     }
@@ -192,14 +192,9 @@ static inline void WAYPOINT_SendClosePacketInline() {
     D2Client::Waypoint::bNeedAllocation = true;
 }
 
-// 1.14d mac: 000fbd68
-void __stdcall WAYPOINT_SendClosePacket() {
-    WAYPOINT_SendClosePacketInline();
-}
-
 // 1.14d mac: 000fb34a
 void __stdcall WAYPOINT_Shutdown() {
-    WAYPOINT_SendClosePacketInline();
+    WAYPOINT_SendClosePacket();
     if (D2Client::Waypoint::pWaypoint) {
       D2Common::Waypoints::Free(nullptr, D2Client::Waypoint::pWaypoint);
     }
@@ -363,7 +358,7 @@ void __stdcall DRAW_UI_Waypoint() {
     DRAW_UI_WaypointGFXLoad();
     if (UNIT::Player::IsPlayerDead()) {
       ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
-      WAYPOINT_SendClosePacketInline();
+      WAYPOINT_SendClosePacket();
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
@@ -499,7 +494,7 @@ void __stdcall INPUT_WaypointTravel(D2UIMouseMsgStrc * pMsg) {
     if (!((pMsg->uMsg != 0x102 || pMsg->nWParam != 9) && (pMsg->uMsg != 0x104 || pMsg->nWParam != 0x73))) {
       return;
     }
-    WAYPOINT_SendClosePacketInline();
+    WAYPOINT_SendClosePacket();
 
     ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 1);
     pMsg->bHandled = 1;
@@ -614,7 +609,7 @@ void __stdcall INPUT_WaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (nMouseX > ui::ScreenSizeX / 2 || nMouseY > Inv::ScreenSizeY - 0x31) {
-      WAYPOINT_SendClosePacketInline();
+      WAYPOINT_SendClosePacket();
 
       ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 1);
       return;

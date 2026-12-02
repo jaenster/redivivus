@@ -445,7 +445,7 @@ void __fastcall Q20_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     int32_t nRewardLevel;
     uint16_t nNPCId = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -933,14 +933,14 @@ BOOL __fastcall OBJOP_A3Q3_ActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!bQuestState) {
       D2QuestDataStrc* pQuestData;
       pGame = pOperation->sArg.pGame;
-      bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
+      bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
       if (!bQuestState) {
         pGame = pOperation->sArg.pGame;
-        bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
+        bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
         if (!bQuestState) {
           pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_BladeOfTheOldReligion);
           if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {

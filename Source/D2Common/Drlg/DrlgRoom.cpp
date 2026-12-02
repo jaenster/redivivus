@@ -640,8 +640,8 @@ void __fastcall AllocDrlgOrth(D2DrlgOrthStrc * * pRoomEx, D2DrlgLevelStrc * pLev
     DRLGORTH_InsertSorted(pRoomEx, pOrth);
 }
 
-// DRLGCOORDS_IsWithinDistance (0066b800) as the original expands it in DefineRoomsNear (0066bc20).
-static inline BOOL DRLGCOORDS_IsWithinDistanceInline(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
+// 1.14d mac: 0014fc8a
+D2_INLINE BOOL __fastcall DRLGCOORDS_IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
     int nX1 = pCoords->WorldPosition.x;
     int nX2 = pCoords2->WorldPosition.x;
     if (nX1 < nX2) {
@@ -662,11 +662,6 @@ static inline BOOL DRLGCOORDS_IsWithinDistanceInline(D2DrlgCoordsStrc * pCoords,
     }
 
     return 1;
-}
-
-// 1.14d mac: 0014fc8a
-BOOL __fastcall DRLGCOORDS_IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
-    return DRLGCOORDS_IsWithinDistanceInline(pCoords, pCoords2, nSize, nX, nY);
 }
 
 // 1.14d mac: 0014fce8
@@ -925,7 +920,7 @@ static void __stdcall DefineRoomsNear(D2PoolManagerStrc * pMemory, D2RoomExStrc 
     while (pRoomExIter) {
       int nX;
       int nY;
-      if (DRLGCOORDS_IsWithinDistanceInline(&pRoomEx->sCoords, &pRoomExIter->sCoords, 6, &nX, &nY)) {
+      if (DRLGCOORDS_IsWithinDistance(&pRoomEx->sCoords, &pRoomExIter->sCoords, 6, &nX, &nY)) {
         pRoomExIter = pRoomExIter->pRoomExNext;
       } else {
         apNearRoomExList[pRoomEx->nDrlgRoomsExNearCount] = pRoomExIter;

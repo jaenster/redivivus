@@ -664,17 +664,8 @@ uint32_t __fastcall ROSTER_GetListenFlag(D2RosterStrc * pRoster) {
     return 0;
 }
 
-static inline uint32_t ROSTER_GetMuteFlagInline(D2RosterStrc * pRoster) {
-    if (pRoster) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : pPlayer->nUnitGUID, pRoster->nRosterGUID, 4);
-    }
-
-    return 0;
-}
-
 // 1.14d mac: 00075682
-uint32_t __fastcall ROSTER_GetMuteFlag(D2RosterStrc * pRoster) {
+D2_INLINE uint32_t __fastcall ROSTER_GetMuteFlag(D2RosterStrc * pRoster) {
     if (pRoster) {
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
       return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : pPlayer->nUnitGUID, pRoster->nRosterGUID, 4);
@@ -985,7 +976,7 @@ int32_t __fastcall GetRosterHP(int32_t nRosterGUID) {
 uint32_t __fastcall ROSTER_CheckPlayerNotHostile(int32_t nRosterGUID) {
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nRosterGUID);
     if (pRoster) {
-      return !ROSTER_GetMuteFlagInline(pRoster);
+      return !ROSTER_GetMuteFlag(pRoster);
     }
 
     return 1;

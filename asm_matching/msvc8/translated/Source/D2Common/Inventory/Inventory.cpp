@@ -286,9 +286,8 @@ BOOL __fastcall INVENTORY_RemoveItemFromInventory(D2UnitStrc * pItem) {
 
 using ::D2Common::Units::GetGUIDInline;
 
-// @sourcefile .\INVENTORY\Inventory.cpp
-// STRUCT_CreatePlayerInventory as the game inlines it at its call sites.
-static D2_FORCEINLINE D2InventoryStrc * STRUCT_CreatePlayerInventoryInline(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
+// 1.14d mac: 0016737f
+D2_INLINE D2InventoryStrc * __stdcall STRUCT_CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
     if (!pMemory && pUnit) {
       pMemory = pUnit->pMemory;
     }
@@ -308,11 +307,6 @@ static D2_FORCEINLINE D2InventoryStrc * STRUCT_CreatePlayerInventoryInline(D2Poo
     }
 
     return pInventoryStrc;
-}
-
-// 1.14d mac: 0016737f
-D2InventoryStrc * __stdcall STRUCT_CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
-    return STRUCT_CreatePlayerInventoryInline(pMemory, pUnit);
 }
 
 // Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via INVENTORY_RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
@@ -656,8 +650,8 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUn
     return 1;
 }
 
-// INVENTORY_GetFirstItem as the game inlines it at its call sites.
-static inline D2UnitStrc * INVENTORY_GetFirstItemInline(D2InventoryStrc * pInventory) {
+// 1.14d mac: 00167701
+D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetFirstItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
@@ -666,11 +660,6 @@ static inline D2UnitStrc * INVENTORY_GetFirstItemInline(D2InventoryStrc * pInven
     }
 
     return pInventory->pFirstItem;
-}
-
-// 1.14d mac: 00167701
-D2UnitStrc * __stdcall INVENTORY_GetFirstItem(D2InventoryStrc * pInventory) {
-    return INVENTORY_GetFirstItemInline(pInventory);
 }
 
 D2UnitStrc * __stdcall INVENTORY_GetLastItem(D2InventoryStrc * pInventory) {
@@ -1138,20 +1127,8 @@ BOOL __stdcall INVENTORY_GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitSt
     return 0;
 }
 
-// INVENTORY_GetItemByGridOffset as the game inlines it at its call sites.
-static inline D2UnitStrc * INVENTORY_GetItemByGridOffsetInline(D2InventoryStrc * pInventory, int32_t nGridOffset) {
-    if (pInventory && pInventory->nSignatureMagic == 0x1020304 && (uint32_t)nGridOffset <= 12) {
-      D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
-      if (pGridInfo) {
-        return pGridInfo->pGridCells[nGridOffset];
-      }
-    }
-
-    return nullptr;
-}
-
 // 1.14d mac: 00168455
-D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
+D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
     D2InventoryGridStrc* pInventoryGrid;
     if (!pInventory) {
       return nullptr;
@@ -1267,7 +1244,7 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    D2UnitStrc* pItem = INVENTORY_GetItemByGridOffsetInline(pInventory, BODYLOC_L_ARM);
+    D2UnitStrc* pItem = INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
     D2UnitStrc* pLeftItem;
     if (pItem) {
       pLeftItem = pItem;
@@ -1278,7 +1255,7 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       pLeftItem = nullptr;
     }
 
-    D2UnitStrc* pRightItem = INVENTORY_GetItemByGridOffsetInline(pInventory, BODYLOC_R_ARM);
+    D2UnitStrc* pRightItem = INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
     if (!pRightItem || !ITEMS::Items::ITEMS_IsA(pRightItem, ITEMTYPE_Weapon)) {
       pRightItem = nullptr;
     }
@@ -2493,8 +2470,7 @@ int32_t __stdcall INVENTORY_CountEquippedSetItems(D2InventoryStrc * pInventory, 
     return nCount;
 }
 
-// INVENTORY_SetOrClearCursorItem as the game inlines it at its call sites.
-static inline void INVENTORY_SetOrClearCursorItemInline(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
+D2_INLINE void __fastcall INVENTORY_SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && pUnit->eUnitType == UNIT_ITEM) {
       int32_t nUnitGUID = GetGUIDInline(pUnit);
       if (bSet) {
@@ -2503,10 +2479,6 @@ static inline void INVENTORY_SetOrClearCursorItemInline(D2InventoryStrc * pInven
         pInventory->dwPrimaryWeaponGUID = -1;
       }
     }
-}
-
-void __fastcall INVENTORY_SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
-    INVENTORY_SetOrClearCursorItemInline(pInventory, pUnit, bSet);
 }
 
 // 1.14d mac: 00169508
@@ -2527,25 +2499,25 @@ void __stdcall INVENTORY_UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2Uni
     }
 
     if (!ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit)) {
-      INVENTORY_SetOrClearCursorItemInline(pInventory, pUnit, FALSE);
+      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, FALSE);
       return;
     }
 
     D2UnitStrc* pEquipedWeapon = GetEquipedWeapon(pInventory);
     if (!pEquipedWeapon) {
-      INVENTORY_SetOrClearCursorItemInline(pInventory, pUnit, TRUE);
+      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
     if (!ITEMS::Items::ITEMS_IsA(pEquipedWeapon, ITEMTYPE_Weapon)) {
-      INVENTORY_SetOrClearCursorItemInline(pInventory, pUnit, TRUE);
+      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
     if (ITEMS::Items::ITEMS_IsA(pEquipedWeapon, ITEMTYPE_MissilePotion)) {
-      INVENTORY_SetOrClearCursorItemInline(pInventory, pUnit, TRUE);
+      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
 
-    INVENTORY_SetOrClearCursorItemInline(pInventory, pUnit, FALSE);
+    INVENTORY_SetOrClearCursorItem(pInventory, pUnit, FALSE);
 }
 
 // 1.14d mac: 001695eb
@@ -4330,8 +4302,8 @@ int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2Bod
 
 using ::D2Common::Units::GetTypeInline;
 
-// INVENTORY_GetNextItem as the game inlines it at its call sites.
-static inline D2UnitStrc * INVENTORY_GetNextItemInline(D2UnitStrc * pUnit) {
+// 1.14d mac: 00169f41
+D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetNextItem(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -4347,24 +4319,14 @@ static inline D2UnitStrc * INVENTORY_GetNextItemInline(D2UnitStrc * pUnit) {
     return pNode->pNextItem;
 }
 
-// 1.14d mac: 00169f41
-D2UnitStrc * __stdcall INVENTORY_GetNextItem(D2UnitStrc * pUnit) {
-    return INVENTORY_GetNextItemInline(pUnit);
-}
-
-// GetCarriedItem as the game inlines it at its call sites.
-static inline D2UnitStrc * GetCarriedItemInline(D2UnitStrc * pUnit) {
+// Returns the item unit if pUnit is of type ITEM (unitType == 4), otherwise returns null.
+// 1.14d mac: 00169cb4
+D2_INLINE D2UnitStrc * __stdcall GetCarriedItem(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
 
     return GetTypeInline(pUnit) != UNIT_ITEM ? nullptr : pUnit;
-}
-
-// Returns the item unit if pUnit is of type ITEM (unitType == 4), otherwise returns null.
-// 1.14d mac: 00169cb4
-D2UnitStrc * __stdcall GetCarriedItem(D2UnitStrc * pUnit) {
-    return GetCarriedItemInline(pUnit);
 }
 
 // 1.14d mac: 0016a184
@@ -4522,10 +4484,10 @@ static BOOL __stdcall INVENTORY_ReserveGridCells(D2InventoryStrc * pInventory, D
 // Checks whether all items on pUnit2's mercenary inventory page (INVPAGE_MERC) can be reserved into pInventory (owned by pUnit). Iterates the merc's item chain; returns 1 if every merc item fits (INVENTORY_ReserveGridCells succeeds for each), 0 if any item fails placement. Used when transferring merc gear between units.
 // 1.14d mac: 0016a3ce
 static BOOL __stdcall INVENTORY_CanTradeItemsFit(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, D2UnitStrc * pUnit2) {
-    D2UnitStrc* pItem = INVENTORY_GetFirstItemInline(pUnit2->pInventory);
+    D2UnitStrc* pItem = INVENTORY_GetFirstItem(pUnit2->pInventory);
     while (pItem) {
-      D2UnitStrc* pCarriedItem = GetCarriedItemInline(pItem);
-      D2UnitStrc* pNextItem = INVENTORY_GetNextItemInline(pItem);
+      D2UnitStrc* pCarriedItem = GetCarriedItem(pItem);
+      D2UnitStrc* pNextItem = INVENTORY_GetNextItem(pItem);
       if (ITEMS::Items::ITEM_GetContainingInventoryPage(pCarriedItem) == INVPAGE_TRADEGRID2 && !INVENTORY_ReserveGridCells(pInventory, pUnit, pCarriedItem)) {
         return 0;
       }
@@ -4541,8 +4503,8 @@ static BOOL __stdcall INVENTORY_CanTradeItemsFit(D2UnitStrc * pUnit, D2Inventory
 // 1.14d mac: 0016a22d
 BOOL __stdcall INVENTORY_CanItemsBeTraded(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, BOOL * pnFailedSide) {
     BOOL bResult = 0;
-    D2InventoryStrc* pInventory1 = STRUCT_CreatePlayerInventoryInline(pMemory, nullptr);
-    D2InventoryStrc* pInventory2 = STRUCT_CreatePlayerInventoryInline(pMemory, nullptr);
+    D2InventoryStrc* pInventory1 = STRUCT_CreatePlayerInventory(pMemory, nullptr);
+    D2InventoryStrc* pInventory2 = STRUCT_CreatePlayerInventory(pMemory, nullptr);
     if (pInventory1 && pInventory2 && Inventory::CopyInventory(pInventory1, pUnit) && Inventory::CopyInventory(pInventory2, pUnit2)) {
       if (!INVENTORY_CanTradeItemsFit(pUnit2, pInventory2, pUnit)) {
         if (pnFailedSide) {

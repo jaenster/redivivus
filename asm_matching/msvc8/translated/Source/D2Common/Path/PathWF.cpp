@@ -17,8 +17,10 @@ static_assert(sizeof(void*) != 4 || sizeof(D2PathPointStrc) == 0x4, "D2PathPoint
 namespace D2Common { namespace Drlg { namespace Path {
 
 // Computes the squared Euclidean distance between two packed (X|Y) coordinates. Returns dx*dx + dy*dy. No callers found - likely referenced via function pointer table or dead code.
-int32_t __stdcall DRLGPATH_GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB) {
-    return DRLGPATH_GetSquaredDistancePackedInline(nPackedA, nPackedB);
+D2_INLINE int32_t __stdcall DRLGPATH_GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB) {
+    int nDeltaX = (uint16_t)nPackedA - (uint16_t)nPackedB;
+    int nDeltaY = (nPackedA >> 0x10) - (nPackedB >> 0x10);
+    return nDeltaY * nDeltaY + nDeltaX * nDeltaX;
 }
 
 // Builds a list of coordinate points along a Bresenham line from source to destination. Stores packed (X,Y) coordinates in the output buffer and returns the point count. Sets the initial direction in *pnInitDir. Used by PathTypeFunc_15.
@@ -127,8 +129,8 @@ static int32_t __stdcall DRLGPATH_BuildBresenhamPointList(D2PathPointStrc tStart
 }
 
 // Direction (0-7, -1 for none) from the source to an adjacent destination: the 3x3 table at 0x6F1E18 indexed 4 + dy*3 + dx. No callers found - likely used via function pointer.
-uint32_t __stdcall DRLGPATH_GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked) {
-    return DRLGPATH_GetDirectionLookupFromPackedInline(nSrcPacked, nDstPacked);
+D2_INLINE uint32_t __stdcall DRLGPATH_GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked) {
+    return gaPathDirectionLookupTable[4 + ((int)(nDstPacked >> 0x10) - (int)(nSrcPacked >> 0x10)) * 3 + ((int)(uint16_t)nDstPacked - (int)(uint16_t)nSrcPacked)];
 }
 
 // Attempts to step in a preferred direction, falling back to alternate directions on collision. Uses direction lookup tables at 0x6F1D98 to compute the target position. Tries up to 4 directions before marking the step as failed. Used by the dual-scan pathfinder (PathTypeFunc_15).
@@ -310,7 +312,7 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
     pOtherScanner = &tScannerB;
     pScanner = &tScannerA;
 
-    int32_t nBlockedDir = DRLGPATH_GetDirectionLookupFromPackedInline(tStartPos, pPoints[*pnCurIndex]);
+    int32_t nBlockedDir = DRLGPATH_GetDirectionLookupFromPacked(tStartPos, pPoints[*pnCurIndex]);
     tScannerA.nDir = nBlockedDir + 1;
     tScannerB.nDir = nBlockedDir + 7;
 
@@ -395,9 +397,9 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
       return 0;
     }
 
-    int32_t nDistSqA = DRLGPATH_GetSquaredDistancePackedInline(tScannerA.anWaypoints[tScannerA.nWaypointCount - 1], pPathTypeArg->tTargetCoord);
-    int32_t nDistSqB = DRLGPATH_GetSquaredDistancePackedInline(tScannerB.anWaypoints[tScannerB.nWaypointCount - 1], pPathTypeArg->tTargetCoord);
-    int32_t nDistSqStart = DRLGPATH_GetSquaredDistancePackedInline(pPathTypeArg->tStartCoord, pPathTypeArg->tTargetCoord);
+    int32_t nDistSqA = DRLGPATH_GetSquaredDistancePacked(tScannerA.anWaypoints[tScannerA.nWaypointCount - 1], pPathTypeArg->tTargetCoord);
+    int32_t nDistSqB = DRLGPATH_GetSquaredDistancePacked(tScannerB.anWaypoints[tScannerB.nWaypointCount - 1], pPathTypeArg->tTargetCoord);
+    int32_t nDistSqStart = DRLGPATH_GetSquaredDistancePacked(pPathTypeArg->tStartCoord, pPathTypeArg->tTargetCoord);
 
     if (nDistSqB <= nDistSqA) {
       if (nDistSqStart < nDistSqB) {

@@ -104,26 +104,8 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
     GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
 }
 
-// Find collision-free coords near drop point. Offset (+2,+3), check if better room exists, then scan for free space using SPAWN_ITEM_COLLISION + COLLISION_ITEMS flags. Returns room or NULL if no space found.
-// FindBestSpotToSpawnItem as the drop spawners in this file expand it (the Mac build calls it there).
-static inline D2RoomStrc * FindBestSpotToSpawnItemInline(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
-    int nX = pPoint->x + 2;
-    int nY = pPoint->y + 3;
-    D2RoomStrc* pFoundRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    if (pFoundRoom) {
-      pNewPosition->x = nX;
-      pNewPosition->y = nY;
-    } else {
-      pNewPosition->x = pPoint->x;
-      pNewPosition->y = pPoint->y;
-    }
-
-    pFoundRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, pNewPosition, pPoint, nCollisionMask, 0x3e01, 0x801, (uint32_t)nMaxSearchRadius);
-    return pFoundRoom;
-}
-
 // 1.14d mac: 001c18b7
-D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
+D2_INLINE D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
     int nX = pPoint->x + 2;
     int nY = pPoint->y + 3;
     D2RoomStrc* pFoundRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
@@ -2352,7 +2334,7 @@ D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomSt
 
     int32_t nRolledClassId = ITEMDROP_RollItemClassByLevel(pGame, pRoomSeed, -1, 0, 0, nItemLevel);
     ptCandidatePos = *pCoordsIn;
-    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItemInline(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
@@ -2404,7 +2386,7 @@ D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * p
     }
 
     ptCandidatePos = *pCoordsIn;
-    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItemInline(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       D2UnitStrc* pUnit;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
@@ -2517,7 +2499,7 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
       D2RoomStrc* pSpawnRoom;
       ptCandidatePos.x = pCoords->x;
       ptCandidatePos.y = pCoords->y;
-      pSpawnRoom = FindBestSpotToSpawnItemInline(pRoomSaved, &ptCandidatePos, &ptSpawnPos, 1, 1);
+      pSpawnRoom = FindBestSpotToSpawnItem(pRoomSaved, &ptCandidatePos, &ptSpawnPos, 1, 1);
       if (pSpawnRoom) {
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
         sItemGenCtx.pUnit = pUnit;
@@ -2579,7 +2561,7 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
 
     int32_t nRolledClassId = ITEMDROP_RollMiscItemClass(pGame, pRoomSeed, nEffectiveMonLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterFlag);
     ptCandidatePos = *pCoords;
-    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItemInline(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
@@ -2893,7 +2875,7 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       nGoldAllocated += nPileAmount;
       nGoldAmount -= nPileAmount;
       D2Common::Units::GetCoords(pUnit, &ptUnitCoords);
-      pCurrentRoom = FindBestSpotToSpawnItemInline(pCurrentRoom, &ptUnitCoords, &ptSpawnPos, 1, 0);
+      pCurrentRoom = FindBestSpotToSpawnItem(pCurrentRoom, &ptUnitCoords, &ptSpawnPos, 1, 0);
       if (!pCurrentRoom) {
         return;
       }

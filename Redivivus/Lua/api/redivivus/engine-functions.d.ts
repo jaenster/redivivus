@@ -6137,7 +6137,7 @@ export interface NS_D2Common_Drlg_DrlgLogic<T extends Tier> {
     readonly "DRLGLOGIC_GetCoordListFromSubtilePos": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number) => P<T, "D2RoomCoordListStrc"> | undefined>;
     readonly "DRLGLOGIC_GetGridFlagsAtWorldPos": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
     readonly "DRLGLOGIC_GetRoomCoordIndexAt": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number) => number>;
-    readonly "DRLGLOGIC_GetRoomCoordListAt": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nY: number, nX: number) => P<T, "D2RoomCoordListStrc"> | undefined>;
+    readonly "DRLGLOGIC_GetRoomCoordListAt": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number) => P<T, "D2RoomCoordListStrc"> | undefined>;
     readonly "DRLGLOGIC_LinkBorderCoordLists": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGLOGIC_LinkCoordListEntry": EngineFunction<(this: void, pNeighborRoom: P<T, "D2RoomExStrc"> | undefined, pSrcRoom: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number) => void>;
     readonly "DRLGLOGIC_PopulateGridCoordIndices": EngineFunction<(this: void, pnFloodFillContext: P<T, "D2DrlgCoordIndexCtxStrc"> | undefined) => void>;
@@ -6564,7 +6564,7 @@ export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
     readonly "DRLGROOMTILE_SetupWarpTile": EngineFunction<(this: void, pRoomExStrc: P<T, "D2RoomExStrc"> | undefined, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nGridInfo: number, nTileType: number) => void>;
     readonly "DRLGROOMTILE_UpdateOrAddTile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, nGridInfo: number, nX: number, nY: number) => void>;
     readonly "DRLGROOMTILE_UpdateTileType": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, pRoomExStrc: P<T, "D2RoomExStrc"> | undefined, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pNeighborRoom: P<T, "D2RoomExStrc"> | undefined, nTileLayer: number, nGridFlags: number, nPosX: number, nPosY: number) => void>;
-    readonly "DRLGROOMTILE_WorldToTileScreenPos": EngineFunction<(this: void, pOutCoords: P<T, "int"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
+    readonly "DRLGROOMTILE_WorldToTileScreenPos": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nWorldX: number, nWorldY: number) => void>;
     readonly "InitGridCells": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "InitRoomTiles": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pGrid: P<T, "D2DrlgGridStrc"> | undefined, pOtherGrid: P<T, "D2DrlgGridStrc"> | undefined, nTileParam: number, bKillEdgeX: number, bKillEdgeY: number) => void>;
     readonly "InitializorForDrlgType": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
@@ -8339,8 +8339,7 @@ export interface NS_D2Game_GAME<T extends Tier> {
     readonly "Task": NS_D2Game_GAME_Task<T>;
 }
 export interface NS_D2Game_GAME_Arena<T extends Tier> {
-    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
-    readonly "ARENA_ApplyScoreModifier": RefusedFunction;
+    readonly "ARENA_ApplyScoreModifier": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nScoreType: number, dwParam: number) => void>;
     readonly "ARENA_BroadcastKillToPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nBroadcastMode: number, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "ARENA_BroadcastScoreOnJoin": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "ARENA_ClearScoreDirty": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
@@ -8358,8 +8357,7 @@ export interface NS_D2Game_GAME_Arena<T extends Tier> {
     readonly "ARENA_IsNoCubeRecipes": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "ARENA_IsScoreDirty": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ARENA_SetOrClearFlags": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, value: number, isOr: number) => void>;
-    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
-    readonly "ARENA_TestFlag": RefusedFunction;
+    readonly "ARENA_TestFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, dwFlagMask: number) => boolean>;
     readonly "ARENA_TestFlags": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eMask: number) => number>;
     readonly "ARENA_UpdatePlayerKillState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "AllocArenaControl": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nArena: number, eArenaFlags: number, nTemplate: number) => void>;

@@ -833,6 +833,18 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #endif
 #endif
 
+// A function the original marks inline although other files call it too. VC8 (/Ob1) expands it
+// where its heuristics allow and, before /Zc:inline existed, always emits the out-of-line copy the
+// other files link against. GCC, clang and later MSVC emit an inline function only where it is
+// used out of line, so for them it is a plain function.
+#ifndef D2_INLINE
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define D2_INLINE inline
+#else
+#define D2_INLINE
+#endif
+#endif
+
 // A shift count as x86 takes it: SHL/SHR/SAR by CL use its low five bits. The decompiler
 // prints such a shift as `x << (n & 0x1f)`; the source shifted by n, and VC8 compiles the
 // mask into code the original does not have (an AND, or a MOVZX of a byte count where the

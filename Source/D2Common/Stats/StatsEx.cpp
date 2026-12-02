@@ -283,8 +283,8 @@ static int32_t __stdcall STATLIST_GetStatValueByKey(D2StatListExStrc * pStatEx, 
     return nLo;
 }
 
-// SERVER_GetUnitStat and STATLIST_GetStatValueByIdAndLayer as the game expands them in this unit.
-static inline int32_t SERVER_GetUnitStatInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
+// 1.14d mac: 001948e4
+D2_INLINE int32_t __stdcall SERVER_GetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
     if (!pUnit) {
       return 0;
     }
@@ -301,17 +301,19 @@ static inline int32_t SERVER_GetUnitStatInline(D2UnitStrc * pUnit, eD2UnitStat e
     return STATLIST_LookupBaseStatWithMinAccr(pStatList, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
 }
 
-static inline int32_t STATLIST_GetStatValueByIdAndLayerInline(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, uint16_t nLayer) {
+// 1.14d mac: 001963a1
+D2_INLINE int32_t __stdcall STATLIST_GetStatValueByIdAndLayer(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, uint16_t nLayer) {
     if (!pStatsEx) {
       return 0;
     }
 
-    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
+    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
     if (!pItemStatCostTxt) {
       return 0;
     }
 
-    return STATLIST_GetStatValueByKey(pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
+    int32_t nStatValue = STATLIST_GetStatValueByKey(pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
+    return nStatValue;
 }
 
 // Computes the aggregate value of one stat (packed key = wStatIndex<<16 | wSubIndex == nStatId) for a stat-list. Binary-searches the list's own base stats for the value, then if the list is a full/aggregating list (flags bit 0x80000000) walks its active child stat-lists and binary-searches each (its full stats, or base stats if the child isn't aggregating), summing their values. Damage-related stats (ItemStatCost flag) skip children flagged 0x40000000. Returns the summed total. STATLIST_BinarySearchStatById is inlined here.
@@ -516,43 +518,10 @@ int32_t __stdcall STATLIST_GetStatFromBaseArray(D2StatListExStrc * pStatList, eD
     return nStatValue;
 }
 
-// 1.14d mac: 001948e4
-int32_t __stdcall SERVER_GetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
-    if (!pUnit) {
-      return 0;
-    }
-
-    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
-    if (!pItemStatCostTxt) {
-      return 0;
-    }
-    if (!pUnit->pStatsEx) {
-      return 0;
-    }
-
-    int32_t nStatValue = STATLIST_LookupBaseStatWithMinAccr(pUnit->pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
-    return nStatValue;
-}
-
-// 1.14d mac: 001963a1
-int32_t __stdcall STATLIST_GetStatValueByIdAndLayer(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, uint16_t nLayer) {
-    if (!pStatsEx) {
-      return 0;
-    }
-
-    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
-    if (!pItemStatCostTxt) {
-      return 0;
-    }
-
-    int32_t nStatValue = STATLIST_GetStatValueByKey(pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
-    return nStatValue;
-}
-
 // Returns unsigned stat value for the given stat ID and layer from the unit's D2StatListExStrc. Uses ItemStatCost.txt minimum/shifted calculation.
 // @blizzard StatsGetCurrentStat
 // 1.14d mac: 001949e8
-int __stdcall STATSEX_GetCurrentStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
+D2_INLINE int __stdcall STATSEX_GetCurrentStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
     if (!pUnit) {
       return 0;
     }
@@ -560,13 +529,12 @@ int __stdcall STATSEX_GetCurrentStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, 
       return 0;
     }
 
-    D2ItemStatCostTxt* pItemStatCostTxt = (int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
+    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::ITEMS_GetItemStatCostTxtInline(eUnitStat);
     if (!pItemStatCostTxt) {
       return 0;
     }
 
-    int nValue = STATLIST_GetStatValueByKey(pUnit->pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
-    return nValue;
+    return STATLIST_GetStatValueByKey(pUnit->pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
 }
 
 // 1.14d mac: 001964b3
@@ -587,7 +555,7 @@ int32_t __stdcall STATLIST_UnitGetStatValueUnchecked(D2UnitStrc * pUnit, eD2Unit
 }
 
 // 1.14d mac: 001964e5
-int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
+D2_INLINE int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
     if (!pStatList) {
       return 0;
     }
@@ -599,7 +567,7 @@ int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2Uni
 
 // 1.14d mac: 00196534
 int32_t __stdcall STATLIST_GetStatBonusFromLists(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer) {
-    return STATLIST_GetStatBonusFromListInline(pUnit->pStatsEx, eUnitStat, nLayer);
+    return STATLIST_GetStatBonusFromList(pUnit->pStatsEx, eUnitStat, nLayer);
 }
 
 int32_t __stdcall STATLIST_CalcStatWithPercentBonus(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, eD2UnitStat eStat, int32_t bIncludeBonus) {
@@ -1131,11 +1099,11 @@ int32_t __stdcall STATLIST_GetMaxStaminaFromUnit(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001975ac
 int32_t __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc * pUnit) {
-    if (!SERVER_GetUnitStatInline(pUnit, UNITSTAT_maxdurability, 0)) {
+    if (!SERVER_GetUnitStat(pUnit, UNITSTAT_maxdurability, 0)) {
       return 0;
     }
 
-    return STATLIST_GetStatValueByIdAndLayerInline(pUnit->pStatsEx, UNITSTAT_maxdurability, 0);
+    return STATLIST_GetStatValueByIdAndLayer(pUnit->pStatsEx, UNITSTAT_maxdurability, 0);
 }
 
 // 1.14d mac: 001975f4
@@ -2020,8 +1988,8 @@ void __stdcall STATLIST_AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eU
 }
 
 // Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nParam==0, removes the entry entirely. Computes the delta and propagates it via STATLIST_PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via STATLIST_TrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
-// STATLIST_SetStatValue as STATLIST_RemoveAllStats expands it (the Mac calls it there).
-static D2_FORCEINLINE BOOL STATLIST_SetStatValueInline(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
+// 1.14d mac: 00195fee
+D2_INLINE BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
     int32_t nSearchIdx;
     D2StatStrc* pStatEntry;
     int32_t nHi;
@@ -2058,11 +2026,6 @@ static D2_FORCEINLINE BOOL STATLIST_SetStatValueInline(D2StatListExStrc * pStatE
     }
 
     return 1;
-}
-
-// 1.14d mac: 00195fee
-BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
-    return STATLIST_SetStatValueInline(pStatEx, eUnitStat, nValue, low);
 }
 
 // 1.14d mac: 001960cc
@@ -2185,7 +2148,7 @@ void __stdcall STATLIST_RemoveAllStats(D2StatListExStrc * pStatList) {
     }
 
     while (pStatList->sStatList.sBaseStats.wStatCount > 0) {
-      STATLIST_SetStatValueInline(pStatList, (eD2UnitStat)pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wStatIndex, 0, pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wSubIndex);
+      STATLIST_SetStatValue(pStatList, (eD2UnitStat)pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wStatIndex, 0, pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wSubIndex);
     }
 }
 
@@ -2301,24 +2264,6 @@ void __stdcall STATLIST_RecalcAfterRemove(D2UnitStrc * pUnit) {
     }
 }
 
-// STATSEX_GetCurrentStat (StatsGetCurrentStat) as UpdateResourceStats expands it: the stat-cost
-// line by ITEMS_GetItemStatCostTxtInline's bounds order, then the full-stat lookup.
-static inline int STATSEX_GetCurrentStatInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
-    if (!pUnit) {
-      return 0;
-    }
-    if (!pUnit->pStatsEx) {
-      return 0;
-    }
-
-    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::ITEMS_GetItemStatCostTxtInline(eUnitStat);
-    if (!pItemStatCostTxt) {
-      return 0;
-    }
-
-    return STATLIST_GetStatValueByKey(pUnit->pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
-}
-
 // Clamps a unit's stamina, mana, and hitpoints to their respective maximum values by querying the minimum shifted stat value from ItemStatCost.txt (IDs 10, 8, 6) and calling STATLIST_AddStatValue with a negative delta when any resource exceeds its cap.
 // 1.14d mac: 0019717a
 void __stdcall UpdateResourceStats(D2UnitStrc * pUnit) {
@@ -2327,7 +2272,7 @@ void __stdcall UpdateResourceStats(D2UnitStrc * pUnit) {
     }
 
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    int32_t nValue = STATSEX_GetCurrentStatInline(pUnit, UNITSTAT_stamina, 0);
+    int32_t nValue = STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
     int32_t nMaxValue = STATLIST_GetMaxStaminaFromUnit(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;
@@ -2337,7 +2282,7 @@ void __stdcall UpdateResourceStats(D2UnitStrc * pUnit) {
     }
 
     pStatsEx = pUnit->pStatsEx;
-    nValue = STATSEX_GetCurrentStatInline(pUnit, UNITSTAT_mana, 0);
+    nValue = STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
     nMaxValue = STATLIST_GetMaxManaFromUnit(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;
@@ -2347,7 +2292,7 @@ void __stdcall UpdateResourceStats(D2UnitStrc * pUnit) {
     }
 
     pStatsEx = pUnit->pStatsEx;
-    nValue = STATSEX_GetCurrentStatInline(pUnit, UNITSTAT_hitpoints, 0);
+    nValue = STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     nMaxValue = STATLIST_GetMaxLifeFromUnit(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;

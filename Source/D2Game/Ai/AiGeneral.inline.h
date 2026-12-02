@@ -19,24 +19,4 @@ static inline D2AiGeneralStrc * GetAiGeneralFromUnitInline(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// AssignMinionOwner as its callers expand it: a monster gets the owner's GUID, type and game, and
-// optionally the boss (2) and minion (1) AI flags.
-static inline void AssignMinionOwnerInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t nParam, BOOL bTransferBoss) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
-      return;
-    }
-
-    D2AiGeneralStrc* pAiGeneral = GetAiGeneralFromUnitInline(pUnit);
-    if (bTransferBoss) {
-      Monster::AI::SetUnsetAiFlag(pAiGeneral, 2, 1);
-    }
-    if (nParam) {
-      Monster::AI::SetUnsetAiFlag(pAiGeneral, 1, 1);
-    }
-
-    pAiGeneral->nOwnerGUIDEx = nOwnerGUID;
-    pAiGeneral->eOwnerTypeEx = eOwnerType;
-    pAiGeneral->pGame = pGame;
-}
-
 } // namespace D2Game::Ai::AiGeneral

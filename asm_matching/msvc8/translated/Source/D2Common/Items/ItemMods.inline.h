@@ -18,16 +18,6 @@
 
 namespace D2Common { namespace ITEMS { namespace ItemMods {
 
-// Unreferenced_0065e9b0 as the game inlines it: ITEMPROP_AddMinDamage 0065ecf0, ITEMPROP_AddMaxDamage 0065ee80.
-static inline D2ItemsTxt * Unreferenced_0065e9b0Inline(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
-      int nClassId = pUnit->nClassId;
-      return DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    }
-
-    return DATATBLS::ItemTbls::TXT_Items_GetLine(!pFallback ? -1 : pFallback->nClassId);
-}
-
 // The roll of a property's min..max range as the game expands it in each property function: the
 // bounds are swapped when reversed, and items of version 1 and later include the upper bound.
 static D2_FORCEINLINE int32_t ITEMMODS_RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {

@@ -16,7 +16,9 @@
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q7 {
 
-static inline uint8_t Q14_IsSevenTombsNotStartedInline(::SGAMEDATA * pGame) {
+// Q14 predicate (used as a quest-display/state filter): true if The Seven Tombs is NOT yet started (no quest record, or introduced and stateFlag < 2). nStateFlag<2 == still in step 0/1.
+// 1.14d mac: 002268ff
+inline uint8_t __fastcall Q14_IsSevenTombsNotStarted(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 2) {
       return '\0';

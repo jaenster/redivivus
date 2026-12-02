@@ -25,16 +25,6 @@ static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, 
     return vc8_thiscall(ITEMMOD_GetMaxAffixGroupClassic)(bPrefix, pItem);
 }
 
-// ITEMMOD_RollMagicAffixVersioned as the rare item generators expand it: the weighted roll for items of
-// version 1 and later, the legacy uniform roll before that.
-static inline int16_t ITEMMOD_RollMagicAffixVersionedInline(D2UnitStrc * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix) {
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem) >= 1) {
-      return ITEMMOD_RollMagicAffix(pItem, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix, 0);
-    }
-
-    return ITEMMOD_RollMagicAffixLegacy(pItem, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix);
-}
-
 // True when one of the item's three prefix (or suffix) slots already holds nAffix or an affix of the
 // same group. Expanded in place by the rare item generators (forced: VC8 keeps the loop out of line).
 static D2_FORCEINLINE BOOL ITEMMOD_HasAffixOrAffixGroupInline(D2UnitStrc * pItem, uint16_t nAffix, int32_t bIsPrefix) {
