@@ -568,109 +568,110 @@ static uint8_t __stdcall SetDrawModeAndGetAlpha(int nDrawMode) {
     return nAlpha;
 }
 
-// Stack-slot reuse: the nScreenMode slot first holds the clip bottom RENDERER_nWindowHeight - 0x2f (whole dword, 006b694e) that the quad's y coordinates are tested against; then its low byte holds the alpha returned by SetDrawModeAndGetAlpha(nDrawMode) (006b6999).
-void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nScreenMode, BYTE * pPalette) {
-    uint8_t uVar1;
-    int32_t bTextureUploaded;
-    HRESULT HVar2;
-    D2D3DVertexStrc* pfDst;
-    float* pfSrc;
-    float* pfLocked;
+BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nScreenMode, BYTE * pPalette) {
     D2D3DSpriteInfoStrc spriteInfo;
-    D2D3DVertexStrc aQuadVertexData[4];
-    int nAdjPosY;
-    int nAdjPosXOut;
-    int nCopyCount;
-    int nQuadTopY;
-    float fHalfWidth;
-    BOOL nBaseX = RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo);
-    if (!nBaseX) {
-      return;
+    D2D3DVertexStrc aVertices[4];
+    int nScreenX;
+    int nScreenY;
+    if (!RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo)) {
+      return FALSE;
     }
 
     RENDERER_D3D_CalculateTextureSize(&spriteInfo);
-    int nPosX_00 = nPosX + (spriteInfo.nOffsetY * 0x1000 + spriteInfo.nOffsetX * 0x800);
-    nPosY += spriteInfo.nOffsetY * 0x1000 + spriteInfo.nOffsetX * -0x800;
-    nQuadTopY = nPosY + spriteInfo.nTexHeight * -0x1000;
-    Renderer::AdjustPerspectivePosition(nPosX_00 + spriteInfo.nTexHeight * -0x1000, nQuadTopY, 0, &nAdjPosXOut, &nAdjPosY);
-    aQuadVertexData[0].fX = (float)nAdjPosXOut;
-    aQuadVertexData[0].fY = (float)nAdjPosY;
-    aQuadVertexData[0].fZ = 0.5;
-    aQuadVertexData[0].fRHW = 1.0;
-    aQuadVertexData[0].fU = spriteInfo.fU0;
-    aQuadVertexData[0].fV = spriteInfo.fV0;
-    Renderer::AdjustPerspectivePosition(nPosX_00, nPosY, 0, &nAdjPosXOut, &nAdjPosY);
-    aQuadVertexData[1].fX = (float)nAdjPosXOut;
-    aQuadVertexData[1].fY = (float)nAdjPosY;
-    aQuadVertexData[1].fZ = 0.5;
-    aQuadVertexData[1].fRHW = 1.0;
-    aQuadVertexData[1].fU = spriteInfo.fU0;
-    aQuadVertexData[1].fV = spriteInfo.fV1;
-    Renderer::AdjustPerspectivePosition(spriteInfo.nTexWidth * 0x800 + nPosX_00, nPosY + spriteInfo.nTexWidth * -0x800, 0, &nAdjPosXOut, &nAdjPosY);
-    aQuadVertexData[2].fX = (float)nAdjPosXOut;
-    aQuadVertexData[2].fY = (float)nAdjPosY;
-    aQuadVertexData[2].fZ = 0.5;
-    aQuadVertexData[2].fRHW = 1.0;
-    aQuadVertexData[2].fU = spriteInfo.fU1;
-    aQuadVertexData[2].fV = spriteInfo.fV1;
-    Renderer::AdjustPerspectivePosition(spriteInfo.nTexWidth * 0x800 + spriteInfo.nTexHeight * -0x1000 + nPosX_00, nQuadTopY + spriteInfo.nTexWidth * -0x800, 0, &nAdjPosXOut, &nAdjPosY);
-    aQuadVertexData[3].fX = (float)nAdjPosXOut;
-    aQuadVertexData[3].fY = (float)nAdjPosY;
-    aQuadVertexData[3].fZ = 0.5;
-    aQuadVertexData[3].fRHW = 1.0;
-    aQuadVertexData[3].fU = spriteInfo.fU1;
-    aQuadVertexData[3].fV = spriteInfo.fV0;
-    if (nScreenMode != 1) {
-      if (nScreenMode == 2) {
-        fHalfWidth = (float)(RENDERER_nWindowWidth / 4);
-        aQuadVertexData[0].fX = fHalfWidth + aQuadVertexData[0].fX;
-        aQuadVertexData[1].fX = fHalfWidth + aQuadVertexData[1].fX;
-        aQuadVertexData[2].fX = fHalfWidth + aQuadVertexData[2].fX;
-        aQuadVertexData[3].fX = fHalfWidth + aQuadVertexData[3].fX;
+    int nOffsetX = spriteInfo.nOffsetX << 11;
+    int nOffsetY = spriteInfo.nOffsetY << 12;
+    nPosX += nOffsetY + nOffsetX;
+    nPosY += nOffsetY - nOffsetX;
+    int nHeight = spriteInfo.nTexHeight << 12;
+    int nWidth = spriteInfo.nTexWidth << 11;
+    int nTopY = nPosY - nHeight;
+
+    Renderer::AdjustPerspectivePosition(nPosX - nHeight, nTopY, 0, &nScreenX, &nScreenY);
+    aVertices[0].fX = (float)nScreenX;
+    aVertices[0].fY = (float)nScreenY;
+    aVertices[0].fZ = 0.5f;
+    aVertices[0].fRHW = 1.0f;
+    aVertices[0].fU = spriteInfo.fU0;
+    aVertices[0].fV = spriteInfo.fV0;
+
+    Renderer::AdjustPerspectivePosition(nPosX, nPosY, 0, &nScreenX, &nScreenY);
+    aVertices[1].fX = (float)nScreenX;
+    aVertices[1].fY = (float)nScreenY;
+    aVertices[1].fZ = 0.5f;
+    aVertices[1].fRHW = 1.0f;
+    aVertices[1].fU = spriteInfo.fU0;
+    aVertices[1].fV = spriteInfo.fV1;
+
+    Renderer::AdjustPerspectivePosition(nPosX + nWidth, nPosY - nWidth, 0, &nScreenX, &nScreenY);
+    aVertices[2].fX = (float)nScreenX;
+    aVertices[2].fY = (float)nScreenY;
+    aVertices[2].fZ = 0.5f;
+    aVertices[2].fRHW = 1.0f;
+    aVertices[2].fU = spriteInfo.fU1;
+    aVertices[2].fV = spriteInfo.fV1;
+
+    Renderer::AdjustPerspectivePosition(nPosX + nWidth - nHeight, nTopY - nWidth, 0, &nScreenX, &nScreenY);
+    aVertices[3].fX = (float)nScreenX;
+    aVertices[3].fY = (float)nScreenY;
+    aVertices[3].fZ = 0.5f;
+    aVertices[3].fRHW = 1.0f;
+    aVertices[3].fU = spriteInfo.fU1;
+    aVertices[3].fV = spriteInfo.fV0;
+
+    switch (nScreenMode) {
+      case 1: {
+        float fShift = (float)(RENDERER_nWindowWidth / 4);
+        aVertices[0].fX -= fShift;
+        aVertices[1].fX -= fShift;
+        aVertices[2].fX -= fShift;
+        aVertices[3].fX -= fShift;
+        break;
       }
-    } else {
-      fHalfWidth = (float)(RENDERER_nWindowWidth / 4);
-      aQuadVertexData[0].fX -= fHalfWidth;
-      aQuadVertexData[1].fX -= fHalfWidth;
-      aQuadVertexData[2].fX -= fHalfWidth;
-      aQuadVertexData[3].fX -= fHalfWidth;
+      case 2: {
+        float fShift = (float)(RENDERER_nWindowWidth / 4);
+        aVertices[0].fX += fShift;
+        aVertices[1].fX += fShift;
+        aVertices[2].fX += fShift;
+        aVertices[3].fX += fShift;
+        break;
+      }
     }
 
-    nScreenMode = RENDERER_nWindowHeight - 0x2f;
-    nPosY = RENDERER_nWindowWidth;
-    if (!(0.0 <= aQuadVertexData[0].fX && aQuadVertexData[0].fX < (float)RENDERER_nWindowWidth && 0.0 <= aQuadVertexData[0].fY && aQuadVertexData[0].fY < (float)nScreenMode || 0.0 <= aQuadVertexData[1].fX && aQuadVertexData[1].fX < (float)RENDERER_nWindowWidth && 0.0 <= aQuadVertexData[1].fY && aQuadVertexData[1].fY < (float)nScreenMode || 0.0 <= aQuadVertexData[2].fX && aQuadVertexData[2].fX < (float)RENDERER_nWindowWidth && 0.0 <= aQuadVertexData[2].fY && aQuadVertexData[2].fY < (float)nScreenMode || 0.0 <= aQuadVertexData[3].fX && aQuadVertexData[3].fX < (float)RENDERER_nWindowWidth && 0.0 <= aQuadVertexData[3].fY && aQuadVertexData[3].fY < (float)nScreenMode)) {
-      return;
+    int nScreenWidth = RENDERER_nWindowWidth;
+    int nScreenHeight = RENDERER_nWindowHeight - 47;
+    if ((aVertices[0].fX >= 0.0f && aVertices[0].fX < nScreenWidth && aVertices[0].fY >= 0.0f && aVertices[0].fY < nScreenHeight)
+        || (aVertices[1].fX >= 0.0f && aVertices[1].fX < nScreenWidth && aVertices[1].fY >= 0.0f && aVertices[1].fY < nScreenHeight)
+        || (aVertices[2].fX >= 0.0f && aVertices[2].fX < nScreenWidth && aVertices[2].fY >= 0.0f && aVertices[2].fY < nScreenHeight)
+        || (aVertices[3].fX >= 0.0f && aVertices[3].fX < nScreenWidth && aVertices[3].fY >= 0.0f && aVertices[3].fY < nScreenHeight)) {
+      uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
+      if (!RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, pPalette, 0, 1)) {
+        return TRUE;
+      }
+
+      RENDERER_D3D_SetBlendMode(1);
+      RENDERER_D3D_SetTextureFilterMode(1);
+      RENDERER_D3D_SetTextureStageColor(aVertices, dwGamma, nAlpha);
+      aVertices[1].dwDiffuse = aVertices[0].dwDiffuse;
+      aVertices[2].dwDiffuse = aVertices[0].dwDiffuse;
+      aVertices[3].dwDiffuse = aVertices[0].dwDiffuse;
+
+      D2D3DVertexStrc* pLocked;
+      if (g_pD3DSpriteQuadVB->Lock(0x21, (void**)&pLocked, nullptr)) {
+        return TRUE;
+      }
+
+      pLocked += gd3dVertexBufferOffset;
+      memcpy(pLocked, aVertices, sizeof(aVertices));
+      g_pD3DSpriteQuadVB->Unlock();
+      g_pD3DDevice->DrawPrimitiveVB(6, g_pD3DSpriteQuadVB, gd3dVertexBufferOffset, 4, 0x1c);
+      gd3dVertexBufferOffset += 4;
+      if (gd3dVertexBufferOffset > 43) {
+        gd3dVertexBufferOffset = 0;
+        return TRUE;
+      }
     }
 
-    uVar1 = SetDrawModeAndGetAlpha(nDrawMode);
-    nScreenMode = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nScreenMode + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)uVar1);
-    bTextureUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, pPalette, 0, 1);
-    if (!bTextureUploaded) {
-      return;
-    }
-
-    RENDERER_D3D_SetBlendMode(1);
-    RENDERER_D3D_SetTextureFilterMode(1);
-    RENDERER_D3D_SetTextureStageColor(aQuadVertexData, dwGamma, (char)nScreenMode);
-    aQuadVertexData[1].dwDiffuse = aQuadVertexData[0].dwDiffuse;
-    aQuadVertexData[2].dwDiffuse = aQuadVertexData[0].dwDiffuse;
-    aQuadVertexData[3].dwDiffuse = aQuadVertexData[0].dwDiffuse;
-    HVar2 = g_pD3DSpriteQuadVB->Lock(0x21, (void**)&pfLocked, nullptr);
-    if (HVar2) {
-      return;
-    }
-
-    pfDst = aQuadVertexData;
-    pfSrc = pfLocked + gd3dVertexBufferOffset * 8;
-    memcpy(pfSrc, pfDst, 0x80);
-    g_pD3DSpriteQuadVB->Unlock();
-    g_pD3DDevice->DrawPrimitiveVB(6, g_pD3DSpriteQuadVB, gd3dVertexBufferOffset, 4, 0x1c);
-    gd3dVertexBufferOffset += 4;
-    if (gd3dVertexBufferOffset <= 0x2b) {
-      return;
-    }
-
-    gd3dVertexBufferOffset = 0;
+    return TRUE;
 }
 
 BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, BYTE * pPalette) {
