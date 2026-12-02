@@ -378,20 +378,20 @@ BOOL __stdcall GAME_GetQuitGame() {
 }
 
 // Client app-mode entry. Init memory/UI, load language + string tables, init TXT tables, then run pfModes[] loop. Returns to launcher based on quit/game type.
-int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc * D2IniData) {
+int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc * pIniData) {
     // Static local variables (originally global data)
     static fnClientAppModeProc pfModes[7] = { nullptr, nullptr, &D2Client::GAME::Game::pfModes_EnterGame, &D2Client::GAME::Game::pfModes_Save, &D2Client::GAME::Game::pfModes_ExitGame, &D2Client::ClientModeInGame::NET_QServer_StartServer, &D2Client::ClientModeInGame::NET_QServer_ShutdownServer }; D2_STATIC_GUARD(pfModes, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::pfModes");
     static char gszModuleFileName[260] = {0}; D2_STATIC_GUARD(gszModuleFileName, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::gszModuleFileName");
     static HMODULE HMODULE_007a043c; D2_STATIC_GUARD_BSS(HMODULE_007a043c, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::HMODULE_007a043c");
     static int LastReturnTypeClientMode; D2_STATIC_GUARD_BSS(LastReturnTypeClientMode, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::LastReturnTypeClientMode");
 
-    D2IniConfigStrc* D2IniDataSlot;
-    D2IniData_client = D2IniData;
+    D2IniConfigStrc* pIniDataSlot;
+    D2IniData_client = pIniData;
     Fog::Memory::InitializeMemoryManagers(nullptr);
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
     /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ HMODULE_007a043c = hModule;
     GetModuleFileNameA(hModule, gszModuleFileName, 0x104);
-    BOOL bIsExpansion = LoadDataForGameAndSetupServer(D2IniData);
+    BOOL bIsExpansion = LoadDataForGameAndSetupServer(pIniData);
     if (!bIsExpansion) {
       return 0;
     }
@@ -411,8 +411,8 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
       return 0;
     }
 
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation((char*)&D2IniDataSlot, 0);
-    D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(D2Win::Src::D2WinArchive::ReturnZero(), 0, D2IniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
+    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation((char*)&pIniDataSlot, 0);
+    D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(D2Win::Src::D2WinArchive::ReturnZero(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
     gdwAppMode = APPMODE_SAVE;
     gbQuitGame = 1;
     do {
@@ -437,7 +437,7 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     if (gbQuitGame) {
       nReturnMode = 0;
     } else {
-      switch (D2IniData->nGAMETYPE) {
+      switch (pIniData->nGAMETYPE) {
         case GAMETYPE_SINGLEPLAYER:
         case GAMETYPE_LAN_HOST:
         case GAMETYPE_LAN_JOIN:

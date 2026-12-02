@@ -77,7 +77,7 @@ void __stdcall CLIENTMODE_SetCharacterDied();
 void __fastcall D2CLIENT_SetExitVar1(BOOL bResult);
 BOOL __stdcall GAME_GetQuitGame();
 // Client app-mode entry. Init memory/UI, load language + string tables, init TXT tables, then run pfModes[] loop. Returns to launcher based on quit/game type.
-int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, struct D2IniConfigStrc * D2IniData);
+int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, struct D2IniConfigStrc * pIniData);
 void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe);
 uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused);
 void Unreferenced_0044bb70();
