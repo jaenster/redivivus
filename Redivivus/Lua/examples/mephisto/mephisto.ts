@@ -5,18 +5,18 @@
 // a replica of the C++ and to the mechanical port (switch.ts), think by think.
 //
 // Where the C++ state went:
-//   dwArg2 (the state the next think starts from) is where the script is: inside rotation() or not.
+//   nArgs[2] (the state the next think starts from) is where the script is: inside rotation() or not.
 //     Its other values are never stored (0 and 4 only lead into each other through a case that
 //     nothing reaches; 1 and 3 are reset in the think that sets them).
-//   dwArg0 (casts left in a rotation) is a local of rotation().
-//   dwArg1 (the rotation's cadence: approach first, then cast) outlives a rotation: a rotation that
+//   nArgs[0] (casts left in a rotation) is a local of rotation().
+//   nArgs[1] (the rotation's cadence: approach first, then cast) outlives a rotation: a rotation that
 //     starts while the last one's cadence is under way casts at once. That is history, not a place
 //     in the program, so it stays a variable (Memory.cadence).
 import { Outcome, type Monster, type Think, type Unit } from "redivivus:server";
 import { guard, type Script } from "redivivus:shared";
 import { alternateTarget, endOfThink, hurtOf, P, Slot, WALL_MASK } from "./common";
 
-/** What the AI remembers across rotations (dwArg1): 0 approach first, else cast each think. */
+/** What the AI remembers across rotations (nArgs[1]): 0 approach first, else cast each think. */
 export interface Memory {
     cadence: number;
 }
@@ -108,7 +108,7 @@ function* rotationSteps(monster: Monster, think: Think, memory: Memory, steps: n
 }
 
 /**
- * A rotation of 3 to 5 thinks (dwArg0): the first in the think it starts in, the rest while the
+ * A rotation of 3 to 5 thinks (nArgs[0]): the first in the think it starts in, the rest while the
  * target stays out of melee range and within reach; otherwise the next think decides anew.
  */
 export function* rotation(monster: Monster, think: Think, memory: Memory): Script<void> {

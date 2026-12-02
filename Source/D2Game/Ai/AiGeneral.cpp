@@ -66,17 +66,17 @@ void __fastcall SetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber, int32_t
     switch (nArgNumber) {
       case 1:
         {
-          pAiGeneral->dwArg0 = nValue;
+          pAiGeneral->nArgs[0] = nValue;
           break;
         }
       case 2:
         {
-          pAiGeneral->dwArg1 = nValue;
+          pAiGeneral->nArgs[1] = nValue;
           return;
         }
       case 3:
         {
-          pAiGeneral->dwArg2 = nValue;
+          pAiGeneral->nArgs[2] = nValue;
           return;
         }
     }
@@ -96,15 +96,15 @@ int __fastcall GetAiArgument(D2UnitStrc * pMonster, int32_t nArgNumber) {
     switch (nArgNumber) {
       case 1:
         {
-          return pAiGeneral->dwArg0;
+          return pAiGeneral->nArgs[0];
         }
       case 2:
         {
-          return pAiGeneral->dwArg1;
+          return pAiGeneral->nArgs[1];
         }
       case 3:
         {
-          return pAiGeneral->dwArg2;
+          return pAiGeneral->nArgs[2];
         }
     }
 
