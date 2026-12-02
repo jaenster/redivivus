@@ -355,6 +355,7 @@ export interface D2AiBloodLordScanStrc {
     nMaxDistance: number;
     nNearestDist: number;
     nWoundedDist: number;
+    nUnused14: CArray<number>;
 }
 /** struct D2AiClassCountScanStrc (Source/D2Game/Monster/Ai/AI.h). */
 export interface D2AiClassCountScanStrc {
