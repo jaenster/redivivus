@@ -5494,7 +5494,7 @@ export interface NS_D2Common_DATATBLS_FieldTbls<T extends Tier> {
     readonly "FIELDTBLS_FreePoint": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined) => void>;
     readonly "FIELDTBLS_GetFieldCenterOffsets": EngineFunction<(this: void, pdwHalfWidth: P<T, "uint32_t"> | undefined, pdwHalfHeight: P<T, "uint32_t"> | undefined) => void>;
     readonly "FIELDTBLS_GetFieldValueAtCoords": EngineFunction<(this: void, pnFieldOrigin: P<T, "int"> | undefined, nX: number, nY: number) => number>;
-    readonly "FIELDTBLS_InitFieldData": EngineFunction<(this: void, pArchive: P<T, "D2ExpFieldFileStrc"> | undefined, dwUnused: number) => number>;
+    readonly "FIELDTBLS_InitFieldData": EngineFunction<(this: void, pExpField: P<T, "uint8_t"> | undefined, nFileSize: number) => number>;
     readonly "FIELDTBLS_LoadExpFieldFile": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined) => void>;
     readonly "FIELDTBLS_StepFieldTowardsPoint": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pX: P<T, "int"> | undefined, pY: P<T, "int"> | undefined) => number>;
     readonly "FIELDTBLS_TracePathCheckCollision": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, eCollisionFlag: number) => number>;

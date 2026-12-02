@@ -27,7 +27,7 @@ D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_TracePathCheckCollision", 
 D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_LoadExpFieldFile", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4867, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4858, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_InitFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4858, 6, "npn", "D2ExpFieldFileStrc"),
+    D2LUA_OV(4858, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_InitFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4858, 6, "npn", "uint8_t"),
     D2LUA_OV(4859, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreeFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4859, 6, "n", ""),
     D2LUA_OV(4860, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldCenterOffsets", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4860, 6, "vpp", "uint32_t|uint32_t"),
     D2LUA_OV(4861, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_AllocPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4861, 6, "p", "POINT"),
