@@ -4348,8 +4348,8 @@ void __fastcall NPCMENU_ReadGameQuestRecord(uint8_t * pQuestBits) {
     D2Common::QuestRecord::ReadQuestRecordFromBuffer(gNpcMenuState.pGameQuestRecord, (char*)pQuestBits, 0x60, 0);
 }
 
-// JMP thunk
-void __stdcall thunk_SetInventoryNeedsRefresh() {
+// JMP thunk; HandleItemInShop passes the shop NPC, which it ignores.
+void __fastcall thunk_SetInventoryNeedsRefresh(D2UnitStrc * pNpcUnit) {
     ::D2Client::UI::Inv::INV_SetRefreshFlag();
 }
 
