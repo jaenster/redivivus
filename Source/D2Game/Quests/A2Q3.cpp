@@ -524,167 +524,115 @@ BOOL __fastcall Q11_CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, D2UnitSt
 // Slot from objects.txt OperateFn 24.
 // 1.14d mac: 00224eb4
 BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
-    D2UnitStrc* pPlayerData;
-    D2RoomStrc* pRoom;
-    D2SeedStrc* pQuestSeed;
-    eD2LevelId eAltarLevelId;
-    int32_t nAltarGUID;
-    int iDropLoop;
-    eD2LevelId eLevelId;
-    ::SGAMEDATA* pGame3;
-    int nDroppedItemCount;
-    int32_t* ppDroppedBodyPartCount;
-    uint32_t seedNext;
-    D2QuestDataStrc* pHoradricStaffQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheTaintedSun);
-    if (!pHoradricStaffQuestData) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheTaintedSun);
+    if (!pQuestData) {
       return 0;
     }
 
-    ::SGAMEDATA* pGame2 = pOperation->sArg.pGame;
-    D2QuestDataStrc* pTaintedSunQuestData = pHoradricStaffQuestData;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame2, pOperation->pAttacker);
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
-    /* GetQuestState(buf, A2Q3, 0=Completed) - or already Completed?
-                         (RewardAwaits|Completed -> just play sound) */ /* GetQuestState(buf, questId 0xa=QUEST_TheHoradricStaff/A2Q2, 0=Completed) -
-                         guard: if staff quest done (or holds vip/hst item), don't re-run altar */ if ((bQuestState == 1 || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed) , bQuestState == 1)) && (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed) , bQuestState == 1 || (pPlayerData = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20706976) , pPlayerData || (pPlayerData = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368) , pPlayerData != 0)))) {
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker);
+    if ((D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed) == 1) && (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed) == 1 || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20706976) || ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368))) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-    } else {
-      D2QuestDataA2Q3Strc* pDVar1;
-      pPlayerData = pOperation->sArg.pVictim;
-      if (!pPlayerData || pPlayerData->eAnimMode.ePlayerMode == Death) {
-        pDVar1 = pHoradricStaffQuestData->pQuestSpecificData.pA2Q3;
-        if (pTaintedSunQuestData->bIsNotIntroduction != '\0') {
-          pRoom = D2Common::Units::UNITS_GetRoom(pPlayerData);
-          pDVar1->pAltarRoom = pRoom;
-          eAltarLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-          pDVar1->nAltarLevelId = eAltarLevelId;
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-          pDVar1->nViperAmuletUpdateFlag = 2;
-          pDVar1->bViperAmuletInitialized = true;
-          pPlayerData = pOperation->sArg.pVictim;
-          if (!pPlayerData) {
-            nAltarGUID = -1;
-          } else {
-            nAltarGUID = pPlayerData->nUnitGUID;
-          }
+      return 0;
+    }
 
-          pDVar1->nViperAmuletUnitGUID = nAltarGUID;
-          pDVar1->bTaintedSunStartedFailed = true;
-          if (pTaintedSunQuestData->bIsNotIntroduction != '\0') {
-            pGame3 = pTaintedSunQuestData->pGame;
-            if (pGame3->pAct[1]) {
-              pTaintedSunQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
-              D2Common::Environment::DRLGENV_TaintedSunEnd(pGame3->pAct[1]);
-              UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame3, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
-            }
+    D2UnitStrc* pObject = pOperation->sArg.pVictim;
+    if (pObject && pObject->eAnimMode.ePlayerMode != Death) {
+      return 0;
+    }
 
-            QUEST_DebugPrint(pTaintedSunQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3df);
-            QUEST_SetStateFlag(pTaintedSunQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3e0);
-            NotifyPlayersAboutEvent(pTaintedSunQuestData->pGame, 6);
-          }
-
-          pDVar1->nViperAmuletDropCount = 0;
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
-          if (pTaintedSunQuestData->bIsNotIntroduction != '\0') {
-            /* GetQuestState(buf, A2Q3, 0=Completed) - only write completion if not already
-                         Completed */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
-            if (!bQuestState) {
-              /* SetQuestState(buf, A2Q3, 1=RewardAwaits) - altar destroyed: reward now
-                         pending */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
-              /* SetQuestState(buf, A2Q3, 0xd=JustCompleted) - mark just-completed self tick
-                          */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
-              /* UnsetQuestState(buf, A2Q3, 0xe=CannotCompleteQuestInGame) - clear the
-                         lockout: it's done now */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
-            }
-
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_CheckViperAmuletRoomComplete);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_PropagateRewardToParty);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_PlayCompletionSound);
-            /* SetQuestRecordState(game, A2Q3, 0xd=JustCompleted) - broadcast completion to
-                         all participants */ QUEST_SetQuestRecordState(pOperation->sArg.pGame, pTaintedSunQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
-          }
-
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pDVar1->pAltarRoom);
-          pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
-          nDroppedItemCount = 0;
-          if (pDVar1->nViperAmuletDropCount > 0) {
-            iDropLoop = 0;
-            do {
-              pPlayerData = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, (int32_t*)&eLevelId, nullptr, -1, 0);
-              if (pPlayerData) {
-                D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pPlayerData, ITEMFLAG_IDENTIFIED, 1);
-                nDroppedItemCount++;
-              }
-
-              iDropLoop++;
-            } while (iDropLoop < pDVar1->nViperAmuletDropCount);
-          }
-
-          pHoradricStaffQuestData = GetQuestDataByQuestNoInternal(pTaintedSunQuestData->pGame, QUESTINT_TheHoradricStaff);
-          if (pHoradricStaffQuestData) {
-            ppDroppedBodyPartCount = &pHoradricStaffQuestData->pQuestSpecificData.pA2Q2->nVipCount;
-            *ppDroppedBodyPartCount += nDroppedItemCount;
-          }
-
-          Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
-          pQuestSeed = GetQuestControlSeed(pOperation->sArg.pGame);
-          seedNext = D2_SeedRoll(pQuestSeed);
-          iDropLoop = seedNext % 5 + 5;
-          if (iDropLoop > 0) {
-            do {
-              Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-              iDropLoop--;
-            } while (iDropLoop);
-          }
-
-          pHoradricStaffQuestData = pTaintedSunQuestData;
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pTaintedSunQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SetCannotComplete);
-          AddQuestTimer(pHoradricStaffQuestData, Q11_OnEndCallback, 10);
-          return 0;
+    D2QuestDataA2Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q3;
+    if (!pQuestData->bIsNotIntroduction) {
+      D2Common::Units::ChangeAnimMode(pObject, 1);
+      pQuestSpecific->nViperAmuletUpdateFlag = 2;
+      pQuestSpecific->nViperAmuletDropCount = 0;
+      pQuestSpecific->bTaintedSunStartedFailed = true;
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
+      int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
+      int nDroppedItemCount = 0;
+      for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
+        D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nDropLevelId, nullptr, -1, 0);
+        if (pItem) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+          nDroppedItemCount++;
         }
+      }
 
-        D2Common::Units::ChangeAnimMode(pPlayerData, 1);
-        pDVar1->nViperAmuletUpdateFlag = 2;
-        iDropLoop = 0;
-        pDVar1->nViperAmuletDropCount = 0;
-        pDVar1->bTaintedSunStartedFailed = true;
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
-        pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-        int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom); // was kept in the pGame3 slot
-        pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
-        nDroppedItemCount = 0;
-        if (pDVar1->nViperAmuletDropCount > 0) {
-          do {
-            pPlayerData = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nDropLevelId, nullptr, -1, 0);
-            if (pPlayerData) {
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pPlayerData, ITEMFLAG_IDENTIFIED, 1);
-              nDroppedItemCount++;
-            }
+      Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
+      int nGoldDrops = D2_SeedRoll(GetQuestControlSeed(pOperation->sArg.pGame)) % 5 + 5;
+      for (int i = 0; i < nGoldDrops; i++) {
+        Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+      }
 
-            iDropLoop++;
-          } while (iDropLoop < pDVar1->nViperAmuletDropCount);
-        }
+      D2QuestDataStrc* pStaffQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheHoradricStaff);
+      if (pStaffQuest) {
+        pStaffQuest->pQuestSpecificData.pA2Q2->nVipCount += nDroppedItemCount;
+      }
 
-        Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
-        pQuestSeed = GetQuestControlSeed(pOperation->sArg.pGame);
-        seedNext = D2_SeedRoll(pQuestSeed);
-        iDropLoop = seedNext % 5 + 5;
-        if (iDropLoop > 0) {
-          do {
-            Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-            iDropLoop--;
-          } while (iDropLoop);
-        }
+      return 0;
+    }
 
-        pHoradricStaffQuestData = GetQuestDataByQuestNoInternal(pTaintedSunQuestData->pGame, QUESTINT_TheHoradricStaff);
-        if (pHoradricStaffQuestData) {
-          ppDroppedBodyPartCount = &pHoradricStaffQuestData->pQuestSpecificData.pA2Q2->nVipCount;
-          *ppDroppedBodyPartCount += nDroppedItemCount;
-          return 0;
-        }
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pObject);
+    pQuestSpecific->pAltarRoom = pRoom;
+    pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+    pQuestSpecific->nViperAmuletUpdateFlag = 2;
+    pQuestSpecific->bViperAmuletInitialized = true;
+    pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.pVictim);
+    pQuestSpecific->bTaintedSunStartedFailed = true;
+    if (pQuestData->bIsNotIntroduction) {
+      ::SGAMEDATA* pGame3 = pQuestData->pGame;
+      if (pGame3->pAct[1]) {
+        pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
+        D2Common::Environment::DRLGENV_TaintedSunEnd(pGame3->pAct[1]);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame3, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
+      }
+
+      QUEST_DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3df);
+      QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3e0);
+      NotifyPlayersAboutEvent(pQuestData->pGame, 6);
+    }
+
+    pQuestSpecific->nViperAmuletDropCount = 0;
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
+    if (pQuestData->bIsNotIntroduction) {
+      if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed)) {
+        D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
+        D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
+        D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
+      }
+
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_CheckViperAmuletRoomComplete);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_PropagateRewardToParty);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_PlayCompletionSound);
+      QUEST_SetQuestRecordState(pOperation->sArg.pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+    }
+
+    int32_t nLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pQuestSpecific->pAltarRoom);
+    pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
+    int nDroppedItemCount = 0;
+    for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
+      D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nLevelId, nullptr, -1, 0);
+      if (pItem) {
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+        nDroppedItemCount++;
       }
     }
 
+    D2QuestDataStrc* pStaffQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheHoradricStaff);
+    if (pStaffQuest) {
+      pStaffQuest->pQuestSpecificData.pA2Q2->nVipCount += nDroppedItemCount;
+    }
+
+    Objects::ObjectsMode::RollChestDrops(pOperation, QUALITY_MAGIC);
+    int nGoldDrops = D2_SeedRoll(GetQuestControlSeed(pOperation->sArg.pGame)) % 5 + 5;
+    for (int i = 0; i < nGoldDrops; i++) {
+      Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
+    }
+
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SetCannotComplete);
+    AddQuestTimer(pQuestData, Q11_OnEndCallback, 10);
     return 0;
 }
 

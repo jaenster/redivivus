@@ -4316,127 +4316,70 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
     // Static local variables (originally global data)
     static int MISSILESSRVDMGFUNCS_SIZE = 0x1f; D2_STATIC_GUARD(MISSILESSRVDMGFUNCS_SIZE, "D2Game::MISSILES::MissilesMode::Hits::MISSILESSRVDMGFUNCS_SIZE");
 
-    uint32_t _bCanAttackTarget;
-    BOOL bCanAttackTarget;
-    BOOL bIsOwner;
-    int32_t nToHitThenStat;
-    uint32_t nHitFuncResult;
-    D2RoomStrc* pRoom;
-    D2DamageStrc tDamage;
-    D2UnitStrc* pOwnerSaved;
-    ::SGAMEDATA* pGameSaved;
-    D2MissilesTxt* pMissilesTxt;
-    int nMissileId;
-    int nPierce;
-    short int nFuncIdx;
-    if (!pUnit || (nMissileId = pUnit->nClassId , nMissileId < 0) || nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      pMissilesTxt = 0;
-    } else {
-      pMissilesTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
-    }
-
-    D2UnitStrc* pOwner;
-    pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    uint32_t nKillFlags;
-    nKillFlags = 2;
-    uint32_t nHitResult;
-    nHitResult = 3;
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    uint32_t nKillFlags = 2;
+    uint32_t nHitResult = 3;
     if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
       nKillFlags = 0;
     }
-    if (!pTarget) {
-      if (pOwner) {
-        if (pTarget) {
-          if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-            nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_skill_pierce, 0);
-            if (nPierce || (nToHitThenStat = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0) , nToHitThenStat != 0)) {
-              nHitResult = getDamageTarget(pUnit);
-            }
-          }
-        }
-      }
-    } else {
-      int32_t eCurrMode;
-      if (pMissilesTxt->NextHit != '\0') {
-        bIsOwner = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_justhit);
-        if (bIsOwner) {
-          return 1;
-        }
-      }
 
-      bIsOwner = D2Common::Units::Missile::CheckUnitIfOwner(pUnit, pTarget);
-      if (bIsOwner) {
+    if (pTarget) {
+      if (pMissilesTxt->NextHit && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_justhit)) {
+        return 1;
+      }
+      if (D2Common::Units::Missile::CheckUnitIfOwner(pUnit, pTarget)) {
         return 1;
       }
 
       D2Common::Units::Missile::SetOwner(pUnit, pTarget);
-      if (!pUnit) {
-        eCurrMode = 0;
-      } else {
-        eCurrMode = pUnit->eAnimMode.ePlayerMode;
-      }
-
-      bIsOwner = MISSMODE_CheckCollisionMode(eCurrMode, pTarget);
-      if (!bIsOwner) {
+      if (!MISSMODE_CheckCollisionMode(!pUnit ? 0 : pUnit->eAnimMode.ePlayerMode, pTarget)) {
         return 1;
       }
-      if (pOwner) {
-        _bCanAttackTarget = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pOwner, pTarget);
-        if (!_bCanAttackTarget && pMissilesTxt->CollideFriend == '\0') {
-          return 1;
+      if (pOwner && !UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pOwner, pTarget) && !pMissilesTxt->CollideFriend) {
+        return 1;
+      }
+    }
+
+    if (pOwner && pTarget && (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_skill_pierce, 0) || D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0)) {
+        nHitResult = getDamageTarget(pUnit);
+      }
+    }
+
+    if (pMissilesTxt->CollideKill) {
+      nKillFlags |= 1;
+    }
+
+    if (pTarget) {
+      if (pMissilesTxt->ToHit) {
+        int32_t nToHit = 0;
+        if (pUnit) {
+          nToHit = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_tohit, 0);
         }
-        if (pOwner) {
-          if (pTarget) {
-            if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-              nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_skill_pierce, 0);
-              if (nPierce || (nToHitThenStat = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0) , nToHitThenStat != 0)) {
-                nHitResult = getDamageTarget(pUnit);
+        if (!UNIT::SUnitDmg::DAMAGE_RollAttackHit(pOwner, pTarget, nToHit, 1)) {
+          MISSMODE_ApplyNextHitState(pUnit, pTarget);
+          UNIT::SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
+          if (pMissilesTxt->AlwaysExplode) {
+            int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
+            if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
+              if ((*MISSILESSRVHITFUNCS[nFuncIdx])(pGame, pUnit, pTarget) & 4) {
+                return 1;
               }
             }
           }
+
+          return 2;
         }
       }
+    } else if (!bForceHit && !pMissilesTxt->AlwaysExplode) {
+      goto check_kill_on_collide;
     }
-    if (pMissilesTxt->CollideKill != '\0') {
-      nKillFlags |= 1;
-    }
-    if (pTarget) {
-      if (pMissilesTxt->ToHit != '\0') {
-        nToHitThenStat = 0;
-        if (pUnit) {
-          nToHitThenStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_tohit, 0);
-        }
 
-        bIsOwner = UNIT::SUnitDmg::DAMAGE_RollAttackHit(pOwner, pTarget, nToHitThenStat, 1);
-        if (!bIsOwner) {
-          MISSMODE_ApplyNextHitState(pUnit, pTarget);
-          UNIT::SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
-          if (pMissilesTxt->AlwaysExplode == '\0') {
-            return 2;
-          }
-
-          nFuncIdx = pMissilesTxt->nSrvHitFunc;
-          if (!(nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE)) {
-            return 2;
-          }
-
-          nHitFuncResult = (*MISSILESSRVHITFUNCS[nFuncIdx])(pGame, pUnit, pTarget);
-          if (!(nHitFuncResult & 4)) {
-            return 2;
-          }
-
-          return 1;
-        }
-      }
-    } else {
-      if (!bForceHit && pMissilesTxt->AlwaysExplode == '\0') {
-        goto check_kill_on_collide;
-      }
-    }
     if (nHitResult & 2) {
       MISSMODE_ApplyNextHitState(pUnit, pTarget);
       UNIT::SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
-      nFuncIdx = pMissilesTxt->nSrvHitFunc;
+      int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
       if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
         nKillFlags = (*MISSILESSRVHITFUNCS[nFuncIdx])(pGame, pUnit, pTarget);
         if (nKillFlags & 4) {
@@ -4444,9 +4387,11 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
         }
       }
     }
-    if (pTarget && nKillFlags & 2) {
+
+    if (pTarget && (nKillFlags & 2)) {
+      D2DamageStrc tDamage;
       MISSILE_SetDamage(pGame, pOwner, pUnit, pTarget, &tDamage);
-      nFuncIdx = pMissilesTxt->nSrvDmgFunc;
+      int16_t nFuncIdx = pMissilesTxt->nSrvDmgFunc;
       if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVDMGFUNCS_SIZE) {
         (*MISSILESSRVDMGFUNCS[nFuncIdx])(pGame, pUnit, pTarget, &tDamage);
       }
@@ -4455,14 +4400,15 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
     }
 
     check_kill_on_collide:
-    if ((nKillFlags & 1 || bForceHit) && nHitResult & 1) {
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    if (((nKillFlags & 1) || bForceHit) && (nHitResult & 1)) {
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (pRoom) {
         D2Common::Collision::RemoveCollision_Width(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::GetUnitSizeX(pUnit), 0x40);
       }
 
       return 2;
     }
+
     return 1;
 }
 
