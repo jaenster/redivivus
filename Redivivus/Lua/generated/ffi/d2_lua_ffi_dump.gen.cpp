@@ -23658,7 +23658,7 @@ static void R656() {
 }
 static d2_lua_ffi_dump::Add s_tR656(&R656);
 
-// D2LowQualityItemsTableStrc: Source/D2Common/DataTbls/ItemTbls.h:153
+// D2LowQualityItemsTableStrc: Source/D2Common/DataTbls/ItemTbls.h:148
 static void R657() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LowQualityItemsTableStrc T;
@@ -23670,7 +23670,7 @@ static void R657() {
 }
 static d2_lua_ffi_dump::Add s_tR657(&R657);
 
-// D2LowQualityItemsTxt: Source/D2Common/DataTbls/ItemTbls.h:145
+// D2LowQualityItemsTxt: Source/D2Common/DataTbls/ItemTbls.h:140
 static void R658() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LowQualityItemsTxt T;
@@ -33584,7 +33584,7 @@ static void R932() {
 }
 static d2_lua_ffi_dump::Add s_tR932(&R932);
 
-// D2RareAffixTableStrc: Source/D2Common/DataTbls/ItemTbls.h:194
+// D2RareAffixTableStrc: Source/D2Common/DataTbls/ItemTbls.h:189
 static void R933() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RareAffixTableStrc T;
@@ -42479,7 +42479,7 @@ static void R1405() {
 }
 static d2_lua_ffi_dump::Add s_tR1405(&R1405);
 
-// TXT_AllocTxt_itemstatcost_Slotm8: Source/D2Common/DataTbls/ItemTbls.h:203
+// TXT_AllocTxt_itemstatcost_Slotm8: Source/D2Common/DataTbls/ItemTbls.h:198
 static void R1406() {
     using namespace d2_lua_ffi_dump;
     typedef ::TXT_AllocTxt_itemstatcost_Slotm8 T;
