@@ -2539,150 +2539,96 @@ void __fastcall AITHINK_Fn1_NecroPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 // Hireling (merc) AI: chooses and casts a skill from the hireling's level-appropriate Hireling.txt row. Validates nMonStatIdx against MonStats table. Looks up the row via GetHirelingText (expansion, type, merc level), then for each of up to 6 listed skills computes a weighted chance (defaultchance + per-level-diff scaling), skipping skills the unit lacks, aura skills whose state is already active, and Inferno when the target is out of range. Rolls the merc seed (*pnParam) modulo the cumulative chance and selects the matching skill; casts it via SERVER_UNIT_CastSkill (or Server_SelectSkill for flagged skills). If no weighted skill fires, falls back by MonStat id to a default skill cast, melee approach (CalledOnEndAiFunction1) when in range, or PlanNextAiMove otherwise.
 // 1.14d mac: 002a244d
 void __fastcall AI_Hireling_SelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatIdx, int nHirelingType, D2UnitStrc * pUnit2, D2SeedStrc * pSeed) {
-    D2SkillStrc* pSkill;
-    int32_t nCollisionDist;
-    BOOL bIsInMeleeRange;
-    D2SkillsTxt* pSkillTxt;
-    uint32_t nSkillChances[6];
-    int nSkillIdx;
-    eD2Skills eSkillId;
-    short int nAuraStateTmp;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr;
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatIdx);
     if (!pMonStats) {
       return;
     }
 
-    D2UnitStrc* pUnitLocal;
-    pUnitLocal = pUnit;
-    ::SGAMEDATA* pGameLocal;
-    pGameLocal = pGame;
-    int nUnitLevel;
-    nUnitLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    D2HirelingTxt* pHirelingTxt;
-    pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, nHirelingType, nUnitLevel);
+    int32_t nUnitLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, nHirelingType, nUnitLevel);
     if (!pHirelingTxt) {
       return;
     }
 
-    int nLevelDiff;
-    nLevelDiff = nUnitLevel - pHirelingTxt->level;
-    uint32_t nCumulChance;
-    nCumulChance = pHirelingTxt->defaultchance;
+    int32_t nTotalChance = pHirelingTxt->defaultchance;
+    int32_t nLevelDiff = nUnitLevel - pHirelingTxt->level;
     if (nLevelDiff < 0) {
       nLevelDiff = 0;
     }
 
-    eD2Skills* pHirelingType;
-    pHirelingType = (eD2Skills*)pHirelingTxt->nSkillId;
-    for (nSkillIdx = 0; nSkillIdx < (int)(sizeof(nSkillChances) / sizeof(nSkillChances[0])); pHirelingType++ , nSkillIdx++) {
-      eSkillId = *pHirelingType;
-      if ((int)eSkillId <= 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    int32_t nSkillChances[6];
+    for (int32_t i = 0; i < 6; ++i) {
+      if (pHirelingTxt->nSkillId[i] <= 0 || pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
         break;
       }
-      if ((int)eSkillId >= 0) {
-        pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
-        if (pSkillTxt) {
-          nSkillChances[nSkillIdx] = 0;
-          pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
-          if (pSkill) {
-            nUnitLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-            if (nUnitLevel > 0 && (pSkillTxt->aitype != '\x01' || (nAuraStateTmp = pSkillTxt->aurastate , nAuraStateTmp < 0 || (int)nAuraStateTmp >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bIsInMeleeRange = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)nAuraStateTmp) , !bIsInMeleeRange))) {
-              if (eSkillId == SKILL_Inferno) {
-                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Inferno, -1);
-                if (pUnit2) {
-                  nUnitLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-                  nCollisionDist = D2Common::Collision::GetCollisionDistance(pUnit, pUnit2);
-                  if (nCollisionDist > nUnitLevel / 2 + 4) {
-                    continue;
-                  }
-                }
-              }
 
-              nUnitLevel = *(int*)((char*)pHirelingType + (offsetof(D2HirelingTxt, nSkillChanceRerLvl) - offsetof(D2HirelingTxt, nSkillId))) * nLevelDiff;
-              nCumulChance = nCumulChance + nUnitLevel / 4 + *(int*)((char*)pHirelingType + (offsetof(D2HirelingTxt, nSkillChance) - offsetof(D2HirelingTxt, nSkillId)));
-              nSkillChances[nSkillIdx] = nCumulChance;
-            }
-          }
+      eD2Skills eSkillId = (eD2Skills)pHirelingTxt->nSkillId[i];
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkillId);
+      if (!pSkillsTxt) {
+        continue;
+      }
+
+      nSkillChances[i] = 0;
+      D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
+      if (!pSkill || D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) <= 0) {
+        continue;
+      }
+
+      if (pSkillsTxt->aitype == 1 && pSkillsTxt->aurastate >= 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillsTxt->aurastate)) {
+        continue;
+      }
+
+      if (eSkillId == SKILL_Inferno) {
+        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
+        if (pUnit2 && D2Common::Collision::GetCollisionDistance(pUnit, pUnit2) > D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) / 2 + 4) {
+          continue;
         }
       }
+
+      nTotalChance += pHirelingTxt->nSkillChance[i] + nLevelDiff * pHirelingTxt->nSkillChanceRerLvl[i] / 4;
+      nSkillChances[i] = nTotalChance;
     }
 
-    uint32_t nSeedHighTmp;
-    nSeedHighTmp = nCumulChance + 1;
-    if ((int)nSeedHighTmp <= 0) {
-      nSeedHighTmp = 0;
-    } else {
-      pUnit = pUnitLocal;
-      if (nSeedHighTmp & nCumulChance) {
-        nSeedHighTmp = D2_SeedRoll(pSeed) % nSeedHighTmp;
-      } else {
-        nSeedHighTmp = nCumulChance & D2_SeedRoll(pSeed);
+    int32_t nRoll = D2_SeedRollLimited(pSeed, nTotalChance + 1);
+    if (nRoll >= pHirelingTxt->defaultchance) {
+      int32_t i = 0;
+      while (nRoll > nSkillChances[i] && i < 6) {
+        ++i;
       }
-    }
-    if ((int)nSeedHighTmp >= pHirelingTxt->defaultchance) {
-      nUnitLevel = 0;
-      if ((int)nSeedHighTmp > (int)nSkillChances[0]) {
-        do {
-          if (nUnitLevel >= 6) {
-            goto fallback_by_merc_class;
+
+      if (i < 6) {
+        int32_t nSkillId = pHirelingTxt->nSkillId[i];
+        if (nSkillId > 0) {
+          D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+          // skills.txt flag bit 5: aura
+          if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+            SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, (eD2Skills)nSkillId, -1);
+            PlanNextAiMove(pGame, pUnit, 10);
+            return;
           }
 
-          nUnitLevel++;
-        } while ((int)nSeedHighTmp > (int)nSkillChances[nUnitLevel]);
-
-        if (nUnitLevel >= 6) {
-          goto fallback_by_merc_class;
-        }
-      }
-
-      eSkillId = pHirelingTxt->nSkillId[nUnitLevel];
-      if ((int)eSkillId > 0) {
-        if ((int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-          pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
-        } else {
-          pSkillTxt = 0;
-        }
-        if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-          SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, eSkillId, -1);
-          PlanNextAiMove(pGameLocal, pUnit, 10);
+          SERVER_UNIT_CastSkill(pGame, pUnit, pHirelingTxt->nSkillMode[i], (eD2Skills)nSkillId, pUnit2, 0, 0);
           return;
         }
-
-        SERVER_UNIT_CastSkill(pGameLocal, pUnit, pHirelingTxt->nSkillMode[nUnitLevel], eSkillId, pUnit2, 0, 0);
-        return;
       }
     }
 
-    fallback_by_merc_class:
-    if (nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      if (nMonStatIdx <= 0x167) {
-        if (nMonStatIdx != 0x167) {
-          goto check_rogue_or_desert_merc;
+    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatIdx)) {
+      case MonsterUnitRogueScout:
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pUnit2, 0, 0);
+        return;
+      case MonsterUnitGuard:
+      case MonsterUnitWolf1:
+      case MonsterUnitHs1:
+      case MonsterUnitH2:
+        if (D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0)) {
+          AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pUnit2);
+          return;
         }
-      } else if (nMonStatIdx < 0x230 || nMonStatIdx > 0x231) {
-        PlanNextAiMove(pGameLocal, pUnit, 10);
-        return;
-      }
-    } else {
-      nMonStatIdx = -1;
-      check_rogue_or_desert_merc:
-      if (nMonStatIdx == 0x10f) {
-        SERVER_UNIT_CastSkill(pGameLocal, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pUnit2, 0, 0);
-        return;
-      }
-      if (nMonStatIdx != 0x152) {
-        PlanNextAiMove(pGameLocal, pUnit, 10);
-        return;
-      }
-    }
-    bIsInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0);
-    if (bIsInMeleeRange) {
-      AI_ChangeModeAndTargetUnit(pGameLocal, pUnit, 4, pUnit2);
-      return;
+        break;
     }
 
-    PlanNextAiMove(pGameLocal, pUnit, 10);
+    PlanNextAiMove(pGame, pUnit, 10);
 }
 
 // Per-tick combat logic for mercenary/hireling units. Computes a skill-use chance from the merc's level and MonStats2 base value (capped at 94%). Uses a seeded RNG to decide skill vs. normal attack. For ranged hirelings (no ranged skill): at close range may walk away, otherwise casts via AI_Hireling_SelectAndCastSkill. For melee hirelings: charges via MONSTERAI_CommandRunToUnit until in range, then attacks. Falls back to PlanNextAiMove if pet data is missing.
