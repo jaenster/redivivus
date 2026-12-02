@@ -4149,7 +4149,7 @@ void __fastcall MONSTER_AttackTarget(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 001da58e
-void __stdcall MONSTER_SetSandLeaperHitResultFlag(D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
+void __fastcall MONSTER_SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
     if (!(pDamage->wResultFlags & 4)) {
       return;
     }
