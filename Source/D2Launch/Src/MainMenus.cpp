@@ -8333,21 +8333,15 @@ void __stdcall PlaysBlizzardNorthCutScene() {
 void __stdcall UIMENU_MainMenuAgain() {
     char szLastBnetAccount[1024];
     gbMainMenuUIActive = 1;
-    BOOL bResult;
-    bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-    if (bResult) {
-      bResult = Launcher::LAUNCHER_IsBnetConnectInProgress();
-      if (!bResult) {
-        goto build_login_form;
-      }
-
+    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    if (bConnected && !Launcher::LAUNCHER_IsBnetConnectInProgress()) {
+      goto build_login_form;
+    }
+    if (bConnected) {
       Launcher::LAUNCHER_DisconnectFromBnet();
     }
-
     UIMENU_MainMenu();
-    uint32_t bConnectResult;
-    bConnectResult = Launcher::CLIENT_ConnectToBattleNet();
-    if (!bConnectResult) {
+    if (!Launcher::CLIENT_ConnectToBattleNet()) {
       return;
     }
 
@@ -8365,8 +8359,7 @@ void __stdcall UIMENU_MainMenuAgain() {
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x1b);
     wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1469);
     D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, wszLabel);
-    bResult = Fog::D2CheckExpansionGame();
-    if (!bResult) {
+    if (!Fog::D2CheckExpansionGame()) {
       pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x1f);
       D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1454), 0, false, 0);
     }
@@ -8381,14 +8374,12 @@ void __stdcall UIMENU_MainMenuAgain() {
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength(gpBnetPasswordEditBox, 0xd);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpBnetPasswordEditBox, EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpBnetPasswordEditBox, MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain);
-    int32_t bHasLastAccount = Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, 0x400);
-    ::D2WinEditBox* pFocusControl = gpBnetAccountEditBox;
-    if (bHasLastAccount) {
+    if (Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, 0x400)) {
       D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi(gpBnetAccountEditBox, szLastBnetAccount);
-      pFocusControl = gpBnetPasswordEditBox;
+      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpBnetPasswordEditBox->sControl);
+    } else {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpBnetAccountEditBox->sControl);
     }
-
-    D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&pFocusControl->sControl);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_LinkTabOrder(gpBnetAccountEditBox, gpBnetPasswordEditBox);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_LinkTabOrder(gpBnetPasswordEditBox, gpBnetAccountEditBox);
     FORMS_CreateAnyFormFromListExEx(0x24);
@@ -8402,12 +8393,9 @@ void __stdcall UIMENU_MainMenuAgain() {
       D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, wszLabel);
     }
 
-    int nTextArg = D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic();
-    if (!nTextArg) {
-      return;
+    if (D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic()) {
+      D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
     }
-
-    D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
 }
 
 // 1.14d mac: 002c67ee
