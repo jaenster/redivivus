@@ -94,14 +94,7 @@ __attribute__((noinline)) inline int32_t __fastcall SKILLS_GetManaCostMultiplier
 #ifndef D2_DEFINED_INLINE_004cc7c0
 #define D2_DEFINED_INLINE_004cc7c0
 __attribute__((noinline)) inline int32_t __fastcall MISSILE_GetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel) {
-    if (nSkillId < 0) {
-      return 0;
-    }
-    if (!(nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillsTxtLine = ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId;
+    D2SkillsTxt* pSkillsTxtLine = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
     }
