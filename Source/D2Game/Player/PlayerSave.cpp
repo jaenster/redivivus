@@ -2059,7 +2059,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2OldMercSaveStrc {
     /* 0x0A */ uint16_t wNameIndex;
     /* 0x0C */ uint16_t wHirelingId;
     /* 0x0E */ uint32_t dwExperience;
-} D2_PACKED_END;
+}; D2_PACKED_END
 
 // Legacy-save mercenary loader: parses the merc record from an older .d2s save buffer and reconstructs the hireling. For the "JM"-tagged 0x47 layout it just calls CreateMerc from type/name fields. Otherwise reads the merc block (dead flag, type, name, gold/exp), looks up HirelingTxt, converts experience for pre-0x5a versions, creates the merc, registers it as pet slot 7, then iterates the experience table to derive the merc level and applies stats (MERC_ApplyLevelStats), creating an inventory if missing and marking dead/freeing combat if the dead flag was set. Finally dispatches the merc's saved items (PLRSAVE_DispatchItemLoadByFormat), recalcs inventory and HP, and sends merc packets. Writes bytes-consumed to *pnParam2; returns 0 on success or 0xE on premature/invalid data. Custom convention (pGame in EBX).
 static int32_t __stdcall _oldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * pdwReadPos, uint32_t nVersion, uint32_t nBytesRemaining, uint32_t * pnBytesConsumed, ::SGAMEDATA * pGame) {
