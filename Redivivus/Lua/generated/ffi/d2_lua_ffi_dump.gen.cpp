@@ -555,7 +555,6 @@
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Lang/D2LangRoot.h"
 #include "Source/D2Lang/StrTable/strtable.h"
-#include "Source/D2Lang/StrTable/strtable.inline.h"
 #include "Source/D2Lang/Unicode/UNISYS.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Lang/Unicode/UnicodeChar.h"
