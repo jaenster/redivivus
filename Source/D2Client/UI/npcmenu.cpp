@@ -5384,12 +5384,38 @@ int __stdcall NPCMENU_OpenNpcShop() {
     return 1;
 }
 
-// 1.14d mac: 000c52ad
-void __stdcall NPCMENU_CloseAndResetAll() {
+// The NPC the player is talking to, as the menu code inlines it at its call sites.
+static inline D2UnitStrc * NPCMENU_GetInteractedNpcInline() {
+    return gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
+}
+
+// The NPC's row in D2NpcMenuOptions: -1 for no NPC, row 0 for an NPC without one.
+static inline int NPCMENU_FindMenuIndexInline(D2UnitStrc * pNpcUnit) {
+    if (!pNpcUnit) {
+      return -1;
+    }
+
+    const int nClassId = pNpcUnit->nClassId;
+    for (int nIndex = 0; nIndex < NPC::D2NpcMenuOptionsCount; ++nIndex) {
+      if (NPC::D2NpcMenuOptions[nIndex].nNpcId == nClassId) {
+        return nIndex;
+      }
+    }
+
+    return 0;
+}
+
+// NPCMENU_CloseAndResetAll as NPCMENU_OpenInteractionDialog expands it (the Mac calls it there).
+static inline void NPCMENU_CloseAndResetAllInline() {
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
     Inv::INV_ResetHoverAndContextState();
     NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
     ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+}
+
+// 1.14d mac: 000c52ad
+void __stdcall NPCMENU_CloseAndResetAll() {
+    NPCMENU_CloseAndResetAllInline();
 }
 
 // 1.14d mac: 000c624e
@@ -5852,210 +5878,121 @@ int __stdcall NPCMENU_TradeDrawCallback() {
 
 // 1.14d mac: 000c92be
 void __stdcall NPCMENU_OpenInteractionDialog() {
-    uint8_t cDifficulty;
-    D2UnitStrc* pNpcUnit;
-    int nMenuEntryIdx;
-    BOOL bQuestState;
-    uint16_t nOptionStringId;
-    short int* pnOptionStringId;
-    int32_t nCallbackParam;
-    uint16_t wszOptionText[512];
-    uint16_t wszNpcName[80];
-    char szIdentifyCountAnsi[12];
-    char szGoldCostAnsi[12];
-    POINT PStack_34;
-    uint16_t wGoldCostWChar[10];
-    int nOptionLoopIdx;
-    int32_t bOptionEnabled;
-    D2NpcMenuOptionFunc* ppCurCallback;
-    int nClearDwords;
-    int nPlayerHitpoints;
-    fpDialogFunc pfnGambleOnClick;
-    bool bCainQuestInProgress;
-    uint32_t dwFontArg;
-    eD2UnitStat eUnitStat;
-    int32_t nCloseOptionEnabled;
     if (gNpcMenuState.pInteractionDialog) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc74);
       exit(-1);
     }
-    if (!gNpcMenuState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , !pNpcUnit)) {
-      gNpcMenuState.eNpcUiState = NPCUI_NONE;
-      Inv::INV_ResetHoverAndContextState();
-      NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
-      ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+
+    if (!NPCMENU_GetInteractedNpcInline()) {
+      NPCMENU_CloseAndResetAllInline();
       return;
     }
+
     if (gNpcMenuState.nCurrentInteractedNpcClassId == 0xfc || gNpcMenuState.nCurrentInteractedNpcClassId == 0xc6 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x203 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x96) {
-      pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (!pNpcUnit) {
-        nMenuEntryIdx = -1;
-      } else {
-        nMenuEntryIdx = pNpcUnit->nUnitGUID;
-      }
-
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 3, gNpcMenuState.nCurrentInteractedNpcGUID, nMenuEntryIdx);
+      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 3, gNpcMenuState.nCurrentInteractedNpcGUID, !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID);
     }
 
-    PStack_34.x = 0;
-    PStack_34.y = 0;
-    NPCMENU_CalculateDialogPosition(&PStack_34);
-    gNpcMenuState.pInteractionDialog = Dialog::AllocDialogStrc(PStack_34.x, PStack_34.y, NPCMENU_GambleDrawCallback, NPCMENU_GambleMouseCallback, 0, 0, 1, 0, 0, 0, 1);
+    POINT tDialogPos;
+    tDialogPos.x = 0;
+    tDialogPos.y = 0;
+    NPCMENU_CalculateDialogPosition(&tDialogPos);
+    gNpcMenuState.pInteractionDialog = Dialog::AllocDialogStrc(tDialogPos.x, tDialogPos.y, NPCMENU_GambleDrawCallback, NPCMENU_GambleMouseCallback, 0, 0, 1, 0, 0, 0, 1);
     Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pInteractionDialog, 1);
-    for (nMenuEntryIdx = 0; nMenuEntryIdx < 0x50; nMenuEntryIdx++) {
-      wszNpcName[nMenuEntryIdx] = L'\0';
+    uint16_t wszNpcName[80];
+    for (int nCharIdx = 0; nCharIdx < 80; nCharIdx++) {
+      wszNpcName[nCharIdx] = L'\0';
     }
 
-    if (gNpcMenuState.bInteractingWithNpc) {
-      pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    } else {
-      pNpcUnit = 0;
-    }
-
-    uint16_t* pnOptionCallback;
-    pnOptionCallback = UNIT::CUnit::GetName(pNpcUnit);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, pnOptionCallback);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, UNIT::CUnit::GetName(NPCMENU_GetInteractedNpcInline()));
     D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNpcName);
     Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
-    if (!gNpcMenuState.bInteractingWithNpc) {
+    const int nMenuIndex = NPCMENU_FindMenuIndexInline(NPCMENU_GetInteractedNpcInline());
+    if (nMenuIndex < 0 || nMenuIndex >= NPC::D2NpcMenuOptionsCount) {
       return;
     }
 
-    pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (!pNpcUnit) {
-      return;
-    }
-
-    nMenuEntryIdx = 0;
-    if (NPC::D2NpcMenuOptionsCount > 0) {
-      do {
-        if (NPC::D2NpcMenuOptions[nMenuEntryIdx].nNpcId == pNpcUnit->nClassId) {
-          if (nMenuEntryIdx < 0) {
-            return;
-          }
-
-          goto build_menu;
-        }
-
-        nMenuEntryIdx++;
-      } while (nMenuEntryIdx < NPC::D2NpcMenuOptionsCount);
-    }
-
-    nMenuEntryIdx = 0;
-    build_menu:
-    if (nMenuEntryIdx < NPC::D2NpcMenuOptionsCount) {
-      gNpcMenuState.eNpcUiState = NPCUI_MENU;
-      nOptionLoopIdx = 0;
-      if (NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionsCount != 1 && -1 < NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionsCount - 1) {
-        ppCurCallback = NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionCallback;
-        pnOptionStringId = NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionStringId;
-        do {
-          for (nClearDwords = 0; nClearDwords < 0x200; nClearDwords++) {
-            wszOptionText[nClearDwords] = L'\0';
-          }
-
-          nOptionStringId = *pnOptionStringId;
-          bOptionEnabled = 1;
-          if (nOptionStringId == 0x1507) {
-            pnOptionCallback = D2Lang::StrTable::strtable::GetLocaleString(0x2b0d);
-            if ((uint16_t)nMercNameId != 0x421) {
-              pnOptionCallback = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nMercNameId);
-            }
-
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x200, wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0x58a8), pnOptionCallback, D2Client::Merc::nMercReviveCost);
-            add_cost_option:
-            Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)*ppCurCallback, bOptionEnabled);
-          } else {
-            if (nOptionStringId == 0xd09) {
-              nOptionStringId = 0;
-              eUnitStat = UNITSTAT_hitpoints;
-              nPlayerHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eUnitStat, nOptionStringId);
-              pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-              nCloseOptionEnabled = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pNpcUnit);
-              if (nPlayerHitpoints < nCloseOptionEnabled) {
-                pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-                dwFontArg = D2Common::Units::UNITS_GetHealingCost(pNpcUnit);
-                if (!dwFontArg) {
-                  dwFontArg = 1;
-                }
-
-                pnOptionCallback = D2Lang::StrTable::strtable::GetLocaleString(*pnOptionStringId);
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, pnOptionCallback);
-                /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wGoldCostWChar[0] = 0;
-                wGoldCostWChar[1] = 0;
-                wGoldCostWChar[2] = 0;
-                wGoldCostWChar[3] = 0;
-                wGoldCostWChar[4] = 0;
-                wGoldCostWChar[5] = 0;
-                wGoldCostWChar[6] = 0;
-                wGoldCostWChar[7] = 0;
-                wGoldCostWChar[8] = 0;
-                wGoldCostWChar[9] = 0;
-                wsprintfA(szGoldCostAnsi, "%d", dwFontArg);
-                D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize((uint16_t*)wGoldCostWChar, szGoldCostAnsi, 9);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszOptionText, (uint16_t*)wGoldCostWChar);
-                if (!dwFontArg) {
-                  bOptionEnabled = 0;
-                }
-
-                Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)*ppCurCallback, bOptionEnabled);
-              }
-            } else {
-              if (nOptionStringId == 0xfb4) {
-                bCainQuestInProgress = false;
-                bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed);
-                if (!bQuestState) {
-                  bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
-                  if (!bQuestState) {
-                    bCainQuestInProgress = true;
-                  }
-                }
-
-                pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-                nCloseOptionEnabled = D2Common::ITEMS::Items::PLAYER_GetUnidentifiedItemsCount(pNpcUnit);
-                if (!nCloseOptionEnabled) {
-                  NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionsCount = 2;
-                  goto next_option;
-                }
-
-                NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionsCount = 3;
-                if (bCainQuestInProgress) {
-                  pnOptionCallback = D2Lang::StrTable::strtable::GetLocaleString(0xfb5);
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, pnOptionCallback);
-                  Fog::File::CONTAINER_InitializeBuffer(wGoldCostWChar, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-                  /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szIdentifyCountAnsi, "%d", nCloseOptionEnabled * 100);
-                  D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize((uint16_t*)wGoldCostWChar, szIdentifyCountAnsi, 9);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer(wszOptionText, (uint16_t*)wGoldCostWChar);
-                  goto add_cost_option;
-                }
-
-                nOptionStringId = 0xfb4;
-              } else if (nOptionStringId == 0x2ba0) {
-                bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_Respec, QUESTSTATE_Completed);
-                if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_Respec, QUESTSTATE_RewardAwaits) , bQuestState != 1 && (cDifficulty = GAME::Game::GetDificulity() , cDifficulty != '\x02' || (bQuestState = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_Respec, QUESTSTATE_RewardAwaits) , bQuestState != 0)))) {
-                  goto next_option;
-                }
-
-                nOptionStringId = *pnOptionStringId;
-              }
-
-              pnOptionCallback = D2Lang::StrTable::strtable::GetLocaleString(nOptionStringId);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, pnOptionCallback);
-              Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)*ppCurCallback, bOptionEnabled);
-            }
-          }
-
-          next_option:
-          ppCurCallback++;
-          nOptionLoopIdx++;
-          pnOptionStringId++;
-        } while (nOptionLoopIdx < NPC::D2NpcMenuOptions[nMenuEntryIdx].nOptionsCount - 1);
+    gNpcMenuState.eNpcUiState = NPCUI_MENU;
+    for (int nOption = 0; nOption < NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount - 1; ++nOption) {
+      uint16_t wszOptionText[512];
+      for (int nCharIdx = 0; nCharIdx < 512; nCharIdx++) {
+        wszOptionText[nCharIdx] = L'\0';
       }
 
-      nCallbackParam = 1;
-      pfnGambleOnClick = NPCMENU_GambleDrawCallback;
-      Dialog::AddStringData(gNpcMenuState.pInteractionDialog, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, pfnGambleOnClick, nCallbackParam);
+      const uint16_t nStringId = NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption];
+      int32_t bEnabled = 1;
+      if (nStringId == 0x1507) {
+        uint16_t* pwszMercName = D2Lang::StrTable::strtable::GetLocaleString(0x2b0d);
+        if ((uint16_t)nMercNameId != 0x421) {
+          pwszMercName = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nMercNameId);
+        }
+
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x200, wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
+      } else if (nStringId == 0xd09) {
+        const int nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_hitpoints, 0);
+        if (nHitpoints >= D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(UNIT::Player::GetPlayerUnit_UI())) {
+          continue;
+        }
+
+        uint32_t nHealCost = D2Common::Units::UNITS_GetHealingCost(UNIT::Player::GetPlayerUnit_UI());
+        if (!nHealCost) {
+          nHealCost = 1;
+        }
+
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
+        uint16_t wszCost[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+        char szCost[12];
+        wsprintfA(szCost, "%d", nHealCost);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCost, szCost, 9);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOptionText, wszCost);
+        if (!nHealCost) {
+          bEnabled = 0;
+        }
+      } else if (nStringId == 0xfb4) {
+        BOOL bChargeForIdentify = FALSE;
+        if (!D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed) && !D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits)) {
+          bChargeForIdentify = TRUE;
+        }
+
+        int nUnidentified = D2Common::ITEMS::Items::PLAYER_GetUnidentifiedItemsCount(UNIT::Player::GetPlayerUnit_UI());
+        if (nUnidentified) {
+          NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount = 3;
+          if (bChargeForIdentify) {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb5));
+            uint16_t wszCost[10];
+            Fog::File::CONTAINER_InitializeBuffer(wszCost, sizeof(wszCost[0]), 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+            char szCost[12];
+            nUnidentified *= 100;
+            wsprintfA(szCost, "%d", nUnidentified);
+            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCost, szCost, 9);
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOptionText, wszCost);
+          } else {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb4));
+          }
+        } else {
+          NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount = 2;
+          continue;
+        }
+      } else if (nStringId == 0x2ba0) {
+        if (D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_Respec, QUESTSTATE_Completed)) {
+          continue;
+        }
+
+        if (D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_Respec, QUESTSTATE_RewardAwaits) != 1) {
+          if (GAME::Game::GetDificulity() != DIFFICULTY_HELL || D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_Respec, QUESTSTATE_RewardAwaits)) {
+            continue;
+          }
+        }
+
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
+      } else {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
+      }
+
+      Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)NPC::D2NpcMenuOptions[nMenuIndex].nOptionCallback[nOption], bEnabled);
     }
+
+    Dialog::AddStringData(gNpcMenuState.pInteractionDialog, D2Lang::StrTable::strtable::GetLocaleString(0x102e), 0xf, 0, 0, 1, NPCMENU_GambleDrawCallback, 1);
 }
 
 } // namespace D2Client::UI::npcmenu
