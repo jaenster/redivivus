@@ -362,75 +362,51 @@ static int __stdcall SBMP_LoadFromMemory(D2TgaHeaderStrc * pHeader, uint32_t dat
     return 1;
 }
 
-static int __thiscall SBMP_WriteTGA(uint8_t * pPixels, void * hFile, uint8_t * nPalettePtr, int width, int height, int bpp, uint32_t stride) {
-    // Frame slots -796..-8 are ONE object: &tgaIdLen is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    #pragma pack(push, 1)
-    struct __frame0_t {
-      uint8_t tgaIdLen;
-      bool bTgaHasPalette;
-      uint8_t nTgaImageType;
-      uint16_t wTgaColorMapOrigin;
-      uint16_t wTgaColorMapLength;
-      uint8_t byTgaColorMapDepth;
-      uint16_t wTgaXOrigin;
-      uint16_t wTgaYOrigin;
-      uint16_t wTgaWidth;
-      uint16_t wTgaHeight;
-      uint8_t nTgaBpp;
-      uint8_t nTgaDescriptor;
-      uint8_t __pad18[2];
-      uint8_t aPaletteBuf[768];
-    };
-    #pragma pack(pop)
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 788, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint8_t* pDstPalEntry;
+static int __stdcall SBMP_WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY * pPalette, int nWidth, int nHeight, int nBpp, int nStride) {
     DWORD dwBytesWritten;
-    __frame0.tgaIdLen = 0;
-    int nPalIdx = 0x100;
-    __frame0.wTgaColorMapOrigin = 0;
-    if (bpp == 8) {
-      __frame0.nTgaImageType = 1;
-      __frame0.wTgaColorMapLength = 0x100;
-      __frame0.byTgaColorMapDepth = 0x18;
+    D2TgaHeaderStrc sHeader;
+    uint8_t aColorMap[256][3];
+    sHeader.byIdLength = 0;
+    if (nBpp == 8) {
+      sHeader.byColorMapType = 1;
+      sHeader.byImageType = 1;
+      sHeader.wColorMapFirst = 0;
+      sHeader.wColorMapLength = 256;
+      sHeader.byColorMapEntrySize = 24;
     } else {
-      __frame0.wTgaColorMapLength = 0;
-      __frame0.byTgaColorMapDepth = 0;
-      __frame0.nTgaImageType = 2;
+      sHeader.byColorMapType = 0;
+      sHeader.byImageType = 2;
+      sHeader.wColorMapFirst = 0;
+      sHeader.wColorMapLength = 0;
+      sHeader.byColorMapEntrySize = 0;
     }
 
-    __frame0.bTgaHasPalette = bpp == 8;
-    __frame0.nTgaBpp = (uint8_t)bpp;
-    __frame0.wTgaXOrigin = 0;
-    __frame0.wTgaYOrigin = 0;
-    __frame0.wTgaWidth = (uint16_t)width;
-    __frame0.wTgaHeight = (uint16_t)height;
-    __frame0.nTgaDescriptor = (bpp == 0x20 ? 0x8 : 0) | 0x20;
-    /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)&__frame0.tgaIdLen, 0x12, &dwBytesWritten, (LPOVERLAPPED)0x0);
-    if (bpp == 8) {
-      uint8_t* pSrcPalEntry;
-      pDstPalEntry = __frame0.aPaletteBuf + 1;
-      pSrcPalEntry = nPalettePtr + 1;
-      do {
-        pDstPalEntry[-1] = pSrcPalEntry[1];
-        *pDstPalEntry = *pSrcPalEntry;
-        pDstPalEntry[1] = pSrcPalEntry[-1];
-        pSrcPalEntry += sizeof(PALETTEENTRY);
-        pDstPalEntry += sizeof(D2SBmpRgbTripleStrc);
-        nPalIdx--;
-      } while (nPalIdx);
+    sHeader.wXOrigin = 0;
+    sHeader.wYOrigin = 0;
+    sHeader.wWidth = (uint16_t)nWidth;
+    sHeader.wHeight = (uint16_t)nHeight;
+    sHeader.byPixelDepth = (uint8_t)nBpp;
+    // Eight alpha bits for 32-bit pixels; rows stored top to bottom.
+    sHeader.byImageDescriptor = (nBpp == 32 ? 8 : 0) | 0x20;
+    WriteFile(hFile, &sHeader, sizeof(sHeader), &dwBytesWritten, nullptr);
+    if (nBpp == 8) {
+      // TGA color maps are stored blue, green, red.
+      for (int nColor = 0; nColor < 256; ++nColor) {
+        aColorMap[nColor][0] = pPalette[nColor].peBlue;
+        aColorMap[nColor][1] = pPalette[nColor].peGreen;
+        aColorMap[nColor][2] = pPalette[nColor].peRed;
+      }
 
-      /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)__frame0.aPaletteBuf, 0x300, &dwBytesWritten, (LPOVERLAPPED)0x0);
+      WriteFile(hFile, aColorMap, sizeof(aColorMap), &dwBytesWritten, nullptr);
     }
 
-    DWORD nNumberOfBytesToWrite = (bpp + 7) / 8 * width;
-    if (stride == nNumberOfBytesToWrite) {
-      /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)pPixels, nNumberOfBytesToWrite * height, &dwBytesWritten, (LPOVERLAPPED)0x0);
+    int nRowBytes = (nBpp + 7) / 8 * nWidth;
+    if (nStride == nRowBytes) {
+      WriteFile(hFile, pPixels, nRowBytes * nHeight, &dwBytesWritten, nullptr);
     } else {
-      for (; height; height--) {
-        /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)pPixels, nNumberOfBytesToWrite, &dwBytesWritten, (LPOVERLAPPED)0x0);
-        pPixels += stride;
+      for (; nHeight; --nHeight) {
+        WriteFile(hFile, pPixels, nRowBytes, &dwBytesWritten, nullptr);
+        pPixels += nStride;
       }
     }
 
@@ -1257,7 +1233,7 @@ int __stdcall SBmpSaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPix
 
           iCmpResult = _stricmp(szExt, ".tga");
           if (!iCmpResult) {
-            int bResult = SBMP_WriteTGA(pbPixels, hFile, nPalette, nWidth, nHeight, nBpp, dwStride);
+            int bResult = SBMP_WriteTGA(hFile, pbPixels, (PALETTEENTRY*)nPalette, nWidth, nHeight, nBpp, dwStride);
             CloseHandle(hFile);
             return bResult;
           }
