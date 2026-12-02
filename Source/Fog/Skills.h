@@ -66,7 +66,6 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
 // 12=TOKEN_GREATER_OR_EQ '>=' 13=TOKEN_GREATER '>' 14=TOKEN_LOGIC_EQUALS '==' 15=TOKEN_LOGIC_DIFFERENT '!='
 // 16=TOKEN_CUSTOM_RAW_CONSTANT (int literal / '.'id / 'string') 17=TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT (identifier)
 // 18=TOKEN_CUSTOM_FUNCTION_TABLE (identifier followed by '(').
-char * __fastcall SKILLS_ParseSkillDescription(CalcGetKeyWordToNumber_t pFuncLookup, CalcGetLinkerIndex_t pfnSkillLookup, struct D2SkillCalcOperandStackStrc * nParserContext, char * szToken, uint8_t * pTokenType, int * pnTokenValue);
 #endif // D2_MODULE_Fog
 // 5 internal functions (defined in .cpp)
 

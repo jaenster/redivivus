@@ -238,7 +238,7 @@ static void * keep_006c0ba0 = (0 ? (SKILLS_PopValue(*(D2CalcValueStackStrc * *)0
 // 12=TOKEN_GREATER_OR_EQ '>=' 13=TOKEN_GREATER '>' 14=TOKEN_LOGIC_EQUALS '==' 15=TOKEN_LOGIC_DIFFERENT '!='
 // 16=TOKEN_CUSTOM_RAW_CONSTANT (int literal / '.'id / 'string') 17=TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT (identifier)
 // 18=TOKEN_CUSTOM_FUNCTION_TABLE (identifier followed by '(').
-char * __fastcall SKILLS_ParseSkillDescription(CalcGetKeyWordToNumber_t pFuncLookup, CalcGetLinkerIndex_t pfnSkillLookup, D2SkillCalcOperandStackStrc * nParserContext, char * szToken, uint8_t * pTokenType, int * pnTokenValue) {
+static char * __stdcall SKILLS_ParseSkillDescription(D2SkillCalcOperandStackStrc * nParserContext, char * szToken, uint8_t * pTokenType, int * pnTokenValue, CalcGetKeyWordToNumber_t pFuncLookup, CalcGetLinkerIndex_t pfnSkillLookup) {
     *pnTokenValue = 0;
     while (*szToken && (isspace(*szToken) || *szToken == '"')) {
         szToken++;
@@ -603,10 +603,10 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
     bHasVarRef = false;
     __frame0.aTokenBuf = 0;
     char* szToken;
-    szToken = SKILLS_ParseSkillDescription(pDescTable, pfnGetLinkerIndex, &__frame0.sOpStack, szExpressionString, &__frame0.aTokenBuf, (int*)&__frame0.dwTokenValue);
+    szToken = SKILLS_ParseSkillDescription(&__frame0.sOpStack, szExpressionString, &__frame0.aTokenBuf, (int*)&__frame0.dwTokenValue, pDescTable, pfnGetLinkerIndex);
     uint8_t* pbWritePtr;
     pbWritePtr = pbByteCodeOutput;
-    for (; szToken; szToken = SKILLS_ParseSkillDescription(pDescTable, pfnGetLinkerIndex, &__frame0.sOpStack, szToken, &__frame0.aTokenBuf, (int*)&__frame0.dwTokenValue)) {
+    for (; szToken; szToken = SKILLS_ParseSkillDescription(&__frame0.sOpStack, szToken, &__frame0.aTokenBuf, (int*)&__frame0.dwTokenValue, pDescTable, pfnGetLinkerIndex)) {
       /* switch on aTokenBuf[0] = eD2SkillCalcToken (parser token type). Maps each
                          token to the
                          emitted eD2SkillCalcOp opcode (see bEmitOpcode / bToken):
