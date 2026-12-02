@@ -132,29 +132,12 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
 
 // Server-side per-frame update for a missile "stream" (e.g. lightning/firewall-like spread). Computes the dynamic path for pMissile, then walks path segments creating child missiles via the fpCreate callback into the unit's persistent D2MissileStreamStrc array (allocated/grown from the game-pool). Distributes nParam1 damage across segments in steps of nParam2 and spreads extra missiles using a spacing remainder so the stream covers the gap evenly. Recycles unused stream slots via fpUnknown. Halts with Fog error 0x8a if the stream struct is missing, 0xa9 if fpCreate is a bad code ptr.
 void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1, int32_t nParam2, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown) {
-    int nDivisions;
-    int* pStreamArray;
-    BOOL bBadPtr;
-    uint32_t nDirection;
-    int nCreated;
-    uint32_t nExtraSpacingRem;
-    int nExtraPerSegment;
-    int nPathIdx;
     D2PathPointStrc* pPathPoints;
-    int nExtraMissiles;
-    uint32_t nExtraSpacing;
-    int nSegmentCount;
-    uint32_t nCurX;
-    uint32_t nCurY;
-    MissileStream_Update_Slotm14 nDirection_20;
-    int nExtraCycleCounter;
-    uint32_t bExtended;
-    int nSubSegIdx;
     D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
     PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0x10);
     PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pMissile, 0);
-    int32_t nCurDamage = PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    if (!nCurDamage || nCurDamage == 1) {
+    int32_t nPathPoints = PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
+    if (nPathPoints == 0 || nPathPoints == 1) {
       return;
     }
 
@@ -162,94 +145,79 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
     if (!pStream) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a);
       exit(-1);
-    } else {
-      uint8_t nDirection_21;
-      nDivisions = nParam1 / nParam2;
-      nExtraPerSegment = nCurDamage - 1;
-      nPathIdx = nExtraPerSegment;
-      if (nExtraPerSegment < nDivisions) {
-        nPathIdx = nDivisions;
-      }
+    }
 
-      bExtended = (uint32_t)(nExtraPerSegment < nDivisions);
-      nSegmentCount = nExtraPerSegment;
-      if (!pStream->nStreamSize) {
-        pStream->nStreamSize = nPathIdx;
-        pStreamArray = (int*)D2_ALLOC_POOL_AT(pMissile->pMemory, nPathIdx * sizeof(int), ".\\UNITS\\MisStream.cpp", 0x97);
-        pStream->pStream = pStreamArray;
-        memset(pStreamArray, 0, nPathIdx * sizeof(int));
-        nExtraPerSegment = nSegmentCount;
-      } else if (pStream->nStreamSize < nPathIdx) {
-        pStreamArray = (int*)D2_REALLOC_POOL_AT(pMissile->pMemory, pStream->pStream, nPathIdx * sizeof(int), ".\\UNITS\\MisStream.cpp", 0x9a);
-        pStream->pStream = pStreamArray;
-      }
+    int nDivisions = nParam1 / nParam2;
+    BOOL bExtended = FALSE;
+    int nSegments = nPathPoints - 1;
+    int nStreamSize = nSegments;
+    if (nSegments < nDivisions) {
+      nStreamSize = nDivisions;
+      bExtended = TRUE;
+    }
 
-      nExtraSpacing = 0;
-      if (bExtended) {
-        nExtraSpacing = (nDivisions - nExtraPerSegment) * 4 / nExtraPerSegment;
-      }
+    if (!pStream->nStreamSize) {
+      uint32_t nSize = nStreamSize * sizeof(int);
+      pStream->nStreamSize = nStreamSize;
+      D2PoolManagerStrc* pMemory = pMissile->pMemory;
+      pStream->pStream = (int*)D2_ALLOC_POOL_AT(pMemory, nSize, ".\\UNITS\\MisStream.cpp", 0x97);
+      memset(pStream->pStream, 0, nSize);
+    } else if (pStream->nStreamSize < nStreamSize) {
+      D2PoolManagerStrc* pMemory = pMissile->pMemory;
+      pStream->pStream = (int*)D2_REALLOC_POOL_AT(pMemory, pStream->pStream, nStreamSize * sizeof(int), ".\\UNITS\\MisStream.cpp", 0x9a);
+    }
 
-      /* FARPROC lpfn for IsBadCodePtr */ nExtraCycleCounter = 4;
-      bBadPtr = IsBadCodePtr((FARPROC)nfpCreate);
-      if (bBadPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
-        exit(-1);
-      }
+    int nSpacing = nSegments / nDivisions;
+    int nExtraSpacing = 0;
+    if (bExtended) {
+      nExtraSpacing = 4 * (nDivisions - nSegments) / nSegments;
+    }
 
-      nSubSegIdx = 0;
-      nCurDamage = nParam1;
-      for (nPathIdx = 0; nPathIdx < nSegmentCount; nPathIdx++) {
-        nCurY = (uint32_t)pPathPoints[nPathIdx].nY;
-        nCurX = (uint32_t)pPathPoints[nPathIdx].nX;
-        nDirection = PATH::Path::DRLGPATH_GetDirectionFromCoords((uint32_t)pPathPoints[nPathIdx + 1].nX, (uint32_t)pPathPoints[nPathIdx + 1].nY, nCurX, nCurY);
-        nDirection_21 = (uint8_t)nDirection;
-        nDirection_20.nDirection = nDirection_21;
-        if (nSubSegIdx < nExtraPerSegment / nDivisions || !nParam1) {
-          nSubSegIdx++;
-          nCreated = (*nfpCreate)(pUnit, pStream->pStream[nPathIdx], nCurX, nCurY, nCurDamage, 0, nDirection_21);
-          pStream->pStream[nPathIdx] = nCreated;
-        } else {
-          nSubSegIdx = 1;
-          nCreated = (*nfpCreate)(pMissile, pStream->pStream[nPathIdx], nCurX, nCurY, nCurDamage, 1, nDirection_21);
-          nCurDamage -= nParam2;
-          pStream->pStream[nPathIdx] = nCreated;
-          if (bExtended) {
-            nCreated = (int)nExtraSpacing / 4;
-            nExtraSpacingRem = (int)nExtraSpacing % 4;
-            if (nExtraCycleCounter < (int)nExtraSpacingRem) {
-              nCreated++;
-            }
+    int nCurDamage = nParam1;
+    int nExtraCycle = 4;
+    if (IsBadCodePtr((FARPROC)nfpCreate)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
+      exit(-1);
+    }
 
-            nExtraCycleCounter--;
-            if (nExtraCycleCounter <= 0) {
-              nExtraCycleCounter = 4;
-            }
-            if (nCreated > 0) {
-              do {
-                nExtraMissiles = nCreated;
-                nCreated = (*nfpCreate)(pUnit, pStream->pStream[nPathIdx], nCurX, nCurY, nCurDamage, 2, nDirection_20.nDirection);
-                nCurDamage -= nParam2;
-                pStream->pStream[nPathIdx] = nCreated;
-                nCreated = nExtraMissiles - 1;
-              } while (nExtraMissiles - 1);
+    int nSubSegment = 0;
+    int nPathIdx = 0;
+    while (nPathIdx < nSegments) {
+      int nX = pPathPoints[nPathIdx].nX;
+      int nY = pPathPoints[nPathIdx].nY;
+      uint8_t nDirection = (uint8_t)PATH::Path::DRLGPATH_GetDirectionFromCoords(pPathPoints[nPathIdx + 1].nX, pPathPoints[nPathIdx + 1].nY, nX, nY);
+      if (nSubSegment >= nSpacing && nParam1) {
+        nSubSegment = 1;
+        pStream->pStream[nPathIdx] = nfpCreate(pMissile, pStream->pStream[nPathIdx], nX, nY, nCurDamage, 1, nDirection);
+        nCurDamage -= nParam2;
+        if (bExtended) {
+          int nExtraMissiles = nExtraSpacing / 4;
+          if (nExtraCycle < nExtraSpacing % 4) {
+            ++nExtraMissiles;
+          }
 
-              nExtraMissiles = 0;
-            }
+          --nExtraCycle;
+          if (nExtraCycle <= 0) {
+            nExtraCycle = 4;
+          }
+
+          for (int nExtra = 0; nExtra < nExtraMissiles; ++nExtra) {
+            pStream->pStream[nPathIdx] = nfpCreate(pUnit, pStream->pStream[nPathIdx], nX, nY, nCurDamage, 2, nDirection);
+            nCurDamage -= nParam2;
           }
         }
+      } else {
+        ++nSubSegment;
+        pStream->pStream[nPathIdx] = nfpCreate(pUnit, pStream->pStream[nPathIdx], nX, nY, nCurDamage, 0, nDirection);
       }
 
-      if (nPathIdx >= pStream->nStreamSize) {
-        return;
-      }
+      ++nPathIdx;
+    }
 
-      do {
-        (*nfpUnknown)(pStream->pStream[nPathIdx]);
-        pStream->pStream[nPathIdx] = 0;
-        nPathIdx++;
-      } while (nPathIdx < pStream->nStreamSize);
-
-      return;
+    while (nPathIdx < pStream->nStreamSize) {
+      nfpUnknown(pStream->pStream[nPathIdx]);
+      pStream->pStream[nPathIdx] = 0;
+      ++nPathIdx;
     }
 }
 
