@@ -453,6 +453,7 @@ C	D2BooksTxt	0	struct
 C	D2BoundingBoxStrc	0	struct
 C	D2CDKeyHashStrc	0	struct
 C	D2CUnitEventStrc	0	struct
+C	D2CalcValueStackStrc	0	struct
 C	D2CelCacheBlockStrc	0	struct
 C	D2CelDataHashEntryStrc	0	struct
 C	D2CelDataHashTableStrc	0	struct
@@ -1861,6 +1862,7 @@ V	D2BooksTxt	8cf4e74d67e186a2	ok
 V	D2BoundingBoxStrc	1ea09433f1c93fc8	ok
 V	D2CDKeyHashStrc	4932cc79dfce0ef7	ok
 V	D2CUnitEventStrc	58e25d19375cd89c	ok
+V	D2CalcValueStackStrc	650f26bacc1600db	ok
 V	D2CelCacheBlockStrc	b8d401f1038e37e5	ok
 V	D2CelDataHashEntryStrc	408d47d3412634d4	ok
 V	D2CelDataHashTableStrc	366a3b75a66e7121	ok
@@ -2407,7 +2409,7 @@ V	D2MemoryManagerStrc	a9b3f9dd5208f72f	ok
 V	D2MercBaseStrc	9f532ba637bc44d6	ok
 V	D2MercDifficultyStrc	2cc35009e2246306	ok
 V	D2MercForHire	991998034c0e65f3	ok
-V	D2MercInitArgStrc	a1b1db03f9c9a4b7	ok
+V	D2MercInitArgStrc	8f2d8b83623e26e7	ok
 V	D2MercQuaternaryStrc	7bfc32dbe4ac285e	ok
 V	D2MercQuinaryStrc	fecb712f1a153ce0	ok
 V	D2MercRolledStatsStrc	bb85d64659097a57	ok
@@ -2428,7 +2430,7 @@ V	D2MissileRandCalcStrc	1fb422a830c42e89	ok
 V	D2MissileSrvCollideCtxStrc	fe60cc9bf7e83037	ok
 V	D2MissileSrvDoFuncData	1cca6d0af7a44780	ok
 V	D2MissileStreamStrc	fa31755a2f221e31	ok
-V	D2MissilesTxt	5a63ef49c8d49b22	ok
+V	D2MissilesTxt	dbd3db4092980c9e	ok
 V	D2ModeChangeStrc	a191d51d870101f7	ok
 V	D2MonAiTxt	89e302a3d6961dbf	ok
 V	D2MonCofComponentTableStrc	b7e05638de77e0b5	ok

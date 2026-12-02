@@ -11,6 +11,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Unit/Party.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -489,7 +490,7 @@ void __fastcall PARTY_IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, D2Unit
 }
 
 // 1.14d mac: 002772a8
-static void __stdcall GoldCalculations(D2UnitStrc * pUnit, int * pnGoldAccepted, int * pnGoldOverflow, int32_t nGoldAmount) {
+static inline void __stdcall GoldCalculations(D2UnitStrc * pUnit, int * pnGoldAccepted, int * pnGoldOverflow, int32_t nGoldAmount) {
     uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
     int nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
     *pnGoldOverflow = 0;
@@ -631,104 +632,48 @@ uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // 1.14d mac: 00276f4e
 uint32_t __fastcall PARTY_GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    DWORD dwCount = 0;
-    PARTY_IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)PARTY_CountLivingUnitsCallback, &dwCount);
-    return dwCount;
+    return PARTY_GetLivingPartyMemberCountInSameLevelInline(pGame, pUnit);
 }
 
 // Distributes a gold amount among party members in the same level, respecting each member's carry limit. If fewer than 2 alive party members are present, all gold goes to the source player. Otherwise, divides nAmount evenly among alive same-level members (via GoldCalculations/ChangeGoldForPlayer), then grants the remainder to the source player. Returns the amount that could not be deposited due to carry limits.
 // 1.14d mac: 00277016
 DWORD __fastcall PARTY_SplitGoldToPartyMembers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nAmount) {
-    uint32_t nGoldLimit;
-    int nGold;
-    D2UnitPartyControlSub* pPartyControl;
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevelId;
-    D2UnitStrc* pPartyMember;
-    eD2LevelId eMemberLevelId;
-    eD2PlayerAnimMode eAnimMode;
-    int nCurrentGold;
-    int32_t nShare;
-    int nGoldDelta;
-    D2UnitPartyControlSubSub* pSubSub;
-    DWORD nAlivePartyMembers = 0;
-    PARTY_IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)PARTY_CountLivingUnitsCallback, &nAlivePartyMembers);
-    if ((int)nAlivePartyMembers <= 1) {
-      nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-      nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      nAlivePartyMembers = 0;
-      nShare = nAmount;
-      if (nGold + nAmount > (int)nGoldLimit) {
-        nShare = nGoldLimit - nGold;
-        nAlivePartyMembers = nAmount - nShare;
-      }
-      if (pUnit) {
-        nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nGold += nShare;
-        if (nGold < 0 || pUnit->eUnitType == UNIT_PLAYER && (nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit) , nGold > (int)nGoldLimit)) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
-          return nAlivePartyMembers;
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_gold, nShare, 0);
-        return nAlivePartyMembers;
-      }
-    } else {
-      uint16_t nPartyId;
-      nPartyId = SUnit::GetPartyId(pUnit);
-      pPartyControl = FindPartyControlSub(pGame, nPartyId);
-      if (!pPartyControl) {
-        nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-        nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nAlivePartyMembers = 0;
-        if (nGold + nAmount > (int)nGoldLimit) {
-          ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldLimit - nGold);
-          return nAmount - (nGoldLimit - nGold);
-        }
-
-        ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nAmount);
-        return 0;
-      }
-
-      nGold = nAmount / (int)nAlivePartyMembers;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      for (pSubSub = pPartyControl->pSub; pSubSub; pSubSub = pSubSub->pNext) {
-        pPartyMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pSubSub->nUnitGUID);
-        if (pPartyMember && pPartyMember != pUnit) {
-          pRoom = D2Common::Units::UNITS_GetRoom(pPartyMember);
-          if (pRoom) {
-            eMemberLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-            if (eMemberLevelId == eLevelId) {
-              eAnimMode = D2Common::Units::GetAnimMode(pUnit);
-              if (eAnimMode != Death) {
-                eAnimMode = D2Common::Units::GetAnimMode(pUnit);
-                if (eAnimMode != eD2PlayerAnimMode_ns::Dead) {
-                  nGoldDelta = 0;
-                  nAlivePartyMembers = 0;
-                  GoldCalculations(pPartyMember, &nGoldDelta, (int*)&nAlivePartyMembers, nGold);
-                  ChangeGoldForPlayer(pPartyMember, UNITSTAT_gold, nGoldDelta);
-                  nAmount += nAlivePartyMembers - nGold;
-                }
-              }
-            }
-          }
-        }
-      }
-
-      nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-      nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      nAlivePartyMembers = 0;
-      nGold = nAmount;
-      if (nCurrentGold + nAmount > (int)nGoldLimit) {
-        nGold = nGoldLimit - nCurrentGold;
-        nAlivePartyMembers = nAmount - nGold;
-      }
-
-      ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGold);
+    const uint32_t nLivingMembers = PARTY_GetLivingPartyMemberCountInSameLevelInline(pGame, pUnit);
+    int nGoldAccepted;
+    int nGoldOverflow;
+    if ((int)nLivingMembers <= 1) {
+      GoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
+      ChangeGoldForPlayerInline(pUnit, UNITSTAT_gold, nGoldAccepted);
+      return nGoldOverflow;
     }
 
-    return nAlivePartyMembers;
+    const int16_t nPartyId = SUnit::GetPartyId(pUnit);
+    D2UnitPartyControlSub* pParty = FindPartyControlSub(pGame, nPartyId);
+    if (!pParty) {
+      GoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
+      ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAccepted);
+      return nGoldOverflow;
+    }
+
+    const int nShare = nAmount / (int)nLivingMembers;
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    for (D2UnitPartyControlSubSub* pMember = pParty->pSub; pMember; pMember = pMember->pNext) {
+      D2UnitStrc* pPartyMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pMember->nUnitGUID);
+      if (pPartyMember && pPartyMember != pUnit) {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPartyMember);
+        if (pRoom && D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == eLevelId && D2Common::Units::GetAnimMode(pUnit) != Death && D2Common::Units::GetAnimMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
+          nGoldAccepted = 0;
+          nGoldOverflow = 0;
+          GoldCalculations(pPartyMember, &nGoldAccepted, &nGoldOverflow, nShare);
+          ChangeGoldForPlayer(pPartyMember, UNITSTAT_gold, nGoldAccepted);
+          nAmount += nGoldOverflow - nShare;
+        }
+      }
+    }
+
+    GoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
+    ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAccepted);
+    return nGoldOverflow;
 }
 
 } // namespace D2Game::UNIT::Party

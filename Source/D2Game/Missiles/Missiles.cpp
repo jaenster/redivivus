@@ -112,36 +112,24 @@ static void __stdcall CalculatePierce(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 // 1.14d mac: 001ca698
 D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pArgs) {
     int nPosY;
-    D2StatListExStrc* pStatList;
-    int nTmpY;
-    int32_t nOwnerX;
-    int32_t nTargetUnitX;
-    int nDeltaX;
     int nPosX;
-    int nVelocity;
-    int nTargetX;
-    int nTargetY;
     if (!pArgs->pOwner) {
       return nullptr;
     }
 
-    eMissilesId eMissileId = pArgs->nMissileTxtNo;
-    if ((int)eMissileId < 0) {
-      return nullptr;
-    }
-    if ((int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    if ((int)pArgs->nMissileTxtNo < 0 || (int)pArgs->nMissileTxtNo >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return nullptr;
     }
 
-    eD2UnitType eOwnerType = pArgs->pOwner->eUnitType;
-    if (eOwnerType != UNIT_PLAYER && eOwnerType != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pArgs->pOwner) != UNIT_PLAYER && D2Common::Units::GetTypeInline(pArgs->pOwner) != UNIT_MONSTER) {
       return nullptr;
     }
 
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(eMissileId);
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pArgs->nMissileTxtNo);
     if (!pMissileTxt) {
       return nullptr;
     }
+
     if (pArgs->nFlags & 1) {
       nPosX = pArgs->nX;
       nPosY = pArgs->nY;
@@ -159,118 +147,112 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       return nullptr;
     }
 
-    uint32_t dwFlags = pArgs->nFlags;
-    if (dwFlags & 2) {
+    int nTargetX;
+    int nTargetY;
+    if (pArgs->nFlags & 2) {
       nTargetX = pArgs->nUnitX + nPosX;
       nTargetY = pArgs->nUnitY + nPosY;
+    } else if (pArgs->nFlags & 0x20) {
+      nTargetX = pArgs->nUnitX;
+      nTargetY = pArgs->nUnitY;
     } else {
       nTargetX = nPosX;
       nTargetY = nPosY;
-      if (dwFlags & 0x20) {
-        nTargetX = pArgs->nUnitX;
-        nTargetY = pArgs->nUnitY;
-      }
     }
-    if (dwFlags & 4) {
-      if (dwFlags & 0x10) {
+
+    int nVelocity;
+    if (pArgs->nFlags & 4) {
+      if (pArgs->nFlags & 0x10) {
         nVelocity = pArgs->nVelocityOverride;
       } else {
-        nVelocity = pArgs->nVelocityOverride;
-        nVelocity <<= 8;
+        nVelocity = pArgs->nVelocityOverride << 8;
       }
     } else {
-      nTmpY = (uint32_t)pMissileTxt->VelLev * pArgs->nSkillLevel;
-      nVelocity = nTmpY / 8 + (uint32_t)pMissileTxt->Vel;
-      nVelocity <<= 8;
+      nVelocity = (pMissileTxt->Vel + pArgs->nSkillLevel * pMissileTxt->VelLev / 8) << 8;
     }
-    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      BOOL eSlowMissileState;
-      eSlowMissileState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pArgs->pOwner, STATE_slowmissiles);
-      if (eSlowMissileState) {
-        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, STATE_slowmissiles);
-        if (pStatList) {
-          nTmpY = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0);
-          nVelocity = nTmpY * nVelocity / 100;
-        }
+
+    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pArgs->pOwner, STATE_slowmissiles)) {
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, STATE_slowmissiles);
+      if (pStatList) {
+        nVelocity = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0) * nVelocity / 100;
       }
     }
+
     if (nVelocity) {
-      nVelocity = nVelocity * 0x4b / 100;
+      nVelocity = 75 * nVelocity / 100;
     }
 
     D2UnitStrc* pTargetUnit = pArgs->pTarget;
     if (nVelocity) {
       if (!pTargetUnit) {
         if (nTargetX == nPosX && nTargetY == nPosY) {
-          nTargetX++;
-          nTargetY++;
+          ++nTargetX;
+          ++nTargetY;
         }
       } else if (pTargetUnit != pArgs->pOwner) {
-        nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnit(pArgs->pOwner);
-        nTargetUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-        if (nTargetUnitX == nOwnerX) {
-          nOwnerX = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-          nTargetUnitX = D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->pOwner);
-          if (nOwnerX == nTargetUnitX) {
-            pTargetUnit = 0;
-            nTargetX++;
-            nTargetY++;
-          }
+        int nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnit(pArgs->pOwner);
+        if (D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) == nOwnerX && D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) == D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->pOwner)) {
+          pTargetUnit = nullptr;
+          ++nTargetX;
+          ++nTargetY;
         }
       }
 
-      nTmpY = nTargetY;
-      nDeltaX = nTargetX;
+      int nDestX = nTargetX;
+      int nDestY = nTargetY;
       if (pTargetUnit) {
-        nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-        nTmpY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+        nDestX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+        nDestY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
       }
 
-      nDeltaX -= nPosX;
+      int nDeltaX = nDestX - nPosX;
       if (nDeltaX < 0) {
         nDeltaX = -nDeltaX;
       }
+
       if (nDeltaX >= 100) {
         return nullptr;
       }
 
-      nTmpY -= nPosY;
-      if (nTmpY < 0) {
-        nTmpY = -nTmpY;
+      int nDeltaY = nDestY - nPosY;
+      if (nDeltaY < 0) {
+        nDeltaY = -nDeltaY;
       }
-      if (nTmpY >= 100) {
+
+      if (nDeltaY >= 100) {
         return nullptr;
       }
     }
 
-    D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_MISSILE, pArgs->nMissileTxtNo, nPosX, nPosY, pGame, pSpawnRoom, 1, (uint32_t)pMissileTxt->CollideType, 0);
+    D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_MISSILE, pArgs->nMissileTxtNo, nPosX, nPosY, pGame, pSpawnRoom, 1, pMissileTxt->CollideType, 0);
     if (!pUnit) {
       return nullptr;
     }
 
-    dwFlags = pArgs->nFlags;
-    if (dwFlags & 0x8000) {
-      nPosX = pArgs->nTotalFrames;
+    int nRange;
+    if (pArgs->nFlags & 0x8000) {
+      nRange = pArgs->nTotalFrames;
     } else {
-      nPosX = (int)pMissileTxt->LevRange * pArgs->nSkillLevel + (int)pMissileTxt->Range;
-      if (dwFlags & 8 && pMissileTxt->SubLoop != '\0') {
-        nPosX += ((uint32_t)pMissileTxt->SubStop - (uint32_t)pMissileTxt->SubStart) * pArgs->nSubLoopMult;
+      nRange = pMissileTxt->Range + pArgs->nSkillLevel * pMissileTxt->LevRange;
+      if (pArgs->nFlags & 8 && pMissileTxt->SubLoop) {
+        nRange += pArgs->nSubLoopMult * (pMissileTxt->SubStop - pMissileTxt->SubStart);
       }
     }
-    if (dwFlags & 0x200) {
-      nPosX -= pArgs->nStartFrame;
+
+    if (pArgs->nFlags & 0x200) {
+      nRange -= pArgs->nStartFrame;
       pUnit->nGfxCurrentFrame = pArgs->nStartFrame << 8;
     }
 
-    D2Common::Units::Missile::SetTotalFrames(pUnit, nPosX);
-    D2Common::Units::Missile::SetCurrentFrame(pUnit, nPosX);
-    if (pArgs->nFlags & 0x800U) {
-      dwFlags = pArgs->nActivateFrame;
+    D2Common::Units::Missile::SetTotalFrames(pUnit, nRange);
+    D2Common::Units::Missile::SetCurrentFrame(pUnit, nRange);
+    if (pArgs->nFlags & 0x800) {
+      nRange -= pArgs->nActivateFrame;
     } else {
-      dwFlags = (uint32_t)pMissileTxt->Activate;
+      nRange -= pMissileTxt->Activate;
     }
 
-    D2Common::Units::Missile::SetActivateFrame(pUnit, nPosX - dwFlags);
+    D2Common::Units::Missile::SetActivateFrame(pUnit, nRange);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return nullptr;
@@ -280,13 +262,12 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
     if (pTargetUnit) {
       D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTargetUnit);
     } else {
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
     }
-    if (pMissileTxt->Collision != '\0') {
-      nOwnerX = 0x40;
+
+    if (pMissileTxt->Collision) {
       D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0x40);
     } else {
-      nOwnerX = 0;
       D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0);
     }
 
@@ -294,26 +275,28 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
     if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
       pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     }
+
     if (nVelocity) {
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nVelocity, ".\\MISSILES\\Missiles.cpp", 0x1aa);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
     }
 
     D2Common::Units::Missile::SetOwner(pUnit, pArgs->pOwner);
-    D2Common::PATH::DynamicPath::SetAcceleration(pDynamicPath, (int)pMissileTxt->Accel);
-    D2Common::PATH::DynamicPath::SetMaxVelocity(pDynamicPath, (uint32_t)(uint8_t)pMissileTxt->MaxVel << 8);
-    if (pArgs->nFlags & 0x400U) {
-      nPosX = D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY);
-      if (!nPosX) {
-        nPosX = 1;
+    D2Common::PATH::DynamicPath::SetAcceleration(pDynamicPath, pMissileTxt->Accel);
+    D2Common::PATH::DynamicPath::SetMaxVelocity(pDynamicPath, pMissileTxt->MaxVel << 8);
+    if (pArgs->nFlags & 0x400) {
+      int nDistance = D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY);
+      if (!nDistance) {
+        nDistance = 1;
       }
 
-      dwFlags = 0;
-      if (nVelocity << 4) {
-        dwFlags = (uint32_t)(nPosX << 0x10) / (uint32_t)(nVelocity << 4);
+      uint32_t nStep = 16 * nVelocity;
+      uint32_t nCurrentFrame = 0;
+      if (nStep) {
+        nCurrentFrame = (uint32_t)(nDistance << 16) / nStep;
       }
 
-      D2Common::Units::Missile::SetCurrentFrame(pUnit, dwFlags);
+      D2Common::Units::Missile::SetCurrentFrame(pUnit, nCurrentFrame);
     }
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, nullptr, nullptr);
@@ -327,13 +310,12 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
     D2Common::Units::StoreOwner(pUnit, pArgs->pOwner);
     pUnit->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
     CalculatePierce(pUnit, pArgs->pOwner);
-    if (pArgs->nFlags & 0x1000U) {
+    if (pArgs->nFlags & 0x1000) {
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_tohit, pArgs->nAttBonus, 0);
     }
-    if (pArgs->nFlags & 0x10000U) {
-      dwFlags = D2Common::Units::Missile::GetFlags(pUnit);
-      dwFlags |= 2;
-      D2Common::Units::Missile::SetFlags(pUnit, dwFlags);
+
+    if (pArgs->nFlags & 0x10000) {
+      D2Common::Units::Missile::SetFlags(pUnit, D2Common::Units::Missile::GetFlags(pUnit) | 2);
     }
 
     Monsters::MONSTER_DispatchUModMissile(pGame, pArgs->pOwner, pUnit);

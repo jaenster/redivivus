@@ -584,21 +584,27 @@ void __fastcall NET_SID_CLIENT_InitSHAContext(int32_t nCtxIndex) {
     pCtx->nBitCountHigh = 0;
 }
 
-// IDEA multiplication modulo 0x10001, a zero operand standing for 0x10000. Unreferenced in 1.14d;
+// IDEA multiplication modulo 0x10001, a zero operand standing for 0x10000: the low and high
+// halves of the product are kept in the operands, as the reference IDEA code does.
 // NET_SID_CLIENT_IDEACrypt expands it inline.
-uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
+static inline uint32_t NET_SID_CLIENT_IDEAMulInline(uint32_t nA, uint32_t nB) {
     if (nA) {
       if (nB) {
         const uint32_t nProduct = nA * nB;
-        const uint32_t nLow = (uint16_t)nProduct;
-        const uint32_t nHigh = nProduct >> 0x10;
-        return (nLow < nHigh) - nHigh + nLow;
+        nB = nProduct & 0xffff;
+        nA = nProduct >> 16;
+        return nB - nA + (nB < nA);
       }
 
       return 1 - nA;
     }
 
     return 1 - nB;
+}
+
+// The out-of-line copy; unreferenced in 1.14d.
+uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
+    return NET_SID_CLIENT_IDEAMulInline(nA, nB);
 }
 
 // 1.14d mac: 0005b525
@@ -694,117 +700,36 @@ void __fastcall NET_SID_CLIENT_IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * 
 
 // 1.14d mac: 0005b707
 void __fastcall NET_SID_CLIENT_IDEACrypt(uint16_t * pPlaintext, short * pCiphertext, uint16_t * pSubkeys) {
-    short int* pOut3;
-    short int finalMult0;
-    uint32_t tempMult1;
-    uint32_t tempMult2;
-    uint32_t tempMult3;
-    uint32_t tempResult;
-    uint16_t finalKey0;
-    uint32_t x2 = (uint32_t)pPlaintext[1];
-    uint32_t x1 = (uint32_t)*pPlaintext;
-    uint32_t x4 = (uint32_t)pPlaintext[3];
-    uint32_t x3 = (uint32_t)pPlaintext[2];
-    int roundCounter = 8;
+    uint32_t x1 = *pPlaintext++;
+    uint32_t x2 = *pPlaintext++;
+    uint32_t x3 = *pPlaintext++;
+    uint32_t x4 = *pPlaintext;
+    uint32_t t1;
+    uint32_t t2;
+    int nRounds = 8;
     do {
-      int roundMult1;
-      tempMult1 = (uint32_t)*pSubkeys;
-      x1 &= 0xffff;
-      if (x1) {
-        if (tempMult1) {
-          tempMult2 = (uint16_t)(x1 * tempMult1);
-          x1 = x1 * tempMult1 >> 0x10;
-          tempMult2 = (tempMult2 < x1) - x1 + tempMult2;
-        } else {
-          tempMult2 = 1 - x1;
-        }
-      } else {
-        tempMult2 = 1 - tempMult1;
-      }
+      x1 = NET_SID_CLIENT_IDEAMulInline(x1 & 0xffff, *pSubkeys++);
+      x2 += *pSubkeys++;
+      x3 += *pSubkeys++;
+      x4 = NET_SID_CLIENT_IDEAMulInline(x4 & 0xffff, *pSubkeys++);
+      t2 = x1 ^ x3;
+      t2 = NET_SID_CLIENT_IDEAMulInline(t2 & 0xffff, *pSubkeys++);
+      t1 = t2 + (x2 ^ x4);
+      t1 = NET_SID_CLIENT_IDEAMulInline(t1 & 0xffff, *pSubkeys++);
+      t2 = t1 + t2;
+      x1 ^= t1;
+      x4 ^= t2;
+      t2 ^= x2;
+      x2 = x3 ^ t1;
+      x3 = t2;
+    } while (--nRounds);
 
-      tempMult1 = x2 + pSubkeys[1];
-      x1 = (uint32_t)pSubkeys[3];
-      x4 &= 0xffff;
-      if (x4) {
-        if (x1) {
-          tempMult3 = (uint16_t)(x4 * x1);
-          x1 = x4 * x1 >> 0x10;
-          tempMult3 = (tempMult3 < x1) - x1 + tempMult3;
-        } else {
-          tempMult3 = 1 - x4;
-        }
-      } else {
-        tempMult3 = 1 - x1;
-      }
-
-      x4 = (uint32_t)pSubkeys[4];
-      x1 = (x3 + pSubkeys[2] ^ tempMult2) & 0xffff;
-      if (x1) {
-        if (x4) {
-          tempResult = (uint16_t)(x1 * x4);
-          x1 = x1 * x4 >> 0x10;
-          roundMult1 = (tempResult < x1) - x1 + tempResult;
-        } else {
-          roundMult1 = 1 - x1;
-        }
-      } else {
-        roundMult1 = 1 - x4;
-      }
-
-      x1 = (tempMult3 ^ tempMult1) + roundMult1 & 0xffff;
-      if (x1) {
-        x4 = (uint32_t)pSubkeys[5];
-        if (x4) {
-          x1 *= x4;
-          tempResult = (uint16_t)x1;
-          x1 >>= 0x10;
-          tempResult = (tempResult < x1) - x1 + tempResult;
-        } else {
-          tempResult = 1 - x1;
-        }
-      } else {
-        x1 = (uint32_t)pSubkeys[5];
-        tempResult = 1 - x1;
-      }
-
-      x1 = tempMult2 ^ tempResult;
-      x2 = tempResult ^ x3 + pSubkeys[2];
-      x4 = tempMult3 ^ roundMult1 + tempResult;
-      x3 = roundMult1 + tempResult ^ tempMult1;
-      roundCounter--;
-      pSubkeys = pSubkeys + 6;
-      if (!roundCounter) {
-        finalKey0 = pSubkeys[0];
-        if ((uint16_t)x1) {
-          if (finalKey0) {
-            x1 = (uint16_t)x1 * (uint32_t)finalKey0;
-            finalMult0 = (uint16_t)((uint16_t)x1 < x1 >> 0x10) - (short int)(x1 >> 0x10) + (short int)x1;
-          } else {
-            finalMult0 = 1 - (short int)x1;
-          }
-        } else {
-          finalMult0 = 1 - finalKey0;
-        }
-
-        *pCiphertext = finalMult0;
-        pCiphertext[1] = pSubkeys[1] + (short int)x3;
-        pCiphertext[2] = pSubkeys[2] + (short int)x2;
-        finalKey0 = pSubkeys[3];
-        pOut3 = pCiphertext + 3;
-        if (!(uint16_t)x4) {
-          *pOut3 = 1 - finalKey0;
-          return;
-        }
-        if (!finalKey0) {
-          *pOut3 = 1 - (short int)x4;
-          return;
-        }
-
-        x3 = (uint16_t)x4 * (uint32_t)finalKey0;
-        *pOut3 = (uint16_t)((uint16_t)x3 < x3 >> 0x10) - (short int)(x3 >> 0x10) + (short int)x3;
-        return;
-      }
-    } while (true);
+    x1 = NET_SID_CLIENT_IDEAMulInline(x1 & 0xffff, *pSubkeys++);
+    *pCiphertext++ = x1;
+    *pCiphertext++ = x3 + *pSubkeys++;
+    *pCiphertext++ = x2 + *pSubkeys++;
+    x4 = NET_SID_CLIENT_IDEAMulInline(x4 & 0xffff, *pSubkeys);
+    *pCiphertext = x4;
 }
 
 // 1.14d mac: 0005b8ec

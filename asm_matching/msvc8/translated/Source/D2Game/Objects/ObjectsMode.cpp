@@ -2732,7 +2732,8 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
         return 0;
       }
 
-      D2LevelDefsTxt* pTxtLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine((eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId);
+      eD2LevelId eLevelId = (eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
+      D2LevelDefsTxt* pTxtLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevelId);
       if (!pTxtLevelDefs) {
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
         return 0;

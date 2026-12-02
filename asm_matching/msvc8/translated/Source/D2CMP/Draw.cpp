@@ -45,84 +45,69 @@ static uint32_t gbPaletteMaskEnabled = 0; D2_STATIC_GUARD(gbPaletteMaskEnabled, 
 
 namespace D2CMP { namespace Draw {
 
+// The colour conversions take the larger and smaller of two channel fractions, each evaluated once.
+static inline double DRAW_MaxChannel(double a, double b) {
+    return a > b ? a : b;
+}
+
+static inline double DRAW_MinChannel(double a, double b) {
+    return a < b ? a : b;
+}
+
 void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBIn) {
-    double dVar2;
-    double dBlueFrac;
-    double dGreenFrac;
-    double dMax;
-    double dMin;
-    double dRedFrac;
-    uint32_t nPaletteIndex = 0;
-    do {
-      double dVar1;
-      dRedFrac = (double)*pRGBIn / 255.0;
-      dGreenFrac = (double)pRGBIn[1] / 255.0;
-      dBlueFrac = (double)pRGBIn[2] / 255.0;
-      dMax = dBlueFrac;
-      if (dBlueFrac < dGreenFrac) {
-        dMax = dGreenFrac;
-      }
-      if (dMax < dRedFrac) {
-        dMax = dRedFrac;
-      }
-
-      dMin = dBlueFrac;
-      if (dGreenFrac < dBlueFrac) {
-        dMin = dGreenFrac;
-      }
-      if (dRedFrac < dMin) {
-        dMin = dRedFrac;
-      }
-
-      dVar1 = dMin + dMax;
-      dVar2 = dVar1 * 0.5;
-      if (D2_IsNaN(dVar2) || 0.0 < dVar2 == (dVar2 == 0.0) || 1.0 < dVar2) {
+    for (uint32_t i = 0; i < 256; ++i) {
+      const double dRed = pRGBIn[0] / 255.0;
+      const double dGreen = pRGBIn[1] / 255.0;
+      const double dBlue = pRGBIn[2] / 255.0;
+      const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
+      const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
+      const double dLightness = (dMax + dMin) / 2.0;
+      if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
-      if (dMin == dMax) {
-        dVar1 = 0.0;
-        pHSLOut->dHue = 0.0;
-      } else {
-        dMin = dMax - dMin;
-        if (0.5 < dVar2) {
-          dVar1 = 2.0 - dVar1;
-        }
 
-        dVar1 = dMin / dVar1;
-        if (D2_IsNaN(dVar1) || 0.0 < dVar1 == (dVar1 == 0.0) || 1.0 < dVar1) {
+      if (dMax == dMin) {
+        pHSLOut->dHue = 0.0;
+        pHSLOut->dSaturation = 0.0;
+        pHSLOut->dLightness = dLightness;
+      } else {
+        const double dDelta = dMax - dMin;
+        double dSaturation;
+        if (dLightness <= 0.5) {
+          dSaturation = dDelta / (dMax + dMin);
+        } else {
+          dSaturation = dDelta / (2.0 - (dMax + dMin));
+        }
+        if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
           exit(-1);
         }
-        if (dMax == dRedFrac) {
-          dMin = (dGreenFrac - dBlueFrac) / dMin;
-        } else if (dMax == dGreenFrac) {
-          dMin = (dBlueFrac - dRedFrac) / dMin + 2.0;
-        } else {
-          dMin = (dRedFrac - dGreenFrac) / dMin + 4.0;
-        }
 
-        dMin *= 60.0;
-        if (dMin < 0.0) {
-          dMin += 360.0;
+        double dHue;
+        if (dRed == dMax) {
+          dHue = (dGreen - dBlue) / dDelta;
+        } else if (dGreen == dMax) {
+          dHue = 2.0 + (dBlue - dRed) / dDelta;
+        } else {
+          dHue = 4.0 + (dRed - dGreen) / dDelta;
         }
-        if (0.0 < dMin == (dMin == 0.0) || 360.0 <= dMin) {
+        dHue *= 60.0;
+        if (dHue < 0.0) {
+          dHue += 360.0;
+        }
+        if (!(dHue >= 0.0 && dHue < 360.0)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
           exit(-1);
         }
-
-        pHSLOut->dHue = dMin;
+        pHSLOut->dHue = dHue;
+        pHSLOut->dSaturation = dSaturation;
+        pHSLOut->dLightness = dLightness;
       }
 
-      pHSLOut->dSaturation = dVar1;
-      nPaletteIndex++;
       pRGBIn += 4;
-      pHSLOut->dLightness = dVar2;
-      pHSLOut++;
-      if (nPaletteIndex >= 0x100) {
-        return;
-      }
-    } while (true);
+      ++pHSLOut;
+    }
 }
 
 // No register arguments: EAX is first written by FNSTSW AX at 00604fee and only carries the x87 status word (1.14d asm).

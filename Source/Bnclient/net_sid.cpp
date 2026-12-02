@@ -654,6 +654,26 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_AuthInfo(SID_S2C_AuthInfo * pPacketData,
     return 1;
 }
 
+static inline BOOL NET_SID_CLIENT_IsValidAuthCheck(const char* pPacket, uint32_t nPacketSize) {
+    if (nPacketSize < offsetof(SID_S2C_AuthCheck, szAdditionalInfo) + 1) {
+      return FALSE;
+    }
+    if (pPacket[nPacketSize - 1]) {
+      return FALSE;
+    }
+
+    uint32_t nNullCount = 0;
+    for (uint32_t i = offsetof(SID_S2C_AuthCheck, szAdditionalInfo); i < nPacketSize - 1; ++i) {
+      if (!pPacket[i]) {
+        ++nNullCount;
+      }
+    }
+    if (nNullCount != 0) {
+      return FALSE;
+    }
+    return TRUE;
+}
+
 // SID_AUTH_CHECK (0x51) packet handler - Version and CD key validation result
 // Receives authentication check result from Battle.net after CheckRevision hash submission:
 // - Result code (4 bytes): Status bitfield combining version status and key status
@@ -664,114 +684,77 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_AuthInfo(SID_S2C_AuthInfo * pPacketData,
 // Initiates MPQ patch download for upgrade paths or sets login state for authentication flow.
 // 1.14d mac: 00051d35
 BOOL __fastcall NET_SID_CLIENT_Incoming_AuthCheck(SID_S2C_AuthCheck * pPacketData, uint32_t nPacketSize) {
-    uint32_t nPatchNameLen;
-    int nNullCount;
-    uint32_t dwResultCode;
-    FILETIME szAdditionalInfo;
-    char szPatchFilename[256];
-    if (nPacketSize >= 5 && *(char*)((char*)pPacketData + (nPacketSize - 1)) == '\0') {
-      uint32_t nByteIndex;
-      nByteIndex = 4;
-      nNullCount = 0;
-      if (4 < nPacketSize - 1) {
-        do {
-          if (*(char*)((intptr_t)&pPacketData->dwResultCode + nByteIndex) == '\0') {
-            nNullCount++;
-          }
-
-          nByteIndex++;
-        } while (nByteIndex < nPacketSize - 1);
-
-        if (nNullCount) {
-          Debug::DEBUG_Trace("INVALID: AuthCheck");
-          return 0;
-        }
-      }
-
-      nByteIndex = pPacketData->dwResultCode;
-      dwResultCode = nByteIndex & 0xff0f;
-      if (!dwResultCode || dwResultCode == 0x100 || dwResultCode == 0x102) {
-        BnSend::NET_SID_CLIENT_Send_0x5D_ReportCrash();
-      }
-
-      gszCDKeyInUseByUsername[0] = '\0';
-      g_SIDPacketResponseFlags[0x42] = 0;
-      Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, (uint8_t*)"", 1);
-      if (dwResultCode <= 0x200) {
-        if (dwResultCode != 0x200) {
-          if (dwResultCode <= 0x101) {
-            switch (dwResultCode) {
-              case 0x101:
-                {
-                  BNMESSQUEUE_SetStateIfZero(1);
-                  g_SIDPacketResponseFlags[0x51] = 0;
-                  Debug::DEBUG_Trace("User has unknown version");
-                  break;
-                }
-              case 0:
-                {
-                  g_SIDPacketResponseFlags[0x42] = 1;
-                  g_SIDPacketResponseFlags[0x51] = 1;
-                  Debug::DEBUG_Trace("User has latest version and a valid cdkey");
-                  break;
-                }
-              case 0x100:
-                {
-                  nPatchNameLen = Storm::Source::SSTR::SStrCopy(szPatchFilename, &pPacketData->szAdditionalInfo, 0xfe);
-                  szPatchFilename[nPatchNameLen + 1] = '\0';
-                  BnSend::BNSEND_SendRawBytes(szPatchFilename, nPatchNameLen + 2);
-                  Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, (uint8_t*)szPatchFilename, nPatchNameLen + 2);
-                  szAdditionalInfo.dwLowDateTime = 0;
-                  szAdditionalInfo.dwHighDateTime = 0;
-                  BnDownload::BNDOWNLOAD_InitiateFileDownload(-0x7ffffffe, 2, 0, 0, &szAdditionalInfo, szPatchFilename, nullptr);
-                  g_SIDPacketResponseFlags[0x51] = 0;
-                  Debug::DEBUG_Trace("Downloading Upgrade");
-                  break;
-                }
-            }
-          } else if (dwResultCode == 0x102) {
-            BNMESSQUEUE_SetStateIfZero(1);
-            g_SIDPacketResponseFlags[0x51] = 0;
-            Debug::DEBUG_Trace("User must revert to an older version");
-          }
-        } else {
-          nByteIndex = nByteIndex >> 4 & 0xf;
-          SID_SetStateFlag1(nByteIndex != 0 ? 0x7U : 0x3U);
-          Debug::DEBUG_Trace("User has an invalid cdkey (%ld)", nByteIndex);
-        }
-      } else {
-        switch (dwResultCode) {
-          case 0x201:
-            {
-              nByteIndex = nByteIndex >> 4 & 0xf;
-              SID_SetStateFlag1(nByteIndex != 0 ? 0xaU : 0x6U);
-              Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, &pPacketData->szAdditionalInfo, 0x100);
-              SID_SetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
-              Debug::DEBUG_Trace("CD Key is in use by %s (%ld)", gszCDKeyInUseByUsername, nByteIndex);
-              break;
-            }
-          case 0x202:
-            {
-              nByteIndex = nByteIndex >> 4 & 0xf;
-              SID_SetStateFlag1(nByteIndex != 0 ? 0x8U : 0x4U);
-              Debug::DEBUG_Trace("CD Key is disabled (%ld)", nByteIndex);
-              break;
-            }
-          case 0x203:
-            {
-              nByteIndex = nByteIndex >> 4 & 0xf;
-              SID_SetStateFlag1(nByteIndex != 0 ? 0x9U : 0x5U);
-              Debug::DEBUG_Trace("CD Key is for another product (%ld)", nByteIndex);
-              break;
-            }
-        }
-      }
-
-      return 1;
+    if (!NET_SID_CLIENT_IsValidAuthCheck((const char*)pPacketData, nPacketSize)) {
+      Debug::DEBUG_Trace("INVALID: AuthCheck");
+      return 0;
     }
 
-    Debug::DEBUG_Trace("INVALID: AuthCheck");
-    return 0;
+    const uint32_t dwResult = pPacketData->dwResultCode;
+    const uint32_t dwResultCode = dwResult & 0xff0f;
+    char* szInfo = &pPacketData->szAdditionalInfo;
+    switch (dwResultCode) {
+      case 0:
+      case 0x100:
+      case 0x102:
+        BnSend::NET_SID_CLIENT_Send_0x5D_ReportCrash();
+        break;
+    }
+
+    gszCDKeyInUseByUsername[0] = '\0';
+    g_SIDPacketResponseFlags[0x42] = 0;
+    Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, (uint8_t*)"", 1);
+
+    switch (dwResultCode) {
+      case 0x100: {
+        char szPatchFilename[256];
+        uint32_t nPatchNameLen = Storm::Source::SSTR::SStrCopy(szPatchFilename, szInfo, 0xfe) + 1;
+        szPatchFilename[nPatchNameLen] = '\0';
+        ++nPatchNameLen;
+        BnSend::BNSEND_SendRawBytes(szPatchFilename, nPatchNameLen);
+        Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, (uint8_t*)szPatchFilename, nPatchNameLen);
+        FILETIME tFileTime;
+        tFileTime.dwLowDateTime = 0;
+        tFileTime.dwHighDateTime = 0;
+        BnDownload::BNDOWNLOAD_InitiateFileDownload(-0x7ffffffe, 2, 0, 0, &tFileTime, szPatchFilename, nullptr);
+        g_SIDPacketResponseFlags[0x51] = 0;
+        Debug::DEBUG_Trace("Downloading Upgrade");
+        break;
+      }
+      case 0:
+        g_SIDPacketResponseFlags[0x42] = 1;
+        g_SIDPacketResponseFlags[0x51] = 1;
+        Debug::DEBUG_Trace("User has latest version and a valid cdkey");
+        break;
+      case 0x101:
+        BNMESSQUEUE_SetStateIfZero(1);
+        g_SIDPacketResponseFlags[0x51] = 0;
+        Debug::DEBUG_Trace("User has unknown version");
+        break;
+      case 0x102:
+        BNMESSQUEUE_SetStateIfZero(1);
+        g_SIDPacketResponseFlags[0x51] = 0;
+        Debug::DEBUG_Trace("User must revert to an older version");
+        break;
+      case 0x200:
+        SID_SetStateFlag1((dwResult >> 4) & 0xf ? 7 : 3);
+        Debug::DEBUG_Trace("User has an invalid cdkey (%ld)", (dwResult >> 4) & 0xf);
+        break;
+      case 0x203:
+        SID_SetStateFlag1((dwResult >> 4) & 0xf ? 9 : 5);
+        Debug::DEBUG_Trace("CD Key is for another product (%ld)", (dwResult >> 4) & 0xf);
+        break;
+      case 0x202:
+        SID_SetStateFlag1((dwResult >> 4) & 0xf ? 8 : 4);
+        Debug::DEBUG_Trace("CD Key is disabled (%ld)", (dwResult >> 4) & 0xf);
+        break;
+      case 0x201:
+        SID_SetStateFlag1((dwResult >> 4) & 0xf ? 10 : 6);
+        Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, szInfo, 0x100);
+        SID_SetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
+        Debug::DEBUG_Trace("CD Key is in use by %s (%ld)", gszCDKeyInUseByUsername, (dwResult >> 4) & 0xf);
+        break;
+    }
+    return 1;
 }
 
 // SID_AUTH_ACCOUNTCREATE (0x52) packet handler - Account creation result

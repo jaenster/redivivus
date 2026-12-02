@@ -1217,6 +1217,11 @@ export interface D2CUnitEventStrc {
     pNext: Pointer<"D2CUnitEventStrc">;
     pPrev: Pointer<"D2CUnitEventStrc">;
 }
+/** struct D2CalcValueStackStrc (Source/Fog/Skills.h). */
+export interface D2CalcValueStackStrc {
+    aValues: CArray<number>;
+    nCount: number;
+}
 /** struct D2CelCacheBlockStrc (Source/D2CMP/D2CMP.h). */
 export interface D2CelCacheBlockStrc {
     eUnitType: number;
@@ -21914,6 +21919,8 @@ export interface D2MercInitArgStrc {
     wInitSeed: number;
     wPad: number;
     nSeed: number;
+    dwUnused08: number;
+    dwUnused0C: number;
 }
 /** struct D2MercQuaternaryStrc (Source/D2Client/D2Client.h). */
 export interface D2MercQuaternaryStrc {
@@ -30025,6 +30032,7 @@ export interface EngineRecords {
     D2BoundingBoxStrc: D2BoundingBoxStrc;
     D2CDKeyHashStrc: D2CDKeyHashStrc;
     D2CUnitEventStrc: D2CUnitEventStrc;
+    D2CalcValueStackStrc: D2CalcValueStackStrc;
     D2CelCacheBlockStrc: D2CelCacheBlockStrc;
     D2CelDataHashEntryStrc: D2CelDataHashEntryStrc;
     D2CelDataHashTableStrc: D2CelDataHashTableStrc;

@@ -2441,7 +2441,7 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
     D2SkillDescTxt* pSkillDescTxt = nullptr;
     int nIndex;
     int nMissileId;
-    uint32_t nResult;
+    int32_t nResult;
     uint32_t nCalcIndex = byCalcType;
     switch (nCalcIndex) {
       case 0x0:
