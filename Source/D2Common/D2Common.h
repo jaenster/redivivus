@@ -6322,7 +6322,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MissilesTxt {
     /* 0x098 */ short LevRange;
     /* 0x09A */ uint8_t Vel;
     /* 0x09B */ uint8_t VelLev;
-    /* 0x09C */ char MaxVel;
+    /* 0x09C */ uint8_t MaxVel;
     /* 0x09D */ uint8_t field_0x9d;
     /* 0x09E */ short Accel;
     /* 0x0A0 */ short animrate;
