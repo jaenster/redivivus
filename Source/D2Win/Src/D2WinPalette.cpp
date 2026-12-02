@@ -12,6 +12,7 @@
 #include "Source/D2Win/D2WinScrollbar.h"
 #include "Source/D2Win/Src/D2WinPalette.data.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
+#include "Source/D2Headers/D2MinMax.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -117,10 +118,14 @@ void __fastcall D2WINPALETTE_SetPaletteIndex(int32_t bEnableGammaShift) {
     D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
 }
 
+// The palette lookup D2WINPAL_LoadPaletteFiles expands inline; the export below calls it.
+static inline uint8_t D2GFX_GetColorFromCurrentPalleteInline(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+    return D2CMP::Draw::D2GFX_FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, nRed, nGreen, nBlue);
+}
+
 // 1.14d mac: 0004c3f8
 uint8_t __stdcall D2GFX_GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
-    uint8_t bVar1 = D2CMP::Draw::D2GFX_FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, (uint32_t)nRed, (uint32_t)nGreen, (uint32_t)nBlue);
-    return bVar1;
+    return D2GFX_GetColorFromCurrentPalleteInline(nRed, nGreen, nBlue);
 }
 
 void __stdcall Unreferenced_004fb1b0() {
@@ -135,114 +140,50 @@ void __fastcall D2WINPAL_CopyPalette(void * pDest) {
 // @sourcefile .\Src\D2WinPalette.cpp
 // 1.14d mac: 0004be0d
 BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
-    uint32_t uAlphaR;
-    int nCount;
-    uint32_t uAlphaG;
-    uint8_t aAlphaTable[1021];
-    uint32_t nText1;
-    uint32_t nSrcFile;
-    int nSrcLine = 99;
-    char* szSrcFile = ".\\Src\\D2WinPalette.cpp";
-    void* pDatFileHandle = D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::ReturnZero(), szText1, 0, szSrcFile, nSrcLine);
-    uint32_t nPaletteIdx = 0;
-    do {
-      aAlphaTable[nPaletteIdx * 4] = 0;
-      nPaletteIdx++;
-    } while (nPaletteIdx < 0x100);
-
-    int32_t nSrcLine2 = 0x72;
-    szSrcFile = ".\\Src\\D2WinPalette.cpp";
-    PALETTEENTRY* pMemoryToFree = (PALETTEENTRY*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::ReturnZero(), szText2, 0, szSrcFile, nSrcLine2);
-    PALETTEENTRY* pSrcArchive = pMemoryToFree;
-    PALETTEENTRY* pDstIndexCounter = MostLikelyCurrentPalletePtr;
-    for (nCount = 0x100; nCount; nCount--) {
-      *pDstIndexCounter = *pSrcArchive;
-      pSrcArchive++;
-      pDstIndexCounter++;
+    PALETTEENTRY aPalette[256];
+    uint8_t* pDatFile = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::ReturnZero(), szText1, 0, ".\\Src\\D2WinPalette.cpp", 99);
+    uint8_t* pColor = pDatFile;
+    for (uint32_t i = 0; i < 256; ++i) {
+      aPalette[i].peRed = *pColor++;
+      aPalette[i].peGreen = *pColor++;
+      aPalette[i].peBlue = *pColor++;
+      aPalette[i].peFlags = 0;
     }
 
-    memcpy(gPaletteAct1, pMemoryToFree + 0xd40, sizeof(gPaletteAct1));
-    memcpy(gPaletteDataBase, pMemoryToFree + 0x100, sizeof(gPaletteDataBase));
-    memcpy(gPaletteAct5, pMemoryToFree + 0x10d40, sizeof(gPaletteAct5));
-    memcpy(gPaletteAct2, pMemoryToFree + 0xcd40, sizeof(gPaletteAct2));
-    memcpy(gPaletteDataBase + 0x2000, pMemoryToFree + 0x900, 0x1000);
-    pSrcArchive = pMemoryToFree + 0xd00;
-    pDstIndexCounter = (PALETTEENTRY*)(gPaletteDataBase + 0x3000);
-    for (nCount = 0x40; nCount; nCount--) {
-      *pDstIndexCounter = *pSrcArchive;
-      pSrcArchive++;
-      pDstIndexCounter++;
+    uint8_t* pTables = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::ReturnZero(), szText2, 0, ".\\Src\\D2WinPalette.cpp", 0x72);
+    memcpy(MostLikelyCurrentPalletePtr, pTables, sizeof(MostLikelyCurrentPalletePtr));
+    memcpy(gPaletteAct1, pTables + 0x3500, sizeof(gPaletteAct1));
+    memcpy(gPaletteDataBase, pTables + 0x400, sizeof(gPaletteDataBase));
+    memcpy(gPaletteAct5, pTables + 0x43500, sizeof(gPaletteAct5));
+    memcpy(gPaletteAct2, pTables + 0x33500, sizeof(gPaletteAct2));
+    memcpy(gPaletteDataBase + 0x2000, pTables + 0x2400, 0x1000);
+    memcpy(gPaletteDataBase + 0x3000, pTables + 0x3400, 0x100);
+    memcpy(gPaletteAct1Outdoor, pTables + 0x53500, sizeof(gPaletteAct1Outdoor));
+    memcpy(gPaletteActNeutral, pTables + 0x5b500, sizeof(gPaletteActNeutral));
+    memcpy(gPaletteUnits, pTables + 0x6b500, sizeof(gPaletteUnits));
+    memcpy(gnPaletteIndexCounter, pTables + 0x6b600, sizeof(gnPaletteIndexCounter));
+    memcpy(gPaletteTransposeBase, pTables + 0x6b627, sizeof(gPaletteTransposeBase));
+
+    for (uint32_t i = 0; i < 256; ++i) {
+      MostLikelyCurrentPalletePtr[i].peFlags = 5;
     }
 
-    memcpy(gPaletteAct1Outdoor, pMemoryToFree + 0x14d40, sizeof(gPaletteAct1Outdoor));
-    memcpy(gPaletteActNeutral, pMemoryToFree + 0x16d40, sizeof(gPaletteActNeutral));
-    pSrcArchive = pMemoryToFree + 0x1ad40;
-    pDstIndexCounter = (PALETTEENTRY*)gPaletteUnits;
-    for (nCount = 0x40; nCount; nCount--) {
-      *pDstIndexCounter = *pSrcArchive;
-      pSrcArchive++;
-      pDstIndexCounter++;
+    PALETTEENTRY* pEntry = MostLikelyCurrentPalletePtr;
+    for (uint32_t i = 0; i < 256; ++i) {
+      int nScaledRed = 170 * pEntry->peRed / 100;
+      int nRed = D2_MIN(255, nScaledRed);
+      int nScaledGreen = 170 * pEntry->peGreen / 100;
+      int nGreen = D2_MIN(255, nScaledGreen);
+      int nBlue = D2_MIN(255, 170 * pEntry->peBlue / 100);
+      gPaletteMenuInGame[i] = D2GFX_GetColorFromCurrentPalleteInline(nRed, nGreen, nBlue);
+      gPaletteDataMenuInGame[i] = D2GFX_GetColorFromCurrentPalleteInline(pEntry->peRed, 0, 0);
+      ++pEntry;
     }
-
-    pSrcArchive = pMemoryToFree + 0x1ad80;
-    pDstIndexCounter = (PALETTEENTRY*)gnPaletteIndexCounter;
-    for (nCount = 9; nCount; nCount--) {
-      *pDstIndexCounter = *pSrcArchive;
-      pSrcArchive++;
-      pDstIndexCounter++;
-    }
-
-    uint8_t BVar1 = pSrcArchive->peGreen;
-    pDstIndexCounter->peRed = pSrcArchive->peRed;
-    pDstIndexCounter->peGreen = BVar1;
-    pDstIndexCounter->peBlue = pSrcArchive->peBlue;
-    uint8_t* pSrcBytes = &pMemoryToFree[0x1ad89].peFlags;
-    uint8_t* pDstData = gPaletteTransposeBase;
-    for (nCount = 0x340; nCount; nCount--) {
-      *(uint32_t*)pDstData = *(uint32_t*)pSrcBytes;
-      pSrcBytes += 4;
-      pDstData += 4;
-    }
-
-    nPaletteIdx = 0;
-    do {
-      (&MostLikelyCurrentPalletePtr[0].peFlags)[nPaletteIdx] = '\x05';
-      nPaletteIdx += 4;
-    } while (nPaletteIdx < 0x400);
-
-    nPaletteIdx = 0;
-    pSrcBytes = &MostLikelyCurrentPalletePtr[0].peBlue;
-    do {
-      uint8_t bVar2;
-      nSrcFile = (uint32_t)((PALETTEENTRY*)(pSrcBytes - 2))->peRed * 0xaa / 100;
-      nText1 = 0xff;
-      if (nSrcFile < 0x100) {
-        nText1 = nSrcFile;
-      }
-
-      uAlphaR = (uint32_t)pSrcBytes[-1] * 0xaa / 100;
-      uAlphaG = 0xff;
-      if (uAlphaR < 0x100) {
-        uAlphaG = uAlphaR;
-      }
-
-      uAlphaR = (uint32_t)*pSrcBytes * 0xaa / 100;
-      if ((int32_t)uAlphaR > 0xff) {
-        uAlphaR = 0xff;
-      }
-
-      bVar2 = D2CMP::Draw::D2GFX_FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, nText1 & 0xff, (uint8_t)uAlphaG, (uint8_t)uAlphaR);
-      gPaletteMenuInGame[nPaletteIdx] = bVar2;
-      bVar2 = D2CMP::Draw::D2GFX_FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, (uint32_t)((PALETTEENTRY*)(pSrcBytes - 2))->peRed, 0, 0);
-      gPaletteDataMenuInGame[nPaletteIdx] = bVar2;
-      nPaletteIdx++;
-      pSrcBytes += 4;
-    } while (nPaletteIdx < 0x100);
 
     D2WINPALETTE_LoadPalettes();
     D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
-    D2_FREE_AT(pDatFileHandle, ".\\Src\\D2WinPalette.cpp", 0x96);
-    D2_FREE_AT(pMemoryToFree, ".\\Src\\D2WinPalette.cpp", 0x99);
+    D2_FREE_AT(pDatFile, ".\\Src\\D2WinPalette.cpp", 0x96);
+    D2_FREE_AT(pTables, ".\\Src\\D2WinPalette.cpp", 0x99);
     D2LUA_PALETTE_LOADED();
     return 1;
 }

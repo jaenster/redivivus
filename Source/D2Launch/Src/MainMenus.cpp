@@ -5805,108 +5805,90 @@ void Unreferenced_00431040() {
 // Registers: nReserved (ECX) is 0 at the only call site and not read.
 // 1.14d mac: 002c96e5
 int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
-    uint16_t* bCopied1;
-    int i;
-    ::D2WinTextBox* pTargetBox;
-    uint32_t nRemaining;
-    uint16_t awLineBuf[1024];
-    uint16_t awCol2[256];
-    uint16_t awCol1[256];
-    int32_t nLine;
     uint32_t nCharCount = 0;
-    uint16_t* pwCursor = MAINMENU_LoadCreditsFile(&nCharCount);
-    uint16_t* pwTextBuf = pwCursor;
-    for (i = 0; i < (int)_countof(awLineBuf); i++) {
-      awLineBuf[i] = L'\0';
+    uint16_t* pwText = MAINMENU_LoadCreditsFile(&nCharCount);
+    uint16_t awLine[1024];
+    for (int i = 0; i < (int)_countof(awLine); i++) {
+      awLine[i] = L'\0';
     }
-
-    if (!pwCursor) {
+    if (!pwText) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
       exit(-1);
     }
 
-    i = 0x32;
-    do {
+    for (int i = 0; i < 50; i++) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsLineTextBox, "");
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairLeftTextBox, "");
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairRightTextBox, "");
-      i--;
-      nRemaining = nCharCount;
-    } while (i);
+    }
 
-    do {
-      if (!nRemaining) {
-        MAINMENU_AppendCreditsEnd();
-        D2_FREE_AT(pwTextBuf, ".\\Src\\MainMenus.cpp", 0x146f);
-        return 1;
-      }
+    uint32_t nRemaining = nCharCount;
+    uint16_t* pwCursor = pwText;
+    while (nRemaining) {
       if (*pwCursor == L'*') {
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairLeftTextBox, "");
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairRightTextBox, "");
-        bCopied1 = D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLineBuf, pwCursor + 1);
-        if (bCopied1) {
-          D2Win::Src::D2WinTextBox::SetText(gpMainMenuCreditsLineTextBox, awLineBuf, 1, false, 0);
+        ++pwCursor;
+        if (D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+          D2Win::Src::D2WinTextBox::SetText(gpMainMenuCreditsLineTextBox, awLine, 1, false, 0);
         } else {
           nRemaining = 0;
         }
-
-        nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLineBuf);
-        nRemaining -= nLine + 2;
-        pwCursor = pwCursor + 1 + nLine + 2;
+        int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+        nRemaining -= nSkip;
+        pwCursor += nSkip;
       } else {
         do {
           if (!nRemaining) {
             break;
           }
 
-          for (i = 0; i < (int)_countof(awCol1); i++) {
-            awCol1[i] = L'\0';
+          uint16_t awLeft[256];
+          uint16_t awRight[256];
+          for (int i = 0; i < (int)_countof(awLeft); i++) {
+            awLeft[i] = L'\0';
           }
-
-          bCopied1 = awCol2;
-          for (i = 0x80; i; i--) {
-            bCopied1[0] = L'\0';
-            bCopied1[1] = L'\0';
-            bCopied1 += 2;
+          for (int i = 0; i < (int)_countof(awRight); i++) {
+            awRight[i] = L'\0';
           }
-
-          awCol1[0] = L'\0';
-          awCol2[0] = L'\0';
-          if ((uint16_t)*pwCursor < 0x80 && (i = isalpha((int)(char)*pwCursor) , i != 0) && (bCopied1 = D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLineBuf, pwCursor) , bCopied1 != 0)) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(awCol1, awLineBuf);
-            nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLineBuf);
-            nRemaining -= nLine + 2;
-            pwCursor += nLine + 2;
-            if (nRemaining && *pwCursor != L'*') {
-              bCopied1 = D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLineBuf, pwCursor);
-              if (!bCopied1) {
-                nRemaining = 0;
-              } else {
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(awCol2, awLineBuf);
-                nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLineBuf);
-                nRemaining -= nLine + 2;
-                pwCursor += nLine + 2;
-              }
-            }
+          awLeft[0] = L'\0';
+          awRight[0] = L'\0';
+          if (*pwCursor < 0x80 && isalpha((char)*pwCursor) && D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLeft, awLine);
+            int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+            nRemaining -= nSkip;
+            pwCursor += nSkip;
           } else {
             nRemaining = 0;
           }
-          if (awCol1[0] == L'\0' || awCol2[0] == L'\0') {
-            bCopied1 = awCol1;
-            pTargetBox = gpMainMenuCreditsLineTextBox;
-          } else {
-            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsPairLeftTextBox, awCol1);
-            bCopied1 = awCol2;
-            pTargetBox = gpMainMenuCreditsPairRightTextBox;
+
+          if (nRemaining && *pwCursor != L'*') {
+            if (D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(awRight, awLine);
+              int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+              nRemaining -= nSkip;
+              pwCursor += nSkip;
+            } else {
+              nRemaining = 0;
+            }
           }
 
-          D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTargetBox, bCopied1);
+          if (awLeft[0] && awRight[0]) {
+            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsPairLeftTextBox, awLeft);
+            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsPairRightTextBox, awRight);
+          } else {
+            D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpMainMenuCreditsLineTextBox, awLeft);
+          }
           D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsLineTextBox, "");
         } while (*pwCursor != L'*');
       }
 
       MAINMENU_SyncCreditsColumns();
-    } while (true);
+    }
+
+    MAINMENU_AppendCreditsEnd();
+    D2_FREE_AT(pwText, ".\\Src\\MainMenus.cpp", 0x146f);
+    return 1;
 }
 
 // 1.14d mac: 002c16a6
@@ -7913,157 +7895,136 @@ uint32_t __fastcall MAINMENU_UpgradeCharacterToExpansion(D2CharSelStrc * pCharSe
 
 // 1.14d mac: 002ca581
 int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, eD2PlayerClassID nClassId, char * pRealm) {
-    uint32_t nResult;
-    int nEmailResult;
-    int32_t bEmailOk;
-    uint16_t* pszLocaleMsg;
-    int32_t bHasPeer;
-    uint16_t nErrStringId;
-    uint16_t wszPopupMsg[256];
-    uint16_t wszCharName[256];
-    char chCopy;
-    void* pSavedFontParams;
-    char chRealmFirst;
-    chRealmFirst = *pRealm;
-    char* pszDst;
-    pszDst = D2IniData_launcher->szNAME;
-    do {
-      chCopy = charName->szCharname[0];
-      *pszDst = chCopy;
-      charName = (D2CharSelStrc*)(charName->szCharname + 1);
-      pszDst++;
-    } while (chCopy != '\0');
-
-    char* pszRealmDst;
-    pszRealmDst = D2IniData_launcher->szREALM;
-    pszDst = pRealm;
-    do {
-      chCopy = *pszDst;
-      *pszRealmDst = chCopy;
-      pszDst++;
-      pszRealmDst++;
-    } while (chCopy != '\0');
-
+    const BOOL bHasRealm = pRealm[0] != '\0';
+    strcpy(D2IniData_launcher->szNAME, charName->szCharname);
+    strcpy(D2IniData_launcher->szREALM, pRealm);
     D2IniData_launcher->eCTEMP_eD2PlayerStatus = pPlayerStatus;
     MAINMENU_SetSelectedClassInINI(nClassId);
+
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET || OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
-      BOOL bConnected;
-      bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-      if (!bConnected) {
+      if (!Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
         Launcher::UIMENU_MainMenuWithoutMenuButWithDiabloLogo();
-        nResult = Launcher::CLIENT_ConnectToBattleNet();
-        if (!nResult) {
+        if (!Launcher::CLIENT_ConnectToBattleNet()) {
           return 0;
         }
-
-        nEmailResult = Launcher::EnterEmailMessagePumper(D2IniData_launcher, 0, 0);
-        if (!nEmailResult) {
+        if (!Launcher::EnterEmailMessagePumper(D2IniData_launcher, 0, 0)) {
           return 0;
         }
       }
     }
+
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_SP) {
       D2IniData_launcher->nScreenToShow = 1;
       gnSelectedCharGameState = 1;
       D2IniData_launcher->nGAMETYPE = GAMETYPE_SINGLEPLAYER;
-    } else {
-      if (OogCurrentCharSelectionMode != CHAR_SELECTION_TCP_IP) {
-        if (chRealmFirst != '\0') {
-          nResult = MAINMENU_ConnectToRealm((uint8_t*)pRealm, 0);
-          switch (nResult) {
-            case 1:
-              {
-                return 0;
-              }
-            default:
-              {
-                bEmailOk = D2MCPClient::McpConnect::GetD2GSJoinResult();
-                if (!bEmailOk) {
-                  D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(D2IniData_launcher->szNAME);
-                  UIMENU_PleaseWaitWithCancelButton();
-                  D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPCharLogonPump);
-                  bEmailOk = D2MCPClient::McpConnect::GetD2GSJoinResult();
-                  if (bEmailOk == 0x46 || (bHasPeer = D2MCPClient::McpConnect::HasPeerName() , !bHasPeer)) {
-                    FORMS_DestroyList();
-                    pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(0x140d);
-                    MAINMENU_ShowPopupDialog(pszLocaleMsg, MAINMENU_CloseAndLaunchCharSelect, 1);
-                    return 0;
-                  }
-                  if (bEmailOk == 0x7b) {
-                    Fog::File::CONTAINER_InitializeBuffer(wszPopupMsg, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-                    Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-                    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCharName, D2IniData_launcher->szNAME, 0x100);
-                    D2MCPClient::McpConnect::FreeMCP();
-                    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
-                    FORMS_DestroyList();
-                    pSavedFontParams = gaPredefinedForms[0xe0].pTypeArg2;
-                    gaPredefinedForms[0xe0].pTypeArg2 = gaMenuFormFontParamsFont1;
-                    MAINMENU_ShowPopupDialog(wszPopupMsg, MAINMENU_CloseAndLaunchCharSelect, 1);
-                    gaPredefinedForms[0xe0].pTypeArg2 = pSavedFontParams;
-                    return 0;
-                  }
-                  if (gnMainMenuConnectFlag) {
-                    FORMS_DestroyList();
-                    return 0;
-                  }
-
-                  D2IniData_launcher->nScreenToShow = 2;
-                  goto wait_for_launch;
-                }
-
-                D2MCPClient::McpConnect::FreeMCP();
-                bEmailOk = D2MCPClient::McpConnect::GetD2GSJoinResult();
-                if (bEmailOk != 2) {
-                  nErrStringId = 0x145c;
-                  if (bEmailOk == 0x47) {
-                    goto show_realm_error;
-                  }
-                }
-              }
-            case 2:
-              {
-                nErrStringId = 0x145b;
-                show_realm_error:
-                pszLocaleMsg = D2Lang::StrTable::strtable::GetLocaleString(nErrStringId);
-                MAINMENU_ShowPopupDialog(pszLocaleMsg, MAINMENU_CloseAndLaunchCharSelect, 1);
-                return 1;
-              }
-          }
-        }
-
-        D2IniData_launcher->szCharacterRealm[0] = '\0';
-        D2IniData_launcher->szREALM[0] = '\0';
-        D2IniData_launcher->nScreenToShow = 4;
-        D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-        if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
-          D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
-        }
-        if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-          D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
-        }
-
-        wait_for_launch:
-        gnSelectedCharGameState = 3;
-        UIMENU_PleaseWaitWithCancelButton();
-        D2Win::Src::D2WinMain::MessagePump(MAINMENU_ClearLoopFlagPump);
-        goto stop_message_loop;
+      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
+        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
       }
-
-      D2IniData_launcher->nScreenToShow = 3;
-      gnSelectedCharGameState = 1;
-    }
-
-    D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-    if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
-      D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
-    }
-    if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-      D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      }
       D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
       return 1;
     }
 
-    stop_message_loop:
+    if (OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP) {
+      D2IniData_launcher->nScreenToShow = 3;
+      gnSelectedCharGameState = 1;
+      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
+        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      }
+      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      }
+      D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+      return 1;
+    }
+
+    BOOL bOpenCharacter;
+    uint16_t* pwszMessage;
+    if (bHasRealm) {
+      switch (MAINMENU_ConnectToRealm((uint8_t*)pRealm, 0)) {
+        case 1:
+          return 0;
+        case 2:
+          pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145b);
+          MAINMENU_ShowPopupDialog(pwszMessage, MAINMENU_CloseAndLaunchCharSelect, 1);
+          return 1;
+      }
+
+      if (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
+        D2MCPClient::McpConnect::FreeMCP();
+        uint16_t nErrStringId;
+        switch (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
+          case 2:
+            nErrStringId = 0x145b;
+            break;
+          case 0x47:
+            nErrStringId = 0x145c;
+            break;
+          default:
+            nErrStringId = 0x145b;
+            break;
+        }
+        pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(nErrStringId);
+        MAINMENU_ShowPopupDialog(pwszMessage, MAINMENU_CloseAndLaunchCharSelect, 1);
+        return 1;
+      }
+
+      D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(D2IniData_launcher->szNAME);
+      UIMENU_PleaseWaitWithCancelButton();
+      D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPCharLogonPump);
+      int nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
+      if (nJoinResult == 0x46 || !D2MCPClient::McpConnect::HasPeerName()) {
+        FORMS_DestroyList();
+        pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x140d);
+        MAINMENU_ShowPopupDialog(pwszMessage, MAINMENU_CloseAndLaunchCharSelect, 1);
+        return 0;
+      }
+      if (nJoinResult == 0x7b) {
+        uint16_t wszPopupMsg[256];
+        uint16_t wszCharName[256];
+        Fog::File::CONTAINER_InitializeBuffer(wszPopupMsg, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCharName, D2IniData_launcher->szNAME, 0x100);
+        D2MCPClient::McpConnect::FreeMCP();
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
+        FORMS_DestroyList();
+        void* pSavedFontParams = gaPredefinedForms[0xe0].pTypeArg2;
+        gaPredefinedForms[0xe0].pTypeArg2 = gaMenuFormFontParamsFont1;
+        MAINMENU_ShowPopupDialog(wszPopupMsg, MAINMENU_CloseAndLaunchCharSelect, 1);
+        gaPredefinedForms[0xe0].pTypeArg2 = pSavedFontParams;
+        return 0;
+      }
+      if (gnMainMenuConnectFlag) {
+        FORMS_DestroyList();
+        return 0;
+      }
+      bOpenCharacter = FALSE;
+    } else {
+      D2IniData_launcher->szCharacterRealm[0] = '\0';
+      D2IniData_launcher->szREALM[0] = '\0';
+      bOpenCharacter = TRUE;
+    }
+
+    if (!bOpenCharacter) {
+      D2IniData_launcher->nScreenToShow = 2;
+    } else {
+      D2IniData_launcher->nScreenToShow = 4;
+      D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+      if (pPlayerStatus & PLAYERSTATUS_Hardcore) {
+        D2IniData_launcher->eArenaFlags = ARENAFLAG_Hardcore | ARENAFLAG_ClientUpdate;
+      }
+      if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        D2IniData_launcher->eArenaFlags |= ARENAFLAG_Expansion;
+      }
+    }
+
+    gnSelectedCharGameState = 3;
+    UIMENU_PleaseWaitWithCancelButton();
+    D2Win::Src::D2WinMain::MessagePump(MAINMENU_ClearLoopFlagPump);
     D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
     return 1;
 }
@@ -8351,21 +8312,15 @@ void __stdcall PlaysBlizzardNorthCutScene() {
 void __stdcall UIMENU_MainMenuAgain() {
     char szLastBnetAccount[1024];
     gbMainMenuUIActive = 1;
-    BOOL bResult;
-    bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-    if (bResult) {
-      bResult = Launcher::LAUNCHER_IsBnetConnectInProgress();
-      if (!bResult) {
-        goto build_login_form;
-      }
-
+    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    if (bConnected && !Launcher::LAUNCHER_IsBnetConnectInProgress()) {
+      goto build_login_form;
+    }
+    if (bConnected) {
       Launcher::LAUNCHER_DisconnectFromBnet();
     }
-
     UIMENU_MainMenu();
-    uint32_t bConnectResult;
-    bConnectResult = Launcher::CLIENT_ConnectToBattleNet();
-    if (!bConnectResult) {
+    if (!Launcher::CLIENT_ConnectToBattleNet()) {
       return;
     }
 
@@ -8383,8 +8338,7 @@ void __stdcall UIMENU_MainMenuAgain() {
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x1b);
     wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1469);
     D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, wszLabel);
-    bResult = Fog::D2CheckExpansionGame();
-    if (!bResult) {
+    if (!Fog::D2CheckExpansionGame()) {
       pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x1f);
       D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1454), 0, false, 0);
     }
@@ -8399,14 +8353,12 @@ void __stdcall UIMENU_MainMenuAgain() {
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength(gpBnetPasswordEditBox, 0xd);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpBnetPasswordEditBox, EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpBnetPasswordEditBox, MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain);
-    int32_t bHasLastAccount = Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, 0x400);
-    ::D2WinEditBox* pFocusControl = gpBnetAccountEditBox;
-    if (bHasLastAccount) {
+    if (Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, 0x400)) {
       D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi(gpBnetAccountEditBox, szLastBnetAccount);
-      pFocusControl = gpBnetPasswordEditBox;
+      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpBnetPasswordEditBox->sControl);
+    } else {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpBnetAccountEditBox->sControl);
     }
-
-    D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&pFocusControl->sControl);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_LinkTabOrder(gpBnetAccountEditBox, gpBnetPasswordEditBox);
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_LinkTabOrder(gpBnetPasswordEditBox, gpBnetAccountEditBox);
     FORMS_CreateAnyFormFromListExEx(0x24);
@@ -8420,12 +8372,9 @@ void __stdcall UIMENU_MainMenuAgain() {
       D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, wszLabel);
     }
 
-    int nTextArg = D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic();
-    if (!nTextArg) {
-      return;
+    if (D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic()) {
+      D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
     }
-
-    D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
 }
 
 // 1.14d mac: 002c67ee

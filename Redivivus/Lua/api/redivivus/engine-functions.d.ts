@@ -8096,7 +8096,7 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "DrawImageFast": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, nPaletteIndex: number) => void>;
     readonly "DrawLight": EngineFunction<(this: void, pLight: P<T, "DWORD"> | undefined, pPlayerLight: P<T, "DWORD"> | undefined, nPosX: number, nPosY: number) => void>;
     readonly "DrawLine": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nYEnd: number, dwColor: number, nAlpha: number) => void>;
-    readonly "DrawPerspectiveImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, nScreenMode: number, pPalette: P<T, "BYTE"> | undefined) => void>;
+    readonly "DrawPerspectiveImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, nScreenMode: number, pPalette: P<T, "BYTE"> | undefined) => number>;
     readonly "DrawRect": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawRectEx": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawShadow": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number) => void>;
@@ -12828,7 +12828,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "DrawImageFast": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, nPaletteIndex: number) => void>;
     readonly "DrawLight": EngineFunction<(this: void, pLight: P<T, "DWORD"> | undefined, pPlayerLight: P<T, "DWORD"> | undefined, nPosX: number, nPosY: number) => void>;
     readonly "DrawLine": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nYEnd: number, dwColor: number, nAlpha: number) => void>;
-    readonly "DrawPerspectiveImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, nScreenMode: number, pPalette: P<T, "BYTE"> | undefined) => void>;
+    readonly "DrawPerspectiveImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, nScreenMode: number, pPalette: P<T, "BYTE"> | undefined) => number>;
     readonly "DrawRect": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawRectEx": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawShadow": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number) => void>;

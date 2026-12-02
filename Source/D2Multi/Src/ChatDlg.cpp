@@ -3577,48 +3577,41 @@ namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d0c53
 int __stdcall CHATDLG_HandleTabCompletion(uint32_t nKeyCode, size_t nSize, char * szText) {
-    char* pcInputEnd;
-    char* pcChannelEnd;
-    uint16_t wszResult[256];
-    char szArgRemainder[256];
-    char szArgPrefix[256];
-    char szChannelName[256];
-    char szInputText[256];
-    char cCur;
     if (*szText == '\x0e') {
-      uint16_t* pwszInput;
-      pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpChatDlgInputEditBox->sControl);
+      char szInputText[256];
+      char szChannelName[256];
+      char szArgPrefix[256];
+      char szArgRemainder[256];
+      uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpChatDlgInputEditBox->sControl);
       if (pwszInput && gpCurrentChatRoomContext) {
         OOGUtilities::OOGUTIL_CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
+        uint16_t wszResult[256];
         Fog::File::CONTAINER_InitializeBuffer(wszResult, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szInputText, (uint16_t*)pwszInput, 0x100);
-        pcInputEnd = szInputText;
-        pcInputEnd = pcInputEnd + strlen(pcInputEnd) + 1;
-        pcChannelEnd = szChannelName;
-        pcChannelEnd = pcChannelEnd + strlen(pcChannelEnd) + 1;
-        if ((intptr_t)(pcInputEnd + (int)(pcChannelEnd - (szInputText + 1) - (intptr_t)(szChannelName + 1))) <= 0xff) {
-          strncpy(szArgPrefix, szInputText, nSize);
-          szArgPrefix[nSize] = '\0';
-          strncpy(szArgRemainder, szInputText + nSize, (size_t)(pcInputEnd + (-nSize - (intptr_t)(szInputText + 1))));
-          szArgRemainder[(int)(pcInputEnd - (szInputText + 1) - nSize)] = '\0';
-          sprintf(szInputText, "%s%s%s", szArgPrefix, szChannelName, szArgRemainder);
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszResult, szInputText, 0x100);
-          D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, wszResult);
+        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szInputText, pwszInput, 0x100);
+        const int nTextLength = strlen(szInputText);
+        if ((int)strlen(szChannelName) + nTextLength > 0xff) {
+          return 0;
         }
-      }
 
+        strncpy(szArgPrefix, szInputText, nSize);
+        szArgPrefix[nSize] = '\0';
+        strncpy(szArgRemainder, &szInputText[nSize], nTextLength - nSize);
+        szArgRemainder[nTextLength - nSize] = '\0';
+        sprintf(szInputText, "%s%s%s", szArgPrefix, szChannelName, szArgRemainder);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszResult, szInputText, 0x100);
+        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, wszResult);
+      }
       return 0;
     }
+
     if (*szText == '\t') {
       if (gnChatHistoryEntryCount) {
-        gnChatTabCompletionIndex++;
+        ++gnChatTabCompletionIndex;
         if (gnChatTabCompletionIndex >= gnChatHistoryEntryCount) {
           gnChatTabCompletionIndex = 0;
         }
-
         D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi(gpChatDlgInputEditBox, gaChatDlgHistoryBuffer[gnChatTabCompletionIndex]);
       }
-
       return 0;
     }
 
