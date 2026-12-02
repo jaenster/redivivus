@@ -229,6 +229,27 @@ typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 
 namespace D2Client { namespace UNIT { namespace CUnit {
 
+// FindUnit as CleanupInventory expands it.
+static inline D2UnitStrc * FindUnitInline(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
+    for (D2UnitStrc* pCurUnit = ppUnitHashTable[nListIndex]; pCurUnit; pCurUnit = pCurUnit->pListNext) {
+      if (pCurUnit->nUnitGUID == nUnitGUID) {
+        if (pCurUnit->eUnitType != eUnitType) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+          exit(-1);
+        }
+
+        return pCurUnit;
+      }
+    }
+
+    return nullptr;
+}
+
+// UNITS_FindClientSideUnit as CleanupInventory expands it.
+static inline D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, eD2UnitType eUnitType) {
+    return FindUnitInline(ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+}
+
 // 1.14d mac: 000fc60e
 static D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
     D2UnitStrc* pCurUnit = ppUnitHashTable[nListIndex];
@@ -2145,14 +2166,24 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
     FreeAny(pUnit);
 }
 
+// RemoveObjectFromServerObjectTable as FinalizeCreation expands it (RemoveObject is file-static).
+static inline void RemoveObjectFromServerObjectTableInline(uint32_t nUnitGUID, eD2UnitType eUnitType) {
+    CUnit::RemoveObject(nUnitGUID, eUnitType, ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f);
+}
+
+// UNITS_RemoveFromClientHashTable as FinalizeCreation expands it.
+static inline void UNITS_RemoveFromClientHashTableInline(uint32_t dwUnitGUID, int32_t nUnitType) {
+    CUnit::RemoveObject(dwUnitGUID, nUnitType, ClientSideUnitHashTables[nUnitType], dwUnitGUID & 0x7f);
+}
+
 // 1.14d mac: 000fc70f
 void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, eD2UnitType eUnitType) {
-    CUnit::RemoveObject(nUnitGUID, eUnitType, ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f);
+    RemoveObjectFromServerObjectTableInline(nUnitGUID, eUnitType);
 }
 
 // 1.14d mac: 000fc79e
 void __fastcall UNITS_RemoveFromClientHashTable(uint32_t dwUnitGUID, int32_t nUnitType) {
-    CUnit::RemoveObject(dwUnitGUID, nUnitType, ClientSideUnitHashTables[nUnitType], dwUnitGUID & 0x7f);
+    UNITS_RemoveFromClientHashTableInline(dwUnitGUID, nUnitType);
 }
 
 // Inserts a newly allocated unit into the server-side hash table. If insertion fails due to a GUID collision, evicts the existing unit and retries. If the retry also fails, frees pUnit and returns null. Returns pUnit on success.
@@ -2165,7 +2196,11 @@ static D2UnitStrc * FinalizeCreation(D2UnitStrc * pUnit) {
         exit(-1);
       }
       if (pExisting) {
-        CUnit::RemoveObject(pExisting->nUnitGUID, pExisting->eUnitType, FlagBit_D2UnitStrc_eUnitFlags_21(pExisting) ? ClientSideUnitHashTables[pExisting->eUnitType] : ServerSideUnitHashTables[pExisting->eUnitType], pExisting->nUnitGUID & 0x7f);
+        if (FlagBit_D2UnitStrc_eUnitFlags_21(pExisting)) {
+          UNITS_RemoveFromClientHashTableInline(pExisting->nUnitGUID, pExisting->eUnitType);
+        } else {
+          RemoveObjectFromServerObjectTableInline(pExisting->nUnitGUID, pExisting->eUnitType);
+        }
         if (InsertIntoHashTable(pUnit)) {
           return pUnit;
         }
@@ -2772,9 +2807,6 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via ITEM_RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 // 1.14d mac: 0010037c
 void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
-    uint32_t nItemGUID;
-    uint32_t bInInventory;
-    D2UnitStrc* pHashItem;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa80);
       exit(-1);
@@ -2785,42 +2817,34 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
       return;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
-    do {
-      D2UnitStrc* pNextItem;
-      if (!pItem) {
-        return;
-      }
+    D2UnitStrc* pEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    while (pEntry) {
+      D2UnitStrc* pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pEntry);
+      D2UnitStrc* pItem = UNITS_FindClientSideUnitInline(D2Common::INVENTORY::Inventory::ITEM_GetGUID(pEntry), UNIT_ITEM);
+      if (pItem) {
+        BOOL bRemove = 1;
+        if (bCheckInventory) {
+          bRemove = !CUNIT_IsItemInAnyInventory(pUnit, pItem);
+        }
 
-      pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
-      nItemGUID = D2Common::INVENTORY::Inventory::ITEM_GetGUID(pItem);
-      for (pHashItem = ServerSideUnitHashTables[4][nItemGUID & 0x7f]; pItem = pNextItem , pHashItem != 0; pHashItem = pHashItem->pListNext) {
-        if (pHashItem->nUnitGUID == nItemGUID) {
-          if (pHashItem->eUnitType != UNIT_ITEM) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+        if (bRemove) {
+          ITEM_RemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
+          if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
             exit(-1);
           }
-          if (!bCheckInventory || (bInInventory = CUNIT_IsItemInAnyInventory(pUnit, pHashItem) , !bInInventory)) {
-            ITEM_RemoveItemStatsFromOwner(pHashItem, pUnit, 0, 0);
-            pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pHashItem);
-            if (!pNextItem) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
-              exit(-1);
-            }
 
-            CUnit::RemoveObject(pHashItem->nUnitGUID, pHashItem->eUnitType, ServerSideUnitHashTables[pHashItem->eUnitType], pHashItem->nUnitGUID & 0x7f);
-          } else {
-            pHashItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pHashItem);
-            if (!pHashItem) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
-              exit(-1);
-            }
+          RemoveObjectFromServerObjectTableInline(pItem->nUnitGUID, pItem->eUnitType);
+        } else {
+          if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
+            exit(-1);
           }
-
-          break;
         }
       }
-    } while (true);
+
+      pEntry = pNextItem;
+    }
 }
 
 static void * keep_00463c60 = (0 ? (CUNIT_RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
