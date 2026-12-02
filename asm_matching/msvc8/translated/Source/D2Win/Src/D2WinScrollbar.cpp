@@ -170,81 +170,111 @@ int32_t __fastcall D2WINSCROLLBAR_GetStyle(::D2WinScrollbar * pScrollbar) {
 
 // 1.14d mac: 0004ca0f D2Win::Src::D2WinScrollbar::Push
 BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
-    ::D2WinScrollbar* pCtrl = (::D2WinScrollbar*)pScrollbar->pControl;
+    int32_t nCurPos;
+    int nStep;
+    ::D2WinScrollbar* pCtrl;
+    pCtrl = (::D2WinScrollbar*)pScrollbar->pControl;
     if (pCtrl->sControl.neD2FormType != FORM_Scrollbar) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12f);
       exit(-1);
     }
-    if (pScrollbar->uMsg != 0x201) {  // WM_LBUTTONDOWN
-      return 1;
-    }
-    if (!(pCtrl->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pCtrl->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (pScrollbar->uMsg != 0x201) {
       return 1;
     }
 
-    const int nMaxValue = pCtrl->nMaxValue;
-    if (!nMaxValue) {
+    uint32_t dwState;
+    dwState = pCtrl->sControl.dwState;
+    if (!(Fog::BitBuffer::gadwBitMasks[2] & dwState)) {
+      return 1;
+    }
+    if (!(Fog::BitBuffer::gadwBitMasks[0] & dwState)) {
       return 1;
     }
 
-    const int nX = D2WinMain::gptMouse.x - pCtrl->sControl.dwPosX;
-    const int nY = pCtrl->sControl.dwSizeY - pCtrl->sControl.dwPosY + D2WinMain::gptMouse.y;
-    if (nX < 0 || nX > pCtrl->sControl.dwSizeX) {
+    int nThumbPos;
+    nThumbPos = pCtrl->nMaxValue;
+    if (!nThumbPos) {
+      return 1;
+    }
+
+    int nPosY;
+    nPosY = pCtrl->sControl.dwSizeY;
+    int nMaxValue;
+    nMaxValue = D2WinMain::gptMouse.x - pCtrl->sControl.dwPosX;
+    int nMouseRelY;
+    nMouseRelY = nPosY - pCtrl->sControl.dwPosY + D2WinMain::gptMouse.y;
+    if (nMaxValue < 0 || nMaxValue > pCtrl->sControl.dwSizeX) {
       return 0;
     }
 
-    int nValue = pCtrl->sControl.dwSizeY - 10;
-    const int nTrackHeight = pCtrl->sControl.dwSizeY - 30;
-    const int nPosition = pCtrl->nPosition;
-    const int nThumbY = nPosition * nTrackHeight / nMaxValue + 10;
-    if (nY >= nThumbY && nY <= nThumbY + 10) {
+    nMaxValue = nPosY - 0x1e;
+    int nOldPosition;
+    nOldPosition = pCtrl->nPosition;
+    int nThumbTopY;
+    nThumbTopY = nOldPosition * nMaxValue / nThumbPos;
+    if (nMouseRelY >= nThumbTopY + 10 && nMouseRelY <= nThumbTopY + 0x14) {
       pCtrl->nWheelLockFlag = 1;
     }
-
-    if (nY < 11 && !pCtrl->bDownArrowPressed && !pCtrl->nWheelLockFlag) {
+    if (nMouseRelY < 0xb && !pCtrl->bDownArrowPressed && !pCtrl->nWheelLockFlag) {
       pCtrl->bUpArrowPressed = 1;
-      pCtrl->nPosition = nPosition - 1;
-    } else if (nY > nValue && !pCtrl->bUpArrowPressed && !pCtrl->nWheelLockFlag) {
+      nCurPos = nOldPosition - 1;
+    } else if (nMouseRelY > nPosY - 10 && !pCtrl->bUpArrowPressed && !pCtrl->nWheelLockFlag) {
       pCtrl->bDownArrowPressed = 1;
-      pCtrl->nPosition = nPosition + 1;
-    } else if (!pCtrl->bDownArrowPressed && !pCtrl->bUpArrowPressed) {
+      nCurPos = nOldPosition + 1;
+    } else {
+      if (pCtrl->bDownArrowPressed || pCtrl->bUpArrowPressed) {
+        goto clamp_and_notify;
+      }
       if (pCtrl->nWheelLockFlag) {
-        pCtrl->nPosition = (nY - 11) * nMaxValue / nTrackHeight;
+        pCtrl->nPosition = (nMouseRelY - 0xb) * nThumbPos / nMaxValue;
+        goto clamp_and_notify;
+      }
+
+      nStep = pCtrl->nStyle;
+      if (!nStep) {
+        nStep = nMaxValue / 10;
+        if (!nStep) {
+          nStep = 1;
+        }
+
+        nStep = pCtrl->nMaxValue / nStep;
+        if (!nStep) {
+          nStep = 1;
+        }
+      }
+
+      nThumbPos = nOldPosition * nMaxValue / pCtrl->nMaxValue;
+      if (nMouseRelY < nThumbPos + 10) {
+        nCurPos = nOldPosition - nStep;
       } else {
-        nValue = pCtrl->nStyle;
-        if (!nValue) {
-          int nPages = nTrackHeight / 10;
-          if (!nPages) {
-            nPages = 1;
-          }
-          nValue = pCtrl->nMaxValue / nPages;
-          if (!nValue) {
-            nValue = 1;
-          }
+        if (nMouseRelY <= nThumbPos + 0x14) {
+          goto clamp_and_notify;
         }
-        const int nCurThumbY = pCtrl->nPosition * nTrackHeight / pCtrl->nMaxValue + 10;
-        if (nY < nCurThumbY) {
-          pCtrl->nPosition = nPosition - nValue;
-        } else if (nY > nCurThumbY + 10) {
-          pCtrl->nPosition = nPosition + nValue;
-        }
+
+        nCurPos = nOldPosition + nStep;
       }
     }
 
+    pCtrl->nPosition = nCurPos;
+    clamp_and_notify:
     if (pCtrl->nPosition < 0) {
       pCtrl->nPosition = 0;
     } else if (pCtrl->nPosition > pCtrl->nMaxValue) {
       pCtrl->nPosition = pCtrl->nMaxValue;
     }
-    if (pCtrl->pLinkedTextBox && pScrollbar->uMsg == 0x201) {  // WM_LBUTTONDOWN
+    if (pCtrl->pLinkedTextBox && pScrollbar->uMsg == 0x201) {
       D2WinTextBox::D2WINTEXTBOX_ScrollToLine(pCtrl->pLinkedTextBox, pCtrl->nPosition);
     }
     if (pCtrl->pfnOnChange) {
       pCtrl->pfnOnChange((D2UIMouseMsgStrc*)pScrollbar);
     }
-    if (pCtrl->sControl.fpOnPress) {
-      return pCtrl->sControl.fpOnPress(pScrollbar);
+
+    OnPress pOVar1 = pCtrl->sControl.fpOnPress;
+    if (pOVar1) {
+      BOOL bOnPressResult = (*pOVar1)(pScrollbar);
+      return bOnPressResult;
     }
+
     return 0;
 }
 
