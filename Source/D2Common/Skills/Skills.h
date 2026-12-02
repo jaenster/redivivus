@@ -1010,7 +1010,7 @@ struct D2ParsedActTreasureClassStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x000 */ short index;
     /* 0x002 */ short name;
-    /* 0x004 */ short version;
+    /* 0x004 */ uint16_t version;
     /* 0x006 */ uint8_t field_0x6;
     /* 0x007 */ uint8_t field_0x7;
     /* 0x008 */ uint8_t field_0x8;
