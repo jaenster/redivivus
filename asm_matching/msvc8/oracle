@@ -19,8 +19,9 @@
 #   oracle diff [--funcmap F] <name|addr>
 #                             one function, ours beside the original
 #   oracle check [--update] [PATTERN ...]
-#                             re-judge those TUs' functions against evidence/audit.tsv
-#                             (exit 1 on a lost MATCH); first the carve's known extents
+#                             map and audit afresh, print CI's headline, and re-judge
+#                             those TUs' functions against evidence/audit.tsv (exit 1 on
+#                             a lost MATCH); first the carve's known extents
 #   oracle snippet FILE [--func NAME [--ref ADDR]] [--cflags FLAGS] [--tu TU]
 #                             compile a variant in the tree's context, compare it
 #   oracle all                build, map, libmap, audit
