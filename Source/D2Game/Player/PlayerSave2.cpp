@@ -137,191 +137,99 @@ void __fastcall SaveMercData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFile
 // @sourcefile .\PLAYER\PlrSave2.cpp
 // 1.14d mac: 0020adb0
 int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pStartAddress, uint8_t * pEndAddress) {
-    uint8_t byCurrentAct;
-    int16_t nHotkeyItemIndex;
-    char* pNameCursor;
-    int32_t nCharLevel;
-    uint32_t nClassId;
-    uint8_t nAct;
-    int iVar1;
-    D2SkillStrc* pSkill;
-    eD2Skills eSkillId;
-    int32_t nScratch;
-    int iDword;
-    int iHotkey;
-    int* pSrcDword;
-    int* pDstDword;
-    int32_t nHotkeySkillId;
-    uint8_t* nRequiredEndAddr;
-    // One frame slot: the character name early on, the hotkey hand flag in the hotkey loop.
-    union {
-      char* szCharName;
-      uint32_t nHotkeyHand;
-    } uNameOrHand;
-    uint8_t byGuildField2;
-    uint8_t byGuildField1;
-    eD2Skills eSwapSkillId[2];
-    uint8_t byGuildRank;
-    D2SaveFileHeaderStrc sSaveHeader;
-    char* pNameEnd;
-    uint8_t** pStartPtr;
-    pStartPtr = pStartAddress;
-    uint8_t* nStartAddress;
-    nStartAddress = *pStartAddress;
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1b4);
-    D2ClientStrc* pClientSaved;
-    pClientSaved = pClient;
-    if (pClient) {
-      uint8_t bWeaponSwapped;
-      uNameOrHand.szCharName = GAME::Clients::GetCharName(pClient);
-      if (uNameOrHand.szCharName) {
-        pNameEnd = uNameOrHand.szCharName + 0x10;
-        pNameCursor = uNameOrHand.szCharName;
-        if (uNameOrHand.szCharName < pNameEnd) {
-          do {
-            if (*pNameCursor == '\0') {
-              if (pNameCursor >= pNameEnd) {
-                goto LAB_00568da5;
-              }
-
-              iVar1 = (int)((intptr_t)pNameCursor - (intptr_t)uNameOrHand.szCharName);
-              goto code_r0x00568f9d;
-            }
-
-            pNameCursor++;
-          } while (pNameCursor < pNameEnd);
-
-          iVar1 = -1;
-        } else {
-          LAB_00568da5:
-          iVar1 = -1;
-        }
-
-        code_r0x00568f9d:
-        if (iVar1 >= 1) {
-          nRequiredEndAddr = nStartAddress + 0x14f;
-          if (nRequiredEndAddr > pEndAddress) {
-            return 1;
-          }
-
-          memset(&sSaveHeader, 0, sizeof(sSaveHeader));
-          sSaveHeader.dwHeader = 0xaa55aa55;
-          sSaveHeader.dwFileVersion = 0x60;
-          Storm::Source::SSTR::SStrCopy(sSaveHeader.szCharacterName, uNameOrHand.szCharName, 0x7fffffff);
-          sSaveHeader.dwCharacterStatus = GAME::Clients::GetCharacterStatus(pClient);
-          if (pGame->bExpansion) {
-            sSaveHeader.dwCharacterStatus |= 0x20;
-          }
-          if (pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
-            sSaveHeader.dwCharacterStatus |= 0x40;
-          }
-
-          nClassId = GAME::Clients::GetPlayerClassId(pClient);
-          sSaveHeader.nPlayerClassId = (uint8_t)nClassId;
-          iVar1 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-          sSaveHeader.bCharacterLevel = (uint8_t)iVar1;
-          sSaveHeader.nCreateTime = GAME::Clients::GetCreateTime(pClient);
-          sSaveHeader.nTime32 = _time32(nullptr);
-          sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF();
-          sSaveHeader.nInitSeed = pGame->pInitSeed.nSeedLow;
-          sSaveHeader.nConst16 = 0x10;
-          sSaveHeader.nMaxSkillsCount = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;
-          pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1dd);
-          bWeaponSwapped = GAME::Clients::HasWeaponSwapped(pClient);
-          if (bWeaponSwapped != '\0') {
-            *(uint32_t*)((char*)&sSaveHeader + 16) |= 1;
-          }
-
-          /* HotKeys section */ iHotkey = 0;
-          do {
-            GAME::Clients::GetHotKey(pClientSaved, iHotkey, &nHotkeySkillId, &uNameOrHand.nHotkeyHand, (int*)(eSwapSkillId + 1));
-            if (nHotkeySkillId >= 0x8000) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
-              exit(-1);
-            }
-
-            sSaveHeader.pHotKeys[iHotkey].nSkillIdAndHand = (uNameOrHand.nHotkeyHand ? 0x8000 : 0) | (uint16_t)nHotkeySkillId;
-            nHotkeyItemIndex = GetItemIndexInList(pGame, pUnit, eSwapSkillId[1]);
-            sSaveHeader.pHotKeys[iHotkey].nItemIndex = nHotkeyItemIndex;
-            iHotkey++;
-          } while (iHotkey < 0x10);
-
-          /* Left hand */ pSkill = D2Common::Units::GetLeftSkill(pUnit);
-          if (pSkill) {
-            eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1f5);
-            sSaveHeader.pLeftHand.nSkillId = (short int)eSkillId;
-            nScratch = D2Common::Skills::GetOwnerGUID(pSkill);
-            sSaveHeader.pLeftHand.nItemIndex = GetItemIndexInList(pGame, pUnit, nScratch);
-          }
-
-          /* Right hand */ pSkill = D2Common::Units::GetRightSkill(pUnit);
-          eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1fc);
-          sSaveHeader.pRightHand.nSkillId = (short int)eSkillId;
-          nScratch = D2Common::Skills::GetOwnerGUID(pSkill);
-          sSaveHeader.pRightHand.nItemIndex = GetItemIndexInList(pGame, pUnit, nScratch);
-          /* Left hand swap */ D2Common::Units::GetShiftLeftSkillData(pUnit, eSwapSkillId, (int*)(eSwapSkillId + 1));
-          sSaveHeader.pLeftSwapHand.nSkillId = (uint16_t)eSwapSkillId[0];
-          sSaveHeader.pLeftSwapHand.nItemIndex = GetItemIndexInList(pGame, pUnit, eSwapSkillId[1]);
-          /* Right hand swap */ D2Common::Units::GetShiftRightSkillData(pUnit, eSwapSkillId, (int*)(eSwapSkillId + 1));
-          sSaveHeader.pRightSwapHand.nSkillId = (uint16_t)eSwapSkillId[0];
-          sSaveHeader.pRightSwapHand.nItemIndex = GetItemIndexInList(pGame, pUnit, eSwapSkillId[1]);
-          pClient = pClientSaved;
-          byCurrentAct = GAME::Clients::GetAct(pClientSaved);
-          sSaveHeader.pDifficulty[pGame->nDifficulty] = byCurrentAct | 0x80;
-          sSaveHeader.pAppearance1[0] = -1;
-          sSaveHeader.pAppearance1[1] = -1;
-          sSaveHeader.pAppearance1[2] = -1;
-          sSaveHeader.pAppearance1[3] = -1;
-          sSaveHeader.pAppearance1[4] = -1;
-          sSaveHeader.pAppearance1[5] = -1;
-          sSaveHeader.pAppearance1[6] = -1;
-          sSaveHeader.pAppearance1[7] = -1;
-          sSaveHeader.pAppearance1[8] = -1;
-          sSaveHeader.pAppearance1[9] = -1;
-          sSaveHeader.pAppearance1[10] = -1;
-          sSaveHeader.pAppearance1[0xb] = -1;
-          sSaveHeader.pAppearance1[0xc] = -1;
-          sSaveHeader.pAppearance1[0xd] = -1;
-          sSaveHeader.pAppearance1[0xe] = -1;
-          sSaveHeader.pAppearance1[0xf] = -1;
-          sSaveHeader.pAppearance2[0] = -1;
-          sSaveHeader.pAppearance2[1] = -1;
-          sSaveHeader.pAppearance2[2] = -1;
-          sSaveHeader.pAppearance2[3] = -1;
-          sSaveHeader.pAppearance2[4] = -1;
-          sSaveHeader.pAppearance2[5] = -1;
-          sSaveHeader.pAppearance2[6] = -1;
-          sSaveHeader.pAppearance2[7] = -1;
-          sSaveHeader.pAppearance2[8] = -1;
-          sSaveHeader.pAppearance2[9] = -1;
-          sSaveHeader.pAppearance2[10] = -1;
-          sSaveHeader.pAppearance2[0xb] = -1;
-          sSaveHeader.pAppearance2[0xc] = -1;
-          sSaveHeader.pAppearance2[0xd] = -1;
-          sSaveHeader.pAppearance2[0xe] = -1;
-          sSaveHeader.pAppearance2[0xf] = -1;
-          D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, sSaveHeader.pAppearance1, sSaveHeader.pAppearance2);
-          SaveMercData(pGame, pUnit, &sSaveHeader);
-          GAME::Clients::GetGuildInfo(pClient, &byGuildRank, &byGuildField1, &byGuildField2);
-          sSaveHeader.nGuildInfo[0] = byGuildRank;
-          pSrcDword = (int*)&sSaveHeader;
-          pDstDword = (int*)nStartAddress;
-          /* Adjust start and end address */ for (iDword = 0x53; iDword; iDword--) {
-            *pDstDword = *pSrcDword;
-            pSrcDword++;
-            pDstDword++;
-          }
-
-          *(short int*)pDstDword = (short int)*pSrcDword;
-          *(uint8_t*)((char*)pDstDword + 2) = *(uint8_t*)((char*)pSrcDword + 2);
-          *pStartPtr = nRequiredEndAddr;
-          return 0;
-        }
-      }
+    uint8_t* pSection = *pStartAddress;
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1b4);
+    if (!pClient) {
+      return 2;
     }
 
-    return 2;
+    char* szCharName = GAME::Clients::GetCharName(pClient);
+    if (!szCharName) {
+      return 2;
+    }
+
+    if (FindEndOfString(szCharName, sizeof(((D2SaveFileHeaderStrc*)0)->szCharacterName)) < 1) {
+      return 2;
+    }
+
+    uint8_t* pSectionEnd = pSection + sizeof(D2SaveFileHeaderStrc);
+    if (pSectionEnd > pEndAddress) {
+      return 1;
+    }
+
+    D2SaveFileHeaderStrc sSaveHeader;
+    memset(&sSaveHeader, 0, sizeof(sSaveHeader));
+    sSaveHeader.dwHeader = 0xaa55aa55;
+    sSaveHeader.dwFileVersion = 0x60;
+    Storm::Source::SSTR::SStrCopy(sSaveHeader.szCharacterName, szCharName, 0x7fffffff);
+    sSaveHeader.dwCharacterStatus = GAME::Clients::GetCharacterStatus(pClient);
+    if (pGame->bExpansion) {
+      sSaveHeader.dwCharacterStatus |= 0x20;
+    }
+
+    if (pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
+      sSaveHeader.dwCharacterStatus |= 0x40;
+    }
+
+    sSaveHeader.nPlayerClassId = (uint8_t)GAME::Clients::GetPlayerClassId(pClient);
+    sSaveHeader.bCharacterLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    sSaveHeader.nCreateTime = GAME::Clients::GetCreateTime(pClient);
+    sSaveHeader.nTime32 = _time32(nullptr);
+    sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF();
+    sSaveHeader.nInitSeed = pGame->pInitSeed.nSeedLow;
+    sSaveHeader.nConst16 = 0x10;
+    sSaveHeader.nMaxSkillsCount = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;
+    if (GAME::Clients::HasWeaponSwapped(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1dd))) {
+      sSaveHeader.bWeaponSwapped |= 1;
+    }
+
+    int nItemGUID;
+    int nSkillId;
+    for (int i = 0; i < 0x10; i++) {
+      uint32_t nHand;
+      GAME::Clients::GetHotKey(pClient, i, &nSkillId, &nHand, &nItemGUID);
+      if (nSkillId >= 0x8000) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
+        exit(-1);
+      }
+
+      sSaveHeader.pHotKeys[i].nSkillIdAndHand = (uint16_t)nSkillId | (nHand ? 0x8000 : 0);
+      sSaveHeader.pHotKeys[i].nItemIndex = GetItemIndexInList(pGame, pUnit, nItemGUID);
+    }
+
+    D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
+    if (pSkill) {
+      sSaveHeader.pLeftHand.nSkillId = (short)D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1f5);
+      sSaveHeader.pLeftHand.nItemIndex = GetItemIndexInList(pGame, pUnit, D2Common::Skills::GetOwnerGUID(pSkill));
+    }
+
+    pSkill = D2Common::Units::GetRightSkill(pUnit);
+    sSaveHeader.pRightHand.nSkillId = (short)D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1fc);
+    sSaveHeader.pRightHand.nItemIndex = GetItemIndexInList(pGame, pUnit, D2Common::Skills::GetOwnerGUID(pSkill));
+
+    eD2Skills eSwapSkillId;
+    D2Common::Units::GetShiftLeftSkillData(pUnit, &eSwapSkillId, &nItemGUID);
+    sSaveHeader.pLeftSwapHand.nSkillId = (uint16_t)eSwapSkillId;
+    sSaveHeader.pLeftSwapHand.nItemIndex = GetItemIndexInList(pGame, pUnit, nItemGUID);
+    D2Common::Units::GetShiftRightSkillData(pUnit, &eSwapSkillId, &nItemGUID);
+    sSaveHeader.pRightSwapHand.nSkillId = (uint16_t)eSwapSkillId;
+    sSaveHeader.pRightSwapHand.nItemIndex = GetItemIndexInList(pGame, pUnit, nItemGUID);
+
+    sSaveHeader.pDifficulty[pGame->nDifficulty] = GAME::Clients::GetAct(pClient) | 0x80;
+    memset(sSaveHeader.pAppearance1, 0xff, sizeof(sSaveHeader.pAppearance1));
+    memset(sSaveHeader.pAppearance2, 0xff, sizeof(sSaveHeader.pAppearance2));
+    D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, sSaveHeader.pAppearance1, sSaveHeader.pAppearance2);
+    SaveMercData(pGame, pUnit, &sSaveHeader);
+
+    uint8_t nGuildInfo1;
+    uint8_t nGuildInfo2;
+    uint8_t nGuildInfo3;
+    GAME::Clients::GetGuildInfo(pClient, &nGuildInfo1, &nGuildInfo2, &nGuildInfo3);
+    sSaveHeader.nGuildInfo[0] = nGuildInfo1;
+
+    memcpy(pSection, &sSaveHeader, sizeof(sSaveHeader));
+    *pStartAddress = pSectionEnd;
+    return 0;
 }
 
 // Serializes the player's quest state into a .d2s quest block (0x12A bytes, magic "Woo!"). Copies all three difficulty quest bit-buffers (normal/nightmare/hell) from D2UnitDataPlayerStrc.pQuestRecord into a D2SaveFileQuestsStrc, then memcpys the struct to the output buffer and advances *pStartAddress. Returns non-zero on buffer-too-small or missing player data.
