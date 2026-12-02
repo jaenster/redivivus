@@ -22567,6 +22567,141 @@ export interface D2MonStatsInitStrc {
     nElMaxD: number;
     nElDur: number;
 }
+/** struct D2MonStatsTxt (Source/D2Common/D2Common.h). */
+export interface D2MonStatsTxt {
+    Id: number;
+    BaseId: number;
+    NextInClass: number;
+    NameStr: number;
+    DescStr: number;
+    field_0xa: number;
+    field_0xb: number;
+    isSpawn: number;
+    isMelee: number;
+    noRatio: number;
+    opendoors: number;
+    SetBoss: number;
+    BossXfer: number;
+    boss: number;
+    primeevil: number;
+    npc: number;
+    interact: number;
+    inTown: number;
+    lUndead: number;
+    hUndead: number;
+    demon: number;
+    flying: number;
+    killable: number;
+    switchai: number;
+    nomultishot: number;
+    neverCount: number;
+    petIgnore: number;
+    deathDmg: number;
+    genericSpawn: number;
+    zoo: number;
+    placespawn: number;
+    inventory: number;
+    enabled: number;
+    NoShldBlock: number;
+    noaura: number;
+    rangedtype: number;
+    aFlagBytes: CArray<number>;
+    Code: CArray<number>;
+    MonSound: number;
+    UMonSound: number;
+    MonStatsEx: number;
+    MonProp: number;
+    MonType: number;
+    AI: number;
+    spawn: number;
+    spawnx: number;
+    spawny: number;
+    spawnmode: number;
+    field_0x25: number;
+    minion1: number;
+    minion2: number;
+    nMonEquipId: number;
+    PartyMin: number;
+    PartyMax: number;
+    Rarity: number;
+    MinGrp: number;
+    MaxGrp: number;
+    sparsePopulate: number;
+    Velocity: number;
+    Run: number;
+    wWalkAnimSpeed: number;
+    wRunAnimSpeed: number;
+    MissA1: number;
+    MissA2: number;
+    MissS1: number;
+    MissS2: number;
+    MissS3: number;
+    MissS4: number;
+    MissC: number;
+    MissSQ: number;
+    nMaxChainId: number;
+    nChainId: number;
+    Align: number;
+    TransLvl: number;
+    threat: number;
+    aidel: CArray<number>;
+    aidist: CArray<number>;
+    field_0x55: number;
+    aip: CArray<CArray<number>>;
+    TreasureClass: CArray<D2MonStatsTxtTC>;
+    TCQuestId: number;
+    TCQuestCP: number;
+    aDrain: CArray<number>;
+    aToBlock: CArray<number>;
+    Crit: number;
+    field_0xa7: number;
+    SkillDamage: number;
+    aLevel: CArray<number>;
+    aMinHP: CArray<number>;
+    aMaxHP: CArray<number>;
+    aAC: CArray<number>;
+    aA1TH: CArray<number>;
+    aA2TH: CArray<number>;
+    aS1TH: CArray<number>;
+    aExp: CArray<number>;
+    aA1MinD: CArray<number>;
+    aA1MaxD: CArray<number>;
+    aA2MinD: CArray<number>;
+    aA2MaxD: CArray<number>;
+    aS1MinD: CArray<number>;
+    aS1MaxD: CArray<number>;
+    aElMode: CArray<number>;
+    aElType: CArray<number>;
+    aElPct: CArray<CArray<number>>;
+    field_0x10d: number;
+    aEl1MinD: CArray<number>;
+    aEl2MinD: CArray<number>;
+    aEl3MinD: CArray<number>;
+    aEl1MaxD: CArray<number>;
+    aEl2MaxD: CArray<number>;
+    aEl3MaxD: CArray<number>;
+    aEl1Dur: CArray<number>;
+    aEl2Dur: CArray<number>;
+    aEl3Dur: CArray<number>;
+    aResDm: CArray<number>;
+    aResMa: CArray<number>;
+    aResFi: CArray<number>;
+    aResLi: CArray<number>;
+    aResCo: CArray<number>;
+    aResPo: CArray<number>;
+    aColdEffect: CArray<number>;
+    field_0x16b: number;
+    SendSkills: CArray<number>;
+    aSkill: CArray<number>;
+    aSkMode: CArray<number>;
+    aSkSeq: CArray<number>;
+    aSkLvl: CArray<number>;
+    DamageRegen: number;
+    SplEndDeath: number;
+    SplGetModeChart: number;
+    SplEndGeneric: number;
+    SplClientEnd: number;
+}
 /** struct D2MonStatsTxtTC (Source/D2Common/D2Common.h). */
 export interface D2MonStatsTxtTC {
     TreasureClass1: number;
@@ -23708,6 +23843,13 @@ export interface D2PetListStrc {
     pPets: Pointer<"D2PetStrc">;
     nPets2: number;
     nMax: number;
+}
+/** struct D2PetStrc (Source/D2Game/D2Game.h). */
+export interface D2PetStrc {
+    nFlags: number;
+    nPetGUID: number;
+    pPetData: D2PetDataStrc;
+    pNext: Pointer<"D2PetStrc">;
 }
 /** struct D2PetTypeTxt (Source/D2Common/D2Common.h). */
 export interface D2PetTypeTxt {
@@ -25909,6 +26051,12 @@ export interface D2SUnitStairs {
     pRoomEx: Pointer<"D2LvlWarpTxt">;
     pRoom: Pointer<"D2RoomStrc">;
     pGame: Pointer<"SGAMEDATA">;
+}
+/** struct D2SaveCorpseStrc (Source/D2Game/Player/PlayerSave2.h). */
+export interface D2SaveCorpseStrc {
+    dwUnused: number;
+    nPosX: number;
+    nPosY: number;
 }
 /** struct D2SaveFileBufferStrc (Source/D2Launch/Launcher.h). */
 export interface D2SaveFileBufferStrc {
@@ -30462,6 +30610,7 @@ export interface EngineRecords {
     D2MonStats2Txt: D2MonStats2Txt;
     D2MonStatsExTxtSlot: D2MonStatsExTxtSlot;
     D2MonStatsInitStrc: D2MonStatsInitStrc;
+    D2MonStatsTxt: D2MonStatsTxt;
     D2MonStatsTxtTC: D2MonStatsTxtTC;
     D2MonTypeTxt: D2MonTypeTxt;
     D2MonUModTxt: D2MonUModTxt;
@@ -30562,6 +30711,7 @@ export interface EngineRecords {
     D2PetArguments: D2PetArguments;
     D2PetDataStrc: D2PetDataStrc;
     D2PetListStrc: D2PetListStrc;
+    D2PetStrc: D2PetStrc;
     D2PetTypeTxt: D2PetTypeTxt;
     D2PickableStrc: D2PickableStrc;
     D2PlayerBasicsData: D2PlayerBasicsData;
@@ -30708,6 +30858,7 @@ export interface EngineRecords {
     D2SUnitMsgStrc: D2SUnitMsgStrc;
     D2SUnitProxyStrc_Line0x85: D2SUnitProxyStrc_Line0x85;
     D2SUnitStairs: D2SUnitStairs;
+    D2SaveCorpseStrc: D2SaveCorpseStrc;
     D2SaveFileBufferStrc: D2SaveFileBufferStrc;
     D2SaveFileHeaderStrc: D2SaveFileHeaderStrc;
     D2SaveFileNpcStrc: D2SaveFileNpcStrc;
