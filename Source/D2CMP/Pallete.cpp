@@ -21,28 +21,13 @@ namespace D2CMP::Pallete {
 
 // 1.14d mac: 001320db
 void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
-    int nPrefixWords;
-    char* pFullPathEnd;
-    char* szInlineNameBuf;
-    char nStrEndOffset1[260];
+    char szPath[260];
     D2MPQFileStrc* pArchive;
-    char* pSrcWord = "Data\\Global\\Items\\Palette\\";
-    char* szPathDst = nStrEndOffset1;
-    memcpy(szPathDst, pSrcWord, 27);
-    strcat(nStrEndOffset1, szPaletteName);
-    // The scan for the path's NUL starts at &nStrEndOffset1[-1]; the original reaches it as
-    // &szInlineNameBuf + 3 because that local sits 4 bytes below the buffer in its frame.
-    pSrcWord = nStrEndOffset1 - 1;
-    do {
-      pFullPathEnd = pSrcWord;
-      pSrcWord = pFullPathEnd + 1;
-    } while (pFullPathEnd[1] != '\0');
-
-    memcpy(pFullPathEnd + 1, ".dat", 5);
+    strcpy(szPath, "Data\\Global\\Items\\Palette\\");
+    strcat(szPath, szPaletteName);
+    strcat(szPath, ".dat");
     uint32_t nPaletteDataSize = 0x1500;
-    szInlineNameBuf = szPaletteName;
-    BOOL bFileExists = D2Hell::CheckIfFileExists(nullptr, nStrEndOffset1, &pArchive, 1);
-    if (!bFileExists) {
+    if (!D2Hell::CheckIfFileExists(nullptr, szPath, &pArchive, 1)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
       exit(-1);
       memset(gaItemPaletteData + nPaletteSet * 0x6900, 0, nPaletteDataSize);
