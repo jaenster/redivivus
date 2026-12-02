@@ -14,6 +14,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -728,17 +729,8 @@ static BOOL MONSTER_CanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
 }
 
 BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
-    if (nMonstatId >= 0) {
-      D2MonStatsTxt* pMonStatsTxt = nMonstatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
-      if (pMonStatsTxt) {
-        nMonstatId = (int32_t)pMonStatsTxt->BaseId;
-      }
-      if (nMonstatId >= 0 && nMonstatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nMonstatId == 19 || nMonstatId == 91)) {
-        return 1;
-      }
-    }
-
-    return 0;
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(nMonstatId));
+    return nBaseId == MonsterUnitFallen || nBaseId == MonsterUnitDungSoldier;
 }
 
 // Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MONREGION_RollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (SPAWN_SpawnMonsterFormation), or a normal group with minions (SPAWN_SpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.
