@@ -980,7 +980,7 @@ void __fastcall SKILLNEC_DispatchSummonMastery(D2UnitStrc * pUnit, int * pSummon
 // 1.14d mac: 00263ec0
 // D2ApplyPercent as SKILLNEC_ApplySummonBuffs expanded it in place.
 // steer-ok: 005c4470 expands the ratio in place (cmp 0x100000, and -16, cmp 0x640, __alldiv) and has no call to 00483360
-static D2_FORCEINLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
+static D2_INLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
     if (nValue > 0x100000) {
       if (nValue >> 4 < n100Percent) {
         return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
