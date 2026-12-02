@@ -181,6 +181,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
@@ -5486,114 +5487,80 @@ void __fastcall MISSILE_CltDoFn08_LightningTrail(D2UnitStrc * pUnit) {
 // Per-frame client missile update (DoFunc 9) for an expanding light/aura missile (e.g. a Nova/Frozen-Orb-style growing light). Validates the missile's MissilesTxt row, owner skill, and CltSubMissile1. Computes a max light radius from the skill calc (clamped 1..60) and grows the attached light map's radius by 1 on a cadence of 60/maxRadius frames. On the missile's first frame it spawns CltSubMissile1 (and optionally CltSubMissile2) child missiles via MakeMissile, positioning them with offset vectors from CltParam1/2/3. Near the end of life it stops the loop sound and plays ProgSound, then runs Missiles_CltDoFunc_001. Removes the missile client-side on validation failure. __fastcall, no return.
 // 1.14d mac: 00108b03
 void __fastcall MISSILE_CltDoFn09_MeteorCenter(D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt;
-    D2UnitStrc* pOwner;
-    int32_t nMaxRadius;
-    int32_t nRemainingFrames2;
     int nClassId;
-    D2SkillArgStrc sSkillArg;
-    int nStepFrames;
-    int nCurRadius;
-    int nStepZ;
-    int nStepXY;
-    eD2Skills eSkill;
-    D2SkillsTxt* pSkillTxt;
-    D2LightMapStrc* pLightMap;
-    pMissileTxt = 0;
-    if (pUnit) {
-      nClassId = pUnit->nClassId;
-      pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
-    }
+    D2MissilesTxt* pMissileTxt = pUnit && (nClassId = pUnit->nClassId) >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
     if (!pMissileTxt) {
       MISSILE_RemoveClientSide(pUnit);
       return;
     }
+
     if (pMissileTxt->CltSubMissile1 < 0) {
       MISSILE_RemoveClientSide(pUnit);
       return;
     }
 
-    eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills;
-      if (pSkillTxt + eSkill) {
-        nStepFrames = pMissileTxt->CltParam1;
-        if (nStepFrames < 1) {
-          nStepFrames = 1;
-        }
+    const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt) {
+      MISSILE_RemoveClientSide(pUnit);
+      return;
+    }
 
-        nStepXY = 1;
-        if (0 < pMissileTxt->CltParam2) {
-          nStepXY = pMissileTxt->CltParam2;
-        }
+    const int nStepFrames = pMissileTxt->CltParam1 < 1 ? 1 : pMissileTxt->CltParam1;
+    const int nStepXY = pMissileTxt->CltParam2 < 1 ? 1 : pMissileTxt->CltParam2;
+    const int nVelocityZ = nStepXY * nStepFrames;
+    const int nStepZ = pMissileTxt->CltParam3 < 1 ? 1 : pMissileTxt->CltParam3;
+    const int nVelocityX = nStepZ * nStepFrames;
 
-        nStepZ = 1;
-        if (0 < pMissileTxt->CltParam3) {
-          nStepZ = pMissileTxt->CltParam3;
-        }
+    int nMaxRadius = D2Common::Skills::D2GetSkillCalc(CUnit::MISSILE_GetOwnerUnit(pUnit), pSkillTxt->calc[0], eSkill, D2Common::Units::Missile::GetLevel(pUnit));
+    nMaxRadius = D2_MIN(D2_MAX(nMaxRadius, 1), 0x3c);
 
-        nMaxRadius = D2Common::Units::Missile::GetLevel(pUnit);
-        nClassId = pSkillTxt[eSkill].calc[0];
-        nMaxRadius = D2Common::Skills::D2GetSkillCalc(CUnit::MISSILE_GetOwnerUnit(pUnit), nClassId, eSkill, nMaxRadius);
-        if (nMaxRadius > 1) {
-          if (nMaxRadius >= 0x3c) {
-            nMaxRadius = 0x3c;
-          }
-        } else {
-          nMaxRadius = 1;
-        }
+    const int nInterval = 0x3c / nMaxRadius;
+    D2LightMapStrc* pLightMap = pUnit->uSideData.pClientSide.pLight;
+    const int nCurRadius = pLightMap ? Draw::LightMap::GetRadiusX(pLightMap) : 0;
+    const int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    if (!((nRemainingFrames + 1) % nInterval) && nCurRadius < nMaxRadius && pLightMap) {
+      Draw::LightMap::LIGHTMAP_SetRadius(pLightMap, nCurRadius + 1);
+    }
 
-        pLightMap = pUnit->uSideData.pClientSide.pLight;
-        if (pLightMap) {
-          nCurRadius = Draw::LightMap::GetRadiusX(pLightMap);
-        } else {
-          nCurRadius = 0;
-        }
+    if (!nRemainingFrames) {
+      D2SkillArgStrc sSkillArg;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 1;
+      sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
+      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+      D2UnitStrc* pSubMissile = Missile::MakeMissile(&sSkillArg);
+      if (pSubMissile) {
+        Engine::Particle::SetPosVectorShifted(pSubMissile, -nVelocityX, 0, nVelocityZ);
+        Engine::Particle::SetOffsetVector(pSubMissile, nStepZ, 0, -nStepXY, 1);
+      }
 
-        nRemainingFrames2 = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-        if (!((nRemainingFrames2 + 1) % (int)(0x3c / nMaxRadius)) && nCurRadius < nMaxRadius && pLightMap) {
-          Draw::LightMap::LIGHTMAP_SetRadius(pLightMap, nCurRadius + 1);
+      if (pMissileTxt->CltSubMissile2 > 0) {
+        sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
+        pSubMissile = Missile::MakeMissile(&sSkillArg);
+        if (pSubMissile) {
+          Engine::Particle::SetPosVectorShifted(pSubMissile, -nVelocityX, 0, nVelocityZ);
+          Engine::Particle::SetOffsetVector(pSubMissile, nStepZ, 0, -nStepXY, 1);
         }
-        if (!nRemainingFrames2) {
-          memset(&sSkillArg, 0, sizeof(sSkillArg));
-          sSkillArg.nFlags = 1;
-          sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-          sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
-          sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-          sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-          pOwner = Missile::MakeMissile(&sSkillArg);
-          if (pOwner) {
-            Engine::Particle::SetPosVectorShifted(pOwner, -(nStepZ * nStepFrames), 0, nStepXY * nStepFrames);
-            Engine::Particle::SetOffsetVector(pOwner, nStepZ, 0, -nStepXY, 1);
-          }
-          if (pMissileTxt->CltSubMissile2 > 0) {
-            sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
-            pOwner = Missile::MakeMissile(&sSkillArg);
-            if (pOwner) {
-              Engine::Particle::SetPosVectorShifted(pOwner, -(nStepZ * nStepFrames), 0, nStepXY * nStepFrames);
-              Engine::Particle::SetOffsetVector(pOwner, nStepZ, 0, -nStepXY, 1);
-            }
-          }
-        }
-        if (nRemainingFrames2 == nStepFrames - 2) {
-          nClassId = UnitSnd::UNITSND_GetMissileLoopSound(pUnit);
-          if (nClassId) {
-            Sound::SOUND_StopUnitSoundByIndex(nClassId, pUnit, 1);
-          }
-          if (pMissileTxt->ProgSound > 0) {
-            Sound::SOUND_PlaySound((int)pMissileTxt->ProgSound, pUnit, 0, 0, 0);
-          }
-        }
-
-        MISSILE_CltDoFn01_BasicMissile(pUnit);
-        return;
       }
     }
 
-    MISSILE_RemoveClientSide(pUnit);
-    return;
+    if (nRemainingFrames == nStepFrames - 2) {
+      const int nLoopSound = UnitSnd::UNITSND_GetMissileLoopSound(pUnit);
+      if (nLoopSound) {
+        Sound::SOUND_StopUnitSoundByIndex(nLoopSound, pUnit, 1);
+      }
+
+      if (pMissileTxt->ProgSound > 0) {
+        Sound::SOUND_PlaySound((int)pMissileTxt->ProgSound, pUnit, 0, 0, 0);
+      }
+    }
+
+    MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
 // Client per-frame handler for trail-spawning missiles (010). Selects a random sub-missile ID from the CltSubMissile1–2 range, computes trail step count and delay from the skill level and CltParam2/3, then spawns a periodic trail missile via MISSILE_CreatePeriodicTrail and sets up its falling Z position. Removes client-side if missile TXT is invalid.
