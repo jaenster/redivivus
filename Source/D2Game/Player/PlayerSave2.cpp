@@ -421,91 +421,65 @@ int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pn
 // Serializes the player's best corpse and its items into the .d2s save buffer. Iterates all corpse records in the player's inventory, picks the one with the highest total item value (ignoring gold), then writes the JM header (0x4A 0x4D), corpse count, position, and item list via SaveItems. Returns 0 on success, 1 if buffer too small, 2 if no inventory, 4 if SaveItems fails.
 // 1.14d mac: 0020b82f
 int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * pEndAddress, uint32_t bPage1, uint32_t bPage2) {
-    bool bIsGoldType;
-    D2CorpseStrc* pRoomCorpse;
-    D2UnitStrc* pDVar3;
-    D2UnitStrc* pFirstItem;
-    D2UnitStrc* pCarriedItem;
-    int32_t nItemCount;
-    int32_t nCorpseY;
-    int nSaveItemsResult;
-    uint32_t nTotalCost;
-    uint32_t dwCorpseFlags;
-    uint8_t* pWritePtrSaved;
-    D2InventoryStrc* pInventory;
     uint8_t* pWritePtr = *ppWritePos;
-    D2UnitStrc* pBestCorpse = 0;
+    uint16_t nCorpseCount = 0;
+    D2UnitStrc* pBestCorpse = nullptr;
     uint32_t nBestCost = 0;
     if (!pUnit->pInventory) {
       return 2;
     }
 
-    uint8_t* pItemsStart = pWritePtr;
-    for (pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pRoomCorpse)) {
-      uint32_t nCorpseGUID;
-      nCorpseGUID = D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pRoomCorpse);
-      pDVar3 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpseGUID);
-      if (pDVar3) {
-        pInventory = pDVar3->pInventory;
-        if (pInventory) {
-          nItemCount = D2Common::INVENTORY::Inventory::ITEM_ItemsInItem(pInventory);
-          if ((uint32_t)nItemCount > 0) {
-            pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
-            nTotalCost = 1;
-            while (pFirstItem) {
-              pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pFirstItem);
-              nCorpseGUID = D2Common::ITEMS::Items::ITEMS_IsA(pCarriedItem, ITEMTYPE_Gold);
-              if (!nCorpseGUID) {
-                D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit);
-                nItemCount = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pUnit, pCarriedItem, 3, pQuestRecord, 0x201, 0);
-                nTotalCost += nItemCount;
-              }
-
-              pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pFirstItem);
-              pWritePtr = pItemsStart;
-            }
-
-            if (nTotalCost >= nBestCost) {
-              pBestCorpse = pDVar3;
-              nBestCost = nTotalCost;
-            }
+    // The corpse whose items are worth the most is the one saved.
+    for (D2CorpseStrc* pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pRoomCorpse)) {
+      D2UnitStrc* pCorpse = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pRoomCorpse));
+      D2InventoryStrc* pInventory;
+      if (pCorpse && (pInventory = pCorpse->pInventory) != nullptr && (uint32_t)D2Common::INVENTORY::Inventory::ITEM_ItemsInItem(pInventory) > 0) {
+        D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+        uint32_t nTotalCost = 1;
+        for (; pItem; pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
+          D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
+          if (!D2Common::ITEMS::Items::ITEMS_IsA(pCarriedItem, ITEMTYPE_Gold)) {
+            nTotalCost += D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pUnit, pCarriedItem, 3, Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), 0x201, 0);
           }
+        }
+
+        if (nTotalCost >= nBestCost) {
+          nBestCost = nTotalCost;
+          pBestCorpse = pCorpse;
         }
       }
     }
 
-    pDVar3 = 0;
+    D2UnitStrc* pSavedCorpse = nullptr;
     if (pBestCorpse) {
-      pDVar3 = pBestCorpse;
+      nCorpseCount = 1;
+      pSavedCorpse = pBestCorpse;
     }
+
     if (pWritePtr + 4 > pEndAddress) {
       return 1;
     }
 
-    pWritePtr[0] = 0x4a;
-    pWritePtr[1] = 0x4d;
-    uint16_t nCorpseCount = (uint16_t)(pBestCorpse != 0);
-    *(uint16_t*)(pWritePtr + 2) = nCorpseCount;
-    uint8_t* pWritePtr2 = pWritePtr + 4;
-    if (pDVar3 && nCorpseCount) {
-      if (pWritePtr + 0x10 > pEndAddress) {
+    *(uint16_t*)pWritePtr = 0x4d4a;
+    pWritePtr += sizeof(uint16_t);
+    *(uint16_t*)pWritePtr = nCorpseCount;
+    pWritePtr += sizeof(uint16_t);
+    if (pSavedCorpse && nCorpseCount) {
+      if (pWritePtr + sizeof(D2SaveCorpseStrc) > pEndAddress) {
         return 1;
       }
 
-      nItemCount = D2Common::Units::GetXPosFromDynamicPathUnit(pDVar3);
-      nCorpseY = D2Common::Units::GetYPosFromDynamicPathUnit(pDVar3);
-      *(uint32_t*)pWritePtr2 = dwCorpseFlags;
-      *(int32_t*)(pWritePtr + 8) = nItemCount;
-      *(int32_t*)(pWritePtr + 0xc) = nCorpseY;
-      pItemsStart = pWritePtr + 0x10;
-      nSaveItemsResult = SaveItems(pGame, pDVar3, &pItemsStart, pEndAddress, 0, bPage1, bPage2);
-      pWritePtr2 = pItemsStart;
-      if (nSaveItemsResult) {
+      D2SaveCorpseStrc sCorpse;
+      sCorpse.nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pSavedCorpse);
+      sCorpse.nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pSavedCorpse);
+      *(D2SaveCorpseStrc*)pWritePtr = sCorpse;
+      pWritePtr += sizeof(D2SaveCorpseStrc);
+      if (SaveItems(pGame, pSavedCorpse, &pWritePtr, pEndAddress, 0, bPage1, bPage2)) {
         return 4;
       }
     }
 
-    *ppWritePos = pWritePtr2;
+    *ppWritePos = pWritePtr;
     return 0;
 }
 
