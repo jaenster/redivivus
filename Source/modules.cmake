@@ -470,6 +470,7 @@ set(D2_MODULE_D2DDraw_UNIT_ORDER "original-address")
 set(D2_MODULE_D2DDraw_UNITS
     Source/D2DDraw/Renderer/DirectDraw.cpp  # 00510020, 6 runs
     Source/D2DDraw/Src/ddSprite.cpp  # 00511d70, 1 run
+    Source/D2DDraw/Src/ddDebugFont.cpp  # 00512430, 1 run
 )
 
 # D2Sound -> Storm (import): 1.13d D2Sound import table: 13 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -913,6 +914,7 @@ set(D2_MODULE_D2Gdi_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Gdi_UNITS
     Source/D2Gdi/Renderer/Windowed.cpp  # 006c7a70, 5 runs
     Source/D2Gdi/Src/gdiSprite.cpp  # 006c8250, 1 run
+    Source/D2Gdi/Src/gdiDebugFont.cpp  # 006c8930, 1 run
 )
 
 set(D2_MODULE_D2Headers_DIR "Source/D2Headers")

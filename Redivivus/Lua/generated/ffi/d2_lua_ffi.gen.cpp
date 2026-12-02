@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1403 records, arm64: 1371 records; none on any other target.
+// i686: 1404 records, arm64: 1372 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -1095,6 +1095,7 @@ static const char kPart0[] =
     "struct D2SUnitMsgStrc;\n"
     "struct D2SUnitProxyStrc_Line0x85;\n"
     "struct D2SUnitStairs;\n"
+    "struct D2SaveCorpseStrc;\n"
     "struct D2SaveFileBufferStrc;\n"
     "struct D2SaveFileHeaderStrc;\n"
     "struct D2SaveFileNpcStrc;\n"
@@ -23777,7 +23778,7 @@ static const char kPart9[] =
     "char Rarity;\n"
     "uint8_t MinGrp;\n"
     "char MaxGrp;\n"
-    "char sparsePopulate;\n"
+    "uint8_t sparsePopulate;\n"
     "short Velocity;\n"
     "short Run;\n"
     "short wWalkAnimSpeed;\n"
@@ -24426,7 +24427,7 @@ static const char kPart9[] =
     "uint32_t FrameCnt[8];\n"
     "short FrameDelta[8];\n"
     "bool CycleAnim[8];\n"
-    "char Lit[8];\n"
+    "uint8_t Lit[8];\n"
     "bool BlocksLight[8];\n"
     "bool HasCollision[8];\n"
     "bool IsAttackable;\n"
@@ -24872,7 +24873,7 @@ static const char kPart9[] =
     "int nMax;\n"
     "};\n"
     "struct D2PetStrc {\n"
-    "uint8_t nFlags;\n"
+    "uint32_t nFlags;\n"
     "int nPetGUID;\n"
     "struct D2PetDataStrc pPetData;\n"
     "struct D2PetStrc *pNext;\n"
@@ -26914,6 +26915,11 @@ static const char kPart10[] =
     "struct D2RoomStrc *pRoom;\n"
     "struct SGAMEDATA *pGame;\n"
     "};\n"
+    "struct D2SaveCorpseStrc {\n"
+    "uint32_t dwUnused;\n"
+    "int32_t nPosX;\n"
+    "int32_t nPosY;\n"
+    "};\n"
     "struct D2SaveHandSkillStrc {\n"
     "short nSkillId;\n"
     "short nItemIndex;\n"
@@ -27629,7 +27635,7 @@ static const char kPart11[] =
     "short wStatCapacity;\n"
     "};\n"
     "struct D2StatKeyStrc {\n"
-    "short wSubIndex;\n"
+    "uint16_t wSubIndex;\n"
     "uint16_t wStatIndex;\n"
     "};\n"
     "union D2StatKeyUnion {\n"
@@ -30867,7 +30873,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1403;
+static const int kRecords = 1404;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -31945,6 +31951,7 @@ static const char kPart0[] =
     "struct D2SUnitMsgStrc;\n"
     "struct D2SUnitProxyStrc_Line0x85;\n"
     "struct D2SUnitStairs;\n"
+    "struct D2SaveCorpseStrc;\n"
     "struct D2SaveFileBufferStrc;\n"
     "struct D2SaveFileHeaderStrc;\n"
     "struct D2SaveFileNpcStrc;\n"
@@ -54519,7 +54526,7 @@ static const char kPart9[] =
     "char Rarity;\n"
     "uint8_t MinGrp;\n"
     "char MaxGrp;\n"
-    "char sparsePopulate;\n"
+    "uint8_t sparsePopulate;\n"
     "short Velocity;\n"
     "short Run;\n"
     "short wWalkAnimSpeed;\n"
@@ -55168,7 +55175,7 @@ static const char kPart9[] =
     "uint32_t FrameCnt[8];\n"
     "short FrameDelta[8];\n"
     "bool CycleAnim[8];\n"
-    "char Lit[8];\n"
+    "uint8_t Lit[8];\n"
     "bool BlocksLight[8];\n"
     "bool HasCollision[8];\n"
     "bool IsAttackable;\n"
@@ -55614,7 +55621,7 @@ static const char kPart9[] =
     "int nMax;\n"
     "};\n"
     "struct D2PetStrc {\n"
-    "uint8_t nFlags;\n"
+    "uint32_t nFlags;\n"
     "int nPetGUID;\n"
     "struct D2PetDataStrc pPetData;\n"
     "struct D2PetStrc *pNext;\n"
@@ -57647,6 +57654,11 @@ static const char kPart10[] =
     "struct D2RoomStrc *pRoom;\n"
     "struct SGAMEDATA *pGame;\n"
     "};\n"
+    "struct D2SaveCorpseStrc {\n"
+    "uint32_t dwUnused;\n"
+    "int32_t nPosX;\n"
+    "int32_t nPosY;\n"
+    "};\n"
     "struct D2SaveHandSkillStrc {\n"
     "short nSkillId;\n"
     "short nItemIndex;\n"
@@ -58362,7 +58374,7 @@ static const char kPart11[] =
     "short wStatCapacity;\n"
     "};\n"
     "struct D2StatKeyStrc {\n"
-    "short wSubIndex;\n"
+    "uint16_t wSubIndex;\n"
     "uint16_t wStatIndex;\n"
     "};\n"
     "union D2StatKeyUnion {\n"
@@ -61265,7 +61277,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1371;
+static const int kRecords = 1372;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

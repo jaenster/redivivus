@@ -815,162 +815,120 @@ uint32_t __fastcall PLAYERSAVE_CalculateChecksum(D2SaveFileHeaderStrc * pSaveHea
 
 // BNet character save handler. Builds 8KB save file in temp buffer, validates against existing save in database, optionally re-locks and saves character via BNet callback if changed. Copies to safe buffer on success.
 // @sourcefile .\PLAYER\PlrSave.cpp
-BOOL __fastcall SaveToFileBnet(::SGAMEDATA * pGame, char * szAccountName, D2UnitStrc * pUnit, char * nUnused, int32_t nAccountFlags, uint32_t nToken, int32_t nUnused2, uint32_t nRealmId) {
-    // Static local variables (originally global data)
+static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * szCharName, char * szAccountName, BOOL bIsInteracting, uint32_t nToken, int32_t nUnused2, uint32_t nRealmId) {
     static int gnBnetSaveUnchangedCount; D2_STATIC_GUARD_BSS(gnBnetSaveUnchangedCount, "D2Game::PLAYER::PlayerSave::SaveToFileBnet::gnBnetSaveUnchangedCount");
 
-    // Frame slots -8200..-4 are ONE object: &wPacketHeader is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      short int wPacketHeader;
-      uint8_t saveTempBuffer[8190];
-      uint32_t nSecurityCookie;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8196, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int _bLockResult;
-    bool bLockResult;
-    uint32_t nExistingSize;
-    int nCompareByteIdx;
-    int nTmpDword6;
-    int nTmpDword5;
-    int savedNTimeEx;
-    int savedNTime32;
-    int nTmpDword4;
-    int nTmpDword3;
-    int savedNInitSeed;
-    int savedChecksum2;
-    int nTmpDword2;
-    int savedTimeEx;
-    int nTmpDword1;
-    int savedChecksum;
-    int savedInitSeed;
-    int savedTime32;
-    bool bSaveUnchanged;
+    // The packet: a 16-bit total size, then the save file.
+    uint8_t pPacket[0x2000];
     if (!gbSaveFileWritingEnabled) {
       return 0;
     }
 
-    int nSaveFileSize;
-    nSaveFileSize = 0;
-    PlayerSave2::MakeSaveFile(pGame, pUnit, __frame0.saveTempBuffer, &nSaveFileSize, 0x2000, nAccountFlags, nUnused2);
-    int nSaveFileBytes;
-    nSaveFileBytes = nSaveFileSize;
-    if (nSaveFileSize <= 0) {
-      return 0;
+    int nPacketSize;
+    {
+      int nSaveSize = 0;
+      PlayerSave2::MakeSaveFile(pGame, pUnit, pPacket + sizeof(uint16_t), &nSaveSize, sizeof(pPacket), bIsInteracting, nUnused2);
+      if (nSaveSize <= 0) {
+        return 0;
+      }
+
+      nPacketSize = nSaveSize + sizeof(uint16_t);
     }
 
-    int nSaveSizePlus2;
-    nSaveSizePlus2 = nSaveFileSize + 2;
-    __frame0.wPacketHeader = (short int)nSaveSizePlus2;
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
-    int nSaveSize;
-    nSaveSize = ITEMS::ItemMode::GetSaveChecksum(pClient);
-    int nExistingCrc;
-    nExistingCrc = PLAYERSAVE_CalculateChecksum((D2SaveFileHeaderStrc*)__frame0.saveTempBuffer, nSaveFileBytes);
-    if (nExistingCrc == nSaveSize) {
-      D2SaveFileHeaderStrc* pSaveBuffer;
-      pSaveBuffer = GAME::Clients::GetSaveGame(pClient);
-      nExistingSize = GAME::Clients::GetSaveGameSize(pClient);
-      if (!pSaveBuffer) {
+    *(uint16_t*)pPacket = (uint16_t)nPacketSize;
+    D2SaveFileHeaderStrc* pNewHeader = (D2SaveFileHeaderStrc*)(pPacket + sizeof(uint16_t));
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
+    int nOldChecksum = ITEMS::ItemMode::GetSaveChecksum(pClient);
+    int nChecksum = PLAYERSAVE_CalculateChecksum(pNewHeader, nPacketSize - sizeof(uint16_t));
+    BOOL bUnchanged = nChecksum == nOldChecksum;
+    if (bUnchanged) {
+      D2SaveFileHeaderStrc* pOldHeader = GAME::Clients::GetSaveGame(pClient);
+      int nOldSize = GAME::Clients::GetSaveGameSize(pClient);
+      if (!pOldHeader) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xa46);
         exit(-1);
       }
 
-      bSaveUnchanged = true;
-      if (nExistingSize == nSaveFileBytes) {
-        savedChecksum = 0;
-        savedNTime32 = 0;
-        savedTimeEx = 0;
-        savedNInitSeed = 0;
-        if (pSaveBuffer->dwFileVersion > 0x5b) {
-          savedChecksum = pSaveBuffer->dwChecksum;
-          savedNTime32 = pSaveBuffer->nTime32;
-          savedTimeEx = pSaveBuffer->nTimeEx;
-          savedNInitSeed = pSaveBuffer->nInitSeed;
-          pSaveBuffer->dwChecksum = 0;
-          pSaveBuffer->nTime32 = 0;
-          pSaveBuffer->nTimeEx = 0;
-          pSaveBuffer->nInitSeed = 0;
+      bUnchanged = TRUE;
+      if (nOldSize == nPacketSize - sizeof(uint16_t)) {
+        // The checksum, the two times and the map seed differ between saves of the same character: compare without them.
+        uint32_t dwOldVersion = pOldHeader->dwFileVersion;
+        uint32_t dwOldChecksum = 0;
+        int nOldTime32 = 0;
+        int nOldTimeEx = 0;
+        int nOldInitSeed = 0;
+        if (dwOldVersion > 0x5b) {
+          dwOldChecksum = pOldHeader->dwChecksum;
+          nOldTime32 = pOldHeader->nTime32;
+          nOldTimeEx = pOldHeader->nTimeEx;
+          nOldInitSeed = pOldHeader->nInitSeed;
+          pOldHeader->dwChecksum = 0;
+          pOldHeader->nTime32 = 0;
+          pOldHeader->nTimeEx = 0;
+          pOldHeader->nInitSeed = 0;
         }
 
-        savedChecksum2 = 0;
-        savedTime32 = 0;
-        savedNTimeEx = 0;
-        savedInitSeed = 0;
-        if ((uint32_t)*(uint32_t*)((char*)&__frame0.saveTempBuffer + 4) > 0x5b) {
-          savedChecksum2 = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0xc] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xd] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xe] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xf] << 24);
-          savedTime32 = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0x30] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x31] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x32] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x33] << 24);
-          savedNTimeEx = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0x34] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x35] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x36] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0x37] << 24);
-          savedInitSeed = (int)((uint32_t)(uint8_t)__frame0.saveTempBuffer[0xab] | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xac] << 8 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xad] << 16 | (uint32_t)(uint8_t)__frame0.saveTempBuffer[0xae] << 24);
-          memset(__frame0.saveTempBuffer + 12, 0, 4 * sizeof(__frame0.saveTempBuffer[0]));
-          memset(__frame0.saveTempBuffer + 48, 0, 8 * sizeof(__frame0.saveTempBuffer[0]));
-          memset(__frame0.saveTempBuffer + 171, 0, 4 * sizeof(__frame0.saveTempBuffer[0]));
+        uint32_t dwNewVersion = pNewHeader->dwFileVersion;
+        uint32_t dwNewChecksum = 0;
+        int nNewTime32 = 0;
+        int nNewTimeEx = 0;
+        int nNewInitSeed = 0;
+        if (dwNewVersion > 0x5b) {
+          dwNewChecksum = pNewHeader->dwChecksum;
+          nNewTime32 = pNewHeader->nTime32;
+          nNewTimeEx = pNewHeader->nTimeEx;
+          nNewInitSeed = pNewHeader->nInitSeed;
+          pNewHeader->dwChecksum = 0;
+          pNewHeader->nTime32 = 0;
+          pNewHeader->nTimeEx = 0;
+          pNewHeader->nInitSeed = 0;
         }
 
-        nCompareByteIdx = 0;
-        if ((int)nExistingSize > 0) {
-          do {
-            if ((__frame0.saveTempBuffer + nCompareByteIdx)[(intptr_t)pSaveBuffer - (intptr_t)__frame0.saveTempBuffer] != __frame0.saveTempBuffer[nCompareByteIdx]) {
-              bSaveUnchanged = false;
-              goto restore_header_fields;
-            }
-
-            nCompareByteIdx++;
-          } while (nCompareByteIdx < (int)nExistingSize);
-
-          bSaveUnchanged = true;
-        }
-
-        restore_header_fields:
-        if (0x5b < pSaveBuffer->dwFileVersion) {
-          pSaveBuffer->dwChecksum = savedChecksum;
-          pSaveBuffer->nTime32 = savedNTime32;
-          pSaveBuffer->nTimeEx = savedTimeEx;
-          pSaveBuffer->nInitSeed = savedNInitSeed;
-        }
-        if (0x5b < (uint32_t)*(uint32_t*)((char*)&__frame0.saveTempBuffer + 4)) {
-          __frame0.saveTempBuffer[0xc] = (uint8_t)savedChecksum2;
-          __frame0.saveTempBuffer[0xd] = *(uint8_t*)((char*)&savedChecksum2 + 1);
-          __frame0.saveTempBuffer[0xe] = *(uint8_t*)((char*)&savedChecksum2 + 2);
-          __frame0.saveTempBuffer[0xf] = *(uint8_t*)((char*)&savedChecksum2 + 3);
-          __frame0.saveTempBuffer[0x30] = (uint8_t)savedTime32;
-          __frame0.saveTempBuffer[0x31] = *(uint8_t*)((char*)&savedTime32 + 1);
-          __frame0.saveTempBuffer[0x32] = *(uint8_t*)((char*)&savedTime32 + 2);
-          __frame0.saveTempBuffer[0x33] = *(uint8_t*)((char*)&savedTime32 + 3);
-          __frame0.saveTempBuffer[0x34] = (uint8_t)savedNTimeEx;
-          __frame0.saveTempBuffer[0x35] = *(uint8_t*)((char*)&savedNTimeEx + 1);
-          __frame0.saveTempBuffer[0x36] = *(uint8_t*)((char*)&savedNTimeEx + 2);
-          __frame0.saveTempBuffer[0x37] = *(uint8_t*)((char*)&savedNTimeEx + 3);
-          __frame0.saveTempBuffer[0xab] = (uint8_t)savedInitSeed;
-          __frame0.saveTempBuffer[0xac] = *(uint8_t*)((char*)&savedInitSeed + 1);
-          __frame0.saveTempBuffer[0xad] = *(uint8_t*)((char*)&savedInitSeed + 2);
-          __frame0.saveTempBuffer[0xae] = *(uint8_t*)((char*)&savedInitSeed + 3);
-        }
-        if (bSaveUnchanged) {
-          gnBnetSaveUnchangedCount++;
-          if (BattleNetServerService && BattleNetServerService->fpRelockDatabaseCharacter) {
-            BattleNetServerService->fpRelockDatabaseCharacter(&nRealmId, nUnused, szAccountName);
+        for (int i = 0; i < nOldSize; i++) {
+          if (((uint8_t*)pOldHeader)[i] != ((uint8_t*)pNewHeader)[i]) {
+            bUnchanged = FALSE;
+            break;
           }
-
-          GAME::Clients::SetRealm(pClient, nRealmId);
-          return 0;
         }
+
+        if (dwOldVersion > 0x5b) {
+          pOldHeader->dwChecksum = dwOldChecksum;
+          pOldHeader->nTime32 = nOldTime32;
+          pOldHeader->nTimeEx = nOldTimeEx;
+          pOldHeader->nInitSeed = nOldInitSeed;
+        }
+
+        if (dwNewVersion > 0x5b) {
+          pNewHeader->dwChecksum = dwNewChecksum;
+          pNewHeader->nTime32 = nNewTime32;
+          pNewHeader->nTimeEx = nNewTimeEx;
+          pNewHeader->nInitSeed = nNewInitSeed;
+        }
+      } else {
+        bUnchanged = FALSE;
       }
     }
 
+    if (bUnchanged) {
+      gnBnetSaveUnchangedCount++;
+      if (BattleNetServerService && BattleNetServerService->fpRelockDatabaseCharacter) {
+        BattleNetServerService->fpRelockDatabaseCharacter(&nRealmId, szCharName, szAccountName);
+      }
+
+      GAME::Clients::SetRealm(pClient, nRealmId);
+      return 0;
+    }
+
     GAME::Clients::SetRealm(pClient, nRealmId);
-    ITEMS::ItemMode::SetSaveChecksum(pClient, nExistingCrc);
+    ITEMS::ItemMode::SetSaveChecksum(pClient, nChecksum);
     if (BattleNetServerService && BattleNetServerService->fpSaveDatabaseCharacter) {
-      /* FARPROC lpfn for IsBadCodePtr */ _bLockResult = IsBadCodePtr((FARPROC)BattleNetServerService->fpSaveDatabaseCharacter);
-      if (_bLockResult) {
+      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpSaveDatabaseCharacter)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xadc);
         exit(-1);
       }
 
-      BattleNetServerService->fpSaveDatabaseCharacter(&nRealmId, nUnused, szAccountName, &__frame0.wPacketHeader, nSaveSizePlus2, nToken);
-      GAME::Clients::CopySafeBuffer(pClient, __frame0.saveTempBuffer, nSaveFileBytes);
+      BattleNetServerService->fpSaveDatabaseCharacter(&nRealmId, szCharName, szAccountName, pPacket, nPacketSize, nToken);
+      GAME::Clients::CopySafeBuffer(pClient, pNewHeader, nPacketSize - sizeof(uint16_t));
     }
 
     return 1;
@@ -1065,7 +1023,7 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
       ::SGAMEDATA* pGameCopy = pGame;
       SaveToBuffer(pGameCopy, bIsInteracting, pUnit, pClient);
     } else if (BattleNetServerService) {
-      nSaveResult = SaveToFileBnet(pGame, szAccountName, pUnit, szCharName, bIsInteracting, clientContainer, bUnknown, nRealm);
+      nSaveResult = SaveToFileBnet(pGame, pUnit, szCharName, szAccountName, bIsInteracting, clientContainer, bUnknown, nRealm);
       bSaveSucceeded = nSaveResult;
     } else {
       PlayerSave::SaveToFile(pGame, pUnit, bIsInteracting, bUnknown, szCharName);

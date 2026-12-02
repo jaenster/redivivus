@@ -328,134 +328,100 @@ BOOL __fastcall MONSTERAI_CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc 
 // Validation predicate used by monster AI before casting a positional/teleport skill. Given a skill id, target unit and target X/Y (nParam1/nParam2), returns nonzero if the skill may be cast at the chosen position. Rejects invalid/passive skills (and id 0xa7); special-cases by srvdofunc/skill id: leap-type (srvdofunc 0x4d/0x4e) mirrors the target position past the caster and requires free coords + non-town room + no blocking collision + line of sight; id 199 spawns a predefined unit at the target; teleport-type ids (0xb8/0xcb and srvdofunc 0x43) find a better nearby room and require non-town + clear collision + LOS to nParam1/nParam2. Read-only except for the id-199 spawn path.
 // 1.14d mac: 001e07b6
 uint32_t __fastcall AI_Monster_ValidateSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, D2UnitStrc * pTargetUnit, int32_t nCastX, int32_t nCastY) {
-    int32_t nUnitY;
-    D2RoomStrc* pRoom;
-    uint32_t bHasLoS;
-    BOOL bTmp;
-    int nY;
-    int nX;
-    POINT spawnPoint;
-    int32_t nTargetY;
-    int32_t nUnitSizeX;
-    int32_t nTargetX;
-    int32_t nCollision;
-    int32_t nCollMask;
-    short int nSrvDoFunc;
-    POINT* pSpawnPoint;
-    if (!(nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(nSkillId);
+    if (!pSkillTxt) {
+      return 0;
+    }
+    if (nSkillId == SKILL_Nest) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId;
-    if (!(pSkillTxt && nSkillId != 0xa7)) {
-      return 0;
-    }
     if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-      if (!pTargetUnit) {
-        return 0;
-      }
-      if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
+      if (!pTargetUnit || !FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
         return 0;
       }
 
-      eD2CollisionShapeType nUnitX = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pTargetUnit);
-      nUnitY = D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pTargetUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit), nUnitX, 0x3c01);
-      return (uint32_t)!nUnitY;
+      const eD2CollisionShapeType eCollisionPattern = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pTargetUnit);
+      return !D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pTargetUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit), eCollisionPattern, 0x3c01);
     }
 
-    int32_t nUnitSize;
-    if (nSkillId == 0xa4) {
-      return (uint32_t)(pTargetUnit != 0);
+    if (nSkillId == SKILL_AndrialSpray) {
+      return pTargetUnit != nullptr;
     }
 
-    nSrvDoFunc = pSkillTxt->srvdofunc;
-    if (nSrvDoFunc == 0x4d || nSrvDoFunc == 0x4e) {
-      if (pTargetUnit) {
-        bTmp = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
-        if (!bTmp) {
-          nUnitY = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          nUnitSize = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-          nX = nTargetX * 2 - nUnitY;
-          nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-          bTmp = 0;
-          nY = nTargetY * 2 - nUnitSize;
-          nCollMask = 0x3c01;
-          spawnPoint.x = nX;
-          spawnPoint.y = nY;
-          nUnitSizeX = D2Common::Units::GetUnitSizeX(pUnit);
-          pSpawnPoint = &spawnPoint;
-          pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-          pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, pSpawnPoint, nUnitSizeX, nCollMask, bTmp);
-          if (pRoom) {
-            bTmp = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bTmp) {
-              nCollision = D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nX, nY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x3c01);
-              if (!nCollision) {
-                bHasLoS = D2Common::Skills::SKILLS_HasLineOfSight(nUnitY, nUnitSize, nX, nY, pRoom, 0xc01);
-                return (uint32_t)(bHasLoS != 0);
-              }
-            }
-          }
-        }
+    if (pSkillTxt->srvdofunc != 0x4d && pSkillTxt->srvdofunc != 0x4e) {
+      if (nSkillId == SKILL_DiabPrison) {
+        return Create::MONSTER_SpawnPredefinedAtUnit(pGame, D2Common::Units::UNITS_GetRoom(pTargetUnit), 0, 0, pTargetUnit, 0x154, 1);
       }
-    } else {
-      if (nSkillId == 199) {
-        bHasLoS = Create::MONSTER_SpawnPredefinedAtUnit(pGame, D2Common::Units::UNITS_GetRoom(pTargetUnit), 0, 0, pTargetUnit, 0x154, 1);
-        return bHasLoS;
+
+      if (nSkillId == SKILL_MonTeleport) {
+        if (!pUnit) {
+          return 0;
+        }
+
+        D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCastX, nCastY);
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nCastX, nCastY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x3c01)) {
+          return 0;
+        }
+
+        const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        return D2Common::Skills::SKILLS_HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0xc01) != 0;
       }
-      if (nSkillId == 0xb8) {
-        if (pUnit) {
-          nUnitY = nCastY;
-          pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCastX, nUnitY);
-          if (pRoom) {
-            bTmp = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bTmp) {
-              nUnitY = D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nCastX, nCastY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x3c01);
-              if (!nUnitY) {
-                nUnitY = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-                nUnitSize = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-                bHasLoS = D2Common::Skills::SKILLS_HasLineOfSight(nUnitY, nUnitSize, nCastX, nCastY, pRoom, 0xc01);
-                return (uint32_t)(bHasLoS != 0);
-              }
-            }
-          }
+
+      if (pSkillTxt->srvdofunc == 0x43) {
+        if (!pUnit) {
+          return 0;
         }
-      } else if (nSrvDoFunc == 0x43) {
-        if (pUnit) {
-          nUnitY = nCastY;
-          pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCastX, nUnitY);
-          if (pRoom) {
-            bTmp = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bTmp) {
-              nUnitY = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-              nUnitSize = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-              bHasLoS = D2Common::Skills::SKILLS_HasLineOfSight(nUnitY, nUnitSize, nCastX, nCastY, pRoom, 0xc01);
-              return (uint32_t)(bHasLoS != 0);
-            }
-          }
+
+        D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCastX, nCastY);
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+          return 0;
         }
-      } else {
-        if (nSkillId != 0xcb) {
-          return 1;
-        }
-        if (pUnit) {
-          nUnitY = nCastY;
-          pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCastX, nUnitY);
-          if (pRoom) {
-            bTmp = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bTmp) {
-              nUnitY = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-              nUnitSize = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-              bHasLoS = D2Common::Skills::SKILLS_HasLineOfSight(nUnitY, nUnitSize, nCastX, nCastY, pRoom, 0x805);
-              return (uint32_t)(bHasLoS != 0);
-            }
-          }
-        }
+
+        const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        return D2Common::Skills::SKILLS_HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0xc01) != 0;
       }
+
+      if (nSkillId == SKILL_DesertTurret) {
+        if (!pUnit) {
+          return 0;
+        }
+
+        D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCastX, nCastY);
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+          return 0;
+        }
+
+        const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        return D2Common::Skills::SKILLS_HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0x805) != 0;
+      }
+
+      return 1;
     }
 
-    return 0;
+    if (!pTargetUnit) {
+      return 0;
+    }
+    if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit)) {
+      return 0;
+    }
+
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    const int32_t nTargetX = 2 * D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) - nUnitX;
+    const int32_t nTargetY = 2 * D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) - nUnitY;
+    POINT spawnPoint;
+    spawnPoint.x = nTargetX;
+    spawnPoint.y = nTargetY;
+    D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nTargetX, nTargetY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x3c01)) {
+      return 0;
+    }
+
+    return D2Common::Skills::SKILLS_HasLineOfSight(nUnitX, nUnitY, nTargetX, nTargetY, pRoom, 0xc01) != 0;
 }
 
 // Sets a monster's current active skill to its MonStats2 ResurrectSkill if one is defined, then returns the monster's attack-speed modifier byte from MonStats2. Returns 1 if nParam==0 (skip) or if no valid MonStats2 entry exists. Used before special attack sequences to switch to the correct skill slot.

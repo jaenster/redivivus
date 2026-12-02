@@ -114,6 +114,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/ItemTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Player/PlayerPets.inline.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2PetListStrc) == 0xc, "D2_ALLOC_POOL_AT(n * sizeof(D2PetListStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates per pet type");
@@ -229,8 +230,8 @@ static void __stdcall PETS_FreeOrKillPetList(D2UnitStrc * pUnit, D2PetListStrc *
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pPetUnit), UNIT_MONSTER, !pPetUnit ? -1 : pPetUnit->nUnitGUID);
           if (!bKillForRevive) {
             UNIT::SUnit::FreeServerUnit(pGame, pPetUnit);
-          } else if (!(*(uint32_t*)pPetStrc & 1)) {
-            *(uint32_t*)pPetStrc |= 1;
+          } else if (!(pPetStrc->nFlags & 1)) {
+            pPetStrc->nFlags |= 1;
             pPetList->pPets = pPetStrc;
             pPetRoom = D2Common::Units::UNITS_GetRoom(pPetUnit);
             if (pPetRoom) {
@@ -458,10 +459,7 @@ int32_t __fastcall GetOwnersPetType(D2UnitStrc * pUnit, int32_t nUnitGUID) {
 
 // Searches the owner player's pet list for a pet whose GUID matches pPetUnit, clears its active flag, captures its class ID / seed / name ID / pet-type index, then calls SUnit::IterateAllUnits with SummonAndAssign to re-spawn it. Returns 1 if the pet was found and a resummon was triggered, 0 if pPetUnit is not in the pet list or the player has no pet data.
 // 1.14d mac: 001fa04a
-void __fastcall PETS_ResummonPetByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPetUnit) {
-    D2PetStrc* pPetListEntry;
-    int32_t nPetUnitGUID;
-    D2PetStrc* pPetEntry;
+BOOL __fastcall PETS_ResummonPetByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPetUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (!pPlayerData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x402);
@@ -470,55 +468,34 @@ void __fastcall PETS_ResummonPetByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     D2UnitDataPlayerPetsStrc* pPlayerPets = pPlayerData->pPets;
     if (!pPlayerPets) {
-      return;
+      return 0;
     }
 
-    int nPetTypeCount = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
-    int nPetListOffset = 1;
-    if (1 >= nPetTypeCount) {
-      return;
-    }
-
-    do {
-      if (nPetListOffset >= 0 && nPetListOffset < nPetTypeCount) {
-        pPetListEntry = (D2PetStrc*)&pPlayerPets->pPetList[nPetListOffset].pPets;
-        if (pPetListEntry) {
-          for (pPetEntry = *(D2PetStrc**)pPetListEntry; pPetEntry; pPetEntry = pPetEntry->pNext) {
-            nPetUnitGUID = D2Common::Units::GetGUID(pPetUnit);
-            if (pPetEntry->nPetGUID == nPetUnitGUID) {
-              *(uint32_t*)pPetEntry &= -2;
-              D2PetArgStrc sPetArgs;
-              memset(&sPetArgs, 0, sizeof(sPetArgs));
-              sPetArgs.nPetGUID = pPetEntry->nPetGUID;
-              uint16_t nPetClassIdValue;
-              if (!pPetUnit) {
-                nPetClassIdValue = 0xffff;
-              } else {
-                nPetClassIdValue = (uint16_t)pPetUnit->nClassId;
-              }
-
-              sPetArgs.nPetClassId = nPetClassIdValue;
-              sPetArgs._pad0A = 0;
-              int32_t nOwnerGUIDValue;
-              if (!pUnit) {
-                nOwnerGUIDValue = -1;
-              } else {
-                nOwnerGUIDValue = pUnit->nUnitGUID;
-              }
-
-              sPetArgs.nOwnerGUID = nOwnerGUIDValue;
-              sPetArgs.nSeed = pPetEntry->pPetData.nSeed;
-              sPetArgs.nNameId = pPetEntry->pPetData.nNameId;
-              sPetArgs.nPetType = nPetListOffset;
-              UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)PLAYERPETS_SendPetUpdateCallback, &sPetArgs);
-              return;
-            }
-          }
-        }
+    const int nPetTypeCount = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    for (int nPetType = 1; nPetType < nPetTypeCount; nPetType++) {
+      D2PetListStrc* pPetList = nPetType >= 0 && nPetType < nPetTypeCount ? pPlayerPets->pPetList + nPetType : nullptr;
+      if (!pPetList) {
+        continue;
       }
 
-      nPetListOffset++;
-    } while (nPetListOffset < nPetTypeCount);
+      for (D2PetStrc* pPet = pPetList->pPets; pPet; pPet = pPet->pNext) {
+        if (pPet->nPetGUID == D2Common::Units::GetGUID(pPetUnit)) {
+          pPet->nFlags &= ~1;
+          D2PetArgStrc sPetArgs;
+          memset(&sPetArgs, 0, sizeof(sPetArgs));
+          sPetArgs.nPetType = nPetType;
+          sPetArgs.nPetGUID = pPet->nPetGUID;
+          sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPetUnit);
+          sPetArgs.nOwnerGUID = D2Common::Units::GetGUIDInline(pUnit);
+          sPetArgs.nSeed = pPet->pPetData.nSeed;
+          sPetArgs.nNameId = pPet->pPetData.nNameId;
+          UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)PLAYERPETS_SendPetUpdateCallback, &sPetArgs);
+          return 1;
+        }
+      }
+    }
+
+    return 0;
 }
 
 // Searches all of a player's pet-type lists for a pet matching nPetGUID and returns a pointer to its D2PetDataStrc (holds seed, name ID, etc.). Returns null if not found or if pPets is uninitialised. Halts fatally if player data is null.
@@ -870,7 +847,7 @@ void __fastcall SERVERUNIT_RemovePetFromUnit(::SGAMEDATA * pGame, D2UnitStrc * p
 
     for (pPetNode = pDVar1->pPets; pPetNode; pPetNode = pPetNode->pNext) {
       if (pPetNode->nPetGUID == nPetGUID) {
-        *(uint32_t*)pPetNode |= 1;
+        pPetNode->nFlags |= 1;
         GAME::SCmd::NET_D2GS_SERVER_Send_0x9B_MercReviveCost(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x2ba), (uint16_t)pPetNode->pPetData.nNameId, D2Common::Merc::GetReviveCost(pPet));
         break;
       }

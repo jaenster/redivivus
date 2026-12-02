@@ -69,16 +69,6 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct StormBreakCmdStrc {
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_Storm
-// =============================================================================
-// Global data (co-located with struct definitions)
-// =============================================================================
-
-namespace Storm { namespace Source { namespace SEVT {
-
-extern struct D2SevtTypeEntryStrc * * gpEventHashBuckets;
-
-}}} // namespace Storm::Source::SEVT
-
 namespace Storm { namespace Source { namespace SEVT {
 
 // Function declarations

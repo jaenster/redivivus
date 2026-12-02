@@ -101,6 +101,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
+#include "Source/D2Game/Game/Event/Dispatch/Monster.inline.h"
 #include "Source/D2Game/D2ObjectOperateFnArg.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -214,179 +216,62 @@ void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * p
     0x1
 }; D2_STATIC_GUARD(UnknownModeValueArray, "D2Game::GAME::Event::Dispatch::Monster::MONSTER_EndOfFrameAiDispatch::UnknownModeValueArray");
 
-    BOOL bIsModeZeroDeath;
-    int nBaseMonClassId;
-    D2MonStatsTxt* pMonStats;
-    BOOL eUnitState;
-    int nResolvedBaseId;
-    eD2MonsterAnimMode eAnimMode;
-    if (!pUnit) {
-      eAnimMode = Death;
-      nBaseMonClassId = -1;
-    } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        nBaseMonClassId = pUnit->nClassId;
-        D2MonStatsTxt* pMonStatsTxt = nBaseMonClassId >= 0 && nBaseMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseMonClassId : nullptr;
-        if (pMonStatsTxt) {
-          nBaseMonClassId = (int)pMonStatsTxt->BaseId;
-        }
-        if (nBaseMonClassId >= 0) {
-          nResolvedBaseId = nBaseMonClassId;
-          if (nBaseMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-            goto dispatch_by_base_id;
-          }
-        }
-      } else {
-        nBaseMonClassId = -1;
-      }
-    }
-
-    nResolvedBaseId = -1;
-    dispatch_by_base_id:
-    if (nBaseMonClassId < 0 || nBaseMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      pMonStats = 0;
-    } else {
-      pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseMonClassId;
-    }
-    if (pMonStats->SplEndGeneric != '\0') {
-      switch (nResolvedBaseId) {
-        case 0x6e:
-          {
-            if (eAnimMode == eD2MonsterAnimMode_ns::Skill1) {
-              eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-              if (eUnitState) {
-                eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-                if (!eUnitState) {
-                  return;
-                }
-              }
-
-              if (pTimerMethods.fpFunctionExByType[2]) {
-                pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-              }
-              return;
-            }
-
-            break;
-          }
-        case 0xf7:
-          {
-            if (eAnimMode == eD2MonsterAnimMode_ns::Sequence) {
-              eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-              if (eUnitState) {
-                eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-                if (!eUnitState) {
-                  return;
-                }
-              }
-
-              if (pTimerMethods.fpFunctionExByType[2]) {
-                pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-              }
-              return;
-            }
-
-            break;
-          }
-        case 0x88:
-          {
-            if (eAnimMode == eD2MonsterAnimMode_ns::Skill3 || eAnimMode == eD2MonsterAnimMode_ns::Skill4) {
-              eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-              if (eUnitState) {
-                eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-                if (!eUnitState) {
-                  return;
-                }
-              }
-
-              if (pTimerMethods.fpFunctionExByType[2]) {
-                pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-              }
-              return;
-            }
-
-            break;
-          }
-        default:
-          {
-            if (nResolvedBaseId == 0xe6 || nResolvedBaseId == 0xe7) {
-              eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-              if (eUnitState) {
-                eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-                if (!eUnitState) {
-                  return;
-                }
-              }
-
-              if (pTimerMethods.fpFunctionExByType[2]) {
-                pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-              }
-              return;
-            }
-            if (nResolvedBaseId == 0x76) {
-              if (eAnimMode == Walk) {
-                eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-                if (eUnitState) {
-                  eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-                  if (!eUnitState) {
-                    return;
-                  }
-                }
-
-                if (pTimerMethods.fpFunctionExByType[2]) {
-                  pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-                }
-                return;
-              }
-            } else if (nResolvedBaseId == 0x193) {
-              eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-              if (eUnitState) {
-                eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-                if (!eUnitState) {
-                  return;
-                }
-              }
-
-              if (pTimerMethods.fpFunctionExByType[2]) {
-                pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-              }
-              return;
-            }
-          }
-      }
-    }
-    if (UnknownModeValueArray[eAnimMode]) {
-      D2Common::Units::ChangeAnimMode(pUnit, 1);
-      eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-      if ((!eUnitState || (eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit) , eUnitState != 0)) && true) {
-        if (pTimerMethods.fpFunctionExByType[2]) {
-          pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-        }
-        return;
-      }
-    } else {
-      eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
-      if (eUnitState) {
-        UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-        eUnitState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-        if (eUnitState) {
+    const eD2MonsterAnimMode eAnimMode = pUnit ? pUnit->eAnimMode.eMonsterMode : eD2MonsterAnimMode_ns::Death;
+    const int32_t nClassBaseId = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId) : -1;
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nClassBaseId);
+    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassBaseId);
+    if (pMonStatsTxt->SplEndGeneric) {
+      if (nBaseId == MonsterUnitCarrionBird1) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Skill1) {
+          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
           return;
         }
+      } else if (nBaseId == MonsterUnitDweller) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Sequence) {
+          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == MonsterUnitDesertWing) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Skill3 || eAnimMode == eD2MonsterAnimMode_ns::Skill4) {
+          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == 230 || nBaseId == 231) {
+        // monstats lines 230 and 231 (firebeast, iceglobe) have no enumerator
+        MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+        return;
+      } else if (nBaseId == MonsterUnitGloam1) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Walk) {
+          MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == MonsterUnitTrappedSoul1) {
+        MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+        return;
       }
-
-      D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-      D2ModeChangeStrc sMonsterKill;
-      memset(&sMonsterKill, 0, sizeof(sMonsterKill));
-      sMonsterKill.nUnitMode = eD2MonsterAnimMode_ns::Neutral;
-      sMonsterKill.pUnit = pUnit;
-      sMonsterKill.nAnimatedMode1 = '\0';
-      sMonsterKill.nAnimatedMode2 = 'd';
-      sMonsterKill.nUnknown1 = '\0';
-      sMonsterKill.nUnknown2 = '\0';
-      sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-      D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     }
+
+    if (UnknownModeValueArray[eAnimMode]) {
+      D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
+      MONSTEREVENT_DefaultCallbackInline(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+      return;
+    }
+
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
+      UNIT::SUnit::SetUninterruptableState(pUnit, 0);
+      if (UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+        return;
+      }
+    }
+
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    D2ModeChangeStrc sModeChange;
+    memset(&sModeChange, 0, sizeof(sModeChange));
+    sModeChange.nUnitMode = eD2MonsterAnimMode_ns::Neutral;
+    sModeChange.pUnit = pUnit;
+    sModeChange.nAnimatedMode2 = PATH_TYPE_NONE;
+    sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
 // Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls MONSTERAI_ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers MONSTERAI_ExecuteAiFunction to process death AI.
@@ -490,48 +375,32 @@ BOOL __fastcall MONMODE_ProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via MONSTERAI_ExecuteLifecycleTransition.
 // 1.14d mac: 001dcf53
 void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int pDelayFrame;
-    D2ModeChangeStrc sMonsterKill;
     D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pUnit->pPath.pDynamicPath);
-    int32_t nMonClassId = pUnit->nClassId;
-    uint32_t bHasGetHitFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nMonClassId, 3);
-    if (!bHasGetHitFlag) {
-      SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 1, 0, 0);
+    const int32_t nClassId = pUnit->nClassId;
+    if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, eD2MonsterAnimMode_ns::GetHit)) {
+      SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
-    if (pUnit->eUnitType == UNIT_MONSTER && nMonClassId >= 0) {
-      BOOL eState;
-      D2MonStatsTxt* pMonStatsTxt = nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
-      if (pMonStatsTxt) {
-        nMonClassId = (int32_t)pMonStatsTxt->BaseId;
-      }
-      if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nMonClassId == 0x4e) {
-        eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_stunned);
-        if (eState) {
-          pDelayFrame = pGame->dwGameFrame + 0x2d;
-        } else {
-          pDelayFrame = pGame->dwGameFrame + 0xf;
-        }
 
-        SetEvent(pGame, pUnit, 2, pDelayFrame, 0, 0);
-        return;
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(nClassId)) == MonsterUnitSandLeaper) {
+      int32_t nFrame;
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_stunned)) {
+        nFrame = pGame->dwGameFrame + 45;
+      } else {
+        nFrame = pGame->dwGameFrame + 15;
       }
+      SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, nFrame, 0, 0);
+      return;
     }
 
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    sMonsterKill.pTargetUnit = 0;
-    sMonsterKill.nTargetX = 0;
-    sMonsterKill.nTargetY = 0;
-    sMonsterKill.nMonType1 = 0;
-    sMonsterKill.nMonType2 = 0;
-    sMonsterKill.nUnitMode = eD2MonsterAnimMode_ns::GetHit;
-    sMonsterKill.pUnit = pUnit;
-    sMonsterKill.nAnimatedMode1 = '\0';
-    sMonsterKill.nAnimatedMode2 = 'd';
-    sMonsterKill.nUnknown1 = '\0';
-    sMonsterKill.nUnknown2 = '\0';
+    D2ModeChangeStrc sModeChange;
+    memset(&sModeChange, 0, sizeof(sModeChange));
+    sModeChange.nUnitMode = eD2MonsterAnimMode_ns::GetHit;
+    sModeChange.pUnit = pUnit;
+    sModeChange.nAnimatedMode2 = PATH_TYPE_NONE;
     pUnit->dwLastHitClass = 0xa0;
-    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
 // 1.14d mac: 001dcf06

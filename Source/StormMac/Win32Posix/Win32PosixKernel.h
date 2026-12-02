@@ -13,6 +13,15 @@
 #define FILE_BEGIN 0
 #define FILE_CURRENT 1
 #define FILE_END 2
+#define GENERIC_WRITE 0x40000000
+#define CREATE_ALWAYS 2
+#define FILE_ATTRIBUTE_NORMAL 0x80
+#define STILL_ACTIVE 0x103
+#define PAGE_READONLY 0x02
+#define SEC_COMMIT 0x8000000
+#define FILE_MAP_READ 0x0004
+#define CALG_MD5 0x8003
+#define CRYPT_DELETEKEYSET 0x10
 
 // ---- the core the stand-ins used to give (time, errors, modules, heap, threads, memory) ----
 extern "C" {
