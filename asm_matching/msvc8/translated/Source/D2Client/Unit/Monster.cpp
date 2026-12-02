@@ -1147,40 +1147,38 @@ static D2ClientMonAnimModeEntryStrc * MONSTER_GetAnimModeDataEntry(D2UnitStrc * 
     if (!pUnit) {
       return nullptr;
     }
+
     if (pUnit->eUnitType != UNIT_MONSTER) {
       return nullptr;
     }
 
-    eD2MonsterAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if ((int)eAnimMode >= 0x10) {
+    const int nMode = pUnit->eAnimMode.eMonsterMode;
+    if (nMode >= 0x10) {
       return nullptr;
     }
 
-    int nClassId_00 = pUnit->nClassId;
-    if (nClassId_00 == 0xf3 && eAnimMode == eD2MonsterAnimMode_ns::Skill4 || nClassId_00 == 0x14d && eAnimMode == eD2MonsterAnimMode_ns::Skill4) {
+    if (pUnit->nClassId == 0xf3 && nMode == eD2MonsterAnimMode_ns::Skill4 || pUnit->nClassId == 0x14d && nMode == eD2MonsterAnimMode_ns::Skill4) {
       return gaMonsterAnimModeData + 6;
     }
-    if (nClassId_00 == 0x21f && eAnimMode == eD2MonsterAnimMode_ns::Skill3 || nClassId_00 == 0x220 && eAnimMode == eD2MonsterAnimMode_ns::Skill3 || nClassId_00 == 0x23a && eAnimMode == eD2MonsterAnimMode_ns::Skill3) {
+
+    if (pUnit->nClassId == 0x21f && nMode == eD2MonsterAnimMode_ns::Skill3 || pUnit->nClassId == 0x220 && nMode == eD2MonsterAnimMode_ns::Skill3 || pUnit->nClassId == 0x23a && nMode == eD2MonsterAnimMode_ns::Skill3) {
       return gaMonsterAnimModeData + 7;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId_00);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
     if (!pMonStats2) {
       return nullptr;
     }
-    if ((uint8_t)Fog::BitBuffer::gadwBitMasks[eAnimMode & eD2MonsterAnimMode_ns::Cast] & pMonStats2->A1mv[(int)eAnimMode >> 3]) {
-      return gaMonsterAnimModeData + eAnimMode;
-    }
-    if (eAnimMode != Death) {
-      return gMonsterAnimModeDataGap + pUnit->eAnimMode.ePlayerMode;
+
+    if (pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7]) {
+      return gaMonsterAnimModeData + nMode;
     }
 
-    BOOL nClassId = D2Common::Monsters::MONSTERS::MONSTER_IsSandLeaper(pUnit, 0);
-    if (nClassId) {
+    if (!nMode && D2Common::Monsters::MONSTERS::MONSTER_IsSandLeaper(pUnit, nMode)) {
       return gaMonsterAnimModeData;
     }
 
-    return gMonsterAnimModeDataGap + pUnit->eAnimMode.ePlayerMode;
+    return gMonsterAnimModeDataGap + pUnit->eAnimMode.eMonsterMode;
 }
 
 // Client-side per-frame animation driver for monster skill casting. Advances trail effects (PATH_StepAndCreateTrailEffects) when the skill has the movement flag set, and calls SKILLS_CltSetSkillFromCurrent at appropriate action frames (1-4) or on UNITFLAG_SKSRVDOFUNC clearance. Handles three special srvdofunc overrides (0x5F looping animation clamp, 0x7E frame wrap at 0xBFF, 0x98 inferno-state frame randomisation using MonStats2 frame bounds).
