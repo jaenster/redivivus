@@ -2324,14 +2324,19 @@ static void TEXT_RecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     pTextBox->nHeight = (short int)pTextBox->nLineCount * 0xf + 6;
 }
 
-// 1.14d mac: 000eef59
-void __stdcall TEXT_FreeTextBox(D2TextBoxStrc * pTextBox) {
+// TEXT_FreeTextBox as the callers in this file expand it (the Mac calls it there).
+static inline void TEXT_FreeTextBoxInline(D2TextBoxStrc * pTextBox) {
     if (!pTextBox) {
       return;
     }
 
     TEXT_FreeTextLineList(pTextBox->pLineList);
     D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+}
+
+// 1.14d mac: 000eef59
+void __stdcall TEXT_FreeTextBox(D2TextBoxStrc * pTextBox) {
+    TEXT_FreeTextBoxInline(pTextBox);
 }
 
 // 1.14d mac: 000eeff4
@@ -2378,7 +2383,7 @@ void __stdcall TEXT_InitTextDisplaySettings() {
 }
 
 // 1.14d mac: 000f1265
-static void TEXT_FreeScreenMessage(ScreenMessage_t * pMessage) {
+static inline void TEXT_FreeScreenMessage(ScreenMessage_t * pMessage) {
     int i = 0;
     do {
       if (pMessage->apwszLines[i]) {
@@ -2391,6 +2396,7 @@ static void TEXT_FreeScreenMessage(ScreenMessage_t * pMessage) {
     D2_FREE_AT(pMessage, ".\\UI\\text.cpp", 0x6b6);
 }
 
+
 // 1.14d mac: 000ef1d3
 void __stdcall TEXT_FreeAllScreenMessages(D2ScreenMessageListStrc * pList) {
     int nCount = 0;
@@ -2399,13 +2405,7 @@ void __stdcall TEXT_FreeAllScreenMessages(D2ScreenMessageListStrc * pList) {
       do {
         ScreenMessage_t* pFreeMessage = pMessage;
         pMessage = pMessage->pNext;
-        for (int i = 0; i < 6; i++) {
-          if (pFreeMessage->apwszLines[i]) {
-            D2_FREE_AT(pFreeMessage->apwszLines[i], ".\\UI\\text.cpp", 0x6b3);
-          }
-        }
-
-        D2_FREE_AT(pFreeMessage, ".\\UI\\text.cpp", 0x6b6);
+        TEXT_FreeScreenMessage(pFreeMessage);
         nCount++;
       } while (pMessage);
 
@@ -3212,18 +3212,24 @@ void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_0049e800() {
 
 }
 
-void __stdcall TEXT_SetTextBoxExclusionRect() {
+// TEXT_SetTextBoxExclusionRect as TEXT_ShowNpcDialog and TEXT_ShowScrollingText expand it (the Mac calls it there).
+static D2_FORCEINLINE void TEXT_SetTextBoxExclusionRectInline() {
     RECT nRectLeft;
+    int nScreenBottom = Inv::ScreenSizeY - 0x35;
     nRectLeft.top = gnScrollingTextBoxTopY;
     nRectLeft.bottom = gnScrollingTextBoxTopY + 0xb6;
-    if ((int)(gnScrollingTextBoxTopY + 0xb6) >= Inv::ScreenSizeY - 0x35) {
-      nRectLeft.bottom = Inv::ScreenSizeY - 0x35;
+    if (nRectLeft.bottom >= nScreenBottom) {
+      nRectLeft.bottom = nScreenBottom;
     }
 
     nRectLeft.left = gnTextBoxExclusionX - 10;
     nRectLeft.right = gnTextBoxExclusionX + 0x14f;
     GAME::Select::SELECT_SetExclusionRect(&nRectLeft);
     GAME::Select::ClearSelectedUnit();
+}
+
+void __stdcall TEXT_SetTextBoxExclusionRect() {
+    TEXT_SetTextBoxExclusionRectInline();
 }
 
 void Unreferenced_0049e860() {
@@ -3546,10 +3552,9 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
 
 // 1.14d mac: 000f285b
 void __fastcall TEXT_FreeHoverText(D2HoverTextStrc * pHover) {
-    D2TextLineStrc** pMemoryToFree = (D2TextLineStrc**)D2Common::Chat::HOVERTEXT_GetTextLineList(pHover);
-    if (pMemoryToFree) {
-      TEXT_FreeTextLineList(*pMemoryToFree);
-      D2_FREE_AT(pMemoryToFree, ".\\UI\\text.cpp", 0x68e);
+    D2TextBoxStrc* pTextBox = (D2TextBoxStrc*)D2Common::Chat::HOVERTEXT_GetTextLineList(pHover);
+    if (pTextBox) {
+      TEXT_FreeTextBoxInline(pTextBox);
       D2Common::Chat::HOVERTEXT_SetTextLineList(pHover, nullptr);
     }
 
@@ -5905,9 +5910,7 @@ void __stdcall TEXT_CloseScrollingText() {
     int32_t nHandlerCount;
     GAME::Select::SELECT_SetExclusionRect(nullptr);
     if (gpTextScrollingBox) {
-      D2TextBoxStrc* pMemoryToFree = gpTextScrollingBox;
-      TEXT_FreeTextLineList(gpTextScrollingBox->pLineList);
-      D2_FREE_AT(pMemoryToFree, ".\\UI\\text.cpp", 0x68e);
+      TEXT_FreeTextBoxInline(gpTextScrollingBox);
       gpTextScrollingBox = 0;
     }
     if (gpTextScrollBoxDC6) {
@@ -6489,18 +6492,13 @@ void __stdcall TEXT_FreeEverything() {
       gpOverHeadStrc = 0;
     }
 
-    D2TextBoxStrc* pTextBox;
     if (gpTextScrollingBox) {
-      pTextBox = gpTextScrollingBox;
-      TEXT_FreeTextLineList(gpTextScrollingBox->pLineList);
-      D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+      TEXT_FreeTextBoxInline(gpTextScrollingBox);
       gpTextScrollingBox = 0;
     }
 
     if (gpStaticTextPopup) {
-      pTextBox = gpStaticTextPopup;
-      TEXT_FreeTextLineList(gpStaticTextPopup->pLineList);
-      D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+      TEXT_FreeTextBoxInline(gpStaticTextPopup);
       D2_FREE_AT(gpStaticTextPopup, ".\\UI\\text.cpp", 0x6e4);
       gpStaticTextPopup = 0;
     }
@@ -6662,15 +6660,13 @@ static void __stdcall TEXT_DrawUnitOverheadText(uint16_t * wszText, D2UnitStrc *
     rcBox.bottom = pTextBox->nHeight + pScreenPos[1];
     rcBox.right = pTextBox->nWidth + pScreenPos[0];
     if (gbTextOverheadActive < 16 && !TEXT_FindNonOverlappingRect(gbTextOverheadActive, &rcBox)) {
-      TEXT_FreeTextLineList(pTextBox->pLineList);
-      D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+      TEXT_FreeTextBoxInline(pTextBox);
       return;
     }
 
     ++gbTextOverheadActive;
     TEXT_DrawTextBoxWithBorderCheck(pTextBox, (int*)&rcBox.left);
-    TEXT_FreeTextLineList(pTextBox->pLineList);
-    D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+    TEXT_FreeTextBoxInline(pTextBox);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
 }
 
@@ -6893,7 +6889,6 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
 // 1.14d mac: 000f1648
 void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId, uint32_t dwUnused) {
     D2UnitStrc* pNpcUnit;
-    RECT nExclusionXOff;
     gnTextScrollBoxHeight = 0;
     gnScrollingTextBoxTopY = 0xc;
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
@@ -6913,9 +6908,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
     if (!pUnit) {
       if (gbTextStaticPopupActive) {
         if (gpStaticTextPopup) {
-          D2TextBoxStrc* pPopupToFree = gpStaticTextPopup;
-          TEXT_FreeTextLineList(pPopupToFree->pLineList);
-          D2_FREE_AT(pPopupToFree, ".\\UI\\text.cpp", 0x68e);
+          TEXT_FreeTextBoxInline(gpStaticTextPopup);
           gpStaticTextPopup = 0;
         }
 
@@ -6937,13 +6930,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
       gnTextNpcGuid = pUnit->nUnitGUID;
     }
 
-    nExclusionXOff.top = gnScrollingTextBoxTopY;
-    nExclusionXOff.bottom = nExclusionXOff.top + 0xb6 < Inv::ScreenSizeY - 0x35 ? nExclusionXOff.top + 0xb6 : Inv::ScreenSizeY - 0x35;
-
-    nExclusionXOff.left = gnTextBoxExclusionX - 10;
-    nExclusionXOff.right = gnTextBoxExclusionX + 0x14f;
-    GAME::Select::SELECT_SetExclusionRect(&nExclusionXOff);
-    GAME::Select::ClearSelectedUnit();
+    TEXT_SetTextBoxExclusionRectInline();
     gnTextScrollBoxWidth = wDialogStringId;
     if (gpTextScrollingBox) {
       return;
@@ -7004,18 +6991,7 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
 
     gpTextScrollBoxBuffer = 0;
     gnTextNpcInteractGuid = 0;
-    RECT nExclusionLeft;
-    int nScreenBottom = Inv::ScreenSizeY - 0x35;
-    nExclusionLeft.top = gnScrollingTextBoxTopY;
-    nExclusionLeft.bottom = gnScrollingTextBoxTopY + 0xb6;
-    if (nExclusionLeft.bottom >= nScreenBottom) {
-      nExclusionLeft.bottom = nScreenBottom;
-    }
-
-    nExclusionLeft.left = gnTextBoxExclusionX - 10;
-    nExclusionLeft.right = gnTextBoxExclusionX + 0x14f;
-    GAME::Select::SELECT_SetExclusionRect(&nExclusionLeft);
-    GAME::Select::ClearSelectedUnit();
+    TEXT_SetTextBoxExclusionRectInline();
     gnTextScrollBoxWidth = wDialogStringId;
     if (gpTextScrollingBox) {
       return;
@@ -7052,17 +7028,14 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
 
 // 1.14d mac: 000f1ada
 void __fastcall TEXT_ShowStaticTextPopup(uint16_t wStringId) {
-    D2TextBoxStrc* ppTextBox;
     if (gpStaticTextPopup) {
-      ppTextBox = gpStaticTextPopup;
-      TEXT_FreeTextLineList(gpStaticTextPopup->pLineList);
-      D2_FREE_AT(ppTextBox, ".\\UI\\text.cpp", 0x68e);
+      TEXT_FreeTextBoxInline(gpStaticTextPopup);
       gpStaticTextPopup = 0;
     }
 
     uint16_t* wszString = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    ppTextBox = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
+    D2TextBoxStrc* ppTextBox = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
     D2TextLineStrc* pWrappedText = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszString, &ppTextBox->nLineCount, 0xb4);
     ppTextBox->pLineList = pWrappedText;
     TEXT_RecalcTextBoxDimensions(ppTextBox);
