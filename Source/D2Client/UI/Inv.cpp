@@ -1261,60 +1261,32 @@ static uint32_t __fastcall ITEM_CanTheseBeSocketed(D2UnitStrc * pUnit, D2UnitStr
 }
 
 static void INV_DrawBodySlotCursorHighlight(D2InventoryStrc * pInventory) {
-    int nResult;
-    BOOL BVar1;
-    uint32_t bCanSocket;
-    char nItemWidth;
-    char nItemHeight;
-    if (g_nCurrentInventoryPage == 1) {
-      nResult = Cursor::GetMouseX();
-      if (nResult < ui::ScreenSizeX / 2) {
-        return;
-      }
-    }
-
-    nResult = Cursor::GetMouseY();
-    if (nResult >= ScreenSizeY - 0x27) {
+    if (g_nCurrentInventoryPage == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       return;
     }
-
-    nResult = Cursor::GetMouseX();
-    if (nResult < ui::ScreenSizeX / 2) {
+    if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
+      return;
+    }
+    if (Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       gnInvBodySlotUnderCursor = 0;
       return;
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    if (!pUnit) {
-      return;
-    }
-    if (!gbInvBodySlotUnderCursorExists) {
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    if (!pCursorItem || !gbInvBodySlotUnderCursorExists) {
       return;
     }
 
-    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, &nItemWidth, &nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    int32_t bHighlightValid;
-    bHighlightValid = D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pUnit, gnInvBodySlotUnderCursor);
-    if (bHighlightValid) {
-      BVar1 = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit, UNIT::Player::GetPlayerUnit_UI(), 0, 0, 0, 0);
-      if (!BVar1) {
-        goto try_socket_fit;
-      }
+    char nItemWidth;
+    char nItemHeight;
+    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItem, &nItemWidth, &nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+    if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pCursorItem, gnInvBodySlotUnderCursor) && D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pCursorItem, UNIT::Player::GetPlayerUnit_UI(), 0, nullptr, nullptr, nullptr)) {
+      INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 1);
+    } else if (ITEM_CanTheseBeSocketed(pCursorItem, D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, gnInvBodySlotUnderCursor))) {
+      INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 1);
     } else {
-      D2UnitStrc* pPlayerUnit_lcl;
-      try_socket_fit:
-      pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, gnInvBodySlotUnderCursor);
-      bCanSocket = ITEM_CanTheseBeSocketed(pUnit, pPlayerUnit_lcl);
-      if (!bCanSocket) {
-        bHighlightValid = 0;
-        goto draw_highlight;
-      }
+      INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 0);
     }
-
-    bHighlightValid = 1;
-    draw_highlight:
-    INV_DrawBodySlotHighlight(gaPlayerBodySlotScreenCoords + gnInvBodySlotUnderCursor, bHighlightValid);
 }
 
 void __fastcall InitInventory() {
