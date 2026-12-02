@@ -688,8 +688,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14411, "Storm.Source.SFile.StaticFini_gSFileOpenFileList", ::Storm::Source::SFile::d2lua_ov_14411, 6, "v", ""),
     D2LUA_OV(14412, "Storm.Source.SFile.StaticFini_gSFileAudioStreamList", ::Storm::Source::SFile::d2lua_ov_14412, 6, "v", ""),
     D2LUA_OV(14413, "Storm.Source.SFile.StaticFini_gSFileStreamRecordList", ::Storm::Source::SFile::d2lua_ov_14413, 6, "v", ""),
-    D2LUA_OV_REFUSED(14668, "Storm.AUDIOSTREAM.Destructor", nullptr, 6, "vp", 9),
-    D2LUA_OV_REFUSED(14669, "Storm.REQUEST.Destructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14669, "Storm.AUDIOSTREAM.Destructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14670, "Storm.REQUEST.Destructor", nullptr, 6, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SFile = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
