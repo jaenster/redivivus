@@ -1521,11 +1521,7 @@ int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pby
         }
 
         memset(&sGfxData, 0, sizeof(sGfxData));
-        sGfxData.nDirection = nPaletteShift;
-        sGfxData.nFrameNumber = nFrame;
-        sGfxData.pDC6 = 0;
-        sGfxData.nComponentType = nLayerId;
-        nBuilt = GFXUTIL_BuildCofParams(pUnit, &sGfxData, -1, &nOutItemClassId);
+        nBuilt = DC6_AssignParamsInline(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);
         if (nBuilt) {
           nSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
           if (nSpriteLoaded && sGfxData.pDC6Block) {
@@ -1569,11 +1565,7 @@ int32_t __fastcall GFXUTIL_GetOverlayFrameDelay(D2UnitStrc * pUnit, D2GfxUnknown
 void __fastcall GFXUTIL_GetOverlayDimensions(D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.nFrameNumber = nAnimMode;
-    sGfxData.pDC6 = 0;
-    sGfxData.nDirection = nPaletteShift;
-    sGfxData.nComponentType = '\x01';
-    BOOL nDimension = GFXUTIL_BuildCofParams(pUnit, &sGfxData, -1, (int*)&nAnimMode);
+    BOOL nDimension = DC6_AssignParamsInline(&sGfxData, pUnit, nullptr, nPaletteShift, nAnimMode, (int*)&nAnimMode, 1, -1);
     if (!nDimension) {
       return;
     }
