@@ -34,12 +34,6 @@ typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, D2UnitStr
 
 namespace D2Game::Quests::QUESTS::A2Q7 {
 
-// Q14 predicate (used as a quest-display/state filter): true if The Seven Tombs is NOT yet started (no quest record, or introduced and stateFlag < 2). nStateFlag<2 == still in step 0/1.
-// 1.14d mac: 002268ff
-uint8_t __fastcall Q14_IsSevenTombsNotStarted(::SGAMEDATA * pGame) {
-    return Q14_IsSevenTombsNotStartedInline(pGame);
-}
-
 // Q14 predicate: true if The Seven Tombs is introduced and stateFlag != 0 (any progress made).
 // 1.14d mac: 0022722e
 uint8_t __fastcall Q14_IsSevenTombsAtState1(::SGAMEDATA * pGame) {

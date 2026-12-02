@@ -332,7 +332,7 @@ void __fastcall Q26_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // 1.14d mac: 00239c44
 BOOL __fastcall Q26_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
@@ -499,7 +499,7 @@ void __fastcall Q26_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 
     D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, t2_c0);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, t2_c0);
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
     if (BVar1 == 1) {
       return;

@@ -133,7 +133,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       return;
     }
 
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
     if (nMsgIndex == 0x4e80) {
       pA5Q2Data->bQuestCompleted = 1;
       QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x100);
@@ -771,7 +771,7 @@ void __fastcall Objects_InitFn62_CagedWussie(D2ObjectInitFnArg * pInitArg) {
 // whole party. No-op for solo/non-just-completed players.
 // 1.14d mac: 0023c856
 BOOL __fastcall Q32_PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;
@@ -921,7 +921,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pPortal), 0);
       }
 
-      D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+      D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
       if (pA5Q2Data->nTotalPrisonersToFree == pA5Q2Data->nPrisonersKilledByMonsters + pA5Q2Data->nPrisonersFreed && pA5Q2Data->abGroupAllFreed[0] && pA5Q2Data->abGroupAllFreed[1] && pA5Q2Data->abGroupAllFreed[2]) {
         if (pA5Q2Data->nPrisonersFreed > 11) {
           pQuestData->nQuestPacketFlags = 0;

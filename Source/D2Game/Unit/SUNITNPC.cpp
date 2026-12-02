@@ -924,14 +924,14 @@ void __fastcall NPC_ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     D2Common::Units::GetPlayerData(pUnit);
     if (pNPC) {
       /* Qualkehk */ if (pNPC->nClassId == 0x203) {
-        if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_RescueOnMountArreat, QUESTSTATE_Completed)) {
+        if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_RescueOnMountArreat, QUESTSTATE_Completed)) {
           GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x654), 0x2a, 0xb, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
           return;
         }
       }
 
       if (pNPC->nClassId == 0x96 && nPlayerLevel < 8) {
-        if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_SistersBurialGrounds, QUESTSTATE_Completed)) {
+        if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_SistersBurialGrounds, QUESTSTATE_Completed)) {
           GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x65f), 0x2a, 0xb, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
           return;
         }
@@ -1555,7 +1555,7 @@ void __fastcall SUNITNPC_HandleIdentify(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_Completed) != 1 && D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) != 1 && !CheckIfPlayerCanAffordCost(pGame, pUnit, nUnidentifiedCount * 100)) {
+    if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_Completed) != 1 && D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) != 1 && !CheckIfPlayerCanAffordCost(pGame, pUnit, nUnidentifiedCount * 100)) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa90), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
       return;
     }

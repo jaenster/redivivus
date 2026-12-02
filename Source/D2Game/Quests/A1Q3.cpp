@@ -117,7 +117,7 @@ void __fastcall Q03_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     short int nNpcClassId = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     D2QuestDataA1Q2Strc* pA1Q2Data = (D2QuestDataA1Q2Strc*)ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
     ::SGAMEDATA* pPlayerData = pQuestArgs->pGame;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pPlayerData, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pPlayerData, pQuestArgs->pPlayer);
     if (nNpcClassId != 0x9a) {
       return;
     }

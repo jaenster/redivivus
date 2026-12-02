@@ -73,7 +73,7 @@ void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     // Static local variables (originally global data)
     static uint32_t gdwQ12QuestStateMessages[6] = { 0xffffffff, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ12QuestStateMessages, "D2Game::Quests::QUESTS::A2Q6::Q14_Callback00_NpcActivate::gdwQ12QuestStateMessages");
 
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     const int nNpcClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
     if (nNpcClassId == 0xfb) {
       if (pQuestData->pQuestSpecificData.pA2Q6->nDurielState == 2) {
@@ -266,7 +266,7 @@ static void __stdcall Q14_SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitS
 // A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via Q14_SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
 // 1.14d mac: 0022ae6c
 BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -333,7 +333,7 @@ void __fastcall Q14_SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
 // A2Q6 "The Seven Tombs" — if this player's record is JustCompleted(0xd), propagate Duriel-kill credit to their whole party by running Q14_SetDurielCompleteOnPartyMember for every party member. The reward fan-out trigger after a player completes.
 // 1.14d mac: 0022af56
 BOOL __fastcall Q14_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pGame, pUnit), QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
+    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     if (!BVar2) {
       return 0;
     }
@@ -630,7 +630,7 @@ void __fastcall Q14_SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
 BOOL __fastcall Q14_CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     BOOL bQuestState;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (pRoom) {
       uint16_t nPartyId;
@@ -1323,9 +1323,9 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     int nPosY;
     int nPosX;
     /* SetQuestState(QUEST_TheHoradricStaff=0xa, Completed=0) -> staff placed in
-                         orifice: complete for acting player */ D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_Completed);
+                         orifice: complete for acting player */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     /* SetQuestState(QUEST_TheHoradricStaff=0xa, JustCompleted=0xd) -> fire
-                         just-completed FX for acting player */ D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
+                         just-completed FX for acting player */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
     QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20747368);
     QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
     QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);

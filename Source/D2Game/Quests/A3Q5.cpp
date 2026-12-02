@@ -122,7 +122,7 @@ bool __fastcall Q22_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // State transitions (player record): Completed gate -> set Step0x02, set Step0x03.
 // 1.14d mac: 002313d1
 BOOL __fastcall Q22_PlayerUpdateBlackenedTempleState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     if (bCompleted != 1) {
       D2QuestDataStrc* pQuestData;
@@ -396,7 +396,7 @@ void __fastcall Q22_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     ::SGAMEDATA* pGame = pQuestArgs->pGame; // steer-ok: the original loads pGame (mov ebx,[esi]) on entry with the NPC and message ids, before the bit-buffer lookup
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -628,7 +628,7 @@ void __fastcall Q22_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // 1.14d mac: 002346cb
 BOOL __fastcall Q22_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
@@ -780,10 +780,10 @@ BOOL __fastcall OBJOP_A3Q5_SmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
         D2QuestDataA3Q5Strc* pA3Q5Data = pQuestData->pQuestSpecificData.pA3Q5;
         pA3Q5Data->nCompellingOrbUseCount++;
         if (pA3Q5Data->nCompellingOrbUseCount >= 2) {
-          D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_KhalimsWill, QUESTSTATE_Completed);
-          D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
+          D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_KhalimsWill, QUESTSTATE_Completed);
+          D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
           QUEST_RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20326671);
-          if (D2Common::QuestRecord::GetQuestState(GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04)
+          if (D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04)
               && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Completed)) {
             D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
           }

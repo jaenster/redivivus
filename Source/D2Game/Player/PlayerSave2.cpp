@@ -439,7 +439,7 @@ int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t 
         for (; pItem; pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
           D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
           if (!D2Common::ITEMS::Items::ITEMS_IsA(pCarriedItem, ITEMTYPE_Gold)) {
-            nTotalCost += D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pUnit, pCarriedItem, 3, Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), 0x201, 0);
+            nTotalCost += D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pUnit, pCarriedItem, 3, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), 0x201, 0);
           }
         }
 

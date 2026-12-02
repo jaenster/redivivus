@@ -125,11 +125,6 @@ static int NPCINTRO_ListAct5[7] = { 0x208, 0x209, 0x1ff, 0x200, 0x201, 0x202, 0x
 
 namespace D2Game::Quests::QUESTS {
 
-D2BitBufferStrc * __fastcall GetQuestBitBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitDataPlayerStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit);
-    return pBitBuffer->pQuestRecord[pGame->nDifficulty];
-}
-
 D2UnitDataPlayerInteractedNPCStrc * __fastcall Unreferenced_00543540(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     return pDVar1->pInteractedNPCs[pGame->nDifficulty];
@@ -957,7 +952,7 @@ uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUn
             exit(-1);
           }
 
-          D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+          D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
           if (!pQuestRecord) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
             exit(-1);
@@ -2539,7 +2534,7 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2ClientStrc* pClient;
     D2QuestDataStrc* pQuestDataIter;
     D2QuestArgStrc pQuestCallback;
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pGame, pUnit);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     if ((pMonster ? pMonster->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
@@ -2795,7 +2790,7 @@ static void __stdcall ReplaceJerhyn(D2RoomStrc * pRoom, D2QuestDataStrc * pQuest
       return;
     }
 
-    if (A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
+    if (A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
       pPoint->x += 0xf;
     } else {
       pPoint->x += -10;
@@ -2845,8 +2840,8 @@ void __fastcall Q12_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
     }
 
     if (nLevelId == 0x32) {
-      D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x08);
-      D2Common::QuestRecord::SetQuestState(GetQuestBitBufferInline(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x07);
+      D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x08);
+      D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x07);
     }
 
     if (nOldLevel != 0x28) {
@@ -2885,7 +2880,7 @@ void __fastcall Q12_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
     }
 
     QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
-    D2BitBufferStrc* pBitBuffer = GetQuestBitBufferInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) == 1) {
       return;
     }
@@ -2948,7 +2943,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
       return;
     }
 
-    if (A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
+    if (A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
       return;
     }
 
@@ -2991,7 +2986,7 @@ void __fastcall QUEST_PlaceGuardInFrontOfJerhyn(D2QuestDataStrc * pQuestData, D2
     if (!nRecordState) {
       nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, 0xd);
       if (!nRecordState) {
-        if (!A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
+        if (!A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
           return;
         }
       }

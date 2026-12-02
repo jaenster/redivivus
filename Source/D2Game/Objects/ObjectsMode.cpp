@@ -2650,14 +2650,14 @@ BOOL __fastcall Objects_OperateFn46_PortalToAct4(D2ObjectOperateFnArg * pOperati
       return 0;
     }
 
-    if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheGuardian, QUESTSTATE_JustCompleted)
-        && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheGuardian, QUESTSTATE_Completed)) {
+    if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheGuardian, QUESTSTATE_JustCompleted)
+        && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheGuardian, QUESTSTATE_Completed)) {
       return 0;
     }
 
     Quests::QUESTS::QUEST_HellPortalActChange(pOperation->sArg.pGame, pOperation->pAttacker, eLevelId, pOperation->sArg.pVictim);
     if (eLevelId == LEVEL_DuranceOfHateLevel3) {
-      D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficultyInline(pOperation->sArg.pGame, pOperation->pAttacker);
+      D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pOperation->sArg.pGame, pOperation->pAttacker);
       if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_ThePandemoniumFortress, (int16_t*)&nWaypointId)) {
         D2Common::Waypoints::EnableWaypoint(pWaypoint, (uint16_t)nWaypointId);
       }
@@ -2727,7 +2727,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
     }
 
     if (D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim)) {
-      D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker);
+      D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
       if (!pQuestRecord) {
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
         return 0;
@@ -2885,7 +2885,7 @@ BOOL __fastcall OBJOP_ActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
     int16_t nWaypointId[2];
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficultyInline(pOperation->sArg.pGame, pOperation->pAttacker);
+    D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pOperation->sArg.pGame, pOperation->pAttacker);
     if (D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, nWaypointId)) {
       D2Common::Waypoints::EnableWaypoint(pWaypoint, nWaypointId[0]);
     }

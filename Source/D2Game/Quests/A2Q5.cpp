@@ -322,7 +322,7 @@ void __fastcall Q13_SetSummonerRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
 // 1.14d mac: 0022b271
 BOOL __fastcall Q13_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(TheSummoner, JustCompleted=0xd): only fan out reward if self
-                         player just got the kill */ D2BitBufferStrc* pQuestRecord = GetQuestBitBufferInline(pGame, pUnit);
+                         player just got the kill */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;

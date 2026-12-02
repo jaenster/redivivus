@@ -44,7 +44,7 @@ void __fastcall Q16_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    if (A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
+    if (A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
       return;
     }
 
@@ -84,7 +84,7 @@ bool __fastcall Q16_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
       pGame = pQuestData->pGame;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
       pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      if (!A2Q7::Q14_IsSevenTombsNotStartedInline(pQuestData->pGame)) {
+      if (!A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
         /* QUEST_GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
                          Tainted Sun just-finished before guard will gossip */ nTaintedSunState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, 0xd);
         if (nTaintedSunState) {
