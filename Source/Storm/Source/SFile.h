@@ -697,7 +697,7 @@ BOOL __stdcall SFileDdaBegin(struct D2MPQFileStrc * hFile, uint32_t dwBufferByte
 // @sourcefile .\SOURCE\SFILE.CPP
 // Opens an MPQ that is stored as a file inside another archive.
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileOpenFileAsArchive @1001a4a0).
-void __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * nParentArchive, char * szFileName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * pParentArchive, char * szFileName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 // CRC-32 over a buffer, chained through a running value.
 // Name from the PowerPC 1.13c Storm traceback table (CrcBuffer @100a2330).
 void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, uint8_t byFlags);
