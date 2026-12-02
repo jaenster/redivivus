@@ -379,6 +379,22 @@ if(SDL3_FOUND)
     set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/DirectSoundTest.cpp" PROPERTIES
         COMPILE_OPTIONS "-include;${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
 
+    # d2_bink_test  the Bink shim closing a movie early with its audio queued and opening the
+    #               next (Redivivus/x64/test/bink_reopen_test.cpp), with and without the game's
+    #               DirectSound device up. Needs the FFmpeg headers; the movies come from the
+    #               player's d2video.mpq through REDIVIVUS_TEST_BIK_DIR, and it skips without them.
+    if(_d2_ffmpeg)
+        add_executable(d2_bink_test EXCLUDE_FROM_ALL
+            "${CMAKE_SOURCE_DIR}/Redivivus/x64/test/bink_reopen_test.cpp"
+            "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/DirectSound.cpp"
+            $<TARGET_OBJECTS:d2_modern_media> $<TARGET_OBJECTS:d2_win32posix_kernel>)
+        d2_win32posix_setup(d2_bink_test)
+        target_include_directories(d2_bink_test SYSTEM PRIVATE "${REDIVIVUS_FFMPEG_INCLUDE}")
+        target_link_libraries(d2_bink_test PRIVATE SDL3::SDL3)
+        set_source_files_properties("${CMAKE_SOURCE_DIR}/Redivivus/x64/test/bink_reopen_test.cpp" PROPERTIES
+            COMPILE_OPTIONS "-include;${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
+    endif()
+
     # d2_uni_test  the D2Uni table on the SDL3 back end (Source/D2Uni/Tests/UniSdlTest.cpp):
     #              primitives and a DC6 sprite through D2CMP's blitter, presented and read back,
     #              headless on SDL's dummy driver. The test supplies the game calls those reach.

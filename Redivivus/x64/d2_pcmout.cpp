@@ -7,11 +7,22 @@
 #if !defined(_WIN32)
 #include <SDL3/SDL.h>
 
+// SDL's audio subsystem is taken once, on the first stream, and held until the process exits.
+// A hold per stream let the last movie's close shut the subsystem down whenever the game's own
+// device (Win32Posix's DirectSound) was not up yet - the intro movies play before D2Sound opens
+// it - and the next movie brought it straight back up: a full CoreAudio teardown and restart
+// between two movies, with the skipped movie's audio still queued. The movies run on the game's
+// thread only, so the flag needs no lock.
+static bool sHoldAudio() {
+    static bool s_bHeld = false;
+    if (!s_bHeld) s_bHeld = SDL_InitSubSystem(SDL_INIT_AUDIO);
+    return s_bHeld;
+}
+
 bool D2PcmOut::Open(int nSampleRate, int nChannels) {
     Close();
     if (nSampleRate <= 0 || nChannels <= 0) return false;
-    if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) return false;
-    m_bAudioInit = true;
+    if (!sHoldAudio()) return false;
     SDL_AudioSpec spec;
     spec.format = SDL_AUDIO_S16;
     spec.channels = nChannels;
@@ -28,11 +39,16 @@ bool D2PcmOut::Open(int nSampleRate, int nChannels) {
     return true;
 }
 
+// A closed-early movie still has seconds of audio queued: the device is paused and the queue
+// dropped before the stream goes. The stream is not unbound first - it came from
+// SDL_OpenAudioDeviceStream, so destroying it is what closes its device, through that binding.
 void D2PcmOut::Close() {
-    if (m_pStream) SDL_DestroyAudioStream(m_pStream);
+    if (m_pStream) {
+        SDL_PauseAudioStreamDevice(m_pStream);
+        SDL_ClearAudioStream(m_pStream);
+        SDL_DestroyAudioStream(m_pStream);
+    }
     m_pStream = nullptr;
-    if (m_bAudioInit) SDL_QuitSubSystem(SDL_INIT_AUDIO);
-    m_bAudioInit = false;
     m_nQueuedFrames = 0;
 }
 
