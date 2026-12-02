@@ -575,173 +575,114 @@ void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, 
 
 namespace Storm { namespace Source { namespace SSignature {
 
+// Rotates a word left. Expanded inline by the SHA-1 rounds; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+inline uint32_t __fastcall SHA1_Rotl(uint32_t nValue, int nBits) {
+    return _rotl(nValue, nBits);
+}
+
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round1, filed under SBig. CONFIRMED CORRECT as to operation and ordering - one of the few Storm names in this database that survived checking. Body: E += rol(A,5) + ((~B & D) | (B & C)) + 0x5A827999 + W; B = rol(B,30). That is Ch with K1, i.e. SHA-1 rounds 0..19. No PPC counterpart: MWCC inlined every round into Sha1::Pump, so these four are MSVC out-of-line COMDAT copies with zero callers in this build. Kept the descriptive name (uppercase SHA1_, deliberately unlike the oracle-derived Sha1_ methods) and moved to the SSignature module.
-void __fastcall SHA1_Round1(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, int * pnE, int * pnW) {
-    *pnE = *pnE + (nA << 5 | nA >> 0x1b) + (~*pnB & nD | *pnB & nC) + 0x5a827999 + *pnW;
-    *pnB = _rotl(*pnB, 0x1e);
+inline void __fastcall SHA1_Round1(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+    *pnE += SHA1_Rotl(nA, 5) + ((*pnB & nC) | (~*pnB & nD)) + *pnW + 0x5a827999;
+    *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round2. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0x6ED9EBA1 + W - Parity with K2, SHA-1 rounds 20..39. See SHA1_Round1's plate for provenance.
-void __fastcall SHA1_Round2(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, int * pnE, int * pnW) {
-    *pnE = *pnE + (nA << 5 | nA >> 0x1b) + (*pnB ^ nC ^ nD) + 0x6ed9eba1 + *pnW;
-    *pnB = _rotl(*pnB, 0x1e);
+inline void __fastcall SHA1_Round2(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+    *pnE += SHA1_Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0x6ed9eba1;
+    *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round3. Confirmed: E += rol(A,5) + ((B & C) | (B & D) | (C & D)) + 0x8F1BBCDC + W - Maj with K3, SHA-1 rounds 40..59. See SHA1_Round1's plate.
-void __fastcall SHA1_Round3(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, int * pnE, int * pnW) {
-    *pnE = *pnE + ((nC | nD) & *pnB | nC & nD) + 0x8f1bbcdc + (nA << 5 | nA >> 0x1b) + *pnW;
-    *pnB = _rotl(*pnB, 0x1e);
+inline void __fastcall SHA1_Round3(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+    *pnE += SHA1_Rotl(nA, 5) + ((*pnB & nC) | (*pnB & nD) | (nC & nD)) + *pnW + 0x8f1bbcdc;
+    *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round4. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0xCA62C1D6 + W - Parity with K4, SHA-1 rounds 60..79. See SHA1_Round1's plate.
-void __fastcall SHA1_Round4(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, int * pnE, int * pnW) {
-    *pnE = *pnE + (*pnB ^ nC ^ nD) + 0xca62c1d6 + (nA << 5 | nA >> 0x1b) + *pnW;
-    *pnB = _rotl(*pnB, 0x1e);
+inline void __fastcall SHA1_Round4(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+    *pnE += SHA1_Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0xca62c1d6;
+    *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
-int __fastcall Unreferenced_00425830(uint32_t * pValue, uint8_t * pBytes) {
-    uint32_t uVar1 = (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)*pBytes << 8 | (uint16_t)(uint8_t)pBytes[1]) << 8 | (uint32_t)(uint8_t)pBytes[2]) & 0xffffffu) << 8 | (uint32_t)(uint8_t)pBytes[3]);
-    *pValue = uVar1;
-    return uVar1;
+// Loads a big-endian 32-bit word. Expanded inline by Sha1_Pump; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+inline void __fastcall Unreferenced_00425830(uint32_t * pValue, uint8_t * pBytes) {
+    *pValue = (((pBytes[0] << 8 | pBytes[1]) << 8 | pBytes[2]) << 8) | pBytes[3];
 }
 
 // SHA-1 cryptographic hash transform. Processes 512-bit message block in 80 rounds (4 phases with different functions). Updates 5 hash state variables (A,B,C,D,E).
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Transform, and filed under Storm::Source::SBig. Oracle name is the class method Sha1::Pump, PPC mangled symbol ".Pump__4Sha1FPUlPCUc" @100a2ee0 = Pump(unsigned long*, const unsigned char*). Basis: same two arguments (state array, 64-byte block), no callees in either build, and it is the sole callee of Sha1_Append/Sha1::Append. PPC body 1680 bytes vs 1339 here - both fully unrolled. NOT part of SBig: it is a client of SBig's file, not a member; module fixed to SSignature.
 void __fastcall Sha1_Pump(uint32_t * pHashState, uint8_t * pBuffer) {
-    uint32_t uVar1;
-    int nIndex2;
-    uint32_t dwB;
-    uint32_t uVar2;
-    uint32_t dwTmp10;
-    uint32_t aMsgSchedule[94];
-    uint8_t byMsgByte10;
-    uint32_t dwSchedWord;
-    uint32_t dwSchedWord2;
-    int nIndex = 0;
+    uint32_t aW[80];
+    int i;
+    for (i = 0; i < 16; i++) {
+      Unreferenced_00425830(&aW[i], pBuffer);
+      pBuffer += sizeof(uint32_t);
+    }
     do {
-      uint8_t byMsgByte0e;
-      nIndex2 = nIndex + 4;
-      aMsgSchedule[nIndex + 0xe] = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)*pBuffer << 8 | (uint16_t)(uint8_t)pBuffer[1]) << 8 | (uint32_t)(uint8_t)pBuffer[2]) << 8 | (uint32_t)(uint8_t)pBuffer[3]);
-      byMsgByte10 = pBuffer[10];
-      aMsgSchedule[nIndex + 0xf] = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)pBuffer[4] << 8 | (uint16_t)(uint8_t)pBuffer[5]) << 8 | (uint32_t)(uint8_t)pBuffer[6]) << 8 | (uint32_t)(uint8_t)pBuffer[7]);
-      byMsgByte0e = pBuffer[0xe];
-      aMsgSchedule[nIndex + 0x10] = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)pBuffer[8] << 8 | (uint16_t)(uint8_t)pBuffer[9]) << 8 | (uint32_t)(uint8_t)byMsgByte10) << 8 | (uint32_t)(uint8_t)pBuffer[0xb]);
-      aMsgSchedule[nIndex + 0x11] = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)pBuffer[0xc] << 8 | (uint16_t)(uint8_t)pBuffer[0xd]) << 8 | (uint32_t)(uint8_t)byMsgByte0e) << 8 | (uint32_t)(uint8_t)pBuffer[0xf]);
-      nIndex = nIndex2;
-      pBuffer += 4 * sizeof(uint32_t);
-    } while (nIndex2 < 0x10);
+      aW[i] = SHA1_Rotl(aW[i - 3] ^ aW[i - 8] ^ aW[i - 14] ^ aW[i - 16], 1);
+    } while (++i < 80);
 
-    uint32_t* pSchedule = aMsgSchedule + nIndex2;
+    uint32_t nA = pHashState[0];
+    uint32_t nB = pHashState[1];
+    uint32_t nC = pHashState[2];
+    uint32_t nD = pHashState[3];
+    uint32_t nE = pHashState[4];
+    i = 0;
     do {
-      nIndex2++;
-      dwB = pSchedule[0xb] ^ pSchedule[6] ^ pSchedule[-2] ^ *pSchedule;
-      pSchedule[0xe] = _rotl(dwB, 1);
-      pSchedule++;
-    } while (nIndex2 < 0x50);
-
-    uint32_t dwC = pHashState[2];
-    uint32_t dwD = pHashState[3];
-    uint32_t dwWorkA = *pHashState;
-    dwB = pHashState[1];
-    uint32_t dwE = pHashState[4];
-    nIndex = 0;
+      SHA1_Round1(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1_Round1(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1_Round1(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1_Round1(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1_Round1(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      i += 5;
+    } while (i < 20);
     do {
-      uVar1 = dwE + 0x5a827999 + (dwWorkA << 5 | dwWorkA >> 0x1b) + (~dwB & dwD | dwC & dwB) + aMsgSchedule[nIndex + 0xe];
-      uVar2 = _rotl(dwB, 0x1e);
-      aMsgSchedule[nIndex + 0xe] = 0;
-      dwTmp10 = _rotl(dwWorkA, 0x1e);
-      dwB = dwD + 0x5a827999 + _rotl(uVar1, 5) + (~dwWorkA & dwC | uVar2 & dwWorkA) + aMsgSchedule[nIndex + 0xf];
-      aMsgSchedule[nIndex + 0xf] = 0;
-      dwE = _rotl(uVar1, 0x1e);
-      dwWorkA = dwC + 0x5a827999 + _rotl(dwB, 5) + (~uVar1 & uVar2 | uVar1 & dwTmp10) + aMsgSchedule[nIndex + 0x10];
-      aMsgSchedule[nIndex + 0x10] = 0;
-      dwD = _rotl(dwB, 0x1e);
-      dwB = uVar2 + 0x5a827999 + _rotl(dwWorkA, 5) + (~dwB & dwTmp10 | dwE & dwB) + aMsgSchedule[nIndex + 0x11];
-      aMsgSchedule[nIndex + 0x11] = 0;
-      dwSchedWord = aMsgSchedule[nIndex + 0x12];
-      aMsgSchedule[nIndex + 0x12] = 0;
-      dwC = _rotl(dwWorkA, 0x1e);
-      nIndex += 5;
-      dwWorkA = dwTmp10 + 0x5a827999 + _rotl(dwB, 5) + (~dwWorkA & dwE | dwD & dwWorkA) + dwSchedWord;
-    } while (nIndex < 0x14);
-
+      SHA1_Round2(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1_Round2(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1_Round2(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1_Round2(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1_Round2(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      i += 5;
+    } while (i < 40);
     do {
-      uVar2 = _rotl(dwB, 0x1e);
-      dwB = dwE + 0x6ed9eba1 + (dwWorkA << 5 | dwWorkA >> 0x1b) + (dwD ^ dwC ^ dwB) + aMsgSchedule[nIndex + 0xe];
-      aMsgSchedule[nIndex + 0xe] = 0;
-      dwTmp10 = _rotl(dwWorkA, 0x1e);
-      dwWorkA = dwD + 0x6ed9eba1 + _rotl(dwB, 5) + (dwC ^ uVar2 ^ dwWorkA) + aMsgSchedule[nIndex + 0xf];
-      aMsgSchedule[nIndex + 0xf] = 0;
-      nIndex2 = nIndex + 5;
-      dwE = _rotl(dwB, 0x1e);
-      uVar1 = dwC + 0x6ed9eba1 + _rotl(dwWorkA, 5) + (dwB ^ uVar2 ^ dwTmp10) + aMsgSchedule[nIndex + 0x10];
-      aMsgSchedule[nIndex + 0x10] = 0;
-      dwD = _rotl(dwWorkA, 0x1e);
-      dwB = uVar2 + 0x6ed9eba1 + _rotl(uVar1, 5) + (dwE ^ dwWorkA ^ dwTmp10) + aMsgSchedule[nIndex + 0x11];
-      aMsgSchedule[nIndex + 0x11] = 0;
-      dwSchedWord = aMsgSchedule[nIndex + 0x12];
-      aMsgSchedule[nIndex + 0x12] = 0;
-      dwC = _rotl(uVar1, 0x1e);
-      dwWorkA = dwTmp10 + 0x6ed9eba1 + _rotl(dwB, 5) + (dwE ^ dwD ^ uVar1) + dwSchedWord;
-      nIndex = nIndex2;
-    } while (nIndex2 < 0x28);
-
+      SHA1_Round3(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1_Round3(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1_Round3(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1_Round3(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1_Round3(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      i += 5;
+    } while (i < 60);
     do {
-      uVar2 = _rotl(dwB, 0x1e);
-      dwB = ((dwC | dwB) & dwD | dwC & dwB) + aMsgSchedule[nIndex2 + 0xe] + dwE - 0x70e44324 + (dwWorkA << 5 | dwWorkA >> 0x1b);
-      aMsgSchedule[nIndex2 + 0xe] = 0;
-      dwTmp10 = _rotl(dwWorkA, 0x1e);
-      dwWorkA = ((uVar2 | dwWorkA) & dwC | uVar2 & dwWorkA) + aMsgSchedule[nIndex2 + 0xf] + dwD - 0x70e44324 + _rotl(dwB, 5);
-      aMsgSchedule[nIndex2 + 0xf] = 0;
-      dwE = _rotl(dwB, 0x1e);
-      uVar1 = ((dwB | dwTmp10) & uVar2 | dwB & dwTmp10) + aMsgSchedule[nIndex2 + 0x10] + dwC - 0x70e44324 + _rotl(dwWorkA, 5);
-      aMsgSchedule[nIndex2 + 0x10] = 0;
-      dwD = _rotl(dwWorkA, 0x1e);
-      dwB = ((dwE | dwWorkA) & dwTmp10 | dwE & dwWorkA) + aMsgSchedule[nIndex2 + 0x11] + uVar2 - 0x70e44324 + _rotl(uVar1, 5);
-      aMsgSchedule[nIndex2 + 0x11] = 0;
-      dwSchedWord = aMsgSchedule[nIndex2 + 0x12];
-      aMsgSchedule[nIndex2 + 0x12] = 0;
-      dwC = _rotl(uVar1, 0x1e);
-      nIndex2 += 5;
-      dwWorkA = ((dwD | uVar1) & dwE | dwD & uVar1) + dwSchedWord + dwTmp10 - 0x70e44324 + _rotl(dwB, 5);
-    } while (nIndex2 < 0x3c);
+      SHA1_Round4(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1_Round4(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1_Round4(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1_Round4(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1_Round4(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      i += 5;
+    } while (i < 80);
 
-    do {
-      uVar2 = _rotl(dwB, 0x1e);
-      dwB = (dwD ^ dwC ^ dwB) + aMsgSchedule[nIndex2 + 0xe] + dwE - 0x359d3e2a + (dwWorkA << 5 | dwWorkA >> 0x1b);
-      aMsgSchedule[nIndex2 + 0xe] = 0;
-      dwTmp10 = _rotl(dwWorkA, 0x1e);
-      dwWorkA = (dwC ^ uVar2 ^ dwWorkA) + aMsgSchedule[nIndex2 + 0xf] + dwD - 0x359d3e2a + _rotl(dwB, 5);
-      aMsgSchedule[nIndex2 + 0xf] = 0;
-      dwE = _rotl(dwB, 0x1e);
-      uVar1 = (dwB ^ uVar2 ^ dwTmp10) + aMsgSchedule[nIndex2 + 0x10] + dwC - 0x359d3e2a + _rotl(dwWorkA, 5);
-      aMsgSchedule[nIndex2 + 0x10] = 0;
-      dwSchedWord = aMsgSchedule[nIndex2 + 0x11];
-      dwD = _rotl(dwWorkA, 0x1e);
-      aMsgSchedule[nIndex2 + 0x11] = 0;
-      dwSchedWord2 = aMsgSchedule[nIndex2 + 0x12];
-      dwB = (dwE ^ dwWorkA ^ dwTmp10) + dwSchedWord + uVar2 - 0x359d3e2a + _rotl(uVar1, 5);
-      dwC = _rotl(uVar1, 0x1e);
-      aMsgSchedule[nIndex2 + 0x12] = 0;
-      nIndex2 += 5;
-      dwWorkA = (dwE ^ dwD ^ uVar1) + dwSchedWord2 + dwTmp10 - 0x359d3e2a + _rotl(dwB, 5);
-    } while (nIndex2 < 0x50);
-
-    *pHashState += dwWorkA;
-    pHashState[1] += dwB;
-    pHashState[2] += dwC;
-    pHashState[3] += dwD;
-    pHashState[4] += dwE;
+    pHashState[0] += nA;
+    pHashState[1] += nB;
+    pHashState[2] += nC;
+    pHashState[3] += nD;
+    pHashState[4] += nE;
 }
+
+static void * keep_00425720 = (0 ? (SHA1_Rotl(*(uint32_t *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_00425730 = (0 ? (SHA1_Round1(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00425770 = (0 ? (SHA1_Round2(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_004257b0 = (0 ? (SHA1_Round3(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_004257f0 = (0 ? (SHA1_Round4(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00425830 = (0 ? (Unreferenced_00425830(*(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
