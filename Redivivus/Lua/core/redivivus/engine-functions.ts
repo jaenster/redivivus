@@ -15248,7 +15248,7 @@ export interface NS_Storm_Source<T extends Tier> {
     readonly "SCMD_PerformConversion": EngineFunction<(this: void, str: P<T, "char"> | undefined, cmdDef: P<T, "CMDDEF"> | undefined, outConsumed: P<T, "int"> | undefined) => number>;
     readonly "SCMD_ProcessCurrentFlag": EngineFunction<(this: void, pProcessing: P<T, "StormCmdProcessingStrc"> | undefined, szArgLine: P<T, "char"> | undefined, outConsumed: P<T, "int"> | undefined) => number>;
     readonly "SCMD_ProcessFile": EngineFunction<(this: void, filename: P<T, "char"> | undefined, pProcessing: P<T, "StormCmdProcessingStrc"> | undefined, dwCmdList: P<T, "CMDDEF"> | undefined, pfnCallback: P<T, "pfnSCmdUnknownArgCallback"> | undefined, pfnErrorCallback: P<T, "pfnSCmdErrorCallback"> | undefined) => number>;
-    readonly "SCMD_ProcessFlags": EngineFunction<(this: void, pfnErrorCallback: P<T, "pfnSCmdErrorCallback"> | undefined, szText: P<T, "char"> | undefined, pProcessing: P<T, "StormCmdProcessingStrc"> | undefined) => number>;
+    readonly "SCMD_ProcessFlags": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pProcessing: P<T, "StormCmdProcessingStrc"> | undefined, pfnErrorCallback: P<T, "pfnSCmdErrorCallback"> | undefined) => number>;
     readonly "SCMD_ProcessString": EngineFunction<(this: void, ppszCursor: P<T, "char"> | undefined, pProcessing: P<T, "StormCmdProcessingStrc"> | undefined, pCmdList: P<T, "CMDDEF"> | undefined, pfnUnknownCallback: P<T, "pfnSCmdUnknownArgCallback"> | undefined, pfnErrorCallback: P<T, "pfnSCmdErrorCallback"> | undefined) => number>;
     readonly "SCMD_ProcessToken": EngineFunction<(this: void, str: P<T, "char"> | undefined, noFileExpand: number, pProcessing: P<T, "StormCmdProcessingStrc"> | undefined, cmdDefPtr: P<T, "CMDDEF"> | undefined, unknownCb: P<T, "pfnSCmdUnknownArgCallback"> | undefined, errorCb: P<T, "pfnSCmdErrorCallback"> | undefined) => number>;
     readonly "SCmdCheckId": EngineFunction<(this: void, nCmdId: number) => number>;
@@ -15288,7 +15288,7 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBMP_DecodeTgaFile": EngineFunction<(this: void, hFile: P<T, "D2MPQFileStrc"> | undefined, palette: P<T, "void"> | undefined, pixels: P<T, "uint8_t"> | undefined, pWidth: P<T, "uint32_t"> | undefined, nMaxPixelBytes: number, pHeight: P<T, "uint32_t"> | undefined, pBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBMP_DetermineImageType": EngineFunction<(this: void, magic: number) => number>;
     readonly "SBMP_EncodeBmp256File": EngineFunction<(this: void, nPalettePtr: P<T, "uint8_t"> | undefined, nSrcStride: number, hFile: P<T, "HANDLE"> | undefined, pixels: P<T, "void"> | undefined, height: number) => number>;
-    readonly "SBMP_EncodeGif256File": EngineFunction<(this: void, width: number, hFile: P<T, "void"> | undefined, palette: P<T, "uint8_t"> | undefined, pixels: P<T, "uint8_t"> | undefined, height: number) => number>;
+    readonly "SBMP_EncodeGif256File": EngineFunction<(this: void, hFile: P<T, "HANDLE"> | undefined, pPalette: P<T, "PALETTEENTRY"> | undefined, pPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number) => number>;
     readonly "SBMP_EncodePcx256File": EngineFunction<(this: void, hFile: P<T, "HANDLE"> | undefined, pPalette: P<T, "PALETTEENTRY"> | undefined, pPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number) => number>;
     readonly "SBMP_FindExtension": EngineFunction<(this: void, path: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
     readonly "SBMP_FlipImage": EngineFunction<(this: void, dst: P<T, "void"> | undefined, src: P<T, "uint8_t"> | undefined, dstSize: number, rowWidth: number, srcStride: number, numRows: number) => void>;
@@ -15297,7 +15297,7 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBMP_Output": EngineFunction<(this: void, pState: P<T, "D2GifLzwEncoderStrc"> | undefined, ppOutput: P<T, "uint8_t"> | undefined, value: number) => void>;
     readonly "SBMP_UncompressPcxImage": EngineFunction<(this: void, dst: P<T, "uint8_t"> | undefined, src: P<T, "uint8_t"> | undefined, dstSize: number, srcSize: number, width: number, stride: number, nPlanes: number) => void>;
     readonly "SBMP_ValidateTGAHeader": EngineFunction<(this: void, descriptor: P<T, "TGAHeaderStrc"> | undefined) => number>;
-    readonly "SBMP_WriteTGA": EngineFunction<(this: void, pPixels: P<T, "uint8_t"> | undefined, hFile: P<T, "void"> | undefined, nPalettePtr: P<T, "uint8_t"> | undefined, width: number, height: number, bpp: number, stride: number) => number>;
+    readonly "SBMP_WriteTGA": EngineFunction<(this: void, hFile: P<T, "HANDLE"> | undefined, pPixels: P<T, "uint8_t"> | undefined, pPalette: P<T, "PALETTEENTRY"> | undefined, nWidth: number, nHeight: number, nBpp: number, nStride: number) => number>;
     readonly "SBmpAllocLoadImage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, ppOutputBuf: P<T, "void"> | undefined, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined, nExpectedBpp: number, pfnAlloc: P<T, "pfnSBmpAllocCallback"> | undefined) => number>;
     readonly "SBmpDecodeImage": EngineFunction<(this: void, nFormat: number, pData: P<T, "void"> | undefined, nDataSize: number, pPalette: P<T, "void"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nPixelBufSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBmpLoadImage": EngineFunction<(this: void, pszPath: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, pPixels: P<T, "void"> | undefined, nPixelBufferSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
@@ -15637,7 +15637,7 @@ export interface NS_Storm_Source_SErr<T extends Tier> {
     readonly "SERR_GetString": EngineFunction<(this: void, nErrorIndex: number) => P<T, "LPSTR"> | undefined>;
     readonly "SERR_InternalEnterCriticalSection": EngineFunction<(this: void) => void>;
     readonly "SERR_InternalLeaveCriticalSection": EngineFunction<(this: void) => void>;
-    readonly "SERR_UndecorateObjectName": EngineFunction<(this: void, szMangled: P<T, "char"> | undefined, nMaxLen: number, szText: P<T, "char"> | undefined) => number>;
+    readonly "SERR_UndecorateObjectName": EngineFunction<(this: void, szMangled: P<T, "char"> | undefined, szText: P<T, "char"> | undefined, nMaxLen: number) => number>;
     readonly "SErrDestroy": EngineFunction<(this: void) => number>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "SErrDisplayAppFatal": RefusedFunction;
@@ -15769,7 +15769,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_InternalReadAlignedSector": EngineFunction<(this: void, nAlignedOffset: number, pMPQFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
     readonly "SFILE_InternalReadUnaligned": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pOutputBuf: P<T, "uint8_t"> | undefined, nBytesToRead: number, nFileOffset: number) => number>;
     readonly "SFILE_IssueRequest": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, nFileOffset: number, pChunkWritePtr: P<T, "void"> | undefined, pReadBufferBase: P<T, "void"> | undefined, pStream: P<T, "IDirectSoundBuffer"> | undefined, pUserCtx2: number, pParentStream: P<T, "D2StormAudioStreamRec"> | undefined, nChunkSize: number, nTimeoutMs: number, bUrgent: number, hCompletionEvent: P<T, "HANDLE"> | undefined, bQueueImmediately: number, bIsLastChunk: number, pCompletion: P<T, "D2StormAsyncCompletionStrc"> | undefined) => P<T, "D2StormAsyncOpStrc"> | undefined>;
-    readonly "SFILE_ReadAdditionalAttributes": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pAttributesBuffer: P<T, "D2MPQBlockEntryStrc"> | undefined, nNumEntries: number) => number>;
+    readonly "SFILE_ReadAdditionalAttributes": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pBlockTable: P<T, "D2MPQBlockEntryStrc"> | undefined, nNumEntries: number) => number>;
     readonly "SFILE_ReadFileChecked": EngineFunction<(this: void, nFileOffset: number, pnFilePos: P<T, "int32_t"> | undefined, hFile: P<T, "HANDLE"> | undefined, pOutputBuf: P<T, "void"> | undefined, nBytesToRead: number, pdwBytesRead: P<T, "LPDWORD"> | undefined, pszFileName: P<T, "char"> | undefined) => number>;
     readonly "SFILE_ReleaseAudioStream": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined) => void>;
     readonly "SFILE_ReleaseFileRecord": EngineFunction<(this: void, pFile: P<T, "D2MPQFileStrc"> | undefined) => void>;

@@ -49,7 +49,7 @@ D2LUA_OV_CHECK("Storm.Source.SErr.SERR_AddStormMessages", ::Storm::Source::SErr:
 D2LUA_OV_CHECK("Storm.Source.SErr.SERR_GetString", ::Storm::Source::SErr::d2lua_ov_14150, "pn");
 D2LUA_OV_CHECK("Storm.Source.SErr.SERR_InternalEnterCriticalSection", ::Storm::Source::SErr::d2lua_ov_14151, "v");
 D2LUA_OV_CHECK("Storm.Source.SErr.SERR_InternalLeaveCriticalSection", ::Storm::Source::SErr::d2lua_ov_14152, "v");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14153, "npnp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14153, "nppn");
 D2LUA_OV_CHECK("Storm.Source.SErr.SErrPrepareAppFatal", ::Storm::Source::SErr::d2lua_ov_14154, "vpn");
 D2LUA_OV_CHECK("Storm.Source.SErr.SErrRegisterMessageSource", ::Storm::Source::SErr::d2lua_ov_14155, "nnpn");
 D2LUA_OV_CHECK("Storm.Source.SErr.SErrSetLastError", ::Storm::Source::SErr::d2lua_ov_14156, "vn");
@@ -89,7 +89,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14150, "Storm.Source.SErr.SERR_GetString", ::Storm::Source::SErr::d2lua_ov_14150, 6, "pn", "LPSTR"),
     D2LUA_OV(14151, "Storm.Source.SErr.SERR_InternalEnterCriticalSection", ::Storm::Source::SErr::d2lua_ov_14151, 6, "v", ""),
     D2LUA_OV(14152, "Storm.Source.SErr.SERR_InternalLeaveCriticalSection", ::Storm::Source::SErr::d2lua_ov_14152, 6, "v", ""),
-    D2LUA_OV(14153, "Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14153, 6, "npnp", "char|char"),
+    D2LUA_OV(14153, "Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14153, 6, "nppn", "char|char"),
     D2LUA_OV(14154, "Storm.Source.SErr.SErrPrepareAppFatal", ::Storm::Source::SErr::d2lua_ov_14154, 6, "vpn", "char"),
     D2LUA_OV(14155, "Storm.Source.SErr.SErrRegisterMessageSource", ::Storm::Source::SErr::d2lua_ov_14155, 6, "nnpn", "HMODULE"),
     D2LUA_OV(14156, "Storm.Source.SErr.SErrSetLastError", ::Storm::Source::SErr::d2lua_ov_14156, 6, "vn", ""),

@@ -687,10 +687,6 @@ uint32_t __stdcall SFileLoadFileEx2(struct D2ArchiveStrc * pArchive, char * pFil
 void __stdcall SFileReadFileEx(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx, struct D2StormAsyncCompletionStrc * pCompletion);
 // Load MPQ attributes from (attributes) file in archive
 // @sourcefile .\SOURCE\SFILE.CPP
-// Reads the archive's (attributes) file for SFILE_s_OpenArchive.
-// Name from the PowerPC 1.13c Storm traceback table (static ReadAdditionalAttributes @10020670).
-int __fastcall SFILE_ReadAdditionalAttributes(struct D2ArchiveStrc * pArchive, int, struct D2MPQBlockEntryStrc * pAttributesBuffer, int nNumEntries);
-// @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard s_OpenArchive (SFILE.CPP, Storm 1.10b PPC)
 int __fastcall SFILE_s_OpenArchive(struct D2ArchiveStrc * ppArchive, uint32_t nFlags, int32_t bAllowEmpty, struct D2ArchiveStrc * * ppArchiveOut);
 BOOL __stdcall SFileDdaBegin(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags);
