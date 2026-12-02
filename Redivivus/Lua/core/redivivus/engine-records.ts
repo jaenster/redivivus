@@ -7311,14 +7311,6 @@ export interface D2GSPacketSrv0x5C {
     nPacketId: number;
     dwPlayerGUID: number;
 }
-/** struct D2GSPacketSrv0x5D (Source/D2Game/D2Game.h). */
-export interface D2GSPacketSrv0x5D {
-    nPacketId: number;
-    nQuestId: number;
-    nAlertFlags: number;
-    nFilterStatus: number;
-    nExtra: number;
-}
 /** struct D2GSPacketSrv0x5E (Source/D2Game/Game/SCmd.h). */
 export interface D2GSPacketSrv0x5E {
     nPacketId: number;
@@ -30359,7 +30351,6 @@ export interface EngineRecords {
     D2GSPacketSrv0x58: D2GSPacketSrv0x58;
     D2GSPacketSrv0x5B: D2GSPacketSrv0x5B;
     D2GSPacketSrv0x5C: D2GSPacketSrv0x5C;
-    D2GSPacketSrv0x5D: D2GSPacketSrv0x5D;
     D2GSPacketSrv0x5E: D2GSPacketSrv0x5E;
     D2GSPacketSrv0x5F: D2GSPacketSrv0x5F;
     D2GSPacketSrv0x60: D2GSPacketSrv0x60;
