@@ -347,7 +347,7 @@ static void __stdcall DrawItemSolidBackground(D2GridScreenCoordinates * pCoords,
 }
 
 // 1.14d mac: 000ba247
-static void INV_DrawBodySlotHighlight(D2InventoryEntryStrc * pSlotRect, int32_t nColorIndex) {
+static inline void INV_DrawBodySlotHighlight(D2InventoryEntryStrc * pSlotRect, int32_t nColorIndex) {
     if (nColorIndex == 2) {
       return;
     }
@@ -1318,187 +1318,100 @@ static void INV_DrawBodySlotCursorHighlight(D2InventoryStrc * pInventory) {
 }
 
 void __fastcall InitInventory() {
-    uint8_t nMaxSockets;
-    D2UnitStrc* pSlotItem;
-    int nHandedness;
-    int nCursorItemType;
-    int32_t bIsRangedOrQuiver;
-    int nSlotScreenY;
-    int32_t nSlotDrawY;
-    int32_t nSlotDrawX;
-    D2UnitStrc* pPairedArmItem;
-    uint8_t nItemHeight;
     uint8_t nItemWidth;
-    uint8_t bySlotRectHeight;
-    int nXpacOffsetX;
-    nXpacOffsetX = 0;
-    int nXpacOffsetY;
-    nXpacOffsetY = 0;
-    BOOL bFlagResult;
-    bFlagResult = GAME::Game::CLIENT_CheckExpansion();
-    if (bFlagResult && gbInvExpansionTabVisible) {
+    uint8_t nItemHeight;
+    D2UnitStrc* pSlotItem;
+    D2UnitStrc* pOtherHandItem;
+    int nBodyLoc;
+    int nXpacOffsetX = 0;
+    int nXpacOffsetY = 0;
+    if (GAME::Game::CLIENT_CheckExpansion() && gbInvExpansionTabVisible) {
       nXpacOffsetX = 4;
       nXpacOffsetY = -4;
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pInventory;
-    pInventory = pUnit->pInventory;
-    bFlagResult = GAME::Game::CLIENT_CheckExpansion();
-    D2Common::Units::UNITS_GetInventoryRecordId(pUnit, '\0', bFlagResult);
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
+    D2Common::Units::UNITS_GetInventoryRecordId(pPlayer, 0, GAME::Game::CLIENT_CheckExpansion());
     InitializeiInventoryPages();
-    int nBodySlot;
-    nBodySlot = 0;
-    do {
-      pPairedArmItem = 0;
-      pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodySlot);
-      if (pSlotItem) {
-        D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pSlotItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-        nHandedness = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory);
-        switch (nBodySlot) {
-          case 4:
-            {
-              pPairedArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-              if (nHandedness == 2) {
-                nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pPairedArmItem);
-                if (!nSlotDrawY) {
-                  nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem);
-                  if (!nSlotDrawY) {
-                    Engine::Gfx::DrawItemGfx(pSlotItem, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[4].nWidth - (uint32_t)pInventoryGridScreenCoordinated.nCellWidth * (uint32_t)nItemWidth) >> 1) + gaPlayerBodySlotScreenCoords[5].nLeft + nXpacOffsetX, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[4].nHeight - (uint32_t)pInventoryGridScreenCoordinated.nCellHeight * (uint32_t)nItemHeight) >> 1) + gaPlayerBodySlotScreenCoords[5].nTop + nXpacOffsetY);
-                    if (gaPlayerBodySlotScreenCoords[5].nLeft >= 0 && gaPlayerBodySlotScreenCoords[5].nLeft < SpellSel::WindowSizeX && gaPlayerBodySlotScreenCoords[5].nTop >= 0) {
-                      nHandedness = gaPlayerBodySlotScreenCoords[5].nLeft;
-                      nSlotScreenY = gaPlayerBodySlotScreenCoords[5].nTop;
-                      nMaxSockets = gaPlayerBodySlotScreenCoords[5].nWidth;
-                      bySlotRectHeight = gaPlayerBodySlotScreenCoords[5].nHeight;
-                      if (gaPlayerBodySlotScreenCoords[5].nTop < ui::WindowSizeY) {
-                        goto LAB_004847e1;
-                      }
-                    }
-                  }
-                }
-              }
+    for (nBodyLoc = 0; nBodyLoc < 11; nBodyLoc++) {
+      pOtherHandItem = nullptr;
+      pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
+      if (!pSlotItem) {
+        continue;
+      }
 
-              break;
-            }
-          case 5:
-            {
-              pPairedArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-              if (nHandedness == 2) {
-                nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pPairedArmItem);
-                if (!nSlotDrawY) {
-                  nSlotDrawY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem);
-                  if (!nSlotDrawY) {
-                    Engine::Gfx::DrawItemGfx(pSlotItem, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[5].nWidth - (uint32_t)pInventoryGridScreenCoordinated.nCellWidth * (uint32_t)nItemWidth) >> 1) + gaPlayerBodySlotScreenCoords[4].nLeft + nXpacOffsetX, ((int)((uint32_t)gaPlayerBodySlotScreenCoords[5].nHeight - (uint32_t)pInventoryGridScreenCoordinated.nCellHeight * (uint32_t)nItemHeight) >> 1) + gaPlayerBodySlotScreenCoords[4].nTop + nXpacOffsetY);
-                    if (gaPlayerBodySlotScreenCoords[4].nLeft >= 0) {
-                      if (gaPlayerBodySlotScreenCoords[4].nLeft < SpellSel::WindowSizeX) {
-                        if (gaPlayerBodySlotScreenCoords[4].nTop >= 0) {
-                          nHandedness = gaPlayerBodySlotScreenCoords[4].nLeft;
-                          nSlotScreenY = gaPlayerBodySlotScreenCoords[4].nTop;
-                          nMaxSockets = gaPlayerBodySlotScreenCoords[4].nWidth;
-                          bySlotRectHeight = gaPlayerBodySlotScreenCoords[4].nHeight;
-                          if (gaPlayerBodySlotScreenCoords[4].nTop < ui::WindowSizeY) {
-                            LAB_004847e1:
-                            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nHandedness, nSlotScreenY, (uint32_t)nMaxSockets, (uint32_t)bySlotRectHeight, (uint32_t)gaInvHighlightColors[0], DRAW_VERYTRANSPARENT);
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-
-              break;
-            }
-        }
-
-        nSlotDrawX = ((int)((uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nWidth - (uint32_t)pInventoryGridScreenCoordinated.nCellWidth * (uint32_t)nItemWidth) >> 1) + gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-        nSlotDrawY = ((int)((uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nHeight - (uint32_t)pInventoryGridScreenCoordinated.nCellHeight * (uint32_t)nItemHeight) >> 1) + gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-        switch (nBodySlot) {
-          case 8:
-            nSlotDrawX += 2;
-          case 2:
-
-          case 6:
-
-          case 7:
-
-          case 10:
-            nSlotDrawY += -2;
-          break;
-          case 3:
-            nSlotDrawX += 3;
-          break;
-          case 9:
-            nSlotDrawX += 2;
-          nSlotDrawY += -4;
-          break;
-          case 4:
-
-          case 5:
-            nSlotDrawX += nXpacOffsetX;
-          nSlotDrawY += nXpacOffsetY;
-          break;
-        }
-
-        if (pSlotItem == pItemToDescribe && gbInvBodySlotUnderCursorExists) {
-          nCursorItemType = Cursor::GetItemType();
-          nHandedness = gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-          nSlotScreenY = gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-          nMaxSockets = gaInvHighlightColors[1];
-          if (nCursorItemType == 8) {
-            nMaxSockets = gaInvHighlightColors[0];
+      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pSlotItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+      int bDualWield = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pPlayer, pInventory) == 2;
+      switch (nBodyLoc) {
+        case 5:
+          pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+          if (bDualWield && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pOtherHandItem) && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem)) {
+            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[4].nLeft + ((gaPlayerBodySlotScreenCoords[5].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[4].nTop + ((gaPlayerBodySlotScreenCoords[5].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
+            INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[4], 0);
           }
-          if (nHandedness >= 0 && nHandedness < SpellSel::WindowSizeX && nSlotScreenY >= 0 && nSlotScreenY < ui::WindowSizeY) {
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nHandedness, nSlotScreenY, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nWidth, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nHeight, (uint32_t)nMaxSockets, DRAW_VERYTRANSPARENT);
+          break;
+        case 4:
+          pOtherHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+          if (bDualWield && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pOtherHandItem) && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem)) {
+            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[5].nLeft + ((gaPlayerBodySlotScreenCoords[4].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[5].nTop + ((gaPlayerBodySlotScreenCoords[4].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
+            INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[5], 0);
           }
+          break;
+      }
 
-          Engine::Gfx::DrawItemGfx(pSlotItem, nSlotDrawX, nSlotDrawY);
-          bIsRangedOrQuiver = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pSlotItem);
-          if (bIsRangedOrQuiver) {
-            nMaxSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pSlotItem);
-            if (nMaxSockets > 0) {
-              bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_SOCKETED, 0x673, ".\\UI\\inv.cpp");
-              if (bFlagResult) {
-                INV_DrawSocketedItems(pSlotItem, &pInventoryGridScreenCoordinated, nSlotDrawX, nSlotDrawY);
-              }
-            }
-          }
+      int nX = gaPlayerBodySlotScreenCoords[nBodyLoc].nLeft + ((gaPlayerBodySlotScreenCoords[nBodyLoc].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1);
+      int nY = gaPlayerBodySlotScreenCoords[nBodyLoc].nTop + ((gaPlayerBodySlotScreenCoords[nBodyLoc].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1);
+      switch (nBodyLoc) {
+        case 8:
+          nX += 2;
+        case 2:
+        case 6:
+        case 7:
+        case 10:
+          nY -= 2;
+          break;
+        case 3:
+          nX += 3;
+          break;
+        case 9:
+          nX += 2;
+          nY -= 4;
+          break;
+        case 4:
+        case 5:
+          nX += nXpacOffsetX;
+          nY += nXpacOffsetY;
+          break;
+      }
+
+      if (pSlotItem == pItemToDescribe && gbInvBodySlotUnderCursorExists) {
+        if (Cursor::GetItemType() == 8) {
+          INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 0);
         } else {
-          if (!pPairedArmItem && (bIsRangedOrQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pSlotItem) , bIsRangedOrQuiver || (bIsRangedOrQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem) , bIsRangedOrQuiver != 0)) || (bFlagResult = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pSlotItem, pUnit, 0, nullptr, nullptr, nullptr) , !bFlagResult) || (bFlagResult = UNIT::PlayerIsUnInterruptable(pSlotItem) , bFlagResult || (bFlagResult = D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSlotItem) , !bFlagResult))) {
-            nHandedness = gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-            nSlotScreenY = gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-            if (nHandedness >= 0 && nHandedness < SpellSel::WindowSizeX && nSlotScreenY >= 0) {
-              nMaxSockets = gaInvHighlightColors[0];
-              if (nSlotScreenY < ui::WindowSizeY) {
-                draw_slot_tint:
-                Engine::Gfx::D2GFX_DrawSolidRectExBySize(nHandedness, nSlotScreenY, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nWidth, (uint32_t)gaPlayerBodySlotScreenCoords[nBodySlot].nHeight, (uint32_t)nMaxSockets, DRAW_VERYTRANSPARENT);
-              }
+          INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 1);
+        }
+        Engine::Gfx::DrawItemGfx(pSlotItem, nX, nY);
+        if (D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pSlotItem) && D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pSlotItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_SOCKETED, 0x673, ".\\UI\\inv.cpp")) {
+          INV_DrawSocketedItems(pSlotItem, &pInventoryGridScreenCoordinated, nX, nY);
+        }
+      } else {
+        if (pOtherHandItem || (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pSlotItem) && !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pSlotItem))) {
+          if (D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pSlotItem, pPlayer, 0, nullptr, nullptr, nullptr) && !UNIT::PlayerIsUnInterruptable(pSlotItem) && D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSlotItem)) {
+            if (!D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_IDENTIFIED, 0x682, ".\\UI\\inv.cpp")) {
+              INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 4);
             }
           } else {
-            bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEMFLAG_IDENTIFIED, 0x682, ".\\UI\\inv.cpp");
-            if (!bFlagResult) {
-              nHandedness = gaPlayerBodySlotScreenCoords[nBodySlot].nLeft;
-              nSlotScreenY = gaPlayerBodySlotScreenCoords[nBodySlot].nTop;
-              if (nHandedness >= 0 && nHandedness < SpellSel::WindowSizeX && nSlotScreenY >= 0) {
-                nMaxSockets = gaInvHighlightColors[4];
-                if (nSlotScreenY < ui::WindowSizeY) {
-                  goto draw_slot_tint;
-                }
-              }
-            }
+            INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 0);
           }
-
-          Engine::Gfx::DrawItemGfx(pSlotItem, nSlotDrawX, nSlotDrawY);
+        } else {
+          INV_DrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 0);
         }
+        Engine::Gfx::DrawItemGfx(pSlotItem, nX, nY);
       }
+    }
 
-      nBodySlot++;
-      if (nBodySlot >= 11) {
-        INV_DrawBodySlotCursorHighlight(pInventory);
-        return;
-      }
-    } while (true);
+    INV_DrawBodySlotCursorHighlight(pInventory);
 }
 
 static uint16_t * INV_GetInventoryPageName(uint32_t nPageIndex) {
