@@ -12,6 +12,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -50,29 +51,31 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUni
     return 0;
 }
 
+// Skills_CltStFunc_CheckTargetLivingAndOutOfTown as Skills_CltDoFunc_Ass_Melee_TargetValidate
+// expands it: the call result is tested in place, not normalised to 0/1 as the export returns it.
+static inline BOOL Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (!pTarget) {
+      return 0;
+    }
+
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+      return 0;
+    }
+
+    if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pTarget)) && D2Common::Units::GetTypeInline(pTarget) <= UNIT_MONSTER) {
+      return UNIT::CUnit::CanInteractWith(pUnit, pTarget);
+    }
+
+    return 0;
+}
+
 // 1.14d mac: 00085b50
 BOOL __fastcall Skills_CltDoFunc_Ass_Melee_TargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (!pUnit_00) {
+    if (!Skills_CltStFunc_CheckTargetLivingAndOutOfTownInline(pUnit, eSkill, nSkillLvl)) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bIsInTown) {
-      return 0;
-    }
-
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
-    bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!(!bIsInTown && pUnit_00->eUnitType <= UNIT_MONSTER)) {
-      return 0;
-    }
-
-    uint32_t bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
-    if (!bCanInteract) {
-      return 0;
-    }
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
