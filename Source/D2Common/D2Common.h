@@ -9389,7 +9389,7 @@ BOOL __stdcall IsInMeleeRange(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTa
 BOOL __stdcall IsInMovingMode(struct D2UnitStrc * pUnit);
 BOOL __stdcall IsInMovingModeEx(struct D2UnitStrc * pUnit);
 uint32_t __stdcall UNITS_GetHealingCost(struct D2UnitStrc * nMpDeficit);
-uint32_t __stdcall GetInventoryGoldLimit(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetInventoryGoldLimit(struct D2UnitStrc * pUnit);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall InitRightSkill(struct D2UnitStrc * pUnit);
 // @sourcefile .\UNITS\Units.cpp

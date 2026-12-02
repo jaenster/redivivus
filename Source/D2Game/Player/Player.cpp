@@ -689,7 +689,7 @@ BOOL __fastcall GOLD_DropGoldFromInventory(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    if (nGoldAmount > (int)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+    if (nGoldAmount > D2Common::Units::GetInventoryGoldLimit(pUnit)) {
       return 0;
     }
 

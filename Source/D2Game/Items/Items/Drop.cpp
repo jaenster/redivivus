@@ -1290,7 +1290,7 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
       if (pItem) {
         if (nQuantity < 0) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
-        } else if (pItem->eUnitType == UNIT_PLAYER && nQuantity > (int)D2Common::Units::GetInventoryGoldLimit(pItem)) {
+        } else if (pItem->eUnitType == UNIT_PLAYER && nQuantity > D2Common::Units::GetInventoryGoldLimit(pItem)) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
         } else {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, nQuantity, 0);
@@ -2959,7 +2959,7 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       if (pGoldItem) {
         if (nPileAmount < 0) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
-        } else if (pGoldItem->eUnitType == UNIT_PLAYER && nPileAmount > static_cast<int32_t>(D2Common::Units::GetInventoryGoldLimit(pGoldItem))) {
+        } else if (pGoldItem->eUnitType == UNIT_PLAYER && nPileAmount > D2Common::Units::GetInventoryGoldLimit(pGoldItem)) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
         } else {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, nPileAmount, 0);

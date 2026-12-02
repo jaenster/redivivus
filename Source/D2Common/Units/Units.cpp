@@ -2668,7 +2668,7 @@ uint32_t __stdcall UNITS_GetHealingCost(D2UnitStrc * nMpDeficit) {
 }
 
 // 1.14d mac: 001927a7
-uint32_t __stdcall GetInventoryGoldLimit(D2UnitStrc * pUnit) {
+int32_t __stdcall GetInventoryGoldLimit(D2UnitStrc * pUnit) {
     int32_t nLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     return nLevel * 10000;
 }
