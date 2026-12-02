@@ -15767,7 +15767,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_CheckArchiveHandle": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFILE_CheckAudioStreams": EngineFunction<(this: void) => void>;
     readonly "SFILE_CheckFileExists": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined) => number>;
-    readonly "SFILE_CheckFileExistsOnDisk": EngineFunction<(this: void, bSearchFlags: number, szOutPath: P<T, "LPCSTR"> | undefined, szFileName: P<T, "char"> | undefined) => number>;
+    readonly "SFILE_CheckFileExistsOnDisk": EngineFunction<(this: void, dwSearchFlags: number, szFileName: P<T, "char"> | undefined, szOutPath: P<T, "char"> | undefined) => number>;
     readonly "SFILE_CheckFileHandle": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, ppMPQFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
     readonly "SFILE_CheckForCdRom": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => number>;
     readonly "SFILE_CheckRequests": EngineFunction<(this: void, nFileHandle: P<T, "D2ArchiveStrc"> | undefined, nCurrentFilePos: number, ppReadyRequest: P<T, "D2StormAsyncOpStrc"> | undefined, ppTimeoutRequest: P<T, "D2StormAsyncOpStrc"> | undefined, ppMinTimeout: P<T, "int32_t"> | undefined) => void>;
@@ -15819,7 +15819,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_FreeFileRecord3": EngineFunction<(this: void, pThis: number, pLink: number) => number>;
     readonly "SFILE_FreeFileRecord4": EngineFunction<(this: void, pThis: number, pLink: number) => number>;
     readonly "SFILE_GetBlockTableEntry": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, nHashIndex: number) => P<T, "D2MPQBlockEntryStrc"> | undefined>;
-    readonly "SFILE_GetFileBlockEntry": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, ppBlockEntryOut: P<T, "D2MPQBlockEntryStrc"> | undefined, szFileName: P<T, "char"> | undefined, bSearchFlags: number, ppArchiveOut: P<T, "D2ArchiveStrc"> | undefined, szDiskPathOut: P<T, "char"> | undefined) => number>;
+    readonly "SFILE_GetFileBlockEntry": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, dwSearchFlags: number, ppArchiveOut: P<T, "D2ArchiveStrc"> | undefined, ppBlockEntryOut: P<T, "D2MPQBlockEntryStrc"> | undefined, szDiskPathOut: P<T, "char"> | undefined) => number>;
     readonly "SFILE_GetFileLocale": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFILE_GetFilePlatform": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pPlatformInfo: P<T, "uint32_t"> | undefined) => number>;
     readonly "SFILE_GetFileTime": EngineFunction<(this: void, pArchive: P<T, "D2MPQFileStrc"> | undefined, pFileTime: P<T, "void"> | undefined) => number>;
@@ -15833,12 +15833,12 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_InsertFileRecordIntoList3": EngineFunction<(this: void, ppListContainer: P<T, "int"> | undefined, pNode: P<T, "int"> | undefined, nInsertMode: number, ppListHead: P<T, "int"> | undefined) => void>;
     readonly "SFILE_InsertFileRecordIntoList4": EngineFunction<(this: void, ppListContainer: P<T, "int"> | undefined, pNode: P<T, "int"> | undefined, nInsertMode: number, ppListHead: P<T, "int"> | undefined) => void>;
     readonly "SFILE_InsertFileRecordIntoList5": EngineFunction<(this: void, ppListContainer: P<T, "int"> | undefined, pNode: P<T, "int"> | undefined, nInsertMode: number, ppListHead: P<T, "int"> | undefined) => void>;
-    readonly "SFILE_InternalReadAligned": EngineFunction<(this: void, pArchive: P<T, "D2MPQFileStrc"> | undefined, nFileOffset: number, pDstBuf: P<T, "uint32_t"> | undefined, nReadLen: number) => number>;
+    readonly "SFILE_InternalReadAligned": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, nFileOffset: number, pDstBuf: P<T, "uint32_t"> | undefined, nReadLen: number) => number>;
     readonly "SFILE_InternalReadAlignedSector": EngineFunction<(this: void, nAlignedOffset: number, pMPQFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
     readonly "SFILE_InternalReadUnaligned": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pOutputBuf: P<T, "uint8_t"> | undefined, nBytesToRead: number, nFileOffset: number) => number>;
     readonly "SFILE_IssueRequest": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, nFileOffset: number, pChunkWritePtr: P<T, "void"> | undefined, pReadBufferBase: P<T, "void"> | undefined, pStream: P<T, "IDirectSoundBuffer"> | undefined, pUserCtx2: number, pParentStream: P<T, "D2StormAudioStreamRec"> | undefined, nChunkSize: number, nTimeoutMs: number, bUrgent: number, hCompletionEvent: P<T, "HANDLE"> | undefined, bQueueImmediately: number, bIsLastChunk: number, pCompletion: P<T, "D2StormAsyncCompletionStrc"> | undefined) => P<T, "D2StormAsyncOpStrc"> | undefined>;
     readonly "SFILE_ReadAdditionalAttributes": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pAttributesBuffer: P<T, "D2MPQBlockEntryStrc"> | undefined, nNumEntries: number) => number>;
-    readonly "SFILE_ReadFileChecked": EngineFunction<(this: void, pMPQFile: P<T, "int32_t"> | undefined, pOutputBuf: P<T, "void"> | undefined, nBytesToRead: number, pszFileName: P<T, "char"> | undefined, hFile: P<T, "HANDLE"> | undefined, pdwBytesRead: P<T, "LPDWORD"> | undefined, nFileOffset: number) => number>;
+    readonly "SFILE_ReadFileChecked": EngineFunction<(this: void, nFileOffset: number, pnFilePos: P<T, "int32_t"> | undefined, pOutputBuf: P<T, "void"> | undefined, nBytesToRead: number, pszFileName: P<T, "char"> | undefined, pdwBytesRead: P<T, "LPDWORD"> | undefined, hFile: P<T, "HANDLE"> | undefined) => number>;
     readonly "SFILE_ReleaseAudioStream": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined) => void>;
     readonly "SFILE_ReleaseFileRecord": EngineFunction<(this: void, pFile: P<T, "D2MPQFileStrc"> | undefined) => void>;
     readonly "SFILE_RemoveAsyncRequestFromQueue": EngineFunction<(this: void, pListContext: P<T, "void"> | undefined, pNode: P<T, "StormEventRecStrc"> | undefined) => P<T, "StormEventRecStrc"> | undefined>;
@@ -15866,7 +15866,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFileDestroy": EngineFunction<(this: void) => number>;
     readonly "SFileEnableDirectAccess": EngineFunction<(this: void, D2Ini_bUseDirect: number) => number>;
     readonly "SFileEnableSeekOptimization": EngineFunction<(this: void, bEnable: number) => void>;
-    readonly "SFileFileExistsEx": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, bSearchFlags: number) => number>;
+    readonly "SFileFileExistsEx": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, dwSearchFlags: number) => number>;
     readonly "SFileGetArchiveInfo": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pnArchiveType: P<T, "int"> | undefined, pnIsPriority: P<T, "uint32_t"> | undefined) => number>;
     readonly "SFileGetArchiveName": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szOutBuffer: P<T, "char"> | undefined, nBufferSize: number) => number>;
     readonly "SFileGetBasePath": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nMaxLength: number) => number>;
@@ -15878,7 +15878,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFileLoadFileEx2": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pFileHandle: P<T, "char"> | undefined, ppOutBuffer: P<T, "void"> | undefined, pdwOutSize: P<T, "DWORD"> | undefined, nExtraPadBytes: number, nSearchScope: number, nReadCtx: P<T, "LPOVERLAPPED"> | undefined, nReadFlags: number) => number>;
     readonly "SFileOpenArchive": EngineFunction<(this: void, szArchiveName: P<T, "char"> | undefined, pUserData: P<T, "int"> | undefined, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFileOpenFile": EngineFunction<(this: void, szFilename: P<T, "char"> | undefined, ppFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
-    readonly "SFileOpenFileAsArchive": EngineFunction<(this: void, nParentArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, pUserData: P<T, "int"> | undefined, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
+    readonly "SFileOpenFileAsArchive": EngineFunction<(this: void, pParentArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, pUserData: P<T, "int"> | undefined, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFileOpenFileEx": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, dwFlags: number, phFile: P<T, "void"> | undefined) => number>;
     readonly "SFileReadFile": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pOutputBuffer: P<T, "void"> | undefined, nBytesToRead: number, pnSize: P<T, "uint32_t"> | undefined, pAsyncReadCtx: P<T, "LPOVERLAPPED"> | undefined) => number>;
     readonly "SFileReadFileEx": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pOutputBuffer: P<T, "void"> | undefined, nBytesToRead: number, pnSize: P<T, "uint32_t"> | undefined, pAsyncReadCtx: P<T, "LPOVERLAPPED"> | undefined, pCompletion: P<T, "D2StormAsyncCompletionStrc"> | undefined) => void>;
