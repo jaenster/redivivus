@@ -188,7 +188,7 @@ short __fastcall Unreferenced_006435d0(int nIndex) {
 
 // Gets or allocates a stat list associated with a given state on a unit. If arg1 is nonzero and no stat list exists for the state, allocates one and attaches it. If arg1 is zero, frees the existing stat list for that state.
 // 1.14d mac: 0018666b
-static D2StatListExStrc * __stdcall SKILLS_GetOrAllocStateStatList(int32_t bAlloc, D2UnitStrc * pUnit, eD2States eState) {
+static inline D2StatListExStrc * __stdcall SKILLS_GetOrAllocStateStatList(int32_t bAlloc, D2UnitStrc * pUnit, eD2States eState) {
     D2StatListExStrc* pStateStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (bAlloc) {
       if (!pStateStatList) {
@@ -2800,80 +2800,49 @@ uint32_t __stdcall SKILLS_EvalDescCalcBytecode(D2UnitStrc * pUnit, uint32_t nCal
 // Recalculates and applies passive-skill stat bonuses for the given skill on pUnit. If the passive state is not yet set, allocates or retrieves the state stat list and writes all passivestat/passivecalc entries at the current skill level; if the level hasn't changed, returns early. If a conflicting passive aura state exists, removes and frees it instead.
 // 1.14d mac: 00186434
 void __stdcall SKILLS_UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSkill) {
-    int32_t nSkillLvl;
-    D2StatListExStrc* pPassiveStatList;
-    int32_t nStoredLevel;
-    int32_t nCalcValue;
-    uint32_t nPassiveItype;
-    short int* pPassiveStat;
-    int32_t nStatIdx;
-    short int nStatId;
-    int* pUnit2;
-    D2UnitStrc* pCaster = pUnit;
-    D2SkillsTxt* pPassiveCalcPtr = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pPassiveCalcPtr && pPassiveCalcPtr->passivestate > 0)) {
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return;
     }
 
-    eD2States eState = (eD2States)pPassiveCalcPtr->passivestate;
-    if ((int)eState >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    short nPassiveState = pSkillsTxt->passivestate;
+    if (nPassiveState <= 0 || nPassiveState >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return;
     }
 
     D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
-    if (pSkill) {
-      BOOL nCurrentLevel;
-      if (pPassiveCalcPtr->aurastate <= 0 || (nCurrentLevel = DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pPassiveCalcPtr->aurastate) , !nCurrentLevel)) {
-        nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-        pPassiveStatList = SKILLS_GetOrAllocStateStatList(nSkillLvl, pUnit, (int)pPassiveCalcPtr->passivestate);
-        if (!pPassiveStatList) {
-          return;
-        }
-
-        nStoredLevel = Stats::StatsEx::STATLIST_GetBaseStatValue(pPassiveStatList, UNITSTAT_modifierlist_level, 0);
-        if (nStoredLevel == nSkillLvl) {
-          return;
-        }
-
-        pPassiveStat = pPassiveCalcPtr->passivestat;
-        pUnit2 = pPassiveCalcPtr->passivecalc;
-        nStatIdx = 0;
-        do {
-          if (*pPassiveStat < 0 || (int)*pPassiveStat >= ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            break;
-          }
-
-          nCalcValue = D2GetSkillCalc(pCaster, ((D2UnitStrc*)pUnit2)->eUnitType, eSkill, nSkillLvl);
-          nPassiveItype = (uint32_t)(uint16_t)pPassiveCalcPtr->passiveitype;
-          if (pPassiveCalcPtr->passiveitype <= 0) {
-            nPassiveItype = 0;
-            nStatId = *pPassiveStat;
-          } else {
-            nStatId = *pPassiveStat;
-          }
-
-          Stats::StatsEx::D2AddStatToStatsListEx(pPassiveStatList, (int)nStatId, nCalcValue, nPassiveItype);
-          pUnit2 = &((D2UnitStrc*)pUnit2)->nClassId;
-          nStatIdx++;
-          pPassiveStat++;
-        } while (nStatIdx < 5);
-
-        Stats::StatsEx::D2AddStatToStatsListEx(pPassiveStatList, UNITSTAT_modifierlist_skill, eSkill, 0);
-        Stats::StatsEx::D2AddStatToStatsListEx(pPassiveStatList, UNITSTAT_modifierlist_level, nSkillLvl, 0);
-        DATATBLS::ItemStats::D2StatesTogglegfx(pCaster, (int)pPassiveCalcPtr->passivestate, 1);
-        return;
-      }
-
-      eState = (eD2States)pPassiveCalcPtr->passivestate;
-    }
-
-    D2StatListExStrc* pStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
-    if (!pStatList) {
+    if (!pSkill) {
+      SKILLS_GetOrAllocStateStatList(0, pUnit, (eD2States)nPassiveState);
       return;
     }
 
-    Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
-    Stats::StatsEx::FreeStatList(&pStatList->sStatList);
+    if (pSkillsTxt->aurastate > 0 && DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillsTxt->aurastate)) {
+      SKILLS_GetOrAllocStateStatList(0, pUnit, (eD2States)pSkillsTxt->passivestate);
+      return;
+    }
+
+    int32_t nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+    D2StatListExStrc* pStatList = SKILLS_GetOrAllocStateStatList(nSkillLvl, pUnit, pSkillsTxt->passivestate);
+    if (!pStatList || Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0) == nSkillLvl) {
+      return;
+    }
+
+    for (int i = 0; i < 5; ++i) {
+      if (pSkillsTxt->passivestat[i] < 0 || pSkillsTxt->passivestat[i] >= ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        break;
+      }
+
+      int32_t nValue = D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLvl);
+      if (pSkillsTxt->passiveitype <= 0) {
+        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, (eD2UnitStat)pSkillsTxt->passivestat[i], nValue, 0);
+      } else {
+        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, (eD2UnitStat)pSkillsTxt->passivestat[i], nValue, pSkillsTxt->passiveitype);
+      }
+    }
+
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_skill, eSkill, 0);
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pSkillsTxt->passivestate, 1);
 }
 
 // 1.14d mac: 00186712
