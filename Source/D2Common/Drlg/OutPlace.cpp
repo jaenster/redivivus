@@ -1283,8 +1283,14 @@ namespace D2Common::Drlg {
 
 static unsigned int gdwDrlgLevelPlacementFlags; D2_STATIC_GUARD_BSS(gdwDrlgLevelPlacementFlags, "D2Common::Drlg::gdwDrlgLevelPlacementFlags");
 
-// DRLGOUTPLACE_CalcEdgeBorderCoords as the game expands it at its call sites.
-static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsInline(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+// Computes output coordinates for edge border placement (normal orientation).
+// pLevelCoords = source rect {x, y, w, h}, nVariant = sub-variant (0-3),
+// nDirection = direction (0=South, 1=West, 2=North, 3=East),
+// pOutCoords = output rect {x, y, w, h} (its size is read, its position written).
+// Adjusts position by +/-16 or +/-8 based on sub-variant.
+// UNREFERENCED - likely dead code or cut from final build.
+// 1.14d mac: 0015b242
+static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
@@ -1327,8 +1333,13 @@ static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsInline(D2DrlgCoordsStrc * pO
     }
 }
 
-// DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped as the game expands it at its call sites.
-static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsFlippedInline(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+// Computes output coordinates for edge border placement (flipped/mirrored orientation).
+// Same signature as CalcEdgeBorderCoords but with mirrored X/Y logic per direction.
+// pLevelCoords = source rect, nVariant = sub-variant (0-3),
+// nDirection = direction (0-3), pOutCoords = output rect.
+// UNREFERENCED - likely dead code or cut from final build.
+// 1.14d mac: 0015b300
+static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x;
@@ -1368,145 +1379,6 @@ static inline void DRLGOUTPLACE_CalcEdgeBorderCoordsFlippedInline(D2DrlgCoordsSt
             break;
         }
         break;
-    }
-}
-
-// Computes output coordinates for edge border placement (normal orientation).
-// pLevelCoords = source rect {x, y, w, h}, nVariant = sub-variant (0-3),
-// nDirection = direction (0=South, 1=West, 2=North, 3=East),
-// pOutCoords = output rect {x, y, w, h} (its size is read, its position written).
-// Adjusts position by +/-16 or +/-8 based on sub-variant.
-// UNREFERENCED - likely dead code or cut from final build.
-// 1.14d mac: 0015b242
-static void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
-    int nAdjustedPos;
-    bool bOffsetVariant;
-    switch (nDirection) {
-      case 0:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldSize.y + pLevelCoords->WorldPosition.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += -0x10;
-        return;
-      }
-
-      break;
-      case 1:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y;
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 0x10;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 2) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 8;
-      }
-
-      break;
-      case 2:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += 0x10;
-        return;
-      }
-
-      break;
-      case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y + (pLevelCoords->WorldSize.y - pOutCoords->WorldSize.y);
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 0x10;
-        return;
-      }
-      if (nVariant == 2) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 8;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 3) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 8;
-      }
-    }
-}
-
-// Computes output coordinates for edge border placement (flipped/mirrored orientation).
-// Same signature as CalcEdgeBorderCoords but with mirrored X/Y logic per direction.
-// pLevelCoords = source rect, nVariant = sub-variant (0-3),
-// nDirection = direction (0-3), pOutCoords = output rect.
-// UNREFERENCED - likely dead code or cut from final build.
-// 1.14d mac: 0015b300
-static void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
-    int nAdjustedPos;
-    bool bOffsetVariant;
-    switch (nDirection) {
-      case 0:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldSize.y + pLevelCoords->WorldPosition.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += 0x10;
-        return;
-      }
-
-      break;
-      case 1:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x - pOutCoords->WorldSize.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y + (pLevelCoords->WorldSize.y - pOutCoords->WorldSize.y);
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 0x10;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 2) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 8;
-      }
-
-      break;
-      case 2:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
-      pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y - pOutCoords->WorldSize.y;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.x += -0x10;
-        return;
-      }
-
-      break;
-      case 3:
-        pOutCoords->WorldPosition.x = pLevelCoords->WorldSize.x + pLevelCoords->WorldPosition.x;
-      nAdjustedPos = pLevelCoords->WorldPosition.y;
-      pOutCoords->WorldPosition.y = nAdjustedPos;
-      if (nVariant == 1) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 0x10;
-        return;
-      }
-      if (nVariant == 2) {
-        pOutCoords->WorldPosition.y = nAdjustedPos + 8;
-        return;
-      }
-
-      bOffsetVariant = false;
-      if (nVariant == 3) {
-        bOffsetVariant = true;
-      }
-      if (bOffsetVariant) {
-        pOutCoords->WorldPosition.y = nAdjustedPos - 8;
-      }
     }
 }
 
@@ -1684,7 +1556,7 @@ BOOL __fastcall fpLDE2(D2DrlgLevelPlacementStrc * pLevelUnknown) {
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nNextDir;
     }
 
-    DRLGOUTPLACE_CalcEdgeBorderCoordsInline(&pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode], &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev], 1, pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode]);
+    DRLGOUTPLACE_CalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode], &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev], 1, pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode]);
     return 1;
 }
 
@@ -1812,9 +1684,9 @@ BOOL __fastcall fpLDE3(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     int nCurrentNode = pLevelUnknown->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoords = &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[nCurrentNode].nNodeLevelEntryIdPrev];
     if (pLevelUnknown->aStepCounter[nCurrentNode] == 1) {
-      DRLGOUTPLACE_CalcEdgeBorderCoordsInline(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
+      DRLGOUTPLACE_CalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
     } else {
-      DRLGOUTPLACE_CalcEdgeBorderCoordsFlippedInline(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
+      DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
     }
 
     return 1;

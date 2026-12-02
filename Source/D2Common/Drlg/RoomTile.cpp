@@ -280,10 +280,8 @@ static D2_INLINE void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc
     pTileData->nFlags |= 0x800;
 }
 
-// DRLGROOMTILE_WorldToTileScreenPos as its callers expanded it: DRLGROOMTILE_FillTileData 0066dde0,
-// DRLGROOMTILE_CreateShadowTileData 0066df40. Its output is the tile's screen and room-relative position.
-// The out-of-line copy below keeps its own body: forwarding to this one changes its frame.
-static inline void DRLGROOMTILE_WorldToTileScreenPosInline(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
+// Converts world tile coordinates to screen position and room-relative offsets. Output: the tile's screen position (screenY+40) and its position relative to the room origin. Calls CoordsMiniMapToScreen for isometric transform.
+static D2_INLINE void __stdcall DRLGROOMTILE_WorldToTileScreenPos(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
     pTileData->nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
     pTileData->nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
     nWorldY++;
@@ -291,17 +289,6 @@ static inline void DRLGROOMTILE_WorldToTileScreenPosInline(D2DrlgTileDataStrc * 
     nWorldY += 0x28;
     pTileData->nScreenX = nWorldX;
     pTileData->nScreenY = nWorldY;
-}
-
-// Converts world tile coordinates to screen position and room-relative offsets. Output: [0]=screenX, [1]=screenY+40, [2]=relativeX (world-roomOrigin), [3]=relativeY. Calls CoordsMiniMapToScreen for isometric transform.
-static void __stdcall DRLGROOMTILE_WorldToTileScreenPos(int * pOutCoords, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
-    pOutCoords[2] = nWorldX - pRoomEx->sCoords.WorldPosition.x;
-    pOutCoords[3] = nWorldY - pRoomEx->sCoords.WorldPosition.y;
-    nWorldY++;
-    Transform::CoordsMiniMapToScreen(&nWorldX, &nWorldY);
-    nWorldY += 0x28;
-    pOutCoords[0] = nWorldX;
-    pOutCoords[1] = nWorldY;
 }
 
 // Allocates the next wall tile slot in pRoomEx's tile grid, links it into the *ppTileHead list, converts minimap coords to screen coords, sets colour/type/flags, then recursively creates a shadow tile (type 4) when nTileType==3 and propagates nGridFlags bits into that shadow tile's flags.
@@ -318,7 +305,7 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateWallTileData(D2RoomExStrc * p
 
     pTileGrid->nWalls++;
 
-    DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
+    DRLGROOMTILE_WorldToTileScreenPos(pTileData, pRoomEx, nPosX, nPosY);
     pTileData->pTileLibraryEntry = pTileLibEntry;
     pTileData->nTileType = nTileType;
     pTileData->nFlags = 0;
@@ -349,7 +336,7 @@ void __fastcall DRLGROOMTILE_FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileData
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
     if (pRoomEx) {
-      DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
+      DRLGROOMTILE_WorldToTileScreenPos(pTileData, pRoomEx, nPosX, nPosY);
     }
 
     DRLGROOMTILE_SetWallTileFlags(pTileData, 0, pRoomEx, nPosX, nGridFlags, nPosY);
@@ -385,7 +372,7 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateShadowTileData(D2RoomExStrc *
     }
 
     pTileGrid->nShadows++;
-    DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
+    DRLGROOMTILE_WorldToTileScreenPos(pTileData, pRoomEx, nPosX, nPosY);
     pTileData->nAlphaStart = 0xff;
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
@@ -1466,7 +1453,7 @@ void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * 
 
 namespace D2Common::Drlg::RoomTile {
 
-static void * keep_0066dc10 = (0 ? (DRLGROOMTILE_WorldToTileScreenPos(*(int * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0066dc10 = (0 ? (DRLGROOMTILE_WorldToTileScreenPos(*(D2DrlgTileDataStrc * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0066f180 = (0 ? (DRLGROOMTILE_ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::RoomTile

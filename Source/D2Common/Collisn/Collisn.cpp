@@ -250,23 +250,7 @@ void __fastcall FreeRoomCollisionGrid(D2PoolManagerStrc * pMemory, D2RoomStrc * 
 }
 
 // 1.14d mac: 001360df
-// COLLISN_CheckCellMask_RegArgs as COLLISION_FindFreeCoordSpiral (0064e840) expands it. The
-// out-of-line copy keeps its own body: routing it through this twin changes its code.
-static inline eCollisionFlags COLLISN_CheckCellMaskInline(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    if (!pBetterRoom) {
-      return COLLISION_INVALID;
-    }
-
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
-    if (pCollisionMap && pCollisionMap->pMapStart) {
-      return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & (eCollisionFlags)eCollisionFlag;
-    }
-
-    return COLLISION_INVALID;
-}
-
-static eCollisionFlags __stdcall COLLISN_CheckCellMask_RegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static D2_INLINE eCollisionFlags __stdcall COLLISN_CheckCellMask_RegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
     if (!pBetterRoom) {
       return COLLISION_INVALID;
@@ -831,22 +815,7 @@ static int32_t __stdcall CheckCollision_BlockPlayer_BoundingBox1(D2RoomStrc * pR
 }
 
 // 1.14d mac: 00136388
-// CheckCollision_Vector as COLLISION_FindFreeCoordSpiral (0064e840) expands it, the cell test
-// expanded too. The export keeps calling the out-of-line cell test, as the original's does.
-static inline eCollisionFlags CheckCollision_VectorInline(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
-    if ((int)nVectorX <= 1 && (int)nVectorY <= 1) {
-      return COLLISN_CheckCellMaskInline(pRoom, nX, nY, eCollisionFlag);
-    }
-
-    D2BoundingBoxStrc bboxFromVector;
-    bboxFromVector.nLeft = nX - (nVectorX >> 1);
-    bboxFromVector.nRight = bboxFromVector.nLeft - 1 + nVectorX;
-    bboxFromVector.nBottom = nY - (nVectorY >> 1);
-    bboxFromVector.nTop = bboxFromVector.nBottom - 1 + nVectorY;
-    return CheckCollision_BoundingBox(pRoom, &bboxFromVector, eCollisionFlag);
-}
-
-eCollisionFlags __stdcall CheckCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
+D2_INLINE eCollisionFlags __stdcall CheckCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
     eCollisionFlags eBBoxCollisionResult;
     D2BoundingBoxStrc bboxFromVector;
     if ((int)nVectorX <= 1 && (int)nVectorY <= 1) {
@@ -1532,7 +1501,7 @@ void __fastcall COLLISION_FindFreeCoordSpiral(D2RoomStrc * pRoom, POINT * pPoint
               pTestRoom = DRLGROOM_FindBetterNearbyRoom(pRowRoom, pPoint->x, pPoint->y);
             }
 
-            if (pTestRoom && !CheckCollision_VectorInline(pTestRoom, pPoint->x, pPoint->y, nUnitSize + 2, nUnitSize + 2, eCollisionFlag)) {
+            if (pTestRoom && !CheckCollision_Vector(pTestRoom, pPoint->x, pPoint->y, nUnitSize + 2, nUnitSize + 2, eCollisionFlag)) {
               *ppRoom = pTestRoom;
               return;
             }

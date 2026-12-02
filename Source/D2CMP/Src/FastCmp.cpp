@@ -169,7 +169,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
 }
 
 // EAX is loaded from pbRLEData at entry and advanced through the whole RLE-skip loop; RET leaves the advanced pointer in EAX, matching the caller's own extraout variable name pbRLEData.
-uint8_t * __fastcall FASTCMP_SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip) {
+D2_INLINE uint8_t * __fastcall FASTCMP_SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip) {
     uint8_t bRLEToken;
     for (; nRowsToSkip; nRowsToSkip--) {
       while (true) {
@@ -1305,24 +1305,6 @@ void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
     }
 }
 
-// FASTCMP_SkipRLERows as the original expanded it inside FASTCMP_DecompressRLEWithAlpha.
-static inline uint8_t* FASTCMP_SkipRLERowsInline(uint8_t* pbRLEData, int32_t nRowsToSkip) {
-    if (!nRowsToSkip) {
-        return pbRLEData;
-    }
-    while (true) {
-        char nToken = (char)*pbRLEData++;
-        if (nToken < 0) {
-            if (!(nToken & 0x7f) && !--nRowsToSkip) {
-                break;
-            }
-        } else {
-            pbRLEData += nToken;
-        }
-    }
-    return pbRLEData;
-}
-
 void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
     int32_t nStartX = nDrawX;
     if (nDstPitch < (uint32_t)pFrameBlock->nWidth) {
@@ -1330,7 +1312,7 @@ void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pD
         exit(-1);
     }
 
-    char* pbSrc = (char*)FASTCMP_SkipRLERowsInline((uint8_t*)pFrameBlock->data, nSkipRows * 2);
+    char* pbSrc = (char*)FASTCMP_SkipRLERows((uint8_t*)pFrameBlock->data, nSkipRows * 2);
     int nStep = -(int)nDstPitch;
     uint8_t* pNextRow = pDst + nStep;
     while (true) {

@@ -275,7 +275,7 @@ static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t n
     pfDirection[1] = (float)(nY - ptPlayer.y) * 2.0f;
 }
 
-float __thiscall SOUND_CalculateUnitDistance(int32_t pThis, D2UnitStrc * pUnit) {
+D2_INLINE float __thiscall SOUND_CalculateUnitDistance(int32_t pThis, D2UnitStrc * pUnit) {
     D2SoundEnvironTxt* pSoundEnvTxt;
     bool bIndoors;
     D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pThis);
@@ -722,30 +722,6 @@ static inline BOOL SOUND_IsFadingToSilence(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive && !pChannel->nFadeDir;
 }
 
-// SOUND_CalculateUnitDistance as the channel update inlined it.
-static inline float SOUND_CalculateUnitDistanceInline(int32_t nSoundId, D2UnitStrc * pUnit) {
-    D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(nSoundId);
-    if (pSoundsTxt) {
-      if (pSoundsTxt->Falloff == 4) {
-        return 0.0f;
-      }
-      if (pSoundsTxt->nGroupStartIndex == 0xca) {
-        D2SoundEnvironTxt* pSoundEnvTxt = SoundHdr::GetSoundEnvironLine(SoundHdr::GetSoundEnv());
-        if (pSoundEnvTxt && (char)pSoundEnvTxt->Indoors) {
-          return 0.5f;
-        }
-
-        return 0.0f;
-      }
-    }
-
-    if (D2Common::Units::TestCollisionWithUnit(UNIT::Player::GetPlayerUnit_UI(), pUnit, 2)) {
-      return 0.5f;
-    }
-
-    return 0.0f;
-}
-
 static inline float SOUND_MinFloat(float fA, float fB) {
     return fA < fB ? fA : fB;
 }
@@ -854,7 +830,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
             fClosestDist = fDist;
           }
 
-          fOcclusionSum += SOUND_CalculateUnitDistanceInline(pChannel->nSoundId, pUnit);
+          fOcclusionSum += SOUND_CalculateUnitDistance(pChannel->nSoundId, pUnit);
           ++nUnitCount;
         }
 

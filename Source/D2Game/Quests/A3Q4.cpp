@@ -321,20 +321,16 @@ void __fastcall Q21_PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, D2UnitStr
                          sync member to leader's step */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, pQuestData->pQuestSpecificData.pA3Q4->nGoldenBirdState);
 }
 
-// Q21_PartySetGoldenBirdState as Q21_Callback11_ScrollMessage expands it at the Meshif (msg 0x20f) site.
-static inline void Q21_PartySetGoldenBirdStateInline(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
-    const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pPlayer);
-    if (nPartyId != 0xffff) {
-      UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q21_PlayerSetGoldenBirdQuestState, nullptr);
-    }
-}
-
 // Q21_PartySetGoldenBirdState (custom regs) -- broadcast the player's current Golden Bird sub-state to
 // every party member. Gets the player's party id (SUnit::GetPartyId); if in a party, runs
 // Q21_PlayerSetGoldenBirdQuestState over all members (ExecuteFunctionForEveryPartyMember). No-op solo.
 // 1.14d mac: 00234a13
-int __thiscall Q21_PartySetGoldenBirdState(D2UnitStrc * pThis, ::SGAMEDATA * pGame) {
-    Q21_PartySetGoldenBirdStateInline(pGame, pThis);
+D2_INLINE int __thiscall Q21_PartySetGoldenBirdState(D2UnitStrc * pThis, ::SGAMEDATA * pGame) {
+    const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pThis);
+    if (nPartyId != 0xffff) {
+      UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q21_PlayerSetGoldenBirdQuestState, nullptr);
+    }
+
     return 0;
 }
 
@@ -375,7 +371,7 @@ void __fastcall Q21_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
         QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         pA3Q4Data->nGoldenBirdState = 2;
-        Q21_PartySetGoldenBirdStateInline(pQuestArgs->pGame, pQuestArgs->pPlayer);
+        Q21_PartySetGoldenBirdState(pQuestArgs->pPlayer, pQuestArgs->pGame);
         return;
       } else if (nMsgId == 0x213) {
         /* SetQuestState Step0x04(4) -- Meshif (msg 0x213): player showed the Golden

@@ -1127,20 +1127,8 @@ BOOL __stdcall INVENTORY_GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitSt
     return 0;
 }
 
-// INVENTORY_GetItemByGridOffset as the game inlines it at its call sites.
-static inline D2UnitStrc * INVENTORY_GetItemByGridOffsetInline(D2InventoryStrc * pInventory, int32_t nGridOffset) {
-    if (pInventory && pInventory->nSignatureMagic == 0x1020304 && (uint32_t)nGridOffset <= 12) {
-      D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
-      if (pGridInfo) {
-        return pGridInfo->pGridCells[nGridOffset];
-      }
-    }
-
-    return nullptr;
-}
-
 // 1.14d mac: 00168455
-D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
+D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
     D2InventoryGridStrc* pInventoryGrid;
     if (!pInventory) {
       return nullptr;
@@ -1256,7 +1244,7 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    D2UnitStrc* pItem = INVENTORY_GetItemByGridOffsetInline(pInventory, BODYLOC_L_ARM);
+    D2UnitStrc* pItem = INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
     D2UnitStrc* pLeftItem;
     if (pItem) {
       pLeftItem = pItem;
@@ -1267,7 +1255,7 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       pLeftItem = nullptr;
     }
 
-    D2UnitStrc* pRightItem = INVENTORY_GetItemByGridOffsetInline(pInventory, BODYLOC_R_ARM);
+    D2UnitStrc* pRightItem = INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
     if (!pRightItem || !ITEMS::Items::ITEMS_IsA(pRightItem, ITEMTYPE_Weapon)) {
       pRightItem = nullptr;
     }
