@@ -682,12 +682,12 @@ static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2U
       }
 
       short sTypeId = psSkillFields[0xc];
-      if ((sTypeId == 0x2d || sTypeId == 0x2e || sTypeId == 0x43) && psSkillFields[0xf] <= 0) {
+      if ((sTypeId == ITEMTYPE_Weapon || sTypeId == ITEMTYPE_MeleeWeapon || sTypeId == ITEMTYPE_HandtoHand) && psSkillFields[0xf] <= 0) {
         if (!ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
           return 1;
         }
       }
-      if (psSkillFields[0xc] == 0x43 && psSkillFields[0xf] <= 0) {
+      if (psSkillFields[0xc] == ITEMTYPE_HandtoHand && psSkillFields[0xf] <= 0) {
         if (!ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
           return 1;
         }
