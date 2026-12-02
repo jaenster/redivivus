@@ -1195,16 +1195,14 @@ void __stdcall PANEL_DrawPanelLayout() {
 
       D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszHpText, wszHpFormatted);
-      int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2;
-      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
+      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 
     if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nMana = PANEL_GetSmoothedStatValue(UNITSTAT_mana) >> 8;
       D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszMpText, wszMpFormatted);
-      int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2;
-      D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
+      D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2 - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 }
 

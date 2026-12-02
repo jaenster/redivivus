@@ -13,7 +13,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
-#include "Source/D2Game/Quests/A5Q5.inline.h"
 #include "Source/D2Game/Quests/A2Q6.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -483,7 +482,7 @@ void __fastcall Q35_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    if (Q35_IsAncientStatue(nNpcId) && !pA5Q5Data->bAncientsActive) {
+    if (nNpcId >= MonsterUnitAncientStatue1 && nNpcId <= MonsterUnitAncientStatue3 && !pA5Q5Data->bAncientsActive) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 4);
     }
 

@@ -480,7 +480,6 @@
 #include "Source/D2Game/Quests/A5Q3.h"
 #include "Source/D2Game/Quests/A5Q4.h"
 #include "Source/D2Game/Quests/A5Q5.h"
-#include "Source/D2Game/Quests/A5Q5.inline.h"
 #include "Source/D2Game/Quests/A5Q6.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
