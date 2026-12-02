@@ -304,7 +304,7 @@ BOOL __fastcall OBJECT_CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) 
           SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, (uint32_t)pTxtLine->Selectable[pUnit->eAnimMode.ePlayerMode]);
         }
 
-        OBJECT_SetLightRGB(pUnit, (uint16_t)(uint8_t)pTxtLine->Lit[pUnit->eAnimMode.ePlayerMode], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
+        OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[pUnit->eAnimMode.ePlayerMode], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
         return 1;
       }
 
@@ -321,7 +321,7 @@ BOOL __fastcall OBJECT_CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) 
     }
 
     D2Common::Units::InitAnimMode(pUnit);
-    OBJECT_SetLightRGB(pUnit, (uint16_t)(uint8_t)pTxtLine->Lit[pUnit->eAnimMode.ePlayerMode], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
+    OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[pUnit->eAnimMode.ePlayerMode], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
     if (pTxtLine->Selectable[pUnit->eAnimMode.ePlayerMode]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       return 1;
@@ -409,7 +409,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       return;
     }
 
-    OBJECT_SetLightRGB(pUnit, (uint16_t)(uint8_t)pTxtLine->Lit[pUnit->eAnimMode.ePlayerMode], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
+    OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[pUnit->eAnimMode.ePlayerMode], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
 }
 
 // Adds a hardcoded visual overlay to specific object class IDs if the txt Overlay flag is set. Class 0x95 (Horadric Cube) in Neutral mode and 0x98 get OVERLAY_horadric_light; classes 0x162-0x164, 0x18D, 0x195-0x197, and 0x1C7 in Death mode get OVERLAY_multigleam. No-ops for all other classes or modes.
@@ -579,7 +579,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
         }
 
         SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, (uint32_t)pTxtLine->Selectable[pUnit->eAnimMode.ePlayerMode]);
-        OBJECT_SetLightRGB(pUnit, (uint16_t)(uint8_t)pTxtLine->Lit[2], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
+        OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[2], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
         if (pTxtLine->HasCollision[pUnit->eAnimMode.ePlayerMode]) {
           return;
         }
@@ -708,7 +708,7 @@ static void OBJECT_UpdateModeAndProperties(D2UnitStrc * pUnit, D2ServerMessageHa
         pUnit->eUnitFlags |= UNITFLAG_PREDRAW;
       }
 
-      OBJECT_SetLightRGB(pUnit, (uint16_t)(uint8_t)pDVar1->Lit[pMessage->nItemId], pDVar1->Red, pDVar1->Green, pDVar1->Blue);
+      OBJECT_SetLightRGB(pUnit, pDVar1->Lit[pMessage->nItemId], pDVar1->Red, pDVar1->Green, pDVar1->Blue);
     }
 
     UnitSnd::UpdateUnitSfxOnModeChange(pUnit);
