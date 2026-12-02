@@ -374,14 +374,8 @@ void __thiscall SSYSTEM_ListUnlink(StormLinkedListStrc * pThis, StormLinkStrc * 
     pNode->pNext = 0;
 }
 
-// TSLink's constructor: a new link belongs to no list.
-static inline void StormLink_Construct(StormLinkStrc* pLink) {
-    pLink->pPrevLink = 0;
-    pLink->pNext = 0;
-}
-
 StormLinkedListStrc * __fastcall Unreferenced_0041c6e0(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;
@@ -397,7 +391,7 @@ intptr_t __thiscall SSYSTEM_ListGetData(StormLinkedListStrc * pList, StormLinkSt
 }
 
 StormLinkStrc * __fastcall TSLink_Construct_0041c720(StormLinkStrc * pLink) {
-    StormLink_Construct(pLink);
+    TSLink_Construct(pLink);
     return pLink;
 }
 

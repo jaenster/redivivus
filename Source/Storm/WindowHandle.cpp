@@ -242,14 +242,8 @@ void __thiscall WND_UnlinkListNode(StormLinkedListStrc * pThis, StormLinkStrc * 
     pNode->pNext = 0;
 }
 
-// TSLink's constructor: a new link belongs to no list.
-static inline void StormLink_Construct(StormLinkStrc* pLink) {
-    pLink->pPrevLink = 0;
-    pLink->pNext = 0;
-}
-
 StormLinkedListStrc * __fastcall Unreferenced_004206a0(StormLinkedListStrc * pList) {
-    StormLink_Construct(&pList->head);
+    TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
     pList->head.pNext = ~(uintptr_t)&pList->head;
