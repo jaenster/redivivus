@@ -58,7 +58,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8920, "D2Game.Monsters.Spawn.SPAWN_CanRetrySpawn", ::D2Game::Monsters::Spawn::d2lua_ov_8920, 2, "nn", ""),
     D2LUA_OV(8921, "D2Game.Monsters.Spawn.SPAWN_SpawnMonsterWithCollisionObj", ::D2Game::Monsters::Spawn::d2lua_ov_8921, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
     D2LUA_OV(8922, "D2Game.Monsters.Spawn.SpawnMonster", ::D2Game::Monsters::Spawn::d2lua_ov_8922, 2, "wppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8923, "D2Game.Monsters.Spawn.MONSTER_CanSpawnInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8923, 2, "npp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8923, "D2Game.Monsters.Spawn.MONSTER_CanSpawnInRoom", ::D2Game::Monsters::Spawn::d2lua_ov_8923, 2, "npp", "D2RoomStrc|SGAMEDATA"),
     D2LUA_OV(8924, "D2Game.Monsters.Spawn.CheckIfBaseIsFallenOrScarabAndSet", ::D2Game::Monsters::Spawn::d2lua_ov_8924, 2, "nn", ""),
     D2LUA_OV(8925, "D2Game.Monsters.Spawn.MONSTER_SpawnRoomMonsters", ::D2Game::Monsters::Spawn::d2lua_ov_8925, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
     D2LUA_OV(8926, "D2Game.Monsters.Spawn.MONSTER_InitWanderingMonsterRegion", ::D2Game::Monsters::Spawn::d2lua_ov_8926, 2, "vpppp", "D2MonsterRegionStrc|SGAMEDATA|D2LevelsTxt|D2RoomStrc"),

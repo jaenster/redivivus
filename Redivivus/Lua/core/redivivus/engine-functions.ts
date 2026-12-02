@@ -9878,7 +9878,7 @@ export interface NS_D2Game_Monsters_Spawn<T extends Tier> {
     readonly "CheckIfBaseIsFallenOrScarabAndSet": EngineFunction<(this: void, nMonstatId: number) => number>;
     readonly "CheckWarpSpawnCoords": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, nX: number, nY: number) => number>;
     readonly "GetRoomCorners": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pnRight: P<T, "int"> | undefined, pnLeft: P<T, "int"> | undefined, pnTop: P<T, "int"> | undefined, pnBottom: P<T, "int"> | undefined, pCoordList: P<T, "D2RoomCoordListStrc"> | undefined) => void>;
-    readonly "MONSTER_CanSpawnInRoom": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
+    readonly "MONSTER_CanSpawnInRoom": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "MONSTER_InitWanderingForLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eLevel: number, pRoom: P<T, "D2RoomStrc"> | undefined, pLevelsTxt: P<T, "D2LevelsTxt"> | undefined) => void>;
     readonly "MONSTER_InitWanderingMonsterRegion": EngineFunction<(this: void, pMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pLevelsTxt: P<T, "D2LevelsTxt"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => void>;
     readonly "MONSTER_SetMinionsForBoss": EngineFunction<(this: void, pRoomCoordList: P<T, "D2RoomCoordListStrc"> | undefined, nMinionClassId: number, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
@@ -15637,7 +15637,7 @@ export interface NS_Storm_Source_SErr<T extends Tier> {
     readonly "SERR_GetString": EngineFunction<(this: void, nErrorIndex: number) => P<T, "LPSTR"> | undefined>;
     readonly "SERR_InternalEnterCriticalSection": EngineFunction<(this: void) => void>;
     readonly "SERR_InternalLeaveCriticalSection": EngineFunction<(this: void) => void>;
-    readonly "SERR_UndecorateObjectName": EngineFunction<(this: void, szMangled: P<T, "char"> | undefined, szText: P<T, "char"> | undefined, nMaxLen: number) => number>;
+    readonly "SERR_UndecorateObjectName": EngineFunction<(this: void, szMangled: P<T, "char"> | undefined, nMaxLen: number, szText: P<T, "char"> | undefined) => number>;
     readonly "SErrDestroy": EngineFunction<(this: void) => number>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "SErrDisplayAppFatal": RefusedFunction;
