@@ -447,7 +447,7 @@ static D2InventoryGridInfoStrc * __stdcall ReinitializeInventoryGrid(int32_t nNe
 
 // Links pItem onto the tail of pInventoryStrc's item linked list (pFirstItem/pLastItem chain). Validates that pItem is a unit of type UNIT_ITEM (eUnitType==4) with valid pUnitData and pStatsEx. Sets pUnitDataItem->pInventory to the previous last item and pStatsEx to the inventory pointer.
 // 1.14d mac: 001676b1
-static void INVENTORY_AppendItemToList(D2UnitStrc * pItem, D2InventoryStrc * pInventoryStrc) {
+static void INVENTORY_AppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pItem) {
     if ((pItem ? pItem->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
       return;
     }
@@ -577,7 +577,7 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
     }
 
     INVENTORY_RemoveItemFromInventory(pUnit);
-    INVENTORY_AppendItemToList(pUnit, pInventory);
+    INVENTORY_AppendItemToList(pInventory, pUnit);
     INVENTORY_InsertItemInPageList(pInventory, pUnit, pGridInfo);
     INVENTORY_FillGridRect(pGridInfo, nX, nY, nWidth, nHeight, pUnit);
 
@@ -640,7 +640,7 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUn
     }
 
     INVENTORY_RemoveItemFromInventory(pUnit);
-    INVENTORY_AppendItemToList(pUnit, pInventory);
+    INVENTORY_AppendItemToList(pInventory, pUnit);
     Units::SetXForStaticUnit(pUnit, pInventory->nItemCount);
     Units::SetYForStaticUnit(pUnit, 0);
     pItemNode->eInventoryGrid = INVENTORY_GRID_BODYLOC;
@@ -3999,7 +3999,7 @@ void __stdcall INVENTORY_InitializeItemTypeTable() {
 }
 
 // 1.14d mac: 00169cca
-static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwItemCode, int32_t dwAltGfxCode) {
+static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwItemCode) {
     INVENTORY_InitializeItemTypeTable();
     uint32_t nTableIdx = 1;
     while (true) {
@@ -4054,7 +4054,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
             exit(-1);
           }
 
-          nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwCode, pItemsTxt->dwAlternateGfx);
+          nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
           if ((int)nAltGfxIdx <= 0) {
             pComponentGfx[6] = -1;
             pComponentColors[6] = -1;
@@ -4066,7 +4066,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
         }
       }
     } else if (nAltGfxIdx == 0x20776f62 && bHasComponent == '\x06' && (pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x2074696c, &nLitClassId) , pItemsTxt != 0)) {
-      nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwCode, pItemsTxt->dwAlternateGfx);
+      nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
       if (!nAltGfxIdx) {
         pComponentGfx[5] = -1;
         pComponentColors[5] = -1;
@@ -4102,8 +4102,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
     }
 
     uint8_t byComponent = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem);
-    int t2_c2 = pItemsTxt->dwCode;
-    nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(t2_c2, pItemsTxt->dwAlternateGfx);
+    nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
     if (!nAltGfxIdx) {
       if (byComponent < 0x10) {
         szText1[byComponent] = -1;
@@ -4645,7 +4644,7 @@ void __stdcall NullSub_Unref_006460e0(D2InventoryStrc * pInventory) {
 
 }
 
-static void * keep_0063af20 = (0 ? (INVENTORY_AppendItemToList(*(D2UnitStrc * *)0, *(D2InventoryStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0063af20 = (0 ? (INVENTORY_AppendItemToList(*(D2InventoryStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0063b300 = (0 ? (INVENTORY_CheckItemFitsInGrid(*(D2InventoryGridInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0063db90 = (0 ? (INVENTORY_CalculateSwapActionCode(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 

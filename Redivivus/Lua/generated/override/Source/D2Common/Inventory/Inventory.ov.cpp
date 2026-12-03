@@ -136,7 +136,7 @@ D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.STRUCT_FreeInventory", ::D2Common::
 D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckDoItemBelongToInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5901, "npw");
 D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5902, "wpw");
 D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ReinitializeInventoryGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5903, "pnpp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5904, "vwp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5904, "vpw");
 D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_InsertItemInPageList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5905, "vpwp");
 D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5906, "npwnnnn");
 D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.PutItemInInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5907, "npwn");
@@ -255,7 +255,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5901, "D2Common.INVENTORY.Inventory.INVENTORY_CheckDoItemBelongToInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5901, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
     D2LUA_OV(5902, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5902, 6, "wpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
     D2LUA_OV(5903, "D2Common.INVENTORY.Inventory.ReinitializeInventoryGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5903, 6, "pnpp", "D2InventoryGridInfoStrc|D2InventorySizesStrc|D2InventoryStrc"),
-    D2LUA_OV(5904, "D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5904, 6, "vwp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5904, "D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5904, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
     D2LUA_OV(5905, "D2Common.INVENTORY.Inventory.INVENTORY_InsertItemInPageList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5905, 6, "vpwp", "D2InventoryStrc|D2UnitStrc|D2InventoryGridInfoStrc"),
     D2LUA_OV(5906, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5906, 6, "npwnnnn", "D2InventoryStrc|D2UnitStrc"),
     D2LUA_OV(5907, "D2Common.INVENTORY.Inventory.PutItemInInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5907, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),

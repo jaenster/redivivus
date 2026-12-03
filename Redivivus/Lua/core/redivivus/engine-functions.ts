@@ -6592,7 +6592,7 @@ export interface NS_D2Common_INVENTORY_Inventory<T extends Tier> {
     readonly "GetUpdates": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => P<T, "D2InventoryToBeUpdatedStrc"> | undefined>;
     readonly "GetUpdatesUUid": EngineFunction<(this: void, pInventoryToBeUpdated: P<T, "D2InventoryToBeUpdatedStrc"> | undefined) => number>;
     readonly "INVENTORY_AddCorpse": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nUnitGUID: number, dwFlags: number, eUnitType: number) => void>;
-    readonly "INVENTORY_AppendItemToList": EngineFunction<(this: void, pItem: U<T> | undefined, pInventoryStrc: P<T, "D2InventoryStrc"> | undefined) => void>;
+    readonly "INVENTORY_AppendItemToList": EngineFunction<(this: void, pInventoryStrc: P<T, "D2InventoryStrc"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "INVENTORY_AutoPlaceItemInGrid": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, eInvPage: number, nGridX: number, nPage: number, szFile: P<T, "char"> | undefined, nLine: number) => number>;
     readonly "INVENTORY_CalcGridPlacementScore": EngineFunction<(this: void, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, nX: number, byWidth: number, byHeight: number, nY: number) => number>;
     readonly "INVENTORY_CalculateSwapActionCode": EngineFunction<(this: void, nParam1: number, nParam2: number) => number>;
@@ -6628,7 +6628,7 @@ export interface NS_D2Common_INVENTORY_Inventory<T extends Tier> {
     readonly "INVENTORY_FindPlacementSlot": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pGridInfo: P<T, "D2InventoryGridInfoStrc"> | undefined, pnOutX: P<T, "int"> | undefined, pnOutY: P<T, "int"> | undefined, byWidth: number, byHeight: number) => number>;
     readonly "INVENTORY_FindWornItemByType": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, nItemType: number) => U<T> | undefined>;
     readonly "INVENTORY_FreeNotifications": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => void>;
-    readonly "INVENTORY_GetAlternateGfxIndex": EngineFunction<(this: void, dwItemCode: number, dwAltGfxCode: number) => number>;
+    readonly "INVENTORY_GetAlternateGfxIndex": EngineFunction<(this: void, dwAltGfxCode: number, dwItemCode: number) => number>;
     readonly "INVENTORY_GetCorpse": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => P<T, "D2CorpseStrc"> | undefined>;
     readonly "INVENTORY_GetCorpseCount": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
     readonly "INVENTORY_GetEquipActionForBodySlot": EngineFunction<(this: void, pUnit: U<T> | undefined, nBodyLoc: number, pItem: U<T> | undefined, bSkipRequirementsCheck: number) => number>;
