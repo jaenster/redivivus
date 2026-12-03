@@ -2238,49 +2238,57 @@ void __fastcall SKILLS_CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissileCo
 
 // Server-side: gives a player a temporary weapon item in the free weapon hand for skills that require one. Inspects the player's R_ARM/L_ARM body-loc items; if a hand is empty (or the held item is not a one-handed weapon) it generates a normal-quality item of szItemCode via ITEM_CreateItemInstance at the appropriate ilvl and equips it to that body location (BODYLOC_R_ARM=4 / L_ARM=5) via SERVER_EquipItemToBodyLoc. No-op for non-player units. Halts with Fog error 0xf4c (bad item code) or 0xf55 (item creation failed).
 int32_t __fastcall SKILLS_SpawnWeaponForHand(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwItemCode) {
-    D2ItemGenContextStrc sItemGenCtx;
-    eD2BodyLocDWORD eBodyLoc;
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-      return 0;
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      D2UnitStrc* pRightItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+      D2UnitStrc* pLeftItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+      eD2BodyLocDWORD eBodyLoc;
+      BOOL bEquip = 0;
+      if (!pRightItem && !pLeftItem) {
+        eBodyLoc = BODYLOC_R_ARM;
+        bEquip = 1;
+      } else if (!pRightItem && pLeftItem && !D2Common::ITEMS::Items::IsTwoHanded(pLeftItem) && !D2Common::ITEMS::Items::ITEMS_IsA(pLeftItem, ITEMTYPE_Weapon)) {
+        eBodyLoc = BODYLOC_R_ARM;
+        bEquip = 1;
+      } else if (!pLeftItem && pRightItem && !D2Common::ITEMS::Items::IsTwoHanded(pRightItem) && !D2Common::ITEMS::Items::ITEMS_IsA(pRightItem, ITEMTYPE_Weapon)) {
+        eBodyLoc = BODYLOC_L_ARM;
+        bEquip = 1;
+      }
+
+      if (bEquip) {
+        D2ItemGenContextStrc sItemGenCtx;
+        memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
+        sItemGenCtx.pUnit = pUnit;
+        sItemGenCtx.pGame = pGame;
+        sItemGenCtx.wItemFormat = pGame->wItemFormat;
+        sItemGenCtx.nItemClassid = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(dwItemCode);
+        if (sItemGenCtx.nItemClassid == -1) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf4c);
+          exit(-1);
+        }
+
+        sItemGenCtx.dwMode = 4;
+        sItemGenCtx.nPosX = 0;
+        sItemGenCtx.nPosY = 0;
+        sItemGenCtx.pDrlgRoom = 0;
+        sItemGenCtx.usually_one = 1;
+        sItemGenCtx.eQuality = QUALITY_NORMAL;
+        sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+        D2UnitStrc* pCreatedItem = ITEMS::Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+        if (!pCreatedItem) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf55);
+          exit(-1);
+        }
+
+        {
+          BOOL bEquipped;
+          ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, pCreatedItem->nUnitGUID, (eD2BodyLoc)eBodyLoc, 0, &bEquipped);
+        }
+        return 1;
+      }
     }
 
-    D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2UnitStrc* pRightItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    D2UnitStrc* pLeftItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    if (!pRightItem && (!pLeftItem || !D2Common::ITEMS::Items::IsTwoHanded(pLeftItem) && !D2Common::ITEMS::Items::ITEMS_IsA(pLeftItem, ITEMTYPE_Weapon))) {
-      eBodyLoc = BODYLOC_R_ARM;
-    } else if (!pLeftItem && pRightItem && !D2Common::ITEMS::Items::IsTwoHanded(pRightItem) && !D2Common::ITEMS::Items::ITEMS_IsA(pRightItem, ITEMTYPE_Weapon)) {
-      eBodyLoc = BODYLOC_L_ARM;
-    } else {
-      return 0;
-    }
-
-    memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-    sItemGenCtx.pUnit = pUnit;
-    sItemGenCtx.pGame = pGame;
-    sItemGenCtx.wItemFormat = pGame->wItemFormat;
-    sItemGenCtx.nItemClassid = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(dwItemCode);
-    if (sItemGenCtx.nItemClassid == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf4c);
-      exit(-1);
-    }
-
-    sItemGenCtx.dwMode = 4;
-    sItemGenCtx.nPosX = 0;
-    sItemGenCtx.nPosY = 0;
-    sItemGenCtx.pDrlgRoom = 0;
-    sItemGenCtx.usually_one = 1;
-    sItemGenCtx.eQuality = QUALITY_NORMAL;
-    sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
-    D2UnitStrc* pCreatedItem = ITEMS::Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
-    if (!pCreatedItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf55);
-      exit(-1);
-    }
-
-    BOOL bEquipped;
-    ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, pCreatedItem->nUnitGUID, (eD2BodyLoc)eBodyLoc, 0, &bEquipped);
-    return 1;
+    return 0;
 }
 
 // 1.14d mac: 0026d4f4

@@ -4501,104 +4501,85 @@ eD2ServerIncomingStatus __fastcall SCMD_0x60_WeaponSwap(::SGAMEDATA * pGame, D2U
 
 // Server-side: equips an item onto a hireling/mercenary, swapping out whatever it currently has in the matching body location(s). Expansion-only (returns 3 in classic). pUnit=owning player, pUnit1=item to equip, pUnit2=merc, pGame=game. Resolves the item's BodyLoc1/BodyLoc2; for Iron Wolf mercs (classId 0x167) a shield routes to the secondary slot. If a slot is occupied, validates the new item's equip requirements (ITEM_CheckEquipRequirements): on success it removes the old item to the player's cursor and unequips it; on failure it returns the old item to the merc's inventory and aborts. Then clones the new item onto the merc, equips it via SERVER_EquipItemToBodyLoc, refreshes stats, fires PERIODICSTATS/STATREGEN timer triggers, and schedules a follow-up event. Returns 1 on a completed swap, 0 on no-op/abort, 3 in classic. Side effects: item clone/free, inventory mutation, stat recalc, event scheduling.
 static BOOL __stdcall MERC_SwapEquippedItem(D2UnitStrc * pUnit, D2UnitStrc * pUnit1, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2) {
-    uint32_t bIsShield;
-    BOOL bMeetsEquipReqs;
-    DWORD dwOldItemGUID;
-    D2UnitStrc* pClonedOldItem;
-    uint32_t bEquipOk;
-    D2UnitStrc* pClonedNewItemLocal;
-    D2UnitStrc* pItemAtBodyLoc;
-    D2InventoryStrc* pMercInventory;
-    eD2BodyLoc eBodyLoc1;
-    eD2BodyLoc eBodyLoc2;
-    int32_t nItemAtBodyLoc;
-    int32_t nMercInventory;
     if (!pGame->bExpansion) {
       return 3;
     }
 
-    D2InventoryStrc* pPlayerInv;
-    pPlayerInv = pUnit->pInventory;
+    D2InventoryStrc* pPlayerInv = pUnit->pInventory;
     if (!pPlayerInv) {
       return 0;
     }
+
     if (!pUnit2->pInventory) {
       D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pUnit2);
     }
 
-    D2InventoryStrc* pInventory;
-    pInventory = pUnit2->pInventory;
-    if (pInventory) {
-      D2UnitStrc* pItemSlot2;
-      pMercInventory = pInventory;
-      D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(pUnit1, &eBodyLoc1, &eBodyLoc2);
-      pItemAtBodyLoc = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, (uint32_t)eBodyLoc1);
-      pItemSlot2 = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, (uint32_t)eBodyLoc2);
-      pClonedOldItem = pItemAtBodyLoc;
-      /* Iron wolf, merc */ if (pUnit2->nClassId == 0x167) {
-        bIsShield = D2Common::ITEMS::Items::ITEMS_IsA(pUnit1, ITEMTYPE_Shield);
-        pClonedOldItem = pItemAtBodyLoc;
-        if (bIsShield) {
-          pClonedOldItem = pItemSlot2;
-          eBodyLoc1 = eBodyLoc2;
-        }
-      }
-
-      nItemAtBodyLoc = (int32_t)(uint32_t)eBodyLoc1;
-      if (!pClonedOldItem) {
-        equip_new_item:
-        pClonedNewItemLocal = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pUnit1, pUnit2, 1);
-        D2Common::Units::ChangeAnimMode(pClonedNewItemLocal, 4);
-        nMercInventory = pUnit1->nUnitGUID;
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_PERIODICSTATS, nMercInventory);
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nMercInventory);
-        if (!pClonedNewItemLocal) {
-          dwOldItemGUID = -1;
-        } else {
-          dwOldItemGUID = pClonedNewItemLocal->nUnitGUID;
-        }
-
-        ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit2, dwOldItemGUID, (eD2BodyLoc)nItemAtBodyLoc, 1, (BOOL*)&bEquipOk);
-        ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pUnit1);
-        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, nullptr);
-        if (pClonedOldItem) {
-          pClonedOldItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pClonedOldItem, pUnit, 1);
-          D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, pClonedOldItem);
-          ITEMS::ItemMode::ITEMMODE_PutItemOnCursor(pGame, pUnit, pClonedOldItem);
-        }
-
-        ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
-        ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pUnit2, 0);
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
-        GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
-        return 1;
-      }
-
-      pItemSlot2 = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pMercInventory, pClonedOldItem);
-      if (pClonedOldItem == pItemSlot2) {
-        D2Common::INVENTORY::Inventory::NullSub_2Arg(pMercInventory, nItemAtBodyLoc);
-        ITEMS::ItemMode::ITEMMODE_UnequipItemStats(pGame, pClonedOldItem, pUnit2, 0, 0);
-        ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
-        bMeetsEquipReqs = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit1, pUnit2, 0, nullptr, nullptr, nullptr);
-        if (bMeetsEquipReqs) {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pClonedOldItem, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
-          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pMercInventory, pClonedOldItem);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedOldItem, ITEMFLAG_REMOVED, 1);
-          D2Common::Units::RefreshInventory(pUnit2, 1);
-          goto equip_new_item;
-        }
-
-        D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pMercInventory, pClonedOldItem, nItemAtBodyLoc);
-        D2Common::INVENTORY::Inventory::PutItemInInventory(pMercInventory, pClonedOldItem, 3);
-        D2Common::ITEMS::Items::SetBodyLoc(pClonedOldItem, (eD2BodyLoc)nItemAtBodyLoc);
-        D2Common::Units::ChangeAnimMode(pClonedOldItem, 1);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedOldItem, INVPAGE_None);
-        ITEMS::ItemMode::ITEMMODE_AddStatsList_ForMercSwap(pGame, pClonedOldItem, pUnit2, 0);
-        ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pUnit2, 0);
-      }
+    D2InventoryStrc* pMercInventory = pUnit2->pInventory;
+    if (!pMercInventory) {
+      return 0;
     }
 
-    return 0;
+    eD2BodyLoc eBodyLoc2;
+    eD2BodyLoc eBodyLoc1;
+    D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(pUnit1, &eBodyLoc1, &eBodyLoc2);
+    D2UnitStrc* pItem1 = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pMercInventory, eBodyLoc1);
+    D2UnitStrc* pItem2 = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pMercInventory, eBodyLoc2);
+
+    D2UnitStrc* pOldItem;
+    int nBodyLoc;
+    /* Iron wolf, merc */ if (pUnit2->nClassId == 0x167 && D2Common::ITEMS::Items::ITEMS_IsA(pUnit1, ITEMTYPE_Shield)) {
+      pOldItem = pItem2;
+      nBodyLoc = eBodyLoc2;
+    } else {
+      pOldItem = pItem1;
+      nBodyLoc = eBodyLoc1;
+    }
+
+    if (pOldItem) {
+      if (pOldItem != D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pMercInventory, pOldItem)) {
+        return 0;
+      }
+
+      D2Common::INVENTORY::Inventory::NullSub_2Arg(pMercInventory, nBodyLoc);
+      ITEMS::ItemMode::ITEMMODE_UnequipItemStats(pGame, pOldItem, pUnit2, 0, 0);
+      ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
+      if (!D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit1, pUnit2, 0, nullptr, nullptr, nullptr)) {
+        D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pMercInventory, pOldItem, nBodyLoc);
+        D2Common::INVENTORY::Inventory::PutItemInInventory(pMercInventory, pOldItem, 3);
+        D2Common::ITEMS::Items::SetBodyLoc(pOldItem, (eD2BodyLoc)nBodyLoc);
+        D2Common::Units::ChangeAnimMode(pOldItem, 1);
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pOldItem, INVPAGE_None);
+        ITEMS::ItemMode::ITEMMODE_AddStatsList_ForMercSwap(pGame, pOldItem, pUnit2, 0);
+        ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pUnit2, 0);
+        return 0;
+      }
+
+      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pOldItem, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
+      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pMercInventory, pOldItem);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pOldItem, ITEMFLAG_REMOVED, 1);
+      D2Common::Units::RefreshInventory(pUnit2, 1);
+    }
+
+    D2UnitStrc* pNewItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pUnit1, pUnit2, 1);
+    D2Common::Units::ChangeAnimMode(pNewItem, 4);
+    const int nItemGUID = pUnit1->nUnitGUID;
+    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_PERIODICSTATS, nItemGUID);
+    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nItemGUID);
+    BOOL bBadParams;
+    ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit2, !pNewItem ? -1 : pNewItem->nUnitGUID, (eD2BodyLoc)nBodyLoc, 1, &bBadParams);
+    ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pUnit1);
+    D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, nullptr);
+    if (pOldItem) {
+      D2UnitStrc* pCursorItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pOldItem, pUnit, 1);
+      D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, pCursorItem);
+      ITEMS::ItemMode::ITEMMODE_PutItemOnCursor(pGame, pUnit, pCursorItem);
+    }
+
+    ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
+    ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pUnit2, 0);
+    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
+    GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
+    return 1;
 }
 
 static eD2ServerIncomingStatus __stdcall EquipOrUnequipMercItem(D2UnitStrc * pUnit, int32_t eBodyLoc, D2UnitStrc * pUnit2, ::SGAMEDATA * pGame) {

@@ -33,6 +33,7 @@ namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10698 = &SKILLDRU
 namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10699 = &ITEMEVENT_CycloneArmorAbsorb; }
 namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10700 = &SKILLDRUID_ApplyAccumulatedStateDamage; }
 namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10701 = &Skills_SrvDoFunc_121_Rabies; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10702 = &GetTxtTableParam6; }
 
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_114_SummonRaven", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10673, "npwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_115_SummonPoisonCreeper", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10674, "npwnn");
@@ -63,6 +64,7 @@ D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonHealthBonus", ::D2G
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.ITEMEVENT_CycloneArmorAbsorb", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10699, "npnwwpnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAccumulatedStateDamage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10700, "npwn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_121_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10701, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.GetTxtTableParam6", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10702, "nn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10673, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_114_SummonRaven", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10673, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
@@ -94,6 +96,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10699, "D2Game.SKILLS.SkillDruid.ITEMEVENT_CycloneArmorAbsorb", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10699, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
     D2LUA_OV(10700, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAccumulatedStateDamage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10700, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10701, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_121_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10701, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10702, "D2Game.SKILLS.SkillDruid.GetTxtTableParam6", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10702, 2, "nn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillDruid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

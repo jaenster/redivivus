@@ -4,7 +4,6 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10926 = &GetTxtTableParam6; }
 namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10927 = &SKILLSOR_OnInfernoExpire; }
 namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10928 = &INFERNO_CastInfernoTick; }
 namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10929 = &INFERNO_BeginOrContinueChannel; }
@@ -34,7 +33,6 @@ namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10952 = &Skills_Srv
 namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10953 = &ITEMEVENT_SorAuraManaAbsorb; }
 namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10954 = &Skills_SrvDoFunc_144_Hydra; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.GetTxtTableParam6", ::D2Game::SKILLS::SkillSor::d2lua_ov_10926, "nn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_OnInfernoExpire", ::D2Game::SKILLS::SkillSor::d2lua_ov_10927, "vwp");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.INFERNO_CastInfernoTick", ::D2Game::SKILLS::SkillSor::d2lua_ov_10928, "npwnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.INFERNO_BeginOrContinueChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10929, "npwnnn");
@@ -65,7 +63,6 @@ D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.ITEMEVENT_SorAuraManaAbsorb", ::D2Game::S
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_144_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10954, "npwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10926, "D2Game.SKILLS.SkillSor.GetTxtTableParam6", ::D2Game::SKILLS::SkillSor::d2lua_ov_10926, 2, "nn", ""),
     D2LUA_OV(10927, "D2Game.SKILLS.SkillSor.SKILLSOR_OnInfernoExpire", ::D2Game::SKILLS::SkillSor::d2lua_ov_10927, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
     D2LUA_OV(10928, "D2Game.SKILLS.SkillSor.INFERNO_CastInfernoTick", ::D2Game::SKILLS::SkillSor::d2lua_ov_10928, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10929, "D2Game.SKILLS.SkillSor.INFERNO_BeginOrContinueChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10929, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),

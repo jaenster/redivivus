@@ -2389,60 +2389,39 @@ BOOL __fastcall Skills_SrvDoFunc_112_RandomCurse(::SGAMEDATA * pGame, D2UnitStrc
 // Server tick function called each frame for spider-type monsters: if the unit is moving (path flags non-zero), computes a directional offset from the spider's current facing, then spawns a MISSILE_Spidergoolay missile (SKILL_SpiderLay) at the offset position behind the spider, forming a persistent web trail.
 // 1.14d mac: 00262300
 D2UnitStrc * __fastcall SKILLMONST_SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    uint32_t nPathFlags;
-    int nPosX;
-    int nPosY;
-    D2RoomStrc* pRoom;
-    D2SkillArgStrc sSkillArg;
-    int nOffsetY;
-    int nOffsetX;
-    eD2UnitType eUnitType;
+    D2UnitStrc* pMissile = nullptr;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (pDynamicPath) {
-      nPathFlags = D2Common::PATH::Path::Get8FlagsFromDynamicPath(pDynamicPath);
-      if (nPathFlags) {
+    if (pDynamicPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pDynamicPath)) {
+      int nOffsetX;
+      int nOffsetY;
+      {
         uint8_t abyDirLookup[8] = { 0x0a, 0x08, 0x16, 0x14, 0x12, 0x10, 0x0e, 0x0c };
         uint8_t byDirection = abyDirLookup[D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pDynamicPath))];
         D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(byDirection, &nOffsetX, &nOffsetY);
-        int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nPosX = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nPosX = 0;
-        }
-
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nPosY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nPosY = 0;
-        }
-
-        nPosX += nOffsetX;
-        nPosY += nOffsetY;
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
-        memset(&sSkillArg, 0, sizeof(sSkillArg));
-        sSkillArg.nUnitX = nPosX + nOffsetX * 2;
-        sSkillArg.nUnitY = nPosY + nOffsetY * 2;
-        sSkillArg.nSkillLevel = nSkillLevel;
-        sSkillArg.nFlags = 0x21;
-        sSkillArg.pOwner = pUnit;
-        sSkillArg.nX = nPosX;
-        sSkillArg.nY = nPosY;
-        sSkillArg.nVelocityOverride = 3;
-        sSkillArg.eSkillNo = SKILL_SpiderLay;
-        sSkillArg.nMissileTxtNo = MISSILE_Spidergoolay;
-        return MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       }
+      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
+      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int32_t nPosX = nUnitX + nOffsetX;
+      int32_t nPosY = nUnitY + nOffsetY;
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
+      D2SkillArgStrc sSkillArg;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 0x21;
+      sSkillArg.pOwner = pUnit;
+      sSkillArg.nX = nPosX;
+      sSkillArg.nY = nPosY;
+      sSkillArg.nUnitX = nPosX + nOffsetX * 2;
+      sSkillArg.nUnitY = nPosY + nOffsetY * 2;
+      sSkillArg.nVelocityOverride = 3;
+      sSkillArg.eSkillNo = SKILL_SpiderLay;
+      sSkillArg.nSkillLevel = nSkillLevel;
+      sSkillArg.nMissileTxtNo = MISSILE_Spidergoolay;
+      pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     }
 
-    return nullptr;
+    return pMissile;
 }
 
 // Monster skill server do-func: applies the Fetish Aura (STATE_fetishaura) to nearby enemy units. Resolves target/cursor position, finds units within range (Param[3] + nSkillLvl*2), filters by CanAttack and SKILLNEC_ValidateAttackableTarget, then calls SKILLS_SetStateWithCurse with UNITSTAT_attackrate on each valid target.
