@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8267 = &fpMissileDoSrvFuncHandler; }
-namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8268 = &fpMissileSrvDoFuncData_MonsterOnly; }
-namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8269 = &fpMissileSrvDoFuncData_PlayerOrAllyMonster; }
-namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8270 = &fpMissileSrvDoFuncData_PlayerOrMonster; }
-namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8271 = &fpMissileSrvDoFuncData_MissileFlagCheck; }
+namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8346 = &fpMissileDoSrvFuncHandler; }
+namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8347 = &fpMissileSrvDoFuncData_MonsterOnly; }
+namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8348 = &fpMissileSrvDoFuncData_PlayerOrAllyMonster; }
+namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8349 = &fpMissileSrvDoFuncData_PlayerOrMonster; }
+namespace D2Game::MISSILES::MissilesMode::SrvDoFunc { constexpr auto d2lua_ov_8350 = &fpMissileSrvDoFuncData_MissileFlagCheck; }
 
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileDoSrvFuncHandler", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8267, "npwwpw");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MonsterOnly", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8268, "nwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrAllyMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8269, "nwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8270, "nwp");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MissileFlagCheck", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8271, "nwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileDoSrvFuncHandler", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8346, "npwwpw");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MonsterOnly", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8347, "nwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrAllyMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8348, "nwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8349, "nwp");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MissileFlagCheck", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8350, "nwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8267, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileDoSrvFuncHandler", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8267, 2, "npwwpw", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MissilesTxt|D2UnitStrc"),
-    D2LUA_OV(8268, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MonsterOnly", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8268, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
-    D2LUA_OV(8269, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrAllyMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8269, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
-    D2LUA_OV(8270, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8270, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
-    D2LUA_OV(8271, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MissileFlagCheck", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8271, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
+    D2LUA_OV(8346, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileDoSrvFuncHandler", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8346, 2, "npwwpw", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MissilesTxt|D2UnitStrc"),
+    D2LUA_OV(8347, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MonsterOnly", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8347, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
+    D2LUA_OV(8348, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrAllyMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8348, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
+    D2LUA_OV(8349, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_PlayerOrMonster", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8349, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
+    D2LUA_OV(8350, "D2Game.MISSILES.MissilesMode.SrvDoFunc.fpMissileSrvDoFuncData_MissileFlagCheck", ::D2Game::MISSILES::MissilesMode::SrvDoFunc::d2lua_ov_8350, 2, "nwp", "D2UnitStrc|D2MissileSrvCollideCtxStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Missiles_MissilesMode_SrvDoFunc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

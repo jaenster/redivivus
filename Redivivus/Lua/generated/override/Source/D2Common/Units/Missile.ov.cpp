@@ -4,162 +4,162 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6809 = &AllocMissileData; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6810 = &FreeMissileData; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6811 = &GetFlags; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6812 = &SetFlags; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6813 = &SetLevel; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6814 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetLevel); }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6815 = static_cast<void (__stdcall *)(D2UnitStrc *, eD2Skills)>(&SetSkill); }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6816 = static_cast<eD2Skills (__stdcall *)(D2UnitStrc *)>(&GetSkillId); }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6817 = &SetTotalFrames; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6818 = &GetTotalFrames; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6819 = &SetCurrentFrame; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6820 = &GetCurrentFrame; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6821 = &GetRemainingFrames; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6822 = &GetClassId; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6823 = &SetOwner; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6824 = &CheckUnitIfOwner; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6825 = &SetStreamMissile; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6826 = &GetStreamMissile; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6827 = &SetStreamRange; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6828 = &GetStreamRange; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6829 = &GetHitClass; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6830 = &SetActivateFrame; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6831 = &GetActivateFrame; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6832 = &GetAnimSpeed; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6833 = &SetAnimSpeed; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6834 = &SetStream; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6835 = &GetStream; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6836 = &SetTargetX; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6837 = &GetTargetX; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6838 = &SetTargetY; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6839 = &GetTargetY; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6840 = &SetHomeType; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6841 = &GetHomeType; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6842 = &HasBonusStats; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6843 = &AddStatsToDamage; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6844 = &CalculateFinalDamage; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6845 = &CalculateMasteryBonus; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6846 = &SetDamageStats; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6847 = &GetMinDamage; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6848 = &GetMaxDamage; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6849 = &GetElemTypeFromMissileId; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6850 = &GetMinElemDamage; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6851 = &GetMaxElemDamage; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6852 = &GetElementalLength; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6853 = &GetSpecialParamValue; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6854 = &MISSILE_Min; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6855 = &MISSILE_Max; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6856 = &GetRandomNumberInRange; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6857 = &GetSpecialParamValueForSkillMissile; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6858 = &MISSILE_EvalMissileCalc; }
-namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6859 = &EvaluateMissileFormula; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6888 = &AllocMissileData; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6889 = &FreeMissileData; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6890 = &GetFlags; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6891 = &SetFlags; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6892 = &SetLevel; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6893 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetLevel); }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6894 = static_cast<void (__stdcall *)(D2UnitStrc *, eD2Skills)>(&SetSkill); }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6895 = static_cast<eD2Skills (__stdcall *)(D2UnitStrc *)>(&GetSkillId); }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6896 = &SetTotalFrames; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6897 = &GetTotalFrames; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6898 = &SetCurrentFrame; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6899 = &GetCurrentFrame; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6900 = &GetRemainingFrames; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6901 = &GetClassId; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6902 = &SetOwner; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6903 = &CheckUnitIfOwner; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6904 = &SetStreamMissile; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6905 = &GetStreamMissile; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6906 = &SetStreamRange; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6907 = &GetStreamRange; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6908 = &GetHitClass; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6909 = &SetActivateFrame; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6910 = &GetActivateFrame; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6911 = &GetAnimSpeed; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6912 = &SetAnimSpeed; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6913 = &SetStream; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6914 = &GetStream; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6915 = &SetTargetX; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6916 = &GetTargetX; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6917 = &SetTargetY; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6918 = &GetTargetY; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6919 = &SetHomeType; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6920 = &GetHomeType; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6921 = &HasBonusStats; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6922 = &AddStatsToDamage; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6923 = &CalculateFinalDamage; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6924 = &CalculateMasteryBonus; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6925 = &SetDamageStats; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6926 = &GetMinDamage; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6927 = &GetMaxDamage; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6928 = &GetElemTypeFromMissileId; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6929 = &GetMinElemDamage; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6930 = &GetMaxElemDamage; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6931 = &GetElementalLength; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6932 = &GetSpecialParamValue; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6933 = &MISSILE_Min; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6934 = &MISSILE_Max; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6935 = &GetRandomNumberInRange; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6936 = &GetSpecialParamValueForSkillMissile; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6937 = &MISSILE_EvalMissileCalc; }
+namespace D2Common::Units::Missile { constexpr auto d2lua_ov_6938 = &EvaluateMissileFormula; }
 
-D2LUA_OV_CHECK("D2Common.Units.Missile.AllocMissileData", ::D2Common::Units::Missile::d2lua_ov_6809, "vw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.FreeMissileData", ::D2Common::Units::Missile::d2lua_ov_6810, "vw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetFlags", ::D2Common::Units::Missile::d2lua_ov_6811, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetFlags", ::D2Common::Units::Missile::d2lua_ov_6812, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetLevel", ::D2Common::Units::Missile::d2lua_ov_6813, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetLevel", ::D2Common::Units::Missile::d2lua_ov_6814, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetSkill", ::D2Common::Units::Missile::d2lua_ov_6815, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetSkillId", ::D2Common::Units::Missile::d2lua_ov_6816, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6817, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6818, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6819, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6820, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetRemainingFrames", ::D2Common::Units::Missile::d2lua_ov_6821, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetClassId", ::D2Common::Units::Missile::d2lua_ov_6822, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetOwner", ::D2Common::Units::Missile::d2lua_ov_6823, "vww");
-D2LUA_OV_CHECK("D2Common.Units.Missile.CheckUnitIfOwner", ::D2Common::Units::Missile::d2lua_ov_6824, "nww");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6825, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6826, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6827, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6828, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetHitClass", ::D2Common::Units::Missile::d2lua_ov_6829, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6830, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6831, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6832, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6833, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetStream", ::D2Common::Units::Missile::d2lua_ov_6834, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetStream", ::D2Common::Units::Missile::d2lua_ov_6835, "pw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetTargetX", ::D2Common::Units::Missile::d2lua_ov_6836, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetTargetX", ::D2Common::Units::Missile::d2lua_ov_6837, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetTargetY", ::D2Common::Units::Missile::d2lua_ov_6838, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetTargetY", ::D2Common::Units::Missile::d2lua_ov_6839, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetHomeType", ::D2Common::Units::Missile::d2lua_ov_6840, "vww");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetHomeType", ::D2Common::Units::Missile::d2lua_ov_6841, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.Missile.HasBonusStats", ::D2Common::Units::Missile::d2lua_ov_6842, "nww");
-D2LUA_OV_CHECK("D2Common.Units.Missile.AddStatsToDamage", ::D2Common::Units::Missile::d2lua_ov_6843, "vpwn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.CalculateFinalDamage", ::D2Common::Units::Missile::d2lua_ov_6844, "vpn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.CalculateMasteryBonus", ::D2Common::Units::Missile::d2lua_ov_6845, "nwnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.SetDamageStats", ::D2Common::Units::Missile::d2lua_ov_6846, "vwwpn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetMinDamage", ::D2Common::Units::Missile::d2lua_ov_6847, "nwwnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetMaxDamage", ::D2Common::Units::Missile::d2lua_ov_6848, "nwwnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetElemTypeFromMissileId", ::D2Common::Units::Missile::d2lua_ov_6849, "nn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetMinElemDamage", ::D2Common::Units::Missile::d2lua_ov_6850, "nwwnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetMaxElemDamage", ::D2Common::Units::Missile::d2lua_ov_6851, "nwwnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetElementalLength", ::D2Common::Units::Missile::d2lua_ov_6852, "nwwnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetSpecialParamValue", ::D2Common::Units::Missile::d2lua_ov_6853, "nwwnnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.MISSILE_Min", ::D2Common::Units::Missile::d2lua_ov_6854, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Units.Missile.MISSILE_Max", ::D2Common::Units::Missile::d2lua_ov_6855, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetRandomNumberInRange", ::D2Common::Units::Missile::d2lua_ov_6856, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Units.Missile.GetSpecialParamValueForSkillMissile", ::D2Common::Units::Missile::d2lua_ov_6857, "nnnnp");
-D2LUA_OV_CHECK("D2Common.Units.Missile.MISSILE_EvalMissileCalc", ::D2Common::Units::Missile::d2lua_ov_6858, "nwwnnn");
-D2LUA_OV_CHECK("D2Common.Units.Missile.EvaluateMissileFormula", ::D2Common::Units::Missile::d2lua_ov_6859, "vpwwwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.AllocMissileData", ::D2Common::Units::Missile::d2lua_ov_6888, "vw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.FreeMissileData", ::D2Common::Units::Missile::d2lua_ov_6889, "vw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetFlags", ::D2Common::Units::Missile::d2lua_ov_6890, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetFlags", ::D2Common::Units::Missile::d2lua_ov_6891, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetLevel", ::D2Common::Units::Missile::d2lua_ov_6892, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetLevel", ::D2Common::Units::Missile::d2lua_ov_6893, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetSkill", ::D2Common::Units::Missile::d2lua_ov_6894, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetSkillId", ::D2Common::Units::Missile::d2lua_ov_6895, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6896, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6897, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6898, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6899, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetRemainingFrames", ::D2Common::Units::Missile::d2lua_ov_6900, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetClassId", ::D2Common::Units::Missile::d2lua_ov_6901, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetOwner", ::D2Common::Units::Missile::d2lua_ov_6902, "vww");
+D2LUA_OV_CHECK("D2Common.Units.Missile.CheckUnitIfOwner", ::D2Common::Units::Missile::d2lua_ov_6903, "nww");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6904, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6905, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6906, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6907, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetHitClass", ::D2Common::Units::Missile::d2lua_ov_6908, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6909, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6910, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6911, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6912, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetStream", ::D2Common::Units::Missile::d2lua_ov_6913, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetStream", ::D2Common::Units::Missile::d2lua_ov_6914, "pw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetTargetX", ::D2Common::Units::Missile::d2lua_ov_6915, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetTargetX", ::D2Common::Units::Missile::d2lua_ov_6916, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetTargetY", ::D2Common::Units::Missile::d2lua_ov_6917, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetTargetY", ::D2Common::Units::Missile::d2lua_ov_6918, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetHomeType", ::D2Common::Units::Missile::d2lua_ov_6919, "vww");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetHomeType", ::D2Common::Units::Missile::d2lua_ov_6920, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.Missile.HasBonusStats", ::D2Common::Units::Missile::d2lua_ov_6921, "nww");
+D2LUA_OV_CHECK("D2Common.Units.Missile.AddStatsToDamage", ::D2Common::Units::Missile::d2lua_ov_6922, "vpwn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.CalculateFinalDamage", ::D2Common::Units::Missile::d2lua_ov_6923, "vpn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.CalculateMasteryBonus", ::D2Common::Units::Missile::d2lua_ov_6924, "nwnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.SetDamageStats", ::D2Common::Units::Missile::d2lua_ov_6925, "vwwpn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetMinDamage", ::D2Common::Units::Missile::d2lua_ov_6926, "nwwnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetMaxDamage", ::D2Common::Units::Missile::d2lua_ov_6927, "nwwnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetElemTypeFromMissileId", ::D2Common::Units::Missile::d2lua_ov_6928, "nn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetMinElemDamage", ::D2Common::Units::Missile::d2lua_ov_6929, "nwwnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetMaxElemDamage", ::D2Common::Units::Missile::d2lua_ov_6930, "nwwnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetElementalLength", ::D2Common::Units::Missile::d2lua_ov_6931, "nwwnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetSpecialParamValue", ::D2Common::Units::Missile::d2lua_ov_6932, "nwwnnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.MISSILE_Min", ::D2Common::Units::Missile::d2lua_ov_6933, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Units.Missile.MISSILE_Max", ::D2Common::Units::Missile::d2lua_ov_6934, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetRandomNumberInRange", ::D2Common::Units::Missile::d2lua_ov_6935, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Units.Missile.GetSpecialParamValueForSkillMissile", ::D2Common::Units::Missile::d2lua_ov_6936, "nnnnp");
+D2LUA_OV_CHECK("D2Common.Units.Missile.MISSILE_EvalMissileCalc", ::D2Common::Units::Missile::d2lua_ov_6937, "nwwnnn");
+D2LUA_OV_CHECK("D2Common.Units.Missile.EvaluateMissileFormula", ::D2Common::Units::Missile::d2lua_ov_6938, "vpwwwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6809, "D2Common.Units.Missile.AllocMissileData", ::D2Common::Units::Missile::d2lua_ov_6809, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6810, "D2Common.Units.Missile.FreeMissileData", ::D2Common::Units::Missile::d2lua_ov_6810, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6811, "D2Common.Units.Missile.GetFlags", ::D2Common::Units::Missile::d2lua_ov_6811, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6812, "D2Common.Units.Missile.SetFlags", ::D2Common::Units::Missile::d2lua_ov_6812, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6813, "D2Common.Units.Missile.SetLevel", ::D2Common::Units::Missile::d2lua_ov_6813, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6814, "D2Common.Units.Missile.GetLevel", ::D2Common::Units::Missile::d2lua_ov_6814, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6815, "D2Common.Units.Missile.SetSkill", ::D2Common::Units::Missile::d2lua_ov_6815, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6816, "D2Common.Units.Missile.GetSkillId", ::D2Common::Units::Missile::d2lua_ov_6816, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6817, "D2Common.Units.Missile.SetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6817, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6818, "D2Common.Units.Missile.GetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6818, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6819, "D2Common.Units.Missile.SetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6819, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6820, "D2Common.Units.Missile.GetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6820, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6821, "D2Common.Units.Missile.GetRemainingFrames", ::D2Common::Units::Missile::d2lua_ov_6821, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6822, "D2Common.Units.Missile.GetClassId", ::D2Common::Units::Missile::d2lua_ov_6822, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6823, "D2Common.Units.Missile.SetOwner", ::D2Common::Units::Missile::d2lua_ov_6823, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6824, "D2Common.Units.Missile.CheckUnitIfOwner", ::D2Common::Units::Missile::d2lua_ov_6824, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6825, "D2Common.Units.Missile.SetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6825, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6826, "D2Common.Units.Missile.GetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6826, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6827, "D2Common.Units.Missile.SetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6827, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6828, "D2Common.Units.Missile.GetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6828, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6829, "D2Common.Units.Missile.GetHitClass", ::D2Common::Units::Missile::d2lua_ov_6829, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6830, "D2Common.Units.Missile.SetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6830, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6831, "D2Common.Units.Missile.GetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6831, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6832, "D2Common.Units.Missile.GetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6832, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6833, "D2Common.Units.Missile.SetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6833, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6834, "D2Common.Units.Missile.SetStream", ::D2Common::Units::Missile::d2lua_ov_6834, 6, "vwp", "D2UnitStrc|D2MissileStreamStrc"),
-    D2LUA_OV(6835, "D2Common.Units.Missile.GetStream", ::D2Common::Units::Missile::d2lua_ov_6835, 6, "pw", "D2MissileStreamStrc|D2UnitStrc"),
-    D2LUA_OV(6836, "D2Common.Units.Missile.SetTargetX", ::D2Common::Units::Missile::d2lua_ov_6836, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6837, "D2Common.Units.Missile.GetTargetX", ::D2Common::Units::Missile::d2lua_ov_6837, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6838, "D2Common.Units.Missile.SetTargetY", ::D2Common::Units::Missile::d2lua_ov_6838, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6839, "D2Common.Units.Missile.GetTargetY", ::D2Common::Units::Missile::d2lua_ov_6839, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6840, "D2Common.Units.Missile.SetHomeType", ::D2Common::Units::Missile::d2lua_ov_6840, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6841, "D2Common.Units.Missile.GetHomeType", ::D2Common::Units::Missile::d2lua_ov_6841, 6, "vwpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(6842, "D2Common.Units.Missile.HasBonusStats", ::D2Common::Units::Missile::d2lua_ov_6842, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6843, "D2Common.Units.Missile.AddStatsToDamage", ::D2Common::Units::Missile::d2lua_ov_6843, 6, "vpwn", "D2MissileDamageDataStrc|D2UnitStrc"),
-    D2LUA_OV(6844, "D2Common.Units.Missile.CalculateFinalDamage", ::D2Common::Units::Missile::d2lua_ov_6844, 6, "vpn", "D2MissileDamageDataStrc"),
-    D2LUA_OV(6845, "D2Common.Units.Missile.CalculateMasteryBonus", ::D2Common::Units::Missile::d2lua_ov_6845, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(6846, "D2Common.Units.Missile.SetDamageStats", ::D2Common::Units::Missile::d2lua_ov_6846, 6, "vwwpn", "D2UnitStrc|D2UnitStrc|D2MissileDamageDataStrc"),
-    D2LUA_OV(6847, "D2Common.Units.Missile.GetMinDamage", ::D2Common::Units::Missile::d2lua_ov_6847, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6848, "D2Common.Units.Missile.GetMaxDamage", ::D2Common::Units::Missile::d2lua_ov_6848, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6849, "D2Common.Units.Missile.GetElemTypeFromMissileId", ::D2Common::Units::Missile::d2lua_ov_6849, 6, "nn", ""),
-    D2LUA_OV(6850, "D2Common.Units.Missile.GetMinElemDamage", ::D2Common::Units::Missile::d2lua_ov_6850, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6851, "D2Common.Units.Missile.GetMaxElemDamage", ::D2Common::Units::Missile::d2lua_ov_6851, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6852, "D2Common.Units.Missile.GetElementalLength", ::D2Common::Units::Missile::d2lua_ov_6852, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6853, "D2Common.Units.Missile.GetSpecialParamValue", ::D2Common::Units::Missile::d2lua_ov_6853, 6, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6854, "D2Common.Units.Missile.MISSILE_Min", ::D2Common::Units::Missile::d2lua_ov_6854, 6, "nnnnp", "void"),
-    D2LUA_OV(6855, "D2Common.Units.Missile.MISSILE_Max", ::D2Common::Units::Missile::d2lua_ov_6855, 6, "nnnnp", "void"),
-    D2LUA_OV(6856, "D2Common.Units.Missile.GetRandomNumberInRange", ::D2Common::Units::Missile::d2lua_ov_6856, 6, "nnnnp", "D2MissileRandCalcStrc"),
-    D2LUA_OV(6857, "D2Common.Units.Missile.GetSpecialParamValueForSkillMissile", ::D2Common::Units::Missile::d2lua_ov_6857, 6, "nnnnp", "D2MissileCalcContextStrc"),
-    D2LUA_OV(6858, "D2Common.Units.Missile.MISSILE_EvalMissileCalc", ::D2Common::Units::Missile::d2lua_ov_6858, 6, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6859, "D2Common.Units.Missile.EvaluateMissileFormula", ::D2Common::Units::Missile::d2lua_ov_6859, 6, "vpwwwn", "D2MissileDamageDataStrc|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6888, "D2Common.Units.Missile.AllocMissileData", ::D2Common::Units::Missile::d2lua_ov_6888, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6889, "D2Common.Units.Missile.FreeMissileData", ::D2Common::Units::Missile::d2lua_ov_6889, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6890, "D2Common.Units.Missile.GetFlags", ::D2Common::Units::Missile::d2lua_ov_6890, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6891, "D2Common.Units.Missile.SetFlags", ::D2Common::Units::Missile::d2lua_ov_6891, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6892, "D2Common.Units.Missile.SetLevel", ::D2Common::Units::Missile::d2lua_ov_6892, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6893, "D2Common.Units.Missile.GetLevel", ::D2Common::Units::Missile::d2lua_ov_6893, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6894, "D2Common.Units.Missile.SetSkill", ::D2Common::Units::Missile::d2lua_ov_6894, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6895, "D2Common.Units.Missile.GetSkillId", ::D2Common::Units::Missile::d2lua_ov_6895, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6896, "D2Common.Units.Missile.SetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6896, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6897, "D2Common.Units.Missile.GetTotalFrames", ::D2Common::Units::Missile::d2lua_ov_6897, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6898, "D2Common.Units.Missile.SetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6898, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6899, "D2Common.Units.Missile.GetCurrentFrame", ::D2Common::Units::Missile::d2lua_ov_6899, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6900, "D2Common.Units.Missile.GetRemainingFrames", ::D2Common::Units::Missile::d2lua_ov_6900, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6901, "D2Common.Units.Missile.GetClassId", ::D2Common::Units::Missile::d2lua_ov_6901, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6902, "D2Common.Units.Missile.SetOwner", ::D2Common::Units::Missile::d2lua_ov_6902, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6903, "D2Common.Units.Missile.CheckUnitIfOwner", ::D2Common::Units::Missile::d2lua_ov_6903, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6904, "D2Common.Units.Missile.SetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6904, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6905, "D2Common.Units.Missile.GetStreamMissile", ::D2Common::Units::Missile::d2lua_ov_6905, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6906, "D2Common.Units.Missile.SetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6906, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6907, "D2Common.Units.Missile.GetStreamRange", ::D2Common::Units::Missile::d2lua_ov_6907, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6908, "D2Common.Units.Missile.GetHitClass", ::D2Common::Units::Missile::d2lua_ov_6908, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6909, "D2Common.Units.Missile.SetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6909, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6910, "D2Common.Units.Missile.GetActivateFrame", ::D2Common::Units::Missile::d2lua_ov_6910, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6911, "D2Common.Units.Missile.GetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6911, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6912, "D2Common.Units.Missile.SetAnimSpeed", ::D2Common::Units::Missile::d2lua_ov_6912, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6913, "D2Common.Units.Missile.SetStream", ::D2Common::Units::Missile::d2lua_ov_6913, 6, "vwp", "D2UnitStrc|D2MissileStreamStrc"),
+    D2LUA_OV(6914, "D2Common.Units.Missile.GetStream", ::D2Common::Units::Missile::d2lua_ov_6914, 6, "pw", "D2MissileStreamStrc|D2UnitStrc"),
+    D2LUA_OV(6915, "D2Common.Units.Missile.SetTargetX", ::D2Common::Units::Missile::d2lua_ov_6915, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6916, "D2Common.Units.Missile.GetTargetX", ::D2Common::Units::Missile::d2lua_ov_6916, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6917, "D2Common.Units.Missile.SetTargetY", ::D2Common::Units::Missile::d2lua_ov_6917, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6918, "D2Common.Units.Missile.GetTargetY", ::D2Common::Units::Missile::d2lua_ov_6918, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6919, "D2Common.Units.Missile.SetHomeType", ::D2Common::Units::Missile::d2lua_ov_6919, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6920, "D2Common.Units.Missile.GetHomeType", ::D2Common::Units::Missile::d2lua_ov_6920, 6, "vwpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(6921, "D2Common.Units.Missile.HasBonusStats", ::D2Common::Units::Missile::d2lua_ov_6921, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6922, "D2Common.Units.Missile.AddStatsToDamage", ::D2Common::Units::Missile::d2lua_ov_6922, 6, "vpwn", "D2MissileDamageDataStrc|D2UnitStrc"),
+    D2LUA_OV(6923, "D2Common.Units.Missile.CalculateFinalDamage", ::D2Common::Units::Missile::d2lua_ov_6923, 6, "vpn", "D2MissileDamageDataStrc"),
+    D2LUA_OV(6924, "D2Common.Units.Missile.CalculateMasteryBonus", ::D2Common::Units::Missile::d2lua_ov_6924, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(6925, "D2Common.Units.Missile.SetDamageStats", ::D2Common::Units::Missile::d2lua_ov_6925, 6, "vwwpn", "D2UnitStrc|D2UnitStrc|D2MissileDamageDataStrc"),
+    D2LUA_OV(6926, "D2Common.Units.Missile.GetMinDamage", ::D2Common::Units::Missile::d2lua_ov_6926, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6927, "D2Common.Units.Missile.GetMaxDamage", ::D2Common::Units::Missile::d2lua_ov_6927, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6928, "D2Common.Units.Missile.GetElemTypeFromMissileId", ::D2Common::Units::Missile::d2lua_ov_6928, 6, "nn", ""),
+    D2LUA_OV(6929, "D2Common.Units.Missile.GetMinElemDamage", ::D2Common::Units::Missile::d2lua_ov_6929, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6930, "D2Common.Units.Missile.GetMaxElemDamage", ::D2Common::Units::Missile::d2lua_ov_6930, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6931, "D2Common.Units.Missile.GetElementalLength", ::D2Common::Units::Missile::d2lua_ov_6931, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6932, "D2Common.Units.Missile.GetSpecialParamValue", ::D2Common::Units::Missile::d2lua_ov_6932, 6, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6933, "D2Common.Units.Missile.MISSILE_Min", ::D2Common::Units::Missile::d2lua_ov_6933, 6, "nnnnp", "void"),
+    D2LUA_OV(6934, "D2Common.Units.Missile.MISSILE_Max", ::D2Common::Units::Missile::d2lua_ov_6934, 6, "nnnnp", "void"),
+    D2LUA_OV(6935, "D2Common.Units.Missile.GetRandomNumberInRange", ::D2Common::Units::Missile::d2lua_ov_6935, 6, "nnnnp", "D2MissileRandCalcStrc"),
+    D2LUA_OV(6936, "D2Common.Units.Missile.GetSpecialParamValueForSkillMissile", ::D2Common::Units::Missile::d2lua_ov_6936, 6, "nnnnp", "D2MissileCalcContextStrc"),
+    D2LUA_OV(6937, "D2Common.Units.Missile.MISSILE_EvalMissileCalc", ::D2Common::Units::Missile::d2lua_ov_6937, 6, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6938, "D2Common.Units.Missile.EvaluateMissileFormula", ::D2Common::Units::Missile::d2lua_ov_6938, 6, "vpwwwn", "D2MissileDamageDataStrc|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Units_Missile = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
