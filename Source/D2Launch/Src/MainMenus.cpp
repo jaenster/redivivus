@@ -9695,19 +9695,6 @@ uint32_t __fastcall MAINMENU_GetFlagBits8To12(uint32_t dwFlags) {
     return dwFlags >> 8 & 0x1f;
 }
 
-// Returns MAINMENU_GetRealmName(nIndex) when nIndex < MAINMENU_GetRealmCount(), else NULL (tail-jumps to 00430b50).
-// Provenance: asm 00437a00..00437a12; unreferenced in 1.14d.
-static char * __stdcall MAINMENU_GetRealmNameIfValid(int nIndex) {
-    int nRealmCount = MAINMENU_GetRealmCount();
-    if (nIndex < nRealmCount) {
-      char* szRealmName;
-      szRealmName = MAINMENU_GetRealmName(nIndex);
-      return szRealmName;
-    }
-
-    return nullptr;
-}
-
 // 1.14d mac: 002ba5e9
 int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
     BOOL BVar1 = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
@@ -9731,7 +9718,6 @@ int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
 static void * keep_00430600 = (0 ? (MAINMENU_CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004313a0 = (0 ? (MAINMENU_GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (MAINMENU_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_00437a00 = (0 ? (MAINMENU_GetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 002c7efd

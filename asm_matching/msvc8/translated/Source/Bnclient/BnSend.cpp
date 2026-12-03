@@ -1862,7 +1862,7 @@ void __fastcall BNSEND_HashCDKeyData(void * pOutHash, void * pTokenData, uint32_
     vc8_thiscall(Storm::Source::SSignature::Sha1_Finalize)(&aSHA1Ctx, (uint8_t*)pOutHash);
 }
 
-static void __stdcall BNNEWS_TransformCDKeyCharacter(uint8_t bKeyChar, uint32_t * pValue, uint8_t * pOutChar) {
+static void __stdcall BNNEWS_TransformCDKeyCharacter(int bKeyChar, uint32_t * pValue, uint8_t * pOutChar) {
     int nUpperChar = toupper((int)(char)*pOutChar);
     uint8_t bUpperChar = (uint8_t)nUpperChar;
     *pOutChar = bUpperChar;
@@ -2443,7 +2443,7 @@ void StaticFini_gpBNetNewsCache() {
 }
 
 static void * keep_0051dc70 = (0 ? (BNSEND_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dcd0 = (0 ? (BNNEWS_TransformCDKeyCharacter(*(uint8_t *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0051dcd0 = (0 ? (BNNEWS_TransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dd10 = (0 ? (BNSEND_NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (Unreferenced_0051dd20(*(char *)0), (void *)0) : (void *)0);
 

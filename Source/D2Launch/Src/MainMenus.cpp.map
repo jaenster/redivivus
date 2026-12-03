@@ -6325,29 +6325,6 @@
       ]
     },
     {
-      "name": "MAINMENU_GetRealmNameIfValid",
-      "address": "00437a00",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00437a00"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "MAINMENU_GetRealmName",
-        "MAINMENU_GetRealmCount",
-        "MAINMENU_GetRealmNameIfValid"
-      ],
-      "dh": "570311ab",
-      "paramStorage": [
-        [
-          "nIndex",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
       "name": "LAUNCHER_PollBNConnectionPump",
       "address": "0043b890",
       "lines": [

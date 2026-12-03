@@ -36,8 +36,10 @@ BOOL __fastcall SendToClientOnline(D2QServerStrc * pQServer, D2QServerClientConn
     return 1;
 }
 
-// NOTE: Callee-saved register params inferred (medium confidence): pQServerStrc (ESI): D2QServerStrc*
-static void __fastcall QSERVER_AllocateConnectionStruct(int nSocket, uint32_t nIpAddress, D2QServerStrc * pQServerStrc) {
+// Accepts a client: AddClient, then the accepted hook. SocketThreadMain expands it (the hook's line
+// 0x91 inside that function is this one's, so a function, not a macro). The client address is an
+// in_addr by value: the out-of-line copy (006c3440) reads it from the stack.
+static inline void __fastcall QSERVER_AllocateConnectionStruct(int nSocket, in_addr nIpAddress, D2QServerStrc * pQServerStrc) {
     D2QServerClientContainerStrc* pClientContainer = AddClient(pQServerStrc, nSocket, nIpAddress);
     if (pQServerStrc->pfnOnClientAcceptedHook) {
       pQServerStrc->pfnOnClientAcceptedHook(pQServerStrc, pClientContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
@@ -191,10 +193,7 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
               BanIpAddress(pQServer, ".\\Src\\QServer\\QServer98.cpp", sClientAddr.sin_addr, 0x142);
               Safesock::closeSocket(hAccepted);
             } else {
-              D2QServerClientContainerStrc* pContainer = AddClient(pQServer, hAccepted, sClientAddr.sin_addr);
-              if (pQServer->pfnOnClientAcceptedHook) {
-                pQServer->pfnOnClientAcceptedHook(pQServer, pContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
-              }
+              QSERVER_AllocateConnectionStruct(hAccepted, sClientAddr.sin_addr, pQServer);
             }
             LeaveCriticalSection(&pQServer->csClientLifecycle);
             bDone = 1;
@@ -273,6 +272,6 @@ BOOL __fastcall CreateSocketOnline(D2QServerStrc * pQServer, u_short nPort) {
     return 1;
 }
 
-static void * keep_006c3440 = (0 ? (QSERVER_AllocateConnectionStruct(*(int *)0, *(uint32_t *)0, *(D2QServerStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006c3440 = (0 ? (QSERVER_AllocateConnectionStruct(*(int *)0, *(in_addr *)0, *(D2QServerStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace Fog::Src::QServer::QServer98
