@@ -8947,7 +8947,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_CanUseSkillWithWeapon": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => number>;
     readonly "ITEMMODE_CheckAutoStack": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_CheckCanPickup": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
-    readonly "ITEMMODE_CheckDuplicateQuestItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, pOtherItemsTxt: P<T, "D2ItemsTxt"> | undefined) => number>;
+    readonly "ITEMMODE_CheckDuplicateQuestItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pOtherItemsTxt: P<T, "D2ItemsTxt"> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_CheckInventorySpace": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_CheckItemRequirements": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_CheckItemTypeConflict": EngineFunction<(this: void, pnNewTypeFlags: P<T, "int"> | undefined, pnExistingTypeFlags: P<T, "int"> | undefined) => number>;
