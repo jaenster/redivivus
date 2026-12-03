@@ -4,57 +4,57 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7196 = &D3DFLOOR_PopUsedHead; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7197 = &D3DFLOOR_Initialize; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7198 = &D3DFLOOR_SetPalette; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7199 = &D3DFLOOR_InsertNodeAtTail; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7200 = &D3DFLOOR_AppendNodeToFreeTail; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7201 = &D3DFLOOR_PopFreeHeadInline; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7202 = &D3DFLOOR_RemoveNodeByIndex; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7203 = &D3DFLOOR_AllocateNodeFromFreeList; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7204 = &D3DFLOOR_PromoteNodeToMRU; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7205 = &D3DFLOOR_EvictLRU; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7206 = &D3DFLOOR_InvalidateByIndex; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7207 = &D3DFLOOR_Free; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7208 = &D3DFLOOR_EnsureAvailableNode; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7209 = &D3D_InvalidateTileCachesForEntry; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7210 = &D3D_RenderBinkVideoFrame; }
-namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7211 = &D3D_PlayBinkVideo; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7275 = &D3DFLOOR_PopUsedHead; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7276 = &D3DFLOOR_Initialize; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7277 = &D3DFLOOR_SetPalette; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7278 = &D3DFLOOR_InsertNodeAtTail; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7279 = &D3DFLOOR_AppendNodeToFreeTail; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7280 = &D3DFLOOR_PopFreeHeadInline; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7281 = &D3DFLOOR_RemoveNodeByIndex; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7282 = &D3DFLOOR_AllocateNodeFromFreeList; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7283 = &D3DFLOOR_PromoteNodeToMRU; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7284 = &D3DFLOOR_EvictLRU; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7285 = &D3DFLOOR_InvalidateByIndex; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7286 = &D3DFLOOR_Free; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7287 = &D3DFLOOR_EnsureAvailableNode; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7288 = &D3D_InvalidateTileCachesForEntry; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7289 = &D3D_RenderBinkVideoFrame; }
+namespace D2Direct3D::d3dFloorCache { constexpr auto d2lua_ov_7290 = &D3D_PlayBinkVideo; }
 
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_PopUsedHead", ::D2Direct3D::d3dFloorCache::d2lua_ov_7196, "pp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_Initialize", ::D2Direct3D::d3dFloorCache::d2lua_ov_7197, "npnnn");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_SetPalette", ::D2Direct3D::d3dFloorCache::d2lua_ov_7198, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_InsertNodeAtTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7199, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_AppendNodeToFreeTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7200, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_PopFreeHeadInline", ::D2Direct3D::d3dFloorCache::d2lua_ov_7201, "pp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_RemoveNodeByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7202, "ppn");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_AllocateNodeFromFreeList", ::D2Direct3D::d3dFloorCache::d2lua_ov_7203, "np");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_PromoteNodeToMRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7204, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_EvictLRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7205, "vp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_InvalidateByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7206, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_Free", ::D2Direct3D::d3dFloorCache::d2lua_ov_7207, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_EnsureAvailableNode", ::D2Direct3D::d3dFloorCache::d2lua_ov_7208, "np");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_InvalidateTileCachesForEntry", ::D2Direct3D::d3dFloorCache::d2lua_ov_7209, "vp");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderBinkVideoFrame", ::D2Direct3D::d3dFloorCache::d2lua_ov_7210, "v");
-D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_PlayBinkVideo", ::D2Direct3D::d3dFloorCache::d2lua_ov_7211, "vpnp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_PopUsedHead", ::D2Direct3D::d3dFloorCache::d2lua_ov_7275, "pp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_Initialize", ::D2Direct3D::d3dFloorCache::d2lua_ov_7276, "npnnn");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_SetPalette", ::D2Direct3D::d3dFloorCache::d2lua_ov_7277, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_InsertNodeAtTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7278, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_AppendNodeToFreeTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7279, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_PopFreeHeadInline", ::D2Direct3D::d3dFloorCache::d2lua_ov_7280, "pp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_RemoveNodeByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7281, "ppn");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_AllocateNodeFromFreeList", ::D2Direct3D::d3dFloorCache::d2lua_ov_7282, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_PromoteNodeToMRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7283, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_EvictLRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7284, "vp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_InvalidateByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7285, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_Free", ::D2Direct3D::d3dFloorCache::d2lua_ov_7286, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3DFLOOR_EnsureAvailableNode", ::D2Direct3D::d3dFloorCache::d2lua_ov_7287, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_InvalidateTileCachesForEntry", ::D2Direct3D::d3dFloorCache::d2lua_ov_7288, "vp");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_RenderBinkVideoFrame", ::D2Direct3D::d3dFloorCache::d2lua_ov_7289, "v");
+D2LUA_OV_CHECK("D2Direct3D.d3dFloorCache.D3D_PlayBinkVideo", ::D2Direct3D::d3dFloorCache::d2lua_ov_7290, "vpnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7196, "D2Direct3D.d3dFloorCache.D3DFLOOR_PopUsedHead", ::D2Direct3D::d3dFloorCache::d2lua_ov_7196, 4, "pp", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
-    D2LUA_OV(7197, "D2Direct3D.d3dFloorCache.D3DFLOOR_Initialize", ::D2Direct3D::d3dFloorCache::d2lua_ov_7197, 4, "npnnn", "D3DFloorCacheStrc"),
-    D2LUA_OV(7198, "D2Direct3D.d3dFloorCache.D3DFLOOR_SetPalette", ::D2Direct3D::d3dFloorCache::d2lua_ov_7198, 4, "vpp", "D3DFloorCacheStrc|void"),
-    D2LUA_OV(7199, "D2Direct3D.d3dFloorCache.D3DFLOOR_InsertNodeAtTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7199, 4, "vpp", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
-    D2LUA_OV(7200, "D2Direct3D.d3dFloorCache.D3DFLOOR_AppendNodeToFreeTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7200, 4, "vpp", "D3DFloorCacheStrc|D3DFloorCacheNodeStrc"),
-    D2LUA_OV(7201, "D2Direct3D.d3dFloorCache.D3DFLOOR_PopFreeHeadInline", ::D2Direct3D::d3dFloorCache::d2lua_ov_7201, 4, "pp", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
-    D2LUA_OV(7202, "D2Direct3D.d3dFloorCache.D3DFLOOR_RemoveNodeByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7202, 4, "ppn", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
-    D2LUA_OV(7203, "D2Direct3D.d3dFloorCache.D3DFLOOR_AllocateNodeFromFreeList", ::D2Direct3D::d3dFloorCache::d2lua_ov_7203, 4, "np", "D3DFloorCacheStrc"),
-    D2LUA_OV(7204, "D2Direct3D.d3dFloorCache.D3DFLOOR_PromoteNodeToMRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7204, 4, "vpn", "D3DFloorCacheStrc"),
-    D2LUA_OV(7205, "D2Direct3D.d3dFloorCache.D3DFLOOR_EvictLRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7205, 4, "vp", "D3DFloorCacheStrc"),
-    D2LUA_OV(7206, "D2Direct3D.d3dFloorCache.D3DFLOOR_InvalidateByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7206, 4, "vpn", "D3DFloorCacheStrc"),
-    D2LUA_OV(7207, "D2Direct3D.d3dFloorCache.D3DFLOOR_Free", ::D2Direct3D::d3dFloorCache::d2lua_ov_7207, 4, "vpn", "D3DFloorCacheStrc"),
-    D2LUA_OV(7208, "D2Direct3D.d3dFloorCache.D3DFLOOR_EnsureAvailableNode", ::D2Direct3D::d3dFloorCache::d2lua_ov_7208, 4, "np", "D3DFloorCacheStrc"),
-    D2LUA_OV(7209, "D2Direct3D.d3dFloorCache.D3D_InvalidateTileCachesForEntry", ::D2Direct3D::d3dFloorCache::d2lua_ov_7209, 4, "vp", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(7210, "D2Direct3D.d3dFloorCache.D3D_RenderBinkVideoFrame", ::D2Direct3D::d3dFloorCache::d2lua_ov_7210, 4, "v", ""),
-    D2LUA_OV(7211, "D2Direct3D.d3dFloorCache.D3D_PlayBinkVideo", ::D2Direct3D::d3dFloorCache::d2lua_ov_7211, 4, "vpnp", "char|fnBinkFrameCallback"),
+    D2LUA_OV(7275, "D2Direct3D.d3dFloorCache.D3DFLOOR_PopUsedHead", ::D2Direct3D::d3dFloorCache::d2lua_ov_7275, 4, "pp", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
+    D2LUA_OV(7276, "D2Direct3D.d3dFloorCache.D3DFLOOR_Initialize", ::D2Direct3D::d3dFloorCache::d2lua_ov_7276, 4, "npnnn", "D3DFloorCacheStrc"),
+    D2LUA_OV(7277, "D2Direct3D.d3dFloorCache.D3DFLOOR_SetPalette", ::D2Direct3D::d3dFloorCache::d2lua_ov_7277, 4, "vpp", "D3DFloorCacheStrc|void"),
+    D2LUA_OV(7278, "D2Direct3D.d3dFloorCache.D3DFLOOR_InsertNodeAtTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7278, 4, "vpp", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
+    D2LUA_OV(7279, "D2Direct3D.d3dFloorCache.D3DFLOOR_AppendNodeToFreeTail", ::D2Direct3D::d3dFloorCache::d2lua_ov_7279, 4, "vpp", "D3DFloorCacheStrc|D3DFloorCacheNodeStrc"),
+    D2LUA_OV(7280, "D2Direct3D.d3dFloorCache.D3DFLOOR_PopFreeHeadInline", ::D2Direct3D::d3dFloorCache::d2lua_ov_7280, 4, "pp", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
+    D2LUA_OV(7281, "D2Direct3D.d3dFloorCache.D3DFLOOR_RemoveNodeByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7281, 4, "ppn", "D3DFloorCacheNodeStrc|D3DFloorCacheStrc"),
+    D2LUA_OV(7282, "D2Direct3D.d3dFloorCache.D3DFLOOR_AllocateNodeFromFreeList", ::D2Direct3D::d3dFloorCache::d2lua_ov_7282, 4, "np", "D3DFloorCacheStrc"),
+    D2LUA_OV(7283, "D2Direct3D.d3dFloorCache.D3DFLOOR_PromoteNodeToMRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7283, 4, "vpn", "D3DFloorCacheStrc"),
+    D2LUA_OV(7284, "D2Direct3D.d3dFloorCache.D3DFLOOR_EvictLRU", ::D2Direct3D::d3dFloorCache::d2lua_ov_7284, 4, "vp", "D3DFloorCacheStrc"),
+    D2LUA_OV(7285, "D2Direct3D.d3dFloorCache.D3DFLOOR_InvalidateByIndex", ::D2Direct3D::d3dFloorCache::d2lua_ov_7285, 4, "vpn", "D3DFloorCacheStrc"),
+    D2LUA_OV(7286, "D2Direct3D.d3dFloorCache.D3DFLOOR_Free", ::D2Direct3D::d3dFloorCache::d2lua_ov_7286, 4, "vpn", "D3DFloorCacheStrc"),
+    D2LUA_OV(7287, "D2Direct3D.d3dFloorCache.D3DFLOOR_EnsureAvailableNode", ::D2Direct3D::d3dFloorCache::d2lua_ov_7287, 4, "np", "D3DFloorCacheStrc"),
+    D2LUA_OV(7288, "D2Direct3D.d3dFloorCache.D3D_InvalidateTileCachesForEntry", ::D2Direct3D::d3dFloorCache::d2lua_ov_7288, 4, "vp", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(7289, "D2Direct3D.d3dFloorCache.D3D_RenderBinkVideoFrame", ::D2Direct3D::d3dFloorCache::d2lua_ov_7289, 4, "v", ""),
+    D2LUA_OV(7290, "D2Direct3D.d3dFloorCache.D3D_PlayBinkVideo", ::D2Direct3D::d3dFloorCache::d2lua_ov_7290, 4, "vpnp", "char|fnBinkFrameCallback"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dFloorCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

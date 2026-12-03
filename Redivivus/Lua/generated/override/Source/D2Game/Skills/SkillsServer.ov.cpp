@@ -4,339 +4,339 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10945 = &SKILLS_CheckTargetFlags; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10946 = &SKILLS_ClampHpManaStamina; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10947 = &SKILLS_InvokeCallbackNoTarget; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10948 = &SKILLS_IsRoomInRange; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10949 = &SKILLS_ApplyAreaEffect; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10950 = &SKILLS_ApplyDamageToTarget; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10951 = &SKILLS_ApplyDamageCallback; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10952 = &SKILLS_ApplyAreaDamage; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10953 = &SKILLS_AreaEffect_FindNearestUnit; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10954 = &SKILLS_ApplyAreaHitAtUnit; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10955 = &SKILLS_AreaEffect_IncrementHitCount; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10956 = &SKILLS_ApplyAreaHitAtPos; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10957 = &SKILLS_AreaEffect_TrackBestUnitByUnitId; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10958 = &SKILLS_FindNextUnitInAreaByGUID; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10959 = &SKILLS_UpdatePetMax; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10960 = &SKILLS_UseChargedSkillCharge; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10961 = &CalculateManaUse; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10962 = &SKILLS_DeductManaCost; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10963 = &SKILL_CheckManaForCast; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10964 = &SKILLS_FindUnitsInRange; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10965 = &SKILLS_FreeUnitFindData; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10966 = &SKILLS_SetSrvDoFuncAndAttackTarget; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10967 = &BowDecreaseQuantity; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10968 = &RemoveQuanityOnUse; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10969 = &SKILLS_CheckThrowableAmmo; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10970 = &SKILLS_ApplySkillToHitAndDamage; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10971 = &SKILLS_GetWeaponBySkillType; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10972 = &Transmorgify; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10973 = &IsSkillBoundToClass; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10974 = &D2UpdateState; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10975 = &SKILLS_SetSkillDataByEType; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10976 = &SERVER_AppendDamageToUnitEvent; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10977 = &SKILLS_SrvStFn01_Attack; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10978 = &SKILLS_SrvStFn65_Throw; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10979 = &SKILLS_SrvStFn02_Kick; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10980 = &SKILLS_SrvStFn03_Unsummon; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10981 = &Skills_SrvDoFunc_004_RemovePetBySkillParam; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10982 = &SKILLS_ValidateSkillTarget; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10983 = &SKILLS_CalcPerDelayInterval; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10984 = &SKILLS_SetPeriodicSkillTimer; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10985 = &SKILLS_SetPeriodicStatOrSkillTimer; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10986 = &LinkPortal; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10987 = &SERVER_SpawnPortal; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10988 = &SKILLS_GetTargetOrCursorPos; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10989 = &SKILLS_NormalizeDirectionMin; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10990 = &SKILLS_NormalizeDirectionPerp; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10991 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, eMissilesId, eD2Skills, int32_t, int32_t)>(&SKILLS_CreateMissileRing); }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10992 = &SKILLS_CreateMissileStar; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10993 = &SKILLS_SpawnWeaponForHand; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10994 = &SKILLS_DispatchStateActiveFunc; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10995 = &SKILLS_DispatchSrvDoFunc; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10996 = &ClearNecroPet; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10997 = &SKILLS_InitSummonedPet; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10998 = &SKILL_CreateSummon; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_10999 = &SKILLS_DropItemByCode; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11000 = &SKILLS_ForEachUnitInRangeCallback; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11001 = &SKILLS_ForEachUnitBaalWave; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11002 = &SKILLS_SetupBaalWaveParams; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11003 = &SKILLS_UpdatePassivesAndPets; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11004 = &SKILLS_AllocSkillAndUpdatePassives; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11005 = static_cast<void (__fastcall *)(D2UnitStrc *, eD2Skills, int32_t, BOOL)>(&SetSkill); }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11006 = &SKILLS_FreeSkillAndUpdatePassives; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11007 = &SKILLS_IsSkillEquipped; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11008 = &SKILLS_ApplyAllPassiveStates; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11009 = &SKILLS_CalcSkillMinMaxToHit; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11010 = &SKILLS_CalcPetSkillDamage; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11011 = &SetDamageOnEvent; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11012 = &SKILLS_AddRandomSkillDamage; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11013 = &SKILLS_GetWeaponClassBitfield; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11014 = &SKILLS_SetupAnimTimerPercent; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11015 = &SKILLS_ForceAttackTarget; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11016 = &SKILLS_CanSwitchAi; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11017 = &SKILLS_UnitFindTestCallback; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11018 = &SKILLS_FindNearbyCorpse; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11019 = &SKILLS_CheckMissileCollision; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11020 = &GetMeleeRangePlusFour; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11021 = &SKILLS_ApplyAttackRateBuff; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11022 = &SKILLS_FreeMonsterMinions; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11023 = &SKILLS_GetUnitWalkVelocity; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11024 = &SKILLS_GetSummonMonsterClassId; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11025 = &SKILLS_CalcToHitAndApply; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11026 = &SKILLS_CalcMissileToHit; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11027 = &D2SetAuraEvent; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11028 = &SKILLS_ApplyEffectToUnitsInRange; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11029 = &DefaultExpireFunction; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11030 = &SetStateWithExpiryTime; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11031 = &SKILLS_SetStateWithCurse; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11032 = &CreatingAMissile; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11033 = &SKILLS_CreateMissileAtTarget; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11034 = &SKILLS_CreateMissileFromUnit; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11035 = &SetTimeoutEffect; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11036 = &SKILLS_ApplySkillDelay; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11037 = &Skills_SrvDoFunc_001_ShootArrow; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11038 = &Skills_SrvDoFunc_002_GenericMeleeHit; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11039 = &Skills_SrvDoFunc_003_Throw; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11040 = &Skills_SrvDoFunc_005_LeftHandThrow; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11041 = &SKILLS_SrvStartSkill; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11042 = &SKILL_SpawnMissileFunction; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11043 = &SKILLS_StartCurrentSkill; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11044 = &SKILLS_PeriodicSkillSpawnAndTimer; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11045 = &SKILLS_PeriodicSkillsCallback; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11046 = &SKILLS_PeriodicStatsCallback; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11047 = &SKILLS_InitAuraSkill; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11048 = &SKILL_AllocSkillPoint; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11049 = &Server_SelectSkill; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11050 = &ClearSkills; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11051 = &SKILL_ApplyStunState; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11052 = &SKILL_StunExpireAndRestoreAi; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11053 = &SKILL_CreateTimedAuraStatList; }
-namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11054 = &SKILLS_CallD2UpdateStateWithOne; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11024 = &SKILLS_CheckTargetFlags; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11025 = &SKILLS_ClampHpManaStamina; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11026 = &SKILLS_InvokeCallbackNoTarget; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11027 = &SKILLS_IsRoomInRange; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11028 = &SKILLS_ApplyAreaEffect; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11029 = &SKILLS_ApplyDamageToTarget; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11030 = &SKILLS_ApplyDamageCallback; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11031 = &SKILLS_ApplyAreaDamage; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11032 = &SKILLS_AreaEffect_FindNearestUnit; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11033 = &SKILLS_ApplyAreaHitAtUnit; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11034 = &SKILLS_AreaEffect_IncrementHitCount; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11035 = &SKILLS_ApplyAreaHitAtPos; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11036 = &SKILLS_AreaEffect_TrackBestUnitByUnitId; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11037 = &SKILLS_FindNextUnitInAreaByGUID; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11038 = &SKILLS_UpdatePetMax; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11039 = &SKILLS_UseChargedSkillCharge; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11040 = &CalculateManaUse; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11041 = &SKILLS_DeductManaCost; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11042 = &SKILL_CheckManaForCast; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11043 = &SKILLS_FindUnitsInRange; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11044 = &SKILLS_FreeUnitFindData; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11045 = &SKILLS_SetSrvDoFuncAndAttackTarget; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11046 = &BowDecreaseQuantity; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11047 = &RemoveQuanityOnUse; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11048 = &SKILLS_CheckThrowableAmmo; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11049 = &SKILLS_ApplySkillToHitAndDamage; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11050 = &SKILLS_GetWeaponBySkillType; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11051 = &Transmorgify; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11052 = &IsSkillBoundToClass; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11053 = &D2UpdateState; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11054 = &SKILLS_SetSkillDataByEType; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11055 = &SERVER_AppendDamageToUnitEvent; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11056 = &SKILLS_SrvStFn01_Attack; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11057 = &SKILLS_SrvStFn65_Throw; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11058 = &SKILLS_SrvStFn02_Kick; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11059 = &SKILLS_SrvStFn03_Unsummon; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11060 = &Skills_SrvDoFunc_004_RemovePetBySkillParam; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11061 = &SKILLS_ValidateSkillTarget; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11062 = &SKILLS_CalcPerDelayInterval; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11063 = &SKILLS_SetPeriodicSkillTimer; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11064 = &SKILLS_SetPeriodicStatOrSkillTimer; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11065 = &LinkPortal; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11066 = &SERVER_SpawnPortal; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11067 = &SKILLS_GetTargetOrCursorPos; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11068 = &SKILLS_NormalizeDirectionMin; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11069 = &SKILLS_NormalizeDirectionPerp; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11070 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, eMissilesId, eD2Skills, int32_t, int32_t)>(&SKILLS_CreateMissileRing); }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11071 = &SKILLS_CreateMissileStar; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11072 = &SKILLS_SpawnWeaponForHand; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11073 = &SKILLS_DispatchStateActiveFunc; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11074 = &SKILLS_DispatchSrvDoFunc; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11075 = &ClearNecroPet; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11076 = &SKILLS_InitSummonedPet; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11077 = &SKILL_CreateSummon; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11078 = &SKILLS_DropItemByCode; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11079 = &SKILLS_ForEachUnitInRangeCallback; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11080 = &SKILLS_ForEachUnitBaalWave; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11081 = &SKILLS_SetupBaalWaveParams; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11082 = &SKILLS_UpdatePassivesAndPets; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11083 = &SKILLS_AllocSkillAndUpdatePassives; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11084 = static_cast<void (__fastcall *)(D2UnitStrc *, eD2Skills, int32_t, BOOL)>(&SetSkill); }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11085 = &SKILLS_FreeSkillAndUpdatePassives; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11086 = &SKILLS_IsSkillEquipped; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11087 = &SKILLS_ApplyAllPassiveStates; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11088 = &SKILLS_CalcSkillMinMaxToHit; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11089 = &SKILLS_CalcPetSkillDamage; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11090 = &SetDamageOnEvent; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11091 = &SKILLS_AddRandomSkillDamage; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11092 = &SKILLS_GetWeaponClassBitfield; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11093 = &SKILLS_SetupAnimTimerPercent; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11094 = &SKILLS_ForceAttackTarget; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11095 = &SKILLS_CanSwitchAi; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11096 = &SKILLS_UnitFindTestCallback; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11097 = &SKILLS_FindNearbyCorpse; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11098 = &SKILLS_CheckMissileCollision; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11099 = &GetMeleeRangePlusFour; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11100 = &SKILLS_ApplyAttackRateBuff; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11101 = &SKILLS_FreeMonsterMinions; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11102 = &SKILLS_GetUnitWalkVelocity; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11103 = &SKILLS_GetSummonMonsterClassId; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11104 = &SKILLS_CalcToHitAndApply; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11105 = &SKILLS_CalcMissileToHit; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11106 = &D2SetAuraEvent; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11107 = &SKILLS_ApplyEffectToUnitsInRange; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11108 = &DefaultExpireFunction; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11109 = &SetStateWithExpiryTime; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11110 = &SKILLS_SetStateWithCurse; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11111 = &CreatingAMissile; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11112 = &SKILLS_CreateMissileAtTarget; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11113 = &SKILLS_CreateMissileFromUnit; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11114 = &SetTimeoutEffect; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11115 = &SKILLS_ApplySkillDelay; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11116 = &Skills_SrvDoFunc_001_ShootArrow; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11117 = &Skills_SrvDoFunc_002_GenericMeleeHit; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11118 = &Skills_SrvDoFunc_003_Throw; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11119 = &Skills_SrvDoFunc_005_LeftHandThrow; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11120 = &SKILLS_SrvStartSkill; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11121 = &SKILL_SpawnMissileFunction; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11122 = &SKILLS_StartCurrentSkill; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11123 = &SKILLS_PeriodicSkillSpawnAndTimer; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11124 = &SKILLS_PeriodicSkillsCallback; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11125 = &SKILLS_PeriodicStatsCallback; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11126 = &SKILLS_InitAuraSkill; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11127 = &SKILL_AllocSkillPoint; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11128 = &Server_SelectSkill; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11129 = &ClearSkills; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11130 = &SKILL_ApplyStunState; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11131 = &SKILL_StunExpireAndRestoreAi; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11132 = &SKILL_CreateTimedAuraStatList; }
+namespace D2Game::SKILLS::SkillsServer { constexpr auto d2lua_ov_11133 = &SKILLS_CallD2UpdateStateWithOne; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CheckTargetFlags", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10945, "nwwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ClampHpManaStamina", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10946, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_InvokeCallbackNoTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10947, "vpwpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_IsRoomInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10948, "npnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10949, "vpwnnnnppnpn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageToTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10950, "vpwwpn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10951, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10952, "npwnnnpn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_FindNearestUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10953, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10954, "wpwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_IncrementHitCount", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10955, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10956, "npwnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_TrackBestUnitByUnitId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10957, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindNextUnitInAreaByGUID", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10958, "wpwnnnnnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UpdatePetMax", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10959, "vpwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10960, "nppwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10961, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DeductManaCost", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10962, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CheckManaForCast", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10963, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10964, "ppwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FreeUnitFindData", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10965, "vpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetSrvDoFuncAndAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10966, "npwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.BowDecreaseQuantity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10967, "npww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.RemoveQuanityOnUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10968, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CheckThrowableAmmo", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10969, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillToHitAndDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10970, "vwww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponBySkillType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10971, "vnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Transmorgify", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10972, "vpww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.IsSkillBoundToClass", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10973, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.D2UpdateState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10974, "nwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetSkillDataByEType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10975, "vwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SERVER_AppendDamageToUnitEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10976, "vwpnnnpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn01_Attack", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10977, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn65_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10978, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn02_Kick", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10979, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn03_Unsummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10980, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_004_RemovePetBySkillParam", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10981, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ValidateSkillTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10982, "npwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcPerDelayInterval", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10983, "npwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10984, "npwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicStatOrSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10985, "npwnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.LinkPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10986, "wpwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SERVER_SpawnPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10987, "npwpnnnpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetTargetOrCursorPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10988, "npwpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionMin", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10989, "vpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionPerp", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10990, "vpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileRing", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10991, "vpwwnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileStar", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10992, "vpnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SpawnWeaponForHand", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10993, "npwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DispatchStateActiveFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10994, "vpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DispatchSrvDoFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10995, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.ClearNecroPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10996, "vwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_InitSummonedPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10997, "vwpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CreateSummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10998, "wpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DropItemByCode", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10999, "wpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitInRangeCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11000, "vpnwnnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitBaalWave", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11001, "vpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetupBaalWaveParams", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11002, "vpnnnwnnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UpdatePassivesAndPets", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11003, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AllocSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11004, "pwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11005, "vwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FreeSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11006, "vwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_IsSkillEquipped", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11007, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAllPassiveStates", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11008, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcSkillMinMaxToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11009, "vpwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcPetSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11010, "vwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetDamageOnEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11011, "nwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AddRandomSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11012, "vwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponClassBitfield", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11013, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetupAnimTimerPercent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11014, "vwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ForceAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11015, "npww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CanSwitchAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11016, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UnitFindTestCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11017, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindNearbyCorpse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11018, "wwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CheckMissileCollision", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11019, "npwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.GetMeleeRangePlusFour", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11020, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAttackRateBuff", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11021, "vwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FreeMonsterMinions", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11022, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetUnitWalkVelocity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11023, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetSummonMonsterClassId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11024, "nwnnnppp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcToHitAndApply", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11025, "npwwpnnpn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcMissileToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11026, "npwwnnpn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.D2SetAuraEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11027, "ppwnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyEffectToUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11028, "npnwnpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.DefaultExpireFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11029, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetStateWithExpiryTime", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11030, "pp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetStateWithCurse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11031, "vwwnnnnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.CreatingAMissile", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11032, "wpnwnnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileAtTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11033, "wpwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileFromUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11034, "wpnwnnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetTimeoutEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11035, "vpnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillDelay", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11036, "vpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_001_ShootArrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11037, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_002_GenericMeleeHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11038, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_003_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11039, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_005_LeftHandThrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11040, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStartSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11041, "npwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_SpawnMissileFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11042, "npwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_StartCurrentSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11043, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillSpawnAndTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11044, "vpw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11045, "vpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_PeriodicStatsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11046, "vpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_InitAuraSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11047, "vpnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_AllocSkillPoint", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11048, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Server_SelectSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11049, "vwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.ClearSkills", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11050, "vpw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_ApplyStunState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11051, "vpwwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_StunExpireAndRestoreAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11052, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CreateTimedAuraStatList", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11053, "ppwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CallD2UpdateStateWithOne", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11054, "vpn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CheckTargetFlags", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11024, "nwwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ClampHpManaStamina", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11025, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_InvokeCallbackNoTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11026, "vpwpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_IsRoomInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11027, "npnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11028, "vpwnnnnppnpn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageToTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11029, "vpwwpn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11030, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11031, "npwnnnpn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_FindNearestUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11032, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11033, "wpwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_IncrementHitCount", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11034, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11035, "npwnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_TrackBestUnitByUnitId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11036, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindNextUnitInAreaByGUID", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11037, "wpwnnnnnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UpdatePetMax", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11038, "vpwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11039, "nppwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11040, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DeductManaCost", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11041, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CheckManaForCast", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11042, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11043, "ppwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FreeUnitFindData", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11044, "vpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetSrvDoFuncAndAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11045, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.BowDecreaseQuantity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11046, "npww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.RemoveQuanityOnUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11047, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CheckThrowableAmmo", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11048, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillToHitAndDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11049, "vwww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponBySkillType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11050, "vnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Transmorgify", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11051, "vpww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.IsSkillBoundToClass", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11052, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.D2UpdateState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11053, "nwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetSkillDataByEType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11054, "vwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SERVER_AppendDamageToUnitEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11055, "vwpnnnpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn01_Attack", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11056, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn65_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11057, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn02_Kick", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11058, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn03_Unsummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11059, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_004_RemovePetBySkillParam", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11060, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ValidateSkillTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11061, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcPerDelayInterval", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11062, "npwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11063, "npwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicStatOrSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11064, "npwnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.LinkPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11065, "wpwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SERVER_SpawnPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11066, "npwpnnnpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetTargetOrCursorPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11067, "npwpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionMin", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11068, "vpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionPerp", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11069, "vpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileRing", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11070, "vpwwnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileStar", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11071, "vpnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SpawnWeaponForHand", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11072, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DispatchStateActiveFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11073, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DispatchSrvDoFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11074, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.ClearNecroPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11075, "vwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_InitSummonedPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11076, "vwpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CreateSummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11077, "wpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DropItemByCode", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11078, "wpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitInRangeCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11079, "vpnwnnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitBaalWave", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11080, "vpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetupBaalWaveParams", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11081, "vpnnnwnnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UpdatePassivesAndPets", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11082, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AllocSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11083, "pwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11084, "vwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FreeSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11085, "vwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_IsSkillEquipped", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11086, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAllPassiveStates", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11087, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcSkillMinMaxToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11088, "vpwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcPetSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11089, "vwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetDamageOnEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11090, "nwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AddRandomSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11091, "vwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponClassBitfield", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11092, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetupAnimTimerPercent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11093, "vwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ForceAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11094, "npww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CanSwitchAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11095, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UnitFindTestCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11096, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindNearbyCorpse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11097, "wwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CheckMissileCollision", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11098, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.GetMeleeRangePlusFour", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11099, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAttackRateBuff", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11100, "vwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FreeMonsterMinions", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11101, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetUnitWalkVelocity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11102, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_GetSummonMonsterClassId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11103, "nwnnnppp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcToHitAndApply", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11104, "npwwpnnpn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcMissileToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11105, "npwwnnpn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.D2SetAuraEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11106, "ppwnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyEffectToUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11107, "npnwnpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.DefaultExpireFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11108, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetStateWithExpiryTime", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11109, "pp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetStateWithCurse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11110, "vwwnnnnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.CreatingAMissile", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11111, "wpnwnnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileAtTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11112, "wpwnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileFromUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11113, "wpnwnnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SetTimeoutEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11114, "vpnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillDelay", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11115, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_001_ShootArrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11116, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_002_GenericMeleeHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11117, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_003_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11118, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_005_LeftHandThrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11119, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStartSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11120, "npwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_SpawnMissileFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11121, "npwnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_StartCurrentSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11122, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillSpawnAndTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11123, "vpw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11124, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_PeriodicStatsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11125, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_InitAuraSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11126, "vpnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_AllocSkillPoint", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11127, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Server_SelectSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11128, "vwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.ClearSkills", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11129, "vpw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_ApplyStunState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11130, "vpwwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_StunExpireAndRestoreAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11131, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CreateTimedAuraStatList", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11132, "ppwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CallD2UpdateStateWithOne", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11133, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10945, "D2Game.SKILLS.SkillsServer.SKILLS_CheckTargetFlags", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10945, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10946, "D2Game.SKILLS.SkillsServer.SKILLS_ClampHpManaStamina", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10946, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(10947, "D2Game.SKILLS.SkillsServer.SKILLS_InvokeCallbackNoTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10947, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|pfnSkillNoTargetCb|void"),
-    D2LUA_OV(10948, "D2Game.SKILLS.SkillsServer.SKILLS_IsRoomInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10948, 2, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(10949, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10949, 2, "vpwnnnnppnpn", "SGAMEDATA|D2UnitStrc|PFN_AreaEffectCallback|void|char"),
-    D2LUA_OV(10950, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageToTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10950, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10951, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10951, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10952, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10952, 2, "npwnnnpn", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10953, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_FindNearestUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10953, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10954, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10954, 2, "wpwnp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|fpAreaHitUnitFilter"),
-    D2LUA_OV(10955, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_IncrementHitCount", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10955, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10956, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10956, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10957, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_TrackBestUnitByUnitId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10957, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10958, "D2Game.SKILLS.SkillsServer.SKILLS_FindNextUnitInAreaByGUID", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10958, 2, "wpwnnnnnp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(10959, "D2Game.SKILLS.SkillsServer.SKILLS_UpdatePetMax", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10959, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10960, "D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10960, 2, "nppwn", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(10961, "D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10961, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10962, "D2Game.SKILLS.SkillsServer.SKILLS_DeductManaCost", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10962, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10963, "D2Game.SKILLS.SkillsServer.SKILL_CheckManaForCast", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10963, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(10964, "D2Game.SKILLS.SkillsServer.SKILLS_FindUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10964, 2, "ppwnnn", "D2UnitFindDataStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10965, "D2Game.SKILLS.SkillsServer.SKILLS_FreeUnitFindData", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10965, 2, "vpp", "SGAMEDATA|D2UnitFindDataStrc"),
-    D2LUA_OV(10966, "D2Game.SKILLS.SkillsServer.SKILLS_SetSrvDoFuncAndAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10966, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10967, "D2Game.SKILLS.SkillsServer.BowDecreaseQuantity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10967, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10968, "D2Game.SKILLS.SkillsServer.RemoveQuanityOnUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10968, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10969, "D2Game.SKILLS.SkillsServer.SKILLS_CheckThrowableAmmo", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10969, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(10970, "D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillToHitAndDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10970, 2, "vwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10971, "D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponBySkillType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10971, 2, "vnp", "D2InventoryStrc"),
-    D2LUA_OV(10972, "D2Game.SKILLS.SkillsServer.Transmorgify", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10972, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10973, "D2Game.SKILLS.SkillsServer.IsSkillBoundToClass", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10973, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10974, "D2Game.SKILLS.SkillsServer.D2UpdateState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10974, 2, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(10975, "D2Game.SKILLS.SkillsServer.SKILLS_SetSkillDataByEType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10975, 2, "vwpnn", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10976, "D2Game.SKILLS.SkillsServer.SERVER_AppendDamageToUnitEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10976, 2, "vwpnnnpp", "D2UnitStrc|D2DamageStrc|uint32_t|int"),
-    D2LUA_OV(10977, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn01_Attack", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10977, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10978, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn65_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10978, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10979, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn02_Kick", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10979, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10980, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn03_Unsummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10980, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10981, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_004_RemovePetBySkillParam", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10981, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10982, "D2Game.SKILLS.SkillsServer.SKILLS_ValidateSkillTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10982, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10983, "D2Game.SKILLS.SkillsServer.SKILLS_CalcPerDelayInterval", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10983, 2, "npwpnn", "SGAMEDATA|D2UnitStrc|D2SkillsTxt"),
-    D2LUA_OV(10984, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10984, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10985, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicStatOrSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10985, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10986, "D2Game.SKILLS.SkillsServer.LinkPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10986, 2, "wpwwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10987, "D2Game.SKILLS.SkillsServer.SERVER_SpawnPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10987, 2, "npwpnnnpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(10988, "D2Game.SKILLS.SkillsServer.SKILLS_GetTargetOrCursorPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10988, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint32_t|uint32_t"),
-    D2LUA_OV(10989, "D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionMin", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10989, 2, "vpp", "int|int"),
-    D2LUA_OV(10990, "D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionPerp", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10990, 2, "vpp", "int|int"),
-    D2LUA_OV(10991, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileRing", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10991, 2, "vpwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10992, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileStar", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10992, 2, "vpnp", "SGAMEDATA|D2SkillArgStrc"),
-    D2LUA_OV(10993, "D2Game.SKILLS.SkillsServer.SKILLS_SpawnWeaponForHand", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10993, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10994, "D2Game.SKILLS.SkillsServer.SKILLS_DispatchStateActiveFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10994, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10995, "D2Game.SKILLS.SkillsServer.SKILLS_DispatchSrvDoFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10995, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10996, "D2Game.SKILLS.SkillsServer.ClearNecroPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10996, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(10997, "D2Game.SKILLS.SkillsServer.SKILLS_InitSummonedPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10997, 2, "vwpp", "D2UnitStrc|SGAMEDATA|D2MonsterCastPetStrc"),
-    D2LUA_OV(10998, "D2Game.SKILLS.SkillsServer.SKILL_CreateSummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10998, 2, "wpp", "D2UnitStrc|SGAMEDATA|D2MonsterCastPetStrc"),
-    D2LUA_OV(10999, "D2Game.SKILLS.SkillsServer.SKILLS_DropItemByCode", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10999, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11000, "D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitInRangeCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11000, 2, "vpnwnnp", "SGAMEDATA|D2UnitStrc|fnSkillUnitProc"),
-    D2LUA_OV(11001, "D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitBaalWave", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11001, 2, "vpp", "SGAMEDATA|D2BaalWaveParamStrc"),
-    D2LUA_OV(11002, "D2Game.SKILLS.SkillsServer.SKILLS_SetupBaalWaveParams", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11002, 2, "vpnnnwnnp", "SGAMEDATA|D2UnitStrc|fpBaalWaveFunction"),
-    D2LUA_OV(11003, "D2Game.SKILLS.SkillsServer.SKILLS_UpdatePassivesAndPets", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11003, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11004, "D2Game.SKILLS.SkillsServer.SKILLS_AllocSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11004, 2, "pwn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(11005, "D2Game.SKILLS.SkillsServer.SetSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11005, 2, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(11006, "D2Game.SKILLS.SkillsServer.SKILLS_FreeSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11006, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11007, "D2Game.SKILLS.SkillsServer.SKILLS_IsSkillEquipped", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11007, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(11008, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAllPassiveStates", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11008, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11009, "D2Game.SKILLS.SkillsServer.SKILLS_CalcSkillMinMaxToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11009, 2, "vpwn", "int|D2UnitStrc"),
-    D2LUA_OV(11010, "D2Game.SKILLS.SkillsServer.SKILLS_CalcPetSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11010, 2, "vwp", "D2UnitStrc|int"),
-    D2LUA_OV(11011, "D2Game.SKILLS.SkillsServer.SetDamageOnEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11011, 2, "nwpnn", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11012, "D2Game.SKILLS.SkillsServer.SKILLS_AddRandomSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11012, 2, "vwpnn", "D2UnitStrc|int32_t"),
-    D2LUA_OV(11013, "D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponClassBitfield", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11013, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11014, "D2Game.SKILLS.SkillsServer.SKILLS_SetupAnimTimerPercent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11014, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11015, "D2Game.SKILLS.SkillsServer.SKILLS_ForceAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11015, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11016, "D2Game.SKILLS.SkillsServer.SKILLS_CanSwitchAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11016, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(11017, "D2Game.SKILLS.SkillsServer.SKILLS_UnitFindTestCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11017, 2, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
-    D2LUA_OV(11018, "D2Game.SKILLS.SkillsServer.SKILLS_FindNearbyCorpse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11018, 2, "wwwnn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11019, "D2Game.SKILLS.SkillsServer.SKILLS_CheckMissileCollision", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11019, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11020, "D2Game.SKILLS.SkillsServer.GetMeleeRangePlusFour", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11020, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11021, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAttackRateBuff", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11021, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11022, "D2Game.SKILLS.SkillsServer.SKILLS_FreeMonsterMinions", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11022, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11023, "D2Game.SKILLS.SkillsServer.SKILLS_GetUnitWalkVelocity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11023, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11024, "D2Game.SKILLS.SkillsServer.SKILLS_GetSummonMonsterClassId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11024, 2, "nwnnnppp", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(11025, "D2Game.SKILLS.SkillsServer.SKILLS_CalcToHitAndApply", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11025, 2, "npwwpnnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2SkillsTxt|D2DamageStrc"),
-    D2LUA_OV(11026, "D2Game.SKILLS.SkillsServer.SKILLS_CalcMissileToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11026, 2, "npwwnnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11027, "D2Game.SKILLS.SkillsServer.D2SetAuraEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11027, 2, "ppwnnnnnn", "D2SUnitEventStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11028, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyEffectToUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11028, 2, "npnwnpp", "SGAMEDATA|D2UnitStrc|pfnSkillRangeCb|void"),
-    D2LUA_OV(11029, "D2Game.SKILLS.SkillsServer.DefaultExpireFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11029, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(11030, "D2Game.SKILLS.SkillsServer.SetStateWithExpiryTime", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11030, 2, "pp", "D2StatListExStrc|D2StateExArgStrc"),
-    D2LUA_OV(11031, "D2Game.SKILLS.SkillsServer.SKILLS_SetStateWithCurse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11031, 2, "vwwnnnnp", "D2UnitStrc|D2UnitStrc|PFN_StatExpireCallback"),
-    D2LUA_OV(11032, "D2Game.SKILLS.SkillsServer.CreatingAMissile", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11032, 2, "wpnwnnnnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11033, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileAtTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11033, 2, "wpwnnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11034, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileFromUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11034, 2, "wpnwnnnnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11035, "D2Game.SKILLS.SkillsServer.SetTimeoutEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11035, 2, "vpnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11036, "D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillDelay", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11036, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11037, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_001_ShootArrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11037, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11038, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_002_GenericMeleeHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11038, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11039, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_003_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11039, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11040, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_005_LeftHandThrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11040, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11041, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStartSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11041, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11042, "D2Game.SKILLS.SkillsServer.SKILL_SpawnMissileFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11042, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11043, "D2Game.SKILLS.SkillsServer.SKILLS_StartCurrentSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11043, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11044, "D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillSpawnAndTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11044, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11045, "D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11045, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11046, "D2Game.SKILLS.SkillsServer.SKILLS_PeriodicStatsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11046, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11047, "D2Game.SKILLS.SkillsServer.SKILLS_InitAuraSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11047, 2, "vpnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11048, "D2Game.SKILLS.SkillsServer.SKILL_AllocSkillPoint", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11048, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(11049, "D2Game.SKILLS.SkillsServer.Server_SelectSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11049, 2, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(11050, "D2Game.SKILLS.SkillsServer.ClearSkills", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11050, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11051, "D2Game.SKILLS.SkillsServer.SKILL_ApplyStunState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11051, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11052, "D2Game.SKILLS.SkillsServer.SKILL_StunExpireAndRestoreAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11052, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(11053, "D2Game.SKILLS.SkillsServer.SKILL_CreateTimedAuraStatList", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11053, 2, "ppwwnnn", "D2StatListStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11054, "D2Game.SKILLS.SkillsServer.SKILLS_CallD2UpdateStateWithOne", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11054, 2, "vpn", "uint16_t"),
+    D2LUA_OV(11024, "D2Game.SKILLS.SkillsServer.SKILLS_CheckTargetFlags", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11024, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11025, "D2Game.SKILLS.SkillsServer.SKILLS_ClampHpManaStamina", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11025, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11026, "D2Game.SKILLS.SkillsServer.SKILLS_InvokeCallbackNoTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11026, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|pfnSkillNoTargetCb|void"),
+    D2LUA_OV(11027, "D2Game.SKILLS.SkillsServer.SKILLS_IsRoomInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11027, 2, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(11028, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11028, 2, "vpwnnnnppnpn", "SGAMEDATA|D2UnitStrc|PFN_AreaEffectCallback|void|char"),
+    D2LUA_OV(11029, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageToTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11029, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11030, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyDamageCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11030, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11031, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11031, 2, "npwnnnpn", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11032, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_FindNearestUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11032, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11033, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11033, 2, "wpwnp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|fpAreaHitUnitFilter"),
+    D2LUA_OV(11034, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_IncrementHitCount", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11034, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11035, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11035, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11036, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_TrackBestUnitByUnitId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11036, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11037, "D2Game.SKILLS.SkillsServer.SKILLS_FindNextUnitInAreaByGUID", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11037, 2, "wpwnnnnnp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(11038, "D2Game.SKILLS.SkillsServer.SKILLS_UpdatePetMax", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11038, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11039, "D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11039, 2, "nppwn", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(11040, "D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11040, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11041, "D2Game.SKILLS.SkillsServer.SKILLS_DeductManaCost", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11041, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(11042, "D2Game.SKILLS.SkillsServer.SKILL_CheckManaForCast", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11042, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11043, "D2Game.SKILLS.SkillsServer.SKILLS_FindUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11043, 2, "ppwnnn", "D2UnitFindDataStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11044, "D2Game.SKILLS.SkillsServer.SKILLS_FreeUnitFindData", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11044, 2, "vpp", "SGAMEDATA|D2UnitFindDataStrc"),
+    D2LUA_OV(11045, "D2Game.SKILLS.SkillsServer.SKILLS_SetSrvDoFuncAndAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11045, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11046, "D2Game.SKILLS.SkillsServer.BowDecreaseQuantity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11046, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11047, "D2Game.SKILLS.SkillsServer.RemoveQuanityOnUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11047, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11048, "D2Game.SKILLS.SkillsServer.SKILLS_CheckThrowableAmmo", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11048, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11049, "D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillToHitAndDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11049, 2, "vwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11050, "D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponBySkillType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11050, 2, "vnp", "D2InventoryStrc"),
+    D2LUA_OV(11051, "D2Game.SKILLS.SkillsServer.Transmorgify", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11051, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11052, "D2Game.SKILLS.SkillsServer.IsSkillBoundToClass", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11052, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(11053, "D2Game.SKILLS.SkillsServer.D2UpdateState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11053, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(11054, "D2Game.SKILLS.SkillsServer.SKILLS_SetSkillDataByEType", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11054, 2, "vwpnn", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11055, "D2Game.SKILLS.SkillsServer.SERVER_AppendDamageToUnitEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11055, 2, "vwpnnnpp", "D2UnitStrc|D2DamageStrc|uint32_t|int"),
+    D2LUA_OV(11056, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn01_Attack", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11056, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11057, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn65_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11057, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11058, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn02_Kick", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11058, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11059, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn03_Unsummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11059, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11060, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_004_RemovePetBySkillParam", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11060, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11061, "D2Game.SKILLS.SkillsServer.SKILLS_ValidateSkillTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11061, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11062, "D2Game.SKILLS.SkillsServer.SKILLS_CalcPerDelayInterval", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11062, 2, "npwpnn", "SGAMEDATA|D2UnitStrc|D2SkillsTxt"),
+    D2LUA_OV(11063, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11063, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11064, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicStatOrSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11064, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11065, "D2Game.SKILLS.SkillsServer.LinkPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11065, 2, "wpwwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11066, "D2Game.SKILLS.SkillsServer.SERVER_SpawnPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11066, 2, "npwpnnnpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(11067, "D2Game.SKILLS.SkillsServer.SKILLS_GetTargetOrCursorPos", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11067, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint32_t|uint32_t"),
+    D2LUA_OV(11068, "D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionMin", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11068, 2, "vpp", "int|int"),
+    D2LUA_OV(11069, "D2Game.SKILLS.SkillsServer.SKILLS_NormalizeDirectionPerp", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11069, 2, "vpp", "int|int"),
+    D2LUA_OV(11070, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileRing", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11070, 2, "vpwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11071, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileStar", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11071, 2, "vpnp", "SGAMEDATA|D2SkillArgStrc"),
+    D2LUA_OV(11072, "D2Game.SKILLS.SkillsServer.SKILLS_SpawnWeaponForHand", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11072, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11073, "D2Game.SKILLS.SkillsServer.SKILLS_DispatchStateActiveFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11073, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11074, "D2Game.SKILLS.SkillsServer.SKILLS_DispatchSrvDoFunc", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11074, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11075, "D2Game.SKILLS.SkillsServer.ClearNecroPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11075, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11076, "D2Game.SKILLS.SkillsServer.SKILLS_InitSummonedPet", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11076, 2, "vwpp", "D2UnitStrc|SGAMEDATA|D2MonsterCastPetStrc"),
+    D2LUA_OV(11077, "D2Game.SKILLS.SkillsServer.SKILL_CreateSummon", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11077, 2, "wpp", "D2UnitStrc|SGAMEDATA|D2MonsterCastPetStrc"),
+    D2LUA_OV(11078, "D2Game.SKILLS.SkillsServer.SKILLS_DropItemByCode", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11078, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11079, "D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitInRangeCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11079, 2, "vpnwnnp", "SGAMEDATA|D2UnitStrc|fnSkillUnitProc"),
+    D2LUA_OV(11080, "D2Game.SKILLS.SkillsServer.SKILLS_ForEachUnitBaalWave", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11080, 2, "vpp", "SGAMEDATA|D2BaalWaveParamStrc"),
+    D2LUA_OV(11081, "D2Game.SKILLS.SkillsServer.SKILLS_SetupBaalWaveParams", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11081, 2, "vpnnnwnnp", "SGAMEDATA|D2UnitStrc|fpBaalWaveFunction"),
+    D2LUA_OV(11082, "D2Game.SKILLS.SkillsServer.SKILLS_UpdatePassivesAndPets", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11082, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11083, "D2Game.SKILLS.SkillsServer.SKILLS_AllocSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11083, 2, "pwn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(11084, "D2Game.SKILLS.SkillsServer.SetSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11084, 2, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(11085, "D2Game.SKILLS.SkillsServer.SKILLS_FreeSkillAndUpdatePassives", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11085, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11086, "D2Game.SKILLS.SkillsServer.SKILLS_IsSkillEquipped", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11086, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(11087, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAllPassiveStates", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11087, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11088, "D2Game.SKILLS.SkillsServer.SKILLS_CalcSkillMinMaxToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11088, 2, "vpwn", "int|D2UnitStrc"),
+    D2LUA_OV(11089, "D2Game.SKILLS.SkillsServer.SKILLS_CalcPetSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11089, 2, "vwp", "D2UnitStrc|int"),
+    D2LUA_OV(11090, "D2Game.SKILLS.SkillsServer.SetDamageOnEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11090, 2, "nwpnn", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11091, "D2Game.SKILLS.SkillsServer.SKILLS_AddRandomSkillDamage", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11091, 2, "vwpnn", "D2UnitStrc|int32_t"),
+    D2LUA_OV(11092, "D2Game.SKILLS.SkillsServer.SKILLS_GetWeaponClassBitfield", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11092, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11093, "D2Game.SKILLS.SkillsServer.SKILLS_SetupAnimTimerPercent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11093, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11094, "D2Game.SKILLS.SkillsServer.SKILLS_ForceAttackTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11094, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11095, "D2Game.SKILLS.SkillsServer.SKILLS_CanSwitchAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11095, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(11096, "D2Game.SKILLS.SkillsServer.SKILLS_UnitFindTestCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11096, 2, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
+    D2LUA_OV(11097, "D2Game.SKILLS.SkillsServer.SKILLS_FindNearbyCorpse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11097, 2, "wwwnn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11098, "D2Game.SKILLS.SkillsServer.SKILLS_CheckMissileCollision", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11098, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11099, "D2Game.SKILLS.SkillsServer.GetMeleeRangePlusFour", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11099, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11100, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyAttackRateBuff", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11100, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11101, "D2Game.SKILLS.SkillsServer.SKILLS_FreeMonsterMinions", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11101, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11102, "D2Game.SKILLS.SkillsServer.SKILLS_GetUnitWalkVelocity", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11102, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11103, "D2Game.SKILLS.SkillsServer.SKILLS_GetSummonMonsterClassId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11103, 2, "nwnnnppp", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(11104, "D2Game.SKILLS.SkillsServer.SKILLS_CalcToHitAndApply", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11104, 2, "npwwpnnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2SkillsTxt|D2DamageStrc"),
+    D2LUA_OV(11105, "D2Game.SKILLS.SkillsServer.SKILLS_CalcMissileToHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11105, 2, "npwwnnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11106, "D2Game.SKILLS.SkillsServer.D2SetAuraEvent", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11106, 2, "ppwnnnnnn", "D2SUnitEventStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11107, "D2Game.SKILLS.SkillsServer.SKILLS_ApplyEffectToUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11107, 2, "npnwnpp", "SGAMEDATA|D2UnitStrc|pfnSkillRangeCb|void"),
+    D2LUA_OV(11108, "D2Game.SKILLS.SkillsServer.DefaultExpireFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11108, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(11109, "D2Game.SKILLS.SkillsServer.SetStateWithExpiryTime", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11109, 2, "pp", "D2StatListExStrc|D2StateExArgStrc"),
+    D2LUA_OV(11110, "D2Game.SKILLS.SkillsServer.SKILLS_SetStateWithCurse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11110, 2, "vwwnnnnp", "D2UnitStrc|D2UnitStrc|PFN_StatExpireCallback"),
+    D2LUA_OV(11111, "D2Game.SKILLS.SkillsServer.CreatingAMissile", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11111, 2, "wpnwnnnnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11112, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileAtTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11112, 2, "wpwnnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11113, "D2Game.SKILLS.SkillsServer.SKILLS_CreateMissileFromUnit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11113, 2, "wpnwnnnnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11114, "D2Game.SKILLS.SkillsServer.SetTimeoutEffect", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11114, 2, "vpnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11115, "D2Game.SKILLS.SkillsServer.SKILLS_ApplySkillDelay", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11115, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11116, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_001_ShootArrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11116, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11117, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_002_GenericMeleeHit", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11117, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11118, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_003_Throw", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11118, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11119, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_005_LeftHandThrow", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11119, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11120, "D2Game.SKILLS.SkillsServer.SKILLS_SrvStartSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11120, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11121, "D2Game.SKILLS.SkillsServer.SKILL_SpawnMissileFunction", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11121, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11122, "D2Game.SKILLS.SkillsServer.SKILLS_StartCurrentSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11122, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11123, "D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillSpawnAndTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11123, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11124, "D2Game.SKILLS.SkillsServer.SKILLS_PeriodicSkillsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11124, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11125, "D2Game.SKILLS.SkillsServer.SKILLS_PeriodicStatsCallback", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11125, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11126, "D2Game.SKILLS.SkillsServer.SKILLS_InitAuraSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11126, 2, "vpnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11127, "D2Game.SKILLS.SkillsServer.SKILL_AllocSkillPoint", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11127, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(11128, "D2Game.SKILLS.SkillsServer.Server_SelectSkill", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11128, 2, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(11129, "D2Game.SKILLS.SkillsServer.ClearSkills", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11129, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11130, "D2Game.SKILLS.SkillsServer.SKILL_ApplyStunState", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11130, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11131, "D2Game.SKILLS.SkillsServer.SKILL_StunExpireAndRestoreAi", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11131, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(11132, "D2Game.SKILLS.SkillsServer.SKILL_CreateTimedAuraStatList", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11132, 2, "ppwwnnn", "D2StatListStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11133, "D2Game.SKILLS.SkillsServer.SKILLS_CallD2UpdateStateWithOne", ::D2Game::SKILLS::SkillsServer::d2lua_ov_11133, 2, "vpn", "uint16_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillsServer = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

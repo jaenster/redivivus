@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Net::SRC::D2Net { constexpr auto d2lua_ov_12442 = &NET_GetLocalIPAddressString; }
-namespace D2Net::SRC::D2Net { constexpr auto d2lua_ov_12443 = &NET_D2GS_CLIENT_ExtractPacketSize; }
-namespace D2Net::SRC::D2Net { constexpr auto d2lua_ov_12444 = &NET_D2GS_CLIENT_FreeAllClientD2Packets; }
+namespace D2Net::SRC::D2Net { constexpr auto d2lua_ov_12521 = &NET_GetLocalIPAddressString; }
+namespace D2Net::SRC::D2Net { constexpr auto d2lua_ov_12522 = &NET_D2GS_CLIENT_ExtractPacketSize; }
+namespace D2Net::SRC::D2Net { constexpr auto d2lua_ov_12523 = &NET_D2GS_CLIENT_FreeAllClientD2Packets; }
 
-D2LUA_OV_CHECK("D2Net.SRC.D2Net.NET_GetLocalIPAddressString", ::D2Net::SRC::D2Net::d2lua_ov_12442, "vp");
-D2LUA_OV_CHECK("D2Net.SRC.D2Net.NET_D2GS_CLIENT_ExtractPacketSize", ::D2Net::SRC::D2Net::d2lua_ov_12443, "npppn");
-D2LUA_OV_CHECK("D2Net.SRC.D2Net.NET_D2GS_CLIENT_FreeAllClientD2Packets", ::D2Net::SRC::D2Net::d2lua_ov_12444, "npp");
+D2LUA_OV_CHECK("D2Net.SRC.D2Net.NET_GetLocalIPAddressString", ::D2Net::SRC::D2Net::d2lua_ov_12521, "vp");
+D2LUA_OV_CHECK("D2Net.SRC.D2Net.NET_D2GS_CLIENT_ExtractPacketSize", ::D2Net::SRC::D2Net::d2lua_ov_12522, "npppn");
+D2LUA_OV_CHECK("D2Net.SRC.D2Net.NET_D2GS_CLIENT_FreeAllClientD2Packets", ::D2Net::SRC::D2Net::d2lua_ov_12523, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12442, "D2Net.SRC.D2Net.NET_GetLocalIPAddressString", ::D2Net::SRC::D2Net::d2lua_ov_12442, 6, "vp", "char"),
-    D2LUA_OV(12443, "D2Net.SRC.D2Net.NET_D2GS_CLIENT_ExtractPacketSize", ::D2Net::SRC::D2Net::d2lua_ov_12443, 6, "npppn", "LPCRITICAL_SECTION|D2OnePacketClientStrc|char"),
-    D2LUA_OV(12444, "D2Net.SRC.D2Net.NET_D2GS_CLIENT_FreeAllClientD2Packets", ::D2Net::SRC::D2Net::d2lua_ov_12444, 6, "npp", "LPCRITICAL_SECTION|D2OnePacketClientStrc"),
+    D2LUA_OV(12521, "D2Net.SRC.D2Net.NET_GetLocalIPAddressString", ::D2Net::SRC::D2Net::d2lua_ov_12521, 6, "vp", "char"),
+    D2LUA_OV(12522, "D2Net.SRC.D2Net.NET_D2GS_CLIENT_ExtractPacketSize", ::D2Net::SRC::D2Net::d2lua_ov_12522, 6, "npppn", "LPCRITICAL_SECTION|D2OnePacketClientStrc|char"),
+    D2LUA_OV(12523, "D2Net.SRC.D2Net.NET_D2GS_CLIENT_FreeAllClientD2Packets", ::D2Net::SRC::D2Net::d2lua_ov_12523, 6, "npp", "LPCRITICAL_SECTION|D2OnePacketClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Net_Src_D2Net = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

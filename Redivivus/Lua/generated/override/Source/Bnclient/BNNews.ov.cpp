@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_0 = &BNNEWS_SetNewsChannel; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_1 = &BNNEWS_GetNewsEntryByIndex; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_2 = &BNNEWS_RoundToPowerOfTwo; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_3 = &BNNEWS_RoundUpToMultiple; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_4 = &Unreferenced_0051d350; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_5 = &BNNEWS_SaveToCache; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_6 = &BNNEWS_InvokeCallbacks; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_7 = &TSFixedArray_Ui_Destructor_Unref_0051d570; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_8 = &BNNEWS_DestroyNewsTable; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_9 = &BNNEWS_ReallocateNewsTable; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_10 = &TSFixedArray_Ui_Destructor_Unref_0051d670; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_11 = &Unreferenced_0051d690; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_12 = &BNNEWS_ClearNewsTable; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_13 = &BNNEWS_EnsureCapacityWithGrowth; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_14 = &Unreferenced_0051d720; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_15 = &Unreferenced_0051d730; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_16 = &BNNEWS_Shutdown; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_17 = &BNNEWS_AllocateNewsEntry; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_18 = &BNNEWS_EnsureCapacity; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_19 = &BNNEWS_SetNewsEntryCount; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_20 = &NET_SID_CLIENT_Incoming0x46; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_21 = &BNNEWS_LoadCachedNews; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_79 = &BNNEWS_SetNewsChannel; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_80 = &BNNEWS_GetNewsEntryByIndex; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_81 = &BNNEWS_RoundToPowerOfTwo; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_82 = &BNNEWS_RoundUpToMultiple; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_83 = &Unreferenced_0051d350; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_84 = &BNNEWS_SaveToCache; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_85 = &BNNEWS_InvokeCallbacks; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_86 = &TSFixedArray_Ui_Destructor_Unref_0051d570; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_87 = &BNNEWS_DestroyNewsTable; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_88 = &BNNEWS_ReallocateNewsTable; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_89 = &TSFixedArray_Ui_Destructor_Unref_0051d670; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_90 = &Unreferenced_0051d690; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_91 = &BNNEWS_ClearNewsTable; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_92 = &BNNEWS_EnsureCapacityWithGrowth; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_93 = &Unreferenced_0051d720; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_94 = &Unreferenced_0051d730; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_95 = &BNNEWS_Shutdown; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_96 = &BNNEWS_AllocateNewsEntry; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_97 = &BNNEWS_EnsureCapacity; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_98 = &BNNEWS_SetNewsEntryCount; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_99 = &NET_SID_CLIENT_Incoming0x46; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_100 = &BNNEWS_LoadCachedNews; }
 
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SetNewsChannel", ::Bnclient::BnSend::d2lua_ov_0, "vn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_GetNewsEntryByIndex", ::Bnclient::BnSend::d2lua_ov_1, "npn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_RoundToPowerOfTwo", ::Bnclient::BnSend::d2lua_ov_2, "npn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_RoundUpToMultiple", ::Bnclient::BnSend::d2lua_ov_3, "nnn");
-D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d350", ::Bnclient::BnSend::d2lua_ov_4, "vpp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_5, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_InvokeCallbacks", ::Bnclient::BnSend::d2lua_ov_6, "v");
-D2LUA_OV_CHECK("Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d570", ::Bnclient::BnSend::d2lua_ov_7, "vp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DestroyNewsTable", ::Bnclient::BnSend::d2lua_ov_8, "ppn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_ReallocateNewsTable", ::Bnclient::BnSend::d2lua_ov_9, "vpn");
-D2LUA_OV_CHECK("Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d670", ::Bnclient::BnSend::d2lua_ov_10, "vp");
-D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d690", ::Bnclient::BnSend::d2lua_ov_11, "pp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_ClearNewsTable", ::Bnclient::BnSend::d2lua_ov_12, "vp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_EnsureCapacityWithGrowth", ::Bnclient::BnSend::d2lua_ov_13, "vpnn");
-D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d720", ::Bnclient::BnSend::d2lua_ov_14, "pp");
-D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d730", ::Bnclient::BnSend::d2lua_ov_15, "vp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_Shutdown", ::Bnclient::BnSend::d2lua_ov_16, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_AllocateNewsEntry", ::Bnclient::BnSend::d2lua_ov_17, "np");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_EnsureCapacity", ::Bnclient::BnSend::d2lua_ov_18, "vpn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SetNewsEntryCount", ::Bnclient::BnSend::d2lua_ov_19, "vpn");
-D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Incoming0x46", ::Bnclient::BnSend::d2lua_ov_20, "npn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_LoadCachedNews", ::Bnclient::BnSend::d2lua_ov_21, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SetNewsChannel", ::Bnclient::BnSend::d2lua_ov_79, "vn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_GetNewsEntryByIndex", ::Bnclient::BnSend::d2lua_ov_80, "npn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_RoundToPowerOfTwo", ::Bnclient::BnSend::d2lua_ov_81, "npn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_RoundUpToMultiple", ::Bnclient::BnSend::d2lua_ov_82, "nnn");
+D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d350", ::Bnclient::BnSend::d2lua_ov_83, "vpp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_84, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_InvokeCallbacks", ::Bnclient::BnSend::d2lua_ov_85, "v");
+D2LUA_OV_CHECK("Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d570", ::Bnclient::BnSend::d2lua_ov_86, "vp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DestroyNewsTable", ::Bnclient::BnSend::d2lua_ov_87, "ppn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_ReallocateNewsTable", ::Bnclient::BnSend::d2lua_ov_88, "vpn");
+D2LUA_OV_CHECK("Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d670", ::Bnclient::BnSend::d2lua_ov_89, "vp");
+D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d690", ::Bnclient::BnSend::d2lua_ov_90, "pp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_ClearNewsTable", ::Bnclient::BnSend::d2lua_ov_91, "vp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_EnsureCapacityWithGrowth", ::Bnclient::BnSend::d2lua_ov_92, "vpnn");
+D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d720", ::Bnclient::BnSend::d2lua_ov_93, "pp");
+D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051d730", ::Bnclient::BnSend::d2lua_ov_94, "vp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_Shutdown", ::Bnclient::BnSend::d2lua_ov_95, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_AllocateNewsEntry", ::Bnclient::BnSend::d2lua_ov_96, "np");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_EnsureCapacity", ::Bnclient::BnSend::d2lua_ov_97, "vpn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_SetNewsEntryCount", ::Bnclient::BnSend::d2lua_ov_98, "vpn");
+D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Incoming0x46", ::Bnclient::BnSend::d2lua_ov_99, "npn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_LoadCachedNews", ::Bnclient::BnSend::d2lua_ov_100, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(0, "Bnclient.BnSend.BNNEWS_SetNewsChannel", ::Bnclient::BnSend::d2lua_ov_0, 4, "vn", ""),
-    D2LUA_OV(1, "Bnclient.BnSend.BNNEWS_GetNewsEntryByIndex", ::Bnclient::BnSend::d2lua_ov_1, 4, "npn", "int"),
-    D2LUA_OV(2, "Bnclient.BnSend.BNNEWS_RoundToPowerOfTwo", ::Bnclient::BnSend::d2lua_ov_2, 4, "npn", "D2BnNewsTableStrc"),
-    D2LUA_OV(3, "Bnclient.BnSend.BNNEWS_RoundUpToMultiple", ::Bnclient::BnSend::d2lua_ov_3, 4, "nnn", ""),
-    D2LUA_OV(4, "Bnclient.BnSend.Unreferenced_0051d350", ::Bnclient::BnSend::d2lua_ov_4, 4, "vpp", "uint32_t|uint32_t"),
-    D2LUA_OV(5, "Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_5, 4, "n", ""),
-    D2LUA_OV(6, "Bnclient.BnSend.BNNEWS_InvokeCallbacks", ::Bnclient::BnSend::d2lua_ov_6, 4, "v", ""),
-    D2LUA_OV(7, "Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d570", ::Bnclient::BnSend::d2lua_ov_7, 4, "vp", "void"),
-    D2LUA_OV(8, "Bnclient.BnSend.BNNEWS_DestroyNewsTable", ::Bnclient::BnSend::d2lua_ov_8, 4, "ppn", "void|D2BnNewsTableStrc"),
-    D2LUA_OV(9, "Bnclient.BnSend.BNNEWS_ReallocateNewsTable", ::Bnclient::BnSend::d2lua_ov_9, 4, "vpn", "D2BnNewsTableStrc"),
-    D2LUA_OV(10, "Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d670", ::Bnclient::BnSend::d2lua_ov_10, 4, "vp", "void"),
-    D2LUA_OV(11, "Bnclient.BnSend.Unreferenced_0051d690", ::Bnclient::BnSend::d2lua_ov_11, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(12, "Bnclient.BnSend.BNNEWS_ClearNewsTable", ::Bnclient::BnSend::d2lua_ov_12, 4, "vp", "D2BnNewsTableStrc"),
-    D2LUA_OV(13, "Bnclient.BnSend.BNNEWS_EnsureCapacityWithGrowth", ::Bnclient::BnSend::d2lua_ov_13, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(14, "Bnclient.BnSend.Unreferenced_0051d720", ::Bnclient::BnSend::d2lua_ov_14, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(15, "Bnclient.BnSend.Unreferenced_0051d730", ::Bnclient::BnSend::d2lua_ov_15, 4, "vp", "void"),
-    D2LUA_OV(16, "Bnclient.BnSend.BNNEWS_Shutdown", ::Bnclient::BnSend::d2lua_ov_16, 4, "n", ""),
-    D2LUA_OV(17, "Bnclient.BnSend.BNNEWS_AllocateNewsEntry", ::Bnclient::BnSend::d2lua_ov_17, 4, "np", "uint32_t"),
-    D2LUA_OV(18, "Bnclient.BnSend.BNNEWS_EnsureCapacity", ::Bnclient::BnSend::d2lua_ov_18, 4, "vpn", "D2BnNewsTableStrc"),
-    D2LUA_OV(19, "Bnclient.BnSend.BNNEWS_SetNewsEntryCount", ::Bnclient::BnSend::d2lua_ov_19, 4, "vpn", "D2BnNewsTableStrc"),
-    D2LUA_OV(20, "Bnclient.BnSend.NET_SID_CLIENT_Incoming0x46", ::Bnclient::BnSend::d2lua_ov_20, 4, "npn", "char"),
-    D2LUA_OV(21, "Bnclient.BnSend.BNNEWS_LoadCachedNews", ::Bnclient::BnSend::d2lua_ov_21, 4, "n", ""),
+    D2LUA_OV(79, "Bnclient.BnSend.BNNEWS_SetNewsChannel", ::Bnclient::BnSend::d2lua_ov_79, 4, "vn", ""),
+    D2LUA_OV(80, "Bnclient.BnSend.BNNEWS_GetNewsEntryByIndex", ::Bnclient::BnSend::d2lua_ov_80, 4, "npn", "int"),
+    D2LUA_OV(81, "Bnclient.BnSend.BNNEWS_RoundToPowerOfTwo", ::Bnclient::BnSend::d2lua_ov_81, 4, "npn", "D2BnNewsTableStrc"),
+    D2LUA_OV(82, "Bnclient.BnSend.BNNEWS_RoundUpToMultiple", ::Bnclient::BnSend::d2lua_ov_82, 4, "nnn", ""),
+    D2LUA_OV(83, "Bnclient.BnSend.Unreferenced_0051d350", ::Bnclient::BnSend::d2lua_ov_83, 4, "vpp", "uint32_t|uint32_t"),
+    D2LUA_OV(84, "Bnclient.BnSend.BNNEWS_SaveToCache", ::Bnclient::BnSend::d2lua_ov_84, 4, "n", ""),
+    D2LUA_OV(85, "Bnclient.BnSend.BNNEWS_InvokeCallbacks", ::Bnclient::BnSend::d2lua_ov_85, 4, "v", ""),
+    D2LUA_OV(86, "Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d570", ::Bnclient::BnSend::d2lua_ov_86, 4, "vp", "void"),
+    D2LUA_OV(87, "Bnclient.BnSend.BNNEWS_DestroyNewsTable", ::Bnclient::BnSend::d2lua_ov_87, 4, "ppn", "void|D2BnNewsTableStrc"),
+    D2LUA_OV(88, "Bnclient.BnSend.BNNEWS_ReallocateNewsTable", ::Bnclient::BnSend::d2lua_ov_88, 4, "vpn", "D2BnNewsTableStrc"),
+    D2LUA_OV(89, "Bnclient.BnSend.TSFixedArray_Ui_Destructor_Unref_0051d670", ::Bnclient::BnSend::d2lua_ov_89, 4, "vp", "void"),
+    D2LUA_OV(90, "Bnclient.BnSend.Unreferenced_0051d690", ::Bnclient::BnSend::d2lua_ov_90, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(91, "Bnclient.BnSend.BNNEWS_ClearNewsTable", ::Bnclient::BnSend::d2lua_ov_91, 4, "vp", "D2BnNewsTableStrc"),
+    D2LUA_OV(92, "Bnclient.BnSend.BNNEWS_EnsureCapacityWithGrowth", ::Bnclient::BnSend::d2lua_ov_92, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(93, "Bnclient.BnSend.Unreferenced_0051d720", ::Bnclient::BnSend::d2lua_ov_93, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(94, "Bnclient.BnSend.Unreferenced_0051d730", ::Bnclient::BnSend::d2lua_ov_94, 4, "vp", "void"),
+    D2LUA_OV(95, "Bnclient.BnSend.BNNEWS_Shutdown", ::Bnclient::BnSend::d2lua_ov_95, 4, "n", ""),
+    D2LUA_OV(96, "Bnclient.BnSend.BNNEWS_AllocateNewsEntry", ::Bnclient::BnSend::d2lua_ov_96, 4, "np", "uint32_t"),
+    D2LUA_OV(97, "Bnclient.BnSend.BNNEWS_EnsureCapacity", ::Bnclient::BnSend::d2lua_ov_97, 4, "vpn", "D2BnNewsTableStrc"),
+    D2LUA_OV(98, "Bnclient.BnSend.BNNEWS_SetNewsEntryCount", ::Bnclient::BnSend::d2lua_ov_98, 4, "vpn", "D2BnNewsTableStrc"),
+    D2LUA_OV(99, "Bnclient.BnSend.NET_SID_CLIENT_Incoming0x46", ::Bnclient::BnSend::d2lua_ov_99, 4, "npn", "char"),
+    D2LUA_OV(100, "Bnclient.BnSend.BNNEWS_LoadCachedNews", ::Bnclient::BnSend::d2lua_ov_100, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_BNNews = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

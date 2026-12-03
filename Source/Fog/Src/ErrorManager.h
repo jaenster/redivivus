@@ -87,7 +87,7 @@ void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, in
 // Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via SFILE_GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LOGFILE_StoreGameStartupInfo.
 void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
 // Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 void __fastcall StubHook1_Unref_004016b0(uint32_t dwThreadId, HANDLE hThread);
 BOOL __stdcall FOG_ReturnZeroCallback(char * szFileName, void * pContext);
 void __fastcall StubHook1_Unref_00403f50(uint32_t dwThreadId, HANDLE hThread);

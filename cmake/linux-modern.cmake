@@ -56,6 +56,10 @@ foreach(m IN LISTS D2_MODERN_MODULES)
     endif()
 endforeach()
 list(APPEND D2_MODERN_SOURCES "${CMAKE_SOURCE_DIR}/Source/globals/globals.cpp")
+# 3rdparty/crashy/crashyRoot.cpp is one 1.14d object: crashy's report file and process calls
+# (Windows only; 3rdparty/modernstubs stands in) and the Fog crash, symbol and file helpers that
+# share the object with them, which every build needs.
+list(APPEND D2_MODERN_SOURCES "${CMAKE_SOURCE_DIR}/3rdparty/crashy/crashyRoot.cpp")
 list(APPEND D2_MODERN_SOURCES "${CMAKE_SOURCE_DIR}/Redivivus/d2_static_init.cpp")
 list(FILTER D2_MODERN_SOURCES EXCLUDE REGEX "/Source/(D2gfx|D2Hell)/Mac/")
 # The Windows LNG resource loader and the Warden client, left out as in the macOS builds.
@@ -72,7 +76,7 @@ if(REDIVIVUS_MODS)
     set(_mapped)
     foreach(_src IN LISTS D2_MODERN_SOURCES)
         set(_ov "")
-        if(_src MATCHES "^${CMAKE_SOURCE_DIR}/(Source/.*)\\.cpp$")
+        if(_src MATCHES "^${CMAKE_SOURCE_DIR}/(Source/.*|3rdparty/crashy/crashyRoot)\\.cpp$")
             set(_ov "${CMAKE_SOURCE_DIR}/Redivivus/Lua/generated/override/${CMAKE_MATCH_1}.ov.cpp")
         endif()
         if(_ov AND EXISTS "${_ov}")

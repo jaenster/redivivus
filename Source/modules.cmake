@@ -32,13 +32,12 @@ set(D2_MODULE_crashy_LOADS )
 set(D2_MODULE_crashy_PUBLIC "3rdparty/crashy/crashy.h")
 set(D2_MODULE_crashy_SEES crashy Fog Storm D2Hell D2Headers Redivivus)
 set(D2_MODULE_crashy_EXCEPTIONS )
-set(D2_MODULE_crashy_STRICT ON)
+set(D2_MODULE_crashy_STRICT OFF)
 set(D2_MODULE_crashy_GENERATED ON)
 set(D2_MODULE_crashy_DATA "Source/globals/crashy.cpp")
 set(D2_MODULE_crashy_UNIT_ORDER "original-address")
 set(D2_MODULE_crashy_UNITS
     3rdparty/crashy/crashyRoot.cpp  # 00401000 (outside the module's runs), 4 runs
-    3rdparty/crashy/Report.cpp  # 00401070 (outside the module's runs), 1 run
 )
 
 # Fog -> Storm (import): 1.13d Fog import table: 32 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -59,7 +58,6 @@ set(D2_MODULE_Fog_UNIT_ORDER "original-address")
 set(D2_MODULE_Fog_UNITS
     Source/Fog/Src/ErrorManager.cpp  # 004016b0, 9 runs
     Source/Fog/Debug.cpp  # 00401a70, 7 runs
-    Source/Fog/File.cpp  # 00403040, 3 runs
     Source/Fog/Engine/Application.cpp  # 004046d0, 2 runs
     Source/Fog/Source/SFile.cpp  # 00406870, 2 runs
     Source/Fog/Src/QServer/QServer.cpp  # 004080a0, 4 runs
