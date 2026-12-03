@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13573 = &QSERVER_CloseAllConnections; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13574 = &SendToClientOnline; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13575 = &QSERVER_AllocateConnectionStruct; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13576 = &SocketThreadMain; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13577 = &CreateSocketOnline; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13567 = &QSERVER_CloseAllConnections; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13568 = &SendToClientOnline; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13569 = &QSERVER_AllocateConnectionStruct; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13570 = &SocketThreadMain; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13571 = &CreateSocketOnline; }
 
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13573, "vp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13574, "npppn");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", ::Fog::Src::QServer::QServer98::d2lua_ov_13575, "vnnp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13576, "np");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13577, "npn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13567, "vp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13568, "npppn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", ::Fog::Src::QServer::QServer98::d2lua_ov_13569, "vnnp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13570, "np");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13571, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13573, "Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13573, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13574, "Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13574, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
-    D2LUA_OV(13575, "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", ::Fog::Src::QServer::QServer98::d2lua_ov_13575, 6, "vnnp", "D2QServerStrc"),
-    D2LUA_OV(13576, "Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13576, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13577, "Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13577, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13567, "Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13567, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13568, "Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13568, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
+    D2LUA_OV(13569, "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", ::Fog::Src::QServer::QServer98::d2lua_ov_13569, 6, "vnnp", "D2QServerStrc"),
+    D2LUA_OV(13570, "Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13570, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13571, "Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13571, 6, "npn", "D2QServerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_QServer_QServer98 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

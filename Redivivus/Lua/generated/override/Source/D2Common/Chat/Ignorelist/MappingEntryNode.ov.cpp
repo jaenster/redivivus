@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Chat::Ignorelist::MappingEntryNode { constexpr auto d2lua_ov_4690 = static_cast<void (__thiscall *)(::MappingEntryNode *)>(&Destructor); }
-namespace D2Common::Chat::Ignorelist::MappingEntryNode { constexpr auto d2lua_ov_4691 = static_cast<::MappingEntryNode * (__thiscall *)(::MappingEntryNode *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Common::Chat::Ignorelist::MappingEntryNode { constexpr auto d2lua_ov_4692 = static_cast<::MappingEntryNode * (__thiscall *)(::MappingEntryNode *, char *)>(&Constructor); }
+namespace D2Common::Chat::Ignorelist::MappingEntryNode { constexpr auto d2lua_ov_4686 = static_cast<void (__thiscall *)(::MappingEntryNode *)>(&Destructor); }
+namespace D2Common::Chat::Ignorelist::MappingEntryNode { constexpr auto d2lua_ov_4687 = static_cast<::MappingEntryNode * (__thiscall *)(::MappingEntryNode *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Common::Chat::Ignorelist::MappingEntryNode { constexpr auto d2lua_ov_4688 = static_cast<::MappingEntryNode * (__thiscall *)(::MappingEntryNode *, char *)>(&Constructor); }
 
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MappingEntryNode.Destructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4690, "vp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MappingEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4691, "ppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MappingEntryNode.Constructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4692, "ppp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MappingEntryNode.Destructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4686, "vp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MappingEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4687, "ppn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.MappingEntryNode.Constructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4688, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4690, "D2Common.Chat.Ignorelist.MappingEntryNode.Destructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4690, 6, "vp", "MappingEntryNode"),
-    D2LUA_OV(4691, "D2Common.Chat.Ignorelist.MappingEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4691, 6, "ppn", "MappingEntryNode|MappingEntryNode"),
-    D2LUA_OV(4692, "D2Common.Chat.Ignorelist.MappingEntryNode.Constructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4692, 6, "ppp", "MappingEntryNode|MappingEntryNode|char"),
+    D2LUA_OV(4686, "D2Common.Chat.Ignorelist.MappingEntryNode.Destructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4686, 6, "vp", "MappingEntryNode"),
+    D2LUA_OV(4687, "D2Common.Chat.Ignorelist.MappingEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4687, 6, "ppn", "MappingEntryNode|MappingEntryNode"),
+    D2LUA_OV(4688, "D2Common.Chat.Ignorelist.MappingEntryNode.Constructor", ::D2Common::Chat::Ignorelist::MappingEntryNode::d2lua_ov_4688, 6, "ppp", "MappingEntryNode|MappingEntryNode|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist_MappingEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

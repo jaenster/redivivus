@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7269 = &RENDERER_D3D_InitializeTextureCachePool; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7270 = &D3DTEXCACHE_SetPalette; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7271 = &D3DTEXCACHE_InsertNodeAtTail; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7272 = &D3DTEXCACHE_AppendNodeToFreeTail; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7273 = &D3DTEXCACHE_PopUsedHead; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7274 = &D3DTEXCACHE_PopFreeHeadInline; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7275 = &D3DTEXCACHE_RemoveNodeByIndex; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7276 = &D3DTEXCACHE_AllocateNodeFromFreeList; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7277 = &D3DTEXCACHE_InvalidateByIndex; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7278 = &D3DTEXCACHE_InvalidateByTilePtr; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7279 = &D3DTEXCACHE_Free; }
-namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7280 = &D3DTEXCACHE_EnsureAvailableNode; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7264 = &RENDERER_D3D_InitializeTextureCachePool; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7265 = &D3DTEXCACHE_SetPalette; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7266 = &D3DTEXCACHE_InsertNodeAtTail; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7267 = &D3DTEXCACHE_AppendNodeToFreeTail; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7268 = &D3DTEXCACHE_PopUsedHead; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7269 = &D3DTEXCACHE_PopFreeHeadInline; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7270 = &D3DTEXCACHE_RemoveNodeByIndex; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7271 = &D3DTEXCACHE_AllocateNodeFromFreeList; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7272 = &D3DTEXCACHE_InvalidateByIndex; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7273 = &D3DTEXCACHE_InvalidateByTilePtr; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7274 = &D3DTEXCACHE_Free; }
+namespace D2Direct3D::d3dTextureCache { constexpr auto d2lua_ov_7275 = &D3DTEXCACHE_EnsureAvailableNode; }
 
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.RENDERER_D3D_InitializeTextureCachePool", ::D2Direct3D::d3dTextureCache::d2lua_ov_7269, "npnnnn");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_SetPalette", ::D2Direct3D::d3dTextureCache::d2lua_ov_7270, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_InsertNodeAtTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7271, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_AppendNodeToFreeTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7272, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopUsedHead", ::D2Direct3D::d3dTextureCache::d2lua_ov_7273, "pp");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopFreeHeadInline", ::D2Direct3D::d3dTextureCache::d2lua_ov_7274, "pp");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_RemoveNodeByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7275, "ppn");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_AllocateNodeFromFreeList", ::D2Direct3D::d3dTextureCache::d2lua_ov_7276, "np");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7277, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByTilePtr", ::D2Direct3D::d3dTextureCache::d2lua_ov_7278, "vp");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_Free", ::D2Direct3D::d3dTextureCache::d2lua_ov_7279, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_EnsureAvailableNode", ::D2Direct3D::d3dTextureCache::d2lua_ov_7280, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.RENDERER_D3D_InitializeTextureCachePool", ::D2Direct3D::d3dTextureCache::d2lua_ov_7264, "npnnnn");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_SetPalette", ::D2Direct3D::d3dTextureCache::d2lua_ov_7265, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_InsertNodeAtTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7266, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_AppendNodeToFreeTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7267, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopUsedHead", ::D2Direct3D::d3dTextureCache::d2lua_ov_7268, "pp");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopFreeHeadInline", ::D2Direct3D::d3dTextureCache::d2lua_ov_7269, "pp");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_RemoveNodeByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7270, "ppn");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_AllocateNodeFromFreeList", ::D2Direct3D::d3dTextureCache::d2lua_ov_7271, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7272, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByTilePtr", ::D2Direct3D::d3dTextureCache::d2lua_ov_7273, "vp");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_Free", ::D2Direct3D::d3dTextureCache::d2lua_ov_7274, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dTextureCache.D3DTEXCACHE_EnsureAvailableNode", ::D2Direct3D::d3dTextureCache::d2lua_ov_7275, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7269, "D2Direct3D.d3dTextureCache.RENDERER_D3D_InitializeTextureCachePool", ::D2Direct3D::d3dTextureCache::d2lua_ov_7269, 4, "npnnnn", "D3DTextureCacheStrc"),
-    D2LUA_OV(7270, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_SetPalette", ::D2Direct3D::d3dTextureCache::d2lua_ov_7270, 4, "vpp", "D3DTextureCacheStrc|void"),
-    D2LUA_OV(7271, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_InsertNodeAtTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7271, 4, "vpp", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
-    D2LUA_OV(7272, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_AppendNodeToFreeTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7272, 4, "vpp", "D3DTextureCacheStrc|D3DTextureCacheNodeStrc"),
-    D2LUA_OV(7273, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopUsedHead", ::D2Direct3D::d3dTextureCache::d2lua_ov_7273, 4, "pp", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
-    D2LUA_OV(7274, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopFreeHeadInline", ::D2Direct3D::d3dTextureCache::d2lua_ov_7274, 4, "pp", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
-    D2LUA_OV(7275, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_RemoveNodeByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7275, 4, "ppn", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
-    D2LUA_OV(7276, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_AllocateNodeFromFreeList", ::D2Direct3D::d3dTextureCache::d2lua_ov_7276, 4, "np", "D3DTextureCacheStrc"),
-    D2LUA_OV(7277, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7277, 4, "vpn", "D3DTextureCacheStrc"),
-    D2LUA_OV(7278, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByTilePtr", ::D2Direct3D::d3dTextureCache::d2lua_ov_7278, 4, "vp", "D3DTextureCacheStrc"),
-    D2LUA_OV(7279, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_Free", ::D2Direct3D::d3dTextureCache::d2lua_ov_7279, 4, "vpn", "D3DTextureCacheStrc"),
-    D2LUA_OV(7280, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_EnsureAvailableNode", ::D2Direct3D::d3dTextureCache::d2lua_ov_7280, 4, "np", "D3DTextureCacheStrc"),
+    D2LUA_OV(7264, "D2Direct3D.d3dTextureCache.RENDERER_D3D_InitializeTextureCachePool", ::D2Direct3D::d3dTextureCache::d2lua_ov_7264, 4, "npnnnn", "D3DTextureCacheStrc"),
+    D2LUA_OV(7265, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_SetPalette", ::D2Direct3D::d3dTextureCache::d2lua_ov_7265, 4, "vpp", "D3DTextureCacheStrc|void"),
+    D2LUA_OV(7266, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_InsertNodeAtTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7266, 4, "vpp", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
+    D2LUA_OV(7267, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_AppendNodeToFreeTail", ::D2Direct3D::d3dTextureCache::d2lua_ov_7267, 4, "vpp", "D3DTextureCacheStrc|D3DTextureCacheNodeStrc"),
+    D2LUA_OV(7268, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopUsedHead", ::D2Direct3D::d3dTextureCache::d2lua_ov_7268, 4, "pp", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
+    D2LUA_OV(7269, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_PopFreeHeadInline", ::D2Direct3D::d3dTextureCache::d2lua_ov_7269, 4, "pp", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
+    D2LUA_OV(7270, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_RemoveNodeByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7270, 4, "ppn", "D3DTextureCacheNodeStrc|D3DTextureCacheStrc"),
+    D2LUA_OV(7271, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_AllocateNodeFromFreeList", ::D2Direct3D::d3dTextureCache::d2lua_ov_7271, 4, "np", "D3DTextureCacheStrc"),
+    D2LUA_OV(7272, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByIndex", ::D2Direct3D::d3dTextureCache::d2lua_ov_7272, 4, "vpn", "D3DTextureCacheStrc"),
+    D2LUA_OV(7273, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_InvalidateByTilePtr", ::D2Direct3D::d3dTextureCache::d2lua_ov_7273, 4, "vp", "D3DTextureCacheStrc"),
+    D2LUA_OV(7274, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_Free", ::D2Direct3D::d3dTextureCache::d2lua_ov_7274, 4, "vpn", "D3DTextureCacheStrc"),
+    D2LUA_OV(7275, "D2Direct3D.d3dTextureCache.D3DTEXCACHE_EnsureAvailableNode", ::D2Direct3D::d3dTextureCache::d2lua_ov_7275, 4, "np", "D3DTextureCacheStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dTextureCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,165 +4,165 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4806 = &TXT_States_GetLine; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4807 = &D2ApplyPercent; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4808 = &DATATBLS_NormalizeCodeTo4Chars; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4809 = &INV_GetCharStatsTxtLine; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4810 = &DATATBLS_LookupStringId; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4811 = static_cast<int32_t (__fastcall *)(eD2Skills)>(&GetSkillParam4); }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4812 = &DATATBLS_GetCompCodeByIndex; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4813 = &TXT_Experience_GetLineLevel; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4814 = &TXT_Experience_GetMaxLevel; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4815 = &DATATBLS_GetLevelFromExperience; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4816 = &DATATBLS_AppendDataToBuffer; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4817 = &DATATBLS_CalcExpr_ParseTokenType; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4818 = &DATATBLS_CalcExpr_GetArgCount; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4819 = &DATATBLS_LookupCalcCode; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4820 = &DATATBLS_CompileSkillCode; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4821 = &DATATBLS_CompileSkillDescCode; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4822 = &TXT_GetCharStatsTable; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4823 = &TXT_AnimTbls_Get; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4824 = &GetDifficultyLevels; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4825 = &DATATBLS_BuildStatesDataBitMask; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4826 = &DATATBLS_BuildStatesDataList; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4827 = &TXT_States_AllocItemTypesStateDataTable; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4828 = &GetPlayerClassIdToName; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4829 = &GetMonsterClassIdToName; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4830 = &GetObjectClassIdToName; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4831 = &GetItemClassIdToName; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4832 = &GetMissileClassIdToName; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4833 = &GetUnitClassIdToName; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4834 = &GetNameByClassIdAndType; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4835 = &StoreDataTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4836 = &ARCHIVE_LoadDataTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4837 = &CompileTxt; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4838 = &sgtDataTableSetupIfUseTxt; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4839 = &UnloadBin; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4840 = &TXT_CharStats_DefineWideStringClass; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4841 = &TXT_AllocTxt_VariousSmallTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4842 = &DATATBLS_FreeMiscTxtTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4843 = &TXT_AllocTxt_charstats; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4844 = &TXT_AllocTxt_experience; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4845 = &TXT_Experience_GetExpRatio; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4846 = &TXT_SaveTableToBinFile; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4847 = &TXT_AllocTxt_skill_skilldesc; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4848 = &Unreferenced_00617c20; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4849 = &DATATBLS_FreeSkillsTxtTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4850 = &TXT_AllocTxt_difficultylevels; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4851 = &TXT_AllocTxt_states; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4852 = &DATATBLS_FreeStatesTxtTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4853 = &TXT_AllocTxt_pettype; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4854 = &DATATBLS_FreePetTypeTxtTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4855 = &FreeTables; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4856 = &TXT_InitTxtFiles; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4857 = &LOGGING_GetLogFile; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4801 = &TXT_States_GetLine; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4802 = &D2ApplyPercent; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4803 = &DATATBLS_NormalizeCodeTo4Chars; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4804 = &INV_GetCharStatsTxtLine; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4805 = &DATATBLS_LookupStringId; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4806 = static_cast<int32_t (__fastcall *)(eD2Skills)>(&GetSkillParam4); }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4807 = &DATATBLS_GetCompCodeByIndex; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4808 = &TXT_Experience_GetLineLevel; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4809 = &TXT_Experience_GetMaxLevel; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4810 = &DATATBLS_GetLevelFromExperience; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4811 = &DATATBLS_AppendDataToBuffer; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4812 = &DATATBLS_CalcExpr_ParseTokenType; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4813 = &DATATBLS_CalcExpr_GetArgCount; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4814 = &DATATBLS_LookupCalcCode; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4815 = &DATATBLS_CompileSkillCode; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4816 = &DATATBLS_CompileSkillDescCode; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4817 = &TXT_GetCharStatsTable; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4818 = &TXT_AnimTbls_Get; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4819 = &GetDifficultyLevels; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4820 = &DATATBLS_BuildStatesDataBitMask; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4821 = &DATATBLS_BuildStatesDataList; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4822 = &TXT_States_AllocItemTypesStateDataTable; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4823 = &GetPlayerClassIdToName; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4824 = &GetMonsterClassIdToName; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4825 = &GetObjectClassIdToName; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4826 = &GetItemClassIdToName; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4827 = &GetMissileClassIdToName; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4828 = &GetUnitClassIdToName; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4829 = &GetNameByClassIdAndType; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4830 = &StoreDataTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4831 = &ARCHIVE_LoadDataTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4832 = &CompileTxt; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4833 = &sgtDataTableSetupIfUseTxt; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4834 = &UnloadBin; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4835 = &TXT_CharStats_DefineWideStringClass; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4836 = &TXT_AllocTxt_VariousSmallTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4837 = &DATATBLS_FreeMiscTxtTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4838 = &TXT_AllocTxt_charstats; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4839 = &TXT_AllocTxt_experience; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4840 = &TXT_Experience_GetExpRatio; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4841 = &TXT_SaveTableToBinFile; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4842 = &TXT_AllocTxt_skill_skilldesc; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4843 = &Unreferenced_00617c20; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4844 = &DATATBLS_FreeSkillsTxtTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4845 = &TXT_AllocTxt_difficultylevels; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4846 = &TXT_AllocTxt_states; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4847 = &DATATBLS_FreeStatesTxtTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4848 = &TXT_AllocTxt_pettype; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4849 = &DATATBLS_FreePetTypeTxtTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4850 = &FreeTables; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4851 = &TXT_InitTxtFiles; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4852 = &LOGGING_GetLogFile; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_States_GetLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4806, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.D2ApplyPercent", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4807, "nnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4808, "vpp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.INV_GetCharStatsTxtLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4809, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_LookupStringId", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4810, "np");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4811, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_GetCompCodeByIndex", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4812, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetLineLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4813, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetMaxLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4814, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_GetLevelFromExperience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4815, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_AppendDataToBuffer", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4816, "nppppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_ParseTokenType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4817, "np");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_GetArgCount", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4818, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_LookupCalcCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4819, "nppnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4820, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillDescCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4821, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_GetCharStatsTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4822, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AnimTbls_Get", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4823, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetDifficultyLevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4824, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataBitMask", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4825, "vpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataList", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4826, "vppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_States_AllocItemTypesStateDataTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4827, "vppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4828, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4829, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4830, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4831, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4832, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetUnitClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4833, "pwpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetNameByClassIdAndType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4834, "pnnpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.StoreDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4835, "vppnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.ARCHIVE_LoadDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4836, "ppppppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.CompileTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4837, "pppppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.sgtDataTableSetupIfUseTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4838, "vn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.UnloadBin", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4839, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_CharStats_DefineWideStringClass", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4840, "vpnnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_VariousSmallTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4841, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreeMiscTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4842, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_charstats", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4843, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_experience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4844, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetExpRatio", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4845, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_SaveTableToBinFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4846, "vppppp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_skill_skilldesc", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4847, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.Unreferenced_00617c20", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4848, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreeSkillsTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4849, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_difficultylevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4850, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_states", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4851, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreeStatesTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4852, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_pettype", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4853, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreePetTypeTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4854, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.FreeTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4855, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_InitTxtFiles", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4856, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.LOGGING_GetLogFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4857, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_States_GetLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4801, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.D2ApplyPercent", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4802, "nnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4803, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.INV_GetCharStatsTxtLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4804, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_LookupStringId", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4805, "np");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4806, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_GetCompCodeByIndex", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4807, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetLineLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4808, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetMaxLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4809, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_GetLevelFromExperience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4810, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_AppendDataToBuffer", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4811, "nppppn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_ParseTokenType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4812, "np");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_GetArgCount", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4813, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_LookupCalcCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4814, "nppnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4815, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillDescCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4816, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_GetCharStatsTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4817, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AnimTbls_Get", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4818, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetDifficultyLevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4819, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataBitMask", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4820, "vpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataList", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4821, "vppn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_States_AllocItemTypesStateDataTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4822, "vppn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4823, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4824, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4825, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4826, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4827, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetUnitClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4828, "pwpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetNameByClassIdAndType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4829, "pnnpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.StoreDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4830, "vppnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.ARCHIVE_LoadDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4831, "ppppppn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.CompileTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4832, "pppppn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.sgtDataTableSetupIfUseTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4833, "vn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.UnloadBin", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4834, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_CharStats_DefineWideStringClass", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4835, "vpnnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_VariousSmallTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4836, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreeMiscTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4837, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_charstats", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4838, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_experience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4839, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetExpRatio", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4840, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_SaveTableToBinFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4841, "vppppp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_skill_skilldesc", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4842, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.Unreferenced_00617c20", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4843, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreeSkillsTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4844, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_difficultylevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4845, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_states", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4846, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreeStatesTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4847, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_AllocTxt_pettype", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4848, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_FreePetTypeTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4849, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.FreeTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4850, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_InitTxtFiles", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4851, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.LOGGING_GetLogFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4852, "p");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4806, "D2Common.DATATBLS.DataTbls.TXT_States_GetLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4806, 6, "pn", "D2StatesTxt"),
-    D2LUA_OV(4807, "D2Common.DATATBLS.DataTbls.D2ApplyPercent", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4807, 6, "nnnn", ""),
-    D2LUA_OV(4808, "D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4808, 6, "vpp", "char|char"),
-    D2LUA_OV(4809, "D2Common.DATATBLS.DataTbls.INV_GetCharStatsTxtLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4809, 6, "pn", "D2CharStatsTxt"),
-    D2LUA_OV(4810, "D2Common.DATATBLS.DataTbls.DATATBLS_LookupStringId", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4810, 6, "np", "char"),
-    D2LUA_OV(4811, "D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4811, 6, "nn", ""),
-    D2LUA_OV(4812, "D2Common.DATATBLS.DataTbls.DATATBLS_GetCompCodeByIndex", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4812, 6, "nn", ""),
-    D2LUA_OV(4813, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetLineLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4813, 6, "nnn", ""),
-    D2LUA_OV(4814, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetMaxLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4814, 6, "nn", ""),
-    D2LUA_OV(4815, "D2Common.DATATBLS.DataTbls.DATATBLS_GetLevelFromExperience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4815, 6, "nnn", ""),
-    D2LUA_OV(4816, "D2Common.DATATBLS.DataTbls.DATATBLS_AppendDataToBuffer", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4816, 6, "nppppn", "void|int|int|void"),
-    D2LUA_OV(4817, "D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_ParseTokenType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4817, 6, "np", "char"),
-    D2LUA_OV(4818, "D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_GetArgCount", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4818, 6, "nn", ""),
-    D2LUA_OV(4819, "D2Common.DATATBLS.DataTbls.DATATBLS_LookupCalcCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4819, 6, "nppnn", "char|int"),
-    D2LUA_OV(4820, "D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4820, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(4821, "D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillDescCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4821, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(4822, "D2Common.DATATBLS.DataTbls.TXT_GetCharStatsTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4822, 6, "p", "D2AnimDataStrc"),
-    D2LUA_OV(4823, "D2Common.DATATBLS.DataTbls.TXT_AnimTbls_Get", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4823, 6, "p", "D2AnimDataStrc"),
-    D2LUA_OV(4824, "D2Common.DATATBLS.DataTbls.GetDifficultyLevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4824, 6, "pn", "D2DifficultyLevelsTxt"),
-    D2LUA_OV(4825, "D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataBitMask", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4825, 6, "vpn", "D2StatesDataTbls"),
-    D2LUA_OV(4826, "D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataList", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4826, 6, "vppn", "D2AllStatesDataTbl|short"),
-    D2LUA_OV(4827, "D2Common.DATATBLS.DataTbls.TXT_States_AllocItemTypesStateDataTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4827, 6, "vppn", "D2AllStatesDataTbl|short"),
-    D2LUA_OV(4828, "D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4828, 6, "vpnn", "char"),
-    D2LUA_OV(4829, "D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4829, 6, "vpnn", "char"),
-    D2LUA_OV(4830, "D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4830, 6, "vpnn", "char"),
-    D2LUA_OV(4831, "D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4831, 6, "vpnn", "char"),
-    D2LUA_OV(4832, "D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4832, 6, "vpnn", "char"),
-    D2LUA_OV(4833, "D2Common.DATATBLS.DataTbls.GetUnitClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4833, 6, "pwpn", "char|D2UnitStrc|char"),
-    D2LUA_OV(4834, "D2Common.DATATBLS.DataTbls.GetNameByClassIdAndType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4834, 6, "pnnpn", "char|char"),
-    D2LUA_OV(4835, "D2Common.DATATBLS.DataTbls.StoreDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4835, 6, "vppnn", "char|void"),
-    D2LUA_OV(4836, "D2Common.DATATBLS.DataTbls.ARCHIVE_LoadDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4836, 6, "ppppppn", "void|D2PoolManagerStrc|char|char|uint32_t|char"),
-    D2LUA_OV(4837, "D2Common.DATATBLS.DataTbls.CompileTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4837, 6, "pppppn", "void|D2PoolManagerStrc|char|D2BinFieldInputStrc|int"),
-    D2LUA_OV(4838, "D2Common.DATATBLS.DataTbls.sgtDataTableSetupIfUseTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4838, 6, "vn", ""),
-    D2LUA_OV(4839, "D2Common.DATATBLS.DataTbls.UnloadBin", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4839, 6, "vp", "void"),
-    D2LUA_OV(4840, "D2Common.DATATBLS.DataTbls.TXT_CharStats_DefineWideStringClass", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4840, 6, "vpnnnnn", "D2CharStatsTxt"),
-    D2LUA_OV(4841, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_VariousSmallTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4841, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4842, "D2Common.DATATBLS.DataTbls.DATATBLS_FreeMiscTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4842, 6, "v", ""),
-    D2LUA_OV(4843, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_charstats", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4843, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4844, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_experience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4844, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4845, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetExpRatio", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4845, 6, "nn", ""),
-    D2LUA_OV(4846, "D2Common.DATATBLS.DataTbls.TXT_SaveTableToBinFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4846, 6, "vppppp", "D2PoolManagerStrc|char|D2ArchiveStrc|int|int"),
-    D2LUA_OV(4847, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_skill_skilldesc", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4847, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4848, "D2Common.DATATBLS.DataTbls.Unreferenced_00617c20", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4848, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4849, "D2Common.DATATBLS.DataTbls.DATATBLS_FreeSkillsTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4849, 6, "v", ""),
-    D2LUA_OV(4850, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_difficultylevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4850, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4851, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_states", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4851, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4852, "D2Common.DATATBLS.DataTbls.DATATBLS_FreeStatesTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4852, 6, "v", ""),
-    D2LUA_OV(4853, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_pettype", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4853, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4854, "D2Common.DATATBLS.DataTbls.DATATBLS_FreePetTypeTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4854, 6, "v", ""),
-    D2LUA_OV(4855, "D2Common.DATATBLS.DataTbls.FreeTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4855, 6, "v", ""),
-    D2LUA_OV(4856, "D2Common.DATATBLS.DataTbls.TXT_InitTxtFiles", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4856, 6, "vpnn", "D2PoolManagerStrc"),
-    D2LUA_OV(4857, "D2Common.DATATBLS.DataTbls.LOGGING_GetLogFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4857, 6, "p", "D2AnimDataStrc"),
+    D2LUA_OV(4801, "D2Common.DATATBLS.DataTbls.TXT_States_GetLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4801, 6, "pn", "D2StatesTxt"),
+    D2LUA_OV(4802, "D2Common.DATATBLS.DataTbls.D2ApplyPercent", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4802, 6, "nnnn", ""),
+    D2LUA_OV(4803, "D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4803, 6, "vpp", "char|char"),
+    D2LUA_OV(4804, "D2Common.DATATBLS.DataTbls.INV_GetCharStatsTxtLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4804, 6, "pn", "D2CharStatsTxt"),
+    D2LUA_OV(4805, "D2Common.DATATBLS.DataTbls.DATATBLS_LookupStringId", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4805, 6, "np", "char"),
+    D2LUA_OV(4806, "D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4806, 6, "nn", ""),
+    D2LUA_OV(4807, "D2Common.DATATBLS.DataTbls.DATATBLS_GetCompCodeByIndex", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4807, 6, "nn", ""),
+    D2LUA_OV(4808, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetLineLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4808, 6, "nnn", ""),
+    D2LUA_OV(4809, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetMaxLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4809, 6, "nn", ""),
+    D2LUA_OV(4810, "D2Common.DATATBLS.DataTbls.DATATBLS_GetLevelFromExperience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4810, 6, "nnn", ""),
+    D2LUA_OV(4811, "D2Common.DATATBLS.DataTbls.DATATBLS_AppendDataToBuffer", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4811, 6, "nppppn", "void|int|int|void"),
+    D2LUA_OV(4812, "D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_ParseTokenType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4812, 6, "np", "char"),
+    D2LUA_OV(4813, "D2Common.DATATBLS.DataTbls.DATATBLS_CalcExpr_GetArgCount", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4813, 6, "nn", ""),
+    D2LUA_OV(4814, "D2Common.DATATBLS.DataTbls.DATATBLS_LookupCalcCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4814, 6, "nppnn", "char|int"),
+    D2LUA_OV(4815, "D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4815, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(4816, "D2Common.DATATBLS.DataTbls.DATATBLS_CompileSkillDescCode", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4816, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(4817, "D2Common.DATATBLS.DataTbls.TXT_GetCharStatsTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4817, 6, "p", "D2AnimDataStrc"),
+    D2LUA_OV(4818, "D2Common.DATATBLS.DataTbls.TXT_AnimTbls_Get", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4818, 6, "p", "D2AnimDataStrc"),
+    D2LUA_OV(4819, "D2Common.DATATBLS.DataTbls.GetDifficultyLevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4819, 6, "pn", "D2DifficultyLevelsTxt"),
+    D2LUA_OV(4820, "D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataBitMask", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4820, 6, "vpn", "D2StatesDataTbls"),
+    D2LUA_OV(4821, "D2Common.DATATBLS.DataTbls.DATATBLS_BuildStatesDataList", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4821, 6, "vppn", "D2AllStatesDataTbl|short"),
+    D2LUA_OV(4822, "D2Common.DATATBLS.DataTbls.TXT_States_AllocItemTypesStateDataTable", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4822, 6, "vppn", "D2AllStatesDataTbl|short"),
+    D2LUA_OV(4823, "D2Common.DATATBLS.DataTbls.GetPlayerClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4823, 6, "vpnn", "char"),
+    D2LUA_OV(4824, "D2Common.DATATBLS.DataTbls.GetMonsterClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4824, 6, "vpnn", "char"),
+    D2LUA_OV(4825, "D2Common.DATATBLS.DataTbls.GetObjectClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4825, 6, "vpnn", "char"),
+    D2LUA_OV(4826, "D2Common.DATATBLS.DataTbls.GetItemClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4826, 6, "vpnn", "char"),
+    D2LUA_OV(4827, "D2Common.DATATBLS.DataTbls.GetMissileClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4827, 6, "vpnn", "char"),
+    D2LUA_OV(4828, "D2Common.DATATBLS.DataTbls.GetUnitClassIdToName", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4828, 6, "pwpn", "char|D2UnitStrc|char"),
+    D2LUA_OV(4829, "D2Common.DATATBLS.DataTbls.GetNameByClassIdAndType", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4829, 6, "pnnpn", "char|char"),
+    D2LUA_OV(4830, "D2Common.DATATBLS.DataTbls.StoreDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4830, 6, "vppnn", "char|void"),
+    D2LUA_OV(4831, "D2Common.DATATBLS.DataTbls.ARCHIVE_LoadDataTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4831, 6, "ppppppn", "void|D2PoolManagerStrc|char|char|uint32_t|char"),
+    D2LUA_OV(4832, "D2Common.DATATBLS.DataTbls.CompileTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4832, 6, "pppppn", "void|D2PoolManagerStrc|char|D2BinFieldInputStrc|int"),
+    D2LUA_OV(4833, "D2Common.DATATBLS.DataTbls.sgtDataTableSetupIfUseTxt", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4833, 6, "vn", ""),
+    D2LUA_OV(4834, "D2Common.DATATBLS.DataTbls.UnloadBin", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4834, 6, "vp", "void"),
+    D2LUA_OV(4835, "D2Common.DATATBLS.DataTbls.TXT_CharStats_DefineWideStringClass", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4835, 6, "vpnnnnn", "D2CharStatsTxt"),
+    D2LUA_OV(4836, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_VariousSmallTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4836, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4837, "D2Common.DATATBLS.DataTbls.DATATBLS_FreeMiscTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4837, 6, "v", ""),
+    D2LUA_OV(4838, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_charstats", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4838, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4839, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_experience", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4839, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4840, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetExpRatio", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4840, 6, "nn", ""),
+    D2LUA_OV(4841, "D2Common.DATATBLS.DataTbls.TXT_SaveTableToBinFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4841, 6, "vppppp", "D2PoolManagerStrc|char|D2ArchiveStrc|int|int"),
+    D2LUA_OV(4842, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_skill_skilldesc", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4842, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4843, "D2Common.DATATBLS.DataTbls.Unreferenced_00617c20", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4843, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4844, "D2Common.DATATBLS.DataTbls.DATATBLS_FreeSkillsTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4844, 6, "v", ""),
+    D2LUA_OV(4845, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_difficultylevels", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4845, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4846, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_states", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4846, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4847, "D2Common.DATATBLS.DataTbls.DATATBLS_FreeStatesTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4847, 6, "v", ""),
+    D2LUA_OV(4848, "D2Common.DATATBLS.DataTbls.TXT_AllocTxt_pettype", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4848, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4849, "D2Common.DATATBLS.DataTbls.DATATBLS_FreePetTypeTxtTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4849, 6, "v", ""),
+    D2LUA_OV(4850, "D2Common.DATATBLS.DataTbls.FreeTables", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4850, 6, "v", ""),
+    D2LUA_OV(4851, "D2Common.DATATBLS.DataTbls.TXT_InitTxtFiles", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4851, 6, "vpnn", "D2PoolManagerStrc"),
+    D2LUA_OV(4852, "D2Common.DATATBLS.DataTbls.LOGGING_GetLogFile", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4852, 6, "p", "D2AnimDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_DataTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

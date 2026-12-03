@@ -13,12 +13,8 @@ namespace D2Common::Chat { constexpr auto d2lua_ov_4585 = &HOVERTEXT_GetTextLine
 namespace D2Common::Chat { constexpr auto d2lua_ov_4586 = &HOVERTEXT_SetTextLineList; }
 namespace D2Common::Chat { constexpr auto d2lua_ov_4587 = &GetLanguageCode; }
 namespace D2Common::Chat { constexpr auto d2lua_ov_4588 = &SetLanguageCode; }
-namespace D2Common::Chat { constexpr auto d2lua_ov_4589 = &__GSHandlerCheck_EH_6ca2b8; }
-namespace D2Common::Chat { constexpr auto d2lua_ov_4590 = &__GSHandlerCheck_EH_6ca2e8; }
-namespace D2Common::Chat { constexpr auto d2lua_ov_4591 = &__GSHandlerCheck_EH_6ca326; }
-namespace D2Common::Chat { constexpr auto d2lua_ov_4592 = &__GSHandlerCheck_EH_6ca366; }
-namespace D2Common::Chat { constexpr auto d2lua_ov_4593 = &__GSHandlerCheck_EH_6ca3e8; }
-namespace D2Common::Chat { constexpr auto d2lua_ov_4594 = &__GSHandlerCheck_EH_6ca418; }
+namespace D2Common::Chat { constexpr auto d2lua_ov_4589 = &__GSHandlerCheck_EH_6ca326; }
+namespace D2Common::Chat { constexpr auto d2lua_ov_4590 = &__GSHandlerCheck_EH_6ca366; }
 
 D2LUA_OV_CHECK("D2Common.Chat.Alloc", ::D2Common::Chat::d2lua_ov_4580, "pppn");
 D2LUA_OV_CHECK("D2Common.Chat.Free", ::D2Common::Chat::d2lua_ov_4581, "vpp");
@@ -29,12 +25,8 @@ D2LUA_OV_CHECK("D2Common.Chat.HOVERTEXT_GetTextLineList", ::D2Common::Chat::d2lu
 D2LUA_OV_CHECK("D2Common.Chat.HOVERTEXT_SetTextLineList", ::D2Common::Chat::d2lua_ov_4586, "vpp");
 D2LUA_OV_CHECK("D2Common.Chat.GetLanguageCode", ::D2Common::Chat::d2lua_ov_4587, "np");
 D2LUA_OV_CHECK("D2Common.Chat.SetLanguageCode", ::D2Common::Chat::d2lua_ov_4588, "vpn");
-D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca2b8", ::D2Common::Chat::d2lua_ov_4589, "npppp");
-D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca2e8", ::D2Common::Chat::d2lua_ov_4590, "npppp");
-D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca326", ::D2Common::Chat::d2lua_ov_4591, "npppp");
-D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca366", ::D2Common::Chat::d2lua_ov_4592, "npppp");
-D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca3e8", ::D2Common::Chat::d2lua_ov_4593, "npppp");
-D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca418", ::D2Common::Chat::d2lua_ov_4594, "npppp");
+D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca326", ::D2Common::Chat::d2lua_ov_4589, "npppp");
+D2LUA_OV_CHECK("D2Common.Chat.__GSHandlerCheck_EH_6ca366", ::D2Common::Chat::d2lua_ov_4590, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4580, "D2Common.Chat.Alloc", ::D2Common::Chat::d2lua_ov_4580, 6, "pppn", "D2HoverTextStrc|D2PoolManagerStrc|char"),
@@ -46,12 +38,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4586, "D2Common.Chat.HOVERTEXT_SetTextLineList", ::D2Common::Chat::d2lua_ov_4586, 6, "vpp", "D2HoverTextStrc|void"),
     D2LUA_OV(4587, "D2Common.Chat.GetLanguageCode", ::D2Common::Chat::d2lua_ov_4587, 6, "np", "D2HoverTextStrc"),
     D2LUA_OV(4588, "D2Common.Chat.SetLanguageCode", ::D2Common::Chat::d2lua_ov_4588, 6, "vpn", "D2HoverTextStrc"),
-    D2LUA_OV(4589, "D2Common.Chat.__GSHandlerCheck_EH_6ca2b8", ::D2Common::Chat::d2lua_ov_4589, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(4590, "D2Common.Chat.__GSHandlerCheck_EH_6ca2e8", ::D2Common::Chat::d2lua_ov_4590, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(4591, "D2Common.Chat.__GSHandlerCheck_EH_6ca326", ::D2Common::Chat::d2lua_ov_4591, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(4592, "D2Common.Chat.__GSHandlerCheck_EH_6ca366", ::D2Common::Chat::d2lua_ov_4592, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(4593, "D2Common.Chat.__GSHandlerCheck_EH_6ca3e8", ::D2Common::Chat::d2lua_ov_4593, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(4594, "D2Common.Chat.__GSHandlerCheck_EH_6ca418", ::D2Common::Chat::d2lua_ov_4594, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(4589, "D2Common.Chat.__GSHandlerCheck_EH_6ca326", ::D2Common::Chat::d2lua_ov_4589, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(4590, "D2Common.Chat.__GSHandlerCheck_EH_6ca366", ::D2Common::Chat::d2lua_ov_4590, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Chat = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

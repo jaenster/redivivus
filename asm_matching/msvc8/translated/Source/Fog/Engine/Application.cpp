@@ -511,38 +511,22 @@ static_assert(sizeof(void*) != 8 || (offsetof(D2TebStrc, pProcessEnvironmentBloc
 
 #if defined(_WIN32)
 bool __fastcall DEBUG_EnumerateModulesViaPEB(int * pModuleList) {
-    void* pSavedEsp;
-    EH4_EXCEPTION_REGISTRATION tSehFrame;
-    tSehFrame.TryLevel = -2;
-    tSehFrame.ExceptionHandler = _except_handler4;
-    tSehFrame.Next = (EH4_EXCEPTION_REGISTRATION*)ExceptionList;
-    tSehFrame.EncodedScopeTable = DEFAULT_SECURITY_COOKIE ^ 0x702430;
-    ExceptionList = &tSehFrame;
     HMODULE hNtdll = GetModuleHandleW(L"ntdll.dll");
     if (!hNtdll) {
-      ExceptionList = tSehFrame.Next;
       return false;
     }
 
-    tSehFrame.TryLevel = 0;
-    LIST_ENTRY* pListHead = &((D2TebStrc*)NtCurrentTeb())->pProcessEnvironmentBlock->pLdr->tInMemoryOrderModuleList;
-    D2LdrMemOrderEntryStrc* pEntry = (D2LdrMemOrderEntryStrc*)pListHead->Flink;
-    while (true) {
-      bool bVar1;
-      if (&pEntry->tInMemoryOrderLinks == pListHead) {
-        ExceptionList = tSehFrame.Next;
-        return true;
+    // __try / __except (EXCEPTION_EXECUTE_HANDLER): scope table 00702430; a fault in the loader list ends the walk
+    D2_SEH_TRY
+      LIST_ENTRY* pListHead = &((D2TebStrc*)NtCurrentTeb())->pProcessEnvironmentBlock->pLdr->tInMemoryOrderModuleList;
+      for (D2LdrMemOrderEntryStrc* pEntry = (D2LdrMemOrderEntryStrc*)pListHead->Flink; &pEntry->tInMemoryOrderLinks != pListHead; pEntry = (D2LdrMemOrderEntryStrc*)pEntry->tInMemoryOrderLinks.Flink) {
+        if (!DEBUG_AddModuleToList(pModuleList, pEntry->tFullDllName.wszBuffer, (uint32_t)pEntry->tFullDllName.nLength, (short int*)pEntry->pDllBase)) {
+          break;
+        }
       }
+    D2_SEH_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+    D2_SEH_END
 
-      bVar1 = DEBUG_AddModuleToList(pModuleList, pEntry->tFullDllName.wszBuffer, (uint32_t)pEntry->tFullDllName.nLength, (short int*)pEntry->pDllBase);
-      if (!bVar1) {
-        break;
-      }
-
-      pEntry = (D2LdrMemOrderEntryStrc*)pEntry->tInMemoryOrderLinks.Flink;
-    }
-
-    ExceptionList = tSehFrame.Next;
     return true;
 }
 #endif

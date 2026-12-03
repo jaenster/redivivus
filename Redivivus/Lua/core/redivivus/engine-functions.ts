@@ -5250,12 +5250,8 @@ export interface NS_D2Common_Chat<T extends Tier> {
     readonly "HOVERTEXT_SetTextLineList": EngineFunction<(this: void, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pTextLineList: P<T, "void"> | undefined) => void>;
     readonly "SetLanguageCode": EngineFunction<(this: void, pHover: P<T, "D2HoverTextStrc"> | undefined, nLanguageCode: number) => void>;
     readonly "TEXT_CopyHoverMessageString": EngineFunction<(this: void, pHover: P<T, "D2HoverTextStrc"> | undefined, szMessageOut: P<T, "char"> | undefined) => void>;
-    readonly "__GSHandlerCheck_EH_6ca2b8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca2e8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca326": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca366": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca3e8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca418": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Common_Chat_Ignorelist<T extends Tier> {
     readonly "ChatIgnoreList": NS_D2Common_Chat_Ignorelist_ChatIgnoreList<T>;
@@ -6570,7 +6566,8 @@ export interface NS_D2Common_Environment<T extends Tier> {
 export interface NS_D2Common_HASHKEY_STRI<T extends Tier> {
     readonly "Assign": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
     readonly "Constructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">) => void>;
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
     readonly "Destructor_Unref_0060dc90": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">) => void>;
     readonly "Equals": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, pOther: P<T, "HASHKEY_STRI"> | undefined) => number>;
 }
@@ -15084,7 +15081,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "StaticInit_gLogFileCS": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gLogMessageQueueCS": EngineFunction<(this: void) => void>;
     readonly "StopLogWriterThread": EngineFunction<(this: void) => void>;
-    readonly "UnlinkListNode": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "Unreferenced_0040eb40": EngineFunction<(this: void, param_1: number) => number>;
     readonly "Unreferenced_0040f520": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "void"> | undefined>;
     readonly "Unreferenced_0040f580": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => number>;
