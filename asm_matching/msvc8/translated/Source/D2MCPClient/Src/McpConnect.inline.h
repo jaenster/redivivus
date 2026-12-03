@@ -17,8 +17,5 @@
 
 namespace D2MCPClient { namespace McpConnect {
 
-__declspec(noinline) inline void __stdcall SetD2GSJoinResult(int32_t nResult) {
-    D2GSJoinResult = nResult;
-}
 
 }} // namespace D2MCPClient::McpConnect
