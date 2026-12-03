@@ -1195,14 +1195,16 @@ void __stdcall PANEL_DrawPanelLayout() {
 
       D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszHpText, wszHpFormatted);
-      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2, Inv::ScreenSizeY - 0x5f, 0, 0);
+      const int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2;
+      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 
     if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nMana = PANEL_GetSmoothedStatValue(UNITSTAT_mana) >> 8;
       D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszMpText, wszMpFormatted);
-      D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2 - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
+      const int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2;
+      D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 }
 
@@ -1957,70 +1959,52 @@ void __stdcall DRAW_UI_BordersAndOrbsAndFillers() {
 
 // 1.14d mac: 000d1dac
 void __stdcall INPUT_PanelLeftClickDown(D2UIMouseMsgStrc * pMsg) {
-    BOOL bExitFlag;
-    bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
-    if (bExitFlag) {
+    if (GAME::Game::GAMEDATA_GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
       pMsg->bHandled = 0;
       return;
     }
 
-    uint32_t bIsDead;
-    bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      pMsg->bHandled = 0;
-      return;
-    }
-
-    int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    bExitFlag = PANEL_CalculateBeltSlotIndex(pMsg);
-    if (bExitFlag) {
+    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    if (PANEL_CalculateBeltSlotIndex(pMsg)) {
       gpPanelClickedButton = 1;
-    } else {
-      if (nMouseY <= Inv::ScreenSizeY - 0x30) {
-        pMsg->bHandled = 0;
-        return;
-      }
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+
+    if (nMouseY > Inv::ScreenSizeY - 0x30) {
       if (nMouseX >= 0x75 && nMouseX <= 0xa5 && nMouseY <= Inv::ScreenSizeY) {
         gpPanelClickedButton = 1;
         gbPanelLeftBeltArrowClicked = 1;
-      } else if (nMouseX < ui::ScreenSizeX - 0xa5 || nMouseX > ui::ScreenSizeX - 0x75 || nMouseY > Inv::ScreenSizeY) {
-        if (nMouseX >= 0x1e && nMouseX <= 0x6e && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
-          bShowHpText = (BOOL)!bShowHpText;
-          Storm::Source::SReg::SRegSaveValue("Diablo II", "Show HP Text", 0, bShowHpText);
-        } else if (nMouseX < ui::ScreenSizeX - 0x6f || nMouseX > ui::ScreenSizeX - 0x1f || nMouseY < Inv::ScreenSizeY - 0x4b || nMouseY > Inv::ScreenSizeY - 0xf) {
-          bExitFlag = PANEL_IsMouseInMenuButton(nMouseX, nMouseY);
-          if (bExitFlag) {
-            gpPanelMenuButton = 1;
-          } else {
-            bExitFlag = PANEL_IsMouseInRunButton(nMouseX, nMouseY);
-            if (!bExitFlag) {
-              goto consume_panel_click;
-            }
-
-            gbPanelRunButtonPressed = 1;
-          }
-
-          gpPanelClickedButton = 1;
-          Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-        } else {
-          bShowmpText = (BOOL)!bShowmpText;
-          Storm::Source::SReg::SRegSaveValue("Diablo II", "Show MP Text", 0, bShowmpText);
-        }
-      } else {
+      } else if (nMouseX >= ui::ScreenSizeX - 0xa5 && nMouseX <= ui::ScreenSizeX - 0x75 && nMouseY <= Inv::ScreenSizeY) {
         gpPanelClickedButton = 1;
         gbPanelRightBeltArrowClicked = 1;
+      } else if (nMouseX >= 0x1e && nMouseX <= 0x6e && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
+        bShowHpText = !bShowHpText;
+        Storm::Source::SReg::SRegSaveValue("Diablo II", "Show HP Text", 0, bShowHpText);
+      } else if (nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
+        bShowmpText = !bShowmpText;
+        Storm::Source::SReg::SRegSaveValue("Diablo II", "Show MP Text", 0, bShowmpText);
+      } else if (PANEL_IsMouseInMenuButton(nMouseX, nMouseY)) {
+        gpPanelMenuButton = 1;
+        gpPanelClickedButton = 1;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      } else if (PANEL_IsMouseInRunButton(nMouseX, nMouseY)) {
+        gbPanelRunButtonPressed = 1;
+        gpPanelClickedButton = 1;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
-      consume_panel_click:
       gbPanelClickProcessed = 1;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
-    Storm::SMsgBreakHandlerChain(pMsg);
+    pMsg->bHandled = 0;
 }
 
 // 1.14d mac: 000d209c

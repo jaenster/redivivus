@@ -2998,7 +2998,7 @@ static BOOL __stdcall SKILLDESC_DescLine9_ElemDamage(D2UnitStrc * pUnit, uint16_
 }
 
 // 1.14d mac: 000e0860
-static BOOL SKILLDESC_DescLine8_AppendToHit(int32_t eSkill, D2UnitStrc * pUnit, uint16_t * wszText, int32_t nSkillLevel) {
+static D2_INLINE BOOL SKILLDESC_DescLine8_AppendToHit(int32_t eSkill, D2UnitStrc * pUnit, uint16_t * wszText, int32_t nSkillLevel) {
     uint32_t nToHitResult = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLevel);
     if (!nToHitResult) {
       return 0;
@@ -3946,28 +3946,19 @@ static int __stdcall SKILLDESC_DescLineE_PerLevelBonus(int32_t nSkillId, D2UnitS
 
 // Returns TRUE on both paths (004ede44 LEA EAX,[EBX+1] with EBX=0; 004ede87 MOV EAX,1); its one caller SKILLDESC_ProcessDescLine discards it.
 static BOOL __stdcall SKILLDESC_DescLine30_DamageMinMax(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nSkillId, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
-    int32_t nSkillIdLocal;
-    int32_t pUnitLocal;
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-    D2SkillsTxt* pSkillsTxtArg = pSkillsTxt;
-    if (bIsExpansion) {
-      uint32_t nToHit;
+    if (GAME::Game::CLIENT_CheckExpansion()) {
       SKILLDESC_DescLineB_SignedFormat(nSkillLevel, nSkillId, pUnit, wszText, pSkillsTxt);
-      nSkillIdLocal = nSkillId;
-      SKILLDESC_DescLineA_AppendDamageType(pUnit, wszText, pSkillsTxtArg, nSkillId, nSkillLevel, 0);
-      SKILLDESC_DescLine9_ElemDamage(pUnit, wszText, nSkillIdLocal, 0, nSkillLevel, 0);
-      nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, nSkillId, nSkillLevel);
-      if (nToHit) {
-        SKILLDESC_FormatSignedRangeOrValue(nToHit, 0x10a6, 0x10b3, 1, wszText);
-        return 1;
-      }
-    } else {
-      pUnitLocal = 0;
-      nSkillId = 0;
-      SKILLDESC_CalcSkillElemDamage(pUnit, &pUnitLocal, &nSkillId, (int32_t*)&pSkillsTxt, pSkillsTxt, nSkillLevel);
-      SKILLDESC_FormatDamageMinMax(pUnitLocal, nSkillId, wszText, 0, 0x10a0, 0);
+      SKILLDESC_DescLineA_AppendDamageType(pUnit, wszText, pSkillsTxt, nSkillId, nSkillLevel, 0);
+      SKILLDESC_DescLine9_ElemDamage(pUnit, wszText, nSkillId, 0, nSkillLevel, 0);
+      SKILLDESC_DescLine8_AppendToHit(nSkillId, pUnit, wszText, nSkillLevel);
+      return 1;
     }
 
+    int nMinDamage = 0;
+    int nMaxDamage = 0;
+    int32_t nColor;
+    SKILLDESC_CalcSkillElemDamage(pUnit, &nMinDamage, &nMaxDamage, &nColor, pSkillsTxt, nSkillLevel);
+    SKILLDESC_FormatDamageMinMax(nMinDamage, nMaxDamage, wszText, 0, 0x10a0, 0);
     return 1;
 }
 
