@@ -158,7 +158,7 @@ S	D2SeedStrc	r	8	4	-	0
 S	D2SetItemsTxtEntry	r	32	4	-	0
 S	D2SetsTxtFStrc	r	16	4	-	0
 S	D2SetsTxtPStrc	r	32	4	-	0
-S	D2Sha1ContextStrc	r	96	4	-	0
+S	D2Sha1ContextStrc	r	96	8	-	0
 S	D2SkillAuraArgStrc	r	80	4	-	0
 S	D2SmackerContextStrc	r	16	4	-	0
 S	D2SockaddrInStrc	r	16	1	-	0
@@ -2024,7 +2024,7 @@ V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
 V	D2DynamicPathCoordsStrc	f5c9622492bc8ec9	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	c66d68dd658ce4c1	ok
+V	D2DynamicPathStrc	56d6cfe1b0d59a51	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok
@@ -2727,7 +2727,7 @@ V	D2SetsTxtPStrc	6f182aee9d29ea83	ok
 V	D2SevtHandlerNodeStrc	f1ee7b2c39ff6cc1	ok
 V	D2SevtHandlerTableStrc	a0745e0214082854	ok
 V	D2SevtTypeEntryStrc	4b3e23bd90e7e82b	ok
-V	D2Sha1ContextStrc	f01458d20a0ccf6e	ok
+V	D2Sha1ContextStrc	0309d7d5de323ec8	ok
 V	D2ShrineDispatchEntryStrc	f23175c36e9bf696	ok
 V	D2ShrinesTableEntryStrc	95c8005ab3281f74	ok
 V	D2ShrinesTxt	b552b8f3c2e9eeb4	ok

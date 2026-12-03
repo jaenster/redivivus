@@ -34884,8 +34884,7 @@ static void R1001() {
     const char* const N = "D2Sha1ContextStrc";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
-    D2FFI_F(nBitCountLow);
-    D2FFI_F(nBitCountHigh);
+    D2FFI_F(qwBitCount);
     D2FFI_F(aState);
     D2FFI_F(aBuffer);
     D2FFI_F(dwUnknown5C);
@@ -36006,7 +36005,7 @@ static void R1051() {
 }
 static d2_lua_ffi_dump::Add s_tR1051(&R1051);
 
-// D2SsigContextStrc: Source/Storm/Source/SSignature.h:39
+// D2SsigContextStrc: Source/Storm/Source/SSignature.h:38
 static void R1052() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SsigContextStrc T;
@@ -36332,7 +36331,7 @@ static void R1067() {
 }
 static d2_lua_ffi_dump::Add s_tR1067(&R1067);
 
-// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:414
+// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:413
 static void R1068() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
@@ -36343,7 +36342,7 @@ static void R1068() {
 }
 static d2_lua_ffi_dump::Add s_tR1068(&R1068);
 
-// D2StormAsyncOpStrc: Source/Storm/Storm.h:420
+// D2StormAsyncOpStrc: Source/Storm/Storm.h:419
 static void R1069() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
