@@ -11845,6 +11845,7 @@ export interface NS_D2Game_SKILLS_SkillBar<T extends Tier> {
 export interface NS_D2Game_SKILLS_SkillDruid<T extends Tier> {
     readonly "D2SetAurastatsFromSkills": EngineFunction<(this: void, pUnit: U<T> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, eSkill: number, nSkillLvl: number) => void>;
     readonly "D2SetPassiveStatsFromSkills": EngineFunction<(this: void, pUnit: U<T> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, eSkill: number, nSkillLvl: number) => void>;
+    readonly "GetTxtTableParam6": EngineFunction<(this: void, nSkillId: number) => number>;
     readonly "ITEMEVENT_CycloneArmorAbsorb": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nUnitEvent: number, pUnit: U<T> | undefined, pTarget: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, eSkill: number, nSkillLvl: number) => number>;
     readonly "SKILLDRUID_ApplyAccumulatedStateDamage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillLvl: number) => number>;
     readonly "SKILLDRUID_ApplyAuraWithMissile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTargetUnit: U<T> | undefined, nDuration: number, eSkill: number, nSkillLvl: number) => number>;
@@ -12110,7 +12111,6 @@ export interface NS_D2Game_SKILLS_SkillPal<T extends Tier> {
 }
 export interface NS_D2Game_SKILLS_SkillSor<T extends Tier> {
     readonly "BlazePath": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "GetTxtTableParam6": EngineFunction<(this: void, nSkillId: number) => number>;
     readonly "INFERNO_BeginOrContinueChannel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLvl2: number, eMissileId: number) => number>;
     readonly "INFERNO_CastInfernoTick": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLvl2: number, eMissileId: number) => number>;
     readonly "ITEMEVENT_SorAuraManaAbsorb": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nUnitEvent: number, pUnit: U<T> | undefined, pTarget: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, eSkill: number, nSkillLvl: number) => number>;
