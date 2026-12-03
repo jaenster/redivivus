@@ -80,10 +80,11 @@ static void D3D_DecompressRLESubtileToBuffer(const uint8_t * pSrc, uint8_t * pDe
     int nRowsLeft = 0x20;
     uint8_t* pRow = pDest;
     uint8_t* pPixel = pDest;
+    const uint8_t* pIn = pSrc;
     memset(pDest, 0, 0x400);
     do {
-      const uint8_t nSkip = *pSrc++;
-      uint8_t nCount = *pSrc++;
+      const uint8_t nSkip = *pIn++;
+      uint8_t nCount = *pIn++;
       if (!nSkip && !nCount) {
         --nRowsLeft;
         pRow += 0x20;
@@ -91,7 +92,7 @@ static void D3D_DecompressRLESubtileToBuffer(const uint8_t * pSrc, uint8_t * pDe
       } else {
         pPixel += nSkip;
         while (nCount--) {
-          *pPixel++ = *pSrc++;
+          *pPixel++ = *pIn++;
         }
       }
     } while (nRowsLeft);

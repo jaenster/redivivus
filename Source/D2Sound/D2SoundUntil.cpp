@@ -37,35 +37,22 @@ void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem) {
 
 // 1.14d mac: 002ea056
 void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
-    D2SoundListNodeStrc* pMemoryToFree;
-    D2SoundListNodeStrc* pHead = *ppListHead;
-    D2SoundListNodeStrc* pCurrent = pHead;
-    D2SoundListNodeStrc* pPrev = 0;
-    if (!pHead) {
-      return;
-    }
+    D2SoundListNodeStrc* pPrev = nullptr;
+    for (D2SoundListNodeStrc* pNode = *ppListHead; pNode; pNode = pNode->pNext) {
+      if (pNode->nItemKey == nSearchValue) {
+        if (*ppListHead == pNode) {
+          *ppListHead = pNode->pNext;
+        }
+        if (pPrev) {
+          pPrev->pNext = pNode->pNext;
+        }
 
-    while (true) {
-      pMemoryToFree = pCurrent;
-      if (pMemoryToFree->nItemKey == nSearchValue) {
-        break;
-      }
-
-      pCurrent = pMemoryToFree->pNext;
-      pPrev = pMemoryToFree;
-      if (!pMemoryToFree->pNext) {
+        D2_FREE_AT(pNode, ".\\Src\\D2SoundUtil.cpp", 0xf1);
         return;
       }
-    }
 
-    if (pHead == pMemoryToFree) {
-      *ppListHead = pMemoryToFree->pNext;
+      pPrev = pNode;
     }
-    if (pPrev) {
-      pPrev->pNext = pMemoryToFree->pNext;
-    }
-
-    D2_FREE_AT(pMemoryToFree, ".\\Src\\D2SoundUtil.cpp", 0xf1);
 }
 
 // 1.14d mac: 002ea0b9

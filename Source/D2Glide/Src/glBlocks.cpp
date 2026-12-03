@@ -81,10 +81,11 @@ static void GLBLOCKS_DecodeRLEBlock(uint8_t * pbSrc, uint8_t * pbDstRow) {
     int nRowsLeft = 0x20;
     uint8_t* pbRow = pbDstRow;
     uint8_t* pbDst = pbDstRow;
+    const uint8_t* pbIn = pbSrc;
     memset(pbDstRow, 0, 0x400);
     do {
-      const uint8_t nSkip = *pbSrc++;
-      uint8_t nCount = *pbSrc++;
+      const uint8_t nSkip = *pbIn++;
+      uint8_t nCount = *pbIn++;
       if (!nSkip && !nCount) {
         --nRowsLeft;
         pbRow += 0x20;
@@ -92,7 +93,7 @@ static void GLBLOCKS_DecodeRLEBlock(uint8_t * pbSrc, uint8_t * pbDstRow) {
       } else {
         pbDst += nSkip;
         while (nCount--) {
-          *pbDst++ = *pbSrc++;
+          *pbDst++ = *pbIn++;
         }
       }
     } while (nRowsLeft);
