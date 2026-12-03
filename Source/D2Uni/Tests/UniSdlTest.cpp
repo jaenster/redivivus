@@ -65,9 +65,10 @@ void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, in
 }
 } // namespace Fog::Src::ErrorManager
 
-// ---- the rest of what CelCmp, FastCmp and D2Uni reference: never reached by the tested paths ----
+// ---- the rest of what CelCmp, FastCmp, D2Uni and SMem reference: never reached by the tested paths ----
 // Named by their linker symbols, so the test links whole (a symbol left to dynamic lookup that is
-// taken by address fails at load). The four data symbols are zeroed storage.
+// taken by address fails at load). The data symbols are zeroed storage. Storm's heap itself is linked
+// (SMem.cpp, for uniSmack's SMemFree); only SMem's Storm neighbours are listed here.
 
 [[noreturn]] static void Unreached(const char * szSymbol) {
     fprintf(stderr, "unreached: %s\n", szSymbol);
@@ -98,7 +99,6 @@ UNI_TEST_UNREACHED(UniTestUnreached11, "__ZN5D2Win3Src9D2WinFont20SetAndReturnLa
 UNI_TEST_UNREACHED(UniTestUnreached12, "__ZN5D2Win3Src9D2WinFont9DRAW_textEPtiiii")
 UNI_TEST_UNREACHED(UniTestUnreached13, "__ZN5Storm6Source4SBMP15SBmpDecodeImageEiPvjS2_PhiPjS4_S4_")
 UNI_TEST_UNREACHED(UniTestUnreached14, "__ZN5Storm6Source4SMem8SMemFreeEPvPcij")
-UNI_TEST_UNREACHED(UniTestUnreached15, "__ZN5Storm6Source4SMem9SMemAllocEjPcjj")
 UNI_TEST_UNREACHED(UniTestUnreached16, "__ZN5Storm6Source5SFile15SFileLoadFileExEP13D2ArchiveStrcPcPPvPjjjP11_OVERLAPPED")
 UNI_TEST_UNREACHED(UniTestUnreached17, "__ZN5Storm6Source5SFile15SFileOpenFileExEP13D2ArchiveStrcPcjPPv")
 UNI_TEST_UNREACHED(UniTestUnreached18, "__ZN6D2Hell14D2MEM_CopyRowsEPcPhiiij")
@@ -118,10 +118,18 @@ UNI_TEST_UNREACHED(UniTestUnreached31, "_SmackNextFrame")
 UNI_TEST_UNREACHED(UniTestUnreached32, "_SmackOpen")
 UNI_TEST_UNREACHED(UniTestUnreached33, "_SmackToBuffer")
 UNI_TEST_UNREACHED(UniTestUnreached34, "_SmackWait")
+UNI_TEST_UNREACHED(UniTestUnreached35, "__ZN5Storm6Source4SErr16SErrDisplayErrorEjPciS2_ij")
+UNI_TEST_UNREACHED(UniTestUnreached36, "__ZN5Storm6Source4SErr16SErrSetLastErrorEj")
+UNI_TEST_UNREACHED(UniTestUnreached37, "__ZN5Storm6Source4SErr22SErrReportResourceLeakEPc")
+UNI_TEST_UNREACHED(UniTestUnreached38, "__ZN5Storm6Source4SReg13SRegLoadValueEPcS2_hPi")
+UNI_TEST_UNREACHED(UniTestUnreached39, "__ZN5Storm6Source4SSTR7SStrLenEPc")
+UNI_TEST_UNREACHED(UniTestUnreached40, "__ZN5Storm6Source4SSTR8SStrCopyEPcS2_i")
+UNI_TEST_UNREACHED(UniTestUnreached41, "__ZN5Storm6Source4SSTR8SStrHashEPchj")
 UNI_TEST_DATA(gUniTestData0, "__ZN17TSExportTableSyncI7CELLISTP10HCELLIST__P16HLOCKEDCELLIST__9CCritSectLi0EE7vftableE")
 UNI_TEST_DATA(gUniTestData1, "__ZN5D2CMP3SRC6CelCmp19gCelCmpCacheHandlerE")
 UNI_TEST_DATA(gUniTestData2, "__ZN5D2CMP3SRC6CelCmp26lpCriticalSection_008f03ccE")
 UNI_TEST_DATA(gUniTestData3, "__ZN5D2CMP3SRC6CelCmp26s___AUTCELENTRY___00741f14E")
+UNI_TEST_DATA(gUniTestData4, "_gnSSystemOption3")
 
 // ---- the checks ----
 
