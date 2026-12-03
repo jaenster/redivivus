@@ -501,42 +501,30 @@ void __fastcall FreeAiOfMinions(D2UnitStrc * pUnit) {
 // @sourcefile .\Ai\AiGeneral.cpp
 // 1.14d mac: 001a1e8a
 void __fastcall FreeAiOfMinionsLessSafe(D2UnitStrc * pUnit) {
-    D2AiGeneralStrc* pMinionAiGeneral;
-    D2AiGeneralStrc* pAiOwner;
-    D2MonsterDataMinionList* pNext = 0;
+    D2MonsterDataMinionList* pNext = nullptr;
     D2UnitStrc* pOwner = GetOwnerUnitInline(pUnit);
-    if (!(pOwner && pOwner == pUnit && pOwner->eUnitType == UNIT_MONSTER)) {
+    if (!pOwner || pOwner != pUnit || D2Common::Units::GetTypeInline(pOwner) != UNIT_MONSTER) {
       return;
     }
-    if (pOwner->pUnitData.pUnitDataMonster) {
-      pAiOwner = pOwner->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    } else {
-      pAiOwner = 0;
-    }
 
-    ::SGAMEDATA* pGame = pAiOwner->pGame;
-    D2MonsterDataMinionList* pMemoryToFree = pAiOwner->pMinionList;
-    while (pMemoryToFree) {
-      D2UnitStrc* pMinion;
-      pNext = pMemoryToFree->pNext;
-      pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMemoryToFree->nMinionGUID);
-      if ((pMinion ? pMinion->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
-        if (pMinion->pUnitData.pUnitDataMonster) {
-          pMinionAiGeneral = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-        } else {
-          pMinionAiGeneral = 0;
-        }
-
-        pMinionAiGeneral->nOwnerGUIDEx = -1;
-        pMinionAiGeneral->eOwnerTypeEx = UNIT_MONSTER;
-        pMinionAiGeneral->pGame = pGame;
+    D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromUnitInline(pOwner);
+    D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
+    ::SGAMEDATA* pGame = pOwnerAi->pGame;
+    while (pMinionNode) {
+      pNext = pMinionNode->pNext;
+      D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
+      if (D2Common::Units::GetTypeInline(pMinion) == UNIT_MONSTER) {
+        D2AiGeneralStrc* pMinionAi = GetAiGeneralFromUnitInline(pMinion);
+        pMinionAi->nOwnerGUIDEx = -1;
+        pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
+        pMinionAi->pGame = pGame;
       }
 
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\Ai\\AiGeneral.cpp", 0x237);
-      pMemoryToFree = pNext;
+      D2_FREE_POOL_AT(pGame->pMemoryPool, pMinionNode, ".\\Ai\\AiGeneral.cpp", 0x237);
+      pMinionNode = pNext;
     }
 
-    pAiOwner->pMinionList = pNext;
+    pOwnerAi->pMinionList = pNext;
 }
 
 // @sourcefile .\Ai\AiGeneral.cpp
