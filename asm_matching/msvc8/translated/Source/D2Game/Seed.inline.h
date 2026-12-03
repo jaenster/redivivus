@@ -36,7 +36,7 @@ __declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc *
 
 #ifndef D2_DEFINED_INLINE_004bc500
 #define D2_DEFINED_INLINE_004bc500
-__declspec(noinline) inline int32_t __fastcall SEED_RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nMax) {
+inline int32_t __fastcall SEED_RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nMax) {
     uint32_t dSeedResult;
     if (nMax <= nMin) {
       return nMin;

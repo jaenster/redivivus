@@ -641,7 +641,7 @@ void __stdcall INPUT_DialogPageDown(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000a4b41
 static int DIALOG_HandleEnterKeyEvent(void * pDialog, uint32_t nKeyCode) {
     uint32_t dwCmdBound;
-    if (!*(int*)((char*)pDialog + 0x20)) {
+    if (!((D2DialogStrc*)pDialog)->dwExtraParam3) {
       uint16_t wKeyCode;
       dwCmdBound = CmdTbl::CMD_IsCommandBound(5, 1);
       if (dwCmdBound) {

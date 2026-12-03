@@ -140,17 +140,6 @@ namespace Fog::Debug { constexpr auto d2lua_ov_13148 = &DEBUG_LoadStackCrawlDbgH
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_13149 = &TriggerManualStackDump; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_13150 = &__GSHandlerCheck_EH_6ca575; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13151 = &__GSHandlerCheck_EH_6ca595; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13152 = &__GSHandlerCheck_EH_6ca5b5; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13153 = &__GSHandlerCheck_EH_6ca5d5; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13154 = &__GSHandlerCheck_EH_6ca5f5; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13155 = &__GSHandlerCheck_EH_6ca615; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13156 = &__GSHandlerCheck_EH_6ca635; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13157 = &__GSHandlerCheck_EH_6ca655; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13158 = &__GSHandlerCheck_EH_6ca675; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13159 = &__GSHandlerCheck_EH_6ca695; }
-namespace Fog::Debug { constexpr auto d2lua_ov_13160 = &__GSHandlerCheck_EH_6ca6c5; }
 
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.DebugThread", ::Fog::Debug::d2lua_ov_13094, "v");
@@ -288,17 +277,6 @@ D2LUA_OV_CHECK("Fog.Debug.DEBUG_LoadStackCrawlDbgHelp", ::Fog::Debug::d2lua_ov_1
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.TriggerManualStackDump", ::Fog::Debug::d2lua_ov_13149, "vp");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca575", ::Fog::Debug::d2lua_ov_13150, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca595", ::Fog::Debug::d2lua_ov_13151, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5b5", ::Fog::Debug::d2lua_ov_13152, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5d5", ::Fog::Debug::d2lua_ov_13153, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca5f5", ::Fog::Debug::d2lua_ov_13154, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca615", ::Fog::Debug::d2lua_ov_13155, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca635", ::Fog::Debug::d2lua_ov_13156, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca655", ::Fog::Debug::d2lua_ov_13157, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca675", ::Fog::Debug::d2lua_ov_13158, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca695", ::Fog::Debug::d2lua_ov_13159, "npppp");
-D2LUA_OV_CHECK("Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13160, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
@@ -437,17 +415,6 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
     D2LUA_OV(13149, "Fog.Debug.TriggerManualStackDump", ::Fog::Debug::d2lua_ov_13149, 6, "vp", "char"),
 #endif
-    D2LUA_OV(13150, "Fog.Debug.__GSHandlerCheck_EH_6ca575", ::Fog::Debug::d2lua_ov_13150, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13151, "Fog.Debug.__GSHandlerCheck_EH_6ca595", ::Fog::Debug::d2lua_ov_13151, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13152, "Fog.Debug.__GSHandlerCheck_EH_6ca5b5", ::Fog::Debug::d2lua_ov_13152, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13153, "Fog.Debug.__GSHandlerCheck_EH_6ca5d5", ::Fog::Debug::d2lua_ov_13153, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13154, "Fog.Debug.__GSHandlerCheck_EH_6ca5f5", ::Fog::Debug::d2lua_ov_13154, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13155, "Fog.Debug.__GSHandlerCheck_EH_6ca615", ::Fog::Debug::d2lua_ov_13155, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13156, "Fog.Debug.__GSHandlerCheck_EH_6ca635", ::Fog::Debug::d2lua_ov_13156, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13157, "Fog.Debug.__GSHandlerCheck_EH_6ca655", ::Fog::Debug::d2lua_ov_13157, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13158, "Fog.Debug.__GSHandlerCheck_EH_6ca675", ::Fog::Debug::d2lua_ov_13158, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13159, "Fog.Debug.__GSHandlerCheck_EH_6ca695", ::Fog::Debug::d2lua_ov_13159, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(13160, "Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13160, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Debug = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

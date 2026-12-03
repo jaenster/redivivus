@@ -80,7 +80,7 @@ static D2_FORCEINLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPerc
     return nPercent * nValue / n100Percent;
 }
 
-__attribute__((noinline)) inline D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId) {
+inline D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;
     }
@@ -99,7 +99,7 @@ static inline D2CharStatsTxt * INV_GetCharStatsTxtLineInline(int32_t nClassId) {
 
 #ifndef D2_DEFINED_INLINE_004e6c70
 #define D2_DEFINED_INLINE_004e6c70
-__attribute__((noinline)) inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
+inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;

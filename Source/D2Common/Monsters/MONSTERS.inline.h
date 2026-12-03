@@ -20,7 +20,7 @@ namespace D2Common::Monsters::MONSTERS {
 
 #ifndef D2_DEFINED_INLINE_0054da60
 #define D2_DEFINED_INLINE_0054da60
-__attribute__((noinline)) inline int32_t __fastcall MONSTER_GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty) {
+inline int32_t __fastcall MONSTER_GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty) {
     int nDiffStep;
     D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
     if (!pMonStatLine) {

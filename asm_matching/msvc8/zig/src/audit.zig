@@ -16,6 +16,7 @@ const objfuncs = @import("objfuncs.zig");
 const ours = @import("ours.zig");
 const refimage = @import("refimage.zig");
 const util = @import("util.zig");
+const flagtable = @import("flagtable.zig");
 
 const gpa = util.gpa;
 const Model = compare.Model;
@@ -629,20 +630,9 @@ pub fn main(args: []const []const u8) !void {
     {
         var l: std.ArrayList(u8) = .empty;
         try l.print(gpa, "tree {s}; compiler {s}; flags {s}", .{ try gitDescribe(cfg.repo), cfg.vc, cfg.cflags });
-        if (try util.readFileOpt(try util.join(cfg.oracle, "flags.tsv"))) |ft| {
-            // Python keeps each line's '\n' and takes split('\t')[:2].
-            var pos: usize = 0;
-            while (pos < ft.len) {
-                const nl = std.mem.indexOfScalarPos(u8, ft, pos, '\n');
-                const line = ft[pos..if (nl) |x| x + 1 else ft.len];
-                pos = if (nl) |x| x + 1 else ft.len;
-                if (util.strip(line).len == 0 or line[0] == '#') continue;
-                var it = std.mem.splitScalar(u8, line, '\t');
-                const p0 = it.next().?;
-                const p1 = it.next() orelse return error.BadFlagsRow;
-                try l.print(gpa, "; {s} {s}", .{ p0, p1 });
-            }
-        }
+        // The module rows of flags.tsv: "; <module> <flags>".
+        const ft = try flagtable.load(try util.join(cfg.oracle, "flags.tsv"), cfg.repo);
+        try l.appendSlice(gpa, try ft.describe());
         try lines.append(gpa, l.items);
     }
     {
