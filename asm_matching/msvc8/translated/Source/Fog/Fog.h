@@ -677,16 +677,11 @@ BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 }} // namespace Fog::Debug
 namespace Fog { namespace File {
 void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int32_t nBufferSize, CONTAINER_TypeInitialValue fpInitValueCallback);
-bool __stdcall FILETOOLS_ExtractFilename(char * szDest, char * szSrcPath, uint32_t nDestSize);
-bool __fastcall STRING_AppendBlizzardErrorSubfolderToPath(int nUnused, char * szPath);
 // Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
 int STRING_FormatVarArgs(char * szDest, int32_t nDestSize, char * szFormat, ...);
 bool __fastcall FILETOOLS_StartApplicationWithCommandLine_UTF8(LPCSTR lpApplicationName, LPCSTR szCommandLine);
 bool __stdcall FILETOOLS_CheckIfFileExists_UTF8(LPCSTR lpMultiByteStr);
 FILE * __stdcall FILETOOLS_OpenFile_WriteMode_UTF8(LPCSTR lpMultiByteStr);
-bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath);
-// Writes the process temp path into the caller's buffer and reports success. The result is a single byte in AL (XOR AL,AL / the sole caller does TEST AL,AL); EDX is never written, so declaring an 8-byte return invented a high dword out of nothing.
-bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest);
 bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
 }} // namespace Fog::File
 namespace Fog { namespace Memory {

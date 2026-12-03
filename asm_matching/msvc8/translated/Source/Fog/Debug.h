@@ -445,10 +445,6 @@ bool __stdcall DEBUG_LoadDbgHelp64Apis();
 void __stdcall Unreferenced_00401c80();
 bool __stdcall InitializeDebugSymbols();
 void __stdcall Unreferenced_00401dd0();
-// NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
-bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwModuleBase, char * szModuleName);
-bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolName, uint32_t * pdwSymDisplacement);
-bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber);
 bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext);
 BOOL __fastcall SetSymbolSearchPath(char * szSearchPath);
 int __fastcall FindSymbolFile(void * pfnFindCallback, int, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext);
