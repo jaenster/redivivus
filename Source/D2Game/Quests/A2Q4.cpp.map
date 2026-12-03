@@ -361,6 +361,48 @@
       ]
     },
     {
+      "name": "Q12_SetArcaneCompleteOnPartyMember",
+      "address": "0059b360",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059b360"
+        }
+      ],
+      "namespace": "D2Game",
+      "calledFunctions": [
+        "Q12_SetArcaneCompleteOnPartyMember",
+        "GetPlayerData",
+        "GetQuestState",
+        "UNITS_GetRoom",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "GetActNoFromLevelNumber",
+        "SetQuestState",
+        "UnsetQuestStepStates"
+      ],
+      "usedTypes": [
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eAct"
+      ],
+      "dh": "57a9212f",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pArg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "Q12_CheckArcaneAndReward",
       "address": "0059b3f0",
       "lines": [

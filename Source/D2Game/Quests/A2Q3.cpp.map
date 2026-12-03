@@ -574,6 +574,37 @@
       ]
     },
     {
+      "name": "Q11_OnEndCallback",
+      "address": "0059a700",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059a700"
+        }
+      ],
+      "namespace": "D2Game",
+      "calledFunctions": [
+        "Q11_OnEndCallback",
+        "QUEST_SetStateAndBroadcast"
+      ],
+      "usedTypes": [
+        "D2QuestDataStrc",
+        "SGAMEDATA",
+        "uint8_t"
+      ],
+      "dh": "e8360ada",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pQuestData",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "Q11_PlayCompletionSound",
       "address": "0059a730",
       "lines": [

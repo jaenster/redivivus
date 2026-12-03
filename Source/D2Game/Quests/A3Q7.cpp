@@ -253,6 +253,39 @@ void __fastcall Objects_InitFn43_DarkWanderer(D2ObjectInitFnArg * pInitArg) {
     pA3Q7Data->bHasSpawnCoords = true;
 }
 
+} // namespace D2Game::Quests::QUESTS::A3Q7
+
+namespace D2Game {
+
+// 1.14d mac: 00233ef2
+BOOL __fastcall Q24_PartyMember_SetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+    D2RoomStrc* pRoom;
+    eD2LevelId eLevel;
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
+    if (!BVar1) {
+      eAct eActNo;
+      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      if (pRoom) {
+        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        if (eLevel != LEVEL_None) {
+          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+          if (eActNo == ACT_III) {
+            D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
+          }
+        }
+      }
+    }
+
+    return 0;
+}
+
+} // namespace D2Game
+
+namespace D2Game::Quests::QUESTS::A3Q7 {
+
 // A3Q7 secondary slot QUESTINT_UnknownDuplicate1. Q24_Callback_13: quest state-handler installed at sStateFunctions[0xd] (the JustCompleted slot) by Q24_InitData. Reads the firing player's per-difficulty QuestRecord: if QUEST_UnknownDuplicate1 is Completed in the record, promote the live quest to JustCompleted and clear bQuestCompleted (one-shot completion latch syncing record->live state).
 // 1.14d mac: 00233c96
 void __fastcall Q24_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {

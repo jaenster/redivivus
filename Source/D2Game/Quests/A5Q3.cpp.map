@@ -112,6 +112,47 @@
       ]
     },
     {
+      "name": "Q33_SetCompleteForPartyMember",
+      "address": "00589000",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00589000"
+        }
+      ],
+      "namespace": "D2Game",
+      "calledFunctions": [
+        "Q33_SetCompleteForPartyMember",
+        "GetPlayerData",
+        "GetQuestState",
+        "UNITS_GetRoom",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "GetActNoFromLevelNumber",
+        "SetQuestState"
+      ],
+      "usedTypes": [
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eAct"
+      ],
+      "dh": "66844e79",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pArg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "Q33_SendQuestStatePacket",
       "address": "00589070",
       "lines": [
