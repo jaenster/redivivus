@@ -40,15 +40,10 @@ namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7158 = &RENDERER_D3D_Co
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7159 = &RENDERER_DIRECT3D_ErrorLog; }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7160 = &RENDERER_D3D_EnumDisplayModeCallback; }
 namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7161 = &Direct3DCallBack; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7162 = &Catch_All_006b4c42; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7163 = &Catch_All_006b4c73; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7164 = &BootDirect3d; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7165 = &Catch_All_006b4d4b; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7166 = &Initialize; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7167 = &RENDERER_D3D_ReleaseFontTextures; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7168 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int, int)>(&DrawLight); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7169 = &SehHandler_6ca520; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7170 = &SehHandler_6ca530; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7162 = &BootDirect3d; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7163 = &Initialize; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7164 = &RENDERER_D3D_ReleaseFontTextures; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7165 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int, int)>(&DrawLight); }
 
 D2LUA_OV_CHECK("D2Direct3D.Renderer.D3D_EnumTextureFormatsCallback", ::D2Direct3D::Renderer::d2lua_ov_7126, "npp");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.ClearCaches", ::D2Direct3D::Renderer::d2lua_ov_7127, "v");
@@ -86,15 +81,10 @@ D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CopySurfacePixels", ::D2Direct3
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_ErrorLog", ::D2Direct3D::Renderer::d2lua_ov_7159, "vpn");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_EnumDisplayModeCallback", ::D2Direct3D::Renderer::d2lua_ov_7160, "npp");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.Direct3DCallBack", ::D2Direct3D::Renderer::d2lua_ov_7161, "npppp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Catch_All_006b4c42", ::D2Direct3D::Renderer::d2lua_ov_7162, "p");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Catch_All_006b4c73", ::D2Direct3D::Renderer::d2lua_ov_7163, "p");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.BootDirect3d", ::D2Direct3D::Renderer::d2lua_ov_7164, "np");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Catch_All_006b4d4b", ::D2Direct3D::Renderer::d2lua_ov_7165, "p");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Initialize", ::D2Direct3D::Renderer::d2lua_ov_7166, "np");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7167, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawLight", ::D2Direct3D::Renderer::d2lua_ov_7168, "vppnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SehHandler_6ca520", ::D2Direct3D::Renderer::d2lua_ov_7169, "npppp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SehHandler_6ca530", ::D2Direct3D::Renderer::d2lua_ov_7170, "npppp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.BootDirect3d", ::D2Direct3D::Renderer::d2lua_ov_7162, "np");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.Initialize", ::D2Direct3D::Renderer::d2lua_ov_7163, "np");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7164, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawLight", ::D2Direct3D::Renderer::d2lua_ov_7165, "vppnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7126, "D2Direct3D.Renderer.D3D_EnumTextureFormatsCallback", ::D2Direct3D::Renderer::d2lua_ov_7126, 4, "npp", "DDPIXELFORMAT|DWORD"),
@@ -133,15 +123,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7159, "D2Direct3D.Renderer.RENDERER_DIRECT3D_ErrorLog", ::D2Direct3D::Renderer::d2lua_ov_7159, 4, "vpn", "char"),
     D2LUA_OV(7160, "D2Direct3D.Renderer.RENDERER_D3D_EnumDisplayModeCallback", ::D2Direct3D::Renderer::d2lua_ov_7160, 4, "npp", "int|D2D3DDeviceSlotStrc"),
     D2LUA_OV(7161, "D2Direct3D.Renderer.Direct3DCallBack", ::D2Direct3D::Renderer::d2lua_ov_7161, 4, "npppp", "GUID|char|char|void"),
-    D2LUA_OV(7162, "D2Direct3D.Renderer.Catch_All_006b4c42", ::D2Direct3D::Renderer::d2lua_ov_7162, 4, "p", "void"),
-    D2LUA_OV(7163, "D2Direct3D.Renderer.Catch_All_006b4c73", ::D2Direct3D::Renderer::d2lua_ov_7163, 4, "p", "void"),
-    D2LUA_OV(7164, "D2Direct3D.Renderer.BootDirect3d", ::D2Direct3D::Renderer::d2lua_ov_7164, 4, "np", "HINSTANCE"),
-    D2LUA_OV(7165, "D2Direct3D.Renderer.Catch_All_006b4d4b", ::D2Direct3D::Renderer::d2lua_ov_7165, 4, "p", "void"),
-    D2LUA_OV(7166, "D2Direct3D.Renderer.Initialize", ::D2Direct3D::Renderer::d2lua_ov_7166, 4, "np", "HINSTANCE"),
-    D2LUA_OV(7167, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7167, 4, "v", ""),
-    D2LUA_OV(7168, "D2Direct3D.Renderer.DrawLight", ::D2Direct3D::Renderer::d2lua_ov_7168, 4, "vppnn", "DWORD|DWORD"),
-    D2LUA_OV(7169, "D2Direct3D.Renderer.SehHandler_6ca520", ::D2Direct3D::Renderer::d2lua_ov_7169, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(7170, "D2Direct3D.Renderer.SehHandler_6ca530", ::D2Direct3D::Renderer::d2lua_ov_7170, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(7162, "D2Direct3D.Renderer.BootDirect3d", ::D2Direct3D::Renderer::d2lua_ov_7162, 4, "np", "HINSTANCE"),
+    D2LUA_OV(7163, "D2Direct3D.Renderer.Initialize", ::D2Direct3D::Renderer::d2lua_ov_7163, 4, "np", "HINSTANCE"),
+    D2LUA_OV(7164, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7164, 4, "v", ""),
+    D2LUA_OV(7165, "D2Direct3D.Renderer.DrawLight", ::D2Direct3D::Renderer::d2lua_ov_7165, 4, "vppnn", "DWORD|DWORD"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Renderer_Direct3D = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

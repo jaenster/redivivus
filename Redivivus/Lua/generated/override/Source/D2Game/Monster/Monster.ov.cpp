@@ -4,78 +4,78 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster { constexpr auto d2lua_ov_8694 = &MONSTER_GetMonPropTxtRecord; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8695 = static_cast<void (__fastcall *)(D2UnitStrc *, int)>(&SetAiState); }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8696 = &GetAiState; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8697 = &SetLevelId; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8698 = &GetMonsterArea; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8699 = &GetMonsterFlags; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8700 = &SetUnsetSummonerFlags; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8701 = &MONSTER_SetVelocityAndTransition; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8702 = &FreeMonsters; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8703 = &MONSTER_FreeAllResources; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8704 = &MONSTER_ClearTargetIfMatch; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8705 = &MONSTERAI_RescheduleThink; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8706 = &MONSTER_RemoveAiAndRegenTimers; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8707 = &PlayerMultiplyer; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8708 = &PlayerMultiplyer2; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8709 = &MONSTER_InitLevelDifficultyScaling; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8710 = &MONSTER_RollComponentAppearance; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8711 = &CheckComponents; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8712 = &MONSTER_CreateAndEquipItem; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8713 = &MONSTER_KillAllInLevel; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8714 = &MONSTER_InitStats; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8715 = &STRUCT_FillDataMonster; }
-namespace D2Game::Monster { constexpr auto d2lua_ov_8716 = &MONSTER_TransformMonsterClass; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8689 = &MONSTER_GetMonPropTxtRecord; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8690 = static_cast<void (__fastcall *)(D2UnitStrc *, int)>(&SetAiState); }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8691 = &GetAiState; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8692 = &SetLevelId; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8693 = &GetMonsterArea; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8694 = &GetMonsterFlags; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8695 = &SetUnsetSummonerFlags; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8696 = &MONSTER_SetVelocityAndTransition; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8697 = &FreeMonsters; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8698 = &MONSTER_FreeAllResources; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8699 = &MONSTER_ClearTargetIfMatch; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8700 = &MONSTERAI_RescheduleThink; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8701 = &MONSTER_RemoveAiAndRegenTimers; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8702 = &PlayerMultiplyer; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8703 = &PlayerMultiplyer2; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8704 = &MONSTER_InitLevelDifficultyScaling; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8705 = &MONSTER_RollComponentAppearance; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8706 = &CheckComponents; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8707 = &MONSTER_CreateAndEquipItem; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8708 = &MONSTER_KillAllInLevel; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8709 = &MONSTER_InitStats; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8710 = &STRUCT_FillDataMonster; }
+namespace D2Game::Monster { constexpr auto d2lua_ov_8711 = &MONSTER_TransformMonsterClass; }
 
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_GetMonPropTxtRecord", ::D2Game::Monster::d2lua_ov_8694, "pn");
-D2LUA_OV_CHECK("D2Game.Monster.SetAiState", ::D2Game::Monster::d2lua_ov_8695, "vwn");
-D2LUA_OV_CHECK("D2Game.Monster.GetAiState", ::D2Game::Monster::d2lua_ov_8696, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.SetLevelId", ::D2Game::Monster::d2lua_ov_8697, "vwn");
-D2LUA_OV_CHECK("D2Game.Monster.GetMonsterArea", ::D2Game::Monster::d2lua_ov_8698, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.GetMonsterFlags", ::D2Game::Monster::d2lua_ov_8699, "nwn");
-D2LUA_OV_CHECK("D2Game.Monster.SetUnsetSummonerFlags", ::D2Game::Monster::d2lua_ov_8700, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_SetVelocityAndTransition", ::D2Game::Monster::d2lua_ov_8701, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.Monster.FreeMonsters", ::D2Game::Monster::d2lua_ov_8702, "vp");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_FreeAllResources", ::D2Game::Monster::d2lua_ov_8703, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_ClearTargetIfMatch", ::D2Game::Monster::d2lua_ov_8704, "vpww");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTERAI_RescheduleThink", ::D2Game::Monster::d2lua_ov_8705, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_RemoveAiAndRegenTimers", ::D2Game::Monster::d2lua_ov_8706, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.PlayerMultiplyer", ::D2Game::Monster::d2lua_ov_8707, "nn");
-D2LUA_OV_CHECK("D2Game.Monster.PlayerMultiplyer2", ::D2Game::Monster::d2lua_ov_8708, "nn");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_InitLevelDifficultyScaling", ::D2Game::Monster::d2lua_ov_8709, "vpppw");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_RollComponentAppearance", ::D2Game::Monster::d2lua_ov_8710, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.CheckComponents", ::D2Game::Monster::d2lua_ov_8711, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_CreateAndEquipItem", ::D2Game::Monster::d2lua_ov_8712, "vpwpnn");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_KillAllInLevel", ::D2Game::Monster::d2lua_ov_8713, "vpnnn");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_InitStats", ::D2Game::Monster::d2lua_ov_8714, "vpppw");
-D2LUA_OV_CHECK("D2Game.Monster.STRUCT_FillDataMonster", ::D2Game::Monster::d2lua_ov_8715, "vppwn");
-D2LUA_OV_CHECK("D2Game.Monster.MONSTER_TransformMonsterClass", ::D2Game::Monster::d2lua_ov_8716, "npwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_GetMonPropTxtRecord", ::D2Game::Monster::d2lua_ov_8689, "pn");
+D2LUA_OV_CHECK("D2Game.Monster.SetAiState", ::D2Game::Monster::d2lua_ov_8690, "vwn");
+D2LUA_OV_CHECK("D2Game.Monster.GetAiState", ::D2Game::Monster::d2lua_ov_8691, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.SetLevelId", ::D2Game::Monster::d2lua_ov_8692, "vwn");
+D2LUA_OV_CHECK("D2Game.Monster.GetMonsterArea", ::D2Game::Monster::d2lua_ov_8693, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.GetMonsterFlags", ::D2Game::Monster::d2lua_ov_8694, "nwn");
+D2LUA_OV_CHECK("D2Game.Monster.SetUnsetSummonerFlags", ::D2Game::Monster::d2lua_ov_8695, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_SetVelocityAndTransition", ::D2Game::Monster::d2lua_ov_8696, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.Monster.FreeMonsters", ::D2Game::Monster::d2lua_ov_8697, "vp");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_FreeAllResources", ::D2Game::Monster::d2lua_ov_8698, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_ClearTargetIfMatch", ::D2Game::Monster::d2lua_ov_8699, "vpww");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTERAI_RescheduleThink", ::D2Game::Monster::d2lua_ov_8700, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_RemoveAiAndRegenTimers", ::D2Game::Monster::d2lua_ov_8701, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.PlayerMultiplyer", ::D2Game::Monster::d2lua_ov_8702, "nn");
+D2LUA_OV_CHECK("D2Game.Monster.PlayerMultiplyer2", ::D2Game::Monster::d2lua_ov_8703, "nn");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_InitLevelDifficultyScaling", ::D2Game::Monster::d2lua_ov_8704, "vpppw");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_RollComponentAppearance", ::D2Game::Monster::d2lua_ov_8705, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.CheckComponents", ::D2Game::Monster::d2lua_ov_8706, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_CreateAndEquipItem", ::D2Game::Monster::d2lua_ov_8707, "vpwpnn");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_KillAllInLevel", ::D2Game::Monster::d2lua_ov_8708, "vpnnn");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_InitStats", ::D2Game::Monster::d2lua_ov_8709, "vpppw");
+D2LUA_OV_CHECK("D2Game.Monster.STRUCT_FillDataMonster", ::D2Game::Monster::d2lua_ov_8710, "vppwn");
+D2LUA_OV_CHECK("D2Game.Monster.MONSTER_TransformMonsterClass", ::D2Game::Monster::d2lua_ov_8711, "npwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8694, "D2Game.Monster.MONSTER_GetMonPropTxtRecord", ::D2Game::Monster::d2lua_ov_8694, 2, "pn", "D2MonPropTxt"),
-    D2LUA_OV(8695, "D2Game.Monster.SetAiState", ::D2Game::Monster::d2lua_ov_8695, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8696, "D2Game.Monster.GetAiState", ::D2Game::Monster::d2lua_ov_8696, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8697, "D2Game.Monster.SetLevelId", ::D2Game::Monster::d2lua_ov_8697, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8698, "D2Game.Monster.GetMonsterArea", ::D2Game::Monster::d2lua_ov_8698, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8699, "D2Game.Monster.GetMonsterFlags", ::D2Game::Monster::d2lua_ov_8699, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(8700, "D2Game.Monster.SetUnsetSummonerFlags", ::D2Game::Monster::d2lua_ov_8700, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8701, "D2Game.Monster.MONSTER_SetVelocityAndTransition", ::D2Game::Monster::d2lua_ov_8701, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8702, "D2Game.Monster.FreeMonsters", ::D2Game::Monster::d2lua_ov_8702, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(8703, "D2Game.Monster.MONSTER_FreeAllResources", ::D2Game::Monster::d2lua_ov_8703, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8704, "D2Game.Monster.MONSTER_ClearTargetIfMatch", ::D2Game::Monster::d2lua_ov_8704, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8705, "D2Game.Monster.MONSTERAI_RescheduleThink", ::D2Game::Monster::d2lua_ov_8705, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8706, "D2Game.Monster.MONSTER_RemoveAiAndRegenTimers", ::D2Game::Monster::d2lua_ov_8706, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8707, "D2Game.Monster.PlayerMultiplyer", ::D2Game::Monster::d2lua_ov_8707, 2, "nn", ""),
-    D2LUA_OV(8708, "D2Game.Monster.PlayerMultiplyer2", ::D2Game::Monster::d2lua_ov_8708, 2, "nn", ""),
-    D2LUA_OV(8709, "D2Game.Monster.MONSTER_InitLevelDifficultyScaling", ::D2Game::Monster::d2lua_ov_8709, 2, "vpppw", "SGAMEDATA|D2MonsterLevelDataStrc|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(8710, "D2Game.Monster.MONSTER_RollComponentAppearance", ::D2Game::Monster::d2lua_ov_8710, 2, "vpw", "D2MonsterRegionFieldStrc|D2UnitStrc"),
-    D2LUA_OV(8711, "D2Game.Monster.CheckComponents", ::D2Game::Monster::d2lua_ov_8711, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8712, "D2Game.Monster.MONSTER_CreateAndEquipItem", ::D2Game::Monster::d2lua_ov_8712, 2, "vpwpnn", "SGAMEDATA|D2UnitStrc|D2MonEquipEntryStrc"),
-    D2LUA_OV(8713, "D2Game.Monster.MONSTER_KillAllInLevel", ::D2Game::Monster::d2lua_ov_8713, 2, "vpnnn", "SGAMEDATA"),
-    D2LUA_OV(8714, "D2Game.Monster.MONSTER_InitStats", ::D2Game::Monster::d2lua_ov_8714, 2, "vpppw", "SGAMEDATA|D2RoomStrc|D2MonsterRegionFieldStrc|D2UnitStrc"),
-    D2LUA_OV(8715, "D2Game.Monster.STRUCT_FillDataMonster", ::D2Game::Monster::d2lua_ov_8715, 2, "vppwn", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(8716, "D2Game.Monster.MONSTER_TransformMonsterClass", ::D2Game::Monster::d2lua_ov_8716, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8689, "D2Game.Monster.MONSTER_GetMonPropTxtRecord", ::D2Game::Monster::d2lua_ov_8689, 2, "pn", "D2MonPropTxt"),
+    D2LUA_OV(8690, "D2Game.Monster.SetAiState", ::D2Game::Monster::d2lua_ov_8690, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8691, "D2Game.Monster.GetAiState", ::D2Game::Monster::d2lua_ov_8691, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8692, "D2Game.Monster.SetLevelId", ::D2Game::Monster::d2lua_ov_8692, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8693, "D2Game.Monster.GetMonsterArea", ::D2Game::Monster::d2lua_ov_8693, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8694, "D2Game.Monster.GetMonsterFlags", ::D2Game::Monster::d2lua_ov_8694, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(8695, "D2Game.Monster.SetUnsetSummonerFlags", ::D2Game::Monster::d2lua_ov_8695, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8696, "D2Game.Monster.MONSTER_SetVelocityAndTransition", ::D2Game::Monster::d2lua_ov_8696, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8697, "D2Game.Monster.FreeMonsters", ::D2Game::Monster::d2lua_ov_8697, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(8698, "D2Game.Monster.MONSTER_FreeAllResources", ::D2Game::Monster::d2lua_ov_8698, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8699, "D2Game.Monster.MONSTER_ClearTargetIfMatch", ::D2Game::Monster::d2lua_ov_8699, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8700, "D2Game.Monster.MONSTERAI_RescheduleThink", ::D2Game::Monster::d2lua_ov_8700, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8701, "D2Game.Monster.MONSTER_RemoveAiAndRegenTimers", ::D2Game::Monster::d2lua_ov_8701, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8702, "D2Game.Monster.PlayerMultiplyer", ::D2Game::Monster::d2lua_ov_8702, 2, "nn", ""),
+    D2LUA_OV(8703, "D2Game.Monster.PlayerMultiplyer2", ::D2Game::Monster::d2lua_ov_8703, 2, "nn", ""),
+    D2LUA_OV(8704, "D2Game.Monster.MONSTER_InitLevelDifficultyScaling", ::D2Game::Monster::d2lua_ov_8704, 2, "vpppw", "SGAMEDATA|D2MonsterLevelDataStrc|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(8705, "D2Game.Monster.MONSTER_RollComponentAppearance", ::D2Game::Monster::d2lua_ov_8705, 2, "vpw", "D2MonsterRegionFieldStrc|D2UnitStrc"),
+    D2LUA_OV(8706, "D2Game.Monster.CheckComponents", ::D2Game::Monster::d2lua_ov_8706, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8707, "D2Game.Monster.MONSTER_CreateAndEquipItem", ::D2Game::Monster::d2lua_ov_8707, 2, "vpwpnn", "SGAMEDATA|D2UnitStrc|D2MonEquipEntryStrc"),
+    D2LUA_OV(8708, "D2Game.Monster.MONSTER_KillAllInLevel", ::D2Game::Monster::d2lua_ov_8708, 2, "vpnnn", "SGAMEDATA"),
+    D2LUA_OV(8709, "D2Game.Monster.MONSTER_InitStats", ::D2Game::Monster::d2lua_ov_8709, 2, "vpppw", "SGAMEDATA|D2RoomStrc|D2MonsterRegionFieldStrc|D2UnitStrc"),
+    D2LUA_OV(8710, "D2Game.Monster.STRUCT_FillDataMonster", ::D2Game::Monster::d2lua_ov_8710, 2, "vppwn", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(8711, "D2Game.Monster.MONSTER_TransformMonsterClass", ::D2Game::Monster::d2lua_ov_8711, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

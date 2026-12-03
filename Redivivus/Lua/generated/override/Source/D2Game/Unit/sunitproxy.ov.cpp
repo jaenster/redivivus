@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11365 = &GetMonsterAI; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11366 = &GetGameNpcbyClassId; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11367 = &GetGameNpcByUnit; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11368 = &SUNITPROXY_AddItemToNpcProxy; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11369 = &SUNITPROXY_InitNpcTradeItems; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11370 = &SUNITPROXY_AllocNpcControl; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11371 = &SUNITPROXY_FreeInventoryItems; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11372 = &SUNITPROXY_FreeNpcProxyData; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11373 = &FreeNpcControl; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11374 = &SUNITPROXY_AddTradeQueueEntry; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11375 = &SUNITPROXY_QueueTradeAction; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11376 = &SUNITPROXY_CountPlayerInLevel; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11377 = &SUNITPROXY_RefreshGambleForAllNpcs; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11378 = &SUNITPROXY_ProcessNpcItemQueue; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11379 = &SUNITPROXY_GetNpcInventory; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11380 = &SUNITPROXY_GetNpcControl; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11381 = &SUNITPROXY_RemovePlayerFromNpc; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11382 = &SUNITPROXY_GetPlayerProxyInventory; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11383 = &SUNITPROXY_AddPlayerInteraction; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11384 = &SUNITPROXY_ResetNpcProxy; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11385 = &SUNITPROXY_BuildNpcItemTables; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11386 = &SUNITPROXY_InitAllNpcItemTables; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11387 = &SUNITPROXY_FreeAllNpcItemTables; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11388 = &SUNITPROXY_RemovePlayerProxyInventory; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11389 = &SUNITPROXY_UpdateNpcProxiesForAct; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11390 = &IterateNpcIntroUnits; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11391 = &SUNITPROXY_OnClientRemoved; }
-namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11392 = &SUNITPROXY_SendProxyItemsToClient; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11360 = &GetMonsterAI; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11361 = &GetGameNpcbyClassId; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11362 = &GetGameNpcByUnit; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11363 = &SUNITPROXY_AddItemToNpcProxy; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11364 = &SUNITPROXY_InitNpcTradeItems; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11365 = &SUNITPROXY_AllocNpcControl; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11366 = &SUNITPROXY_FreeInventoryItems; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11367 = &SUNITPROXY_FreeNpcProxyData; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11368 = &FreeNpcControl; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11369 = &SUNITPROXY_AddTradeQueueEntry; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11370 = &SUNITPROXY_QueueTradeAction; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11371 = &SUNITPROXY_CountPlayerInLevel; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11372 = &SUNITPROXY_RefreshGambleForAllNpcs; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11373 = &SUNITPROXY_ProcessNpcItemQueue; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11374 = &SUNITPROXY_GetNpcInventory; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11375 = &SUNITPROXY_GetNpcControl; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11376 = &SUNITPROXY_RemovePlayerFromNpc; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11377 = &SUNITPROXY_GetPlayerProxyInventory; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11378 = &SUNITPROXY_AddPlayerInteraction; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11379 = &SUNITPROXY_ResetNpcProxy; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11380 = &SUNITPROXY_BuildNpcItemTables; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11381 = &SUNITPROXY_InitAllNpcItemTables; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11382 = &SUNITPROXY_FreeAllNpcItemTables; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11383 = &SUNITPROXY_RemovePlayerProxyInventory; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11384 = &SUNITPROXY_UpdateNpcProxiesForAct; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11385 = &IterateNpcIntroUnits; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11386 = &SUNITPROXY_OnClientRemoved; }
+namespace D2Game::UNIT::sunitproxy { constexpr auto d2lua_ov_11387 = &SUNITPROXY_SendProxyItemsToClient; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.GetMonsterAI", ::D2Game::UNIT::sunitproxy::d2lua_ov_11365, "pw");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.GetGameNpcbyClassId", ::D2Game::UNIT::sunitproxy::d2lua_ov_11366, "ppnp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.GetGameNpcByUnit", ::D2Game::UNIT::sunitproxy::d2lua_ov_11367, "ppwp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AddItemToNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11368, "vwpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_InitNpcTradeItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11369, "vnpp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AllocNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11370, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_FreeInventoryItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11371, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_FreeNpcProxyData", ::D2Game::UNIT::sunitproxy::d2lua_ov_11372, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.FreeNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11373, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AddTradeQueueEntry", ::D2Game::UNIT::sunitproxy::d2lua_ov_11374, "vwnnpp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_QueueTradeAction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11375, "vwpwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_CountPlayerInLevel", ::D2Game::UNIT::sunitproxy::d2lua_ov_11376, "vpwp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_RefreshGambleForAllNpcs", ::D2Game::UNIT::sunitproxy::d2lua_ov_11377, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_ProcessNpcItemQueue", ::D2Game::UNIT::sunitproxy::d2lua_ov_11378, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11379, "ppn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11380, "pp");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerFromNpc", ::D2Game::UNIT::sunitproxy::d2lua_ov_11381, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_GetPlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11382, "ppww");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AddPlayerInteraction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11383, "pppw");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_ResetNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11384, "vppw");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_BuildNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11385, "vn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_InitAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11386, "v");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_FreeAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11387, "v");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11388, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_UpdateNpcProxiesForAct", ::D2Game::UNIT::sunitproxy::d2lua_ov_11389, "vpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.IterateNpcIntroUnits", ::D2Game::UNIT::sunitproxy::d2lua_ov_11390, "vpwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_OnClientRemoved", ::D2Game::UNIT::sunitproxy::d2lua_ov_11391, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_SendProxyItemsToClient", ::D2Game::UNIT::sunitproxy::d2lua_ov_11392, "vpwwp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.GetMonsterAI", ::D2Game::UNIT::sunitproxy::d2lua_ov_11360, "pw");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.GetGameNpcbyClassId", ::D2Game::UNIT::sunitproxy::d2lua_ov_11361, "ppnp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.GetGameNpcByUnit", ::D2Game::UNIT::sunitproxy::d2lua_ov_11362, "ppwp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AddItemToNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11363, "vwpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_InitNpcTradeItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11364, "vnpp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AllocNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11365, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_FreeInventoryItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11366, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_FreeNpcProxyData", ::D2Game::UNIT::sunitproxy::d2lua_ov_11367, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.FreeNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11368, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AddTradeQueueEntry", ::D2Game::UNIT::sunitproxy::d2lua_ov_11369, "vwnnpp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_QueueTradeAction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11370, "vwpwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_CountPlayerInLevel", ::D2Game::UNIT::sunitproxy::d2lua_ov_11371, "vpwp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_RefreshGambleForAllNpcs", ::D2Game::UNIT::sunitproxy::d2lua_ov_11372, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_ProcessNpcItemQueue", ::D2Game::UNIT::sunitproxy::d2lua_ov_11373, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11374, "ppn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11375, "pp");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerFromNpc", ::D2Game::UNIT::sunitproxy::d2lua_ov_11376, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_GetPlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11377, "ppww");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_AddPlayerInteraction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11378, "pppw");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_ResetNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11379, "vppw");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_BuildNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11380, "vn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_InitAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11381, "v");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_FreeAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11382, "v");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11383, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_UpdateNpcProxiesForAct", ::D2Game::UNIT::sunitproxy::d2lua_ov_11384, "vpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.IterateNpcIntroUnits", ::D2Game::UNIT::sunitproxy::d2lua_ov_11385, "vpwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_OnClientRemoved", ::D2Game::UNIT::sunitproxy::d2lua_ov_11386, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.sunitproxy.SUNITPROXY_SendProxyItemsToClient", ::D2Game::UNIT::sunitproxy::d2lua_ov_11387, "vpwwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11365, "D2Game.UNIT.sunitproxy.GetMonsterAI", ::D2Game::UNIT::sunitproxy::d2lua_ov_11365, 2, "pw", "D2MonsterAiStrc|D2UnitStrc"),
-    D2LUA_OV(11366, "D2Game.UNIT.sunitproxy.GetGameNpcbyClassId", ::D2Game::UNIT::sunitproxy::d2lua_ov_11366, 2, "ppnp", "D2GameNpcStrc|SGAMEDATA|int"),
-    D2LUA_OV(11367, "D2Game.UNIT.sunitproxy.GetGameNpcByUnit", ::D2Game::UNIT::sunitproxy::d2lua_ov_11367, 2, "ppwp", "D2GameNpcStrc|SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(11368, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddItemToNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11368, 2, "vwpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11369, "D2Game.UNIT.sunitproxy.SUNITPROXY_InitNpcTradeItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11369, 2, "vnpp", "SGAMEDATA|D2NpcItemTablesStrc"),
-    D2LUA_OV(11370, "D2Game.UNIT.sunitproxy.SUNITPROXY_AllocNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11370, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(11371, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeInventoryItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11371, 2, "vpp", "SGAMEDATA|D2InventoryStrc"),
-    D2LUA_OV(11372, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeNpcProxyData", ::D2Game::UNIT::sunitproxy::d2lua_ov_11372, 2, "vpp", "D2GameNpcStrc|SGAMEDATA"),
-    D2LUA_OV(11373, "D2Game.UNIT.sunitproxy.FreeNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11373, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(11374, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddTradeQueueEntry", ::D2Game::UNIT::sunitproxy::d2lua_ov_11374, 2, "vwnnpp", "D2UnitStrc|SGAMEDATA|D2GameNpcStrc"),
-    D2LUA_OV(11375, "D2Game.UNIT.sunitproxy.SUNITPROXY_QueueTradeAction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11375, 2, "vwpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11376, "D2Game.UNIT.sunitproxy.SUNITPROXY_CountPlayerInLevel", ::D2Game::UNIT::sunitproxy::d2lua_ov_11376, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2LevelPlayerCountArgStrc"),
-    D2LUA_OV(11377, "D2Game.UNIT.sunitproxy.SUNITPROXY_RefreshGambleForAllNpcs", ::D2Game::UNIT::sunitproxy::d2lua_ov_11377, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11378, "D2Game.UNIT.sunitproxy.SUNITPROXY_ProcessNpcItemQueue", ::D2Game::UNIT::sunitproxy::d2lua_ov_11378, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11379, "D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11379, 2, "ppn", "D2InventoryStrc|SGAMEDATA"),
-    D2LUA_OV(11380, "D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11380, 2, "pp", "D2SeedStrc|SGAMEDATA"),
-    D2LUA_OV(11381, "D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerFromNpc", ::D2Game::UNIT::sunitproxy::d2lua_ov_11381, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11382, "D2Game.UNIT.sunitproxy.SUNITPROXY_GetPlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11382, 2, "ppww", "D2InventoryStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11383, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddPlayerInteraction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11383, 2, "pppw", "D2NpcPlayerInteractionStrc|SGAMEDATA|D2GameNpcStrc|D2UnitStrc"),
-    D2LUA_OV(11384, "D2Game.UNIT.sunitproxy.SUNITPROXY_ResetNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11384, 2, "vppw", "SGAMEDATA|D2GameNpcStrc|D2UnitStrc"),
-    D2LUA_OV(11385, "D2Game.UNIT.sunitproxy.SUNITPROXY_BuildNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11385, 2, "vn", ""),
-    D2LUA_OV(11386, "D2Game.UNIT.sunitproxy.SUNITPROXY_InitAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11386, 2, "v", ""),
-    D2LUA_OV(11387, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11387, 2, "v", ""),
-    D2LUA_OV(11388, "D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11388, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11389, "D2Game.UNIT.sunitproxy.SUNITPROXY_UpdateNpcProxiesForAct", ::D2Game::UNIT::sunitproxy::d2lua_ov_11389, 2, "vpnn", "SGAMEDATA"),
-    D2LUA_OV(11390, "D2Game.UNIT.sunitproxy.IterateNpcIntroUnits", ::D2Game::UNIT::sunitproxy::d2lua_ov_11390, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11391, "D2Game.UNIT.sunitproxy.SUNITPROXY_OnClientRemoved", ::D2Game::UNIT::sunitproxy::d2lua_ov_11391, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11392, "D2Game.UNIT.sunitproxy.SUNITPROXY_SendProxyItemsToClient", ::D2Game::UNIT::sunitproxy::d2lua_ov_11392, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11360, "D2Game.UNIT.sunitproxy.GetMonsterAI", ::D2Game::UNIT::sunitproxy::d2lua_ov_11360, 2, "pw", "D2MonsterAiStrc|D2UnitStrc"),
+    D2LUA_OV(11361, "D2Game.UNIT.sunitproxy.GetGameNpcbyClassId", ::D2Game::UNIT::sunitproxy::d2lua_ov_11361, 2, "ppnp", "D2GameNpcStrc|SGAMEDATA|int"),
+    D2LUA_OV(11362, "D2Game.UNIT.sunitproxy.GetGameNpcByUnit", ::D2Game::UNIT::sunitproxy::d2lua_ov_11362, 2, "ppwp", "D2GameNpcStrc|SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(11363, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddItemToNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11363, 2, "vwpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11364, "D2Game.UNIT.sunitproxy.SUNITPROXY_InitNpcTradeItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11364, 2, "vnpp", "SGAMEDATA|D2NpcItemTablesStrc"),
+    D2LUA_OV(11365, "D2Game.UNIT.sunitproxy.SUNITPROXY_AllocNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11365, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(11366, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeInventoryItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11366, 2, "vpp", "SGAMEDATA|D2InventoryStrc"),
+    D2LUA_OV(11367, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeNpcProxyData", ::D2Game::UNIT::sunitproxy::d2lua_ov_11367, 2, "vpp", "D2GameNpcStrc|SGAMEDATA"),
+    D2LUA_OV(11368, "D2Game.UNIT.sunitproxy.FreeNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11368, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(11369, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddTradeQueueEntry", ::D2Game::UNIT::sunitproxy::d2lua_ov_11369, 2, "vwnnpp", "D2UnitStrc|SGAMEDATA|D2GameNpcStrc"),
+    D2LUA_OV(11370, "D2Game.UNIT.sunitproxy.SUNITPROXY_QueueTradeAction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11370, 2, "vwpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11371, "D2Game.UNIT.sunitproxy.SUNITPROXY_CountPlayerInLevel", ::D2Game::UNIT::sunitproxy::d2lua_ov_11371, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2LevelPlayerCountArgStrc"),
+    D2LUA_OV(11372, "D2Game.UNIT.sunitproxy.SUNITPROXY_RefreshGambleForAllNpcs", ::D2Game::UNIT::sunitproxy::d2lua_ov_11372, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11373, "D2Game.UNIT.sunitproxy.SUNITPROXY_ProcessNpcItemQueue", ::D2Game::UNIT::sunitproxy::d2lua_ov_11373, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11374, "D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11374, 2, "ppn", "D2InventoryStrc|SGAMEDATA"),
+    D2LUA_OV(11375, "D2Game.UNIT.sunitproxy.SUNITPROXY_GetNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11375, 2, "pp", "D2SeedStrc|SGAMEDATA"),
+    D2LUA_OV(11376, "D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerFromNpc", ::D2Game::UNIT::sunitproxy::d2lua_ov_11376, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11377, "D2Game.UNIT.sunitproxy.SUNITPROXY_GetPlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11377, 2, "ppww", "D2InventoryStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11378, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddPlayerInteraction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11378, 2, "pppw", "D2NpcPlayerInteractionStrc|SGAMEDATA|D2GameNpcStrc|D2UnitStrc"),
+    D2LUA_OV(11379, "D2Game.UNIT.sunitproxy.SUNITPROXY_ResetNpcProxy", ::D2Game::UNIT::sunitproxy::d2lua_ov_11379, 2, "vppw", "SGAMEDATA|D2GameNpcStrc|D2UnitStrc"),
+    D2LUA_OV(11380, "D2Game.UNIT.sunitproxy.SUNITPROXY_BuildNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11380, 2, "vn", ""),
+    D2LUA_OV(11381, "D2Game.UNIT.sunitproxy.SUNITPROXY_InitAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11381, 2, "v", ""),
+    D2LUA_OV(11382, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeAllNpcItemTables", ::D2Game::UNIT::sunitproxy::d2lua_ov_11382, 2, "v", ""),
+    D2LUA_OV(11383, "D2Game.UNIT.sunitproxy.SUNITPROXY_RemovePlayerProxyInventory", ::D2Game::UNIT::sunitproxy::d2lua_ov_11383, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11384, "D2Game.UNIT.sunitproxy.SUNITPROXY_UpdateNpcProxiesForAct", ::D2Game::UNIT::sunitproxy::d2lua_ov_11384, 2, "vpnn", "SGAMEDATA"),
+    D2LUA_OV(11385, "D2Game.UNIT.sunitproxy.IterateNpcIntroUnits", ::D2Game::UNIT::sunitproxy::d2lua_ov_11385, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11386, "D2Game.UNIT.sunitproxy.SUNITPROXY_OnClientRemoved", ::D2Game::UNIT::sunitproxy::d2lua_ov_11386, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11387, "D2Game.UNIT.sunitproxy.SUNITPROXY_SendProxyItemsToClient", ::D2Game::UNIT::sunitproxy::d2lua_ov_11387, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2ClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_sunitproxy = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

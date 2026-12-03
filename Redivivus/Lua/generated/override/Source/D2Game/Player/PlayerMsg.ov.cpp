@@ -4,471 +4,471 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9224 = &GetWaypointsForCurrentDifficulty; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9225 = &UpgradeLifeAndHitClass; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9226 = &SendReassignPlayer; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9227 = &SendUnitCast0x4d; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9228 = &SendPlayerMoveOrObject; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9229 = &SendPlayerMove; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9230 = &SendPlayerStop; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9231 = &PLRMSG_SendPlayerStopToOtherClient; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9232 = &DispatchPlayerModeNetMsg; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9233 = &SendAttributeUpdate; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9234 = &GetHPRegen; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9235 = &GetMPRegen; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9236 = &NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9237 = &SendInitUpdateAttributes; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9238 = &StartModeID; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9239 = &IsOtherAct; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9240 = &PLAYER_AreInDifferentActs; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9241 = &SERVER_InteractOrPick; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9242 = &PLAYERMSG_GetMessageType; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9243 = &PLAYERMSG_GetMessagePriority; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9244 = &CheckIfCoordsAreInRange; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9245 = &CloseEnoughToInteract; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9246 = &PLRMSG_CheckLeftSkill; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9247 = &PLRMSG_CheckRightSkill; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9248 = &PLRMSG_CheckChatText; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9249 = &SERVER_IsItemOnCursor; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9250 = &IsPlayerTheOwner; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9251 = &ItemBelongsToUnit; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9252 = &ItemIsOfPlayerAndNotOnCursor; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9253 = &PLRMSG_CheckBodyLoc; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9254 = &Unreferenced_005492a0; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9255 = &PLRMSG_CheckWeaponSlotEmpty; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9256 = &ItemBelongsToInventoryOf; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9257 = &IsAccessableCheck; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9258 = &MONSTER_FindNearbyAllyUnit; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9259 = &CheckIfCanBeSkilled; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9260 = &PLRMSG_CheckOwnedSkill; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9261 = &OrficeStaffCheck; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9262 = &PlayerCanInteractWithWaypoint; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9263 = &CheckIfInrangeAndReassign; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9264 = &SCMD_0x01_WalkToLocation; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9265 = &AnyPacketClickOnMap; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9266 = &SCMD_0x02_WalkToEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9267 = &SCMD_0x03_RunToLocation; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9268 = &SCMD_0x04_RunToEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9269 = &GetDualSwingSkill; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9270 = &PLAYER_SendInventoryFullMessage; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9271 = &CastSkillOnLocation; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9272 = &PLAYER_ProcessSkillOnEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9273 = &SCMD_0x05_LeftSkillOnLocation; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9274 = &SCMD_0x06_LeftSkillOnEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9275 = &SCMD_0x07_LeftSkillOnEntityEx; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9276 = &SCMD_0x08_LeftSkillOnLocationEx; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9277 = &PLRMSG_Cmd0x09_CheckRangeThenLeftSkillOnEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9278 = &SCMD_0x0A_LeftSkillOnEntityEx3; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9279 = &SCMD_0x0B_Keepalive; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9280 = &SCMD_0x0C_RightSkillOnLocation; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9281 = &SCMD_0x0D_RightSkillOnEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9282 = &SCMD_0x0E_RightSkillOnEntityEx; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9283 = &SCMD_0x0F_RightSkillOnLocationEx; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9284 = &PLRMSG_Cmd0x10_CheckRangeThenRightSkillOnEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9285 = &SCMD_0x11_RightSkillOnEntityEx3; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9286 = &SCMD_0x12_CancelChanneledSkill; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9287 = &SCMD_0x14_OverheadMessage; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9288 = &CHAT_IsInteractingWithOtherPlayer; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9289 = &CHAT_BroadcastToClient; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9290 = &CHAT_DeliverWhisper; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9291 = &NET_D2GS_SERVER_Send_0x26_Chat; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9292 = &SCMD_0x15_ChatMessage; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9293 = &PrepareClientMessage; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9294 = &CHAT_BroadcastMessageToAllClients; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9295 = &BroadcastEventMessage; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9296 = &SCMD_0x13_InteractWithEntity; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9297 = &SCMD_0x16_InteractWithEntityEx; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9298 = &SCMD_0x17_DropItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9299 = &SCMD_0x18_ItemToInventory; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9300 = &SCMD_0x19_PickUpToCursor; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9301 = &SCMD_0x1A_EquipItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9302 = &SCMD_0x1B_EquipToSwapSlot; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9303 = &SCMD_0x1C_UnequipToCursor; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9304 = &SCMD_0x1D_SwapBodyItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9305 = &SCMD_0x1E_EquipToWeaponSwap; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9306 = &SCMD_0x1F_SwapCursorAndGridItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9307 = &SCMD_0x20_UseItemAtLocation; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9308 = &SCMD_0x27_UseItemOnItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9309 = &SCMD_0x21_MergeStackables; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9310 = &PLRMSG_Cmd0x22_RemoveStackItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9311 = &SCMD_0x23_ItemToBelt; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9312 = &SCMD_0x24_ItemFromBelt; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9313 = &SCMD_0x25_SwapBeltItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9314 = &SCMD_0x26_UseItemAtPlayerCoords; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9315 = &SCMD_0x28_SocketItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9316 = &SCMD_0x29_ScrollIntoBook; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9317 = &SCMD_0x2A_ItemToCube; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9318 = &PLRMSG_Cmd0x2C_ReturnBadParams; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9319 = &PLRMSG_Cmd0x2D_ReturnBadParams; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9320 = &LoadAreaOrSpawnPortal; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9321 = &PLRMSG_Cmd0x2E_ReturnOk; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9322 = &SCMD_0x2F_NpcInteract; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9323 = &SCMD_0x30_NpcCancelDialog; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9324 = &SCMD_0x31_NpcGossip; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9325 = &SCMD_0x32_NpcBuyConfirm; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9326 = &SCMD_0x33_NpcSell; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9327 = &SCMD_0x35_NpcRepair; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9328 = &SCMD_0x34_CainIdentify; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9329 = &SCMD_0x36_HireMerc; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9330 = &SCMD_0x62_ResurrectMerc; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9331 = &SCMD_0x37_GambleConfirm; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9332 = &SCMD_0x38_NpcMenuSelect; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9333 = &PLRMSG_Cmd0x39_ReturnBadParams; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9334 = &SCMD_0x3A_AllocStatPoint; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9335 = &SCMD_0x3B_AllocSkillPoint; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9336 = &SCMD_0x3C_SelectSkill; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9337 = &SCMD_0x3D_ActivateObject; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9338 = &SCMD_0x3E_QuestItemPickup; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9339 = &SCMD_0x3F_PlayEmote; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9340 = &SCMD_0x40_RefreshQuestData; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9341 = &SCMD_0x41_Resurrect; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9342 = &SCMD_0x5D_PartyScreenToggle; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9343 = &SCMD_0x5E_PartyScreenAction; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9344 = &SCMD_0x42_StaffInOrifice1; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9345 = &SCMD_0x43_StaffInOrifice2; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9346 = &SCMD_0x44_StaffInOrifice; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9347 = &SCMD_0x45_Unused; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9348 = &CanInteractWithMerc; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9349 = &SCMD_0x46_NpcInteractMerc; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9350 = &SCMD_0x47_CommandMercenary; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9351 = &SCMD_0x48_CutsceneOver; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9352 = &SCMD_0x49_TakeWaypoint; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9353 = &SCMD_0x4D_ResetNpcIntroFlag; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9354 = &SCMD_0x4B_ForceUnitUpdate; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9355 = &SCMD_0x4C_TransmogrifyItem2; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9356 = &SCMD_0x4F_ClickButton; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9357 = &SCMD_0x50_DropGold; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9358 = &SCMD_0x51_SetHotkey; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9359 = &SCMD_0x52_Unused; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9360 = &SCMD_0x53_StartRunning; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9361 = &SCMD_0x54_StopRunning; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9362 = &SCMD_0x58_MarkQuestDone; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9363 = &SCMD_0x59_CommandNPC; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9364 = &ValidateSyncWarpPath; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9365 = &PLRMODES_StatExpireCallback_ClearState; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9366 = &RelocateAndApplySyncWarp; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9367 = &SCMD_0x5F_SyncPosition; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9368 = &SCMD_0x60_WeaponSwap; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9369 = &MERC_SwapEquippedItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9370 = &EquipOrUnequipMercItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9371 = &MERC_CanEquipItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9372 = &SCMD_0x61_MercEquipItem; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9373 = &SCMD_0x63_ItemToBeltAuto; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9374 = &PLRMSG_Cmd0x66_WardenResponse_ReturnOk; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9375 = &NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9376 = &PLAYERMSG_BroadcastPlayerSlain; }
-namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9377 = &SendPlayerStopAndAtributeUpdate; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9219 = &GetWaypointsForCurrentDifficulty; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9220 = &UpgradeLifeAndHitClass; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9221 = &SendReassignPlayer; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9222 = &SendUnitCast0x4d; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9223 = &SendPlayerMoveOrObject; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9224 = &SendPlayerMove; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9225 = &SendPlayerStop; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9226 = &PLRMSG_SendPlayerStopToOtherClient; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9227 = &DispatchPlayerModeNetMsg; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9228 = &SendAttributeUpdate; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9229 = &GetHPRegen; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9230 = &GetMPRegen; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9231 = &NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9232 = &SendInitUpdateAttributes; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9233 = &StartModeID; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9234 = &IsOtherAct; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9235 = &PLAYER_AreInDifferentActs; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9236 = &SERVER_InteractOrPick; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9237 = &PLAYERMSG_GetMessageType; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9238 = &PLAYERMSG_GetMessagePriority; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9239 = &CheckIfCoordsAreInRange; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9240 = &CloseEnoughToInteract; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9241 = &PLRMSG_CheckLeftSkill; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9242 = &PLRMSG_CheckRightSkill; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9243 = &PLRMSG_CheckChatText; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9244 = &SERVER_IsItemOnCursor; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9245 = &IsPlayerTheOwner; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9246 = &ItemBelongsToUnit; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9247 = &ItemIsOfPlayerAndNotOnCursor; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9248 = &PLRMSG_CheckBodyLoc; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9249 = &Unreferenced_005492a0; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9250 = &PLRMSG_CheckWeaponSlotEmpty; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9251 = &ItemBelongsToInventoryOf; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9252 = &IsAccessableCheck; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9253 = &MONSTER_FindNearbyAllyUnit; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9254 = &CheckIfCanBeSkilled; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9255 = &PLRMSG_CheckOwnedSkill; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9256 = &OrficeStaffCheck; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9257 = &PlayerCanInteractWithWaypoint; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9258 = &CheckIfInrangeAndReassign; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9259 = &SCMD_0x01_WalkToLocation; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9260 = &AnyPacketClickOnMap; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9261 = &SCMD_0x02_WalkToEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9262 = &SCMD_0x03_RunToLocation; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9263 = &SCMD_0x04_RunToEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9264 = &GetDualSwingSkill; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9265 = &PLAYER_SendInventoryFullMessage; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9266 = &CastSkillOnLocation; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9267 = &PLAYER_ProcessSkillOnEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9268 = &SCMD_0x05_LeftSkillOnLocation; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9269 = &SCMD_0x06_LeftSkillOnEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9270 = &SCMD_0x07_LeftSkillOnEntityEx; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9271 = &SCMD_0x08_LeftSkillOnLocationEx; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9272 = &PLRMSG_Cmd0x09_CheckRangeThenLeftSkillOnEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9273 = &SCMD_0x0A_LeftSkillOnEntityEx3; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9274 = &SCMD_0x0B_Keepalive; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9275 = &SCMD_0x0C_RightSkillOnLocation; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9276 = &SCMD_0x0D_RightSkillOnEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9277 = &SCMD_0x0E_RightSkillOnEntityEx; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9278 = &SCMD_0x0F_RightSkillOnLocationEx; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9279 = &PLRMSG_Cmd0x10_CheckRangeThenRightSkillOnEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9280 = &SCMD_0x11_RightSkillOnEntityEx3; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9281 = &SCMD_0x12_CancelChanneledSkill; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9282 = &SCMD_0x14_OverheadMessage; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9283 = &CHAT_IsInteractingWithOtherPlayer; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9284 = &CHAT_BroadcastToClient; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9285 = &CHAT_DeliverWhisper; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9286 = &NET_D2GS_SERVER_Send_0x26_Chat; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9287 = &SCMD_0x15_ChatMessage; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9288 = &PrepareClientMessage; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9289 = &CHAT_BroadcastMessageToAllClients; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9290 = &BroadcastEventMessage; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9291 = &SCMD_0x13_InteractWithEntity; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9292 = &SCMD_0x16_InteractWithEntityEx; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9293 = &SCMD_0x17_DropItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9294 = &SCMD_0x18_ItemToInventory; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9295 = &SCMD_0x19_PickUpToCursor; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9296 = &SCMD_0x1A_EquipItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9297 = &SCMD_0x1B_EquipToSwapSlot; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9298 = &SCMD_0x1C_UnequipToCursor; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9299 = &SCMD_0x1D_SwapBodyItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9300 = &SCMD_0x1E_EquipToWeaponSwap; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9301 = &SCMD_0x1F_SwapCursorAndGridItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9302 = &SCMD_0x20_UseItemAtLocation; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9303 = &SCMD_0x27_UseItemOnItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9304 = &SCMD_0x21_MergeStackables; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9305 = &PLRMSG_Cmd0x22_RemoveStackItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9306 = &SCMD_0x23_ItemToBelt; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9307 = &SCMD_0x24_ItemFromBelt; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9308 = &SCMD_0x25_SwapBeltItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9309 = &SCMD_0x26_UseItemAtPlayerCoords; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9310 = &SCMD_0x28_SocketItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9311 = &SCMD_0x29_ScrollIntoBook; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9312 = &SCMD_0x2A_ItemToCube; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9313 = &PLRMSG_Cmd0x2C_ReturnBadParams; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9314 = &PLRMSG_Cmd0x2D_ReturnBadParams; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9315 = &LoadAreaOrSpawnPortal; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9316 = &PLRMSG_Cmd0x2E_ReturnOk; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9317 = &SCMD_0x2F_NpcInteract; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9318 = &SCMD_0x30_NpcCancelDialog; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9319 = &SCMD_0x31_NpcGossip; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9320 = &SCMD_0x32_NpcBuyConfirm; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9321 = &SCMD_0x33_NpcSell; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9322 = &SCMD_0x35_NpcRepair; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9323 = &SCMD_0x34_CainIdentify; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9324 = &SCMD_0x36_HireMerc; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9325 = &SCMD_0x62_ResurrectMerc; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9326 = &SCMD_0x37_GambleConfirm; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9327 = &SCMD_0x38_NpcMenuSelect; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9328 = &PLRMSG_Cmd0x39_ReturnBadParams; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9329 = &SCMD_0x3A_AllocStatPoint; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9330 = &SCMD_0x3B_AllocSkillPoint; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9331 = &SCMD_0x3C_SelectSkill; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9332 = &SCMD_0x3D_ActivateObject; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9333 = &SCMD_0x3E_QuestItemPickup; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9334 = &SCMD_0x3F_PlayEmote; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9335 = &SCMD_0x40_RefreshQuestData; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9336 = &SCMD_0x41_Resurrect; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9337 = &SCMD_0x5D_PartyScreenToggle; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9338 = &SCMD_0x5E_PartyScreenAction; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9339 = &SCMD_0x42_StaffInOrifice1; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9340 = &SCMD_0x43_StaffInOrifice2; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9341 = &SCMD_0x44_StaffInOrifice; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9342 = &SCMD_0x45_Unused; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9343 = &CanInteractWithMerc; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9344 = &SCMD_0x46_NpcInteractMerc; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9345 = &SCMD_0x47_CommandMercenary; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9346 = &SCMD_0x48_CutsceneOver; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9347 = &SCMD_0x49_TakeWaypoint; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9348 = &SCMD_0x4D_ResetNpcIntroFlag; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9349 = &SCMD_0x4B_ForceUnitUpdate; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9350 = &SCMD_0x4C_TransmogrifyItem2; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9351 = &SCMD_0x4F_ClickButton; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9352 = &SCMD_0x50_DropGold; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9353 = &SCMD_0x51_SetHotkey; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9354 = &SCMD_0x52_Unused; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9355 = &SCMD_0x53_StartRunning; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9356 = &SCMD_0x54_StopRunning; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9357 = &SCMD_0x58_MarkQuestDone; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9358 = &SCMD_0x59_CommandNPC; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9359 = &ValidateSyncWarpPath; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9360 = &PLRMODES_StatExpireCallback_ClearState; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9361 = &RelocateAndApplySyncWarp; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9362 = &SCMD_0x5F_SyncPosition; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9363 = &SCMD_0x60_WeaponSwap; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9364 = &MERC_SwapEquippedItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9365 = &EquipOrUnequipMercItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9366 = &MERC_CanEquipItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9367 = &SCMD_0x61_MercEquipItem; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9368 = &SCMD_0x63_ItemToBeltAuto; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9369 = &PLRMSG_Cmd0x66_WardenResponse_ReturnOk; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9370 = &NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9371 = &PLAYERMSG_BroadcastPlayerSlain; }
+namespace D2Game::PLAYER::PlayerMsg { constexpr auto d2lua_ov_9372 = &SendPlayerStopAndAtributeUpdate; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetWaypointsForCurrentDifficulty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9224, "ppw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.UpgradeLifeAndHitClass", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9225, "vwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendReassignPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9226, "vwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendUnitCast0x4d", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9227, "vpwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerMoveOrObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9228, "vpwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerMove", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9229, "vpwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerStop", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9230, "vpwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_SendPlayerStopToOtherClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9231, "vpwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.DispatchPlayerModeNetMsg", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9232, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendAttributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9233, "vwnnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetHPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9234, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetMPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9235, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9236, "nwwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendInitUpdateAttributes", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9237, "vwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.StartModeID", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9238, "vnpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.IsOtherAct", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9239, "nww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYER_AreInDifferentActs", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9240, "nww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SERVER_InteractOrPick", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9241, "nwnnnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessageType", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9242, "nnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessagePriority", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9243, "nn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfCoordsAreInRange", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9244, "nwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9245, "npnwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckLeftSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9246, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckRightSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9247, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckChatText", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9248, "np");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SERVER_IsItemOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9249, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.IsPlayerTheOwner", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9250, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ItemBelongsToUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9251, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ItemIsOfPlayerAndNotOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9252, "nnwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckBodyLoc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9253, "nn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.Unreferenced_005492a0", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9254, "nwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckWeaponSlotEmpty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9255, "nwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ItemBelongsToInventoryOf", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9256, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.IsAccessableCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9257, "nnpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MONSTER_FindNearbyAllyUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9258, "npnpwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfCanBeSkilled", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9259, "nwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckOwnedSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9260, "nwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.OrficeStaffCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9261, "nnnwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9262, "npnnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfInrangeAndReassign", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9263, "npnppwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x01_WalkToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9264, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.AnyPacketClickOnMap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9265, "npnppwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x02_WalkToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9266, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x03_RunToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9267, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x04_RunToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9268, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetDualSwingSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9269, "ppw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYER_SendInventoryFullMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9270, "vw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CastSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9271, "nwppnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYER_ProcessSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9272, "npwpnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x05_LeftSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9273, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x06_LeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9274, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x07_LeftSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9275, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x08_LeftSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9276, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x09_CheckRangeThenLeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9277, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0A_LeftSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9278, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0B_Keepalive", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9279, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0C_RightSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9280, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0D_RightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9281, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0E_RightSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9282, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0F_RightSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9283, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x10_CheckRangeThenRightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9284, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x11_RightSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9285, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x12_CancelChanneledSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9286, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x14_OverheadMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9287, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_IsInteractingWithOtherPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9288, "nwpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_BroadcastToClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9289, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_DeliverWhisper", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9290, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_0x26_Chat", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9291, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x15_ChatMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9292, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PrepareClientMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9293, "vppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_BroadcastMessageToAllClients", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9294, "vppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.BroadcastEventMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9295, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x13_InteractWithEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9296, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x16_InteractWithEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9297, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x17_DropItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9298, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x18_ItemToInventory", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9299, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x19_PickUpToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9300, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1A_EquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9301, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1B_EquipToSwapSlot", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9302, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1C_UnequipToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9303, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1D_SwapBodyItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9304, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1E_EquipToWeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9305, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1F_SwapCursorAndGridItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9306, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x20_UseItemAtLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9307, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x27_UseItemOnItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9308, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x21_MergeStackables", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9309, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x22_RemoveStackItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9310, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x23_ItemToBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9311, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x24_ItemFromBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9312, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x25_SwapBeltItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9313, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x26_UseItemAtPlayerCoords", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9314, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x28_SocketItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9315, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x29_ScrollIntoBook", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9316, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x2A_ItemToCube", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9317, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2C_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2D_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9319, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.LoadAreaOrSpawnPortal", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9320, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2E_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9321, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x2F_NpcInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9322, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x30_NpcCancelDialog", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9323, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x31_NpcGossip", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9324, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x32_NpcBuyConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9325, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x33_NpcSell", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9326, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x35_NpcRepair", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9327, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x34_CainIdentify", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9328, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x36_HireMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9329, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x62_ResurrectMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9330, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x37_GambleConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9331, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x38_NpcMenuSelect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9332, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x39_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9333, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3A_AllocStatPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9334, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3B_AllocSkillPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9335, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3C_SelectSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9336, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3D_ActivateObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9337, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3E_QuestItemPickup", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9338, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3F_PlayEmote", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9339, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x40_RefreshQuestData", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9340, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x41_Resurrect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9341, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5D_PartyScreenToggle", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9342, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5E_PartyScreenAction", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x42_StaffInOrifice1", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9344, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x43_StaffInOrifice2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9345, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x44_StaffInOrifice", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9346, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x45_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9347, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9348, "nnnnwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x46_NpcInteractMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9349, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x47_CommandMercenary", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9350, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x48_CutsceneOver", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9351, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x49_TakeWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9352, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4D_ResetNpcIntroFlag", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9353, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4B_ForceUnitUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9354, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4C_TransmogrifyItem2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9355, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4F_ClickButton", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9356, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x50_DropGold", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9357, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x51_SetHotkey", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9358, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x52_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9359, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x53_StartRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9360, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x54_StopRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9361, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x58_MarkQuestDone", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9362, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x59_CommandNPC", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9363, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ValidateSyncWarpPath", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9364, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMODES_StatExpireCallback_ClearState", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9365, "vwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.RelocateAndApplySyncWarp", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9366, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5F_SyncPosition", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9367, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x60_WeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9368, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_SwapEquippedItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9369, "nwwpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.EquipOrUnequipMercItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9370, "nwnwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9371, "nwpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x61_MercEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9372, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x63_ItemToBeltAuto", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9373, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x66_WardenResponse_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9374, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9375, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_BroadcastPlayerSlain", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9376, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerStopAndAtributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9377, "vpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetWaypointsForCurrentDifficulty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9219, "ppw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.UpgradeLifeAndHitClass", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9220, "vwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendReassignPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9221, "vwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendUnitCast0x4d", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9222, "vpwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerMoveOrObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9223, "vpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerMove", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9224, "vpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerStop", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9225, "vpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_SendPlayerStopToOtherClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9226, "vpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.DispatchPlayerModeNetMsg", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9227, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendAttributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9228, "vwnnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetHPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9229, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetMPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9230, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9231, "nwwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendInitUpdateAttributes", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9232, "vwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.StartModeID", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9233, "vnpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.IsOtherAct", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9234, "nww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYER_AreInDifferentActs", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9235, "nww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SERVER_InteractOrPick", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9236, "nwnnnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessageType", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9237, "nnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessagePriority", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9238, "nn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfCoordsAreInRange", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9239, "nwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9240, "npnwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckLeftSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9241, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckRightSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9242, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckChatText", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9243, "np");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SERVER_IsItemOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9244, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.IsPlayerTheOwner", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9245, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ItemBelongsToUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9246, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ItemIsOfPlayerAndNotOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9247, "nnwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckBodyLoc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9248, "nn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.Unreferenced_005492a0", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9249, "nwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckWeaponSlotEmpty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9250, "nwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ItemBelongsToInventoryOf", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9251, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.IsAccessableCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9252, "nnpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MONSTER_FindNearbyAllyUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9253, "npnpwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfCanBeSkilled", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9254, "nwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckOwnedSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9255, "nwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.OrficeStaffCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9256, "nnnwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9257, "npnnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfInrangeAndReassign", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9258, "npnppwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x01_WalkToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9259, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.AnyPacketClickOnMap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9260, "npnppwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x02_WalkToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9261, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x03_RunToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9262, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x04_RunToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9263, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.GetDualSwingSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9264, "ppw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYER_SendInventoryFullMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9265, "vw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CastSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9266, "nwppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYER_ProcessSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9267, "npwpnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x05_LeftSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9268, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x06_LeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9269, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x07_LeftSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9270, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x08_LeftSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9271, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x09_CheckRangeThenLeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9272, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0A_LeftSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9273, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0B_Keepalive", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9274, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0C_RightSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9275, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0D_RightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9276, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0E_RightSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9277, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x0F_RightSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9278, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x10_CheckRangeThenRightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9279, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x11_RightSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9280, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x12_CancelChanneledSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9281, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x14_OverheadMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9282, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_IsInteractingWithOtherPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9283, "nwpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_BroadcastToClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9284, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_DeliverWhisper", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9285, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_0x26_Chat", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9286, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x15_ChatMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9287, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PrepareClientMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9288, "vppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CHAT_BroadcastMessageToAllClients", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9289, "vppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.BroadcastEventMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9290, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x13_InteractWithEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9291, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x16_InteractWithEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9292, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x17_DropItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9293, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x18_ItemToInventory", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9294, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x19_PickUpToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9295, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1A_EquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9296, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1B_EquipToSwapSlot", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9297, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1C_UnequipToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9298, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1D_SwapBodyItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9299, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1E_EquipToWeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9300, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x1F_SwapCursorAndGridItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9301, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x20_UseItemAtLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9302, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x27_UseItemOnItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9303, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x21_MergeStackables", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9304, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x22_RemoveStackItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9305, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x23_ItemToBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9306, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x24_ItemFromBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9307, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x25_SwapBeltItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9308, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x26_UseItemAtPlayerCoords", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9309, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x28_SocketItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9310, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x29_ScrollIntoBook", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9311, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x2A_ItemToCube", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9312, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2C_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9313, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2D_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9314, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.LoadAreaOrSpawnPortal", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9315, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2E_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9316, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x2F_NpcInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9317, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x30_NpcCancelDialog", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x31_NpcGossip", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9319, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x32_NpcBuyConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9320, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x33_NpcSell", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9321, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x35_NpcRepair", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9322, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x34_CainIdentify", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9323, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x36_HireMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9324, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x62_ResurrectMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9325, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x37_GambleConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9326, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x38_NpcMenuSelect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9327, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x39_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9328, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3A_AllocStatPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9329, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3B_AllocSkillPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9330, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3C_SelectSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9331, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3D_ActivateObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9332, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3E_QuestItemPickup", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9333, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x3F_PlayEmote", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9334, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x40_RefreshQuestData", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9335, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x41_Resurrect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9336, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5D_PartyScreenToggle", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9337, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5E_PartyScreenAction", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9338, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x42_StaffInOrifice1", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9339, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x43_StaffInOrifice2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9340, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x44_StaffInOrifice", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9341, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x45_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9342, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, "nnnnwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x46_NpcInteractMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9344, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x47_CommandMercenary", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9345, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x48_CutsceneOver", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9346, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x49_TakeWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9347, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4D_ResetNpcIntroFlag", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9348, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4B_ForceUnitUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9349, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4C_TransmogrifyItem2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9350, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x4F_ClickButton", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9351, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x50_DropGold", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9352, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x51_SetHotkey", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9353, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x52_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9354, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x53_StartRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9355, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x54_StopRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9356, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x58_MarkQuestDone", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9357, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x59_CommandNPC", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9358, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.ValidateSyncWarpPath", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9359, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMODES_StatExpireCallback_ClearState", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9360, "vwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.RelocateAndApplySyncWarp", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9361, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5F_SyncPosition", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9362, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x60_WeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9363, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_SwapEquippedItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9364, "nwwpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.EquipOrUnequipMercItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9365, "nwnwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9366, "nwpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x61_MercEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9367, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x63_ItemToBeltAuto", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9368, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x66_WardenResponse_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9369, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9370, "npwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_BroadcastPlayerSlain", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9371, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SendPlayerStopAndAtributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9372, "vpwpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9224, "D2Game.PLAYER.PlayerMsg.GetWaypointsForCurrentDifficulty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9224, 2, "ppw", "D2WaypointStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9225, "D2Game.PLAYER.PlayerMsg.UpgradeLifeAndHitClass", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9225, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9226, "D2Game.PLAYER.PlayerMsg.SendReassignPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9226, 2, "vwpn", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9227, "D2Game.PLAYER.PlayerMsg.SendUnitCast0x4d", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9227, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|D2ClientStrc|SGAMEDATA"),
-    D2LUA_OV(9228, "D2Game.PLAYER.PlayerMsg.SendPlayerMoveOrObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9228, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9229, "D2Game.PLAYER.PlayerMsg.SendPlayerMove", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9229, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9230, "D2Game.PLAYER.PlayerMsg.SendPlayerStop", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9230, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9231, "D2Game.PLAYER.PlayerMsg.PLRMSG_SendPlayerStopToOtherClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9231, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9232, "D2Game.PLAYER.PlayerMsg.DispatchPlayerModeNetMsg", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9232, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9233, "D2Game.PLAYER.PlayerMsg.SendAttributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9233, 2, "vwnnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9234, "D2Game.PLAYER.PlayerMsg.GetHPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9234, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9235, "D2Game.PLAYER.PlayerMsg.GetMPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9235, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9236, "D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9236, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9237, "D2Game.PLAYER.PlayerMsg.SendInitUpdateAttributes", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9237, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9238, "D2Game.PLAYER.PlayerMsg.StartModeID", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9238, 2, "vnpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9239, "D2Game.PLAYER.PlayerMsg.IsOtherAct", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9239, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9240, "D2Game.PLAYER.PlayerMsg.PLAYER_AreInDifferentActs", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9240, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9241, "D2Game.PLAYER.PlayerMsg.SERVER_InteractOrPick", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9241, 2, "nwnnnp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9242, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessageType", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9242, 2, "nnn", ""),
-    D2LUA_OV(9243, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessagePriority", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9243, 2, "nn", ""),
-    D2LUA_OV(9244, "D2Game.PLAYER.PlayerMsg.CheckIfCoordsAreInRange", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9244, 2, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(9245, "D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9245, 2, "npnwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9246, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckLeftSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9246, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9247, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckRightSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9247, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9248, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckChatText", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9248, 2, "np", "char"),
-    D2LUA_OV(9249, "D2Game.PLAYER.PlayerMsg.SERVER_IsItemOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9249, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9250, "D2Game.PLAYER.PlayerMsg.IsPlayerTheOwner", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9250, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9251, "D2Game.PLAYER.PlayerMsg.ItemBelongsToUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9251, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9252, "D2Game.PLAYER.PlayerMsg.ItemIsOfPlayerAndNotOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9252, 2, "nnwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9253, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckBodyLoc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9253, 2, "nn", ""),
-    D2LUA_OV(9254, "D2Game.PLAYER.PlayerMsg.Unreferenced_005492a0", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9254, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(9255, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckWeaponSlotEmpty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9255, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(9256, "D2Game.PLAYER.PlayerMsg.ItemBelongsToInventoryOf", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9256, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9257, "D2Game.PLAYER.PlayerMsg.IsAccessableCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9257, 2, "nnpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9258, "D2Game.PLAYER.PlayerMsg.MONSTER_FindNearbyAllyUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9258, 2, "npnpwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9259, "D2Game.PLAYER.PlayerMsg.CheckIfCanBeSkilled", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9259, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(9260, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckOwnedSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9260, 2, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(9261, "D2Game.PLAYER.PlayerMsg.OrficeStaffCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9261, 2, "nnnwnp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9262, "D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9262, 2, "npnnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9263, "D2Game.PLAYER.PlayerMsg.CheckIfInrangeAndReassign", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9263, 2, "npnppwp", "SGAMEDATA|uint16_t|uint16_t|D2UnitStrc|uint8_t"),
-    D2LUA_OV(9264, "D2Game.PLAYER.PlayerMsg.SCMD_0x01_WalkToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9264, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x01_WalkToLocation"),
-    D2LUA_OV(9265, "D2Game.PLAYER.PlayerMsg.AnyPacketClickOnMap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9265, 2, "npnppwp", "SGAMEDATA|eD2UnitType|uint32_t|D2UnitStrc|uint8_t"),
-    D2LUA_OV(9266, "D2Game.PLAYER.PlayerMsg.SCMD_0x02_WalkToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9266, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x02_WalkToEntity"),
-    D2LUA_OV(9267, "D2Game.PLAYER.PlayerMsg.SCMD_0x03_RunToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9267, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x03_RunToLocation"),
-    D2LUA_OV(9268, "D2Game.PLAYER.PlayerMsg.SCMD_0x04_RunToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9268, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x04_RunToEntity"),
-    D2LUA_OV(9269, "D2Game.PLAYER.PlayerMsg.GetDualSwingSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9269, 2, "ppw", "D2SkillStrc|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(9270, "D2Game.PLAYER.PlayerMsg.PLAYER_SendInventoryFullMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9270, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(9271, "D2Game.PLAYER.PlayerMsg.CastSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9271, 2, "nwppnn", "D2UnitStrc|SGAMEDATA|D2SkillStrc"),
-    D2LUA_OV(9272, "D2Game.PLAYER.PlayerMsg.PLAYER_ProcessSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9272, 2, "npwpnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(9273, "D2Game.PLAYER.PlayerMsg.SCMD_0x05_LeftSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9273, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x05_LeftSkillOnLocation"),
-    D2LUA_OV(9274, "D2Game.PLAYER.PlayerMsg.SCMD_0x06_LeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9274, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x06_LeftSkillOnEntity"),
-    D2LUA_OV(9275, "D2Game.PLAYER.PlayerMsg.SCMD_0x07_LeftSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9275, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x07_LeftSkillOnEntityEx"),
-    D2LUA_OV(9276, "D2Game.PLAYER.PlayerMsg.SCMD_0x08_LeftSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9276, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x08_LeftSkillOnLocationEx"),
-    D2LUA_OV(9277, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x09_CheckRangeThenLeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9277, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x09_LeftSkillOnEntityEx2"),
-    D2LUA_OV(9278, "D2Game.PLAYER.PlayerMsg.SCMD_0x0A_LeftSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9278, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0A_LeftSkillOnEntityEx3"),
-    D2LUA_OV(9279, "D2Game.PLAYER.PlayerMsg.SCMD_0x0B_Keepalive", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9279, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0B_Keepalive"),
-    D2LUA_OV(9280, "D2Game.PLAYER.PlayerMsg.SCMD_0x0C_RightSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9280, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0C_RightSkillOnLocation"),
-    D2LUA_OV(9281, "D2Game.PLAYER.PlayerMsg.SCMD_0x0D_RightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9281, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0D_RightSkillOnEntity"),
-    D2LUA_OV(9282, "D2Game.PLAYER.PlayerMsg.SCMD_0x0E_RightSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9282, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0E_RightSkillOnEntityEx"),
-    D2LUA_OV(9283, "D2Game.PLAYER.PlayerMsg.SCMD_0x0F_RightSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9283, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0F_RightSkillOnLocationEx"),
-    D2LUA_OV(9284, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x10_CheckRangeThenRightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9284, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x10_RightSkillOnEntityEx2"),
-    D2LUA_OV(9285, "D2Game.PLAYER.PlayerMsg.SCMD_0x11_RightSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9285, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x11_RightSkillOnEntityEx3"),
-    D2LUA_OV(9286, "D2Game.PLAYER.PlayerMsg.SCMD_0x12_CancelChanneledSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9286, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x12_CancelChanneledSkill"),
-    D2LUA_OV(9287, "D2Game.PLAYER.PlayerMsg.SCMD_0x14_OverheadMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9287, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x14_OverheadMessage"),
-    D2LUA_OV(9288, "D2Game.PLAYER.PlayerMsg.CHAT_IsInteractingWithOtherPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9288, 2, "nwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9289, "D2Game.PLAYER.PlayerMsg.CHAT_BroadcastToClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9289, 2, "vpp", "D2ClientStrc|D2ChatBroadcastCtx"),
-    D2LUA_OV(9290, "D2Game.PLAYER.PlayerMsg.CHAT_DeliverWhisper", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9290, 2, "vpp", "D2ClientStrc|D2ChatBroadcastCtx"),
-    D2LUA_OV(9291, "D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_0x26_Chat", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9291, 2, "vpp", "D2ClientStrc|D2GSPacketSrv0x26"),
-    D2LUA_OV(9292, "D2Game.PLAYER.PlayerMsg.SCMD_0x15_ChatMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9292, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x15_ChatMessage"),
-    D2LUA_OV(9293, "D2Game.PLAYER.PlayerMsg.PrepareClientMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9293, 2, "vppn", "SGAMEDATA|char"),
-    D2LUA_OV(9294, "D2Game.PLAYER.PlayerMsg.CHAT_BroadcastMessageToAllClients", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9294, 2, "vppn", "SGAMEDATA|uint32_t"),
-    D2LUA_OV(9295, "D2Game.PLAYER.PlayerMsg.BroadcastEventMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9295, 2, "vpp", "SGAMEDATA|D2Packet0x5aEventStructure"),
-    D2LUA_OV(9296, "D2Game.PLAYER.PlayerMsg.SCMD_0x13_InteractWithEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9296, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x13_InteractWithEntity"),
-    D2LUA_OV(9297, "D2Game.PLAYER.PlayerMsg.SCMD_0x16_InteractWithEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9297, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x16_PickUpItem"),
-    D2LUA_OV(9298, "D2Game.PLAYER.PlayerMsg.SCMD_0x17_DropItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9298, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x17_DropItem"),
-    D2LUA_OV(9299, "D2Game.PLAYER.PlayerMsg.SCMD_0x18_ItemToInventory", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9299, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x18_InsertItemToBuffer"),
-    D2LUA_OV(9300, "D2Game.PLAYER.PlayerMsg.SCMD_0x19_PickUpToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9300, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x19_RemoveItemFromBuffer"),
-    D2LUA_OV(9301, "D2Game.PLAYER.PlayerMsg.SCMD_0x1A_EquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9301, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1A_EquipItem"),
-    D2LUA_OV(9302, "D2Game.PLAYER.PlayerMsg.SCMD_0x1B_EquipToSwapSlot", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9302, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1B_UnequipItem"),
-    D2LUA_OV(9303, "D2Game.PLAYER.PlayerMsg.SCMD_0x1C_UnequipToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9303, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1C_UnequipToCursor"),
-    D2LUA_OV(9304, "D2Game.PLAYER.PlayerMsg.SCMD_0x1D_SwapBodyItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9304, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1D_Swap2HandItem"),
-    D2LUA_OV(9305, "D2Game.PLAYER.PlayerMsg.SCMD_0x1E_EquipToWeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9305, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1E_RemoveItemFromBelt"),
-    D2LUA_OV(9306, "D2Game.PLAYER.PlayerMsg.SCMD_0x1F_SwapCursorAndGridItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9306, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1F_SwapCursorAndGridItem"),
-    D2LUA_OV(9307, "D2Game.PLAYER.PlayerMsg.SCMD_0x20_UseItemAtLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9307, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x20_UseItemAtLocation"),
-    D2LUA_OV(9308, "D2Game.PLAYER.PlayerMsg.SCMD_0x27_UseItemOnItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9308, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x27_UseItemOnItem"),
-    D2LUA_OV(9309, "D2Game.PLAYER.PlayerMsg.SCMD_0x21_MergeStackables", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9309, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x21_MergeStackables"),
-    D2LUA_OV(9310, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x22_RemoveStackItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9310, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x22_ItemToBelt"),
-    D2LUA_OV(9311, "D2Game.PLAYER.PlayerMsg.SCMD_0x23_ItemToBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9311, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x23_ItemToBelt"),
-    D2LUA_OV(9312, "D2Game.PLAYER.PlayerMsg.SCMD_0x24_ItemFromBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9312, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x24_ItemFromBelt"),
-    D2LUA_OV(9313, "D2Game.PLAYER.PlayerMsg.SCMD_0x25_SwapBeltItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9313, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x25_SwapBeltItem"),
-    D2LUA_OV(9314, "D2Game.PLAYER.PlayerMsg.SCMD_0x26_UseItemAtPlayerCoords", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9314, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x26_UseItemAtPlayerCoords"),
-    D2LUA_OV(9315, "D2Game.PLAYER.PlayerMsg.SCMD_0x28_SocketItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9315, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x28_SocketItem"),
-    D2LUA_OV(9316, "D2Game.PLAYER.PlayerMsg.SCMD_0x29_ScrollIntoBook", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9316, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x29_ScrollIntoBook"),
-    D2LUA_OV(9317, "D2Game.PLAYER.PlayerMsg.SCMD_0x2A_ItemToCube", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9317, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2A_ItemToCube"),
-    D2LUA_OV(9318, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2C_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2C_DeadStub"),
-    D2LUA_OV(9319, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2D_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9319, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2D_DeadStub"),
-    D2LUA_OV(9320, "D2Game.PLAYER.PlayerMsg.LoadAreaOrSpawnPortal", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9320, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9321, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2E_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9321, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2E_DeadStub"),
-    D2LUA_OV(9322, "D2Game.PLAYER.PlayerMsg.SCMD_0x2F_NpcInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9322, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2F_NpcInteract"),
-    D2LUA_OV(9323, "D2Game.PLAYER.PlayerMsg.SCMD_0x30_NpcCancelDialog", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9323, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x30_NpcCancelDialog"),
-    D2LUA_OV(9324, "D2Game.PLAYER.PlayerMsg.SCMD_0x31_NpcGossip", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9324, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x31_NpcGossip"),
-    D2LUA_OV(9325, "D2Game.PLAYER.PlayerMsg.SCMD_0x32_NpcBuyConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9325, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x32_NpcBuyConfirm"),
-    D2LUA_OV(9326, "D2Game.PLAYER.PlayerMsg.SCMD_0x33_NpcSell", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9326, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x33_NpcSell"),
-    D2LUA_OV(9327, "D2Game.PLAYER.PlayerMsg.SCMD_0x35_NpcRepair", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9327, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x35_NpcRepair"),
-    D2LUA_OV(9328, "D2Game.PLAYER.PlayerMsg.SCMD_0x34_CainIdentify", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9328, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x34_CainIdentify"),
-    D2LUA_OV(9329, "D2Game.PLAYER.PlayerMsg.SCMD_0x36_HireMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9329, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x36_HireMerc"),
-    D2LUA_OV(9330, "D2Game.PLAYER.PlayerMsg.SCMD_0x62_ResurrectMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9330, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x62_ResurrectMerc"),
-    D2LUA_OV(9331, "D2Game.PLAYER.PlayerMsg.SCMD_0x37_GambleConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9331, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x37_GambleConfirm"),
-    D2LUA_OV(9332, "D2Game.PLAYER.PlayerMsg.SCMD_0x38_NpcMenuSelect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9332, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x38_NpcMenuSelect"),
-    D2LUA_OV(9333, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x39_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9333, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9334, "D2Game.PLAYER.PlayerMsg.SCMD_0x3A_AllocStatPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9334, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3A_AllocStatPoint"),
-    D2LUA_OV(9335, "D2Game.PLAYER.PlayerMsg.SCMD_0x3B_AllocSkillPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9335, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3B_AllocSkillPoint"),
-    D2LUA_OV(9336, "D2Game.PLAYER.PlayerMsg.SCMD_0x3C_SelectSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9336, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3C_SelectSkill"),
-    D2LUA_OV(9337, "D2Game.PLAYER.PlayerMsg.SCMD_0x3D_ActivateObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9337, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3D_ActivateObject"),
-    D2LUA_OV(9338, "D2Game.PLAYER.PlayerMsg.SCMD_0x3E_QuestItemPickup", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9338, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3E_QuestItemPickup"),
-    D2LUA_OV(9339, "D2Game.PLAYER.PlayerMsg.SCMD_0x3F_PlayEmote", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9339, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3F_PlayEmote"),
-    D2LUA_OV(9340, "D2Game.PLAYER.PlayerMsg.SCMD_0x40_RefreshQuestData", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9340, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x40_RefreshQuestData"),
-    D2LUA_OV(9341, "D2Game.PLAYER.PlayerMsg.SCMD_0x41_Resurrect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9341, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x41_Resurrect"),
-    D2LUA_OV(9342, "D2Game.PLAYER.PlayerMsg.SCMD_0x5D_PartyScreenToggle", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9342, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x5D_PartyScreenToggle"),
-    D2LUA_OV(9343, "D2Game.PLAYER.PlayerMsg.SCMD_0x5E_PartyScreenAction", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x5E_PartyScreenAction"),
-    D2LUA_OV(9344, "D2Game.PLAYER.PlayerMsg.SCMD_0x42_StaffInOrifice1", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9344, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9345, "D2Game.PLAYER.PlayerMsg.SCMD_0x43_StaffInOrifice2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9345, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9346, "D2Game.PLAYER.PlayerMsg.SCMD_0x44_StaffInOrifice", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9346, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x44_StaffInOrifice"),
-    D2LUA_OV(9347, "D2Game.PLAYER.PlayerMsg.SCMD_0x45_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9347, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9348, "D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9348, 2, "nnnnwpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9349, "D2Game.PLAYER.PlayerMsg.SCMD_0x46_NpcInteractMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9349, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x46_NpcInteractMerc"),
-    D2LUA_OV(9350, "D2Game.PLAYER.PlayerMsg.SCMD_0x47_CommandMercenary", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9350, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x47_CommandMercenary"),
-    D2LUA_OV(9351, "D2Game.PLAYER.PlayerMsg.SCMD_0x48_CutsceneOver", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9351, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x48_CutsceneOver"),
-    D2LUA_OV(9352, "D2Game.PLAYER.PlayerMsg.SCMD_0x49_TakeWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9352, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x49_TakeWaypoint"),
-    D2LUA_OV(9353, "D2Game.PLAYER.PlayerMsg.SCMD_0x4D_ResetNpcIntroFlag", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9353, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4D_ResetNpcIntroFlag"),
-    D2LUA_OV(9354, "D2Game.PLAYER.PlayerMsg.SCMD_0x4B_ForceUnitUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9354, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4B_ForceUnitUpdate"),
-    D2LUA_OV(9355, "D2Game.PLAYER.PlayerMsg.SCMD_0x4C_TransmogrifyItem2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9355, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4C_TransmogrifyItem2"),
-    D2LUA_OV(9356, "D2Game.PLAYER.PlayerMsg.SCMD_0x4F_ClickButton", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9356, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4F_ClickButton"),
-    D2LUA_OV(9357, "D2Game.PLAYER.PlayerMsg.SCMD_0x50_DropGold", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9357, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x50_DropGold"),
-    D2LUA_OV(9358, "D2Game.PLAYER.PlayerMsg.SCMD_0x51_SetHotkey", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9358, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x51_SetHotkey"),
-    D2LUA_OV(9359, "D2Game.PLAYER.PlayerMsg.SCMD_0x52_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9359, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x52_Unused"),
-    D2LUA_OV(9360, "D2Game.PLAYER.PlayerMsg.SCMD_0x53_StartRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9360, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x53_StartRunning"),
-    D2LUA_OV(9361, "D2Game.PLAYER.PlayerMsg.SCMD_0x54_StopRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9361, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x54_StopRunning"),
-    D2LUA_OV(9362, "D2Game.PLAYER.PlayerMsg.SCMD_0x58_MarkQuestDone", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9362, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x58_MarkQuestDone"),
-    D2LUA_OV(9363, "D2Game.PLAYER.PlayerMsg.SCMD_0x59_CommandNPC", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9363, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x59_CommandNPC"),
-    D2LUA_OV(9364, "D2Game.PLAYER.PlayerMsg.ValidateSyncWarpPath", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9364, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9365, "D2Game.PLAYER.PlayerMsg.PLRMODES_StatExpireCallback_ClearState", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9365, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(9366, "D2Game.PLAYER.PlayerMsg.RelocateAndApplySyncWarp", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9366, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9367, "D2Game.PLAYER.PlayerMsg.SCMD_0x5F_SyncPosition", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9367, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9368, "D2Game.PLAYER.PlayerMsg.SCMD_0x60_WeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9368, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x60_WeaponSwap"),
-    D2LUA_OV(9369, "D2Game.PLAYER.PlayerMsg.MERC_SwapEquippedItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9369, 2, "nwwpw", "D2UnitStrc|D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9370, "D2Game.PLAYER.PlayerMsg.EquipOrUnequipMercItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9370, 2, "nwnwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9371, "D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9371, 2, "nwpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9372, "D2Game.PLAYER.PlayerMsg.SCMD_0x61_MercEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9372, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x61_MercEquipItem"),
-    D2LUA_OV(9373, "D2Game.PLAYER.PlayerMsg.SCMD_0x63_ItemToBeltAuto", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9373, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x63_ItemToBeltAuto"),
-    D2LUA_OV(9374, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x66_WardenResponse_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9374, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x66_WardenStub"),
-    D2LUA_OV(9375, "D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9375, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9376, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_BroadcastPlayerSlain", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9376, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9377, "D2Game.PLAYER.PlayerMsg.SendPlayerStopAndAtributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9377, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9219, "D2Game.PLAYER.PlayerMsg.GetWaypointsForCurrentDifficulty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9219, 2, "ppw", "D2WaypointStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9220, "D2Game.PLAYER.PlayerMsg.UpgradeLifeAndHitClass", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9220, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9221, "D2Game.PLAYER.PlayerMsg.SendReassignPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9221, 2, "vwpn", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9222, "D2Game.PLAYER.PlayerMsg.SendUnitCast0x4d", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9222, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|D2ClientStrc|SGAMEDATA"),
+    D2LUA_OV(9223, "D2Game.PLAYER.PlayerMsg.SendPlayerMoveOrObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9223, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9224, "D2Game.PLAYER.PlayerMsg.SendPlayerMove", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9224, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9225, "D2Game.PLAYER.PlayerMsg.SendPlayerStop", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9225, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9226, "D2Game.PLAYER.PlayerMsg.PLRMSG_SendPlayerStopToOtherClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9226, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9227, "D2Game.PLAYER.PlayerMsg.DispatchPlayerModeNetMsg", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9227, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9228, "D2Game.PLAYER.PlayerMsg.SendAttributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9228, 2, "vwnnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9229, "D2Game.PLAYER.PlayerMsg.GetHPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9229, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9230, "D2Game.PLAYER.PlayerMsg.GetMPRegen", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9230, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9231, "D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9231, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9232, "D2Game.PLAYER.PlayerMsg.SendInitUpdateAttributes", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9232, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9233, "D2Game.PLAYER.PlayerMsg.StartModeID", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9233, 2, "vnpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9234, "D2Game.PLAYER.PlayerMsg.IsOtherAct", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9234, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9235, "D2Game.PLAYER.PlayerMsg.PLAYER_AreInDifferentActs", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9235, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9236, "D2Game.PLAYER.PlayerMsg.SERVER_InteractOrPick", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9236, 2, "nwnnnp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9237, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessageType", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9237, 2, "nnn", ""),
+    D2LUA_OV(9238, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessagePriority", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9238, 2, "nn", ""),
+    D2LUA_OV(9239, "D2Game.PLAYER.PlayerMsg.CheckIfCoordsAreInRange", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9239, 2, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(9240, "D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9240, 2, "npnwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9241, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckLeftSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9241, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9242, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckRightSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9242, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9243, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckChatText", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9243, 2, "np", "char"),
+    D2LUA_OV(9244, "D2Game.PLAYER.PlayerMsg.SERVER_IsItemOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9244, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9245, "D2Game.PLAYER.PlayerMsg.IsPlayerTheOwner", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9245, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9246, "D2Game.PLAYER.PlayerMsg.ItemBelongsToUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9246, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9247, "D2Game.PLAYER.PlayerMsg.ItemIsOfPlayerAndNotOnCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9247, 2, "nnwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9248, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckBodyLoc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9248, 2, "nn", ""),
+    D2LUA_OV(9249, "D2Game.PLAYER.PlayerMsg.Unreferenced_005492a0", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9249, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(9250, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckWeaponSlotEmpty", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9250, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(9251, "D2Game.PLAYER.PlayerMsg.ItemBelongsToInventoryOf", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9251, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9252, "D2Game.PLAYER.PlayerMsg.IsAccessableCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9252, 2, "nnpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9253, "D2Game.PLAYER.PlayerMsg.MONSTER_FindNearbyAllyUnit", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9253, 2, "npnpwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9254, "D2Game.PLAYER.PlayerMsg.CheckIfCanBeSkilled", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9254, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(9255, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckOwnedSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9255, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(9256, "D2Game.PLAYER.PlayerMsg.OrficeStaffCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9256, 2, "nnnwnp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9257, "D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9257, 2, "npnnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9258, "D2Game.PLAYER.PlayerMsg.CheckIfInrangeAndReassign", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9258, 2, "npnppwp", "SGAMEDATA|uint16_t|uint16_t|D2UnitStrc|uint8_t"),
+    D2LUA_OV(9259, "D2Game.PLAYER.PlayerMsg.SCMD_0x01_WalkToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9259, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x01_WalkToLocation"),
+    D2LUA_OV(9260, "D2Game.PLAYER.PlayerMsg.AnyPacketClickOnMap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9260, 2, "npnppwp", "SGAMEDATA|eD2UnitType|uint32_t|D2UnitStrc|uint8_t"),
+    D2LUA_OV(9261, "D2Game.PLAYER.PlayerMsg.SCMD_0x02_WalkToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9261, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x02_WalkToEntity"),
+    D2LUA_OV(9262, "D2Game.PLAYER.PlayerMsg.SCMD_0x03_RunToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9262, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x03_RunToLocation"),
+    D2LUA_OV(9263, "D2Game.PLAYER.PlayerMsg.SCMD_0x04_RunToEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9263, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x04_RunToEntity"),
+    D2LUA_OV(9264, "D2Game.PLAYER.PlayerMsg.GetDualSwingSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9264, 2, "ppw", "D2SkillStrc|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(9265, "D2Game.PLAYER.PlayerMsg.PLAYER_SendInventoryFullMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9265, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(9266, "D2Game.PLAYER.PlayerMsg.CastSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9266, 2, "nwppnn", "D2UnitStrc|SGAMEDATA|D2SkillStrc"),
+    D2LUA_OV(9267, "D2Game.PLAYER.PlayerMsg.PLAYER_ProcessSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9267, 2, "npwpnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(9268, "D2Game.PLAYER.PlayerMsg.SCMD_0x05_LeftSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9268, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x05_LeftSkillOnLocation"),
+    D2LUA_OV(9269, "D2Game.PLAYER.PlayerMsg.SCMD_0x06_LeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9269, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x06_LeftSkillOnEntity"),
+    D2LUA_OV(9270, "D2Game.PLAYER.PlayerMsg.SCMD_0x07_LeftSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9270, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x07_LeftSkillOnEntityEx"),
+    D2LUA_OV(9271, "D2Game.PLAYER.PlayerMsg.SCMD_0x08_LeftSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9271, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x08_LeftSkillOnLocationEx"),
+    D2LUA_OV(9272, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x09_CheckRangeThenLeftSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9272, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x09_LeftSkillOnEntityEx2"),
+    D2LUA_OV(9273, "D2Game.PLAYER.PlayerMsg.SCMD_0x0A_LeftSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9273, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0A_LeftSkillOnEntityEx3"),
+    D2LUA_OV(9274, "D2Game.PLAYER.PlayerMsg.SCMD_0x0B_Keepalive", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9274, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0B_Keepalive"),
+    D2LUA_OV(9275, "D2Game.PLAYER.PlayerMsg.SCMD_0x0C_RightSkillOnLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9275, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0C_RightSkillOnLocation"),
+    D2LUA_OV(9276, "D2Game.PLAYER.PlayerMsg.SCMD_0x0D_RightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9276, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0D_RightSkillOnEntity"),
+    D2LUA_OV(9277, "D2Game.PLAYER.PlayerMsg.SCMD_0x0E_RightSkillOnEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9277, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0E_RightSkillOnEntityEx"),
+    D2LUA_OV(9278, "D2Game.PLAYER.PlayerMsg.SCMD_0x0F_RightSkillOnLocationEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9278, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x0F_RightSkillOnLocationEx"),
+    D2LUA_OV(9279, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x10_CheckRangeThenRightSkillOnEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9279, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x10_RightSkillOnEntityEx2"),
+    D2LUA_OV(9280, "D2Game.PLAYER.PlayerMsg.SCMD_0x11_RightSkillOnEntityEx3", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9280, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x11_RightSkillOnEntityEx3"),
+    D2LUA_OV(9281, "D2Game.PLAYER.PlayerMsg.SCMD_0x12_CancelChanneledSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9281, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x12_CancelChanneledSkill"),
+    D2LUA_OV(9282, "D2Game.PLAYER.PlayerMsg.SCMD_0x14_OverheadMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9282, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x14_OverheadMessage"),
+    D2LUA_OV(9283, "D2Game.PLAYER.PlayerMsg.CHAT_IsInteractingWithOtherPlayer", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9283, 2, "nwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9284, "D2Game.PLAYER.PlayerMsg.CHAT_BroadcastToClient", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9284, 2, "vpp", "D2ClientStrc|D2ChatBroadcastCtx"),
+    D2LUA_OV(9285, "D2Game.PLAYER.PlayerMsg.CHAT_DeliverWhisper", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9285, 2, "vpp", "D2ClientStrc|D2ChatBroadcastCtx"),
+    D2LUA_OV(9286, "D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_Send_0x26_Chat", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9286, 2, "vpp", "D2ClientStrc|D2GSPacketSrv0x26"),
+    D2LUA_OV(9287, "D2Game.PLAYER.PlayerMsg.SCMD_0x15_ChatMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9287, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x15_ChatMessage"),
+    D2LUA_OV(9288, "D2Game.PLAYER.PlayerMsg.PrepareClientMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9288, 2, "vppn", "SGAMEDATA|char"),
+    D2LUA_OV(9289, "D2Game.PLAYER.PlayerMsg.CHAT_BroadcastMessageToAllClients", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9289, 2, "vppn", "SGAMEDATA|uint32_t"),
+    D2LUA_OV(9290, "D2Game.PLAYER.PlayerMsg.BroadcastEventMessage", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9290, 2, "vpp", "SGAMEDATA|D2Packet0x5aEventStructure"),
+    D2LUA_OV(9291, "D2Game.PLAYER.PlayerMsg.SCMD_0x13_InteractWithEntity", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9291, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x13_InteractWithEntity"),
+    D2LUA_OV(9292, "D2Game.PLAYER.PlayerMsg.SCMD_0x16_InteractWithEntityEx", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9292, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x16_PickUpItem"),
+    D2LUA_OV(9293, "D2Game.PLAYER.PlayerMsg.SCMD_0x17_DropItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9293, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x17_DropItem"),
+    D2LUA_OV(9294, "D2Game.PLAYER.PlayerMsg.SCMD_0x18_ItemToInventory", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9294, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x18_InsertItemToBuffer"),
+    D2LUA_OV(9295, "D2Game.PLAYER.PlayerMsg.SCMD_0x19_PickUpToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9295, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x19_RemoveItemFromBuffer"),
+    D2LUA_OV(9296, "D2Game.PLAYER.PlayerMsg.SCMD_0x1A_EquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9296, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1A_EquipItem"),
+    D2LUA_OV(9297, "D2Game.PLAYER.PlayerMsg.SCMD_0x1B_EquipToSwapSlot", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9297, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1B_UnequipItem"),
+    D2LUA_OV(9298, "D2Game.PLAYER.PlayerMsg.SCMD_0x1C_UnequipToCursor", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9298, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1C_UnequipToCursor"),
+    D2LUA_OV(9299, "D2Game.PLAYER.PlayerMsg.SCMD_0x1D_SwapBodyItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9299, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1D_Swap2HandItem"),
+    D2LUA_OV(9300, "D2Game.PLAYER.PlayerMsg.SCMD_0x1E_EquipToWeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9300, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1E_RemoveItemFromBelt"),
+    D2LUA_OV(9301, "D2Game.PLAYER.PlayerMsg.SCMD_0x1F_SwapCursorAndGridItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9301, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x1F_SwapCursorAndGridItem"),
+    D2LUA_OV(9302, "D2Game.PLAYER.PlayerMsg.SCMD_0x20_UseItemAtLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9302, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x20_UseItemAtLocation"),
+    D2LUA_OV(9303, "D2Game.PLAYER.PlayerMsg.SCMD_0x27_UseItemOnItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9303, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x27_UseItemOnItem"),
+    D2LUA_OV(9304, "D2Game.PLAYER.PlayerMsg.SCMD_0x21_MergeStackables", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9304, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x21_MergeStackables"),
+    D2LUA_OV(9305, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x22_RemoveStackItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9305, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x22_ItemToBelt"),
+    D2LUA_OV(9306, "D2Game.PLAYER.PlayerMsg.SCMD_0x23_ItemToBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9306, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x23_ItemToBelt"),
+    D2LUA_OV(9307, "D2Game.PLAYER.PlayerMsg.SCMD_0x24_ItemFromBelt", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9307, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x24_ItemFromBelt"),
+    D2LUA_OV(9308, "D2Game.PLAYER.PlayerMsg.SCMD_0x25_SwapBeltItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9308, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x25_SwapBeltItem"),
+    D2LUA_OV(9309, "D2Game.PLAYER.PlayerMsg.SCMD_0x26_UseItemAtPlayerCoords", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9309, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x26_UseItemAtPlayerCoords"),
+    D2LUA_OV(9310, "D2Game.PLAYER.PlayerMsg.SCMD_0x28_SocketItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9310, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x28_SocketItem"),
+    D2LUA_OV(9311, "D2Game.PLAYER.PlayerMsg.SCMD_0x29_ScrollIntoBook", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9311, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x29_ScrollIntoBook"),
+    D2LUA_OV(9312, "D2Game.PLAYER.PlayerMsg.SCMD_0x2A_ItemToCube", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9312, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2A_ItemToCube"),
+    D2LUA_OV(9313, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2C_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9313, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2C_DeadStub"),
+    D2LUA_OV(9314, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2D_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9314, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2D_DeadStub"),
+    D2LUA_OV(9315, "D2Game.PLAYER.PlayerMsg.LoadAreaOrSpawnPortal", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9315, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9316, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x2E_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9316, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2E_DeadStub"),
+    D2LUA_OV(9317, "D2Game.PLAYER.PlayerMsg.SCMD_0x2F_NpcInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9317, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x2F_NpcInteract"),
+    D2LUA_OV(9318, "D2Game.PLAYER.PlayerMsg.SCMD_0x30_NpcCancelDialog", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x30_NpcCancelDialog"),
+    D2LUA_OV(9319, "D2Game.PLAYER.PlayerMsg.SCMD_0x31_NpcGossip", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9319, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x31_NpcGossip"),
+    D2LUA_OV(9320, "D2Game.PLAYER.PlayerMsg.SCMD_0x32_NpcBuyConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9320, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x32_NpcBuyConfirm"),
+    D2LUA_OV(9321, "D2Game.PLAYER.PlayerMsg.SCMD_0x33_NpcSell", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9321, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x33_NpcSell"),
+    D2LUA_OV(9322, "D2Game.PLAYER.PlayerMsg.SCMD_0x35_NpcRepair", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9322, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x35_NpcRepair"),
+    D2LUA_OV(9323, "D2Game.PLAYER.PlayerMsg.SCMD_0x34_CainIdentify", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9323, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x34_CainIdentify"),
+    D2LUA_OV(9324, "D2Game.PLAYER.PlayerMsg.SCMD_0x36_HireMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9324, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x36_HireMerc"),
+    D2LUA_OV(9325, "D2Game.PLAYER.PlayerMsg.SCMD_0x62_ResurrectMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9325, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x62_ResurrectMerc"),
+    D2LUA_OV(9326, "D2Game.PLAYER.PlayerMsg.SCMD_0x37_GambleConfirm", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9326, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x37_GambleConfirm"),
+    D2LUA_OV(9327, "D2Game.PLAYER.PlayerMsg.SCMD_0x38_NpcMenuSelect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9327, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x38_NpcMenuSelect"),
+    D2LUA_OV(9328, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x39_ReturnBadParams", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9328, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
+    D2LUA_OV(9329, "D2Game.PLAYER.PlayerMsg.SCMD_0x3A_AllocStatPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9329, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3A_AllocStatPoint"),
+    D2LUA_OV(9330, "D2Game.PLAYER.PlayerMsg.SCMD_0x3B_AllocSkillPoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9330, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3B_AllocSkillPoint"),
+    D2LUA_OV(9331, "D2Game.PLAYER.PlayerMsg.SCMD_0x3C_SelectSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9331, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3C_SelectSkill"),
+    D2LUA_OV(9332, "D2Game.PLAYER.PlayerMsg.SCMD_0x3D_ActivateObject", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9332, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3D_ActivateObject"),
+    D2LUA_OV(9333, "D2Game.PLAYER.PlayerMsg.SCMD_0x3E_QuestItemPickup", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9333, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3E_QuestItemPickup"),
+    D2LUA_OV(9334, "D2Game.PLAYER.PlayerMsg.SCMD_0x3F_PlayEmote", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9334, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x3F_PlayEmote"),
+    D2LUA_OV(9335, "D2Game.PLAYER.PlayerMsg.SCMD_0x40_RefreshQuestData", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9335, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x40_RefreshQuestData"),
+    D2LUA_OV(9336, "D2Game.PLAYER.PlayerMsg.SCMD_0x41_Resurrect", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9336, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x41_Resurrect"),
+    D2LUA_OV(9337, "D2Game.PLAYER.PlayerMsg.SCMD_0x5D_PartyScreenToggle", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9337, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x5D_PartyScreenToggle"),
+    D2LUA_OV(9338, "D2Game.PLAYER.PlayerMsg.SCMD_0x5E_PartyScreenAction", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9338, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x5E_PartyScreenAction"),
+    D2LUA_OV(9339, "D2Game.PLAYER.PlayerMsg.SCMD_0x42_StaffInOrifice1", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9339, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
+    D2LUA_OV(9340, "D2Game.PLAYER.PlayerMsg.SCMD_0x43_StaffInOrifice2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9340, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
+    D2LUA_OV(9341, "D2Game.PLAYER.PlayerMsg.SCMD_0x44_StaffInOrifice", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9341, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x44_StaffInOrifice"),
+    D2LUA_OV(9342, "D2Game.PLAYER.PlayerMsg.SCMD_0x45_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9342, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
+    D2LUA_OV(9343, "D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, 2, "nnnnwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9344, "D2Game.PLAYER.PlayerMsg.SCMD_0x46_NpcInteractMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9344, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x46_NpcInteractMerc"),
+    D2LUA_OV(9345, "D2Game.PLAYER.PlayerMsg.SCMD_0x47_CommandMercenary", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9345, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x47_CommandMercenary"),
+    D2LUA_OV(9346, "D2Game.PLAYER.PlayerMsg.SCMD_0x48_CutsceneOver", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9346, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x48_CutsceneOver"),
+    D2LUA_OV(9347, "D2Game.PLAYER.PlayerMsg.SCMD_0x49_TakeWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9347, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x49_TakeWaypoint"),
+    D2LUA_OV(9348, "D2Game.PLAYER.PlayerMsg.SCMD_0x4D_ResetNpcIntroFlag", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9348, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4D_ResetNpcIntroFlag"),
+    D2LUA_OV(9349, "D2Game.PLAYER.PlayerMsg.SCMD_0x4B_ForceUnitUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9349, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4B_ForceUnitUpdate"),
+    D2LUA_OV(9350, "D2Game.PLAYER.PlayerMsg.SCMD_0x4C_TransmogrifyItem2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9350, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4C_TransmogrifyItem2"),
+    D2LUA_OV(9351, "D2Game.PLAYER.PlayerMsg.SCMD_0x4F_ClickButton", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9351, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x4F_ClickButton"),
+    D2LUA_OV(9352, "D2Game.PLAYER.PlayerMsg.SCMD_0x50_DropGold", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9352, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x50_DropGold"),
+    D2LUA_OV(9353, "D2Game.PLAYER.PlayerMsg.SCMD_0x51_SetHotkey", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9353, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x51_SetHotkey"),
+    D2LUA_OV(9354, "D2Game.PLAYER.PlayerMsg.SCMD_0x52_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9354, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x52_Unused"),
+    D2LUA_OV(9355, "D2Game.PLAYER.PlayerMsg.SCMD_0x53_StartRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9355, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x53_StartRunning"),
+    D2LUA_OV(9356, "D2Game.PLAYER.PlayerMsg.SCMD_0x54_StopRunning", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9356, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x54_StopRunning"),
+    D2LUA_OV(9357, "D2Game.PLAYER.PlayerMsg.SCMD_0x58_MarkQuestDone", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9357, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x58_MarkQuestDone"),
+    D2LUA_OV(9358, "D2Game.PLAYER.PlayerMsg.SCMD_0x59_CommandNPC", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9358, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x59_CommandNPC"),
+    D2LUA_OV(9359, "D2Game.PLAYER.PlayerMsg.ValidateSyncWarpPath", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9359, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9360, "D2Game.PLAYER.PlayerMsg.PLRMODES_StatExpireCallback_ClearState", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9360, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(9361, "D2Game.PLAYER.PlayerMsg.RelocateAndApplySyncWarp", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9361, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9362, "D2Game.PLAYER.PlayerMsg.SCMD_0x5F_SyncPosition", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9362, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
+    D2LUA_OV(9363, "D2Game.PLAYER.PlayerMsg.SCMD_0x60_WeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9363, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x60_WeaponSwap"),
+    D2LUA_OV(9364, "D2Game.PLAYER.PlayerMsg.MERC_SwapEquippedItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9364, 2, "nwwpw", "D2UnitStrc|D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9365, "D2Game.PLAYER.PlayerMsg.EquipOrUnequipMercItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9365, 2, "nwnwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9366, "D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9366, 2, "nwpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9367, "D2Game.PLAYER.PlayerMsg.SCMD_0x61_MercEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9367, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x61_MercEquipItem"),
+    D2LUA_OV(9368, "D2Game.PLAYER.PlayerMsg.SCMD_0x63_ItemToBeltAuto", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9368, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x63_ItemToBeltAuto"),
+    D2LUA_OV(9369, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x66_WardenResponse_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9369, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x66_WardenStub"),
+    D2LUA_OV(9370, "D2Game.PLAYER.PlayerMsg.NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9370, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
+    D2LUA_OV(9371, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_BroadcastPlayerSlain", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9371, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9372, "D2Game.PLAYER.PlayerMsg.SendPlayerStopAndAtributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9372, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerMsg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

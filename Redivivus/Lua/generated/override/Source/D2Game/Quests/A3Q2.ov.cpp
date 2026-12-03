@@ -4,96 +4,96 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9958 = &Q19_PlayerNotifyKhalimsWill; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9959 = &Q19_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9960 = &Q19_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9961 = &Q19_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9962 = &Q19_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9963 = &Q19_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9964 = &Q19_SendQuestStatePacket; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9965 = &Q19_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9966 = &Q19_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9967 = &OBJOP_UseStairDirect; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9968 = &Q19_IsKhalimsWillNotComplete; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9969 = &OBJOP_A3Q2_PullSewerLever; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9970 = &Q19_UpdateSewerStairsObject; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9971 = &Objects_InitFn41_SewerStairs; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9972 = &Objects_InitFn42_SewerLever; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9973 = &Q19_OnPlayerCubeKhalimsWill; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9974 = &Unreferenced_005b8750; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9975 = &Q19_CheckPlayerHasKhalimsEye; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9976 = &Q19_CheckPlayerHasKhalimsBrain; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9977 = &Q19_CheckPlayerHasKhalimsHeart; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9978 = &OBJOP_A3Q2_KhalimsRelicPortalDrop1; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9979 = &OBJOP_A3Q2_KhalimsRelicPortalDrop2; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9980 = &OBJOP_A3Q2_KhalimsRelicPortalDrop3; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9981 = &Q19_UpdateOrbCount; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9982 = &Q19_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9983 = &Q19_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9984 = &Q19_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9985 = &Q19_InitData; }
-namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9986 = &Q19_Callback10_PlayerLeavesGame_Unref_005bdb10; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9953 = &Q19_PlayerNotifyKhalimsWill; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9954 = &Q19_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9955 = &Q19_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9956 = &Q19_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9957 = &Q19_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9958 = &Q19_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9959 = &Q19_SendQuestStatePacket; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9960 = &Q19_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9961 = &Q19_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9962 = &OBJOP_UseStairDirect; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9963 = &Q19_IsKhalimsWillNotComplete; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9964 = &OBJOP_A3Q2_PullSewerLever; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9965 = &Q19_UpdateSewerStairsObject; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9966 = &Objects_InitFn41_SewerStairs; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9967 = &Objects_InitFn42_SewerLever; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9968 = &Q19_OnPlayerCubeKhalimsWill; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9969 = &Unreferenced_005b8750; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9970 = &Q19_CheckPlayerHasKhalimsEye; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9971 = &Q19_CheckPlayerHasKhalimsBrain; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9972 = &Q19_CheckPlayerHasKhalimsHeart; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9973 = &OBJOP_A3Q2_KhalimsRelicPortalDrop1; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9974 = &OBJOP_A3Q2_KhalimsRelicPortalDrop2; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9975 = &OBJOP_A3Q2_KhalimsRelicPortalDrop3; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9976 = &Q19_UpdateOrbCount; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9977 = &Q19_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9978 = &Q19_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9979 = &Q19_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9980 = &Q19_InitData; }
+namespace D2Game::Quests::QUESTS::A3Q2 { constexpr auto d2lua_ov_9981 = &Q19_Callback10_PlayerLeavesGame_Unref_005bdb10; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_PlayerNotifyKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9958, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9959, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9960, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9961, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9962, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9963, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9964, "vnpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9965, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9966, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_UseStairDirect", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9967, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_IsKhalimsWillNotComplete", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9968, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_PullSewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9969, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_UpdateSewerStairsObject", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9970, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Objects_InitFn41_SewerStairs", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9971, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Objects_InitFn42_SewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9972, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_OnPlayerCubeKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9973, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Unreferenced_005b8750", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9974, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsEye", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9975, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsBrain", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9976, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsHeart", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9977, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop1", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9978, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop2", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9979, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop3", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9980, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_UpdateOrbCount", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9981, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9982, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9983, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_StatusFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9984, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_InitData", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9985, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame_Unref_005bdb10", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9986, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_PlayerNotifyKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9953, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9954, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9955, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9956, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9957, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9958, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9959, "vnpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9960, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9961, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_UseStairDirect", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9962, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_IsKhalimsWillNotComplete", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9963, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_PullSewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9964, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_UpdateSewerStairsObject", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9965, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Objects_InitFn41_SewerStairs", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9966, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Objects_InitFn42_SewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9967, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_OnPlayerCubeKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9968, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Unreferenced_005b8750", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9969, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsEye", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9970, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsBrain", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9971, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsHeart", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9972, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop1", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9973, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop2", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9974, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop3", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9975, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_UpdateOrbCount", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9976, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9977, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9978, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_StatusFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9979, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_InitData", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9980, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame_Unref_005bdb10", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9981, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9958, "D2Game.Quests.QUESTS.A3Q2.Q19_PlayerNotifyKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9958, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9959, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9959, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9960, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9960, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9961, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9961, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9962, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9962, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9963, "D2Game.Quests.QUESTS.A3Q2.Q19_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9963, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9964, "D2Game.Quests.QUESTS.A3Q2.Q19_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9964, 2, "vnpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9965, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9965, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9966, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9966, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9967, "D2Game.Quests.QUESTS.A3Q2.OBJOP_UseStairDirect", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9967, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9968, "D2Game.Quests.QUESTS.A3Q2.Q19_IsKhalimsWillNotComplete", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9968, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9969, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_PullSewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9969, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9970, "D2Game.Quests.QUESTS.A3Q2.Q19_UpdateSewerStairsObject", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9970, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9971, "D2Game.Quests.QUESTS.A3Q2.Objects_InitFn41_SewerStairs", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9971, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9972, "D2Game.Quests.QUESTS.A3Q2.Objects_InitFn42_SewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9972, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9973, "D2Game.Quests.QUESTS.A3Q2.Q19_OnPlayerCubeKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9973, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9974, "D2Game.Quests.QUESTS.A3Q2.Unreferenced_005b8750", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9974, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9975, "D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsEye", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9975, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9976, "D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsBrain", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9976, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9977, "D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsHeart", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9977, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9978, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop1", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9978, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9979, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop2", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9979, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9980, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop3", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9980, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9981, "D2Game.Quests.QUESTS.A3Q2.Q19_UpdateOrbCount", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9981, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(9982, "D2Game.Quests.QUESTS.A3Q2.Q19_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9982, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9983, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9983, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9984, "D2Game.Quests.QUESTS.A3Q2.Q19_StatusFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9984, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(9985, "D2Game.Quests.QUESTS.A3Q2.Q19_InitData", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9985, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9986, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame_Unref_005bdb10", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9986, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9953, "D2Game.Quests.QUESTS.A3Q2.Q19_PlayerNotifyKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9953, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9954, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9954, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9955, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9955, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9956, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9956, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9957, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9957, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9958, "D2Game.Quests.QUESTS.A3Q2.Q19_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9958, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9959, "D2Game.Quests.QUESTS.A3Q2.Q19_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9959, 2, "vnpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9960, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9960, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9961, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9961, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9962, "D2Game.Quests.QUESTS.A3Q2.OBJOP_UseStairDirect", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9962, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9963, "D2Game.Quests.QUESTS.A3Q2.Q19_IsKhalimsWillNotComplete", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9963, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9964, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_PullSewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9964, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9965, "D2Game.Quests.QUESTS.A3Q2.Q19_UpdateSewerStairsObject", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9965, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9966, "D2Game.Quests.QUESTS.A3Q2.Objects_InitFn41_SewerStairs", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9966, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9967, "D2Game.Quests.QUESTS.A3Q2.Objects_InitFn42_SewerLever", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9967, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9968, "D2Game.Quests.QUESTS.A3Q2.Q19_OnPlayerCubeKhalimsWill", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9968, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9969, "D2Game.Quests.QUESTS.A3Q2.Unreferenced_005b8750", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9969, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9970, "D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsEye", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9970, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9971, "D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsBrain", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9971, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9972, "D2Game.Quests.QUESTS.A3Q2.Q19_CheckPlayerHasKhalimsHeart", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9972, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9973, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop1", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9973, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9974, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop2", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9974, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9975, "D2Game.Quests.QUESTS.A3Q2.OBJOP_A3Q2_KhalimsRelicPortalDrop3", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9975, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9976, "D2Game.Quests.QUESTS.A3Q2.Q19_UpdateOrbCount", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9976, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(9977, "D2Game.Quests.QUESTS.A3Q2.Q19_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9977, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9978, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9978, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9979, "D2Game.Quests.QUESTS.A3Q2.Q19_StatusFilter", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9979, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(9980, "D2Game.Quests.QUESTS.A3Q2.Q19_InitData", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9980, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9981, "D2Game.Quests.QUESTS.A3Q2.Q19_Callback10_PlayerLeavesGame_Unref_005bdb10", ::D2Game::Quests::QUESTS::A3Q2::d2lua_ov_9981, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q2 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

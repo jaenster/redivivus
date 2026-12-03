@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::uncompr { constexpr auto d2lua_ov_13738 = &uncompress; }
+namespace Storm::_3rdparty::zlib::uncompr { constexpr auto d2lua_ov_13733 = &uncompress; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.uncompr.uncompress", ::Storm::_3rdparty::zlib::uncompr::d2lua_ov_13738, "npppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.uncompr.uncompress", ::Storm::_3rdparty::zlib::uncompr::d2lua_ov_13733, "npppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13738, "Storm._3rdparty.zlib.uncompr.uncompress", ::Storm::_3rdparty::zlib::uncompr::d2lua_ov_13738, 6, "npppn", "uint8_t|int|uint8_t"),
+    D2LUA_OV(13733, "Storm._3rdparty.zlib.uncompr.uncompress", ::Storm::_3rdparty::zlib::uncompr::d2lua_ov_13733, 6, "npppn", "uint8_t|int|uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_uncompr = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
