@@ -4,195 +4,184 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3781 = &MoveArgumentToEAX_Unref_0040f590; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3782 = &MoveArgumentToEAX_Unref_004168a0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3783 = &MoveArgumentToEAX_Unref_004169e0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3784 = &MoveArgumentToEAX_Unref_00416a40; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3785 = &MoveArgumentToEAX_Unref_00416a50; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3786 = &MoveArgumentToEAX_Unref_00416a60; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3787 = &MoveArgumentToEAX_Unref_00416a70; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3788 = &MoveArgumentToEAX_Unref_00416a80; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3789 = &MoveArgumentToEAX_Unref_0041c420; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3790 = &MoveArgumentToEAX_Unref_0041e9c0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3791 = &MoveArgumentToEAX_Unref_00420420; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3792 = &MoveArgumentToEAX_Unref_00420480; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3793 = &MoveArgumentToEAX_Unref_00420e40; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3794 = &MoveArgumentToEAX_Unref_00420e50; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3795 = &MoveArgumentToEAX_Unref_00421100; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3796 = &MoveArgumentToEAX_Unref_004269b0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3797 = &UI_GoldInputCallback_ReturnZero_Unref_00437d10; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3798 = &INPUT_ClearChatMessages; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3799 = &ARCHIVE_LoadOverlayImageUsedInGame; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3800 = &InitializeGlobalsWithColors; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3801 = &MoveArgumentToEAX; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3802 = &UI_TranslateWideCharacterLookup; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3803 = &AppendAsWideChar; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3804 = static_cast<uint16_t * (__fastcall *)(uint16_t *, int)>(&UI_AppendColorCodeToString); }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3805 = &UI_RemoveColorCodesFromString; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3806 = &UI_WrapStringWithColorCodes; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3807 = &UI_StoreGlobalTooltipText; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3808 = &UI_SetTooltipAttributesWithCustomField; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3809 = &UI_StoreGlobalUIText; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3810 = &UI_StoreGlobalUIText_Unref_00452550; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3811 = &UI_GetUniqueMonsterName; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3812 = &UI_GetMonsterHpBarValue; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3813 = &UI_BuildUberBossImmunityString; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3814 = &UI_FormatItemNameWithQuality; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3815 = &UI_FormatPlayerNameAndStatus; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3816 = &UI_ShowMonsterNameBar; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3817 = &UI_GetRosterPlayerInfoForDisplay; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3818 = &UI_DrawMercenaryHealthBar; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3819 = &DRAW_Direct_RectFrame; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3820 = &UI_DrawStoredTooltip; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3821 = &DRAW_UI_DeathMessage; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3822 = &UI_DrawPlayerNameOverhead; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3823 = &UI_DrawPlayerStateOverlays; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3824 = &Unreferenced_004535d0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3825 = &UI_SetButtonKeyBinding; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3826 = &UI_SetMultipleButtonKeyBindings; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3827 = &GetUIFlag; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3828 = &Unreferenced_00453900; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3829 = &UI_HandleKeyInputAndDismiss; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3830 = &UI_GetFlag; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3831 = &UI_GetCursorIconIndex; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3832 = &UI_GetCursorIconDC6; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3833 = &UI_ClearCursorAnimationState; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3834 = &UI_SetCursorAnimationFlag; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3835 = &UI_UpdateCursorAnimationTimer; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3836 = &UI_SendMouseMoveMessage; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3837 = &UI_DrawArenaKillCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3838 = &UI_DrawPartyRoster; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3839 = &UI_LoadAllPanelAssets; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3840 = &UI_FreeAllPanelAssets; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3841 = &CLIENT_GetLevelNameByLevelId; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3842 = &UI_DropCursorItemOnGround; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3843 = &UI_CloseCurrentDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3844 = &UI_DialogCloseCallback; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3845 = &UI_GoldInputCallback_ReturnZero; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3846 = &UI_GoldDialogScrollCallback; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3847 = &UI_GoldDialogConfirmCallback; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3848 = &UI_ButtonCallback_CloseDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3849 = &UI_ShowGoldTransactionDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3850 = &Unreferenced_00454570; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3851 = &UI_DrawDialogBackground; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3852 = &UI_RegisterAutoMapEventHandlers; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3853 = &GetBuySellBtnDC6; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3854 = &UI_LoadFileToMemory; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3855 = &PALETTE_LoadLoadingScreenPalette; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3856 = &SetActNo; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3857 = &DRAW_GetLoadedActNo; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3858 = &CleanupAfterLoadingAct; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3859 = &DRAW_GetLastPanelId; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3860 = &DRAW_CheckTickRateLimiter; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3861 = &DRAW_GetVisibleViewportBounds; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3862 = &DRAW_GetBottomPanelY; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3863 = &DRAW_RegisterDrawHandlers; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3864 = &DRAW_RefreshNpcDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3865 = &DRAW_IsDialogActive; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3866 = &Unreferenced_004549d0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3867 = &DRAW_CenteredText; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3868 = &DRAW_MonsterUnderCursorImmunites; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3869 = &DRAW_MonsterHealthBar; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3870 = &DRAW_UnitUnderMouse; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3871 = &DRAW_UnitUModsUnderCursor; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3872 = &DRAW_Overlay_EnteringAreaX; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3873 = &SetUiFlagInit; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3874 = &UI_UnregisterHandlersForPanel; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3875 = &SetUIFlag; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3876 = &UI_CloseActivePanels; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3877 = &MoveArgumentToEAX_Unref_0045ba90; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3878 = &DRAW_IsCharScreenOkPressed; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3879 = &UI_ShowPopupDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3880 = &nullSub_CharonGameDraw_Unref_00463d70; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3881 = &nullSub_CharonGameDraw; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3882 = &UI_ToggleHelpScreen; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3883 = &UI_ToggleBeltRows; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3884 = &UI_ReadLineFromShortArray; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3885 = &UI_InitializeStatDescriptionPointers; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3886 = &UI_GetControlConfigRowCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3887 = &UI_ScrollConfigListVertical; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3888 = &UI_ScrollConfigListHorizontal; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3889 = &UI_GetControlConfigRowAtY; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3890 = &UI_IsMouseInRightColumn; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3891 = &UI_GetControlConfigTabIndex; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3892 = &UI_IsMouseInControlConfigArea; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3893 = &UI_IsMouseOnUpArrow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3894 = &UI_IsMouseOnDownArrow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3895 = &UI_IsMouseOnScrollBar; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3896 = &UI_IsMouseOnScrollThumb; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3897 = &UI_IsMouseBelowScrollThumb; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3898 = &UI_IsMouseOverControlConfigTab; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3899 = &UI_IsControlConfigCellClickable; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3900 = &UI_IsMouseOverActiveControlConfigButton; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3901 = &Unreferenced_004a4aa0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3902 = &UI_UpdateConfigControlsState; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3903 = &UI_GetConfigControlTextColor; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3904 = &UIAction_ResetKeyBindingsToDefaults; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3905 = &CONTROLCONFIG_SaveAndCancel; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3906 = &CONTROLCONFIG_RevertAndClose; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3907 = &CONTROLCONFIG_CalculateColumnBounds; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3908 = &CONTROLCONFIG_Initialize; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3909 = &CONTROLCONFIG_Cleanup; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3910 = &CONTROLCONFIG_OnToggleUI; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3911 = &DRAW_ConfigControlsMenu; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3912 = &InitConfigUiFlags; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3913 = &INPUT_SkillTreeScroll; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3914 = &INPUT_SkillTreeNavigateUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3915 = &INPUT_SkillTreeNavigateDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3916 = &INPUT_ConfigToggleLeft; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3917 = &INPUT_ConfigToggleRight; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3918 = &INPUT_ConfigAcceptBinding; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3919 = &INPUT_ConfigCancel; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3920 = &UI_ConfigKeyBindModeEnable; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3921 = &UI_ConfigKeyBindModeDisable; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3922 = &UI_ConfigKeyBindModeCancelAndRevert; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3923 = &UI_ConfigHandleMouseClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3924 = &INPUT_ConfigMouseDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3925 = &INPUT_ConfigConfirmEntry; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3926 = &INPUT_ConfigScreenOpen; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3927 = &INPUT_ConfigKeyBind; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3928 = &INPUT_ConfigKeyBindAlternate; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3929 = &UI_ConfigSetKeyBinding; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3930 = &INPUT_ConfigMouseClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3931 = &INPUT_ConfigMouseButtonHandler; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3932 = &INPUT_ConfigMouseWheelScroll; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3933 = &UI_LoadLevelUpPanelImages; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3934 = &UI_FreeLevelUpPanelImages; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3935 = &UI_UpdateNewStatSkillIcons; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3936 = &UI_IsMouseOnStatButton; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3937 = &UI_GetNewStatPointsCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3938 = &UI_IsMouseOnSkillButton; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3939 = &UI_GetNewSkillPointsCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3940 = &INPUT_StatScreenButtonDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3941 = &INPUT_SkillTreeButtonDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3942 = &INPUT_StatScreenButtonUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3943 = &INPUT_SkillTreeButtonUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3944 = &UI_CanAllocateStatPoint; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3945 = &UI_DrawLevelUpButtonLeft; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3946 = &DRAW_UI_NewStatPoints_II; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3947 = &UI_GetNewSkillPointsForClass; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3948 = &UI_DrawLevelUpButtonRight; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3949 = &Draw_UI_NewStatPoints; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3950 = &UI_DrawTextCentered; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3951 = &CHAR_FreePanelAssets_NoOp_Unref_004b3330; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3952 = &UI_ResetTradeGlobals; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3953 = &DRAW_UI_TradePrompt; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3954 = &UI_InitTradeState; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3955 = &UI_CloseTradeWindow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3956 = &Unreferenced_004b8a00; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3957 = &TRADE_GetTradeStatus; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3958 = &CHAR_FreePanelAssets_NoOp_Unref_004bf9c0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3959 = &CHAR_FreePanelAssets_NoOp_Unref_004c0080; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3960 = &UI_FreeHoradricCubeAssets; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3961 = &PACKET_SendUnitInteraction0x44; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3962 = &DRAW_UI_CASH; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3963 = &NPCSHOP_IsRepairTabActive; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3964 = &UI_ShowHoradricCubeTransmuteDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3965 = &thunk_NPCSHOP_IsRepairTabActive; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3966 = &NPCSHOP_GetActiveTabIndex; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3967 = &INPUT_GambleRepairClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3968 = &UI_HandleHoradricCubePacket; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3969 = &UI_OpenHoradricCubeWithNpcInteraction; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3792 = &MoveArgumentToEAX_Unref_0040f590; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3793 = &MoveArgumentToEAX_Unref_004168a0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3794 = &MoveArgumentToEAX_Unref_004169e0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3795 = &MoveArgumentToEAX_Unref_00416a40; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3796 = &MoveArgumentToEAX_Unref_00416a50; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3797 = &MoveArgumentToEAX_Unref_00416a60; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3798 = &MoveArgumentToEAX_Unref_00416a70; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3799 = &MoveArgumentToEAX_Unref_00416a80; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3800 = &MoveArgumentToEAX_Unref_0041c420; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3801 = &MoveArgumentToEAX_Unref_0041e9c0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3802 = &MoveArgumentToEAX_Unref_00420420; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3803 = &MoveArgumentToEAX_Unref_00420480; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3804 = &MoveArgumentToEAX_Unref_00420e40; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3805 = &MoveArgumentToEAX_Unref_00420e50; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3806 = &MoveArgumentToEAX_Unref_00421100; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3807 = &MoveArgumentToEAX_Unref_004269b0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3808 = &UI_GoldInputCallback_ReturnZero_Unref_00437d10; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3809 = &INPUT_ClearChatMessages; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3810 = &ARCHIVE_LoadOverlayImageUsedInGame; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3811 = &InitializeGlobalsWithColors; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3812 = &MoveArgumentToEAX; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3813 = &UI_TranslateWideCharacterLookup; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3814 = &AppendAsWideChar; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3815 = static_cast<uint16_t * (__fastcall *)(uint16_t *, int)>(&UI_AppendColorCodeToString); }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3816 = &UI_RemoveColorCodesFromString; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3817 = &UI_WrapStringWithColorCodes; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3818 = &UI_StoreGlobalTooltipText; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3819 = &UI_SetTooltipAttributesWithCustomField; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3820 = &UI_StoreGlobalUIText; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3821 = &UI_StoreGlobalUIText_Unref_00452550; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3822 = &UI_GetUniqueMonsterName; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3823 = &UI_GetMonsterHpBarValue; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3824 = &UI_BuildUberBossImmunityString; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3825 = &UI_FormatItemNameWithQuality; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3826 = &UI_FormatPlayerNameAndStatus; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3827 = &UI_ShowMonsterNameBar; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3828 = &UI_GetRosterPlayerInfoForDisplay; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3829 = &UI_DrawMercenaryHealthBar; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3830 = &DRAW_Direct_RectFrame; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3831 = &UI_DrawStoredTooltip; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3832 = &DRAW_UI_DeathMessage; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3833 = &UI_DrawPlayerNameOverhead; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3834 = &UI_DrawPlayerStateOverlays; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3835 = &Unreferenced_004535d0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3836 = &UI_SetButtonKeyBinding; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3837 = &UI_SetMultipleButtonKeyBindings; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3838 = &GetUIFlag; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3839 = &Unreferenced_00453900; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3840 = &UI_HandleKeyInputAndDismiss; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3841 = &UI_GetFlag; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3842 = &UI_GetCursorIconIndex; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3843 = &UI_GetCursorIconDC6; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3844 = &UI_ClearCursorAnimationState; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3845 = &UI_SetCursorAnimationFlag; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3846 = &UI_UpdateCursorAnimationTimer; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3847 = &UI_SendMouseMoveMessage; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3848 = &UI_DrawArenaKillCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3849 = &UI_DrawPartyRoster; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3850 = &UI_LoadAllPanelAssets; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3851 = &UI_FreeAllPanelAssets; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3852 = &CLIENT_GetLevelNameByLevelId; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3853 = &UI_DropCursorItemOnGround; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3854 = &UI_CloseCurrentDialog; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3855 = &UI_DialogCloseCallback; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3856 = &UI_GoldInputCallback_ReturnZero; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3857 = &UI_GoldDialogScrollCallback; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3858 = &UI_GoldDialogConfirmCallback; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3859 = &UI_ButtonCallback_CloseDialog; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3860 = &UI_ShowGoldTransactionDialog; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3861 = &Unreferenced_00454570; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3862 = &UI_DrawDialogBackground; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3863 = &UI_RegisterAutoMapEventHandlers; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3864 = &GetBuySellBtnDC6; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3865 = &UI_LoadFileToMemory; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3866 = &PALETTE_LoadLoadingScreenPalette; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3867 = &SetActNo; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3868 = &DRAW_GetLoadedActNo; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3869 = &CleanupAfterLoadingAct; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3870 = &DRAW_GetLastPanelId; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3871 = &DRAW_CheckTickRateLimiter; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3872 = &DRAW_GetVisibleViewportBounds; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3873 = &DRAW_GetBottomPanelY; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3874 = &DRAW_RegisterDrawHandlers; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3875 = &DRAW_RefreshNpcDialog; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3876 = &DRAW_IsDialogActive; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3877 = &Unreferenced_004549d0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3878 = &DRAW_CenteredText; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3879 = &DRAW_MonsterUnderCursorImmunites; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3880 = &DRAW_MonsterHealthBar; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3881 = &DRAW_UnitUnderMouse; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3882 = &DRAW_UnitUModsUnderCursor; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3883 = &DRAW_Overlay_EnteringAreaX; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3884 = &SetUiFlagInit; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3885 = &UI_UnregisterHandlersForPanel; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3886 = &SetUIFlag; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3887 = &UI_CloseActivePanels; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3888 = &MoveArgumentToEAX_Unref_0045ba90; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3889 = &DRAW_IsCharScreenOkPressed; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3890 = &UI_ShowPopupDialog; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3891 = &nullSub_CharonGameDraw_Unref_00463d70; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3892 = &nullSub_CharonGameDraw; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3893 = &UI_ToggleHelpScreen; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3894 = &UI_ToggleBeltRows; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3895 = &UI_ReadLineFromShortArray; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3896 = &UI_InitializeStatDescriptionPointers; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3897 = &UI_GetControlConfigRowCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3898 = &UI_ScrollConfigListVertical; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3899 = &UI_ScrollConfigListHorizontal; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3900 = &UI_GetControlConfigRowAtY; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3901 = &UI_IsMouseInRightColumn; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3902 = &UI_GetControlConfigTabIndex; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3903 = &UI_IsMouseInControlConfigArea; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3904 = &UI_IsMouseOnUpArrow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3905 = &UI_IsMouseOnDownArrow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3906 = &UI_IsMouseOnScrollBar; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3907 = &UI_IsMouseOnScrollThumb; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3908 = &UI_IsMouseBelowScrollThumb; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3909 = &UI_IsMouseOverControlConfigTab; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3910 = &UI_IsControlConfigCellClickable; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3911 = &UI_IsMouseOverActiveControlConfigButton; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3912 = &Unreferenced_004a4aa0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3913 = &UI_UpdateConfigControlsState; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3914 = &UI_GetConfigControlTextColor; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3915 = &UIAction_ResetKeyBindingsToDefaults; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3916 = &CONTROLCONFIG_SaveAndCancel; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3917 = &CONTROLCONFIG_RevertAndClose; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3918 = &CONTROLCONFIG_CalculateColumnBounds; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3919 = &CONTROLCONFIG_Initialize; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3920 = &CONTROLCONFIG_Cleanup; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3921 = &CONTROLCONFIG_OnToggleUI; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3922 = &DRAW_ConfigControlsMenu; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3923 = &InitConfigUiFlags; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3924 = &INPUT_SkillTreeScroll; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3925 = &INPUT_SkillTreeNavigateUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3926 = &INPUT_SkillTreeNavigateDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3927 = &INPUT_ConfigToggleLeft; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3928 = &INPUT_ConfigToggleRight; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3929 = &INPUT_ConfigAcceptBinding; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3930 = &INPUT_ConfigCancel; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3931 = &UI_ConfigKeyBindModeEnable; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3932 = &UI_ConfigKeyBindModeDisable; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3933 = &UI_ConfigKeyBindModeCancelAndRevert; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3934 = &UI_ConfigHandleMouseClick; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3935 = &INPUT_ConfigMouseDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3936 = &INPUT_ConfigConfirmEntry; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3937 = &INPUT_ConfigScreenOpen; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3938 = &INPUT_ConfigKeyBind; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3939 = &INPUT_ConfigKeyBindAlternate; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3940 = &UI_ConfigSetKeyBinding; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3941 = &INPUT_ConfigMouseClick; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3942 = &INPUT_ConfigMouseButtonHandler; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3943 = &INPUT_ConfigMouseWheelScroll; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3944 = &UI_LoadLevelUpPanelImages; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3945 = &UI_FreeLevelUpPanelImages; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3946 = &UI_UpdateNewStatSkillIcons; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3947 = &UI_IsMouseOnStatButton; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3948 = &UI_GetNewStatPointsCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3949 = &UI_IsMouseOnSkillButton; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3950 = &UI_GetNewSkillPointsCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3951 = &INPUT_StatScreenButtonDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3952 = &INPUT_SkillTreeButtonDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3953 = &INPUT_StatScreenButtonUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3954 = &INPUT_SkillTreeButtonUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3955 = &UI_CanAllocateStatPoint; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3956 = &UI_DrawLevelUpButtonLeft; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3957 = &DRAW_UI_NewStatPoints_II; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3958 = &UI_GetNewSkillPointsForClass; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3959 = &UI_DrawLevelUpButtonRight; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3960 = &Draw_UI_NewStatPoints; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3961 = &UI_DrawTextCentered; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3962 = &CHAR_FreePanelAssets_NoOp_Unref_004b3330; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3963 = &UI_ResetTradeGlobals; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3964 = &DRAW_UI_TradePrompt; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3965 = &UI_InitTradeState; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3966 = &UI_CloseTradeWindow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3967 = &Unreferenced_004b8a00; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3968 = &TRADE_GetTradeStatus; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3969 = &CHAR_FreePanelAssets_NoOp_Unref_004bf9c0; }
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3970 = &StaticInit_6caa10; }
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3971 = &StaticInit_gU16ImmunityStringBuffer1; }
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3972 = &StaticInit_gU16ImmunityStringBuffer2; }
@@ -201,195 +190,184 @@ namespace D2Client::UI::ui { constexpr auto d2lua_ov_3974 = &StaticInit_WindowSi
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3975 = &StaticInit_WindowSizeY; }
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3976 = &StaticInit_gnUICtrlConfigScrollPosition; }
 
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0040f590", ::D2Client::UI::ui::d2lua_ov_3781, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_004168a0", ::D2Client::UI::ui::d2lua_ov_3782, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_004169e0", ::D2Client::UI::ui::d2lua_ov_3783, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a40", ::D2Client::UI::ui::d2lua_ov_3784, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a50", ::D2Client::UI::ui::d2lua_ov_3785, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a60", ::D2Client::UI::ui::d2lua_ov_3786, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a70", ::D2Client::UI::ui::d2lua_ov_3787, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a80", ::D2Client::UI::ui::d2lua_ov_3788, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0041c420", ::D2Client::UI::ui::d2lua_ov_3789, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0041e9c0", ::D2Client::UI::ui::d2lua_ov_3790, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420420", ::D2Client::UI::ui::d2lua_ov_3791, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420480", ::D2Client::UI::ui::d2lua_ov_3792, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e40", ::D2Client::UI::ui::d2lua_ov_3793, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e50", ::D2Client::UI::ui::d2lua_ov_3794, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00421100", ::D2Client::UI::ui::d2lua_ov_3795, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_004269b0", ::D2Client::UI::ui::d2lua_ov_3796, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldInputCallback_ReturnZero_Unref_00437d10", ::D2Client::UI::ui::d2lua_ov_3797, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ClearChatMessages", ::D2Client::UI::ui::d2lua_ov_3798, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.ARCHIVE_LoadOverlayImageUsedInGame", ::D2Client::UI::ui::d2lua_ov_3799, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.InitializeGlobalsWithColors", ::D2Client::UI::ui::d2lua_ov_3800, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX", ::D2Client::UI::ui::d2lua_ov_3801, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_TranslateWideCharacterLookup", ::D2Client::UI::ui::d2lua_ov_3802, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.AppendAsWideChar", ::D2Client::UI::ui::d2lua_ov_3803, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_AppendColorCodeToString_00452270", ::D2Client::UI::ui::d2lua_ov_3804, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_RemoveColorCodesFromString", ::D2Client::UI::ui::d2lua_ov_3805, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_WrapStringWithColorCodes", ::D2Client::UI::ui::d2lua_ov_3806, "ppnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_StoreGlobalTooltipText", ::D2Client::UI::ui::d2lua_ov_3807, "vpnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetTooltipAttributesWithCustomField", ::D2Client::UI::ui::d2lua_ov_3808, "vpnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_StoreGlobalUIText", ::D2Client::UI::ui::d2lua_ov_3809, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_StoreGlobalUIText_Unref_00452550", ::D2Client::UI::ui::d2lua_ov_3810, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetUniqueMonsterName", ::D2Client::UI::ui::d2lua_ov_3811, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetMonsterHpBarValue", ::D2Client::UI::ui::d2lua_ov_3812, "nw");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_3813, "vw");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3814, "vwpn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3815, "vwpnpp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3816, "vnw");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3817, "npppw");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3818, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_3819, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawStoredTooltip", ::D2Client::UI::ui::d2lua_ov_3820, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_DeathMessage", ::D2Client::UI::ui::d2lua_ov_3821, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawPlayerNameOverhead", ::D2Client::UI::ui::d2lua_ov_3822, "vw");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawPlayerStateOverlays", ::D2Client::UI::ui::d2lua_ov_3823, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004535d0", ::D2Client::UI::ui::d2lua_ov_3824, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetButtonKeyBinding", ::D2Client::UI::ui::d2lua_ov_3825, "vpnnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetMultipleButtonKeyBindings", ::D2Client::UI::ui::d2lua_ov_3826, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.GetUIFlag", ::D2Client::UI::ui::d2lua_ov_3827, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_00453900", ::D2Client::UI::ui::d2lua_ov_3828, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_HandleKeyInputAndDismiss", ::D2Client::UI::ui::d2lua_ov_3829, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetFlag", ::D2Client::UI::ui::d2lua_ov_3830, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetCursorIconIndex", ::D2Client::UI::ui::d2lua_ov_3831, "p");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetCursorIconDC6", ::D2Client::UI::ui::d2lua_ov_3832, "p");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ClearCursorAnimationState", ::D2Client::UI::ui::d2lua_ov_3833, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetCursorAnimationFlag", ::D2Client::UI::ui::d2lua_ov_3834, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateCursorAnimationTimer", ::D2Client::UI::ui::d2lua_ov_3835, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_SendMouseMoveMessage", ::D2Client::UI::ui::d2lua_ov_3836, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawArenaKillCount", ::D2Client::UI::ui::d2lua_ov_3837, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawPartyRoster", ::D2Client::UI::ui::d2lua_ov_3838, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3839, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3840, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CLIENT_GetLevelNameByLevelId", ::D2Client::UI::ui::d2lua_ov_3841, "pn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DropCursorItemOnGround", ::D2Client::UI::ui::d2lua_ov_3842, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseCurrentDialog", ::D2Client::UI::ui::d2lua_ov_3843, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DialogCloseCallback", ::D2Client::UI::ui::d2lua_ov_3844, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldInputCallback_ReturnZero", ::D2Client::UI::ui::d2lua_ov_3845, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldDialogScrollCallback", ::D2Client::UI::ui::d2lua_ov_3846, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldDialogConfirmCallback", ::D2Client::UI::ui::d2lua_ov_3847, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ButtonCallback_CloseDialog", ::D2Client::UI::ui::d2lua_ov_3848, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowGoldTransactionDialog", ::D2Client::UI::ui::d2lua_ov_3849, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_00454570", ::D2Client::UI::ui::d2lua_ov_3850, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawDialogBackground", ::D2Client::UI::ui::d2lua_ov_3851, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_RegisterAutoMapEventHandlers", ::D2Client::UI::ui::d2lua_ov_3852, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.GetBuySellBtnDC6", ::D2Client::UI::ui::d2lua_ov_3853, "p");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadFileToMemory", ::D2Client::UI::ui::d2lua_ov_3854, "ppp");
-D2LUA_OV_CHECK("D2Client.UI.ui.PALETTE_LoadLoadingScreenPalette", ::D2Client::UI::ui::d2lua_ov_3855, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.SetActNo", ::D2Client::UI::ui::d2lua_ov_3856, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetLoadedActNo", ::D2Client::UI::ui::d2lua_ov_3857, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.CleanupAfterLoadingAct", ::D2Client::UI::ui::d2lua_ov_3858, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetLastPanelId", ::D2Client::UI::ui::d2lua_ov_3859, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_CheckTickRateLimiter", ::D2Client::UI::ui::d2lua_ov_3860, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetVisibleViewportBounds", ::D2Client::UI::ui::d2lua_ov_3861, "np");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetBottomPanelY", ::D2Client::UI::ui::d2lua_ov_3862, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_RegisterDrawHandlers", ::D2Client::UI::ui::d2lua_ov_3863, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_RefreshNpcDialog", ::D2Client::UI::ui::d2lua_ov_3864, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_IsDialogActive", ::D2Client::UI::ui::d2lua_ov_3865, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004549d0", ::D2Client::UI::ui::d2lua_ov_3866, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_CenteredText", ::D2Client::UI::ui::d2lua_ov_3867, "vnnnp");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_MonsterUnderCursorImmunites", ::D2Client::UI::ui::d2lua_ov_3868, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_MonsterHealthBar", ::D2Client::UI::ui::d2lua_ov_3869, "vw");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UnitUnderMouse", ::D2Client::UI::ui::d2lua_ov_3870, "vw");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UnitUModsUnderCursor", ::D2Client::UI::ui::d2lua_ov_3871, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_Overlay_EnteringAreaX", ::D2Client::UI::ui::d2lua_ov_3872, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.SetUiFlagInit", ::D2Client::UI::ui::d2lua_ov_3873, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_UnregisterHandlersForPanel", ::D2Client::UI::ui::d2lua_ov_3874, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.SetUIFlag", ::D2Client::UI::ui::d2lua_ov_3875, "nnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseActivePanels", ::D2Client::UI::ui::d2lua_ov_3876, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0045ba90", ::D2Client::UI::ui::d2lua_ov_3877, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_IsCharScreenOkPressed", ::D2Client::UI::ui::d2lua_ov_3878, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowPopupDialog", ::D2Client::UI::ui::d2lua_ov_3879, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.nullSub_CharonGameDraw_Unref_00463d70", ::D2Client::UI::ui::d2lua_ov_3880, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.nullSub_CharonGameDraw", ::D2Client::UI::ui::d2lua_ov_3881, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ToggleHelpScreen", ::D2Client::UI::ui::d2lua_ov_3882, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ToggleBeltRows", ::D2Client::UI::ui::d2lua_ov_3883, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ReadLineFromShortArray", ::D2Client::UI::ui::d2lua_ov_3884, "vpnp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_3885, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_3886, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_3887, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_3888, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_3889, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_3890, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_3891, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_3892, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_3893, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_3894, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_3895, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_3896, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_3897, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_3898, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_3899, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_3900, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_3901, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_3902, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_3903, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_3904, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_3905, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_3906, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_3907, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_3908, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_3909, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_3910, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_3911, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_3912, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_3913, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_3914, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_3915, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_3916, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_3917, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_3918, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_3919, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_3920, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_3921, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_3922, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_3923, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_3924, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_3925, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_3926, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_3927, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_3928, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_3929, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_3930, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_3931, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_3932, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3933, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3934, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3935, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3936, "nnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3937, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3938, "nnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3939, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3940, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3941, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3942, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3943, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3944, "bn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3945, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3946, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3947, "bn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3948, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3949, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawTextCentered", ::D2Client::UI::ui::d2lua_ov_3950, "vnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004b3330", ::D2Client::UI::ui::d2lua_ov_3951, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3952, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3953, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3954, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3955, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3956, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3957, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004bf9c0", ::D2Client::UI::ui::d2lua_ov_3958, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004c0080", ::D2Client::UI::ui::d2lua_ov_3959, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeHoradricCubeAssets", ::D2Client::UI::ui::d2lua_ov_3960, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.PACKET_SendUnitInteraction0x44", ::D2Client::UI::ui::d2lua_ov_3961, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_CASH", ::D2Client::UI::ui::d2lua_ov_3962, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3963, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowHoradricCubeTransmuteDialog", ::D2Client::UI::ui::d2lua_ov_3964, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.thunk_NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3965, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.NPCSHOP_GetActiveTabIndex", ::D2Client::UI::ui::d2lua_ov_3966, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_GambleRepairClick", ::D2Client::UI::ui::d2lua_ov_3967, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_HandleHoradricCubePacket", ::D2Client::UI::ui::d2lua_ov_3968, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_OpenHoradricCubeWithNpcInteraction", ::D2Client::UI::ui::d2lua_ov_3969, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0040f590", ::D2Client::UI::ui::d2lua_ov_3792, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_004168a0", ::D2Client::UI::ui::d2lua_ov_3793, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_004169e0", ::D2Client::UI::ui::d2lua_ov_3794, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a40", ::D2Client::UI::ui::d2lua_ov_3795, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a50", ::D2Client::UI::ui::d2lua_ov_3796, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a60", ::D2Client::UI::ui::d2lua_ov_3797, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a70", ::D2Client::UI::ui::d2lua_ov_3798, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a80", ::D2Client::UI::ui::d2lua_ov_3799, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0041c420", ::D2Client::UI::ui::d2lua_ov_3800, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0041e9c0", ::D2Client::UI::ui::d2lua_ov_3801, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420420", ::D2Client::UI::ui::d2lua_ov_3802, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420480", ::D2Client::UI::ui::d2lua_ov_3803, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e40", ::D2Client::UI::ui::d2lua_ov_3804, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e50", ::D2Client::UI::ui::d2lua_ov_3805, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_00421100", ::D2Client::UI::ui::d2lua_ov_3806, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_004269b0", ::D2Client::UI::ui::d2lua_ov_3807, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldInputCallback_ReturnZero_Unref_00437d10", ::D2Client::UI::ui::d2lua_ov_3808, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ClearChatMessages", ::D2Client::UI::ui::d2lua_ov_3809, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.ARCHIVE_LoadOverlayImageUsedInGame", ::D2Client::UI::ui::d2lua_ov_3810, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.InitializeGlobalsWithColors", ::D2Client::UI::ui::d2lua_ov_3811, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX", ::D2Client::UI::ui::d2lua_ov_3812, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_TranslateWideCharacterLookup", ::D2Client::UI::ui::d2lua_ov_3813, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.AppendAsWideChar", ::D2Client::UI::ui::d2lua_ov_3814, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_AppendColorCodeToString_00452270", ::D2Client::UI::ui::d2lua_ov_3815, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_RemoveColorCodesFromString", ::D2Client::UI::ui::d2lua_ov_3816, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_WrapStringWithColorCodes", ::D2Client::UI::ui::d2lua_ov_3817, "ppnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_StoreGlobalTooltipText", ::D2Client::UI::ui::d2lua_ov_3818, "vpnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetTooltipAttributesWithCustomField", ::D2Client::UI::ui::d2lua_ov_3819, "vpnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_StoreGlobalUIText", ::D2Client::UI::ui::d2lua_ov_3820, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_StoreGlobalUIText_Unref_00452550", ::D2Client::UI::ui::d2lua_ov_3821, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetUniqueMonsterName", ::D2Client::UI::ui::d2lua_ov_3822, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetMonsterHpBarValue", ::D2Client::UI::ui::d2lua_ov_3823, "nw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_3824, "vw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3825, "vwpn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3826, "vwpnpp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3827, "vnw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3828, "npppw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3829, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_3830, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawStoredTooltip", ::D2Client::UI::ui::d2lua_ov_3831, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_DeathMessage", ::D2Client::UI::ui::d2lua_ov_3832, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawPlayerNameOverhead", ::D2Client::UI::ui::d2lua_ov_3833, "vw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawPlayerStateOverlays", ::D2Client::UI::ui::d2lua_ov_3834, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004535d0", ::D2Client::UI::ui::d2lua_ov_3835, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetButtonKeyBinding", ::D2Client::UI::ui::d2lua_ov_3836, "vpnnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetMultipleButtonKeyBindings", ::D2Client::UI::ui::d2lua_ov_3837, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.GetUIFlag", ::D2Client::UI::ui::d2lua_ov_3838, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_00453900", ::D2Client::UI::ui::d2lua_ov_3839, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_HandleKeyInputAndDismiss", ::D2Client::UI::ui::d2lua_ov_3840, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetFlag", ::D2Client::UI::ui::d2lua_ov_3841, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetCursorIconIndex", ::D2Client::UI::ui::d2lua_ov_3842, "p");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetCursorIconDC6", ::D2Client::UI::ui::d2lua_ov_3843, "p");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ClearCursorAnimationState", ::D2Client::UI::ui::d2lua_ov_3844, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetCursorAnimationFlag", ::D2Client::UI::ui::d2lua_ov_3845, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateCursorAnimationTimer", ::D2Client::UI::ui::d2lua_ov_3846, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_SendMouseMoveMessage", ::D2Client::UI::ui::d2lua_ov_3847, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawArenaKillCount", ::D2Client::UI::ui::d2lua_ov_3848, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawPartyRoster", ::D2Client::UI::ui::d2lua_ov_3849, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3850, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3851, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CLIENT_GetLevelNameByLevelId", ::D2Client::UI::ui::d2lua_ov_3852, "pn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DropCursorItemOnGround", ::D2Client::UI::ui::d2lua_ov_3853, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseCurrentDialog", ::D2Client::UI::ui::d2lua_ov_3854, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DialogCloseCallback", ::D2Client::UI::ui::d2lua_ov_3855, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldInputCallback_ReturnZero", ::D2Client::UI::ui::d2lua_ov_3856, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldDialogScrollCallback", ::D2Client::UI::ui::d2lua_ov_3857, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GoldDialogConfirmCallback", ::D2Client::UI::ui::d2lua_ov_3858, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ButtonCallback_CloseDialog", ::D2Client::UI::ui::d2lua_ov_3859, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowGoldTransactionDialog", ::D2Client::UI::ui::d2lua_ov_3860, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_00454570", ::D2Client::UI::ui::d2lua_ov_3861, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawDialogBackground", ::D2Client::UI::ui::d2lua_ov_3862, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_RegisterAutoMapEventHandlers", ::D2Client::UI::ui::d2lua_ov_3863, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.GetBuySellBtnDC6", ::D2Client::UI::ui::d2lua_ov_3864, "p");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadFileToMemory", ::D2Client::UI::ui::d2lua_ov_3865, "ppp");
+D2LUA_OV_CHECK("D2Client.UI.ui.PALETTE_LoadLoadingScreenPalette", ::D2Client::UI::ui::d2lua_ov_3866, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.SetActNo", ::D2Client::UI::ui::d2lua_ov_3867, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetLoadedActNo", ::D2Client::UI::ui::d2lua_ov_3868, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.CleanupAfterLoadingAct", ::D2Client::UI::ui::d2lua_ov_3869, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetLastPanelId", ::D2Client::UI::ui::d2lua_ov_3870, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_CheckTickRateLimiter", ::D2Client::UI::ui::d2lua_ov_3871, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetVisibleViewportBounds", ::D2Client::UI::ui::d2lua_ov_3872, "np");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_GetBottomPanelY", ::D2Client::UI::ui::d2lua_ov_3873, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_RegisterDrawHandlers", ::D2Client::UI::ui::d2lua_ov_3874, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_RefreshNpcDialog", ::D2Client::UI::ui::d2lua_ov_3875, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_IsDialogActive", ::D2Client::UI::ui::d2lua_ov_3876, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004549d0", ::D2Client::UI::ui::d2lua_ov_3877, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_CenteredText", ::D2Client::UI::ui::d2lua_ov_3878, "vnnnp");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_MonsterUnderCursorImmunites", ::D2Client::UI::ui::d2lua_ov_3879, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_MonsterHealthBar", ::D2Client::UI::ui::d2lua_ov_3880, "vw");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UnitUnderMouse", ::D2Client::UI::ui::d2lua_ov_3881, "vw");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UnitUModsUnderCursor", ::D2Client::UI::ui::d2lua_ov_3882, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_Overlay_EnteringAreaX", ::D2Client::UI::ui::d2lua_ov_3883, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.SetUiFlagInit", ::D2Client::UI::ui::d2lua_ov_3884, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_UnregisterHandlersForPanel", ::D2Client::UI::ui::d2lua_ov_3885, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.SetUIFlag", ::D2Client::UI::ui::d2lua_ov_3886, "nnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseActivePanels", ::D2Client::UI::ui::d2lua_ov_3887, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.MoveArgumentToEAX_Unref_0045ba90", ::D2Client::UI::ui::d2lua_ov_3888, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_IsCharScreenOkPressed", ::D2Client::UI::ui::d2lua_ov_3889, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowPopupDialog", ::D2Client::UI::ui::d2lua_ov_3890, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.nullSub_CharonGameDraw_Unref_00463d70", ::D2Client::UI::ui::d2lua_ov_3891, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.nullSub_CharonGameDraw", ::D2Client::UI::ui::d2lua_ov_3892, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ToggleHelpScreen", ::D2Client::UI::ui::d2lua_ov_3893, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ToggleBeltRows", ::D2Client::UI::ui::d2lua_ov_3894, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ReadLineFromShortArray", ::D2Client::UI::ui::d2lua_ov_3895, "vpnp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_3896, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_3897, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_3898, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_3899, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_3900, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_3901, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_3902, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_3903, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_3904, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_3905, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_3906, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_3907, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_3908, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_3909, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_3910, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_3911, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_3912, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_3913, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_3914, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_3915, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_3916, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_3917, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_3918, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_3919, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_3920, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_3921, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_3922, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_3923, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_3924, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_3925, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_3926, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_3927, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_3928, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_3929, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_3930, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_3931, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_3932, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_3933, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_3934, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_3935, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_3936, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_3937, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_3938, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_3939, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_3940, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_3941, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_3942, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_3943, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3944, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3945, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3946, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3947, "nnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3948, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3949, "nnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3950, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3951, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3952, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3953, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3954, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3955, "bn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3956, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3957, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3958, "bn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3959, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3960, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawTextCentered", ::D2Client::UI::ui::d2lua_ov_3961, "vnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004b3330", ::D2Client::UI::ui::d2lua_ov_3962, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3963, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3964, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3965, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3966, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3967, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3968, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004bf9c0", ::D2Client::UI::ui::d2lua_ov_3969, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_6caa10", ::D2Client::UI::ui::d2lua_ov_3970, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_gU16ImmunityStringBuffer1", ::D2Client::UI::ui::d2lua_ov_3971, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_gU16ImmunityStringBuffer2", ::D2Client::UI::ui::d2lua_ov_3972, "v");
@@ -399,195 +377,184 @@ D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_WindowSizeY", ::D2Client::UI::ui::d2lu
 D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_gnUICtrlConfigScrollPosition", ::D2Client::UI::ui::d2lua_ov_3976, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3781, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0040f590", ::D2Client::UI::ui::d2lua_ov_3781, 4, "pp", "void|void"),
-    D2LUA_OV(3782, "D2Client.UI.ui.MoveArgumentToEAX_Unref_004168a0", ::D2Client::UI::ui::d2lua_ov_3782, 4, "pp", "void|void"),
-    D2LUA_OV(3783, "D2Client.UI.ui.MoveArgumentToEAX_Unref_004169e0", ::D2Client::UI::ui::d2lua_ov_3783, 4, "pp", "void|void"),
-    D2LUA_OV(3784, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a40", ::D2Client::UI::ui::d2lua_ov_3784, 4, "pp", "void|void"),
-    D2LUA_OV(3785, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a50", ::D2Client::UI::ui::d2lua_ov_3785, 4, "pp", "void|void"),
-    D2LUA_OV(3786, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a60", ::D2Client::UI::ui::d2lua_ov_3786, 4, "pp", "void|void"),
-    D2LUA_OV(3787, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a70", ::D2Client::UI::ui::d2lua_ov_3787, 4, "pp", "void|void"),
-    D2LUA_OV(3788, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a80", ::D2Client::UI::ui::d2lua_ov_3788, 4, "pp", "void|void"),
-    D2LUA_OV(3789, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0041c420", ::D2Client::UI::ui::d2lua_ov_3789, 4, "pp", "void|void"),
-    D2LUA_OV(3790, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0041e9c0", ::D2Client::UI::ui::d2lua_ov_3790, 4, "pp", "void|void"),
-    D2LUA_OV(3791, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420420", ::D2Client::UI::ui::d2lua_ov_3791, 4, "pp", "void|void"),
-    D2LUA_OV(3792, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420480", ::D2Client::UI::ui::d2lua_ov_3792, 4, "pp", "void|void"),
-    D2LUA_OV(3793, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e40", ::D2Client::UI::ui::d2lua_ov_3793, 4, "pp", "void|void"),
-    D2LUA_OV(3794, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e50", ::D2Client::UI::ui::d2lua_ov_3794, 4, "pp", "void|void"),
-    D2LUA_OV(3795, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00421100", ::D2Client::UI::ui::d2lua_ov_3795, 4, "pp", "void|void"),
-    D2LUA_OV(3796, "D2Client.UI.ui.MoveArgumentToEAX_Unref_004269b0", ::D2Client::UI::ui::d2lua_ov_3796, 4, "pp", "void|void"),
-    D2LUA_OV(3797, "D2Client.UI.ui.UI_GoldInputCallback_ReturnZero_Unref_00437d10", ::D2Client::UI::ui::d2lua_ov_3797, 4, "n", ""),
-    D2LUA_OV(3798, "D2Client.UI.ui.INPUT_ClearChatMessages", ::D2Client::UI::ui::d2lua_ov_3798, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3799, "D2Client.UI.ui.ARCHIVE_LoadOverlayImageUsedInGame", ::D2Client::UI::ui::d2lua_ov_3799, 4, "pp", "DC6|char"),
-    D2LUA_OV(3800, "D2Client.UI.ui.InitializeGlobalsWithColors", ::D2Client::UI::ui::d2lua_ov_3800, 4, "v", ""),
-    D2LUA_OV(3801, "D2Client.UI.ui.MoveArgumentToEAX", ::D2Client::UI::ui::d2lua_ov_3801, 4, "pp", "void|void"),
-    D2LUA_OV(3802, "D2Client.UI.ui.UI_TranslateWideCharacterLookup", ::D2Client::UI::ui::d2lua_ov_3802, 4, "vp", "uint16_t"),
-    D2LUA_OV(3803, "D2Client.UI.ui.AppendAsWideChar", ::D2Client::UI::ui::d2lua_ov_3803, 4, "ppn", "uint16_t|uint16_t"),
-    D2LUA_OV(3804, "D2Client.UI.ui.UI_AppendColorCodeToString_00452270", ::D2Client::UI::ui::d2lua_ov_3804, 4, "ppn", "uint16_t|uint16_t"),
-    D2LUA_OV(3805, "D2Client.UI.ui.UI_RemoveColorCodesFromString", ::D2Client::UI::ui::d2lua_ov_3805, 4, "pp", "uint16_t|uint16_t"),
-    D2LUA_OV(3806, "D2Client.UI.ui.UI_WrapStringWithColorCodes", ::D2Client::UI::ui::d2lua_ov_3806, 4, "ppnn", "uint16_t|uint16_t"),
-    D2LUA_OV(3807, "D2Client.UI.ui.UI_StoreGlobalTooltipText", ::D2Client::UI::ui::d2lua_ov_3807, 4, "vpnnn", "uint16_t"),
-    D2LUA_OV(3808, "D2Client.UI.ui.UI_SetTooltipAttributesWithCustomField", ::D2Client::UI::ui::d2lua_ov_3808, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(3809, "D2Client.UI.ui.UI_StoreGlobalUIText", ::D2Client::UI::ui::d2lua_ov_3809, 4, "vpn", "uint16_t"),
-    D2LUA_OV(3810, "D2Client.UI.ui.UI_StoreGlobalUIText_Unref_00452550", ::D2Client::UI::ui::d2lua_ov_3810, 4, "vpn", "uint16_t"),
-    D2LUA_OV(3811, "D2Client.UI.ui.UI_GetUniqueMonsterName", ::D2Client::UI::ui::d2lua_ov_3811, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3812, "D2Client.UI.ui.UI_GetMonsterHpBarValue", ::D2Client::UI::ui::d2lua_ov_3812, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3813, "D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_3813, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3814, "D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3814, 4, "vwpn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3815, "D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3815, 4, "vwpnpp", "D2UnitStrc|uint16_t|int|BOOL"),
-    D2LUA_OV(3816, "D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3816, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(3817, "D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3817, 4, "npppw", "uint16_t|int|int32_t|D2UnitStrc"),
-    D2LUA_OV(3818, "D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3818, 4, "v", ""),
-    D2LUA_OV(3819, "D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_3819, 4, "vp", "RECT"),
-    D2LUA_OV(3820, "D2Client.UI.ui.UI_DrawStoredTooltip", ::D2Client::UI::ui::d2lua_ov_3820, 4, "v", ""),
-    D2LUA_OV(3821, "D2Client.UI.ui.DRAW_UI_DeathMessage", ::D2Client::UI::ui::d2lua_ov_3821, 4, "v", ""),
-    D2LUA_OV(3822, "D2Client.UI.ui.UI_DrawPlayerNameOverhead", ::D2Client::UI::ui::d2lua_ov_3822, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3823, "D2Client.UI.ui.UI_DrawPlayerStateOverlays", ::D2Client::UI::ui::d2lua_ov_3823, 4, "v", ""),
-    D2LUA_OV(3824, "D2Client.UI.ui.Unreferenced_004535d0", ::D2Client::UI::ui::d2lua_ov_3824, 4, "v", ""),
-    D2LUA_OV(3825, "D2Client.UI.ui.UI_SetButtonKeyBinding", ::D2Client::UI::ui::d2lua_ov_3825, 4, "vpnnnn", "D2UIKeyBindingSetStrc"),
-    D2LUA_OV(3826, "D2Client.UI.ui.UI_SetMultipleButtonKeyBindings", ::D2Client::UI::ui::d2lua_ov_3826, 4, "vp", "D2UIKeyBindingSetStrc"),
-    D2LUA_OV(3827, "D2Client.UI.ui.GetUIFlag", ::D2Client::UI::ui::d2lua_ov_3827, 4, "nn", ""),
-    D2LUA_OV(3828, "D2Client.UI.ui.Unreferenced_00453900", ::D2Client::UI::ui::d2lua_ov_3828, 4, "n", ""),
-    D2LUA_OV(3829, "D2Client.UI.ui.UI_HandleKeyInputAndDismiss", ::D2Client::UI::ui::d2lua_ov_3829, 4, "nnn", ""),
-    D2LUA_OV(3830, "D2Client.UI.ui.UI_GetFlag", ::D2Client::UI::ui::d2lua_ov_3830, 4, "nn", ""),
-    D2LUA_OV(3831, "D2Client.UI.ui.UI_GetCursorIconIndex", ::D2Client::UI::ui::d2lua_ov_3831, 4, "p", "DC6"),
-    D2LUA_OV(3832, "D2Client.UI.ui.UI_GetCursorIconDC6", ::D2Client::UI::ui::d2lua_ov_3832, 4, "p", "DC6"),
-    D2LUA_OV(3833, "D2Client.UI.ui.UI_ClearCursorAnimationState", ::D2Client::UI::ui::d2lua_ov_3833, 4, "v", ""),
-    D2LUA_OV(3834, "D2Client.UI.ui.UI_SetCursorAnimationFlag", ::D2Client::UI::ui::d2lua_ov_3834, 4, "v", ""),
-    D2LUA_OV(3835, "D2Client.UI.ui.UI_UpdateCursorAnimationTimer", ::D2Client::UI::ui::d2lua_ov_3835, 4, "v", ""),
-    D2LUA_OV(3836, "D2Client.UI.ui.UI_SendMouseMoveMessage", ::D2Client::UI::ui::d2lua_ov_3836, 4, "v", ""),
-    D2LUA_OV(3837, "D2Client.UI.ui.UI_DrawArenaKillCount", ::D2Client::UI::ui::d2lua_ov_3837, 4, "v", ""),
-    D2LUA_OV(3838, "D2Client.UI.ui.UI_DrawPartyRoster", ::D2Client::UI::ui::d2lua_ov_3838, 4, "v", ""),
-    D2LUA_OV(3839, "D2Client.UI.ui.UI_LoadAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3839, 4, "v", ""),
-    D2LUA_OV(3840, "D2Client.UI.ui.UI_FreeAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3840, 4, "v", ""),
-    D2LUA_OV(3841, "D2Client.UI.ui.CLIENT_GetLevelNameByLevelId", ::D2Client::UI::ui::d2lua_ov_3841, 4, "pn", "uint16_t"),
-    D2LUA_OV(3842, "D2Client.UI.ui.UI_DropCursorItemOnGround", ::D2Client::UI::ui::d2lua_ov_3842, 4, "v", ""),
-    D2LUA_OV(3843, "D2Client.UI.ui.UI_CloseCurrentDialog", ::D2Client::UI::ui::d2lua_ov_3843, 4, "v", ""),
-    D2LUA_OV(3844, "D2Client.UI.ui.UI_DialogCloseCallback", ::D2Client::UI::ui::d2lua_ov_3844, 4, "n", ""),
-    D2LUA_OV(3845, "D2Client.UI.ui.UI_GoldInputCallback_ReturnZero", ::D2Client::UI::ui::d2lua_ov_3845, 4, "n", ""),
-    D2LUA_OV(3846, "D2Client.UI.ui.UI_GoldDialogScrollCallback", ::D2Client::UI::ui::d2lua_ov_3846, 4, "n", ""),
-    D2LUA_OV(3847, "D2Client.UI.ui.UI_GoldDialogConfirmCallback", ::D2Client::UI::ui::d2lua_ov_3847, 4, "n", ""),
-    D2LUA_OV(3848, "D2Client.UI.ui.UI_ButtonCallback_CloseDialog", ::D2Client::UI::ui::d2lua_ov_3848, 4, "n", ""),
-    D2LUA_OV(3849, "D2Client.UI.ui.UI_ShowGoldTransactionDialog", ::D2Client::UI::ui::d2lua_ov_3849, 4, "vn", ""),
-    D2LUA_OV(3850, "D2Client.UI.ui.Unreferenced_00454570", ::D2Client::UI::ui::d2lua_ov_3850, 4, "n", ""),
-    D2LUA_OV(3851, "D2Client.UI.ui.UI_DrawDialogBackground", ::D2Client::UI::ui::d2lua_ov_3851, 4, "v", ""),
-    D2LUA_OV(3852, "D2Client.UI.ui.UI_RegisterAutoMapEventHandlers", ::D2Client::UI::ui::d2lua_ov_3852, 4, "vn", ""),
-    D2LUA_OV(3853, "D2Client.UI.ui.GetBuySellBtnDC6", ::D2Client::UI::ui::d2lua_ov_3853, 4, "p", "DC6"),
-    D2LUA_OV(3854, "D2Client.UI.ui.UI_LoadFileToMemory", ::D2Client::UI::ui::d2lua_ov_3854, 4, "ppp", "void|LPCSTR|DWORD"),
-    D2LUA_OV(3855, "D2Client.UI.ui.PALETTE_LoadLoadingScreenPalette", ::D2Client::UI::ui::d2lua_ov_3855, 4, "v", ""),
-    D2LUA_OV(3856, "D2Client.UI.ui.SetActNo", ::D2Client::UI::ui::d2lua_ov_3856, 4, "vn", ""),
-    D2LUA_OV(3857, "D2Client.UI.ui.DRAW_GetLoadedActNo", ::D2Client::UI::ui::d2lua_ov_3857, 4, "n", ""),
-    D2LUA_OV(3858, "D2Client.UI.ui.CleanupAfterLoadingAct", ::D2Client::UI::ui::d2lua_ov_3858, 4, "v", ""),
-    D2LUA_OV(3859, "D2Client.UI.ui.DRAW_GetLastPanelId", ::D2Client::UI::ui::d2lua_ov_3859, 4, "n", ""),
-    D2LUA_OV(3860, "D2Client.UI.ui.DRAW_CheckTickRateLimiter", ::D2Client::UI::ui::d2lua_ov_3860, 4, "n", ""),
-    D2LUA_OV(3861, "D2Client.UI.ui.DRAW_GetVisibleViewportBounds", ::D2Client::UI::ui::d2lua_ov_3861, 4, "np", "int"),
-    D2LUA_OV(3862, "D2Client.UI.ui.DRAW_GetBottomPanelY", ::D2Client::UI::ui::d2lua_ov_3862, 4, "n", ""),
-    D2LUA_OV(3863, "D2Client.UI.ui.DRAW_RegisterDrawHandlers", ::D2Client::UI::ui::d2lua_ov_3863, 4, "v", ""),
-    D2LUA_OV(3864, "D2Client.UI.ui.DRAW_RefreshNpcDialog", ::D2Client::UI::ui::d2lua_ov_3864, 4, "vn", ""),
-    D2LUA_OV(3865, "D2Client.UI.ui.DRAW_IsDialogActive", ::D2Client::UI::ui::d2lua_ov_3865, 4, "n", ""),
-    D2LUA_OV(3866, "D2Client.UI.ui.Unreferenced_004549d0", ::D2Client::UI::ui::d2lua_ov_3866, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(3867, "D2Client.UI.ui.DRAW_CenteredText", ::D2Client::UI::ui::d2lua_ov_3867, 4, "vnnnp", "uint16_t"),
-    D2LUA_OV(3868, "D2Client.UI.ui.DRAW_MonsterUnderCursorImmunites", ::D2Client::UI::ui::d2lua_ov_3868, 4, "v", ""),
-    D2LUA_OV(3869, "D2Client.UI.ui.DRAW_MonsterHealthBar", ::D2Client::UI::ui::d2lua_ov_3869, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3870, "D2Client.UI.ui.DRAW_UnitUnderMouse", ::D2Client::UI::ui::d2lua_ov_3870, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3871, "D2Client.UI.ui.DRAW_UnitUModsUnderCursor", ::D2Client::UI::ui::d2lua_ov_3871, 4, "v", ""),
-    D2LUA_OV(3872, "D2Client.UI.ui.DRAW_Overlay_EnteringAreaX", ::D2Client::UI::ui::d2lua_ov_3872, 4, "v", ""),
-    D2LUA_OV(3873, "D2Client.UI.ui.SetUiFlagInit", ::D2Client::UI::ui::d2lua_ov_3873, 4, "vn", ""),
-    D2LUA_OV(3874, "D2Client.UI.ui.UI_UnregisterHandlersForPanel", ::D2Client::UI::ui::d2lua_ov_3874, 4, "vn", ""),
-    D2LUA_OV(3875, "D2Client.UI.ui.SetUIFlag", ::D2Client::UI::ui::d2lua_ov_3875, 4, "nnnn", ""),
-    D2LUA_OV(3876, "D2Client.UI.ui.UI_CloseActivePanels", ::D2Client::UI::ui::d2lua_ov_3876, 4, "nnn", ""),
-    D2LUA_OV(3877, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0045ba90", ::D2Client::UI::ui::d2lua_ov_3877, 4, "pp", "void|void"),
-    D2LUA_OV(3878, "D2Client.UI.ui.DRAW_IsCharScreenOkPressed", ::D2Client::UI::ui::d2lua_ov_3878, 4, "n", ""),
-    D2LUA_OV(3879, "D2Client.UI.ui.UI_ShowPopupDialog", ::D2Client::UI::ui::d2lua_ov_3879, 4, "n", ""),
-    D2LUA_OV(3880, "D2Client.UI.ui.nullSub_CharonGameDraw_Unref_00463d70", ::D2Client::UI::ui::d2lua_ov_3880, 4, "v", ""),
-    D2LUA_OV(3881, "D2Client.UI.ui.nullSub_CharonGameDraw", ::D2Client::UI::ui::d2lua_ov_3881, 4, "vnn", ""),
-    D2LUA_OV(3882, "D2Client.UI.ui.UI_ToggleHelpScreen", ::D2Client::UI::ui::d2lua_ov_3882, 4, "v", ""),
-    D2LUA_OV(3883, "D2Client.UI.ui.UI_ToggleBeltRows", ::D2Client::UI::ui::d2lua_ov_3883, 4, "v", ""),
-    D2LUA_OV(3884, "D2Client.UI.ui.UI_ReadLineFromShortArray", ::D2Client::UI::ui::d2lua_ov_3884, 4, "vpnp", "short|short"),
-    D2LUA_OV(3885, "D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_3885, 4, "v", ""),
-    D2LUA_OV(3886, "D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_3886, 4, "n", ""),
-    D2LUA_OV(3887, "D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_3887, 4, "vn", ""),
-    D2LUA_OV(3888, "D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_3888, 4, "vn", ""),
-    D2LUA_OV(3889, "D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_3889, 4, "nn", ""),
-    D2LUA_OV(3890, "D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_3890, 4, "nn", ""),
-    D2LUA_OV(3891, "D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_3891, 4, "nnn", ""),
-    D2LUA_OV(3892, "D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_3892, 4, "nnn", ""),
-    D2LUA_OV(3893, "D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_3893, 4, "nnn", ""),
-    D2LUA_OV(3894, "D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_3894, 4, "nnn", ""),
-    D2LUA_OV(3895, "D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_3895, 4, "nnn", ""),
-    D2LUA_OV(3896, "D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_3896, 4, "nnn", ""),
-    D2LUA_OV(3897, "D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_3897, 4, "nnn", ""),
-    D2LUA_OV(3898, "D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_3898, 4, "nnn", ""),
-    D2LUA_OV(3899, "D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_3899, 4, "nnn", ""),
-    D2LUA_OV(3900, "D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_3900, 4, "nnn", ""),
-    D2LUA_OV(3901, "D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_3901, 4, "nn", ""),
-    D2LUA_OV(3902, "D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_3902, 4, "vnn", ""),
-    D2LUA_OV(3903, "D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_3903, 4, "nnn", ""),
-    D2LUA_OV(3904, "D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_3904, 4, "v", ""),
-    D2LUA_OV(3905, "D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_3905, 4, "v", ""),
-    D2LUA_OV(3906, "D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_3906, 4, "v", ""),
-    D2LUA_OV(3907, "D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_3907, 4, "v", ""),
-    D2LUA_OV(3908, "D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_3908, 4, "v", ""),
-    D2LUA_OV(3909, "D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_3909, 4, "v", ""),
-    D2LUA_OV(3910, "D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_3910, 4, "vn", ""),
-    D2LUA_OV(3911, "D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_3911, 4, "v", ""),
-    D2LUA_OV(3912, "D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_3912, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3913, "D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_3913, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3914, "D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_3914, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3915, "D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_3915, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3916, "D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_3916, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3917, "D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_3917, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3918, "D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_3918, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3919, "D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_3919, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3920, "D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_3920, 4, "v", ""),
-    D2LUA_OV(3921, "D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_3921, 4, "vn", ""),
-    D2LUA_OV(3922, "D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_3922, 4, "v", ""),
-    D2LUA_OV(3923, "D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_3923, 4, "vnn", ""),
-    D2LUA_OV(3924, "D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_3924, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3925, "D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_3925, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3926, "D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_3926, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3927, "D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_3927, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3928, "D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_3928, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3929, "D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_3929, 4, "vn", ""),
-    D2LUA_OV(3930, "D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_3930, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3931, "D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_3931, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3932, "D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_3932, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3933, "D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3933, 4, "v", ""),
-    D2LUA_OV(3934, "D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3934, 4, "v", ""),
-    D2LUA_OV(3935, "D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3935, 4, "v", ""),
-    D2LUA_OV(3936, "D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3936, 4, "nnnn", ""),
-    D2LUA_OV(3937, "D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3937, 4, "n", ""),
-    D2LUA_OV(3938, "D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3938, 4, "nnnn", ""),
-    D2LUA_OV(3939, "D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3939, 4, "n", ""),
-    D2LUA_OV(3940, "D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3940, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3941, "D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3941, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3942, "D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3942, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3943, "D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3943, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3944, "D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3944, 4, "bn", ""),
-    D2LUA_OV(3945, "D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3945, 4, "v", ""),
-    D2LUA_OV(3946, "D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3946, 4, "v", ""),
-    D2LUA_OV(3947, "D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3947, 4, "bn", ""),
-    D2LUA_OV(3948, "D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3948, 4, "v", ""),
-    D2LUA_OV(3949, "D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3949, 4, "v", ""),
-    D2LUA_OV(3950, "D2Client.UI.ui.UI_DrawTextCentered", ::D2Client::UI::ui::d2lua_ov_3950, 4, "vnnnpn", "uint16_t"),
-    D2LUA_OV(3951, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004b3330", ::D2Client::UI::ui::d2lua_ov_3951, 4, "v", ""),
-    D2LUA_OV(3952, "D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3952, 4, "v", ""),
-    D2LUA_OV(3953, "D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3953, 4, "v", ""),
-    D2LUA_OV(3954, "D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3954, 4, "v", ""),
-    D2LUA_OV(3955, "D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3955, 4, "vn", ""),
-    D2LUA_OV(3956, "D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3956, 4, "n", ""),
-    D2LUA_OV(3957, "D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3957, 4, "n", ""),
-    D2LUA_OV(3958, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004bf9c0", ::D2Client::UI::ui::d2lua_ov_3958, 4, "v", ""),
-    D2LUA_OV(3959, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004c0080", ::D2Client::UI::ui::d2lua_ov_3959, 4, "v", ""),
-    D2LUA_OV(3960, "D2Client.UI.ui.UI_FreeHoradricCubeAssets", ::D2Client::UI::ui::d2lua_ov_3960, 4, "v", ""),
-    D2LUA_OV(3961, "D2Client.UI.ui.PACKET_SendUnitInteraction0x44", ::D2Client::UI::ui::d2lua_ov_3961, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3962, "D2Client.UI.ui.DRAW_UI_CASH", ::D2Client::UI::ui::d2lua_ov_3962, 4, "v", ""),
-    D2LUA_OV(3963, "D2Client.UI.ui.NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3963, 4, "n", ""),
-    D2LUA_OV(3964, "D2Client.UI.ui.UI_ShowHoradricCubeTransmuteDialog", ::D2Client::UI::ui::d2lua_ov_3964, 4, "v", ""),
-    D2LUA_OV(3965, "D2Client.UI.ui.thunk_NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3965, 4, "n", ""),
-    D2LUA_OV(3966, "D2Client.UI.ui.NPCSHOP_GetActiveTabIndex", ::D2Client::UI::ui::d2lua_ov_3966, 4, "nnn", ""),
-    D2LUA_OV(3967, "D2Client.UI.ui.INPUT_GambleRepairClick", ::D2Client::UI::ui::d2lua_ov_3967, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3968, "D2Client.UI.ui.UI_HandleHoradricCubePacket", ::D2Client::UI::ui::d2lua_ov_3968, 4, "vp", "uint8_t"),
-    D2LUA_OV(3969, "D2Client.UI.ui.UI_OpenHoradricCubeWithNpcInteraction", ::D2Client::UI::ui::d2lua_ov_3969, 4, "vn", ""),
+    D2LUA_OV(3792, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0040f590", ::D2Client::UI::ui::d2lua_ov_3792, 4, "pp", "void|void"),
+    D2LUA_OV(3793, "D2Client.UI.ui.MoveArgumentToEAX_Unref_004168a0", ::D2Client::UI::ui::d2lua_ov_3793, 4, "pp", "void|void"),
+    D2LUA_OV(3794, "D2Client.UI.ui.MoveArgumentToEAX_Unref_004169e0", ::D2Client::UI::ui::d2lua_ov_3794, 4, "pp", "void|void"),
+    D2LUA_OV(3795, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a40", ::D2Client::UI::ui::d2lua_ov_3795, 4, "pp", "void|void"),
+    D2LUA_OV(3796, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a50", ::D2Client::UI::ui::d2lua_ov_3796, 4, "pp", "void|void"),
+    D2LUA_OV(3797, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a60", ::D2Client::UI::ui::d2lua_ov_3797, 4, "pp", "void|void"),
+    D2LUA_OV(3798, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a70", ::D2Client::UI::ui::d2lua_ov_3798, 4, "pp", "void|void"),
+    D2LUA_OV(3799, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00416a80", ::D2Client::UI::ui::d2lua_ov_3799, 4, "pp", "void|void"),
+    D2LUA_OV(3800, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0041c420", ::D2Client::UI::ui::d2lua_ov_3800, 4, "pp", "void|void"),
+    D2LUA_OV(3801, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0041e9c0", ::D2Client::UI::ui::d2lua_ov_3801, 4, "pp", "void|void"),
+    D2LUA_OV(3802, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420420", ::D2Client::UI::ui::d2lua_ov_3802, 4, "pp", "void|void"),
+    D2LUA_OV(3803, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420480", ::D2Client::UI::ui::d2lua_ov_3803, 4, "pp", "void|void"),
+    D2LUA_OV(3804, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e40", ::D2Client::UI::ui::d2lua_ov_3804, 4, "pp", "void|void"),
+    D2LUA_OV(3805, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00420e50", ::D2Client::UI::ui::d2lua_ov_3805, 4, "pp", "void|void"),
+    D2LUA_OV(3806, "D2Client.UI.ui.MoveArgumentToEAX_Unref_00421100", ::D2Client::UI::ui::d2lua_ov_3806, 4, "pp", "void|void"),
+    D2LUA_OV(3807, "D2Client.UI.ui.MoveArgumentToEAX_Unref_004269b0", ::D2Client::UI::ui::d2lua_ov_3807, 4, "pp", "void|void"),
+    D2LUA_OV(3808, "D2Client.UI.ui.UI_GoldInputCallback_ReturnZero_Unref_00437d10", ::D2Client::UI::ui::d2lua_ov_3808, 4, "n", ""),
+    D2LUA_OV(3809, "D2Client.UI.ui.INPUT_ClearChatMessages", ::D2Client::UI::ui::d2lua_ov_3809, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3810, "D2Client.UI.ui.ARCHIVE_LoadOverlayImageUsedInGame", ::D2Client::UI::ui::d2lua_ov_3810, 4, "pp", "DC6|char"),
+    D2LUA_OV(3811, "D2Client.UI.ui.InitializeGlobalsWithColors", ::D2Client::UI::ui::d2lua_ov_3811, 4, "v", ""),
+    D2LUA_OV(3812, "D2Client.UI.ui.MoveArgumentToEAX", ::D2Client::UI::ui::d2lua_ov_3812, 4, "pp", "void|void"),
+    D2LUA_OV(3813, "D2Client.UI.ui.UI_TranslateWideCharacterLookup", ::D2Client::UI::ui::d2lua_ov_3813, 4, "vp", "uint16_t"),
+    D2LUA_OV(3814, "D2Client.UI.ui.AppendAsWideChar", ::D2Client::UI::ui::d2lua_ov_3814, 4, "ppn", "uint16_t|uint16_t"),
+    D2LUA_OV(3815, "D2Client.UI.ui.UI_AppendColorCodeToString_00452270", ::D2Client::UI::ui::d2lua_ov_3815, 4, "ppn", "uint16_t|uint16_t"),
+    D2LUA_OV(3816, "D2Client.UI.ui.UI_RemoveColorCodesFromString", ::D2Client::UI::ui::d2lua_ov_3816, 4, "pp", "uint16_t|uint16_t"),
+    D2LUA_OV(3817, "D2Client.UI.ui.UI_WrapStringWithColorCodes", ::D2Client::UI::ui::d2lua_ov_3817, 4, "ppnn", "uint16_t|uint16_t"),
+    D2LUA_OV(3818, "D2Client.UI.ui.UI_StoreGlobalTooltipText", ::D2Client::UI::ui::d2lua_ov_3818, 4, "vpnnn", "uint16_t"),
+    D2LUA_OV(3819, "D2Client.UI.ui.UI_SetTooltipAttributesWithCustomField", ::D2Client::UI::ui::d2lua_ov_3819, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(3820, "D2Client.UI.ui.UI_StoreGlobalUIText", ::D2Client::UI::ui::d2lua_ov_3820, 4, "vpn", "uint16_t"),
+    D2LUA_OV(3821, "D2Client.UI.ui.UI_StoreGlobalUIText_Unref_00452550", ::D2Client::UI::ui::d2lua_ov_3821, 4, "vpn", "uint16_t"),
+    D2LUA_OV(3822, "D2Client.UI.ui.UI_GetUniqueMonsterName", ::D2Client::UI::ui::d2lua_ov_3822, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3823, "D2Client.UI.ui.UI_GetMonsterHpBarValue", ::D2Client::UI::ui::d2lua_ov_3823, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3824, "D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_3824, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3825, "D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3825, 4, "vwpn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3826, "D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3826, 4, "vwpnpp", "D2UnitStrc|uint16_t|int|BOOL"),
+    D2LUA_OV(3827, "D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3827, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(3828, "D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3828, 4, "npppw", "uint16_t|int|int32_t|D2UnitStrc"),
+    D2LUA_OV(3829, "D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3829, 4, "v", ""),
+    D2LUA_OV(3830, "D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_3830, 4, "vp", "RECT"),
+    D2LUA_OV(3831, "D2Client.UI.ui.UI_DrawStoredTooltip", ::D2Client::UI::ui::d2lua_ov_3831, 4, "v", ""),
+    D2LUA_OV(3832, "D2Client.UI.ui.DRAW_UI_DeathMessage", ::D2Client::UI::ui::d2lua_ov_3832, 4, "v", ""),
+    D2LUA_OV(3833, "D2Client.UI.ui.UI_DrawPlayerNameOverhead", ::D2Client::UI::ui::d2lua_ov_3833, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3834, "D2Client.UI.ui.UI_DrawPlayerStateOverlays", ::D2Client::UI::ui::d2lua_ov_3834, 4, "v", ""),
+    D2LUA_OV(3835, "D2Client.UI.ui.Unreferenced_004535d0", ::D2Client::UI::ui::d2lua_ov_3835, 4, "v", ""),
+    D2LUA_OV(3836, "D2Client.UI.ui.UI_SetButtonKeyBinding", ::D2Client::UI::ui::d2lua_ov_3836, 4, "vpnnnn", "D2UIKeyBindingSetStrc"),
+    D2LUA_OV(3837, "D2Client.UI.ui.UI_SetMultipleButtonKeyBindings", ::D2Client::UI::ui::d2lua_ov_3837, 4, "vp", "D2UIKeyBindingSetStrc"),
+    D2LUA_OV(3838, "D2Client.UI.ui.GetUIFlag", ::D2Client::UI::ui::d2lua_ov_3838, 4, "nn", ""),
+    D2LUA_OV(3839, "D2Client.UI.ui.Unreferenced_00453900", ::D2Client::UI::ui::d2lua_ov_3839, 4, "n", ""),
+    D2LUA_OV(3840, "D2Client.UI.ui.UI_HandleKeyInputAndDismiss", ::D2Client::UI::ui::d2lua_ov_3840, 4, "nnn", ""),
+    D2LUA_OV(3841, "D2Client.UI.ui.UI_GetFlag", ::D2Client::UI::ui::d2lua_ov_3841, 4, "nn", ""),
+    D2LUA_OV(3842, "D2Client.UI.ui.UI_GetCursorIconIndex", ::D2Client::UI::ui::d2lua_ov_3842, 4, "p", "DC6"),
+    D2LUA_OV(3843, "D2Client.UI.ui.UI_GetCursorIconDC6", ::D2Client::UI::ui::d2lua_ov_3843, 4, "p", "DC6"),
+    D2LUA_OV(3844, "D2Client.UI.ui.UI_ClearCursorAnimationState", ::D2Client::UI::ui::d2lua_ov_3844, 4, "v", ""),
+    D2LUA_OV(3845, "D2Client.UI.ui.UI_SetCursorAnimationFlag", ::D2Client::UI::ui::d2lua_ov_3845, 4, "v", ""),
+    D2LUA_OV(3846, "D2Client.UI.ui.UI_UpdateCursorAnimationTimer", ::D2Client::UI::ui::d2lua_ov_3846, 4, "v", ""),
+    D2LUA_OV(3847, "D2Client.UI.ui.UI_SendMouseMoveMessage", ::D2Client::UI::ui::d2lua_ov_3847, 4, "v", ""),
+    D2LUA_OV(3848, "D2Client.UI.ui.UI_DrawArenaKillCount", ::D2Client::UI::ui::d2lua_ov_3848, 4, "v", ""),
+    D2LUA_OV(3849, "D2Client.UI.ui.UI_DrawPartyRoster", ::D2Client::UI::ui::d2lua_ov_3849, 4, "v", ""),
+    D2LUA_OV(3850, "D2Client.UI.ui.UI_LoadAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3850, 4, "v", ""),
+    D2LUA_OV(3851, "D2Client.UI.ui.UI_FreeAllPanelAssets", ::D2Client::UI::ui::d2lua_ov_3851, 4, "v", ""),
+    D2LUA_OV(3852, "D2Client.UI.ui.CLIENT_GetLevelNameByLevelId", ::D2Client::UI::ui::d2lua_ov_3852, 4, "pn", "uint16_t"),
+    D2LUA_OV(3853, "D2Client.UI.ui.UI_DropCursorItemOnGround", ::D2Client::UI::ui::d2lua_ov_3853, 4, "v", ""),
+    D2LUA_OV(3854, "D2Client.UI.ui.UI_CloseCurrentDialog", ::D2Client::UI::ui::d2lua_ov_3854, 4, "v", ""),
+    D2LUA_OV(3855, "D2Client.UI.ui.UI_DialogCloseCallback", ::D2Client::UI::ui::d2lua_ov_3855, 4, "n", ""),
+    D2LUA_OV(3856, "D2Client.UI.ui.UI_GoldInputCallback_ReturnZero", ::D2Client::UI::ui::d2lua_ov_3856, 4, "n", ""),
+    D2LUA_OV(3857, "D2Client.UI.ui.UI_GoldDialogScrollCallback", ::D2Client::UI::ui::d2lua_ov_3857, 4, "n", ""),
+    D2LUA_OV(3858, "D2Client.UI.ui.UI_GoldDialogConfirmCallback", ::D2Client::UI::ui::d2lua_ov_3858, 4, "n", ""),
+    D2LUA_OV(3859, "D2Client.UI.ui.UI_ButtonCallback_CloseDialog", ::D2Client::UI::ui::d2lua_ov_3859, 4, "n", ""),
+    D2LUA_OV(3860, "D2Client.UI.ui.UI_ShowGoldTransactionDialog", ::D2Client::UI::ui::d2lua_ov_3860, 4, "vn", ""),
+    D2LUA_OV(3861, "D2Client.UI.ui.Unreferenced_00454570", ::D2Client::UI::ui::d2lua_ov_3861, 4, "n", ""),
+    D2LUA_OV(3862, "D2Client.UI.ui.UI_DrawDialogBackground", ::D2Client::UI::ui::d2lua_ov_3862, 4, "v", ""),
+    D2LUA_OV(3863, "D2Client.UI.ui.UI_RegisterAutoMapEventHandlers", ::D2Client::UI::ui::d2lua_ov_3863, 4, "vn", ""),
+    D2LUA_OV(3864, "D2Client.UI.ui.GetBuySellBtnDC6", ::D2Client::UI::ui::d2lua_ov_3864, 4, "p", "DC6"),
+    D2LUA_OV(3865, "D2Client.UI.ui.UI_LoadFileToMemory", ::D2Client::UI::ui::d2lua_ov_3865, 4, "ppp", "void|LPCSTR|DWORD"),
+    D2LUA_OV(3866, "D2Client.UI.ui.PALETTE_LoadLoadingScreenPalette", ::D2Client::UI::ui::d2lua_ov_3866, 4, "v", ""),
+    D2LUA_OV(3867, "D2Client.UI.ui.SetActNo", ::D2Client::UI::ui::d2lua_ov_3867, 4, "vn", ""),
+    D2LUA_OV(3868, "D2Client.UI.ui.DRAW_GetLoadedActNo", ::D2Client::UI::ui::d2lua_ov_3868, 4, "n", ""),
+    D2LUA_OV(3869, "D2Client.UI.ui.CleanupAfterLoadingAct", ::D2Client::UI::ui::d2lua_ov_3869, 4, "v", ""),
+    D2LUA_OV(3870, "D2Client.UI.ui.DRAW_GetLastPanelId", ::D2Client::UI::ui::d2lua_ov_3870, 4, "n", ""),
+    D2LUA_OV(3871, "D2Client.UI.ui.DRAW_CheckTickRateLimiter", ::D2Client::UI::ui::d2lua_ov_3871, 4, "n", ""),
+    D2LUA_OV(3872, "D2Client.UI.ui.DRAW_GetVisibleViewportBounds", ::D2Client::UI::ui::d2lua_ov_3872, 4, "np", "int"),
+    D2LUA_OV(3873, "D2Client.UI.ui.DRAW_GetBottomPanelY", ::D2Client::UI::ui::d2lua_ov_3873, 4, "n", ""),
+    D2LUA_OV(3874, "D2Client.UI.ui.DRAW_RegisterDrawHandlers", ::D2Client::UI::ui::d2lua_ov_3874, 4, "v", ""),
+    D2LUA_OV(3875, "D2Client.UI.ui.DRAW_RefreshNpcDialog", ::D2Client::UI::ui::d2lua_ov_3875, 4, "vn", ""),
+    D2LUA_OV(3876, "D2Client.UI.ui.DRAW_IsDialogActive", ::D2Client::UI::ui::d2lua_ov_3876, 4, "n", ""),
+    D2LUA_OV(3877, "D2Client.UI.ui.Unreferenced_004549d0", ::D2Client::UI::ui::d2lua_ov_3877, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(3878, "D2Client.UI.ui.DRAW_CenteredText", ::D2Client::UI::ui::d2lua_ov_3878, 4, "vnnnp", "uint16_t"),
+    D2LUA_OV(3879, "D2Client.UI.ui.DRAW_MonsterUnderCursorImmunites", ::D2Client::UI::ui::d2lua_ov_3879, 4, "v", ""),
+    D2LUA_OV(3880, "D2Client.UI.ui.DRAW_MonsterHealthBar", ::D2Client::UI::ui::d2lua_ov_3880, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3881, "D2Client.UI.ui.DRAW_UnitUnderMouse", ::D2Client::UI::ui::d2lua_ov_3881, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3882, "D2Client.UI.ui.DRAW_UnitUModsUnderCursor", ::D2Client::UI::ui::d2lua_ov_3882, 4, "v", ""),
+    D2LUA_OV(3883, "D2Client.UI.ui.DRAW_Overlay_EnteringAreaX", ::D2Client::UI::ui::d2lua_ov_3883, 4, "v", ""),
+    D2LUA_OV(3884, "D2Client.UI.ui.SetUiFlagInit", ::D2Client::UI::ui::d2lua_ov_3884, 4, "vn", ""),
+    D2LUA_OV(3885, "D2Client.UI.ui.UI_UnregisterHandlersForPanel", ::D2Client::UI::ui::d2lua_ov_3885, 4, "vn", ""),
+    D2LUA_OV(3886, "D2Client.UI.ui.SetUIFlag", ::D2Client::UI::ui::d2lua_ov_3886, 4, "nnnn", ""),
+    D2LUA_OV(3887, "D2Client.UI.ui.UI_CloseActivePanels", ::D2Client::UI::ui::d2lua_ov_3887, 4, "nnn", ""),
+    D2LUA_OV(3888, "D2Client.UI.ui.MoveArgumentToEAX_Unref_0045ba90", ::D2Client::UI::ui::d2lua_ov_3888, 4, "pp", "void|void"),
+    D2LUA_OV(3889, "D2Client.UI.ui.DRAW_IsCharScreenOkPressed", ::D2Client::UI::ui::d2lua_ov_3889, 4, "n", ""),
+    D2LUA_OV(3890, "D2Client.UI.ui.UI_ShowPopupDialog", ::D2Client::UI::ui::d2lua_ov_3890, 4, "n", ""),
+    D2LUA_OV(3891, "D2Client.UI.ui.nullSub_CharonGameDraw_Unref_00463d70", ::D2Client::UI::ui::d2lua_ov_3891, 4, "v", ""),
+    D2LUA_OV(3892, "D2Client.UI.ui.nullSub_CharonGameDraw", ::D2Client::UI::ui::d2lua_ov_3892, 4, "vnn", ""),
+    D2LUA_OV(3893, "D2Client.UI.ui.UI_ToggleHelpScreen", ::D2Client::UI::ui::d2lua_ov_3893, 4, "v", ""),
+    D2LUA_OV(3894, "D2Client.UI.ui.UI_ToggleBeltRows", ::D2Client::UI::ui::d2lua_ov_3894, 4, "v", ""),
+    D2LUA_OV(3895, "D2Client.UI.ui.UI_ReadLineFromShortArray", ::D2Client::UI::ui::d2lua_ov_3895, 4, "vpnp", "short|short"),
+    D2LUA_OV(3896, "D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_3896, 4, "v", ""),
+    D2LUA_OV(3897, "D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_3897, 4, "n", ""),
+    D2LUA_OV(3898, "D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_3898, 4, "vn", ""),
+    D2LUA_OV(3899, "D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_3899, 4, "vn", ""),
+    D2LUA_OV(3900, "D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_3900, 4, "nn", ""),
+    D2LUA_OV(3901, "D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_3901, 4, "nn", ""),
+    D2LUA_OV(3902, "D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_3902, 4, "nnn", ""),
+    D2LUA_OV(3903, "D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_3903, 4, "nnn", ""),
+    D2LUA_OV(3904, "D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_3904, 4, "nnn", ""),
+    D2LUA_OV(3905, "D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_3905, 4, "nnn", ""),
+    D2LUA_OV(3906, "D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_3906, 4, "nnn", ""),
+    D2LUA_OV(3907, "D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_3907, 4, "nnn", ""),
+    D2LUA_OV(3908, "D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_3908, 4, "nnn", ""),
+    D2LUA_OV(3909, "D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_3909, 4, "nnn", ""),
+    D2LUA_OV(3910, "D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_3910, 4, "nnn", ""),
+    D2LUA_OV(3911, "D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_3911, 4, "nnn", ""),
+    D2LUA_OV(3912, "D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_3912, 4, "nn", ""),
+    D2LUA_OV(3913, "D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_3913, 4, "vnn", ""),
+    D2LUA_OV(3914, "D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_3914, 4, "nnn", ""),
+    D2LUA_OV(3915, "D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_3915, 4, "v", ""),
+    D2LUA_OV(3916, "D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_3916, 4, "v", ""),
+    D2LUA_OV(3917, "D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_3917, 4, "v", ""),
+    D2LUA_OV(3918, "D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_3918, 4, "v", ""),
+    D2LUA_OV(3919, "D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_3919, 4, "v", ""),
+    D2LUA_OV(3920, "D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_3920, 4, "v", ""),
+    D2LUA_OV(3921, "D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_3921, 4, "vn", ""),
+    D2LUA_OV(3922, "D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_3922, 4, "v", ""),
+    D2LUA_OV(3923, "D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_3923, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3924, "D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_3924, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3925, "D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_3925, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3926, "D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_3926, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3927, "D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_3927, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3928, "D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_3928, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3929, "D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_3929, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3930, "D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_3930, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3931, "D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_3931, 4, "v", ""),
+    D2LUA_OV(3932, "D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_3932, 4, "vn", ""),
+    D2LUA_OV(3933, "D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_3933, 4, "v", ""),
+    D2LUA_OV(3934, "D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_3934, 4, "vnn", ""),
+    D2LUA_OV(3935, "D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_3935, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3936, "D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_3936, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3937, "D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_3937, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3938, "D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_3938, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3939, "D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_3939, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3940, "D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_3940, 4, "vn", ""),
+    D2LUA_OV(3941, "D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_3941, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3942, "D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_3942, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3943, "D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_3943, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3944, "D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3944, 4, "v", ""),
+    D2LUA_OV(3945, "D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3945, 4, "v", ""),
+    D2LUA_OV(3946, "D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3946, 4, "v", ""),
+    D2LUA_OV(3947, "D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3947, 4, "nnnn", ""),
+    D2LUA_OV(3948, "D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3948, 4, "n", ""),
+    D2LUA_OV(3949, "D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3949, 4, "nnnn", ""),
+    D2LUA_OV(3950, "D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3950, 4, "n", ""),
+    D2LUA_OV(3951, "D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3951, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3952, "D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3952, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3953, "D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3953, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3954, "D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3954, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3955, "D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3955, 4, "bn", ""),
+    D2LUA_OV(3956, "D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3956, 4, "v", ""),
+    D2LUA_OV(3957, "D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3957, 4, "v", ""),
+    D2LUA_OV(3958, "D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3958, 4, "bn", ""),
+    D2LUA_OV(3959, "D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3959, 4, "v", ""),
+    D2LUA_OV(3960, "D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3960, 4, "v", ""),
+    D2LUA_OV(3961, "D2Client.UI.ui.UI_DrawTextCentered", ::D2Client::UI::ui::d2lua_ov_3961, 4, "vnnnpn", "uint16_t"),
+    D2LUA_OV(3962, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004b3330", ::D2Client::UI::ui::d2lua_ov_3962, 4, "v", ""),
+    D2LUA_OV(3963, "D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3963, 4, "v", ""),
+    D2LUA_OV(3964, "D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3964, 4, "v", ""),
+    D2LUA_OV(3965, "D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3965, 4, "v", ""),
+    D2LUA_OV(3966, "D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3966, 4, "vn", ""),
+    D2LUA_OV(3967, "D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3967, 4, "n", ""),
+    D2LUA_OV(3968, "D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3968, 4, "n", ""),
+    D2LUA_OV(3969, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004bf9c0", ::D2Client::UI::ui::d2lua_ov_3969, 4, "v", ""),
     D2LUA_OV(3970, "D2Client.UI.ui.StaticInit_6caa10", ::D2Client::UI::ui::d2lua_ov_3970, 4, "v", ""),
     D2LUA_OV(3971, "D2Client.UI.ui.StaticInit_gU16ImmunityStringBuffer1", ::D2Client::UI::ui::d2lua_ov_3971, 4, "v", ""),
     D2LUA_OV(3972, "D2Client.UI.ui.StaticInit_gU16ImmunityStringBuffer2", ::D2Client::UI::ui::d2lua_ov_3972, 4, "v", ""),

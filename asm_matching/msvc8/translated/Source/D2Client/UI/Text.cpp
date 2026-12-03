@@ -6757,29 +6757,25 @@ void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000effb9
 void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
-    DWORD dwTickCount;
     D2UnitStrc* pNpcUnit;
-    bool bPopupAlive;
-    int nViewLeft;
-    int nViewTop;
-    int nViewRight;
-    int nViewBottom;
-    int nCenterX;
-    int nCenterY;
+    RECT rcView;
+    D2CoordStrc tCenter;
     int32_t nErrorLine;
     gTextState.nTextOverheadCounter++;
     int nVisibleCount = 0;
-    GAME::View::VIEW_GetViewRect(pGameView, &nViewLeft, &nViewTop, &nViewRight, &nViewBottom);
-    GAME::View::GetCenterXY(pGameView, &nCenterX, &nCenterY);
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&gTextState.rcTextOverheadRect, nCenterX, nCenterY, nViewRight - nViewLeft + nCenterX, nViewBottom - nViewTop + nCenterY);
+    GAME::View::VIEW_GetViewRect(pGameView, (int*)&rcView.left, (int*)&rcView.top, (int*)&rcView.right, (int*)&rcView.bottom);
+    GAME::View::GetCenterXY(pGameView, &tCenter.nX, &tCenter.nY);
+    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&gTextState.rcTextOverheadRect, tCenter.nX, tCenter.nY, tCenter.nX + rcView.right - rcView.left, tCenter.nY + rcView.bottom - rcView.top);
     if (gTextState.bTextScrollBoxActive == 1) {
       gnTextBoxExclusionLeft[0].left = gnTextBoxExclusionX;
       gnTextBoxExclusionLeft[0].right = gnTextBoxExclusionX + 0x145;
       gnTextBoxExclusionLeft[0].top = gnScrollingTextBoxTopY;
+      gTextState.bTextOverheadActive = 1;
       gnTextBoxExclusionLeft[0].bottom = gnScrollingTextBoxTopY + 0x70;
+    } else {
+      gTextState.bTextOverheadActive = 0;
     }
 
-    gTextState.bTextOverheadActive = gTextState.bTextScrollBoxActive == 1;
     UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)TEXT_DrawMonsterHoverText);
     UNIT::CUnit::CUNIT_IterateMissilesWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
     UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)TEXT_DrawObjectHoverText);
@@ -6807,22 +6803,21 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
       }
     }
     if (gTextState.bTextStaticPopupActive) {
-      if (!gTextState.pTextStaticPopupBox) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02);
-        exit(-1);
-      }
-
-      dwTickCount = GetTickCount();
-      bPopupAlive = gdwTextPopupExpireTime >= dwTickCount;
-      if (!bPopupAlive) {
-        TEXT_FreeStaticTextBox();
-        gTextState.bTextStaticPopupActive = 0;
-        gTextState.nTextNpcInteractGuid = 0;
+      gTextState.pTextStaticPopupBox ? (void)0 : (Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02), exit(-1));
+      BOOL bPopupAlive = 1;
+      if (gdwTextPopupExpireTime < GetTickCount()) {
+        bPopupAlive = 0;
       } else {
         TEXT_DrawTextBoxWithBorderCheck(gpStaticTextPopup, gTextState.aTextStaticPopupRect);
       }
 
-      nVisibleCount += (uint32_t)bPopupAlive;
+      if (!bPopupAlive) {
+        TEXT_FreeStaticTextBox();
+        gTextState.bTextStaticPopupActive = 0;
+        gTextState.nTextNpcInteractGuid = 0;
+      }
+
+      nVisibleCount += bPopupAlive;
     }
     if (!nVisibleCount && gTextState.bTextScrollBoxActive == 1) {
       gTextState.bTextScrollBoxVisible = 0;

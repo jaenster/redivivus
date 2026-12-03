@@ -347,7 +347,6 @@ extern DC6 * gpHoradricBackgroundDC6;
 namespace D2Client { namespace UI { namespace UseItem {
 extern int nCashDisplayItemCount;
 extern D2UIFlagInitStrc gUIFlagMapInit[8];
-extern uint32_t nHoradricCubeUIState;
 extern uint32_t gnCursorItemUnitId;
 extern uint32_t gnTextSystemInitFlag;
 }}} // namespace D2Client::UI::UseItem
