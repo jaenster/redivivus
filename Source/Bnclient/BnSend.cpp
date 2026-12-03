@@ -1862,7 +1862,7 @@ void __fastcall BNSEND_HashCDKeyData(void * pOutHash, void * pTokenData, uint32_
     Storm::Source::SSignature::Sha1_Finalize(&aSHA1Ctx, (uint8_t*)pOutHash);
 }
 
-static void __stdcall BNNEWS_TransformCDKeyCharacter(int bKeyChar, uint32_t * pValue, uint8_t * pOutChar) {
+static void __stdcall BNNEWS_TransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {
     int nUpperChar = toupper((int)(char)*pOutChar);
     uint8_t bUpperChar = (uint8_t)nUpperChar;
     *pOutChar = bUpperChar;
@@ -1875,7 +1875,7 @@ static void __stdcall BNNEWS_TransformCDKeyCharacter(int bKeyChar, uint32_t * pV
       return;
     }
 
-    *pOutChar = bKeyChar & 1 ^ bUpperChar;
+    *pOutChar = nKeyIndex & 1 ^ bUpperChar;
 }
 
 // Returns the upper-case hex digit for the low nibble of nValue. Unreferenced in 1.14d.
