@@ -656,53 +656,18 @@ void __fastcall CLIENT_BossDeath_BloodRaven(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0007f2c6
 void __fastcall CLIENT_SpawnTowerMistEffect(D2UnitStrc * pUnit) {
+    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, 0x173);
     int nX;
     int nY;
-    D2SkillArgStrc sSkillArg;
-    int32_t nTargetClassId = 0x173;
-    eD2UnitType eFindType = UNIT_OBJECT;
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), eFindType, nTargetClassId);
     if (pTarget) {
-      eFindType = pTarget->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nX = pTarget->pPath.pStaticPath->nPosX;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nX = 0;
-      }
-
-      eFindType = pTarget->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nY = pTarget->pPath.pStaticPath->nPosY;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nY = 0;
-      }
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     } else {
-      eFindType = pUnit->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nX = 0;
-      }
-
-      nX += -0xf;
-      eFindType = pUnit->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nY = 0;
-      }
-
-      nY += -0xf;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 15;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - 15;
     }
 
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_Towermist;
@@ -712,79 +677,39 @@ void __fastcall CLIENT_SpawnTowerMistEffect(D2UnitStrc * pUnit) {
     sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::MakeMissile(&sSkillArg);
-    pTarget = UNIT::Missile::CastAttack(pUnit, MISSILE_Towerchestspawner, nX, nY, SKILL_Attack, 1);
-    if (!pTarget) {
-      return;
+    D2UnitStrc* pMissile = UNIT::Missile::CastAttack(pUnit, MISSILE_Towerchestspawner, nX, nY, SKILL_Attack, 1);
+    if (pMissile) {
+      D2Common::Units::Missile::SetTargetY(pMissile, 0);
     }
-
-    D2Common::Units::Missile::SetTargetY(pTarget, 0);
 }
 
 // 1.14d mac: 0007f433
 void __fastcall CLIENT_SpawnOrbMistEffect(D2UnitStrc * pUnit) {
-    int32_t nTargetY;
-    D2SkillArgStrc sSkillArg;
+    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, 0x182);
     int nX;
-    int32_t nClassId = 0x182;
-    eD2UnitType eFindType = UNIT_OBJECT;
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), eFindType, nClassId);
+    int nY;
     if (pTarget) {
       GAME::Wall2::WALL2_ScheduleSoundSequence(0x124f, 0, 0x15e, 0, 0, 0, 0);
-      eFindType = pTarget->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nX = pTarget->pPath.pStaticPath->nPosX;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nX = 0;
-      }
-
-      eFindType = pTarget->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nTargetY = pTarget->pPath.pStaticPath->nPosY;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nTargetY = 0;
-      }
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     } else {
-      int nY;
-      eFindType = pUnit->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nX = 0;
-      }
-
-      nX += -0xf;
-      eFindType = pUnit->eUnitType;
-      if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
-        nY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nY = 0;
-      }
-
-      nTargetY = nY - 0xf;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 15;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - 15;
     }
 
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_Orbmist;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     sSkillArg.nUnitX = nX;
-    sSkillArg.nUnitY = nTargetY;
+    sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
     D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
-    if (!(pMissile && pTarget)) {
-      return;
+    if (pMissile && pTarget) {
+      D2Common::Units::Missile::SetTargetX(pMissile, pTarget->nUnitGUID);
     }
-
-    D2Common::Units::Missile::SetTargetX(pMissile, pTarget->nUnitGUID);
 }
 
 // 1.14d mac: 0007f5de

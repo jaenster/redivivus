@@ -15,35 +15,37 @@ namespace D2Common::Units {
 // GetXPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
 static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
   int32_t nUnitType = pUnit->eUnitType;
+  int32_t nXPos;
   switch (nUnitType) {
     case UNIT_OBJECT:
     case UNIT_ITEM:
     case UNIT_WARP:
-      return pUnit->pPath.pStaticPath->nPosX;
+      nXPos = pUnit->pPath.pStaticPath->nPosX;
+      break;
+    default:
+      nXPos = pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+      break;
   }
 
-  if (pUnit->pPath.pDynamicPath) {
-    return PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-  }
-
-  return 0;
+  return nXPos;
 }
 
 // GetYPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
 static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
   int32_t nUnitType = pUnit->eUnitType;
+  int32_t nYPos;
   switch (nUnitType) {
     case UNIT_OBJECT:
     case UNIT_ITEM:
     case UNIT_WARP:
-      return pUnit->pPath.pStaticPath->nPosY;
+      nYPos = pUnit->pPath.pStaticPath->nPosY;
+      break;
+    default:
+      nYPos = pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+      break;
   }
 
-  if (pUnit->pPath.pDynamicPath) {
-    return PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-  }
-
-  return 0;
+  return nYPos;
 }
 
 // GetType as the game inlines it at its call sites (every module). These are static inline:
