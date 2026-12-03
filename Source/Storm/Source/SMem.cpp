@@ -232,10 +232,10 @@ typedef D2FogHeapBlockHdrStrc * D2SMemLink;
 static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(char * szName, int32_t nSourceLine, uint32_t dwHash, int32_t nBucketIndex, uint32_t dwPageAlignMask, uint32_t nCommitSize, uint32_t nReserveSize) {
     D2FogHeapDescStrc* pHeap = (D2FogHeapDescStrc*)VirtualAlloc(nullptr, nReserveSize, MEM_RESERVE, PAGE_NOACCESS);
     if (!pHeap) {
-      SMEM_FatalError(ERROR_NOT_ENOUGH_MEMORY, szName, nSourceLine);
+      SMEM_FatalError(8, szName, nSourceLine);
     }
     if (!VirtualAlloc(pHeap, nCommitSize, MEM_COMMIT, PAGE_READWRITE)) {
-      SMEM_FatalError(ERROR_NOT_ENOUGH_MEMORY, szName, nSourceLine);
+      SMEM_FatalError(8, szName, nSourceLine);
     }
 
     // The original header declares a one-char name, padded to a 4-byte size, and the
@@ -275,7 +275,7 @@ static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(char * szName, int32_t nS
     uint32_t nSlot = SMEM_ClaimHeapSlot(pHeap);
     if (!nSlot) {
       VirtualFree(pHeap, 0, MEM_RELEASE);
-      SMEM_FatalError(ERROR_NOT_ENOUGH_MEMORY, szName, nSourceLine);
+      SMEM_FatalError(8, szName, nSourceLine);
     }
 
     pHeap->dwSignature = (uint32_t)0x6f6d << 16 | nSlot;
