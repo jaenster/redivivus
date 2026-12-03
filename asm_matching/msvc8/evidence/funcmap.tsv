@@ -13754,6 +13754,7 @@ start	end	name	tu	symbol	method	detail
 0066d750	0066d7db	D2Common::Drlg::DRLGANIM_PropagateAnimationData	Source/D2Common/Drlg/RoomTile	?DRLGANIM_PropagateAnimationData@Drlg@D2Common@@YIXPAUD2RoomExStrc@@0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d7e0	0066d7e8	D2Common::Drlg::DrlgAnim::DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0	Source/D2Common/Drlg/DrlgAnim	?DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d7f0	0066d7f8	D2Common::Drlg::DrlgAnim::DRLGPRESET_MapTileType	Source/D2Common/Drlg/DrlgAnim	?DRLGPRESET_MapTileType@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
+0066d800	0066d812	D2Common::Drlg::RoomTile::DRLGROOMTILE_MiniMapToTileScreen	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_MiniMapToTileScreen@RoomTile@Drlg@D2Common@@YAXPAH0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d820	0066d955	D2Common::Drlg::DRLG_FindHTile	Source/D2Common/Drlg/RoomTile	?DRLG_FindHTile@Drlg@D2Common@@YIPAUD2TileLibraryEntryStrc@@PAUD2RoomExStrc@@HI@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d960	0066d9d8	D2Common::Drlg::Preset::DRLGPRESET_FindPresetTypeIndex	Source/D2Common/Drlg/Preset	?DRLGPRESET_FindPresetTypeIndex@Preset@Drlg@D2Common@@YGHHII@Z	sourcemap	sourcemap Preset.cpp.map
 0066d9e0	0066db13	D2Common::Drlg::RoomTile::CreatesPresets	Source/D2Common/Drlg/RoomTile	?CreatesPresets@RoomTile@Drlg@D2Common@@YGXPAUD2DrlgTileDataStrc@@HHPAUD2RoomExStrc@@IH@Z	sourcemap	sourcemap RoomTile.cpp.map
