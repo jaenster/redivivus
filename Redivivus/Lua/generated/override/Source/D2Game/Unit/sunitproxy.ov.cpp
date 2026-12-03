@@ -70,7 +70,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11364, "D2Game.UNIT.sunitproxy.SUNITPROXY_InitNpcTradeItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11364, 2, "vnpp", "SGAMEDATA|D2NpcItemTablesStrc"),
     D2LUA_OV(11365, "D2Game.UNIT.sunitproxy.SUNITPROXY_AllocNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11365, 2, "vp", "SGAMEDATA"),
     D2LUA_OV(11366, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeInventoryItems", ::D2Game::UNIT::sunitproxy::d2lua_ov_11366, 2, "vpp", "SGAMEDATA|D2InventoryStrc"),
-    D2LUA_OV(11367, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeNpcProxyData", ::D2Game::UNIT::sunitproxy::d2lua_ov_11367, 2, "vpp", "D2GameNpcStrc|SGAMEDATA"),
+    D2LUA_OV(11367, "D2Game.UNIT.sunitproxy.SUNITPROXY_FreeNpcProxyData", ::D2Game::UNIT::sunitproxy::d2lua_ov_11367, 2, "vpp", "SGAMEDATA|D2GameNpcStrc"),
     D2LUA_OV(11368, "D2Game.UNIT.sunitproxy.FreeNpcControl", ::D2Game::UNIT::sunitproxy::d2lua_ov_11368, 2, "vp", "SGAMEDATA"),
     D2LUA_OV(11369, "D2Game.UNIT.sunitproxy.SUNITPROXY_AddTradeQueueEntry", ::D2Game::UNIT::sunitproxy::d2lua_ov_11369, 2, "vwnnpp", "D2UnitStrc|SGAMEDATA|D2GameNpcStrc"),
     D2LUA_OV(11370, "D2Game.UNIT.sunitproxy.SUNITPROXY_QueueTradeAction", ::D2Game::UNIT::sunitproxy::d2lua_ov_11370, 2, "vwpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),

@@ -263,7 +263,7 @@ uint32_t __fastcall Unreferenced_00552f20(uint32_t nValue) {
     return nValue & 0x7f;
 }
 
-static D2UnitStrc * * __stdcall UNITS_GetHashTableSlot(eD2UnitType eUnitType, ::SGAMEDATA * pGame, uint32_t nUnitGUID) {
+static D2_INLINE D2UnitStrc * * __stdcall UNITS_GetHashTableSlot(eD2UnitType eUnitType, ::SGAMEDATA * pGame, uint32_t nUnitGUID) {
     if (eUnitType <= UNIT_ITEM) {
 #if D2_ARCH_X86
       return (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitType] + (nUnitGUID & 0x7f) * 4 - 0x2a);
@@ -352,30 +352,18 @@ D2UnitStrc * __fastcall GetKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Inserts pUnit into the game's per-type unit hash table, keyed on (nUnitGUID & 0x7F). Warp tiles use a dedicated list; other types use ganUnitHashTableBaseOffsets. Maintains sorted order by GUID descending; halts with an unrecoverable error if a duplicate GUID is detected.
 void __fastcall UNITS_InsertUnitIntoHashTable(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    D2UnitStrc** ppHashSlot;
-    eD2UnitType eUnitType;
-    eD2UnitType eCachedUnitType = pUnit->eUnitType;
-    if (eCachedUnitType == UNIT_WARP) {
-      ppHashSlot = &pGame->pWarpTileList;
-    } else if (eCachedUnitType <= UNIT_ITEM) {
-#if D2_ARCH_X86
-      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eCachedUnitType] + (pUnit->nUnitGUID & 0x7fU) * 4 - 0x2a);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      // ganUnitHashTableBaseOffsets holds x86 byte offsets of SGAMEDATA.pUnitList rows.
-      ppHashSlot = &pGame->pUnitList[(ganUnitHashTableBaseOffsets[eCachedUnitType] - 0x1120) / 0x200][pUnit->nUnitGUID & 0x7fU];
-#endif
+    D2UnitStrc** ppUnitList;
+    if (pUnit->eUnitType == UNIT_WARP) {
+      ppUnitList = &pGame->pWarpTileList;
     } else {
-      ppHashSlot = 0;
+      ppUnitList = UNITS_GetHashTableSlot(pUnit->eUnitType, pGame, pUnit->nUnitGUID);
     }
 
-    D2UnitStrc* pNextUnit = *ppHashSlot;
-    D2UnitStrc* pInsertAfter = 0;
-    while (pNextUnit) {
-      D2UnitStrc* pCurUnit;
-      pCurUnit = pNextUnit;
-      if ((uint32_t)pCurUnit->nUnitGUID <= (uint32_t)pUnit->nUnitGUID) {
-        pNextUnit = pCurUnit;
-        if (pCurUnit->nUnitGUID == pUnit->nUnitGUID) {
+    D2UnitStrc* pNext = *ppUnitList;
+    D2UnitStrc* pPrevious = nullptr;
+    while (pNext) {
+      if (pNext->nUnitGUID <= pUnit->nUnitGUID) {
+        if (pNext->nUnitGUID == pUnit->nUnitGUID) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x355);
           exit(-1);
         }
@@ -383,18 +371,16 @@ void __fastcall UNITS_InsertUnitIntoHashTable(D2UnitStrc * pUnit, ::SGAMEDATA * 
         break;
       }
 
-      pNextUnit = pCurUnit->pListNext;
-      pInsertAfter = pCurUnit;
+      pPrevious = pNext;
+      pNext = pNext->pListNext;
     }
 
-    pUnit->pListNext = pNextUnit;
-    if (pInsertAfter) {
-      pInsertAfter->pListNext = pUnit;
-      return;
+    pUnit->pListNext = pNext;
+    if (pPrevious) {
+      pPrevious->pListNext = pUnit;
+    } else {
+      *ppUnitList = pUnit;
     }
-
-    *ppHashSlot = pUnit;
-    return;
 }
 
 // Removes pUnit from the game's per-type unit hash table (same slot logic as InsertUnitIntoHashTable). Walks the singly-linked bucket list to find the unit and unlinks it; no-ops silently if the unit is not found. Despite the name, contains no client-notification logic — it is purely a hash-table unlink.

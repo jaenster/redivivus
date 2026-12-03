@@ -667,7 +667,7 @@ static void __stdcall SUNITPROXY_FreeInventoryItems(::SGAMEDATA * pGame, D2Inven
 // Frees all server-side proxy data for a single NPC entry (pNpcEntry) within pGame. Walks and frees the trade inventory linked list (unk0x08), calling SUNITPROXY_FreeInventoryItems + STRUCT_FreeInventory on each node, then frees the NPC's own inventory. Also walks a second linked list (unk0x14) deleting any owned items via ITEM_DeleteItemAndFreeUnit. All nodes freed from pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c250
-static void __stdcall SUNITPROXY_FreeNpcProxyData(D2GameNpcStrc * pNpcEntry, ::SGAMEDATA * pGame) {
+static void __stdcall SUNITPROXY_FreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcEntry) {
     D2NpcProxyInventoryStrc* pMemoryToFree;
     D2NpcProxyInventoryStrc* pNextTradeEntry;
     if (pNpcEntry->flags0x0C) {
@@ -728,7 +728,7 @@ void __fastcall FreeNpcControl(::SGAMEDATA * pGame) {
         pNpcArray->pNpc[i].pPlayerInteractions = 0;
       }
 
-      SUNITPROXY_FreeNpcProxyData(&pNpcArray->pNpc[i], pGame);
+      SUNITPROXY_FreeNpcProxyData(pGame, &pNpcArray->pNpc[i]);
       if (pNpcArray->pNpc[i].sTrade.pTradeList1) {
         D2_FREE_POOL_AT(pGame->pMemoryPool, pNpcArray->pNpc[i].sTrade.pTradeList1, ".\\UNIT\\sunitproxy.cpp", 0x227);
         pNpcArray->pNpc[i].sTrade.pTradeList1 = 0;
@@ -1072,7 +1072,7 @@ D2NpcPlayerInteractionStrc * __fastcall SUNITPROXY_AddPlayerInteraction(::SGAMED
 
 // 1.14d mac: 0028cae6
 void __fastcall SUNITPROXY_ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pUnit) {
-    SUNITPROXY_FreeNpcProxyData(pNpcProxy, pGame);
+    SUNITPROXY_FreeNpcProxyData(pGame, pNpcProxy);
     pNpcProxy->sTrade.bStoreFilled = 0;
     pNpcProxy->sTrade.dwLastTradeTick = 0;
     D2InventoryStrc* pNewInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
@@ -1284,7 +1284,7 @@ void __stdcall SUNITPROXY_UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct,
         if (bResult) {
           pLiveUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pNpc->nNpcGUID);
           if (!pLiveUnit || GetClassIdInline(pLiveUnit) != pNpc->nMonStatsId) {
-            SUNITPROXY_FreeNpcProxyData(pNpc, pGame);
+            SUNITPROXY_FreeNpcProxyData(pGame, pNpc);
             pTrade->bStoreFilled = 0;
             pTrade->dwLastTradeTick = 0;
             pNpc->pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
