@@ -19,6 +19,3 @@ struct D2SoundStringKeyStrc;
 
 extern D2SoundStringKeyStrc gaClassSoundStringKeys[7][74];
 
-namespace D2Client::UI::Dialog {
-extern D2DialogStrc * DialogHandle;
-} // namespace D2Client::UI::Dialog

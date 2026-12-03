@@ -304,7 +304,7 @@ D2LUA_OV_CHECK("D2Game.GAME.Server.FlushClientPackets", ::D2Game::GAME::Server::
 D2LUA_OV_CHECK("D2Game.GAME.Server.FlushAllClientPackets", ::D2Game::GAME::Server::d2lua_ov_7889, "vp");
 D2LUA_OV_CHECK("D2Game.GAME.Server.QSERVER_DestroyGameByToken", ::D2Game::GAME::Server::d2lua_ov_7890, "vn");
 D2LUA_OV_CHECK("D2Game.GAME.Server.QSERVER_FindAndLockGame", ::D2Game::GAME::Server::d2lua_ov_7891, "pn");
-D2LUA_OV_CHECK("D2Game.GAME.Server.RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_7892, "vn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_7892, "vp");
 D2LUA_OV_CHECK("D2Game.GAME.Server.NET_RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_7893, "vn");
 D2LUA_OV_CHECK("D2Game.GAME.Server.QSERVER_ShutdownAllGames", ::D2Game::GAME::Server::d2lua_ov_7894, "v");
 D2LUA_OV_CHECK("D2Game.GAME.Server.QSERVER_CountExpansionGames", ::D2Game::GAME::Server::d2lua_ov_7895, "n");
@@ -487,7 +487,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7889, "D2Game.GAME.Server.FlushAllClientPackets", ::D2Game::GAME::Server::d2lua_ov_7889, 2, "vp", "SGAMEDATA"),
     D2LUA_OV(7890, "D2Game.GAME.Server.QSERVER_DestroyGameByToken", ::D2Game::GAME::Server::d2lua_ov_7890, 2, "vn", ""),
     D2LUA_OV(7891, "D2Game.GAME.Server.QSERVER_FindAndLockGame", ::D2Game::GAME::Server::d2lua_ov_7891, 2, "pn", "SGAMEDATA"),
-    D2LUA_OV(7892, "D2Game.GAME.Server.RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_7892, 2, "vn", ""),
+    D2LUA_OV(7892, "D2Game.GAME.Server.RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_7892, 2, "vp", "void"),
     D2LUA_OV(7893, "D2Game.GAME.Server.NET_RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_7893, 2, "vn", ""),
     D2LUA_OV(7894, "D2Game.GAME.Server.QSERVER_ShutdownAllGames", ::D2Game::GAME::Server::d2lua_ov_7894, 2, "v", ""),
     D2LUA_OV(7895, "D2Game.GAME.Server.QSERVER_CountExpansionGames", ::D2Game::GAME::Server::d2lua_ov_7895, 2, "n", ""),

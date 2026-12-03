@@ -140,20 +140,21 @@ uint32_t __stdcall TASK_GetTimestamp() {
 
 // nSlotToken in EAX: enters aTaskQueueCriticalSections[nSlotToken & 0x1f] and returns gaTaskQueueHeadArray[nSlotToken & 0x1f]; when that slot is NULL it leaves the section again, so a non-NULL result is returned with the section held (release with TASK_LeaveQueueCriticalSection).
 // Provenance: asm 00564390..005643be (RET); unreferenced in 1.14d, aligned entry after INT3 padding.
-static D2TaskQueueSlotStrc * __stdcall TASK_EnterQueueCriticalSection(uint32_t nSlotToken) {
-    EnterCriticalSection(aTaskQueueCriticalSections + (nSlotToken & 0x1f));
-    D2TaskQueueSlotStrc* pDVar1 = gaTaskQueueHeadArray[nSlotToken & 0x1f];
-    if (!pDVar1) {
-      LeaveCriticalSection(aTaskQueueCriticalSections + (nSlotToken & 0x1f));
+static D2_INLINE D2TaskQueueSlotStrc * __stdcall TASK_EnterQueueCriticalSection(uint32_t nSlotToken) {
+    const int nSlot = nSlotToken & 0x1f;
+    EnterCriticalSection(&aTaskQueueCriticalSections[nSlot]);
+    D2TaskQueueSlotStrc* pSlot = gaTaskQueueHeadArray[nSlot];
+    if (!pSlot) {
+      LeaveCriticalSection(&aTaskQueueCriticalSections[nSlot]);
     }
 
-    return pDVar1;
+    return pSlot;
 }
 
 // pSlot in EAX: when non-NULL, calls LeaveCriticalSection(&aTaskQueueCriticalSections[pSlot->nSlotIndex]);
 // halts (line 151) when the index is >= 32. Counterpart of TASK_EnterQueueCriticalSection (00564390).
 // Unreferenced in 1.14d (entry: aligned start after padding); lines from docs/data/win-assert-oracle.tsv.
-static void __stdcall TASK_LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
+static D2_INLINE void __stdcall TASK_LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
     if (!pSlot) {
       return;
     }
@@ -162,7 +163,7 @@ static void __stdcall TASK_LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot
       exit(-1);
     }
 
-    LeaveCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
+    LeaveCriticalSection(&aTaskQueueCriticalSections[pSlot->nSlotIndex]);
 }
 
 // Inserts pTaskNode into pSlot->sTaskList in timestamp order. Register call: pSlot@ECX, pTaskNode@EDX, nDelay@EAX. Adds nDelay to the node's timestamp (+0), walks sTaskList along its +0 links past entries whose timestamp is later (signed difference > 0), and links the node's list link (pTaskNode+0xc) in before the first entry that is not later. Halts at line 0x6c if the walk ends on NULL, 0x6d if the node link is NULL.
@@ -505,57 +506,41 @@ BOOL __fastcall TASK_EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCall
 int32_t __fastcall TASK_DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * * ppTaskOut) {
     int32_t nResult = 100;
     *ppTaskOut = 0;
-    int nSlot = nSlotToken & 0x1f;
-    EnterCriticalSection(aTaskQueueCriticalSections + nSlot);
-    D2TaskQueueSlotStrc* pQueueSlot = gaTaskQueueHeadArray[nSlot];
+    D2TaskQueueSlotStrc* pQueueSlot = TASK_EnterQueueCriticalSection(nSlotToken);
     if (!pQueueSlot) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + nSlot);
-      return 100;
+      return nResult;
     }
 
     PD2TaskNodeLink pReadyTask = pQueueSlot->sTaskList.pPrev;
     if (pReadyTask != &pQueueSlot->sTaskList && pReadyTask) {
       D2TaskNodeStrc* pTask = (D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink));
-      uint32_t uVar1;
-      uVar1 = TASK_GetTimestamp();
-      nResult = pTask->dwTimestamp - uVar1;
+      uint32_t nNow = TASK_GetTimestamp();
+      nResult = pTask->dwTimestamp - nNow;
       if (nResult <= 0) {
         TASK_UnlinkTaskFromList(pReadyTask);
         *ppTaskOut = pTask;
       }
     }
-    if (pQueueSlot->nSlotIndex >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-      exit(-1);
-    }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pQueueSlot->nSlotIndex);
+    TASK_LeaveQueueCriticalSection(pQueueSlot);
     return nResult;
 }
 
 // Task queue: calculates time until next scheduled task. Enters critical section for task slot (nParam & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
 int __fastcall TASK_GetTimeUntilNextTask(uint32_t nQueueSlot) {
     int nTimeDelta = 100;
-    int nSlot = nQueueSlot & 0x1f;
-    EnterCriticalSection(aTaskQueueCriticalSections + nSlot);
-    D2TaskQueueSlotStrc* pTaskSlot = gaTaskQueueHeadArray[nSlot];
+    D2TaskQueueSlotStrc* pTaskSlot = TASK_EnterQueueCriticalSection(nQueueSlot);
     if (!pTaskSlot) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + nSlot);
-      return 100;
+      return nTimeDelta;
     }
 
     PD2TaskNodeLink pFirstTask = pTaskSlot->sTaskList.pPrev;
     if (pFirstTask != &pTaskSlot->sTaskList && pFirstTask) {
-      uint32_t uVar1;
-      uVar1 = TASK_GetTimestamp();
-      nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - uVar1;
-    }
-    if (pTaskSlot->nSlotIndex >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-      exit(-1);
+      uint32_t nNow = TASK_GetTimestamp();
+      nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - nNow;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pTaskSlot->nSlotIndex);
+    TASK_LeaveQueueCriticalSection(pTaskSlot);
     return nTimeDelta;
 }
 

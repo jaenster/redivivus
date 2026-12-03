@@ -186,20 +186,20 @@ namespace D2Client::UNIT {
 // Applies a socketed item's (pUnit2) stat mods to its host item (pUnit) and toggles whether those stats are active. If pUnit2 is a gem/rune, looks up its D2ItemsTxt + gem definition (TXT_Gems_GetLine via dwGemOffset) and applies the rune/gem stats via ApplyRuneAndGemStats (mode 2 gem, 5 rune); otherwise treats it as a set/equip item via ITEM_ProcessSetItemEquip. Then, unless the item is DISABLED, marks the stats active with STATLIST_SetItemStatActive: for players it accounts for dual-wield (a second equipped weapon stays inactive), and respects the BROKEN flag unless bForceActive is set. Halts via Fog::ErrorManager when a gem/rune host is not a UNIT_ITEM or txt lookups fail.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00101a6e
-static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pUnit2, D2UnitStrc * pUnit, int32_t bForceActive) {
+static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitStrc * pUnit, int32_t bForceActive) {
     D2ItemsTxt* pItemsTxt;
     D2GemsTxt* pGemsTxt;
     if (!pUnit) {
       return;
     }
 
-    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Gem)) {
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Gem)) {
       if (D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
         exit(-1);
       }
 
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit2));
+      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pItem));
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32);
         exit(-1);
@@ -211,14 +211,14 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pUnit2, D2U
         exit(-1);
       }
 
-      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit2, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
-    } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Rune)) {
+      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pItem, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
+    } else if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Rune)) {
       if (D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
         exit(-1);
       }
 
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit2));
+      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pItem));
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c);
         exit(-1);
@@ -230,12 +230,12 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pUnit2, D2U
         exit(-1);
       }
 
-      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit, pUnit2, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
+      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit, pItem, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
     } else {
-      D2Common::ITEM_ProcessSetItemEquip(pUnit, pUnit2, 0, 0);
+      D2Common::ITEM_ProcessSetItemEquip(pUnit, pItem, 0, 0);
     }
 
-    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_DISABLED, 0x48, ".\\UNIT\\Item.cpp")) {
+    if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0x48, ".\\UNIT\\Item.cpp")) {
       return;
     }
 
@@ -243,24 +243,24 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pUnit2, D2U
       D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
       if (D2Common::Units::CanDualWield(pUnit)) {
         int32_t bDualWieldActive = 1;
-        if (pEquippedWeapon && pUnit2 != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
+        if (pEquippedWeapon && pItem != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
           bDualWieldActive = 0;
         }
 
-        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 100, ".\\UNIT\\Item.cpp") && !bForceActive) {
+        if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 100, ".\\UNIT\\Item.cpp") && !bForceActive) {
           return;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pUnit2, bDualWieldActive);
+        D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pItem, bDualWieldActive);
         return;
       }
     }
 
-    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x70, ".\\UNIT\\Item.cpp") && !bForceActive) {
+    if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x70, ".\\UNIT\\Item.cpp") && !bForceActive) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pUnit2, 1);
+    D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pItem, 1);
 }
 
 // @sourcefile .\UNIT\Item.cpp

@@ -2945,7 +2945,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIXPAD@Z",
+      "name": "_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z",
       "address": "006ca655",
       "lines": [
         {
