@@ -245,7 +245,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2ClientSpriteLoadStatusStrc) == 0x
 static D2ClientSpriteLoadStatusStrc gaSpriteLoadStatusTable[7] = {}; D2_STATIC_GUARD(gaSpriteLoadStatusTable, "gaSpriteLoadStatusTable");
 static D2CofCacheStrc gMonsterCofCache = {}; D2_STATIC_GUARD(gMonsterCofCache, "gMonsterCofCache");
 namespace D2Client::Engine::Gfx {
-D2MonsterCofStatusEntryStrc * g_pMonsterSpriteCofStatusTable = 0; D2_GLOBAL_GUARD(g_pMonsterSpriteCofStatusTable, "D2Client::Engine::Gfx::g_pMonsterSpriteCofStatusTable");
+static D2MonsterCofStatusEntryStrc * g_pMonsterSpriteCofStatusTable = 0; D2_STATIC_GUARD(g_pMonsterSpriteCofStatusTable, "D2Client::Engine::Gfx::g_pMonsterSpriteCofStatusTable");
 } // namespace D2Client::Engine::Gfx
 static D2CofCacheStrc gPlayerCofCache = {}; D2_STATIC_GUARD(gPlayerCofCache, "gPlayerCofCache");
 static int gnGfxThrottleUpdateFrame = 0; D2_STATIC_GUARD(gnGfxThrottleUpdateFrame, "gnGfxThrottleUpdateFrame");
@@ -1846,146 +1846,104 @@ D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_
 
 // Loads unit sprite COF and precaches sprites asynchronously. Returns GfxInfoUnk on success, 0 on failure, or 0xffffffff on cache miss. Custom convention: nAsyncBlockId (stack), pUnit (EAX), pWeaponClass (EBX) - already documented in this comment but never applied to the signature, so both registers reached the reconstruction as uninitialised locals.
 // 1.14d mac: 00068fa1
-static D2GfxInfoUnkStrc * __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit, int nAnimMode) {
-    // Frame slots -52..-20 are ONE object: &nFrameResult is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nFrameResult;
-      int nFrameCount;
-      int32_t nSeqMode;
-      uint32_t nDir;
-      int nTransformGfx;
-      int nClassId;
-      uint8_t* pLayerData;
-      D2GfxInfoUnkStrc* pRetVal;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 32, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    BOOL nCallResult;
-    D2UnitStrc* pOwnerUnit;
-    D2InventoryStrc* pInventoryUsed;
-    D2GfxInfoStrc* pGfxInfo;
-    int nStateFlagResult;
-    char szCofName[256];
-    D2GfxDataStrc sSpriteParams;
-    eD2UnitType eUnitType;
-    uint8_t* pCofIdentity;
-    uint32_t nFrame;
-    uint32_t nLayerIdx;
-    int32_t nErrLineVal;
-    uint8_t* pCofData;
-    int* pFrameResult;
-    __frame0.pRetVal = (D2GfxInfoUnkStrc*)0x1;
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCallResult = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCallResult) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
-      pInventoryUsed = pUnit->pInventory;
+static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit, int nAnimMode) {
+    int nResult = 1;
+    D2UnitStrc* pOwner;
+    D2InventoryStrc* pInventory;
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      pInventory = pOwner->pInventory;
     } else {
-      pInventoryUsed = pOwnerUnit->pInventory;
+      pInventory = pUnit->pInventory;
     }
 
-    D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&__frame0.nTransformGfx, nAnimMode, 0), nAnimMode);
-    if (!pGfxInfoUnk && (pGfxInfoUnk = GFX_EnsureUnitCofLoaded(pUnit, D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&__frame0.nTransformGfx, nAnimMode, 0), nAnimMode) , !pGfxInfoUnk)) {
-      sprintf(szCofName, "sAsyncLoadBlock failed on async:%d unittype:%d unitclass:%d unitmode:%d weaponclass:%d wclass:%d\n", nAsyncBlockId, pUnit->eUnitType, pUnit->nClassId, nAnimMode, __frame0.nTransformGfx, D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&__frame0.nTransformGfx, nAnimMode, 0));
-    } else {
-      uint8_t nDirection;
-      pCofData = GFX_GetGfxInfoCofData(pUnit, nAnimMode);
-      if (pCofData) {
-        pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
-        if (!pCofIdentity) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
-          exit(-1);
-        } else {
-          nLayerIdx = (uint32_t)pCofIdentity[2];
-          nFrame = 0;
-          nDirection = D2Common::Units::GetDirection(pUnit);
-          eUnitType = pUnit->eUnitType;
-          __frame0.nDir = (uint32_t)nDirection;
-          __frame0.nClassId = pUnit->nClassId;
-          __frame0.nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &__frame0.nClassId, &__frame0.nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
-          GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, __frame0.nClassId, nAnimMode, &__frame0.nDir, &nFrame, &__frame0.nFrameCount, nLayerIdx, 0);
-          __frame0.pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
-          if (!__frame0.pLayerData) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);
-            exit(-1);
-          } else {
-            nLayerIdx = 0;
-            if (*pCofIdentity <= 0) {
-              return __frame0.pRetVal;
-            }
+    uint32_t nWeaponClassIndex;
+    const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, nAnimMode, 0);
+    D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
+    if (!pGfxInfoUnk) {
+      pGfxInfoUnk = GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, nAnimMode);
+    }
 
-            while ((nDirection = __frame0.pLayerData[nLayerIdx]) < 0x10) {
-              memset(&sSpriteParams, 0, sizeof(sSpriteParams));
-              pFrameResult = &__frame0.nFrameResult;
-              nErrLineVal = 0;
-              nStateFlagResult = nAnimMode;
-              nErrLineVal = GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nErrLineVal, pFrameResult, nDirection, nStateFlagResult);
-              if (nErrLineVal) {
-                nStateFlagResult = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId);
-                if (!nStateFlagResult) {
-                  sSpriteParams.pDC6 = 0;
-                  nCallResult = D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sSpriteParams);
-                  if (!nCallResult) {
-                    return (D2GfxInfoUnkStrc*)-1;
-                  }
-                  if (!((uint8_t)sSpriteParams.dwRenderFlags & 4)) {
-                    __frame0.pRetVal = 0;
-                  }
-                }
-              }
+    if (!pGfxInfoUnk) {
+      char szMessage[256];
+      const int nClassId = pUnit->nClassId;
+      sprintf(szMessage, "sAsyncLoadBlock failed on async:%d unittype:%d unitclass:%d unitmode:%d weaponclass:%d wclass:%d\n", nAsyncBlockId, GetTypeInline(pUnit), nClassId, nAnimMode, nWeaponClassIndex, nWeaponClass);
+      return 0;
+    }
 
-              nLayerIdx++;
-              if ((int)nLayerIdx >= (int)(uint32_t)*pCofIdentity) {
-                return __frame0.pRetVal;
-              }
-            }
+    uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nAnimMode);
+    if (!pCofData) {
+      return 0;
+    }
 
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
-            exit(-1);
+    uint8_t* pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    if (!pCofHeader) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
+      exit(-1);
+    }
+
+    uint32_t nFrame;
+    const uint32_t nNumDirs = pCofHeader[2];
+    nFrame = 0;
+    uint32_t nDirection = D2Common::Units::GetDirection(pUnit);
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    int nClassId = pUnit->nClassId;
+    int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
+    int nFrameCount;
+    GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nNumDirs, 0);
+    uint8_t* pLayerOrder = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
+    if (!pLayerOrder) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);
+      exit(-1);
+    }
+
+    for (int nLayer = 0; nLayer < pCofHeader[0]; ++nLayer) {
+      const int nComponent = pLayerOrder[nLayer];
+      if (nComponent >= 0x10) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
+        exit(-1);
+      }
+
+      D2GfxDataStrc sSpriteParams;
+      memset(&sSpriteParams, 0, sizeof(sSpriteParams));
+      int nFrameResult;
+      if (GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), 0, &nFrameResult, nComponent, nAnimMode)) {
+        if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId)) {
+          sSpriteParams.pDC6 = 0;
+          if (!D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sSpriteParams)) {
+            return -1;
+          }
+
+          if (!(sSpriteParams.dwRenderFlags & 4)) {
+            nResult = 0;
           }
         }
       }
     }
 
-    return nullptr;
+    return nResult;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 static void __stdcall GFX_AsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
-    D2GfxInfoUnkStrc* pLoadResult;
-    int nClassId;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
+    eD2UnitType eUnitType = GetTypeInline(pUnit);
+    int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x70a);
-    if (!(nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex])) {
+    if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex]) {
       return;
     }
+
     if (!g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex]) {
-      D2MonsterCofStatusEntryStrc* pDVar1;
-      pLoadResult = GFX_AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex);
-      pDVar1 = g_pMonsterSpriteCofStatusTable;
-      if (pLoadResult != (D2GfxInfoUnkStrc*)0x1) {
+      if (GFX_AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex) != 1) {
         g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex] = 0;
-        pDVar1[nClassId].nModeLoadStatus[nModeIndex] = 0;
-        return;
+        g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex] = 0;
+      } else {
+        g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex] = 1;
       }
-
-      g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex] = 1;
-      return;
+    } else if (!D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending(eUnitType, nModeIndex, nClassId)) {
+      g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex] = 1;
     }
-
-    BOOL bRegistered = D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending(eUnitType, nModeIndex, nClassId);
-    if (bRegistered) {
-      return;
-    }
-
-    g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex] = 1;
 }
 
 // 1.14d mac: 00068d66
@@ -2015,39 +1973,24 @@ static void __stdcall GFX_PrecacheMonsterModeSprites(int32_t nAsyncBlockId, D2Un
 
 // @sourcefile .\ENGINE\Gfx.cpp
 static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
-    int nClassId;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
+    eD2UnitType eUnitType = GetTypeInline(pUnit);
+    int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x751);
     if (gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex]) {
       return;
     }
+
     if (!gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex]) {
-      D2GfxInfoUnkStrc* pLoadResult;
-      pLoadResult = GFX_AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex);
-      if (pLoadResult != (D2GfxInfoUnkStrc*)0x1) {
+      if (GFX_AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex) != 1) {
         gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex] = 0;
         gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex] = 0;
-        return;
+      } else {
+        gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex] = 1;
       }
-
-      gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex] = 1;
-      return;
+    } else if (!D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending(eUnitType, nModeIndex, nClassId)) {
+      gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex] = 1;
     }
-
-    BOOL bRegistered = D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending(eUnitType, nModeIndex, nClassId);
-    if (bRegistered) {
-      return;
-    }
-
-    gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex] = 1;
 }
 
 // Iterate units in adjacent rooms; update gfx/anim state, may show loading UI while streaming.
@@ -2519,32 +2462,24 @@ void __fastcall GFX_UpdateGfxThrottled(int32_t nAct) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00068c86
 void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
-    int32_t nSceneState;
-    int nClassId;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
+    eD2UnitType eUnitType = GetTypeInline(pUnit);
+    int nClassId = GetClassIdInline(pUnit);
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
-    D2MonsterCofStatusEntryStrc* pCofStatusTable = g_pMonsterSpriteCofStatusTable;
-    if (!(eUnitType == UNIT_MONSTER && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return;
-    }
+    switch (eUnitType) {
+      case UNIT_MONSTER:
+        if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+          g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nSeqMode] = 0;
+          g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nSeqMode] = 0;
+          int32_t bShowLoadingUi = 1;
+          if (!D2Common::Units::UNITS_GetRoom(pUnit) || D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState() || UI::ui::DRAW_GetLastPanelId()) {
+            bShowLoadingUi = 0;
+          }
 
-    g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nSeqMode] = 0;
-    pCofStatusTable[nClassId].nModePrecacheStatus[nSeqMode] = 0;
-    int32_t bShowLoadingUi = 1;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom || (nSceneState = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState() , nSceneState || (nSceneState = UI::ui::DRAW_GetLastPanelId() , nSceneState != 0))) {
-      bShowLoadingUi = 0;
+          GFX_PrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
+        }
+        break;
     }
-
-    GFX_PrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
 }
 
 // 1.14d mac: 00063f9f
