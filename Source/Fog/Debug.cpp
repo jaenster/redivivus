@@ -674,29 +674,30 @@ bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserCont
 #endif
 
 #if defined(_WIN32)
-void __fastcall SetSymbolSearchPath(char * szSearchPath) {
+BOOL __fastcall SetSymbolSearchPath(char * szSearchPath) {
     bool bVar1;
     CDbgHelpLock tLock;
     strncpy_s(szCustomSymbolSearchPath, 0x8000, szSearchPath, -1);
     if (bDebugSymbolsInitialized == '\0') {
-      return;
+      return TRUE;
     }
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        return;
+        return FALSE;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        return;
+        return FALSE;
       }
     }
     if (pSymSetSearchPath) {
-      (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
-      return;
+      return (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
     }
+
+    return FALSE;
 }
 #endif
 

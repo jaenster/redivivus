@@ -123,7 +123,7 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SpawnCainCage", ::D2Game::Quests::
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9677, "npwp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_StoreCairnStonesPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9678, "npw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_InitializeTristramObjects", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9679, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9680, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9680, "vpw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_IsTristramActive", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9681, "np");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_DropShieldRewards", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9682, "vpw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q4.Q04_SetCainUnitGUID", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9683, "vpn");
@@ -189,7 +189,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9677, "D2Game.Quests.QUESTS.A1Q4.Q04_GetCainPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9677, 2, "npwp", "SGAMEDATA|D2UnitStrc|POINT"),
     D2LUA_OV(9678, "D2Game.Quests.QUESTS.A1Q4.Q04_StoreCairnStonesPosition", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9678, 2, "npw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9679, "D2Game.Quests.QUESTS.A1Q4.Q04_InitializeTristramObjects", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9679, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9680, "D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9680, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9680, "D2Game.Quests.QUESTS.A1Q4.Q04_SetTristramActiveFlag", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9680, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9681, "D2Game.Quests.QUESTS.A1Q4.Q04_IsTristramActive", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9681, 2, "np", "SGAMEDATA"),
     D2LUA_OV(9682, "D2Game.Quests.QUESTS.A1Q4.Q04_DropShieldRewards", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9682, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
     D2LUA_OV(9683, "D2Game.Quests.QUESTS.A1Q4.Q04_SetCainUnitGUID", ::D2Game::Quests::QUESTS::A1Q4::d2lua_ov_9683, 2, "vpn", "SGAMEDATA"),

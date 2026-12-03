@@ -192,7 +192,7 @@ D2LUA_OV_CHECK("D2Client.CUNITEVENT_DispatchCallbacks", ::D2Client::d2lua_ov_908
 D2LUA_OV_CHECK("D2Client.UI_GetDialogLineCount", ::D2Client::d2lua_ov_909, "nn");
 D2LUA_OV_CHECK("D2Client.WARDEN_DecryptBuffer", ::D2Client::d2lua_ov_910, "ppn");
 #if !(!defined(_WIN32))
-D2LUA_OV_CHECK("D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_911, "npnpn");
+D2LUA_OV_CHECK("D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_911, "nppn");
 #endif
 D2LUA_OV_CHECK("D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_912, "vppn");
 D2LUA_OV_CHECK("D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_913, "vwnp");
@@ -290,7 +290,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(909, "D2Client.UI_GetDialogLineCount", ::D2Client::d2lua_ov_909, 4, "nn", ""),
     D2LUA_OV(910, "D2Client.WARDEN_DecryptBuffer", ::D2Client::d2lua_ov_910, 4, "ppn", "pfnWardenCreateInterface|D2WardenModuleStrc"),
 #if !(!defined(_WIN32))
-    D2LUA_OV(911, "D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_911, 4, "npnpn", "D2WardenModuleStrc|uint32_t"),
+    D2LUA_OV(911, "D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_911, 4, "nppn", "D2WardenModuleStrc|uint32_t"),
 #endif
     D2LUA_OV(912, "D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_912, 4, "vppn", "D2RC4StateStrc|uint8_t"),
     D2LUA_OV(913, "D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_913, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),

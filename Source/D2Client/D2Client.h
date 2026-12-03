@@ -2505,7 +2505,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MonsterRegionStrc {
     /* 0x2CC */ int dwMonSpawnCount; // Total monsters spawned in level
     /* 0x2D0 */ int dwMonKillCount; // Monsters killed in level
     /* 0x2D4 */ int nBehaviorType; // AI behavior variant, 0-3 random for lvl>=40, -1=unset
-    /* 0x2D8 */ bool bQuest; // Quest flag from Levels.txt
+    /* 0x2D8 */ uint8_t bQuest; // Quest flag from Levels.txt
     /* 0x2D9 */ uint8_t field_0x2d9;
     /* 0x2DA */ uint8_t field_0x2da;
     /* 0x2DB */ uint8_t field_0x2db;

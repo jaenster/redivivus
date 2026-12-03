@@ -167,7 +167,7 @@ D2LUA_OV_CHECK("Fog.Debug.GetSourceLineForAddress", ::Fog::Debug::d2lua_ov_13101
 D2LUA_OV_CHECK("Fog.Debug.EnumerateLoadedModules", ::Fog::Debug::d2lua_ov_13102, "bpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_13103, "vp");
+D2LUA_OV_CHECK("Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_13103, "np");
 #endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.FindSymbolFile", ::Fog::Debug::d2lua_ov_13104, "nppppnnnpp");
@@ -305,7 +305,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13102, "Fog.Debug.EnumerateLoadedModules", ::Fog::Debug::d2lua_ov_13102, 6, "bpp", "void|void"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13103, "Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_13103, 6, "vp", "char"),
+    D2LUA_OV(13103, "Fog.Debug.SetSymbolSearchPath", ::Fog::Debug::d2lua_ov_13103, 6, "np", "char"),
 #endif
 #if defined(_WIN32)
     D2LUA_OV(13104, "Fog.Debug.FindSymbolFile", ::Fog::Debug::d2lua_ov_13104, 6, "nppppnnnpp", "void|char|char|void|char|void"),

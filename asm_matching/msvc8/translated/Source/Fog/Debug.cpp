@@ -674,29 +674,30 @@ bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserCont
 #endif
 
 #if defined(_WIN32)
-void __fastcall SetSymbolSearchPath(char * szSearchPath) {
+BOOL __fastcall SetSymbolSearchPath(char * szSearchPath) {
     bool bVar1;
     CDbgHelpLock tLock;
     strncpy_s(szCustomSymbolSearchPath, 0x8000, szSearchPath, -1);
     if (bDebugSymbolsInitialized == '\0') {
-      return;
+      return TRUE;
     }
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        return;
+        return FALSE;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        return;
+        return FALSE;
       }
     }
     if (pSymSetSearchPath) {
-      (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
-      return;
+      return (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
     }
+
+    return FALSE;
 }
 #endif
 
@@ -1149,30 +1150,30 @@ static void InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
 }
 
 #if defined(_WIN32)
-void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) {
-    D2CrashFrameStrc aFrames[128];
-    int nFrameCountClamped = 0x7f;
-    D2CrashFrameStrc* pFrame = aFrames;
-    do {
-      pFrame->dwReturnAddr = 0;
-      pFrame->dw04 = 0;
-      pFrame->dw08 = 0;
-      pFrame->dw0C = 0;
-      pFrame->b10 = 0;
-      memset(pFrame->a14, 0, sizeof(pFrame->a14));
-      pFrame++;
-      nFrameCountClamped--;
-    } while (nFrameCountClamped >= 0);
+void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) { __assume(0);
 
-    int32_t nFrameCount = vc8_thiscall(Engine::Application::DEBUG_UnwindStackFrames)((CONTEXT*)pContext, dwThreadId, aFrames, nMaxFrames);
-    if (nFrameCount <= 0) {
-      return;
-    }
-    if (nFrameCount > 0x80) {
-      nFrameCount = 0x80;
-    }
 
-    CRASH_FormatStackTrace(dwThreadId, aFrames, nFrameCount, pOutputCallback, pReport, bIncludeThreadName, bIncludeStackInfo);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 #endif
 

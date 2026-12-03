@@ -1156,8 +1156,8 @@ BOOL __fastcall ITEM_ApplyTimedBuffStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       GAME::Event::SetEvent(pGame, pUnit, 0xc, nStatValue, 0, 0);
     }
 
-    int* pCalcPtr = &pItemTxt->dwCalc1;
-    short int* pStatIdPtr = &pItemTxt->wStat1;
+    int* pCalcPtr = pItemTxt->dwCalc;
+    short int* pStatIdPtr = pItemTxt->wStat;
     for (nPrevBuffFrames = 0; nPrevBuffFrames < 3; nPrevBuffFrames++) {
       eUnitStat = (eD2UnitStat)*pStatIdPtr;
       if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {

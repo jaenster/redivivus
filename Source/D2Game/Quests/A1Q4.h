@@ -285,7 +285,7 @@ BOOL __fastcall Q04_StoreCairnStonesPosition(::SGAMEDATA * pGame, struct D2UnitS
 void __fastcall Q04_InitializeTristramObjects(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A1Q4 — Q04_SetTristramActiveFlag: sets the quest sub-struct "Tristram active"
 // byte (field_0x92) to 1. Setter only.
-void __fastcall Q04_SetTristramActiveFlag(::SGAMEDATA * pGame);
+void __fastcall Q04_SetTristramActiveFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A1Q4 — Q04_IsTristramActive: returns the quest sub-struct bAnyaMonsterAlive/Tristram
 // flag (whether the Tristram area is currently live). Getter only.
 uint32_t __fastcall Q04_IsTristramActive(::SGAMEDATA * pGame);

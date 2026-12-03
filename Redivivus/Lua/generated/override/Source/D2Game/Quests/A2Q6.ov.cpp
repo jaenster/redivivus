@@ -44,7 +44,7 @@ namespace D2Game::Quests::QUESTS::A2Q6 { constexpr auto d2lua_ov_9902 = &Q14_Com
 namespace D2Game::Quests::QUESTS::A2Q6 { constexpr auto d2lua_ov_9903 = &OBJOP_A2Q6_UseHoradricOrifice; }
 namespace D2Game::Quests::QUESTS::A2Q6 { constexpr auto d2lua_ov_9904 = &Q14_OnStaffUsedInOrifice; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.Q13_AICallback_Summoner", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9866, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.Q13_AICallback_Summoner", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9866, "vpw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.Q14_OnPlayerJoinNoop", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9867, "vppw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.Q14_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9868, "vpp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.Q14_NotifySevenTombsComplete", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9869, "npwp");
@@ -85,7 +85,7 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.OBJOP_A2Q6_UseHoradricOrifice", ::D2Ga
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q6.Q14_OnStaffUsedInOrifice", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9904, "vpww");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9866, "D2Game.Quests.QUESTS.A2Q6.Q13_AICallback_Summoner", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9866, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9866, "D2Game.Quests.QUESTS.A2Q6.Q13_AICallback_Summoner", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9866, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9867, "D2Game.Quests.QUESTS.A2Q6.Q14_OnPlayerJoinNoop", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9867, 2, "vppw", "SGAMEDATA|D2QuestDataStrc|D2UnitStrc"),
     D2LUA_OV(9868, "D2Game.Quests.QUESTS.A2Q6.Q14_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9868, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
     D2LUA_OV(9869, "D2Game.Quests.QUESTS.A2Q6.Q14_NotifySevenTombsComplete", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9869, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),

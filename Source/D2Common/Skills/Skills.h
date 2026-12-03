@@ -1049,7 +1049,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetItemsTxt {
 #ifndef D2_DEFINED_D2UniqueItemsTxt
 #define D2_DEFINED_D2UniqueItemsTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UniqueItemsTxt {
-    /* 0x00 */ uint16_t wId; // runtime row index assigned on load
+    /* 0x00 */ int16_t wId; // runtime row index assigned on load
     /* 0x02 */ char index[32];
     /* 0x22 */ uint16_t wNameStr; // string table ID for unique item name
     /* 0x24 */ short version;

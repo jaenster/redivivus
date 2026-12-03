@@ -2441,8 +2441,8 @@ static void __stdcall INV_FormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt
         break;
       case 2: {
         Fog::File::CONTAINER_InitializeBuffer(wszValueBuf, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        int32_t nValue = (int32_t)D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc1);
-        switch (pItemsTxt->wStat1) {
+        int32_t nValue = (int32_t)D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
+        switch (pItemsTxt->wStat[0]) {
           case 6:
           case 0x4a:
             nValue = D2Common::ITEMS::Items::ITEMS_GetBonusLifeBasedOnClass(pPlayer, nValue);
@@ -2463,7 +2463,7 @@ static void __stdcall INV_FormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt
       }
       case 3: {
         Fog::File::CONTAINER_InitializeBuffer(wszValueBuf, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        int32_t nValue = (int32_t)D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc1);
+        int32_t nValue = (int32_t)D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
         Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValueBuf, szValueAscii, 9);
@@ -2473,7 +2473,7 @@ static void __stdcall INV_FormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt
         break;
       }
       case 4: {
-        uint32_t nQuantity = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc1);
+        uint32_t nQuantity = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
         Fog::File::CONTAINER_InitializeBuffer(wszLongBuf, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x200, wszLongBuf, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr), nQuantity);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLongBuf);

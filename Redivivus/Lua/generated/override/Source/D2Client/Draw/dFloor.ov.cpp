@@ -42,7 +42,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(949, "D2Client.GAME.Draw.DRAW_CalcRoofLightGridOrtho", ::D2Client::GAME::Draw::d2lua_ov_949, 4, "vnnnpn", "D2GfxLightExStrc"),
     D2LUA_OV(950, "D2Client.GAME.Draw.DRAW_CalcRoofLightOrtho", ::D2Client::GAME::Draw::d2lua_ov_950, 4, "vpnnnnnnn", "D2GfxLightExStrc"),
     D2LUA_OV(951, "D2Client.GAME.Draw.DRAW_CalcRoofLightGridPerspective", ::D2Client::GAME::Draw::d2lua_ov_951, 4, "vnnnnpn", "D2GfxLightExStrc"),
-    D2LUA_OV(952, "D2Client.GAME.Draw.DRAW_CalcRoofLightPerspective", ::D2Client::GAME::Draw::d2lua_ov_952, 4, "vpnnnnn", "uint8_t"),
+    D2LUA_OV(952, "D2Client.GAME.Draw.DRAW_CalcRoofLightPerspective", ::D2Client::GAME::Draw::d2lua_ov_952, 4, "vpnnnnn", "D2GfxLightExStrc"),
     D2LUA_OV(953, "D2Client.GAME.Draw.DrawFloorTile", ::D2Client::GAME::Draw::d2lua_ov_953, 4, "vpppnnnn", "D2DrawFloorStrc|D2DrlgTileDataStrc|void"),
     D2LUA_OV(954, "D2Client.GAME.Draw.DRAW_DrawEdgeFloorTile", ::D2Client::GAME::Draw::d2lua_ov_954, 4, "vpnn", "D2DrawFloorStrc"),
     D2LUA_OV(955, "D2Client.GAME.Draw.DrawSubTile", ::D2Client::GAME::Draw::d2lua_ov_955, 4, "vpnnnn", "D2DrawFloorStrc"),

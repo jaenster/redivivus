@@ -30,7 +30,7 @@ namespace D2Game::Quests::QUESTS::A2Q6 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // a2q5.cpp - AI callback for The Summoner. When Summoner is killed, advances quest state and notifies players.
-void __fastcall Q13_AICallback_Summoner(::SGAMEDATA * pGame);
+void __fastcall Q13_AICallback_Summoner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall Q14_OnPlayerJoinNoop(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // A2Q6 "The Seven Tombs" — gossip/talk callback (state 0). Builds the NPC dialogue line shown when the player talks to Atma(0xc9)/Drognan(0xd2)/Cain(0xfb)/Tyrael(0xb1) etc. Reads the player's TheSevenTombs quest-record bits (JustCompleted/Step0x03/0x04 + per-NPC Step0x06..0x11 "already-talked" flags) plus nStateFlag to pick which gossip message index to display. Read-only w.r.t. quest state (only GetQuestState + GetQuestRecordState for TheArcaneSanctuary). Quest flow: TheSevenTombs is the Act2 finale — talk Jerhyn, kill Duriel, free Tyrael; completing opens Act3.
 void __fastcall Q14_Callback00_NpcActivate(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
