@@ -9541,17 +9541,15 @@ __declspec(noinline) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, in
       if (n100Percent <= nValue >> 4) {
         return nValue / n100Percent * nPercent;
       }
-    } else {
-      if (nPercent <= 0x10000) {
-        return nValue * nPercent / n100Percent;
-      }
+    } else if (nPercent > 0x10000) {
       if (n100Percent <= nPercent >> 4) {
         return nPercent / n100Percent * nValue;
       }
+    } else {
+      return nValue * nPercent / n100Percent;
     }
 
-    int64_t qwResult = _alldiv((uint32_t)((int64_t)nValue * (int64_t)nPercent), (uint32_t)((uint64_t)((int64_t)nValue * (int64_t)nPercent) >> 0x20), n100Percent, n100Percent >> 0x1f);
-    return (int32_t)qwResult;
+    return (int32_t)((int64_t)nValue * nPercent / n100Percent);
 }
 #endif // D2_DEFINED_INLINE_00483360
 #ifndef D2_DEFINED_INLINE_004e6c70
@@ -9694,22 +9692,14 @@ namespace D2Common { namespace Seed {
 #ifndef D2_DEFINED_INLINE_0045c390
 #define D2_DEFINED_INLINE_0045c390
 __declspec(noinline) inline uint32_t __fastcall UNIT_GetModuloFromSeed(D2SeedStrc * pSeed, uint32_t nModulo) {
-    D2SeedStrc DVar1;
     if ((int)nModulo <= 0) {
       return 0;
     }
-
-    int64_t nSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
     if (nModulo & nModulo - 1) {
-      DVar1 = (D2SeedStrc)(nSeedProduct + (uint64_t)pSeed->nSeedHigh);
-      pSeed->nSeedHigh = DVar1.nSeedHigh;
-      pSeed->nSeedLow = DVar1.nSeedLow;
-      return (uint32_t)(DVar1.nSeedLow % nModulo);
+      return D2_SeedRoll(pSeed) % nModulo;
     }
 
-    DVar1 = (D2SeedStrc)(nSeedProduct + (uint64_t)pSeed->nSeedHigh);
-    *pSeed = DVar1;
-    return nModulo - 1 & DVar1.nSeedLow;
+    return nModulo - 1 & D2_SeedRoll(pSeed);
 }
 #endif // D2_DEFINED_INLINE_0045c390
 #ifndef D2_DEFINED_INLINE_0045c3e0
@@ -9795,14 +9785,7 @@ __declspec(noinline) inline int32_t __fastcall MISSILE_GetBoltSpeed(int32_t nSki
 #ifndef D2_DEFINED_INLINE_004e6ca0
 #define D2_DEFINED_INLINE_004e6ca0
 __declspec(noinline) inline int32_t __fastcall TXT_Skills_GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
-    if ((int)eSkill < 0) {
-      return 0;
-    }
-    if (!((int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillsTxtLine = ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
     }
@@ -9849,14 +9832,7 @@ __declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
 __declspec(noinline) inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
-    if (nSkillId < 0) {
-      return 0;
-    }
-    if (!(nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillsTxt = ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
