@@ -1318,6 +1318,37 @@ export interface D2CharPortraitTextStrc {
     szName: CArray<number>;
     szTitle: CArray<number>;
 }
+/** struct D2CharSelCompStrc (Source/D2Launch/D2Launch.h). */
+export interface D2CharSelCompStrc {
+    nFlags: number;
+    nAnimSpeed: number;
+    nNumDirections: number;
+    pad_06: number;
+    nCurrentFrameFixed: number;
+    nNumFrames: number;
+    nFrameIncrement: number;
+    nScreenX: number;
+    nScreenY: number;
+    nPlayerClassId: number;
+    nAnimMode: number;
+    nWeaponClass: number;
+    nComponentTransforms: CArray<number>;
+    dwComponentCodes: CArray<number>;
+    nComponentClasses: CArray<number>;
+    ppCofCacheEntries: Pointer<"void">;
+    pGuildEmblemImage: Pointer<"DC6">;
+    nGuildEmblemColor1: number;
+    nGuildEmblemColor2: number;
+    pad_C2: number;
+    pNext: Pointer<"D2CharSelCompStrc">;
+    pPrev: Pointer<"D2CharSelCompStrc">;
+    wszDisplayString1: CArray<number>;
+    wszDisplayString2: CArray<number>;
+    wszDisplayString3: CArray<number>;
+    wszDisplayString4: CArray<number>;
+    nD2CharLevel: number;
+    dwProductCode: number;
+}
 /** struct D2CharSelLineBufStrc (Source/D2Launch/Src/CharSel.h). */
 export interface D2CharSelLineBufStrc {
     wszLineBuf: CArray<number>;
@@ -1965,6 +1996,14 @@ export interface D2CrashDumpRecordStrc {
     dwRecordType: number;
     nDwordCount: number;
     aData: CArray<number>;
+}
+/** struct D2CrashDumpRequestStrc (Source/Fog/Debug.h). */
+export interface D2CrashDumpRequestStrc {
+    hFile: Pointer<"void">;
+    pExceptionPointers: Pointer<"_EXCEPTION_POINTERS">;
+    dwThreadId: number;
+    szComment: Pointer<"char">;
+    bSuccess: boolean;
 }
 /** struct D2CrashFrameStrc (Source/Fog/Debug.h). */
 export interface D2CrashFrameStrc {
@@ -3337,6 +3376,76 @@ export interface D2DrlgWallLayerGridsStrc {
     nSubTypeLookupId: number;
     nSubTypeIndex: number;
     nSubTypeCount: number;
+}
+/** struct D2DynamicPathCoordsStrc (Source/D2Common/D2Common.h). */
+export interface D2DynamicPathCoordsStrc {
+    nOffsetX: number;
+    nPosX: number;
+    nOffsetY: number;
+    nPosY: number;
+}
+/** union D2DynamicPathCoordsUnion (Source/D2Common/D2Common.h). */
+export interface D2DynamicPathCoordsUnion {
+    tSubtile: D2DynamicPathCoordsStrc;
+    tFixed: CData;
+}
+/** struct D2DynamicPathStrc (Source/D2Common/D2Common.h). */
+export interface D2DynamicPathStrc {
+    Coords: D2DynamicPathCoordsUnion;
+    ScreenPos: CData;
+    nTargetX: number;
+    nTargetY: number;
+    nPrevTargetX: number;
+    nPrevTargetY: number;
+    nSavedTargetX: number;
+    nSavedTargetY: number;
+    pRoom: Pointer<"D2RoomStrc">;
+    pRoomNext: Pointer<"D2RoomStrc">;
+    nPathPointIndex: number;
+    dwPathPoints: number;
+    pServerPath: Pointer<"D2DynamicPathStrc">;
+    pOwner: Pointer<"D2UnitStrc">;
+    nFlags: number;
+    nSavedPathPoints: number;
+    ePathType: number;
+    dwPrevPathType: number;
+    nUnitSize: number;
+    nCollisionPattern: number;
+    nCollisionFlag: number;
+    nMoveTestCollisionMask: number;
+    eCollisionFlag: number;
+    _pad56: number;
+    pTargetUnit: Pointer<"D2UnitStrc">;
+    eTargetType: number;
+    nTargetGUID: number;
+    nDirection: number;
+    nNewDirection: number;
+    nDiffDirection: number;
+    nMissileSubOffset: number;
+    nMissileOffset: number;
+    _pad69: number;
+    nDirectionVectorX: number;
+    nDirectionVectorY: number;
+    nVelocityX: number;
+    nVelocityY: number;
+    _pad7A: number;
+    dwVelocity: number;
+    nCurrentVelocity: number;
+    nMaxVelocity: number;
+    nAcceleration: number;
+    nAccelerationCounter: number;
+    nDist: number;
+    nDistMax: number;
+    nIdaStarVariable: number;
+    nStepNum: number;
+    nDistance: number;
+    _pad95: number;
+    _pad96: number;
+    _pad97: number;
+    nDirOffset: number;
+    PathPoints: CArray<D2PathPointStrc>;
+    nSaveCoordsSize: number;
+    SaveCoords: CArray<D2PathPointStrc>;
 }
 /** struct D2ElemDmgStatTripleStrc (Source/D2Client/D2Client.h). */
 export interface D2ElemDmgStatTripleStrc {
@@ -6068,6 +6177,21 @@ export interface D2FogDebugModuleTableStrc {
     nCount: number;
     aEntries: CArray<D2FogDebugModuleEntryStrc>;
 }
+/** struct D2FogHeapBlockHdrStrc (Source/Storm/Source/SMem.h). */
+export interface D2FogHeapBlockHdrStrc {
+    wBlockSize: number;
+    byPadding: number;
+    byFlags: number;
+    uLink: D2FogHeapBlockLinkUnion;
+}
+/** union D2FogHeapBlockLinkUnion (Source/Storm/Source/SMem.h). */
+export interface D2FogHeapBlockLinkUnion {
+    dwHeapSignature: number;
+    tSignatureWords: {
+        wHeapAddr: number;
+        wSignature: number;
+    };
+}
 /** struct D2FogHeapDescStrc (Source/Storm/Source/SMem.h). */
 export interface D2FogHeapDescStrc {
     pNext: Pointer<"D2FogHeapDescStrc">;
@@ -6086,6 +6210,12 @@ export interface D2FogHeapDescStrc {
     nLargeBytes: number;
     nSourceLine: number;
     szName: CArray<number>;
+}
+/** struct D2FogLargeBlockHdrStrc (Source/Storm/Source/SMem.h). */
+export interface D2FogLargeBlockHdrStrc {
+    nSize: number;
+    pAllocBlock: Pointer<"D2FogHeapBlockHdrStrc">;
+    tHdr: D2FogHeapBlockHdrStrc;
 }
 /** struct D2FogModuleNodeStrc (Source/Fog/Debug.h). */
 export interface D2FogModuleNodeStrc {
@@ -17100,6 +17230,202 @@ export interface D2ItemsTableStrc {
     pMisc: Pointer<"D2ItemsTxt">;
     nMiscSize: number;
 }
+/** struct D2ItemsTxt (Source/D2Common/D2Common.h). */
+export interface D2ItemsTxt {
+    szFlippyFile: CArray<number>;
+    szInvFile: CArray<number>;
+    szUniqueInvFile: CArray<number>;
+    szSetInvFile: CArray<number>;
+    dwCode: number;
+    dwNormCode: number;
+    dwUberCode: number;
+    dwUltraCode: number;
+    dwAlternateGfx: number;
+    dwPSpell: number;
+    wState: number;
+    wCState1: number;
+    wCState2: number;
+    wStat: CArray<number>;
+    dwCalc: CArray<number>;
+    dwLen: number;
+    nSpellDesc: number;
+    pad_0xB5: number;
+    wSpellDescStr: number;
+    dwSpellDescCalc: number;
+    dwBetterGem: number;
+    dwWClass: number;
+    dw2HandedWClass: number;
+    dwTMogType: number;
+    dwMinAc: number;
+    dwMaxAc: number;
+    dwGambleCost: number;
+    dwSpeed: number;
+    dwBitfield1: number;
+    dwCost: number;
+    dwMinStack: number;
+    dwMaxStack: number;
+    dwSpawnStack: number;
+    dwGemOffset: number;
+    wNameStr: number;
+    wVersion: number;
+    wAutoPrefix: number;
+    wMissileType: number;
+    nRarity: number;
+    nLevel: number;
+    nMinDam: number;
+    nMaxDam: number;
+    nMinMisDam: number;
+    nMaxMisDam: number;
+    n2HandMinDam: number;
+    n2HandMaxDam: number;
+    nRangeAdder: number;
+    nStrBonus: number;
+    nDexBonus: number;
+    nReqStr: number;
+    wReqDex: number;
+    bAbsorbs: number;
+    bInvWidth: number;
+    bInvHeight: number;
+    bBlock: number;
+    bDurability: number;
+    bNoDurability: number;
+    bMissile: number;
+    bComponent: number;
+    bRArm: number;
+    bLArm: number;
+    bTorso: number;
+    bLegs: number;
+    bRSPad: number;
+    bLSPad: number;
+    b2Handed: boolean;
+    bUseable: number;
+    wType: number;
+    wType2: number;
+    bSubType: number;
+    wDropSound: number;
+    wUseSound: number;
+    bDropSfxFrame: number;
+    bUnique: number;
+    bQuest: number;
+    bQuestDiffCheck: number;
+    bTransparent: number;
+    bTransTbl: number;
+    pad0x12E: number;
+    bLightRadius: number;
+    bBelt: number;
+    bAutoBelt: number;
+    bStackable: boolean;
+    bSpawnable: number;
+    bSpellIcon: number;
+    bDurWarning: boolean;
+    bQntWarning: boolean;
+    bHasInv: boolean;
+    bGemSockets: boolean;
+    bTransmogrify: number;
+    bTMogMin: number;
+    bTMogMax: number;
+    bHitClass: number;
+    b1or2Handed: boolean;
+    bGemApplyType: boolean;
+    bLevelReq: number;
+    bMagicLvl: number;
+    bTransform: number;
+    bInvTrans: number;
+    bCompactSave: number;
+    bSkipName: number;
+    bNameable: boolean;
+    bAkaraMin: number;
+    bGheedMin: number;
+    bCharsiMin: number;
+    bFaraMin: number;
+    bLysanderMin: number;
+    bDrognanMin: number;
+    bHraltiMin: number;
+    bAlkorMin: number;
+    bOrmusMin: number;
+    bElzixMin: number;
+    bAshearaMin: number;
+    bCainMin: number;
+    bHalbuMin: number;
+    bJamellaMin: number;
+    bMalahMin: number;
+    bLarzukMin: number;
+    bDrehyaMin: number;
+    bAkaraMax: number;
+    bGheedMax: number;
+    bCharsiMax: number;
+    bFaraMax: number;
+    bLysanderMax: number;
+    bDrognanMax: number;
+    bHraltiMax: number;
+    bAlkorMax: number;
+    bOrmusMax: number;
+    bElzixMax: number;
+    bAshearaMax: number;
+    bCainMax: number;
+    bHalbuMax: number;
+    bJamellaMax: number;
+    bMalahMax: number;
+    bLarzukMax: number;
+    bDrehyaMax: number;
+    bAkaraMagicMin: number;
+    bGheedMagicMin: number;
+    bCharsiMagicMin: number;
+    bFaraMagicMin: number;
+    bLysanderMagicMin: number;
+    bDrognanMagicMin: number;
+    bHraltiMagicMin: number;
+    bAlkorMagicMin: number;
+    bOrmusMagicMin: number;
+    bElzixMagicMin: number;
+    bAshearaMagicMin: number;
+    bCainMagicMin: number;
+    bHalbuMagicMin: number;
+    bJamellaMagicMin: number;
+    bMalahMagicMin: number;
+    bLarzukMagicMin: number;
+    bDrehyaMagicMin: number;
+    bAkaraMagicMax: number;
+    bGheedMagicMax: number;
+    bCharsiMagicMax: number;
+    bFaraMagicMax: number;
+    bLysanderMagicMax: number;
+    bDrognanMagicMax: number;
+    bHraltiMagicMax: number;
+    bAlkorMagicMax: number;
+    bOrmusMagicMax: number;
+    bElzixMagicMax: number;
+    bAshearaMagicMax: number;
+    bCainMagicMax: number;
+    bHalbuMagicMax: number;
+    bJamellaMagicMax: number;
+    bMalahMagicMax: number;
+    bLarzukMagicMax: number;
+    bDrehyaMagicMax: number;
+    bAkaraMagicLvl: number;
+    bGheedMagicLvl: number;
+    bCharsiMagicLvl: number;
+    bFaraMagicLvl: number;
+    bLysanderMagicLvl: number;
+    bDrognanMagicLvl: number;
+    bHraltiMagicLvl: number;
+    bAlkorMagicLvl: number;
+    bOrmusMagicLvl: number;
+    bElzixMagicLvl: number;
+    bAshearaMagicLvl: number;
+    bCainMagicLvl: number;
+    bHalbuMagicLvl: number;
+    bJamellaMagicLvl: number;
+    bMalahMagicLvl: number;
+    bLarzukMagicLvl: number;
+    bDrehyaMagicLvl: number;
+    pad0x19B: number;
+    dwNightmareUpgrade: number;
+    dwHellUpgrade: number;
+    bPermStoreItem: number;
+    bMultibuy: number;
+    pad422: number;
+}
 /** struct D2KeyBindStrc (Source/D2Client/D2Client.h). */
 export interface D2KeyBindStrc {
     nCmdIndex: number;
@@ -22593,6 +22919,36 @@ export interface D2MonsterRegionFieldStrc {
 export interface D2MonsterRegionFieldSubStrc {
     aComponentVariants: CArray<number>;
 }
+/** struct D2MonsterRegionStrc (Source/D2Client/D2Client.h). */
+export interface D2MonsterRegionStrc {
+    nAct: number;
+    pad_0x1: CArray<number>;
+    nRoomsCount: number;
+    nRoomsWithMonsters: number;
+    nLevelRoomsCount: number;
+    nCounter: number;
+    nTotalRarity: number;
+    nSpawnCount: number;
+    pad_0x13: number;
+    pMonData: CArray<D2MonsterRegionFieldStrc>;
+    nMonsterDensity: number;
+    nBossMin: number;
+    nBossMax: number;
+    nMonWander: number;
+    pad_0x2BF: number;
+    eLevelId: number;
+    nMonsterCounter: number;
+    dwUniqueCount: number;
+    dwMonSpawnCount: number;
+    dwMonKillCount: number;
+    nBehaviorType: number;
+    bQuest: number;
+    field_0x2d9: number;
+    field_0x2da: number;
+    field_0x2db: number;
+    dwDungeonLevel: number;
+    dwDungeonLevelEx: number;
+}
 /** struct D2MonsterUModHandlerRowStrc (Source/D2Client/D2Client.h). */
 export interface D2MonsterUModHandlerRowStrc {
     pfnModeStart: Pointer<"void">;
@@ -27254,6 +27610,38 @@ export interface D2UniqueCandidateStrc {
     nUniqueIdx: number;
     nCumulativeWeight: number;
 }
+/** struct D2UniqueItemsTxt (Source/D2Common/D2Common.h). */
+export interface D2UniqueItemsTxt {
+    wId: number;
+    index: CArray<number>;
+    wNameStr: number;
+    version: number;
+    pad0x26: number;
+    dwItemCode: number;
+    enabled: number;
+    nolimit: number;
+    carry1: number;
+    ladder: number;
+    aFlagBytes: CArray<number>;
+    field_0x2d: number;
+    field_0x2e: number;
+    field_0x2f: number;
+    rarity: number;
+    lvl: number;
+    lvlReq: number;
+    chrtransform: number;
+    invtransform: number;
+    flippyfile: CArray<number>;
+    invfile: CArray<number>;
+    pad0x7A: number;
+    costMult: number;
+    costAdd: number;
+    dropsound: number;
+    usesound: number;
+    dropsfxframe: number;
+    pad0x89: CArray<number>;
+    sEntry: CArray<D2UniqueSetItemsTxtEntry>;
+}
 /** struct D2UniqueNameTablesStrc (Source/D2Common/D2Common.h). */
 export interface D2UniqueNameTablesStrc {
     apTable: CArray<Pointer<"uint16_t">>;
@@ -29629,6 +30017,7 @@ export interface EngineRecords {
     D2ChannelUserStrc: D2ChannelUserStrc;
     D2CharItemStrc: D2CharItemStrc;
     D2CharPortraitTextStrc: D2CharPortraitTextStrc;
+    D2CharSelCompStrc: D2CharSelCompStrc;
     D2CharSelLineBufStrc: D2CharSelLineBufStrc;
     D2CharSelSaveDataStrc: D2CharSelSaveDataStrc;
     D2CharSelStrc: D2CharSelStrc;
@@ -29686,6 +30075,7 @@ export interface EngineRecords {
     D2CorpseSkillEventArgStrc: D2CorpseSkillEventArgStrc;
     D2CorpseStrc: D2CorpseStrc;
     D2CrashDumpRecordStrc: D2CrashDumpRecordStrc;
+    D2CrashDumpRequestStrc: D2CrashDumpRequestStrc;
     D2CrashFrameStrc: D2CrashFrameStrc;
     D2CrashReportStrc: D2CrashReportStrc;
     D2CreateMonsterUnitStrc: D2CreateMonsterUnitStrc;
@@ -29773,6 +30163,9 @@ export interface EngineRecords {
     D2DrlgTileLinkStrc: D2DrlgTileLinkStrc;
     D2DrlgVertexStrc: D2DrlgVertexStrc;
     D2DrlgWallLayerGridsStrc: D2DrlgWallLayerGridsStrc;
+    D2DynamicPathCoordsStrc: D2DynamicPathCoordsStrc;
+    D2DynamicPathCoordsUnion: D2DynamicPathCoordsUnion;
+    D2DynamicPathStrc: D2DynamicPathStrc;
     D2ElemDmgStatTripleStrc: D2ElemDmgStatTripleStrc;
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;
@@ -29793,7 +30186,10 @@ export interface EngineRecords {
     D2FogArchiveStrc: D2FogArchiveStrc;
     D2FogDebugModuleEntryStrc: D2FogDebugModuleEntryStrc;
     D2FogDebugModuleTableStrc: D2FogDebugModuleTableStrc;
+    D2FogHeapBlockHdrStrc: D2FogHeapBlockHdrStrc;
+    D2FogHeapBlockLinkUnion: D2FogHeapBlockLinkUnion;
     D2FogHeapDescStrc: D2FogHeapDescStrc;
+    D2FogLargeBlockHdrStrc: D2FogLargeBlockHdrStrc;
     D2FogModuleNodeStrc: D2FogModuleNodeStrc;
     D2FontCacheEntryStrc: D2FontCacheEntryStrc;
     D2FontGlyphStrc: D2FontGlyphStrc;
@@ -30100,6 +30496,7 @@ export interface EngineRecords {
     D2ItemWeaponClassCodeStrc: D2ItemWeaponClassCodeStrc;
     D2ItemsEventMethodStrc: D2ItemsEventMethodStrc;
     D2ItemsTableStrc: D2ItemsTableStrc;
+    D2ItemsTxt: D2ItemsTxt;
     D2KeyBindStrc: D2KeyBindStrc;
     D2KeyFileHeaderStrc: D2KeyFileHeaderStrc;
     D2KeyFileStrc: D2KeyFileStrc;
@@ -30216,6 +30613,7 @@ export interface EngineRecords {
     D2MonsterPathParamStrc: D2MonsterPathParamStrc;
     D2MonsterRegionFieldStrc: D2MonsterRegionFieldStrc;
     D2MonsterRegionFieldSubStrc: D2MonsterRegionFieldSubStrc;
+    D2MonsterRegionStrc: D2MonsterRegionStrc;
     D2MonsterUModHandlerRowStrc: D2MonsterUModHandlerRowStrc;
     D2NET_CLIENT_D2GS_ServerToClient: D2NET_CLIENT_D2GS_ServerToClient;
     D2NET_SERVER_D2GS_ClientToServer: D2NET_SERVER_D2GS_ClientToServer;
@@ -30587,6 +30985,7 @@ export interface EngineRecords {
     D2UnionData0x64: D2UnionData0x64;
     D2UniqueCandidatePoolStrc: D2UniqueCandidatePoolStrc;
     D2UniqueCandidateStrc: D2UniqueCandidateStrc;
+    D2UniqueItemsTxt: D2UniqueItemsTxt;
     D2UniqueNameTablesStrc: D2UniqueNameTablesStrc;
     D2UniqueSetItemsTxtEntry: D2UniqueSetItemsTxtEntry;
     D2UnitDataClientSide: D2UnitDataClientSide;
