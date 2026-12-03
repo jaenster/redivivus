@@ -1267,4 +1267,13 @@ BOOL __fastcall Skills_SrvDoFunc_121_Rabies(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 0;
 }
 
+int32_t __fastcall GetTxtTableParam6(int32_t nSkillId) {
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    if (!pSkillsTxt) {
+      return 0;
+    }
+
+    return pSkillsTxt->Param[6];
+}
+
 } // namespace D2Game::SKILLS::SkillDruid
