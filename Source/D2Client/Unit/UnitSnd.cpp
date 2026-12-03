@@ -3170,128 +3170,95 @@ int32_t __fastcall UNITSND_GetFootstepSound(D2UnitStrc * pUnit, int32_t bIsRunni
 
 // Plays a unit's footstep sound for the current animation frame. For monsters, gates on walk/run-like animation modes and MonStats class range. Computes the step interval from frame count, anim speed and footstep count (FsCnt, FootstepLayer/FsPrb/FsOff from MonSounds.txt for monsters), debounces against the last step tick (dwSfxStepTicks), and picks the loudest of three candidate frame offsets. Selects walk vs run footstep via UNITSND_GetFootstepSound, plays it with distance-scaled channel priority (quieter when not the local player), optionally plays the layered footstep sound by probability, and stamps dwSfxStepTicks. Client/sound side effect only.
 void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
-    D2MonSoundsTxt* pDVar1;
-    int32_t nSoundChannelPrev;
-    int32_t nSoundChannelNext;
-    int32_t iVar2;
-    D2UnitStrc* pLocalPlayer;
-    uint32_t nCurrentFrame;
-    BOOL bIsRunOrRespawn;
-    int32_t nRunCheck;
-    eD2UnitType eUnitType;
-    eUnitType = GetSndUnitType(pUnit);
-    int32_t nUnitMode;
-    nUnitMode = GetSndUnitMode(pUnit);
+    eD2UnitType eUnitType = GetSndUnitType(pUnit);
+    int32_t nUnitMode = GetSndUnitMode(pUnit);
     if (eUnitType == UNIT_MONSTER) {
-      DWORD nMonClassIdOrSounds;
-      nMonClassIdOrSounds = GetSndUnitClassId(pUnit);
-      if ((int)nMonClassIdOrSounds < 0 || (int)nMonClassIdOrSounds >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        nMonClassIdOrSounds = -1;
+      int32_t nMonClassId = GetSndUnitClassId(pUnit);
+      if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        nMonClassId = -1;
       }
 
-      bIsRunOrRespawn = FALSE;
+      BOOL bWalking = FALSE;
       if (nUnitMode == 2 || nUnitMode == 0xf) {
-        bIsRunOrRespawn = TRUE;
+        bWalking = TRUE;
       }
-      if (nMonClassIdOrSounds == 0xf) {
-        if (nUnitMode == 1) {
-          goto time_footstep;
-        }
-      } else if (nMonClassIdOrSounds == 0x6e) {
-        bIsRunOrRespawn = nUnitMode == 8;
+
+      if (nMonClassId == 0xf && nUnitMode == 1) {
+        bWalking = TRUE;
+      } else if (nMonClassId == 0x6e) {
+        bWalking = nUnitMode == 8;
       }
-      if (!bIsRunOrRespawn) {
+
+      if (!bWalking) {
         return;
       }
     }
 
-    time_footstep:
-    nCurrentFrame = pUnit->nFrameCount;
-    uint32_t nFrame;
-    nFrame = pUnit->nGfxCurrentFrame;
-    int nAnimSpeed;
-    nAnimSpeed = (int)pUnit->nAnimSpeed;
-    uint32_t nFsOffset;
-    nFsOffset = 0;
+    uint32_t nFrame = pUnit->nGfxCurrentFrame;
+    uint32_t nFrameCount = pUnit->nFrameCount;
+    int nAnimSpeed = pUnit->nAnimSpeed;
     if (!nAnimSpeed) {
       return;
     }
 
-    eD2Sounds eFootstepLayerSnd;
-    eFootstepLayerSnd = SOUND_NONE;
-    uint32_t nFsProbability;
-    nFsProbability = 100;
-    uint32_t nFsCount;
-    nFsCount = 2;
+    uint32_t nFsCount = 2;
+    uint32_t nFsOffset = 0;
+    eD2Sounds eFootstepLayerSnd = SOUND_NONE;
+    uint32_t nFsProbability = 100;
     if (eUnitType == UNIT_MONSTER) {
-      pDVar1 = TxtGetSoundIdLineFromUnit(pUnit);
-      nFsCount = 2;
-      if (pDVar1) {
-        nFsCount = pDVar1->FsCnt;
-        eFootstepLayerSnd = pDVar1->FootstepLayer;
-        nFsProbability = pDVar1->FsPrb;
-        nFsOffset = pDVar1->FsOff << 8;
+      D2MonSoundsTxt* pMonSoundsTxt = TxtGetSoundIdLineFromUnit(pUnit);
+      if (pMonSoundsTxt) {
+        nFsOffset = pMonSoundsTxt->FsOff << 8;
+        nFsCount = pMonSoundsTxt->FsCnt;
+        eFootstepLayerSnd = pMonSoundsTxt->FootstepLayer;
+        nFsProbability = pMonSoundsTxt->FsPrb;
         if (!nFsCount) {
           return;
         }
       }
     }
 
-    uint32_t nRecordingIdx;
-    nRecordingIdx = GAME::Game::gnRecordingIndex();
-    uint32_t nStepInterval;
-    nStepInterval = nCurrentFrame / (nFsCount * nAnimSpeed);
-    uint32_t nElapsedTicks;
-    nElapsedTicks = nRecordingIdx - pUnit->uSideData.pClientSide.dwSfxStepTicks;
+    uint32_t nRecordingIdx = GAME::Game::gnRecordingIndex();
+    uint32_t nStepInterval = nFrameCount / (nFsCount * nAnimSpeed);
+    uint32_t nElapsedTicks = nRecordingIdx - pUnit->uSideData.pClientSide.dwSfxStepTicks;
     if (nFsCount > 1 && nElapsedTicks < nStepInterval * 2 / 3) {
       return;
     }
 
-    nCurrentFrame /= nFsCount;
-    nSoundChannelPrev = Sound::SOUND_PlayFootstepSound(nFrame, nFsOffset, nCurrentFrame);
-    nSoundChannelNext = Sound::SOUND_PlayFootstepSound(nFrame + nAnimSpeed, nFsOffset, nCurrentFrame);
-    iVar2 = Sound::SOUND_PlayFootstepSound(nFrame - nAnimSpeed, nFsOffset, nCurrentFrame);
-    if (nSoundChannelPrev >= nSoundChannelNext) {
-      return;
-    }
-    if (nSoundChannelPrev >= iVar2) {
+    uint32_t nStepLength = nFrameCount / nFsCount;
+    int32_t nStepDist = Sound::SOUND_PlayFootstepSound(nFrame, nFsOffset, nStepLength);
+    int32_t nStepDistNext = Sound::SOUND_PlayFootstepSound(nFrame + nAnimSpeed, nFsOffset, nStepLength);
+    int32_t nStepDistPrev = Sound::SOUND_PlayFootstepSound(nFrame - nAnimSpeed, nFsOffset, nStepLength);
+    if (nStepDist >= nStepDistNext || nStepDist >= nStepDistPrev) {
       return;
     }
 
-    nSoundChannelPrev = 0;
+    BOOL bRunning = FALSE;
     if (eUnitType == UNIT_PLAYER) {
-      bIsRunOrRespawn = nUnitMode == 3;
-    } else {
-      if (eUnitType != UNIT_MONSTER) {
-        goto play_footstep;
+      if (nUnitMode == 3) {
+        bRunning = TRUE;
       }
-
-      bIsRunOrRespawn = nUnitMode == 0xf;
-    }
-    if (bIsRunOrRespawn) {
-      nSoundChannelPrev = 1;
+    } else if (eUnitType == UNIT_MONSTER) {
+      if (nUnitMode == 0xf) {
+        bRunning = TRUE;
+      }
     }
 
-    play_footstep:
-    nRunCheck = 0;
-    nAnimSpeed = Sound::SOUND_PlaySound(UNITSND_GetFootstepSound(pUnit, nSoundChannelPrev), pUnit, 0, 0, nRunCheck);
-    if (nAnimSpeed) {
-      nCurrentFrame = 0xff;
-      pLocalPlayer = Player::GetPlayerUnit_UI();
-      if (pUnit != pLocalPlayer) {
-        nCurrentFrame = 200;
+    int32_t nChannel = Sound::SOUND_PlaySound(UNITSND_GetFootstepSound(pUnit, bRunning), pUnit, 0, 0, 0);
+    if (nChannel) {
+      int nVolume = 0xff;
+      if (pUnit != Player::GetPlayerUnit_UI()) {
+        nVolume = 200;
       }
-      if (nElapsedTicks > nStepInterval * 3 >> 1) {
-        nCurrentFrame = nCurrentFrame * 0xa0 / 0xff;
+      if (nElapsedTicks > nStepInterval * 3 / 2) {
+        nVolume = nVolume * 0xa0 / 0xff;
       }
 
-      Sound::SOUND_SetChannelPriority(nAnimSpeed, nCurrentFrame);
+      Sound::SOUND_SetChannelPriority(nChannel, nVolume);
     }
-    if (eFootstepLayerSnd != SOUND_NONE) {
-      nCurrentFrame = _Utils::RollRandomNumerUpToArgument(100);
-      if (nCurrentFrame < nFsProbability) {
-        Sound::SOUND_PlaySound(eFootstepLayerSnd, pUnit, 0, 0, 0);
-      }
+
+    if (eFootstepLayerSnd != SOUND_NONE && (uint32_t)_Utils::RollRandomNumerUpToArgument(100) < nFsProbability) {
+      Sound::SOUND_PlaySound(eFootstepLayerSnd, pUnit, 0, 0, 0);
     }
 
     SetSfxStepTicks(nRecordingIdx, pUnit);
