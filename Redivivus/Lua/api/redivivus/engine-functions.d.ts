@@ -8977,7 +8977,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_HandleItemPickup": EngineFunction<(this: void, nParam: P<T, "SGAMEDATA"> | undefined, pItemCodeTable: P<T, "uint8_t"> | undefined, pUnit: U<T> | undefined, bPreferGood: number) => number>;
     readonly "ITEMMODE_HasSocketedItems": EngineFunction<(this: void, pUnit: U<T> | undefined, szFile: P<T, "char"> | undefined, nLine: number) => number>;
     readonly "ITEMMODE_IdentifyItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
-    readonly "ITEMMODE_InitItemCreateContext": EngineFunction<(this: void, nItemClassId: number, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "ITEMMODE_InitItemCreateContext": EngineFunction<(this: void, nItemClassId: number, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => void>;
     readonly "ITEMMODE_IsSkillUsableCheck": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => number>;
     readonly "ITEMMODE_IsSkillUsableCheck_Unref_00580260": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => number>;
     readonly "ITEMMODE_MergeStackableItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit1: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
@@ -9820,7 +9820,7 @@ export interface NS_D2Game_Monster_MonsterMode<T extends Tier> {
     readonly "MONSTER_FireSpecialMissile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillLevel: number) => number>;
     readonly "MONSTER_HasAnimModeSequence": EngineFunction<(this: void, pUnit: U<T> | undefined, eAnimMode: number) => number>;
     readonly "MONSTER_OnDeathDispatch": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pMonsterKill: P<T, "D2ModeChangeStrc"> | undefined) => number>;
-    readonly "MONSTER_SetVelocityPercent": EngineFunction<(this: void, pPathParam: P<T, "D2MonsterPathParamStrc"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "MONSTER_SetVelocityPercent": EngineFunction<(this: void, pUnit: U<T> | undefined, pPathParam: P<T, "D2MonsterPathParamStrc"> | undefined) => void>;
     readonly "RegenAndPsnDecreaser": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nArg1: number, nArg2: number) => void>;
     readonly "ResetEngagedCombatAndStats": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "SERVER_ITEM_DecideDrops": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, bIsItemFindDrop: number, pUnitKill: P<T, "D2ModeChangeStrc"> | undefined) => void>;
