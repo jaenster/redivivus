@@ -6803,12 +6803,17 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
       }
     }
     if (gTextState.bTextStaticPopupActive) {
-      gTextState.pTextStaticPopupBox ? (void)0 : (Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02), exit(-1));
       BOOL bPopupAlive = 1;
-      if (gdwTextPopupExpireTime < GetTickCount()) {
-        bPopupAlive = 0;
+      if (gTextState.pTextStaticPopupBox) {
+        if (gdwTextPopupExpireTime < GetTickCount()) {
+          bPopupAlive = 0;
+        } else {
+          TEXT_DrawTextBoxWithBorderCheck(gpStaticTextPopup, gTextState.aTextStaticPopupRect);
+        }
       } else {
-        TEXT_DrawTextBoxWithBorderCheck(gpStaticTextPopup, gTextState.aTextStaticPopupRect);
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02);
+        exit(-1);
+        bPopupAlive = 0;
       }
 
       if (!bPopupAlive) {
