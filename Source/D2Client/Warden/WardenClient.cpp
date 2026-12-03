@@ -887,7 +887,7 @@ namespace D2Client::Warden {
 void __stdcall WARDEN_UnloadActiveModule() {
     if (gpWardenActiveModule) {
       D2WardenModuleStrc* pModule;
-      gpWardenActiveModule->pModuleObject->pFuncs->pfnUnload(gpWardenActiveModule->pModuleObject);
+      gpWardenActiveModule->pModuleObject->Unload();
       WARDEN_FreeModuleLibraries(gpWardenActiveModule);
       pModule = gpWardenActiveModule;
       if (!gpWardenActiveModule) {
@@ -918,7 +918,7 @@ void __fastcall WARDEN_ActivatePendingModule() {
     while (gpWardenPendingModule) {
       D2WardenModuleStrc* pDVar1;
       if (gpWardenActiveModule) {
-        gpWardenActiveModule->pModuleObject->pFuncs->pfnUnload(gpWardenActiveModule->pModuleObject);
+        gpWardenActiveModule->pModuleObject->Unload();
         WARDEN_FreeModuleLibraries(gpWardenActiveModule);
         pModule = gpWardenActiveModule;
         if (gpWardenActiveModule) {
@@ -933,7 +933,7 @@ void __fastcall WARDEN_ActivatePendingModule() {
       pVtable = pDVar1->pfnCreateInterface(&gWardenClient);
       gpWardenActiveModule->pModuleObject = pVtable;
       initArg = gpWardenModuleParam;
-      gpWardenActiveModule->pModuleObject->pFuncs->pfnGenerateRC4Keys(gpWardenActiveModule->pModuleObject, &initArg, 4);
+      gpWardenActiveModule->pModuleObject->GenerateRC4Keys(&initArg, 4);
     }
 }
 
@@ -943,7 +943,7 @@ void __fastcall WARDEN_HandleServerPacket(void * pPacket, uint32_t nPacketLen) {
     }
 
     uint32_t nResult = 0;
-    gpWardenActiveModule->pModuleObject->pFuncs->pfnHandlePacket(gpWardenActiveModule->pModuleObject, pPacket, nPacketLen, &nResult);
+    gpWardenActiveModule->pModuleObject->HandlePacket(pPacket, nPacketLen, &nResult);
     WARDEN_ActivatePendingModule();
 }
 
@@ -952,7 +952,7 @@ void __fastcall WARDEN_Tick(uint32_t dwTickArg) {
       return;
     }
 
-    gpWardenActiveModule->pModuleObject->pFuncs->pfnTick(gpWardenActiveModule->pModuleObject, dwTickArg);
+    gpWardenActiveModule->pModuleObject->Tick(dwTickArg);
     WARDEN_ActivatePendingModule();
 }
 
