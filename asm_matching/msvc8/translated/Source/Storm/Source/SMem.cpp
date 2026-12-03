@@ -179,8 +179,8 @@ static D2FogHeapDescStrc * __stdcall SMEM_LockHeapByBlockPtr(uint32_t * pnOutBuc
     return nHeapDescOffset;
 }
 
-static uint32_t * __stdcall SMemFindHeapByHash(uint32_t * pnOutBucket, int32_t nFlags, uint32_t nHash) {
-    uint32_t uBucketIndex = (uint8_t)nHash;
+static inline D2FogHeapDescStrc * __stdcall SMemFindHeapByHash(int * pnOutBucket, int32_t nFlags, uint32_t nHash) {
+    uint32_t uBucketIndex = nHash & 0xff;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + uBucketIndex);
     *pnOutBucket = uBucketIndex;
     D2FogHeapDescStrc* pHeapNode = g_SMemHeapBuckets[uBucketIndex];
@@ -200,7 +200,7 @@ static uint32_t * __stdcall SMemFindHeapByHash(uint32_t * pnOutBucket, int32_t n
       pHeapNode = pHeapNode->pNext;
     }
 
-    return (uint32_t*)&pHeapNode->pNext;
+    return pHeapNode;
 }
 
 // @blizzard Warning (SMEM.CPP)
@@ -1100,9 +1100,8 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       nMaxSize = 0x1000;
     }
 
-    do {
-      uint32_t nBucketIndex;
 #if !defined(_WIN32) && D2_BACKEND_POSIX
+    do {
       // The id is taken from the shared counter in one atomic step, and the heap is made and
       // returned under that id with the bucket's lock held throughout: the Windows body
       // increments the counter unlocked and returns its value after the lock is released, so
@@ -1111,48 +1110,48 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       do {
         nHeapId = nNextId + 1 ? nNextId + 1 : 0x80000000;
       } while (!__atomic_compare_exchange_n(&gnSMemHeapIdCounter, &nNextId, nHeapId, false, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED));
-      nBucketIndex = (uint8_t)nHeapId;
+      uint32_t nBucketIndex = (uint8_t)nHeapId;
+      EnterCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+      for (pHeap = g_SMemHeapBuckets[nBucketIndex]; pHeap; pHeap = pHeap->pNext) {
+        if (pHeap->nHash == nHeapId) {
+          break;
+        }
+      }
+      if (!pHeap) {
+        SMEM_AllocateHeap(nullptr, 0, nHeapId, nBucketIndex, 0x1000, nMaxSize, 0x10000);
+        LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+        return nHeapId;
+      }
+      LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+    } while (true);
 #else
+    // Find an unused id: an id is in use while a heap with it is found (the lookup leaves the
+    // bucket locked then).
+    for (;;) {
       gnSMemHeapIdCounter++;
       if (!gnSMemHeapIdCounter) {
         gnSMemHeapIdCounter = 0x80000000;
       }
 
-      nHeapId = gnSMemHeapIdCounter;
-      nBucketIndex = (uint8_t)gnSMemHeapIdCounter;
-#endif
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
-      pHeap = g_SMemHeapBuckets[nBucketIndex];
-      while (true) {
-        if (!pHeap) {
-#if !defined(_WIN32) && D2_BACKEND_POSIX
-          SMEM_AllocateHeap(nullptr, 0, nHeapId, nBucketIndex, 0x1000, nMaxSize, 0x10000);
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
-          return nHeapId;
-#else
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
-          nHeapId = gnSMemHeapIdCounter & 0xff;
-          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + nHeapId);
-          SMEM_AllocateHeap(nullptr, 0, gnSMemHeapIdCounter, nHeapId, 0x1000, nMaxSize, 0x10000);
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nHeapId);
-          if (!gnSMemHeapIdCounter) {
-            SMEM_Warning((char*)"SMemHeapCreate()", -1, 8);
-          }
-
-          return gnSMemHeapIdCounter;
-#endif
-        }
-        if (pHeap->nHash == nHeapId) {
-          break;
-        }
-
-        pHeap = pHeap->pNext;
+      int nLockedBucket;
+      if (!SMemFindHeapByHash(&nLockedBucket, 1, gnSMemHeapIdCounter)) {
+        break;
       }
-
-      if (nBucketIndex != -1) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+      if (nLockedBucket != -1) {
+        LeaveCriticalSection(DebugMemoryCriticalSection + nLockedBucket);
       }
-    } while (true);
+    }
+
+    nHeapId = (uint8_t)gnSMemHeapIdCounter;
+    EnterCriticalSection(DebugMemoryCriticalSection + nHeapId);
+    SMEM_AllocateHeap(nullptr, 0, gnSMemHeapIdCounter, nHeapId, 0x1000, nMaxSize, 0x10000);
+    LeaveCriticalSection(DebugMemoryCriticalSection + nHeapId);
+    if (!gnSMemHeapIdCounter) {
+      SMEM_Warning((char*)"SMemHeapCreate()", -1, 8);
+    }
+
+    return gnSMemHeapIdCounter;
+#endif
 }
 
 int32_t __stdcall SMemHeapDestroy(HSHEAP nHeapId) {
@@ -1527,24 +1526,16 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
       }
     }
 
-    uint32_t nLineSaved;
-    nLineSaved = nLine; // steer-ok: nLine's slot is reused for the bucket index below, so the line is copied first
-    uint32_t nHeapId;
-    nHeapId = SMEM_GetHandleByCaller(szFile, nLine);
-    uint32_t nBucketIndex;
-    nBucketIndex = nHeapId & 0xff;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
-    for (pHeap = g_SMemHeapBuckets[nBucketIndex]; nLine = nBucketIndex , pHeap != 0; pHeap = pHeap->pNext) {
-      if (pHeap->nHash == nHeapId) {
-        goto alloc_from_heap;
-      }
+    uint32_t nHeapId = SMEM_GetHandleByCaller(szFile, nLine);
+    int nLockedBucket;
+    pHeap = SMemFindHeapByHash(&nLockedBucket, 0, nHeapId);
+    if (!pHeap) {
+      pHeap = SMEM_AllocateHeap(szFile, nLine, nHeapId, nHeapId & 0xff, 0x1000, 0x1000, 0x10000);
     }
 
-    pHeap = SMEM_AllocateHeap(szFile, nLineSaved, nHeapId, nBucketIndex, 0x1000, 0x1000, 0x10000);
-    alloc_from_heap:
-    pMemory = SMEM_SatisfyAllocRequest(pHeap, nFlags, nSize, (int*)&nLine);
-    if (nLine != -1) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nLine);
+    pMemory = SMEM_SatisfyAllocRequest(pHeap, nFlags, nSize, &nLockedBucket);
+    if (nLockedBucket != -1) {
+      LeaveCriticalSection(DebugMemoryCriticalSection + nLockedBucket);
     }
     if (g_SMemPendingCleanupHeap && g_SMemPendingCleanupHeap != (void*)pHeap) {
       SMEM_FreeEmptyHeaps();
@@ -1692,7 +1683,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
     return pResult;
 }
 
-static void * keep_00411740 = (0 ? (SMemFindHeapByHash(*(uint32_t * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00411740 = (0 ? (SMemFindHeapByHash(*(int * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00411640 = (0 ? (SMEM_BlockFromObject(*(void * *)0), (void *)0) : (void *)0);
 static void * keep_00411660 = (0 ? (SMEM_HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004119a0 = (0 ? (SMEM_FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);
