@@ -80,7 +80,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RecalculateAllPetLimits", ::D2Game
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResetAllPetLimitsToBase", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9480, "vpw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.AllocPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9481, "vpw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_FreeAllPetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9482, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9483, "nwwppp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9483, "npwpwp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9484, "vpwwnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9485, "vpwwnp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9486, "nw");
@@ -122,7 +122,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9480, "D2Game.PLAYER.PlayerPets.PETS_ResetAllPetLimitsToBase", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9480, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9481, "D2Game.PLAYER.PlayerPets.AllocPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9481, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9482, "D2Game.PLAYER.PlayerPets.PETS_FreeAllPetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9482, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9483, "D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9483, 2, "nwwppp", "D2UnitStrc|D2UnitStrc|D2PetArguments|D2PetListStrc|SGAMEDATA"),
+    D2LUA_OV(9483, "D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9483, 2, "npwpwp", "SGAMEDATA|D2UnitStrc|D2PetListStrc|D2UnitStrc|D2PetArguments"),
     D2LUA_OV(9484, "D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9484, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(9485, "D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9485, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2PetDataStrc"),
     D2LUA_OV(9486, "D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9486, 2, "nw", "D2UnitStrc"),

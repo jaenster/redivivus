@@ -10240,7 +10240,7 @@ export interface NS_D2Game_PLAYER_PlayerMsg<T extends Tier> {
     readonly "CHAT_BroadcastToClient": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pContext: P<T, "D2ChatBroadcastCtx"> | undefined) => void>;
     readonly "CHAT_DeliverWhisper": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pContext: P<T, "D2ChatBroadcastCtx"> | undefined) => void>;
     readonly "CHAT_IsInteractingWithOtherPlayer": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pOtherUnit: U<T> | undefined) => number>;
-    readonly "CanInteractWithMerc": EngineFunction<(this: void, nCmdArg1: number, nCmdArg2: number, nCmdId: number, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, nMercGUID: number) => number>;
+    readonly "CanInteractWithMerc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nMercGUID: number, nCmdArg1: number, nCmdArg2: number, nCmdId: number) => number>;
     readonly "CastSkillOnLocation": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, nTargetX: number, nTargetY: number) => number>;
     readonly "CheckIfCanBeSkilled": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "CheckIfCoordsAreInRange": EngineFunction<(this: void, pUnit: U<T> | undefined, nRange: number, nX: number, nY: number) => number>;
@@ -10400,7 +10400,7 @@ export interface NS_D2Game_PLAYER_PlayerPets<T extends Tier> {
     readonly "GetPetUidByIndex": EngineFunction<(this: void, nIndex: number, pUnit: U<T> | undefined) => number>;
     readonly "GetPlayersPetData": EngineFunction<(this: void, pUnit: U<T> | undefined, nPetGUID: number) => P<T, "D2PetDataStrc"> | undefined>;
     readonly "KillHandlerPet": EngineFunction<(this: void, nUid: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
-    readonly "KillPetOnRecast": EngineFunction<(this: void, pUnit: U<T> | undefined, pMinion: U<T> | undefined, pPetArgs: P<T, "D2PetArguments"> | undefined, pPetList: P<T, "D2PetListStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
+    readonly "KillPetOnRecast": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPetList: P<T, "D2PetListStrc"> | undefined, pMinion: U<T> | undefined, pPetArgs: P<T, "D2PetArguments"> | undefined) => number>;
     readonly "KillingPets": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nTargetGUID: number, pPetList: P<T, "D2PetListStrc"> | undefined, bKill: number) => void>;
     readonly "PETS_FreeAllPetsByType": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "PETS_FreeOrKillPetList": EngineFunction<(this: void, pUnit: U<T> | undefined, pPetList: P<T, "D2PetListStrc"> | undefined, bIsHireable: number, bKillForRevive: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;

@@ -283,7 +283,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x42_StaffInOrifice1", ::D2Game::PL
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x43_StaffInOrifice2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9415, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x44_StaffInOrifice", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9416, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x45_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9417, "npwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9418, "nnnnwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9418, "npwnnnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x46_NpcInteractMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9419, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x47_CommandMercenary", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9420, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x48_CutsceneOver", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9421, "npwpn");
@@ -439,7 +439,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9415, "D2Game.PLAYER.PlayerMsg.SCMD_0x43_StaffInOrifice2", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9415, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
     D2LUA_OV(9416, "D2Game.PLAYER.PlayerMsg.SCMD_0x44_StaffInOrifice", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9416, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x44_StaffInOrifice"),
     D2LUA_OV(9417, "D2Game.PLAYER.PlayerMsg.SCMD_0x45_Unused", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9417, 2, "npwpn", "SGAMEDATA|D2UnitStrc|char"),
-    D2LUA_OV(9418, "D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9418, 2, "nnnnwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9418, "D2Game.PLAYER.PlayerMsg.CanInteractWithMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9418, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9419, "D2Game.PLAYER.PlayerMsg.SCMD_0x46_NpcInteractMerc", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9419, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x46_NpcInteractMerc"),
     D2LUA_OV(9420, "D2Game.PLAYER.PlayerMsg.SCMD_0x47_CommandMercenary", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9420, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x47_CommandMercenary"),
     D2LUA_OV(9421, "D2Game.PLAYER.PlayerMsg.SCMD_0x48_CutsceneOver", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9421, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x48_CutsceneOver"),
