@@ -1039,19 +1039,7 @@ int __fastcall PLRSAVE_LoadItemsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // @sourcefile .\PLAYER\PlrSave2.cpp
 // 1.14d mac: 0020ca5f
 int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppCorpseList, uint8_t * pOwnerUnit, uint32_t dwFileVersion, int * pnErrorCode) {
-    D2UnitStrc* pCorpseUnit;
-    char* szName;
-    int nResult;
-    int nItemLoadError;
-    int nCorpseIdx;
-    int32_t arg6;
-    uint8_t bCorpseInit;
-    int32_t nOwnerGUID;
-    int32_t nPosY;
-    ::SGAMEDATA* pGame_00;
-    uint32_t pReserved;
-    D2RoomStrc* pRoom;
-    short int* psVar1 = (short int*)*ppCorpseList;
+    uint8_t* pReadPtr = *ppCorpseList;
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x733);
     if (!pClient) {
       if (pnErrorCode) {
@@ -1060,14 +1048,14 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
 
       return 0x15;
     }
-    if (psVar1 + 2 > (short*)pOwnerUnit) {
+    if (pReadPtr + 4 > pOwnerUnit) {
       if (pnErrorCode) {
         *pnErrorCode = 0x66;
       }
 
       return 0x15;
     }
-    if (*psVar1 != 0x4d4a) {
+    if (*(uint16_t*)pReadPtr != 0x4d4a) {
       if (pnErrorCode) {
         *pnErrorCode = 0x67;
       }
@@ -1075,8 +1063,9 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
       return 0x15;
     }
 
-    uint16_t wCorpseCount = psVar1[1];
-    short int* pReadPtr = psVar1 + 2;
+    pReadPtr += 2;
+    const uint16_t wCorpseCount = *(uint16_t*)pReadPtr;
+    pReadPtr += 2;
     if (wCorpseCount > 1) {
       if (pnErrorCode) {
         *pnErrorCode = 0x68;
@@ -1085,62 +1074,47 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
       return 0x15;
     }
 
-    int32_t nClassId;
-    nCorpseIdx = 0;
-    if (wCorpseCount) {
-      do {
-        pReadPtr += 6;
-        if (pReadPtr > (short*)pOwnerUnit) {
-          if (pnErrorCode) {
-            *pnErrorCode = 0x69;
-          }
-
-          return 0x15;
+    for (int nCorpseIdx = 0; nCorpseIdx < wCorpseCount; ++nCorpseIdx) {
+      if (pReadPtr + 12 > pOwnerUnit) {
+        if (pnErrorCode) {
+          *pnErrorCode = 0x69;
         }
 
-        pReserved = 0;
-        arg6 = 0x11;
-        bCorpseInit = 1;
-        pRoom = 0;
-        nPosY = 0;
-        nOwnerGUID = 0;
-        pGame_00 = pGame;
-        pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, D2Common::Units::GetClassId(pUnit), nOwnerGUID, nPosY, pGame_00, pRoom, bCorpseInit, arg6, pReserved);
-        if (!pCorpseUnit) {
-          if (pnErrorCode) {
-            *pnErrorCode = 0x6a;
-          }
+        return 0x15;
+      }
 
-          return 0x15;
+      uint8_t* pItemData = pReadPtr + 12;
+      D2UnitStrc* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, D2Common::Units::GetClassId(pUnit), 0, 0, pGame, nullptr, 1, 0x11, 0);
+      if (!pCorpseUnit) {
+        if (pnErrorCode) {
+          *pnErrorCode = 0x6a;
         }
 
-        pCorpseUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-        UNIT::SUnit::SetClient(pCorpseUnit, pClient);
-        szName = GAME::Clients::GetCharName(pClient);
-        D2Common::Units::SetNameInPlayerData(pCorpseUnit, szName);
-        UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
-        D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
-        pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
-        nClassId = D2Common::Units::GetGUID(pUnit);
-        D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, nClassId);
-        nItemLoadError = 0;
-        nResult = PLRSAVE_LoadItemsFromBuffer(pGame, pCorpseUnit, (uint8_t**)&pReadPtr, pOwnerUnit, dwFileVersion, 1, &nItemLoadError);
-        if (nResult) {
-          if (pnErrorCode) {
-            *pnErrorCode = nItemLoadError;
-          }
+        return 0x15;
+      }
 
-          return 0x15;
+      pCorpseUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
+      UNIT::SUnit::SetClient(pCorpseUnit, pClient);
+      D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(pClient));
+      UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
+      D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
+      pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
+      D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, D2Common::Units::GetGUID(pUnit));
+      int nItemLoadError = 0;
+      if (PLRSAVE_LoadItemsFromBuffer(pGame, pCorpseUnit, &pItemData, pOwnerUnit, dwFileVersion, 1, &nItemLoadError)) {
+        if (pnErrorCode) {
+          *pnErrorCode = nItemLoadError;
         }
 
-        D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, pCorpseUnit->nUnitGUID, 0, UNIT_MONSTER);
-        nResult = pCorpseUnit->nUnitGUID;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, D2Common::Units::GetGUID(pUnit), nResult, (bool)1);
-        nCorpseIdx++;
-      } while (nCorpseIdx < (int)(uint32_t)wCorpseCount);
+        return 0x15;
+      }
+
+      D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 0, UNIT_MONSTER);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, D2Common::Units::GetGUID(pUnit), pCorpseUnit->nUnitGUID, (bool)1);
+      pReadPtr = pItemData;
     }
 
-    *ppCorpseList = (uint8_t*)pReadPtr;
+    *ppCorpseList = pReadPtr;
     return 0;
 }
 
