@@ -966,44 +966,47 @@ static D2NpcGreetingSoundsStrc gaNpcGreetingSounds[29] = {
 // Provenance: 1.14d asm 004e0590; callers pass nMode 1 (004b510e greeting, 004cc04d mercenary) or the greeting mode (004b691b).
 // 1.14d mac: 0011e988
 int32_t __fastcall SOUND_SelectNpcGreetingSound(D2UnitStrc * pUnit, int32_t nMode) {
-    int32_t nCycleIdx;
+    int nSoundId;
     D2NpcGreetingSoundsStrc* pGreetingSounds = SOUND_GetNpcGreetingSounds(pUnit);
     if (!pGreetingSounds) {
       return 0;
     }
+
     if (nMode == 2) {
       return pGreetingSounds->nReturnSoundId;
     }
 
-    uint32_t nRetryCount = 0;
-    do {
-      int nSoundId;
+    for (uint32_t nRetryCount = 0; nRetryCount < 20; ++nRetryCount) {
       nSoundId = pGreetingSounds->nGreetingSoundId;
-      if (!nMode && pGreetingSounds->nInactiveSoundId) {
-        nCycleIdx = _Utils::RollRandomNumerUpToArgument(2);
-        if (!nCycleIdx) {
-          nSoundId = pGreetingSounds->nInactiveSoundId;
-        }
+      if (!nMode && pGreetingSounds->nInactiveSoundId && !_Utils::RollRandomNumerUpToArgument(2)) {
+        nSoundId = pGreetingSounds->nInactiveSoundId;
       }
-      if (pGreetingSounds->nTimeOfDaySoundId && (!nSoundId || (nCycleIdx = _Utils::RollRandomNumerUpToArgument(3) , !nCycleIdx))) {
-        nCycleIdx = D2Common::Environment::DRLGENV_GetCycleIndexFromAct(Game::sgpDrlgAct);
-        nSoundId = pGreetingSounds->nTimeOfDaySoundId;
-        if (nCycleIdx != 1) {
-          if (nCycleIdx >= 0x2 && nCycleIdx <= 0x3) {
-            nSoundId++;
-          } else {
-            nSoundId += 2;
+
+      if (pGreetingSounds->nTimeOfDaySoundId) {
+        if (!nSoundId || !_Utils::RollRandomNumerUpToArgument(3)) {
+          const int nCycleIdx = D2Common::Environment::DRLGENV_GetCycleIndexFromAct(Game::sgpDrlgAct);
+          nSoundId = pGreetingSounds->nTimeOfDaySoundId;
+          if (nCycleIdx != 1) {
+            if (nCycleIdx >= 2 && nCycleIdx <= 3) {
+              nSoundId += 1;
+            } else {
+              nSoundId += 2;
+            }
           }
         }
+        nSoundId = D2Client::Sound::SoundHdr::SOUNDHDR_RandomizeSoundFromGroup(nSoundId);
+      } else {
+        nSoundId = D2Client::Sound::SoundHdr::SOUNDHDR_RandomizeSoundFromGroup(nSoundId);
       }
 
-      nCycleIdx = D2Client::Sound::SoundHdr::SOUNDHDR_RandomizeSoundFromGroup(nSoundId);
-    } while (nCycleIdx == pGreetingSounds->nLastSoundId && (nRetryCount++ , nRetryCount < 0x14));
+      if (nSoundId != pGreetingSounds->nLastSoundId) {
+        break;
+      }
+    }
 
-    pGreetingSounds->nLastSoundId = nCycleIdx;
-    int32_t nRecordingIdx = Game::gnRecordingIndex();
-    pGreetingSounds->nLastRecordingIdx = nRecordingIdx;
-    return nCycleIdx;
+    pGreetingSounds->nLastSoundId = nSoundId;
+    pGreetingSounds->nLastRecordingIdx = Game::gnRecordingIndex();
+    return nSoundId;
 }
 
 BOOL __stdcall SOUND_GetDialogDataInitialized() {

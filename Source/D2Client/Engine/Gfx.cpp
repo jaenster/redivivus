@@ -941,77 +941,56 @@ static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInf
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069668
 static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_t nAnimMode, D2UnitStrc * pUnit) {
-    BOOL BVar1;
+    int nWeaponParam = 0;
+    char szCofPath[260] = {0};
+    if (!GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
+      return nullptr;
+    }
+
+    D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    D2GfxInfoUnkStrc* pNewEntry;
-    eD2UnitType eUnitType;
-    int* pCofData;
-    D2CofCacheStrc* pTextureCache;
-    uint32_t nAnimModeCopy;
-    char szCofPath[260];
-    int nWeaponParam;
-    nWeaponParam = 0;
-    szCofPath[0] = '\0';
-    memset(szCofPath + 1, 0, sizeof(szCofPath) - 1);
-    int bResult;
-    bResult = GfxUtil::GFXUTIL_IsValidUnitType(pUnit);
-    if (!bResult) {
-      return nullptr;
-    }
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
-      D2UnitStrc* pOwner;
-      BVar1 = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25);
-      if (BVar1) {
-        pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (pOwner) {
-          pInventory = pOwner->pInventory;
-          goto load_cof;
-        }
-      }
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      pInventory = pOwner->pInventory;
+    } else {
+      pInventory = pUnit->pInventory;
     }
 
-    pInventory = pUnit->pInventory;
-    load_cof:
-    nAnimModeCopy = nAnimMode;
     D2Common::COMPOSIT::Composit::COMPOSIT_GetCofPathWithTransform(pUnit, szCofPath, &nWeaponParam, 1, 1, pInventory, nAnimMode);
-    D2GfxInfoStrc* pGfxInfoEntry = szCofPath[0] != '\0' ? UNIT::CUnit::GetGfxInfo(pUnit) : 0;
-    if (!pGfxInfoEntry) {
+    if (!szCofPath[0]) {
       return nullptr;
     }
 
-    BVar1 = GFX_FindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimModeCopy);
-    if (BVar1) {
-      pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
+    D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
+    if (!pGfxInfo) {
+      return nullptr;
+    }
+
+    if (GFX_FindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimMode)) {
+      D2GfxInfoUnkStrc* pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
       if (!pNewEntry) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
         exit(-1);
       }
 
       memset(pNewEntry, 0, sizeof(*pNewEntry));
-      eUnitType = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit);
-      pTextureCache = &gPlayerCofCache;
-      if (eUnitType != UNIT_PLAYER) {
-        pTextureCache = &gMonsterCofCache;
-      }
 
-      pCofData = (int*)GFX_FindTextureInCache(pTextureCache, szCofPath);
-      if (!pCofData) {
-        pCofData = (int*)GFX_LoadCofFile(pTextureCache, szCofPath);
-        if (!(D2CofTextureCacheEntryStrc*)pCofData) {
+      D2CofCacheStrc* pCofCache = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER ? &gPlayerCofCache : &gMonsterCofCache;
+      D2CofTextureCacheEntryStrc* pCofEntry = (D2CofTextureCacheEntryStrc*)GFX_FindTextureInCache(pCofCache, szCofPath);
+      if (!pCofEntry) {
+        pCofEntry = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(pCofCache, szCofPath);
+        if (!pCofEntry) {
           return nullptr;
         }
       }
 
       pNewEntry->nAnimMode = nAnimMode;
       pNewEntry->nWeaponParam = nWeaponParam;
-      pNewEntry->pCofDataArray = (D2CofTextureCacheEntryStrc*)pCofData;
-      pNewEntry->pNext = pGfxInfoEntry->pGfxInfoUnk;
-      pGfxInfoEntry->pGfxInfoUnk = pNewEntry;
-      nAnimModeCopy = nAnimMode;
+      pNewEntry->pCofDataArray = pCofEntry;
+      pNewEntry->pNext = pGfxInfo->pGfxInfoUnk;
+      pGfxInfo->pGfxInfoUnk = pNewEntry;
     }
 
-    uint8_t* pGfxCofData = GFX_GetGfxInfoCofData(pUnit, nAnimModeCopy);
-    return pGfxCofData;
+    return GFX_GetGfxInfoCofData(pUnit, nAnimMode);
 }
 
 using ::D2Common::Units::GetTypeInline;

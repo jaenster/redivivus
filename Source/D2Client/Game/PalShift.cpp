@@ -278,57 +278,53 @@ void __stdcall PALSHIFT_InitPalShiftTable() {
 // Returns a pointer into the monster's palette-shift transform table for the given unit's current pal-shift index. Returns null for non-monster units or those without a palette-shift entry. For random transforms (index 8-37) uses PalShift_RandTransform; for blood-palette indices (2-7) returns the green-blood sub-table offset if blood is enabled and the monster uses local blood; otherwise returns the base palette-shift offset. Halts if the random index is out of the 30-entry range.
 // 1.14d mac: 0007428f
 D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2UnitStrc * pUnit) {
-    BOOL nBloodFlag;
-    D2MonStats2Txt* pMonStats2;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return nullptr;
-    }
+    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+      D2PalShiftEntryStrc* pPalShiftEntry = gpMonsterPalShiftList[pUnit->nClassId].pPalShift;
+      if (!pPalShiftEntry) {
+        return nullptr;
+      }
 
-    D2PalShiftEntryStrc* pPalShiftEntryPtr = gpMonsterPalShiftList[pUnit->nClassId].pPalShift;
-    if (!pPalShiftEntryPtr) {
-      return nullptr;
-    }
-
-    int32_t nPalShiftIndex = UNIT::CUnit::GetPalShiftIndex(pUnit);
-    switch (nPalShiftIndex) {
-      case 0:
-
-      case 1:
-        if (pUnit->nClassId - 0x16bU > 1) {
-          return nullptr;
-        }
-      break;
-      default:
-        if (gbPalShiftRandTransformLoaded) {
-          if (nPalShiftIndex - 8U <= 0x1d) {
-            return (D2GamePalShiftRandTransformStrc**)(PalShift_RandTransform + (nPalShiftIndex - 8U << 8));
-            return (D2GamePalShiftRandTransformStrc**)(PalShift_RandTransform + (nPalShiftIndex - 8U << 8));
+      int32_t nPalShiftIndex = UNIT::CUnit::GetPalShiftIndex(pUnit);
+      switch (nPalShiftIndex) {
+        case 0:
+        case 1:
+          switch (pUnit->nClassId) {
+            case 0x16b:
+            case 0x16c:
+              return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
           }
+          return nullptr;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+          break;
+        default:
+          if (gbPalShiftRandTransformLoaded) {
+            nPalShiftIndex -= 8;
+            if (!(nPalShiftIndex >= 0 && nPalShiftIndex < 0x1e)) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
+              exit(-1);
+            }
 
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
-          exit(-1);
-        }
-      case 2:
+            return (D2GamePalShiftRandTransformStrc**)&PalShift_RandTransform[nPalShiftIndex * 0x100];
+          }
+          break;
+      }
 
-      case 3:
-
-      case 4:
-
-      case 5:
-
-      case 6:
-
-      case 7:
-        nBloodFlag = Game::GAMEDATA_GetBloodFlag();
-      if (nBloodFlag) {
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+      if (Game::GAMEDATA_GetBloodFlag()) {
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
         if (pMonStats2 && pMonStats2->byLocalBlood == 2) {
-          return (D2GamePalShiftRandTransformStrc**)(pPalShiftEntryPtr->aPalShifts + (nPalShiftIndex * 0x100 + 0x800));
+          return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100 + 0x800];
         }
       }
+
+      return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
     }
 
-    return (D2GamePalShiftRandTransformStrc**)(pPalShiftEntryPtr->aPalShifts + nPalShiftIndex * 0x100);
+    return nullptr;
 }
 
 using ::D2Common::Units::GetClassIdInline;
