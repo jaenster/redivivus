@@ -798,14 +798,23 @@ D2UnitStrc * __fastcall MakeMissile(eMissilesId neMissilesId, D2UnitStrc * pUnit
 
 static int32_t SKILL_CanTargetDeadMonster(D2UnitStrc * pUnit, eD2Skills eSkills) {
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget) {
-      D2SkillsTxt* pSkillTxt;
-      pSkillTxt = (int)eSkills >= 0 && (int)eSkills < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkills : nullptr;
-      if (!pSkillTxt) {
-        return 0;
-      }
-      if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pTarget->eUnitType == UNIT_MONSTER && pTarget->eAnimMode.ePlayerMode == Kick) {
+    if (!pTarget) {
+      return 1;
+    }
+
+    D2SkillsTxt* pSkillTxt = (int)eSkills >= 0 && (int)eSkills < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkills : nullptr;
+    if (!pSkillTxt) {
+      return 0;
+    }
+
+    if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+      const eD2UnitType eUnitType = pTarget->eUnitType;
+      if (eUnitType == UNIT_MONSTER && pTarget->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
         return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
+      }
+
+      if (eUnitType == UNIT_PLAYER) {
+        return 1;
       }
     }
 
@@ -1936,30 +1945,29 @@ int32_t __fastcall SKILLS_CltStartSkillCast(D2UnitStrc * pUnit, int * pnCastArgs
 
 // 1.14d mac: 0008369f
 int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastArgs) {
-    int nMonClassId;
-    int32_t nTargetY = pnCastArgs[3];
-    int32_t nX = pnCastArgs[2];
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
-    if (bCanDualWield) {
+    const int32_t nX = pnCastArgs[2];
+    const int32_t nY = pnCastArgs[3];
+    if (D2Common::Units::CanDualWield(pUnit)) {
       SKILLS_HandleDualWieldWeaponSwap(pnCastArgs, pUnit);
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nTargetY);
-    D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nTargetY);
-    if (pUnit->eUnitType == UNIT_MONSTER) {
-      uint8_t bNewDir;
-      nMonClassId = pUnit->nClassId;
-      D2MonStatsTxt* pMonStatsTxt;
-      if ((pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr) && *(int*)pMonStatsTxt->Code == 0x20204250) {
-        bNewDir = D2Common::PATH::DynamicPath::UpdateDirection(pUnit->pPath.pDynamicPath);
-        bNewDir = bNewDir + 0x38 & 0x3f;
-        D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, bNewDir);
-      }
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
+    D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nY);
+    D2MonStatsTxt* pMonStatsTxt = nullptr;
+    const eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_MONSTER) {
+      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
+    } else if (eUnitType == UNIT_PLAYER) {
+      pMonStatsTxt = nullptr;
+    }
+
+    if (pMonStatsTxt && *(int*)pMonStatsTxt->Code == 0x20204250) {
+      uint8_t nNewDirection = (D2Common::PATH::DynamicPath::UpdateDirection(pUnit->pPath.pDynamicPath) + 0x38) % 64;
+      D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, nNewDirection);
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-    nTargetY = SKILLS_CastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
-    return nTargetY;
+    return SKILLS_CastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
 }
 
 // Spawns a full 360-degree ring of 64 missiles (one per 4-byte entry in ganMissileRingCosOffsets/ganMissileRingSinOffsets). When pSkillArg1 is NULL fires all from pSkillArg2 (toggling a flag for MISSILE_Diabfire). When pSkillArg1 is non-NULL, randomly assigns each missile to pSkillArg1 or pSkillArg2 using the owner's RNG seed (1-in-6 chance selects pSkillArg1). Used by Nova-style skills.
