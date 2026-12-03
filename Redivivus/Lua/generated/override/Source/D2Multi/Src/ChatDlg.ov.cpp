@@ -182,7 +182,7 @@ D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_InitializeCriticalSection", ::D2Multi::C
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DeleteCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12348, "v");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreChatMsg", ::D2Multi::ChatDlg::d2lua_ov_12349, "pnnp");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FreeChatMsgNode", ::D2Multi::ChatDlg::d2lua_ov_12350, "vp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12351, "vnnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12351, "vpnn");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043e370", ::D2Multi::ChatDlg::d2lua_ov_12352, "p");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ProcessPendingMessages", ::D2Multi::ChatDlg::d2lua_ov_12353, "v");
 #if D2_MAC_CARBON
@@ -326,11 +326,11 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12348, "D2Multi.ChatDlg.CHATDLG_DeleteCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12348, 4, "v", ""),
     D2LUA_OV(12349, "D2Multi.ChatDlg.StoreChatMsg", ::D2Multi::ChatDlg::d2lua_ov_12349, 4, "pnnp", "D2ChatDlgUnknown_0x10|char"),
     D2LUA_OV(12350, "D2Multi.ChatDlg.CHATDLG_FreeChatMsgNode", ::D2Multi::ChatDlg::d2lua_ov_12350, 4, "vp", "void"),
-    D2LUA_OV(12351, "D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12351, 4, "vnnp", "char"),
+    D2LUA_OV(12351, "D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12351, 4, "vpnn", "char"),
     D2LUA_OV(12352, "D2Multi.ChatDlg.Unreferenced_0043e370", ::D2Multi::ChatDlg::d2lua_ov_12352, 4, "p", "D2ChatDlgUnknown_0x10"),
     D2LUA_OV(12353, "D2Multi.ChatDlg.CHATDLG_ProcessPendingMessages", ::D2Multi::ChatDlg::d2lua_ov_12353, 4, "v", ""),
 #if D2_MAC_CARBON
-    D2LUA_OV(12354, "D2Multi.ChatDlg.CHATDLG_FormatFileTimeToDate", ::D2Multi::ChatDlg::d2lua_ov_12354, 4, "vpnp", "FILETIME|char"),
+    D2LUA_OV(12354, "D2Multi.ChatDlg.CHATDLG_FormatFileTimeToDate", ::D2Multi::ChatDlg::d2lua_ov_12354, 4, "vpnp", "char|FILETIME"),
 #endif
     D2LUA_OV(12355, "D2Multi.ChatDlg.CHATDLG_DisplayTimestampedMessage", ::D2Multi::ChatDlg::d2lua_ov_12355, 4, "nnp", "char"),
     D2LUA_OV(12356, "D2Multi.ChatDlg.CHATDLG_EnqueueClearMessage", ::D2Multi::ChatDlg::d2lua_ov_12356, 4, "n", ""),
