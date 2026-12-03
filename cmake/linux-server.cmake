@@ -39,6 +39,12 @@ foreach(m IN LISTS D2_LINUX_SERVER_MODULES)
     if(EXISTS "${CMAKE_SOURCE_DIR}/Source/globals/${m}.cpp")
         list(APPEND _srv_sources "${CMAKE_SOURCE_DIR}/Source/globals/${m}.cpp")
     endif()
+    if(m STREQUAL "Fog")
+        # 3rdparty/crashy/crashyRoot.cpp is one 1.14d object: crashy's report file and process calls
+        # (Windows only; 3rdparty/modernstubs stands in) and the Fog crash, symbol and file helpers that
+        # share the object with them, which every build needs.
+        list(APPEND _srv_sources "${CMAKE_SOURCE_DIR}/3rdparty/crashy/crashyRoot.cpp")
+    endif()
     add_library(d2srv_${m} STATIC EXCLUDE_FROM_ALL ${_srv_sources})
     d2_linux_server_setup(d2srv_${m})
     list(APPEND D2_LINUX_SERVER_LIBRARIES d2srv_${m})

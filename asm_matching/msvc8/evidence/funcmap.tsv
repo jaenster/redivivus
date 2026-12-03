@@ -2,14 +2,14 @@ start	end	name	tu	symbol	method	detail
 00401000	0040100b	Fog::_3rdparty::crashy::CRT_LocalTime_Thunk	3rdparty/crashy/crashyRoot	?CRT_LocalTime_Thunk@crashy@_3rdparty@Fog@@YIXPAEPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401010	0040101b	Fog::_3rdparty::crashy::CRT_Time64_Thunk	3rdparty/crashy/crashyRoot	?CRT_Time64_Thunk@crashy@_3rdparty@Fog@@YA_JXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401020	00401068	Fog::_3rdparty::crashy::FILETOOLS_GetTempPath_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_GetTempPath_UTF8@crashy@_3rdparty@Fog@@YG_NPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00401070	0040108d	Report::Report	3rdparty/crashy/Report	??0Report@@QAE@XZ	sourcemap	sourcemap Report.cpp.map
-00401090	004010c9	Report::`scalar deleting dtor`	3rdparty/crashy/Report	??_GReport@@UAEPAXI@Z	sourcemap	sourcemap Report.cpp.map
-004010d0	004010f2	Report::~Report	3rdparty/crashy/Report	??1Report@@UAE@XZ	sourcemap	sourcemap Report.cpp.map
-00401100	004011ed	Report::Open	3rdparty/crashy/Report	?Open@Report@@QAECPAD@Z	sourcemap	sourcemap Report.cpp.map
-004011f0	0040120e	Report::Close	3rdparty/crashy/Report	?Close@Report@@QAECXZ	sourcemap	sourcemap Report.cpp.map
-00401210	00401219	Report::IsOpen	3rdparty/crashy/Report	?IsOpen@Report@@QAE_NXZ	sourcemap	sourcemap Report.cpp.map
-00401220	00401375	Report::AddAttachment	3rdparty/crashy/Report	?AddAttachment@Report@@QAECPADC@Z	sourcemap	sourcemap Report.cpp.map
-00401380	0040139c	Report::Printf	3rdparty/crashy/Report	?Printf@Report@@QAAHPADZZ	sourcemap	sourcemap Report.cpp.map
+00401070	0040108d	Report::Report	3rdparty/crashy/crashyRoot	??0Report@@QAE@XZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401090	004010c9	Report::`scalar deleting dtor`	3rdparty/crashy/crashyRoot	??_GReport@@UAEPAXI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004010d0	004010f2	Report::~Report	3rdparty/crashy/crashyRoot	??1Report@@UAE@XZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401100	004011ed	Report::Open	3rdparty/crashy/crashyRoot	?Open@Report@@QAECPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004011f0	0040120e	Report::Close	3rdparty/crashy/crashyRoot	?Close@Report@@QAECXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401210	00401219	Report::IsOpen	3rdparty/crashy/crashyRoot	?IsOpen@Report@@QAE_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401220	00401375	Report::AddAttachment	3rdparty/crashy/crashyRoot	?AddAttachment@Report@@QAECPADC@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401380	0040139c	Report::Printf	3rdparty/crashy/crashyRoot	?Printf@Report@@QAAHPADZZ	sourcemap	sourcemap crashyRoot.cpp.map
 004013a0	004013b1	Fog::_3rdparty::crashy::isDebuggerPresent	3rdparty/crashy/crashyRoot	?isDebuggerPresent@crashy@_3rdparty@Fog@@YGIXZ	sourcemap	sourcemap crashyRoot.cpp.map
 004013c0	004013cf	Fog::_3rdparty::crashy::SYSTEM_Win32TerminateProcess	3rdparty/crashy/crashyRoot	?SYSTEM_Win32TerminateProcess@crashy@_3rdparty@Fog@@YIXI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004013d0	0040147e	Fog::_3rdparty::crashy::SYSTEM_GetCurrentProcessThreadCount	3rdparty/crashy/crashyRoot	?SYSTEM_GetCurrentProcessThreadCount@crashy@_3rdparty@Fog@@YGHXZ	sourcemap	sourcemap crashyRoot.cpp.map
@@ -26,88 +26,88 @@ start	end	name	tu	symbol	method	detail
 00401a30	00401a39	Fog::_3rdparty::crashy::ILT_strrchr	3rdparty/crashy/crashyRoot	?ILT_strrchr@crashy@_3rdparty@Fog@@YAPADPADH@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401a40	00401a55	Fog::_3rdparty::crashy::SYSTEM_EnterCriticalSection	3rdparty/crashy/crashyRoot	?SYSTEM_EnterCriticalSection@crashy@_3rdparty@Fog@@YGPAU_RTL_CRITICAL_SECTION@@PAU4@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401a60	00401a6c	Fog::_3rdparty::crashy::LeaveCriticalSection_System	3rdparty/crashy/crashyRoot	?LeaveCriticalSection_System@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
-00401a70	00401adf	Fog::Debug::DebugThread	Source/Fog/Debug	?DebugThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
-00401b00	00401c7d	Fog::Debug::DEBUG_LoadDbgHelp64Apis	Source/Fog/Debug	?DEBUG_LoadDbgHelp64Apis@Debug@Fog@@YG_NXZ	sourcemap	sourcemap Debug.cpp.map
-00401c80	00401ca4	Fog::Debug::Unreferenced_00401c80	Source/Fog/Debug	?Unreferenced_00401c80@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
-00401cb0	00401dc7	Fog::Debug::InitializeDebugSymbols	Source/Fog/Debug	?InitializeDebugSymbols@Debug@Fog@@YG_NXZ	sourcemap	sourcemap Debug.cpp.map
-00401dd0	00401ded	Fog::Debug::Unreferenced_00401dd0	Source/Fog/Debug	?Unreferenced_00401dd0@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
-00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	Source/Fog/Debug	?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap Debug.cpp.map
-00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	Source/Fog/Debug	?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap Debug.cpp.map
-004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	Source/Fog/Debug	?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap Debug.cpp.map
-004021d0	00402274	Fog::Debug::EnumerateLoadedModules	Source/Fog/Debug	?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	sourcemap	sourcemap Debug.cpp.map
-00402280	00402368	Fog::Debug::SetSymbolSearchPath	Source/Fog/Debug	?SetSymbolSearchPath@Debug@Fog@@YIXPAD@Z	sourcemap	sourcemap Debug.cpp.map
+00401a70	00401adf	Fog::Debug::DebugThread	3rdparty/crashy/crashyRoot	?DebugThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401b00	00401c7d	Fog::Debug::DEBUG_LoadDbgHelp64Apis	3rdparty/crashy/crashyRoot	?DEBUG_LoadDbgHelp64Apis@Debug@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401c80	00401ca4	Fog::Debug::Unreferenced_00401c80	3rdparty/crashy/crashyRoot	?Unreferenced_00401c80@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401cb0	00401dc7	Fog::Debug::InitializeDebugSymbols	3rdparty/crashy/crashyRoot	?InitializeDebugSymbols@Debug@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401dd0	00401ded	Fog::Debug::Unreferenced_00401dd0	3rdparty/crashy/crashyRoot	?Unreferenced_00401dd0@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot	?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot	?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot	?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004021d0	00402274	Fog::Debug::EnumerateLoadedModules	3rdparty/crashy/crashyRoot	?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402280	00402368	Fog::Debug::SetSymbolSearchPath	3rdparty/crashy/crashyRoot	?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402370	00402375	Fog::Src::ErrorManager::FOG_ReturnZeroCallback	Source/Fog/Src/ErrorManager	?FOG_ReturnZeroCallback@ErrorManager@Src@Fog@@YGHPADPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00402380	0040245a	Fog::Debug::FindSymbolFile	Source/Fog/Debug	?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap Debug.cpp.map
-00402460	0040252c	Fog::Debug::LoadModuleSymbols	Source/Fog/Debug	?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	sourcemap	sourcemap Debug.cpp.map
-00402530	004025e9	Fog::Debug::UnloadModuleSymbols	Source/Fog/Debug	?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap Debug.cpp.map
-004025f0	004026c9	Fog::Debug::WalkStackFrame	Source/Fog/Debug	?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	sourcemap	sourcemap Debug.cpp.map
-004026d0	004027b9	Fog::Debug::WriteCrashDumpViaThread	Source/Fog/Debug	?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
-004027c0	00402820	Fog::Debug::DEBUG_CrashDumpRequestThreadProc	Source/Fog/Debug	?DEBUG_CrashDumpRequestThreadProc@Debug@Fog@@YGKPAX@Z	sourcemap	sourcemap Debug.cpp.map
-00402820	0040297f	Fog::Debug::CrashDumpWriterThread	Source/Fog/Debug	?CrashDumpWriterThread@Debug@Fog@@YI_NPBDPADPAU_EXCEPTION_POINTERS@@K@Z	sourcemap	sourcemap Debug.cpp.map
-00402980	004029ef	Fog::Debug::InitializeDebugSubsystem	Source/Fog/Debug	?InitializeDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
-004029f0	00402a73	Fog::Debug::ShutdownDebugSubsystem	Source/Fog/Debug	?ShutdownDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
+00402380	0040245a	Fog::Debug::FindSymbolFile	3rdparty/crashy/crashyRoot	?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402460	0040252c	Fog::Debug::LoadModuleSymbols	3rdparty/crashy/crashyRoot	?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402530	004025e9	Fog::Debug::UnloadModuleSymbols	3rdparty/crashy/crashyRoot	?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004025f0	004026c9	Fog::Debug::WalkStackFrame	3rdparty/crashy/crashyRoot	?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004026d0	004027b9	Fog::Debug::WriteCrashDumpViaThread	3rdparty/crashy/crashyRoot	?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+004027c0	00402820	Fog::Debug::DEBUG_CrashDumpRequestThreadProc	3rdparty/crashy/crashyRoot	?DEBUG_CrashDumpRequestThreadProc@Debug@Fog@@YGKPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402820	0040297f	Fog::Debug::CrashDumpWriterThread	3rdparty/crashy/crashyRoot	?CrashDumpWriterThread@Debug@Fog@@YI_NPBDPADPAU_EXCEPTION_POINTERS@@K@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402980	004029ef	Fog::Debug::InitializeDebugSubsystem	3rdparty/crashy/crashyRoot	?InitializeDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+004029f0	00402a73	Fog::Debug::ShutdownDebugSubsystem	3rdparty/crashy/crashyRoot	?ShutdownDebugSubsystem@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00402a80	00402a8c	D2Client::GAME::Game::GAME_HasQueuedPrimaryClick_Unref_00402a80	Source/D2Client/Game/Game	?GAME_HasQueuedPrimaryClick_Unref_00402a80@Game@GAME@D2Client@@YGIXZ	sourcemap	sourcemap Game.cpp.map
-00402a90	00402ad6	Fog::Debug::DEBUG_GetDbgHelpModuleRange	Source/Fog/Debug	?DEBUG_GetDbgHelpModuleRange@Debug@Fog@@YG_NPAPAXPAK@Z	sourcemap	sourcemap Debug.cpp.map
-00402ae0	00402b4a	Fog::Debug::CleanupDebugSymbols	Source/Fog/Debug	?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap Debug.cpp.map
-00402b50	00402b56	Fog::Debug::DEBUG_SetCurrentProcessHandle	Source/Fog/Debug	?DEBUG_SetCurrentProcessHandle@Debug@Fog@@YAXPAX@Z	sourcemap	sourcemap Debug.cpp.map
-00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	Source/Fog/Debug	?ZeroStruct36Bytes@Debug@Fog@@YIPAIPAI@Z	sourcemap	sourcemap Debug.cpp.map
-00402b80	00402b93	Fog::Debug::ZeroStruct16Bytes	Source/Fog/Debug	?ZeroStruct16Bytes@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap Debug.cpp.map
-00402ba0	00402bb3	Fog::Debug::ZeroStruct16BytesDuplicate	Source/Fog/Debug	?ZeroStruct16BytesDuplicate@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap Debug.cpp.map
-00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	Source/Fog/Debug	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap Debug.cpp.map
-00402c10	00402c2c	Fog::Debug::CompareUintDescending	Source/Fog/Debug	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap Debug.cpp.map
-00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	Source/Fog/Debug	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
-00402c60	00402d52	Fog::Debug::FormatModuleDebugString	Source/Fog/Debug	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
-00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	Source/Fog/Debug	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap Debug.cpp.map
-00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	Source/Fog/Debug	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap Debug.cpp.map
-00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	Source/Fog/Debug	?InitializeDebugInfoTable@Debug@Fog@@YAXPAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
-00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	Source/Fog/File	?CONTAINER_InitializeBuffer@File@Fog@@YGXPAXHHP6IX0@Z@Z	sourcemap	sourcemap File.cpp.map
-00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	Source/Fog/Debug	?CRASH_DumpThreadContext@Debug@Fog@@YIXKPAXP6IXPAVReport@@PAD@Z1DDI@Z	sourcemap	sourcemap Debug.cpp.map
-00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	Source/Fog/Debug	?CRASH_FormatStackTrace@Debug@Fog@@YIXKPAUD2CrashFrameStrc@@HP6IXPAVReport@@PAD@Z1DD@Z	sourcemap	sourcemap Debug.cpp.map
-004032f0	00403a15	Fog::File::CRASH_DumpRegisters	Source/Fog/File	?CRASH_DumpRegisters@File@Fog@@YIXKP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap File.cpp.map
-00403a20	00403ab7	Fog::File::CRASH_EnumerateThreads	Source/Fog/File	?CRASH_EnumerateThreads@File@Fog@@YIXP6IXPAVReport@@PAD@Z0K@Z	sourcemap	sourcemap File.cpp.map
-00403ac0	00403e90	Fog::File::CRASH_GetExceptionName	Source/Fog/File	?CRASH_GetExceptionName@File@Fog@@YAXPADK@Z	sourcemap	sourcemap File.cpp.map
-00403e90	00403f4c	Fog::File::ERRORMANAGER_UnhandledExceptionFilter	Source/Fog/File	?ERRORMANAGER_UnhandledExceptionFilter@File@Fog@@YGJPAU_EXCEPTION_POINTERS@@@Z	sourcemap	sourcemap File.cpp.map
+00402a90	00402ad6	Fog::Debug::DEBUG_GetDbgHelpModuleRange	3rdparty/crashy/crashyRoot	?DEBUG_GetDbgHelpModuleRange@Debug@Fog@@YG_NPAPAXPAK@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402ae0	00402b4a	Fog::Debug::CleanupDebugSymbols	3rdparty/crashy/crashyRoot	?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00402b50	00402b56	Fog::Debug::DEBUG_SetCurrentProcessHandle	3rdparty/crashy/crashyRoot	?DEBUG_SetCurrentProcessHandle@Debug@Fog@@YAXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	3rdparty/crashy/crashyRoot	?ZeroStruct36Bytes@Debug@Fog@@YIPAIPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402b80	00402b93	Fog::Debug::ZeroStruct16Bytes	3rdparty/crashy/crashyRoot	?ZeroStruct16Bytes@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402ba0	00402bb3	Fog::Debug::ZeroStruct16BytesDuplicate	3rdparty/crashy/crashyRoot	?ZeroStruct16BytesDuplicate@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot	?InitializeDebugInfoTable@Debug@Fog@@YAXPAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	3rdparty/crashy/crashyRoot	?CONTAINER_InitializeBuffer@File@Fog@@YGXPAXHHP6IX0@Z@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	3rdparty/crashy/crashyRoot	?CRASH_DumpThreadContext@Debug@Fog@@YIXKPAXP6IXPAVReport@@PAD@Z1DDI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot	?CRASH_FormatStackTrace@Debug@Fog@@YIXKPAUD2CrashFrameStrc@@HP6IXPAVReport@@PAD@Z1DD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004032f0	00403a15	Fog::File::CRASH_DumpRegisters	3rdparty/crashy/crashyRoot	?CRASH_DumpRegisters@File@Fog@@YIXKP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403a20	00403ab7	Fog::File::CRASH_EnumerateThreads	3rdparty/crashy/crashyRoot	?CRASH_EnumerateThreads@File@Fog@@YIXP6IXPAVReport@@PAD@Z0K@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403ac0	00403e90	Fog::File::CRASH_GetExceptionName	3rdparty/crashy/crashyRoot	?CRASH_GetExceptionName@File@Fog@@YAXPADK@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403e90	00403f4c	Fog::File::ERRORMANAGER_UnhandledExceptionFilter	3rdparty/crashy/crashyRoot	?ERRORMANAGER_UnhandledExceptionFilter@File@Fog@@YGJPAU_EXCEPTION_POINTERS@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403f50	00403f51	Fog::Src::ErrorManager::StubHook1_Unref_00403f50	Source/Fog/Src/ErrorManager	?StubHook1_Unref_00403f50@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00403f60	00403fa0	Fog::File::CRASH_SetExceptionHandler	Source/Fog/File	?CRASH_SetExceptionHandler@File@Fog@@YIXP6IHPAUD2CrashReportStrc@@PAX@Z1I@Z	sourcemap	sourcemap File.cpp.map
-00403fa0	0040400c	Fog::File::FILETOOLS_ExtractDirectory	Source/Fog/File	?FILETOOLS_ExtractDirectory@File@Fog@@YG_NPADI0@Z	sourcemap	sourcemap File.cpp.map
-00404010	004040a9	Fog::File::FILETOOLS_ExtractFilename	Source/Fog/File	?FILETOOLS_ExtractFilename@File@Fog@@YG_NPAD0I@Z	sourcemap	sourcemap File.cpp.map
-004040b0	00404100	Fog::File::STRING_AppendBlizzardErrorSubfolderToPath	Source/Fog/File	?STRING_AppendBlizzardErrorSubfolderToPath@File@Fog@@YI_NHPAD@Z	sourcemap	sourcemap File.cpp.map
-00404100	0040410b	Fog::File::Unreferenced_00404100	Source/Fog/File	?Unreferenced_00404100@File@Fog@@YAPA_WPA_WG@Z	sourcemap	sourcemap File.cpp.map
-00404110	00404150	Fog::File::STRING_CopyStringBounded	Source/Fog/File	?STRING_CopyStringBounded@File@Fog@@YAIPAD0H@Z	sourcemap	sourcemap File.cpp.map
-00404150	004041c5	Fog::File::STRING_AppendStringToString	Source/Fog/File	?STRING_AppendStringToString@File@Fog@@YGIPADH0@Z	sourcemap	sourcemap File.cpp.map
-004041d0	004041e5	Fog::File::STRING_FormatVaList	Source/Fog/File	?STRING_FormatVaList@File@Fog@@YAHPADH00@Z	sourcemap	sourcemap File.cpp.map
-004041f0	0040420f	Fog::File::STRING_FormatVarArgs	Source/Fog/File	?STRING_FormatVarArgs@File@Fog@@YAHPADH0ZZ	sourcemap	sourcemap File.cpp.map
-00404210	0040432f	Fog::File::FILETOOLS_StartApplicationWithCommandLine_UTF8	Source/Fog/File	?FILETOOLS_StartApplicationWithCommandLine_UTF8@File@Fog@@YI_NPBD0@Z	sourcemap	sourcemap File.cpp.map
-00404330	004043b8	Fog::File::FILETOOLS_CheckIfFileExists_UTF8	Source/Fog/File	?FILETOOLS_CheckIfFileExists_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap File.cpp.map
-004043c0	0040444a	Fog::File::FILETOOLS_OpenFile_WriteMode_UTF8	Source/Fog/File	?FILETOOLS_OpenFile_WriteMode_UTF8@File@Fog@@YGPAU_iobuf@@PBD@Z	sourcemap	sourcemap File.cpp.map
-00404450	004044e5	Fog::File::FILETOOLS_CopyFile_UTF8	Source/Fog/File	?FILETOOLS_CopyFile_UTF8@File@Fog@@YG_NPBD0@Z	sourcemap	sourcemap File.cpp.map
-004044f0	0040455f	Fog::File::FILETOOLS_GetTempPath_UTF8	Source/Fog/File	?FILETOOLS_GetTempPath_UTF8@File@Fog@@YA_NPAD@Z	sourcemap	sourcemap File.cpp.map
-00404560	004045e2	Fog::File::FILETOOLS_CreateDirectoryW	Source/Fog/File	?FILETOOLS_CreateDirectoryW@File@Fog@@YI_NPA_W@Z	sourcemap	sourcemap File.cpp.map
-004045f0	00404653	Fog::File::FILETOOLS_CreateFolder_UTF8	Source/Fog/File	?FILETOOLS_CreateFolder_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap File.cpp.map
-00404660	004046cb	Fog::File::DEBUG_CaptureThreadContext	Source/Fog/File	?DEBUG_CaptureThreadContext@File@Fog@@YA_NIPAU_CONTEXT@@@Z	sourcemap	sourcemap File.cpp.map
-004046d0	004046d7	Fog::Engine::Application::Unreferenced_004046d0	Source/Fog/Engine/Application	?Unreferenced_004046d0@Application@Engine@Fog@@YAPAU_TEB@@XZ	sourcemap	sourcemap Application.cpp.map
-004046e0	00404729	Fog::Engine::Application::DEBUG_GetFileNamePart	Source/Fog/Engine/Application	?DEBUG_GetFileNamePart@Application@Engine@Fog@@YAPADPAD@Z	sourcemap	sourcemap Application.cpp.map
-00404730	00404751	Fog::Engine::Application::DEBUG_GetPEImageType	Source/Fog/Engine/Application	?DEBUG_GetPEImageType@Application@Engine@Fog@@YAIPAF@Z	sourcemap	sourcemap Application.cpp.map
-00404760	00404779	Fog::Engine::Application::DEBUG_IsValidDosHeader	Source/Fog/Engine/Application	?DEBUG_IsValidDosHeader@Application@Engine@Fog@@YA_NPAU_IMAGE_DOS_HEADER@@@Z	sourcemap	sourcemap Application.cpp.map
-00404780	004047cc	Fog::Engine::Application::DEBUG_IsValidNtHeaders	Source/Fog/Engine/Application	?DEBUG_IsValidNtHeaders@Application@Engine@Fog@@YA_NPAU_IMAGE_NT_HEADERS@@@Z	sourcemap	sourcemap Application.cpp.map
-004047d0	00404841	Fog::Engine::Application::DEBUG_ParsePEDebugDirectory	Source/Fog/Engine/Application	?DEBUG_ParsePEDebugDirectory@Application@Engine@Fog@@YA_NPAIPAHPAF@Z	sourcemap	sourcemap Application.cpp.map
-00404850	0040485e	Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize	Source/Fog/Engine/Application	?DEBUG_IsValidDebugDirectorySize@Application@Engine@Fog@@YG_NI@Z	sourcemap	sourcemap Application.cpp.map
-00404860	00404884	Fog::Engine::Application::DEBUG_SetNB10Signature	Source/Fog/Engine/Application	?DEBUG_SetNB10Signature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB20@@@Z	sourcemap	sourcemap Application.cpp.map
-00404890	004048b1	Fog::Engine::Application::DEBUG_SetRSDSSignature	Source/Fog/Engine/Application	?DEBUG_SetRSDSSignature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB70@@@Z	sourcemap	sourcemap Application.cpp.map
-004048c0	004048fc	Fog::Engine::Application::DEBUG_ParseDebugInfoFromMemory	Source/Fog/Engine/Application	?DEBUG_ParseDebugInfoFromMemory@Application@Engine@Fog@@YIEIPAIPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Application.cpp.map
-00404900	00404996	Fog::Engine::Application::DEBUG_ParseDebugDataDirectory	Source/Fog/Engine/Application	?DEBUG_ParseDebugDataDirectory@Application@Engine@Fog@@YGEIPAE0PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Application.cpp.map
-004049a0	00404aa9	Fog::Engine::Application::DEBUG_ParseModuleHeaders	Source/Fog/Engine/Application	?DEBUG_ParseModuleHeaders@Application@Engine@Fog@@YGEPAUD2FogDebugModuleEntryStrc@@PAF@Z	sourcemap	sourcemap Application.cpp.map
-00404ab0	00404c53	Fog::Engine::Application::DEBUG_AddModuleToList	Source/Fog/Engine/Application	?DEBUG_AddModuleToList@Application@Engine@Fog@@YG_NPAHPB_WHPAF@Z	sourcemap	sourcemap Application.cpp.map
-00404c60	00404dbe	Fog::Engine::Application::DEBUG_EnumerateModulesViaPsapi	Source/Fog/Engine/Application	?DEBUG_EnumerateModulesViaPsapi@Application@Engine@Fog@@YG_NPAH@Z	sourcemap	sourcemap Application.cpp.map
-00404dc0	00404e5f	Fog::Engine::Application::DEBUG_EnumerateModulesViaToolhelp32	Source/Fog/Engine/Application	?DEBUG_EnumerateModulesViaToolhelp32@Application@Engine@Fog@@YA_NPAH@Z	sourcemap	sourcemap Application.cpp.map
-00404e60	00404ef1	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	Source/Fog/Engine/Application	?DEBUG_EnumerateModulesViaPEB@Application@Engine@Fog@@YI_NPAH@Z	sourcemap	sourcemap Application.cpp.map
-00404f20	00404f40	Fog::Engine::Application::DEBUG_EnumerateModules	Source/Fog/Engine/Application	?DEBUG_EnumerateModules@Application@Engine@Fog@@YG_NPAH@Z	sourcemap	sourcemap Application.cpp.map
-00404f40	00404f60	Fog::Engine::Application::DEBUG_ExtractDebugDirectory64	Source/Fog/Engine/Application	?DEBUG_ExtractDebugDirectory64@Application@Engine@Fog@@YGXIPAI0PAE@Z	sourcemap	sourcemap Application.cpp.map
-00404f60	00404f80	Fog::Engine::Application::DEBUG_ExtractDebugDirectory32	Source/Fog/Engine/Application	?DEBUG_ExtractDebugDirectory32@Application@Engine@Fog@@YGXIPAI0PAU_IMAGE_OPTIONAL_HEADER@@@Z	sourcemap	sourcemap Application.cpp.map
-00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	Source/Fog/Engine/Application	?DEBUG_ParseNB01DebugInfo@Application@Engine@Fog@@YAEPAUCV_INFO_PDB20@@PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Application.cpp.map
-00404ff0	0040505b	Fog::Engine::Application::DEBUG_ParseRSDSDebugInfo	Source/Fog/Engine/Application	?DEBUG_ParseRSDSDebugInfo@Application@Engine@Fog@@YAEPAUCV_INFO_PDB70@@PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap Application.cpp.map
-00405060	004051ff	Fog::Engine::Application::DEBUG_UnwindStackFrames	Source/Fog/Engine/Application	?DEBUG_UnwindStackFrames@Application@Engine@Fog@@YIHPAU_CONTEXT@@HKPAUD2CrashFrameStrc@@I@Z	sourcemap	sourcemap Application.cpp.map
-00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	Source/Fog/Engine/Application	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap Application.cpp.map
+00403f60	00403fa0	Fog::File::CRASH_SetExceptionHandler	3rdparty/crashy/crashyRoot	?CRASH_SetExceptionHandler@File@Fog@@YIXP6IHPAUD2CrashReportStrc@@PAX@Z1I@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403fa0	0040400c	Fog::File::FILETOOLS_ExtractDirectory	3rdparty/crashy/crashyRoot	?FILETOOLS_ExtractDirectory@File@Fog@@YG_NPADI0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404010	004040a9	Fog::File::FILETOOLS_ExtractFilename	3rdparty/crashy/crashyRoot	?FILETOOLS_ExtractFilename@File@Fog@@YG_NPAD0I@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004040b0	00404100	Fog::File::STRING_AppendBlizzardErrorSubfolderToPath	3rdparty/crashy/crashyRoot	?STRING_AppendBlizzardErrorSubfolderToPath@File@Fog@@YI_NHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404100	0040410b	Fog::File::Unreferenced_00404100	3rdparty/crashy/crashyRoot	?Unreferenced_00404100@File@Fog@@YAPA_WPA_WG@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404110	00404150	Fog::File::STRING_CopyStringBounded	3rdparty/crashy/crashyRoot	?STRING_CopyStringBounded@File@Fog@@YAIPAD0H@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404150	004041c5	Fog::File::STRING_AppendStringToString	3rdparty/crashy/crashyRoot	?STRING_AppendStringToString@File@Fog@@YGIPADH0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004041d0	004041e5	Fog::File::STRING_FormatVaList	3rdparty/crashy/crashyRoot	?STRING_FormatVaList@File@Fog@@YAHPADH00@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004041f0	0040420f	Fog::File::STRING_FormatVarArgs	3rdparty/crashy/crashyRoot	?STRING_FormatVarArgs@File@Fog@@YAHPADH0ZZ	sourcemap	sourcemap crashyRoot.cpp.map
+00404210	0040432f	Fog::File::FILETOOLS_StartApplicationWithCommandLine_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_StartApplicationWithCommandLine_UTF8@File@Fog@@YI_NPBD0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404330	004043b8	Fog::File::FILETOOLS_CheckIfFileExists_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_CheckIfFileExists_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004043c0	0040444a	Fog::File::FILETOOLS_OpenFile_WriteMode_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_OpenFile_WriteMode_UTF8@File@Fog@@YGPAU_iobuf@@PBD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404450	004044e5	Fog::File::FILETOOLS_CopyFile_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_CopyFile_UTF8@File@Fog@@YG_NPBD0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004044f0	0040455f	Fog::File::FILETOOLS_GetTempPath_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_GetTempPath_UTF8@File@Fog@@YA_NPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404560	004045e2	Fog::File::FILETOOLS_CreateDirectoryW	3rdparty/crashy/crashyRoot	?FILETOOLS_CreateDirectoryW@File@Fog@@YI_NPA_W@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004045f0	00404653	Fog::File::FILETOOLS_CreateFolder_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_CreateFolder_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404660	004046cb	Fog::File::DEBUG_CaptureThreadContext	3rdparty/crashy/crashyRoot	?DEBUG_CaptureThreadContext@File@Fog@@YA_NIPAU_CONTEXT@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004046d0	004046d7	Fog::Engine::Application::Unreferenced_004046d0	3rdparty/crashy/crashyRoot	?Unreferenced_004046d0@Application@Engine@Fog@@YAPAU_TEB@@XZ	sourcemap	sourcemap crashyRoot.cpp.map
+004046e0	00404729	Fog::Engine::Application::DEBUG_GetFileNamePart	3rdparty/crashy/crashyRoot	?DEBUG_GetFileNamePart@Application@Engine@Fog@@YAPADPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404730	00404751	Fog::Engine::Application::DEBUG_GetPEImageType	3rdparty/crashy/crashyRoot	?DEBUG_GetPEImageType@Application@Engine@Fog@@YAIPAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404760	00404779	Fog::Engine::Application::DEBUG_IsValidDosHeader	3rdparty/crashy/crashyRoot	?DEBUG_IsValidDosHeader@Application@Engine@Fog@@YA_NPAU_IMAGE_DOS_HEADER@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404780	004047cc	Fog::Engine::Application::DEBUG_IsValidNtHeaders	3rdparty/crashy/crashyRoot	?DEBUG_IsValidNtHeaders@Application@Engine@Fog@@YA_NPAU_IMAGE_NT_HEADERS@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004047d0	00404841	Fog::Engine::Application::DEBUG_ParsePEDebugDirectory	3rdparty/crashy/crashyRoot	?DEBUG_ParsePEDebugDirectory@Application@Engine@Fog@@YA_NPAIPAHPAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404850	0040485e	Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize	3rdparty/crashy/crashyRoot	?DEBUG_IsValidDebugDirectorySize@Application@Engine@Fog@@YG_NI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404860	00404884	Fog::Engine::Application::DEBUG_SetNB10Signature	3rdparty/crashy/crashyRoot	?DEBUG_SetNB10Signature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB20@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404890	004048b1	Fog::Engine::Application::DEBUG_SetRSDSSignature	3rdparty/crashy/crashyRoot	?DEBUG_SetRSDSSignature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB70@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004048c0	004048fc	Fog::Engine::Application::DEBUG_ParseDebugInfoFromMemory	3rdparty/crashy/crashyRoot	?DEBUG_ParseDebugInfoFromMemory@Application@Engine@Fog@@YIEIPAIPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404900	00404996	Fog::Engine::Application::DEBUG_ParseDebugDataDirectory	3rdparty/crashy/crashyRoot	?DEBUG_ParseDebugDataDirectory@Application@Engine@Fog@@YGEIPAE0PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004049a0	00404aa9	Fog::Engine::Application::DEBUG_ParseModuleHeaders	3rdparty/crashy/crashyRoot	?DEBUG_ParseModuleHeaders@Application@Engine@Fog@@YGEPAUD2FogDebugModuleEntryStrc@@PAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404ab0	00404c53	Fog::Engine::Application::DEBUG_AddModuleToList	3rdparty/crashy/crashyRoot	?DEBUG_AddModuleToList@Application@Engine@Fog@@YG_NPAHPB_WHPAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404c60	00404dbe	Fog::Engine::Application::DEBUG_EnumerateModulesViaPsapi	3rdparty/crashy/crashyRoot	?DEBUG_EnumerateModulesViaPsapi@Application@Engine@Fog@@YG_NPAH@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404dc0	00404e5f	Fog::Engine::Application::DEBUG_EnumerateModulesViaToolhelp32	3rdparty/crashy/crashyRoot	?DEBUG_EnumerateModulesViaToolhelp32@Application@Engine@Fog@@YA_NPAH@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404e60	00404ef1	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	3rdparty/crashy/crashyRoot	?DEBUG_EnumerateModulesViaPEB@Application@Engine@Fog@@YI_NPAH@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404f20	00404f40	Fog::Engine::Application::DEBUG_EnumerateModules	3rdparty/crashy/crashyRoot	?DEBUG_EnumerateModules@Application@Engine@Fog@@YG_NPAH@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404f40	00404f60	Fog::Engine::Application::DEBUG_ExtractDebugDirectory64	3rdparty/crashy/crashyRoot	?DEBUG_ExtractDebugDirectory64@Application@Engine@Fog@@YGXIPAI0PAE@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404f60	00404f80	Fog::Engine::Application::DEBUG_ExtractDebugDirectory32	3rdparty/crashy/crashyRoot	?DEBUG_ExtractDebugDirectory32@Application@Engine@Fog@@YGXIPAI0PAU_IMAGE_OPTIONAL_HEADER@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	3rdparty/crashy/crashyRoot	?DEBUG_ParseNB01DebugInfo@Application@Engine@Fog@@YAEPAUCV_INFO_PDB20@@PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404ff0	0040505b	Fog::Engine::Application::DEBUG_ParseRSDSDebugInfo	3rdparty/crashy/crashyRoot	?DEBUG_ParseRSDSDebugInfo@Application@Engine@Fog@@YAEPAUCV_INFO_PDB70@@PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00405060	004051ff	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	?DEBUG_UnwindStackFrames@Application@Engine@Fog@@YAHPAU_CONTEXT@@KPAUD2CrashFrameStrc@@I@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004053f0	0040540b	Storm::Source::SMem::MISC_OperatorDeleteShim	Source/Storm/Source/SEVT	?MISC_OperatorDeleteShim@SMem@Source@Storm@@YAXPAX@Z	sourcemap	sourcemap SMem.cpp.map (the copy the link keeps, Source/Storm/Source/SEVT)
 00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	?MISC_OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
 00405430	0040544d	Game::Main::MISC_GetD2IniPath	Source/Game/Main	?MISC_GetD2IniPath@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
@@ -362,7 +362,7 @@ start	end	name	tu	symbol	method	detail
 0040f7c0	0040f7d0	Storm::Source::SEVT::LINKEDLIST_GetCount_Unref_0040f7c0	Source/Storm/Source/SEVT	?LINKEDLIST_GetCount_Unref_0040f7c0@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
 0040f7d0	0040f802	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0040f7d0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0040f7d0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 0040f810	0040f820	Fog::Src::LogManager::Unreferenced_0040f810	Source/Fog/Src/LogManager	?Unreferenced_0040f810@LogManager@Src@Fog@@YIPAIPAI@Z	sourcemap	sourcemap LogManager.cpp.map
-0040f820	0040f852	Fog::Src::LogManager::UnlinkListNode	Source/Fog/Src/LogManager	?UnlinkListNode@LogManager@Src@Fog@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f820	0040f852	Fog::Src::LogManager::LogLink::~LogLink	Source/Fog/Src/LogManager	??1LogLink@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map (bare name)
 0040f860	0040f871	D2Client::GAME::Game::TSIntrusiveList_Clear_Unref_0040f860	Source/D2Client/Game/Game	?TSIntrusiveList_Clear_Unref_0040f860@Game@GAME@D2Client@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap Game.cpp.map
 0040f880	0040f891	Fog::Src::LogManager::NormalizeListNodePointer	Source/Fog/Src/LogManager	?NormalizeListNodePointer@LogManager@Src@Fog@@YIHHHH@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f8a0	0040f95f	Fog::Src::LogManager::ExitOrCrashCleanup	Source/Fog/Src/LogManager	?ExitOrCrashCleanup@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
@@ -437,7 +437,7 @@ start	end	name	tu	symbol	method	detail
 00411740	00411799	Storm::Source::SMem::SMemFindHeapByHash	Source/Storm/Source/SMem	?SMemFindHeapByHash@SMem@Source@Storm@@YGPAIPAIHI@Z	sourcemap	sourcemap SMem.cpp.map
 004117a0	004117ca	Storm::Source::SMem::SMEM_Warning	Source/Storm/Source/SMem	?SMEM_Warning@SMem@Source@Storm@@YGXPADHK@Z	sourcemap	sourcemap SMem.cpp.map
 004117d0	004117ef	Storm::Source::SMem::SMEM_UnlockHeap	Source/Storm/Source/SMem	?SMEM_UnlockHeap@SMem@Source@Storm@@YAXPAH@Z	sourcemap	sourcemap SMem.cpp.map
-004117f0	00411905	Storm::Source::SMem::SMEM_AllocateHeap	Source/Storm/Source/SMem	?SMEM_AllocateHeap@SMem@Source@Storm@@YGPAUD2FogHeapDescStrc@@HIHIIIPAD@Z	sourcemap	sourcemap SMem.cpp.map
+004117f0	00411905	Storm::Source::SMem::SMEM_AllocateHeap	Source/Storm/Source/SMem	?SMEM_AllocateHeap@SMem@Source@Storm@@YGPAUD2FogHeapDescStrc@@PADHIHIII@Z	sourcemap	sourcemap SMem.cpp.map
 00411910	00411994	Storm::Source::SMem::SMEM_CheckValidBlock	Source/Storm/Source/SMem	?SMEM_CheckValidBlock@SMem@Source@Storm@@YAHPAXHPADH@Z	sourcemap	sourcemap SMem.cpp.map
 004119a0	004119ae	Storm::Source::SMem::SMEM_FreeBinIndex	Source/Storm/Source/SMem	?SMEM_FreeBinIndex@SMem@Source@Storm@@YAII@Z	sourcemap	sourcemap SMem.cpp.map
 004119b0	00411a15	Storm::Source::SMem::SMemCalculateAllocationLayout	Source/Storm/Source/SMem	?SMemCalculateAllocationLayout@SMem@Source@Storm@@YGXIPAH000@Z	sourcemap	sourcemap SMem.cpp.map
@@ -468,7 +468,7 @@ start	end	name	tu	symbol	method	detail
 004129d0	00412a5e	Storm::Source::SMem::SMemHeapDestroy	Source/Storm/Source/SMem	?SMemHeapDestroy@SMem@Source@Storm@@YGHI@Z	sourcemap	sourcemap SMem.cpp.map
 00412a60	00412b0e	Storm::Source::SMem::SMemHeapFree	Source/Storm/Source/SMem	?SMemHeapFree@SMem@Source@Storm@@YGHIIPAX@Z	sourcemap	sourcemap SMem.cpp.map
 00412b10	00412b9f	Storm::Source::SMem::SMemHeapSize	Source/Storm/Source/SMem	?SMemHeapSize@SMem@Source@Storm@@YGHIIPAX@Z	sourcemap	sourcemap SMem.cpp.map
-00412ba0	00412e37	Storm::Source::SMem::SMEM_AllocateHeapBlock	Source/Storm/Source/SMem	?SMEM_AllocateHeapBlock@SMem@Source@Storm@@YGPAIIEPAUD2FogHeapDescStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
+00412ba0	00412e37	Storm::Source::SMem::SMEM_AllocateHeapBlock	Source/Storm/Source/SMem	?SMEM_AllocateHeapBlock@SMem@Source@Storm@@YGPAIPAUD2FogHeapDescStrc@@IE@Z	sourcemap	sourcemap SMem.cpp.map
 00412e40	00412f2c	Storm::Source::SMem::SMEM_SatisfyAllocRequest	Source/Storm/Source/SMem	?SMEM_SatisfyAllocRequest@SMem@Source@Storm@@YGPAIPAUD2FogHeapDescStrc@@IIPAH@Z	sourcemap	sourcemap SMem.cpp.map
 00412f30	0041301a	Storm::Source::SMem::SMEM_SatisfyReAllocRequest	Source/Storm/Source/SMem	?SMEM_SatisfyReAllocRequest@SMem@Source@Storm@@YGPAIPAHPAUD2FogHeapDescStrc@@PAXPAUD2FogHeapBlockHdrStrc@@EI@Z	sourcemap	sourcemap SMem.cpp.map
 00413020	004130f2	Storm::Source::SMem::SMemAlloc	Source/Storm/Source/SMem	?SMemAlloc@SMem@Source@Storm@@YGPAXIPADII@Z	sourcemap	sourcemap SMem.cpp.map
@@ -4869,7 +4869,7 @@ start	end	name	tu	symbol	method	detail
 004c0640	004c0807	D2Client::UI::ShowItems::UI_DrawGroundItemTooltip	Source/D2Client/UI/ShowItems	?UI_DrawGroundItemTooltip@ShowItems@UI@D2Client@@YIHPAH000HHH@Z	sourcemap	sourcemap ShowItems.cpp.map
 004c0810	004c0ce0	D2Client::UI::ShowItems::DRAW_AltItems	Source/D2Client/UI/ShowItems	?DRAW_AltItems@ShowItems@UI@D2Client@@YGXXZ	sourcemap	sourcemap ShowItems.cpp.map
 004c0ce0	004c0cf3	D2Client::UI::ShowItems::Unreferenced_004c0ce0	Source/D2Client/UI/ShowItems	?Unreferenced_004c0ce0@ShowItems@UI@D2Client@@YIPAUD2GroundItemLabelStrc@@PAU4@@Z	sourcemap	sourcemap ShowItems.cpp.map
-004c0d20	004c0eba	D2Client::UNIT::ITEM_ApplySocketableAndEquipStats	Source/D2Client/Unit/Item	?ITEM_ApplySocketableAndEquipStats@UNIT@D2Client@@YGXHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Item.cpp.map (bare name)
+004c0d20	004c0eba	D2Client::UNIT::ITEM_ApplySocketableAndEquipStats	Source/D2Client/Unit/Item	?ITEM_ApplySocketableAndEquipStats@UNIT@D2Client@@YGXPAUD2UnitStrc@@0H@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c0ec0	004c0f13	D2Client::UNIT::ITEM_RemoveItemStatsFromOwner	Source/D2Client/Unit/Item	?ITEM_RemoveItemStatsFromOwner@UNIT@D2Client@@YIXPAUD2UnitStrc@@0HH@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c0f20	004c0fe3	D2Client::UNIT::ITEM_CreateItemFromGroundPacket	Source/D2Client/Unit/Item	?ITEM_CreateItemFromGroundPacket@UNIT@D2Client@@YGPAUD2UnitStrc@@GGHPAEPAUD2UnitDataItemDetailsStrc@@@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c0ff0	004c10b3	D2Client::UNIT::ITEM_CreateItemFromBodyPacket	Source/D2Client/Unit/Item	?ITEM_CreateItemFromBodyPacket@UNIT@D2Client@@YGPAUD2UnitStrc@@GGHPAEPAUD2UnitDataItemDetailsStrc@@@Z	sourcemap	sourcemap Item.cpp.map (bare name)
@@ -5430,7 +5430,7 @@ start	end	name	tu	symbol	method	detail
 004ddfd0	004de070	D2Client::GAME::Draw::DRAW_CalcRoofLightGridOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridOrtho@Draw@GAME@D2Client@@YGXHHHPAUD2GfxLightExStrc@@H@Z	sourcemap	sourcemap dFloor.cpp.map
 004de070	004de187	D2Client::GAME::Draw::DRAW_CalcRoofLightOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightOrtho@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de190	004de25a	D2Client::GAME::Draw::DRAW_CalcRoofLightGridPerspective	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridPerspective@Draw@GAME@D2Client@@YGXHHHHPAUD2GfxLightExStrc@@H@Z	sourcemap	sourcemap dFloor.cpp.map
-004de260	004de40e	D2Client::GAME::Draw::DRAW_CalcRoofLightPerspective	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightPerspective@Draw@GAME@D2Client@@YGXPAEHHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
+004de260	004de40e	D2Client::GAME::Draw::DRAW_CalcRoofLightPerspective	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightPerspective@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de410	004de62d	D2Client::GAME::Draw::DrawFloorTile	Source/D2Client/Draw/dFloor	?DrawFloorTile@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HPAUD2DrlgTileDataStrc@@PAXHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de630	004de6b4	D2Client::GAME::Draw::DRAW_DrawEdgeFloorTile	Source/D2Client/Draw/dFloor	?DRAW_DrawEdgeFloorTile@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de6c0	004de72e	D2Client::GAME::Draw::DrawSubTile	Source/D2Client/Draw/dFloor	?DrawSubTile@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
@@ -5481,7 +5481,7 @@ start	end	name	tu	symbol	method	detail
 004e0690	004e0697	D2Client::Warden::WARDEN_SetGlobalFlag	Source/D2Client/Warden/WardenClient	?WARDEN_SetGlobalFlag@Warden@D2Client@@YIXI@Z	sourcemap	sourcemap WardenClient.cpp.map (bare name)
 004e06a0	004e06fd	D2Client::Warden::WARDEN_FreeModuleLibraries	Source/D2Client/Warden/WardenClient	?WARDEN_FreeModuleLibraries@Warden@D2Client@@YIXPAUD2WardenModuleStrc@@@Z	sourcemap	sourcemap WardenClient.cpp.map (bare name)
 004e0700	004e0729	D2Client::WARDEN_DecryptBuffer	Source/D2Client/D2ClientRoot	?WARDEN_DecryptBuffer@D2Client@@YIP6IPAUD2WardenModuleObjectStrc@@PAUWardenClient@@@ZPAUD2WardenModuleStrc@@HH@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
-004e0730	004e0977	D2Client::WARDEN_DecryptModule	Source/D2Client/D2ClientRoot	?WARDEN_DecryptModule@D2Client@@YIIPAUD2WardenModuleStrc@@IPAII@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
+004e0730	004e0977	D2Client::WARDEN_DecryptModule	Source/D2Client/D2ClientRoot	?WARDEN_DecryptModule@D2Client@@YIIPAUD2WardenModuleStrc@@HPAII@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
 004e09b0	004e0a25	D2Client::WARDEN_RC4Init	Source/D2Client/D2ClientRoot	?WARDEN_RC4Init@D2Client@@YIXPAUD2RC4StateStrc@@HPAEI@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
 004e0a30	004e0a3f	D2Client::SKILLS::SkillsMon::Skills_CltDoFunc_Mon_ResetAnimSpeed	Source/D2Client/Skills/SkillsMon	?Skills_CltDoFunc_Mon_ResetAnimSpeed@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsMon.cpp.map
 004e0a40	004e0bcc	D2Client::SKILLS::SkillsMon::Skills_CltStFunc_MonInitAndSpawnCltMissile	Source/D2Client/Skills/SkillsMon	?Skills_CltStFunc_MonInitAndSpawnCltMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsMon.cpp.map
@@ -7339,7 +7339,7 @@ start	end	name	tu	symbol	method	detail
 00531750	005317a2	D2Game::PLAYER::PlayerSave::GetCarriedItemsCount	Source/D2Game/Player/PlayerSave	?GetCarriedItemsCount@PlayerSave@PLAYER@D2Game@@YAGPAUD2InventoryStrc@@@Z	sourcemap	sourcemap PlayerSave.cpp.map
 005317b0	00531ba8	D2Game::PLAYER::PlayerSave::SAVE_SerializeInventoryItems	Source/D2Game/Player/PlayerSave	?SAVE_SerializeInventoryItems@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2InventoryStrc@@PAEHHHH@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00531bb0	00531c04	D2Game::PLAYER::PlayerSave::GetCopyInventory	Source/D2Game/Player/PlayerSave	?GetCopyInventory@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAGHHHH@Z	sourcemap	sourcemap PlayerSave.cpp.map
-00531c10	00531d28	D2Game::PLAYER::PlayerSave::PLRSAVE_SerializeCorpseData	Source/D2Game/Player/PlayerSave	?PLRSAVE_SerializeCorpseData@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAGHH@Z	sourcemap	sourcemap PlayerSave.cpp.map
+00531c10	00531d28	D2Game::PLAYER::PlayerSave::PLRSAVE_SerializeCorpseData	Source/D2Game/Player/PlayerSave	?PLRSAVE_SerializeCorpseData@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAEIH@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00531d30	00531d5a	D2Game::PLAYER::PlayerSave::PLRSAVE_MakeSaveFileReturnBuffer	Source/D2Game/Player/PlayerSave	?PLRSAVE_MakeSaveFileReturnBuffer@PlayerSave@PLAYER@D2Game@@YGPAUD2SaveFileHeaderStrc@@HHPAUSGAMEDATA@@PAUD2UnitStrc@@PAU4@H@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00531d60	00531dd6	D2Game::PLAYER::PlayerSave::PLAYERSAVE_ByteToHexChar	Source/D2Game/Player/PlayerSave	?PLAYERSAVE_ByteToHexChar@PlayerSave@PLAYER@D2Game@@YIXPADE@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00531de0	00531e25	D2Game::PLAYER::PlayerSave::PLAYERSAVE_ByteArrayToHexString	Source/D2Game/Player/PlayerSave	?PLAYERSAVE_ByteArrayToHexString@PlayerSave@PLAYER@D2Game@@YIPADPADPAEH@Z	sourcemap	sourcemap PlayerSave.cpp.map
@@ -7363,7 +7363,7 @@ start	end	name	tu	symbol	method	detail
 005335e0	005337e5	D2Game::PLAYER::PlayerSave::PLRSAVE_LoadItemListFromStream	Source/D2Game/Player/PlayerSave	?PLRSAVE_LoadItemListFromStream@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAEIHHPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
 005337f0	00533845	D2Game::PLAYER::PlayerSave::PLRSAVE_DispatchItemLoadByFormat	Source/D2Game/Player/PlayerSave	?PLRSAVE_DispatchItemLoadByFormat@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAXIHHPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00533850	0053399d	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart7_part1	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart7_part1@PlayerSave@PLAYER@D2Game@@YGHPAEIHPAIPAUD2UnitStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap PlayerSave.cpp.map
-005339a0	00533a52	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart7	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart7@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAFIIPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
+005339a0	00533a52	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart7	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart7@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAEIHPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00533a60	00533a6d	D2Game::PLAYER::PlayerSave::Unreferenced_00533a60	Source/D2Game/Player/PlayerSave	?Unreferenced_00533a60@PlayerSave@PLAYER@D2Game@@YIHHH@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00533a70	00533bec	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart8_part1_part1	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart8_part1_part1@PlayerSave@PLAYER@D2Game@@YIHGH@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00533bf0	00533c67	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart8_part1	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart8_part1@PlayerSave@PLAYER@D2Game@@YIIPAUSGAMEDATA@@GI@Z	sourcemap	sourcemap PlayerSave.cpp.map
@@ -7434,7 +7434,7 @@ start	end	name	tu	symbol	method	detail
 00535fb0	0053606b	D2Game::UNIT::sunitproxy::SUNITPROXY_InitNpcTradeItems	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_InitNpcTradeItems@sunitproxy@UNIT@D2Game@@YAXHPAUSGAMEDATA@@PAUD2NpcItemTablesStrc@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
 00536070	00536508	D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_AllocNpcControl@sunitproxy@UNIT@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
 00536510	00536577	D2Game::UNIT::sunitproxy::SUNITPROXY_FreeInventoryItems	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_FreeInventoryItems@sunitproxy@UNIT@D2Game@@YGXPAUSGAMEDATA@@PAUD2InventoryStrc@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
-00536580	0053663d	D2Game::UNIT::sunitproxy::SUNITPROXY_FreeNpcProxyData	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_FreeNpcProxyData@sunitproxy@UNIT@D2Game@@YGXPAUD2GameNpcStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
+00536580	0053663d	D2Game::UNIT::sunitproxy::SUNITPROXY_FreeNpcProxyData	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_FreeNpcProxyData@sunitproxy@UNIT@D2Game@@YGXPAUSGAMEDATA@@PAUD2GameNpcStrc@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
 00536640	00536753	D2Game::UNIT::sunitproxy::FreeNpcControl	Source/D2Game/Unit/sunitproxy	?FreeNpcControl@sunitproxy@UNIT@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
 00536760	005367a1	D2Game::UNIT::sunitproxy::SUNITPROXY_AddTradeQueueEntry	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_AddTradeQueueEntry@sunitproxy@UNIT@D2Game@@YGXPAUD2UnitStrc@@IHPAUSGAMEDATA@@PAUD2GameNpcStrc@@@Z	sourcemap	sourcemap sunitproxy.cpp.map
 005367b0	0053681f	D2Game::UNIT::sunitproxy::SUNITPROXY_QueueTradeAction	Source/D2Game/Unit/sunitproxy	?SUNITPROXY_QueueTradeAction@sunitproxy@UNIT@D2Game@@YIXPAUD2UnitStrc@@PAUSGAMEDATA@@0II@Z	sourcemap	sourcemap sunitproxy.cpp.map
@@ -8354,7 +8354,7 @@ start	end	name	tu	symbol	method	detail
 005594c0	0055962a	D2Game::ITEMS::Items::Drop::DROP_SpawnArmorItem	Source/D2Game/Items/Items/Drop	?DROP_SpawnArmorItem@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@PAUtagPOINT@@HHPAU5@@Z	sourcemap	sourcemap Drop.cpp.map
 00559630	0055982c	D2Game::ITEMS::Items::Drop::DROP_SpawnWeaponItem	Source/D2Game/Items/Items/Drop	?DROP_SpawnWeaponItem@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@PAUtagPOINT@@HHPAU5@@Z	sourcemap	sourcemap Drop.cpp.map
 00559830	00559a23	D2Game::ITEMS::Items::Drop::DROP_SpawnMiscItem	Source/D2Game/Items/Items/Drop	?DROP_SpawnMiscItem@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@PAUtagPOINT@@HHPAU5@@Z	sourcemap	sourcemap Drop.cpp.map
-00559a30	00559cda	D2Game::ITEMS::Items::Drop::ITEM_RewardItemToDrop	Source/D2Game/Items/Items/Drop	?ITEM_RewardItemToDrop@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU5@IPAHPAPAU5@HH@Z	sourcemap	sourcemap Drop.cpp.map
+00559a30	00559cda	D2Game::ITEMS::Items::Drop::ITEM_RewardItemToDrop	Source/D2Game/Items/Items/Drop	?ITEM_RewardItemToDrop@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU5@IPAHPAUD2ItemGenContextStrc@@HH@Z	sourcemap	sourcemap Drop.cpp.map
 00559ce0	00559e25	D2Game::ITEMS::Items::Drop::ITEM_CreateFromTemplate	Source/D2Game/Items/Items/Drop	?ITEM_CreateFromTemplate@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAU5@HPAUSGAMEDATA@@HIHHHHHH@Z	sourcemap	sourcemap Drop.cpp.map
 00559e30	0055a083	D2Game::ITEMS::Items::Drop::ITEMS_ReduceDurability	Source/D2Game/Items/Items/Drop	?ITEMS_ReduceDurability@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap Drop.cpp.map
 0055a090	0055a1f7	D2Game::ITEMS::Items::Drop::DROP_SpawnGoldPiles	Source/D2Game/Items/Items/Drop	?DROP_SpawnGoldPiles@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@IPAPAU6@PAHH@Z	sourcemap	sourcemap Drop.cpp.map
@@ -8512,7 +8512,7 @@ start	end	name	tu	symbol	method	detail
 00564960	005649fd	D2Game::GAME::Task::TASK_AllocateTaskQueue	Source/D2Game/Game/Task	?TASK_AllocateTaskQueue@Task@GAME@D2Game@@YGIXZ	sourcemap	sourcemap Task.cpp.map
 00564a00	00564b1e	D2Game::GAME::Task::TASK_EnqueueGameTask	Source/D2Game/Game/Task	?TASK_EnqueueGameTask@Task@GAME@D2Game@@YIHPAUD2TaskNodeStrc@@II@Z	sourcemap	sourcemap Task.cpp.map
 00564b20	00564bd8	D2Game::GAME::Task::TASK_DequeueReadyTask	Source/D2Game/Game/Task	?TASK_DequeueReadyTask@Task@GAME@D2Game@@YIHIPAPAUD2TaskNodeStrc@@@Z	sourcemap	sourcemap Task.cpp.map
-00564be0	00564c6b	D2Game::TASK_GetTimeUntilNextTask	Source/D2Game/D2GameRoot	?TASK_GetTimeUntilNextTask@D2Game@@YIHI@Z	sourcemap	sourcemap D2GameRoot.cpp.map
+00564be0	00564c6b	D2Game::GAME::Task::TASK_GetTimeUntilNextTask	Source/D2Game/Game/Task	?TASK_GetTimeUntilNextTask@Task@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Task.cpp.map
 00564c70	00564c9d	D2Game::GAME::Task::TASK_Dispatch	Source/D2Game/Game/Task	?TASK_Dispatch@Task@GAME@D2Game@@YIXIPAUD2TaskNodeStrc@@@Z	sourcemap	sourcemap Task.cpp.map
 00564ca0	00564ca6	D2Game::GAME::Task::TASK_ReturnTrue	Source/D2Game/Game/Task	?TASK_ReturnTrue@Task@GAME@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Task.cpp.map
 00564cb0	00564cb1	D2Game::GAME::Task::TASK_Nop	Source/D2Game/Game/Task	?TASK_Nop@Task@GAME@D2Game@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Task.cpp.map
@@ -8947,8 +8947,8 @@ start	end	name	tu	symbol	method	detail
 0057e350	0057e390	D2Game::UNIT::SUnitDmg::DAMAGE_SafeShiftMultiply	Source/D2Game/Unit/SUnitDmg	?DAMAGE_SafeShiftMultiply@SUnitDmg@UNIT@D2Game@@YIHHHH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057e390	0057e3ea	D2Game::UNIT::SUnitDmg::XP_ApplyLevelExpRatio	Source/D2Game/Unit/SUnitDmg	?XP_ApplyLevelExpRatio@SUnitDmg@UNIT@D2Game@@YGHHH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057e3f0	0057e477	D2Game::UNIT::SUnitDmg::CALC_Experience	Source/D2Game/Unit/SUnitDmg	?CALC_Experience@SUnitDmg@UNIT@D2Game@@YGIPAUSGAMEDATA@@IPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SUnitDmg.cpp.map
-0057e480	0057e504	D2Game::UNIT::SUnitDmg::SERVER_CalculateExperienceForUnit	Source/D2Game/Unit/SUnitDmg	?SERVER_CalculateExperienceForUnit@SUnitDmg@UNIT@D2Game@@YGIPAUSGAMEDATA@@HPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
-0057e510	0057e597	D2Game::UNIT::SUnitDmg::SERVER_PlayerUpdateExperience	Source/D2Game/Unit/SUnitDmg	?SERVER_PlayerUpdateExperience@SUnitDmg@UNIT@D2Game@@YGXPAUSGAMEDATA@@HHPAUD2UnitStrc@@@Z	sourcemap	sourcemap SUnitDmg.cpp.map
+0057e480	0057e504	D2Game::UNIT::SUnitDmg::SERVER_CalculateExperienceForUnit	Source/D2Game/Unit/SUnitDmg	?SERVER_CalculateExperienceForUnit@SUnitDmg@UNIT@D2Game@@YGIPAUSGAMEDATA@@PAUD2UnitStrc@@HHH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
+0057e510	0057e597	D2Game::UNIT::SUnitDmg::SERVER_PlayerUpdateExperience	Source/D2Game/Unit/SUnitDmg	?SERVER_PlayerUpdateExperience@SUnitDmg@UNIT@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057e5a0	0057e6b4	D2Game::UNIT::SUnitDmg::ExperienceLoopOverPlayers	Source/D2Game/Unit/SUnitDmg	?ExperienceLoopOverPlayers@SUnitDmg@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2PartyExperienceStrc@@@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057e6c0	0057e7ab	D2Game::UNIT::SUnitDmg::SERVER_PartyShareExperience	Source/D2Game/Unit/SUnitDmg	?SERVER_PartyShareExperience@SUnitDmg@UNIT@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@1HHH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057e7b0	0057e859	D2Game::UNIT::SUnitDmg::SERVER_GetOwnerFromMonsterUnit	Source/D2Game/Unit/SUnitDmg	?SERVER_GetOwnerFromMonsterUnit@SUnitDmg@UNIT@D2Game@@YGPAUD2UnitStrc@@PAUSGAMEDATA@@PAU4@1@Z	sourcemap	sourcemap SUnitDmg.cpp.map
@@ -9481,7 +9481,7 @@ start	end	name	tu	symbol	method	detail
 00594450	005944a7	D2Game::Quests::QUESTS::A1Q4::Q04_GetCainPosition	Source/D2Game/Quests/A1Q4	?Q04_GetCainPosition@A1Q4@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAUtagPOINT@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 005944b0	005944ea	D2Game::Quests::QUESTS::A1Q4::Q04_StoreCairnStonesPosition	Source/D2Game/Quests/A1Q4	?Q04_StoreCairnStonesPosition@A1Q4@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 005944f0	005945e2	D2Game::Quests::QUESTS::A1Q4::Q04_InitializeTristramObjects	Source/D2Game/Quests/A1Q4	?Q04_InitializeTristramObjects@A1Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
-005945f0	00594609	D2Game::Quests::QUESTS::A1Q4::Q04_SetTristramActiveFlag	Source/D2Game/Quests/A1Q4	?Q04_SetTristramActiveFlag@A1Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap A1Q4.cpp.map
+005945f0	00594609	D2Game::Quests::QUESTS::A1Q4::Q04_SetTristramActiveFlag	Source/D2Game/Quests/A1Q4	?Q04_SetTristramActiveFlag@A1Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 00594610	00594630	D2Game::Quests::QUESTS::A1Q4::Q04_IsTristramActive	Source/D2Game/Quests/A1Q4	?Q04_IsTristramActive@A1Q4@QUESTS@Quests@D2Game@@YIIPAUSGAMEDATA@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 00594630	005946cf	D2Game::Quests::QUESTS::A1Q4::Q04_DropShieldRewards	Source/D2Game/Quests/A1Q4	?Q04_DropShieldRewards@A1Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 005946d0	005946f1	D2Game::Quests::QUESTS::A1Q4::Q04_SetCainUnitGUID	Source/D2Game/Quests/A1Q4	?Q04_SetCainUnitGUID@A1Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@HH@Z	sourcemap	sourcemap A1Q4.cpp.map
@@ -9681,7 +9681,7 @@ start	end	name	tu	symbol	method	detail
 0059c200	0059c21b	D2Game::Quests::QUESTS::A2Q5::Q13_Callback03_ChangedLevel	Source/D2Game/Quests/A2Q5	?Q13_Callback03_ChangedLevel@A2Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q5.cpp.map
 0059c220	0059c276	D2Game::Quests::QUESTS::A2Q5::Q13_Callback13_PlayerStartedGame	Source/D2Game/Quests/A2Q5	?Q13_Callback13_PlayerStartedGame@A2Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q5.cpp.map
 0059c280	0059c32b	D2Game::Quests::QUESTS::A2Q5::Q13_InitData	Source/D2Game/Quests/A2Q5	?Q13_InitData@A2Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A2Q5.cpp.map
-0059c330	0059c3a1	D2Game::Quests::QUESTS::A2Q6::Q13_AICallback_Summoner	Source/D2Game/Quests/A2Q6	?Q13_AICallback_Summoner@A2Q6@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap A2Q6.cpp.map
+0059c330	0059c3a1	D2Game::Quests::QUESTS::A2Q6::Q13_AICallback_Summoner	Source/D2Game/Quests/A2Q6	?Q13_AICallback_Summoner@A2Q6@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059c3b0	0059c3b3	D2Game::Quests::QUESTS::A2Q6::Q14_OnPlayerJoinNoop	Source/D2Game/Quests/A2Q6	?Q14_OnPlayerJoinNoop@A2Q6@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2QuestDataStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059c3c0	0059c64c	D2Game::Quests::QUESTS::A2Q6::Q14_Callback00_NpcActivate	Source/D2Game/Quests/A2Q6	?Q14_Callback00_NpcActivate@A2Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059c650	0059c6b0	D2Game::Quests::QUESTS::A2Q6::Q14_NotifySevenTombsComplete	Source/D2Game/Quests/A2Q6	?Q14_NotifySevenTombsComplete@A2Q6@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A2Q6.cpp.map
@@ -11264,7 +11264,7 @@ start	end	name	tu	symbol	method	detail
 005ff0f0	005ff162	D2CMP::SRC::SpriteCache::SPRITECACHE_AddToLRU	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_AddToLRU@SpriteCache@SRC@D2CMP@@YIPAUD2SpriteCacheEntryStrc@@PAUD2GfxMemoryStrc@@H@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff170	005ff1a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PopFreeHead	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_PopFreeHead@SpriteCache@SRC@D2CMP@@YAPAUD2SpriteCacheEntryStrc@@PAUD2GfxMemoryStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff1b0	005ff299	D2CMP::SRC::SpriteCache::SPRITECACHE_RemoveFromLRU	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_RemoveFromLRU@SpriteCache@SRC@D2CMP@@YAXPAUD2GfxMemoryStrc@@PAUD2SpriteCacheEntryStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
-005ff2a0	005ff300	D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_CountPendingLoads@SpriteCache@SRC@D2CMP@@YGHXZ	sourcemap	sourcemap SpriteCache.cpp.map
+005ff2a0	005ff300	D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_CountPendingLoads@SpriteCache@SRC@D2CMP@@YGIXZ	sourcemap	sourcemap SpriteCache.cpp.map
 005ff300	005ff383	D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_IsLoadPending@SpriteCache@SRC@D2CMP@@YGHIHH@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ff390	005ff391	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_005ff390	Source/D2Common/Chat/Ignorelist	?IGNORELIST_Initialize_Unref_005ff390@Ignorelist@Chat@D2Common@@YGXXZ	sourcemap	sourcemap Ignorelist.cpp.map
 005ff3a0	005ff3e7	D2CMP::SRC::SpriteCache::SPRITECACHE_CancelPendingLoads	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_CancelPendingLoads@SpriteCache@SRC@D2CMP@@YGXXZ	sourcemap	sourcemap SpriteCache.cpp.map
@@ -11652,7 +11652,7 @@ start	end	name	tu	symbol	method	detail
 0060dd20	0060dd41	HASHKEY_STRI::Equals	Source/D2Common/stpl_HASHKEY_STRI	?Equals@HASHKEY_STRI@@QAEHPAV1@@Z	sourcemap	sourcemap stpl_HASHKEY_STRI.cpp.map
 0060dd50	0060dd57	D2Common::Chat::Ignorelist::ChatIgnoreList::Destructor	Source/D2Common/Chat/Ignorelist/ChatIgnoreList	?Destructor@ChatIgnoreList@Ignorelist@Chat@D2Common@@YIXPAU1@H@Z	sourcemap	sourcemap ChatIgnoreList.cpp.map
 0060dd60	0060dd88	D2Common::Chat::Ignorelist::ChatIgnoreList::ScalarDeletingDestructor	Source/D2Common/Chat/Ignorelist/ChatIgnoreList	?ScalarDeletingDestructor@ChatIgnoreList@Ignorelist@Chat@D2Common@@YIPAU1@PAU1@HI@Z	sourcemap	sourcemap ChatIgnoreList.cpp.map
-0060dd90	0060dda9	HASHKEY_STRI::Destructor	Source/D2Common/Chat/Ignorelist/stpl_HASHKEY_STRI	?Destructor@HASHKEY_STRI@@QAEXXZ	sourcemap	sourcemap stpl_HASHKEY_STRI.cpp.map
+0060dd90	0060dda9	HASHKEY_STRI::~HASHKEY_STRI	Source/D2Common/Chat/Ignorelist	??1HASHKEY_STRI@@QAE@XZ	exact	identical code, 9 insns
 0060ddb0	0060ddce	D2Common::Chat::Ignorelist::IGNORELIST_Shutdown	Source/D2Common/Chat/Ignorelist	?IGNORELIST_Shutdown@Ignorelist@Chat@D2Common@@YGXXZ	sourcemap	sourcemap Ignorelist.cpp.map
 0060ddd0	0060ddd9	D2Common::Chat::Ignorelist::ChatIgnoreList::Constructor	Source/D2Common/Chat/Ignorelist/ChatIgnoreList	?Constructor@ChatIgnoreList@Ignorelist@Chat@D2Common@@YIPAU1@PAU1@H@Z	sourcemap	sourcemap ChatIgnoreList.cpp.map
 0060dde0	0060ddeb	D2Common::Chat::Ignorelist::IgnoreList::CloseAppendFile	Source/D2Common/Chat/Ignorelist	?CloseAppendFile@IgnoreList@Ignorelist@Chat@D2Common@@YIXPAU1@H@Z	sourcemap	sourcemap Ignorelist.cpp.map
@@ -11785,15 +11785,15 @@ start	end	name	tu	symbol	method	detail
 006108d0	00610a93	TSHashTable<>::GrowListArray	Source/D2Common/Chat/Ignorelist	?GrowListArray@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEXXZ	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 00610aa0	00610b2a	IgnoreListImpl::~IgnoreListImpl	Source/D2Common/Chat/Ignorelist	??1IgnoreListImpl@@QAE@XZ	sourcemap	sourcemap Ignorelist.cpp.map
 00610b30	00610bdb	TSHashTable<>::Constructor	Source/D2Common/Chat/Ignorelist	?Constructor@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAV1@XZ	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
-00610be0	00610c9f	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@IPAVHASHKEY_STRI@@II@Z	exact	identical code between 00610b30 and 00610ca0
+00610be0	00610c9f	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@IPAVHASHKEY_STRI@@II@Z	votes	1/1 call sites
 00610ca0	00610d30	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	?MonitorFullness@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEHI@Z	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 00610d30	00610d5b	D2Common::Chat::Ignorelist::IgnoreList::ScalarDeletingDestructor	Source/D2Common/Chat/Ignorelist	?ScalarDeletingDestructor@IgnoreList@Ignorelist@Chat@D2Common@@YIPAU1@PAU1@HI@Z	sourcemap	sourcemap Ignorelist.cpp.map
 00610d60	00610de8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z	votes	3/3 call sites
-00610df0	00610eaf	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@IPAVHASHKEY_STRI@@II@Z	exact	identical code between 00610d60 and 00610eb0
+00610df0	00610eaf	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@IPAVHASHKEY_STRI@@II@Z	votes	1/1 call sites
 00610eb0	00610f82	D2Common::Chat::Ignorelist::IgnoreList::AddByPattern	Source/D2Common/Chat/Ignorelist	?AddByPattern@IgnoreList@Ignorelist@Chat@D2Common@@YIHPAU1@HPAD@Z	sourcemap	sourcemap Ignorelist.cpp.map
 00610f90	0061104a	D2Common::Chat::Ignorelist::IgnoreList::AddByAccountName	Source/D2Common/Chat/Ignorelist	?AddByAccountName@IgnoreList@Ignorelist@Chat@D2Common@@YIHPAU1@HPAD@Z	sourcemap	sourcemap Ignorelist.cpp.map
 00611050	00611168	D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile	Source/D2Common/Chat/Ignorelist	?LoadFromFile@IgnoreList@Ignorelist@Chat@D2Common@@YIXPAU1@H@Z	sourcemap	sourcemap Ignorelist.cpp.map
-00611170	006111f8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z	calls	called from D2Common::Chat::Ignorelist::AddAccountMapping
+00611170	006111f8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z	exact	identical code between 00611050 and 00611200
 00611200	00611320	IgnoreListImpl::IgnoreListImpl	Source/D2Common/Chat/Ignorelist	??0IgnoreListImpl@@QAE@XZ	sourcemap	sourcemap Ignorelist.cpp.map
 00611320	006114d3	D2Common::Chat::Ignorelist::AddAccountMapping	Source/D2Common/Chat/Ignorelist	?AddAccountMapping@Ignorelist@Chat@D2Common@@YIHPAUIgnoreList@@HPADH@Z	sourcemap	sourcemap Ignorelist.cpp.map
 006114e0	0061155a	D2Common::Chat::Ignorelist::MISC_InitIgnorelist	Source/D2Common/Chat/Ignorelist	?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ	sourcemap	sourcemap Ignorelist.cpp.map
@@ -14631,10 +14631,11 @@ start	end	name	tu	symbol	method	detail
 006c9c30	006c9c3b	_unwindfunclet$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	Source/Fog/Src/ErrorManager	__unwindfunclet$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	exact	identical code between 006c9bfb and 006c9c3b
 006c9c3b	006c9c63	_ehhandler$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	Source/Fog/Src/ErrorManager	__ehhandler$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	exact	identical code, 10 insns
 006c9c78	006c9c93	_ehhandler$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
-006c9ca0	006c9cab	_unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	Source/Fog/Src/LogManager	__unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	bracket	between 006c9c78 and 006c9cab
+006c9ca0	006c9cab	_unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	Source/Fog/Src/LogManager	__unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	exact	identical code between 006c9c78 and 006c9cab
 006c9cab	006c9cc6	_ehhandler$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
 006c9cd8	006c9cf3	_ehhandler$??0?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??0?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
 006c9d08	006c9d23	_ehhandler$??1LogMessage@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??1LogMessage@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
+006c9d30	006c9d3b	_unwindfunclet$??1?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	Source/Fog/Src/LogManager	__unwindfunclet$??1?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	exact	identical code between 006c9cab and 006c9d3b
 006c9d3b	006c9d56	_ehhandler$??1?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??1?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
 006c9d70	006c9d8b	_ehhandler$??0LogMessage@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??0LogMessage@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
 006c9d98	006c9db3	_ehhandler$??_GLogMessage@LogManager@Src@Fog@@QAEPAXI@Z	Source/Fog/Src/LogManager	__ehhandler$??_GLogMessage@LogManager@Src@Fog@@QAEPAXI@Z	sourcemap	sourcemap LogManager.cpp.map
@@ -14649,7 +14650,6 @@ start	end	name	tu	symbol	method	detail
 006c9ec0	006c9ec8	_unwindfunclet$??1REQUEST@@QAE@XZ$0	Source/Storm/Source/SFile	__unwindfunclet$??1REQUEST@@QAE@XZ$0	sourcemap	sourcemap SFile.cpp.map
 006c9ec8	006c9ee3	_ehhandler$??1REQUEST@@QAE@XZ	Source/Storm/Source/SFile	__ehhandler$??1REQUEST@@QAE@XZ	sourcemap	sourcemap SFile.cpp.map
 006c9ef8	006c9f13	Storm::Source::SSignature::__GSHandlerCheck_EH_6c9ef8	Source/Storm/Source/SSignature	?__GSHandlerCheck_EH_6c9ef8@SSignature@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SSignature.cpp.map
-006c9f28	006c9f43	_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	Source/Storm/Source/SSignature	__ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	exact	identical code, 7 insns
 006c9f58	006c9f73	_ehhandler$??1BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??1BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 006c9f88	006c9fa3	_ehhandler$??0BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??0BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 006c9fb0	006c9fc1	_unwindfunclet$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z$0	Source/Storm/Source/SBig	__unwindfunclet$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z$0	exact	identical code, 7 insns
@@ -14679,32 +14679,35 @@ start	end	name	tu	symbol	method	detail
 006ca238	006ca242	_ehhandler$??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z	Source/D2Client/UI/ListBox/ListBoxImplementation	__ehhandler$??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z	sourcemap	sourcemap ListBoxImplementation.cpp.map
 006ca263	006ca26d	_ehhandler$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z	Source/D2Client/UI/ListBox/ListBoxWrapper	__ehhandler$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z	sourcemap	sourcemap ListBoxWrapper.cpp.map
 006ca286	006ca2a1	D2CMP::SRC::CelCmp::__GSHandlerCheck_EH_6ca286	Source/D2CMP/Src/CelCmp	?__GSHandlerCheck_EH_6ca286@CelCmp@SRC@D2CMP@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap CelCmp.cpp.map
-006ca2b8	006ca2d3	D2Common::Chat::__GSHandlerCheck_EH_6ca2b8	Source/D2Common/Chat/Chat	?__GSHandlerCheck_EH_6ca2b8@Chat@D2Common@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Chat.cpp.map (bare name)
-006ca2e8	006ca303	D2Common::Chat::__GSHandlerCheck_EH_6ca2e8	Source/D2Common/Chat/Chat	?__GSHandlerCheck_EH_6ca2e8@Chat@D2Common@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Chat.cpp.map (bare name)
+006ca2b0	006ca2b8	_unwindfunclet$?Ptr@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z$0	Source/D2Common/Chat/Ignorelist	__unwindfunclet$?Ptr@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z$0	sourcemap	sourcemap Ignorelist.cpp.map
+006ca2b8	006ca2d3	_ehhandler$?Ptr@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z	Source/D2Common/Chat/Ignorelist	__ehhandler$?Ptr@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z	sourcemap	sourcemap Ignorelist.cpp.map
+006ca2e0	006ca2e8	_unwindfunclet$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z$0	Source/D2Common/Chat/Ignorelist	__unwindfunclet$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z$0	sourcemap	sourcemap Ignorelist.cpp.map
+006ca2e8	006ca303	_ehhandler$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z	Source/D2Common/Chat/Ignorelist	__ehhandler$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z	sourcemap	sourcemap Ignorelist.cpp.map
 006ca326	006ca341	D2Common::Chat::__GSHandlerCheck_EH_6ca326	Source/D2Common/Chat/Chat	?__GSHandlerCheck_EH_6ca326@Chat@D2Common@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Chat.cpp.map (bare name)
 006ca366	006ca381	D2Common::Chat::__GSHandlerCheck_EH_6ca366	Source/D2Common/Chat/Chat	?__GSHandlerCheck_EH_6ca366@Chat@D2Common@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Chat.cpp.map (bare name)
 006ca3b9	006ca3d4	_ehhandler$??1IgnoreListImpl@@QAE@XZ	Source/D2Common/Chat/Ignorelist	__ehhandler$??1IgnoreListImpl@@QAE@XZ	sourcemap	sourcemap Ignorelist.cpp.map
-006ca3e8	006ca403	D2Common::Chat::__GSHandlerCheck_EH_6ca3e8	Source/D2Common/Chat/Chat	?__GSHandlerCheck_EH_6ca3e8@Chat@D2Common@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Chat.cpp.map (bare name)
-006ca418	006ca433	D2Common::Chat::__GSHandlerCheck_EH_6ca418	Source/D2Common/Chat/Chat	?__GSHandlerCheck_EH_6ca418@Chat@D2Common@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Chat.cpp.map (bare name)
+006ca3e0	006ca3e8	_unwindfunclet$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z$0	Source/D2Common/Chat/Ignorelist	__unwindfunclet$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z$0	sourcemap	sourcemap Ignorelist.cpp.map
+006ca3e8	006ca403	_ehhandler$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z	Source/D2Common/Chat/Ignorelist	__ehhandler$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z	sourcemap	sourcemap Ignorelist.cpp.map
+006ca410	006ca418	_unwindfunclet$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z$0	Source/D2Common/Chat/Ignorelist	__unwindfunclet$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z$0	sourcemap	sourcemap Ignorelist.cpp.map
+006ca418	006ca433	_ehhandler$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z	Source/D2Common/Chat/Ignorelist	__ehhandler$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z	sourcemap	sourcemap Ignorelist.cpp.map
 006ca475	006ca49d	_ehhandler$??0IgnoreListImpl@@QAE@XZ	Source/D2Common/Chat/Ignorelist	__ehhandler$??0IgnoreListImpl@@QAE@XZ	sourcemap	sourcemap Ignorelist.cpp.map
 006ca4a0	006ca4b1	_unwindfunclet$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ$0	Source/D2Common/Chat/Ignorelist	__unwindfunclet$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ$0	sourcemap	sourcemap Ignorelist.cpp.map
 006ca4b1	006ca4cc	_ehhandler$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ	Source/D2Common/Chat/Ignorelist	__ehhandler$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ	sourcemap	sourcemap Ignorelist.cpp.map
 006ca4d0	006ca4e1	_unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ$0	Source/D2Common/Chat/Ignorelist	__unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ$0	sourcemap	sourcemap Ignorelist.cpp.map
 006ca4e1	006ca4fc	_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ	Source/D2Common/Chat/Ignorelist	__ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ	sourcemap	sourcemap Ignorelist.cpp.map
-006ca520	006ca52a	D2Direct3D::Renderer::SehHandler_6ca520	Source/D2Direct3D/Renderer/Direct3D	?SehHandler_6ca520@Renderer@D2Direct3D@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
-006ca530	006ca53a	D2Direct3D::Renderer::SehHandler_6ca530	Source/D2Direct3D/Renderer/Direct3D	?SehHandler_6ca530@Renderer@D2Direct3D@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
+006ca520	006ca52a	_ehhandler$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z	Source/D2Direct3D/Renderer/Direct3D	__ehhandler$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z	sourcemap	sourcemap Direct3D.cpp.map
+006ca530	006ca53a	_ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	Source/D2Direct3D/Renderer/Direct3D	__ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	sourcemap	sourcemap Direct3D.cpp.map
 006ca548	006ca563	Fog::__GSHandlerCheck_EH_6ca548	Source/Fog/FogRoot	?__GSHandlerCheck_EH_6ca548@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap FogRoot.cpp.map
-006ca575	006ca595	Fog::Debug::__GSHandlerCheck_EH_6ca575	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca575@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca595	006ca5b5	Fog::Debug::__GSHandlerCheck_EH_6ca595	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca595@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca5b5	006ca5d5	Fog::Debug::__GSHandlerCheck_EH_6ca5b5	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca5b5@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca5d5	006ca5f5	Fog::Debug::__GSHandlerCheck_EH_6ca5d5	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca5d5@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca5f5	006ca615	Fog::Debug::__GSHandlerCheck_EH_6ca5f5	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca5f5@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca615	006ca635	Fog::Debug::__GSHandlerCheck_EH_6ca615	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca615@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca635	006ca655	Fog::Debug::__GSHandlerCheck_EH_6ca635	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca635@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca655	006ca675	Fog::Debug::__GSHandlerCheck_EH_6ca655	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca655@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca675	006ca695	Fog::Debug::__GSHandlerCheck_EH_6ca675	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca675@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca695	006ca6bd	Fog::Debug::__GSHandlerCheck_EH_6ca695	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca695@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-006ca6c5	006ca6ed	Fog::Debug::__GSHandlerCheck_EH_6ca6c5	Source/Fog/Debug	?__GSHandlerCheck_EH_6ca6c5@Debug@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
+006ca575	006ca595	_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ	3rdparty/crashy/crashyRoot	__ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+006ca595	006ca5b5	_ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	3rdparty/crashy/crashyRoot	__ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+006ca5b5	006ca5d5	_ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	3rdparty/crashy/crashyRoot	__ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca5d5	006ca5f5	_ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	3rdparty/crashy/crashyRoot	__ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca5f5	006ca615	_ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	3rdparty/crashy/crashyRoot	__ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca615	006ca635	_ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	3rdparty/crashy/crashyRoot	__ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca635	006ca655	_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	3rdparty/crashy/crashyRoot	__ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca675	006ca695	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca6f0	006ca6fc	Fog::_3rdparty::crashy::SetCurrentThreadId	3rdparty/crashy/crashyRoot	?SetCurrentThreadId@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 006ca700	006ca717	Fog::Src::LogManager::StaticInit_gLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticInit_gLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006ca720	006ca737	Fog::Src::LogManager::StaticInit_gLogFileCS	Source/Fog/Src/LogManager	?StaticInit_gLogFileCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map

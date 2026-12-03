@@ -4,258 +4,258 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14036 = &LINKEDLIST_GetCount_Unref_0040f7c0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14037 = &LINKEDLIST_UnlinkSelf_Unref_0040f7d0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14038 = &LINKEDLIST_GetCount_Unref_004177c0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14039 = &Unreferenced_004177d0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14040 = &Unreferenced_004177e0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14041 = &Unreferenced_004177f0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14042 = &Unreferenced_00417800; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14043 = &LINKEDLIST_UnlinkSelf_Unref_00417810; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14044 = &LINKEDLIST_GetCount_Unref_0041c4e0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14045 = &Unreferenced_0041c4f0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14046 = &LINKEDLIST_UnlinkSelf_Unref_0041c500; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14047 = &LINKEDLIST_GetCount_Unref_0041eab0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14048 = &Unreferenced_0041eac0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14049 = &LINKEDLIST_GetCount_Unref_00420490; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14050 = &Unreferenced_004204a0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14051 = &LINKEDLIST_UnlinkSelf_Unref_004204b0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14052 = &SEVT_NextPowerOf2; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14053 = &SEVT_CopyIdHashTable; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14054 = &SEVT_DeleteIdHashTable; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14055 = &SEVT_FindTypeHashEntry; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14056 = &SEvtDestroy; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14057 = &SEvtPushState; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14058 = &SEvtRegisterHandler; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14059 = &SEvtUnregisterHandler; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14060 = &SEvtUnregisterType; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14061 = &Unreferenced_00426900; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14062 = &LINKEDLIST_GetNextOffset; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14063 = &Unreferenced_00426920; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14064 = &LINKEDLIST_GetNodeOffset; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14065 = &LINKEDLIST_UnlinkSelf; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14066 = &Unreferenced_004269a0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14067 = &SEvtPopState; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14068 = &LINKEDLIST_GetCount; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14069 = &Unreferenced_00426a70; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14070 = &LINKEDLIST_UnlinkSelf_Unref_00426a80; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14071 = &LINKEDLIST_GetNextOrHead; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14072 = &LINKEDLIST_LinkNode; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14073 = &LINKEDLIST_GetCountMasked; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14074 = &LINKEDLIST_UnlinkSelf_Unref_00426bd0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14075 = &LINKEDLIST_GetHead; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14076 = &Unreferenced_00426c60; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14077 = &LINKEDLIST_GetValueAtIndex; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14078 = &TSLink_Construct_00426ca0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14079 = &LINKEDLIST_UnlinkSelf_Unref_00426cb0; }
-constexpr auto d2lua_ov_14080 = static_cast<void (TSList<BREAKCMD, TSGetLink<BREAKCMD>>::*)()>(&TSList<BREAKCMD, TSGetLink<BREAKCMD>>::UnlinkAll);
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14081 = &LINKEDLIST_InsertHead; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14082 = &Unreferenced_00426d70; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14083 = &LINKEDLIST_UnlinkSelf_Unref_00426d80; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14084 = &LINKEDLIST_AllocNode; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14085 = &LINKEDLIST_UnlinkAndFree; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14086 = &SEvtBreakHandlerChain; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14087 = &LINKEDLIST_UnlinkFreeAndGetCount; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14088 = &SEvtDispatch; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14089 = &LINKEDLIST_UnlinkSelf_Unref_0044de90; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14090 = &LINKEDLIST_UnlinkSelf_Unref_0044ecc0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14091 = &LINKEDLIST_GetCount_Unref_0044ed00; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14092 = &Unreferenced_0044ed10; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14093 = &LINKEDLIST_UnlinkSelf_Unref_0045b9f0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14094 = &LINKEDLIST_UnlinkSelf_Unref_0045ba30; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14095 = &LINKEDLIST_UnlinkSelf_Unref_00601bf0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14096 = &LINKEDLIST_UnlinkSelf_Unref_00601d60; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14097 = &LINKEDLIST_GetCount_Unref_00601f00; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14098 = &Unreferenced_00601f10; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14099 = &LINKEDLIST_UnlinkSelf_Unref_00601f20; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14100 = &LINKEDLIST_UnlinkSelf_Unref_00601f60; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14101 = &LINKEDLIST_GetCount_Unref_006020b0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14102 = &Unreferenced_006020c0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14103 = &LINKEDLIST_UnlinkSelf_Unref_006020d0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14104 = &LINKEDLIST_UnlinkSelf_Unref_006024a0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14105 = &LINKEDLIST_UnlinkSelf_Unref_0060e3b0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14106 = &TSLink_Construct_0060e3f0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14107 = &LINKEDLIST_UnlinkSelf_Unref_0060e400; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14108 = &LINKEDLIST_GetCount_Unref_0060e440; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14109 = &LINKEDLIST_GetCount_Unref_0060e5d0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14110 = &Unreferenced_0060e5e0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14111 = &Unreferenced_0060e5f0; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14112 = &LINKEDLIST_UnlinkSelf_Unref_0060e690; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14113 = &LINKEDLIST_UnlinkSelf_Unref_0060e760; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14114 = &LINKEDLIST_UnlinkSelf_Unref_006c4070; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14115 = &StaticInit_gSevtBreakCmdList; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14116 = &StaticInit_CriticalSection_0077930c; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14117 = &StaticFini_CriticalSection_0077930c; }
-namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14118 = &StaticFini_gSevtBreakCmdList; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13957 = &LINKEDLIST_GetCount_Unref_0040f7c0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13958 = &LINKEDLIST_UnlinkSelf_Unref_0040f7d0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13959 = &LINKEDLIST_GetCount_Unref_004177c0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13960 = &Unreferenced_004177d0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13961 = &Unreferenced_004177e0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13962 = &Unreferenced_004177f0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13963 = &Unreferenced_00417800; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13964 = &LINKEDLIST_UnlinkSelf_Unref_00417810; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13965 = &LINKEDLIST_GetCount_Unref_0041c4e0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13966 = &Unreferenced_0041c4f0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13967 = &LINKEDLIST_UnlinkSelf_Unref_0041c500; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13968 = &LINKEDLIST_GetCount_Unref_0041eab0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13969 = &Unreferenced_0041eac0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13970 = &LINKEDLIST_GetCount_Unref_00420490; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13971 = &Unreferenced_004204a0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13972 = &LINKEDLIST_UnlinkSelf_Unref_004204b0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13973 = &SEVT_NextPowerOf2; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13974 = &SEVT_CopyIdHashTable; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13975 = &SEVT_DeleteIdHashTable; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13976 = &SEVT_FindTypeHashEntry; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13977 = &SEvtDestroy; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13978 = &SEvtPushState; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13979 = &SEvtRegisterHandler; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13980 = &SEvtUnregisterHandler; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13981 = &SEvtUnregisterType; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13982 = &Unreferenced_00426900; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13983 = &LINKEDLIST_GetNextOffset; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13984 = &Unreferenced_00426920; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13985 = &LINKEDLIST_GetNodeOffset; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13986 = &LINKEDLIST_UnlinkSelf; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13987 = &Unreferenced_004269a0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13988 = &SEvtPopState; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13989 = &LINKEDLIST_GetCount; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13990 = &Unreferenced_00426a70; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13991 = &LINKEDLIST_UnlinkSelf_Unref_00426a80; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13992 = &LINKEDLIST_GetNextOrHead; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13993 = &LINKEDLIST_LinkNode; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13994 = &LINKEDLIST_GetCountMasked; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13995 = &LINKEDLIST_UnlinkSelf_Unref_00426bd0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13996 = &LINKEDLIST_GetHead; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13997 = &Unreferenced_00426c60; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13998 = &LINKEDLIST_GetValueAtIndex; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_13999 = &TSLink_Construct_00426ca0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14000 = &LINKEDLIST_UnlinkSelf_Unref_00426cb0; }
+constexpr auto d2lua_ov_14001 = static_cast<void (TSList<BREAKCMD, TSGetLink<BREAKCMD>>::*)()>(&TSList<BREAKCMD, TSGetLink<BREAKCMD>>::UnlinkAll);
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14002 = &LINKEDLIST_InsertHead; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14003 = &Unreferenced_00426d70; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14004 = &LINKEDLIST_UnlinkSelf_Unref_00426d80; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14005 = &LINKEDLIST_AllocNode; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14006 = &LINKEDLIST_UnlinkAndFree; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14007 = &SEvtBreakHandlerChain; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14008 = &LINKEDLIST_UnlinkFreeAndGetCount; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14009 = &SEvtDispatch; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14010 = &LINKEDLIST_UnlinkSelf_Unref_0044de90; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14011 = &LINKEDLIST_UnlinkSelf_Unref_0044ecc0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14012 = &LINKEDLIST_GetCount_Unref_0044ed00; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14013 = &Unreferenced_0044ed10; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14014 = &LINKEDLIST_UnlinkSelf_Unref_0045b9f0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14015 = &LINKEDLIST_UnlinkSelf_Unref_0045ba30; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14016 = &LINKEDLIST_UnlinkSelf_Unref_00601bf0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14017 = &LINKEDLIST_UnlinkSelf_Unref_00601d60; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14018 = &LINKEDLIST_GetCount_Unref_00601f00; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14019 = &Unreferenced_00601f10; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14020 = &LINKEDLIST_UnlinkSelf_Unref_00601f20; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14021 = &LINKEDLIST_UnlinkSelf_Unref_00601f60; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14022 = &LINKEDLIST_GetCount_Unref_006020b0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14023 = &Unreferenced_006020c0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14024 = &LINKEDLIST_UnlinkSelf_Unref_006020d0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14025 = &LINKEDLIST_UnlinkSelf_Unref_006024a0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14026 = &LINKEDLIST_UnlinkSelf_Unref_0060e3b0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14027 = &TSLink_Construct_0060e3f0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14028 = &LINKEDLIST_UnlinkSelf_Unref_0060e400; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14029 = &LINKEDLIST_GetCount_Unref_0060e440; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14030 = &LINKEDLIST_GetCount_Unref_0060e5d0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14031 = &Unreferenced_0060e5e0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14032 = &Unreferenced_0060e5f0; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14033 = &LINKEDLIST_UnlinkSelf_Unref_0060e690; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14034 = &LINKEDLIST_UnlinkSelf_Unref_0060e760; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14035 = &LINKEDLIST_UnlinkSelf_Unref_006c4070; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14036 = &StaticInit_gSevtBreakCmdList; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14037 = &StaticInit_CriticalSection_0077930c; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14038 = &StaticFini_CriticalSection_0077930c; }
+namespace Storm::Source::SEVT { constexpr auto d2lua_ov_14039 = &StaticFini_gSevtBreakCmdList; }
 
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0040f7c0", ::Storm::Source::SEVT::d2lua_ov_14036, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0040f7d0", ::Storm::Source::SEVT::d2lua_ov_14037, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_004177c0", ::Storm::Source::SEVT::d2lua_ov_14038, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004177d0", ::Storm::Source::SEVT::d2lua_ov_14039, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004177e0", ::Storm::Source::SEVT::d2lua_ov_14040, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004177f0", ::Storm::Source::SEVT::d2lua_ov_14041, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00417800", ::Storm::Source::SEVT::d2lua_ov_14042, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00417810", ::Storm::Source::SEVT::d2lua_ov_14043, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041c4e0", ::Storm::Source::SEVT::d2lua_ov_14044, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0041c4f0", ::Storm::Source::SEVT::d2lua_ov_14045, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0041c500", ::Storm::Source::SEVT::d2lua_ov_14046, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041eab0", ::Storm::Source::SEVT::d2lua_ov_14047, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0041eac0", ::Storm::Source::SEVT::d2lua_ov_14048, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00420490", ::Storm::Source::SEVT::d2lua_ov_14049, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004204a0", ::Storm::Source::SEVT::d2lua_ov_14050, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_004204b0", ::Storm::Source::SEVT::d2lua_ov_14051, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_NextPowerOf2", ::Storm::Source::SEVT::d2lua_ov_14052, "nn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_CopyIdHashTable", ::Storm::Source::SEVT::d2lua_ov_14053, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_DeleteIdHashTable", ::Storm::Source::SEVT::d2lua_ov_14054, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_FindTypeHashEntry", ::Storm::Source::SEVT::d2lua_ov_14055, "pnn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtDestroy", ::Storm::Source::SEVT::d2lua_ov_14056, "n");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtPushState", ::Storm::Source::SEVT::d2lua_ov_14057, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtRegisterHandler", ::Storm::Source::SEVT::d2lua_ov_14058, "nnnnnp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtUnregisterHandler", ::Storm::Source::SEVT::d2lua_ov_14059, "nnnnp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtUnregisterType", ::Storm::Source::SEVT::d2lua_ov_14060, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426900", ::Storm::Source::SEVT::d2lua_ov_14061, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetNextOffset", ::Storm::Source::SEVT::d2lua_ov_14062, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426920", ::Storm::Source::SEVT::d2lua_ov_14063, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetNodeOffset", ::Storm::Source::SEVT::d2lua_ov_14064, "npn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf", ::Storm::Source::SEVT::d2lua_ov_14065, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004269a0", ::Storm::Source::SEVT::d2lua_ov_14066, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtPopState", ::Storm::Source::SEVT::d2lua_ov_14067, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount", ::Storm::Source::SEVT::d2lua_ov_14068, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426a70", ::Storm::Source::SEVT::d2lua_ov_14069, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426a80", ::Storm::Source::SEVT::d2lua_ov_14070, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetNextOrHead", ::Storm::Source::SEVT::d2lua_ov_14071, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_LinkNode", ::Storm::Source::SEVT::d2lua_ov_14072, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCountMasked", ::Storm::Source::SEVT::d2lua_ov_14073, "npp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426bd0", ::Storm::Source::SEVT::d2lua_ov_14074, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetHead", ::Storm::Source::SEVT::d2lua_ov_14075, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426c60", ::Storm::Source::SEVT::d2lua_ov_14076, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetValueAtIndex", ::Storm::Source::SEVT::d2lua_ov_14077, "npp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.TSLink_Construct_00426ca0", ::Storm::Source::SEVT::d2lua_ov_14078, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426cb0", ::Storm::Source::SEVT::d2lua_ov_14079, "vp");
-D2LUA_OV_CHECK("Storm.TSList_BREAKCMD_TSGetLink_BREAKCMD.UnlinkAll", ::d2lua_ov_14080, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_InsertHead", ::Storm::Source::SEVT::d2lua_ov_14081, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426d70", ::Storm::Source::SEVT::d2lua_ov_14082, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426d80", ::Storm::Source::SEVT::d2lua_ov_14083, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_AllocNode", ::Storm::Source::SEVT::d2lua_ov_14084, "ppnnn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkAndFree", ::Storm::Source::SEVT::d2lua_ov_14085, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtBreakHandlerChain", ::Storm::Source::SEVT::d2lua_ov_14086, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkFreeAndGetCount", ::Storm::Source::SEVT::d2lua_ov_14087, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtDispatch", ::Storm::Source::SEVT::d2lua_ov_14088, "nnnnp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044de90", ::Storm::Source::SEVT::d2lua_ov_14089, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044ecc0", ::Storm::Source::SEVT::d2lua_ov_14090, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0044ed00", ::Storm::Source::SEVT::d2lua_ov_14091, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0044ed10", ::Storm::Source::SEVT::d2lua_ov_14092, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045b9f0", ::Storm::Source::SEVT::d2lua_ov_14093, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045ba30", ::Storm::Source::SEVT::d2lua_ov_14094, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601bf0", ::Storm::Source::SEVT::d2lua_ov_14095, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601d60", ::Storm::Source::SEVT::d2lua_ov_14096, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00601f00", ::Storm::Source::SEVT::d2lua_ov_14097, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00601f10", ::Storm::Source::SEVT::d2lua_ov_14098, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f20", ::Storm::Source::SEVT::d2lua_ov_14099, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f60", ::Storm::Source::SEVT::d2lua_ov_14100, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_006020b0", ::Storm::Source::SEVT::d2lua_ov_14101, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_006020c0", ::Storm::Source::SEVT::d2lua_ov_14102, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006020d0", ::Storm::Source::SEVT::d2lua_ov_14103, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006024a0", ::Storm::Source::SEVT::d2lua_ov_14104, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e3b0", ::Storm::Source::SEVT::d2lua_ov_14105, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.TSLink_Construct_0060e3f0", ::Storm::Source::SEVT::d2lua_ov_14106, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e400", ::Storm::Source::SEVT::d2lua_ov_14107, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e440", ::Storm::Source::SEVT::d2lua_ov_14108, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e5d0", ::Storm::Source::SEVT::d2lua_ov_14109, "np");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0060e5e0", ::Storm::Source::SEVT::d2lua_ov_14110, "pp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0060e5f0", ::Storm::Source::SEVT::d2lua_ov_14111, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e690", ::Storm::Source::SEVT::d2lua_ov_14112, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e760", ::Storm::Source::SEVT::d2lua_ov_14113, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006c4070", ::Storm::Source::SEVT::d2lua_ov_14114, "vp");
-D2LUA_OV_CHECK("Storm.Source.SEVT.StaticInit_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14115, "v");
-D2LUA_OV_CHECK("Storm.Source.SEVT.StaticInit_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14116, "v");
-D2LUA_OV_CHECK("Storm.Source.SEVT.StaticFini_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14117, "v");
-D2LUA_OV_CHECK("Storm.Source.SEVT.StaticFini_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14118, "v");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0040f7c0", ::Storm::Source::SEVT::d2lua_ov_13957, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0040f7d0", ::Storm::Source::SEVT::d2lua_ov_13958, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_004177c0", ::Storm::Source::SEVT::d2lua_ov_13959, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004177d0", ::Storm::Source::SEVT::d2lua_ov_13960, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004177e0", ::Storm::Source::SEVT::d2lua_ov_13961, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004177f0", ::Storm::Source::SEVT::d2lua_ov_13962, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00417800", ::Storm::Source::SEVT::d2lua_ov_13963, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00417810", ::Storm::Source::SEVT::d2lua_ov_13964, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041c4e0", ::Storm::Source::SEVT::d2lua_ov_13965, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0041c4f0", ::Storm::Source::SEVT::d2lua_ov_13966, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0041c500", ::Storm::Source::SEVT::d2lua_ov_13967, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041eab0", ::Storm::Source::SEVT::d2lua_ov_13968, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0041eac0", ::Storm::Source::SEVT::d2lua_ov_13969, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00420490", ::Storm::Source::SEVT::d2lua_ov_13970, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004204a0", ::Storm::Source::SEVT::d2lua_ov_13971, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_004204b0", ::Storm::Source::SEVT::d2lua_ov_13972, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_NextPowerOf2", ::Storm::Source::SEVT::d2lua_ov_13973, "nn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_CopyIdHashTable", ::Storm::Source::SEVT::d2lua_ov_13974, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_DeleteIdHashTable", ::Storm::Source::SEVT::d2lua_ov_13975, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEVT_FindTypeHashEntry", ::Storm::Source::SEVT::d2lua_ov_13976, "pnn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtDestroy", ::Storm::Source::SEVT::d2lua_ov_13977, "n");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtPushState", ::Storm::Source::SEVT::d2lua_ov_13978, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtRegisterHandler", ::Storm::Source::SEVT::d2lua_ov_13979, "nnnnnp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtUnregisterHandler", ::Storm::Source::SEVT::d2lua_ov_13980, "nnnnp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtUnregisterType", ::Storm::Source::SEVT::d2lua_ov_13981, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426900", ::Storm::Source::SEVT::d2lua_ov_13982, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetNextOffset", ::Storm::Source::SEVT::d2lua_ov_13983, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426920", ::Storm::Source::SEVT::d2lua_ov_13984, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetNodeOffset", ::Storm::Source::SEVT::d2lua_ov_13985, "npn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf", ::Storm::Source::SEVT::d2lua_ov_13986, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_004269a0", ::Storm::Source::SEVT::d2lua_ov_13987, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtPopState", ::Storm::Source::SEVT::d2lua_ov_13988, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount", ::Storm::Source::SEVT::d2lua_ov_13989, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426a70", ::Storm::Source::SEVT::d2lua_ov_13990, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426a80", ::Storm::Source::SEVT::d2lua_ov_13991, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetNextOrHead", ::Storm::Source::SEVT::d2lua_ov_13992, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_LinkNode", ::Storm::Source::SEVT::d2lua_ov_13993, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCountMasked", ::Storm::Source::SEVT::d2lua_ov_13994, "npp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426bd0", ::Storm::Source::SEVT::d2lua_ov_13995, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetHead", ::Storm::Source::SEVT::d2lua_ov_13996, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426c60", ::Storm::Source::SEVT::d2lua_ov_13997, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetValueAtIndex", ::Storm::Source::SEVT::d2lua_ov_13998, "npp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.TSLink_Construct_00426ca0", ::Storm::Source::SEVT::d2lua_ov_13999, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426cb0", ::Storm::Source::SEVT::d2lua_ov_14000, "vp");
+D2LUA_OV_CHECK("Storm.TSList_BREAKCMD_TSGetLink_BREAKCMD.UnlinkAll", ::d2lua_ov_14001, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_InsertHead", ::Storm::Source::SEVT::d2lua_ov_14002, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00426d70", ::Storm::Source::SEVT::d2lua_ov_14003, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426d80", ::Storm::Source::SEVT::d2lua_ov_14004, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_AllocNode", ::Storm::Source::SEVT::d2lua_ov_14005, "ppnnn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkAndFree", ::Storm::Source::SEVT::d2lua_ov_14006, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtBreakHandlerChain", ::Storm::Source::SEVT::d2lua_ov_14007, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkFreeAndGetCount", ::Storm::Source::SEVT::d2lua_ov_14008, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.SEvtDispatch", ::Storm::Source::SEVT::d2lua_ov_14009, "nnnnp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044de90", ::Storm::Source::SEVT::d2lua_ov_14010, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044ecc0", ::Storm::Source::SEVT::d2lua_ov_14011, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0044ed00", ::Storm::Source::SEVT::d2lua_ov_14012, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0044ed10", ::Storm::Source::SEVT::d2lua_ov_14013, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045b9f0", ::Storm::Source::SEVT::d2lua_ov_14014, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045ba30", ::Storm::Source::SEVT::d2lua_ov_14015, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601bf0", ::Storm::Source::SEVT::d2lua_ov_14016, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601d60", ::Storm::Source::SEVT::d2lua_ov_14017, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00601f00", ::Storm::Source::SEVT::d2lua_ov_14018, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_00601f10", ::Storm::Source::SEVT::d2lua_ov_14019, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f20", ::Storm::Source::SEVT::d2lua_ov_14020, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f60", ::Storm::Source::SEVT::d2lua_ov_14021, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_006020b0", ::Storm::Source::SEVT::d2lua_ov_14022, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_006020c0", ::Storm::Source::SEVT::d2lua_ov_14023, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006020d0", ::Storm::Source::SEVT::d2lua_ov_14024, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006024a0", ::Storm::Source::SEVT::d2lua_ov_14025, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e3b0", ::Storm::Source::SEVT::d2lua_ov_14026, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.TSLink_Construct_0060e3f0", ::Storm::Source::SEVT::d2lua_ov_14027, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e400", ::Storm::Source::SEVT::d2lua_ov_14028, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e440", ::Storm::Source::SEVT::d2lua_ov_14029, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e5d0", ::Storm::Source::SEVT::d2lua_ov_14030, "np");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0060e5e0", ::Storm::Source::SEVT::d2lua_ov_14031, "pp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.Unreferenced_0060e5f0", ::Storm::Source::SEVT::d2lua_ov_14032, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e690", ::Storm::Source::SEVT::d2lua_ov_14033, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e760", ::Storm::Source::SEVT::d2lua_ov_14034, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006c4070", ::Storm::Source::SEVT::d2lua_ov_14035, "vp");
+D2LUA_OV_CHECK("Storm.Source.SEVT.StaticInit_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14036, "v");
+D2LUA_OV_CHECK("Storm.Source.SEVT.StaticInit_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14037, "v");
+D2LUA_OV_CHECK("Storm.Source.SEVT.StaticFini_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14038, "v");
+D2LUA_OV_CHECK("Storm.Source.SEVT.StaticFini_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14039, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14036, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0040f7c0", ::Storm::Source::SEVT::d2lua_ov_14036, 6, "np", "int"),
-    D2LUA_OV(14037, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0040f7d0", ::Storm::Source::SEVT::d2lua_ov_14037, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14038, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_004177c0", ::Storm::Source::SEVT::d2lua_ov_14038, 6, "np", "int"),
-    D2LUA_OV(14039, "Storm.Source.SEVT.Unreferenced_004177d0", ::Storm::Source::SEVT::d2lua_ov_14039, 6, "np", "int"),
-    D2LUA_OV(14040, "Storm.Source.SEVT.Unreferenced_004177e0", ::Storm::Source::SEVT::d2lua_ov_14040, 6, "np", "int"),
-    D2LUA_OV(14041, "Storm.Source.SEVT.Unreferenced_004177f0", ::Storm::Source::SEVT::d2lua_ov_14041, 6, "np", "int"),
-    D2LUA_OV(14042, "Storm.Source.SEVT.Unreferenced_00417800", ::Storm::Source::SEVT::d2lua_ov_14042, 6, "np", "int"),
-    D2LUA_OV(14043, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00417810", ::Storm::Source::SEVT::d2lua_ov_14043, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14044, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041c4e0", ::Storm::Source::SEVT::d2lua_ov_14044, 6, "np", "int"),
-    D2LUA_OV(14045, "Storm.Source.SEVT.Unreferenced_0041c4f0", ::Storm::Source::SEVT::d2lua_ov_14045, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(14046, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0041c500", ::Storm::Source::SEVT::d2lua_ov_14046, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14047, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041eab0", ::Storm::Source::SEVT::d2lua_ov_14047, 6, "np", "int"),
-    D2LUA_OV(14048, "Storm.Source.SEVT.Unreferenced_0041eac0", ::Storm::Source::SEVT::d2lua_ov_14048, 6, "np", "void"),
-    D2LUA_OV(14049, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00420490", ::Storm::Source::SEVT::d2lua_ov_14049, 6, "np", "int"),
-    D2LUA_OV(14050, "Storm.Source.SEVT.Unreferenced_004204a0", ::Storm::Source::SEVT::d2lua_ov_14050, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(14051, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_004204b0", ::Storm::Source::SEVT::d2lua_ov_14051, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14052, "Storm.Source.SEVT.SEVT_NextPowerOf2", ::Storm::Source::SEVT::d2lua_ov_14052, 6, "nn", ""),
-    D2LUA_OV(14053, "Storm.Source.SEVT.SEVT_CopyIdHashTable", ::Storm::Source::SEVT::d2lua_ov_14053, 6, "vpp", "D2SevtHandlerTableStrc|D2SevtHandlerTableStrc"),
-    D2LUA_OV(14054, "Storm.Source.SEVT.SEVT_DeleteIdHashTable", ::Storm::Source::SEVT::d2lua_ov_14054, 6, "vp", "D2SevtHandlerTableStrc"),
-    D2LUA_OV(14055, "Storm.Source.SEVT.SEVT_FindTypeHashEntry", ::Storm::Source::SEVT::d2lua_ov_14055, 6, "pnn", "D2SevtTypeEntryStrc"),
-    D2LUA_OV(14056, "Storm.Source.SEVT.SEvtDestroy", ::Storm::Source::SEVT::d2lua_ov_14056, 6, "n", ""),
-    D2LUA_OV(14057, "Storm.Source.SEVT.SEvtPushState", ::Storm::Source::SEVT::d2lua_ov_14057, 6, "nnn", ""),
-    D2LUA_OV(14058, "Storm.Source.SEVT.SEvtRegisterHandler", ::Storm::Source::SEVT::d2lua_ov_14058, 6, "nnnnnp", "pfnSEvtHandler"),
-    D2LUA_OV(14059, "Storm.Source.SEVT.SEvtUnregisterHandler", ::Storm::Source::SEVT::d2lua_ov_14059, 6, "nnnnp", "pfnSEvtHandler"),
-    D2LUA_OV(14060, "Storm.Source.SEVT.SEvtUnregisterType", ::Storm::Source::SEVT::d2lua_ov_14060, 6, "nnn", ""),
-    D2LUA_OV(14061, "Storm.Source.SEVT.Unreferenced_00426900", ::Storm::Source::SEVT::d2lua_ov_14061, 6, "pp", "void|StormLinkStrc"),
-    D2LUA_OV(14062, "Storm.Source.SEVT.LINKEDLIST_GetNextOffset", ::Storm::Source::SEVT::d2lua_ov_14062, 6, "np", "int"),
-    D2LUA_OV(14063, "Storm.Source.SEVT.Unreferenced_00426920", ::Storm::Source::SEVT::d2lua_ov_14063, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14064, "Storm.Source.SEVT.LINKEDLIST_GetNodeOffset", ::Storm::Source::SEVT::d2lua_ov_14064, 6, "npn", "StormLinkStrc"),
-    D2LUA_OV(14065, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf", ::Storm::Source::SEVT::d2lua_ov_14065, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14066, "Storm.Source.SEVT.Unreferenced_004269a0", ::Storm::Source::SEVT::d2lua_ov_14066, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14067, "Storm.Source.SEVT.SEvtPopState", ::Storm::Source::SEVT::d2lua_ov_14067, 6, "nnn", ""),
-    D2LUA_OV(14068, "Storm.Source.SEVT.LINKEDLIST_GetCount", ::Storm::Source::SEVT::d2lua_ov_14068, 6, "np", "int"),
-    D2LUA_OV(14069, "Storm.Source.SEVT.Unreferenced_00426a70", ::Storm::Source::SEVT::d2lua_ov_14069, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(14070, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426a80", ::Storm::Source::SEVT::d2lua_ov_14070, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14071, "Storm.Source.SEVT.LINKEDLIST_GetNextOrHead", ::Storm::Source::SEVT::d2lua_ov_14071, 6, "nnn", ""),
-    D2LUA_OV(14072, "Storm.Source.SEVT.LINKEDLIST_LinkNode", ::Storm::Source::SEVT::d2lua_ov_14072, 6, "vppnp", "int|int|int"),
-    D2LUA_OV(14073, "Storm.Source.SEVT.LINKEDLIST_GetCountMasked", ::Storm::Source::SEVT::d2lua_ov_14073, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14074, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426bd0", ::Storm::Source::SEVT::d2lua_ov_14074, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14075, "Storm.Source.SEVT.LINKEDLIST_GetHead", ::Storm::Source::SEVT::d2lua_ov_14075, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14076, "Storm.Source.SEVT.Unreferenced_00426c60", ::Storm::Source::SEVT::d2lua_ov_14076, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(14077, "Storm.Source.SEVT.LINKEDLIST_GetValueAtIndex", ::Storm::Source::SEVT::d2lua_ov_14077, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14078, "Storm.Source.SEVT.TSLink_Construct_00426ca0", ::Storm::Source::SEVT::d2lua_ov_14078, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14079, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426cb0", ::Storm::Source::SEVT::d2lua_ov_14079, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14080, "Storm.TSList_BREAKCMD_TSGetLink_BREAKCMD.UnlinkAll", ::d2lua_ov_14080, 6, "vp", "TSList_BREAKCMD_TSGetLink_BREAKCMD"),
-    D2LUA_OV(14081, "Storm.Source.SEVT.LINKEDLIST_InsertHead", ::Storm::Source::SEVT::d2lua_ov_14081, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14082, "Storm.Source.SEVT.Unreferenced_00426d70", ::Storm::Source::SEVT::d2lua_ov_14082, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14083, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426d80", ::Storm::Source::SEVT::d2lua_ov_14083, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14084, "Storm.Source.SEVT.LINKEDLIST_AllocNode", ::Storm::Source::SEVT::d2lua_ov_14084, 6, "ppnnn", "int|int"),
-    D2LUA_OV(14085, "Storm.Source.SEVT.LINKEDLIST_UnlinkAndFree", ::Storm::Source::SEVT::d2lua_ov_14085, 6, "ppn", "int|StormLinkStrc"),
-    D2LUA_OV(14086, "Storm.Source.SEVT.SEvtBreakHandlerChain", ::Storm::Source::SEVT::d2lua_ov_14086, 6, "np", "void"),
-    D2LUA_OV(14087, "Storm.Source.SEVT.LINKEDLIST_UnlinkFreeAndGetCount", ::Storm::Source::SEVT::d2lua_ov_14087, 6, "ppp", "BREAKCMD|StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14088, "Storm.Source.SEVT.SEvtDispatch", ::Storm::Source::SEVT::d2lua_ov_14088, 6, "nnnnp", "void"),
-    D2LUA_OV(14089, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044de90", ::Storm::Source::SEVT::d2lua_ov_14089, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14090, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044ecc0", ::Storm::Source::SEVT::d2lua_ov_14090, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14091, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0044ed00", ::Storm::Source::SEVT::d2lua_ov_14091, 6, "np", "int"),
-    D2LUA_OV(14092, "Storm.Source.SEVT.Unreferenced_0044ed10", ::Storm::Source::SEVT::d2lua_ov_14092, 6, "np", "int"),
-    D2LUA_OV(14093, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045b9f0", ::Storm::Source::SEVT::d2lua_ov_14093, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14094, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045ba30", ::Storm::Source::SEVT::d2lua_ov_14094, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14095, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601bf0", ::Storm::Source::SEVT::d2lua_ov_14095, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14096, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601d60", ::Storm::Source::SEVT::d2lua_ov_14096, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14097, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00601f00", ::Storm::Source::SEVT::d2lua_ov_14097, 6, "np", "int"),
-    D2LUA_OV(14098, "Storm.Source.SEVT.Unreferenced_00601f10", ::Storm::Source::SEVT::d2lua_ov_14098, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(14099, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f20", ::Storm::Source::SEVT::d2lua_ov_14099, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14100, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f60", ::Storm::Source::SEVT::d2lua_ov_14100, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14101, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_006020b0", ::Storm::Source::SEVT::d2lua_ov_14101, 6, "np", "int"),
-    D2LUA_OV(14102, "Storm.Source.SEVT.Unreferenced_006020c0", ::Storm::Source::SEVT::d2lua_ov_14102, 6, "np", "int"),
-    D2LUA_OV(14103, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006020d0", ::Storm::Source::SEVT::d2lua_ov_14103, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14104, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006024a0", ::Storm::Source::SEVT::d2lua_ov_14104, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14105, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e3b0", ::Storm::Source::SEVT::d2lua_ov_14105, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14106, "Storm.Source.SEVT.TSLink_Construct_0060e3f0", ::Storm::Source::SEVT::d2lua_ov_14106, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14107, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e400", ::Storm::Source::SEVT::d2lua_ov_14107, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14108, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e440", ::Storm::Source::SEVT::d2lua_ov_14108, 6, "np", "int"),
-    D2LUA_OV(14109, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e5d0", ::Storm::Source::SEVT::d2lua_ov_14109, 6, "np", "int"),
-    D2LUA_OV(14110, "Storm.Source.SEVT.Unreferenced_0060e5e0", ::Storm::Source::SEVT::d2lua_ov_14110, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(14111, "Storm.Source.SEVT.Unreferenced_0060e5f0", ::Storm::Source::SEVT::d2lua_ov_14111, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14112, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e690", ::Storm::Source::SEVT::d2lua_ov_14112, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14113, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e760", ::Storm::Source::SEVT::d2lua_ov_14113, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14114, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006c4070", ::Storm::Source::SEVT::d2lua_ov_14114, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14115, "Storm.Source.SEVT.StaticInit_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14115, 6, "v", ""),
-    D2LUA_OV(14116, "Storm.Source.SEVT.StaticInit_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14116, 6, "v", ""),
-    D2LUA_OV(14117, "Storm.Source.SEVT.StaticFini_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14117, 6, "v", ""),
-    D2LUA_OV(14118, "Storm.Source.SEVT.StaticFini_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14118, 6, "v", ""),
+    D2LUA_OV(13957, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0040f7c0", ::Storm::Source::SEVT::d2lua_ov_13957, 6, "np", "int"),
+    D2LUA_OV(13958, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0040f7d0", ::Storm::Source::SEVT::d2lua_ov_13958, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13959, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_004177c0", ::Storm::Source::SEVT::d2lua_ov_13959, 6, "np", "int"),
+    D2LUA_OV(13960, "Storm.Source.SEVT.Unreferenced_004177d0", ::Storm::Source::SEVT::d2lua_ov_13960, 6, "np", "int"),
+    D2LUA_OV(13961, "Storm.Source.SEVT.Unreferenced_004177e0", ::Storm::Source::SEVT::d2lua_ov_13961, 6, "np", "int"),
+    D2LUA_OV(13962, "Storm.Source.SEVT.Unreferenced_004177f0", ::Storm::Source::SEVT::d2lua_ov_13962, 6, "np", "int"),
+    D2LUA_OV(13963, "Storm.Source.SEVT.Unreferenced_00417800", ::Storm::Source::SEVT::d2lua_ov_13963, 6, "np", "int"),
+    D2LUA_OV(13964, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00417810", ::Storm::Source::SEVT::d2lua_ov_13964, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13965, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041c4e0", ::Storm::Source::SEVT::d2lua_ov_13965, 6, "np", "int"),
+    D2LUA_OV(13966, "Storm.Source.SEVT.Unreferenced_0041c4f0", ::Storm::Source::SEVT::d2lua_ov_13966, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13967, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0041c500", ::Storm::Source::SEVT::d2lua_ov_13967, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13968, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0041eab0", ::Storm::Source::SEVT::d2lua_ov_13968, 6, "np", "int"),
+    D2LUA_OV(13969, "Storm.Source.SEVT.Unreferenced_0041eac0", ::Storm::Source::SEVT::d2lua_ov_13969, 6, "np", "void"),
+    D2LUA_OV(13970, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00420490", ::Storm::Source::SEVT::d2lua_ov_13970, 6, "np", "int"),
+    D2LUA_OV(13971, "Storm.Source.SEVT.Unreferenced_004204a0", ::Storm::Source::SEVT::d2lua_ov_13971, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13972, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_004204b0", ::Storm::Source::SEVT::d2lua_ov_13972, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13973, "Storm.Source.SEVT.SEVT_NextPowerOf2", ::Storm::Source::SEVT::d2lua_ov_13973, 6, "nn", ""),
+    D2LUA_OV(13974, "Storm.Source.SEVT.SEVT_CopyIdHashTable", ::Storm::Source::SEVT::d2lua_ov_13974, 6, "vpp", "D2SevtHandlerTableStrc|D2SevtHandlerTableStrc"),
+    D2LUA_OV(13975, "Storm.Source.SEVT.SEVT_DeleteIdHashTable", ::Storm::Source::SEVT::d2lua_ov_13975, 6, "vp", "D2SevtHandlerTableStrc"),
+    D2LUA_OV(13976, "Storm.Source.SEVT.SEVT_FindTypeHashEntry", ::Storm::Source::SEVT::d2lua_ov_13976, 6, "pnn", "D2SevtTypeEntryStrc"),
+    D2LUA_OV(13977, "Storm.Source.SEVT.SEvtDestroy", ::Storm::Source::SEVT::d2lua_ov_13977, 6, "n", ""),
+    D2LUA_OV(13978, "Storm.Source.SEVT.SEvtPushState", ::Storm::Source::SEVT::d2lua_ov_13978, 6, "nnn", ""),
+    D2LUA_OV(13979, "Storm.Source.SEVT.SEvtRegisterHandler", ::Storm::Source::SEVT::d2lua_ov_13979, 6, "nnnnnp", "pfnSEvtHandler"),
+    D2LUA_OV(13980, "Storm.Source.SEVT.SEvtUnregisterHandler", ::Storm::Source::SEVT::d2lua_ov_13980, 6, "nnnnp", "pfnSEvtHandler"),
+    D2LUA_OV(13981, "Storm.Source.SEVT.SEvtUnregisterType", ::Storm::Source::SEVT::d2lua_ov_13981, 6, "nnn", ""),
+    D2LUA_OV(13982, "Storm.Source.SEVT.Unreferenced_00426900", ::Storm::Source::SEVT::d2lua_ov_13982, 6, "pp", "void|StormLinkStrc"),
+    D2LUA_OV(13983, "Storm.Source.SEVT.LINKEDLIST_GetNextOffset", ::Storm::Source::SEVT::d2lua_ov_13983, 6, "np", "int"),
+    D2LUA_OV(13984, "Storm.Source.SEVT.Unreferenced_00426920", ::Storm::Source::SEVT::d2lua_ov_13984, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13985, "Storm.Source.SEVT.LINKEDLIST_GetNodeOffset", ::Storm::Source::SEVT::d2lua_ov_13985, 6, "npn", "StormLinkStrc"),
+    D2LUA_OV(13986, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf", ::Storm::Source::SEVT::d2lua_ov_13986, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13987, "Storm.Source.SEVT.Unreferenced_004269a0", ::Storm::Source::SEVT::d2lua_ov_13987, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(13988, "Storm.Source.SEVT.SEvtPopState", ::Storm::Source::SEVT::d2lua_ov_13988, 6, "nnn", ""),
+    D2LUA_OV(13989, "Storm.Source.SEVT.LINKEDLIST_GetCount", ::Storm::Source::SEVT::d2lua_ov_13989, 6, "np", "int"),
+    D2LUA_OV(13990, "Storm.Source.SEVT.Unreferenced_00426a70", ::Storm::Source::SEVT::d2lua_ov_13990, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13991, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426a80", ::Storm::Source::SEVT::d2lua_ov_13991, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13992, "Storm.Source.SEVT.LINKEDLIST_GetNextOrHead", ::Storm::Source::SEVT::d2lua_ov_13992, 6, "nnn", ""),
+    D2LUA_OV(13993, "Storm.Source.SEVT.LINKEDLIST_LinkNode", ::Storm::Source::SEVT::d2lua_ov_13993, 6, "vppnp", "int|int|int"),
+    D2LUA_OV(13994, "Storm.Source.SEVT.LINKEDLIST_GetCountMasked", ::Storm::Source::SEVT::d2lua_ov_13994, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(13995, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426bd0", ::Storm::Source::SEVT::d2lua_ov_13995, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13996, "Storm.Source.SEVT.LINKEDLIST_GetHead", ::Storm::Source::SEVT::d2lua_ov_13996, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(13997, "Storm.Source.SEVT.Unreferenced_00426c60", ::Storm::Source::SEVT::d2lua_ov_13997, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(13998, "Storm.Source.SEVT.LINKEDLIST_GetValueAtIndex", ::Storm::Source::SEVT::d2lua_ov_13998, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(13999, "Storm.Source.SEVT.TSLink_Construct_00426ca0", ::Storm::Source::SEVT::d2lua_ov_13999, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14000, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426cb0", ::Storm::Source::SEVT::d2lua_ov_14000, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14001, "Storm.TSList_BREAKCMD_TSGetLink_BREAKCMD.UnlinkAll", ::d2lua_ov_14001, 6, "vp", "TSList_BREAKCMD_TSGetLink_BREAKCMD"),
+    D2LUA_OV(14002, "Storm.Source.SEVT.LINKEDLIST_InsertHead", ::Storm::Source::SEVT::d2lua_ov_14002, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14003, "Storm.Source.SEVT.Unreferenced_00426d70", ::Storm::Source::SEVT::d2lua_ov_14003, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14004, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00426d80", ::Storm::Source::SEVT::d2lua_ov_14004, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14005, "Storm.Source.SEVT.LINKEDLIST_AllocNode", ::Storm::Source::SEVT::d2lua_ov_14005, 6, "ppnnn", "int|int"),
+    D2LUA_OV(14006, "Storm.Source.SEVT.LINKEDLIST_UnlinkAndFree", ::Storm::Source::SEVT::d2lua_ov_14006, 6, "ppn", "int|StormLinkStrc"),
+    D2LUA_OV(14007, "Storm.Source.SEVT.SEvtBreakHandlerChain", ::Storm::Source::SEVT::d2lua_ov_14007, 6, "np", "void"),
+    D2LUA_OV(14008, "Storm.Source.SEVT.LINKEDLIST_UnlinkFreeAndGetCount", ::Storm::Source::SEVT::d2lua_ov_14008, 6, "ppp", "BREAKCMD|StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14009, "Storm.Source.SEVT.SEvtDispatch", ::Storm::Source::SEVT::d2lua_ov_14009, 6, "nnnnp", "void"),
+    D2LUA_OV(14010, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044de90", ::Storm::Source::SEVT::d2lua_ov_14010, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14011, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0044ecc0", ::Storm::Source::SEVT::d2lua_ov_14011, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14012, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0044ed00", ::Storm::Source::SEVT::d2lua_ov_14012, 6, "np", "int"),
+    D2LUA_OV(14013, "Storm.Source.SEVT.Unreferenced_0044ed10", ::Storm::Source::SEVT::d2lua_ov_14013, 6, "np", "int"),
+    D2LUA_OV(14014, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045b9f0", ::Storm::Source::SEVT::d2lua_ov_14014, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14015, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0045ba30", ::Storm::Source::SEVT::d2lua_ov_14015, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14016, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601bf0", ::Storm::Source::SEVT::d2lua_ov_14016, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14017, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601d60", ::Storm::Source::SEVT::d2lua_ov_14017, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14018, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_00601f00", ::Storm::Source::SEVT::d2lua_ov_14018, 6, "np", "int"),
+    D2LUA_OV(14019, "Storm.Source.SEVT.Unreferenced_00601f10", ::Storm::Source::SEVT::d2lua_ov_14019, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(14020, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f20", ::Storm::Source::SEVT::d2lua_ov_14020, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14021, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_00601f60", ::Storm::Source::SEVT::d2lua_ov_14021, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14022, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_006020b0", ::Storm::Source::SEVT::d2lua_ov_14022, 6, "np", "int"),
+    D2LUA_OV(14023, "Storm.Source.SEVT.Unreferenced_006020c0", ::Storm::Source::SEVT::d2lua_ov_14023, 6, "np", "int"),
+    D2LUA_OV(14024, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006020d0", ::Storm::Source::SEVT::d2lua_ov_14024, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14025, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006024a0", ::Storm::Source::SEVT::d2lua_ov_14025, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14026, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e3b0", ::Storm::Source::SEVT::d2lua_ov_14026, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14027, "Storm.Source.SEVT.TSLink_Construct_0060e3f0", ::Storm::Source::SEVT::d2lua_ov_14027, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14028, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e400", ::Storm::Source::SEVT::d2lua_ov_14028, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14029, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e440", ::Storm::Source::SEVT::d2lua_ov_14029, 6, "np", "int"),
+    D2LUA_OV(14030, "Storm.Source.SEVT.LINKEDLIST_GetCount_Unref_0060e5d0", ::Storm::Source::SEVT::d2lua_ov_14030, 6, "np", "int"),
+    D2LUA_OV(14031, "Storm.Source.SEVT.Unreferenced_0060e5e0", ::Storm::Source::SEVT::d2lua_ov_14031, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(14032, "Storm.Source.SEVT.Unreferenced_0060e5f0", ::Storm::Source::SEVT::d2lua_ov_14032, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14033, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e690", ::Storm::Source::SEVT::d2lua_ov_14033, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14034, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_0060e760", ::Storm::Source::SEVT::d2lua_ov_14034, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14035, "Storm.Source.SEVT.LINKEDLIST_UnlinkSelf_Unref_006c4070", ::Storm::Source::SEVT::d2lua_ov_14035, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14036, "Storm.Source.SEVT.StaticInit_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14036, 6, "v", ""),
+    D2LUA_OV(14037, "Storm.Source.SEVT.StaticInit_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14037, 6, "v", ""),
+    D2LUA_OV(14038, "Storm.Source.SEVT.StaticFini_CriticalSection_0077930c", ::Storm::Source::SEVT::d2lua_ov_14038, 6, "v", ""),
+    D2LUA_OV(14039, "Storm.Source.SEVT.StaticFini_gSevtBreakCmdList", ::Storm::Source::SEVT::d2lua_ov_14039, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SEVT = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

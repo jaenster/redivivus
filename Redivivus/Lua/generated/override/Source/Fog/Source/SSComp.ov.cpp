@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13293 = &COMPRESS_HeapSiftDown; }
-namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13294 = &COMPRESS_HeapSort; }
-namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13295 = &COMPRESS_BuildHuffmanTree; }
-namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13296 = &COMPRESS_BuildHuffmanDecodeTable; }
+namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13214 = &COMPRESS_HeapSiftDown; }
+namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13215 = &COMPRESS_HeapSort; }
+namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13216 = &COMPRESS_BuildHuffmanTree; }
+namespace Fog::Source::SSComp { constexpr auto d2lua_ov_13217 = &COMPRESS_BuildHuffmanDecodeTable; }
 
-D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_HeapSiftDown", ::Fog::Source::SSComp::d2lua_ov_13293, "vpnn");
-D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_HeapSort", ::Fog::Source::SSComp::d2lua_ov_13294, "vpn");
-D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_BuildHuffmanTree", ::Fog::Source::SSComp::d2lua_ov_13295, "vpn");
-D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_BuildHuffmanDecodeTable", ::Fog::Source::SSComp::d2lua_ov_13296, "np");
+D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_HeapSiftDown", ::Fog::Source::SSComp::d2lua_ov_13214, "vpnn");
+D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_HeapSort", ::Fog::Source::SSComp::d2lua_ov_13215, "vpn");
+D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_BuildHuffmanTree", ::Fog::Source::SSComp::d2lua_ov_13216, "vpn");
+D2LUA_OV_CHECK("Fog.Source.SSComp.COMPRESS_BuildHuffmanDecodeTable", ::Fog::Source::SSComp::d2lua_ov_13217, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13293, "Fog.Source.SSComp.COMPRESS_HeapSiftDown", ::Fog::Source::SSComp::d2lua_ov_13293, 6, "vpnn", "int32_t"),
-    D2LUA_OV(13294, "Fog.Source.SSComp.COMPRESS_HeapSort", ::Fog::Source::SSComp::d2lua_ov_13294, 6, "vpn", "int32_t"),
-    D2LUA_OV(13295, "Fog.Source.SSComp.COMPRESS_BuildHuffmanTree", ::Fog::Source::SSComp::d2lua_ov_13295, 6, "vpn", "int"),
-    D2LUA_OV(13296, "Fog.Source.SSComp.COMPRESS_BuildHuffmanDecodeTable", ::Fog::Source::SSComp::d2lua_ov_13296, 6, "np", "uint8_t"),
+    D2LUA_OV(13214, "Fog.Source.SSComp.COMPRESS_HeapSiftDown", ::Fog::Source::SSComp::d2lua_ov_13214, 6, "vpnn", "int32_t"),
+    D2LUA_OV(13215, "Fog.Source.SSComp.COMPRESS_HeapSort", ::Fog::Source::SSComp::d2lua_ov_13215, 6, "vpn", "int32_t"),
+    D2LUA_OV(13216, "Fog.Source.SSComp.COMPRESS_BuildHuffmanTree", ::Fog::Source::SSComp::d2lua_ov_13216, 6, "vpn", "int"),
+    D2LUA_OV(13217, "Fog.Source.SSComp.COMPRESS_BuildHuffmanDecodeTable", ::Fog::Source::SSComp::d2lua_ov_13217, 6, "np", "uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Source_SSComp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

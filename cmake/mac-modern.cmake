@@ -66,6 +66,10 @@ foreach(m IN LISTS D2_MODERN_MODULES)
     endif()
 endforeach()
 list(APPEND D2_MODERN_SOURCES "${CMAKE_SOURCE_DIR}/Source/globals/globals.cpp")
+# 3rdparty/crashy/crashyRoot.cpp is one 1.14d object: crashy's report file and process calls
+# (Windows only; 3rdparty/modernstubs stands in) and the Fog crash, symbol and file helpers that
+# share the object with them, which every build needs.
+list(APPEND D2_MODERN_SOURCES "${CMAKE_SOURCE_DIR}/3rdparty/crashy/crashyRoot.cpp")
 # The game's C++ static initialisers in the binary's table order (the log queue and its locks,
 # Storm's lists ...), run from a constructor before main, as in the Windows build.
 list(APPEND D2_MODERN_SOURCES "${CMAKE_SOURCE_DIR}/Redivivus/d2_static_init.cpp")

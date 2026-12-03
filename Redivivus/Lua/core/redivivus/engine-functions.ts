@@ -14512,7 +14512,6 @@ export interface NS_Fog<T extends Tier> {
     readonly "BitBuffer": NS_Fog_BitBuffer<T>;
     readonly "Debug": NS_Fog_Debug<T>;
     readonly "Engine": NS_Fog_Engine<T>;
-    readonly "File": NS_Fog_File<T>;
     readonly "Memory": NS_Fog_Memory<T>;
     readonly "SMem": NS_Fog_SMem<T>;
     readonly "Save": NS_Fog_Save<T>;
@@ -14557,116 +14556,34 @@ export interface NS_Fog_BitBuffer<T extends Tier> {
 }
 export interface NS_Fog_Debug<T extends Tier> {
     readonly "BuildSymbolSearchPath": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
-    readonly "CRASH_DumpThreadContext": EngineFunction<(this: void, dwThreadId: number, pContext: P<T, "void"> | undefined, pOutputCallback: P<T, "fnCrashOutputLine"> | undefined, pReport: P<T, "Report"> | undefined, bIncludeThreadName: number, bIncludeStackInfo: number, nMaxFrames: number) => void>;
-    readonly "CRASH_FormatStackTrace": EngineFunction<(this: void, dwThreadId: number, aFrameAddrs: P<T, "D2CrashFrameStrc"> | undefined, nNumFrames: number, pOutputCallback: P<T, "fnCrashOutputLine"> | undefined, pReport: P<T, "Report"> | undefined, bIncludeThreadName: number, bIncludeStackInfo: number) => void>;
-    readonly "CleanupDebugSymbols": EngineFunction<(this: void) => void>;
     readonly "CleanupSymbolsWithRefcount": EngineFunction<(this: void, bForceCleanup: number) => number>;
-    readonly "CompareUintDescending": EngineFunction<(this: void, pLeft: P<T, "LPCVOID"> | undefined, pRight: P<T, "LPCVOID"> | undefined) => number>;
-    readonly "CrashDumpWriterThread": EngineFunction<(this: void, szDumpPath: P<T, "LPCSTR"> | undefined, szComment: P<T, "char"> | undefined, pExceptionPointers: P<T, "_EXCEPTION_POINTERS"> | undefined, dwThreadId: number) => boolean>;
-    readonly "DEBUG_CrashDumpRequestThreadProc": EngineFunction<(this: void, lpThreadParam: P<T, "void"> | undefined) => number>;
-    readonly "DEBUG_GetDbgHelpModuleRange": EngineFunction<(this: void, ppBaseOfDll: P<T, "LPVOID"> | undefined, pdwSizeOfImage: P<T, "DWORD"> | undefined) => boolean>;
-    readonly "DEBUG_LoadDbgHelp64Apis": EngineFunction<(this: void) => boolean>;
     readonly "DEBUG_LoadStackCrawlDbgHelp": EngineFunction<(this: void) => number>;
-    readonly "DEBUG_SetCurrentProcessHandle": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined) => void>;
     readonly "DEBUG_UnloadStackCrawlDbgHelp": EngineFunction<(this: void) => number>;
-    readonly "DebugThread": EngineFunction<(this: void) => void>;
     readonly "DumpAnnotatedStackMemory": EngineFunction<(this: void, hSymHandle: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined, pModuleListHead: P<T, "D2FogModuleNodeStrc"> | undefined) => void>;
     readonly "DumpThreadContext": EngineFunction<(this: void, hHandle: P<T, "HANDLE"> | undefined) => void>;
-    readonly "EnumerateAndDumpAllFunctions": EngineFunction<(this: void, pOutputCallback: P<T, "fnCrashOutputLine"> | undefined, pReport: P<T, "Report"> | undefined) => void>;
     readonly "EnumerateAndLogModules": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, dwProcessId: number) => P<T, "D2FogModuleNodeStrc"> | undefined>;
-    readonly "EnumerateLoadedModules": EngineFunction<(this: void, pfnModuleCallback: P<T, "void"> | undefined, pUserContext: P<T, "void"> | undefined) => boolean>;
     readonly "EnumerateModulesPsapi": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined) => P<T, "D2FogModuleNodeStrc"> | undefined>;
     readonly "EnumerateModulesToolhelp32": EngineFunction<(this: void, dwProcessId: number) => P<T, "D2FogModuleNodeStrc"> | undefined>;
     readonly "FILETOOLS_GetExecutableFolderPath": EngineFunction<(this: void, lpFilename: P<T, "LPSTR"> | undefined, nSize: number) => number>;
     readonly "FOG_FreeModuleList": EngineFunction<(this: void, pModuleList: P<T, "D2FogModuleNodeStrc"> | undefined) => void>;
     readonly "FindModuleContainingAddress": EngineFunction<(this: void, nAddress: number, pModuleList: P<T, "D2FogModuleNodeStrc"> | undefined) => P<T, "D2FogModuleNodeStrc"> | undefined>;
-    readonly "FindSymbolFile": EngineFunction<(this: void, pfnFindCallback: P<T, "void"> | undefined, szSearchPath: P<T, "char"> | undefined, szFileName: P<T, "char"> | undefined, nId: P<T, "void"> | undefined, dwTimestamp: number, nThree: number, dwFlags: number, szFoundFile: P<T, "char"> | undefined, pUserContext: P<T, "void"> | undefined) => number>;
-    readonly "FormatAddressDebugString": EngineFunction<(this: void, pAddrInfo: P<T, "D2CrashFrameStrc"> | undefined, pSymInfo: P<T, "D2FogAddressInfoStrc"> | undefined, szOutput: P<T, "char"> | undefined) => void>;
-    readonly "FormatModuleDebugString": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pModule: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => void>;
     readonly "FullStackWalkWithAnnotations": EngineFunction<(this: void, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
     readonly "GetLogicalAddress": EngineFunction<(this: void, pAddress: P<T, "void"> | undefined, szModulePath: P<T, "char"> | undefined, pnSectionIndex: P<T, "int"> | undefined, ppSectionOffset: P<T, "uint32_t"> | undefined, nBufferSize: number) => void>;
-    readonly "GetModuleInfoForAddress": EngineFunction<(this: void, dwQueryAddr: number, pdwModuleBase: P<T, "uintptr_t"> | undefined, szModuleName: P<T, "char"> | undefined) => boolean>;
-    readonly "GetSourceLineForAddress": EngineFunction<(this: void, dwQueryAddr: number, szFileName: P<T, "char"> | undefined, pdwLineNumber: P<T, "uint32_t"> | undefined) => boolean>;
     readonly "GetSourceLineWithRetry": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, nAddress: number, pdwDisplacement: P<T, "void"> | undefined, pLine: P<T, "void"> | undefined) => number>;
-    readonly "GetSymbolNameForAddress": EngineFunction<(this: void, dwQueryAddr: number, szSymbolName: P<T, "char"> | undefined, pdwSymDisplacement: P<T, "uint32_t"> | undefined) => boolean>;
     readonly "HandleExceptionWithStackDump": EngineFunction<(this: void, dwUnused: number, pExceptionPointers: P<T, "_EXCEPTION_POINTERS"> | undefined) => void>;
-    readonly "InitializeDebugInfoTable": EngineFunction<(this: void, pTable: P<T, "D2FogDebugModuleTableStrc"> | undefined) => void>;
-    readonly "InitializeDebugSubsystem": EngineFunction<(this: void) => void>;
-    readonly "InitializeDebugSymbols": EngineFunction<(this: void) => boolean>;
     readonly "InitializeSymbolsWithRefcount": EngineFunction<(this: void) => number>;
-    readonly "LoadModuleSymbols": EngineFunction<(this: void, hFile: P<T, "HANDLE"> | undefined, szImageName: P<T, "char"> | undefined, szModuleName: P<T, "char"> | undefined, dwBaseOfDll: number, dwSizeOfDll: number, dwBaseHigh: number) => number>;
     readonly "LoadPreviousCrashDump": EngineFunction<(this: void, pOutBuffer: P<T, "uint8_t"> | undefined, pnBufferSize: P<T, "int"> | undefined) => number>;
     readonly "LoadSymbolsForAllModules": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, dwProcessId: number) => P<T, "D2FogModuleNodeStrc"> | undefined>;
     readonly "QuickStackWalkWithSymbols": EngineFunction<(this: void, szLogPrefix: P<T, "char"> | undefined, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
-    readonly "SKILLSTXT_ZeroOutFields": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => P<T, "D2SkillsTxt"> | undefined>;
-    readonly "SetSymbolSearchPath": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined) => number>;
-    readonly "ShutdownDebugSubsystem": EngineFunction<(this: void) => void>;
     readonly "TriggerManualStackDump": EngineFunction<(this: void, szCategory: P<T, "char"> | undefined) => void>;
-    readonly "UnloadModuleSymbols": EngineFunction<(this: void, dwBaseOfDll: number, dwBaseHigh: number) => number>;
-    readonly "Unreferenced_00401c80": EngineFunction<(this: void) => void>;
-    readonly "Unreferenced_00401dd0": EngineFunction<(this: void) => void>;
-    readonly "Unreferenced_00402c30": EngineFunction<(this: void, pSrcEntry: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pTable: P<T, "D2FogDebugModuleTableStrc"> | undefined) => boolean>;
-    readonly "WalkStackFrame": EngineFunction<(this: void, hThread: P<T, "HANDLE"> | undefined, pStackFrame: P<T, "void"> | undefined, pContextRecord: P<T, "void"> | undefined) => boolean>;
     readonly "WriteCrashDump": EngineFunction<(this: void, dwHeader0: number, dwHeader1: number, dwRecordType: number, nDwordCount: number, pData: P<T, "void"> | undefined) => void>;
-    readonly "WriteCrashDumpViaThread": EngineFunction<(this: void) => void>;
-    readonly "ZeroStruct16Bytes": EngineFunction<(this: void, pStruct: P<T, "void"> | undefined) => void>;
-    readonly "ZeroStruct16BytesDuplicate": EngineFunction<(this: void, pStruct: P<T, "void"> | undefined) => void>;
-    readonly "ZeroStruct36Bytes": EngineFunction<(this: void, pStruct: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
 }
 export interface NS_Fog_Engine<T extends Tier> {
     readonly "Application": NS_Fog_Engine_Application<T>;
 }
 export interface NS_Fog_Engine_Application<T extends Tier> {
-    readonly "DEBUG_AddModuleToList": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined, szModulePath: P<T, "LPCWSTR"> | undefined, nPathLength: number, pModuleBase: P<T, "short"> | undefined) => boolean>;
-    readonly "DEBUG_EnumerateModules": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
-    readonly "DEBUG_EnumerateModulesViaPEB": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
-    readonly "DEBUG_EnumerateModulesViaPsapi": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
-    readonly "DEBUG_EnumerateModulesViaToolhelp32": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
-    readonly "DEBUG_ExtractDebugDirectory32": EngineFunction<(this: void, dwUnused: number, pnRVA: P<T, "uint32_t"> | undefined, pnSize: P<T, "uint32_t"> | undefined, pOptHeader: P<T, "IMAGE_OPTIONAL_HEADER32"> | undefined) => void>;
-    readonly "DEBUG_ExtractDebugDirectory64": EngineFunction<(this: void, dwParam: number, pnRVA: P<T, "uint32_t"> | undefined, pnSize: P<T, "uint32_t"> | undefined, pOptHeader: P<T, "uint8_t"> | undefined) => void>;
-    readonly "DEBUG_FormatAddressInfo": EngineFunction<(this: void, nAddress: number, pOutput: P<T, "D2FogAddressInfoStrc"> | undefined) => boolean>;
-    readonly "DEBUG_GetFileNamePart": EngineFunction<(this: void, szPath: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
-    readonly "DEBUG_GetPEImageType": EngineFunction<(this: void, nMagic: P<T, "short"> | undefined) => number>;
-    readonly "DEBUG_IsValidDebugDirectorySize": EngineFunction<(this: void, nDirSize: number) => boolean>;
-    readonly "DEBUG_IsValidDosHeader": EngineFunction<(this: void, pDosHeader: P<T, "IMAGE_DOS_HEADER"> | undefined) => boolean>;
-    readonly "DEBUG_IsValidNtHeaders": EngineFunction<(this: void, pNtHeader: P<T, "IMAGE_NT_HEADERS32"> | undefined) => boolean>;
-    readonly "DEBUG_ParseDebugDataDirectory": EngineFunction<(this: void, nCount: number, nBaseAddress: P<T, "uint8_t"> | undefined, pDirEntries: P<T, "uint8_t"> | undefined, pOutput: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
-    readonly "DEBUG_ParseDebugInfoFromMemory": EngineFunction<(this: void, nDataSize: number, pDebugData: P<T, "uint32_t"> | undefined, pModuleInfoOut: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
-    readonly "DEBUG_ParseModuleHeaders": EngineFunction<(this: void, ppModuleBase: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pModuleBase: P<T, "short"> | undefined) => number>;
-    readonly "DEBUG_ParseNB01DebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB20"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
-    readonly "DEBUG_ParsePEDebugDirectory": EngineFunction<(this: void, pnSize: P<T, "uint32_t"> | undefined, pnRVA: P<T, "int"> | undefined, pOptHeader: P<T, "short"> | undefined) => boolean>;
-    readonly "DEBUG_ParseRSDSDebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
-    readonly "DEBUG_SetNB10Signature": EngineFunction<(this: void, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pDebugRecord: P<T, "CV_INFO_PDB20"> | undefined) => void>;
-    readonly "DEBUG_SetRSDSSignature": EngineFunction<(this: void, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined) => void>;
-    readonly "DEBUG_UnwindStackFrames": EngineFunction<(this: void, pContext: P<T, "CONTEXT"> | undefined, dwThreadId: number, pFrameArray: P<T, "D2CrashFrameStrc"> | undefined, nSkipFrames: number) => number>;
     readonly "PATH_GetKnownFolderPath": EngineFunction<(this: void, szOutPath: P<T, "LPSTR"> | undefined, nBufferSize: number) => boolean>;
-    readonly "Unreferenced_004046d0": EngineFunction<(this: void) => P<T, "_TEB"> | undefined>;
     readonly "Unreferenced_004067c0": EngineFunction<(this: void) => number>;
-}
-export interface NS_Fog_File<T extends Tier> {
-    readonly "CONTAINER_InitializeBuffer": EngineFunction<(this: void, pBuffer: P<T, "void"> | undefined, nTypeSize: number, nBufferSize: number, fpInitValueCallback: P<T, "CONTAINER_TypeInitialValue"> | undefined) => void>;
-    readonly "CRASH_DumpRegisters": EngineFunction<(this: void, dwThreadId: number, pOutputCallback: P<T, "fnCrashOutputLine"> | undefined, pReport: P<T, "Report"> | undefined) => void>;
-    readonly "CRASH_EnumerateThreads": EngineFunction<(this: void, pOutputCallback: P<T, "fnCrashOutputLine"> | undefined, pReport: P<T, "Report"> | undefined, dwSkipThreadId: number) => void>;
-    readonly "CRASH_GetExceptionName": EngineFunction<(this: void, szText: P<T, "char"> | undefined, dwExceptionCode: number) => void>;
-    readonly "CRASH_SetExceptionHandler": EngineFunction<(this: void, pfnFilter: P<T, "pfnFogExceptionFilter"> | undefined, pContext: P<T, "void"> | undefined, nUnused: number) => void>;
-    readonly "DEBUG_CaptureThreadContext": EngineFunction<(this: void, dwThreadId: number, pContext: P<T, "LPCONTEXT"> | undefined) => boolean>;
-    readonly "ERRORMANAGER_UnhandledExceptionFilter": EngineFunction<(this: void, pExceptionPointers: P<T, "_EXCEPTION_POINTERS"> | undefined) => number>;
-    readonly "FILETOOLS_CheckIfFileExists_UTF8": EngineFunction<(this: void, lpMultiByteStr: P<T, "LPCSTR"> | undefined) => boolean>;
-    readonly "FILETOOLS_CopyFile_UTF8": EngineFunction<(this: void, szSrcPath: P<T, "LPCSTR"> | undefined, szDestPath: P<T, "LPCSTR"> | undefined) => boolean>;
-    readonly "FILETOOLS_CreateDirectoryW": EngineFunction<(this: void, lpPathName: P<T, "LPWSTR"> | undefined) => boolean>;
-    readonly "FILETOOLS_CreateFolder_UTF8": EngineFunction<(this: void, szPathName: P<T, "LPCSTR"> | undefined) => boolean>;
-    readonly "FILETOOLS_ExtractDirectory": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szSrcPath: P<T, "char"> | undefined) => boolean>;
-    readonly "FILETOOLS_ExtractFilename": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, szSrcPath: P<T, "char"> | undefined, nDestSize: number) => boolean>;
-    readonly "FILETOOLS_GetTempPath_UTF8": EngineFunction<(this: void, szDest: P<T, "LPSTR"> | undefined) => boolean>;
-    readonly "FILETOOLS_OpenFile_WriteMode_UTF8": EngineFunction<(this: void, lpMultiByteStr: P<T, "LPCSTR"> | undefined) => P<T, "FILE"> | undefined>;
-    readonly "FILETOOLS_StartApplicationWithCommandLine_UTF8": EngineFunction<(this: void, lpApplicationName: P<T, "LPCSTR"> | undefined, szCommandLine: P<T, "LPCSTR"> | undefined) => boolean>;
-    readonly "STRING_AppendBlizzardErrorSubfolderToPath": EngineFunction<(this: void, nUnused: number, szPath: P<T, "char"> | undefined) => boolean>;
-    readonly "STRING_AppendStringToString": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szSrc: P<T, "char"> | undefined) => number>;
-    readonly "STRING_CopyStringBounded": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, szSrc: P<T, "char"> | undefined, nDestSize: number) => number>;
-    readonly "STRING_FormatVaList": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szFormat: P<T, "char"> | undefined, args: P<T, "va_list"> | undefined) => number>;
-    /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
-    readonly "STRING_FormatVarArgs": RefusedFunction;
-    readonly "Unreferenced_00404100": EngineFunction<(this: void, szString: P<T, "LPWSTR"> | undefined, wChar: number) => P<T, "LPWSTR"> | undefined>;
 }
 export interface NS_Fog_Memory<T extends Tier> {
     readonly "Alloc": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, MemSize: number, szFile: P<T, "char"> | undefined, Line: number) => P<T, "void"> | undefined>;
