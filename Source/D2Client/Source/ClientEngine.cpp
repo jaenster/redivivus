@@ -1747,96 +1747,57 @@ static void __stdcall CLIENT_MonsterAi_IdleWanderBehavior(D2UnitStrc * pTarget, 
 }
 
 static void CLIENT_MonsterIdleApproach(D2UnitStrc * pUnit) {
-    int nTargetY;
-    int nUnitY;
+    int* pnAiData;
+    D2UnitStrc* pTarget;
+    int32_t nDist;
+    int nOffsetX;
     int nOffsetY;
-    int nTmpX;
     int nTargetX;
-    if ((pUnit ? pUnit->eAnimMode.ePlayerMode : Death) != eD2PlayerAnimMode_ns::Neutral) {
+    int nTargetY;
+    int nUnitX;
+    int nUnitY;
+
+    if (D2Common::Units::GetAnimModeInline(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
       return;
     }
 
-    int* pnAiData = UNIT::Monster::MONSTER_GetAiDataPtr(pUnit);
+    pnAiData = UNIT::Monster::MONSTER_GetAiDataPtr(pUnit);
     if (!pnAiData) {
       return;
     }
 
-    D2UnitStrc* pTarget = UNIT::Player::GetPlayerUnit_UI();
-    int32_t nDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-    if (*pnAiData && nDist > 0x19) {
-      UNIT::CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, 1);
+    pTarget = UNIT::Player::GetPlayerUnit_UI();
+    nDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
+    if (*pnAiData && nDist > 25) {
+      UNIT::CUnit::UNITS_RemoveFromClientHashTable(GetGUIDInline(pUnit), 1);
       return;
     }
 
     *pnAiData = 1;
-    D2SeedStrc sSeed = D2_SEED_NEXT(pUnit->sSeed);
-    pUnit->sSeed.nSeedHigh = sSeed.nSeedHigh;
-    pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
-    if (sSeed.nSeedLow & 1) {
-      sSeed = D2_SEED_NEXT_VAL(sSeed);
-      pUnit->sSeed = sSeed;
-      nOffsetY = sSeed.nSeedLow % 0x28;
-      nTmpX = 0x28;
+    if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+      nOffsetX = 40;
+      nOffsetY = D2_SeedRoll(&pUnit->sSeed) % 40;
     } else {
-      sSeed = D2_SEED_NEXT_VAL(sSeed);
-      pUnit->sSeed = sSeed;
-      nTmpX = sSeed.nSeedLow % 0x28;
-      nOffsetY = 0x28;
+      nOffsetX = D2_SeedRoll(&pUnit->sSeed) % 40;
+      nOffsetY = 40;
     }
 
-    sSeed = D2_SEED_NEXT(pUnit->sSeed);
-    pUnit->sSeed.nSeedHigh = sSeed.nSeedHigh;
-    pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
-    if (sSeed.nSeedLow & 1) {
-      nTmpX = -nTmpX;
+    if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+      nOffsetX = -nOffsetX;
     }
 
-    sSeed = D2_SEED_NEXT_VAL(sSeed);
-    pUnit->sSeed.nSeedHigh = sSeed.nSeedHigh;
-    pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
-    if (sSeed.nSeedLow & 1) {
+    if (D2_SeedRoll(&pUnit->sSeed) & 1) {
       nOffsetY = -nOffsetY;
     }
 
-    eD2UnitType eUnitTypeTmp = pTarget->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nTargetX = pTarget->pPath.pStaticPath->nPosX;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTargetX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nTargetX = 0;
-    }
-
-    eUnitTypeTmp = pTarget->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nTargetY = pTarget->pPath.pStaticPath->nPosY;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nTargetY = 0;
-    }
-
-    nTargetX += nTmpX;
-    eUnitTypeTmp = pUnit->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nTmpX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nTmpX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nTmpX = 0;
-    }
-
-    eUnitTypeTmp = pUnit->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nUnitY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitY = 0;
-    }
-
-    D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pUnit->pPath.pDynamicPath, 0x5a);
-    CLIENT_SendMonsterMoveToTargetMessage(nTargetX * 3 + nTmpX * -2, (nTargetY + nOffsetY) * 3 + nUnitY * -2, 1, 0, pUnit);
+    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+    nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    nTargetX += nOffsetX;
+    nTargetY += nOffsetY;
+    nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pUnit->pPath.pDynamicPath, 90);
+    CLIENT_SendMonsterMoveToTargetMessage(3 * nTargetX - 2 * nUnitX, 3 * nTargetY - 2 * nUnitY, 1, 0, pUnit);
 }
 
 static void __stdcall CLIENT_MonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -2063,71 +2024,50 @@ static void CLIENT_MonsterSeekCorpse(D2UnitStrc * pUnit) {
 }
 
 static void CLIENT_SpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
+    D2SeedStrc sSeed;
+    int nMissileId;
     int nX;
     int nY;
-    bool bDirFlag;
-    eD2UnitType eUnitType;
-    D2SeedStrc sSeed1;
-    uint32_t sSeed2;
-    uint32_t sSeed3;
-    D2UnitStrc* pMissileOrPlayer = UNIT::Player::GetPlayerUnit_Net();
-    if (!pMissileOrPlayer) {
-      int32_t* pnAiDelay;
-      pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
+    D2UnitStrc* pMissile;
+    BOOL bReverse;
+
+    if (!UNIT::Player::GetPlayerUnit_Net()) {
+      int32_t* pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
       if (pnAiDelay) {
         *pnAiDelay = 5;
-        return;
       }
-    } else {
-      sSeed1 = D2_SEED_NEXT(pUnit->sSeed);
-      pUnit->sSeed.nSeedHigh = sSeed1.nSeedHigh;
-      pUnit->sSeed.nSeedLow = sSeed1.nSeedLow;
-      if ((int)(sSeed1.nSeedLow % 100) < 5) {
-        sSeed1 = D2_SEED_NEXT_VAL(sSeed1);
-        pUnit->sSeed = sSeed1;
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nX = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+      return;
+    }
+
+    sSeed = D2_SEED_NEXT(pUnit->sSeed);
+    pUnit->sSeed.nSeedHigh = sSeed.nSeedHigh;
+    pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
+    if ((int)(sSeed.nSeedLow % 100) < 5) {
+      sSeed = D2_SEED_NEXT(sSeed);
+      pUnit->sSeed = sSeed;
+      nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WorldStoneChip1;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
+      pMissile = UNIT::Missile::CastAttack(pUnit, (eMissilesId)nMissileId, nX, nY, SKILL_Attack, 1);
+      if (pMissile) {
+        if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+          Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, -100);
+          Engine::Particle::SetOffsetVector(pMissile, 0, 0, 6, 1);
+          Engine::Particle::PARTICLE_SetBoundsOffset(pMissile, 0, 0, 300, 1);
+          bReverse = TRUE;
         } else {
-          nX = 0;
+          Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, 300);
+          Engine::Particle::SetOffsetVector(pMissile, 0, 0, -6, 1);
+          Engine::Particle::PARTICLE_SetBoundsOffset(pMissile, 0, 0, -100, 1);
+          bReverse = FALSE;
         }
 
-        sSeed3 = D2_SeedRoll(&pUnit->sSeed);
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nY = 0;
-        }
-
-        sSeed2 = D2_SeedRoll(&pUnit->sSeed);
-        pMissileOrPlayer = UNIT::Missile::CastAttack(pUnit, (sSeed1.nSeedLow & 3) + MISSILE_WorldStoneChip1, sSeed3 % 0x3c - 0x1e + nX, sSeed2 % 0x3c - 0x1e + nY, SKILL_Attack, 1);
-        if (pMissileOrPlayer) {
-          sSeed1 = D2_SEED_NEXT(pUnit->sSeed);
-          bDirFlag = !(sSeed1.nSeedLow & 1);
-          pUnit->sSeed.nSeedHigh = sSeed1.nSeedHigh;
-          pUnit->sSeed.nSeedLow = sSeed1.nSeedLow;
-          if (!bDirFlag) {
-            Engine::Particle::SetPosVectorShifted(pMissileOrPlayer, 0, 0, -100);
-            Engine::Particle::SetOffsetVector(pMissileOrPlayer, 0, 0, 6, 1);
-            Engine::Particle::PARTICLE_SetBoundsOffset(pMissileOrPlayer, 0, 0, 300, 1);
-          } else {
-            Engine::Particle::SetPosVectorShifted(pMissileOrPlayer, 0, 0, 300);
-            Engine::Particle::SetOffsetVector(pMissileOrPlayer, 0, 0, -6, 1);
-            Engine::Particle::PARTICLE_SetBoundsOffset(pMissileOrPlayer, 0, 0, -100, 1);
-          }
-
-          Engine::Particle::PARTICLE_SetReverseDirection(pMissileOrPlayer, (uint32_t)!bDirFlag);
-          Engine::Particle::PARTICLE_UpdatePosition(pMissileOrPlayer);
-          D2Common::Units::Missile::SetTotalFrames(pMissileOrPlayer, 0x3c);
-          D2Common::Units::Missile::SetCurrentFrame(pMissileOrPlayer, 0x3c);
-          D2Common::Units::Missile::SetTargetX(pMissileOrPlayer, 100);
-          D2Common::Units::Missile::SetTargetY(pMissileOrPlayer, 300);
-        }
+        Engine::Particle::PARTICLE_SetReverseDirection(pMissile, bReverse);
+        Engine::Particle::PARTICLE_UpdatePosition(pMissile);
+        D2Common::Units::Missile::SetTotalFrames(pMissile, 60);
+        D2Common::Units::Missile::SetCurrentFrame(pMissile, 60);
+        D2Common::Units::Missile::SetTargetX(pMissile, 100);
+        D2Common::Units::Missile::SetTargetY(pMissile, 300);
       }
     }
 }

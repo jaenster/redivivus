@@ -3184,157 +3184,95 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000660ec
 BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
-    // Frame slots -12..-4 are ONE object: &nScreenY is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nScreenY;
-      int nScreenX;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t _nHealthBarColor;
-    uint8_t byHealthBarColor;
-    uint8_t byLayerComponent;
-    int32_t nCoord;
-    int32_t nParticleXY;
-    int nParticleOffset;
-    BOOL pGfxInfoUnk;
-    D2UnitStrc* pOwnerUnit;
-    D2InventoryStrc* pInventoryUsed;
-    D2GfxInfoUnkStrc* pDVar1;
-    uint8_t* pCofData;
-    uint8_t* pCofIdentity;
-    uint32_t nLayerIdx;
-    D2GfxDataStrc sGfxData;
-    int nFrameMetricY;
-    int nFrameResult;
-    int nFrameCount;
-    int32_t nTransformGfx;
-    uint8_t nHealthBarColor;
-    uint32_t uStack_33;
-    int nMaxSpriteHeight;
-    uint32_t nFrame;
-    int nClassId;
-    uint8_t* pCofLayerData;
-    uint8_t* pCofIdentityBase;
-    eD2UnitType eUnitType;
-    uint32_t nFrameMetricX;
-    uint32_t nDirection;
-    int32_t nSeqMode;
-    int* pScreenXOut;
-    int* pScreenYOut;
-    uint32_t nCallResult = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (!pUnit || (int)pUnit->eUnitType < 0 || (int)pUnit->eUnitType > 2) {
-      GFX_DrawUnitColoredShape(pUnit);
-      return 1;
-    }
-    if (nCallResult) {
-      nCoord = Particle::PARTICLE_GetScreenZ(pUnit);
-      pScreenYOut = &__frame0.nScreenY;
-      pScreenXOut = &__frame0.nScreenX;
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nCoord, pScreenXOut, pScreenYOut);
-      nCallResult = UI::Path::DRAW_GetTypeOfBorder();
-      switch (nCallResult) {
-        case 1:
-          {
-            nParticleOffset = -(UI::ui::ScreenSizeX / 4);
-            __frame0.nScreenX += nParticleOffset;
+    int nX;
+    int nY;
+    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    if (pUnit && (int)pUnit->eUnitType >= 0 && (int)pUnit->eUnitType <= 2) {
+      if (bPerspective) {
+        int32_t nZ = Particle::PARTICLE_GetScreenZ(pUnit);
+        D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nZ, &nX, &nY);
+        switch (UI::Path::DRAW_GetTypeOfBorder()) {
+          case 1:
+            nX += -(UI::ui::ScreenSizeX / 4);
             break;
-          }
-        case 2:
-          {
-            nParticleOffset = UI::ui::ScreenSizeX / 4;
-            __frame0.nScreenX += nParticleOffset;
+          case 2:
+            nX += UI::ui::ScreenSizeX / 4;
             break;
-          }
+        }
+
+        nY += 16;
+        nX += Particle::PARTICLE_GetX(pUnit);
+        nY += Particle::PARTICLE_GetY(pUnit);
+      } else {
+        nX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX() + Particle::PARTICLE_GetX(pUnit);
+        nY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY() + Particle::PARTICLE_GetY(pUnit);
+        nY += Particle::PARTICLE_GetScreenZ(pUnit);
       }
 
-      __frame0.nScreenY += 0x10;
-      nCoord = Particle::PARTICLE_GetX(pUnit);
-      __frame0.nScreenX += nCoord;
-      nParticleOffset = Particle::PARTICLE_GetY(pUnit);
-    } else {
-      int32_t nWorldOffsetVal;
-      nCoord = D2Common::Units::GetScreenX(pUnit);
-      nWorldOffsetVal = UI::Path::DRAW_GetWorldOffsetX();
-      nParticleXY = Particle::PARTICLE_GetX(pUnit);
-      __frame0.nScreenX = nParticleXY + (nCoord - nWorldOffsetVal);
-      nCoord = D2Common::Units::GetScreenY(pUnit);
-      nWorldOffsetVal = UI::Path::DRAW_GetWorldOffsetY();
-      nParticleXY = Particle::PARTICLE_GetY(pUnit);
-      __frame0.nScreenY = nParticleXY + (nCoord - nWorldOffsetVal);
-      nParticleOffset = Particle::PARTICLE_GetScreenZ(pUnit);
-    }
-
-    __frame0.nScreenY += nParticleOffset;
-    pGfxInfoUnk = GFX_IsUnitOnScreen(pUnit, __frame0.nScreenX, __frame0.nScreenY, 0, 0);
-    if (!pGfxInfoUnk) {
-      return 0;
-    }
-
-    byHealthBarColor = GFX_GetUnitHealthBarColor(pUnit);
-    eUnitType = pUnit->eUnitType;
-    nClassId = pUnit->nClassId;
-    _nHealthBarColor = (uint32_t)((uint32_t)((uint32_t)uStack_33 & 0xffffffu) << 8 | (uint32_t)(uint8_t)byHealthBarColor);
-    nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xa2f);
-    byLayerComponent = D2Common::Units::GetDirection(pUnit);
-    nDirection = (uint32_t)byLayerComponent;
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, (int*)&nFrameMetricX, &nFrameMetricY);
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (pGfxInfoUnk = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) , !pGfxInfoUnk) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
-      pInventoryUsed = pUnit->pInventory;
-    } else {
-      pInventoryUsed = pOwnerUnit->pInventory;
-    }
-
-    nCallResult = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, nSeqMode, 0);
-    pDVar1 = GFX_FindGfxInfoByModeAndWeapon(pUnit, nCallResult, -1);
-    if (!(pDVar1 || (pDVar1 = GFX_EnsureUnitCofLoaded(pUnit, nCallResult, -1) , pDVar1 != 0))) {
-      return 0;
-    }
-
-    pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
-    if (!pCofData) {
-      return 0;
-    }
-
-    pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
-    pCofIdentityBase = pCofIdentity;
-    GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nFrame, &nFrameCount, (uint32_t)pCofIdentity[2], 1);
-    pCofData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, nFrameMetricX);
-    pCofLayerData = pCofData;
-    if (!pCofData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa56);
-      exit(-1);
-    }
-
-    nMaxSpriteHeight = 0;
-    nCoord = GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofIdentity, pCofData, &nMaxSpriteHeight, nDirection, nFrameMetricX);
-    if (nCoord > 0) {
-      nLayerIdx = 0;
-      if (*pCofIdentityBase <= 0) {
-        return 1;
+      if (!GFX_IsUnitOnScreen(pUnit, nX, nY, 0, 0)) {
+        return 0;
       }
 
-      do {
-        byLayerComponent = pCofData[nLayerIdx];
-        nCallResult = GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, (uint32_t)byLayerComponent);
-        if (nCallResult) {
-          memset(&sGfxData, 0, sizeof(sGfxData));
-          nCoord = GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, &nFrameResult, byLayerComponent, -1);
-          if (nCoord) {
-            D2gfx::D2GFX::D2GFX_DrawImageColoredShape(&sGfxData, __frame0.nScreenX, __frame0.nScreenY, (uint8_t)_nHealthBarColor);
+      uint8_t nColor = GFX_GetUnitHealthBarColor(pUnit);
+      eD2UnitType eUnitType = pUnit->eUnitType;
+      int nClassId = pUnit->nClassId;
+      int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xa2f);
+      uint32_t nDirection = D2Common::Units::GetDirection(pUnit);
+      int nFrame;
+      int nFrameCount;
+      D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
+      D2InventoryStrc* pInventory;
+      D2UnitStrc* pOwner;
+      if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+        pInventory = pOwner->pInventory;
+      } else {
+        pInventory = pUnit->pInventory;
+      }
+
+      uint32_t nWeaponClass;
+      int32_t nComponent = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClass, nSeqMode, 0);
+      if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nComponent, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nComponent, -1)) {
+        return 0;
+      }
+
+      uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
+      if (!pCofData) {
+        return 0;
+      }
+
+      uint8_t* pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+      uint32_t nCofDirection;
+      int nNumDirections;
+      GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nCofDirection, &nNumDirections, pCofHeader[2], 1);
+      uint8_t* pLayers = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nCofDirection, nFrame);
+      if (!pLayers) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa56);
+        exit(-1);
+      }
+
+      int nMaxSpriteHeight = 0;
+      if (GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofHeader, pLayers, &nMaxSpriteHeight, nDirection, nFrame) > 0) {
+        for (uint32_t nLayerIdx = 0; nLayerIdx < pCofHeader[0]; ++nLayerIdx) {
+          int nComponentType = pLayers[nLayerIdx];
+          if (GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, nComponentType)) {
+            D2GfxDataStrc sGfxData;
+            memset(&sGfxData, 0, sizeof(sGfxData));
+            int nItemClassId;
+            if (GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
+              D2gfx::D2GFX::D2GFX_DrawImageColoredShape(&sGfxData, nX, nY, nColor);
+            }
           }
         }
 
-        nLayerIdx++;
-        pCofData = pCofLayerData;
-      } while (nLayerIdx < *pCofIdentityBase);
+        return 1;
+      }
 
-      return 1;
+      return 0;
     }
 
-    return 0;
+    GFX_DrawUnitColoredShape(pUnit);
+    return 1;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
