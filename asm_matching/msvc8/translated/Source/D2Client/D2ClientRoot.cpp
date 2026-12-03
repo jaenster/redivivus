@@ -2911,7 +2911,7 @@ pfnWardenCreateInterface __fastcall WARDEN_DecryptBuffer(D2WardenModuleStrc * pp
 // Windows-only: the Mac build loads no Warden module (no VirtualProtect, no x86 module image).
 #else
 // Decrypt Warden anti-cheat module data using RSA/crypto operations
-uint32_t __fastcall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, uint32_t nInputSize, uint32_t * pHeader, uint32_t nOutputSize) {
+uint32_t __fastcall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, int, uint32_t * pHeader, uint32_t nOutputSize) {
     FARPROC pProcAddress;
     HANDLE hProcess;
     uint32_t nAlignedSize;

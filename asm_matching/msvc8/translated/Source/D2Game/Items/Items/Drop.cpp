@@ -2596,7 +2596,7 @@ static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) 
 
 // Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls ITEM_CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 // 1.14d mac: 001c5024
-D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2UnitStrc * * ppUnit, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
+D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2ItemGenContextStrc * pItemGenContextOut, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c7);
       exit(-1);
@@ -2654,8 +2654,8 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
       sItemGenCtx.dwMode = 3;
       sItemGenCtx.usually_one = 1;
       D2UnitStrc* pItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
-      if (ppUnit) {
-        memcpy(ppUnit, &sItemGenCtx, sizeof(sItemGenCtx));
+      if (pItemGenContextOut) {
+        *pItemGenContextOut = sItemGenCtx;
       }
 
       return pItem;

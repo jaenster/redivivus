@@ -624,7 +624,7 @@ void __fastcall EVENT_TriggerWithCallback(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // and makes it the pActiveTimersByType[idx][nFrame & 0x3F] head if that bucket is empty.
 // Called by SetEvent and SetEventMapReveal.
 // 1.14d mac: 001ab8f2
-static void __stdcall SetEventInternal(eD2TimerTypeDWORD eTimerType, ::SGAMEDATA * pGame, int32_t nFrame, D2UnitStrc * pUnit, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
+static void __stdcall SetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
     D2TimerStrc** ppDispatchBucket;
     uint32_t nFrameBucket;
     if ((int)eTimerType >= 0xf) {
@@ -683,13 +683,13 @@ static void __stdcall SetEventInternal(eD2TimerTypeDWORD eTimerType, ::SGAMEDATA
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.
 // 1.14d mac: 001ab8b9 D2Game::GAME::Event::SetEvent
 void __fastcall SetEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nArg1, int32_t nArg2) {
-    SetEventInternal(eTimerType, pGame, nDelay, pUnit, nullptr, nArg1, nArg2);
+    SetEventInternal(pGame, pUnit, eTimerType, nDelay, nullptr, nArg1, nArg2);
 }
 
 // Specialized variant of SetEvent that accepts a custom fpTimerFunction callback. Used for map reveal timer which needs a specific callback (PLAYER_CancelMapReveal). Calls SetEventInternal with non-NULL fpFunction, overriding the default type dispatcher.
 // 1.14d mac: 001abafa
 void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
-    SetEventInternal(eTimerType, pGame, nFrame, pUnit, fpFunction, nArg1, nArg2);
+    SetEventInternal(pGame, pUnit, eTimerType, nFrame, fpFunction, nArg1, nArg2);
 }
 
 static void * keep_00540b70 = (0 ? (EVENT_GetDispatchBucketForFrame(*(eD2UnitType *)0, *(uint32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);

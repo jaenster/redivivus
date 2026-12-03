@@ -134,7 +134,7 @@ int32_t __fastcall SAVE_SerializeItemIfValid(::SGAMEDATA * pGame, struct D2UnitS
 int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t nParam2, int32_t nParam3, int32_t nParam4);
 int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, uint16_t * pBuffer, int32_t nBufSize, int32_t bParam1, int32_t bParam2, int32_t bParam3);
 // Serializes a player's corpse into the save buffer. Writes magic word 0x4D4A then a has-corpse flag (uint16). If no live corpse unit exists, returns 4 (header-only bytes). Otherwise writes the corpse's world position (X/Y) and delegates to SAVE_SerializeInventoryItems to append the corpse inventory. Returns total bytes written (inventory size + 16) or halts with fatal error 0x97a/0x984 on buffer-overflow or inventory serialization failure.
-int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint16_t * pCorpseBuffer, int32_t nBufferSize, int32_t nParam);
+int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pData, uint32_t nSize, int32_t nParam);
 void __fastcall PLAYERSAVE_ByteToHexChar(char * pszHexOut, uint8_t nByteValue);
 char * __fastcall PLAYERSAVE_ByteArrayToHexString(char * szOut, uint8_t * pbyData, int32_t nLength);
 // Computes a CRC32 over a D2MissilesTxt row for save-file integrity. For rows with packed flags > 0x5B, temporarily zeros out server-side function IDs (pSrvDoFunc/pSrvHitFunc), sub-missiles, sounds, and extra hit flags before hashing, then restores them — ensuring the CRC covers only data that is stable across patches.

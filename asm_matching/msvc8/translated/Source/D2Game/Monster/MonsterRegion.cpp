@@ -282,7 +282,7 @@ void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionS
         pMonsterRegion->nBossMin = pLevelTxt->MonUMin[nDifficulty_00];
         pMonsterRegion->nBossMax = pLevelTxt->MonUMax[nDifficulty_00];
         pMonsterRegion->nMonWander = pLevelTxt->MonWndr;
-        pMonsterRegion->bQuest = (bool)pLevelTxt->Quest;
+        pMonsterRegion->bQuest = pLevelTxt->Quest;
         pMonsterRegion->nBehaviorType = -1;
         pMonsterRegion->nLevelRoomsCount = -1;
         if (bExpansion) {

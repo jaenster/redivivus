@@ -36,7 +36,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CharSelCompStrc {
     /* 0x01C */ uint32_t nPlayerClassId;
     /* 0x020 */ int nAnimMode;
     /* 0x024 */ int nWeaponClass;
-    /* 0x028 */ char nComponentTransforms[16];
+    /* 0x028 */ uint8_t nComponentTransforms[16];
     /* 0x038 */ int dwComponentCodes[16];
     /* 0x078 */ int nComponentClasses[16];
     /* 0x0B8 */ struct D2CompCofListNodeStrc * * ppCofCacheEntries;

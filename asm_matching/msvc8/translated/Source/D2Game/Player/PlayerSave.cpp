@@ -675,8 +675,17 @@ int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit,
     return iVar1;
 }
 
+// One corpse record of the save's 'JM' corpse section: it follows the 'JM' word and the corpse
+// count, and the corpse's item list follows it. 1.14d writes dwUnused from an uninitialised local.
+struct D2SaveCorpseStrc {
+    uint32_t dwUnused;
+    int32_t nPosX;
+    int32_t nPosY;
+};
+static_assert(sizeof(D2SaveCorpseStrc) == 0xc, "a save corpse record is 12 bytes");
+
 // Serializes a player's corpse into the save buffer. Writes magic word 0x4D4A then a has-corpse flag (uint16). If no live corpse unit exists, returns 4 (header-only bytes). Otherwise writes the corpse's world position (X/Y) and delegates to SAVE_SerializeInventoryItems to append the corpse inventory. Returns total bytes written (inventory size + 16) or halts with fatal error 0x97a/0x984 on buffer-overflow or inventory serialization failure.
-int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t * pCorpseBuffer, int32_t nBufferSize, int32_t nParam) {
+int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pData, uint32_t nSize, int32_t nParam) {
     int nCorpsePosX;
     int nCorpsePosY;
     int nInventoryBytes;
@@ -694,8 +703,8 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
       }
     }
 
-    *pCorpseBuffer = 0x4d4a;
-    pCorpseBuffer[1] = wHasCorpse;
+    ((uint16_t*)pData)[0] = 0x4d4a;
+    ((uint16_t*)pData)[1] = wHasCorpse;
     if (pCorpseUnit) {
       eD2UnitType eCorpseUnitType = pCorpseUnit->eUnitType;
       if (eCorpseUnitType == UNIT_OBJECT || (int)eCorpseUnitType > 3 && (int)eCorpseUnitType <= 5) {
@@ -714,14 +723,15 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
       } else {
         nCorpsePosY = 0;
       }
-      if (nBufferSize >= 0x4 && nBufferSize <= 0xf) {
+      if (nSize - 4 < sizeof(D2SaveCorpseStrc)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97a);
         exit(-1);
       } else {
-        *(uint32_t*)(pCorpseBuffer + 2) = dwUninitSlot;
-        *(int*)(pCorpseBuffer + 4) = nCorpsePosX;
-        *(int*)(pCorpseBuffer + 6) = nCorpsePosY;
-        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, (uint8_t*)(pCorpseBuffer + 8), nBufferSize - 0x10, 0, nParam, 0);
+        D2SaveCorpseStrc* pRecord = (D2SaveCorpseStrc*)(pData + 4);
+        pRecord->dwUnused = dwUninitSlot;
+        pRecord->nPosX = nCorpsePosX;
+        pRecord->nPosY = nCorpsePosY;
+        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, (uint8_t*)(pRecord + 1), nSize - 0x10, 0, nParam, 0);
         if (!(nInventoryBytes > 0)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
           exit(-1);
