@@ -630,7 +630,7 @@ static inline D2DrlgTileLinkStrc * __stdcall DRLGROOMTILE_AllocTileLink(D2PoolMa
 // Adds a tile data entry of the given type (0=floor, 0xd=shadow, other=wall) to the room, allocating a tile link if needed. For warp types (0xa/0xb), validates coordinates first.
 // @sourcefile .\DRLG\RoomTile.cpp
 // 1.14d mac: 00163029
-static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_AddTileData(D2RoomExStrc * pRoomEx, int nTileType, D2PoolManagerStrc * pPoolManager, uint32_t nGridInfo, int32_t nX, int32_t nY) {
+static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_AddTileData(D2PoolManagerStrc * pPoolManager, D2RoomExStrc * pRoomEx, int nTileType, uint32_t nGridInfo, int32_t nX, int32_t nY) {
     D2DrlgTileLinkStrc* pTileLink;
     D2TileLibraryEntryStrc* nTileLibEntry;
     D2DrlgTileDataStrc* pTileData;
@@ -831,7 +831,7 @@ static void __stdcall DRLGROOMTILE_UpdateOrAddTile(D2PoolManagerStrc * pMemory, 
     if (pTileData) {
       DRLGROOMTILE_UpdateTileType(pTileData, pRoomEx, pMemory, pNeighborRoom, nTileType, nGridInfo, nX, nY);
     } else {
-      DRLGROOMTILE_AddTileData(pRoomEx, nTileType, pMemory, nGridInfo, nX, nY);
+      DRLGROOMTILE_AddTileData(pMemory, pRoomEx, nTileType, nGridInfo, nX, nY);
     }
 }
 
