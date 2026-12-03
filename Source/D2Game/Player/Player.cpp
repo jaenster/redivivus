@@ -824,118 +824,102 @@ int32_t __fastcall SERVER_GAME_CountPlayers(::SGAMEDATA * pGame) {
 
 // Applies the on-death gold penalty to the dying player pUnit2 (killer = pUnit). Penalty = min(level,20)% of (inventory gold + stash/bank gold). In single-player it is further capped so the player keeps at least level*500. If killed by another player (or a player-owned monster), the lost gold is moved into the bank (clamped to stash limit); otherwise it is dropped on the ground via GOLD_DropGoldFromInventory and inventory gold zeroed. Records the amount in UNITSTAT_goldlost. Note: uses a custom calling convention (pUnit2 in ESI, pGame/pUnit on stack).
 static void __stdcall PLAYER_ApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    uint32_t nStashLimit;
-    int nLevel;
-    nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_level, 0);
-    uint32_t nGold;
-    nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
-    int nBankGold;
-    nBankGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_goldbank, 0);
-    int nTotalGold;
-    nTotalGold = nBankGold + nGold;
-    int nLevelCap;
-    nLevelCap = nLevel;
-    if (nLevel >= 0x14) {
-      nLevelCap = 0x14;
+    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_level, 0);
+    int nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
+    int nBankGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_goldbank, 0);
+    int nTotalGold = nBankGold + nGold;
+    int nLevelCap = nLevel;
+    if (nLevel >= 20) {
+      nLevelCap = 20;
     }
 
-    uint32_t nValue;
-    nValue = nLevelCap * nTotalGold / 100;
-    bool bKilledByPlayer;
-    bKilledByPlayer = false;
+    int nMinGold = nLevel * 500;
+    int nGoldLost = nLevelCap * nTotalGold / 100;
+    int nGoldLeft = nTotalGold - nGoldLost;
+    BOOL bKilledByPlayer = FALSE;
     if (pUnit && pUnit != pUnit2) {
-      D2UnitStrc* pOwner;
       if (pUnit->eUnitType == UNIT_PLAYER) {
-        bKilledByPlayer = true;
-      } else if (pUnit->eUnitType == UNIT_MONSTER && (pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit) , pOwner != 0) && pOwner->eUnitType == UNIT_PLAYER) {
-        bKilledByPlayer = true;
+        bKilledByPlayer = TRUE;
+      } else if (pUnit->eUnitType == UNIT_MONSTER) {
+        D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+        if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
+          bKilledByPlayer = TRUE;
+        }
       }
     }
+
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
-      if ((int)(nTotalGold - nValue) < nLevel * 500) {
-        nValue = nTotalGold + nLevel * -500;
-        if ((int)nValue < 0) {
-          nValue = 0;
+      if (nGoldLeft < nMinGold) {
+        nGoldLost = nTotalGold - nMinGold;
+        if (nGoldLost < 0) {
+          nGoldLost = 0;
         }
       }
-      if ((int)nValue > (int)nGold) {
-        nValue = nGold;
+
+      if (nGoldLost > nGold) {
+        nGoldLost = nGold;
       }
     }
-    if (!bKilledByPlayer) {
-      if (!((int)nValue > (int)nGold)) {
-        if (!pUnit2) {
-          GOLD_DropGoldFromInventory(pGame, nullptr, -1, nGold - nValue);
-        } else {
-          GOLD_DropGoldFromInventory(pGame, pUnit2, pUnit2->nUnitGUID, nGold - nValue);
-        }
-      } else {
-        if (pGame->nGameType != SGAMETYPE_SINGLEPLAYER) {
-          nTotalGold = nBankGold - nValue + nGold;
-          if (!pUnit2) {
-            return;
-          }
-          if (nTotalGold < 0) {
-            nTotalGold = 0;
-          } else if (pUnit2->eUnitType == UNIT_PLAYER && (nGold = D2Common::Units::GetStashGoldLimit(pUnit2) , nTotalGold > (int)nGold)) {
-            nTotalGold = 0;
+
+    if (bKilledByPlayer) {
+      if (nGoldLost > nGold) {
+        int nNewBankGold = nBankGold - nGoldLost + nGold;
+        if (pUnit2) {
+          if (nNewBankGold < 0) {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+          } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewBankGold > (int)D2Common::Units::GetStashGoldLimit(pUnit2)) {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+          } else {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, nNewBankGold, 0);
           }
 
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, nTotalGold, 0);
+          if (nGoldLost < 0) {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
+          } else if (pUnit2->eUnitType == UNIT_PLAYER && nGoldLost > (int)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
+          } else {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, nGoldLost, 0);
+          }
         }
       }
+
+      GOLD_DropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nGoldLost);
+    } else {
+      if (nGoldLost <= nGold) {
+        GOLD_DropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nGold - nGoldLost);
+      } else if (pGame->nGameType != SGAMETYPE_SINGLEPLAYER) {
+        int nNewBankGold = nBankGold - nGoldLost + nGold;
+        if (!pUnit2) {
+          return;
+        }
+
+        if (nNewBankGold < 0) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+        } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewBankGold > (int)D2Common::Units::GetStashGoldLimit(pUnit2)) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, 0, 0);
+        } else {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, nNewBankGold, 0);
+        }
+      }
+
       if (!pUnit2) {
         return;
       }
+
       if (pUnit2->eUnitType == UNIT_PLAYER) {
         D2Common::Units::GetInventoryGoldLimit(pUnit2);
       }
 
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
-      goto record_gold_lost;
-    }
-    if ((int)nValue > (int)nGold) {
-      nTotalGold = nBankGold - nValue + nGold;
-      if (pUnit2) {
-        if (nTotalGold < 0) {
-          nTotalGold = 0;
-        } else if (pUnit2->eUnitType == UNIT_PLAYER && (nGold = D2Common::Units::GetStashGoldLimit(pUnit2) , nTotalGold > (int)nGold)) {
-          nTotalGold = 0;
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldbank, nTotalGold, 0);
-        if ((int)nValue < 0) {
-          nGold = 0;
-        } else {
-          nGold = nValue;
-          if (pUnit2->eUnitType == UNIT_PLAYER) {
-            nStashLimit = D2Common::Units::GetInventoryGoldLimit(pUnit2);
-            if ((int)nValue > (int)nStashLimit) {
-              nGold = 0;
-            }
-          }
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, nGold, 0);
-        goto drop_lost_gold;
-      }
-    } else {
-      drop_lost_gold:
-      if (pUnit2) {
-        GOLD_DropGoldFromInventory(pGame, pUnit2, pUnit2->nUnitGUID, nValue);
-        goto record_gold_lost;
-      }
     }
 
-    GOLD_DropGoldFromInventory(pGame, pUnit2, -1, nValue);
-    record_gold_lost:
     if (pUnit2) {
-      if ((int)nValue < 0) {
+      if (nGoldLost < 0) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldlost, 0, 0);
         return;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldlost, nValue, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_goldlost, nGoldLost, 0);
     }
 }
 
