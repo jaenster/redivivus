@@ -64,8 +64,8 @@ namespace D2Common { namespace DATATBLS { namespace DataTbls {
 // Function declarations
 __declspec(noinline) inline struct D2StatesTxt * __fastcall TXT_States_GetLine(eD2States eState);
 __declspec(noinline) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent);
-__declspec(noinline) inline struct D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId);
-__declspec(noinline) inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill);
+inline struct D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId);
+inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill);
 DWORD __stdcall TXT_Experience_GetLineLevel(int32_t ePlayerClass, int32_t nLevel);
 // Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
 // Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
