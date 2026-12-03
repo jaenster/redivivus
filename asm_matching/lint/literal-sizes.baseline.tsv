@@ -33,7 +33,6 @@
 3	Source/D2Client/Game/PalShift.cpp
 3	Source/D2Client/Game/Rendering.cpp
 3	Source/D2Client/Game/SCmd.cpp
-1	Source/D2Client/Game/Sound.cpp
 8	Source/D2Client/Game/View.cpp
 2	Source/D2Client/Game/Wall2.cpp
 20	Source/D2Client/UI/Automap.cpp
@@ -94,7 +93,7 @@
 25	Source/D2Game/Game/Server.cpp
 10	Source/D2Game/Items/ItemMode.cpp
 1	Source/D2Game/Missiles/MissilesMode.cpp
-4	Source/D2Game/Monster/Ai/AiThink4.cpp
+3	Source/D2Game/Monster/Ai/AiThink4.cpp
 4	Source/D2Game/Monster/Ai/Baal.cpp
 1	Source/D2Game/Monster/Create.cpp
 1	Source/D2Game/Monster/MonsterRegion.cpp
@@ -109,7 +108,7 @@
 8	Source/D2Game/Quests/A1Q4.cpp
 1	Source/D2Game/Quests/A1Q5.cpp
 1	Source/D2Game/Quests/A2Q2.cpp
-9	Source/D2Game/Quests/QUESTS.cpp
+7	Source/D2Game/Quests/QUESTS.cpp
 2	Source/D2Game/Skills/Items.cpp
 1	Source/D2Game/Skills/SkillBar.cpp
 3	Source/D2Game/Skills/SkillNec.cpp
@@ -181,7 +180,7 @@
 2	Source/Storm/Source/SBig.cpp
 1	Source/Storm/Source/SComp.cpp
 1	Source/Storm/Source/SEVT.cpp
-12	Source/Storm/Source/SFile.cpp
+8	Source/Storm/Source/SFile.cpp
 1	Source/Storm/Source/SMem.cpp
 1	Source/Storm/Source/SSTR.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_Process.cpp
