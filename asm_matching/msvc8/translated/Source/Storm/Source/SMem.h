@@ -43,6 +43,7 @@ union D2FogHeapBlockLinkUnion {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
     /* 0x00 */ uint32_t dwHeapSignature;
+    /* 0x00 */ struct { uint16_t wHeapAddr; uint16_t wSignature; } tSignatureWords; // dwHeapSignature as SMEM_AllocateHeap builds it: two word stores, then one dword read
 #if defined(_WIN64) || defined(__LP64__)
     /* 0x00 */ D2SMemLink pNextFree;
 #else
