@@ -243,8 +243,13 @@ void __stdcall SetModSeed(D2UnitStrc * pUnit, int32_t nModSeed) {
 }
 
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
-// An item's quality; QUALITY_NORMAL for a non-item. The getter the item code expands, beside the
-// out-of-line export GetItemQuality.
+// An item's quality; QUALITY_NORMAL for a non-item. Not a twin of GetItemQuality: the binary has two
+// functions. ITEMS_GetEquippedSetItemsMask (0062a413) and ITEMS_CalcTransactionCost call the
+// out-of-line GetItemQuality (00627e70) and keep ECX live across the call, which VC8 does only for a
+// non-inline callee in the same file; the first check in ITEMS_GetEquippedSetItemsMask (0062a381),
+// ITEM_RollSocketCount, GetItemColor, SerializeComplexItem and most of ITEM_DeserializeFromBitBuffer
+// expand this body. Neither form has an assert, so nothing tells an inline function from a macro;
+// a function is the default.
 static inline int ITEMS_GetItemQuality(D2UnitStrc * pUnit) {
     if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eQuality;
@@ -422,8 +427,12 @@ eD2ItemCmd __stdcall ITEM_GetItemData_eD2ItemCmd(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// An item's level, raised to at least 1; 1 for a non-item. The serializers expand this getter, while
-// ITEM_GetItemData_nItemLevel is the out-of-line export the other callers reach.
+// An item's level, raised to at least 1; 1 for a non-item. Not a twin of ITEM_GetItemData_nItemLevel:
+// the binary has two functions. ITEM_GetMaxSockCount calls the out-of-line copy (006281e0, at
+// 0062bc7c) and keeps EDX live across the call, which VC8 does only for a non-inline callee in the
+// same file; SerializeComplexItem expands this body twice through min() (006302e5, 00630307).
+// Neither form has an assert, so nothing tells an inline function from a macro; a function is the
+// default.
 static inline int32_t ITEMS_GetItemLevel(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
