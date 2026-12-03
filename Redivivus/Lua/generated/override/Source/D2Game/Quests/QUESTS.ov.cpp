@@ -305,7 +305,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10469, "D2Game.Quests.QUESTS.QUEST_HellPortalActChange", ::D2Game::Quests::QUESTS::d2lua_ov_10469, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(10470, "D2Game.Quests.QUESTS.Q32_CheckNearbyPrisoners", ::D2Game::Quests::QUESTS::d2lua_ov_10470, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(10471, "D2Game.Quests.QUESTS.QUEST_AddPlayerGUIDToTrackingList", ::D2Game::Quests::QUESTS::d2lua_ov_10471, 2, "vnnp", "D2QuestDataA1Q5Strc"),
-    D2LUA_OV(10472, "D2Game.Quests.QUESTS.ReplaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_10472, 2, "vppp", "D2RoomStrc|D2QuestDataStrc|POINT"),
+    D2LUA_OV(10472, "D2Game.Quests.QUESTS.ReplaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_10472, 2, "vppp", "D2QuestDataStrc|D2RoomStrc|POINT"),
     D2LUA_OV(10473, "D2Game.Quests.QUESTS.Q12_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::d2lua_ov_10473, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
     D2LUA_OV(10474, "D2Game.Quests.QUESTS.Q12_InitData", ::D2Game::Quests::QUESTS::d2lua_ov_10474, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV(10475, "D2Game.Quests.QUESTS.PlaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_10475, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),

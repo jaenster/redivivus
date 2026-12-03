@@ -66,7 +66,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_InitWarpCacheTiles", ::D2Com
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileAtPosition", ::D2Common::Drlg::RoomTile::d2lua_ov_5696, "ppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileInNearRooms", ::D2Common::Drlg::RoomTile::d2lua_ov_5697, "pnpnnnp");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileLink", ::D2Common::Drlg::RoomTile::d2lua_ov_5698, "pppn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5699, "ppnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5699, "pppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateTileType", ::D2Common::Drlg::RoomTile::d2lua_ov_5700, "vppppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateOrAddTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5701, "vppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_ProcessTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5702, "vpnpnnnn");
@@ -110,7 +110,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5696, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileAtPosition", ::D2Common::Drlg::RoomTile::d2lua_ov_5696, 6, "ppnnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
     D2LUA_OV(5697, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileInNearRooms", ::D2Common::Drlg::RoomTile::d2lua_ov_5697, 6, "pnpnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5698, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileLink", ::D2Common::Drlg::RoomTile::d2lua_ov_5698, 6, "pppn", "D2DrlgTileLinkStrc|D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5699, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5699, 6, "ppnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5699, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5699, 6, "pppnnnn", "D2DrlgTileDataStrc|D2PoolManagerStrc|D2RoomExStrc"),
     D2LUA_OV(5700, "D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateTileType", ::D2Common::Drlg::RoomTile::d2lua_ov_5700, 6, "vppppnnnn", "D2DrlgTileDataStrc|D2RoomExStrc|D2PoolManagerStrc|D2RoomExStrc"),
     D2LUA_OV(5701, "D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateOrAddTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5701, 6, "vppnnnn", "D2PoolManagerStrc|D2RoomExStrc"),
     D2LUA_OV(5702, "D2Common.Drlg.RoomTile.DRLGROOMTILE_ProcessTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5702, 6, "vpnpnnnn", "D2RoomExStrc|D2PoolManagerStrc"),

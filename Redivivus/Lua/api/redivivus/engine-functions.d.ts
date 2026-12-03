@@ -6538,7 +6538,7 @@ export interface NS_D2Common_Drlg_Preset<T extends Tier> {
 }
 export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
     readonly "CreatesPresets": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nTileType: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nRawTileFlags: number, nWorldY: number) => void>;
-    readonly "DRLGROOMTILE_AddTileData": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, nGridInfo: number, nX: number, nY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
+    readonly "DRLGROOMTILE_AddTileData": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, nGridInfo: number, nX: number, nY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "DRLGROOMTILE_AllocRoomTileGrid": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMTILE_AllocTileDataArrays": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMTILE_AllocTileLink": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileId: number) => P<T, "D2DrlgTileLinkStrc"> | undefined>;
@@ -8511,7 +8511,7 @@ export interface NS_D2Game_GAME_Event<T extends Tier> {
     readonly "EVENT_TriggerTimerInternal": EngineFunction<(this: void, nfpTimerFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number, pUnit: U<T> | undefined, nTimerType: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "EVENT_TriggerWithCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTimerType: number, pfnTimer: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
     readonly "SetEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nDelay: number, nArg1: number, nArg2: number) => void>;
-    readonly "SetEventInternal": EngineFunction<(this: void, eTimerType: number, pGame: P<T, "SGAMEDATA"> | undefined, nFrame: number, pUnit: U<T> | undefined, fpFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
+    readonly "SetEventInternal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nFrame: number, fpFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
     readonly "SetEventMapReveal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nFrame: number, fpFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
 }
 export interface NS_D2Game_GAME_Event_Dispatch<T extends Tier> {
@@ -10800,7 +10800,7 @@ export interface NS_D2Game_Quests_QUESTS<T extends Tier> {
     readonly "QUEST_StubEmpty": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined, nUnused: number) => void>;
     readonly "RefreshQuestDataForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "RemoveQuestTimer": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestUpdate: P<T, "QUESTUPDATE"> | undefined) => void>;
-    readonly "ReplaceJerhyn": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pPoint: P<T, "POINT"> | undefined) => void>;
+    readonly "ReplaceJerhyn": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pPoint: P<T, "POINT"> | undefined) => void>;
     readonly "SendQuestState": EngineFunction<(this: void, pUnit: U<T> | undefined, nQuestId: number) => void>;
     readonly "SetRewardAndFinishFlags": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Unreferenced_00543540": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => P<T, "D2UnitDataPlayerInteractedNPCStrc"> | undefined>;
