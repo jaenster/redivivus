@@ -1705,95 +1705,76 @@ int __fastcall PLRSAVE_RestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * 
 // Deserializes a save-file item list from the bit stream and rebuilds the units. pItem must be the 'JM' list header (count follows); iterates nItemCount items, parsing each with ReadInfoFromStreamVersioned + ITEM_CreateFromSaveData (format eItemFormat), then attaching it to pUnit via PLRSAVE_RestoreItemToUnit or, when bUsePageHandler set, SetPageAndQuestHandler. For each item also reads its socketed/contained items (usedSockets) and attaches them to the parent. Frees units that fail to restore, and strips items whose runeword no longer validates. Writes bytes-consumed back through ppnShort. Returns 0 on success, 0xe on a parse/format error.
 // 1.14d mac: 0020937f
 int __fastcall PLRSAVE_LoadItemListFromStream(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pItem, uint32_t eItemFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnBytesConsumed) {
-    eD2ItemFlag eItemFlags;
-    D2RuneTableStrc* pRuneTable;
-    D2UnitDataItemDetailsStrc itemDetails;
-    int nUsedSockets;
-    int nBytesConsumed;
-    int nRestoreResult;
-    uint8_t* nBytesLeft;
-    D2UnitStrc* pUnit2;
-    uint8_t* pItemLocal = pItem;
-    if (*(short int*)pItem != 0x4d4a) {
+    uint8_t* pBegin = pItem;
+    if (*(uint16_t*)pItem != 0x4d4a) {
       return 0xe;
     }
 
-    int nItemCount = (int)*(uint16_t*)(pItem + 2);
-    uint8_t* pStreamCursor = pItem + 4;
-    int nItemIndex = 0;
-    D2UnitStrc* pCurrentUnit = pUnit;
-    if (nItemCount) {
-      D2UnitStrc* pSocketItem;
-      do {
-        nBytesLeft = pItemLocal + (nStreamEnd - (intptr_t)pStreamCursor);
-        nRestoreResult = 0;
-        D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pStreamCursor, (size_t)nBytesLeft, 1, &itemDetails, eItemFormat);
-        if (itemDetails.classId == -1) {
+    pItem += 2;
+    int nItemCount = *(uint16_t*)pItem;
+    pItem += 2;
+    for (int nItemIndex = 0; nItemIndex < nItemCount; nItemIndex++) {
+      D2UnitDataItemDetailsStrc itemDetails;
+      int nBytesConsumed;
+      int nRestoreResult = 0;
+      D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pItem, nStreamEnd - (pItem - pBegin), 1, &itemDetails, eItemFormat);
+      if (itemDetails.classId == -1) {
+        return 0xe;
+      }
+
+      D2UnitStrc* pNewItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pItem, nStreamEnd - (pItem - pBegin), 1, &itemDetails, &nBytesConsumed, eItemFormat);
+      if (!pNewItem && nBytesConsumed <= 0) {
+        return 0xe;
+      }
+
+      pItem += nBytesConsumed;
+      if (pNewItem) {
+        GAME::Task::TASK_Nop(pNewItem);
+        if (bUsePageHandler) {
+          nRestoreResult = PLRSAVE_RestoreItemToBodyLoc(pNewItem, pGame, pUnit, nullptr);
+        } else {
+          nRestoreResult = PLRSAVE_RestoreItemToUnit(pGame, pUnit, pNewItem, nullptr);
+        }
+      }
+
+      int nUsedSockets = itemDetails.usedSockets;
+      D2UnitStrc* pParent = pNewItem;
+      if (nRestoreResult) {
+        if (pNewItem) {
+          UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
+        }
+        pParent = nullptr;
+      }
+
+      for (int nSocket = 0; nSocket < nUsedSockets; nSocket++) {
+        D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pItem, nStreamEnd - (pItem - pBegin), 1, &itemDetails, eItemFormat);
+        D2UnitStrc* pSocketItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pItem, nStreamEnd - (pItem - pBegin), 1, &itemDetails, &nBytesConsumed, eItemFormat);
+        if (!pSocketItem && nBytesConsumed <= 0) {
           return 0xe;
         }
 
-        pUnit2 = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pStreamCursor, (size_t)nBytesLeft, 1, &itemDetails, &nBytesConsumed, eItemFormat);
-        if (!pUnit2 && nBytesConsumed <= 0) {
-          return 0xe;
-        }
-
-        pStreamCursor += nBytesConsumed;
-        if (pUnit2) {
-          GAME::Task::TASK_Nop(pUnit2);
+        pItem += nBytesConsumed;
+        if (!pParent) {
+          if (pSocketItem) {
+            UNIT::SUnit::FreeServerUnit(pGame, pSocketItem);
+          }
+        } else if (pSocketItem) {
+          GAME::Task::TASK_Nop(pSocketItem);
           if (bUsePageHandler) {
-            nRestoreResult = PLRSAVE_RestoreItemToBodyLoc(pUnit2, pGame, pCurrentUnit, nullptr);
+            PLRSAVE_RestoreItemToBodyLoc(pSocketItem, pGame, pUnit, pParent);
           } else {
-            nRestoreResult = PLRSAVE_RestoreItemToUnit(pGame, pCurrentUnit, pUnit2, nullptr);
+            PLRSAVE_RestoreItemToUnit(pGame, pUnit, pSocketItem, pParent);
           }
         }
+      }
 
-        nUsedSockets = itemDetails.usedSockets;
-        if (nRestoreResult) {
-          if (pUnit2) {
-            UNIT::SUnit::FreeServerUnit(pGame, pUnit2);
-          }
-
-          pUnit2 = 0;
-        }
-
-        for (nRestoreResult = 0; nRestoreResult < nUsedSockets; nRestoreResult++) {
-          nBytesLeft = pItemLocal + (nStreamEnd - (intptr_t)pStreamCursor);
-          D2Common::ITEMS::Items::ReadInfoFromStreamVersioned(pStreamCursor, (size_t)nBytesLeft, 1, &itemDetails, eItemFormat);
-          pSocketItem = ITEMS::Items::Drop::ITEM_CreateFromSaveData(pGame, nullptr, pStreamCursor, (size_t)nBytesLeft, 1, &itemDetails, &nBytesConsumed, eItemFormat);
-          if (!pSocketItem && nBytesConsumed <= 0) {
-            return 0xe;
-          }
-
-          pStreamCursor += nBytesConsumed;
-          if (!(uint8_t*)pUnit2) {
-            if (pSocketItem) {
-              UNIT::SUnit::FreeServerUnit(pGame, pSocketItem);
-            }
-          } else if (pSocketItem) {
-            GAME::Task::TASK_Nop(pSocketItem);
-            if (bUsePageHandler) {
-              PLRSAVE_RestoreItemToBodyLoc(pSocketItem, pGame, pCurrentUnit, pUnit2);
-            } else {
-              PLRSAVE_RestoreItemToUnit(pGame, pCurrentUnit, pSocketItem, pUnit2);
-            }
-          }
-        }
-
-        if ((uint8_t*)pUnit2) {
-          eItemFlags = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pUnit2);
-          if ((eItemFlags & ITEMFLAG_RUNEWORD) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-            pRuneTable = D2Common::ITEMS::Items::CalculateRunewordByItem(pUnit2);
-            if (!pRuneTable) {
-              ITEMS::ItemMode::ITEM_RemoveItemFromCurrentLocation(pGame, pCurrentUnit, pUnit2);
-            }
-          }
-        }
-
-        nItemIndex++;
-      } while (nItemIndex < nItemCount);
+      if (pParent && (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pParent) & ITEMFLAG_RUNEWORD) && !D2Common::ITEMS::Items::CalculateRunewordByItem(pParent)) {
+        ITEMS::ItemMode::ITEM_RemoveItemFromCurrentLocation(pGame, pUnit, pParent);
+      }
     }
+
     if (ppnBytesConsumed) {
-      *ppnBytesConsumed = (uint32_t)((intptr_t)pStreamCursor - (intptr_t)pItemLocal);
+      *ppnBytesConsumed = pItem - pBegin;
     }
 
     return 0;
@@ -1817,49 +1798,33 @@ D2_INLINE int __fastcall PLRSAVE_DispatchItemLoadByFormat(::SGAMEDATA * pGame, D
 // @sourcefile .\PLAYER\PlrSave.cpp
 // 1.14d mac: 002098fe
 static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, uint32_t nFormat, int32_t nSize, uint32_t * pnBytesConsumed, D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    char* szCharName;
-    int32_t nItemLoadResult;
-    int nClassId;
-    _oldSaveGameLoadingPart7_part1_Slotm8 uSlot8;
     *pnBytesConsumed = 0;
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
-    }
-
-    D2UnitStrc* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClassId, 0, 0, pGame, nullptr, 1, 0x11, 0);
+    pCorpseData += 0xc;
+    nSize -= 0xc;
+    D2UnitStrc* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, !pUnit ? -1 : pUnit->nClassId, 0, 0, pGame, nullptr, 1, 0x11, 0);
     if (!pCorpseUnit) {
       return 8;
     }
 
     pCorpseUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-    uSlot8.pClientLocal = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0x1511);
-    UNIT::SUnit::SetClient(pCorpseUnit, uSlot8.pClientLocal);
-    szCharName = GAME::Clients::GetCharName(uSlot8.pClientLocal);
-    D2Common::Units::SetNameInPlayerData(pCorpseUnit, szCharName);
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0x1511);
+    UNIT::SUnit::SetClient(pCorpseUnit, pClient);
+    D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(pClient));
     UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
     D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
     pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nUnitGUID;
+    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, !pUnit ? -1 : pUnit->nUnitGUID);
+    uint32_t nItemBytesRead = 0;
+    int32_t nResult = PLRSAVE_DispatchItemLoadByFormat(pGame, pCorpseUnit, pCorpseData, nFormat, nSize, 1, &nItemBytesRead);
+    if (nResult) {
+      return nResult;
     }
 
-    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, nClassId);
-    uSlot8.nItemBytesRead = 0;
-    nItemLoadResult = PLRSAVE_DispatchItemLoadByFormat(pGame, pCorpseUnit, pCorpseData + 0xc, nFormat, nSize - 0xc, 1, &uSlot8.nItemBytesRead);
-    if (!nItemLoadResult) {
-      uint32_t pCorpseBytesRead;
-      pCorpseBytesRead = uSlot8.nItemBytesRead + 0xc;
-      D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, pCorpseUnit->nUnitGUID, 0, UNIT_MONSTER);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, pUnit->nUnitGUID, pCorpseUnit->nUnitGUID, true);
-      *pnBytesConsumed = pCorpseBytesRead;
-      nItemLoadResult = 0;
-    }
-
-    return nItemLoadResult;
+    uint32_t nCorpseBytes = nItemBytesRead + 0xc;
+    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, !pCorpseUnit ? -1 : pCorpseUnit->nUnitGUID, 0, UNIT_MONSTER);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, !pUnit ? -1 : pUnit->nUnitGUID, !pCorpseUnit ? -1 : pCorpseUnit->nUnitGUID, true);
+    *pnBytesConsumed = nCorpseBytes;
+    return 0;
 }
 
 int32_t __fastcall _oldSaveGameLoadingPart7(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * pCorpseHeader, uint32_t nFormat, uint32_t nSize, uint32_t * pnBytesConsumed) {
