@@ -1220,12 +1220,6 @@ void __fastcall DRLGROOMEX_FreeDrlgRoomEx(D2RoomExStrc * pRoomEx) {
 
 // Links a RoomEx across levels using the vis arrays. For srcVisSlot (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via DRLGROOMEX_LinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
 void __stdcall DRLGROOMEX_LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, uint8_t srcVisSlot) {
-    BOOL _bLinkResult;
-    bool bLinkResult;
-    uint8_t nNextSlot;
-    int nSrcOccurrenceIndex;
-    int nDstOccurrenceIndex;
-    int nSrcOccurCountBeforeSlot;
     if (!pRoomEx || srcVisSlot >= 8) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
@@ -1233,56 +1227,40 @@ void __stdcall DRLGROOMEX_LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2Room
 
     D2DrlgLevelStrc* pSrcLevel = pRoomEx->pLevel;
     eD2LevelId srcLevelId = pSrcLevel->eD2LevelId;
-    eD2LevelId* pSrcVisArray = (eD2LevelId*)DRLGWARP_GetVisArrayFromLevelId(pSrcLevel->pDrlg, srcLevelId);
-    uint32_t nSlotIndex = (uint32_t)srcVisSlot;
-    eD2LevelId dstLevelId = pSrcVisArray[nSlotIndex];
+    int* pSrcVisArray = DRLGWARP_GetVisArrayFromLevelId(pSrcLevel->pDrlg, srcLevelId);
+    eD2LevelId dstLevelId = (eD2LevelId)pSrcVisArray[srcVisSlot];
     D2DrlgLevelStrc* pDstLevel = GetLevelAndAlloc(pSrcLevel->pDrlg, dstLevelId);
     int* pDstVisArray = DRLGWARP_GetVisArrayFromLevelId(pSrcLevel->pDrlg, dstLevelId);
     int warpDestLevel = DrlgWarp::DRLGWARP_GetWarpDestinationFromArray(pSrcLevel, srcVisSlot);
     if (!pDstLevel->pRoomExFirst) {
       D2Common::Drlg::InitLevel(pDstLevel);
     }
-    if (warpDestLevel != -1) {
-      nSrcOccurrenceIndex = 0;
-      nDstOccurrenceIndex = 0;
-      nSrcOccurCountBeforeSlot = 0;
-      if (srcVisSlot > 0) {
-        do {
-          if (*pSrcVisArray == dstLevelId) {
-            nSrcOccurrenceIndex++;
-          }
 
-          pSrcVisArray++;
-          nSlotIndex--;
-          nSrcOccurCountBeforeSlot = nSrcOccurrenceIndex;
-        } while (nSlotIndex);
+    if (warpDestLevel != -1) {
+      int nSrcOccurrences = 0;
+      int nDstOccurrences = 0;
+      for (uint8_t nSlot = 0; nSlot < srcVisSlot; ++nSlot) {
+        if (pSrcVisArray[nSlot] == dstLevelId) {
+          ++nSrcOccurrences;
+        }
       }
 
-      nSlotIndex = 0;
-      do {
-        if (pDstVisArray[nSlotIndex] == srcLevelId) {
-          if (nSrcOccurCountBeforeSlot == nDstOccurrenceIndex) {
-            _bLinkResult = DRLGROOMEX_LinkNearRoomByDirection((uint8_t)nSlotIndex, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->pRoomExFirst);
-            if (_bLinkResult) {
+      for (uint8_t nSlot = 0; nSlot < 8; ++nSlot) {
+        if (pDstVisArray[nSlot] == srcLevelId) {
+          if (nSrcOccurrences == nDstOccurrences) {
+            if (DRLGROOMEX_LinkNearRoomByDirection(nSlot, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->pRoomExFirst)) {
               return;
             }
-
             break;
           }
 
-          nDstOccurrenceIndex++;
+          ++nDstOccurrences;
         }
-
-        nNextSlot = (uint8_t)nSlotIndex + 1;
-        nSlotIndex = (uint32_t)nNextSlot;
-      } while (nNextSlot < 8);
+      }
     }
 
-    nSlotIndex = 0;
-    while (pDstVisArray[nSlotIndex] != srcLevelId || (_bLinkResult = DRLGROOMEX_LinkNearRoomByDirection((uint8_t)nSlotIndex, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->pRoomExFirst) , !_bLinkResult)) {
-      nNextSlot = (uint8_t)nSlotIndex + 1;
-      nSlotIndex = (uint32_t)nNextSlot;
-      if (nNextSlot >= 8) {
+    for (uint8_t nSlot = 0; nSlot < 8; ++nSlot) {
+      if (pDstVisArray[nSlot] == srcLevelId && DRLGROOMEX_LinkNearRoomByDirection(nSlot, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->pRoomExFirst)) {
         return;
       }
     }
