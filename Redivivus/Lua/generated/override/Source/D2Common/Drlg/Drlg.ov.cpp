@@ -187,7 +187,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5311, "D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_5311, 6, "vppn", "D2DrlgGridStrc|D2DrlgVertexStrc"),
     D2LUA_OV(5312, "D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_5312, 6, "vp", "D2RoomExStrc"),
     D2LUA_OV(5313, "D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_5313, 6, "np", "D2RoomExStrc"),
-    D2LUA_OV(5314, "D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_5314, 6, "npnpn", "int|int"),
+    D2LUA_OV(5314, "D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_5314, 6, "npnpn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
     D2LUA_OV(5315, "D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_5315, 6, "np", "D2DrlgLevelPlacementStrc"),
     D2LUA_OV(5316, "D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_5316, 6, "np", "D2DrlgLevelPlacementStrc"),
     D2LUA_OV(5317, "D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_5317, 6, "np", "D2DrlgLevelPlacementStrc"),
