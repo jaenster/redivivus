@@ -435,14 +435,17 @@ void __fastcall StubHook2_Unref_00407fb0(int32_t nReserved) {
 
 }
 
-void __fastcall LogStringConditional(int32_t nLogLevel, char * szText) {
+// Unreferenced in 1.14d. The category arrives in ECX and the text in EAX, both passed on to the
+// log call: push eax; push "%s"; push ecx.
+static void __stdcall LogStringConditional(char * szCategory, char * szText, int32_t nLogLevel) {
     if (nLogLevel) {
-      LogManager::LogWithCategory(szText, "%s");
+      LogManager::LogWithCategory(szCategory, "%s", szText);
       return;
     }
 
-    LogManager::LogWithCategoryVarArgs(szText, "%s");
+    LogManager::LogWithCategoryVarArgs(szCategory, "%s", szText);
 }
+static void * keep_00407fc0 = (0 ? (LogStringConditional(*(char * *)0, *(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 002ef339
 uint32_t __stdcall GetErrorState() {
