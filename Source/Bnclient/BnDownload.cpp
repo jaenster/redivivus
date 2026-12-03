@@ -252,19 +252,17 @@ int32_t __fastcall BNDOWNLOAD_PerformCheckRevision(uint32_t * pdwVersionOut, uin
 
 void __fastcall BNDOWNLOAD_ExtractFileFromArchive(char * szFileName, D2ArchiveStrc * pArchive, LPCSTR szFilePath) {
     D2MPQFileStrc* pMpqFile;
-    int bOpened = Storm::Source::SFile::SFileOpenFileEx(pArchive, szFileName, 0, (void**)&pMpqFile);
-    if (!bOpened) {
+    if (!Storm::Source::SFile::SFileOpenFileEx(pArchive, szFileName, 0, (void**)&pMpqFile)) {
       return;
     }
 
-    DWORD nSize = Storm::Source::SFile::SFileGetFileSize(pMpqFile, (LPDWORD)0x0);
+    DWORD nSize = Storm::Source::SFile::SFileGetFileSize(pMpqFile, nullptr);
     void* lpBuffer = Storm::Source::SMem::SMemAlloc(nSize, ".\\BnDownload.cpp", 0x583, 0);
-    bOpened = Storm::Source::SFile::SFileReadFile(pMpqFile, lpBuffer, nSize, nullptr, (LPOVERLAPPED)0x0);
-    if (bOpened) {
-      HANDLE hFile;
-      hFile = Fog::Source::SFile::thunk_CreateFileA(szFilePath, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
-      if (hFile != (HANDLE)-1) {
-        Fog::Source::SFile::thunk_WriteFile(hFile, lpBuffer, nSize, (LPDWORD)&szFilePath, (LPOVERLAPPED)0x0);
+    if (Storm::Source::SFile::SFileReadFile(pMpqFile, lpBuffer, nSize, nullptr, nullptr)) {
+      HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szFilePath, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+      if (hFile != INVALID_HANDLE_VALUE) {
+        DWORD nWritten;
+        Fog::Source::SFile::thunk_WriteFile(hFile, lpBuffer, nSize, &nWritten, nullptr);
         Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
       }
     }
