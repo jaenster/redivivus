@@ -2692,112 +2692,98 @@ static int32_t DAMAGE_GetPassiveWeaponBlock(D2UnitStrc * pUnit) {
 // Rolls a unit's passive defensive avoidance against an incoming attack. For players in Run/Walk mode (or matching monster mode) rolls passive_evade; otherwise checks dodge (passive_dodge) when nParam==0 or avoid (passive_avoid) when nParam!=0, plus a weapon-class-0xD parry/block path keyed on DAMAGE_GetSkillDamageBonus. Uses the unit RNG seed (advances pUnit->sSeed). Returns a result bitcode: 0x10 (block/parry), 8 (evade), 4 (dodge), 2 (avoid), or 0 (none). __fastcall with pUnit in ESI, attacker pUnit2 in EDI.
 // 1.14d mac: 00280334
 static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    int32_t nParryBonus;
-    uint32_t nRandRoll;
-    int nDodgeChance;
-    uint32_t nEvadeRoll;
-    int nAvoidChance;
-    D2UnitStrc* pDVar3;
-    int32_t iVar4;
-    uint32_t nWeaponClass3;
-    char* nDebugAddr;
-    uint32_t dwSeedLow;
-    eD2PlayerAnimMode eAnimMode;
-    char* nSeedMod;
-    uint32_t nWeaponClass2;
-    nWeaponClass2 = 0;
-    if (pUnit) {
-      uint32_t DVar1;
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
-      if (pUnit->eUnitType == UNIT_PLAYER) {
-        if (eAnimMode == eD2PlayerAnimMode_ns::Run || eAnimMode == Walk) {
-          bIsMissile = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
-          if (bIsMissile <= 0) {
-            return 0;
+    uint32_t nResult = 0;
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+      if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Walk) {
+        int nEvade = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
+        if (nEvade > 0) {
+          int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
+          SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nEvade, nRoll, "evades");
+          if (nRoll < nEvade) {
+            nResult = 8;
           }
-
-          dwSeedLow = pUnit->sSeed.nSeedLow;
-          roll_evade:
-          DVar1 = D2_SeedRoll(&pUnit->sSeed);
-          nAvoidChance = DVar1 % 100;
-          nSeedMod = "evades";
-          nParryBonus = bIsMissile;
-          SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nParryBonus, nAvoidChance, nSeedMod);
-          nRandRoll = 8;
-          if (nAvoidChance >= bIsMissile) {
-            nRandRoll = nWeaponClass2;
-          }
-
-          return nRandRoll;
         }
+        return nResult;
+      }
 
-        nParryBonus = DAMAGE_GetPassiveWeaponBlock(pUnit);
-        if (nParryBonus > 0) {
-          D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass2, -1, 1);
-          if (nWeaponClass2 == 0xd) {
-            nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            nDebugAddr = "block";
-            pDVar3 = pUnit;
-            iVar4 = nParryBonus;
-            nWeaponClass3 = nRandRoll;
-            SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pDVar3, iVar4, nRandRoll, nDebugAddr);
-            if ((int)nWeaponClass3 < nParryBonus) {
+      int nBlock = DAMAGE_GetPassiveWeaponBlock(pUnit);
+      if (nBlock > 0) {
+        uint32_t nWeaponClass;
+        D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass, -1, 1);
+        if (nWeaponClass == 0xd) {
+          int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+          SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nBlock, nRoll, "block");
+          if (nRoll < nBlock) {
+            return 0x10;
+          }
+        }
+      }
+      if (!bIsMissile) {
+        int nDodge = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
+        if (nDodge > 0) {
+          int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+          SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nDodge, nRoll, "dodges");
+          if (nRoll < nDodge) {
+            return 4;
+          }
+        }
+      } else {
+        int nAvoid = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
+        if (nAvoid > 0) {
+          int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+          SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nAvoid, nRoll, "avoids");
+          if (nRoll < nAvoid) {
+            return 2;
+          }
+        }
+      }
+    } else {
+      BOOL bMoving = pUnit && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Run || pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Walk);
+      if (!bMoving) {
+        int nBlock = DAMAGE_GetPassiveWeaponBlock(pUnit);
+        if (nBlock > 0) {
+          uint32_t nWeaponClass;
+          D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass, -1, 1);
+          if (nWeaponClass == 0xd) {
+            int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+            SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nBlock, nRoll, "block");
+            if (nRoll < nBlock) {
               return 0x10;
             }
           }
         }
-
-        goto roll_dodge_or_avoid;
-      }
-      if (eAnimMode == eD2PlayerAnimMode_ns::Skill3 || eAnimMode == Walk) {
-        bIsMissile = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
-        if (bIsMissile <= 0) {
-          return 0;
+        if (!bIsMissile) {
+          int nDodge = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
+          if (nDodge > 0) {
+            int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+            SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nDodge, nRoll, "dodges");
+            if (nRoll < nDodge) {
+              return 4;
+            }
+          }
+        } else {
+          int nAvoid = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
+          if (nAvoid > 0) {
+            int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+            SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nAvoid, nRoll, "avoids");
+            if (nRoll < nAvoid) {
+              return 2;
+            }
+          }
         }
-
-        dwSeedLow = pUnit->sSeed.nSeedLow;
-        goto roll_evade;
+      } else {
+        int nEvade = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
+        if (nEvade > 0) {
+          int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
+          SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nEvade, nRoll, "evades");
+          if (nRoll < nEvade) {
+            nResult = 8;
+          }
+        }
+        return nResult;
       }
     }
 
-    nParryBonus = DAMAGE_GetPassiveWeaponBlock(pUnit);
-    if (nParryBonus > 0) {
-      D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass3, -1, 1);
-      if (nWeaponClass3 == 0xd) {
-        nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        nSeedMod = "block";
-        pDVar3 = pUnit;
-        iVar4 = nParryBonus;
-        nWeaponClass2 = nRandRoll;
-        SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pDVar3, iVar4, nRandRoll, nSeedMod);
-        if ((int)nWeaponClass2 < nParryBonus) {
-          return 0x10;
-        }
-      }
-    }
-
-    roll_dodge_or_avoid:
-    if (!bIsMissile) {
-      nDodgeChance = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
-      if (nDodgeChance > 0) {
-        nEvadeRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        nSeedMod = "dodges";
-        SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nDodgeChance, nEvadeRoll, nSeedMod);
-        if ((int)nEvadeRoll < nDodgeChance) {
-          return 4;
-        }
-      }
-    } else {
-      nDodgeChance = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
-      if (nDodgeChance > 0) {
-        nEvadeRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        nSeedMod = "avoids";
-        SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nDodgeChance, nEvadeRoll, nSeedMod);
-        if ((int)nEvadeRoll < nDodgeChance) {
-          return 2;
-        }
-      }
-    }
     return 0;
 }
 
