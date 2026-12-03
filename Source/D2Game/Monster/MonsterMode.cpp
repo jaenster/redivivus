@@ -264,7 +264,7 @@ static eD2PathTypes __stdcall GetPathCount(eD2PathTypes ePathType, uint8_t nDist
 }
 
 // @sourcefile .\MONSTER\MonsterMode.cpp
-static void MONSTER_SetVelocityPercent(D2MonsterPathParamStrc * pPathParam, D2UnitStrc * pUnit) {
+static void MONSTER_SetVelocityPercent(D2UnitStrc * pUnit, D2MonsterPathParamStrc * pPathParam) {
     int nVelocityPct = pPathParam->nVelocity;
     if (!nVelocityPct) {
       return;
@@ -1687,7 +1687,7 @@ int32_t __stdcall MONSTERAI_ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2Mo
     pUnit->eUnitFlags |= UNITFLAG_MONMODEISCHANGING;
     UNIT::SUnit::InitAnimFrame(pUnit);
     if (pAiParams) {
-      MONSTER_SetVelocityPercent(pAiParams, pUnit);
+      MONSTER_SetVelocityPercent(pUnit, pAiParams);
     }
 
     Monsters::MONSTER_DispatchUModModeChange(pGame, pUnit);
