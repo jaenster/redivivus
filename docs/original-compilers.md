@@ -36,6 +36,7 @@ cl /nologo /c /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS <fi
 |`/GS`|stack cookies. The client-side modules (`D2Client`, `D2Win`, `D2gfx`, `D2Sound`, the renderers, `D2Launch`, `D2Multi`, `D2MCPClient`) were built with `/GS-`; [flags.tsv](../asm_matching/msvc8/flags.tsv) has the list|
 |`/MT`|the VC8 CRT linked statically; `Game.exe` imports no `MSVCR80.dll`|
 |`/EHsc`|C++ exceptions|
+|no `/GL`|the Rich header counts 12 objects built `/GL` (link-time code generation) of 524 C++ objects, so no large module was; building Fog, the executable's own Game module or crashy `/GL` matches less or no more ([flags.md](../asm_matching/msvc8/evidence/flags.md) "/GL (LTCG) per module"). The oracle can build a module `/GL` and link it `/LTCG` when evidence shows one was|
 
 The original was linked without identical-code folding (`/OPT:NOICF`); identical small
 functions exist several times over in `Game.exe`.

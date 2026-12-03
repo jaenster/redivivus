@@ -21,6 +21,9 @@ const proc = @import("proc.zig");
 const objcache = @import("objcache.zig");
 const ts_translate = @import("ts_translate.zig");
 const coff = @import("coff.zig");
+const flagtable = @import("flagtable.zig");
+const ltcg = @import("ltcg.zig");
+const ours = @import("ours.zig");
 const gpa = util.gpa;
 
 const DEFAULT_CFLAGS = "/O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1";
@@ -35,7 +38,7 @@ const BATCH = 16;
 const BACKEND = "Generating Code...";
 const QHEADER = "file\tline\tfunction_line\tfunction\terror\n";
 const EXTS = [_][]const u8{ ".h", ".hpp", ".inl", ".cpp", ".c" };
-const OBJ_EXTS = [_][]const u8{ ".obj", ".d", ".log", ".flags", ".key", ".fn.pkl", ".fn.sum" };
+const OBJ_EXTS = [_][]const u8{ ".il.obj", ".obj", ".d", ".log", ".flags", ".key", ".fn.pkl", ".fn.sum" };
 const SKIP_DIRS = [_][]const u8{ ".git", ".github", ".idea", "asm_matching", "build", "cmake", "tools", "metrics" };
 const VENDORED = [_][]const u8{ "3rdparty/libbacktrace", "3rdparty/implibs", "3rdparty/luajit" };
 /// Trees beside the game that are not part of Game.exe and are not translated: D2Server is
@@ -66,8 +69,7 @@ var EXPERIMENT = false;
 pub var USE_PCH = true;
 var REPO_REAL: []const u8 = undefined;
 
-const FlagRow = struct { prefix: []const u8, flags: []const u8 };
-var FLAGS_TABLE: []FlagRow = &.{};
+var FLAGS_TABLE: flagtable.Table = .{ .repo = "" };
 
 var TS: ts_translate.Translator = undefined;
 var qlock: proc.Mutex = .{};
@@ -110,7 +112,7 @@ pub fn configure(root_arg: []const u8) !void {
     QUARANTINE_TSV = try util.join(BUILD, "quarantine.tsv");
     const d = util.getenv("ORACLE_DRIVE") orelse "r";
     DRIVE = try std.fmt.allocPrint(gpa, "{s}:", .{try std.ascii.allocUpperString(gpa, d)});
-    FLAGS_TABLE = try loadFlagsTable(try util.join(ORACLE, "flags.tsv"));
+    FLAGS_TABLE = try flagtable.load(try util.join(ORACLE, "flags.tsv"), REPO);
 }
 
 fn isAbsolute(path: []const u8) bool {
@@ -120,27 +122,22 @@ fn isAbsolute(path: []const u8) bool {
         (path.len >= 2 and path[0] == '\\' and path[1] == '\\'));
 }
 
-fn loadFlagsTable(path: []const u8) ![]FlagRow {
-    var rows: std.ArrayList(FlagRow) = .empty;
-    const data = (try util.readFileOpt(path)) orelse return rows.items;
-    var it = util.Lines{ .data = data };
-    while (it.next()) |line| {
-        if (std.mem.startsWith(u8, line, "#") or util.strip(line).len == 0) continue;
-        const parts = try util.split(line, '\t');
-        try rows.append(gpa, .{ .prefix = parts[0], .flags = if (parts.len > 1) parts[1] else "" });
-    }
-    std.mem.sort(FlagRow, rows.items, {}, struct {
-        fn lt(_: void, a: FlagRow, b: FlagRow) bool {
-            return a.prefix.len > b.prefix.len;
-        }
-    }.lt);
-    return rows.items;
+/// The flags of the original module `tu` belongs to (flags.tsv), or "".
+pub fn extraFlags(tu: []const u8) []const u8 {
+    return FLAGS_TABLE.flagsOf(tu) catch |e| {
+        std.debug.print("flags.tsv: no module for {s}: {s}\n", .{ tu, @errorName(e) });
+        std.process.exit(2);
+    };
 }
 
-/// The flags.tsv row with the longest prefix of `tu`, or "".
-pub fn extraFlags(tu: []const u8) []const u8 {
-    for (FLAGS_TABLE) |r| if (std.mem.startsWith(u8, tu, r.prefix)) return r.flags;
-    return "";
+/// The module `tu` belongs to (flags.tsv's view).
+pub fn moduleOf(tu: []const u8) ![]const u8 {
+    return FLAGS_TABLE.moduleOf(tu);
+}
+
+/// The module of `tu` is built /GL: cl.exe writes IL, link /LTCG the code (ltcg.zig).
+pub fn isGL(tu: []const u8) bool {
+    return flagtable.hasGL(extraFlags(tu));
 }
 
 // ---- paths
@@ -159,6 +156,11 @@ const TU = struct {
     }
     fn path(t: *const TU, ext: []const u8) ![]const u8 {
         return std.mem.concat(gpa, u8, &.{ t.base, ext });
+    }
+    /// What cl.exe writes: the object, or for a /GL module the IL object (ltcg.zig writes
+    /// the object from the /LTCG link).
+    fn objPath(t: *const TU) ![]const u8 {
+        return t.path(if (isGL(t.rel)) ".il.obj" else ".obj");
     }
 };
 
@@ -584,7 +586,7 @@ fn unquarantinedText(t: *TU) ![]const u8 {
 }
 
 fn tuBaseKey(t: *TU, rsp_text: []const u8, pch_id: []const u8) ![]const u8 {
-    return objcache.shaBytes(&.{ CACHE_VERSION, try compilerId(), rsp_text, extraFlags(t.rel), pch_id, try win(t.src), try win(try t.path(".obj")), try compatId(), try unquarantinedText(t) });
+    return objcache.shaBytes(&.{ CACHE_VERSION, try compilerId(), rsp_text, extraFlags(t.rel), pch_id, try win(t.src), try win(try t.objPath()), try compatId(), try unquarantinedText(t) });
 }
 
 /// Put the cached compile `key` in place for TU t. Returns true when it did.
@@ -596,7 +598,7 @@ fn restore(t: *TU, key: []const u8) !bool {
     if (TS.shipped != null and rows.items.len > 0) return false;
     try setQuarantine(t, rows.items);
     util.makeDirs(util.dirname(t.base));
-    try objcache.install(try util.join(d, "obj"), try t.path(".obj"));
+    try objcache.install(try util.join(d, "obj"), try t.objPath());
     try objcache.install(try util.join(d, "log"), try t.path(".log"));
     try writeText(try t.path(".d"), try depText(info));
     try writeText(try t.path(".flags"), extraFlags(t.rel));
@@ -619,7 +621,7 @@ fn store(t: *TU, base: []const u8) !void {
     try info.appendSlice(gpa, ", \"quarantine\": ");
     try objcache.stringList(&info, qrows);
     try info.append(gpa, '}');
-    try objcache.put("obj", key, &.{ .{ .name = "obj", .path = try t.path(".obj") }, .{ .name = "log", .path = try t.path(".log") } }, info.items);
+    try objcache.put("obj", key, &.{ .{ .name = "obj", .path = try t.objPath() }, .{ .name = "log", .path = try t.path(".log") } }, info.items);
     try objcache.record(base, deps, key);
     try writeText(try t.path(".key"), key);
     try clearShippedQuarantine(t.rel);
@@ -664,6 +666,14 @@ fn messageFile(line: []const u8) ?[]const u8 {
     return null;
 }
 
+/// True if `path` is an object of IL (cl /GL): an anonymous object header (sig1 0,
+/// sig2 0xffff).
+pub fn validIL(path: []const u8) bool {
+    const data = (util.readFileOpt(path) catch return false) orelse return false;
+    if (data.len < 32) return false;
+    return std.mem.readInt(u16, data[0..2], .little) == 0 and std.mem.readInt(u16, data[2..4], .little) == 0xffff;
+}
+
 /// True if `path` is a complete i386 COFF object with a compiler stamp.
 pub fn validObject(path: []const u8) bool {
     const data = (util.readFileOpt(path) catch return false) orelse return false;
@@ -675,7 +685,7 @@ const Result = struct { t: *TU, ok: bool, errors: []const []const u8, secs: f64,
 
 fn clearOutputs(t: *TU) !void {
     util.makeDirs(util.dirname(t.base));
-    for ([_][]const u8{ ".obj", ".d", ".key" }) |e| {
+    for ([_][]const u8{ ".obj", ".il.obj", ".d", ".key" }) |e| {
         const p = try t.path(e);
         if (util.exists(p)) proc.remove(p);
     }
@@ -704,7 +714,7 @@ fn finish(t: *TU, out: []const u8, returncode: i32, secs: f64) !Result {
     try util.writeFile(try t.path(".log"), try proc.latin1ToUtf8(try joinLines(log.items)));
     var errors: std.ArrayList([]const u8) = .empty;
     for (log.items) |l| if (isError(l)) try errors.append(gpa, l);
-    var ok = errors.items.len == 0 and validObject(try t.path(".obj"));
+    var ok = errors.items.len == 0 and (if (isGL(t.rel)) validIL(try t.objPath()) else validObject(try t.objPath()));
     if (returncode != 0 and returncode != 137 and returncode != -9 and ok) {
         ok = false;
         errors.clearRetainingCapacity();
@@ -742,7 +752,7 @@ pub fn concatOutput(o: proc.Output) ![]const u8 {
 
 fn compileOnce(t: *TU, rsp: []const u8) !Result {
     try clearOutputs(t);
-    const cmd = try clCommand(rsp, t.rel, try win(try t.path(".obj")), &.{t.src});
+    const cmd = try clCommand(rsp, t.rel, try win(try t.objPath()), &.{t.src});
     const t0 = proc.now();
     var attempt: u32 = 1;
     while (true) : (attempt += 1) {
@@ -870,7 +880,8 @@ fn batches(todo: []const Item, size: usize) ![][]Item {
     const Group = struct { dir: []const u8, flags: []const u8, items: std.ArrayList(Item) };
     var groups: std.ArrayList(Group) = .empty;
     for (todo) |it| {
-        const d = util.dirname(it.t.base);
+        // A /GL TU alone: a batch names objects after their sources, not .il.obj.
+        const d = if (isGL(it.t.rel)) it.t.base else util.dirname(it.t.base);
         const f = extraFlags(it.t.rel);
         var found: ?*Group = null;
         for (groups.items) |*g| if (std.mem.eql(u8, g.dir, d) and std.mem.eql(u8, g.flags, f)) {
@@ -979,6 +990,39 @@ fn writeRsp() ![]const u8 {
 }
 
 var wine_up = false;
+
+fn winAny(p: []const u8) anyerror![]const u8 {
+    return win(p);
+}
+
+/// The modules built /GL: their IL objects linked /LTCG together, as the executable's one
+/// link generated their code, and cut back into ordinary objects (ltcg.zig), against the
+/// build's other objects as the outside world.
+fn ltcgModules(all: []const *TU) !void {
+    var units: std.ArrayList(ltcg.Unit) = .empty;
+    var mods: std.StringArrayHashMapUnmanaged(void) = .empty;
+    var gl_objs: std.StringHashMapUnmanaged(void) = .empty;
+    for (all) |t| {
+        if (!std.mem.eql(u8, t.objdir, OBJ) or !isGL(t.rel)) continue;
+        const il = try t.objPath();
+        if (!util.exists(il)) continue;
+        try mods.put(gpa, try moduleOf(t.rel), {});
+        try units.append(gpa, .{ .rel = t.rel, .il = il, .out = try t.path(".obj") });
+        try gl_objs.put(gpa, try t.path(".obj"), {});
+    }
+    if (units.items.len == 0) return;
+    var others: std.ArrayList([]const u8) = .empty;
+    for (try ours.completedObjects(OBJ)) |rel| {
+        const p = try util.join(OBJ, rel);
+        if (!gl_objs.contains(p)) try others.append(gpa, p);
+    }
+    const argv: []const []const u8 = if (builtin.os.tag == .windows)
+        &.{try util.join(util.dirname(try nativeCl()), "link.exe")}
+    else
+        &.{ try util.join(HERE, "vc8.sh"), "link" };
+    try startWine();
+    try ltcg.materialize(try std.mem.join(gpa, " ", mods.keys()), units.items, others.items, try util.join(BUILD, "ltcg"), .{ .argv = argv, .win = &winAny });
+}
 
 /// Start the wine session before the parallel phase, with no pipes attached: the first wine
 /// process spawns wine's services, which inherit its stdout and stderr, and a compile captured
@@ -1371,6 +1415,7 @@ pub fn main(args: []const []const u8) !void {
         try keeps.append(gpa, .{ .objdir = eo, .globals = true, .game = false, .support = sup.items });
     }
     const pruned = try prune(&expected, keeps.items);
+    const all_tus = tus.items;
     if (patterns.items.len > 0) {
         var kept: std.ArrayList(*TU) = .empty;
         for (tus.items) |t| {
@@ -1393,7 +1438,7 @@ pub fn main(args: []const []const u8) !void {
         const key = try objcache.lookup(base, {}, hashDep);
         if (key) |k| {
             const sk = try readKey(try t.path(".key"));
-            if (sk != null and std.mem.eql(u8, sk.?, k) and util.exists(try t.path(".obj")) and util.exists(try t.path(".d"))) {
+            if (sk != null and std.mem.eql(u8, sk.?, k) and util.exists(try t.objPath()) and util.exists(try t.path(".d"))) {
                 try clearShippedQuarantine(t.rel);
                 current += 1;
                 try ready.append(gpa, t);
@@ -1425,8 +1470,9 @@ pub fn main(args: []const []const u8) !void {
     for (0..@max(@as(usize, 1), @min(jobs, work.len))) |_| try threads.append(gpa, try std.Thread.spawn(.{}, worker, .{&pool}));
     for (threads.items) |th| th.join();
     if (pool.err) |e| return e;
+    try ltcgModules(all_tus);
 
-    for (tus.items) |t| if (!status.contains(t.rel) and util.exists(try t.path(".obj"))) try status.put(gpa, t.rel, try gpa.dupe([]const u8, &.{ t.rel, "ok", "0", "" }));
+    for (tus.items) |t| if (!status.contains(t.rel) and util.exists(try t.objPath())) try status.put(gpa, t.rel, try gpa.dupe([]const u8, &.{ t.rel, "ok", "0", "" }));
     for (statusdirs.items) |d| {
         var group: std.ArrayList(*TU) = .empty;
         for (tus.items) |t| if (std.mem.eql(u8, t.statusdir, d)) try group.append(gpa, t);
