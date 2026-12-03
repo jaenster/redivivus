@@ -6073,32 +6073,6 @@ void * __fastcall MoveArgumentToEAX_Unref_0045ba90(void * pParam) {
     return pParam;
 }
 
-uint32_t __stdcall DRAW_IsCharScreenOkPressed() {
-    return (uint32_t)(Engine::gbCharScreenOkPressed != 0);
-}
-
-BOOL __stdcall UI_ShowPopupDialog() {
-    BOOL bResult = TRUE;
-    Engine::gbCharScreenCancelPressed = 0;
-    Engine::gbCharScreenOkButtonConfirmed = 0;
-    D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
-    GAME::Game::GAMEDATA_SetDrawFunction(2);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
-    _Message::MessageGameLoop((::fpGameLoopFunction)LOADER_PopupGameLoopCallback);
-    if (Engine::gbCharScreenCancelPressed) {
-      bResult = FALSE;
-    }
-
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
-    GAME::Game::GAMEDATA_SetDrawFunction(0);
-    Engine::LOADER_FreePopupImages();
-    return bResult;
-}
-
 void __stdcall nullSub_CharonGameDraw_Unref_00463d70() {
 
 }

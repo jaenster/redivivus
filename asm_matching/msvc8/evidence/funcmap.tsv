@@ -2692,7 +2692,7 @@ start	end	name	tu	symbol	method	detail
 0045fc60	0045fd14	D2Client::Engine::LOADER_CheckForInsertedDiscs	Source/D2Client/Engine	?LOADER_CheckForInsertedDiscs@Engine@D2Client@@YGXXZ	sourcemap	sourcemap Engine.cpp.map
 0045fd20	0045fd7a	D2Client::Engine::DrawOkCancel	Source/D2Client/Engine	?DrawOkCancel@Engine@D2Client@@YGXH@Z	sourcemap	sourcemap Engine.cpp.map
 0045fd80	0045fdc4	D2Client::Engine::LOADER_DrawInsertDiscMessage	Source/D2Client/Engine	?LOADER_DrawInsertDiscMessage@Engine@D2Client@@YGXXZ	sourcemap	sourcemap Engine.cpp.map
-0045fdd0	0045fddc	D2Client::UI::ui::DRAW_IsCharScreenOkPressed	Source/D2Client/UI/ui	?DRAW_IsCharScreenOkPressed@ui@UI@D2Client@@YGIXZ	sourcemap	sourcemap ui.cpp.map
+0045fdd0	0045fddc	D2Client::Engine::DRAW_IsCharScreenOkPressed	Source/D2Client/Engine	?DRAW_IsCharScreenOkPressed@Engine@D2Client@@YGIXZ	sourcemap	sourcemap Engine.cpp.map
 0045fde0	0045fe2a	D2Client::Engine::LOADER_DrawInsertDiscScreen	Source/D2Client/Engine	?LOADER_DrawInsertDiscScreen@Engine@D2Client@@YIXH@Z	sourcemap	sourcemap Engine.cpp.map
 0045fe30	0045fecd	D2Client::Engine::INPUT_CharScreenOkDown	Source/D2Client/Engine	?INPUT_CharScreenOkDown@Engine@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Engine.cpp.map
 0045fed0	0045ff6e	D2Client::Engine::INPUT_CharScreenOkUp	Source/D2Client/Engine	?INPUT_CharScreenOkUp@Engine@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Engine.cpp.map
@@ -2711,9 +2711,9 @@ start	end	name	tu	symbol	method	detail
 00460480	00460487	D2Client::Engine::LOADER_SetConnectionLostFlag	Source/D2Client/Engine	?LOADER_SetConnectionLostFlag@Engine@D2Client@@YIXH@Z	sourcemap	sourcemap Engine.cpp.map
 00460490	004604f1	D2Client::Engine::fpGameLoopFunction	Source/D2Client/Engine	?fpGameLoopFunction@Engine@D2Client@@YGII@Z	sourcemap	sourcemap Engine.cpp.map
 00460500	00460597	D2Client::Engine::fpRequiredUserAction	Source/D2Client/Engine	?fpRequiredUserAction@Engine@D2Client@@YAHXZ	sourcemap	sourcemap Engine.cpp.map
-004605a0	00460637	D2Client::LOADER_RunInsertDiscPopup	Source/D2Client/D2ClientRoot	?LOADER_RunInsertDiscPopup@D2Client@@YGHXZ	sourcemap	sourcemap D2ClientRoot.cpp.map
-00460640	00460673	D2Client::LOADER_PopupGameLoopCallback	Source/D2Client/D2ClientRoot	?LOADER_PopupGameLoopCallback@D2Client@@YGII@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
-00460680	0046072e	D2Client::UI::ui::UI_ShowPopupDialog	Source/D2Client/UI/ui	?UI_ShowPopupDialog@ui@UI@D2Client@@YGHXZ	sourcemap	sourcemap ui.cpp.map
+004605a0	00460637	D2Client::Engine::LOADER_RunInsertDiscPopup	Source/D2Client/Engine	?LOADER_RunInsertDiscPopup@Engine@D2Client@@YGHXZ	sourcemap	sourcemap Engine.cpp.map
+00460640	00460673	D2Client::Engine::LOADER_PopupGameLoopCallback	Source/D2Client/Engine	?LOADER_PopupGameLoopCallback@Engine@D2Client@@YGII@Z	sourcemap	sourcemap Engine.cpp.map
+00460680	0046072e	D2Client::Engine::UI_ShowPopupDialog	Source/D2Client/Engine	?UI_ShowPopupDialog@Engine@D2Client@@YGHXZ	sourcemap	sourcemap Engine.cpp.map
 00460730	0046075d	D2Client::Engine::CLIENT_SetUnitFlag	Source/D2Client/Engine	?CLIENT_SetUnitFlag@Engine@D2Client@@YIXPAUD2UnitStrc@@GH@Z	sourcemap	sourcemap Engine.cpp.map
 00460760	00460777	D2Client::Engine::Unreferenced_00460760	Source/D2Client/Engine	?Unreferenced_00460760@Engine@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Engine.cpp.map
 00460780	004607c4	D2Common::Skills::StoreLastSkillHit	Source/D2Client/Unit/Player	?StoreLastSkillHit@Skills@D2Common@@YIXIPAUD2UnitStrc@@II@Z	sourcemap	sourcemap Skills.cpp.map (the copy the link keeps, Source/D2Client/Unit/Player)
