@@ -1408,7 +1408,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_AddOverlayToUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, eOverlay: number, nOverlayType: number, nColorScale: number, nValue0: number, nValue1: number, nValue2: number, nRandomMod: number) => void>;
     readonly "GFX_AsyncLoadMonsterSprites": EngineFunction<(this: void, nAsyncBlockId: number, nModeIndex: number, pUnit: U<T> | undefined) => void>;
     readonly "GFX_AsyncLoadPlayerSprites": EngineFunction<(this: void, nAsyncBlockId: number, nModeIndex: number, pUnit: U<T> | undefined) => void>;
-    readonly "GFX_AsyncLoadUnitSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined, nAnimMode: number) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
+    readonly "GFX_AsyncLoadUnitSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined, nAnimMode: number) => number>;
     readonly "GFX_BuildMonsterCofPath": EngineFunction<(this: void, nModeId: number, szOutputPath: P<T, "LPSTR"> | undefined, pnComponentCode: P<T, "int"> | undefined, nMonsterClassId: number) => void>;
     readonly "GFX_CanUnitShowOverlays": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_ClearAllModeFlags": EngineFunction<(this: void, pUnit: U<T> | undefined, nMaxMode: number) => void>;
