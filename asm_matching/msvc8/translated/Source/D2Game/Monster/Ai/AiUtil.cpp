@@ -1210,58 +1210,32 @@ void __fastcall MONSTERAI_SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * p
 
 // Searches the room nearest to (nTargetX, nTargetY) for the first monster whose MonStats BaseId equals nBaseIdFilter and whose dynamic path position matches exactly. Returns the matching D2UnitStrc* or halts with an internal error if pRoom is null or no suitable room is found.
 D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter) {
-    int nPos;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pUnitIter;
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a2);
       exit(-1);
-    } else {
-      D2RoomStrc* pBestRoom;
-      pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
-      if (pBestRoom) {
-        pUnitIter = pBestRoom->pUnitList;
-        do {
-          if (!pUnitIter) {
-            return nullptr;
-          }
-          if (pUnitIter->eUnitType == UNIT_MONSTER) {
-            nPos = pUnitIter->nClassId;
-            D2MonStatsTxt* pMonStatsTxt = nPos >= 0 && nPos < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nPos : nullptr;
-            if (pMonStatsTxt) {
-              nPos = (int)pMonStatsTxt->BaseId;
-            }
-            if (nPos == nBaseIdFilter) {
-              if (false || false) {
-                nPos = pUnitIter->pPath.pStaticPath->nPosX;
-              } else if (pUnitIter->pPath.pDynamicPath) {
-                nPos = D2Common::PATH::DynamicPath::GetXPos(pUnitIter->pPath.pDynamicPath);
-              } else {
-                nPos = 0;
-              }
-              if (nPos == nTargetX) {
-                eUnitType = pUnitIter->eUnitType;
-                if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                  nPos = pUnitIter->pPath.pStaticPath->nPosY;
-                } else if (pUnitIter->pPath.pDynamicPath) {
-                  nPos = D2Common::PATH::DynamicPath::GetYPos(pUnitIter->pPath.pDynamicPath);
-                } else {
-                  nPos = 0;
-                }
-                if (nPos == nTargetY) {
-                  return pUnitIter;
-                }
-              }
-            }
-          }
+    }
 
-          pUnitIter = pUnitIter->pRoomNext;
-        } while (true);
-      }
-
+    D2RoomStrc* pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
+    if (!pBestRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a4);
       exit(-1);
     }
+
+    for (D2UnitStrc* pUnitIter = pBestRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
+      if (D2Common::Units::GetTypeInline(pUnitIter) != UNIT_MONSTER) {
+        continue;
+      }
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnitIter->nClassId);
+      const int nBaseId = pMonStatsTxt ? pMonStatsTxt->BaseId : pUnitIter->nClassId;
+      if (nBaseId != nBaseIdFilter) {
+        continue;
+      }
+      if (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnitIter) == nTargetX && D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnitIter) == nTargetY) {
+        return pUnitIter;
+      }
+    }
+
+    return nullptr;
 }
 
 // Returns TRUE if eState can be applied to pUnit as a debuff. Guards: pUnit is a living monster, eState &lt; 0x14, unit is not already STATE_uninterruptable, CanSwitchAI is true, unit is attackable or alive, monster type != 10 (cold-immune-like flag), and AI_CanApplyColdState approves (unless eState is STATE_weaken). Used to gate AI debuff skill usage.

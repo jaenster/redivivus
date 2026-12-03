@@ -479,6 +479,26 @@ BOOL __fastcall Q11_CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, D2UnitStrc
     return 0;
 }
 
+}}}} // namespace D2Game::Quests::QUESTS::A2Q3
+
+namespace D2Game {
+
+// 1.14d mac: 002257b6
+uint8_t __fastcall Q11_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+    D2QuestDataA2Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q3;
+    if (pQuestData->nStateFlag == 4) {
+      pQuestData->nQuestPacketFlags = '\0';
+      Quests::QUESTS::QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Quests::QUESTS::A2Q3::Q11_NotifyTaintedSunComplete, 1);
+    }
+
+    pDVar1->field_0x06 = 0;
+    return '\x01';
+}
+
+} // namespace D2Game
+
+namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q3 {
+
 // A2Q3 - per-unit iterator cb (Q11_PlayCompletionSound): if this player's record is JustCompleted, fire the
 // quest-complete sound/event (SetupUpdateEvent_AttachEventSound id 0x34). Read-only on the quest record.
 // 1.14d mac: 002256ce
