@@ -34,6 +34,9 @@ struct BigBuffer {
     /* 0x08 */ uint32_t * pData; // m_data - element array
     /* 0x0C */ uint32_t nGrowStep; // m_chunk - chunk granularity, capped at 256/sizeof(element); written by TSGrowableArray_*_CalcChunkSize
     /* 0x10 */ uint32_t nStartWord; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
+
+    BigBuffer();
+    ~BigBuffer();
 };
 
 #endif // D2_DEFINED_BigBuffer
@@ -247,11 +250,6 @@ void __fastcall TSFixedArray_Ui_ReallocData(struct BigBuffer * pArray, int, uint
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 void __fastcall TSFixedArray_UcAlt_ReallocData(struct TSGrowableArray_Uc * pArray, int, uint32_t nCapacity);
 void __fastcall TSFixedArray_Ui_Destructor_Unref_004217f0(struct TSGrowableArray_Ui * pArray);
-// @was SBIG_ArrayDwordFreeBuffer (pass 6, 2026.08.28)
-// @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
-// @oracle-method PLAUSIBLE. Frees the m_data pointer at +8 and nothing else. Its only xrefs are MSVC exception-unwind funclets, which is where a destructor is referenced from.
-// @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-void __fastcall TSFixedArray_Ui_Destructor(void * pArray);
 void __fastcall Unreferenced_00421830(void * pArray);
 void __fastcall Unreferenced_00421840(struct TSGrowableArray_Ui * pArray);
 uint32_t * __fastcall Unreferenced_00421860(uint32_t * pData);
@@ -307,12 +305,6 @@ void * __fastcall TSGrowableArray_Ui_Assign(uint32_t * pDest, int, struct TSGrow
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
 // @oracle-name ToBinaryAppend(TSGrowableArray<unsigned char>&, const BigBuffer&). PPC mangled symbol ".ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer" @1009ab90. Established in pass 4 as BigBuffer_ToBinary's sole callee and one of BigBuffer_ToStream's; the filing is what was left undone. Free function, not a member - hence the BigBuffer_ disambiguator prefix used throughout this module.
 void __stdcall BigBuffer_ToBinaryAppend(struct TSGrowableArray_Uc * pByteBuffer, struct BigBuffer * pBignum);
-// Destroys a whole BigData (0x168 bytes): frees sOutBuffer.pData (the <Uc> output array at +0x158, data pointer +0x160), vector-destructs the 16 BigBuffers of sStack (+0x14, 0x14 bytes each, nUsed at +0x154) with TSFixedArray_Ui_Destructor, then frees sPrimary.pData (the <Ui> array at +0, data pointer +8). +0x14 + 0x144 = +0x158 puts the output buffer in the same object, so the argument is the BigData handle SBigDel and SBIG_Destructor pass, not a BigStack.
-// BigBuffer = {+0 nCapacity, +4 nCount, +8 pData, +0xc nGrowStep, +0x10 nStartWord}; Count() = nCount - nStartWord (PPC oracle .Count__9BigBuffer).
-// Provenance: asm 00421d80; the PPC Storm has no destructor symbol to confirm the name.
-void __fastcall BigData_Destructor(struct BigData * pBigData);
-// Builds the big-number object's stack of 16 TSFixedArray<unsigned int> buffers through the compiler's array iterator.
-struct BigData * __fastcall SBIG_Constructor(struct BigData * pBigData);
 void __fastcall SBIG_EnsureCapacity(struct BigBuffer * pDwordArray, int, uint32_t nIndex, int32_t bZeroFill);
 // @was SBIG_SetLength (pass 6, 2026.08.28)
 // @oracle-method CONFIRMED. Line for line the same body as TSGrowableArray_Uc_SetCount 00421980 - which is itself confirmed against the oracle's .SetCount__38TSGrowableArray<5RECTF,12TSCD<5RECTF>>FUi @1003cdb0 - differing only in calling the dword instantiation's helpers (TSGrowableArray_Ui_CalcChunkSize 004210a0, TSFixedArray_Ui_ReallocData 004216e0) where 00421980 calls the byte ones. Same guard 'if (m_count < n && m_alloc < n)', same zero-chunk lazy CalcChunkSize, same round-up-to-chunk, same trailing 'm_count = n'.
@@ -474,9 +466,6 @@ struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_00601e00(struc
 struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_00603f40(struct BigBuffer * pBitSet);
 struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_0060e200(struct BigBuffer * pBitSet);
 struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_0060e220(struct BigBuffer * pBitSet);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9f58(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9f88(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9fc1(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ff0(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 #endif // D2_MODULE_Storm
 // 41 internal functions (defined in .cpp)
