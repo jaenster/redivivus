@@ -46,14 +46,14 @@ namespace D2Game::GAME::Task {
 
 // Returns the node before pHead (the list's last node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
-static D2_INLINE D2LinkNodeStrc * LINKLIST_GetLast(D2LinkNodeStrc * pHead) {
+D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetLast(D2LinkNodeStrc * pHead) {
     D2LinkNodeStrc* pLast = pHead->pPrev;
     return pLast != pHead ? pLast : nullptr;
 }
 
 // Returns the node after pHead (the list's first node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 00564200.
-static D2_INLINE D2LinkNodeStrc * LINKLIST_GetFirst(D2LinkNodeStrc * pHead) {
+D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetFirst(D2LinkNodeStrc * pHead) {
     if (pHead->pPrev == pHead) {
       return nullptr;
     }
