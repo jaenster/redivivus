@@ -1367,16 +1367,12 @@ static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgC
       case 3:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x;
         pOutCoords->WorldPosition.y = pLevelCoords->WorldPosition.y;
-        switch (nVariant) {
-          case 1:
-            pOutCoords->WorldPosition.y -= 16;
-            break;
-          case 2:
-            pOutCoords->WorldPosition.y += 8;
-            break;
-          case 3:
-            pOutCoords->WorldPosition.y -= 8;
-            break;
+        if (nVariant == 1) {
+          pOutCoords->WorldPosition.y -= 16;
+        } else if (nVariant == 2) {
+          pOutCoords->WorldPosition.y += 8;
+        } else if (nVariant == 3) {
+          pOutCoords->WorldPosition.y -= 8;
         }
         break;
     }
