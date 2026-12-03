@@ -952,7 +952,7 @@ uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUn
             exit(-1);
           }
 
-          D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
+          D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
           if (!pQuestRecord) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
             exit(-1);
@@ -1607,83 +1607,51 @@ void __fastcall QUESTGUID_RemovePlayerFromQuest(D2QuestDataStrc * pQuestData, D2
 // Searches outward from a candidate POINT in expanding rings (up to nSearchIterations passes, stride 2) for a map tile that passes a collision-vector check (eCollisionFlags) within nScanRadius. Steps across nearby rooms via DRLGROOM_FindBetterNearbyRoom when the search position leaves the current room. On success writes the adjusted tile coordinates back into pPoint and the containing room into *pRoomsNear; on failure sets *pRoomsNear to NULL.
 // 1.14d mac: 00215b48
 void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, D2RoomStrc * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations) {
-    eCollisionFlags wCollisionResult;
-    D2RoomStrc* pCandidateRoom;
-    int nYStep;
-    uint32_t nRoomYStart;
-    uint32_t nX;
-    uint32_t nY;
+    POINT sCenter;
+    sCenter.x = pPoint->x - (nScanRadius >> 1);
+    sCenter.y = pPoint->y - (nScanRadius >> 1);
+
+    POINT sPos;
+    sPos.x = sCenter.x;
+
     D2DrlgRoomCoordsStrc sRoomCoords;
-    int nYInner;
-    int nXStep;
-    int nNegRadius;
-    D2RoomStrc* pRowRoom;
-    uint32_t nHalfRadius = nScanRadius >> 1;
-    uint32_t nCurX = pPoint->x - nHalfRadius;
-    int nScanOriginY = pPoint->y - nHalfRadius;
-    uint32_t nScanOriginX = nCurX;
-    POINT* pOutPoint = pPoint;
-    D2RoomStrc* pOrigRoom = pRoom;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    int nRadius = 1;
-    if (1 < nSearchIterations) {
-      uint32_t nVectorX;
-      nNegRadius = -1;
-      nRoomYStart = sRoomCoords.dwYStart;
-      do {
-        nYStep = nNegRadius;
-        nYInner = nRadius;
-        if (nRadius > nNegRadius) {
-          do {
-            nY = nYInner + nScanOriginY;
-            pRowRoom = pRoom;
-            if ((int)nY < (int)nRoomYStart || (int)nY >= (int)(sRoomCoords.dwYSize + nRoomYStart)) {
-              pRowRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCurX, nY);
-              nYStep = nNegRadius;
-              nRoomYStart = sRoomCoords.dwYStart;
-            }
-            if (pRowRoom) {
-              nXStep = nYStep;
-              if (nYStep < nRadius) {
-                nX = nYStep + nScanOriginX;
-                do {
-                  pCandidateRoom = pRowRoom;
-                  D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRowRoom, &sRoomCoords);
-                  nCurX = nX;
-                  if ((int)nX < sRoomCoords.dwXStart || (int)nY >= sRoomCoords.dwXSize + sRoomCoords.dwXStart) {
-                    pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRowRoom, nX, nY);
-                  }
-                  if (pCandidateRoom) {
-                    nVectorX = nScanRadius * 2 + 1;
-                    wCollisionResult = D2Common::Collision::CheckCollision_Vector(pCandidateRoom, nX, nY, nVectorX, nVectorX, neCollisionFlags);
-                    if (wCollisionResult == COLBIT_NONE && nX >= (uint32_t)sRoomCoords.dwXStart && nX < (uint32_t)(sRoomCoords.dwXSize + sRoomCoords.dwXStart) && nY >= (uint32_t)sRoomCoords.dwYStart && nY < (uint32_t)(sRoomCoords.dwYSize + sRoomCoords.dwYStart)) {
-                      pOutPoint->x = nX + nHalfRadius;
-                      pOutPoint->y = nY + nHalfRadius;
-                      pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pOrigRoom, nX + nHalfRadius, nY + nHalfRadius);
-                      *pRoomsNear = pCandidateRoom;
-                      return;
-                    }
-                  }
 
-                  nXStep += 2;
-                  nX += 2;
-                  nYStep = nNegRadius;
-                  nRoomYStart = sRoomCoords.dwYStart;
-                  pRoom = pOrigRoom;
-                } while (nXStep < nRadius);
-              }
-            }
+    for (int nRadius = 1; nRadius < nSearchIterations; ++nRadius) {
+      int nNegRadius = -nRadius;
+      for (int nYStep = nRadius; nYStep > nNegRadius; nYStep -= 2) {
+        sPos.y = nYStep + sCenter.y;
 
-            nYInner += -2;
-          } while (nYInner > nYStep);
+        D2RoomStrc* pRowRoom = pRoom;
+        if (sPos.y < sRoomCoords.dwYStart || sPos.y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
+          pRowRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, sPos.x, sPos.y);
         }
 
-        nRadius++;
-        nNegRadius = nYStep - 1;
-      } while (nRadius < nSearchIterations);
+        if (pRowRoom) {
+          for (int nXStep = nNegRadius; nXStep < nRadius; nXStep += 2) {
+            D2RoomStrc* pCandidateRoom = pRowRoom;
+            D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pCandidateRoom, &sRoomCoords);
+
+            sPos.x = nXStep + sCenter.x;
+
+            if (sPos.x < sRoomCoords.dwXStart || sPos.y >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
+              pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRowRoom, sPos.x, sPos.y);
+            }
+
+            if (pCandidateRoom && !D2Common::Collision::CheckCollision_Vector(pCandidateRoom, sPos.x, sPos.y, 2 * nScanRadius + 1, 2 * nScanRadius + 1, neCollisionFlags)
+                && (uint32_t)sPos.x >= (uint32_t)sRoomCoords.dwXStart && (uint32_t)sPos.x < (uint32_t)(sRoomCoords.dwXStart + sRoomCoords.dwXSize)
+                && (uint32_t)sPos.y >= (uint32_t)sRoomCoords.dwYStart && (uint32_t)sPos.y < (uint32_t)(sRoomCoords.dwYStart + sRoomCoords.dwYSize)) {
+              pPoint->x = (nScanRadius >> 1) + sPos.x;
+              pPoint->y = (nScanRadius >> 1) + sPos.y;
+              *pRoomsNear = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+              return;
+            }
+          }
+        }
+      }
     }
 
-    *pRoomsNear = 0;
+    *pRoomsNear = nullptr;
 }
 
 void __fastcall Unreferenced_005454e0(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -3022,98 +2990,95 @@ BOOL __fastcall QUEST_ShouldBlockJerhyn(::SGAMEDATA * pGame) {
 // A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (SUNIT_RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
 // 1.14d mac: 00226f57
 void __fastcall QUEST_JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
-    uint8_t uVar1;
-    D2UnitStrc* pDurielPortalUnit;
-    D2RoomStrc* pRoom;
-    D2RoomStrc* pJerhynMonster;
-    BOOL BVar2;
-    POINT nDurielPosX;
-    D2UnitStrc* pJerhynUnit = pUnit;
-    D2QuestDataStrc* pArcaneSanctuaryQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
-    if (!pArcaneSanctuaryQuest || pArcaneSanctuaryQuest->bIsNotIntroduction == '\0') {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (!pQuestData || !pQuestData->bIsNotIntroduction) {
       *pbRunDefaultAi = 1;
       *pbDelayNextMove = 0;
       return;
     }
 
-    D2QuestDataA2Q4Strc* pA2Q4Data = pArcaneSanctuaryQuest->pQuestSpecificData.pA2Q4;
-    if (pA2Q4Data->bShouldSpawnJerhyn == '\0') {
+    D2QuestDataA2Q4Strc* pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q4;
+    if (!pA2Q4Data->bShouldSpawnJerhyn) {
       *pbRunDefaultAi = 1;
       *pbDelayNextMove = 0;
       return;
     }
 
-    int nRelocResult = QUEST_GetQuestRecordState(pGame, QUEST_TheArcaneSanctuary, 0xd);
-    if (nRelocResult || (nRelocResult = QUEST_GetQuestRecordState(pGame, QUEST_TheSevenTombs, 0xd) , nRelocResult != 0) || (uVar1 = A2Q7::Q14_IsSevenTombsNotStarted(pGame) , uVar1 != '\0')) {
+    if (QUEST_GetQuestRecordState(pGame, QUEST_TheArcaneSanctuary, 0xd) || QUEST_GetQuestRecordState(pGame, QUEST_TheSevenTombs, 0xd) || A2Q7::Q14_IsSevenTombsNotStarted(pGame)) {
       *pbRunDefaultAi = 1;
       *pbDelayNextMove = 0;
       return;
     }
-    if (!pA2Q4Data->bJerhynRelocated) {
-      uint32_t bSevenTombsCheck;
-      uVar1 = A2Q7::Q14_IsSevenTombsAtState1(pGame);
-      pDurielPortalUnit = pJerhynUnit;
-      if (uVar1 != '\0') {
-        pA2Q4Data->bJerhynWalkPending = 1;
-      }
-      if (pA2Q4Data->bJerhynWalkPending == 1) {
-        if (!pA2Q4Data->bJerhynWalkIssued || pA2Q4Data->bJerhynInitial != '\0') {
-          pA2Q4Data->bPlayerNearHaremBlocker = 0;
-          pA2Q4Data->nPlayerNearHaremBlockerGUID = 0;
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pArcaneSanctuaryQuest->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q4::Q12_CheckDistanceToHaremBlocker);
-          if (pA2Q4Data->bPlayerNearHaremBlocker) {
-            Monster::AI::WalkToCoords(pGame, pJerhynUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
-            pA2Q4Data->bJerhynWalkIssued = 1;
-            pA2Q4Data->bJerhynWalkPending = 0;
-            *pbRunDefaultAi = 0;
-            *pbDelayNextMove = 0;
-            return;
-          }
 
+    if (pA2Q4Data->bJerhynRelocated) {
+      *pbRunDefaultAi = 1;
+      *pbDelayNextMove = 0;
+      return;
+    }
+
+    if (A2Q7::Q14_IsSevenTombsAtState1(pGame)) {
+      pA2Q4Data->bJerhynWalkPending = 1;
+    }
+
+    if (pA2Q4Data->bJerhynWalkPending == 1) {
+      if (!pA2Q4Data->bJerhynWalkIssued || pA2Q4Data->bJerhynInitial) {
+        pA2Q4Data->bPlayerNearHaremBlocker = 0;
+        pA2Q4Data->nPlayerNearHaremBlockerGUID = 0;
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q4::Q12_CheckDistanceToHaremBlocker);
+        if (pA2Q4Data->bPlayerNearHaremBlocker) {
+          Monster::AI::WalkToCoords(pGame, pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
+          pA2Q4Data->bJerhynWalkIssued = 1;
+          pA2Q4Data->bJerhynWalkPending = 0;
           *pbRunDefaultAi = 0;
-          *pbDelayNextMove = 1;
+          *pbDelayNextMove = 0;
           return;
         }
 
         *pbRunDefaultAi = 0;
         *pbDelayNextMove = 1;
-        if (pA2Q4Data->bPortalJerhynSpawned != '\x01') {
-          return;
-        }
+        return;
+      }
 
-        bSevenTombsCheck = Monster::AI::MONSTERAI_GetDistanceToCoords(pJerhynUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
-        if (bSevenTombsCheck <= 2) {
-          pDurielPortalUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q4Data->nJerhynObjectGUID);
-          if (pDurielPortalUnit) {
-            D2Common::Units::GetCoords(pDurielPortalUnit, &nDurielPosX);
-            nDurielPosX.x += 4;
-            pRoom = D2Common::Units::UNITS_GetRoom(pDurielPortalUnit);
-            pJerhynMonster = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &nDurielPosX, 1, 0x3c01, 0);
-            if (pJerhynMonster || (pJerhynMonster = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &nDurielPosX, 2, 0x3c01, 0) , pJerhynMonster != 0) || (pJerhynMonster = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &nDurielPosX, 3, 0x3c01, 0) , pJerhynMonster != 0)) {
-              BVar2 = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pJerhynUnit, pRoom, nDurielPosX.x, nDurielPosX.y, 0, 0);
-              if (BVar2) {
-                pA2Q4Data->bJerhynInitial = '\x01';
-                pA2Q4Data->bJerhynRelocated = 1;
-                return;
-              }
+      *pbRunDefaultAi = 0;
+      *pbDelayNextMove = 1;
+      if (pA2Q4Data->bPortalJerhynSpawned != 1) {
+        return;
+      }
 
-              *pbRunDefaultAi = 0;
-              *pbDelayNextMove = 1;
-              return;
-            }
-          }
-
+      if (Monster::AI::MONSTERAI_GetDistanceToCoords(pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY) <= 2) {
+        D2UnitStrc* pHaremBlocker = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q4Data->nJerhynObjectGUID);
+        if (!pHaremBlocker) {
           *pbRunDefaultAi = 0;
           *pbDelayNextMove = 1;
           return;
         }
 
-        pA2Q4Data->bSummonerCoordsFallback = true;
-        pA2Q4Data->bSummonerKilled = false;
-        Monster::AI::WalkToCoords(pGame, pDurielPortalUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
-        *pbDelayNextMove = 0;
+        POINT tCoords;
+        D2Common::Units::GetCoords(pHaremBlocker, &tCoords);
+        tCoords.x += 4;
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pHaremBlocker);
+        if (!D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &tCoords, 1, 0x3c01, 0) && !D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &tCoords, 2, 0x3c01, 0) && !D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &tCoords, 3, 0x3c01, 0)) {
+          *pbRunDefaultAi = 0;
+          *pbDelayNextMove = 1;
+          return;
+        }
+
+        if (!UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pRoom, tCoords.x, tCoords.y, 0, 0)) {
+          *pbRunDefaultAi = 0;
+          *pbDelayNextMove = 1;
+          return;
+        }
+
+        pA2Q4Data->bJerhynInitial = 1;
+        pA2Q4Data->bJerhynRelocated = 1;
         return;
       }
+
+      pA2Q4Data->bSummonerCoordsFallback = true;
+      pA2Q4Data->bSummonerKilled = false;
+      Monster::AI::WalkToCoords(pGame, pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
+      *pbDelayNextMove = 0;
+      return;
     }
 
     *pbRunDefaultAi = 1;
