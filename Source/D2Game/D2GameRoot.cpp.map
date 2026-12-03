@@ -462,36 +462,6 @@
       "dh": "12dc3843"
     },
     {
-      "name": "TASK_GetTimeUntilNextTask",
-      "address": "00564be0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00564be0"
-        }
-      ],
-      "namespace": "D2Game",
-      "calledFunctions": [
-        "TASK_GetTimeUntilNextTask",
-        "TASK_GetTimestamp",
-        "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
-        "exit"
-      ],
-      "usedTypes": [
-        "D2TaskQueueSlotStrc",
-        "PD2TaskNodeLink",
-        "uint32_t"
-      ],
-      "dh": "03ae9e6d",
-      "paramStorage": [
-        [
-          "nQueueSlot",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "Q33_SetCompleteForPartyMember",
       "address": "00589000",
       "lines": [
