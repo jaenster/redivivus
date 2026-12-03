@@ -230,64 +230,65 @@ typedef D2FogHeapBlockHdrStrc * D2SMemLink;
 
 // @blizzard AllocateHeap (SMEM.CPP)
 static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(char * szName, int32_t nSourceLine, uint32_t dwHash, int32_t nBucketIndex, uint32_t dwPageAlignMask, uint32_t nCommitSize, uint32_t nReserveSize) {
-    int nNameLenBytes;
-    D2FogHeapDescStrc* pHeapBlock = (D2FogHeapDescStrc*)VirtualAlloc((LPVOID)0x0, nReserveSize, 0x2000, 1);
-    if (!pHeapBlock) {
+    D2FogHeapDescStrc* pHeap = (D2FogHeapDescStrc*)VirtualAlloc(nullptr, nReserveSize, MEM_RESERVE, PAGE_NOACCESS);
+    if (!pHeap) {
+      SMEM_FatalError(8, szName, nSourceLine);
+    }
+    if (!VirtualAlloc(pHeap, nCommitSize, MEM_COMMIT, PAGE_READWRITE)) {
       SMEM_FatalError(8, szName, nSourceLine);
     }
 
-    LPVOID pCommitted = VirtualAlloc(pHeapBlock, nCommitSize, 0x1000, 4);
-    if (!pCommitted) {
-      SMEM_FatalError(8, szName, nSourceLine);
-    }
-    if (szName) {
-      nNameLenBytes = SSTR::SStrLen(szName);
-    } else {
-      nNameLenBytes = 0;
-    }
-
-    int nAlignedHdrSize = nNameLenBytes + (int)offsetof(D2FogHeapDescStrc, szName) + 4;
-    if (nAlignedHdrSize & 3U) {
-      nAlignedHdrSize += 4 - (nAlignedHdrSize & 3U);
+    // The original header declares a one-char name, padded to a 4-byte size, and the
+    // name's first char lives in it: sizeof(header) - 1 + the name with its terminator.
+    uint32_t nNameBytes = (szName ? SSTR::SStrLen(szName) : 0) + 1;
+    uint32_t nHeaderBytes = offsetof(D2FogHeapDescStrc, szName) + sizeof(uint32_t) - 1 + nNameBytes;
+    if (nHeaderBytes & 3) {
+      nHeaderBytes += 4 - (nHeaderBytes & 3);
     }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     // Block sizes are multiples of 8 and a header is 8 bytes, so a data region that
     // starts on 8 bytes keeps every block's data on a pointer boundary.
-    nAlignedHdrSize = (nAlignedHdrSize + 7) & ~7;
+    nHeaderBytes = (nHeaderBytes + 7) & ~7;
 #endif
 
-    pHeapBlock->nHash = dwHash;
-    pHeapBlock->pNext = g_SMemHeapBuckets[nBucketIndex];
-    void* pDataStart = (void*)((char*)pHeapBlock->aFreeBins + (nAlignedHdrSize - (int)offsetof(D2FogHeapDescStrc, aFreeBins)));
-    pHeapBlock->pDataStart = pDataStart;
-    pHeapBlock->pWriteCursor = pDataStart;
-    pHeapBlock->nPageAlignMask = dwPageAlignMask;
-    pHeapBlock->nCommitted = nCommitSize;
-    pHeapBlock->nBucketIndex = nBucketIndex;
-    pHeapBlock->bActive = 1;
-    pHeapBlock->nFragCount = 0;
-    pHeapBlock->nReserved = nReserveSize;
-    pHeapBlock->nSourceLine = nSourceLine;
-    memset(pHeapBlock->aFreeBins, 0, sizeof(pHeapBlock->aFreeBins));
+    pHeap->nHash = dwHash;
+    pHeap->pNext = g_SMemHeapBuckets[nBucketIndex];
+    pHeap->nBucketIndex = nBucketIndex;
+    pHeap->bActive = 1;
+    pHeap->pDataStart = (char*)pHeap + nHeaderBytes;
+    pHeap->pWriteCursor = (char*)pHeap + nHeaderBytes;
+    pHeap->nFragCount = 0;
+    pHeap->nPageAlignMask = dwPageAlignMask;
+    pHeap->nCommitted = nCommitSize;
+    pHeap->nReserved = nReserveSize;
+    pHeap->nSourceLine = nSourceLine;
+    for (int nBin = 0; nBin < (int)_countof(pHeap->aFreeBins); ++nBin) {
+      pHeap->aFreeBins[nBin] = 0;
+    }
     if (szName) {
-      SMemCopy(pHeapBlock->szName, szName, nNameLenBytes + 1);
+      SMemCopy(pHeap->szName, szName, nNameBytes);
     } else {
-      pHeapBlock->szName[0] = '\0';
+      pHeap->szName[0] = '\0';
     }
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    uint32_t nSlot = SMEM_ClaimHeapSlot(pHeapBlock);
+    uint32_t nSlot = SMEM_ClaimHeapSlot(pHeap);
     if (!nSlot) {
-      VirtualFree(pHeapBlock, 0, 0x8000);
+      VirtualFree(pHeap, 0, MEM_RELEASE);
       SMEM_FatalError(8, szName, nSourceLine);
     }
 
-    pHeapBlock->dwSignature = (uint32_t)0x6f6d << 16 | nSlot;
+    pHeap->dwSignature = (uint32_t)0x6f6d << 16 | nSlot;
 #else
-    pHeapBlock->dwSignature = (uint32_t)((uint32_t)(uint16_t)0x6f6d << 16 | (uint32_t)(uint16_t)(short int)((uintptr_t)pHeapBlock >> 0x10));
+    {
+      D2FogHeapBlockHdrStrc tBlock;
+      tBlock.uLink.tSignatureWords.wHeapAddr = (uint16_t)((uintptr_t)pHeap >> 16);
+      tBlock.uLink.tSignatureWords.wSignature = 0x6f6d;
+      pHeap->dwSignature = tBlock.uLink.dwHeapSignature;
+    }
 #endif
-    g_SMemHeapBuckets[nBucketIndex] = pHeapBlock;
-    return pHeapBlock;
+    g_SMemHeapBuckets[nBucketIndex] = pHeap;
+    return pHeap;
 }
 
 // @blizzard CheckValidBlock (SMEM.CPP)

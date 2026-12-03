@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1394 records, arm64: 1363 records; none on any other target.
+// i686: 1391 records, arm64: 1363 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -7457,16 +7457,6 @@ static const char kPart4[] =
     "uint32_t nCount;\n"
     "struct D2FogDebugModuleEntryStrc aEntries[256];\n"
     "};\n"
-    "union D2FogHeapBlockLinkUnion {\n"
-    "uint32_t dwHeapSignature;\n"
-    "struct D2FogHeapBlockHdrStrc *pNextFree;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2FogHeapBlockHdrStrc {\n"
-    "uint16_t wBlockSize;\n"
-    "uint8_t byPadding;\n"
-    "uint8_t byFlags;\n"
-    "union D2FogHeapBlockLinkUnion uLink;\n"
-    "};\n"
     "struct D2FogHeapDescStrc {\n"
     "struct D2FogHeapDescStrc *pNext;\n"
     "uint32_t nHash;\n"
@@ -7485,11 +7475,6 @@ static const char kPart4[] =
     "struct D2FogHeapBlockHdrStrc *aFreeBins[9];\n"
     "int nSourceLine;\n"
     "char szName[64];\n"
-    "};\n"
-    "struct __attribute__((packed)) D2FogLargeBlockHdrStrc {\n"
-    "uint32_t nSize;\n"
-    "struct D2FogHeapBlockHdrStrc *pAllocBlock;\n"
-    "struct D2FogHeapBlockHdrStrc tHdr;\n"
     "};\n"
     "struct D2FogModuleNodeStrc {\n"
     "char szModulePath[260];\n"
@@ -30472,7 +30457,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1394;
+static const int kRecords = 1391;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -37851,6 +37836,10 @@ static const char kPart4[] =
     "};\n"
     "union D2FogHeapBlockLinkUnion {\n"
     "uint32_t dwHeapSignature;\n"
+    "struct {\n"
+    "uint16_t wHeapAddr;\n"
+    "uint16_t wSignature;\n"
+    "} tSignatureWords;\n"
     "D2SMemLink pNextFree;\n"
     "};\n"
     "struct __attribute__((packed)) D2FogHeapBlockHdrStrc {\n"

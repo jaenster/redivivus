@@ -9613,7 +9613,7 @@ static void R317() {
 }
 static d2_lua_ffi_dump::Add s_tR317(&R317);
 
-// D2FogHeapBlockHdrStrc: Source/Storm/Source/SMem.h:111
+// D2FogHeapBlockHdrStrc: Source/Storm/Source/SMem.h:112
 static void R318() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogHeapBlockHdrStrc T;
@@ -9636,6 +9636,9 @@ static void R319() {
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "union", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(dwHeapSignature);
+    D2FFI_F(tSignatureWords);
+    D2FFI_F(tSignatureWords.wHeapAddr);
+    D2FFI_F(tSignatureWords.wSignature);
 #if defined(_WIN64) || defined(__LP64__)
     D2FFI_F(pNextFree);
 #endif
@@ -9643,10 +9646,10 @@ static void R319() {
     D2FFI_F(pNextFree);
 #endif
 #if defined(_WIN64) || defined(__LP64__)
-    D2FFI_M(1);
+    D2FFI_M(4);
 #endif
 #if !(defined(_WIN64) || defined(__LP64__))
-    D2FFI_M(2);
+    D2FFI_M(5);
 #endif
 #if defined(_WIN64) || defined(__LP64__)
     D2FFI_S(D2SMemLink);
@@ -9654,7 +9657,7 @@ static void R319() {
 }
 static d2_lua_ffi_dump::Add s_tR319(&R319);
 
-// D2FogHeapDescStrc: Source/Storm/Source/SMem.h:55
+// D2FogHeapDescStrc: Source/Storm/Source/SMem.h:56
 static void R320() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogHeapDescStrc T;
@@ -9695,7 +9698,7 @@ static void R320() {
 }
 static d2_lua_ffi_dump::Add s_tR320(&R320);
 
-// D2FogLargeBlockHdrStrc: Source/Storm/Source/SMem.h:120
+// D2FogLargeBlockHdrStrc: Source/Storm/Source/SMem.h:121
 static void R321() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogLargeBlockHdrStrc T;
@@ -34192,7 +34195,7 @@ static void R960() {
 }
 static d2_lua_ffi_dump::Add s_tR960(&R960);
 
-// D2SMemTablesStrc: Source/Storm/Source/SMem.h:82
+// D2SMemTablesStrc: Source/Storm/Source/SMem.h:83
 static void R961() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SMemTablesStrc T;
@@ -36329,7 +36332,7 @@ static void R1067() {
 }
 static d2_lua_ffi_dump::Add s_tR1067(&R1067);
 
-// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:413
+// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:414
 static void R1068() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
@@ -36340,7 +36343,7 @@ static void R1068() {
 }
 static d2_lua_ffi_dump::Add s_tR1068(&R1068);
 
-// D2StormAsyncOpStrc: Source/Storm/Storm.h:419
+// D2StormAsyncOpStrc: Source/Storm/Storm.h:420
 static void R1069() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
@@ -41639,7 +41642,7 @@ static void R1359() {
 }
 static d2_lua_ffi_dump::Add s_tR1359(&R1359);
 
-// SMemHeapStatsStrc: Source/Storm/Source/SMem.h:90
+// SMemHeapStatsStrc: Source/Storm/Source/SMem.h:91
 static void R1360() {
     using namespace d2_lua_ffi_dump;
     typedef ::SMemHeapStatsStrc T;
@@ -41655,7 +41658,7 @@ static void R1360() {
 }
 static d2_lua_ffi_dump::Add s_tR1360(&R1360);
 
-// SMemReallocInPlace_Slotm10: Source/Storm/Source/SMem.h:101
+// SMemReallocInPlace_Slotm10: Source/Storm/Source/SMem.h:102
 static void R1361() {
     using namespace d2_lua_ffi_dump;
     typedef ::SMemReallocInPlace_Slotm10 T;
