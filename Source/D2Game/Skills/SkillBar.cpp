@@ -221,11 +221,7 @@ BOOL __fastcall Skills_SrvDoFunc_069_FindPotion(::SGAMEDATA * pGame, D2UnitStrc 
 // Applies a War Cry aura buff to pUnit from pCaster. Computes duration via auralencalc, allocates or reuses the aura stat list keyed on aurastate, sets its expiry frame and expire callback (DefaultExpireFunction), attaches it to pUnit, toggles state GFX, schedules a game event (0xC) for expiry, populates aura stats via D2SetAurastatsFromSkills, and refreshes passives/pets.
 // 1.14d mac: 0024f240
 int __fastcall SKILLBAR_ApplyWarCryBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCaster, eD2Skills eSkill, int32_t nSkillLevel) {
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -236,20 +232,10 @@ int __fastcall SKILLBAR_ApplyWarCryBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    int32_t nDurationFrames = D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->auralencalc, eSkill, nSkillLevel);
-    int pExpireFrame = nDurationFrames + pGame->dwGameFrame;
+    int pExpireFrame = D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->auralencalc, eSkill, nSkillLevel) + pGame->dwGameFrame;
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
     if (!pStatsEx) {
-      eD2UnitType eUnitType;
-      if (!pCaster) {
-        nDurationFrames = -1;
-        eUnitType = UNIT_COUNT;
-      } else {
-        nDurationFrames = pCaster->nUnitGUID;
-        eUnitType = pCaster->eUnitType;
-      }
-
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pExpireFrame, eUnitType, nDurationFrames);
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pExpireFrame, !pCaster ? UNIT_COUNT : pCaster->eUnitType, !pCaster ? -1 : pCaster->nUnitGUID);
       if (!pStatsEx) {
         return 0;
       }
