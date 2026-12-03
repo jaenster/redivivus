@@ -1506,130 +1506,89 @@ BOOL __fastcall SetDamageHitClass(D2DamageStrc * pEvent, uint32_t dwHitClass) {
 // Server-side per-unit visibility reconciliation between two client sets (the unit's current room vs its target/destination room). Merge-walks both sorted client lists: clients only in the target room get SERVER_SendInitUnitPacket (unit becomes visible to them); clients only in the current room get SendRemoveObject (unit removed); the unit's own owning client is skipped. No-ops unless Units::NeedsRoomUpdate(pUnit). On completion clears the dynamic-path 0x02 (needs-update) flag. Halts on null client-list pointers.
 // 1.14d mac: 00277ddb
 void __fastcall UNITS_UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom) {
-    uint32_t _bNeedsRoomUpdate;
-    bool bNeedsRoomUpdate;
-    D2RoomStrc* pTargetRoom;
-    D2ClientStrc* pClient;
-    D2ClientStrc* pClient_00;
-    _bNeedsRoomUpdate = D2Common::Units::NeedsRoomUpdate(pUnit);
-    if (!_bNeedsRoomUpdate) {
+    if (!D2Common::Units::NeedsRoomUpdate(pUnit)) {
       return;
     }
 
-    D2RoomStrc* pCurrentRoom;
-    pCurrentRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (pRoom || (pRoom = UNITS_GetTargetRoom(pGame, pUnit) , pTargetRoom = pRoom , pRoom != 0)) {
-      pTargetRoom = pRoom;
-      if (pCurrentRoom == pRoom) {
-        return;
-      }
+    D2RoomStrc* pCurrentRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    if (!pRoom) {
+      pRoom = UNITS_GetTargetRoom(pGame, pUnit);
     }
+    if (pRoom && pCurrentRoom == pRoom) {
+      return;
+    }
+
     if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pUnit->pUnitData.pUnitDataMonster->pVision = 0;
     }
 
-    uint32_t nNewClientIdx;
-    nNewClientIdx = 0;
-    D2ClientStrc** ppCurrentClientList;
-    ppCurrentClientList = 0;
-    uint32_t nCurrentClientsCount;
-    nCurrentClientsCount = 0;
+    D2ClientStrc** ppNewClients = 0;
+    uint32_t nNewClients = 0;
     if (pCurrentRoom) {
-      nCurrentClientsCount = pCurrentRoom->nClientsCount;
-      ppCurrentClientList = pCurrentRoom->pClients;
+      ppNewClients = pCurrentRoom->pClients;
+      nNewClients = pCurrentRoom->nClientsCount;
     }
 
-    D2ClientStrc** ppTargetClients;
-    ppTargetClients = 0;
-    uint32_t nTargetClientsCount;
-    nTargetClientsCount = 0;
-    if (pTargetRoom) {
-      ppTargetClients = pTargetRoom->pClients;
-      nTargetClientsCount = pTargetRoom->nClientsCount;
+    D2ClientStrc** ppOldClients = 0;
+    uint32_t nOldClients = 0;
+    if (pRoom) {
+      ppOldClients = pRoom->pClients;
+      nOldClients = pRoom->nClientsCount;
     }
 
-    uint32_t nOldClientIdx;
-    nOldClientIdx = 0;
-    if (nCurrentClientsCount > 0) {
-      D2UnitStrc* pOwnerUnit;
-      do {
-        if (nNewClientIdx >= nTargetClientsCount) {
-          if (nOldClientIdx < nCurrentClientsCount) {
-            while (true) {
-              if (!ppCurrentClientList) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b);
-                exit(-1);
-              }
+    uint32_t nNew = 0;
+    uint32_t nOld = 0;
+    while (nNew < nNewClients && nOld < nOldClients) {
+      if (!ppNewClients) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
+        exit(-1);
+      }
+      if (!ppOldClients) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107);
+        exit(-1);
+      }
 
-              pOwnerUnit = GAME::Clients::CLIENTS_GetControlUnit(ppCurrentClientList[nOldClientIdx], 0);
-              if (pUnit != pOwnerUnit) {
-                SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, ppCurrentClientList[nOldClientIdx]);
-              }
-
-              nOldClientIdx++;
-              if (nOldClientIdx >= nCurrentClientsCount) {
-                break;
-              }
-            }
-
-            remove_from_remaining_clients:
-            if (nNewClientIdx >= nTargetClientsCount) {
-              D2Common::PATH::DynamicPath::SetUnset0x02Flag(pUnit->pPath.pDynamicPath, 0);
-              return;
-            }
-            while (ppTargetClients) {
-              pOwnerUnit = GAME::Clients::CLIENTS_GetControlUnit(ppTargetClients[nNewClientIdx], 0);
-              if (pUnit != pOwnerUnit) {
-                SUnitMsg::SendRemoveObject(pUnit, ppTargetClients[nNewClientIdx]);
-              }
-
-              nNewClientIdx++;
-              if (nNewClientIdx >= nTargetClientsCount) {
-                D2Common::PATH::DynamicPath::SetUnset0x02Flag(pUnit->pPath.pDynamicPath, 0);
-                return;
-              }
-            }
-
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121);
-            exit(-1);
-          }
-
-          break;
+      D2ClientStrc* pNewClient = ppNewClients[nNew];
+      D2ClientStrc* pOldClient = ppOldClients[nOld];
+      if (pNewClient < pOldClient) {
+        if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(pNewClient, 0)) {
+          SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, ppNewClients[nNew]);
         }
-        if (!ppCurrentClientList) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
-          exit(-1);
+        ++nNew;
+      } else if (pNewClient > pOldClient) {
+        if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(pOldClient, 0)) {
+          SUnitMsg::SendRemoveObject(pUnit, ppOldClients[nOld]);
         }
-        if (!ppTargetClients) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107);
-          exit(-1);
-        }
-
-        pClient = ppCurrentClientList[nOldClientIdx];
-        pClient_00 = ppTargetClients[nNewClientIdx];
-        if (pClient < pClient_00) {
-          pOwnerUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
-          if (pUnit != pOwnerUnit) {
-            SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, ppCurrentClientList[nOldClientIdx]);
-          }
-
-          nOldClientIdx++;
-        } else {
-          if (pClient_00 < pClient) {
-            pOwnerUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient_00, 0);
-            if (pUnit != pOwnerUnit) {
-              SUnitMsg::SendRemoveObject(pUnit, ppTargetClients[nNewClientIdx]);
-            }
-          } else {
-            nOldClientIdx++;
-          }
-
-          nNewClientIdx++;
-        }
-      } while (nOldClientIdx < nCurrentClientsCount);
+        ++nOld;
+      } else {
+        ++nNew;
+        ++nOld;
+      }
     }
 
-    goto remove_from_remaining_clients;
+    while (nNew < nNewClients) {
+      if (!ppNewClients) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b);
+        exit(-1);
+      }
+      if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(ppNewClients[nNew], 0)) {
+        SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, ppNewClients[nNew]);
+      }
+      ++nNew;
+    }
+
+    while (nOld < nOldClients) {
+      if (!ppOldClients) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121);
+        exit(-1);
+      }
+      if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(ppOldClients[nOld], 0)) {
+        SUnitMsg::SendRemoveObject(pUnit, ppOldClients[nOld]);
+      }
+      ++nOld;
+    }
+
+    D2Common::PATH::DynamicPath::SetUnset0x02Flag(pUnit->pPath.pDynamicPath, 0);
 }
 
 // Places an already-created unit into a room at world coordinates (nX, nY), dispatching on unit type: allocates a dynamic path for players/monsters/missiles, sets velocity and triggers AI think for monsters (or resets if room is unoccupied), initialises static paths and collision for objects/warps/items, inserts the unit into the game hash table, links it to the room update list, and sets anim mode 1 if nInitMode==0. Halts on NULL game or unit.
