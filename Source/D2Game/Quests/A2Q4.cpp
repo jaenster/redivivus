@@ -5,13 +5,31 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Unit/Party.h"
 #include "Source/D2Game/Unit/SUnit.h"
+#include "Source/D2Game/Game/Server.h"
+#include "Source/D2Game/Monster/Create.h"
+#include "Source/D2Game/Monster/MonsterAI.h"
+#include "Source/D2Game/Quests/A2Q7.h"
+#include "Source/D2Game/Quests/QUESTS.h"
+#include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Quests/A2Q7.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
+
+#ifndef D2_ALLOC_POOL_AT
+#define D2_ALLOC_POOL_AT(pPool, size, szFile, nLine) Fog::Memory::AllocServerMemory((pPool), (size), (szFile), (nLine), 0)
+#endif
+
+#ifndef D2_NEW_POOL_AT
+#define D2_NEW_POOL_AT(pPool, T, szFile, nLine) ((T*)D2_ALLOC_POOL_AT((pPool), sizeof(T), (szFile), (nLine)))
+#endif
+
+static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA2Q4Strc) == 0x48, "D2_NEW_AT(D2QuestDataA2Q4Strc): the 32-bit layout must be the 0x48 bytes 1.14d allocates");
+
 
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
@@ -722,3 +740,366 @@ void __fastcall Q12_SetObjectOperateState(::SGAMEDATA * pGame, int32_t nFromLeve
 }
 
 } // namespace D2Game::Quests::QUESTS::A2Q4
+
+namespace D2Game::Quests::QUESTS {
+
+// A2Q4 (The Seven Tombs) quest timer callback that manages Jerhyn's replacement cycle: if Jerhyn's monster AI is still active it clears it (or removes the object unit if AI is absent), then once bShouldSpawnJerhyn is false spawns the Jerhyn NPC (classId 0xc9) at a position offset relative to whether the Seven Tombs quest has progressed, recording the spawn GUID and coordinates in the quest-specific data.
+// 1.14d mac: 00226a56
+static void __stdcall ReplaceJerhyn(D2QuestDataStrc * pQuestData, D2RoomStrc * pRoom, POINT * pPoint) {
+    D2UnitStrc* pSevenTombsData;
+    BOOL nHasAi;
+    D2RoomStrc* pNearbyRoom;
+    D2QuestDataA2Q4Strc* pA2Q4Data;
+    D2QuestDataA2Q4Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA2Q4;
+    if (pQuestSpecificData->bJerhynAiActive == '\x01') {
+      D2MonsterAiStrc* pMonsterAi;
+      pSevenTombsData = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nJerhynMonsterGUID);
+      if (pSevenTombsData) {
+        if (pSevenTombsData->eUnitType == UNIT_MONSTER && pSevenTombsData->pUnitData.pUnitDataMonster) {
+          pMonsterAi = pSevenTombsData->pUnitData.pUnitDataMonster->pMonsterAi;
+        } else {
+          pMonsterAi = 0;
+        }
+
+        nHasAi = Monster::MonsterAI::HasAiSub(pMonsterAi);
+        if (nHasAi) {
+          Monster::MonsterAI::ClearAISub(pQuestData->pGame, pSevenTombsData, nullptr, true);
+          return;
+        }
+
+        GAME::Server::RemoveObjects(pSevenTombsData, pQuestData->pGame);
+        pQuestSpecificData->bJerhynAiActive = '\0';
+      }
+    }
+    if (pQuestSpecificData->bShouldSpawnJerhyn == '\x01') {
+      return;
+    }
+
+    if (A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
+      pPoint->x += 0xf;
+    } else {
+      pPoint->x += -10;
+    }
+
+    pPoint->y += -3;
+    pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+    FindSpawnableLocation(pRoom, pPoint, 3, 0x100, &pNearbyRoom, 9, 100);
+    pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, pPoint->x, pPoint->y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    if (!(pSevenTombsData || (pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, pPoint->x, pPoint->y, 0xc9, eD2MonsterAnimMode_ns::Neutral, 2, 0) , pSevenTombsData != 0))) {
+      return;
+    }
+
+    pSevenTombsData->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
+    pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q4;
+    pA2Q4Data->bShouldSpawnJerhyn = '\x01';
+    if (pA2Q4Data->bJerhynCoordsStored) {
+      return;
+    }
+
+    pA2Q4Data->bJerhynCoordsStored = 1;
+    pA2Q4Data->nJerhynX = pPoint->x;
+    pA2Q4Data->nJerhynY = pPoint->y;
+}
+
+// A2Q4 - Callback_03 (quest state 3 handler). Index 0x4a: advance stateFlag to 4 (if <4) and broadcast state 4 via QUEST_SetStateAndBroadcast, then persist via UpdateQuestRecord. Index 0x32: directly set record Step0x08+Step0x07. For the Jerhyn (0x28) path: tear down/respawn Jerhyn's monster AI, optionally ReplaceJerhyn at his location, remove player from the participation list, and if not Completed(0)/RewardAwaits(1) and stateFlag==3 advance to 4 + persist.
+// 1.14d mac: 0022626f
+void __fastcall Q12_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+    int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel; // steer-ok: the original reads the old level on entry and spills it, before the new-level compare
+    int nLevelId = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
+    if (nLevelId == 0x4a) {
+      bool bAdvanced = false;
+      if (pQuestData->nStateFlag < 4) {
+        bAdvanced = true;
+        QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x297);
+      }
+
+      if (pQuestData->nStateFlagPrev < 4) {
+        pQuestData->nQuestPacketFlags = '\0';
+        QUEST_SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)A2Q4::Q12_NotifyArcaneComplete, 1);
+      } else if (!bAdvanced) {
+        return;
+      }
+
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q4::Q12_UpdateQuestRecord);
+      return;
+    }
+
+    if (nLevelId == 0x32) {
+      D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x08);
+      D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x07);
+    }
+
+    if (nOldLevel != 0x28) {
+      return;
+    }
+
+    D2QuestDataA2Q4Strc* pA2Q4 = pQuestData->pQuestSpecificData.pA2Q4;
+    if (pA2Q4->bJerhynAiActive == '\x01') {
+      D2UnitStrc* pJerhyn = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA2Q4->nJerhynMonsterGUID);
+      if (!pJerhyn) {
+        pA2Q4->bJerhynAiActive = '\0';
+      } else {
+        D2MonsterAiStrc* pMonsterAi;
+        if (pJerhyn->eUnitType == UNIT_MONSTER && pJerhyn->pUnitData.pUnitDataMonster) {
+          pMonsterAi = pJerhyn->pUnitData.pUnitDataMonster->pMonsterAi;
+        } else {
+          pMonsterAi = 0;
+        }
+
+        if (Monster::MonsterAI::HasAiSub(pMonsterAi)) {
+          Monster::MonsterAI::ClearAISub(pQuestData->pGame, pJerhyn, nullptr, true);
+        } else {
+          GAME::Server::RemoveObjects(pJerhyn, pQuestData->pGame);
+          pA2Q4->bJerhynAiActive = '\0';
+        }
+      }
+    }
+
+    if (pA2Q4->bShouldSpawnJerhyn == '\0' && pA2Q4->bPortalJerhynSpawned != '\0') {
+      D2UnitStrc* pJerhynObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA2Q4->nJerhynObjectGUID);
+      if (pJerhynObject) {
+        POINT ptPos;
+        D2Common::Units::GetCoords(pJerhynObject, &ptPos);
+        ReplaceJerhyn(pQuestData, D2Common::Units::UNITS_GetRoom(pJerhynObject), &ptPos);
+      }
+    }
+
+    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) == 1) {
+      return;
+    }
+
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits) == 1 || pQuestData->nStateFlag != 3) {
+      return;
+    }
+
+    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x2de);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q4::Q12_UpdateQuestRecord);
+}
+
+// A2Q4 - InitData. Quest registration/init. Allocates the A2Q4 quest-specific data block (0x48), zeroes state functions, wires the gossip table and the state-handler callbacks (0->Callback_00, 2->Callback_02, 3->Callback_03, 0xa->Callback_10, 0xb->Callback_11, 0xd->Callback_13), sets nQuestIdReal=TheArcaneSanctuary, fpActiveFilter=Q12_ActiveFilter, fpSequenceFilter=Q12_SequenceFilter, nSequenceQuestId=TheSummoner, and clears the Summoner/sun sub-flags.
+// 1.14d mac: 00225c09
+void __fastcall Q12_InitData(D2QuestDataStrc * pQuestData) {
+    memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
+    ::SGAMEDATA* pGame = pQuestData->pGame;
+    pQuestData->pNpcMessages = A2Q4::aNpcGossipData;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = A2Q4::Q12_Callback00_NpcActivate;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = A2Q4::Q12_Callback11_ScrollMessage;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q12_Callback03_ChangedLevel;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = A2Q4::Q12_Callback10_PlayerLeavesGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = A2Q4::Q12_Callback02_NpcDeactivate;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = A2Q4::Q12_Callback13_PlayerStartedGame;
+    pQuestData->bIsActive = '\x01';
+    pQuestData->nStateFlag = 0;
+    D2QuestDataA2Q4Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q4Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x3dd);
+    pQuestData->pQuestSpecificData.pA2Q4 = pQuestSpecificData;
+    pQuestData->nQuestIdReal = QUEST_TheArcaneSanctuary;
+    pQuestData->fpStatusFilter = 0;
+    pQuestData->nInitNo = 5;
+    pQuestData->fpActiveFilter = A2Q4::Q12_ActiveFilter;
+    pQuestData->fpSequenceFilter = A2Q4::Q12_SequenceFilter;
+    pQuestData->nSequenceQuestId = QUEST_TheSummoner;
+    QUESTGUID_SetPlayerCountToZero(&pQuestData->sQuestGUID);
+    D2QuestDataA2Q4Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA2Q4;
+    memset(pA2Q3Data, 0, sizeof(*pA2Q3Data));
+    pA2Q3Data->field_0x00 = 0;
+    pA2Q3Data->field_0x01 = 0;
+    pA2Q3Data->field_0x02 = 0;
+    pA2Q3Data->field_0x03 = 0;
+    pA2Q3Data->bAtmaSpokeToJerhyn = '\0';
+}
+
+// 1.14d mac: 002267ee
+void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pObjectInitArg) {
+    POINT nSpawnX;
+    D2QuestDataA2Q4Strc* pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q4;
+    if (pA2Q4Data->bShouldSpawnJerhyn != '\0') {
+      return;
+    }
+
+    int nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_SpokeToJerhyn, 0xd);
+    if (nRecordState) {
+      return;
+    }
+
+    nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheArcaneSanctuary, 0xd);
+    if (nRecordState) {
+      return;
+    }
+
+    if (A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
+      return;
+    }
+
+    nSpawnX.x = pObjectInitArg->nX;
+    D2RoomStrc* pSpawnRoom = pObjectInitArg->pRoom;
+    nSpawnX.y = pObjectInitArg->nY;
+    FindSpawnableLocation(pSpawnRoom, &nSpawnX, 2, 0x100, &pSpawnRoom, 10, 100);
+    D2UnitStrc* pSevenTombsData = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pSpawnRoom, nSpawnX.x, nSpawnX.y, 0xc9, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    if (!pSevenTombsData) {
+      return;
+    }
+
+    pA2Q4Data->bJerhynAiActive = '\x01';
+    pA2Q4Data->nJerhynMonsterGUID = pSevenTombsData->nUnitGUID;
+}
+
+// 1.14d mac: 00226934
+void __fastcall QUEST_PlaceGuardInFrontOfJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pObjectInitArg) {
+    D2RoomStrc* pRoom;
+    int32_t nY;
+    POINT pPoint;
+    D2QuestDataA2Q4Strc* pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q4;
+    int nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheSevenTombs, 0xd);
+    if (nRecordState != 1) {
+      pRoom = pObjectInitArg->pRoom;
+      pA2Q4Data->sSummonerCoords.nX = pObjectInitArg->nX + 1;
+      nY = pObjectInitArg->nY;
+      pA2Q4Data->sSummonerCoords.nY = nY;
+      Monster::Create::SpawnMonsterAtRoomPosSimple(pQuestData->pGame, pRoom, pA2Q4Data->sSummonerCoords.nX, nY, 0x14b, eD2MonsterAnimMode_ns::Neutral, 0);
+    }
+
+    GAME::Event::SetEvent(pObjectInitArg->pGame, pObjectInitArg->pObject, 7, pObjectInitArg->pGame->dwGameFrame + 1, 0, 0);
+    pPoint.x = pObjectInitArg->nX;
+    pPoint.y = pObjectInitArg->nY;
+    if (pA2Q4Data->bShouldSpawnJerhyn != '\0') {
+      return;
+    }
+
+    nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_SpokeToJerhyn, 0xd);
+    if (!nRecordState) {
+      nRecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, 0xd);
+      if (!nRecordState) {
+        if (!A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
+          return;
+        }
+      }
+    }
+
+    ReplaceJerhyn(pQuestData, pObjectInitArg->pRoom, &pPoint);
+}
+
+// 1.14d mac: 00226e57
+BYTE __fastcall QUEST_CheckJerhynShouldBlock(::SGAMEDATA * pGame) {
+    D2QuestDataStrc* pRadamentsLairQuest;
+    D2QuestDataStrc* pArcaneSanctuaryQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (pArcaneSanctuaryQuest && pArcaneSanctuaryQuest->pQuestSpecificData.pA2Q4->bShouldSpawnJerhyn != '\0') {
+      bool bSevenTombsBelow4;
+      pRadamentsLairQuest = GetQuestDataByQuestNoInternal(pArcaneSanctuaryQuest->pGame, QUESTINT_RadamentsLair);
+      if (pRadamentsLairQuest && pRadamentsLairQuest->bIsNotIntroduction != '\0' && pRadamentsLairQuest->nStateFlag != 5) {
+        bSevenTombsBelow4 = A2Q7::Q14_IsSevenTombsLessThanState4(pArcaneSanctuaryQuest->pGame);
+        if (!bSevenTombsBelow4 && pArcaneSanctuaryQuest->bIsNotIntroduction == '\x01' && pArcaneSanctuaryQuest->nStateFlag < 2) {
+          return '\0';
+        }
+      }
+    }
+
+    return '\x01';
+}
+
+// Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
+BOOL __fastcall QUEST_ShouldBlockJerhyn(::SGAMEDATA * pGame) {
+    uint8_t BVar1 = QUEST_CheckJerhynShouldBlock(pGame);
+    return (uint32_t)(BVar1 == '\x01');
+}
+
+// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (SUNIT_RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
+// 1.14d mac: 00226f57
+void __fastcall QUEST_JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (!pQuestData || !pQuestData->bIsNotIntroduction) {
+      *pbRunDefaultAi = 1;
+      *pbDelayNextMove = 0;
+      return;
+    }
+
+    D2QuestDataA2Q4Strc* pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q4;
+    if (!pA2Q4Data->bShouldSpawnJerhyn) {
+      *pbRunDefaultAi = 1;
+      *pbDelayNextMove = 0;
+      return;
+    }
+
+    if (QUEST_GetQuestRecordState(pGame, QUEST_TheArcaneSanctuary, 0xd) || QUEST_GetQuestRecordState(pGame, QUEST_TheSevenTombs, 0xd) || A2Q7::Q14_IsSevenTombsNotStarted(pGame)) {
+      *pbRunDefaultAi = 1;
+      *pbDelayNextMove = 0;
+      return;
+    }
+
+    if (pA2Q4Data->bJerhynRelocated) {
+      *pbRunDefaultAi = 1;
+      *pbDelayNextMove = 0;
+      return;
+    }
+
+    if (A2Q7::Q14_IsSevenTombsAtState1(pGame)) {
+      pA2Q4Data->bJerhynWalkPending = 1;
+    }
+
+    if (pA2Q4Data->bJerhynWalkPending == 1) {
+      if (!pA2Q4Data->bJerhynWalkIssued || pA2Q4Data->bJerhynInitial) {
+        pA2Q4Data->bPlayerNearHaremBlocker = 0;
+        pA2Q4Data->nPlayerNearHaremBlockerGUID = 0;
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q4::Q12_CheckDistanceToHaremBlocker);
+        if (pA2Q4Data->bPlayerNearHaremBlocker) {
+          Monster::AI::WalkToCoords(pGame, pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
+          pA2Q4Data->bJerhynWalkIssued = 1;
+          pA2Q4Data->bJerhynWalkPending = 0;
+          *pbRunDefaultAi = 0;
+          *pbDelayNextMove = 0;
+          return;
+        }
+
+        *pbRunDefaultAi = 0;
+        *pbDelayNextMove = 1;
+        return;
+      }
+
+      *pbRunDefaultAi = 0;
+      *pbDelayNextMove = 1;
+      if (pA2Q4Data->bPortalJerhynSpawned != 1) {
+        return;
+      }
+
+      if (Monster::AI::MONSTERAI_GetDistanceToCoords(pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY) <= 2) {
+        D2UnitStrc* pHaremBlocker = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q4Data->nJerhynObjectGUID);
+        if (!pHaremBlocker) {
+          *pbRunDefaultAi = 0;
+          *pbDelayNextMove = 1;
+          return;
+        }
+
+        POINT tCoords;
+        D2Common::Units::GetCoords(pHaremBlocker, &tCoords);
+        tCoords.x += 4;
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pHaremBlocker);
+        if (!D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &tCoords, 1, 0x3c01, 0) && !D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &tCoords, 2, 0x3c01, 0) && !D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &tCoords, 3, 0x3c01, 0)) {
+          *pbRunDefaultAi = 0;
+          *pbDelayNextMove = 1;
+          return;
+        }
+
+        if (!UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pRoom, tCoords.x, tCoords.y, 0, 0)) {
+          *pbRunDefaultAi = 0;
+          *pbDelayNextMove = 1;
+          return;
+        }
+
+        pA2Q4Data->bJerhynInitial = 1;
+        pA2Q4Data->bJerhynRelocated = 1;
+        return;
+      }
+
+      pA2Q4Data->bSummonerCoordsFallback = true;
+      pA2Q4Data->bSummonerKilled = false;
+      Monster::AI::WalkToCoords(pGame, pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
+      *pbDelayNextMove = 0;
+      return;
+    }
+
+    *pbRunDefaultAi = 1;
+    *pbDelayNextMove = 0;
+}
+
+} // namespace D2Game::Quests::QUESTS

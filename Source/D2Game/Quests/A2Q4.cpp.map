@@ -892,6 +892,305 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "ReplaceJerhyn",
+      "address": "0059ef70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059ef70"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "ReplaceJerhyn",
+        "FindUnitFromTable",
+        "HasAiSub",
+        "ClearAISub",
+        "RemoveObjects",
+        "GetQuestDataByQuestNoInternal",
+        "DRLGROOM_FindBetterNearbyRoom",
+        "FindSpawnableLocation",
+        "SpawnMonsterAtRoomPos"
+      ],
+      "usedTypes": [
+        "D2QuestDataA2Q4Strc",
+        "D2QuestDataStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "POINT"
+      ],
+      "dh": "8fae7de5",
+      "paramStorage": [
+        [
+          "pRoom",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pQuestData",
+          "EAX:4"
+        ],
+        [
+          "pPoint",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "Q12_Callback03_ChangedLevel",
+      "address": "0059f0c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f0c0"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "Q12_Callback03_ChangedLevel",
+        "GetPlayerData",
+        "SetQuestState",
+        "FindUnitFromTable",
+        "HasAiSub",
+        "RemoveObjects",
+        "ClearAISub",
+        "GetCoords",
+        "UNITS_GetRoom",
+        "ReplaceJerhyn",
+        "QUESTGUID_RemovePlayerFromQuest",
+        "GetQuestState",
+        "QUEST_SetStateFlag",
+        "IteratePlayerOrMonsterUnits",
+        "QUEST_SetStateAndBroadcast"
+      ],
+      "usedTypes": [
+        "D2QuestArgStrc",
+        "D2QuestDataStrc",
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA"
+      ],
+      "dh": "e31133b2",
+      "paramStorage": [
+        [
+          "pQuestData",
+          "ECX:4"
+        ],
+        [
+          "pQuestArgs",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Q12_InitData",
+      "address": "0059f2a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f2a0"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "Q12_InitData",
+        "memset",
+        "AllocServerMemory",
+        "QUESTGUID_SetPlayerCountToZero"
+      ],
+      "usedTypes": [
+        "D2QuestDataA2Q4Strc",
+        "D2QuestDataStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "75d36caa",
+      "paramStorage": [
+        [
+          "pQuestData",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PlaceJerhyn",
+      "address": "0059f380",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f380"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "PlaceJerhyn",
+        "QUEST_GetQuestRecordState",
+        "GetQuestDataByQuestNoInternal",
+        "FindSpawnableLocation",
+        "SpawnMonsterAtRoomPos"
+      ],
+      "usedTypes": [
+        "D2ObjectInitFnArg",
+        "D2QuestDataA2Q4Strc",
+        "D2QuestDataStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "POINT"
+      ],
+      "dh": "90ab4ddf",
+      "paramStorage": [
+        [
+          "pQuestData",
+          "ECX:4"
+        ],
+        [
+          "pObjectInitArg",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUEST_PlaceGuardInFrontOfJerhyn",
+      "address": "0059f440",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f440"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "QUEST_PlaceGuardInFrontOfJerhyn",
+        "QUEST_GetQuestRecordState",
+        "SpawnMonsterAtRoomPosSimple",
+        "SetEvent",
+        "GetQuestDataByQuestNoInternal",
+        "ReplaceJerhyn"
+      ],
+      "usedTypes": [
+        "D2ObjectInitFnArg",
+        "D2QuestDataA2Q4Strc",
+        "D2QuestDataStrc",
+        "POINT"
+      ],
+      "dh": "4af277fc",
+      "paramStorage": [
+        [
+          "pQuestData",
+          "ECX:4"
+        ],
+        [
+          "pObjectInitArg",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUEST_CheckJerhynShouldBlock",
+      "address": "0059f510",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f510"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "QUEST_CheckJerhynShouldBlock",
+        "GetQuestDataByQuestNoInternal",
+        "Q14_IsSevenTombsLessThanState4"
+      ],
+      "usedTypes": [
+        "D2QuestDataStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "6edb1579",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUEST_ShouldBlockJerhyn",
+      "address": "0059f570",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f570"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "QUEST_ShouldBlockJerhyn",
+        "QUEST_CheckJerhynShouldBlock"
+      ],
+      "usedTypes": [
+        "SGAMEDATA"
+      ],
+      "dh": "ee184e58",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUEST_JerhynNpcAILogic",
+      "address": "0059f580",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0059f580"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS",
+      "calledFunctions": [
+        "QUEST_JerhynNpcAILogic",
+        "GetQuestDataByQuestNoInternal",
+        "QUEST_GetQuestRecordState",
+        "Q14_IsSevenTombsNotStarted",
+        "Q14_IsSevenTombsAtState1",
+        "IteratePlayerOrMonsterUnits",
+        "WalkToCoords",
+        "MONSTERAI_GetDistanceToCoords",
+        "FindUnitFromTable",
+        "GetCoords",
+        "UNITS_GetRoom",
+        "GetFreeCoordinates_WithNeighboorRooms",
+        "SUNIT_RelocateUnit"
+      ],
+      "usedTypes": [
+        "D2QuestDataA2Q4Strc",
+        "D2QuestDataStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "11e50b9b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pbRunDefaultAi",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pbDelayNextMove",
+          "Stack[0x8]:4"
+        ]
+      ]
     }
   ]
 }
