@@ -253,27 +253,6 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_Constructor",
-      "address": "00421b50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00421b50"
-        }
-      ],
-      "namespace": "Storm::Source::SSystem",
-      "calledFunctions": [
-        "TSFixedArray_Ui_Constructor"
-      ],
-      "dh": "57c9abc1",
-      "paramStorage": [
-        [
-          "pNode",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "StaticInit_6ca890",
       "address": "006ca890",
       "lines": [],

@@ -135,7 +135,9 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, str
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SMemFree(void * pObject, const char * szFile, int32_t nLine, DWORD dwFlags);
 #else
-BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFlags);
+// A Storm export with C linkage, as STORM.H declares it: under /EHsc VC8 then knows it cannot
+// throw, so ~BigData (00421d80) keeps one EH state around the inline frees, as 1.14d does.
+extern "C" BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFlags);
 #endif
 HSHEAP __stdcall SMemGetHeapByCaller(char * pszName, uint32_t dwHashSeed);
 #if !defined(_WIN32) && D2_MAC_CARBON

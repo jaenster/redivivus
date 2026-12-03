@@ -4,6 +4,7 @@
 #include "Source/Storm/D2Srp.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SSystem.h"
+#include <new>
 static_assert(sizeof(void*) != 4 || sizeof(BigData) == 0x168, "SMemAlloc(sizeof(BigData)): the 32-bit layout must be the 0x168 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(BigBuffer) == 0x14, "eh vector iterator sizeof(BigBuffer): the 32-bit layout must be the 0x14-byte element 1.14d steps by");
 static_assert(sizeof(void*) != 4 || offsetof(TSGrowableArray_Ui, pData) == 8, "TSFixedArray and TSGrowableArray share the {alloc, count, data} header");
@@ -19,6 +20,42 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 static char s__I_00708874[4] = { '.', 'I', '\x00', '\x00' }; D2_STATIC_GUARD(s__I_00708874, "s__I_00708874");
 static char s__E_00708880[4] = { '.', 'E', '\x00', '\x00' }; D2_STATIC_GUARD(s__E_00708880, "s__E_00708880");
 static char s__D_0070888c[4] = { '.', 'D', '\x00', '\x00' }; D2_STATIC_GUARD(s__D_0070888c, "s__D_0070888c");
+
+// The containers' constructors and destructors, inline as Storm's header templates define them
+// (the 1997 STORM.H's TSArray frees its data in an inline ~TSArray; refs/hellfire, shape only).
+// 1.14d proves them: BigData's constructor (00421e10) and destructor (00421d80) carry C++ EH
+// frames, expand sPrimary's and sOutBuffer's inline, and hand the out-of-line BigBuffer
+// constructor (00421b50) and destructor (00421810) to the eh vector iterators for sStack.
+inline BigBuffer::BigBuffer() {
+    nCapacity = 0;
+    nCount = 0;
+    pData = 0;
+    nGrowStep = 0;
+    nStartWord = 0;
+}
+
+inline BigBuffer::~BigBuffer() {
+    if (pData) {
+      Storm::Source::SMem::SMemFree(pData, s__I_00708874, -2, 0);
+    }
+}
+
+inline TSGrowableArray_Uc::TSGrowableArray_Uc() {
+    nCapacity = 0;
+    nLen = 0;
+    pData = 0;
+    nGrowStep = 0;
+}
+
+inline TSGrowableArray_Uc::~TSGrowableArray_Uc() {
+    if (pData) {
+      Storm::Source::SMem::SMemFree(pData, s__E_00708880, -2, 0);
+    }
+}
+
+inline BigStack::BigStack() {
+    nUsed = 0;
+}
 
 namespace Storm::Source::SBig {
 
@@ -693,20 +730,9 @@ void __fastcall TSFixedArray_Ui_Destructor_Unref_004217f0(TSGrowableArray_Ui * p
     SMem::SMemFree(pArray->pData, s__I_00708874, -2, 0);
 }
 
-// @was SBIG_ArrayDwordFreeBuffer (pass 6, 2026.08.28)
-// @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
-// @oracle-method PLAUSIBLE. Frees the m_data pointer at +8 and nothing else. Its only xrefs are MSVC exception-unwind funclets, which is where a destructor is referenced from.
-// @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-void __fastcall TSFixedArray_Ui_Destructor(void * pArray) {
-    if (!((TSGrowableArray_Ui*)pArray)->pData) {
-      return;
-    }
-
-    SMem::SMemFree(((TSGrowableArray_Ui*)pArray)->pData, s__I_00708874, -2, 0);
-}
 
 void __fastcall Unreferenced_00421830(void * pArray) {
-    _eh_vector_destructor_iterator_(pArray, sizeof(BigBuffer), 0x10, TSFixedArray_Ui_Destructor);
+    ((BigStack*)pArray)->~BigStack();
 }
 
 void __fastcall Unreferenced_00421840(TSGrowableArray_Ui * pArray) {
@@ -1035,48 +1061,7 @@ void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuf
     } while (nByteIndex < nWordCount * 4);
 }
 
-// Destroys a whole BigData (0x168 bytes): frees sOutBuffer.pData (the <Uc> output array at +0x158, data pointer +0x160), vector-destructs the 16 BigBuffers of sStack (+0x14, 0x14 bytes each, nUsed at +0x154) with TSFixedArray_Ui_Destructor, then frees sPrimary.pData (the <Ui> array at +0, data pointer +8). +0x14 + 0x144 = +0x158 puts the output buffer in the same object, so the argument is the BigData handle SBigDel and SBIG_Destructor pass, not a BigStack.
-// BigBuffer = {+0 nCapacity, +4 nCount, +8 pData, +0xc nGrowStep, +0x10 nStartWord}; Count() = nCount - nStartWord (PPC oracle .Count__9BigBuffer).
-// Provenance: asm 00421d80; the PPC Storm has no destructor symbol to confirm the name.
-void __fastcall BigData_Destructor(BigData * pBigData) {
-    pfnEHHandlerRoutine pEhHandler = __GSHandlerCheck_EH_6c9f58;
-    void* pExceptionList = ExceptionList;
-    ExceptionList = &pExceptionList;
-    uint8_t* pObject = pBigData->sOutBuffer.pData;
-    int nEhState = 0;
-    if (pObject) {
-      SMem::SMemFree(pObject, s__E_00708880, -2, 0);
-    }
 
-    _eh_vector_destructor_iterator_(&pBigData->sStack, sizeof(BigBuffer), 0x10, TSFixedArray_Ui_Destructor);
-    uint32_t* pObject_00 = pBigData->sPrimary.pData;
-    if (pObject_00) {
-      SMem::SMemFree(pObject_00, s__I_00708874, -2, 0);
-    }
-
-    ExceptionList = pExceptionList;
-}
-
-// Builds the big-number object's stack of 16 TSFixedArray<unsigned int> buffers through the compiler's array iterator.
-BigData * __fastcall SBIG_Constructor(BigData * pBigData) {
-    pfnEHHandlerRoutine pEhHandler = __GSHandlerCheck_EH_6c9f88;
-    void* pExceptionList = ExceptionList;
-    ExceptionList = &pExceptionList;
-    pBigData->sPrimary.nCapacity = 0;
-    pBigData->sPrimary.nCount = 0;
-    pBigData->sPrimary.pData = 0;
-    pBigData->sPrimary.nGrowStep = 0;
-    pBigData->sPrimary.nStartWord = 0;
-    int nEhState = 0;
-    _eh_vector_constructor_iterator_(&pBigData->sStack, sizeof(BigBuffer), 0x10, (void (__fastcall *)(void*))SSystem::TSFixedArray_Ui_Constructor, TSFixedArray_Ui_Destructor);
-    pBigData->sStack.nUsed = 0;
-    pBigData->sOutBuffer.nCapacity = 0;
-    pBigData->sOutBuffer.nLen = 0;
-    pBigData->sOutBuffer.pData = 0;
-    pBigData->sOutBuffer.nGrowStep = 0;
-    ExceptionList = pExceptionList;
-    return pBigData;
-}
 
 void __thiscall SBIG_EnsureCapacity(BigBuffer * pDwordArray, uint32_t nIndex, int32_t bZeroFill) {
     uint32_t nNewCapacity;
@@ -2177,7 +2162,7 @@ void __stdcall SBigDec(BigData * pDstBignum, BigData * pSrcBignum) {
 
 // @oracle-note 2026-08-28 pass 4. NOT SBigDel - that is 00424e40. This takes 'this' in ECX plus a delete-flags byte on the stack, which is MSVC's compiler-generated scalar deleting destructor for the BigBuffer object, not a Storm C API entry point. It sits inside the alphabetical SBig* export run purely by linker layout.
 void * __thiscall SBIG_Destructor(BigData * pBigData, uint8_t byDeleteFlags) {
-    BigData_Destructor(pBigData);
+    pBigData->~BigData();
     if (byDeleteFlags & 1 && pBigData) {
       SMem::SMemFree(pBigData, "delete", -1, 0);
     }
@@ -2246,20 +2231,7 @@ BOOL __stdcall SBigIsZero(BigData * pBigNum) {
 // @oracle Mac PPC 1.10b Storm -- PPC SBigNew -> 100995c0, calls .SMemAlloc + .__construct_array. 1.14d: SMemAlloc(0x168, .\SOURCE\SBig.cpp:0x521) then the EH vector constructor. 12 callers outside SBig, pairing with SBigDel 00424e40.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 void __stdcall SBigNew(BigData * * ppBigData) {
-    int nSehState = -1; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-    pfnEHHandlerRoutine pSehHandler = __GSHandlerCheck_EH_6c9fc1; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-    void* pSehPrev = ExceptionList;
-    ExceptionList = &pSehPrev;
-    BigData* pBigNum = (BigData*)SMem::SMemAlloc(sizeof(BigData), ".\\SOURCE\\SBig.cpp", 0x521, 0);
-    nSehState = 0;
-    if (pBigNum) {
-      pBigNum = SBIG_Constructor(pBigNum);
-      *ppBigData = pBigNum;
-    } else {
-      *ppBigData = 0;
-    }
-
-    ExceptionList = pSehPrev;
+    *ppBigData = new (SMem::SMemAlloc(sizeof(BigData), ".\\SOURCE\\SBig.cpp", 0x521, 0)) BigData;
 }
 
 // @renamed-from SBIG_BitwiseNotWrapper (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3263,7 +3235,7 @@ void __stdcall SBigDel(BigData * pBigData) {
       return;
     }
 
-    BigData_Destructor(pBigData);
+    pBigData->~BigData();
     SMem::SMemFree(pBigData, "delete", -1, 0);
 }
 
@@ -3781,21 +3753,6 @@ BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_0060e220(BigBuffer * 
     pBitSet->nCount = 0;
     pBitSet->pData = 0;
     return pBitSet;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9f58(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9f88(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9fc1(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
 }
 
 // compiler-generated C++ EH handler; its frame is never registered with the OS
