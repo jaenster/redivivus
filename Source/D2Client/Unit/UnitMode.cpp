@@ -848,24 +848,23 @@ static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nA
           pSkill = D2Common::Units::GetRightSkill(pPlayerUnit);
         break;
         default:
-          goto clear_selection;
+          pSkill = nullptr;
+        break;
       }
 
       D2SkillsTxt* pSkillsTxt;
       if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f) , (int)eSkillId < 0) || !(pSkillsTxt = (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        clear_selection:
         GAME::Select::SELECT_UpdateUnitSelection(nullptr);
         return 0;
       }
     } else {
-      if (!pTargetUnit || !FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
+      if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
         GAME::Select::SELECT_UpdateUnitSelection(nullptr);
         return 0;
       }
     }
 
-    BOOL BVar1 = UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType);
-    if (BVar1) {
+    if (UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
       UNITMODE_HandleMoveAction(pPlayerUnit, nTargetGUID, nActionType, eTargetType);
       return 0;
     }
