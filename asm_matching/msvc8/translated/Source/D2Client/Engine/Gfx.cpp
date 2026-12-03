@@ -1556,7 +1556,8 @@ static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPa
       return;
     }
 
-    uint32_t dwMonCode = *(uint32_t*)D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)->Code;
+    char szRawMonCode[4];
+    memcpy(szRawMonCode, D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)->Code, sizeof(szRawMonCode));
     D2MonModeTxt* pMonMode = D2Common::DATATBLS::TokTbls::TxtGetMonModeLine(nModeId, 1);
     if (!pMonMode) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe86);
@@ -1585,9 +1586,9 @@ static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPa
     szCompToken[1] = ((uint8_t*)pnComponentCode)[1] == ' ' ? 0 : ((uint8_t*)pnComponentCode)[1];
     szCompToken[2] = ((uint8_t*)pnComponentCode)[2] == ' ' ? 0 : ((uint8_t*)pnComponentCode)[2];
     szCompToken[3] = '\0';
-    szMonCode[0] = ((uint8_t*)&dwMonCode)[0] == ' ' ? 0 : ((uint8_t*)&dwMonCode)[0];
-    szMonCode[1] = ((uint8_t*)&dwMonCode)[1] == ' ' ? 0 : ((uint8_t*)&dwMonCode)[1];
-    szMonCode[2] = ((uint8_t*)&dwMonCode)[2] == ' ' ? 0 : ((uint8_t*)&dwMonCode)[2];
+    szMonCode[0] = (uint8_t)szRawMonCode[0] == ' ' ? 0 : (uint8_t)szRawMonCode[0];
+    szMonCode[1] = (uint8_t)szRawMonCode[1] == ' ' ? 0 : (uint8_t)szRawMonCode[1];
+    szMonCode[2] = (uint8_t)szRawMonCode[2] == ' ' ? 0 : (uint8_t)szRawMonCode[2];
     szMonCode[3] = '\0';
     szAnimToken[0] = (uint8_t)dwToken == ' ' ? 0 : (uint8_t)dwToken;
     szAnimToken[1] = (uint8_t)(dwToken >> 8) == ' ' ? 0 : (uint8_t)(dwToken >> 8);
