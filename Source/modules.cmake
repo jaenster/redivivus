@@ -130,11 +130,12 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/WindowHandle.cpp  # 0041c2a0, 8 runs
     Source/Storm/Source/SComp.cpp  # 0041c3d0, 10 runs
     Source/Storm/Source/SMemOps.cpp  # 0041d200, 1 run
-    Source/Storm/Source/SSignature.cpp  # 0041d320, 4 runs
+    Source/Storm/Source/SSignature.cpp  # 0041d320, 3 runs
     Source/Storm/Source/SLog.cpp  # 0041fa40, 1 run
     Source/Storm/StormRoot.cpp  # 00420290, 1 run
     Source/Storm/Source/SBig.cpp  # 00420eb0, 15 runs
     Source/Storm/3rdparty/zlib/trees.cpp  # 00421040, 4 runs
+    Source/Storm/Source/Crypt.cpp  # 00425720, 1 run
     Source/Storm/3rdparty/zlib/deflate.cpp  # 00427160 (outside the module's runs), 1 run
     Source/Storm/3rdparty/zlib/inflate.cpp  # 00429810 (outside the module's runs), 1 run
     Source/Storm/3rdparty/zlib/adler32.cpp  # 0042b660 (outside the module's runs), 1 run
