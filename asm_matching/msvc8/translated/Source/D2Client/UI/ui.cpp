@@ -3585,76 +3585,50 @@ static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, i
 }
 
 void __stdcall UI_DrawMercenaryHealthBar() {
-    int32_t nWorldOffset;
-    int nBorderShift;
-    int nScreenY;
-    int nScreenX;
-    uint32_t eBorderType;
-    eBorderType = Path::DRAW_GetTypeOfBorder();
-    if (eBorderType == 3) {
+    if (Path::DRAW_GetTypeOfBorder() == 3) {
       return;
     }
 
-    int32_t nCoord;
-    nCoord = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nCoord == -1) {
+    int32_t nMercGUID = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
+    if (nMercGUID == -1) {
       return;
     }
 
-    D2RosterPetSeedStrc* pSeed;
-    pSeed = GAME::RosterPets::GetSeed(nCoord);
-    if (pSeed->nState != 1) {
+    if (GAME::RosterPets::GetSeed(nMercGUID)->nState != 1) {
       return;
     }
 
-    D2UnitStrc* pMercUnit;
-    pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nCoord, UNIT_MONSTER);
+    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGUID, UNIT_MONSTER);
     if (!pMercUnit) {
       return;
     }
 
-    eBorderType = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (!eBorderType) {
-      nCoord = D2Common::Units::GetScreenX(pMercUnit);
-      nWorldOffset = Path::DRAW_GetWorldOffsetX();
-      nHealthBarScreenX = nCoord - nWorldOffset;
-      nCoord = D2Common::Units::GetScreenY(pMercUnit);
-      nWorldOffset = Path::DRAW_GetWorldOffsetY();
-      gnMercenaryHealthBarScreenY = nCoord - nWorldOffset;
-      UI_ShowMonsterNameBar(1, pMercUnit);
-      return;
-    }
+    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+      int32_t nPrecisionX = D2Common::Units::GetPrecisionX(pMercUnit);
+      int32_t nPrecisionY = D2Common::Units::GetPrecisionY(pMercUnit);
+      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+        return;
+      }
 
-    nCoord = D2Common::Units::GetPrecisionX(pMercUnit);
-    nWorldOffset = D2Common::Units::GetPrecisionY(pMercUnit);
-    eBorderType = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nCoord, nWorldOffset);
-    if (!eBorderType) {
-      return;
-    }
-
-    D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nCoord, nWorldOffset, 0, &nScreenX, &nScreenY);
-    eBorderType = Path::DRAW_GetTypeOfBorder();
-    switch (eBorderType) {
-      case 1:
-        {
-          nBorderShift = -(ScreenSizeX / 4);
+      int nScreenX;
+      int nScreenY;
+      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      switch (Path::DRAW_GetTypeOfBorder()) {
+        case 1:
+          nScreenX -= ScreenSizeX / 4;
           break;
-        }
-      default:
-        {
-          goto place_health_bar;
-        }
-      case 2:
-        {
-          nBorderShift = ScreenSizeX / 4;
+        case 2:
+          nScreenX += ScreenSizeX / 4;
           break;
-        }
+      }
+
+      nHealthBarScreenX = nScreenX;
+      gnMercenaryHealthBarScreenY = nScreenY + 0x10;
+    } else {
+      nHealthBarScreenX = D2Common::Units::GetScreenX(pMercUnit) - Path::DRAW_GetWorldOffsetX();
+      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pMercUnit) - Path::DRAW_GetWorldOffsetY();
     }
 
-    nScreenX += nBorderShift;
-    place_health_bar:
-    gnMercenaryHealthBarScreenY = nScreenY + 0x10;
-    nHealthBarScreenX = nScreenX;
     UI_ShowMonsterNameBar(1, pMercUnit);
 }
 
@@ -8645,44 +8619,47 @@ void __stdcall INPUT_GambleRepairClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 void __fastcall UI_HandleHoradricCubePacket(uint8_t * pPacket) {
-    D2UnitStrc* pPlayerUnit_lcl;
-    eD2Sounds nSoundId;
     switch (pPacket[5]) {
-      case '\0':
+      case 0:
+        UseItem::nHoradricCubeUIState = 0;
         gnNpcShopActiveTab = *(uint32_t*)(pPacket + 1);
-      UseItem::nHoradricCubeUIState = 0;
-      UI_ShowHoradricCubeTransmuteDialog();
-      return;
-      case '\x04':
+        UI_ShowHoradricCubeTransmuteDialog();
+        return;
+
+      case 1:
+        UseItem::UI_CloseHoradricCubeWindow();
+        return;
+
+      case 4:
         gnPlayerCashDisplay = 2;
-      if (Dialog::gpHoradricCubeDialog) {
-        Dialog::FreeDialogStrc(Dialog::gpHoradricCubeDialog);
-        Dialog::gpHoradricCubeDialog = 0;
+        if (Dialog::gpHoradricCubeDialog) {
+          Dialog::FreeDialogStrc(Dialog::gpHoradricCubeDialog);
+          Dialog::gpHoradricCubeDialog = 0;
+        }
+        return;
+
+      case 5: {
+        D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
+        if (pPacket[6]) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
+        } else {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+        }
+        UseItem::UI_CloseHoradricCubeWindow();
+        return;
       }
 
-      return;
-      case '\x05':
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerUnit_lcl->pInventory, nullptr);
-      nSoundId = SOUND_CURSOR_POINT_DROP;
-      if (pPacket[6] == '\0') {
-        nSoundId = SOUND_CURSOR_ERROR;
-      }
-
-      Sound::SOUND_PlaySound(nSoundId, nullptr, 0, 0, 0);
-      case '\x01':
+      case 6:
+      case 7:
         UseItem::UI_CloseHoradricCubeWindow();
-      return;
-      case '\x06':
+        npcmenu::NPCMENU_CloseCubeUI();
+        return;
 
-      case '\a':
-        UseItem::UI_CloseHoradricCubeWindow();
-      npcmenu::NPCMENU_CloseCubeUI();
-      return;
+      default:
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x354);
+        exit(-1);
     }
-
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x354);
-    exit(-1);
 }
 
 // 1.14d mac: 000fb2f5

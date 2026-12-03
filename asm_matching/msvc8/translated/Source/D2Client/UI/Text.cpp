@@ -82,7 +82,7 @@ typedef int (__stdcall *fpDialogFunc)();
 typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 #endif
 
-static unsigned int gnScrollingTextBoxTopY = 0xc; D2_STATIC_GUARD(gnScrollingTextBoxTopY, "gnScrollingTextBoxTopY");
+static int gnScrollingTextBoxTopY = 0xc; D2_STATIC_GUARD(gnScrollingTextBoxTopY, "gnScrollingTextBoxTopY");
 static D2UIFlagInitStrc gsUITextFlagInit[7] = {
     {
         /* .eEventType = */ 0x0,
@@ -3208,17 +3208,12 @@ void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_0049e800() {
 }
 
 D2_INLINE void __stdcall TEXT_SetTextBoxExclusionRect() {
-    RECT nRectLeft;
-    int nScreenBottom = Inv::ScreenSizeY - 0x35;
-    nRectLeft.top = gnScrollingTextBoxTopY;
-    nRectLeft.bottom = gnScrollingTextBoxTopY + 0xb6;
-    if (nRectLeft.bottom >= nScreenBottom) {
-      nRectLeft.bottom = nScreenBottom;
-    }
-
-    nRectLeft.left = gnTextBoxExclusionX - 10;
-    nRectLeft.right = gnTextBoxExclusionX + 0x14f;
-    GAME::Select::SELECT_SetExclusionRect(&nRectLeft);
+    RECT sRect;
+    sRect.top = gnScrollingTextBoxTopY;
+    sRect.bottom = gnScrollingTextBoxTopY + 0xb6 < Inv::ScreenSizeY - 0x35 ? gnScrollingTextBoxTopY + 0xb6 : Inv::ScreenSizeY - 0x35;
+    sRect.left = gnTextBoxExclusionX - 10;
+    sRect.right = gnTextBoxExclusionX + 0x14f;
+    GAME::Select::SELECT_SetExclusionRect(&sRect);
     GAME::Select::ClearSelectedUnit();
 }
 

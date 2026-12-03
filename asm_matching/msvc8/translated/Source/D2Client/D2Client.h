@@ -93,7 +93,6 @@ struct D2UnitStrc;
 struct D2Wall2CellStrc;
 struct D2Wall2DrawEntryStrc;
 struct D2Wall2DrawListStrc;
-struct D2WardenModuleFuncsStrc;
 struct D2WardenModuleObjectStrc;
 struct D2WaypointStrc;
 struct DC6;
@@ -3312,19 +3311,15 @@ struct D2Wall2CellStrc {
     /* 0x20 */ struct D2Wall2DrawEntryStrc * pUnderFloorList; // WALL2_AddLowerWallTile (tile types 0x10..0x13) inserts sorted; WALL2_DrawUnderFloorTiles walks
 };
 #endif // D2_DEFINED_D2Wall2CellStrc
-#ifndef D2_DEFINED_D2WardenModuleFuncsStrc
-#define D2_DEFINED_D2WardenModuleFuncsStrc
-struct D2WardenModuleFuncsStrc {
-    /* 0x00 */ void (__fastcall *pfnGenerateRC4Keys)(struct D2WardenModuleObjectStrc *, int, void *, uint32_t);
-    /* 0x04 */ void (__fastcall *pfnUnload)(struct D2WardenModuleObjectStrc *, int);
-    /* 0x08 */ void (__fastcall *pfnHandlePacket)(struct D2WardenModuleObjectStrc *, int, void *, uint32_t, uint32_t *);
-    /* 0x0C */ void (__fastcall *pfnTick)(struct D2WardenModuleObjectStrc *, int, uint32_t);
-};
-#endif // D2_DEFINED_D2WardenModuleFuncsStrc
 #ifndef D2_DEFINED_D2WardenModuleObjectStrc
 #define D2_DEFINED_D2WardenModuleObjectStrc
+// The interface a loaded Warden module hands back from its CreateInterface export. Polymorphic in
+// the module: the game calls each slot through the object's vfptr, this in ecx.
 struct D2WardenModuleObjectStrc {
-    /* 0x00 */ struct D2WardenModuleFuncsStrc * pFuncs;
+    virtual void GenerateRC4Keys(void * pSeed, uint32_t nSeedLen) = 0;
+    virtual void Unload() = 0;
+    virtual void HandlePacket(void * pData, uint32_t nLen, uint32_t * pnConsumed) = 0;
+    virtual void Tick(uint32_t nTicks) = 0;
 };
 #endif // D2_DEFINED_D2WardenModuleObjectStrc
 #ifndef D2_DEFINED_D2WardenModuleStrc
