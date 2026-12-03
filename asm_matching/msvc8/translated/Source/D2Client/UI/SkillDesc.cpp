@@ -1353,57 +1353,38 @@ static BOOL __stdcall SKILLDESC_CalcAttackRateBonus(int * pnAttackRate, int32_t 
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    struct D2InventoryStrc* t2_c2 = pUnit2->pInventory;
     *pnColor = 0;
-    int32_t nAttackRate;
-    nAttackRate = D2Common::Units::GetAttackRate(pUnit2);
-    *pnAttackRate = nAttackRate;
-    if (!pUnit) {
-      if (!t2_c2) {
-        goto apply_tohit_bonuses;
-      }
-
-      pUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(t2_c2);
-      if (!pUnit) {
-        goto apply_tohit_bonuses;
-      }
+    *pnAttackRate = D2Common::Units::GetAttackRate(pUnit2);
+    if (!pUnit && pUnit2->pInventory) {
+      pUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory);
     }
 
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_MissilePotion) {
+    if (pUnit && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_MissilePotion) {
       *pnAttackRate = 0;
       *pnColor = 0;
     }
 
-    apply_tohit_bonuses:
-    nAttackRate = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit2, pUnit, pSkill, 0);
-    int32_t nToHitFromStat = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_tohit_percent, 0);
-    uint32_t nSkillToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit2, (int)pSkillsTxt->skill, nSkillLevel);
-    int nTotalToHitBonus = nAttackRate + nToHitFromStat + nSkillToHit;
+    int nToHitBonus = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit2, pUnit, pSkill, 0);
+    nToHitBonus += D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_tohit_percent, 0);
+    nToHitBonus += D2Common::Skills::SKILLS_CalcToHit(pUnit2, (int)pSkillsTxt->skill, nSkillLevel);
     if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      int nProgressiveToHit;
-      nProgressiveToHit = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_progressive_tohit, 0);
+      int nProgressiveToHit = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_progressive_tohit, 0);
       if (nProgressiveToHit) {
-        nTotalToHitBonus += nProgressiveToHit;
+        nToHitBonus += nProgressiveToHit;
         *pnColor = 3;
       }
     }
 
-    *pnAttackRate = *pnAttackRate * nTotalToHitBonus / 100 + *pnAttackRate;
-    BOOL bHasArmorState = D2Common::DATATBLS::ItemStats::STATES_HasAttBlueFlagState(pUnit2);
-    if (bHasArmorState) {
+    *pnAttackRate += *pnAttackRate * nToHitBonus / 100;
+    if (D2Common::DATATBLS::ItemStats::STATES_HasAttBlueFlagState(pUnit2)) {
       *pnColor = 3;
     }
-
-    bHasArmorState = D2Common::DATATBLS::ItemStats::STATES_HasAttRedFlagState(pUnit2);
-    if (bHasArmorState) {
+    if (D2Common::DATATBLS::ItemStats::STATES_HasAttRedFlagState(pUnit2)) {
       *pnColor = 1;
     }
 
