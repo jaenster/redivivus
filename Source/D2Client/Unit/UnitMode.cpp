@@ -724,50 +724,50 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
 // Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call UNITMODE_CanInterruptSkill first; if the skill cannot be interrupted the pending-interact state is queued (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID). Clears pending-interact on successful dispatch.
 // The whole 28-byte local area (SUB ESP,0x1c) is ONE message object, the first seven fields of D2ServerMessageHandleStrc. Both click paths zero all seven dwords and then write TWO of them before the call: MOV [EBP-0x1c],EAX = the target unit TYPE (arg at EBP+0xc) and MOV [EBP-0x18],EBX = the target GUID. Typed uint32_t[7] (the seven dwords) rather than D2ServerMessageHandleStrc because that struct is declared 32 bytes and does not fit this frame - its 8th field (nOwnerGUID) belongs to a different caller's frame.
 static void __stdcall UNITMODE_HandleMoveAction(D2UnitStrc * pUnit, int32_t nTargetGUID, uint32_t nActionType, eD2UnitType eTargetType) {
-    BOOL bHandled;
-    uint8_t nPacketId;
     uint32_t sMsg[7];
-    uint32_t dwClickFlags;
-    dwClickFlags = GAME::Game::GetMouseClickFlags();
-    sMsg[1] = nTargetGUID;
-    if (dwClickFlags & 8) {
-      dwClickFlags = UNITMODE_CanInterruptSkill(pUnit);
-      if (!dwClickFlags) {
-        goto queue_pending_interact;
+    if (GAME::Game::GetMouseClickFlags() & 8) {
+      if (!UNITMODE_CanInterruptSkill(pUnit)) {
+        if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+          pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
+          pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = nActionType;
+          pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetType;
+          pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
+        }
+        return;
       }
 
-      memset(sMsg + 2, 0, 5 * sizeof(sMsg[0]));
+      memset(sMsg, 0, sizeof(sMsg));
       sMsg[0] = eTargetType;
-      bHandled = HandleMessage(0x18, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0);
-      if (bHandled) {
-        nPacketId = 4;
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(nPacketId, eTargetType, nTargetGUID);
+      sMsg[1] = nTargetGUID;
+      if (HandleMessage(0x18, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(4, eTargetType, nTargetGUID);
       }
     } else {
-      dwClickFlags = UNITMODE_CanInterruptSkill(pUnit);
-      if (!dwClickFlags) {
-        goto queue_pending_interact;
+      if (!UNITMODE_CanInterruptSkill(pUnit)) {
+        if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+          pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
+          pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = nActionType;
+          pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetType;
+          pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
+        }
+        return;
       }
 
-      memset(sMsg + 2, 0, 5 * sizeof(sMsg[0]));
+      memset(sMsg, 0, sizeof(sMsg));
       sMsg[0] = eTargetType;
-      bHandled = HandleMessage(0, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0);
-      if (bHandled) {
-        nPacketId = 2;
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(nPacketId, eTargetType, nTargetGUID);
+      sMsg[1] = nTargetGUID;
+      if (HandleMessage(0, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(2, eTargetType, nTargetGUID);
       }
     }
-    if (!pUnit) {
-      return;
-    }
-    if (pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
       pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
       pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
     }
 
-    queue_pending_interact:
     if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = nActionType;
