@@ -952,7 +952,7 @@ uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUn
             exit(-1);
           }
 
-          D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
+          D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
           if (!pQuestRecord) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
             exit(-1);
