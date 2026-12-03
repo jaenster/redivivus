@@ -686,62 +686,48 @@ static_assert(sizeof(D2SaveCorpseStrc) == 0xc, "a save corpse record is 12 bytes
 
 // Serializes a player's corpse into the save buffer. Writes magic word 0x4D4A then a has-corpse flag (uint16). If no live corpse unit exists, returns 4 (header-only bytes). Otherwise writes the corpse's world position (X/Y) and delegates to SAVE_SerializeInventoryItems to append the corpse inventory. Returns total bytes written (inventory size + 16) or halts with fatal error 0x97a/0x984 on buffer-overflow or inventory serialization failure.
 int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pData, uint32_t nSize, int32_t nParam) {
-    int nCorpsePosX;
-    int nCorpsePosY;
-    int nInventoryBytes;
-    uint32_t dwUninitSlot;
-    D2UnitStrc* pCorpseUnit = 0;
-    uint16_t wHasCorpse = 0;
     D2InventoryStrc* pInventory = pUnit->pInventory;
+    D2UnitStrc* pCorpseUnit = nullptr;
+    uint16_t wCorpseCount = 0;
     D2CorpseStrc* pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pInventory);
     if (pRoomCorpse) {
-      uint32_t nCorpseGUID;
-      nCorpseGUID = D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pRoomCorpse);
-      pCorpseUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpseGUID);
+      pCorpseUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pRoomCorpse));
       if (pCorpseUnit) {
-        wHasCorpse = 1;
+        wCorpseCount = 1;
       }
     }
 
-    ((uint16_t*)pData)[0] = 0x4d4a;
-    ((uint16_t*)pData)[1] = wHasCorpse;
-    if (pCorpseUnit) {
-      eD2UnitType eCorpseUnitType = pCorpseUnit->eUnitType;
-      if (eCorpseUnitType == UNIT_OBJECT || (int)eCorpseUnitType > 3 && (int)eCorpseUnitType <= 5) {
-        nCorpsePosX = pCorpseUnit->pPath.pStaticPath->nPosX;
-      } else if (pCorpseUnit->pPath.pDynamicPath) {
-        nCorpsePosX = D2Common::PATH::DynamicPath::GetXPos(pCorpseUnit->pPath.pDynamicPath);
-      } else {
-        nCorpsePosX = 0;
-      }
+    *(uint16_t*)pData = 0x4d4a;
+    pData += 2;
+    nSize -= 4;
+    *(uint16_t*)pData = wCorpseCount;
+    pData += 2;
 
-      eCorpseUnitType = pCorpseUnit->eUnitType;
-      if (eCorpseUnitType == UNIT_OBJECT || (int)eCorpseUnitType > 3 && (int)eCorpseUnitType <= 5) {
-        nCorpsePosY = pCorpseUnit->pPath.pStaticPath->nPosY;
-      } else if (pCorpseUnit->pPath.pDynamicPath) {
-        nCorpsePosY = D2Common::PATH::DynamicPath::GetYPos(pCorpseUnit->pPath.pDynamicPath);
-      } else {
-        nCorpsePosY = 0;
-      }
-      if (nSize - 4 < sizeof(D2SaveCorpseStrc)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97a);
-        exit(-1);
-      } else {
-        D2SaveCorpseStrc* pRecord = (D2SaveCorpseStrc*)(pData + 4);
-        pRecord->dwUnused = dwUninitSlot;
-        pRecord->nPosX = nCorpsePosX;
-        pRecord->nPosY = nCorpsePosY;
-        nInventoryBytes = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, (uint8_t*)(pRecord + 1), nSize - 0x10, 0, nParam, 0);
-        if (!(nInventoryBytes > 0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
-          exit(-1);
-        }
-
-        return nInventoryBytes + 0x10;
-      }
+    if (!pCorpseUnit) {
+      return 4;
     }
 
-    return 4;
+    D2SaveCorpseStrc sCorpse;
+    const int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCorpseUnit);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCorpseUnit);
+    if (nSize < sizeof(sCorpse)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97a);
+      exit(-1);
+    }
+
+    sCorpse.nPosX = nX;
+    sCorpse.nPosY = nY;
+    memcpy(pData, &sCorpse, sizeof(sCorpse));
+    pData += sizeof(sCorpse);
+    nSize -= sizeof(sCorpse);
+
+    const int nWritten = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, pData, nSize, 0, nParam, 0);
+    if (nWritten <= 0) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
+      exit(-1);
+    }
+
+    return nWritten + 0x10;
 }
 
 static D2SaveFileHeaderStrc * __stdcall PLRSAVE_MakeSaveFileReturnBuffer(int32_t nPlayerId, int32_t nExperiencePoints, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFileHeaderStrc * pSaveFileHeader, int32_t nParam) {
