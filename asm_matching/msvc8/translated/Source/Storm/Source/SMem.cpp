@@ -952,14 +952,7 @@ BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFl
     if (!bBlockValid) {
       return 0;
     }
-    if (!pObject) {
-      pBlock = 0;
-    } else {
-      pBlock = (D2FogHeapBlockHdrStrc*)((char*)pObject - sizeof(D2FogHeapBlockHdrStrc));
-      if (pBlock->byFlags & 8) {
-        pBlock = ((D2FogHeapBlockHdrStrc**)pBlock)[-1];
-      }
-    }
+    pBlock = SMEM_BlockFromObject(pObject);
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     D2FogHeapDescStrc* pHeap = SMEM_HeapFromBlock(pBlock);
@@ -1003,14 +996,7 @@ HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * pObject) {
     }
 
     D2FogHeapBlockHdrStrc* pBlock;
-    if (!pObject) {
-      pBlock = 0;
-    } else {
-      pBlock = (D2FogHeapBlockHdrStrc*)((char*)pObject - sizeof(D2FogHeapBlockHdrStrc));
-      if (pBlock->byFlags & 8) {
-        pBlock = ((D2FogHeapBlockHdrStrc**)pBlock)[-1];
-      }
-    }
+    pBlock = SMEM_BlockFromObject(pObject);
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     return SMEM_HeapFromBlock(pBlock)->nHash;
@@ -1033,14 +1019,7 @@ int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSour
     if (!nValid) {
       return -1;
     }
-    if (!pObject) {
-      pBlock = 0;
-    } else {
-      pBlock = (D2FogHeapBlockHdrStrc*)((char*)pObject - sizeof(D2FogHeapBlockHdrStrc));
-      if (pBlock->byFlags & 8) {
-        pBlock = ((D2FogHeapBlockHdrStrc**)pBlock)[-1];
-      }
-    }
+    pBlock = SMEM_BlockFromObject(pObject);
 
     SMemGetBlockDataAndSize(pBlock, (uint8_t*)pObject, &nSourceLine, (int*)&szSourceFile);
     return nSourceLine;
@@ -1170,14 +1149,7 @@ BOOL __stdcall SMemHeapFree(HSHEAP nHeapId, uint32_t dwFlags, void * pObject) {
     }
 
     D2FogHeapBlockHdrStrc* pBlock;
-    if (!pObject) {
-      pBlock = 0;
-    } else {
-      pBlock = (D2FogHeapBlockHdrStrc*)((char*)pObject - sizeof(D2FogHeapBlockHdrStrc));
-      if (pBlock->byFlags & 8) {
-        pBlock = ((D2FogHeapBlockHdrStrc**)pBlock)[-1];
-      }
-    }
+    pBlock = SMEM_BlockFromObject(pObject);
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     if (SMEM_HeapFromBlock(pBlock)->nHash != nHeapId) {
@@ -1215,14 +1187,7 @@ int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject)
     if (!nValid) {
       return -1;
     }
-    if (!nBlockAddr) {
-      pBlock = 0;
-    } else {
-      pBlock = (D2FogHeapBlockHdrStrc*)((char*)nBlockAddr - sizeof(D2FogHeapBlockHdrStrc));
-      if (pBlock->byFlags & 8) {
-        pBlock = ((D2FogHeapBlockHdrStrc**)pBlock)[-1];
-      }
-    }
+    pBlock = SMEM_BlockFromObject(nBlockAddr);
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     if (SMEM_HeapFromBlock(pBlock)->nHash != nHeapId) {
       return -1;
@@ -1592,10 +1557,7 @@ uint32_t * __stdcall SMemHeapReAlloc(uint32_t nHeapId, uint32_t dwAllocFlags, ui
       BOOL bIsValid;
       bIsValid = SMEM_CheckValidBlock(pBlock, 1, nullptr, 0);
       if (bIsValid) {
-        pBlockHeader = (D2FogHeapBlockHdrStrc*)(pResult - 2);
-        if (pBlockHeader->byFlags & 8) {
-          pBlockHeader = ((D2FogHeapBlockHdrStrc**)pBlockHeader)[-1];
-        }
+        pBlockHeader = SMEM_BlockFromObject(pResult);
 #if D2_ARCH_X64 || D2_ARCH_ARM64
         if (SMEM_HeapFromBlock(pBlockHeader)->nHash != nHeapId) {
           return nullptr;
@@ -1634,10 +1596,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
       BOOL bIsValid;
       bIsValid = SMEM_CheckValidBlock(pBlock, 1, szSourceFile, nSourceLine);
       if (bIsValid) {
-        pBlockHdr = (D2FogHeapBlockHdrStrc*)pBlock - 1;
-        if (pBlockHdr->byFlags & 8) {
-          pBlockHdr = ((D2FogHeapBlockHdrStrc**)pBlockHdr)[-1];
-        }
+        pBlockHdr = SMEM_BlockFromObject(pBlock);
 
         pHeap = SMEM_LockHeapByBlockPtr((uint32_t*)&nSourceFile, pBlockHdr);
         pResult = SMEM_SatisfyReAllocRequest((int*)&nSourceFile, pHeap, pBlock, pBlockHdr, (uint8_t)dwFlags, nSize);
