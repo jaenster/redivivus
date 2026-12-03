@@ -16119,7 +16119,7 @@ export interface NS_Storm_Source_SSignature<T extends Tier> {
     readonly "SSignatureVerifyStream_GetSignatureLength": EngineFunction<(this: void, pContext: P<T, "D2SsigContextStrc"> | undefined) => number>;
     readonly "SSignatureVerifyStream_ProvideData": EngineFunction<(this: void, pContext: P<T, "D2SsigContextStrc"> | undefined, pData: P<T, "uint8_t"> | undefined, nDataLen: number) => void>;
     readonly "Sha1_Append": EngineFunction<(this: void, pCtx: P<T, "D2Sha1ContextStrc"> | undefined, pData: P<T, "uint8_t"> | undefined, nLen: number) => void>;
-    readonly "Sha1_Finalize": EngineFunction<(this: void, pCtx: P<T, "D2Sha1ContextStrc"> | undefined, pDigest: P<T, "uint8_t"> | undefined) => number>;
+    readonly "Sha1_Finalize": EngineFunction<(this: void, pCtx: P<T, "D2Sha1ContextStrc"> | undefined, pDigest: P<T, "uint8_t"> | undefined) => void>;
     readonly "Sha1_Initialize": EngineFunction<(this: void, pCtx: P<T, "D2Sha1ContextStrc"> | undefined) => void>;
     readonly "Sha1_Pump": EngineFunction<(this: void, pHashState: P<T, "uint32_t"> | undefined, pBuffer: P<T, "uint8_t"> | undefined) => void>;
     readonly "Signature_HasMagic": EngineFunction<(this: void, nTotalSize: number, nOffset: number, pBuffer: P<T, "uint8_t"> | undefined, pnFoundOffset: P<T, "int"> | undefined) => number>;

@@ -33,7 +33,7 @@ D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSign
 D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_13755, "vppn");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_13756, "vpn");
 D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_13757, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13758, "npp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13758, "vpp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_13759, "ppppp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaExportZeroPadded", ::Storm::Source::SSignature::d2lua_ov_13760, "pppn");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaLoadComponent", ::Storm::Source::SSignature::d2lua_ov_13761, "vppn");
@@ -52,7 +52,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13755, "Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_13755, 6, "vppn", "D2Sha1ContextStrc|uint8_t"),
     D2LUA_OV(13756, "Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_13756, 6, "vpn", "uint8_t"),
     D2LUA_OV(13757, "Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_13757, 6, "vnp", "uint8_t"),
-    D2LUA_OV(13758, "Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13758, 6, "npp", "D2Sha1ContextStrc|uint8_t"),
+    D2LUA_OV(13758, "Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13758, 6, "vpp", "D2Sha1ContextStrc|uint8_t"),
     D2LUA_OV(13759, "Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_13759, 6, "ppppp", "BigData|BigData|BigData|BigData|BigData"),
     D2LUA_OV(13760, "Storm.Source.SSignature.SSIGNATURE_RsaExportZeroPadded", ::Storm::Source::SSignature::d2lua_ov_13760, 6, "pppn", "void|BigData|uint8_t"),
     D2LUA_OV(13761, "Storm.Source.SSignature.SSIGNATURE_RsaLoadComponent", ::Storm::Source::SSignature::d2lua_ov_13761, 6, "vppn", "BigData|void"),

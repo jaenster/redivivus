@@ -26255,8 +26255,7 @@ export interface D2SevtTypeEntryStrc {
 }
 /** struct D2Sha1ContextStrc (Source/Storm/Source/SSignature.h). */
 export interface D2Sha1ContextStrc {
-    nBitCountLow: number;
-    nBitCountHigh: number;
+    qwBitCount: CInt64;
     aState: CArray<number>;
     aBuffer: CArray<number>;
     dwUnknown5C: number;
