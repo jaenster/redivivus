@@ -241,43 +241,30 @@ void __fastcall SKILLPAL_OnAuraExpire(D2UnitStrc * pUnit, eD2States eState, D2St
 
 // Paladin skill helper: reduces the remaining duration of active poison and curse states on pUnit by nParam percent (via D2ApplyPercent). Iterates all states flagged as curse states (pAllStatesDataTblFlag0x0B) and adjusts each statlist timeout; reschedules the expiry event for each shortened state. Returns non-zero if at least one state was shortened.
 BOOL __stdcall SKILLPAL_ReducePoisonAndCurseDuration(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPercent) {
-    D2StatListExStrc* pStatList;
-    int32_t nGameFrame2;
-    uint32_t bIsCurseState;
-    int32_t nCurseExpire;
-    int32_t nNewPoisonExpire;
-    int32_t nNewCurseExpire;
-    eD2States eState;
-    int nCurseStateIdx;
-    int nGameFrame;
     BOOL bReduced = 0;
-    BOOL ePoisonState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_poison);
-    if (ePoisonState) {
-      int32_t nPoisonExpire;
-      pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
-      if (pStatList) {
-        nGameFrame = pGame->dwGameFrame;
-        nPoisonExpire = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatList);
-        nNewPoisonExpire = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPoisonExpire - nGameFrame, nPercent, 100) + nGameFrame;
-        D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, nNewPoisonExpire);
-        GAME::Event::SetEvent(pGame, pUnit, 0xc, nNewPoisonExpire, 0, 0);
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_poison)) {
+      D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_poison);
+      if (pPoisonStatList) {
+        const int nGameFrame = pGame->dwGameFrame;
+        const int nRemaining = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pPoisonStatList) - nGameFrame;
+        const int nExpireFrame = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nRemaining, nPercent, 100) + nGameFrame;
+        D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pPoisonStatList, nExpireFrame);
+        GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
         bReduced = 1;
       }
     }
 
-    for (nCurseStateIdx = 0; nCurseStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x0BSize; nCurseStateIdx++) {
-      eState = (eD2States)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x0B[nCurseStateIdx].nStateId;
-      ePoisonState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
-      if (ePoisonState) {
-        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
-        if (pStatList) {
-          bIsCurseState = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckStateFlagArray12(eState);
-          if (bIsCurseState) {
-            nGameFrame = pGame->dwGameFrame;
-            nCurseExpire = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatList);
-            nNewCurseExpire = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nCurseExpire - nGameFrame, nPercent, 100) + nGameFrame;
-            D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, nNewCurseExpire);
-            GAME::Event::SetEvent(pGame, pUnit, 0xc, nNewCurseExpire, 0, 0);
+    for (int nCurseStateIdx = 0; nCurseStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x0BSize; nCurseStateIdx++) {
+      const eD2States eCurseState = (eD2States)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x0B[nCurseStateIdx].nStateId;
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eCurseState)) {
+        D2StatListExStrc* pCurseStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eCurseState);
+        if (pCurseStatList) {
+          if (D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckStateFlagArray12(eCurseState)) {
+            const int nGameFrame = pGame->dwGameFrame;
+            const int nRemaining = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pCurseStatList) - nGameFrame;
+            const int nExpireFrame = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nRemaining, nPercent, 100) + nGameFrame;
+            D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pCurseStatList, nExpireFrame);
+            GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
           }
 
           bReduced = 1;

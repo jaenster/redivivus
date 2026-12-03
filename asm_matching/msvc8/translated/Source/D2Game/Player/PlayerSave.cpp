@@ -1837,36 +1837,34 @@ static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, u
     return 0;
 }
 
-int32_t __fastcall _oldSaveGameLoadingPart7(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * pCorpseHeader, uint32_t nFormat, uint32_t nSize, uint32_t * pnBytesConsumed) {
-    uint32_t pBytesPerCorpse;
+int32_t __fastcall _oldSaveGameLoadingPart7(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pSection, uint32_t nFormat, int32_t nRemainingSize, uint32_t * pnBytesConsumed) {
     *pnBytesConsumed = 0;
-    if (nFormat >= 0x47 && nFormat <= 0x60) {
-      if (*pCorpseHeader != 0x4d4a) {
-        return 0xe;
-      }
-
-      uint16_t nCorpseCount = pCorpseHeader[1];
-      uint8_t* pCorpseData = (uint8_t*)(pCorpseHeader + 2);
-      int nRemainingBytes = nSize - 4;
-      uint32_t nBytesConsumed = 4; // was kept in the pCorpseHeader parameter slot
-      D2UnitStrc* pCurrentUnit = pUnit;
-      for (nSize = 0; nSize < nCorpseCount; nSize++) {
-        int32_t nCorpseResult;
-        nCorpseResult = _oldSaveGameLoadingPart7_part1(pCorpseData, nFormat, nRemainingBytes, &pBytesPerCorpse, pCurrentUnit, pGame);
-        if (nCorpseResult) {
-          return nCorpseResult;
-        }
-
-        nBytesConsumed += pBytesPerCorpse;
-        pCorpseData += pBytesPerCorpse;
-        nRemainingBytes -= pBytesPerCorpse;
-      }
-
-      *pnBytesConsumed = nBytesConsumed;
-      return 0;
+    if (nFormat < 0x47 || nFormat > 0x60) {
+      return 1;
+    }
+    if (*(uint16_t*)pSection != 0x4d4a) {
+      return 0xe;
     }
 
-    return 1;
+    pSection += 2;
+    const uint16_t nCorpseCount = *(uint16_t*)pSection;
+    pSection += 2;
+    nRemainingSize -= 4;
+    uint32_t nBytesConsumed = 4;
+    for (uint32_t nCorpse = 0; nCorpse < nCorpseCount; nCorpse++) {
+      uint32_t nCorpseBytes;
+      const int32_t nCorpseResult = _oldSaveGameLoadingPart7_part1(pSection, nFormat, nRemainingSize, &nCorpseBytes, pUnit, pGame);
+      if (nCorpseResult) {
+        return nCorpseResult;
+      }
+
+      nBytesConsumed += nCorpseBytes;
+      pSection += nCorpseBytes;
+      nRemainingSize -= nCorpseBytes;
+    }
+
+    *pnBytesConsumed = nBytesConsumed;
+    return 0;
 }
 
 int __fastcall Unreferenced_00533a60(int param_1, int param_2) {
@@ -2246,7 +2244,7 @@ int32_t __fastcall SEVER_loadFrom_Old_Savegame(::SGAMEDATA * pGame, D2ClientStrc
     if (!nResult) {
       nSavefileSize -= nRead;
       pSection += nRead;
-      nResult = _oldSaveGameLoadingPart7(pGame, pUnit, (short*)pSection, nVersion, nSavefileSize, &nRead);
+      nResult = _oldSaveGameLoadingPart7(pGame, pUnit, pSection, nVersion, nSavefileSize, &nRead);
       if (!nResult) {
         nSavefileSize -= nRead;
         pSection += nRead;

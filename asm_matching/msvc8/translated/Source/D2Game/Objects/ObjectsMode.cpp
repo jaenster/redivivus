@@ -2010,32 +2010,24 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     }
     if (!pUnit2) {
       pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
-      if (!pUnit2) {
-        goto apply_tohit_bonuses;
-      }
     }
-
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_MissilePotion) {
+    if (pUnit2 && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_MissilePotion) {
       *pnToHit = 0;
     }
 
-    apply_tohit_bonuses:
-    int nBonus = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 0) + D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
+    const int nBonus = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 0) + D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
-    int nToHit = *pnToHit;
-    nToHit += ((nSkillLevel - 1) * pSkillsTxt->LevToHit + pSkillsTxt->ToHit + nBonus) * nToHit / 100;
-    *pnToHit = nToHit;
+    const int nToHit = *pnToHit;
+    *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
     if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
       return;
     }
 
     int nCharClassId = pUnit->nClassId;
     D2CharStatsTxt* pCharStatsTxt = nCharClassId >= 0 && nCharClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClassId : nullptr;
-    if (!pCharStatsTxt) {
-      return;
+    if (pCharStatsTxt) {
+      *pnToHit += pCharStatsTxt->ToHitFactor;
     }
-
-    *pnToHit = pCharStatsTxt->ToHitFactor + nToHit;
 }
 
 // Returns a shrine's effective stat bonus for the given unit stat. For most stats (resistances, stamina, experience, etc.) returns nParam unchanged. For UNITSTAT_tohit, computes the attack rate via SKILL_GetAttackRateForWeapon. For UNITSTAT_mindamage, resolves whether to use primary or secondary min-damage stat based on dual-wield handedness, then fetches the raw stat value and scales it as (statValue * nParam) / 100.

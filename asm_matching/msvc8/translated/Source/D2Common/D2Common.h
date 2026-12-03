@@ -1340,7 +1340,7 @@ struct D2DynamicPathCoordsStrc {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
     /* 0x00 */ short nOffsetX;
-    /* 0x02 */ short nPosX;
+    /* 0x02 */ uint16_t nPosX;
     /* 0x04 */ short nOffsetY;
     /* 0x06 */ uint16_t nPosY;
 };
@@ -1370,7 +1370,7 @@ struct D2PathPointStrc {
 struct D2DynamicPathStrc {
     /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
-    /* 0x010 */ short nTargetX; // Target tile X
+    /* 0x010 */ uint16_t nTargetX; // Target tile X
     /* 0x012 */ uint16_t nTargetY; // Target tile Y
     /* 0x014 */ short nPrevTargetX; // Previous target tile X
     /* 0x016 */ short nPrevTargetY; // Previous target tile Y
