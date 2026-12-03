@@ -4,9 +4,10 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10306 = &Q33_NotifyQuestState; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10307 = &Q33_UpdateQuestStep; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10308 = &Q33_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10305 = &Q33_NotifyQuestState; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10306 = &Q33_UpdateQuestStep; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10307 = &Q33_Callback02_NpcDeactivate; }
+namespace D2Game { constexpr auto d2lua_ov_10308 = &Q33_SetCompleteForPartyMember; }
 namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10309 = &Q33_SendQuestStatePacket; }
 namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10310 = &Q33_OnFrozenAnyaKilled; }
 namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10311 = &Q33_SequenceFilter; }
@@ -49,9 +50,10 @@ namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10347 = &OBJOP_
 namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10348 = &Q33_OnPresetObjectLoad1; }
 namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10349 = &Q33_OnPresetObjectLoad2; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10306, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10307, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10308, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10305, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10306, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10307, "vpp");
+D2LUA_OV_CHECK("D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_10308, "vpwp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10309, "vw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnFrozenAnyaKilled", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10310, "npwp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10311, "bp");
@@ -95,9 +97,10 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Qu
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10349, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10306, "D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10306, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10307, "D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10307, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10308, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10308, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10305, "D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10305, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10306, "D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10306, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10307, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10307, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10308, "D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_10308, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
     D2LUA_OV(10309, "D2Game.Quests.QUESTS.A5Q3.Q33_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10309, 2, "vw", "D2UnitStrc"),
     D2LUA_OV(10310, "D2Game.Quests.QUESTS.A5Q3.Q33_OnFrozenAnyaKilled", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10310, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
     D2LUA_OV(10311, "D2Game.Quests.QUESTS.A5Q3.Q33_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10311, 2, "bp", "D2QuestDataStrc"),
