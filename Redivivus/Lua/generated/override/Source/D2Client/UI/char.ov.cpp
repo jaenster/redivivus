@@ -4,54 +4,54 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3487 = &UI_GetStatDescriptionStringId; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3488 = &DRAW_UI_StatWindow_III; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3489 = &CHAR_AddClassToHitFactor; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3490 = &UI_GetStatValueForDisplay; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3491 = &UI_BuildStatWindowDescriptions; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3492 = static_cast<int (__fastcall *)(uint16_t *, uint16_t * *)>(&UI_AppendColorCodeToString); }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3493 = &INPUT_HighResLeftPanelClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3494 = &INPUT_StatScreenMouseDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3495 = &INPUT_StatScreenMouseUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3496 = &UI_ClearGoldStashMode; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3497 = &UI_SetGoldStashMode; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3498 = &UI_PrecomputeStatDescriptionWidths; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3499 = &CHAR_FreePanelAssets_NoOp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3500 = &DRAW_UI_StatWindow_II; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3501 = &DRAW_UI_StatWindow_I; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3489 = &UI_GetStatDescriptionStringId; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3490 = &DRAW_UI_StatWindow_III; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3491 = &CHAR_AddClassToHitFactor; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3492 = &UI_GetStatValueForDisplay; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3493 = &UI_BuildStatWindowDescriptions; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3494 = static_cast<int (__fastcall *)(uint16_t *, uint16_t * *)>(&UI_AppendColorCodeToString); }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3495 = &INPUT_HighResLeftPanelClick; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3496 = &INPUT_StatScreenMouseDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3497 = &INPUT_StatScreenMouseUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3498 = &UI_ClearGoldStashMode; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3499 = &UI_SetGoldStashMode; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3500 = &UI_PrecomputeStatDescriptionWidths; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3501 = &CHAR_FreePanelAssets_NoOp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3502 = &DRAW_UI_StatWindow_II; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3503 = &DRAW_UI_StatWindow_I; }
 
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetStatDescriptionStringId", ::D2Client::UI::ui::d2lua_ov_3487, "nw");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_III", ::D2Client::UI::ui::d2lua_ov_3488, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_AddClassToHitFactor", ::D2Client::UI::ui::d2lua_ov_3489, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetStatValueForDisplay", ::D2Client::UI::ui::d2lua_ov_3490, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_BuildStatWindowDescriptions", ::D2Client::UI::ui::d2lua_ov_3491, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_AppendColorCodeToString_004a7660", ::D2Client::UI::ui::d2lua_ov_3492, "npp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_HighResLeftPanelClick", ::D2Client::UI::ui::d2lua_ov_3493, "np");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenMouseDown", ::D2Client::UI::ui::d2lua_ov_3494, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenMouseUp", ::D2Client::UI::ui::d2lua_ov_3495, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ClearGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3496, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3497, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_PrecomputeStatDescriptionWidths", ::D2Client::UI::ui::d2lua_ov_3498, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp", ::D2Client::UI::ui::d2lua_ov_3499, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_II", ::D2Client::UI::ui::d2lua_ov_3500, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3501, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetStatDescriptionStringId", ::D2Client::UI::ui::d2lua_ov_3489, "nw");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_III", ::D2Client::UI::ui::d2lua_ov_3490, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_AddClassToHitFactor", ::D2Client::UI::ui::d2lua_ov_3491, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetStatValueForDisplay", ::D2Client::UI::ui::d2lua_ov_3492, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_BuildStatWindowDescriptions", ::D2Client::UI::ui::d2lua_ov_3493, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_AppendColorCodeToString_004a7660", ::D2Client::UI::ui::d2lua_ov_3494, "npp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_HighResLeftPanelClick", ::D2Client::UI::ui::d2lua_ov_3495, "np");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenMouseDown", ::D2Client::UI::ui::d2lua_ov_3496, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenMouseUp", ::D2Client::UI::ui::d2lua_ov_3497, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ClearGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3498, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3499, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_PrecomputeStatDescriptionWidths", ::D2Client::UI::ui::d2lua_ov_3500, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp", ::D2Client::UI::ui::d2lua_ov_3501, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_II", ::D2Client::UI::ui::d2lua_ov_3502, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3503, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3487, "D2Client.UI.ui.UI_GetStatDescriptionStringId", ::D2Client::UI::ui::d2lua_ov_3487, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3488, "D2Client.UI.ui.DRAW_UI_StatWindow_III", ::D2Client::UI::ui::d2lua_ov_3488, 4, "vnnn", ""),
-    D2LUA_OV(3489, "D2Client.UI.ui.CHAR_AddClassToHitFactor", ::D2Client::UI::ui::d2lua_ov_3489, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3490, "D2Client.UI.ui.UI_GetStatValueForDisplay", ::D2Client::UI::ui::d2lua_ov_3490, 4, "nn", ""),
-    D2LUA_OV(3491, "D2Client.UI.ui.UI_BuildStatWindowDescriptions", ::D2Client::UI::ui::d2lua_ov_3491, 4, "n", ""),
-    D2LUA_OV(3492, "D2Client.UI.ui.UI_AppendColorCodeToString_004a7660", ::D2Client::UI::ui::d2lua_ov_3492, 4, "npp", "uint16_t|uint16_t"),
-    D2LUA_OV(3493, "D2Client.UI.ui.INPUT_HighResLeftPanelClick", ::D2Client::UI::ui::d2lua_ov_3493, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3494, "D2Client.UI.ui.INPUT_StatScreenMouseDown", ::D2Client::UI::ui::d2lua_ov_3494, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3495, "D2Client.UI.ui.INPUT_StatScreenMouseUp", ::D2Client::UI::ui::d2lua_ov_3495, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3496, "D2Client.UI.ui.UI_ClearGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3496, 4, "v", ""),
-    D2LUA_OV(3497, "D2Client.UI.ui.UI_SetGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3497, 4, "v", ""),
-    D2LUA_OV(3498, "D2Client.UI.ui.UI_PrecomputeStatDescriptionWidths", ::D2Client::UI::ui::d2lua_ov_3498, 4, "v", ""),
-    D2LUA_OV(3499, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp", ::D2Client::UI::ui::d2lua_ov_3499, 4, "v", ""),
-    D2LUA_OV(3500, "D2Client.UI.ui.DRAW_UI_StatWindow_II", ::D2Client::UI::ui::d2lua_ov_3500, 4, "vnnnn", ""),
-    D2LUA_OV(3501, "D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3501, 4, "v", ""),
+    D2LUA_OV(3489, "D2Client.UI.ui.UI_GetStatDescriptionStringId", ::D2Client::UI::ui::d2lua_ov_3489, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3490, "D2Client.UI.ui.DRAW_UI_StatWindow_III", ::D2Client::UI::ui::d2lua_ov_3490, 4, "vnnn", ""),
+    D2LUA_OV(3491, "D2Client.UI.ui.CHAR_AddClassToHitFactor", ::D2Client::UI::ui::d2lua_ov_3491, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3492, "D2Client.UI.ui.UI_GetStatValueForDisplay", ::D2Client::UI::ui::d2lua_ov_3492, 4, "nn", ""),
+    D2LUA_OV(3493, "D2Client.UI.ui.UI_BuildStatWindowDescriptions", ::D2Client::UI::ui::d2lua_ov_3493, 4, "n", ""),
+    D2LUA_OV(3494, "D2Client.UI.ui.UI_AppendColorCodeToString_004a7660", ::D2Client::UI::ui::d2lua_ov_3494, 4, "npp", "uint16_t|uint16_t"),
+    D2LUA_OV(3495, "D2Client.UI.ui.INPUT_HighResLeftPanelClick", ::D2Client::UI::ui::d2lua_ov_3495, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3496, "D2Client.UI.ui.INPUT_StatScreenMouseDown", ::D2Client::UI::ui::d2lua_ov_3496, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3497, "D2Client.UI.ui.INPUT_StatScreenMouseUp", ::D2Client::UI::ui::d2lua_ov_3497, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3498, "D2Client.UI.ui.UI_ClearGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3498, 4, "v", ""),
+    D2LUA_OV(3499, "D2Client.UI.ui.UI_SetGoldStashMode", ::D2Client::UI::ui::d2lua_ov_3499, 4, "v", ""),
+    D2LUA_OV(3500, "D2Client.UI.ui.UI_PrecomputeStatDescriptionWidths", ::D2Client::UI::ui::d2lua_ov_3500, 4, "v", ""),
+    D2LUA_OV(3501, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp", ::D2Client::UI::ui::d2lua_ov_3501, 4, "v", ""),
+    D2LUA_OV(3502, "D2Client.UI.ui.DRAW_UI_StatWindow_II", ::D2Client::UI::ui::d2lua_ov_3502, 4, "vnnnn", ""),
+    D2LUA_OV(3503, "D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3503, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_char = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

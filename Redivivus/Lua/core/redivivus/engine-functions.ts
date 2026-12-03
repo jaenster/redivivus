@@ -1061,8 +1061,6 @@ export interface NS_D2Client<T extends Tier> {
     readonly "INV_SetItemDescFlag": EngineFunction<(this: void) => void>;
     readonly "INV_SetItemDescHighlight": EngineFunction<(this: void) => void>;
     readonly "ITEM_IsQuestItem": EngineFunction<(this: void, pItem: U<T> | undefined, pUnitFindArg: P<T, "D2UnitFindArgStrc"> | undefined) => number>;
-    readonly "LOADER_PopupGameLoopCallback": EngineFunction<(this: void, dwArg1: number) => number>;
-    readonly "LOADER_RunInsertDiscPopup": EngineFunction<(this: void) => number>;
     readonly "Link_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "TSLink_SGAMEDATA"> | undefined>;
     readonly "MISSILES_StatExpireCallback_ClearState": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, nParam: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "MONSTER_FreeMonsterPath": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -1348,6 +1346,7 @@ export interface NS_D2Client_Engine<T extends Tier> {
     readonly "CLIENT_SetUnitLightColor": EngineFunction<(this: void, pUnit: U<T> | undefined, dwRGB: number) => void>;
     readonly "CLIENT_UpdateUnitLightRadius": EngineFunction<(this: void, pUnit: U<T> | undefined, nRadiusBonus: number) => void>;
     readonly "CURSOR_SetInitialized": EngineFunction<(this: void, bConnectionLost: number) => void>;
+    readonly "DRAW_IsCharScreenOkPressed": EngineFunction<(this: void) => number>;
     readonly "DRAW_UI_OkCancel": EngineFunction<(this: void) => void>;
     readonly "DrawOkCancel": EngineFunction<(this: void, nFrameNumber: number) => void>;
     readonly "DrawPopupOk": EngineFunction<(this: void, bDiscPrompt: number) => void>;
@@ -1368,10 +1367,13 @@ export interface NS_D2Client_Engine<T extends Tier> {
     readonly "LOADER_DrawInsertDiscScreen": EngineFunction<(this: void, nUnused: number) => void>;
     readonly "LOADER_DrawOkCancelButtons": EngineFunction<(this: void, nOkFrame: number, nCancelFrame: number) => void>;
     readonly "LOADER_FreePopupImages": EngineFunction<(this: void) => void>;
+    readonly "LOADER_PopupGameLoopCallback": EngineFunction<(this: void, dwArg1: number) => number>;
+    readonly "LOADER_RunInsertDiscPopup": EngineFunction<(this: void) => number>;
     readonly "LOADER_SetConnectionLostFlag": EngineFunction<(this: void, bConnectionLost: number) => void>;
     readonly "LOADER_SetScreenResolutionMode": EngineFunction<(this: void, bConnectionLost: number) => void>;
     readonly "LOADER_SetScreenResolutionTableIndex": EngineFunction<(this: void, bConnectionLost: number) => void>;
     readonly "UI_IsMouseInRect": EngineFunction<(this: void, nRectLeftX: number, nRectBottomY: number, nRectWidth: number, nRectHeight: number) => number>;
+    readonly "UI_ShowPopupDialog": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_00460170": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_00460760": EngineFunction<(this: void, pUnit: U<T> | undefined, bPendingInteract: number) => void>;
     readonly "Unreferenced_004607d0": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
@@ -4226,7 +4228,6 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "DRAW_GetLastPanelId": EngineFunction<(this: void) => number>;
     readonly "DRAW_GetLoadedActNo": EngineFunction<(this: void) => number>;
     readonly "DRAW_GetVisibleViewportBounds": EngineFunction<(this: void, pnBounds: P<T, "int"> | undefined) => number>;
-    readonly "DRAW_IsCharScreenOkPressed": EngineFunction<(this: void) => number>;
     readonly "DRAW_IsDialogActive": EngineFunction<(this: void) => number>;
     readonly "DRAW_MonsterHealthBar": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "DRAW_MonsterUnderCursorImmunites": EngineFunction<(this: void) => void>;
@@ -4394,7 +4395,6 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "UI_ShowGoldTransactionDialog": EngineFunction<(this: void, nTransactionType: number) => void>;
     readonly "UI_ShowHoradricCubeTransmuteDialog": EngineFunction<(this: void) => void>;
     readonly "UI_ShowMonsterNameBar": EngineFunction<(this: void, bStoreMode: number, pUnit: U<T> | undefined) => void>;
-    readonly "UI_ShowPopupDialog": EngineFunction<(this: void) => number>;
     readonly "UI_StoreGlobalTooltipText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nScreenX: number, nScreenY: number, nHpBarValue: number) => void>;
     readonly "UI_StoreGlobalUIText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, dwTextColor: number) => void>;
     readonly "UI_StoreGlobalUIText_Unref_00452550": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, dwTextColor: number) => void>;

@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2080 = &Skills_CltStFunc_AddAuraToggleOverlay; }
-namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2081 = &SKILLSDRU_CltCreateElementalMissiles; }
-namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2082 = &Skills_CltDoFunc_Dru_Firestorm; }
-namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2083 = &Skills_CltDoFunc_Dru_Twister; }
-namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2084 = &Skills_CltDoFunc_Dru_Tornado; }
+namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2082 = &Skills_CltStFunc_AddAuraToggleOverlay; }
+namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2083 = &SKILLSDRU_CltCreateElementalMissiles; }
+namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2084 = &Skills_CltDoFunc_Dru_Firestorm; }
+namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2085 = &Skills_CltDoFunc_Dru_Twister; }
+namespace D2Client::SKILLS::SkillsDru { constexpr auto d2lua_ov_2086 = &Skills_CltDoFunc_Dru_Tornado; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltStFunc_AddAuraToggleOverlay", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2080, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.SKILLSDRU_CltCreateElementalMissiles", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2081, "nwnnnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Firestorm", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2082, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Twister", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2083, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Tornado", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2084, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltStFunc_AddAuraToggleOverlay", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2082, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.SKILLSDRU_CltCreateElementalMissiles", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2083, "nwnnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Firestorm", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2084, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Twister", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2085, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Tornado", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2086, "nwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2080, "D2Client.SKILLS.SkillsDru.Skills_CltStFunc_AddAuraToggleOverlay", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2080, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2081, "D2Client.SKILLS.SkillsDru.SKILLSDRU_CltCreateElementalMissiles", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2081, 4, "nwnnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(2082, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Firestorm", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2082, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2083, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Twister", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2083, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2084, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Tornado", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2084, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2082, "D2Client.SKILLS.SkillsDru.Skills_CltStFunc_AddAuraToggleOverlay", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2082, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2083, "D2Client.SKILLS.SkillsDru.SKILLSDRU_CltCreateElementalMissiles", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2083, 4, "nwnnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2084, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Firestorm", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2084, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2085, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Twister", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2085, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2086, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Tornado", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2086, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsDru = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

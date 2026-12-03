@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2460 = static_cast<void (__thiscall *)(::ButtonWrapper *)>(&Destructor); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2461 = static_cast<::ButtonWrapper * (__thiscall *)(::ButtonWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2462 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2463 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2464 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2465 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2466 = static_cast<void (__thiscall *)(::ButtonWrapper *)>(&Draw); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2467 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2468 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2469 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2470 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2471 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2472 = static_cast<int (__thiscall *)(::ButtonWrapper *)>(&GetValue); }
-namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2473 = static_cast<void (__thiscall *)(::ButtonWrapper *, BOOL)>(&SetAccelerator); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2462 = static_cast<void (__thiscall *)(::ButtonWrapper *)>(&Destructor); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2463 = static_cast<::ButtonWrapper * (__thiscall *)(::ButtonWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2464 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2465 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2466 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2467 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2468 = static_cast<void (__thiscall *)(::ButtonWrapper *)>(&Draw); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2469 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2470 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2471 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2472 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2473 = static_cast<int (__thiscall *)(::ButtonWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2474 = static_cast<int (__thiscall *)(::ButtonWrapper *)>(&GetValue); }
+namespace D2Client::UI::Button::ButtonWrapper { constexpr auto d2lua_ov_2475 = static_cast<void (__thiscall *)(::ButtonWrapper *, BOOL)>(&SetAccelerator); }
 
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.Destructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2460, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2461, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseWheel", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2462, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseDown", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2463, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseUp", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2464, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseMove", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2465, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.Draw", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2466, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnChar", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2467, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnDownArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2468, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnUpArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2469, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnRightArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2470, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnLeftArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2471, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.GetValue", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2472, "np");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.SetAccelerator", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2473, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.Destructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2462, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2463, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseWheel", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2464, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseDown", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2465, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseUp", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2466, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnMouseMove", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2467, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.Draw", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2468, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnChar", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2469, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnDownArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2470, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnUpArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2471, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnRightArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2472, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.OnLeftArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2473, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.GetValue", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2474, "np");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonWrapper.SetAccelerator", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2475, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2460, "D2Client.UI.Button.ButtonWrapper.Destructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2460, 4, "vp", "ButtonWrapper"),
-    D2LUA_OV(2461, "D2Client.UI.Button.ButtonWrapper.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2461, 4, "ppn", "ButtonWrapper|ButtonWrapper"),
-    D2LUA_OV(2462, "D2Client.UI.Button.ButtonWrapper.OnMouseWheel", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2462, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2463, "D2Client.UI.Button.ButtonWrapper.OnMouseDown", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2463, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2464, "D2Client.UI.Button.ButtonWrapper.OnMouseUp", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2464, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2465, "D2Client.UI.Button.ButtonWrapper.OnMouseMove", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2465, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2466, "D2Client.UI.Button.ButtonWrapper.Draw", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2466, 4, "vp", "ButtonWrapper"),
-    D2LUA_OV(2467, "D2Client.UI.Button.ButtonWrapper.OnChar", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2467, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2468, "D2Client.UI.Button.ButtonWrapper.OnDownArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2468, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2469, "D2Client.UI.Button.ButtonWrapper.OnUpArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2469, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2470, "D2Client.UI.Button.ButtonWrapper.OnRightArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2470, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2471, "D2Client.UI.Button.ButtonWrapper.OnLeftArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2471, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(2472, "D2Client.UI.Button.ButtonWrapper.GetValue", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2472, 4, "np", "ButtonWrapper"),
-    D2LUA_OV(2473, "D2Client.UI.Button.ButtonWrapper.SetAccelerator", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2473, 4, "vpn", "ButtonWrapper"),
+    D2LUA_OV(2462, "D2Client.UI.Button.ButtonWrapper.Destructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2462, 4, "vp", "ButtonWrapper"),
+    D2LUA_OV(2463, "D2Client.UI.Button.ButtonWrapper.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2463, 4, "ppn", "ButtonWrapper|ButtonWrapper"),
+    D2LUA_OV(2464, "D2Client.UI.Button.ButtonWrapper.OnMouseWheel", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2464, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2465, "D2Client.UI.Button.ButtonWrapper.OnMouseDown", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2465, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2466, "D2Client.UI.Button.ButtonWrapper.OnMouseUp", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2466, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2467, "D2Client.UI.Button.ButtonWrapper.OnMouseMove", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2467, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2468, "D2Client.UI.Button.ButtonWrapper.Draw", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2468, 4, "vp", "ButtonWrapper"),
+    D2LUA_OV(2469, "D2Client.UI.Button.ButtonWrapper.OnChar", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2469, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2470, "D2Client.UI.Button.ButtonWrapper.OnDownArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2470, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2471, "D2Client.UI.Button.ButtonWrapper.OnUpArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2471, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2472, "D2Client.UI.Button.ButtonWrapper.OnRightArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2472, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2473, "D2Client.UI.Button.ButtonWrapper.OnLeftArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2473, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(2474, "D2Client.UI.Button.ButtonWrapper.GetValue", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2474, 4, "np", "ButtonWrapper"),
+    D2LUA_OV(2475, "D2Client.UI.Button.ButtonWrapper.SetAccelerator", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2475, 4, "vpn", "ButtonWrapper"),
     D2LUA_OV_REFUSED(14630, "D2Client.ButtonWrapperClass.Constructor", nullptr, 4, "vpnnnp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
