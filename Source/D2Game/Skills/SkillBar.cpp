@@ -29,6 +29,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Headers/D2MinMax.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -221,48 +222,34 @@ BOOL __fastcall Skills_SrvDoFunc_069_FindPotion(::SGAMEDATA * pGame, D2UnitStrc 
 // Applies a War Cry aura buff to pUnit from pCaster. Computes duration via auralencalc, allocates or reuses the aura stat list keyed on aurastate, sets its expiry frame and expire callback (DefaultExpireFunction), attaches it to pUnit, toggles state GFX, schedules a game event (0xC) for expiry, populates aura stats via D2SetAurastatsFromSkills, and refreshes passives/pets.
 // 1.14d mac: 0024f240
 int __fastcall SKILLBAR_ApplyWarCryBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCaster, eD2Skills eSkill, int32_t nSkillLevel) {
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
-    if (pSkillsTxt->aurastate < 0) {
-      return 0;
-    }
-    if ((int)pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+
+    if (pSkillsTxt->aurastate < 0 || pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
     }
 
-    int32_t nDurationFrames = D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->auralencalc, eSkill, nSkillLevel);
-    int pExpireFrame = nDurationFrames + pGame->dwGameFrame;
-    D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
+    int32_t nExpireFrame = pGame->dwGameFrame + D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->auralencalc, eSkill, nSkillLevel);
+    D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pSkillsTxt->aurastate);
     if (!pStatsEx) {
-      eD2UnitType eUnitType;
-      if (!pCaster) {
-        nDurationFrames = -1;
-        eUnitType = UNIT_COUNT;
-      } else {
-        nDurationFrames = pCaster->nUnitGUID;
-        eUnitType = pCaster->eUnitType;
-      }
-
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pExpireFrame, eUnitType, nDurationFrames);
+      int32_t nOwnerGUID = !pCaster ? -1 : pCaster->nUnitGUID;
+      eD2UnitType eOwnerType = !pCaster ? UNIT_COUNT : pCaster->eUnitType;
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eOwnerType, nOwnerGUID);
       if (!pStatsEx) {
         return 0;
       }
 
-      D2Common::Stats::StatsEx::SetState(pStatsEx, (int)pSkillsTxt->aurastate);
+      D2Common::Stats::StatsEx::SetState(pStatsEx, (eD2States)pSkillsTxt->aurastate);
       D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatsEx, SkillsServer::DefaultExpireFunction);
       D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillsTxt->aurastate, 1);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, (eD2States)pSkillsTxt->aurastate, 1);
     }
 
-    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillsTxt->aurastate, 1);
-    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatsEx, pExpireFrame);
-    GAME::Event::SetEvent(pGame, pUnit, 0xc, pExpireFrame, 0, 0);
+    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (eD2States)pSkillsTxt->aurastate, 1);
+    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatsEx, nExpireFrame);
+    GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
     SkillDruid::D2SetAurastatsFromSkills(pCaster, pStatsEx, pSkillsTxt, eSkill, nSkillLevel);
     SkillsServer::SKILLS_UpdatePassivesAndPets(pUnit);
     return 1;
@@ -1115,114 +1102,65 @@ BOOL __fastcall SKILLBAR_SrvStFn39_Berserk(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // For a leap-style skill (Leap/Leap Attack/Teleport-like), clamps and validates the requested target coord (*pnParam1,*pnParam2) to a reachable destination. Clamps the target along the source->target line to the skill's max range (aurarangecalc via D2GetSkillCalc, eSkill@EAX), then tries up to 3 candidate cells (the clamped point and two perpendicular-offset fallbacks) seeking one that is free of player-collision (GetFreeCoordinates/CheckCollision_BlockPlayer), has line-of-sight from source (SKILLS_HasLineOfSight), and is within range. On success overwrites *pnParam1/*pnParam2 with the chosen cell and returns 1; returns 0 if no valid cell or invalid skill. Reads unit position from static/dynamic path.
 static BOOL __stdcall SKILLBAR_FindValidLeapTarget(D2UnitStrc * pUnit, int32_t nSkillLvl, int * pnTargetX, int * pnTargetY, eD2Skills eSkill) {
-    D2RoomStrc* pRoom;
-    uint32_t bHasLOS;
-    LONG LVar1;
-    POINT sCandidatePos;
-    int nTryCount;
-    int32_t nSrcX;
-    int32_t nSrcY;
-    int nOrigTargetY;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSrcX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSrcX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nSrcX = 0;
-    }
+    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nMaxLeapRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSrcY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSrcY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nSrcY = 0;
-    }
-
-    int32_t nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
-    int nMaxLeapRange = nRange;
     int32_t nDist = D2Common::Collision::GetDistanceToXY(pUnit, *pnTargetX, *pnTargetY);
     if (nDist <= 1) {
       nDist = 1;
     }
-    if (nDist > nRange) {
-      nOrigTargetY = *pnTargetY;
-      *pnTargetX = (*pnTargetX - nSrcX) * nMaxLeapRange / nDist + nSrcX;
-      *pnTargetY = (nOrigTargetY - nSrcY) * nMaxLeapRange / nDist + nSrcY;
+
+    if (nDist > nMaxLeapRange) {
+      int nOffsetX = *pnTargetX - nSrcX;
+      int nOffsetY = *pnTargetY - nSrcY;
+      *pnTargetX = nSrcX + nOffsetX * nMaxLeapRange / nDist;
+      *pnTargetY = nSrcY + nOffsetY * nMaxLeapRange / nDist;
     }
 
-    sCandidatePos.y = *pnTargetY;
-    nSkillLvl = sCandidatePos.y - nSrcY;
-    if (nSkillLvl >= -1) {
-      if (nSkillLvl >= 2) {
-        nSkillLvl = 2;
-      }
-    } else {
-      nSkillLvl = -2;
-    }
-
-    sCandidatePos.x = *pnTargetX;
-    int nDeltaX = nSrcX - sCandidatePos.x;
-    if (nDeltaX >= -1) {
-      if (nDeltaX >= 2) {
-        nDeltaX = 2;
-      }
-
-      nTryCount = 3;
-    } else {
-      nDeltaX = -2;
-      nTryCount = 3;
-    }
-
-    do {
-      LONG nY;
-      LVar1 = sCandidatePos.y;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), sCandidatePos.x, LVar1);
+    int nY = *pnTargetY;
+    int nDeltaY = nY - nSrcY;
+    int nX;
+    int nDeltaX;
+    POINT sCandidatePos;
+    int nTryCount;
+    nDeltaY = D2_MIN(D2_MAX(nDeltaY, -2), 2);
+    nX = *pnTargetX;
+    nDeltaX = nSrcX - nX;
+    nDeltaX = D2_MIN(D2_MAX(nDeltaX, -2), 2);
+    sCandidatePos.x = nX;
+    sCandidatePos.y = nY;
+    nTryCount = 3;
+    while (nTryCount) {
+      D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), sCandidatePos.x, sCandidatePos.y);
       pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &sCandidatePos, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
+      nX = sCandidatePos.x;
       nY = sCandidatePos.y;
-      LVar1 = sCandidatePos.x;
-      if (pRoom) {
-        nRange = D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, LVar1, nY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x1c09);
-        if (!nRange) {
-          bHasLOS = D2Common::Skills::SKILLS_HasLineOfSight(nSrcX, nSrcY, LVar1, nY, pRoom, 0x804);
-          if (bHasLOS) {
-            nRange = D2Common::Collision::GetDistanceToXY(pUnit, LVar1, nY);
-            if (nRange <= nMaxLeapRange) {
-              *pnTargetX = LVar1;
-              *pnTargetY = nY;
-              return 1;
-            }
-          }
-        }
+      if (pRoom && !D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nX, nY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x1c09)
+          && D2Common::Skills::SKILLS_HasLineOfSight(nSrcX, nSrcY, nX, nY, pRoom, 0x804)
+          && D2Common::Collision::GetDistanceToXY(pUnit, nX, nY) <= nMaxLeapRange) {
+        *pnTargetX = nX;
+        *pnTargetY = nY;
+        return 1;
       }
 
-      nTryCount--;
-      switch (nTryCount) {
-        case 2:
-          {
-            sCandidatePos.x = *pnTargetX + nSkillLvl;
-            sCandidatePos.y = *pnTargetY + nDeltaX;
-            break;
-          }
-        case 1:
-          {
-            sCandidatePos.x = *pnTargetX - nSkillLvl;
-            sCandidatePos.y = *pnTargetY - nDeltaX;
-            break;
-          }
-        case 0:
-          {
-            return 0;
-          }
+      --nTryCount;
+
+      if (nTryCount == 2) {
+        sCandidatePos.x = *pnTargetX + nDeltaY;
+        sCandidatePos.y = *pnTargetY + nDeltaX;
+      } else if (nTryCount == 1) {
+        sCandidatePos.x = *pnTargetX - nDeltaY;
+        sCandidatePos.y = *pnTargetY - nDeltaX;
       }
-    } while (true);
+    }
+
+    return 0;
 }
 
 static BOOL __stdcall SKILLBAR_InitChargeTarget(::SGAMEDATA * pGame, D2UnitStrc * pTarget, D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
