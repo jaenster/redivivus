@@ -1022,7 +1022,7 @@ static void __stdcall ITEMMODE_GetItemPageForUnit(int32_t nUpdateType, D2UnitStr
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, nUpdateType, pUnit);
 }
 
-uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
+D2_INLINE uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
     if (!(pItemsTxt1->dwCode != nCode1 || pItemsTxt2->dwCode != nCode2)) {
       return 1;
     }
@@ -1036,117 +1036,48 @@ uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItemsTxt1, D2I
 // Scans a unit's carried-item list (pUnit2 chain via INVENTORY_GetNextItem) to detect whether picking up the quest/unique item pUnit would create a forbidden duplicate. Returns 1 if a duplicate is found, 0 otherwise. Matches on (a) the same unique-item id (when pUnit is a carry-restricted unique, quality 7), or (b) quest-item code collisions against the txt row pointed to by nParam, including a hardcoded table of equivalent/exclusive 4-char quest item codes (e.g. j33/g33 keys, bks/bkd books, htsh/msf/pivt scrolls) and the fq2-pair checks via ITEMMODE_CheckQuestItemCodePair. Skips corpse-page items. Stops when reaching pUnit itself in the chain.
 // 1.14d mac: 001b70a4
 static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2ItemsTxt * pOtherItemsTxt) {
-    eInventoryPage eContainingPage;
-    int nItemQuality;
-    D2UniqueItemsTxt* pUniqueTxt;
-    D2UnitStrc* pInvItem;
-    D2ItemsTxt* pItemsTxt;
-    uint32_t bCodePairMatch;
-    uint32_t bCodePairMatch3;
-    uint32_t uVar1;
-    int nInvItemCode;
-    int nUniqueIdx = -1;
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
-      int nCheckResult;
-      nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
-      if (nItemQuality == 7) {
-        nCheckResult = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-        if (nCheckResult >= 0) {
-          nItemQuality = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-          pUniqueTxt = nItemQuality >= 0 && nItemQuality < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + nItemQuality : nullptr;
-          if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-            nUniqueIdx = (int)(short int)pUniqueTxt->wId;
-          }
-        }
+    int32_t nUniqueId = -1;
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
+      const int32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+      D2UniqueItemsTxt* pUniqueTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex] : nullptr;
+      if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+        nUniqueId = (int16_t)pUniqueTxt->wId;
       }
     }
 
-    while (true) {
-      if (!pUnit2) {
-        return 0;
-      }
-
-      pInvItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit2);
-      pUnit2 = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit2);
+    while (pUnit2) {
+      D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit2);
+      D2UnitStrc* pNext = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit2);
       if (pInvItem == pUnit) {
         break;
       }
-      if (pInvItem && pInvItem->eUnitType == UNIT_ITEM) {
-        if (nUniqueIdx >= 0) {
-          eContainingPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem);
-          if (eContainingPage != INVPAGE_TRADEGRID1) {
-            nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pInvItem);
-            if (nItemQuality == 7) {
-              nItemQuality = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pInvItem);
-              if (nItemQuality == nUniqueIdx) {
-                return 1;
-              }
-            }
-          }
-        }
 
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pInvItem->nClassId);
-        if (pItemsTxt->bQuest != '\0') {
-          eContainingPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem);
-          if (eContainingPage != INVPAGE_TRADEGRID1 && pItemsTxt->bQuest == pOtherItemsTxt->bQuest) {
-            nItemQuality = pOtherItemsTxt->dwCode;
-            nInvItemCode = pItemsTxt->dwCode;
-            if (nItemQuality == nInvItemCode) {
-              return 1;
-            }
-            if (nItemQuality == 0x2034336a && nInvItemCode == 0x20343367) {
-              return 1;
-            }
-            if (nItemQuality == 0x20343367 && nInvItemCode == 0x2034336a) {
-              return 1;
-            }
-            if (nItemQuality == 0x20736b62 && nInvItemCode == 0x20646b62) {
-              return 1;
-            }
-            if (nItemQuality == 0x20646b62 && nInvItemCode == 0x20736b62) {
-              return 1;
-            }
-            if (nItemQuality == 0x20333364 && nInvItemCode == 0x20333367) {
-              return 1;
-            }
-            if (nItemQuality == 0x20333367 && nInvItemCode == 0x20333364) {
-              return 1;
-            }
-            if (nItemQuality == 0x20747368 && nInvItemCode == 0x2066736d) {
-              return 1;
-            }
-            if (nItemQuality == 0x2066736d && nInvItemCode == 0x20747368) {
-              return 1;
-            }
-            if (nItemQuality == 0x20747368 && nInvItemCode == 0x20706976) {
-              return 1;
-            }
-            if (nItemQuality == 0x20706976 && nInvItemCode == 0x20747368) {
-              return 1;
-            }
+      if (!pInvItem || pInvItem->eUnitType != UNIT_ITEM) {
+        pUnit2 = pNext;
+        continue;
+      }
 
-            bCodePairMatch = ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20316671);
-            if (bCodePairMatch) {
-              return 1;
-            }
+      if (nUniqueId >= 0 && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem) != INVPAGE_TRADEGRID1 && D2Common::ITEMS::Items::GetItemQuality(pInvItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pInvItem) == nUniqueId) {
+        return 1;
+      }
 
-            bCodePairMatch3 = ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20726871);
-            if (bCodePairMatch3) {
-              return 1;
-            }
-
-            uVar1 = ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20796571);
-            if (uVar1) {
-              return 1;
-            }
-
-            uVar1 = ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20726271);
-            if (uVar1) {
-              return 1;
-            }
-          }
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pInvItem->nClassId);
+      if (pItemsTxt->bQuest && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem) != INVPAGE_TRADEGRID1 && pItemsTxt->bQuest == pOtherItemsTxt->bQuest) {
+        if (pOtherItemsTxt->dwCode == pItemsTxt->dwCode
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x2034336a, 0x20343367)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20736b62, 0x20646b62)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20333364, 0x20333367)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20747368, 0x2066736d)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20747368, 0x20706976)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20316671)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20726871)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20796571)
+          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20726271)) {
+          return 1;
         }
       }
+
+      pUnit2 = pNext;
     }
 
     return 0;
@@ -2495,7 +2426,7 @@ BOOL __fastcall StackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGU
 }
 
 // Initializes a D2CharSelCompStrc item-creation context from a unit. Zeroes the struct, then populates item level, spawn position (X/Y from static or dynamic path), unit seed pointer, component transform flags, and mod seed. Called before spawning/creating an item on behalf of a unit.
-static void __stdcall ITEMMODE_InitItemCreateContext(int nItemClassId, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext, ::SGAMEDATA * pGame) {
+static void __stdcall ITEMMODE_InitItemCreateContext(int nItemClassId, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     int32_t nPosY;
     int32_t nModSeed;
     memset(pItemGenContext, 0, sizeof(*pItemGenContext));
@@ -4990,119 +4921,77 @@ BOOL __fastcall SERVER_BeltTakeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001be66a
 BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, int32_t nX, int32_t nY, int32_t * pbBadItem, int32_t bUseMerc) {
-    uint32_t _bIsPotionType;
-    BOOL bIsUseable;
-    BOOL bIsPotionType;
-    D2UnitStrc* pCursorOrPet;
-    BOOL bIsTrading;
-    int32_t nBeltCol;
-    eD2Skills eSkill;
-    D2SkillStrc* pSkill;
-    int32_t nSkillQty;
-    D2SkillStrc* pRightSkill;
-    D2ClientStrc* pClient;
-    int32_t nQuantity;
-    int nIsTrading;
-    eD2UnitType eUnitType;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1325);
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1325);
       exit(-1);
-    } else {
-      D2UnitStrc* pItem;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1326);
-        exit(-1);
-      }
+    }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1326);
+      exit(-1);
+    }
 
-      *pbBadItem = 0;
-      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x132b);
-      pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!pItem) {
-        *pbBadItem = 1;
-        return 0;
-      }
-      if (pItem->eUnitType != UNIT_ITEM) {
-        return 0;
-      }
-
-      pCursorOrPet = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-      if (pCursorOrPet) {
-        return 0;
-      }
-      if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Belt) {
-        nBeltCol = D2Common::ITEMS::Items::IsUseable(pItem);
-        if (nBeltCol) {
-          bIsTrading = PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1);
-          if (bIsTrading) {
-            return 0;
-          }
-
-          pbBadItem = (int32_t*)pUnit;
-          if (bUseMerc) {
-            pbBadItem = (int32_t*)pUnit;
-            if (pUnit->eUnitType == UNIT_PLAYER) {
-              pbBadItem = (int32_t*)pUnit;
-              if (pGame->bExpansion) {
-                _bIsPotionType = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_HealingPotion);
-                if (!_bIsPotionType) {
-                  _bIsPotionType = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_ThawingPotion);
-                  if (!_bIsPotionType) {
-                    _bIsPotionType = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AntidotePotion);
-                    if (!_bIsPotionType) {
-                      return 0;
-                    }
-                  }
-                }
-
-                pCursorOrPet = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 0);
-                pbBadItem = (int32_t*)pUnit;
-                if (pCursorOrPet) {
-                  pbBadItem = (int32_t*)pCursorOrPet;
-                }
-              }
-            }
-          }
-
-          nBeltCol = SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, (D2UnitStrc*)pbBadItem, pItem, pItem, nX, nY);
-          if (!nBeltCol) {
-            return 0;
-          }
-
-          nBeltCol = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
-          eSkill = ITEMMODE_GetItemCastSkill(pItem);
-          if (eSkill != ~SKILL_Attack) {
-            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-            if (pSkill) {
-              nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill);
-              nQuantity -= 1;
-              if (nQuantity <= 0) {
-                pRightSkill = D2Common::Units::GetRightSkill(pUnit);
-                if (pRightSkill == pSkill) {
-                  SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Attack, -1);
-                }
-
-                nQuantity = 0;
-              }
-
-              D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
-              nIsTrading = pUnit->nUnitGUID;
-              eUnitType = pUnit->eUnitType;
-              pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x136d);
-              *(uint8_t*)(char*)&pbBadItem = (uint8_t)eUnitType;
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(pClient, (uint8_t)(uintptr_t)pbBadItem, nIsTrading, eSkill, (uint8_t)nQuantity);
-            }
-          }
-
-          SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1370);
-          ITEMMODE_ConsumeItemAndRemove(pGame, pUnit, pItem);
-          ITEMMODE_SortBeltColumn(pGame, pUnit, nBeltCol);
-          return 1;
-        }
-      }
-
+    *pbBadItem = 0;
+    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x132b);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    if (!pItem) {
       *pbBadItem = 1;
       return 0;
     }
+
+    if (D2Common::Units::GetTypeInline(pItem) != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+      return 0;
+    }
+
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Belt || !D2Common::ITEMS::Items::IsUseable(pItem)) {
+      *pbBadItem = 1;
+      return 0;
+    }
+
+    if (PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1)) {
+      return 0;
+    }
+
+    D2UnitStrc* pTarget = pUnit;
+    if (bUseMerc && pUnit->eUnitType == UNIT_PLAYER && pGame->bExpansion) {
+      if (!D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_HealingPotion) && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_ThawingPotion) && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AntidotePotion)) {
+        return 0;
+      }
+
+      D2UnitStrc* pMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 0);
+      if (pMerc) {
+        pTarget = pMerc;
+      }
+    }
+
+    if (!SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pTarget, pItem, pItem, nX, nY)) {
+      return 0;
+    }
+
+    const int32_t nBeltCol = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
+    const eD2Skills eSkill = ITEMMODE_GetItemCastSkill(pItem);
+    if (eSkill != ~SKILL_Attack) {
+      D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+      if (pSkill) {
+        int32_t nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) - 1;
+        if (nQuantity <= 0) {
+          if (D2Common::Units::GetRightSkill(pUnit) == pSkill) {
+            SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Attack, -1);
+          }
+
+          nQuantity = 0;
+        }
+
+        D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
+        const int32_t nOwnerGUID = pUnit->nUnitGUID;
+        const eD2UnitType eOwnerUnitType = pUnit->eUnitType;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x136d), eOwnerUnitType, nOwnerGUID, eSkill, nQuantity);
+      }
+    }
+
+    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1370);
+    ITEMMODE_ConsumeItemAndRemove(pGame, pUnit, pItem);
+    ITEMMODE_SortBeltColumn(pGame, pUnit, nBeltCol);
+    return 1;
 }
 
 // @sourcefile .\ITEMS\ItemMode.cpp
@@ -6252,15 +6141,6 @@ BOOL __fastcall ITEMMODE_EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, D2UnitStrc 
 // Explicit GuardStack(0)/GuardStack(1) tails on the two normal-completion paths; all error paths tail into a noreturn halt.
 // 1.14d mac: 001bfd42 D2Game::ITEMS::ItemMode::Transmorgify
 BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    D2UnitStrc* pNewItem;
-    uint32_t nRandQty;
-    int nPutResult;
-    D2UnitStrc* pTargetUnit;
-    int nTmogClassId;
-    D2ItemsTxt* pItemTxt;
-    D2ItemGenContextStrc sItemGenCtx;
-    uint32_t szTMogCode;
-    D2UnitStrc* pUnitSaved = pUnit;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1619);
       exit(-1);
@@ -6278,52 +6158,50 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
       exit(-1);
     }
 
-    D2ItemsTxt* pTmogItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
     if (!pItemTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1622);
       exit(-1);
     }
-    if (pItemTxt->bTransmogrify == '\0') {
-      return 0;
-    }
 
-    szTMogCode = pItemTxt->dwTMogType;
-    pTmogItemTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(szTMogCode, &nTmogClassId);
-    if (!pTmogItemTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1627);
-      exit(-1);
-    }
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
-      return 0;
-    }
+    if (pItemTxt->bTransmogrify) {
+      int nTmogClassId;
+      if (!D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pItemTxt->dwTMogType, &nTmogClassId)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1627);
+        exit(-1);
+      }
 
-    ITEMMODE_InitItemCreateContext(nTmogClassId, pItem, &sItemGenCtx, pGame);
-    ITEMMODE_ConsumeItem(pGame, pUnitSaved, pItem);
-    pNewItem = Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
-    pTargetUnit = pUnitSaved;
-    if (!pNewItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x162d);
-      exit(-1);
-    }
-    if (pItemTxt->bTMogMin <= 0 || (uint8_t)pItemTxt->bTMogMax <= 0) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, 0, 0);
-      pTargetUnit = pUnitSaved;
-    } else {
-      nRandQty = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnitSaved->sSeed, (uint32_t)(uint8_t)pItemTxt->bTMogMax - (uint32_t)pItemTxt->bTMogMin);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, nRandQty + pItemTxt->bTMogMin, 0);
-    }
+      if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
+        D2ItemGenContextStrc sItemGenCtx;
+        ITEMMODE_InitItemCreateContext(nTmogClassId, pGame, pItem, &sItemGenCtx);
+        ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
+        D2UnitStrc* pNewItem = Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+        if (!pNewItem) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x162d);
+          exit(-1);
+        }
 
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pNewItem, INVPAGE_INVENTORY);
-    nPutResult = SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163b, pGame, pTargetUnit, pNewItem->nUnitGUID, sItemGenCtx.nPosX, sItemGenCtx.nPosY, 0, 1, nullptr);
-    if (!nPutResult) {
-      nPutResult = SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163d, pGame, pTargetUnit, pNewItem->nUnitGUID, 0, 0, 1, 1, nullptr);
-      if (!nPutResult) {
-        SERVER_DropItemFromPlayer(pGame, pTargetUnit, pNewItem->nUnitGUID);
+        if (pItemTxt->bTMogMin > 0 && (uint8_t)pItemTxt->bTMogMax > 0) {
+          const int32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint8_t)pItemTxt->bTMogMax - pItemTxt->bTMogMin) + pItemTxt->bTMogMin;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, nQuantity, 0);
+        } else {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, 0, 0);
+        }
+
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pNewItem, INVPAGE_INVENTORY);
+        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163b, pGame, pUnit, pNewItem->nUnitGUID, sItemGenCtx.nPosX, sItemGenCtx.nPosY, 0, 1, nullptr)) {
+          return 1;
+        }
+        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163d, pGame, pUnit, pNewItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+          return 1;
+        }
+
+        SERVER_DropItemFromPlayer(pGame, pUnit, D2Common::Units::GetGUIDInline(pNewItem));
+        return 1;
       }
     }
 
-    return 1;
+    return 0;
 }
 
 void __fastcall Unreferenced_005641c0(void * pListHead) {

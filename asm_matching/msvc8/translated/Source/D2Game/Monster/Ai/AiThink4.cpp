@@ -8066,98 +8066,57 @@ void __fastcall AITHINK_Fn1_DeathMauler(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // Server-side monster AI think routine for the "Wussie" (A5 quest, freed-prisoner/barricade NPCs). If a quest barricade portal exists (Q32_FindBarricadePortal): if still alive, walks toward the portal (distance-gated, RNG-driven between walk/random-offset/idle); if destroyed, increments the wussie kill count, fires the AITHINK timer trigger and despawns the unit (removes collision, frees server unit). Otherwise finds the nearest player; when all prisoners are freed (Q32) it has a 10% chance to send SCMD 0x8A (NPC-wants-interact) to that player's client; if prisoners remain it triggers barricade-destroyed handling and may schedule the next move. Falls back to PlanNextAiMove(0x19) idle.
 // 1.14d mac: 002aea31
 void __fastcall AITHINK_Fn1_Wussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nY;
-    uint32_t nDistToPortal;
-    uint32_t nRandRoll;
-    int nUnitGUID;
-    D2ClientStrc* pPlayerClient;
-    D2GSPacketSrv0x8A byPacketCmd;
-    uint16_t wSeedHigh;
-    BOOL bSearchFlags;
-    eD2UnitType eUnitType;
-    int64_t nSeedMul64;
-    D2SeedStrc newSeed;
-    D2UnitStrc* pPortal = 0;
+    D2UnitStrc* pPortal = nullptr;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    BOOL nQuestResult = Quests::QUESTS::A5Q2::Q32_FindBarricadePortal(pGame, pUnit, &pPortal);
-    if (nQuestResult) {
-      if (pPortal) {
-        nQuestResult = Quests::QUESTS::A5Q2::Q32_CheckWussieBarricade(pGame, pUnit);
-        if (!nQuestResult) {
-          nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPortal);
-          nDistToPortal = MONSTERAI_GetDistanceToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pPortal), nY);
-          if (nDistToPortal >= 4) {
-            if (pPortal) {
-              nSeedMul64 = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-              *(uint16_t*)((char*)&byPacketCmd.nUnitGUID + 2) = (uint16_t)((uint64_t)nSeedMul64 >> 0x20);
-              newSeed = (D2SeedStrc)(nSeedMul64 + (uint64_t)pUnit->sSeed.nSeedHigh);
-              *pSeed = newSeed;
-              if ((int32_t)(newSeed.nSeedLow % 100) < 0x46) {
-                MONSTERAI_CommandWalkToUnit(pGame, pUnit, pPortal, 7);
-                return;
-              }
-
-              nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-              if ((int)nRandRoll < 10) {
-                WalkRandomOffset(pGame, pUnit, 4);
-                return;
-              }
-
-              PlanNextAiMove(pGame, pUnit, 10);
-              return;
-            }
-
-            PlanNextAiMove(pGame, pUnit, 0x19);
-            return;
-          }
-        }
-
+    if (Quests::QUESTS::A5Q2::Q32_FindBarricadePortal(pGame, pUnit, &pPortal)) {
+      if (pPortal && (Quests::QUESTS::A5Q2::Q32_CheckWussieBarricade(pGame, pUnit) || MONSTERAI_GetDistanceToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pPortal), D2Common::Units::GetYPosFromDynamicPathUnit(pPortal)) < 4)) {
         Quests::QUESTS::A5Q2::Q32_IncrementWussieKillCount(pGame, 0, pUnit);
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
         GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-        nUnitGUID = pUnit->nUnitGUID;
-        eUnitType = pUnit->eUnitType;
+        const int nUnitGUID = pUnit->nUnitGUID;
+        const eD2UnitType eUnitType = pUnit->eUnitType;
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nUnitGUID);
         D2Common::Units::RemoveCollision_Vector(pUnit);
         D2Common::Unit::RemoveUnitFromRoom(pUnit);
         UNIT::SUnit::FreeServerUnit(pGame, pUnit);
         return;
       }
+
+      if (pPortal) {
+        if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 70) {
+          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pPortal, 7);
+        } else if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 10) {
+          WalkRandomOffset(pGame, pUnit, 4);
+        } else {
+          PlanNextAiMove(pGame, pUnit, 10);
+        }
+        return;
+      }
     } else {
-      D2UnitStrc* pNearestPlayer;
-      bSearchFlags = 0;
-      pNearestPlayer = MONSTERAI_FindNearestUnit(pGame, pUnit, &bSearchFlags);
+      BOOL bSearchFlags = 0;
+      D2UnitStrc* pNearestPlayer = MONSTERAI_FindNearestUnit(pGame, pUnit, &bSearchFlags);
       if (pNearestPlayer && pNearestPlayer->eUnitType == UNIT_PLAYER) {
-        nQuestResult = Quests::QUESTS::Q32_CheckNearbyPrisoners(pGame, pNearestPlayer, pUnit);
-        if (nQuestResult) {
+        if (Quests::QUESTS::Q32_CheckNearbyPrisoners(pGame, pNearestPlayer, pUnit)) {
           Quests::QUESTS::A5Q2::Q32_OnBarricadeDestroyed(pGame, pNearestPlayer, pUnit);
-          if (pUnit->nNodeTableIndex == 0xb) {
+          if (pUnit->nNodeTableIndex == 11) {
             GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, 8);
-            PlanNextAiMove(pGame, pUnit, 0x19);
+            PlanNextAiMove(pGame, pUnit, 25);
             return;
           }
         } else {
           Quests::QUESTS::A5Q2::Q32_OnWussieAllPrisonersFreed(pGame, pNearestPlayer, pUnit);
-          nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 1000);
-          if ((int)nRandRoll < 100) {
-            byPacketCmd.nPacketId = 0x8a;
-            byPacketCmd.nUnitType = '\x01';
-            if (!pUnit) {
-              nUnitGUID = -1;
-            } else {
-              nUnitGUID = pUnit->nUnitGUID;
-            }
-
-            *(uint16_t*)(char*)&byPacketCmd.nUnitGUID = (uint16_t)nUnitGUID;
-            *(uint16_t*)((char*)&byPacketCmd.nUnitGUID + 2) = (uint16_t)((uint32_t)nUnitGUID >> 0x10);
-            pPlayerClient = UNIT::SUnit::SUNIT_GetClient(pNearestPlayer, ".\\Ai\\AiThink4.cpp", 0x14ff);
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract(pPlayerClient, &byPacketCmd);
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 1000) < 100) {
+            D2GSPacketSrv0x8A tPacket;
+            tPacket.nPacketId = 0x8a;
+            tPacket.nUnitType = 1;
+            tPacket.nUnitGUID = GetGUIDInline(pUnit);
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract(UNIT::SUnit::SUNIT_GetClient(pNearestPlayer, ".\\Ai\\AiThink4.cpp", 0x14ff), &tPacket);
           }
         }
       }
     }
 
-    PlanNextAiMove(pGame, pUnit, 0x19);
+    PlanNextAiMove(pGame, pUnit, 25);
 }
 
 // 1.14d mac: 002aed66
@@ -8575,117 +8534,85 @@ void __fastcall AI_Fn1_BaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     // Static local variables (originally global data)
     static uint32_t BAALWAVES_UniqueHardcodedIndex[5] = { 0x3d, 0x3e, 0x3f, 0x40, 0x41 }; D2_STATIC_GUARD(BAALWAVES_UniqueHardcodedIndex, "D2Game::Monster::AI::AI_Fn1_BaalThrone::BAALWAVES_UniqueHardcodedIndex");
 
-    D2SuperUniquesTxt* pSuperUniqTxt;
-    
-    eD2UnitType eUnitType;
-    D2StatListExStrc* pStatsEx;
-    int32_t nMonsterPresetId;
-    D2SkillsTxt* pTxtSkill;
-    BOOL eState;
-    uint32_t nRoll;
-    int nUnitGUID;
-    int16_t nSoundClassId;
-    D2MonsterAiParameterStruct DStack_30;
-    
-    int nWaveMonClassId;
-    short int nAuraState;
-    int nFramesToNextWave;
-    uint32_t nWave;
-    D2UnitStrc* pTarget;
-    D2MonStatsTxt* local_8;
-    local_8 = pAiParam->pMonStats;
-    if (local_8) {
-      uint32_t nGetWaveClassId;
-      nFramesToNextWave = pAiParam->pMonsterAiGeneral->nArgs[2];
-      if (pGame->dwGameFrame < nFramesToNextWave) {
-        PlanNextAiMove(pGame, pUnit, pGame->dwGameFrame - nFramesToNextWave);
-        return;
-      }
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    if (!pMonStats) {
+      PlanNextAiMove(pGame, pUnit, 10);
+      return;
+    }
 
-      nWave = pAiParam->pMonsterAiGeneral->nArgs[0];
-      DStack_30.nMaxScanRadius = 0x40;
-      DStack_30.nBestDistance = 0x40;
-      DStack_30.pBestUnit = 0;
-      DStack_30.pLOSFlagOrSecondary = 0;
-      ForEach(pGame, pUnit, &DStack_30, nullptr, 3);
-      if (!DStack_30.pLOSFlagOrSecondary) {
-        if (pAiParam->pMonsterAiGeneral->nArgs[1] & 1) {
-          if ((int)nWave >= 5) {
-            MONSTER_TransformMonsterClass(pGame, pUnit, 0x22f, 1);
-            
-            
-            AttachCorrectAiFunctionToMonster(pGame, pUnit, (D2AiGeneralStrc*)(UNIT::Monster::GetAiGeneral(pUnit)), (int)(0));
-            D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
-            nUnitGUID = GetGUIDInline(pUnit);
-            eUnitType = GetTypeInline(pUnit);
+    if (pGame->dwGameFrame < pAiGeneral->nArgs[2]) {
+      PlanNextAiMove(pGame, pUnit, pGame->dwGameFrame - pAiGeneral->nArgs[2]);
+      return;
+    }
 
-            pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, eUnitType, nUnitGUID);
-            if (pStatsEx) {
-              D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
-              D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
-              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, 0x22f, 0);
-            }
-
-            PlanNextAiMove(pGame, pUnit, 5);
-            return;
-          }
-
-          nGetWaveClassId = Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]);
-          nMonsterPresetId = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_MapSuperUniqueId(2, nGetWaveClassId);
-          BaalThroneClearFunc(pUnit, nMonsterPresetId, pAiParam);
-          return;
-        }
-        if (nWave <= 4) {
-          nGetWaveClassId = Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]);
-          pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nGetWaveClassId);
+    D2MonsterAiParameterStruct sScan;
+    int32_t nWave = pAiGeneral->nArgs[0];
+    sScan.pBestUnit = nullptr;
+    sScan.nMaxScanRadius = 0x40;
+    sScan.pLOSFlagOrSecondary = nullptr;
+    sScan.nBestDistance = 0x40;
+    ForEach(pGame, pUnit, &sScan, nullptr, 3);
+    if (!sScan.pLOSFlagOrSecondary) {
+      if (!(pAiParam->pMonsterAiGeneral->nArgs[1] & 1)) {
+        if ((uint32_t)nWave <= 4) {
+          D2SuperUniquesTxt* pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]));
           if (!pSuperUniqTxt) {
             return;
           }
 
-          nWaveMonClassId = pSuperUniqTxt->Class;
-          if (nWaveMonClassId < 0) {
+          const int32_t nWaveClassId = pSuperUniqTxt->Class;
+          if (nWaveClassId < 0) {
             return;
           }
 
-          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nWaveMonClassId);
-          switch (nWaveMonClassId) {
+          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nWaveClassId);
+          switch (nWaveClassId) {
             case 62:
-              {
-                nSoundClassId = 23;
-                break;
-              }
-            default:
-              {
-                goto prepare_next_wave;
-              }
+              UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, 23);
+              break;
             case 105:
-              {
-                nSoundClassId = 381;
-                break;
-              }
+              UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, 381);
+              break;
           }
-
-          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nSoundClassId);
         }
 
-        prepare_next_wave:
         SERVER_UNIT_CastSkill(pGame, pUnit, 10, SKILL_BaalCorpseExplode, pUnit, 0, 0);
         pAiParam->pMonsterAiGeneral->nArgs[1] |= 1;
-        /* SetTimer for next wave */ pAiParam->pMonsterAiGeneral->nArgs[2] = pGame->dwGameFrame + 0xfa;
+        pAiParam->pMonsterAiGeneral->nArgs[2] = pGame->dwGameFrame + 250;
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
         return;
       }
 
-      pTarget = pAiParam->pTarget;
-      if (local_8->aSkill[0] > 0 && pTarget) {
-        pTxtSkill = D2Common::Skills::TXT_Skills_GetLine((int)local_8->aSkill[0]);
-        if (pTxtSkill && ((nAuraState = pTxtSkill->aurastate , nAuraState < 0 || (int)nAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)nAuraState) , !eState)) && ((nAuraState = pTxtSkill->auratargetstate , nAuraState < 0 || (int)nAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, (int)nAuraState) , !eState))) {
-          nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-          if ((int)nRoll < (int)local_8->aip[0][pGame->nDifficulty]) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, local_8->aSkMode[0], (int)local_8->aSkill[0], pTarget, 0, 0);
-            return;
-          }
+      if (nWave >= 5) {
+        MONSTER_TransformMonsterClass(pGame, pUnit, 0x22f, 1);
+        AttachCorrectAiFunctionToMonster(pGame, pUnit, UNIT::Monster::GetAiGeneral(pUnit), 0);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
+        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        if (pStatsEx) {
+          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
+          D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_shortparam1, 0x22f, 0);
         }
+
+        PlanNextAiMove(pGame, pUnit, 5);
+        return;
+      }
+
+      const int32_t nMonsterPresetId = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_MapSuperUniqueId(2, Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]));
+      BaalThroneClearFunc(pUnit, nMonsterPresetId, pAiParam);
+      return;
+    }
+
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    if (pMonStats->aSkill[0] > 0 && pTarget) {
+      D2SkillsTxt* pTxtSkill = D2Common::Skills::TXT_Skills_GetLine(pMonStats->aSkill[0]);
+      if (pTxtSkill
+          && !(pTxtSkill->aurastate >= 0 && pTxtSkill->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pTxtSkill->aurastate))
+          && !(pTxtSkill->auratargetstate >= 0 && pTxtSkill->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, pTxtSkill->auratargetstate))
+          && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pTarget, 0, 0);
+        return;
       }
     }
 

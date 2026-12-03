@@ -839,83 +839,47 @@ int32_t __fastcall MONSTER_GetBossNo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Checks whether a MonUMod.txt unique modifier entry is eligible to be applied to pUnit. Rejects if disabled or version &gt; 99 in non-expansion mode. Rejects if the monster has any excluded monster type (exclude1/exclude2). Respects the fpick field: 1=boss-only, 2=excludes melee/no-multishot monsters, 3=requires a different boss flag. Returns 1 if eligible, 0 otherwise.
 // 1.14d mac: 001e6acb
 static BOOL __stdcall MONSTER_CanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int32_t bExpansion, D2UnitStrc * pUnit) {
-    uint32_t _bHasFlag;
-    BOOL bHasFlag;
-    int32_t nClassId;
-    if (pD2MonUModTxt->enabled == '\0') {
+    if (!pD2MonUModTxt->enabled) {
       return 0;
     }
     if (!bExpansion && pD2MonUModTxt->version >= 100) {
       return 0;
     }
 
-    int nExcludeIdx = 0;
-    short int* pExclude = pD2MonUModTxt->exclude;
-    do {
-      if (*pExclude <= 0) {
+    for (int i = 0; i < 2; ++i) {
+      const short nExcludeMonType = pD2MonUModTxt->exclude[i];
+      if (nExcludeMonType <= 0) {
         break;
       }
 
-      _bHasFlag = MONSTER_CheckMonTypeHasFlag(pUnit, (int)*pExclude);
-      if (_bHasFlag) {
+      if (MONSTER_CheckMonTypeHasFlag(pUnit, nExcludeMonType)) {
         return 0;
       }
+    }
 
-      nExcludeIdx++;
-      pExclude++;
-    } while (nExcludeIdx < 2);
+    switch (pD2MonUModTxt->fpick) {
+      case 1:
+        if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 4)) {
+          return 0;
+        }
+        break;
 
-    uint8_t eFpick = pD2MonUModTxt->fpick;
-    switch (eFpick) {
-      case '\x01':
-        {
-          if (!pUnit) {
-            nClassId = -1;
-          } else {
-            nClassId = pUnit->nClassId;
-          }
-
-          _bHasFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 4);
-          if (!_bHasFlag) {
+      case 2:
+        if (pUnit) {
+          if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId), isMelee)) {
             return 0;
           }
-
-          break;
-        }
-      case '\x02':
-        {
-          if (pUnit) {
-            nExcludeIdx = pUnit->nClassId;
-            if (nExcludeIdx >= 0) {
-              D2MonStatsTxt* pMonStatsTxt;
-              if ((pMonStatsTxt = nExcludeIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nExcludeIdx : nullptr) && pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[1]) {
-                return 0;
-              }
-
-              D2MonStatsTxt* pMonStatsTxt2;
-              if ((pMonStatsTxt2 = nExcludeIdx >= 0 && nExcludeIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nExcludeIdx : nullptr) && pMonStatsTxt2->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[1]) {
-                return 0;
-              }
-            }
-          }
-
-          break;
-        }
-      case '\x03':
-        {
-          if (!pUnit) {
-            nClassId = -1;
-          } else {
-            nClassId = pUnit->nClassId;
-          }
-
-          _bHasFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 2);
-          if (!_bHasFlag) {
+          if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId), nomultishot)) {
             return 0;
           }
-
-          break;
         }
+        break;
+
+      case 3:
+        if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 2)) {
+          return 0;
+        }
+        break;
     }
 
     return 1;

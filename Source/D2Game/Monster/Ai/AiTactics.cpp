@@ -590,57 +590,18 @@ int __fastcall MONSTERAI_CommandWalkToDistance(::SGAMEDATA * pGame, D2UnitStrc *
 // Moves pUnit a fractional distance (nParam/totalDist) toward pTarget. Computes collision distance, scales the delta by the fraction, sets Walk skill, and dispatches a lifecycle transition. Returns 0 if already at target.
 // 1.14d mac: 001a3dd2
 int32_t __fastcall MONSTERAI_WalkPartialTowardTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pTarget, int32_t nDistanceFromTarget) {
-    int nUnitX;
-    int nUnitY;
-    D2ModeChangeStrc sKillInfo;
-    int32_t nTargetY;
-    int nTarget;
-    D2UnitStrc* pTargetOrig = pTarget;
-    ::SGAMEDATA* pGameSaved = pGame;
-    int32_t nResult = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-    eD2UnitType eUnitType = pTarget->eUnitType;
-    int32_t nTotalDist = nResult;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTarget = pTarget->pPath.pStaticPath->nPosX;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTarget = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nTarget = 0x0;
-    }
-
-    eUnitType = pTargetOrig->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetY = pTargetOrig->pPath.pStaticPath->nPosY;
-    } else if (pTargetOrig->pPath.pDynamicPath) {
-      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTargetOrig->pPath.pDynamicPath);
-    } else {
-      nTargetY = 0;
-    }
-    if (nResult) {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nUnitX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitX = 0;
-      }
-
-      nUnitX = (nUnitX - nTarget) * nDistanceFromTarget / nTotalDist;
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nUnitY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitY = 0;
-      }
-
-      MonsterMode::MONMODE_InitModeChange(pUnit, Walk, &sKillInfo);
-      sKillInfo.nTargetX = nTarget + nUnitX;
-      sKillInfo.nTargetY = (nUnitY - nTargetY) * nDistanceFromTarget / nTotalDist + nTargetY;
-      nResult = MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameSaved, &sKillInfo, 1);
-      return nResult;
+    const int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    if (nDistance) {
+      const int32_t nXOffset = nDistanceFromTarget * (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX) / nDistance;
+      const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      D2ModeChangeStrc sModeChange;
+      MonsterMode::MONMODE_InitModeChange(pUnit, Walk, &sModeChange);
+      sModeChange.nTargetX = nTargetX + nXOffset;
+      const int32_t nYOffset = nDistanceFromTarget * (nUnitY - nTargetY) / nDistance;
+      sModeChange.nTargetY = nTargetY + nYOffset;
+      return MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
     }
 
     return 0;
