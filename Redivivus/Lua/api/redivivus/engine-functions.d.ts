@@ -1569,8 +1569,8 @@ export interface NS_D2Client_GAME<T extends Tier> {
     readonly "Wall2": NS_D2Client_GAME_Wall2<T>;
 }
 export interface NS_D2Client_GAME_Draw<T extends Tier> {
-    readonly "DRAW_CalcRoofLightGridOrtho": EngineFunction<(this: void, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nScreenX: number, nScreenY: number, bBorderOnly: number, nSplitSide: number) => void>;
-    readonly "DRAW_CalcRoofLightGridPerspective": EngineFunction<(this: void, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nTileX: number, nTileY: number, nDepth: number, bBorderOnly: number, nSplitSide: number) => void>;
+    readonly "DRAW_CalcRoofLightGridOrtho": EngineFunction<(this: void, nScreenX: number, nScreenY: number, bBorderOnly: number, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nSplitSide: number) => void>;
+    readonly "DRAW_CalcRoofLightGridPerspective": EngineFunction<(this: void, nTileX: number, nTileY: number, nDepth: number, bBorderOnly: number, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nSplitSide: number) => void>;
     readonly "DRAW_CalcRoofLightOrtho": EngineFunction<(this: void, pLightGrid: P<T, "D2GfxLightExStrc"> | undefined, nScreenX: number, nScreenY: number, nTileX: number, nTileY: number, nIndoorFlag: number, nSplitSide: number, bBorderOnly: number) => void>;
     readonly "DRAW_CalcRoofLightPerspective": EngineFunction<(this: void, pLightBuffer: P<T, "uint8_t"> | undefined, nTileX: number, nTileY: number, nDepth: number, nSplitSide: number, bBorderOnly: number) => void>;
     readonly "DRAW_DrawEdgeFloorTile": EngineFunction<(this: void, pDrawFloor: P<T, "D2DrawFloorStrc"> | undefined, nWorldX: number, nParam: number) => void>;
@@ -1676,7 +1676,7 @@ export interface NS_D2Client_GAME_Game<T extends Tier> {
     readonly "GAMEDATA_GetLadderOrGameType": EngineFunction<(this: void) => number>;
     readonly "GAMEDATA_GetQueuedPrimaryClick": EngineFunction<(this: void) => number>;
     readonly "GAMEDATA_InitializeEclipseEnvironment": EngineFunction<(this: void) => void>;
-    readonly "GAMEDATA_IsMouseInRect": EngineFunction<(this: void, bottomY: number, leftX: number, width: number, height: number) => number>;
+    readonly "GAMEDATA_IsMouseInRect": EngineFunction<(this: void, leftX: number, bottomY: number, width: number, height: number) => number>;
     readonly "GAMEDATA_LoadActTiles": EngineFunction<(this: void, nAct: number) => void>;
     readonly "GAMEDATA_RegisterEventHandlers": EngineFunction<(this: void) => void>;
     readonly "GAMEDATA_SendPeriodicPing": EngineFunction<(this: void) => void>;
