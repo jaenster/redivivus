@@ -3369,76 +3369,6 @@ export interface D2DrlgWallLayerGridsStrc {
     nSubTypeIndex: number;
     nSubTypeCount: number;
 }
-/** struct D2DynamicPathCoordsStrc (Source/D2Common/D2Common.h). */
-export interface D2DynamicPathCoordsStrc {
-    nOffsetX: number;
-    nPosX: number;
-    nOffsetY: number;
-    nPosY: number;
-}
-/** union D2DynamicPathCoordsUnion (Source/D2Common/D2Common.h). */
-export interface D2DynamicPathCoordsUnion {
-    tSubtile: D2DynamicPathCoordsStrc;
-    tFixed: CData;
-}
-/** struct D2DynamicPathStrc (Source/D2Common/D2Common.h). */
-export interface D2DynamicPathStrc {
-    Coords: D2DynamicPathCoordsUnion;
-    ScreenPos: CData;
-    nTargetX: number;
-    nTargetY: number;
-    nPrevTargetX: number;
-    nPrevTargetY: number;
-    nSavedTargetX: number;
-    nSavedTargetY: number;
-    pRoom: Pointer<"D2RoomStrc">;
-    pRoomNext: Pointer<"D2RoomStrc">;
-    nPathPointIndex: number;
-    dwPathPoints: number;
-    pServerPath: Pointer<"D2DynamicPathStrc">;
-    pOwner: Pointer<"D2UnitStrc">;
-    nFlags: number;
-    nSavedPathPoints: number;
-    ePathType: number;
-    dwPrevPathType: number;
-    nUnitSize: number;
-    nCollisionPattern: number;
-    nCollisionFlag: number;
-    nMoveTestCollisionMask: number;
-    eCollisionFlag: number;
-    _pad56: number;
-    pTargetUnit: Pointer<"D2UnitStrc">;
-    eTargetType: number;
-    nTargetGUID: number;
-    nDirection: number;
-    nNewDirection: number;
-    nDiffDirection: number;
-    nMissileSubOffset: number;
-    nMissileOffset: number;
-    _pad69: number;
-    nDirectionVectorX: number;
-    nDirectionVectorY: number;
-    nVelocityX: number;
-    nVelocityY: number;
-    _pad7A: number;
-    dwVelocity: number;
-    nCurrentVelocity: number;
-    nMaxVelocity: number;
-    nAcceleration: number;
-    nAccelerationCounter: number;
-    nDist: number;
-    nDistMax: number;
-    nIdaStarVariable: number;
-    nStepNum: number;
-    nDistance: number;
-    _pad95: number;
-    _pad96: number;
-    _pad97: number;
-    nDirOffset: number;
-    PathPoints: CArray<D2PathPointStrc>;
-    nSaveCoordsSize: number;
-    SaveCoords: CArray<D2PathPointStrc>;
-}
 /** struct D2ElemDmgStatTripleStrc (Source/D2Client/D2Client.h). */
 export interface D2ElemDmgStatTripleStrc {
     nMinDamageStat: number;
@@ -30154,9 +30084,6 @@ export interface EngineRecords {
     D2DrlgTileLinkStrc: D2DrlgTileLinkStrc;
     D2DrlgVertexStrc: D2DrlgVertexStrc;
     D2DrlgWallLayerGridsStrc: D2DrlgWallLayerGridsStrc;
-    D2DynamicPathCoordsStrc: D2DynamicPathCoordsStrc;
-    D2DynamicPathCoordsUnion: D2DynamicPathCoordsUnion;
-    D2DynamicPathStrc: D2DynamicPathStrc;
     D2ElemDmgStatTripleStrc: D2ElemDmgStatTripleStrc;
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;

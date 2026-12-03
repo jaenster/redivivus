@@ -129,7 +129,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9452, "D2Game.PLAYER.PlayerSave.PLRSAVE_LoadItemListFromStream", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9452, 2, "npwpnnnp", "SGAMEDATA|D2UnitStrc|uint8_t|uint32_t"),
     D2LUA_OV(9453, "D2Game.PLAYER.PlayerSave.PLRSAVE_DispatchItemLoadByFormat", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9453, 2, "npwpnnnp", "SGAMEDATA|D2UnitStrc|void|uint32_t"),
     D2LUA_OV(9454, "D2Game.PLAYER.PlayerSave._oldSaveGameLoadingPart7_part1", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9454, 2, "npnnpwp", "uint8_t|uint32_t|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9455, "D2Game.PLAYER.PlayerSave._oldSaveGameLoadingPart7", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9455, 2, "npwpnnp", "SGAMEDATA|D2UnitStrc|short|uint32_t"),
+    D2LUA_OV(9455, "D2Game.PLAYER.PlayerSave._oldSaveGameLoadingPart7", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9455, 2, "npwpnnp", "SGAMEDATA|D2UnitStrc|uint8_t|uint32_t"),
     D2LUA_OV(9456, "D2Game.PLAYER.PlayerSave.Unreferenced_00533a60", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9456, 2, "nnn", ""),
     D2LUA_OV(9457, "D2Game.PLAYER.PlayerSave._oldSaveGameLoadingPart8_part1_part1", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9457, 2, "nnn", ""),
     D2LUA_OV(9458, "D2Game.PLAYER.PlayerSave._oldSaveGameLoadingPart8_part1", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9458, 2, "npnn", "SGAMEDATA"),

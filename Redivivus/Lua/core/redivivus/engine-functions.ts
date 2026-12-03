@@ -8221,7 +8221,6 @@ export interface NS_D2Game<T extends Tier> {
     readonly "SKILLSASS_StatExpireCallback_ClearState2": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, pStatList: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "SKILLSSOR_StatExpireCallback_ClearStateSetFlag": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, pStatList: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "SUNITDMG_DebugTraceAvoidRoll": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwParam1: U<T> | undefined, dwParam2: number, dwParam3: number, dwParam4: P<T, "char"> | undefined) => void>;
-    readonly "TASK_GetTimeUntilNextTask": EngineFunction<(this: void, nQueueSlot: number) => number>;
     readonly "TASK_InitializeClock": EngineFunction<(this: void) => void>;
     readonly "nullsub": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pDefender: U<T> | undefined, nChance: number, nRoll: number) => void>;
     readonly "nullsub_7Arg": EngineFunction<(this: void, pUnit: U<T> | undefined, dwParam2: number, dwParam3: number, dwParam4: number, dwParam5: number, dwParam6: P<T, "char"> | undefined, dwParam7: number) => void>;
@@ -8854,6 +8853,7 @@ export interface NS_D2Game_GAME_Task<T extends Tier> {
     readonly "TASK_EnterQueueCriticalSection": EngineFunction<(this: void, nSlotToken: number) => P<T, "D2TaskQueueSlotStrc"> | undefined>;
     readonly "TASK_FreeAllSlots": EngineFunction<(this: void) => void>;
     readonly "TASK_GameTickCallback": EngineFunction<(this: void, nParam: number, pTaskNode: P<T, "D2TaskNodeStrc"> | undefined) => void>;
+    readonly "TASK_GetTimeUntilNextTask": EngineFunction<(this: void, nQueueSlot: number) => number>;
     readonly "TASK_GetTimestamp": EngineFunction<(this: void) => number>;
     readonly "TASK_InsertTaskAtTimestamp": EngineFunction<(this: void, pSlot: P<T, "D2TaskQueueSlotStrc"> | undefined, pTaskNode: P<T, "D2TaskNodeStrc"> | undefined, nDelay: number) => void>;
     readonly "TASK_LeaveQueueCriticalSection": EngineFunction<(this: void, pSlot: P<T, "D2TaskQueueSlotStrc"> | undefined) => void>;
@@ -10479,7 +10479,7 @@ export interface NS_D2Game_PLAYER_PlayerSave<T extends Tier> {
     readonly "_oldSaveGameLoadingPart4": EngineFunction<(this: void, pUnit: U<T> | undefined, pdwSaveCursor: P<T, "uint32_t"> | undefined, dwUnused: number, pnBytesConsumed: P<T, "uint32_t"> | undefined) => number>;
     readonly "_oldSaveGameLoadingPart5": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pwStatData: P<T, "uint8_t"> | undefined, nStatCount: number, dwUnused: number, pnBytesConsumed: P<T, "int"> | undefined) => number>;
     readonly "_oldSaveGameLoadingPart6": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, pUnit: U<T> | undefined, pSkillSection: P<T, "uint8_t"> | undefined, dwUnused: number, nFormat: number, pnBytesConsumed: P<T, "uint32_t"> | undefined) => number>;
-    readonly "_oldSaveGameLoadingPart7": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pCorpseHeader: P<T, "short"> | undefined, nFormat: number, nSize: number, pnBytesConsumed: P<T, "uint32_t"> | undefined) => number>;
+    readonly "_oldSaveGameLoadingPart7": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSection: P<T, "uint8_t"> | undefined, nFormat: number, nRemainingSize: number, pnBytesConsumed: P<T, "uint32_t"> | undefined) => number>;
     readonly "_oldSaveGameLoadingPart7_part1": EngineFunction<(this: void, pCorpseData: P<T, "uint8_t"> | undefined, nFormat: number, nSize: number, pnBytesConsumed: P<T, "uint32_t"> | undefined, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "_oldSaveGameLoadingPart8": EngineFunction<(this: void, pUnit: U<T> | undefined, pdwReadPos: P<T, "uint8_t"> | undefined, nVersion: number, nBytesRemaining: number, pnBytesConsumed: P<T, "uint32_t"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "_oldSaveGameLoadingPart8_part1": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, wHirelingId: number, dwExperience: number) => number>;
@@ -10874,7 +10874,7 @@ export interface NS_D2Game_Quests_QUESTS_A1Q4<T extends Tier> {
     readonly "Q04_SetRescueTrigger": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "Q04_SetScrollActivatedFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "Q04_SetSecretCowLevelDiscovered": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArg: P<T, "void"> | undefined) => number>;
-    readonly "Q04_SetTristramActiveFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Q04_SetTristramActiveFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "Q04_SpawnCainCage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "Q04_SpawnDeckardCainNpc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => void>;
     readonly "Q04_SpawnTristramPortal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pQuestData: P<T, "D2QuestDataStrc"> | undefined) => number>;
