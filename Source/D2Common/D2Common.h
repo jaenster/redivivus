@@ -1799,12 +1799,8 @@ struct D2ItemsTxt {
     /* 0x098 */ short wState;
     /* 0x09A */ short wCState1;
     /* 0x09C */ short wCState2;
-    /* 0x09E */ short wStat1;
-    /* 0x0A0 */ short wStat2;
-    /* 0x0A2 */ short wStat3;
-    /* 0x0A4 */ int dwCalc1;
-    /* 0x0A8 */ int dwCalc2;
-    /* 0x0AC */ int dwCalc3;
+    /* 0x09E */ short wStat[3];
+    /* 0x0A4 */ int dwCalc[3];
     /* 0x0B0 */ int dwLen;
     /* 0x0B4 */ uint8_t nSpellDesc; // spelldesc column, TXT field type 4 (byte) at +0xb4 in TXT_AllocTxt_items; INV_FormatItemSpellDescText switches on it
     /* 0x0B5 */ uint8_t pad_0xB5; // not written by the items.txt parser
@@ -1881,7 +1877,7 @@ struct D2ItemsTxt {
     /* 0x138 */ bool bGemSockets;
     /* 0x139 */ uint8_t bTransmogrify;
     /* 0x13A */ uint8_t bTMogMin;
-    /* 0x13B */ char bTMogMax;
+    /* 0x13B */ uint8_t bTMogMax;
     /* 0x13C */ uint8_t bHitClass;
     /* 0x13D */ bool b1or2Handed;
     /* 0x13E */ bool bGemApplyType;
@@ -7910,7 +7906,7 @@ union D2UnionData0x64 {
 #ifndef D2_DEFINED_D2UniqueItemsTxt
 #define D2_DEFINED_D2UniqueItemsTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UniqueItemsTxt {
-    /* 0x00 */ uint16_t wId; // runtime row index assigned on load
+    /* 0x00 */ int16_t wId; // runtime row index assigned on load
     /* 0x02 */ char index[32];
     /* 0x22 */ uint16_t wNameStr; // string table ID for unique item name
     /* 0x24 */ short version;

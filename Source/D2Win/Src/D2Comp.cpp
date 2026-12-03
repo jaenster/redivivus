@@ -2672,8 +2672,8 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
               D2COMP_PopulateComponentFromCOF(pCompUnit, &sGfxData);
               sGfxData.dwRenderFlags |= 2;
               pPalette = 0;
-              if ((uint8_t)pCompUnit->nComponentTransforms[uVar2] != 0xff) {
-                pPalette = (D2GamePalShiftGreenBloodStrc*)D2COMP_GetPaletteTransformTable((uint32_t)(uint8_t)pCompUnit->nComponentTransforms[uVar2]);
+              if (pCompUnit->nComponentTransforms[uVar2] != 0xff) {
+                pPalette = (D2GamePalShiftGreenBloodStrc*)D2COMP_GetPaletteTransformTable(pCompUnit->nComponentTransforms[uVar2]);
               }
 
               D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY, nDrawColorSaved, eDrawMode, pPalette);

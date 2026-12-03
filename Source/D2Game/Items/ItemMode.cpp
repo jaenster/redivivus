@@ -1041,7 +1041,7 @@ static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2Uni
       const int32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
       D2UniqueItemsTxt* pUniqueTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex] : nullptr;
       if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-        nUniqueId = (int16_t)pUniqueTxt->wId;
+        nUniqueId = pUniqueTxt->wId;
       }
     }
 
@@ -6181,8 +6181,8 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
           exit(-1);
         }
 
-        if (pItemTxt->bTMogMin > 0 && (uint8_t)pItemTxt->bTMogMax > 0) {
-          const int32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint8_t)pItemTxt->bTMogMax - pItemTxt->bTMogMin) + pItemTxt->bTMogMin;
+        if (pItemTxt->bTMogMin > 0 && pItemTxt->bTMogMax > 0) {
+          const int32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pItemTxt->bTMogMax - pItemTxt->bTMogMin) + pItemTxt->bTMogMin;
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, nQuantity, 0);
         } else {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, 0, 0);
