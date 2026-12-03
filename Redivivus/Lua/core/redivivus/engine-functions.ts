@@ -12633,7 +12633,7 @@ export interface NS_D2Game_UNIT_sunitproxy<T extends Tier> {
     readonly "SUNITPROXY_CountPlayerInLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArgs: P<T, "D2LevelPlayerCountArgStrc"> | undefined) => void>;
     readonly "SUNITPROXY_FreeAllNpcItemTables": EngineFunction<(this: void) => void>;
     readonly "SUNITPROXY_FreeInventoryItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined) => void>;
-    readonly "SUNITPROXY_FreeNpcProxyData": EngineFunction<(this: void, pNpcEntry: P<T, "D2GameNpcStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "SUNITPROXY_FreeNpcProxyData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pNpcEntry: P<T, "D2GameNpcStrc"> | undefined) => void>;
     readonly "SUNITPROXY_GetNpcControl": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => P<T, "D2SeedStrc"> | undefined>;
     readonly "SUNITPROXY_GetNpcInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nNpcClassId: number) => P<T, "D2InventoryStrc"> | undefined>;
     readonly "SUNITPROXY_GetPlayerProxyInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pNpcUnit: U<T> | undefined) => P<T, "D2InventoryStrc"> | undefined>;
