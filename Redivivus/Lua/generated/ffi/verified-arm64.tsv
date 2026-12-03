@@ -1465,8 +1465,6 @@ C	D2Wall2CellStrc	0	struct
 C	D2Wall2DrawContextStrc	0	struct
 C	D2Wall2DrawEntryStrc	0	struct
 C	D2Wall2DrawListStrc	0	struct
-C	D2WardenModuleFuncsStrc	0	struct
-C	D2WardenModuleObjectStrc	0	struct
 C	D2WardenModuleStrc	0	struct
 C	D2WarpChanceStrc	0	struct
 C	D2WaypointListEntryStrc	0	struct
@@ -1832,7 +1830,7 @@ V	D2ChannelUserNameNodeStrc	053b6272d2718d47	ok
 V	D2ChannelUserStrc	2997412257e128e2	ok
 V	D2CharItemStrc	310910e261649d10	ok
 V	D2CharPortraitTextStrc	2ce95d29d9eb9deb	ok
-V	D2CharSelCompStrc	0b29b655cc03b5e1	ok
+V	D2CharSelCompStrc	bd1b3a77dd891353	ok
 V	D2CharSelLineBufStrc	fdfc9d47f5cd335e	ok
 V	D2CharSelSaveDataStrc	1ee23fb8ea186048	ok
 V	D2CharSelStrc	cea629502924abb0	ok
@@ -1978,9 +1976,9 @@ V	D2DrlgTileGridStrc	ae5b4915daca125d	ok
 V	D2DrlgTileLinkStrc	34c562ff45f9ae72	ok
 V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
-V	D2DynamicPathCoordsStrc	2f013018ffa14d11	ok
+V	D2DynamicPathCoordsStrc	f5c9622492bc8ec9	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	06c2f4653a6f3e18	ok
+V	D2DynamicPathStrc	c66d68dd658ce4c1	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok
@@ -2312,7 +2310,7 @@ V	D2ItemTypesTxt	084e15c6b7c39856	ok
 V	D2ItemWeaponClassCodeStrc	10f6817e4972eacb	ok
 V	D2ItemsEventMethodStrc	bc43e64d155fab9d	ok
 V	D2ItemsTableStrc	4e435d67cde6dd40	ok
-V	D2ItemsTxt	2af46d084e21f918	ok
+V	D2ItemsTxt	90076dcf6f3eb06c	ok
 V	D2KeyBindStrc	328a419d954b409d	ok
 V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
 V	D2KeyFileStrc	680306e3934cf5e2	ok
@@ -2429,7 +2427,7 @@ V	D2MonsterPathParamOrNameUnion	d7ed4e3656518c09	ok
 V	D2MonsterPathParamStrc	8d09a95a04c63901	ok
 V	D2MonsterRegionFieldStrc	e7ba06c69476f545	ok
 V	D2MonsterRegionFieldSubStrc	af1a883c17c6d80d	ok
-V	D2MonsterRegionStrc	2aee5373de79370b	ok
+V	D2MonsterRegionStrc	3f79308c608df9cc	ok
 V	D2MonsterUModHandlerRowStrc	37f343fbe76f97bb	ok
 V	D2NET_CLIENT_D2GS_ServerToClient	45ad7854682bd094	ok
 V	D2NET_SERVER_D2GS_ClientToServer	41015d10e69c0ce2	ok
@@ -2802,7 +2800,7 @@ V	D2UnicodeKamapEntryStrc	591d4e3e8ec981a9	ok
 V	D2UnionData0x64	48d94644a28c7deb	ok
 V	D2UniqueCandidatePoolStrc	b39d0e78c2526fe2	ok
 V	D2UniqueCandidateStrc	59a0a17a94b2795e	ok
-V	D2UniqueItemsTxt	50e0b213175fb3cb	ok
+V	D2UniqueItemsTxt	ae416fe403b5a458	ok
 V	D2UniqueNameTablesStrc	0d571395a0c1fe39	ok
 V	D2UniqueSetItemsTxtEntry	a53edd5527c836f2	ok
 V	D2UnitDataClientSide	9ab3de5c3d50e049	ok
@@ -2843,8 +2841,6 @@ V	D2Wall2CellStrc	115d963b16dd47b6	ok
 V	D2Wall2DrawContextStrc	65b1feeeb76886ab	ok
 V	D2Wall2DrawEntryStrc	f8d0bd23cf9a3d6b	ok
 V	D2Wall2DrawListStrc	dc179ff7489babdb	ok
-V	D2WardenModuleFuncsStrc	d4a2ad8daa1a6ee0	ok
-V	D2WardenModuleObjectStrc	9a90dfe0ebb69e6e	ok
 V	D2WardenModuleStrc	5598f6ab70803243	ok
 V	D2WarpChanceStrc	6cb7c96b69ee822e	ok
 V	D2WaypointListEntryStrc	afd8b36decd42cab	ok
