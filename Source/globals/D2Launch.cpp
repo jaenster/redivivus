@@ -44,7 +44,6 @@ char * gaFrontEndPaletteFiles[4] = { s_palette_fechar_pal_dat_006d39e8, s_palett
 
 char * gpszPaletteSkyDat[4] = {}; D2_GLOBAL_GUARD(gpszPaletteSkyDat, "D2Launch::CharSel::gpszPaletteSkyDat");
 char * gpszPaletteSkyPl2[4] = {}; D2_GLOBAL_GUARD(gpszPaletteSkyPl2, "D2Launch::CharSel::gpszPaletteSkyPl2");
-int nSelectedCharIndex = -0x1; D2_GLOBAL_GUARD(nSelectedCharIndex, "D2Launch::CharSel::nSelectedCharIndex");
 ::D2WinTextBox * gpWinTextBoxRealmSelect = 0; D2_GLOBAL_GUARD(gpWinTextBoxRealmSelect, "D2Launch::CharSel::gpWinTextBoxRealmSelect");
 
 } // namespace D2Launch::CharSel
