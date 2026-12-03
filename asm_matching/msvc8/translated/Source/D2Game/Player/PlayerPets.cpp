@@ -1282,7 +1282,7 @@ void __fastcall PETS_FreeAllPetsByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 // Enforces the per-type pet cap when the player recasts a summoning skill. If pPetList->nMax is 0, recalculates limits first; if still 0, kills the given minion (or all pets if null). If at cap, kills the oldest pet in the list (FIFO). Otherwise allocates a new D2PetStrc node from the game memory pool, fills it from pPetArgs and pMinion's GUID, and appends it to pPetList. Halts with an internal error if the count exceeds nMax after insertion.
 // @sourcefile .\PLAYER\PlayerPets.cpp
 // 1.14d mac: 001f9d3d
-static BOOL __stdcall KillPetOnRecast(D2UnitStrc * pUnit, D2UnitStrc * pMinion, D2PetArguments * pPetArgs, D2PetListStrc * pPetList, ::SGAMEDATA * pGame) {
+static BOOL __stdcall KillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PetListStrc * pPetList, D2UnitStrc * pMinion, D2PetArguments * pPetArgs) {
     D2PetStrc* pNewPetNode;
     int nMax = pPetList->nMax;
     if (!nMax) {
@@ -1357,7 +1357,7 @@ void __fastcall SKILL_ResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Un
     petArgs.nSeed = 0;
     petArgs.nNameId = 0;
     petArgs.nType = 0;
-    BOOL bRecastOk = KillPetOnRecast(pOwner, pPet, &petArgs, pPetList, pGame);
+    BOOL bRecastOk = KillPetOnRecast(pGame, pOwner, pPetList, pPet, &petArgs);
     if (!bRecastOk) {
       return;
     }
@@ -1399,7 +1399,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
     }
 
     sPetData = *pPetArgs;
-    bRecastOk = KillPetOnRecast(pPlayer, pPet, (D2PetArguments*)&sPetData, pPetList, pGame);
+    bRecastOk = KillPetOnRecast(pGame, pPlayer, pPetList, pPet, (D2PetArguments*)&sPetData);
     if (!bRecastOk) {
       return;
     }
