@@ -267,10 +267,6 @@ static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2Se
     // Static local variables (originally global data)
     static uint32_t gnItemClassIdGold; D2_STATIC_GUARD_BSS(gnItemClassIdGold, "D2Game::ITEMS::Items::Drop::ITEMDROP_RollItemClassByLevel::gnItemClassIdGold");
 
-    int nArmorChance;
-    int32_t nRoll;
-    int nWeaponChance;
-    uint32_t nLevelOddBit;
     if (!(gUniqueCandidatePool.nGoldCodeInitFlag & 1)) {
       gUniqueCandidatePool.nGoldCodeInitFlag |= 1;
       gnItemClassIdGold = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(0x20646c67);
@@ -278,41 +274,41 @@ static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2Se
     if (gnItemClassIdGold == -1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17c);
       exit(-1);
-    } else if (!gnItemClassIdGold) {
+    }
+    if (!gnItemClassIdGold) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17f);
       exit(-1);
-    } else if ((int)nItemLevel > 0x41) {
+    }
+    if ((int32_t)nItemLevel > 0x41) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x180);
       exit(-1);
-    } else {
-      nArmorChance = (int)nItemLevel >> 1;
-      nLevelOddBit = (int)nItemLevel % 2;
-      nWeaponChance = nArmorChance + 10;
-      if (nLevelOddBit) {
-        nWeaponChance = nArmorChance + 0xb;
-      }
-
-      nArmorChance = nArmorChance + 5 + (0x41 - nItemLevel);
-      nRoll = Seed::RollBetweenMinAndMax(pSeed, 0, 100);
-      if (nRoll < (int)(0x41 - nItemLevel)) {
-        return gnItemClassIdGold;
-      }
-      if (nRoll < nArmorChance) {
-        nRoll = ITEMDROP_RollArmorItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
-        return nRoll;
-      }
-      if (nRoll < nArmorChance + nWeaponChance) {
-        nRoll = ITEMDROP_RollWeaponItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
-        return nRoll;
-      }
-      if (nRoll < 100) {
-        nRoll = ITEMDROP_RollMiscItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterDrop);
-        return nRoll;
-      }
-
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ba);
-      exit(-1);
     }
+
+    const int32_t nGoldChance = 0x41 - nItemLevel;
+    const int32_t nHalfLevel = (int32_t)nItemLevel >> 1;
+    int32_t nWeaponChance = nHalfLevel + 10;
+    if ((int32_t)nItemLevel % 2) {
+      nWeaponChance += 1;
+    }
+
+    const int32_t nArmorChance = nHalfLevel + nGoldChance + 5;
+    nWeaponChance += nArmorChance;
+    const int32_t nRoll = Seed::RollBetweenMinAndMax(pSeed, 0, 100);
+    if (nRoll < nGoldChance) {
+      return gnItemClassIdGold;
+    }
+    if (nRoll < nArmorChance) {
+      return ITEMDROP_RollArmorItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+    }
+    if (nRoll < nWeaponChance) {
+      return ITEMDROP_RollWeaponItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+    }
+    if (nRoll < 100) {
+      return ITEMDROP_RollMiscItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterDrop);
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ba);
+    exit(-1);
 }
 
 static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
@@ -2313,42 +2309,35 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
 // Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via ITEMDROP_RollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via ITEM_CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
 // 1.14d mac: 001c4799
 D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, D2ItemGenContextStrc * pItemGenCtxOut) {
-    POINT ptCandidatePos;
-    POINT ptSpawnPos;
-    D2SeedStrc* pRoomSeed;
-    D2ItemGenContextStrc sItemGenCtx;
-    POINT* pCoordsIn = pCoords;
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    uint32_t nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
-    if ((int)nItemLevel > 1) {
-      nItemLevel--;
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
+    if (nItemLevel > 1) {
+      nItemLevel -= 1;
     }
-    if ((int)nItemLevel >= 0x41) {
+    if (nItemLevel >= 0x41) {
       nItemLevel = 0x40;
     }
-    if (pRoom) {
-      pRoomSeed = &pRoom->sSeed;
-    } else {
-      pRoomSeed = 0;
-    }
 
-    int32_t nRolledClassId = ITEMDROP_RollItemClassByLevel(pGame, pRoomSeed, -1, 0, 0, nItemLevel);
-    ptCandidatePos = *pCoordsIn;
+    D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
+    const int32_t nRolledClassId = ITEMDROP_RollItemClassByLevel(pGame, pRoomSeed, -1, 0, 0, nItemLevel);
+    POINT ptSpawnPos;
+    POINT ptCandidatePos = *pCoords;
     D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
+      D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-      sItemGenCtx.wItemFormat = pGame->wItemFormat;
+      sItemGenCtx.pUnit = nullptr;
       sItemGenCtx.pSeed = pRoomSeed;
+      sItemGenCtx.wItemFormat = pGame->wItemFormat;
+      sItemGenCtx.pGame = pGame;
+      sItemGenCtx.nItemClassid = nRolledClassId;
+      sItemGenCtx.dwMode = 3;
       sItemGenCtx.nPosX = ptSpawnPos.x;
       sItemGenCtx.nPosY = ptSpawnPos.y;
-      sItemGenCtx.pUnit = 0;
-      sItemGenCtx.dwMode = 3;
+      sItemGenCtx.pDrlgRoom = pSpawnRoom;
       sItemGenCtx.usually_one = 1;
       sItemGenCtx.eQuality = QUALITY_INVALID;
-      sItemGenCtx.pGame = pGame;
       sItemGenCtx.nItemLevel = nItemLevel;
-      sItemGenCtx.nItemClassid = nRolledClassId;
-      sItemGenCtx.pDrlgRoom = pSpawnRoom;
       D2UnitStrc* pItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pItemGenCtxOut) {
         *pItemGenCtxOut = sItemGenCtx;
@@ -2608,44 +2597,33 @@ static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) 
 // Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls ITEM_CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 // 1.14d mac: 001c5024
 D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2UnitStrc * * ppUnit, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    uint32_t nItemClassId;
-    D2ItemsTxt* pItemsTxtLine;
-    D2RoomStrc* pSpawnRoom;
-    D2UnitStrc* pDVar1;
-    int i;
-    D2ItemGenContextStrc* pCtxIter;
-    POINT pointPosition;
-    POINT pPosition;
-    int nItemLevel;
-    int32_t nRollRetry;
-    D2ItemGenContextStrc sItemGenCtx;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c7);
       exit(-1);
     }
 
-    BOOL bIsMonster = 0;
-    if (pUnit) {
-      bIsMonster = pUnit->eUnitType == UNIT_MONSTER;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    BOOL bIsMonster = FALSE;
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      bIsMonster = TRUE;
     }
 
-    nItemLevel = GetLevelInline(pUnit, LEVEL_None);
-    *pnItemLevel = nItemLevel;
+    *pnItemLevel = GetLevelInline(pUnit, LEVEL_None);
+    int32_t nItemClassId = -1;
     if (!pUnit->dwDropItemCode) {
-      nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, &pUnit->sSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, nItemLevel);
+      nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
       if (eQuality == QUALITY_MAGIC) {
-        nRollRetry = 0;
-        pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-        while (!pItemsTxtLine || !(pItemsTxtLine->dwBitfield1 & 1)) {
-          if (nRollRetry > 0xa) {
-            nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, &pUnit->sSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
-            pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-            nRollRetry++;
+        int32_t nRollRetry = 0;
+        D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+        while (!pItemsTxt || !(pItemsTxt->dwBitfield1 & 1)) {
+          if (nRollRetry > 10) {
+            nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
           } else {
-            nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, &pUnit->sSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
-            pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-            nRollRetry++;
+            nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
           }
+
+          pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+          nRollRetry += 1;
         }
       }
     } else {
@@ -2656,36 +2634,34 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
       }
     }
 
-    D2Common::Units::GetCoords(pUnit, &pointPosition);
-    BOOL bCheckPassable = TRUE;
-    uint32_t bUseBestSpot = 1;
-    POINT* pSpawnPos = &pPosition;
-    pSpawnRoom = FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &pointPosition, pSpawnPos, bUseBestSpot, bCheckPassable);
+    POINT ptSpawnPos;
+    POINT ptUnitPos;
+    D2Common::Units::GetCoords(pUnit, &ptUnitPos);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &ptUnitPos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
+      D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
-      sItemGenCtx.nPosY = pPosition.y;
-      sItemGenCtx.nPosX = pPosition.x;
-      sItemGenCtx.nItemLevel = *pnItemLevel;
+      sItemGenCtx.nPosX = ptSpawnPos.x;
+      sItemGenCtx.nPosY = ptSpawnPos.y;
+      sItemGenCtx.pDrlgRoom = pSpawnRoom;
       sItemGenCtx.eQuality = eQuality;
-      sItemGenCtx.pSeed = 0;
-      sItemGenCtx.dwMode = 3;
-      sItemGenCtx.usually_one = 1;
+      sItemGenCtx.nItemLevel = *pnItemLevel;
       sItemGenCtx.pUnit = pUnit;
+      sItemGenCtx.pSeed = nullptr;
       sItemGenCtx.pGame = pGame;
       sItemGenCtx.nItemClassid = nItemClassId;
-      sItemGenCtx.pDrlgRoom = pSpawnRoom;
-      pDVar1 = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+      sItemGenCtx.dwMode = 3;
+      sItemGenCtx.usually_one = 1;
+      D2UnitStrc* pItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (ppUnit) {
-        pCtxIter = &sItemGenCtx;
-        memcpy(ppUnit, pCtxIter, sizeof(D2ItemGenContextStrc));
-        return pDVar1;
+        memcpy(ppUnit, &sItemGenCtx, sizeof(sItemGenCtx));
       }
-    } else {
-      pDVar1 = 0;
+
+      return pItem;
     }
 
-    return pDVar1;
+    return nullptr;
 }
 
 // Explicit GuardStack((int)pCreatedItem) tail: return value is the newly-created item unit, or NULL on failure.
