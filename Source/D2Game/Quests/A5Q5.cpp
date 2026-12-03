@@ -433,7 +433,7 @@ void __fastcall Q35_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
     D2QuestDataA5Q5Strc* pA5Q5Data = pQuestData->pQuestSpecificData.pA5Q5;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
     const eD2MonsterClassId nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
     if (!pQuestData->bIsNotIntroduction) {
