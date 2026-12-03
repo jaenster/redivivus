@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11307 = &UNITEVENT_FreeAllEvents; }
-namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11308 = &SUNITEVENT_Alloc; }
-namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11309 = &SUNITEVENT_RemoveEventsByQueueAndOwner; }
-namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11310 = &UNITEVENT_FindByCallbackParams; }
-namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11311 = &UNITEVENT_DispatchEventsByType; }
+namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11302 = &UNITEVENT_FreeAllEvents; }
+namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11303 = &SUNITEVENT_Alloc; }
+namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11304 = &SUNITEVENT_RemoveEventsByQueueAndOwner; }
+namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11305 = &UNITEVENT_FindByCallbackParams; }
+namespace D2Game::UNIT::SUnitEvent { constexpr auto d2lua_ov_11306 = &UNITEVENT_DispatchEventsByType; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.UNITEVENT_FreeAllEvents", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11307, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.SUNITEVENT_Alloc", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11308, "ppwnnnpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.SUNITEVENT_RemoveEventsByQueueAndOwner", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11309, "vpwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.UNITEVENT_FindByCallbackParams", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11310, "ppwnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.UNITEVENT_DispatchEventsByType", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11311, "npnwwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.UNITEVENT_FreeAllEvents", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11302, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.SUNITEVENT_Alloc", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11303, "ppwnnnpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.SUNITEVENT_RemoveEventsByQueueAndOwner", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11304, "vpwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.UNITEVENT_FindByCallbackParams", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11305, "ppwnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitEvent.UNITEVENT_DispatchEventsByType", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11306, "npnwwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11307, "D2Game.UNIT.SUnitEvent.UNITEVENT_FreeAllEvents", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11307, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11308, "D2Game.UNIT.SUnitEvent.SUNITEVENT_Alloc", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11308, 2, "ppwnnnpnn", "D2SUnitEventStrc|SGAMEDATA|D2UnitStrc|D2ItemStatCostItemEventFunc"),
-    D2LUA_OV(11309, "D2Game.UNIT.SUnitEvent.SUNITEVENT_RemoveEventsByQueueAndOwner", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11309, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11310, "D2Game.UNIT.SUnitEvent.UNITEVENT_FindByCallbackParams", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11310, 2, "ppwnnn", "D2SUnitEventStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11311, "D2Game.UNIT.SUnitEvent.UNITEVENT_DispatchEventsByType", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11311, 2, "npnwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11302, "D2Game.UNIT.SUnitEvent.UNITEVENT_FreeAllEvents", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11302, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11303, "D2Game.UNIT.SUnitEvent.SUNITEVENT_Alloc", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11303, 2, "ppwnnnpnn", "D2SUnitEventStrc|SGAMEDATA|D2UnitStrc|D2ItemStatCostItemEventFunc"),
+    D2LUA_OV(11304, "D2Game.UNIT.SUnitEvent.SUNITEVENT_RemoveEventsByQueueAndOwner", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11304, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11305, "D2Game.UNIT.SUnitEvent.UNITEVENT_FindByCallbackParams", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11305, 2, "ppwnnn", "D2SUnitEventStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11306, "D2Game.UNIT.SUnitEvent.UNITEVENT_DispatchEventsByType", ::D2Game::UNIT::SUnitEvent::d2lua_ov_11306, 2, "npnwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_SUnitEvent = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

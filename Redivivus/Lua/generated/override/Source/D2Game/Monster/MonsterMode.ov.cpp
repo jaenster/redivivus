@@ -4,147 +4,147 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8739 = &GetAiParamFromUnit; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8740 = &MONSTERMODE_ConsumeStoredPosition; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8741 = &ResetEngagedCombatAndStats; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8742 = &MONSTERMODE_GetStoredPosition; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8743 = &Unreferenced_005a6250; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8744 = &MONSTERMODE_SetPathOverrides; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8745 = &GetPathCount; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8746 = &MONSTER_SetVelocityPercent; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8747 = &AddGamePathCount; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8748 = &AllocAiParam; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8749 = &MONSTERDATA_FreeMonsterMode; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8750 = &MONSTERMODE_IsActionFrame; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8751 = &MONSTERMODE_OnDeath; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8752 = &SERVER_ITEM_DecideDrops; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8753 = &MONSTERMODE_TryDropTreasure; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8754 = static_cast<void (*)(D2UnitStrc *, uint32_t)>(&SetAiState); }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8755 = &RegenAndPsnDecreaser; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8756 = &MONSTER_HasAnimModeSequence; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8757 = &MISSILE_SpawnFromMaggot; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8758 = &MONSTER_FireSpecialMissile; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8759 = &MONMODE_RemoveModeChangeTimer; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8760 = &MONSTERMODE_ApplyDeathAreaDamage; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8761 = &MONMODE_OwnerCastOrDie; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8762 = &MONSTER_OnDeathDispatch; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8763 = &MONMODE_HandleSpecialEndDeath; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8764 = &MONMODE_UpdateDeath; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8765 = &MONMODE_StartDead; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8766 = &MONMODE_StartNeutral; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8767 = &MONMODE_StartSkill3; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8768 = &MONMODE_UpdateSkill3; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8769 = &MONSTERMODE_Mode10_OnEndFrame_NoOp; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8770 = &MONMODE_StartSkill4; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8771 = &MONMODE_StartWalking; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8772 = &MONMODE_StartRunning; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8773 = &MONMODE_StartGetHit; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8774 = &MONMODE_StartAttackOrSkill; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8775 = &MONMODE_ProcessSkillCast; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8776 = &MONMODE_StartBlock; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8777 = &MONMODE_StartKnockback; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8778 = &MONMODE_StartSequence; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8779 = &MONMODE_GetModeTableRow; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8780 = &MONMODE_RequestNeutral; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8781 = &MONMODE_EventModeUpdate; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8782 = &MONMODE_EventEndAnimation; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8783 = &MONSTERAI_ExecuteLifecycleTransition; }
-namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8784 = &MONMODE_InitModeChange; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8734 = &GetAiParamFromUnit; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8735 = &MONSTERMODE_ConsumeStoredPosition; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8736 = &ResetEngagedCombatAndStats; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8737 = &MONSTERMODE_GetStoredPosition; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8738 = &Unreferenced_005a6250; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8739 = &MONSTERMODE_SetPathOverrides; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8740 = &GetPathCount; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8741 = &MONSTER_SetVelocityPercent; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8742 = &AddGamePathCount; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8743 = &AllocAiParam; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8744 = &MONSTERDATA_FreeMonsterMode; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8745 = &MONSTERMODE_IsActionFrame; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8746 = &MONSTERMODE_OnDeath; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8747 = &SERVER_ITEM_DecideDrops; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8748 = &MONSTERMODE_TryDropTreasure; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8749 = static_cast<void (*)(D2UnitStrc *, uint32_t)>(&SetAiState); }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8750 = &RegenAndPsnDecreaser; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8751 = &MONSTER_HasAnimModeSequence; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8752 = &MISSILE_SpawnFromMaggot; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8753 = &MONSTER_FireSpecialMissile; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8754 = &MONMODE_RemoveModeChangeTimer; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8755 = &MONSTERMODE_ApplyDeathAreaDamage; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8756 = &MONMODE_OwnerCastOrDie; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8757 = &MONSTER_OnDeathDispatch; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8758 = &MONMODE_HandleSpecialEndDeath; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8759 = &MONMODE_UpdateDeath; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8760 = &MONMODE_StartDead; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8761 = &MONMODE_StartNeutral; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8762 = &MONMODE_StartSkill3; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8763 = &MONMODE_UpdateSkill3; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8764 = &MONSTERMODE_Mode10_OnEndFrame_NoOp; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8765 = &MONMODE_StartSkill4; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8766 = &MONMODE_StartWalking; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8767 = &MONMODE_StartRunning; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8768 = &MONMODE_StartGetHit; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8769 = &MONMODE_StartAttackOrSkill; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8770 = &MONMODE_ProcessSkillCast; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8771 = &MONMODE_StartBlock; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8772 = &MONMODE_StartKnockback; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8773 = &MONMODE_StartSequence; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8774 = &MONMODE_GetModeTableRow; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8775 = &MONMODE_RequestNeutral; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8776 = &MONMODE_EventModeUpdate; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8777 = &MONMODE_EventEndAnimation; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8778 = &MONSTERAI_ExecuteLifecycleTransition; }
+namespace D2Game::Monster::MonsterMode { constexpr auto d2lua_ov_8779 = &MONMODE_InitModeChange; }
 
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.GetAiParamFromUnit", ::D2Game::Monster::MonsterMode::d2lua_ov_8739, "pw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_ConsumeStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8740, "vpppp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.ResetEngagedCombatAndStats", ::D2Game::Monster::MonsterMode::d2lua_ov_8741, "vw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_GetStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8742, "vpppp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.Unreferenced_005a6250", ::D2Game::Monster::MonsterMode::d2lua_ov_8743, "nn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_SetPathOverrides", ::D2Game::Monster::MonsterMode::d2lua_ov_8744, "vpnnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.GetPathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8745, "nnnwp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_SetVelocityPercent", ::D2Game::Monster::MonsterMode::d2lua_ov_8746, "vwp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.AddGamePathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8747, "vnnpwnp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.AllocAiParam", ::D2Game::Monster::MonsterMode::d2lua_ov_8748, "pp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERDATA_FreeMonsterMode", ::D2Game::Monster::MonsterMode::d2lua_ov_8749, "vpp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_IsActionFrame", ::D2Game::Monster::MonsterMode::d2lua_ov_8750, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_OnDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8751, "vnpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.SERVER_ITEM_DecideDrops", ::D2Game::Monster::MonsterMode::d2lua_ov_8752, "vpwnp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_TryDropTreasure", ::D2Game::Monster::MonsterMode::d2lua_ov_8753, "vppn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.SetAiState", ::D2Game::Monster::MonsterMode::d2lua_ov_8754, "vwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.RegenAndPsnDecreaser", ::D2Game::Monster::MonsterMode::d2lua_ov_8755, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_HasAnimModeSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8756, "nwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MISSILE_SpawnFromMaggot", ::D2Game::Monster::MonsterMode::d2lua_ov_8757, "vpwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_FireSpecialMissile", ::D2Game::Monster::MonsterMode::d2lua_ov_8758, "npwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_RemoveModeChangeTimer", ::D2Game::Monster::MonsterMode::d2lua_ov_8759, "npw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_ApplyDeathAreaDamage", ::D2Game::Monster::MonsterMode::d2lua_ov_8760, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_OwnerCastOrDie", ::D2Game::Monster::MonsterMode::d2lua_ov_8761, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_OnDeathDispatch", ::D2Game::Monster::MonsterMode::d2lua_ov_8762, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_HandleSpecialEndDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8763, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_UpdateDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8764, "npw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartDead", ::D2Game::Monster::MonsterMode::d2lua_ov_8765, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8766, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8767, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_UpdateSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8768, "npw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_Mode10_OnEndFrame_NoOp", ::D2Game::Monster::MonsterMode::d2lua_ov_8769, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartSkill4", ::D2Game::Monster::MonsterMode::d2lua_ov_8770, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartWalking", ::D2Game::Monster::MonsterMode::d2lua_ov_8771, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartRunning", ::D2Game::Monster::MonsterMode::d2lua_ov_8772, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartGetHit", ::D2Game::Monster::MonsterMode::d2lua_ov_8773, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartAttackOrSkill", ::D2Game::Monster::MonsterMode::d2lua_ov_8774, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_ProcessSkillCast", ::D2Game::Monster::MonsterMode::d2lua_ov_8775, "npw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartBlock", ::D2Game::Monster::MonsterMode::d2lua_ov_8776, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartKnockback", ::D2Game::Monster::MonsterMode::d2lua_ov_8777, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8778, "npp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_GetModeTableRow", ::D2Game::Monster::MonsterMode::d2lua_ov_8779, "pwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_RequestNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8780, "npnw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_EventModeUpdate", ::D2Game::Monster::MonsterMode::d2lua_ov_8781, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_EventEndAnimation", ::D2Game::Monster::MonsterMode::d2lua_ov_8782, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERAI_ExecuteLifecycleTransition", ::D2Game::Monster::MonsterMode::d2lua_ov_8783, "nppn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_InitModeChange", ::D2Game::Monster::MonsterMode::d2lua_ov_8784, "vwnp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.GetAiParamFromUnit", ::D2Game::Monster::MonsterMode::d2lua_ov_8734, "pw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_ConsumeStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8735, "vpppp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.ResetEngagedCombatAndStats", ::D2Game::Monster::MonsterMode::d2lua_ov_8736, "vw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_GetStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8737, "vpppp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.Unreferenced_005a6250", ::D2Game::Monster::MonsterMode::d2lua_ov_8738, "nn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_SetPathOverrides", ::D2Game::Monster::MonsterMode::d2lua_ov_8739, "vpnnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.GetPathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8740, "nnnwp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_SetVelocityPercent", ::D2Game::Monster::MonsterMode::d2lua_ov_8741, "vwp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.AddGamePathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8742, "vnnpwnp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.AllocAiParam", ::D2Game::Monster::MonsterMode::d2lua_ov_8743, "pp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERDATA_FreeMonsterMode", ::D2Game::Monster::MonsterMode::d2lua_ov_8744, "vpp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_IsActionFrame", ::D2Game::Monster::MonsterMode::d2lua_ov_8745, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_OnDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8746, "vnpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.SERVER_ITEM_DecideDrops", ::D2Game::Monster::MonsterMode::d2lua_ov_8747, "vpwnp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_TryDropTreasure", ::D2Game::Monster::MonsterMode::d2lua_ov_8748, "vppn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.SetAiState", ::D2Game::Monster::MonsterMode::d2lua_ov_8749, "vwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.RegenAndPsnDecreaser", ::D2Game::Monster::MonsterMode::d2lua_ov_8750, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_HasAnimModeSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8751, "nwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MISSILE_SpawnFromMaggot", ::D2Game::Monster::MonsterMode::d2lua_ov_8752, "vpwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_FireSpecialMissile", ::D2Game::Monster::MonsterMode::d2lua_ov_8753, "npwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_RemoveModeChangeTimer", ::D2Game::Monster::MonsterMode::d2lua_ov_8754, "npw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_ApplyDeathAreaDamage", ::D2Game::Monster::MonsterMode::d2lua_ov_8755, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_OwnerCastOrDie", ::D2Game::Monster::MonsterMode::d2lua_ov_8756, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTER_OnDeathDispatch", ::D2Game::Monster::MonsterMode::d2lua_ov_8757, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_HandleSpecialEndDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8758, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_UpdateDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8759, "npw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartDead", ::D2Game::Monster::MonsterMode::d2lua_ov_8760, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8761, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8762, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_UpdateSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8763, "npw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERMODE_Mode10_OnEndFrame_NoOp", ::D2Game::Monster::MonsterMode::d2lua_ov_8764, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartSkill4", ::D2Game::Monster::MonsterMode::d2lua_ov_8765, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartWalking", ::D2Game::Monster::MonsterMode::d2lua_ov_8766, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartRunning", ::D2Game::Monster::MonsterMode::d2lua_ov_8767, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartGetHit", ::D2Game::Monster::MonsterMode::d2lua_ov_8768, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartAttackOrSkill", ::D2Game::Monster::MonsterMode::d2lua_ov_8769, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_ProcessSkillCast", ::D2Game::Monster::MonsterMode::d2lua_ov_8770, "npw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartBlock", ::D2Game::Monster::MonsterMode::d2lua_ov_8771, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartKnockback", ::D2Game::Monster::MonsterMode::d2lua_ov_8772, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_StartSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8773, "npp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_GetModeTableRow", ::D2Game::Monster::MonsterMode::d2lua_ov_8774, "pwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_RequestNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8775, "npnw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_EventModeUpdate", ::D2Game::Monster::MonsterMode::d2lua_ov_8776, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_EventEndAnimation", ::D2Game::Monster::MonsterMode::d2lua_ov_8777, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONSTERAI_ExecuteLifecycleTransition", ::D2Game::Monster::MonsterMode::d2lua_ov_8778, "nppn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMode.MONMODE_InitModeChange", ::D2Game::Monster::MonsterMode::d2lua_ov_8779, "vwnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8739, "D2Game.Monster.MonsterMode.GetAiParamFromUnit", ::D2Game::Monster::MonsterMode::d2lua_ov_8739, 2, "pw", "D2MonsterPathParamStrc|D2UnitStrc"),
-    D2LUA_OV(8740, "D2Game.Monster.MonsterMode.MONSTERMODE_ConsumeStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8740, 2, "vpppp", "int|int|char|D2MonsterPathParamStrc"),
-    D2LUA_OV(8741, "D2Game.Monster.MonsterMode.ResetEngagedCombatAndStats", ::D2Game::Monster::MonsterMode::d2lua_ov_8741, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(8742, "D2Game.Monster.MonsterMode.MONSTERMODE_GetStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8742, 2, "vpppp", "D2MonsterPathParamStrc|int32_t|int32_t|uint8_t"),
-    D2LUA_OV(8743, "D2Game.Monster.MonsterMode.Unreferenced_005a6250", ::D2Game::Monster::MonsterMode::d2lua_ov_8743, 2, "nn", ""),
-    D2LUA_OV(8744, "D2Game.Monster.MonsterMode.MONSTERMODE_SetPathOverrides", ::D2Game::Monster::MonsterMode::d2lua_ov_8744, 2, "vpnnn", "D2MonsterPathParamStrc"),
-    D2LUA_OV(8745, "D2Game.Monster.MonsterMode.GetPathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8745, 2, "nnnwp", "D2UnitStrc|D2MonsterPathParamStrc"),
-    D2LUA_OV(8746, "D2Game.Monster.MonsterMode.MONSTER_SetVelocityPercent", ::D2Game::Monster::MonsterMode::d2lua_ov_8746, 2, "vwp", "D2UnitStrc|D2MonsterPathParamStrc"),
-    D2LUA_OV(8747, "D2Game.Monster.MonsterMode.AddGamePathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8747, 2, "vnnpwnp", "SGAMEDATA|D2UnitStrc|D2MonsterPathParamStrc"),
-    D2LUA_OV(8748, "D2Game.Monster.MonsterMode.AllocAiParam", ::D2Game::Monster::MonsterMode::d2lua_ov_8748, 2, "pp", "D2MonsterPathParamStrc|SGAMEDATA"),
-    D2LUA_OV(8749, "D2Game.Monster.MonsterMode.MONSTERDATA_FreeMonsterMode", ::D2Game::Monster::MonsterMode::d2lua_ov_8749, 2, "vpp", "SGAMEDATA|D2MonsterPathParamStrc"),
-    D2LUA_OV(8750, "D2Game.Monster.MonsterMode.MONSTERMODE_IsActionFrame", ::D2Game::Monster::MonsterMode::d2lua_ov_8750, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8751, "D2Game.Monster.MonsterMode.MONSTERMODE_OnDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8751, 2, "vnpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8752, "D2Game.Monster.MonsterMode.SERVER_ITEM_DecideDrops", ::D2Game::Monster::MonsterMode::d2lua_ov_8752, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|D2ModeChangeStrc"),
-    D2LUA_OV(8753, "D2Game.Monster.MonsterMode.MONSTERMODE_TryDropTreasure", ::D2Game::Monster::MonsterMode::d2lua_ov_8753, 2, "vppn", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8754, "D2Game.Monster.MonsterMode.SetAiState", ::D2Game::Monster::MonsterMode::d2lua_ov_8754, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8755, "D2Game.Monster.MonsterMode.RegenAndPsnDecreaser", ::D2Game::Monster::MonsterMode::d2lua_ov_8755, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8756, "D2Game.Monster.MonsterMode.MONSTER_HasAnimModeSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8756, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(8757, "D2Game.Monster.MonsterMode.MISSILE_SpawnFromMaggot", ::D2Game::Monster::MonsterMode::d2lua_ov_8757, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8758, "D2Game.Monster.MonsterMode.MONSTER_FireSpecialMissile", ::D2Game::Monster::MonsterMode::d2lua_ov_8758, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8759, "D2Game.Monster.MonsterMode.MONMODE_RemoveModeChangeTimer", ::D2Game::Monster::MonsterMode::d2lua_ov_8759, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8760, "D2Game.Monster.MonsterMode.MONSTERMODE_ApplyDeathAreaDamage", ::D2Game::Monster::MonsterMode::d2lua_ov_8760, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8761, "D2Game.Monster.MonsterMode.MONMODE_OwnerCastOrDie", ::D2Game::Monster::MonsterMode::d2lua_ov_8761, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8762, "D2Game.Monster.MonsterMode.MONSTER_OnDeathDispatch", ::D2Game::Monster::MonsterMode::d2lua_ov_8762, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8763, "D2Game.Monster.MonsterMode.MONMODE_HandleSpecialEndDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8763, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8764, "D2Game.Monster.MonsterMode.MONMODE_UpdateDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8764, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8765, "D2Game.Monster.MonsterMode.MONMODE_StartDead", ::D2Game::Monster::MonsterMode::d2lua_ov_8765, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8766, "D2Game.Monster.MonsterMode.MONMODE_StartNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8766, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8767, "D2Game.Monster.MonsterMode.MONMODE_StartSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8767, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8768, "D2Game.Monster.MonsterMode.MONMODE_UpdateSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8768, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8769, "D2Game.Monster.MonsterMode.MONSTERMODE_Mode10_OnEndFrame_NoOp", ::D2Game::Monster::MonsterMode::d2lua_ov_8769, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8770, "D2Game.Monster.MonsterMode.MONMODE_StartSkill4", ::D2Game::Monster::MonsterMode::d2lua_ov_8770, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8771, "D2Game.Monster.MonsterMode.MONMODE_StartWalking", ::D2Game::Monster::MonsterMode::d2lua_ov_8771, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8772, "D2Game.Monster.MonsterMode.MONMODE_StartRunning", ::D2Game::Monster::MonsterMode::d2lua_ov_8772, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8773, "D2Game.Monster.MonsterMode.MONMODE_StartGetHit", ::D2Game::Monster::MonsterMode::d2lua_ov_8773, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8774, "D2Game.Monster.MonsterMode.MONMODE_StartAttackOrSkill", ::D2Game::Monster::MonsterMode::d2lua_ov_8774, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8775, "D2Game.Monster.MonsterMode.MONMODE_ProcessSkillCast", ::D2Game::Monster::MonsterMode::d2lua_ov_8775, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8776, "D2Game.Monster.MonsterMode.MONMODE_StartBlock", ::D2Game::Monster::MonsterMode::d2lua_ov_8776, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8777, "D2Game.Monster.MonsterMode.MONMODE_StartKnockback", ::D2Game::Monster::MonsterMode::d2lua_ov_8777, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8778, "D2Game.Monster.MonsterMode.MONMODE_StartSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8778, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8779, "D2Game.Monster.MonsterMode.MONMODE_GetModeTableRow", ::D2Game::Monster::MonsterMode::d2lua_ov_8779, 2, "pwn", "D2MonModeTableRowStrc|D2UnitStrc"),
-    D2LUA_OV(8780, "D2Game.Monster.MonsterMode.MONMODE_RequestNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8780, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8781, "D2Game.Monster.MonsterMode.MONMODE_EventModeUpdate", ::D2Game::Monster::MonsterMode::d2lua_ov_8781, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8782, "D2Game.Monster.MonsterMode.MONMODE_EventEndAnimation", ::D2Game::Monster::MonsterMode::d2lua_ov_8782, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8783, "D2Game.Monster.MonsterMode.MONSTERAI_ExecuteLifecycleTransition", ::D2Game::Monster::MonsterMode::d2lua_ov_8783, 2, "nppn", "SGAMEDATA|D2ModeChangeStrc"),
-    D2LUA_OV(8784, "D2Game.Monster.MonsterMode.MONMODE_InitModeChange", ::D2Game::Monster::MonsterMode::d2lua_ov_8784, 2, "vwnp", "D2UnitStrc|D2ModeChangeStrc"),
+    D2LUA_OV(8734, "D2Game.Monster.MonsterMode.GetAiParamFromUnit", ::D2Game::Monster::MonsterMode::d2lua_ov_8734, 2, "pw", "D2MonsterPathParamStrc|D2UnitStrc"),
+    D2LUA_OV(8735, "D2Game.Monster.MonsterMode.MONSTERMODE_ConsumeStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8735, 2, "vpppp", "int|int|char|D2MonsterPathParamStrc"),
+    D2LUA_OV(8736, "D2Game.Monster.MonsterMode.ResetEngagedCombatAndStats", ::D2Game::Monster::MonsterMode::d2lua_ov_8736, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(8737, "D2Game.Monster.MonsterMode.MONSTERMODE_GetStoredPosition", ::D2Game::Monster::MonsterMode::d2lua_ov_8737, 2, "vpppp", "D2MonsterPathParamStrc|int32_t|int32_t|uint8_t"),
+    D2LUA_OV(8738, "D2Game.Monster.MonsterMode.Unreferenced_005a6250", ::D2Game::Monster::MonsterMode::d2lua_ov_8738, 2, "nn", ""),
+    D2LUA_OV(8739, "D2Game.Monster.MonsterMode.MONSTERMODE_SetPathOverrides", ::D2Game::Monster::MonsterMode::d2lua_ov_8739, 2, "vpnnn", "D2MonsterPathParamStrc"),
+    D2LUA_OV(8740, "D2Game.Monster.MonsterMode.GetPathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8740, 2, "nnnwp", "D2UnitStrc|D2MonsterPathParamStrc"),
+    D2LUA_OV(8741, "D2Game.Monster.MonsterMode.MONSTER_SetVelocityPercent", ::D2Game::Monster::MonsterMode::d2lua_ov_8741, 2, "vwp", "D2UnitStrc|D2MonsterPathParamStrc"),
+    D2LUA_OV(8742, "D2Game.Monster.MonsterMode.AddGamePathCount", ::D2Game::Monster::MonsterMode::d2lua_ov_8742, 2, "vnnpwnp", "SGAMEDATA|D2UnitStrc|D2MonsterPathParamStrc"),
+    D2LUA_OV(8743, "D2Game.Monster.MonsterMode.AllocAiParam", ::D2Game::Monster::MonsterMode::d2lua_ov_8743, 2, "pp", "D2MonsterPathParamStrc|SGAMEDATA"),
+    D2LUA_OV(8744, "D2Game.Monster.MonsterMode.MONSTERDATA_FreeMonsterMode", ::D2Game::Monster::MonsterMode::d2lua_ov_8744, 2, "vpp", "SGAMEDATA|D2MonsterPathParamStrc"),
+    D2LUA_OV(8745, "D2Game.Monster.MonsterMode.MONSTERMODE_IsActionFrame", ::D2Game::Monster::MonsterMode::d2lua_ov_8745, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8746, "D2Game.Monster.MonsterMode.MONSTERMODE_OnDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8746, 2, "vnpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8747, "D2Game.Monster.MonsterMode.SERVER_ITEM_DecideDrops", ::D2Game::Monster::MonsterMode::d2lua_ov_8747, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|D2ModeChangeStrc"),
+    D2LUA_OV(8748, "D2Game.Monster.MonsterMode.MONSTERMODE_TryDropTreasure", ::D2Game::Monster::MonsterMode::d2lua_ov_8748, 2, "vppn", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8749, "D2Game.Monster.MonsterMode.SetAiState", ::D2Game::Monster::MonsterMode::d2lua_ov_8749, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8750, "D2Game.Monster.MonsterMode.RegenAndPsnDecreaser", ::D2Game::Monster::MonsterMode::d2lua_ov_8750, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8751, "D2Game.Monster.MonsterMode.MONSTER_HasAnimModeSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8751, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(8752, "D2Game.Monster.MonsterMode.MISSILE_SpawnFromMaggot", ::D2Game::Monster::MonsterMode::d2lua_ov_8752, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8753, "D2Game.Monster.MonsterMode.MONSTER_FireSpecialMissile", ::D2Game::Monster::MonsterMode::d2lua_ov_8753, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8754, "D2Game.Monster.MonsterMode.MONMODE_RemoveModeChangeTimer", ::D2Game::Monster::MonsterMode::d2lua_ov_8754, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8755, "D2Game.Monster.MonsterMode.MONSTERMODE_ApplyDeathAreaDamage", ::D2Game::Monster::MonsterMode::d2lua_ov_8755, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8756, "D2Game.Monster.MonsterMode.MONMODE_OwnerCastOrDie", ::D2Game::Monster::MonsterMode::d2lua_ov_8756, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8757, "D2Game.Monster.MonsterMode.MONSTER_OnDeathDispatch", ::D2Game::Monster::MonsterMode::d2lua_ov_8757, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8758, "D2Game.Monster.MonsterMode.MONMODE_HandleSpecialEndDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8758, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8759, "D2Game.Monster.MonsterMode.MONMODE_UpdateDeath", ::D2Game::Monster::MonsterMode::d2lua_ov_8759, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8760, "D2Game.Monster.MonsterMode.MONMODE_StartDead", ::D2Game::Monster::MonsterMode::d2lua_ov_8760, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8761, "D2Game.Monster.MonsterMode.MONMODE_StartNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8761, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8762, "D2Game.Monster.MonsterMode.MONMODE_StartSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8762, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8763, "D2Game.Monster.MonsterMode.MONMODE_UpdateSkill3", ::D2Game::Monster::MonsterMode::d2lua_ov_8763, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8764, "D2Game.Monster.MonsterMode.MONSTERMODE_Mode10_OnEndFrame_NoOp", ::D2Game::Monster::MonsterMode::d2lua_ov_8764, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8765, "D2Game.Monster.MonsterMode.MONMODE_StartSkill4", ::D2Game::Monster::MonsterMode::d2lua_ov_8765, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8766, "D2Game.Monster.MonsterMode.MONMODE_StartWalking", ::D2Game::Monster::MonsterMode::d2lua_ov_8766, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8767, "D2Game.Monster.MonsterMode.MONMODE_StartRunning", ::D2Game::Monster::MonsterMode::d2lua_ov_8767, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8768, "D2Game.Monster.MonsterMode.MONMODE_StartGetHit", ::D2Game::Monster::MonsterMode::d2lua_ov_8768, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8769, "D2Game.Monster.MonsterMode.MONMODE_StartAttackOrSkill", ::D2Game::Monster::MonsterMode::d2lua_ov_8769, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8770, "D2Game.Monster.MonsterMode.MONMODE_ProcessSkillCast", ::D2Game::Monster::MonsterMode::d2lua_ov_8770, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8771, "D2Game.Monster.MonsterMode.MONMODE_StartBlock", ::D2Game::Monster::MonsterMode::d2lua_ov_8771, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8772, "D2Game.Monster.MonsterMode.MONMODE_StartKnockback", ::D2Game::Monster::MonsterMode::d2lua_ov_8772, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8773, "D2Game.Monster.MonsterMode.MONMODE_StartSequence", ::D2Game::Monster::MonsterMode::d2lua_ov_8773, 2, "npp", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8774, "D2Game.Monster.MonsterMode.MONMODE_GetModeTableRow", ::D2Game::Monster::MonsterMode::d2lua_ov_8774, 2, "pwn", "D2MonModeTableRowStrc|D2UnitStrc"),
+    D2LUA_OV(8775, "D2Game.Monster.MonsterMode.MONMODE_RequestNeutral", ::D2Game::Monster::MonsterMode::d2lua_ov_8775, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8776, "D2Game.Monster.MonsterMode.MONMODE_EventModeUpdate", ::D2Game::Monster::MonsterMode::d2lua_ov_8776, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8777, "D2Game.Monster.MonsterMode.MONMODE_EventEndAnimation", ::D2Game::Monster::MonsterMode::d2lua_ov_8777, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8778, "D2Game.Monster.MonsterMode.MONSTERAI_ExecuteLifecycleTransition", ::D2Game::Monster::MonsterMode::d2lua_ov_8778, 2, "nppn", "SGAMEDATA|D2ModeChangeStrc"),
+    D2LUA_OV(8779, "D2Game.Monster.MonsterMode.MONMODE_InitModeChange", ::D2Game::Monster::MonsterMode::d2lua_ov_8779, 2, "vwnp", "D2UnitStrc|D2ModeChangeStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_MonsterMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

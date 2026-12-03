@@ -8007,9 +8007,6 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "BeginCutScene": EngineFunction<(this: void) => number>;
     readonly "BeginScene": EngineFunction<(this: void, bClear: number, nRed: number, nGreen: number, nBlue: number) => number>;
     readonly "BootDirect3d": EngineFunction<(this: void, hInstance: P<T, "HINSTANCE"> | undefined) => number>;
-    readonly "Catch_All_006b4c42": EngineFunction<(this: void) => P<T, "void"> | undefined>;
-    readonly "Catch_All_006b4c73": EngineFunction<(this: void) => P<T, "void"> | undefined>;
-    readonly "Catch_All_006b4d4b": EngineFunction<(this: void) => P<T, "void"> | undefined>;
     readonly "CheckCutScene": EngineFunction<(this: void) => number>;
     readonly "CheckGamma": EngineFunction<(this: void) => number>;
     readonly "ClearCaches": EngineFunction<(this: void) => void>;
@@ -8110,8 +8107,6 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "RENDERER_DIRECT3D_UploadTextureToCache": EngineFunction<(this: void, pTexInfo: P<T, "D2D3DSpriteInfoStrc"> | undefined, pPalette: P<T, "BYTE"> | undefined, nOutlineColor: number, nMode: number) => number>;
     readonly "Release": EngineFunction<(this: void) => number>;
     readonly "ResizeWindow": EngineFunction<(this: void, hWnd: P<T, "HWND"> | undefined, bForceResize: number) => number>;
-    readonly "SehHandler_6ca520": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "SehHandler_6ca530": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "SetBlendMode": EngineFunction<(this: void, nBlendMode: number) => void>;
     readonly "SetDefaultPerspectiveFactor": EngineFunction<(this: void) => void>;
     readonly "SetDrawModeAndGetAlpha": EngineFunction<(this: void, nDrawMode: number) => number>;

@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11060 = &Pre0x9DAnd0x9CPacket; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11061 = &SendUpdatedItemsToClient; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11062 = &ITEM_ClearFlagsAndCommands; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11063 = &ITEM_HasPendingInventoryUpdates; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11064 = &Unreferenced_00597aa0; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11065 = &ITEM_ProcessInventoryUpdates; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11066 = &MONSTER_SendNpcEnchantsToClient; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11067 = &MONSTER_SendNpcHealthUpdate; }
-namespace D2Game::UNIT { constexpr auto d2lua_ov_11068 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2ClientStrc *, int32_t)>(&PacketUpdateForClient); }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11055 = &Pre0x9DAnd0x9CPacket; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11056 = &SendUpdatedItemsToClient; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11057 = &ITEM_ClearFlagsAndCommands; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11058 = &ITEM_HasPendingInventoryUpdates; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11059 = &Unreferenced_00597aa0; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11060 = &ITEM_ProcessInventoryUpdates; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11061 = &MONSTER_SendNpcEnchantsToClient; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11062 = &MONSTER_SendNpcHealthUpdate; }
+namespace D2Game::UNIT { constexpr auto d2lua_ov_11063 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2ClientStrc *, int32_t)>(&PacketUpdateForClient); }
 
-D2LUA_OV_CHECK("D2Game.UNIT.Pre0x9DAnd0x9CPacket", ::D2Game::UNIT::d2lua_ov_11060, "npww");
-D2LUA_OV_CHECK("D2Game.UNIT.SendUpdatedItemsToClient", ::D2Game::UNIT::d2lua_ov_11061, "vpwpp");
-D2LUA_OV_CHECK("D2Game.UNIT.ITEM_ClearFlagsAndCommands", ::D2Game::UNIT::d2lua_ov_11062, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.ITEM_HasPendingInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11063, "npw");
-D2LUA_OV_CHECK("D2Game.UNIT.Unreferenced_00597aa0", ::D2Game::UNIT::d2lua_ov_11064, "vw");
-D2LUA_OV_CHECK("D2Game.UNIT.ITEM_ProcessInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11065, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.MONSTER_SendNpcEnchantsToClient", ::D2Game::UNIT::d2lua_ov_11066, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.MONSTER_SendNpcHealthUpdate", ::D2Game::UNIT::d2lua_ov_11067, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.PacketUpdateForClient", ::D2Game::UNIT::d2lua_ov_11068, "vpwpn");
+D2LUA_OV_CHECK("D2Game.UNIT.Pre0x9DAnd0x9CPacket", ::D2Game::UNIT::d2lua_ov_11055, "npww");
+D2LUA_OV_CHECK("D2Game.UNIT.SendUpdatedItemsToClient", ::D2Game::UNIT::d2lua_ov_11056, "vpwpp");
+D2LUA_OV_CHECK("D2Game.UNIT.ITEM_ClearFlagsAndCommands", ::D2Game::UNIT::d2lua_ov_11057, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.ITEM_HasPendingInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11058, "npw");
+D2LUA_OV_CHECK("D2Game.UNIT.Unreferenced_00597aa0", ::D2Game::UNIT::d2lua_ov_11059, "vw");
+D2LUA_OV_CHECK("D2Game.UNIT.ITEM_ProcessInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11060, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.MONSTER_SendNpcEnchantsToClient", ::D2Game::UNIT::d2lua_ov_11061, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.MONSTER_SendNpcHealthUpdate", ::D2Game::UNIT::d2lua_ov_11062, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.PacketUpdateForClient", ::D2Game::UNIT::d2lua_ov_11063, "vpwpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11060, "D2Game.UNIT.Pre0x9DAnd0x9CPacket", ::D2Game::UNIT::d2lua_ov_11060, 2, "npww", "D2ClientStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11061, "D2Game.UNIT.SendUpdatedItemsToClient", ::D2Game::UNIT::d2lua_ov_11061, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|D2ClientStrc|D2InventoryStrc"),
-    D2LUA_OV(11062, "D2Game.UNIT.ITEM_ClearFlagsAndCommands", ::D2Game::UNIT::d2lua_ov_11062, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11063, "D2Game.UNIT.ITEM_HasPendingInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11063, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11064, "D2Game.UNIT.Unreferenced_00597aa0", ::D2Game::UNIT::d2lua_ov_11064, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11065, "D2Game.UNIT.ITEM_ProcessInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11065, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11066, "D2Game.UNIT.MONSTER_SendNpcEnchantsToClient", ::D2Game::UNIT::d2lua_ov_11066, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(11067, "D2Game.UNIT.MONSTER_SendNpcHealthUpdate", ::D2Game::UNIT::d2lua_ov_11067, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(11068, "D2Game.UNIT.PacketUpdateForClient", ::D2Game::UNIT::d2lua_ov_11068, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11055, "D2Game.UNIT.Pre0x9DAnd0x9CPacket", ::D2Game::UNIT::d2lua_ov_11055, 2, "npww", "D2ClientStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11056, "D2Game.UNIT.SendUpdatedItemsToClient", ::D2Game::UNIT::d2lua_ov_11056, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|D2ClientStrc|D2InventoryStrc"),
+    D2LUA_OV(11057, "D2Game.UNIT.ITEM_ClearFlagsAndCommands", ::D2Game::UNIT::d2lua_ov_11057, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11058, "D2Game.UNIT.ITEM_HasPendingInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11058, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11059, "D2Game.UNIT.Unreferenced_00597aa0", ::D2Game::UNIT::d2lua_ov_11059, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11060, "D2Game.UNIT.ITEM_ProcessInventoryUpdates", ::D2Game::UNIT::d2lua_ov_11060, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11061, "D2Game.UNIT.MONSTER_SendNpcEnchantsToClient", ::D2Game::UNIT::d2lua_ov_11061, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(11062, "D2Game.UNIT.MONSTER_SendNpcHealthUpdate", ::D2Game::UNIT::d2lua_ov_11062, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(11063, "D2Game.UNIT.PacketUpdateForClient", ::D2Game::UNIT::d2lua_ov_11063, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_Item = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

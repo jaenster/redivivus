@@ -4,156 +4,156 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::File { constexpr auto d2lua_ov_13175 = &CONTAINER_InitializeBuffer; }
+namespace Fog::File { constexpr auto d2lua_ov_13170 = &CONTAINER_InitializeBuffer; }
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13176 = &CRASH_DumpRegisters; }
+namespace Fog::File { constexpr auto d2lua_ov_13171 = &CRASH_DumpRegisters; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13177 = &CRASH_EnumerateThreads; }
+namespace Fog::File { constexpr auto d2lua_ov_13172 = &CRASH_EnumerateThreads; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13178 = &CRASH_GetExceptionName; }
+namespace Fog::File { constexpr auto d2lua_ov_13173 = &CRASH_GetExceptionName; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13179 = &ERRORMANAGER_UnhandledExceptionFilter; }
+namespace Fog::File { constexpr auto d2lua_ov_13174 = &ERRORMANAGER_UnhandledExceptionFilter; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13180 = &CRASH_SetExceptionHandler; }
+namespace Fog::File { constexpr auto d2lua_ov_13175 = &CRASH_SetExceptionHandler; }
 #endif
-namespace Fog::File { constexpr auto d2lua_ov_13181 = &FILETOOLS_ExtractDirectory; }
-namespace Fog::File { constexpr auto d2lua_ov_13182 = &FILETOOLS_ExtractFilename; }
-namespace Fog::File { constexpr auto d2lua_ov_13183 = &STRING_AppendBlizzardErrorSubfolderToPath; }
+namespace Fog::File { constexpr auto d2lua_ov_13176 = &FILETOOLS_ExtractDirectory; }
+namespace Fog::File { constexpr auto d2lua_ov_13177 = &FILETOOLS_ExtractFilename; }
+namespace Fog::File { constexpr auto d2lua_ov_13178 = &STRING_AppendBlizzardErrorSubfolderToPath; }
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13184 = &Unreferenced_00404100; }
+namespace Fog::File { constexpr auto d2lua_ov_13179 = &Unreferenced_00404100; }
 #endif
-namespace Fog::File { constexpr auto d2lua_ov_13185 = &STRING_CopyStringBounded; }
-namespace Fog::File { constexpr auto d2lua_ov_13186 = &STRING_AppendStringToString; }
-namespace Fog::File { constexpr auto d2lua_ov_13187 = &STRING_FormatVaList; }
+namespace Fog::File { constexpr auto d2lua_ov_13180 = &STRING_CopyStringBounded; }
+namespace Fog::File { constexpr auto d2lua_ov_13181 = &STRING_AppendStringToString; }
+namespace Fog::File { constexpr auto d2lua_ov_13182 = &STRING_FormatVaList; }
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13189 = &FILETOOLS_StartApplicationWithCommandLine_UTF8; }
+namespace Fog::File { constexpr auto d2lua_ov_13184 = &FILETOOLS_StartApplicationWithCommandLine_UTF8; }
 #endif
 #if !defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13190 = &FILETOOLS_CheckIfFileExists_UTF8; }
+namespace Fog::File { constexpr auto d2lua_ov_13185 = &FILETOOLS_CheckIfFileExists_UTF8; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13191 = &FILETOOLS_OpenFile_WriteMode_UTF8; }
+namespace Fog::File { constexpr auto d2lua_ov_13186 = &FILETOOLS_OpenFile_WriteMode_UTF8; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13192 = &FILETOOLS_CopyFile_UTF8; }
+namespace Fog::File { constexpr auto d2lua_ov_13187 = &FILETOOLS_CopyFile_UTF8; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13193 = &FILETOOLS_GetTempPath_UTF8; }
+namespace Fog::File { constexpr auto d2lua_ov_13188 = &FILETOOLS_GetTempPath_UTF8; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13194 = &FILETOOLS_CreateDirectoryW; }
+namespace Fog::File { constexpr auto d2lua_ov_13189 = &FILETOOLS_CreateDirectoryW; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13195 = &FILETOOLS_CreateFolder_UTF8; }
+namespace Fog::File { constexpr auto d2lua_ov_13190 = &FILETOOLS_CreateFolder_UTF8; }
 #endif
 #if defined(_WIN32)
-namespace Fog::File { constexpr auto d2lua_ov_13196 = &DEBUG_CaptureThreadContext; }
+namespace Fog::File { constexpr auto d2lua_ov_13191 = &DEBUG_CaptureThreadContext; }
 #endif
 
-D2LUA_OV_CHECK("Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_13175, "vpnnp");
+D2LUA_OV_CHECK("Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_13170, "vpnnp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.CRASH_DumpRegisters", ::Fog::File::d2lua_ov_13176, "vnpp");
+D2LUA_OV_CHECK("Fog.File.CRASH_DumpRegisters", ::Fog::File::d2lua_ov_13171, "vnpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.CRASH_EnumerateThreads", ::Fog::File::d2lua_ov_13177, "vppn");
+D2LUA_OV_CHECK("Fog.File.CRASH_EnumerateThreads", ::Fog::File::d2lua_ov_13172, "vppn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.CRASH_GetExceptionName", ::Fog::File::d2lua_ov_13178, "vpn");
+D2LUA_OV_CHECK("Fog.File.CRASH_GetExceptionName", ::Fog::File::d2lua_ov_13173, "vpn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.ERRORMANAGER_UnhandledExceptionFilter", ::Fog::File::d2lua_ov_13179, "np");
+D2LUA_OV_CHECK("Fog.File.ERRORMANAGER_UnhandledExceptionFilter", ::Fog::File::d2lua_ov_13174, "np");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.CRASH_SetExceptionHandler", ::Fog::File::d2lua_ov_13180, "vppn");
+D2LUA_OV_CHECK("Fog.File.CRASH_SetExceptionHandler", ::Fog::File::d2lua_ov_13175, "vppn");
 #endif
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_ExtractDirectory", ::Fog::File::d2lua_ov_13181, "bpnp");
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_ExtractFilename", ::Fog::File::d2lua_ov_13182, "bppn");
-D2LUA_OV_CHECK("Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_13183, "bnp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_ExtractDirectory", ::Fog::File::d2lua_ov_13176, "bpnp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_ExtractFilename", ::Fog::File::d2lua_ov_13177, "bppn");
+D2LUA_OV_CHECK("Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_13178, "bnp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.Unreferenced_00404100", ::Fog::File::d2lua_ov_13184, "ppn");
+D2LUA_OV_CHECK("Fog.File.Unreferenced_00404100", ::Fog::File::d2lua_ov_13179, "ppn");
 #endif
-D2LUA_OV_CHECK("Fog.File.STRING_CopyStringBounded", ::Fog::File::d2lua_ov_13185, "nppn");
-D2LUA_OV_CHECK("Fog.File.STRING_AppendStringToString", ::Fog::File::d2lua_ov_13186, "npnp");
-D2LUA_OV_CHECK("Fog.File.STRING_FormatVaList", ::Fog::File::d2lua_ov_13187, "npnpp");
+D2LUA_OV_CHECK("Fog.File.STRING_CopyStringBounded", ::Fog::File::d2lua_ov_13180, "nppn");
+D2LUA_OV_CHECK("Fog.File.STRING_AppendStringToString", ::Fog::File::d2lua_ov_13181, "npnp");
+D2LUA_OV_CHECK("Fog.File.STRING_FormatVaList", ::Fog::File::d2lua_ov_13182, "npnpp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_StartApplicationWithCommandLine_UTF8", ::Fog::File::d2lua_ov_13189, "bpp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_StartApplicationWithCommandLine_UTF8", ::Fog::File::d2lua_ov_13184, "bpp");
 #endif
 #if !defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_CheckIfFileExists_UTF8", ::Fog::File::d2lua_ov_13190, "bp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_CheckIfFileExists_UTF8", ::Fog::File::d2lua_ov_13185, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_OpenFile_WriteMode_UTF8", ::Fog::File::d2lua_ov_13191, "pp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_OpenFile_WriteMode_UTF8", ::Fog::File::d2lua_ov_13186, "pp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13192, "bpp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13187, "bpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_GetTempPath_UTF8", ::Fog::File::d2lua_ov_13193, "bp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_GetTempPath_UTF8", ::Fog::File::d2lua_ov_13188, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_CreateDirectoryW", ::Fog::File::d2lua_ov_13194, "bp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_CreateDirectoryW", ::Fog::File::d2lua_ov_13189, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.FILETOOLS_CreateFolder_UTF8", ::Fog::File::d2lua_ov_13195, "bp");
+D2LUA_OV_CHECK("Fog.File.FILETOOLS_CreateFolder_UTF8", ::Fog::File::d2lua_ov_13190, "bp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.File.DEBUG_CaptureThreadContext", ::Fog::File::d2lua_ov_13196, "bnp");
+D2LUA_OV_CHECK("Fog.File.DEBUG_CaptureThreadContext", ::Fog::File::d2lua_ov_13191, "bnp");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13175, "Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_13175, 6, "vpnnp", "void|CONTAINER_TypeInitialValue"),
+    D2LUA_OV(13170, "Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_13170, 6, "vpnnp", "void|CONTAINER_TypeInitialValue"),
 #if defined(_WIN32)
-    D2LUA_OV(13176, "Fog.File.CRASH_DumpRegisters", ::Fog::File::d2lua_ov_13176, 6, "vnpp", "fnCrashOutputLine|Report"),
+    D2LUA_OV(13171, "Fog.File.CRASH_DumpRegisters", ::Fog::File::d2lua_ov_13171, 6, "vnpp", "fnCrashOutputLine|Report"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13177, "Fog.File.CRASH_EnumerateThreads", ::Fog::File::d2lua_ov_13177, 6, "vppn", "fnCrashOutputLine|Report"),
+    D2LUA_OV(13172, "Fog.File.CRASH_EnumerateThreads", ::Fog::File::d2lua_ov_13172, 6, "vppn", "fnCrashOutputLine|Report"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13178, "Fog.File.CRASH_GetExceptionName", ::Fog::File::d2lua_ov_13178, 6, "vpn", "char"),
+    D2LUA_OV(13173, "Fog.File.CRASH_GetExceptionName", ::Fog::File::d2lua_ov_13173, 6, "vpn", "char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13179, "Fog.File.ERRORMANAGER_UnhandledExceptionFilter", ::Fog::File::d2lua_ov_13179, 6, "np", "_EXCEPTION_POINTERS"),
+    D2LUA_OV(13174, "Fog.File.ERRORMANAGER_UnhandledExceptionFilter", ::Fog::File::d2lua_ov_13174, 6, "np", "_EXCEPTION_POINTERS"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13180, "Fog.File.CRASH_SetExceptionHandler", ::Fog::File::d2lua_ov_13180, 6, "vppn", "pfnFogExceptionFilter|void"),
+    D2LUA_OV(13175, "Fog.File.CRASH_SetExceptionHandler", ::Fog::File::d2lua_ov_13175, 6, "vppn", "pfnFogExceptionFilter|void"),
 #endif
-    D2LUA_OV(13181, "Fog.File.FILETOOLS_ExtractDirectory", ::Fog::File::d2lua_ov_13181, 6, "bpnp", "char|char"),
-    D2LUA_OV(13182, "Fog.File.FILETOOLS_ExtractFilename", ::Fog::File::d2lua_ov_13182, 6, "bppn", "char|char"),
-    D2LUA_OV(13183, "Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_13183, 6, "bnp", "char"),
+    D2LUA_OV(13176, "Fog.File.FILETOOLS_ExtractDirectory", ::Fog::File::d2lua_ov_13176, 6, "bpnp", "char|char"),
+    D2LUA_OV(13177, "Fog.File.FILETOOLS_ExtractFilename", ::Fog::File::d2lua_ov_13177, 6, "bppn", "char|char"),
+    D2LUA_OV(13178, "Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_13178, 6, "bnp", "char"),
 #if defined(_WIN32)
-    D2LUA_OV(13184, "Fog.File.Unreferenced_00404100", ::Fog::File::d2lua_ov_13184, 6, "ppn", "LPWSTR|LPWSTR"),
+    D2LUA_OV(13179, "Fog.File.Unreferenced_00404100", ::Fog::File::d2lua_ov_13179, 6, "ppn", "LPWSTR|LPWSTR"),
 #endif
-    D2LUA_OV(13185, "Fog.File.STRING_CopyStringBounded", ::Fog::File::d2lua_ov_13185, 6, "nppn", "char|char"),
-    D2LUA_OV(13186, "Fog.File.STRING_AppendStringToString", ::Fog::File::d2lua_ov_13186, 6, "npnp", "char|char"),
-    D2LUA_OV(13187, "Fog.File.STRING_FormatVaList", ::Fog::File::d2lua_ov_13187, 6, "npnpp", "char|char|va_list"),
-    D2LUA_OV_REFUSED(13188, "Fog.File.STRING_FormatVarArgs", nullptr, 6, "npnp", 1),
+    D2LUA_OV(13180, "Fog.File.STRING_CopyStringBounded", ::Fog::File::d2lua_ov_13180, 6, "nppn", "char|char"),
+    D2LUA_OV(13181, "Fog.File.STRING_AppendStringToString", ::Fog::File::d2lua_ov_13181, 6, "npnp", "char|char"),
+    D2LUA_OV(13182, "Fog.File.STRING_FormatVaList", ::Fog::File::d2lua_ov_13182, 6, "npnpp", "char|char|va_list"),
+    D2LUA_OV_REFUSED(13183, "Fog.File.STRING_FormatVarArgs", nullptr, 6, "npnp", 1),
 #if defined(_WIN32)
-    D2LUA_OV(13189, "Fog.File.FILETOOLS_StartApplicationWithCommandLine_UTF8", ::Fog::File::d2lua_ov_13189, 6, "bpp", "LPCSTR|LPCSTR"),
+    D2LUA_OV(13184, "Fog.File.FILETOOLS_StartApplicationWithCommandLine_UTF8", ::Fog::File::d2lua_ov_13184, 6, "bpp", "LPCSTR|LPCSTR"),
 #endif
 #if !defined(_WIN32)
-    D2LUA_OV(13190, "Fog.File.FILETOOLS_CheckIfFileExists_UTF8", ::Fog::File::d2lua_ov_13190, 6, "bp", "LPCSTR"),
+    D2LUA_OV(13185, "Fog.File.FILETOOLS_CheckIfFileExists_UTF8", ::Fog::File::d2lua_ov_13185, 6, "bp", "LPCSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13191, "Fog.File.FILETOOLS_OpenFile_WriteMode_UTF8", ::Fog::File::d2lua_ov_13191, 6, "pp", "FILE|LPCSTR"),
+    D2LUA_OV(13186, "Fog.File.FILETOOLS_OpenFile_WriteMode_UTF8", ::Fog::File::d2lua_ov_13186, 6, "pp", "FILE|LPCSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13192, "Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13192, 6, "bpp", "LPCSTR|LPCSTR"),
+    D2LUA_OV(13187, "Fog.File.FILETOOLS_CopyFile_UTF8", ::Fog::File::d2lua_ov_13187, 6, "bpp", "LPCSTR|LPCSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13193, "Fog.File.FILETOOLS_GetTempPath_UTF8", ::Fog::File::d2lua_ov_13193, 6, "bp", "LPSTR"),
+    D2LUA_OV(13188, "Fog.File.FILETOOLS_GetTempPath_UTF8", ::Fog::File::d2lua_ov_13188, 6, "bp", "LPSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13194, "Fog.File.FILETOOLS_CreateDirectoryW", ::Fog::File::d2lua_ov_13194, 6, "bp", "LPWSTR"),
+    D2LUA_OV(13189, "Fog.File.FILETOOLS_CreateDirectoryW", ::Fog::File::d2lua_ov_13189, 6, "bp", "LPWSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13195, "Fog.File.FILETOOLS_CreateFolder_UTF8", ::Fog::File::d2lua_ov_13195, 6, "bp", "LPCSTR"),
+    D2LUA_OV(13190, "Fog.File.FILETOOLS_CreateFolder_UTF8", ::Fog::File::d2lua_ov_13190, 6, "bp", "LPCSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13196, "Fog.File.DEBUG_CaptureThreadContext", ::Fog::File::d2lua_ov_13196, 6, "bnp", "LPCONTEXT"),
+    D2LUA_OV(13191, "Fog.File.DEBUG_CaptureThreadContext", ::Fog::File::d2lua_ov_13191, 6, "bnp", "LPCONTEXT"),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

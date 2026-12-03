@@ -1457,92 +1457,69 @@ Cleanup:
     return 1;
 }
 
-void * __stdcall Catch_All_006b4c42() {
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Caught a failure in sEnumerateD3DDevices ** ");
-    if (!gnDirect3DDeviceCount) {
-      gdwD3DDeviceFlags[2].nBytesPerPixel = 0;
-    } else {
-      if (gnDirect3DDeviceCount == 1) {
-        gdwD3DDeviceFlags[3].nBytesPerPixel = 0;
-      }
-    }
 
-    return (void*)0x6b43ef;
-}
-
-void * __stdcall Catch_All_006b4c73() {
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Couldn\'t clean up sEnumerateD3DDevices ** ");
-    return (void*)0x6b4456;
-}
 
 int __stdcall BootDirect3d(HINSTANCE hInstance) {
-    DWORD dwLastError;
-    pfnEHHandlerRoutine pfnSehHandler = SehHandler_6ca530;
-    void* pPrevExceptionRegistration = ExceptionList;
-    uint8_t* pExceptHandlerFrame;
-    uint32_t nSehState = 0;
-    ExceptionList = &pPrevExceptionRegistration;
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("Detecting boards which support Direct3D...");
-    WNDCLASSA wndclass;
-    memset(&wndclass, 0, sizeof(wndclass));
-    /* int i for GetStockObject */ gnDirect3DDeviceCount = 0;
-    wndclass.style = 0;
-    wndclass.lpfnWndProc = DefWindowProcA;
-    wndclass.cbClsExtra = 0;
-    wndclass.cbWndExtra = 0;
-    wndclass.hInstance = hInstance;
-    wndclass.hIcon = (HICON)0x0;
-    wndclass.hbrBackground = (HBRUSH)GetStockObject(5);
-    /* WNDCLASSA * lpWndClass for RegisterClassA */ wndclass.lpszMenuName = (LPCSTR)0x0;
-    wndclass.lpszClassName = s_Enumeration_Class_0074c044;
-    uint16_t wWindowClassAtom = RegisterClassA(&wndclass);
-    if (!wWindowClassAtom) {
-      dwLastError = GetLastError();
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(dwLastError);
-    } else {
-      /* DWORD dwErrCode for SetLastError */ SetLastError(0);
-      /* LPVOID lpParam for CreateWindowExA */ /* HINSTANCE hInstance for CreateWindowExA */ /* HMENU hMenu for CreateWindowExA */ /* HWND hWndParent for CreateWindowExA */ /* int nHeight for CreateWindowExA */ /* int nWidth for CreateWindowExA */ /* int Y for CreateWindowExA */ /* int X for CreateWindowExA */ /* DWORD dwStyle for CreateWindowExA */ /* LPCSTR lpWindowName for CreateWindowExA */ /* LPCSTR lpClassName for CreateWindowExA */ /* DWORD dwExStyle for CreateWindowExA */ ghD3DEnumWindowHandle = CreateWindowExA(0x40000, s_Enumeration_Class_0074c044, s_Direct3D_Enumeration_0074c058, 0xa0000000, 0, 0, 0x280, 0x1e0, (HWND)0x0, (HMENU)0x0, hInstance, (LPVOID)0x0);
-      if (!ghD3DEnumWindowHandle) {
-        dwLastError = GetLastError();
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Failed to create window for D3D enumeration= %d", dwLastError);
-      } else {
-        dwLastError = _Wrappers::DirectDrawEnumerateA(Direct3DCallBack, 0);
-        if (dwLastError) {
-          DIRECTD3D_LogError("DirectDrawEnumerate", dwLastError);
-        }
-
-        nSehState = 2;
-        if (ghD3DEnumWindowHandle) {
-          /* HWND hWnd for DestroyWindow */ DestroyWindow(ghD3DEnumWindowHandle);
-          Fog::Src::LogManager::LOGFILE_WriteStringToFile("Destroyed D3D window.");
-        }
-        if (!gnDirect3DDeviceCount) {
-          Fog::Src::LogManager::LOGFILE_WriteStringToFile("Found no valid Direct3D devices to use!");
-        } else {
-          /* HINSTANCE hInstance for UnregisterClassA */ /* LPCSTR lpClassName for UnregisterClassA */ nSehState = -1;
-          UnregisterClassA(s_Enumeration_Class_0074c044, hInstance);
-          if (gdwD3DDeviceFlags[2].nBytesPerPixel == 2) {
-            RENDERER_D3D_SaveDeviceConfigToRegistry(1, 2);
-            ExceptionList = pPrevExceptionRegistration;
-            return 2;
-          }
-          if (gdwD3DDeviceFlags[3].nBytesPerPixel == 2) {
-            RENDERER_D3D_SaveDeviceConfigToRegistry(1, 3);
-            ExceptionList = pPrevExceptionRegistration;
-            return 2;
-          }
-        }
+    try {
+      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Detecting boards which support Direct3D...");
+      WNDCLASSA wndclass;
+      memset(&wndclass, 0, sizeof(wndclass));
+      gnDirect3DDeviceCount = 0;
+      wndclass.style = 0;
+      wndclass.lpfnWndProc = DefWindowProcA;
+      wndclass.cbClsExtra = 0;
+      wndclass.cbWndExtra = 0;
+      wndclass.hInstance = hInstance;
+      wndclass.hIcon = 0;
+      wndclass.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH);
+      wndclass.lpszMenuName = 0;
+      wndclass.lpszClassName = s_Enumeration_Class_0074c044;
+      if (!RegisterClassA(&wndclass)) {
+        D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
+        return 0;
       }
+
+      SetLastError(0);
+      ghD3DEnumWindowHandle = CreateWindowExA(WS_EX_APPWINDOW, s_Enumeration_Class_0074c044, s_Direct3D_Enumeration_0074c058, WS_POPUP | WS_MINIMIZE, 0, 0, 640, 480, 0, 0, hInstance, 0);
+      if (!ghD3DEnumWindowHandle) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Failed to create window for D3D enumeration= %d", GetLastError());
+        return 0;
+      }
+
+      HRESULT hResult = _Wrappers::DirectDrawEnumerateA(Direct3DCallBack, 0);
+      if (hResult) {
+        DIRECTD3D_LogError("DirectDrawEnumerate", hResult);
+      }
+    } catch (...) {
+      Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Caught a failure in Direct3DDetect ** ");
     }
 
-    ExceptionList = pPrevExceptionRegistration;
+    // The FuncInfo (007021b8) has four states but one try block: the original sets state 2 around this
+    // cleanup and drops its handler, so its body could not throw there. What the catch did is not in the binary.
+    try {
+      if (ghD3DEnumWindowHandle) {
+        DestroyWindow(ghD3DEnumWindowHandle);
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Destroyed D3D window.");
+      }
+      if (!gnDirect3DDeviceCount) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Found no valid Direct3D devices to use!");
+        return 0;
+      }
+    } catch (...) {
+    }
+
+    UnregisterClassA(s_Enumeration_Class_0074c044, hInstance);
+    if (gdwD3DDeviceFlags[2].nBytesPerPixel == 2) {
+      RENDERER_D3D_SaveDeviceConfigToRegistry(1, 2);
+      return 2;
+    }
+    if (gdwD3DDeviceFlags[3].nBytesPerPixel == 2) {
+      RENDERER_D3D_SaveDeviceConfigToRegistry(1, 3);
+      return 2;
+    }
     return 0;
 }
 
-void * __stdcall Catch_All_006b4d4b() {
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Caught a failure in Direct3DDetect ** ");
-    return (void*)0x6b4d5e;
-}
 
 BOOL __fastcall Initialize(HINSTANCE hInstance) {
     // Static local variables (originally global data)
@@ -1626,16 +1603,6 @@ void __stdcall RENDERER_D3D_ReleaseFontTextures() {
 
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY) {
 
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION SehHandler_6ca520(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION SehHandler_6ca530(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
 }
 
 }} // namespace D2Direct3D::Renderer

@@ -1264,10 +1264,7 @@ void __fastcall RENDERER_D3D_CopySurfacePixels(struct IDirectDrawSurface7 * pSrc
 void __fastcall RENDERER_DIRECT3D_ErrorLog(char * szText, DWORD dwHResult);
 HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, struct D2D3DDeviceSlotStrc * pModeList);
 BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char * lpDriverName, void * lpContext);
-void * __stdcall Catch_All_006b4c42();
-void * __stdcall Catch_All_006b4c73();
 int __stdcall BootDirect3d(HINSTANCE hInstance);
-void * __stdcall Catch_All_006b4d4b();
 int Unreferenced_006b5520();
 void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState);
 void __fastcall PlayCutScene(char * szFile, int nResolutionMode, void * fpFrame);
@@ -1340,8 +1337,6 @@ void __stdcall RENDERER_D3D_ResetSmackerSurfaces();
 void __stdcall RENDERER_D3D_PresentSmackerFrame();
 void __fastcall DecodeSmacker(char * szSmacker, struct D2SmackerContextStrc * pBuffer, int nVersion);
 void __fastcall PlayerSmacker(struct D2SmackerContextStrc * pContext);
-_EXCEPTION_DISPOSITION SehHandler_6ca520(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
-_EXCEPTION_DISPOSITION SehHandler_6ca530(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 #endif // D2_MODULE_D2Direct3D
 // 15 internal functions (defined in .cpp)
 

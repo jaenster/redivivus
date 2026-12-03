@@ -918,7 +918,7 @@
       ]
     },
     {
-      "name": "Catch_All_006b4c42",
+      "name": "_catch$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z$21",
       "address": "006b4c42",
       "lines": [
         {
@@ -926,15 +926,12 @@
           "address": "006b4c42"
         }
       ],
-      "namespace": "D2Direct3D::Renderer::Direct3D",
-      "calledFunctions": [
-        "Catch_All_006b4c42",
-        "LOGFILE_WriteStringToFile"
-      ],
+      "namespace": "",
+      "calledFunctions": [],
       "dh": "360bedcd"
     },
     {
-      "name": "Catch_All_006b4c73",
+      "name": "_catch$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z$23",
       "address": "006b4c73",
       "lines": [
         {
@@ -942,11 +939,8 @@
           "address": "006b4c73"
         }
       ],
-      "namespace": "D2Direct3D::Renderer::Direct3D",
-      "calledFunctions": [
-        "Catch_All_006b4c73",
-        "LOGFILE_WriteStringToFile"
-      ],
+      "namespace": "",
+      "calledFunctions": [],
       "dh": "b1513c84"
     },
     {
@@ -980,7 +974,7 @@
       ]
     },
     {
-      "name": "Catch_All_006b4d4b",
+      "name": "_catch$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z$0",
       "address": "006b4d4b",
       "lines": [
         {
@@ -988,11 +982,8 @@
           "address": "006b4d4b"
         }
       ],
-      "namespace": "D2Direct3D::Renderer::Direct3D",
-      "calledFunctions": [
-        "Catch_All_006b4d4b",
-        "LOGFILE_WriteStringToFile"
-      ],
+      "namespace": "",
+      "calledFunctions": [],
       "dh": "e0ce1468"
     },
     {
@@ -1081,7 +1072,7 @@
       ]
     },
     {
-      "name": "SehHandler_6ca520",
+      "name": "_ehhandler$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z",
       "address": "006ca520",
       "lines": [
         {
@@ -1089,38 +1080,14 @@
           "address": "006ca520"
         }
       ],
-      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "namespace": "",
       "calledFunctions": [
-        "SehHandler_6ca520"
+        "__security_check_cookie"
       ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "06c7f63e",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "dh": "06c7f63e"
     },
     {
-      "name": "SehHandler_6ca530",
+      "name": "_ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z",
       "address": "006ca530",
       "lines": [
         {
@@ -1128,35 +1095,11 @@
           "address": "006ca530"
         }
       ],
-      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "namespace": "",
       "calledFunctions": [
-        "SehHandler_6ca530"
+        "__security_check_cookie"
       ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "a2178a80",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "dh": "a2178a80"
     }
   ]
 }
