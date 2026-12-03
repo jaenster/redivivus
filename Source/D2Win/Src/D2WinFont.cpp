@@ -6,6 +6,7 @@
 #include "Source/D2Client/UI/Text.h"
 #include "Source/D2Hell/D2Hell.h"
 #include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/D2Win/Src/D2WinArchive.h"
 #include "Source/D2Win/Src/D2WinPalette.h"
 #include "Source/D2gfx/D2gfx.public.h"
@@ -821,15 +822,17 @@ BOOL __fastcall D2WINFONT_IsFontCharacterValid(uint8_t nCharCode) {
     // Static local variables (originally global data)
     static uint32_t gaFontCharValidBits[8] = { 0x0, 0xffffffff, 0xffffffff, 0x7fffffff, 0x60000, 0xffffffff, 0xffffffff, 0xffffffff }; D2_STATIC_GUARD(gaFontCharValidBits, "D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid::gaFontCharValidBits");
 
-    if (true && nCharCode == 0xff) {
+    if (UnicodeChar(nCharCode).isPipe()) {
       return 0;
     }
-    if (nCharCode >> 5 >= 8) {
+
+    uint32_t nWord = nCharCode >> 5 & 7;
+    if (nWord >= 8) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
       exit(-1);
     }
 
-    return gaFontCharValidBits[nCharCode >> 5] >> D2_SHIFT_COUNT(nCharCode) & 1;
+    return (uint8_t)(gaFontCharValidBits[nWord] >> (nCharCode % 32)) & 1;
 }
 
 // Draws text with background rect offset by -4px horizontally. Calculates text height, clamps to screen, draws inset rectangle, renders text. Used for UI tooltips with padding.
