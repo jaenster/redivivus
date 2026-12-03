@@ -904,6 +904,8 @@ static void __stdcall SBMP_CompressGifByte(D2GifLzwEncoderStrc * pState, uint8_t
 
 // @blizzard CompressGifImage (SBMP.CPP)
 int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf) {
+    int nCount = nSrcLen;
+    const uint8_t* pIn = pSrcPixels;
     uint8_t* pBaseDst = pDstBuf;
     D2GifLzwEncoderStrc sEncoder;
     SMem::SMemZero(&sEncoder, sizeof(sEncoder));
@@ -918,9 +920,9 @@ int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t 
     sEncoder.pCodeTable = (uint32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.pCodeTable), ".\\SOURCE\\SBMP.CPP", 0x389, 8);
     SBMP_Output(&sEncoder, &pDstBuf, sEncoder.nClearCode);
 
-    while (nSrcLen--) {
-      SBMP_CompressGifByte(&sEncoder, &pDstBuf, *pSrcPixels);
-      pSrcPixels++;
+    while (nCount--) {
+      SBMP_CompressGifByte(&sEncoder, &pDstBuf, *pIn);
+      pIn++;
     }
 
     if (!sEncoder.bFirst) {
