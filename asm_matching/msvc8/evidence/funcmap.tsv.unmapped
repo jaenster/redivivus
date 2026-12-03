@@ -226,6 +226,7 @@ Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$??0SpinnerWrapperClass@
 Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z$1	5 insns
 Source/D2Client/UI/Spinner/SpinnerWrapper	D2Client::UI::Spinner::SpinnerWrapper::?1??Destructor::EhState0::~EhState0	2 insns
 Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$?Destructor@SpinnerWrapper@Spinner@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
+Source/D2Client/UI/Text	D2CoordStrc::D2CoordStrc	2 insns
 Source/D2Client/UI/Text	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/UseItem	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/char	D2_StormNextLink	12 insns
@@ -655,12 +656,16 @@ Source/D2Game/Monster/Ai/AiTailA	D2_StormNextLink	12 insns
 Source/D2Game/Monster/Ai/AiTailA	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Game/Monster/Ai/AiTailA	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
 Source/D2Game/Monster/Ai/AiTailB	D2_StormNextLink	12 insns
+Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
+Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Monster/Ai/AiTailB	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
+Source/D2Game/Monster/Ai/AiTailB	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AiThink	D2_StormNextLink	12 insns
 Source/D2Game/Monster/Ai/AiThink	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Monster/Ai/AiThink	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
+Source/D2Game/Monster/Ai/AiThink	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/Ai/AiThink	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Monster/Ai/AiThink	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Monster/Ai/AiThink	D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline	11 insns
@@ -692,6 +697,7 @@ Source/D2Game/Monster/Ai/AiUtil	D2Common::Units::GetXPosFromDynamicPathUnitInlin
 Source/D2Game/Monster/Ai/AiUtil	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Common::Units::GetGUIDInline	6 insns
+Source/D2Game/Monster/Ai/AiUtil	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::MONSTERAI_IsLiveTargetInline	18 insns
@@ -737,17 +743,19 @@ Source/D2Game/Monster/MonsterMode	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/MonsterMode	D2Common::Units::CheckFlagsInline	13 insns
 Source/D2Game/Monster/MonsterMode	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Monster/MonsterMode	D2Common::Units::GetClassIdInline	6 insns
+Source/D2Game/Monster/MonsterMode	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Game/Monster/MonsterMode	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline	11 insns
 Source/D2Game/Monster/MonsterMode	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline	23 insns
 Source/D2Game/Monster/MonsterMode	D2Game::Monster::MonsterMode::FlagBit_D2UnitStrc_eUnitFlags_17	7 insns
 Source/D2Game/Monster/MonsterMode	D2Game::Monster::MonsterMode::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Monster/MonsterMode	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Game/Monster/MonsterMode	UD2SeedStrc::$d2_bits_of::operator?	4 insns
 Source/D2Game/Monster/MonsterMsg	D2_StormNextLink	12 insns
 Source/D2Game/Monster/MonsterRegion	D2_StormNextLink	12 insns
+Source/D2Game/Monster/MonsterRegion	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline	7 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Monster/MonsterRegion	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Game/Monster/MonsterRegion	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Monster/Monsters	D2_StormNextLink	12 insns
 Source/D2Game/Monster/Monsters	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/Monsters	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
@@ -767,7 +775,6 @@ Source/D2Game/Monsters/Spawn	D2Game::Monsters::Spawn::dummy_ClampIndex	7 insns
 Source/D2Game/Monsters/Spawn	D2Game::Monsters::Spawn::SPAWN_SanitizeClassId	7 insns
 Source/D2Game/Monsters/Spawn	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monsters/Spawn	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
-Source/D2Game/Objects/Objects	D2CoordStrc::D2CoordStrc	2 insns
 Source/D2Game/Objects/Objects	D2_StormNextLink	12 insns
 Source/D2Game/Objects/Objects	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Objects/Objects	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
@@ -807,7 +814,6 @@ Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc
 Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc_eUnitFlags_0	6 insns
 Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc_eUnitFlagsEx_0	6 insns
 Source/D2Game/Player/PlayerModes	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Game/Player/PlayerMsg	d2_load24	8 insns
 Source/D2Game/Player/PlayerMsg	D2_StormNextLink	12 insns
 Source/D2Game/Player/PlayerMsg	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Player/PlayerMsg	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
@@ -870,6 +876,7 @@ Source/D2Game/Quests/A2Q6	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Quests/A2Q6	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Quests/A2Q6	D2_StormNextLink	12 insns
 Source/D2Game/Quests/A2Q7	D2_StormNextLink	12 insns
+Source/D2Game/Quests/A2Q7	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Quests/A2Q7	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Quests/A2Q8	D2_StormNextLink	12 insns
 Source/D2Game/Quests/A3Q0	D2_StormNextLink	12 insns
@@ -900,6 +907,7 @@ Source/D2Game/Quests/A5Q1	D2Game::Quests::QUESTS::A5Q1::Q31_HandleLarzukRewardSt
 Source/D2Game/Quests/A5Q2	D2_StormNextLink	12 insns
 Source/D2Game/Quests/A5Q2	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Quests/A5Q2	D2Common::Units::GetGUIDInline	6 insns
+Source/D2Game/Quests/A5Q2	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Quests/A5Q2	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Game/Quests/A5Q3	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Quests/A5Q3	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
@@ -1159,6 +1167,7 @@ Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetAccountName	
 Source/D2Net/Src/Server	D2Net::Game::Server::NET_D2GS_NextPacketString	4 insns
 Source/D2Win/Src/D2Comp	D2Win::Src::D2Comp::D2COMP_LookupWeaponClassCodeIndex	14 insns
 Source/D2Win/Src/D2WinButton	TD2UIMsgLParamUnion::$d2_bits_as::operator?	2 insns
+Source/D2Win/Src/D2WinFont	UnicodeChar::isPipe	10 insns
 Source/Fog/Debug	vc8_frame_address	8 insns
 Source/Fog/Debug	_set_se_translator	4 insns
 Source/Fog/FogRoot	Fog::_BitScanReverse	14 insns

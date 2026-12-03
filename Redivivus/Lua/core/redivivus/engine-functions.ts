@@ -155,7 +155,7 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "BNNEWS_SetNewsChannel": EngineFunction<(this: void, bIsClassic: number) => void>;
     readonly "BNNEWS_SetNewsEntryCount": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, dwNewCount: number) => void>;
     readonly "BNNEWS_Shutdown": EngineFunction<(this: void) => number>;
-    readonly "BNNEWS_TransformCDKeyCharacter": EngineFunction<(this: void, bKeyChar: number, pValue: P<T, "uint32_t"> | undefined, pOutChar: P<T, "uint8_t"> | undefined) => void>;
+    readonly "BNNEWS_TransformCDKeyCharacter": EngineFunction<(this: void, nKeyIndex: number, pValue: P<T, "uint32_t"> | undefined, pOutChar: P<T, "uint8_t"> | undefined) => void>;
     readonly "BNSEND_CalculateCDKeyChecksum": EngineFunction<(this: void, szCDKey: P<T, "char"> | undefined, pOutChecksum: P<T, "uint32_t"> | undefined) => void>;
     readonly "BNSEND_DecodeCDKeyString": EngineFunction<(this: void, pOutProduct: P<T, "uint32_t"> | undefined, pOutPublic: P<T, "uint32_t"> | undefined, szCDKey: P<T, "char"> | undefined, pOutPrivate: P<T, "uint32_t"> | undefined) => number>;
     readonly "BNSEND_Disconnect": EngineFunction<(this: void) => number>;
@@ -5996,7 +5996,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
     readonly "DRLGOUTROOM_InitGridNeighborBuffer": EngineFunction<(this: void, nX: number, nRow: number, pDrlgGridStrc: P<T, "D2DrlgGridStrc"> | undefined, peD2GridCellFlags: P<T, "eD2GridCellFlags"> | undefined) => void>;
     readonly "DRLGOUTROOM_LinkOutdoorRoomExits": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGOUTROOM_PathSearchStep": EngineFunction<(this: void, ppNodeList: P<T, "D2DrlgOutRoomPathPoolStrc"> | undefined, nMaxFCost: number, pLevelCtx: P<T, "D2DrlgLevelStrc"> | undefined, pnTargetPos: P<T, "int"> | undefined) => P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined>;
-    readonly "DRLGOUTROOM_SetupRoomCoordsFromTable": EngineFunction<(this: void, pOutCoords: P<T, "int"> | undefined, nDirection: number, pSrcCoords: P<T, "int"> | undefined, nTableRow: number) => number>;
+    readonly "DRLGOUTROOM_SetupRoomCoordsFromTable": EngineFunction<(this: void, pOutCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nDirection: number, pSrcCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nTableRow: number) => number>;
     readonly "DRLGOUTROOM_SlideGridNeighborBuffer": EngineFunction<(this: void, pGrid: P<T, "D2DrlgGridStrc"> | undefined, nRow: number, nCol: number, pNeighborBuffer: P<T, "int"> | undefined) => void>;
     readonly "DRLGOUTROOM_SnapVertexToGrid": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pOutCoords: P<T, "int"> | undefined, pVertex: P<T, "int"> | undefined) => number>;
     readonly "DRLGOUTROOM_ValidatePathStep": EngineFunction<(this: void, pTargetCoords: P<T, "int"> | undefined, nX: number, nY: number, pLevelCtx: P<T, "D2DrlgLevelStrc"> | undefined, pVisitedList: P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined) => number>;
@@ -11320,7 +11320,7 @@ export interface NS_D2Game_Quests_QUESTS_A3Q7<T extends Tier> {
     readonly "Q23_NotifyGuardianStateToPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, bRestorePrevState: number) => void>;
     readonly "Q24_ActiveFilter": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, nTargetClassId: number, pUnit: U<T> | undefined, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pUnitEx: U<T> | undefined) => boolean>;
     readonly "Q24_Callback13_PlayerStartedGame": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
-    readonly "Q24_GetDarkWandererSpawnCoords": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pnCoords: P<T, "int"> | undefined) => number>;
+    readonly "Q24_GetDarkWandererSpawnCoords": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pCoords: P<T, "D2CoordStrc"> | undefined) => number>;
     readonly "Q24_HandleKhalimsWillCompletion": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nEventCode: U<T> | undefined) => void>;
     readonly "Q24_InitData": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined) => void>;
     readonly "Q24_SetupDarkWandererMapAi": EngineFunction<(this: void, pThis: P<T, "void"> | undefined, pMapAI: P<T, "D2MapAIStrc"> | undefined) => void>;
@@ -14962,7 +14962,7 @@ export interface NS_Fog_Src_ErrorManager<T extends Tier> {
     readonly "GetModuleFileNameForProcess": EngineFunction<(this: void, nProcessId: number, szText: P<T, "LPSTR"> | undefined, nBufferSize: number) => number>;
     readonly "GetParentProcessId": EngineFunction<(this: void, nProcessId: number) => number>;
     readonly "InitializeSystemInfo": EngineFunction<(this: void) => void>;
-    readonly "LogStringConditional": EngineFunction<(this: void, nLogLevel: number, szText: P<T, "char"> | undefined) => void>;
+    readonly "LogStringConditional": EngineFunction<(this: void, szCategory: P<T, "char"> | undefined, szText: P<T, "char"> | undefined, nLogLevel: number) => void>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "OutputDebugStringIfCapsLock": RefusedFunction;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */

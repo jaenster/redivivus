@@ -1353,28 +1353,24 @@ static inline void DRLGPLACE_SetOrientedSizeInline(D2DrlgCoordsStrc * pCoords, i
     }
 }
 
-// NOTE: Callee-saved register params inferred (medium confidence): pint (ESI): int*
-static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(int * pOutCoords, int32_t nDirection, int * pSrcCoords, int32_t nTableRow) {
+// Both pointers are coordinate records: the size goes to +8/+0xc, the position to +0/+4.
+static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(D2DrlgCoordsStrc * pOutCoords, int32_t nDirection, D2DrlgCoordsStrc * pSrcCoords, int32_t nTableRow) {
     switch (nDirection) {
       case 0:
-        {
-          pOutCoords[2] = 0x40;
-          pOutCoords[3] = 0xa0;
-          break;
-        }
+        pOutCoords->WorldSize.x = 0x40;
+        pOutCoords->WorldSize.y = 0xa0;
+        break;
       case 1:
-        {
-          pOutCoords[2] = 0xa0;
-          pOutCoords[3] = 0x40;
-          break;
-        }
+        pOutCoords->WorldSize.x = 0xa0;
+        pOutCoords->WorldSize.y = 0x40;
+        break;
     }
 
     int nTableOffset = nDirection + nTableRow * 2;
-    *pOutCoords = gnDrlgLevelGenerationState[nTableOffset * 2] + *pSrcCoords;
+    pOutCoords->WorldPosition.x = gnDrlgLevelGenerationState[nTableOffset * 2] + pSrcCoords->WorldPosition.x;
     nTableOffset = gnDrlgLevelGenerationState[nTableOffset * 2 + 1];
-    int nResult = pSrcCoords[1];
-    pOutCoords[1] = nTableOffset + nResult;
+    int nResult = pSrcCoords->WorldPosition.y;
+    pOutCoords->WorldPosition.y = nTableOffset + nResult;
     return nTableOffset + nResult;
 }
 
@@ -2197,7 +2193,7 @@ BOOL __fastcall DRLGOUTROOM_FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32
     return FALSE;
 }
 static void * keep_0067d7b0 = (0 ? (DRLGPLACE_SetOrientedSizeInline(*(D2DrlgCoordsStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067d7e0 = (0 ? (DRLGOUTROOM_SetupRoomCoordsFromTable(*(int * *)0, *(int32_t *)0, *(int * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0067d7e0 = (0 ? (DRLGOUTROOM_SetupRoomCoordsFromTable(*(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00680950 = (0 ? (DRLGOUTROOM_SlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_00681490 = (0 ? (DRLGOUTROOM_AllocPathNodeInline(*(D2DrlgOutRoomPathPoolStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006814e0 = (0 ? (DRLGOUTROOM_EstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
