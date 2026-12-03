@@ -8799,7 +8799,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "QServer_AlternativeDisconnect": EngineFunction<(this: void, nClientId: number, nDisconnectReason: number) => void>;
     readonly "RemoveObject": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "RemoveObjects": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
-    readonly "RequestHostedGames": EngineFunction<(this: void, nClientId: number) => void>;
+    readonly "RequestHostedGames": EngineFunction<(this: void, pClientId: P<T, "void"> | undefined) => void>;
     readonly "Return1_GameSetup_1": EngineFunction<(this: void, nClientId: number) => number>;
     readonly "ReturnArgument": EngineFunction<(this: void, dwParam: number) => number>;
     readonly "RollSeed": EngineFunction<(this: void, pGamee: P<T, "SGAMEDATA"> | undefined) => void>;
