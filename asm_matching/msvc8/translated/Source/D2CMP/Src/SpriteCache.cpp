@@ -255,220 +255,122 @@ void __stdcall SetCompressedDataGlobalAndSaveItToRegistry(BOOL bUseCompressedDat
 }
 
 static BOOL SPRITECACHE_FindOrLoad(char * szText, D2GfxDataStrc * pGfxData) {
-    char* pWriteCursor2;
-    char cCurrent;
-    char* pWriteCursor;
-    int nSpriteCmpId;
-    if (!false) {
-      switch (pGfxData->eUnitType) {
-        case UNIT_ITEM:
-          pWriteCursor = pGfxData->szFilename;
-        if (pWriteCursor) {
-          do {
-            cCurrent = *pWriteCursor;
-            *szText = cCurrent;
-            pWriteCursor++;
-            szText++;
-          } while (cCurrent != '\0');
-
+    switch (pGfxData->eUnitType) {
+      case UNIT_ITEM:
+        if (pGfxData->szFilename) {
+          strcpy(szText, pGfxData->szFilename);
           return 1;
         }
-
         break;
-        case UNIT_MISSILE:
-          pWriteCursor = pGfxData->szFilename;
-        if (pWriteCursor) {
+      case UNIT_MISSILE:
+        if (pGfxData->szFilename) {
           if (gbUseCompressedData) {
             pGfxData->dwRenderFlags |= 1;
           }
-
-          do {
-            cCurrent = *pWriteCursor;
-            *szText = cCurrent;
-            pWriteCursor++;
-            szText++;
-          } while (cCurrent != '\0');
-
+          strcpy(szText, pGfxData->szFilename);
           return 1;
         }
-
         break;
-        case UNIT_COUNT:
-          if (pGfxData->dwFlags & 2 && (pWriteCursor = pGfxData->szFilename , pWriteCursor != 0)) {
-            if (pGfxData->nOverlayId != 0x7a && gbUseCompressedData) {
-              pGfxData->dwRenderFlags |= 1;
-            }
-
-            do {
-              cCurrent = *pWriteCursor;
-              *szText = cCurrent;
-              pWriteCursor++;
-              szText++;
-            } while (cCurrent != '\0');
-
-            return 1;
+      case UNIT_COUNT:
+        if (pGfxData->dwFlags & 2 && pGfxData->szFilename) {
+          if (pGfxData->nOverlayId != 0x7a && gbUseCompressedData) {
+            pGfxData->dwRenderFlags |= 1;
           }
+          strcpy(szText, pGfxData->szFilename);
+          return 1;
+        }
         break;
-        case UNIT_PLAYER:
-
-        case UNIT_MONSTER:
-
-        case UNIT_OBJECT:
-          nSpriteCmpId = pGfxData->nUnitToken;
-        pWriteCursor = szText;
-        if ((char)nSpriteCmpId != ' ') {
-          *szText = (char)nSpriteCmpId;
-          pWriteCursor = szText + 1;
-          cCurrent = (char)(nSpriteCmpId >> 8);
-          if (cCurrent != ' ') {
-            *pWriteCursor = cCurrent;
-            pWriteCursor = szText + 2;
-            cCurrent = (char)(nSpriteCmpId >> 0x10);
-            if (cCurrent != ' ') {
-              *pWriteCursor = cCurrent;
-              pWriteCursor = szText + 3;
+      case UNIT_PLAYER:
+      case UNIT_MONSTER:
+      case UNIT_OBJECT:
+        {
+          uint32_t nToken = pGfxData->nUnitToken;
+          if ((char)nToken != ' ') {
+            *szText++ = (char)nToken;
+            if ((char)(nToken >> 8) != ' ') {
+              *szText++ = (char)(nToken >> 8);
+              if ((char)(nToken >> 16) != ' ') {
+                *szText++ = (char)(nToken >> 16);
+              }
             }
           }
-        }
-
-        nSpriteCmpId = pGfxData->nCompositToken;
-        pWriteCursor2 = pWriteCursor;
-        if ((char)nSpriteCmpId != ' ') {
-          *pWriteCursor = (char)nSpriteCmpId;
-          pWriteCursor2 = pWriteCursor + 1;
-          cCurrent = (char)(nSpriteCmpId >> 8);
-          if (cCurrent != ' ') {
-            *pWriteCursor2 = cCurrent;
-            pWriteCursor2 = pWriteCursor + 2;
-            cCurrent = (char)(nSpriteCmpId >> 0x10);
-            if (cCurrent != ' ') {
-              *pWriteCursor2 = cCurrent;
-              pWriteCursor2 = pWriteCursor + 3;
+          nToken = pGfxData->nCompositToken;
+          if ((char)nToken != ' ') {
+            *szText++ = (char)nToken;
+            if ((char)(nToken >> 8) != ' ') {
+              *szText++ = (char)(nToken >> 8);
+              if ((char)(nToken >> 16) != ' ') {
+                *szText++ = (char)(nToken >> 16);
+              }
             }
           }
-        }
-
-        nSpriteCmpId = pGfxData->nArmorToken;
-        pWriteCursor = pWriteCursor2;
-        if ((char)nSpriteCmpId != ' ') {
-          *pWriteCursor2 = (char)nSpriteCmpId;
-          pWriteCursor = pWriteCursor2 + 1;
-          cCurrent = (char)(nSpriteCmpId >> 8);
-          if (cCurrent != ' ') {
-            *pWriteCursor = cCurrent;
-            pWriteCursor = pWriteCursor2 + 2;
-            cCurrent = (char)(nSpriteCmpId >> 0x10);
-            if (cCurrent != ' ') {
-              *pWriteCursor = cCurrent;
-              pWriteCursor = pWriteCursor2 + 3;
+          nToken = pGfxData->nArmorToken;
+          if ((char)nToken != ' ') {
+            *szText++ = (char)nToken;
+            if ((char)(nToken >> 8) != ' ') {
+              *szText++ = (char)(nToken >> 8);
+              if ((char)(nToken >> 16) != ' ') {
+                *szText++ = (char)(nToken >> 16);
+              }
             }
           }
-        }
-
-        nSpriteCmpId = pGfxData->nModeToken;
-        pWriteCursor2 = pWriteCursor;
-        if ((char)nSpriteCmpId != ' ') {
-          *pWriteCursor = (char)nSpriteCmpId;
-          pWriteCursor2 = pWriteCursor + 1;
-          cCurrent = (char)(nSpriteCmpId >> 8);
-          if (cCurrent != ' ') {
-            *pWriteCursor2 = cCurrent;
-            pWriteCursor2 = pWriteCursor + 2;
-            cCurrent = (char)(nSpriteCmpId >> 0x10);
-            if (cCurrent != ' ') {
-              *pWriteCursor2 = cCurrent;
-              pWriteCursor2 = pWriteCursor + 3;
+          nToken = pGfxData->nModeToken;
+          if ((char)nToken != ' ') {
+            *szText++ = (char)nToken;
+            if ((char)(nToken >> 8) != ' ') {
+              *szText++ = (char)(nToken >> 8);
+              if ((char)(nToken >> 16) != ' ') {
+                *szText++ = (char)(nToken >> 16);
+              }
             }
           }
-        }
-
-        nSpriteCmpId = pGfxData->nWeaponClass;
-        pWriteCursor = pWriteCursor2;
-        if ((char)nSpriteCmpId != ' ') {
-          *pWriteCursor2 = (char)nSpriteCmpId;
-          pWriteCursor = pWriteCursor2 + 1;
-          cCurrent = (char)(nSpriteCmpId >> 8);
-          if (cCurrent != ' ') {
-            *pWriteCursor = cCurrent;
-            pWriteCursor = pWriteCursor2 + 2;
-            cCurrent = (char)(nSpriteCmpId >> 0x10);
-            if (cCurrent != ' ') {
-              *pWriteCursor = cCurrent;
-              pWriteCursor = pWriteCursor2 + 3;
+          nToken = pGfxData->nWeaponClass;
+          if ((char)nToken != ' ') {
+            *szText++ = (char)nToken;
+            if ((char)(nToken >> 8) != ' ') {
+              *szText++ = (char)(nToken >> 8);
+              if ((char)(nToken >> 16) != ' ') {
+                *szText++ = (char)(nToken >> 16);
+              }
             }
           }
+          *szText = '\0';
         }
-
-        *pWriteCursor = '\0';
         switch (pGfxData->eUnitType) {
           case UNIT_MONSTER:
-            {
-              nSpriteCmpId = pGfxData->nClassId;
-              if (nSpriteCmpId <= 0x209) {
-                if (nSpriteCmpId == 0x209) {
+            switch (pGfxData->nClassId) {
+              case MonsterUnitDiablo:
+              case MonsterUnitSandMaggotQueen:
+              case MonsterUnitDiabloClone:
+              case MonsterUnitCrab:
+              case MonsterUnitStairs:
+              case MonsterUnitClone:
+              case MonsterUnitUberDiablo:
+              case MonsterUnitUberBaal:
+                if (!pGfxData->nMode) {
                   return 1;
                 }
-
-                switch (nSpriteCmpId) {
-                  case 0xf3:
-
-                  case 0x11c:
-
-                  case 0x14d:
-                    check_death_mode:
-                    if (!pGfxData->nMode) {
-                      return 1;
-                    }
-                  break;
-                  case 0xf2:
-
-                  case 0xfb:
-
-                  case 0x16f:
-                    return 1;
-                }
-              } else {
-                switch (nSpriteCmpId) {
-                  case 0x220:
-
-                  case 0x22f:
-
-                  case 0x23a:
-
-                  case 0x2c1:
-
-                  case 0x2c5:
-                    goto check_death_mode;
-                  case 0x2c0:
-                    return 1;
-                }
-              }
-
-              break;
+                break;
+              case MonsterUnitMephisto:
+              case MonsterUnitTyrael2:
+              case MonsterUnitTyrael:
+              case MonsterUnitTyrael3:
+              case MonsterUnitUberMephisto:
+                return 1;
             }
+            break;
           case UNIT_OBJECT:
-            {
-              switch (pGfxData->nClassId) {
-                case 0x156:
-                  {
-                    return 1;
-                  }
-                case 0x233:
-                  {
-                    return 1;
-                  }
-              }
-
-              break;
+            switch (pGfxData->nClassId) {
+              case 0x156:
+              case 0x233:
+                return 1;
             }
+            break;
         }
-
         if (gbUseCompressedData) {
           pGfxData->dwRenderFlags |= 1;
         }
-
         return 1;
-      }
     }
 
     *szText = '\0';

@@ -229,7 +229,7 @@ typedef D2FogHeapBlockHdrStrc * D2SMemLink;
 
 
 // @blizzard AllocateHeap (SMEM.CPP)
-static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(int32_t nSourceLine, uint32_t dwHash, int32_t nBucketIndex, uint32_t dwPageAlignMask, uint32_t nCommitSize, uint32_t nReserveSize, char * szName) {
+static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(char * szName, int32_t nSourceLine, uint32_t dwHash, int32_t nBucketIndex, uint32_t dwPageAlignMask, uint32_t nCommitSize, uint32_t nReserveSize) {
     int nNameLenBytes;
     D2FogHeapDescStrc* pHeapBlock = (D2FogHeapDescStrc*)VirtualAlloc((LPVOID)0x0, nReserveSize, 0x2000, 1);
     if (!pHeapBlock) {
@@ -1125,14 +1125,14 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       while (true) {
         if (!pHeap) {
 #if !defined(_WIN32) && D2_BACKEND_POSIX
-          SMEM_AllocateHeap(0, nHeapId, nBucketIndex, 0x1000, nMaxSize, 0x10000, nullptr);
+          SMEM_AllocateHeap(nullptr, 0, nHeapId, nBucketIndex, 0x1000, nMaxSize, 0x10000);
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
           return nHeapId;
 #else
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
           nHeapId = gnSMemHeapIdCounter & 0xff;
           /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + nHeapId);
-          SMEM_AllocateHeap(0, gnSMemHeapIdCounter, nHeapId, 0x1000, nMaxSize, 0x10000, nullptr);
+          SMEM_AllocateHeap(nullptr, 0, gnSMemHeapIdCounter, nHeapId, 0x1000, nMaxSize, 0x10000);
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nHeapId);
           if (!gnSMemHeapIdCounter) {
             SMEM_Warning((char*)"SMemHeapCreate()", -1, 8);
@@ -1268,7 +1268,7 @@ int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject)
 }
 
 // @blizzard AllocateHeapBlock (SMEM.CPP)
-static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFlags, D2FogHeapDescStrc * pHeap) {
+static uint32_t * __stdcall SMEM_AllocateHeapBlock(D2FogHeapDescStrc * pHeap, uint32_t nSize, uint8_t byFlags) {
     int nLayoutHigh;
     int nIsLargeAlloc;
     int32_t nUsedSize;
@@ -1351,7 +1351,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFla
       const uint32_t nReserved = pHeap->nReserved;
       if (nNeededTotal > nReserved) {
         uint32_t nNewReserve = nReserved < 0x10000000 ? nReserved * 2 : nReserved;
-        D2FogHeapDescStrc* pNewHeap = SMEM_AllocateHeap(pHeap->nSourceLine, pHeap->nHash, pHeap->nBucketIndex, nNewReserve >> 3, nNewReserve >> 3, nNewReserve, pHeap->szName);
+        D2FogHeapDescStrc* pNewHeap = SMEM_AllocateHeap(pHeap->szName, pHeap->nSourceLine, pHeap->nHash, pHeap->nBucketIndex, nNewReserve >> 3, nNewReserve >> 3, nNewReserve);
         if (!pNewHeap) {
           return nullptr;
         }
@@ -1446,7 +1446,7 @@ static uint32_t * __stdcall SMEM_SatisfyAllocRequest(D2FogHeapDescStrc * pHeap, 
         byFlags |= 0x80;
       }
 
-      pMemory = SMEM_AllocateHeapBlock(nSize, byFlags, pHeap);
+      pMemory = SMEM_AllocateHeapBlock(pHeap, nSize, byFlags);
     }
 
     if (!pMemory) {
@@ -1539,7 +1539,7 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
       }
     }
 
-    pHeap = SMEM_AllocateHeap(nLineSaved, nHeapId, nBucketIndex, 0x1000, 0x1000, 0x10000, szFile);
+    pHeap = SMEM_AllocateHeap(szFile, nLineSaved, nHeapId, nBucketIndex, 0x1000, 0x1000, 0x10000);
     alloc_from_heap:
     pMemory = SMEM_SatisfyAllocRequest(pHeap, nFlags, nSize, (int*)&nLine);
     if (nLine != -1) {

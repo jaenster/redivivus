@@ -4,72 +4,72 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9506 = &SendPlayerEvent; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9507 = &SendPlayerInfo; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9508 = &PARTYSCREEN_SetCorpseLootPermission; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9509 = &PARTYSCREEN_UpdateMuteRelation; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9510 = &PARTYSCREEN_UpdateSquelchRelation; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9511 = &RefreshPlayerStatus; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9512 = &AssignPlayerToParty; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9513 = &PARTYSCREEN_AcceptPartyInvite; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9514 = &PARTYSCREEN_CancelPartyInvite; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9515 = &PARTYSCREEN_SendPartyInvite; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9516 = &PARTY_SendPlayerLeftEvent; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9517 = &SendPlayerPartyInfo; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9518 = &PARTYSCREEN_LeaveParty; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9519 = &PARTYSCREEN_SetHostileForPlayer; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9520 = &PARTYSCREEN_SetHostileWithParty; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9521 = &PARTYSCREEN_ToggleHostile; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9522 = &SendAllPlayersPartyInfo; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9523 = &PARTYSCREEN_DispatchAction; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9524 = &PARTYSCREEN_ClearHostileRelation; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9525 = &PARTYSCREEN_SetHostileRelation; }
-namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9526 = &PLAYERSCREEN_CheckUnitsCanSeeEachOther; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9501 = &SendPlayerEvent; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9502 = &SendPlayerInfo; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9503 = &PARTYSCREEN_SetCorpseLootPermission; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9504 = &PARTYSCREEN_UpdateMuteRelation; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9505 = &PARTYSCREEN_UpdateSquelchRelation; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9506 = &RefreshPlayerStatus; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9507 = &AssignPlayerToParty; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9508 = &PARTYSCREEN_AcceptPartyInvite; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9509 = &PARTYSCREEN_CancelPartyInvite; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9510 = &PARTYSCREEN_SendPartyInvite; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9511 = &PARTY_SendPlayerLeftEvent; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9512 = &SendPlayerPartyInfo; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9513 = &PARTYSCREEN_LeaveParty; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9514 = &PARTYSCREEN_SetHostileForPlayer; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9515 = &PARTYSCREEN_SetHostileWithParty; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9516 = &PARTYSCREEN_ToggleHostile; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9517 = &SendAllPlayersPartyInfo; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9518 = &PARTYSCREEN_DispatchAction; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9519 = &PARTYSCREEN_ClearHostileRelation; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9520 = &PARTYSCREEN_SetHostileRelation; }
+namespace D2Game::PLAYER::PlayerScreen { constexpr auto d2lua_ov_9521 = &PLAYERSCREEN_CheckUnitsCanSeeEachOther; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendPlayerEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9506, "vpnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendPlayerInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9507, "vnnwpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetCorpseLootPermission", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9508, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateMuteRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9509, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateSquelchRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9510, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.RefreshPlayerStatus", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9511, "vww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.AssignPlayerToParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9512, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_AcceptPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9513, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_CancelPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9514, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SendPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9515, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTY_SendPlayerLeftEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9516, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendPlayerPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9517, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_LeaveParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9518, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileForPlayer", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9519, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileWithParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9520, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ToggleHostile", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9521, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendAllPlayersPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9522, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_DispatchAction", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9523, "npwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ClearHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9524, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9525, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PLAYERSCREEN_CheckUnitsCanSeeEachOther", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9526, "nnww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendPlayerEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9501, "vpnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendPlayerInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9502, "vnnwpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetCorpseLootPermission", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9503, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateMuteRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9504, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateSquelchRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9505, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.RefreshPlayerStatus", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9506, "vww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.AssignPlayerToParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9507, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_AcceptPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9508, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_CancelPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9509, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SendPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9510, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTY_SendPlayerLeftEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9511, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendPlayerPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9512, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_LeaveParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9513, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileForPlayer", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9514, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileWithParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9515, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ToggleHostile", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9516, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.SendAllPlayersPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9517, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_DispatchAction", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9518, "npwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ClearHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9519, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9520, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerScreen.PLAYERSCREEN_CheckUnitsCanSeeEachOther", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9521, "nnww");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9506, "D2Game.PLAYER.PlayerScreen.SendPlayerEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9506, 2, "vpnn", "D2ClientStrc"),
-    D2LUA_OV(9507, "D2Game.PLAYER.PlayerScreen.SendPlayerInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9507, 2, "vnnwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9508, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetCorpseLootPermission", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9508, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9509, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateMuteRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9509, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9510, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateSquelchRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9510, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9511, "D2Game.PLAYER.PlayerScreen.RefreshPlayerStatus", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9511, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9512, "D2Game.PLAYER.PlayerScreen.AssignPlayerToParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9512, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PartyJoinArgsStrc"),
-    D2LUA_OV(9513, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_AcceptPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9513, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9514, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_CancelPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9514, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9515, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SendPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9515, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9516, "D2Game.PLAYER.PlayerScreen.PARTY_SendPlayerLeftEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9516, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9517, "D2Game.PLAYER.PlayerScreen.SendPlayerPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9517, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9518, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_LeaveParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9518, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9519, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileForPlayer", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9519, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9520, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileWithParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9520, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9521, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ToggleHostile", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9521, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(9522, "D2Game.PLAYER.PlayerScreen.SendAllPlayersPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9522, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9523, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_DispatchAction", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9523, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9524, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ClearHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9524, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9525, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9525, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9526, "D2Game.PLAYER.PlayerScreen.PLAYERSCREEN_CheckUnitsCanSeeEachOther", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9526, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9501, "D2Game.PLAYER.PlayerScreen.SendPlayerEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9501, 2, "vpnn", "D2ClientStrc"),
+    D2LUA_OV(9502, "D2Game.PLAYER.PlayerScreen.SendPlayerInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9502, 2, "vnnwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9503, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetCorpseLootPermission", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9503, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9504, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateMuteRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9504, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9505, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_UpdateSquelchRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9505, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9506, "D2Game.PLAYER.PlayerScreen.RefreshPlayerStatus", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9506, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9507, "D2Game.PLAYER.PlayerScreen.AssignPlayerToParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9507, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PartyJoinArgsStrc"),
+    D2LUA_OV(9508, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_AcceptPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9508, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9509, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_CancelPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9509, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9510, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SendPartyInvite", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9510, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9511, "D2Game.PLAYER.PlayerScreen.PARTY_SendPlayerLeftEvent", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9511, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9512, "D2Game.PLAYER.PlayerScreen.SendPlayerPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9512, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9513, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_LeaveParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9513, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9514, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileForPlayer", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9514, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9515, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileWithParty", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9515, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9516, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ToggleHostile", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9516, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(9517, "D2Game.PLAYER.PlayerScreen.SendAllPlayersPartyInfo", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9517, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9518, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_DispatchAction", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9518, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9519, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_ClearHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9519, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9520, "D2Game.PLAYER.PlayerScreen.PARTYSCREEN_SetHostileRelation", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9520, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9521, "D2Game.PLAYER.PlayerScreen.PLAYERSCREEN_CheckUnitsCanSeeEachOther", ::D2Game::PLAYER::PlayerScreen::d2lua_ov_9521, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerScreen = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

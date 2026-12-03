@@ -1286,15 +1286,15 @@ namespace D2Common { namespace Skills {
 // Function declarations
 __declspec(noinline) inline struct D2SkillsTxt * __fastcall TXT_Skills_GetLine(eD2Skills eSkill);
 __declspec(noinline) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
-__declspec(noinline) inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
+inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 __declspec(noinline) inline int32_t __fastcall SKILL_GetMaxLevelForSkill(int32_t skillId);
-__declspec(noinline) inline int32_t __fastcall SKILLS_GetManaCostMultiplier(int32_t nSkillId);
-__declspec(noinline) inline int32_t __fastcall MISSILE_GetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
+inline int32_t __fastcall SKILLS_GetManaCostMultiplier(int32_t nSkillId);
+inline int32_t __fastcall MISSILE_GetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
 __declspec(noinline) inline int32_t __fastcall TXT_Skills_GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
-__declspec(noinline) inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
+inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
 __declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
 __declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
-__declspec(noinline) inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
+inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 __declspec(noinline) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 int __stdcall TXT_Skills_GetPassiveState(int nSkillId);

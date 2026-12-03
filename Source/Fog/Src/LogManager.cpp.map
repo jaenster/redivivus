@@ -886,7 +886,7 @@
       ]
     },
     {
-      "name": "UnlinkListNode",
+      "name": "~LogLink",
       "address": "0040f820",
       "lines": [
         {
@@ -894,21 +894,13 @@
           "address": "0040f820"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "UnlinkListNode"
-      ],
+      "namespace": "LogLink",
+      "calledFunctions": [],
       "usedTypes": [
         "StormLinkStrc",
         "uint32_t"
       ],
-      "dh": "bd3d5c7b",
-      "paramStorage": [
-        [
-          "pNode",
-          "ECX:4"
-        ]
-      ]
+      "dh": "bd3d5c7b"
     },
     {
       "name": "NormalizeListNodePointer",

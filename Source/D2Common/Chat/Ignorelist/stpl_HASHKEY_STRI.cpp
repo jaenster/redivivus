@@ -7,12 +7,6 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-// Destructor: SMemFree's the key string (stpl.h line 1508).
-// Called only from the unwind funclets 006ca2b0, 006ca2e0, 006ca3e0 and 006ca410.
-void HASHKEY_STRI::Destructor() {
-    if (!this->szString) {
-      return;
-    }
-
-    Storm::Source::SMem::SMemFree(this->szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
-}
+// ~HASHKEY_STRI (0060dd90) is the out-of-line copy of the key's inline destructor, defined beside
+// its only users in Ignorelist.cpp and called from their unwind funclets 006ca2b0, 006ca2e0,
+// 006ca3e0 and 006ca410.

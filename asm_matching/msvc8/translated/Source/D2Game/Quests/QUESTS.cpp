@@ -1584,7 +1584,7 @@ BOOL __fastcall QUEST_HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_
 }
 
 int __fastcall Unreferenced_005452f0(intptr_t param_1) {
-    return (uint32_t)*(uint16_t*)(param_1 + 0x80);
+    return (uint32_t)((D2QuestGUIDStrc*)param_1)->nPlayerCount;
 }
 
 // 1.14d mac: 002166f8
@@ -2728,7 +2728,7 @@ static void __stdcall QUEST_AddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, in
 
 // A2Q4 (The Seven Tombs) quest timer callback that manages Jerhyn's replacement cycle: if Jerhyn's monster AI is still active it clears it (or removes the object unit if AI is absent), then once bShouldSpawnJerhyn is false spawns the Jerhyn NPC (classId 0xc9) at a position offset relative to whether the Seven Tombs quest has progressed, recording the spawn GUID and coordinates in the quest-specific data.
 // 1.14d mac: 00226a56
-static void __stdcall ReplaceJerhyn(D2RoomStrc * pRoom, D2QuestDataStrc * pQuestData, POINT * pPoint) {
+static void __stdcall ReplaceJerhyn(D2QuestDataStrc * pQuestData, D2RoomStrc * pRoom, POINT * pPoint) {
     D2UnitStrc* pSevenTombsData;
     BOOL nHasAi;
     D2RoomStrc* pNearbyRoom;
@@ -2843,7 +2843,7 @@ void __fastcall Q12_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       if (pJerhynObject) {
         POINT ptPos;
         D2Common::Units::GetCoords(pJerhynObject, &ptPos);
-        ReplaceJerhyn(D2Common::Units::UNITS_GetRoom(pJerhynObject), pQuestData, &ptPos);
+        ReplaceJerhyn(pQuestData, D2Common::Units::UNITS_GetRoom(pJerhynObject), &ptPos);
       }
     }
 
@@ -2960,7 +2960,7 @@ void __fastcall QUEST_PlaceGuardInFrontOfJerhyn(D2QuestDataStrc * pQuestData, D2
       }
     }
 
-    ReplaceJerhyn(pObjectInitArg->pRoom, pQuestData, &pPoint);
+    ReplaceJerhyn(pQuestData, pObjectInitArg->pRoom, &pPoint);
 }
 
 // 1.14d mac: 00226e57

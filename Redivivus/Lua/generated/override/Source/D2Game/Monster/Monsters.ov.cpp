@@ -4,330 +4,330 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8803 = &GetMonLvlTxt; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8804 = &Unreferenced_005a0030; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8805 = &Unreferenced_005a0040; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8806 = &Unreferenced_005a0060; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8807 = &MONSTER_CheckMonTypeHasFlag; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8808 = &GetUmodConstant; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8809 = &GetMonUModList; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8810 = &GetNameSeed; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8811 = &CheckMonsterType; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8812 = &MONSTER_SetMonsterDataFlags; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8813 = &GetBossNo; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8814 = &MONSTER_SetMonsterDataField0x26; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8815 = &MONSTER_GetDurielUnk; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8816 = &MONSTER_SetDurielUnk; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8817 = &CountActiveUMods; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8818 = &MONSTER_GetChampionUMod; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8819 = &MONSTER_AddEnchantmentToList; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8820 = &SetUniqueMonsterType; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8821 = &CheckMonUModList; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8822 = &MONSTER_GetBossNo; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8823 = &MONSTER_CanApplyUniqueModifier; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8824 = &MONSTER_SelectChampionMod; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8825 = &MONUMOD_RollRandomModifier; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8826 = &MONSTER_RollAndAssignUMods; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8827 = &MONSTER_TransferEnchantments; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8828 = &SERVER_SpawnMonsterInternal; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8829 = &MONSTER_GetMinion1MonstatId; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8830 = &MONSTER_SpawnMinionsForBoss; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8831 = &MONUMOD_RollNameSeed; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8832 = &UMOD_IncreaseMonsterHp; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8833 = &MONUMOD_ApplyHpBonus; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8834 = &MONUMOD_ApplyChampionLevelBonus; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8835 = &MONUMOD_ApplyChampionStats; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8836 = &MONUMOD_ApplyGhostly; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8837 = &MONUMOD_ApplyFanatic; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8838 = &MONUMOD_ApplyPossessed; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8839 = &MONUMOD_ApplyBerserk; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8840 = &MONUMOD_SetEventTimer; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8841 = &MagicResist; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8842 = &TeleHeal; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8843 = &AuraEnchanted; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8844 = &ExtraStrong; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8845 = &ExtraFast; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8846 = &FireEnchanted; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8847 = &LightningEnchanted; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8848 = &ColdEnchanted; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8849 = &PoisonEnchanted; }
-namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8850 = &ManaBurn; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8851 = &UMOD_DispatchInitFunction; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8852 = &UMOD_ApplyEnchantmentsToMonster; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8853 = &MONSTER_SetElementalDamageFromLevel; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8854 = &MONSTER_ApplyAmplifyDamageCurse; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8855 = &MONSTER_CastAmplifyDamageOnHit; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8856 = &MONSTER_OnDeathScheduleDelayed; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8857 = &MONSTER_CorpseExplode; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8858 = &MONSTER_CorpseExplodeFixed; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8859 = &MONSTER_ShadowDeathNova; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8860 = &MONSTER_CastLightningUniqueBolts; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8861 = &MONSTER_CastLightningUniqueBoltsIfNotGetHit; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8862 = &MONSTER_DeathMissileRing; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8863 = &MONSTER_DeathPoisonCloud; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8864 = &MONSTER_KillWithMinions; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8865 = &MONSTER_OnDeathKillOwnerAndMinions; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8866 = &UMOD_AddBaseDamageBonus; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8867 = &MONSTER_ScaleMissileDamageByOwner; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8868 = &MONSTER_BugLightningDeathBolts; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8869 = &UMOD_SetRandomElementalDamage; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8870 = &UMOD_SetRandomElementalForMissile; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8871 = &MONSTER_StealPotionFromBelt; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8872 = &MONSTER_DispatchSpecialDeath; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8873 = &MONSTER_QueenPoisonCloudDeath; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8874 = &MONSTER_MissileSplitOnHit; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8875 = &MONSTER_LightningEnchantedModeChange; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8876 = &MONSTER_ScheduleDeathEvent; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8877 = &MONSTER_OnDeathTryScheduleRevive; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8878 = &MONSTER_SelfResurrect; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8879 = &MONSTER_ShatterOnDeath; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8880 = &MONSTER_HandleMinionDeath; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8881 = &UMOD_SetLevelAndAttackRating; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8882 = &MONSTER_AoEPhysicalDamage; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8883 = &MONSTER_HandleModeTransition; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8884 = &MONSTER_SuicideExplosion; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8885 = &MONSTER_SpawnWormOnDeath; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8886 = &MONUMOD_TickAlwaysRunAi; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8887 = &MONSTER_DispatchUniqueModifiers; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8888 = &MONSTER_DispatchUModModeStart; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8889 = &MONSTER_DispatchUModModeChange; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8890 = &MONSTER_DispatchUModEvent; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8891 = &MONSTER_DispatchUModOnAttack; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8892 = &MONSTER_DispatchUModDamaged; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8893 = &MONSTER_DispatchUModMissile; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8894 = &SpawnUniquePack; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8895 = &SERVER_SpawnMonster; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8896 = &MONSTER_SpawnWithUniqueModifiers; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8897 = &InitUmods; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8898 = &MONSTER_AddUniqueModifier; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8899 = &MONSTER_PromoteToUnique; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8900 = &SPAWN_UniqueMonster; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8901 = &MONSTER_IsMonsterUnit; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8902 = &SERVER_AwardKillExperience; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8903 = &MONSTER_CalculateCorpseBombDamage; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8904 = &MONSTER_RecalculateCombatStats; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8905 = &MONSTER_CalculateHitCheck; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8906 = &MONSTER_AttackTarget; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8907 = &MONSTER_SetSandLeaperHitResultFlag; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8908 = &ApplyDamageCritical; }
-namespace D2Game::Monsters { constexpr auto d2lua_ov_8909 = &MONSTER_GetHpPercent128; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8798 = &GetMonLvlTxt; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8799 = &Unreferenced_005a0030; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8800 = &Unreferenced_005a0040; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8801 = &Unreferenced_005a0060; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8802 = &MONSTER_CheckMonTypeHasFlag; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8803 = &GetUmodConstant; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8804 = &GetMonUModList; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8805 = &GetNameSeed; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8806 = &CheckMonsterType; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8807 = &MONSTER_SetMonsterDataFlags; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8808 = &GetBossNo; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8809 = &MONSTER_SetMonsterDataField0x26; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8810 = &MONSTER_GetDurielUnk; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8811 = &MONSTER_SetDurielUnk; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8812 = &CountActiveUMods; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8813 = &MONSTER_GetChampionUMod; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8814 = &MONSTER_AddEnchantmentToList; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8815 = &SetUniqueMonsterType; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8816 = &CheckMonUModList; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8817 = &MONSTER_GetBossNo; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8818 = &MONSTER_CanApplyUniqueModifier; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8819 = &MONSTER_SelectChampionMod; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8820 = &MONUMOD_RollRandomModifier; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8821 = &MONSTER_RollAndAssignUMods; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8822 = &MONSTER_TransferEnchantments; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8823 = &SERVER_SpawnMonsterInternal; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8824 = &MONSTER_GetMinion1MonstatId; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8825 = &MONSTER_SpawnMinionsForBoss; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8826 = &MONUMOD_RollNameSeed; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8827 = &UMOD_IncreaseMonsterHp; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8828 = &MONUMOD_ApplyHpBonus; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8829 = &MONUMOD_ApplyChampionLevelBonus; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8830 = &MONUMOD_ApplyChampionStats; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8831 = &MONUMOD_ApplyGhostly; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8832 = &MONUMOD_ApplyFanatic; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8833 = &MONUMOD_ApplyPossessed; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8834 = &MONUMOD_ApplyBerserk; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8835 = &MONUMOD_SetEventTimer; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8836 = &MagicResist; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8837 = &TeleHeal; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8838 = &AuraEnchanted; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8839 = &ExtraStrong; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8840 = &ExtraFast; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8841 = &FireEnchanted; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8842 = &LightningEnchanted; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8843 = &ColdEnchanted; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8844 = &PoisonEnchanted; }
+namespace D2Game::Monsters::Umod { constexpr auto d2lua_ov_8845 = &ManaBurn; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8846 = &UMOD_DispatchInitFunction; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8847 = &UMOD_ApplyEnchantmentsToMonster; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8848 = &MONSTER_SetElementalDamageFromLevel; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8849 = &MONSTER_ApplyAmplifyDamageCurse; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8850 = &MONSTER_CastAmplifyDamageOnHit; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8851 = &MONSTER_OnDeathScheduleDelayed; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8852 = &MONSTER_CorpseExplode; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8853 = &MONSTER_CorpseExplodeFixed; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8854 = &MONSTER_ShadowDeathNova; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8855 = &MONSTER_CastLightningUniqueBolts; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8856 = &MONSTER_CastLightningUniqueBoltsIfNotGetHit; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8857 = &MONSTER_DeathMissileRing; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8858 = &MONSTER_DeathPoisonCloud; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8859 = &MONSTER_KillWithMinions; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8860 = &MONSTER_OnDeathKillOwnerAndMinions; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8861 = &UMOD_AddBaseDamageBonus; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8862 = &MONSTER_ScaleMissileDamageByOwner; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8863 = &MONSTER_BugLightningDeathBolts; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8864 = &UMOD_SetRandomElementalDamage; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8865 = &UMOD_SetRandomElementalForMissile; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8866 = &MONSTER_StealPotionFromBelt; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8867 = &MONSTER_DispatchSpecialDeath; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8868 = &MONSTER_QueenPoisonCloudDeath; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8869 = &MONSTER_MissileSplitOnHit; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8870 = &MONSTER_LightningEnchantedModeChange; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8871 = &MONSTER_ScheduleDeathEvent; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8872 = &MONSTER_OnDeathTryScheduleRevive; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8873 = &MONSTER_SelfResurrect; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8874 = &MONSTER_ShatterOnDeath; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8875 = &MONSTER_HandleMinionDeath; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8876 = &UMOD_SetLevelAndAttackRating; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8877 = &MONSTER_AoEPhysicalDamage; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8878 = &MONSTER_HandleModeTransition; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8879 = &MONSTER_SuicideExplosion; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8880 = &MONSTER_SpawnWormOnDeath; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8881 = &MONUMOD_TickAlwaysRunAi; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8882 = &MONSTER_DispatchUniqueModifiers; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8883 = &MONSTER_DispatchUModModeStart; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8884 = &MONSTER_DispatchUModModeChange; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8885 = &MONSTER_DispatchUModEvent; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8886 = &MONSTER_DispatchUModOnAttack; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8887 = &MONSTER_DispatchUModDamaged; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8888 = &MONSTER_DispatchUModMissile; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8889 = &SpawnUniquePack; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8890 = &SERVER_SpawnMonster; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8891 = &MONSTER_SpawnWithUniqueModifiers; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8892 = &InitUmods; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8893 = &MONSTER_AddUniqueModifier; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8894 = &MONSTER_PromoteToUnique; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8895 = &SPAWN_UniqueMonster; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8896 = &MONSTER_IsMonsterUnit; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8897 = &SERVER_AwardKillExperience; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8898 = &MONSTER_CalculateCorpseBombDamage; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8899 = &MONSTER_RecalculateCombatStats; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8900 = &MONSTER_CalculateHitCheck; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8901 = &MONSTER_AttackTarget; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8902 = &MONSTER_SetSandLeaperHitResultFlag; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8903 = &ApplyDamageCritical; }
+namespace D2Game::Monsters { constexpr auto d2lua_ov_8904 = &MONSTER_GetHpPercent128; }
 
-D2LUA_OV_CHECK("D2Game.Monsters.GetMonLvlTxt", ::D2Game::Monsters::d2lua_ov_8803, "pn");
-D2LUA_OV_CHECK("D2Game.Monsters.Unreferenced_005a0030", ::D2Game::Monsters::d2lua_ov_8804, "n");
-D2LUA_OV_CHECK("D2Game.Monsters.Unreferenced_005a0040", ::D2Game::Monsters::d2lua_ov_8805, "pn");
-D2LUA_OV_CHECK("D2Game.Monsters.Unreferenced_005a0060", ::D2Game::Monsters::d2lua_ov_8806, "n");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CheckMonTypeHasFlag", ::D2Game::Monsters::d2lua_ov_8807, "nwn");
-D2LUA_OV_CHECK("D2Game.Monsters.GetUmodConstant", ::D2Game::Monsters::d2lua_ov_8808, "nn");
-D2LUA_OV_CHECK("D2Game.Monsters.GetMonUModList", ::D2Game::Monsters::d2lua_ov_8809, "pw");
-D2LUA_OV_CHECK("D2Game.Monsters.GetNameSeed", ::D2Game::Monsters::d2lua_ov_8810, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.CheckMonsterType", ::D2Game::Monsters::d2lua_ov_8811, "nwn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetMonsterDataFlags", ::D2Game::Monsters::d2lua_ov_8812, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.GetBossNo", ::D2Game::Monsters::d2lua_ov_8813, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetMonsterDataField0x26", ::D2Game::Monsters::d2lua_ov_8814, "vwn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetDurielUnk", ::D2Game::Monsters::d2lua_ov_8815, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetDurielUnk", ::D2Game::Monsters::d2lua_ov_8816, "vwn");
-D2LUA_OV_CHECK("D2Game.Monsters.CountActiveUMods", ::D2Game::Monsters::d2lua_ov_8817, "np");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetChampionUMod", ::D2Game::Monsters::d2lua_ov_8818, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AddEnchantmentToList", ::D2Game::Monsters::d2lua_ov_8819, "vnw");
-D2LUA_OV_CHECK("D2Game.Monsters.SetUniqueMonsterType", ::D2Game::Monsters::d2lua_ov_8820, "vpw");
-D2LUA_OV_CHECK("D2Game.Monsters.CheckMonUModList", ::D2Game::Monsters::d2lua_ov_8821, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov_8822, "npw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_8823, "npnw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_8824, "nwp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8825, "nwpp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_8826, "vwpn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_8827, "vwnw");
-D2LUA_OV_CHECK("D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_8828, "wnpppnnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetMinion1MonstatId", ::D2Game::Monsters::d2lua_ov_8829, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SpawnMinionsForBoss", ::D2Game::Monsters::d2lua_ov_8830, "vpnnwp");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_RollNameSeed", ::D2Game::Monsters::Umod::d2lua_ov_8831, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.UMOD_IncreaseMonsterHp", ::D2Game::Monsters::Umod::d2lua_ov_8832, "vwn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyHpBonus", ::D2Game::Monsters::Umod::d2lua_ov_8833, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyChampionLevelBonus", ::D2Game::Monsters::Umod::d2lua_ov_8834, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyChampionStats", ::D2Game::Monsters::Umod::d2lua_ov_8835, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyGhostly", ::D2Game::Monsters::Umod::d2lua_ov_8836, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyFanatic", ::D2Game::Monsters::Umod::d2lua_ov_8837, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyPossessed", ::D2Game::Monsters::Umod::d2lua_ov_8838, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyBerserk", ::D2Game::Monsters::Umod::d2lua_ov_8839, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_SetEventTimer", ::D2Game::Monsters::Umod::d2lua_ov_8840, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_8841, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.TeleHeal", ::D2Game::Monsters::Umod::d2lua_ov_8842, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.AuraEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8843, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.ExtraStrong", ::D2Game::Monsters::Umod::d2lua_ov_8844, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.ExtraFast", ::D2Game::Monsters::Umod::d2lua_ov_8845, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.FireEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8846, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.LightningEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8847, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.ColdEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8848, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.PoisonEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8849, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.ManaBurn", ::D2Game::Monsters::Umod::d2lua_ov_8850, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.UMOD_DispatchInitFunction", ::D2Game::Monsters::d2lua_ov_8851, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.UMOD_ApplyEnchantmentsToMonster", ::D2Game::Monsters::d2lua_ov_8852, "vppwnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetElementalDamageFromLevel", ::D2Game::Monsters::d2lua_ov_8853, "vwnnnp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ApplyAmplifyDamageCurse", ::D2Game::Monsters::d2lua_ov_8854, "vpwwn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CastAmplifyDamageOnHit", ::D2Game::Monsters::d2lua_ov_8855, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_OnDeathScheduleDelayed", ::D2Game::Monsters::d2lua_ov_8856, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CorpseExplode", ::D2Game::Monsters::d2lua_ov_8857, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CorpseExplodeFixed", ::D2Game::Monsters::d2lua_ov_8858, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ShadowDeathNova", ::D2Game::Monsters::d2lua_ov_8859, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CastLightningUniqueBolts", ::D2Game::Monsters::d2lua_ov_8860, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CastLightningUniqueBoltsIfNotGetHit", ::D2Game::Monsters::d2lua_ov_8861, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DeathMissileRing", ::D2Game::Monsters::d2lua_ov_8862, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DeathPoisonCloud", ::D2Game::Monsters::d2lua_ov_8863, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_KillWithMinions", ::D2Game::Monsters::d2lua_ov_8864, "vwpp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_OnDeathKillOwnerAndMinions", ::D2Game::Monsters::d2lua_ov_8865, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.UMOD_AddBaseDamageBonus", ::D2Game::Monsters::d2lua_ov_8866, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ScaleMissileDamageByOwner", ::D2Game::Monsters::d2lua_ov_8867, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_BugLightningDeathBolts", ::D2Game::Monsters::d2lua_ov_8868, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.UMOD_SetRandomElementalDamage", ::D2Game::Monsters::d2lua_ov_8869, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.UMOD_SetRandomElementalForMissile", ::D2Game::Monsters::d2lua_ov_8870, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_StealPotionFromBelt", ::D2Game::Monsters::d2lua_ov_8871, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchSpecialDeath", ::D2Game::Monsters::d2lua_ov_8872, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_QueenPoisonCloudDeath", ::D2Game::Monsters::d2lua_ov_8873, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_MissileSplitOnHit", ::D2Game::Monsters::d2lua_ov_8874, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_LightningEnchantedModeChange", ::D2Game::Monsters::d2lua_ov_8875, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ScheduleDeathEvent", ::D2Game::Monsters::d2lua_ov_8876, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_OnDeathTryScheduleRevive", ::D2Game::Monsters::d2lua_ov_8877, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SelfResurrect", ::D2Game::Monsters::d2lua_ov_8878, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ShatterOnDeath", ::D2Game::Monsters::d2lua_ov_8879, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_HandleMinionDeath", ::D2Game::Monsters::d2lua_ov_8880, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.UMOD_SetLevelAndAttackRating", ::D2Game::Monsters::d2lua_ov_8881, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AoEPhysicalDamage", ::D2Game::Monsters::d2lua_ov_8882, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_HandleModeTransition", ::D2Game::Monsters::d2lua_ov_8883, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SuicideExplosion", ::D2Game::Monsters::d2lua_ov_8884, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SpawnWormOnDeath", ::D2Game::Monsters::d2lua_ov_8885, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_TickAlwaysRunAi", ::D2Game::Monsters::d2lua_ov_8886, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8887, "vpwnw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModModeStart", ::D2Game::Monsters::d2lua_ov_8888, "vpw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModModeChange", ::D2Game::Monsters::d2lua_ov_8889, "vpw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModEvent", ::D2Game::Monsters::d2lua_ov_8890, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModOnAttack", ::D2Game::Monsters::d2lua_ov_8891, "vpw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModDamaged", ::D2Game::Monsters::d2lua_ov_8892, "vpw");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModMissile", ::D2Game::Monsters::d2lua_ov_8893, "vpww");
-D2LUA_OV_CHECK("D2Game.Monsters.SpawnUniquePack", ::D2Game::Monsters::d2lua_ov_8894, "wpppnnnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.SERVER_SpawnMonster", ::D2Game::Monsters::d2lua_ov_8895, "wppnnnnnnnnp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SpawnWithUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8896, "wppnnnnp");
-D2LUA_OV_CHECK("D2Game.Monsters.InitUmods", ::D2Game::Monsters::d2lua_ov_8897, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AddUniqueModifier", ::D2Game::Monsters::d2lua_ov_8898, "vpwn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_PromoteToUnique", ::D2Game::Monsters::d2lua_ov_8899, "vpw");
-D2LUA_OV_CHECK("D2Game.Monsters.SPAWN_UniqueMonster", ::D2Game::Monsters::d2lua_ov_8900, "wppnnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_IsMonsterUnit", ::D2Game::Monsters::d2lua_ov_8901, "nw");
-D2LUA_OV_CHECK("D2Game.Monsters.SERVER_AwardKillExperience", ::D2Game::Monsters::d2lua_ov_8902, "vwwp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CalculateCorpseBombDamage", ::D2Game::Monsters::d2lua_ov_8903, "npn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RecalculateCombatStats", ::D2Game::Monsters::d2lua_ov_8904, "vwn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CalculateHitCheck", ::D2Game::Monsters::d2lua_ov_8905, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AttackTarget", ::D2Game::Monsters::d2lua_ov_8906, "vwp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetSandLeaperHitResultFlag", ::D2Game::Monsters::d2lua_ov_8907, "vpwwp");
-D2LUA_OV_CHECK("D2Game.Monsters.ApplyDamageCritical", ::D2Game::Monsters::d2lua_ov_8908, "vwwp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetHpPercent128", ::D2Game::Monsters::d2lua_ov_8909, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.GetMonLvlTxt", ::D2Game::Monsters::d2lua_ov_8798, "pn");
+D2LUA_OV_CHECK("D2Game.Monsters.Unreferenced_005a0030", ::D2Game::Monsters::d2lua_ov_8799, "n");
+D2LUA_OV_CHECK("D2Game.Monsters.Unreferenced_005a0040", ::D2Game::Monsters::d2lua_ov_8800, "pn");
+D2LUA_OV_CHECK("D2Game.Monsters.Unreferenced_005a0060", ::D2Game::Monsters::d2lua_ov_8801, "n");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CheckMonTypeHasFlag", ::D2Game::Monsters::d2lua_ov_8802, "nwn");
+D2LUA_OV_CHECK("D2Game.Monsters.GetUmodConstant", ::D2Game::Monsters::d2lua_ov_8803, "nn");
+D2LUA_OV_CHECK("D2Game.Monsters.GetMonUModList", ::D2Game::Monsters::d2lua_ov_8804, "pw");
+D2LUA_OV_CHECK("D2Game.Monsters.GetNameSeed", ::D2Game::Monsters::d2lua_ov_8805, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.CheckMonsterType", ::D2Game::Monsters::d2lua_ov_8806, "nwn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetMonsterDataFlags", ::D2Game::Monsters::d2lua_ov_8807, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.GetBossNo", ::D2Game::Monsters::d2lua_ov_8808, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetMonsterDataField0x26", ::D2Game::Monsters::d2lua_ov_8809, "vwn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetDurielUnk", ::D2Game::Monsters::d2lua_ov_8810, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetDurielUnk", ::D2Game::Monsters::d2lua_ov_8811, "vwn");
+D2LUA_OV_CHECK("D2Game.Monsters.CountActiveUMods", ::D2Game::Monsters::d2lua_ov_8812, "np");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetChampionUMod", ::D2Game::Monsters::d2lua_ov_8813, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AddEnchantmentToList", ::D2Game::Monsters::d2lua_ov_8814, "vnw");
+D2LUA_OV_CHECK("D2Game.Monsters.SetUniqueMonsterType", ::D2Game::Monsters::d2lua_ov_8815, "vpw");
+D2LUA_OV_CHECK("D2Game.Monsters.CheckMonUModList", ::D2Game::Monsters::d2lua_ov_8816, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov_8817, "npw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_8818, "npnw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_8819, "nwp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8820, "nwpp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_8821, "vwpn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_8822, "vwnw");
+D2LUA_OV_CHECK("D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_8823, "wnpppnnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetMinion1MonstatId", ::D2Game::Monsters::d2lua_ov_8824, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SpawnMinionsForBoss", ::D2Game::Monsters::d2lua_ov_8825, "vpnnwp");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_RollNameSeed", ::D2Game::Monsters::Umod::d2lua_ov_8826, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.UMOD_IncreaseMonsterHp", ::D2Game::Monsters::Umod::d2lua_ov_8827, "vwn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyHpBonus", ::D2Game::Monsters::Umod::d2lua_ov_8828, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyChampionLevelBonus", ::D2Game::Monsters::Umod::d2lua_ov_8829, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyChampionStats", ::D2Game::Monsters::Umod::d2lua_ov_8830, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyGhostly", ::D2Game::Monsters::Umod::d2lua_ov_8831, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyFanatic", ::D2Game::Monsters::Umod::d2lua_ov_8832, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyPossessed", ::D2Game::Monsters::Umod::d2lua_ov_8833, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyBerserk", ::D2Game::Monsters::Umod::d2lua_ov_8834, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_SetEventTimer", ::D2Game::Monsters::Umod::d2lua_ov_8835, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_8836, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.TeleHeal", ::D2Game::Monsters::Umod::d2lua_ov_8837, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.AuraEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8838, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.ExtraStrong", ::D2Game::Monsters::Umod::d2lua_ov_8839, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.ExtraFast", ::D2Game::Monsters::Umod::d2lua_ov_8840, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.FireEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8841, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.LightningEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8842, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.ColdEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8843, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.PoisonEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8844, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.ManaBurn", ::D2Game::Monsters::Umod::d2lua_ov_8845, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.UMOD_DispatchInitFunction", ::D2Game::Monsters::d2lua_ov_8846, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.UMOD_ApplyEnchantmentsToMonster", ::D2Game::Monsters::d2lua_ov_8847, "vppwnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetElementalDamageFromLevel", ::D2Game::Monsters::d2lua_ov_8848, "vwnnnp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ApplyAmplifyDamageCurse", ::D2Game::Monsters::d2lua_ov_8849, "vpwwn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CastAmplifyDamageOnHit", ::D2Game::Monsters::d2lua_ov_8850, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_OnDeathScheduleDelayed", ::D2Game::Monsters::d2lua_ov_8851, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CorpseExplode", ::D2Game::Monsters::d2lua_ov_8852, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CorpseExplodeFixed", ::D2Game::Monsters::d2lua_ov_8853, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ShadowDeathNova", ::D2Game::Monsters::d2lua_ov_8854, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CastLightningUniqueBolts", ::D2Game::Monsters::d2lua_ov_8855, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CastLightningUniqueBoltsIfNotGetHit", ::D2Game::Monsters::d2lua_ov_8856, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DeathMissileRing", ::D2Game::Monsters::d2lua_ov_8857, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DeathPoisonCloud", ::D2Game::Monsters::d2lua_ov_8858, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_KillWithMinions", ::D2Game::Monsters::d2lua_ov_8859, "vwpp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_OnDeathKillOwnerAndMinions", ::D2Game::Monsters::d2lua_ov_8860, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.UMOD_AddBaseDamageBonus", ::D2Game::Monsters::d2lua_ov_8861, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ScaleMissileDamageByOwner", ::D2Game::Monsters::d2lua_ov_8862, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_BugLightningDeathBolts", ::D2Game::Monsters::d2lua_ov_8863, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.UMOD_SetRandomElementalDamage", ::D2Game::Monsters::d2lua_ov_8864, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.UMOD_SetRandomElementalForMissile", ::D2Game::Monsters::d2lua_ov_8865, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_StealPotionFromBelt", ::D2Game::Monsters::d2lua_ov_8866, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchSpecialDeath", ::D2Game::Monsters::d2lua_ov_8867, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_QueenPoisonCloudDeath", ::D2Game::Monsters::d2lua_ov_8868, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_MissileSplitOnHit", ::D2Game::Monsters::d2lua_ov_8869, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_LightningEnchantedModeChange", ::D2Game::Monsters::d2lua_ov_8870, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ScheduleDeathEvent", ::D2Game::Monsters::d2lua_ov_8871, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_OnDeathTryScheduleRevive", ::D2Game::Monsters::d2lua_ov_8872, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SelfResurrect", ::D2Game::Monsters::d2lua_ov_8873, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_ShatterOnDeath", ::D2Game::Monsters::d2lua_ov_8874, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_HandleMinionDeath", ::D2Game::Monsters::d2lua_ov_8875, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.UMOD_SetLevelAndAttackRating", ::D2Game::Monsters::d2lua_ov_8876, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AoEPhysicalDamage", ::D2Game::Monsters::d2lua_ov_8877, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_HandleModeTransition", ::D2Game::Monsters::d2lua_ov_8878, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SuicideExplosion", ::D2Game::Monsters::d2lua_ov_8879, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SpawnWormOnDeath", ::D2Game::Monsters::d2lua_ov_8880, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_TickAlwaysRunAi", ::D2Game::Monsters::d2lua_ov_8881, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8882, "vpwnw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModModeStart", ::D2Game::Monsters::d2lua_ov_8883, "vpw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModModeChange", ::D2Game::Monsters::d2lua_ov_8884, "vpw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModEvent", ::D2Game::Monsters::d2lua_ov_8885, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModOnAttack", ::D2Game::Monsters::d2lua_ov_8886, "vpw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModDamaged", ::D2Game::Monsters::d2lua_ov_8887, "vpw");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_DispatchUModMissile", ::D2Game::Monsters::d2lua_ov_8888, "vpww");
+D2LUA_OV_CHECK("D2Game.Monsters.SpawnUniquePack", ::D2Game::Monsters::d2lua_ov_8889, "wpppnnnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.SERVER_SpawnMonster", ::D2Game::Monsters::d2lua_ov_8890, "wppnnnnnnnnp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SpawnWithUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8891, "wppnnnnp");
+D2LUA_OV_CHECK("D2Game.Monsters.InitUmods", ::D2Game::Monsters::d2lua_ov_8892, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AddUniqueModifier", ::D2Game::Monsters::d2lua_ov_8893, "vpwn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_PromoteToUnique", ::D2Game::Monsters::d2lua_ov_8894, "vpw");
+D2LUA_OV_CHECK("D2Game.Monsters.SPAWN_UniqueMonster", ::D2Game::Monsters::d2lua_ov_8895, "wppnnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_IsMonsterUnit", ::D2Game::Monsters::d2lua_ov_8896, "nw");
+D2LUA_OV_CHECK("D2Game.Monsters.SERVER_AwardKillExperience", ::D2Game::Monsters::d2lua_ov_8897, "vwwp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CalculateCorpseBombDamage", ::D2Game::Monsters::d2lua_ov_8898, "npn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RecalculateCombatStats", ::D2Game::Monsters::d2lua_ov_8899, "vwn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CalculateHitCheck", ::D2Game::Monsters::d2lua_ov_8900, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_AttackTarget", ::D2Game::Monsters::d2lua_ov_8901, "vwp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SetSandLeaperHitResultFlag", ::D2Game::Monsters::d2lua_ov_8902, "vpwwp");
+D2LUA_OV_CHECK("D2Game.Monsters.ApplyDamageCritical", ::D2Game::Monsters::d2lua_ov_8903, "vwwp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetHpPercent128", ::D2Game::Monsters::d2lua_ov_8904, "nw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8803, "D2Game.Monsters.GetMonLvlTxt", ::D2Game::Monsters::d2lua_ov_8803, 2, "pn", "D2MonLvlTxt"),
-    D2LUA_OV(8804, "D2Game.Monsters.Unreferenced_005a0030", ::D2Game::Monsters::d2lua_ov_8804, 2, "n", ""),
-    D2LUA_OV(8805, "D2Game.Monsters.Unreferenced_005a0040", ::D2Game::Monsters::d2lua_ov_8805, 2, "pn", "D2MonUModTxt"),
-    D2LUA_OV(8806, "D2Game.Monsters.Unreferenced_005a0060", ::D2Game::Monsters::d2lua_ov_8806, 2, "n", ""),
-    D2LUA_OV(8807, "D2Game.Monsters.MONSTER_CheckMonTypeHasFlag", ::D2Game::Monsters::d2lua_ov_8807, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(8808, "D2Game.Monsters.GetUmodConstant", ::D2Game::Monsters::d2lua_ov_8808, 2, "nn", ""),
-    D2LUA_OV(8809, "D2Game.Monsters.GetMonUModList", ::D2Game::Monsters::d2lua_ov_8809, 2, "pw", "uint8_t|D2UnitStrc"),
-    D2LUA_OV(8810, "D2Game.Monsters.GetNameSeed", ::D2Game::Monsters::d2lua_ov_8810, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8811, "D2Game.Monsters.CheckMonsterType", ::D2Game::Monsters::d2lua_ov_8811, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(8812, "D2Game.Monsters.MONSTER_SetMonsterDataFlags", ::D2Game::Monsters::d2lua_ov_8812, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8813, "D2Game.Monsters.GetBossNo", ::D2Game::Monsters::d2lua_ov_8813, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8814, "D2Game.Monsters.MONSTER_SetMonsterDataField0x26", ::D2Game::Monsters::d2lua_ov_8814, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8815, "D2Game.Monsters.MONSTER_GetDurielUnk", ::D2Game::Monsters::d2lua_ov_8815, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8816, "D2Game.Monsters.MONSTER_SetDurielUnk", ::D2Game::Monsters::d2lua_ov_8816, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8817, "D2Game.Monsters.CountActiveUMods", ::D2Game::Monsters::d2lua_ov_8817, 2, "np", "uint8_t"),
-    D2LUA_OV(8818, "D2Game.Monsters.MONSTER_GetChampionUMod", ::D2Game::Monsters::d2lua_ov_8818, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8819, "D2Game.Monsters.MONSTER_AddEnchantmentToList", ::D2Game::Monsters::d2lua_ov_8819, 2, "vnw", "D2UnitStrc"),
-    D2LUA_OV(8820, "D2Game.Monsters.SetUniqueMonsterType", ::D2Game::Monsters::d2lua_ov_8820, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8821, "D2Game.Monsters.CheckMonUModList", ::D2Game::Monsters::d2lua_ov_8821, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8822, "D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov_8822, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8823, "D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_8823, 2, "npnw", "D2MonUModTxt|D2UnitStrc"),
-    D2LUA_OV(8824, "D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_8824, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8825, "D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8825, 2, "nwpp", "D2UnitStrc|uint8_t|SGAMEDATA"),
-    D2LUA_OV(8826, "D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_8826, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8827, "D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_8827, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8828, "D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_8828, 2, "wnpppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
-    D2LUA_OV(8829, "D2Game.Monsters.MONSTER_GetMinion1MonstatId", ::D2Game::Monsters::d2lua_ov_8829, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8830, "D2Game.Monsters.MONSTER_SpawnMinionsForBoss", ::D2Game::Monsters::d2lua_ov_8830, 2, "vpnnwp", "D2RoomCoordListStrc|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8831, "D2Game.Monsters.Umod.MONUMOD_RollNameSeed", ::D2Game::Monsters::Umod::d2lua_ov_8831, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8832, "D2Game.Monsters.Umod.UMOD_IncreaseMonsterHp", ::D2Game::Monsters::Umod::d2lua_ov_8832, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8833, "D2Game.Monsters.Umod.MONUMOD_ApplyHpBonus", ::D2Game::Monsters::Umod::d2lua_ov_8833, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8834, "D2Game.Monsters.Umod.MONUMOD_ApplyChampionLevelBonus", ::D2Game::Monsters::Umod::d2lua_ov_8834, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8835, "D2Game.Monsters.Umod.MONUMOD_ApplyChampionStats", ::D2Game::Monsters::Umod::d2lua_ov_8835, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8836, "D2Game.Monsters.Umod.MONUMOD_ApplyGhostly", ::D2Game::Monsters::Umod::d2lua_ov_8836, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8837, "D2Game.Monsters.Umod.MONUMOD_ApplyFanatic", ::D2Game::Monsters::Umod::d2lua_ov_8837, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8838, "D2Game.Monsters.Umod.MONUMOD_ApplyPossessed", ::D2Game::Monsters::Umod::d2lua_ov_8838, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8839, "D2Game.Monsters.Umod.MONUMOD_ApplyBerserk", ::D2Game::Monsters::Umod::d2lua_ov_8839, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8840, "D2Game.Monsters.Umod.MONUMOD_SetEventTimer", ::D2Game::Monsters::Umod::d2lua_ov_8840, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8841, "D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_8841, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8842, "D2Game.Monsters.Umod.TeleHeal", ::D2Game::Monsters::Umod::d2lua_ov_8842, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8843, "D2Game.Monsters.Umod.AuraEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8843, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8844, "D2Game.Monsters.Umod.ExtraStrong", ::D2Game::Monsters::Umod::d2lua_ov_8844, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8845, "D2Game.Monsters.Umod.ExtraFast", ::D2Game::Monsters::Umod::d2lua_ov_8845, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8846, "D2Game.Monsters.Umod.FireEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8846, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8847, "D2Game.Monsters.Umod.LightningEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8847, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8848, "D2Game.Monsters.Umod.ColdEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8848, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8849, "D2Game.Monsters.Umod.PoisonEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8849, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8850, "D2Game.Monsters.Umod.ManaBurn", ::D2Game::Monsters::Umod::d2lua_ov_8850, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8851, "D2Game.Monsters.UMOD_DispatchInitFunction", ::D2Game::Monsters::d2lua_ov_8851, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(8852, "D2Game.Monsters.UMOD_ApplyEnchantmentsToMonster", ::D2Game::Monsters::d2lua_ov_8852, 2, "vppwnnn", "SGAMEDATA|D2RoomCoordListStrc|D2UnitStrc"),
-    D2LUA_OV(8853, "D2Game.Monsters.MONSTER_SetElementalDamageFromLevel", ::D2Game::Monsters::d2lua_ov_8853, 2, "vwnnnp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8854, "D2Game.Monsters.MONSTER_ApplyAmplifyDamageCurse", ::D2Game::Monsters::d2lua_ov_8854, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8855, "D2Game.Monsters.MONSTER_CastAmplifyDamageOnHit", ::D2Game::Monsters::d2lua_ov_8855, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8856, "D2Game.Monsters.MONSTER_OnDeathScheduleDelayed", ::D2Game::Monsters::d2lua_ov_8856, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8857, "D2Game.Monsters.MONSTER_CorpseExplode", ::D2Game::Monsters::d2lua_ov_8857, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8858, "D2Game.Monsters.MONSTER_CorpseExplodeFixed", ::D2Game::Monsters::d2lua_ov_8858, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8859, "D2Game.Monsters.MONSTER_ShadowDeathNova", ::D2Game::Monsters::d2lua_ov_8859, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8860, "D2Game.Monsters.MONSTER_CastLightningUniqueBolts", ::D2Game::Monsters::d2lua_ov_8860, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8861, "D2Game.Monsters.MONSTER_CastLightningUniqueBoltsIfNotGetHit", ::D2Game::Monsters::d2lua_ov_8861, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8862, "D2Game.Monsters.MONSTER_DeathMissileRing", ::D2Game::Monsters::d2lua_ov_8862, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8863, "D2Game.Monsters.MONSTER_DeathPoisonCloud", ::D2Game::Monsters::d2lua_ov_8863, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8864, "D2Game.Monsters.MONSTER_KillWithMinions", ::D2Game::Monsters::d2lua_ov_8864, 2, "vwpp", "D2UnitStrc|SGAMEDATA|void"),
-    D2LUA_OV(8865, "D2Game.Monsters.MONSTER_OnDeathKillOwnerAndMinions", ::D2Game::Monsters::d2lua_ov_8865, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8866, "D2Game.Monsters.UMOD_AddBaseDamageBonus", ::D2Game::Monsters::d2lua_ov_8866, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8867, "D2Game.Monsters.MONSTER_ScaleMissileDamageByOwner", ::D2Game::Monsters::d2lua_ov_8867, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8868, "D2Game.Monsters.MONSTER_BugLightningDeathBolts", ::D2Game::Monsters::d2lua_ov_8868, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8869, "D2Game.Monsters.UMOD_SetRandomElementalDamage", ::D2Game::Monsters::d2lua_ov_8869, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8870, "D2Game.Monsters.UMOD_SetRandomElementalForMissile", ::D2Game::Monsters::d2lua_ov_8870, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8871, "D2Game.Monsters.MONSTER_StealPotionFromBelt", ::D2Game::Monsters::d2lua_ov_8871, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8872, "D2Game.Monsters.MONSTER_DispatchSpecialDeath", ::D2Game::Monsters::d2lua_ov_8872, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8873, "D2Game.Monsters.MONSTER_QueenPoisonCloudDeath", ::D2Game::Monsters::d2lua_ov_8873, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8874, "D2Game.Monsters.MONSTER_MissileSplitOnHit", ::D2Game::Monsters::d2lua_ov_8874, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8875, "D2Game.Monsters.MONSTER_LightningEnchantedModeChange", ::D2Game::Monsters::d2lua_ov_8875, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8876, "D2Game.Monsters.MONSTER_ScheduleDeathEvent", ::D2Game::Monsters::d2lua_ov_8876, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8877, "D2Game.Monsters.MONSTER_OnDeathTryScheduleRevive", ::D2Game::Monsters::d2lua_ov_8877, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8878, "D2Game.Monsters.MONSTER_SelfResurrect", ::D2Game::Monsters::d2lua_ov_8878, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8879, "D2Game.Monsters.MONSTER_ShatterOnDeath", ::D2Game::Monsters::d2lua_ov_8879, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8880, "D2Game.Monsters.MONSTER_HandleMinionDeath", ::D2Game::Monsters::d2lua_ov_8880, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8881, "D2Game.Monsters.UMOD_SetLevelAndAttackRating", ::D2Game::Monsters::d2lua_ov_8881, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8882, "D2Game.Monsters.MONSTER_AoEPhysicalDamage", ::D2Game::Monsters::d2lua_ov_8882, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8883, "D2Game.Monsters.MONSTER_HandleModeTransition", ::D2Game::Monsters::d2lua_ov_8883, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8884, "D2Game.Monsters.MONSTER_SuicideExplosion", ::D2Game::Monsters::d2lua_ov_8884, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8885, "D2Game.Monsters.MONSTER_SpawnWormOnDeath", ::D2Game::Monsters::d2lua_ov_8885, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8886, "D2Game.Monsters.MONUMOD_TickAlwaysRunAi", ::D2Game::Monsters::d2lua_ov_8886, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8887, "D2Game.Monsters.MONSTER_DispatchUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8887, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8888, "D2Game.Monsters.MONSTER_DispatchUModModeStart", ::D2Game::Monsters::d2lua_ov_8888, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8889, "D2Game.Monsters.MONSTER_DispatchUModModeChange", ::D2Game::Monsters::d2lua_ov_8889, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8890, "D2Game.Monsters.MONSTER_DispatchUModEvent", ::D2Game::Monsters::d2lua_ov_8890, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8891, "D2Game.Monsters.MONSTER_DispatchUModOnAttack", ::D2Game::Monsters::d2lua_ov_8891, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8892, "D2Game.Monsters.MONSTER_DispatchUModDamaged", ::D2Game::Monsters::d2lua_ov_8892, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8893, "D2Game.Monsters.MONSTER_DispatchUModMissile", ::D2Game::Monsters::d2lua_ov_8893, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8894, "D2Game.Monsters.SpawnUniquePack", ::D2Game::Monsters::d2lua_ov_8894, 2, "wpppnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
-    D2LUA_OV(8895, "D2Game.Monsters.SERVER_SpawnMonster", ::D2Game::Monsters::d2lua_ov_8895, 2, "wppnnnnnnnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|char"),
-    D2LUA_OV(8896, "D2Game.Monsters.MONSTER_SpawnWithUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8896, 2, "wppnnnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|uint8_t"),
-    D2LUA_OV(8897, "D2Game.Monsters.InitUmods", ::D2Game::Monsters::d2lua_ov_8897, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8898, "D2Game.Monsters.MONSTER_AddUniqueModifier", ::D2Game::Monsters::d2lua_ov_8898, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8899, "D2Game.Monsters.MONSTER_PromoteToUnique", ::D2Game::Monsters::d2lua_ov_8899, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8900, "D2Game.Monsters.SPAWN_UniqueMonster", ::D2Game::Monsters::d2lua_ov_8900, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8901, "D2Game.Monsters.MONSTER_IsMonsterUnit", ::D2Game::Monsters::d2lua_ov_8901, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8902, "D2Game.Monsters.SERVER_AwardKillExperience", ::D2Game::Monsters::d2lua_ov_8902, 2, "vwwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8903, "D2Game.Monsters.MONSTER_CalculateCorpseBombDamage", ::D2Game::Monsters::d2lua_ov_8903, 2, "npn", "SGAMEDATA"),
-    D2LUA_OV(8904, "D2Game.Monsters.MONSTER_RecalculateCombatStats", ::D2Game::Monsters::d2lua_ov_8904, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(8905, "D2Game.Monsters.MONSTER_CalculateHitCheck", ::D2Game::Monsters::d2lua_ov_8905, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8906, "D2Game.Monsters.MONSTER_AttackTarget", ::D2Game::Monsters::d2lua_ov_8906, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8907, "D2Game.Monsters.MONSTER_SetSandLeaperHitResultFlag", ::D2Game::Monsters::d2lua_ov_8907, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8908, "D2Game.Monsters.ApplyDamageCritical", ::D2Game::Monsters::d2lua_ov_8908, 2, "vwwp", "D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(8909, "D2Game.Monsters.MONSTER_GetHpPercent128", ::D2Game::Monsters::d2lua_ov_8909, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8798, "D2Game.Monsters.GetMonLvlTxt", ::D2Game::Monsters::d2lua_ov_8798, 2, "pn", "D2MonLvlTxt"),
+    D2LUA_OV(8799, "D2Game.Monsters.Unreferenced_005a0030", ::D2Game::Monsters::d2lua_ov_8799, 2, "n", ""),
+    D2LUA_OV(8800, "D2Game.Monsters.Unreferenced_005a0040", ::D2Game::Monsters::d2lua_ov_8800, 2, "pn", "D2MonUModTxt"),
+    D2LUA_OV(8801, "D2Game.Monsters.Unreferenced_005a0060", ::D2Game::Monsters::d2lua_ov_8801, 2, "n", ""),
+    D2LUA_OV(8802, "D2Game.Monsters.MONSTER_CheckMonTypeHasFlag", ::D2Game::Monsters::d2lua_ov_8802, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(8803, "D2Game.Monsters.GetUmodConstant", ::D2Game::Monsters::d2lua_ov_8803, 2, "nn", ""),
+    D2LUA_OV(8804, "D2Game.Monsters.GetMonUModList", ::D2Game::Monsters::d2lua_ov_8804, 2, "pw", "uint8_t|D2UnitStrc"),
+    D2LUA_OV(8805, "D2Game.Monsters.GetNameSeed", ::D2Game::Monsters::d2lua_ov_8805, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8806, "D2Game.Monsters.CheckMonsterType", ::D2Game::Monsters::d2lua_ov_8806, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(8807, "D2Game.Monsters.MONSTER_SetMonsterDataFlags", ::D2Game::Monsters::d2lua_ov_8807, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8808, "D2Game.Monsters.GetBossNo", ::D2Game::Monsters::d2lua_ov_8808, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8809, "D2Game.Monsters.MONSTER_SetMonsterDataField0x26", ::D2Game::Monsters::d2lua_ov_8809, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8810, "D2Game.Monsters.MONSTER_GetDurielUnk", ::D2Game::Monsters::d2lua_ov_8810, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8811, "D2Game.Monsters.MONSTER_SetDurielUnk", ::D2Game::Monsters::d2lua_ov_8811, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8812, "D2Game.Monsters.CountActiveUMods", ::D2Game::Monsters::d2lua_ov_8812, 2, "np", "uint8_t"),
+    D2LUA_OV(8813, "D2Game.Monsters.MONSTER_GetChampionUMod", ::D2Game::Monsters::d2lua_ov_8813, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8814, "D2Game.Monsters.MONSTER_AddEnchantmentToList", ::D2Game::Monsters::d2lua_ov_8814, 2, "vnw", "D2UnitStrc"),
+    D2LUA_OV(8815, "D2Game.Monsters.SetUniqueMonsterType", ::D2Game::Monsters::d2lua_ov_8815, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8816, "D2Game.Monsters.CheckMonUModList", ::D2Game::Monsters::d2lua_ov_8816, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8817, "D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov_8817, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8818, "D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_8818, 2, "npnw", "D2MonUModTxt|D2UnitStrc"),
+    D2LUA_OV(8819, "D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_8819, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8820, "D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8820, 2, "nwpp", "D2UnitStrc|uint8_t|SGAMEDATA"),
+    D2LUA_OV(8821, "D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_8821, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8822, "D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_8822, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8823, "D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_8823, 2, "wnpppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
+    D2LUA_OV(8824, "D2Game.Monsters.MONSTER_GetMinion1MonstatId", ::D2Game::Monsters::d2lua_ov_8824, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8825, "D2Game.Monsters.MONSTER_SpawnMinionsForBoss", ::D2Game::Monsters::d2lua_ov_8825, 2, "vpnnwp", "D2RoomCoordListStrc|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8826, "D2Game.Monsters.Umod.MONUMOD_RollNameSeed", ::D2Game::Monsters::Umod::d2lua_ov_8826, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8827, "D2Game.Monsters.Umod.UMOD_IncreaseMonsterHp", ::D2Game::Monsters::Umod::d2lua_ov_8827, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8828, "D2Game.Monsters.Umod.MONUMOD_ApplyHpBonus", ::D2Game::Monsters::Umod::d2lua_ov_8828, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8829, "D2Game.Monsters.Umod.MONUMOD_ApplyChampionLevelBonus", ::D2Game::Monsters::Umod::d2lua_ov_8829, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8830, "D2Game.Monsters.Umod.MONUMOD_ApplyChampionStats", ::D2Game::Monsters::Umod::d2lua_ov_8830, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8831, "D2Game.Monsters.Umod.MONUMOD_ApplyGhostly", ::D2Game::Monsters::Umod::d2lua_ov_8831, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8832, "D2Game.Monsters.Umod.MONUMOD_ApplyFanatic", ::D2Game::Monsters::Umod::d2lua_ov_8832, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8833, "D2Game.Monsters.Umod.MONUMOD_ApplyPossessed", ::D2Game::Monsters::Umod::d2lua_ov_8833, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8834, "D2Game.Monsters.Umod.MONUMOD_ApplyBerserk", ::D2Game::Monsters::Umod::d2lua_ov_8834, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8835, "D2Game.Monsters.Umod.MONUMOD_SetEventTimer", ::D2Game::Monsters::Umod::d2lua_ov_8835, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8836, "D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_8836, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8837, "D2Game.Monsters.Umod.TeleHeal", ::D2Game::Monsters::Umod::d2lua_ov_8837, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8838, "D2Game.Monsters.Umod.AuraEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8838, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8839, "D2Game.Monsters.Umod.ExtraStrong", ::D2Game::Monsters::Umod::d2lua_ov_8839, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8840, "D2Game.Monsters.Umod.ExtraFast", ::D2Game::Monsters::Umod::d2lua_ov_8840, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8841, "D2Game.Monsters.Umod.FireEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8841, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8842, "D2Game.Monsters.Umod.LightningEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8842, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8843, "D2Game.Monsters.Umod.ColdEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8843, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8844, "D2Game.Monsters.Umod.PoisonEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_8844, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8845, "D2Game.Monsters.Umod.ManaBurn", ::D2Game::Monsters::Umod::d2lua_ov_8845, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8846, "D2Game.Monsters.UMOD_DispatchInitFunction", ::D2Game::Monsters::d2lua_ov_8846, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(8847, "D2Game.Monsters.UMOD_ApplyEnchantmentsToMonster", ::D2Game::Monsters::d2lua_ov_8847, 2, "vppwnnn", "SGAMEDATA|D2RoomCoordListStrc|D2UnitStrc"),
+    D2LUA_OV(8848, "D2Game.Monsters.MONSTER_SetElementalDamageFromLevel", ::D2Game::Monsters::d2lua_ov_8848, 2, "vwnnnp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8849, "D2Game.Monsters.MONSTER_ApplyAmplifyDamageCurse", ::D2Game::Monsters::d2lua_ov_8849, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8850, "D2Game.Monsters.MONSTER_CastAmplifyDamageOnHit", ::D2Game::Monsters::d2lua_ov_8850, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8851, "D2Game.Monsters.MONSTER_OnDeathScheduleDelayed", ::D2Game::Monsters::d2lua_ov_8851, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8852, "D2Game.Monsters.MONSTER_CorpseExplode", ::D2Game::Monsters::d2lua_ov_8852, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8853, "D2Game.Monsters.MONSTER_CorpseExplodeFixed", ::D2Game::Monsters::d2lua_ov_8853, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8854, "D2Game.Monsters.MONSTER_ShadowDeathNova", ::D2Game::Monsters::d2lua_ov_8854, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8855, "D2Game.Monsters.MONSTER_CastLightningUniqueBolts", ::D2Game::Monsters::d2lua_ov_8855, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8856, "D2Game.Monsters.MONSTER_CastLightningUniqueBoltsIfNotGetHit", ::D2Game::Monsters::d2lua_ov_8856, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8857, "D2Game.Monsters.MONSTER_DeathMissileRing", ::D2Game::Monsters::d2lua_ov_8857, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8858, "D2Game.Monsters.MONSTER_DeathPoisonCloud", ::D2Game::Monsters::d2lua_ov_8858, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8859, "D2Game.Monsters.MONSTER_KillWithMinions", ::D2Game::Monsters::d2lua_ov_8859, 2, "vwpp", "D2UnitStrc|SGAMEDATA|void"),
+    D2LUA_OV(8860, "D2Game.Monsters.MONSTER_OnDeathKillOwnerAndMinions", ::D2Game::Monsters::d2lua_ov_8860, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8861, "D2Game.Monsters.UMOD_AddBaseDamageBonus", ::D2Game::Monsters::d2lua_ov_8861, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8862, "D2Game.Monsters.MONSTER_ScaleMissileDamageByOwner", ::D2Game::Monsters::d2lua_ov_8862, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8863, "D2Game.Monsters.MONSTER_BugLightningDeathBolts", ::D2Game::Monsters::d2lua_ov_8863, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8864, "D2Game.Monsters.UMOD_SetRandomElementalDamage", ::D2Game::Monsters::d2lua_ov_8864, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8865, "D2Game.Monsters.UMOD_SetRandomElementalForMissile", ::D2Game::Monsters::d2lua_ov_8865, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8866, "D2Game.Monsters.MONSTER_StealPotionFromBelt", ::D2Game::Monsters::d2lua_ov_8866, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8867, "D2Game.Monsters.MONSTER_DispatchSpecialDeath", ::D2Game::Monsters::d2lua_ov_8867, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8868, "D2Game.Monsters.MONSTER_QueenPoisonCloudDeath", ::D2Game::Monsters::d2lua_ov_8868, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8869, "D2Game.Monsters.MONSTER_MissileSplitOnHit", ::D2Game::Monsters::d2lua_ov_8869, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8870, "D2Game.Monsters.MONSTER_LightningEnchantedModeChange", ::D2Game::Monsters::d2lua_ov_8870, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8871, "D2Game.Monsters.MONSTER_ScheduleDeathEvent", ::D2Game::Monsters::d2lua_ov_8871, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8872, "D2Game.Monsters.MONSTER_OnDeathTryScheduleRevive", ::D2Game::Monsters::d2lua_ov_8872, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8873, "D2Game.Monsters.MONSTER_SelfResurrect", ::D2Game::Monsters::d2lua_ov_8873, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8874, "D2Game.Monsters.MONSTER_ShatterOnDeath", ::D2Game::Monsters::d2lua_ov_8874, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8875, "D2Game.Monsters.MONSTER_HandleMinionDeath", ::D2Game::Monsters::d2lua_ov_8875, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8876, "D2Game.Monsters.UMOD_SetLevelAndAttackRating", ::D2Game::Monsters::d2lua_ov_8876, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8877, "D2Game.Monsters.MONSTER_AoEPhysicalDamage", ::D2Game::Monsters::d2lua_ov_8877, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8878, "D2Game.Monsters.MONSTER_HandleModeTransition", ::D2Game::Monsters::d2lua_ov_8878, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8879, "D2Game.Monsters.MONSTER_SuicideExplosion", ::D2Game::Monsters::d2lua_ov_8879, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8880, "D2Game.Monsters.MONSTER_SpawnWormOnDeath", ::D2Game::Monsters::d2lua_ov_8880, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8881, "D2Game.Monsters.MONUMOD_TickAlwaysRunAi", ::D2Game::Monsters::d2lua_ov_8881, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8882, "D2Game.Monsters.MONSTER_DispatchUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8882, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8883, "D2Game.Monsters.MONSTER_DispatchUModModeStart", ::D2Game::Monsters::d2lua_ov_8883, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8884, "D2Game.Monsters.MONSTER_DispatchUModModeChange", ::D2Game::Monsters::d2lua_ov_8884, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8885, "D2Game.Monsters.MONSTER_DispatchUModEvent", ::D2Game::Monsters::d2lua_ov_8885, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8886, "D2Game.Monsters.MONSTER_DispatchUModOnAttack", ::D2Game::Monsters::d2lua_ov_8886, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8887, "D2Game.Monsters.MONSTER_DispatchUModDamaged", ::D2Game::Monsters::d2lua_ov_8887, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8888, "D2Game.Monsters.MONSTER_DispatchUModMissile", ::D2Game::Monsters::d2lua_ov_8888, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8889, "D2Game.Monsters.SpawnUniquePack", ::D2Game::Monsters::d2lua_ov_8889, 2, "wpppnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
+    D2LUA_OV(8890, "D2Game.Monsters.SERVER_SpawnMonster", ::D2Game::Monsters::d2lua_ov_8890, 2, "wppnnnnnnnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|char"),
+    D2LUA_OV(8891, "D2Game.Monsters.MONSTER_SpawnWithUniqueModifiers", ::D2Game::Monsters::d2lua_ov_8891, 2, "wppnnnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|uint8_t"),
+    D2LUA_OV(8892, "D2Game.Monsters.InitUmods", ::D2Game::Monsters::d2lua_ov_8892, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8893, "D2Game.Monsters.MONSTER_AddUniqueModifier", ::D2Game::Monsters::d2lua_ov_8893, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8894, "D2Game.Monsters.MONSTER_PromoteToUnique", ::D2Game::Monsters::d2lua_ov_8894, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8895, "D2Game.Monsters.SPAWN_UniqueMonster", ::D2Game::Monsters::d2lua_ov_8895, 2, "wppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8896, "D2Game.Monsters.MONSTER_IsMonsterUnit", ::D2Game::Monsters::d2lua_ov_8896, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8897, "D2Game.Monsters.SERVER_AwardKillExperience", ::D2Game::Monsters::d2lua_ov_8897, 2, "vwwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8898, "D2Game.Monsters.MONSTER_CalculateCorpseBombDamage", ::D2Game::Monsters::d2lua_ov_8898, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(8899, "D2Game.Monsters.MONSTER_RecalculateCombatStats", ::D2Game::Monsters::d2lua_ov_8899, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(8900, "D2Game.Monsters.MONSTER_CalculateHitCheck", ::D2Game::Monsters::d2lua_ov_8900, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8901, "D2Game.Monsters.MONSTER_AttackTarget", ::D2Game::Monsters::d2lua_ov_8901, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8902, "D2Game.Monsters.MONSTER_SetSandLeaperHitResultFlag", ::D2Game::Monsters::d2lua_ov_8902, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8903, "D2Game.Monsters.ApplyDamageCritical", ::D2Game::Monsters::d2lua_ov_8903, 2, "vwwp", "D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(8904, "D2Game.Monsters.MONSTER_GetHpPercent128", ::D2Game::Monsters::d2lua_ov_8904, 2, "nw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Monsters = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

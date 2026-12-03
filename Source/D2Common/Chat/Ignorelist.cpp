@@ -27,6 +27,18 @@ typedef TSExplicitList<::MappingEntryNode, -572662307> MappingEntrySlotList;
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
+// The string key owns a copy of its string: built by SStrDup, freed by its destructor. Ptr and New
+// on a string build one on the stack, so the original's C++ EH frame unwinds through ~HASHKEY_STRI.
+inline HASHKEY_STRI::HASHKEY_STRI(char * szKey) {
+    szString = Storm::Source::SSTR::SStrDup(szKey);
+}
+
+inline HASHKEY_STRI::~HASHKEY_STRI() {
+    if (szString) {
+      Storm::Source::SMem::SMemFree(szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
+    }
+}
+
 static ::IgnoreList * gpIgnoreList = 0; D2_STATIC_GUARD(gpIgnoreList, "gpIgnoreList");
 
 
@@ -490,23 +502,8 @@ void __thiscall ClearAccountMappings(::IgnoreList * pThis) {
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
-    char* pszText = szKey;
-    uint32_t nExState = -1;
-    pfnEHHandlerRoutine pExHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca2b8;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    char* pszDupKey = Storm::Source::SSTR::SStrDup(szKey);
-    ::HASHKEY_STRI* ppszSearchKey = (::HASHKEY_STRI*)&szKey;
-    nExState = 0;
-    szKey = pszDupKey;
-    uint32_t uHash = Storm::Source::SSTR::SStrHash(pszText, 0, 0);
-    uint32_t* pFoundEntry = (uint32_t*)this->Ptr(uHash, ppszSearchKey);
-    if (pszDupKey) {
-      Storm::Source::SMem::SMemFree(pszDupKey, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
-    }
-
-    ExceptionList = pExSave;
-    return (::MappingEntryNode*)pFoundEntry;
+    HASHKEY_STRI key(szKey);
+    return this->Ptr(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key);
 }
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
@@ -693,23 +690,8 @@ int32_t __thiscall GetMappedValue(::IgnoreList * pThis, char * szKey, char * szO
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
-    char* pszText = szKey;
-    uint32_t nExState = -1;
-    pfnEHHandlerRoutine pExHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca2e8;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    char* pDupStr = Storm::Source::SSTR::SStrDup(szKey);
-    ::HASHKEY_STRI* ppszKey = (::HASHKEY_STRI*)&szKey;
-    nExState = 0;
-    szKey = pDupStr;
-    uint32_t uHash = Storm::Source::SSTR::SStrHash(pszText, 0, 0);
-    ::StringEntryNode* pEntry = this->Ptr(uHash, ppszKey);
-    if (pDupStr) {
-      Storm::Source::SMem::SMemFree(pDupStr, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
-    }
-
-    ExceptionList = pExSave;
-    return pEntry;
+    HASHKEY_STRI key(szKey);
+    return this->Ptr(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key);
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
@@ -1825,25 +1807,8 @@ namespace D2Common::Chat::Ignorelist::IgnoreList {
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
-    char* pszText = szKey;
-    uint32_t nSehState = -1;
-    pfnEHHandlerRoutine pSehHandler = D2Common::Chat::__GSHandlerCheck_EH_6ca3e8;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    char* pObject = Storm::Source::SSTR::SStrDup(szKey);
-    ::HASHKEY_STRI* dwSavedCompareArg1 = (::HASHKEY_STRI*)&szKey;
-    nSehState = 0;
-    szKey = pObject;
-    uint32_t dwSavedCompareArg2 = nExtraBytes;
-    uint32_t dwFlags_00 = dwFlags;
-    uint32_t dwHash = Storm::Source::SSTR::SStrHash(pszText, 0, 0);
-    ::StringEntryNode* pEntry = this->New(dwHash, dwSavedCompareArg1, dwSavedCompareArg2, dwFlags_00);
-    if (pObject) {
-      Storm::Source::SMem::SMemFree(pObject, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
-    }
-
-    ExceptionList = pPrevExceptionList;
-    return pEntry;
+    HASHKEY_STRI key(szKey);
+    return this->New(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key, nExtraBytes, dwFlags);
 }
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -1985,25 +1950,8 @@ void __thiscall LoadFromFile(::IgnoreList * pThis) {
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
-    char* pszText = szKey;
-    uint32_t nSehState = -1;
-    pfnEHHandlerRoutine pExceptionLabel = D2Common::Chat::__GSHandlerCheck_EH_6ca418;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    char* pObject = Storm::Source::SSTR::SStrDup(szKey);
-    ::HASHKEY_STRI* pKey = (::HASHKEY_STRI*)&szKey;
-    nSehState = 0;
-    szKey = pObject;
-    uint32_t dwExtraData1 = nExtraBytes;
-    uint32_t dwExtraData2 = dwFlags;
-    uint32_t dwHash = Storm::Source::SSTR::SStrHash(pszText, 0, 0);
-    ::MappingEntryNode* pszDup = this->New(dwHash, pKey, dwExtraData1, dwExtraData2);
-    if (pObject) {
-      Storm::Source::SMem::SMemFree(pObject, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e4, 0);
-    }
-
-    ExceptionList = pPrevExceptionList;
-    return pszDup;
+    HASHKEY_STRI key(szKey);
+    return this->New(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key, nExtraBytes, dwFlags);
 }
 
 

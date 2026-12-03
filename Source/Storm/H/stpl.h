@@ -58,9 +58,10 @@ public:
     /* 0x00 */ char * szString;
 
     void Destructor_Unref_0060dc90();
+    HASHKEY_STRI(char * szKey);
+    ~HASHKEY_STRI();
     ::HASHKEY_STRI * Constructor(char * szKey);
     int32_t Equals(::HASHKEY_STRI * pOther);
-    void Destructor();
     ::HASHKEY_STRI * Assign(::HASHKEY_STRI * pSource);
 };
 

@@ -524,6 +524,15 @@ void __stdcall Unreferenced_00401dd0() {
 }
 #endif
 
+// Holds the dbghelp critical section for its scope. Every dbghelp wrapper below takes it on entry
+// and releases it on each return; the C++ EH frame and unwind entry of each wrapper are its
+// destructor (00402280 and its siblings: state 0 once EnterCriticalSection returns).
+class CDbgHelpLock {
+  public:
+    CDbgHelpLock() { EnterCriticalSection(&lpCriticalSection_0098a6f0); }
+    ~CDbgHelpLock() { LeaveCriticalSection(&lpCriticalSection_0098a6f0); }
+};
+
 #if defined(_WIN32)
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
 bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwModuleBase, char * szModuleName) {
@@ -531,23 +540,15 @@ bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwMod
     HMODULE hModule;
     IMAGEHLP_MODULE64 sModuleInfo;
     pfnSymGetModuleInfo64 pfnSymGetModuleInfo64Cached;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine puStack12;
-    puStack12 = __GSHandlerCheck_EH_6ca6c5;
-    void* pPrevExceptionList;
-    pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
     *szModuleName = '\0';
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ *pdwModuleBase = 0;
-    EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    *pdwModuleBase = 0;
+    CDbgHelpLock tLock;
     if (hDbgHelpDll || (bVar1 = DEBUG_LoadDbgHelp64Apis() , bVar1)) {
       BOOL bGotModuleInfo;
       if (bDebugSymbolsInitialized == '\0') {
         bVar1 = InitializeDebugSymbols();
         if (!bVar1) {
-          goto error;
+          return false;
         }
       }
 
@@ -563,18 +564,12 @@ bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwMod
           }
 
           strncpy_s(szModuleName, 0x100, sModuleInfo.ImageName, -1);
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
           bVar1 = true;
-          ExceptionList = pPrevExceptionList;
           return bVar1;
         }
       }
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
     bVar1 = false;
-    ExceptionList = pPrevExceptionList;
     return bVar1;
 }
 #endif
@@ -585,23 +580,15 @@ bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolNam
     uint32_t adwDisplacement[2];
     IMAGEHLP_MODULE64 moduleInfo;
     D2ImagehlpSymbol64BufStrc sSymbol;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pfnSehHandler;
-    pfnSehHandler = __GSHandlerCheck_EH_6ca695;
-    void* pPrevSehFrame;
-    pPrevSehFrame = ExceptionList;
-    ExceptionList = &pPrevSehFrame;
     *szSymbolName = '\0';
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ *pdwSymDisplacement = 0;
-    EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    *pdwSymDisplacement = 0;
+    CDbgHelpLock tLock;
     if (hDbgHelpDll || (bVar1 = DEBUG_LoadDbgHelp64Apis() , bVar1)) {
       BOOL bApiOk;
       if (bDebugSymbolsInitialized == '\0') {
         bVar1 = InitializeDebugSymbols();
         if (!bVar1) {
-          goto error;
+          return false;
         }
       }
       if (pSymGetSymFromAddr64) {
@@ -618,59 +605,35 @@ bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolNam
           bApiOk = (*pSymGetModuleInfo64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &moduleInfo);
           if (bApiOk && moduleInfo.SymType && moduleInfo.SymType != 4 && moduleInfo.SymType != 5) {
             strncpy_s(szSymbolName, 0x200, sSymbol.Name, -1);
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *pdwSymDisplacement = adwDisplacement[0];
-            LeaveCriticalSection(&lpCriticalSection_0098a6f0);
+            *pdwSymDisplacement = adwDisplacement[0];
             bVar1 = true;
-            ExceptionList = pPrevSehFrame;
             return bVar1;
           }
         }
       }
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
     bVar1 = false;
-    ExceptionList = pPrevSehFrame;
     return bVar1;
 }
 #endif
 
 #if defined(_WIN32)
 bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
-    // Frame slots -24..-12 are ONE object: &dwDisplacement is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      DWORD dwDisplacement;
-      uint8_t __pad4;
-      uint8_t __pad5;
-      uint8_t __pad6;
-      uint8_t __pad7;
-      void* pPrevExceptionRecord;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
+    DWORD dwDisplacement;
     bool bVar1;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pSehHandlerFunc;
-    pSehHandlerFunc = __GSHandlerCheck_EH_6ca675;
-    __frame0.pPrevExceptionRecord = ExceptionList;
-    ExceptionList = &__frame0.pPrevExceptionRecord;
     *szFileName = '\0';
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ *pdwLineNumber = 0;
-    EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    *pdwLineNumber = 0;
+    CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        goto error;
+        return false;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        goto error;
+        return false;
       }
     }
     if (pSymGetLineFromAddr64) {
@@ -679,19 +642,13 @@ bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName,
       memset(&sLineInfo, 0, sizeof(sLineInfo));
       sLineInfo.Address = 0;
       sLineInfo.SizeOfStruct = sizeof(sLineInfo);
-      bGotLine = (*pSymGetLineFromAddr64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &__frame0.dwDisplacement, &sLineInfo);
+      bGotLine = (*pSymGetLineFromAddr64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &dwDisplacement, &sLineInfo);
       if (bGotLine) {
         strncpy_s(szFileName, 0x100, sLineInfo.FileName, -1);
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *pdwLineNumber = sLineInfo.LineNumber;
-        LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-        ExceptionList = __frame0.pPrevExceptionRecord;
+        *pdwLineNumber = sLineInfo.LineNumber;
         return true;
       }
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = __frame0.pPrevExceptionRecord;
     return false;
 }
 #endif
@@ -699,30 +656,19 @@ bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName,
 #if defined(_WIN32)
 bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext) {
     BOOL bEnumOk;
-    uint32_t nSehState = -1;
-    pfnEHHandlerRoutine pSehHandler = __GSHandlerCheck_EH_6ca5b5;
-    void* pPrevExceptionFrame = ExceptionList;
-    ExceptionList = &pPrevExceptionFrame;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
       bool bVar1;
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-        ExceptionList = pPrevExceptionFrame;
         return false;
       }
     }
     if (pEnumerateLoadedModules64) {
       bEnumOk = (*pEnumerateLoadedModules64)(ghCurrentProcessHandle, pfnModuleCallback, pUserContext);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pPrevExceptionFrame;
       return bEnumOk;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pPrevExceptionFrame;
     return false;
 }
 #endif
@@ -730,44 +676,27 @@ bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserCont
 #if defined(_WIN32)
 BOOL __fastcall SetSymbolSearchPath(char * szSearchPath) {
     bool bVar1;
-    BOOL bResult;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pSehHandler;
-    pSehHandler = __GSHandlerCheck_EH_6ca655;
-    void* pSehFrame;
-    pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     strncpy_s(szCustomSymbolSearchPath, 0x8000, szSearchPath, -1);
     if (bDebugSymbolsInitialized == '\0') {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pSehFrame;
       return TRUE;
     }
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        goto unlock_and_return;
+        return FALSE;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        goto unlock_and_return;
+        return FALSE;
       }
     }
     if (pSymSetSearchPath) {
-      bResult = (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pSehFrame;
-      return bResult;
+      return (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
     }
 
-    unlock_and_return:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pSehFrame;
     return FALSE;
 }
 #endif
@@ -775,25 +704,17 @@ BOOL __fastcall SetSymbolSearchPath(char * szSearchPath) {
 #if defined(_WIN32)
 int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext) {
     bool bVar1;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pSehHandler;
-    pSehHandler = __GSHandlerCheck_EH_6ca635;
-    void* pSehFrame;
-    pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        goto error;
+        return 0;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        goto error;
+        return 0;
       }
     }
     if (pSymFindFileInPath) {
@@ -803,14 +724,8 @@ int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char 
       }
 
       bFound = (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback, pUserContext);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pSehFrame;
       return bFound;
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pSehFrame;
     return 0;
 }
 #endif
@@ -818,25 +733,17 @@ int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char 
 #if defined(_WIN32)
 int __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh) {
     bool bVar1;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pfnSehHandler;
-    pfnSehHandler = __GSHandlerCheck_EH_6ca615;
-    void* pPrevExceptionRecord;
-    pPrevExceptionRecord = ExceptionList;
-    ExceptionList = &pPrevExceptionRecord;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        goto error;
+        return 0;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        goto error;
+        return 0;
       }
     }
     if (pSymLoadModule64) {
@@ -846,14 +753,8 @@ int __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModul
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
       uVar2 = (*pSymLoadModule64)(ghCurrentProcessHandle, hFile, szImageName, szModuleName, FOG_DBGHELP_ADDR64(dwBaseOfDll, dwSizeOfDll), dwBaseHigh);
 #endif
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pPrevExceptionRecord;
       return (int)(uint64_t)uVar2;
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pPrevExceptionRecord;
     return 0;
 }
 #endif
@@ -861,38 +762,24 @@ int __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModul
 #if defined(_WIN32)
 uint32_t __stdcall UnloadModuleSymbols(uint32_t dwBaseOfDll, uint32_t dwBaseHigh) {
     bool bVar1;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pSehHandler;
-    pSehHandler = __GSHandlerCheck_EH_6ca5f5;
-    void* pSehFrame;
-    pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        goto error;
+        return 0;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        goto error;
+        return 0;
       }
     }
     if (pSymUnloadModule64) {
       BOOL bUnloaded;
       bUnloaded = (*pSymUnloadModule64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwBaseOfDll, dwBaseHigh));
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pSehFrame;
       return (uint32_t)(bUnloaded != 0);
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pSehFrame;
     return 0;
 }
 #endif
@@ -900,38 +787,24 @@ uint32_t __stdcall UnloadModuleSymbols(uint32_t dwBaseOfDll, uint32_t dwBaseHigh
 #if defined(_WIN32)
 bool __stdcall WalkStackFrame(HANDLE hThread, void * pStackFrame, void * pContextRecord) {
     bool bVar1;
-    uint32_t nSehState;
-    nSehState = -1;
-    pfnEHHandlerRoutine pSehHandler;
-    pSehHandler = __GSHandlerCheck_EH_6ca5d5;
-    void* pSehFrame;
-    pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
       if (!bVar1) {
-        goto error;
+        return false;
       }
     }
     if (bDebugSymbolsInitialized == '\0') {
       bVar1 = InitializeDebugSymbols();
       if (!bVar1) {
-        goto error;
+        return false;
       }
     }
     if (pStackWalk64 && pSymFunctionTableAccess64 && pSymGetModuleBase64) {
       BOOL bWalkOk;
       bWalkOk = (*pStackWalk64)(FOG_DBGHELP_MACHINE, ghCurrentProcessHandle, hThread, pStackFrame, pContextRecord, nullptr, (void*)pSymFunctionTableAccess64, (void*)pSymGetModuleBase64, nullptr);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-      ExceptionList = pSehFrame;
       return bWalkOk;
     }
-
-    error:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pSehFrame;
     return false;
 }
 #endif
@@ -947,9 +820,8 @@ void __stdcall WriteCrashDumpViaThread() {
       char* szUserStreamText;
       uint32_t nUserStreamCount;
       uint32_t* pUserStreams;
-      void* pExceptionListSaved;
     };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
+    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
     int _bDumpOk;
     bool bDumpOk;
@@ -962,10 +834,6 @@ void __stdcall WriteCrashDumpViaThread() {
     void* pCallbackParam;
     uint32_t* pUserStreamInfo;
     D2CrashDumpRequestStrc* pDVar1 = pCrashDumpInfo;
-    int nSehState = -1;
-    pfnEHHandlerRoutine puStack12 = __GSHandlerCheck_EH_6ca595;
-    __frame0.pExceptionListSaved = ExceptionList;
-    ExceptionList = &__frame0.pExceptionListSaved;
     sExceptionInfo.ThreadId = pCrashDumpInfo->dwThreadId;
     sExceptionInfo.ExceptionPointers = pCrashDumpInfo->pExceptionPointers;
     _EXCEPTION_POINTERS** pbHasException = &pCrashDumpInfo->pExceptionPointers;
@@ -982,8 +850,7 @@ void __stdcall WriteCrashDumpViaThread() {
     }
 
     __frame0.pUserStreams = &__frame0.nBufferSize;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (!pMiniDumpWriteDumpApi) {
       pDVar1->bSuccess = 0;
     } else {
@@ -998,8 +865,6 @@ void __stdcall WriteCrashDumpViaThread() {
       pDVar1->bSuccess = _bDumpOk != 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = __frame0.pExceptionListSaved;
 }
 #endif
 
@@ -1112,19 +977,12 @@ bool __stdcall DEBUG_GetDbgHelpModuleRange(LPVOID * ppBaseOfDll, DWORD * pdwSize
 
 #if defined(_WIN32)
 void __stdcall CleanupDebugSymbols() {
-    int nSehState = -1;
-    pfnEHHandlerRoutine puStack12 = __GSHandlerCheck_EH_6ca575;
-    void* pExceptionListSaved = ExceptionList;
-    ExceptionList = &pExceptionListSaved;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    nSehState = 0;
+    CDbgHelpLock tLock;
     if (bDebugSymbolsInitialized != '\0') {
       (*pSymCleanupApi)(ghCurrentProcessHandle);
       bDebugSymbolsInitialized = '\0';
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    ExceptionList = pExceptionListSaved;
 }
 #endif
 
@@ -2423,61 +2281,6 @@ void __fastcall TriggerManualStackDump(char * szCategory) {
     QuickStackWalkWithSymbols(__frame0.szCategorySpill, hThread, &__frame0.context);
 }
 #endif
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca575(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca595(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca5b5(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca5d5(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca5f5(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca615(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca635(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca655(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca675(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca695(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca6c5(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
 
 static void * keep_00402b80 = (0 ? (ZeroStruct16Bytes(*(void * *)0), (void *)0) : (void *)0);
 static void * keep_00402ba0 = (0 ? (ZeroStruct16BytesDuplicate(*(void * *)0), (void *)0) : (void *)0);

@@ -5250,12 +5250,8 @@ export interface NS_D2Common_Chat<T extends Tier> {
     readonly "HOVERTEXT_SetTextLineList": EngineFunction<(this: void, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pTextLineList: P<T, "void"> | undefined) => void>;
     readonly "SetLanguageCode": EngineFunction<(this: void, pHover: P<T, "D2HoverTextStrc"> | undefined, nLanguageCode: number) => void>;
     readonly "TEXT_CopyHoverMessageString": EngineFunction<(this: void, pHover: P<T, "D2HoverTextStrc"> | undefined, szMessageOut: P<T, "char"> | undefined) => void>;
-    readonly "__GSHandlerCheck_EH_6ca2b8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca2e8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca326": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca366": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca3e8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca418": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Common_Chat_Ignorelist<T extends Tier> {
     readonly "ChatIgnoreList": NS_D2Common_Chat_Ignorelist_ChatIgnoreList<T>;
@@ -6492,7 +6488,7 @@ export interface NS_D2Common_Drlg_Preset<T extends Tier> {
 }
 export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
     readonly "CreatesPresets": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nWorldX: number, nTileType: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nRawTileFlags: number, nWorldY: number) => void>;
-    readonly "DRLGROOMTILE_AddTileData": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, nGridInfo: number, nX: number, nY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
+    readonly "DRLGROOMTILE_AddTileData": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileType: number, nGridInfo: number, nX: number, nY: number) => P<T, "D2DrlgTileDataStrc"> | undefined>;
     readonly "DRLGROOMTILE_AllocRoomTileGrid": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMTILE_AllocTileDataArrays": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGROOMTILE_AllocTileLink": EngineFunction<(this: void, pPoolManager: P<T, "D2PoolManagerStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nTileId: number) => P<T, "D2DrlgTileLinkStrc"> | undefined>;
@@ -6570,7 +6566,8 @@ export interface NS_D2Common_Environment<T extends Tier> {
 export interface NS_D2Common_HASHKEY_STRI<T extends Tier> {
     readonly "Assign": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
     readonly "Constructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">) => void>;
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
     readonly "Destructor_Unref_0060dc90": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">) => void>;
     readonly "Equals": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, pOther: P<T, "HASHKEY_STRI"> | undefined) => number>;
 }
@@ -10737,7 +10734,7 @@ export interface NS_D2Game_Quests_QUESTS<T extends Tier> {
     readonly "QUEST_StubEmpty": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined, nUnused: number) => void>;
     readonly "RefreshQuestDataForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "RemoveQuestTimer": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestUpdate: P<T, "QUESTUPDATE"> | undefined) => void>;
-    readonly "ReplaceJerhyn": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pPoint: P<T, "POINT"> | undefined) => void>;
+    readonly "ReplaceJerhyn": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pPoint: P<T, "POINT"> | undefined) => void>;
     readonly "SendQuestState": EngineFunction<(this: void, pUnit: U<T> | undefined, nQuestId: number) => void>;
     readonly "SetRewardAndFinishFlags": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Unreferenced_00543540": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => P<T, "D2UnitDataPlayerInteractedNPCStrc"> | undefined>;
@@ -14620,17 +14617,6 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "ZeroStruct16Bytes": EngineFunction<(this: void, pStruct: P<T, "void"> | undefined) => void>;
     readonly "ZeroStruct16BytesDuplicate": EngineFunction<(this: void, pStruct: P<T, "void"> | undefined) => void>;
     readonly "ZeroStruct36Bytes": EngineFunction<(this: void, pStruct: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
-    readonly "__GSHandlerCheck_EH_6ca575": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca595": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca5b5": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca5d5": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca5f5": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca615": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca635": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca655": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca675": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca695": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca6c5": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Fog_Engine<T extends Tier> {
     readonly "Application": NS_Fog_Engine_Application<T>;
@@ -15095,7 +15081,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "StaticInit_gLogFileCS": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gLogMessageQueueCS": EngineFunction<(this: void) => void>;
     readonly "StopLogWriterThread": EngineFunction<(this: void) => void>;
-    readonly "UnlinkListNode": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "Unreferenced_0040eb40": EngineFunction<(this: void, param_1: number) => number>;
     readonly "Unreferenced_0040f520": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "void"> | undefined>;
     readonly "Unreferenced_0040f580": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => number>;
@@ -15920,8 +15905,8 @@ export interface NS_Storm_Source_SLog<T extends Tier> {
 }
 export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "MISC_OperatorDeleteShim": EngineFunction<(this: void, p: P<T, "void"> | undefined) => void>;
-    readonly "SMEM_AllocateHeap": EngineFunction<(this: void, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number, szName: P<T, "char"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
-    readonly "SMEM_AllocateHeapBlock": EngineFunction<(this: void, nSize: number, byFlags: number, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "SMEM_AllocateHeap": EngineFunction<(this: void, szName: P<T, "char"> | undefined, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number) => P<T, "D2FogHeapDescStrc"> | undefined>;
+    readonly "SMEM_AllocateHeapBlock": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, nSize: number, byFlags: number) => P<T, "uint32_t"> | undefined>;
     readonly "SMEM_BlockFromObject": EngineFunction<(this: void, pObject: P<T, "void"> | undefined) => P<T, "D2FogHeapBlockHdrStrc"> | undefined>;
     readonly "SMEM_CheckValidBlock": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, bReportError: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => number>;
     readonly "SMEM_CombineFreeBlocks": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;

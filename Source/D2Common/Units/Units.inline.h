@@ -18,7 +18,7 @@
 
 namespace D2Common::Units {
 
-__attribute__((noinline)) inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
+inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
       eUnitType = pUnit->eUnitType;
@@ -51,7 +51,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetClassId(D2UnitStrc * pUni
     return pUnit->nClassId;
 }
 
-__attribute__((noinline)) inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
+inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return Death;
     }
@@ -97,7 +97,7 @@ __attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(D2UnitStr
     return (uint32_t)((pUnit->eUnitFlagsEx & dwMask) != 0);
 }
 
-__attribute__((noinline)) inline D2PoolManagerStrc * __fastcall GetMemPool(D2UnitStrc * pUnit) {
+inline D2PoolManagerStrc * __fastcall GetMemPool(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
