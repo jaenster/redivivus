@@ -528,7 +528,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
     int nSlotBoxY = gnCharSlotYPositions[0] - 0xd;
     int nCharIndex = 0;
     char szRetrievingMsg[256];
-    D2Lang::WideCharToUTF8(szRetrievingMsg, D2Lang::StrTable::strtable::GetLocaleString(0x1419), 256);
+    D2Lang::WideCharToUTF8(szRetrievingMsg, (const UnicodeChar*)D2Lang::StrTable::strtable::GetLocaleString(0x1419), 256);
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpControlCharSelArrows, 0);
     for (int i = 0; i < gnCharSelScreenSlotCount; i++) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gaCharSelScreenSlotControls[i]);
@@ -1610,7 +1610,7 @@ fail:
 int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass) {
     int nAnimMode;
     D2CharSelStrc* pCharSel = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0xbaf);
-    D2Lang::WideCharToUTF8(pCharSel->szCharname, wszCharName, 0x100);
+    D2Lang::WideCharToUTF8(pCharSel->szCharname, (const UnicodeChar*)wszCharName, 0x100);
     D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)pCharSel->szCommandStringTable, wszCommandString);
     memset(pCharSel->abEquipSlot1, 0, sizeof(pCharSel->abEquipSlot1));
     memset(pCharSel->abEquipSlot2, 0, sizeof(pCharSel->abEquipSlot2));

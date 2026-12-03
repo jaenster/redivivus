@@ -528,7 +528,7 @@ void __stdcall OOGUTIL_UpdateGameListFilter() {
 void __stdcall OOGUTIL_ParseMaxPlayersEditBox() {
     char szAscii[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
-    D2Lang::WideCharToUTF8(szAscii, pwszValue, 5);
+    D2Lang::WideCharToUTF8(szAscii, (const UnicodeChar*)pwszValue, 5);
     atoi(szAscii);
 }
 
@@ -536,7 +536,7 @@ void __stdcall OOGUTIL_ParseMaxPlayersEditBox() {
 void __stdcall OOGUTIL_Unused4() {
     char szAscii[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-    D2Lang::WideCharToUTF8(szAscii, pwszValue, 5);
+    D2Lang::WideCharToUTF8(szAscii, (const UnicodeChar*)pwszValue, 5);
     atoi(szAscii);
 }
 
@@ -546,7 +546,7 @@ void __stdcall OOGUTIL_Unused4() {
 BOOL __stdcall OOGUTIL_OnPressMaxPlayersUp(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
-    D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+    D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
     int nMaxPlayers = atoi(szValue);
     if (nMaxPlayers < 8) {
       nMaxPlayers++;
@@ -563,7 +563,7 @@ BOOL __stdcall OOGUTIL_OnPressMaxPlayersUp(D2ControlMsg * pControlMsg) {
 BOOL __stdcall OOGUTIL_OnPressMaxPlayersDown(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
-    D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+    D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
     int nMaxPlayers = atoi(szValue);
     if (nMaxPlayers > 1) {
       nMaxPlayers--;
@@ -580,7 +580,7 @@ BOOL __stdcall OOGUTIL_OnPressMaxPlayersDown(D2ControlMsg * pControlMsg) {
 BOOL __stdcall OOGUTIL_OnPressLevelRestrictionUp(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-    D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+    D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
     int nLevelRestriction = atoi(szValue);
     if (nLevelRestriction < 99) {
       nLevelRestriction++;
@@ -597,7 +597,7 @@ BOOL __stdcall OOGUTIL_OnPressLevelRestrictionUp(D2ControlMsg * pControlMsg) {
 BOOL __stdcall OOGUTIL_OnPressLevelRestrictionDown(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-    D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+    D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
     int nLevelRestriction = atoi(szValue);
     if (nLevelRestriction > 0) {
       nLevelRestriction--;
@@ -1884,14 +1884,14 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
       } else {
         char szValue[5];
         uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
-        D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+        D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
         Storm::Source::SReg::SRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(szValue));
         Storm::Source::SReg::SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, CreateGameDifflevel);
         if (!D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox)) {
           Storm::Source::SReg::SRegSaveValue("Diablo II", "LVL_REST", 0, 0x29a);
         } else {
           pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-          D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+          D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
           Storm::Source::SReg::SRegSaveValue("Diablo II", "LVL_REST", 0, atoi(szValue));
         }
       }

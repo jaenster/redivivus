@@ -65,7 +65,7 @@ BOOL __stdcall CHARSEL_OnPressLoadCharListForPreferredRealm(D2ControlMsg * pCont
 // 1.14d mac: 002bcc84
 BOOL __stdcall CHARSEL_HandleRealmChange(D2ControlMsg * pMsg) {
     uint16_t* pwszSelectedRealm = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(CharSel::gpWinTextBoxRealmSelect);
-    D2Lang::WideCharToUTF8(PreferedClosedRealm2, pwszSelectedRealm, 0x100);
+    D2Lang::WideCharToUTF8(PreferedClosedRealm2, (const UnicodeChar*)pwszSelectedRealm, 0x100);
     CharSel::CHARSEL_LoadCharList(PreferedClosedRealm2);
     CharSel::CHARSEL_ClearCharDetailUI();
     uint32_t bIsDoubleClick = MainMenus::MAINMENU_DetectDoubleClick(pMsg);
