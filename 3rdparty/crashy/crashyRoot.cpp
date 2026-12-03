@@ -407,10 +407,14 @@ HMODULE gaEnumProcessModuleHandles[1024] = {}; D2_GLOBAL_GUARD(gaEnumProcessModu
 
 namespace Fog::File {
 static size_t __stdcall STRING_AppendStringToString(char * szDest, int32_t nDestSize, char * szSrc);
+static bool __stdcall FILETOOLS_ExtractFilename(char * szDest, char * szSrcPath, uint32_t nDestSize);
+static bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath);
+static bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest);
+static bool STRING_AppendBlizzardErrorSubfolderToPath(char * szPath);
 } // namespace Fog::File
 #if defined(_WIN32)
 namespace Fog::Engine::Application {
-static int DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadId, struct D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames);
+static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadId, struct D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames);
 } // namespace Fog::Engine::Application
 #endif
 
@@ -472,42 +476,30 @@ Report::~Report() {
 }
 
 int8_t Report::Open(char * szFileName) {
-    bool bSuccess;
-    bool bGotPath;
     tm localTime;
     __time64_t tTime = _time64(nullptr);
     _localtime64_s(&localTime, &tTime);
     if (gszCrashLogTempDir[0] == '\0') {
-      bSuccess = Fog::File::FILETOOLS_GetTempPath_UTF8(gszCrashLogTempDir);
-      if (bSuccess) {
-        bSuccess = Fog::File::STRING_AppendBlizzardErrorSubfolderToPath(0, gszCrashLogTempDir);
-        if (!bSuccess) {
-          return '\0';
-        }
-      } else {
-        return '\0';
+      if (!Fog::File::FILETOOLS_GetTempPath_UTF8(gszCrashLogTempDir) || !Fog::File::STRING_AppendBlizzardErrorSubfolderToPath(gszCrashLogTempDir)) {
+        return false;
       }
     }
 
-    char* szDest = szReportDir;
-    int nLen1 = Fog::File::STRING_FormatVarArgs(szDest, 0x400, "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
-    if (!(nLen1 + 1U < 0x401)) {
-      return '\0';
+    int nLen = Fog::File::STRING_FormatVarArgs(szReportDir, 0x400, "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
+    if (!(nLen + 1U < 0x401)) {
+      return false;
+    }
+    if (!Fog::File::FILETOOLS_CreateFolder_UTF8(szReportDir)) {
+      return false;
     }
 
-    bSuccess = Fog::File::FILETOOLS_CreateFolder_UTF8(szDest);
-    if (!bSuccess) {
-      return '\0';
+    nLen = Fog::File::STRING_FormatVarArgs(szFilePath, 0x400, "%s/%s", szReportDir, szFileName);
+    if (!(nLen + 1U < 0x401)) {
+      return false;
     }
 
-    nLen1 = Fog::File::STRING_FormatVarArgs(szFilePath, 0x400, "%s/%s", szDest, szFileName);
-    if (!(nLen1 + 1U < 0x401)) {
-      return '\0';
-    }
-
-    FILE* pOpened = Fog::File::FILETOOLS_OpenFile_WriteMode_UTF8(szFilePath);
-    pFile = pOpened;
-    return pOpened != 0;
+    pFile = Fog::File::FILETOOLS_OpenFile_WriteMode_UTF8(szFilePath);
+    return pFile != 0;
 }
 
 int8_t Report::Close() {
@@ -524,84 +516,63 @@ bool Report::IsOpen() {
 }
 
 int8_t Report::AddAttachment(char * szPath, int8_t bCopyToReportDir) {
-    bool bVar1;
-    char* pBaseDirPtr;
-    char* pDst;
-    char (*pEntrySlot)[1024];
-    int nCopyRemaining;
-    char szPathCopy[1024];
-    char cCh;
-    uint32_t local_8;
-    ::Report* pFileReg;
-    pFileReg = this;
-    if (nAttachmentCount >= 0x10) {
-      return '\0';
+    if (nAttachmentCount >= 16) {
+      return false;
     }
-    if (bCopyToReportDir != '\0') {
-      if (szReportDir[0] != '\0') {
-        pDst = szPathCopy;
-        nCopyRemaining = 0x3ff;
-        pBaseDirPtr = szReportDir;
-        do {
-          cCh = *pBaseDirPtr;
-          *pDst = cCh;
-          pDst++;
-          pBaseDirPtr++;
-          if (cCh == '\0') {
-            if (nCopyRemaining) {
-              goto copy_file_into_report_dir;
-            }
 
-            break;
-          }
+    char szPathCopy[1024];
+    if (bCopyToReportDir) {
+      if (!szReportDir[0]) {
+        return false;
+      }
 
-          nCopyRemaining--;
-        } while (nCopyRemaining);
-
-        *pDst = '\0';
-        pBaseDirPtr = pBaseDirPtr + strlen(pBaseDirPtr) + 1;
-        copy_file_into_report_dir:
-        pBaseDirPtr += -1 - (intptr_t)szReportDir;
-        if (pBaseDirPtr < (char*)0x400) {
-          szPathCopy[(intptr_t)pBaseDirPtr] = '/';
-          bVar1 = Fog::File::FILETOOLS_ExtractFilename(szPathCopy + (intptr_t)(pBaseDirPtr + 1), szPath, (uint32_t)((intptr_t)&local_8 - (intptr_t)(szPathCopy + (intptr_t)(pBaseDirPtr + 1))));
-          if (bVar1) {
-            Fog::File::FILETOOLS_CopyFile_UTF8(szPath, szPathCopy);
-            szPath = szPathCopy;
-            goto store_path;
-          }
+      char* pDestCur = szPathCopy;
+      char* pSrcCur = szReportDir;
+      uint32_t nRemaining = sizeof(szPathCopy);
+      while (--nRemaining != 0) {
+        if ((*pDestCur++ = *pSrcCur++) == '\0') {
+          break;
         }
       }
-    } else {
-      if ((uint32_t)(int)strlen(szPath) < 0x400) {
-        store_path:
-        pEntrySlot = pFileReg->aszAttachmentPaths + pFileReg->nAttachmentCount;
-        nCopyRemaining = 0x3ff;
-        do {
-          cCh = *szPath;
-          (*pEntrySlot)[0] = cCh;
-          pEntrySlot = (char (*)[1024])(*pEntrySlot + 1);
-          szPath++;
-          if (cCh == '\0') {
-            if (nCopyRemaining) {
-              goto count_attachment;
-            }
+      if (nRemaining == 0) {
+        *pDestCur = '\0';
+        while (*pSrcCur++) {
+        }
+      }
 
-            break;
-          }
+      uint32_t nDirLen = pSrcCur - szReportDir - 1;
+      if (nDirLen >= sizeof(szPathCopy)) {
+        return false;
+      }
 
-          nCopyRemaining--;
-        } while (nCopyRemaining);
+      char* szName = &szPathCopy[nDirLen];
+      *szName++ = '/';
+      if (!Fog::File::FILETOOLS_ExtractFilename(szName, szPath, &szPathCopy[sizeof(szPathCopy)] - szName)) {
+        return false;
+      }
 
-        (*pEntrySlot)[0] = '\0';
-        szPath = szPath + strlen(szPath) + 1;
-        count_attachment:
-        pFileReg->nAttachmentCount++;
-        return '\x01';
+      Fog::File::FILETOOLS_CopyFile_UTF8(szPath, szPathCopy);
+      szPath = szPathCopy;
+    } else if (strlen(szPath) >= sizeof(szPathCopy)) {
+      return false;
+    }
+
+    char* pDestCur = aszAttachmentPaths[nAttachmentCount];
+    char* pSrcCur = szPath;
+    uint32_t nRemaining = sizeof(aszAttachmentPaths[0]);
+    while (--nRemaining != 0) {
+      if ((*pDestCur++ = *pSrcCur++) == '\0') {
+        break;
+      }
+    }
+    if (nRemaining == 0) {
+      *pDestCur = '\0';
+      while (*pSrcCur++) {
       }
     }
 
-    return '\0';
+    nAttachmentCount++;
+    return true;
 }
 
 int32_t Report::Printf(char * szFormat, ...) {
@@ -1126,7 +1097,7 @@ class CDbgHelpLock {
 
 #if defined(_WIN32)
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
-bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwModuleBase, char * szModuleName) {
+static bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwModuleBase, char * szModuleName) {
     bool bVar1;
     HMODULE hModule;
     IMAGEHLP_MODULE64 sModuleInfo;
@@ -1166,7 +1137,7 @@ bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwMod
 #endif
 
 #if defined(_WIN32)
-bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolName, uint32_t * pdwSymDisplacement) {
+static bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolName, uint32_t * pdwSymDisplacement) {
     bool bVar1;
     uint32_t adwDisplacement[2];
     IMAGEHLP_MODULE64 moduleInfo;
@@ -1209,7 +1180,7 @@ bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolNam
 #endif
 
 #if defined(_WIN32)
-bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
+static bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
     DWORD dwDisplacement;
     bool bVar1;
     *szFileName = '\0';
@@ -2144,21 +2115,20 @@ static bool __stdcall FILETOOLS_ExtractDirectory(char * szDest, uint32_t nDestSi
     return true;
 }
 
-bool __stdcall FILETOOLS_ExtractFilename(char * szDest, char * szSrcPath, uint32_t nDestSize) {
-    char* pSep;
-    pSep = strrchr(szSrcPath, 0x2f);
-    char* pLastSep;
-    pLastSep = 0;
+// The name after the last separator, copied with strlcpy expanded in place (00404010 has no call to 00404110).
+static bool __stdcall FILETOOLS_ExtractFilename(char * szDest, char * szSrcPath, uint32_t nDestSize) {
+    char* pLastSep = 0;
+    char* pSep = strrchr(szSrcPath, '/');
     if ((uintptr_t)pSep > 0) {
       pLastSep = pSep;
     }
 
-    pSep = strrchr(szSrcPath, 0x5c);
+    pSep = strrchr(szSrcPath, '\\');
     if (pSep && pSep > pLastSep) {
       pLastSep = pSep;
     }
 
-    pSep = strrchr(szSrcPath, 0x3a);
+    pSep = strrchr(szSrcPath, ':');
     if (pSep && pSep > pLastSep) {
       pLastSep = pSep;
     }
@@ -2166,48 +2136,41 @@ bool __stdcall FILETOOLS_ExtractFilename(char * szDest, char * szSrcPath, uint32
       szSrcPath = pLastSep + 1;
     }
 
-    pLastSep = szSrcPath;
-    uint32_t nRemaining;
-    nRemaining = nDestSize;
-    if (nDestSize) {
-      char cCurChar;
-      do {
-        nRemaining--;
-        if (!nRemaining) {
-          goto truncate;
+    char* pDestCur = szDest;
+    char* pSrcCur = szSrcPath;
+    uint32_t nRemaining = nDestSize;
+    if (nRemaining != 0) {
+      while (--nRemaining != 0) {
+        if ((*pDestCur++ = *pSrcCur++) == '\0') {
+          break;
         }
-
-        cCurChar = *pLastSep;
-        *szDest = cCurChar;
-        szDest++;
-        pLastSep++;
-      } while (cCurChar != '\0');
-
-      if (nRemaining) {
-        return (uintptr_t)(pLastSep + (-1 - (intptr_t)szSrcPath)) < nDestSize;
       }
-
-      truncate:
-      *szDest = '\0';
     }
-
-    pLastSep = pLastSep + strlen(pLastSep) + 1;
-    return (uintptr_t)(pLastSep + (-1 - (intptr_t)szSrcPath)) < nDestSize;
-}
-
-bool __fastcall STRING_AppendBlizzardErrorSubfolderToPath(int nUnused, char * szPath) {
-    char* pScan = szPath;
-    char* pTerminator = pScan + strlen(pScan);
-    pScan = pTerminator + 1;
-    if (pTerminator == szPath + 0x400) {
+    if (nRemaining == 0) {
+      if (nDestSize != 0) {
+        *pDestCur = '\0';
+      }
+      while (*pSrcCur++) {
+      }
+    }
+    if ((uint32_t)(pSrcCur - szSrcPath - 1) >= nDestSize) {
       return false;
     }
-    if (pTerminator != szPath && pTerminator[-1] != '/' && pTerminator[-1] != '\\') {
-      *pTerminator = '\\';
+
+    return true;
+}
+
+// Ends szPath with a separator and puts the BlizzardError folder name in it.
+static bool STRING_AppendBlizzardErrorSubfolderToPath(char * szPath) {
+    char* pEnd = szPath + strlen(szPath);
+    if (pEnd == szPath + 0x400) {
+      return false;
+    }
+    if (pEnd != szPath && pEnd[-1] != '/' && pEnd[-1] != '\\') {
+      *pEnd = '\\';
     }
 
-    size_t pEnd = STRING_CopyStringBounded(szPath, "BlizzardError", 0x400);
-    return pEnd < 0x400;
+    return STRING_CopyStringBounded(szPath, "BlizzardError", 0x400) < 0x400;
 }
 
 #if defined(_WIN32)
@@ -2362,24 +2325,23 @@ FILE * __stdcall FILETOOLS_OpenFile_WriteMode_UTF8(LPCSTR lpMultiByteStr) {
 #endif
 
 #if defined(_WIN32)
-bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath) {
-    uint16_t wszSrc[260];
-    uint16_t wszDest[260];
-    int nConverted = MultiByteToWideChar(0xfde9, 0, szSrcPath, -1, (LPWSTR)wszSrc, 0x104);
-    if (nConverted) {
-      /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ nConverted = MultiByteToWideChar(0xfde9, 0, szDestPath, -1, (LPWSTR)wszDest, 0x104);
-      if (nConverted) {
-        /* BOOL bFailIfExists for CopyFileW */ /* LPCWSTR lpNewFileName for CopyFileW */ /* LPCWSTR lpExistingFileName for CopyFileW */ return CopyFileW((LPCWSTR)wszSrc, (LPCWSTR)wszDest, 1) != 0;
-      }
+static bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath) {
+    WCHAR wszSrc[MAX_PATH];
+    WCHAR wszDest[MAX_PATH];
+    if (!MultiByteToWideChar(CP_UTF8, 0, szSrcPath, -1, wszSrc, MAX_PATH)) {
+      return false;
+    }
+    if (!MultiByteToWideChar(CP_UTF8, 0, szDestPath, -1, wszDest, MAX_PATH)) {
+      return false;
     }
 
-    return false;
+    return CopyFileW(wszSrc, wszDest, TRUE) != 0;
 }
 #endif
 
 #if defined(_WIN32)
 // Writes the process temp path into the caller's buffer and reports success. The result is a single byte in AL (XOR AL,AL / the sole caller does TEST AL,AL); EDX is never written, so declaring an 8-byte return invented a high dword out of nothing.
-bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest) {
+static bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest) {
     uint16_t wszTempPath[260];
     DWORD nPathLen = GetTempPathW(0x104, (LPWSTR)wszTempPath);
     if (!nPathLen) {
@@ -3040,7 +3002,7 @@ static uint8_t DEBUG_ParseRSDSDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebug
 
 #if defined(_WIN32)
 // Unwinds stack frames for crash dumps. Walks EBP chain up to 128 frames, validates stack pointers, skips first N frames. Captures EIP, ESP, EBP for each frame. Handles current thread or remote thread via OpenThread/SuspendThread.
-static int DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadId, D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames) {
+static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadId, D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames) {
     CONTEXT tContext;
     uint32_t nFrames = 0;
     HANDLE hThread = NULL;

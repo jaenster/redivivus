@@ -297,7 +297,7 @@ D2LUA_OV_CHECK("Fog.File.CRASH_SetExceptionHandler", ::Fog::File::d2lua_ov_39, "
 #endif
 D2LUA_OV_CHECK("Fog.File.FILETOOLS_ExtractDirectory", ::Fog::File::d2lua_ov_40, "bpnp");
 D2LUA_OV_CHECK("Fog.File.FILETOOLS_ExtractFilename", ::Fog::File::d2lua_ov_41, "bppn");
-D2LUA_OV_CHECK("Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_42, "bnp");
+D2LUA_OV_CHECK("Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_42, "bp");
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.File.Unreferenced_00404100", ::Fog::File::d2lua_ov_43, "ppn");
 #endif
@@ -491,7 +491,7 @@ static const D2LuaOvEntry s_aEntries[] = {
 #endif
     D2LUA_OV(40, "Fog.File.FILETOOLS_ExtractDirectory", ::Fog::File::d2lua_ov_40, 6, "bpnp", "char|char"),
     D2LUA_OV(41, "Fog.File.FILETOOLS_ExtractFilename", ::Fog::File::d2lua_ov_41, 6, "bppn", "char|char"),
-    D2LUA_OV(42, "Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_42, 6, "bnp", "char"),
+    D2LUA_OV(42, "Fog.File.STRING_AppendBlizzardErrorSubfolderToPath", ::Fog::File::d2lua_ov_42, 6, "bp", "char"),
 #if defined(_WIN32)
     D2LUA_OV(43, "Fog.File.Unreferenced_00404100", ::Fog::File::d2lua_ov_43, 6, "ppn", "LPWSTR|LPWSTR"),
 #endif

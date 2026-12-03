@@ -14728,7 +14728,7 @@ export interface NS_Fog_File<T extends Tier> {
     readonly "FILETOOLS_GetTempPath_UTF8": EngineFunction<(this: void, szDest: P<T, "LPSTR"> | undefined) => boolean>;
     readonly "FILETOOLS_OpenFile_WriteMode_UTF8": EngineFunction<(this: void, lpMultiByteStr: P<T, "LPCSTR"> | undefined) => P<T, "FILE"> | undefined>;
     readonly "FILETOOLS_StartApplicationWithCommandLine_UTF8": EngineFunction<(this: void, lpApplicationName: P<T, "LPCSTR"> | undefined, szCommandLine: P<T, "LPCSTR"> | undefined) => boolean>;
-    readonly "STRING_AppendBlizzardErrorSubfolderToPath": EngineFunction<(this: void, nUnused: number, szPath: P<T, "char"> | undefined) => boolean>;
+    readonly "STRING_AppendBlizzardErrorSubfolderToPath": EngineFunction<(this: void, szPath: P<T, "char"> | undefined) => boolean>;
     readonly "STRING_AppendStringToString": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szSrc: P<T, "char"> | undefined) => number>;
     readonly "STRING_CopyStringBounded": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, szSrc: P<T, "char"> | undefined, nDestSize: number) => number>;
     readonly "STRING_FormatVaList": EngineFunction<(this: void, szDest: P<T, "char"> | undefined, nDestSize: number, szFormat: P<T, "char"> | undefined, args: P<T, "va_list"> | undefined) => number>;
@@ -15377,7 +15377,7 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "BigBuffer_InvMod": EngineFunction<(this: void, pnResult: P<T, "BigBuffer"> | undefined, pnModulus: P<T, "BigBuffer"> | undefined, pStack: P<T, "BigStack"> | undefined, pnInput: P<T, "BigBuffer"> | undefined) => void>;
     readonly "BigBuffer_IsOdd": EngineFunction<(this: void, pBignum: P<T, "BigBuffer"> | undefined) => number>;
     readonly "BigBuffer_IsOne": EngineFunction<(this: void, pBignum: P<T, "BigBuffer"> | undefined) => number>;
-    readonly "BigBuffer_IsPrime": EngineFunction<(this: void, pStack: P<T, "BigStack"> | undefined, pnCandidate: P<T, "BigBuffer"> | undefined) => number>;
+    readonly "BigBuffer_IsPrime": EngineFunction<(this: void, pnCandidate: P<T, "BigBuffer"> | undefined, pStack: P<T, "BigStack"> | undefined) => number>;
     readonly "BigBuffer_IsZero": EngineFunction<(this: void, pBignum: P<T, "BigBuffer"> | undefined) => number>;
     readonly "BigBuffer_Mul": EngineFunction<(this: void, pnResult: P<T, "BigBuffer"> | undefined, pnA: P<T, "BigBuffer"> | undefined, pnB: P<T, "BigBuffer"> | undefined, pStack: P<T, "BigStack"> | undefined) => void>;
     readonly "BigBuffer_MulMod": EngineFunction<(this: void, pnB: P<T, "BigBuffer"> | undefined, pnResult: P<T, "BigBuffer"> | undefined, pnA: P<T, "BigBuffer"> | undefined, pnModulus: P<T, "BigBuffer"> | undefined, pStack: P<T, "BigStack"> | undefined) => void>;
