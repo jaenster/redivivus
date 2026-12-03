@@ -156,13 +156,13 @@ bool __fastcall Q24_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 }
 
 // Uses the A3Q7 data of quest slot QUESTINT_UnknownDuplicate1 (D2QuestDataA3Q7Strc).
-// Returns 0 if that quest data is missing or bHasSpawnCoords (+0) is false. Otherwise writes
-// nDarkWandererX/Y (+4/+8) to pnParam[0]/[1]. On the first call (bCoordsAdjusted, +2, false) it sets bCoordsAdjusted and
+// Returns 0 if that quest data is missing or bHasSpawnCoords (+0) is false. Otherwise copies
+// tDarkWandererCoords (+4) to *pCoords. On the first call (bCoordsAdjusted, +2, false) it sets bCoordsAdjusted and
 // probes TestCollisionByCoordinates(mask 0x3C01) at (X, Y-0x14), then (X, Y-0xB), (X+2, Y-0xB),
 // (X-2, Y-0xB), then (X, Y-8); it takes the first free point, and if (X, Y-8) is blocked stores
-// (X, Y-3) without probing it. The chosen point is stored back in nDarkWandererX/Y. Returns 1. Only caller: AITHINK_Fn1_DarkWanderer.
+// (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: AITHINK_Fn1_DarkWanderer.
 // 1.14d mac: 0023397e
-BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pnCoords) {
+BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CoordStrc * pCoords) {
     BOOL bCollisionBlocked;
     D2QuestDataStrc* pWandererQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_UnknownDuplicate1);
     if (!pWandererQuestData) {
@@ -174,58 +174,53 @@ BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc *
       return 0;
     }
 
-    *pnCoords = pA3Q7Data->nDarkWandererX;
-    pnCoords[1] = pA3Q7Data->nDarkWandererY;
+    pCoords->nX = pA3Q7Data->tDarkWandererCoords.nX;
+    pCoords->nY = pA3Q7Data->tDarkWandererCoords.nY;
     if (pA3Q7Data->bCoordsAdjusted) {
       return 1;
     }
 
-    pnCoords[1] += -0x14;
+    pCoords->nY += -0x14;
     pA3Q7Data->bCoordsAdjusted = true;
-    bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, *pnCoords, pnCoords[1], 0x3c01);
+    bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
     if (bCollisionBlocked) {
-      int32_t nSavedX;
-      pnCoords[1] += 9;
-      bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, *pnCoords, pnCoords[1], 0x3c01);
+      pCoords->nY += 9;
+      bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
       if (bCollisionBlocked) {
-        *pnCoords += 2;
-        bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, *pnCoords, pnCoords[1], 0x3c01);
+        pCoords->nX += 2;
+        bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
         if (bCollisionBlocked) {
-          *pnCoords += -4;
-          bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, *pnCoords, pnCoords[1], 0x3c01);
+          pCoords->nX += -4;
+          bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
           if (bCollisionBlocked) {
-            nSavedX = pA3Q7Data->nDarkWandererX;
-            *pnCoords = nSavedX;
-            pnCoords[1] = pA3Q7Data->nDarkWandererY;
-            pnCoords[1] += -8;
-            bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, nSavedX, pnCoords[1], 0x3c01);
+            int32_t nSavedX = pA3Q7Data->tDarkWandererCoords.nX;
+            pCoords->nX = nSavedX;
+            pCoords->nY = pA3Q7Data->tDarkWandererCoords.nY;
+            pCoords->nY += -8;
+            bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, nSavedX, pCoords->nY, 0x3c01);
             if (!bCollisionBlocked) {
-              pA3Q7Data->nDarkWandererX = *pnCoords;
-              pA3Q7Data->nDarkWandererY = pnCoords[1];
+              pA3Q7Data->tDarkWandererCoords = *pCoords;
               return 1;
             }
 
-            pnCoords[1] += 5;
-            pA3Q7Data->nDarkWandererX = *pnCoords;
-            pA3Q7Data->nDarkWandererY = pnCoords[1];
+            pCoords->nY += 5;
+            pA3Q7Data->tDarkWandererCoords = *pCoords;
             return 1;
           }
         }
 
-        pA3Q7Data->nDarkWandererX = *pnCoords;
-        pA3Q7Data->nDarkWandererY = pnCoords[1];
+        pA3Q7Data->tDarkWandererCoords = *pCoords;
         return 1;
       }
     }
 
-    pA3Q7Data->nDarkWandererX = *pnCoords;
-    pA3Q7Data->nDarkWandererY = pnCoords[1];
+    pA3Q7Data->tDarkWandererCoords = *pCoords;
     return 1;
 }
 
 // Object init function that works on the A3Q7 data of quest slot
 // QUESTINT_UnknownDuplicate1. If bQuestCompleted (+1) is set, it stores (nX+7, nY) in
-// nDarkWandererX/Y (+4/+8), picks a room with DRLGROOM_FindBetterNearbyRoom and spawns monster
+// tDarkWandererCoords (+4), picks a room with DRLGROOM_FindBetterNearbyRoom and spawns monster
 // class 0x170 there with SpawnMonsterAtRoomPos. If the spawn succeeds it clears bQuestCompleted.
 // It always sets bHasSpawnCoords (+0) so that Q24_GetDarkWandererSpawnCoords can answer.
 // 1.14d mac: 00233ab9
@@ -240,11 +235,11 @@ void __fastcall Objects_InitFn43_DarkWanderer(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataA3Q7Strc* pA3Q7Data = pQuestData->pQuestSpecificData.pA3Q7;
     if (pA3Q7Data->bQuestCompleted) {
       D2RoomStrc* pRoom;
-      pA3Q7Data->nDarkWandererX = pInitArg->nX + 7;
+      pA3Q7Data->tDarkWandererCoords.nX = pInitArg->nX + 7;
       nSpawnY = pInitArg->nY;
-      pA3Q7Data->nDarkWandererY = nSpawnY;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pInitArg->pRoom, pA3Q7Data->nDarkWandererX, nSpawnY);
-      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->nDarkWandererX, pA3Q7Data->nDarkWandererY, 0x170, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+      pA3Q7Data->tDarkWandererCoords.nY = nSpawnY;
+      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pInitArg->pRoom, pA3Q7Data->tDarkWandererCoords.nX, nSpawnY);
+      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->tDarkWandererCoords.nX, pA3Q7Data->tDarkWandererCoords.nY, 0x170, eD2MonsterAnimMode_ns::Neutral, -1, 0);
       if (pSpawnedMonster) {
         pA3Q7Data->bQuestCompleted = false;
       }
