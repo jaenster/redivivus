@@ -876,28 +876,17 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
 }
 
 static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
-    ::SGAMEDATA* pGame;
-    int pStatListFullPtr;
-    int nHpRegen;
-    int nGameFrame;
-    int nHP = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+    const int nHP = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
     D2StatListExStrc* pHpPotStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_healthpot);
-    if (pHpPotStatList && nMaxHp) {
-      uint8_t byPct;
-      pGame = UNIT::SUnit::GetGamePointer(pUnit);
-      pStatListFullPtr = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pHpPotStatList);
-      nGameFrame = pGame->dwGameFrame;
-      nHpRegen = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pHpPotStatList, UNITSTAT_hpregen, 0);
-      byPct = (uint8_t)((nHpRegen * (pStatListFullPtr - nGameFrame) + nHP >> 8) * 100 / nMaxHp);
-      if (byPct > 100) {
-        return 100;
-      }
-
-      return byPct;
+    if (!pHpPotStatList || !nMaxHp) {
+      return 0;
     }
 
-    return 0;
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    const int nFrames = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pHpPotStatList) - pGame->dwGameFrame;
+    const uint8_t nPercent = (uint8_t)(((D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pHpPotStatList, UNITSTAT_hpregen, 0) * nFrames + nHP) >> 8) * 100 / nMaxHp);
+    return nPercent > 100 ? 100 : nPercent;
 }
 
 using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
