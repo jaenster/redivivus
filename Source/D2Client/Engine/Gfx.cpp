@@ -2001,52 +2001,32 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
     static uint32_t gaNearbyPlayerCofUpdateQueue[8] = { 0x5, 0x6, 0x1, 0x2, 0x3, 0x7, 0xa, 0x4 }; D2_STATIC_GUARD(gaNearbyPlayerCofUpdateQueue, "D2Client::Engine::Gfx::Gfx_UpdateNearbyUnitGfx::gaNearbyPlayerCofUpdateQueue");
     static uint32_t gnNearbyPlayerCofCount = 0x8; D2_STATIC_GUARD(gnNearbyPlayerCofCount, "D2Client::Engine::Gfx::Gfx_UpdateNearbyUnitGfx::gnNearbyPlayerCofCount");
 
-    uint32_t nEvictCount;
-    uint32_t nIdx;
-    D2RoomStrc** ppAdjacentRooms;
-    uint32_t nRoomCount;
-    uint32_t nRoomIdx;
-    int nSeqMode;
-    int nClassId;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    D2RoomStrc* pPlayerRoom;
-    pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI());
     if (!pPlayerRoom) {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-    uint32_t nLoadUiCounter;
-    nLoadUiCounter = 0;
-    for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx = nIdx + 1) {
-      nIdx = nRoomIdx;
+    D2RoomStrc** ppAdjacentRooms;
+    int nRoomCount;
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &ppAdjacentRooms, &nRoomCount);
+    int nLoadUiCounter = 0;
+    for (uint32_t nRoomIdx = 0; nRoomIdx < nRoomCount; ++nRoomIdx) {
       if (gnGfxThrottleUpdateFrameCountDynamic) {
         if (!bShowLoadingUi || gnGfxDirectionCountCache) {
-          nEvictCount = nLoadUiCounter & 0x1f;
-          nLoadUiCounter++;
-          if (nEvictCount) {
+          if (nLoadUiCounter++ & 0x1f) {
             UI::Draw::Draw_UI_LoadGame(1);
           }
         }
-        if (!gnGfxThrottleUpdateFrameCountDynamic) {
-          goto check_load_backlog;
-        }
-      } else {
-        check_load_backlog:
-        nEvictCount = D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads();
-        if (nEvictCount >= 0x1e) {
-          return;
-        }
       }
 
-      pUnit = ppAdjacentRooms[nIdx]->pUnitList;
-      for (; pUnit; pUnit = pUnit->pRoomNext) {
-        eUnitType = UNIT_COUNT;
-        eUnitType = pUnit->eUnitType;
-        nClassId = pUnit->nClassId;
-        nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+      if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads() >= 0x1e) {
+        return;
+      }
+
+      for (D2UnitStrc* pUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        eD2UnitType eUnitType = GetTypeInline(pUnit);
+        int nClassId = GetClassIdInline(pUnit);
+        int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
         if (eUnitType == UNIT_MONSTER) {
           if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nSeqMode != 0xc || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[0xc])) {
@@ -2057,18 +2037,14 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
             bShowLoadingUi = 0;
           }
 
-          for (nIdx = 0; nIdx < gnNearbyPlayerCofCount; nIdx++) {
-            GFX_AsyncLoadPlayerSprites(bShowLoadingUi, gaNearbyPlayerCofUpdateQueue[nIdx], pUnit);
-          }
-        }
-        if (!gnGfxThrottleUpdateFrameCountDynamic) {
-          nIdx = D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads();
-          if (nIdx >= 0x1e) {
-            return;
+          for (uint32_t nModeIdx = 0; nModeIdx < gnNearbyPlayerCofCount; ++nModeIdx) {
+            GFX_AsyncLoadPlayerSprites(bShowLoadingUi, gaNearbyPlayerCofUpdateQueue[nModeIdx], pUnit);
           }
         }
 
-        nIdx = nRoomIdx;
+        if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads() >= 0x1e) {
+          return;
+        }
       }
     }
 }
@@ -2396,47 +2372,53 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065583
 BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, uint32_t nUnused, int32_t bCenterAdjust) {
-    BOOL pCofIdentity;
-    D2UnitStrc* pOwnerUnit;
-    D2InventoryStrc* pInventoryUsed;
-    int32_t nTransformGfx;
-    int32_t nOriginXAdj = nOriginX;
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (pCofIdentity = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) , !pCofIdentity) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
-      pInventoryUsed = pUnit->pInventory;
+    D2UnitStrc* pOwner;
+    D2InventoryStrc* pInventory;
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      pInventory = pOwner->pInventory;
     } else {
-      pInventoryUsed = pOwnerUnit->pInventory;
+      pInventory = pUnit->pInventory;
     }
 
-    uint32_t nCofIdentity = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, -1, 1);
-    D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nCofIdentity, -1);
-    if (!pGfxInfoUnk) {
-      GFX_EnsureUnitCofLoaded(pUnit, nCofIdentity, -1);
+    uint32_t nWeaponClassIndex;
+    const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, -1, 1);
+    if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1)) {
+      GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
     }
 
     eD2UnitType eUnitType = pUnit->eUnitType;
     int nClassId = pUnit->nClassId;
-    int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
-    uint8_t* pData = GFX_GetGfxInfoCofData(pUnit, pSeqMode);
-    if (!pData) {
+    int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
+    uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
+    if (!pCofData) {
       return 0;
     }
 
-    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
+    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pCofData);
     if (!pCofHeader) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd3);
       exit(-1);
     }
 
-    int nLeftX = pCofHeader->nXMin + nOriginXAdj;
+    int nLeftX = pCofHeader->nXMin + nOriginX;
     if (bCenterAdjust) {
       nLeftX -= (pCofHeader->nYMax - pCofHeader->nYMin) / 2;
     }
-    if (!(nLeftX < UI::ui::ScreenSizeX - 1 && pCofHeader->nXMax + nOriginXAdj >= 0 && pCofHeader->nYMax + nOriginY >= 0)) {
+
+    if (nLeftX >= UI::ui::ScreenSizeX - 1) {
       return 0;
     }
 
-    return (uint32_t)(pCofHeader->nYMin + nOriginY < UI::Inv::ScreenSizeY - 1);
+    if (pCofHeader->nXMax + nOriginX < 0) {
+      return 0;
+    }
+
+    if (pCofHeader->nYMax + nOriginY < 0) {
+      return 0;
+    }
+
+    return pCofHeader->nYMin + nOriginY < UI::Inv::ScreenSizeY - 1;
 }
 
 // Registers: nAct (ECX) is passed by the caller but not read.
