@@ -274,7 +274,6 @@ extern int ScreenSizeY;
 extern int32_t gpInventoryContextUi;
 extern int gnPanelOffsetX;
 extern int gnPanelOffsetY;
-extern uint32_t gbInvBodySlotUnderCursorExists;
 extern int g_nCurrentInventoryPage;
 extern D2UnitStrc * pItemToDescribe;
 extern uint32_t gbInvExpansionTabVisible;

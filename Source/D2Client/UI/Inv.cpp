@@ -168,9 +168,7 @@ D2GridScreenCoordinates pHirelingGridScreenCoordinates = {}; D2_GLOBAL_GUARD(pHi
 static int gnInvMouseY = 0; D2_STATIC_GUARD(gnInvMouseY, "gnInvMouseY");
 static int gbInvNpcScreenCoordsInitialized = 0; D2_STATIC_GUARD(gbInvNpcScreenCoordsInitialized, "gbInvNpcScreenCoordsInitialized");
 static BOOL gbInvItemUnderCursorExists = 0; D2_STATIC_GUARD(gbInvItemUnderCursorExists, "gbInvItemUnderCursorExists");
-namespace D2Client::UI::Inv {
-uint32_t gbInvBodySlotUnderCursorExists = 0; D2_GLOBAL_GUARD(gbInvBodySlotUnderCursorExists, "D2Client::UI::Inv::gbInvBodySlotUnderCursorExists");
-} // namespace D2Client::UI::Inv
+static uint32_t gbInvBodySlotUnderCursorExists = 0; D2_STATIC_GUARD(gbInvBodySlotUnderCursorExists, "gbInvBodySlotUnderCursorExists");
 static BOOL DrawShopRelated = 0; D2_STATIC_GUARD(DrawShopRelated, "DrawShopRelated");
 namespace D2Client::UI::Inv {
 int g_nCurrentInventoryPage = 0; D2_GLOBAL_GUARD(g_nCurrentInventoryPage, "D2Client::UI::Inv::g_nCurrentInventoryPage");
