@@ -169,7 +169,7 @@ static uint32_t gdwADPCMCoefficient[89] = {
     0x7462,
     0x7fff
 }; D2_STATIC_GUARD(gdwADPCMCoefficient, "gdwADPCMCoefficient");
-static SCompCodecEntryStrc paSCompDecompressCodecTable[5] = {
+static const SCompCodecEntryStrc paSCompDecompressCodecTable[5] = {
     {
         /* .dwMethodMask = */ 0x40,
         /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::SCOMP_AdpcmMonoDecompress
@@ -926,121 +926,72 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 // @seealso SCompCompress 0041e570
 // 1.14d mac: 0000f32f
 BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSizeIn, void * pvUserData) {
-    // Frame slots -12..-4 are ONE object: &nSavedSize is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nSavedSize;
-      uint32_t nDestSize;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t dwFlagsTmp;
-    uint32_t nSrcSize;
-    pfnSCompCodec* ppMethodEntry;
-    uint32_t* pSrcCur;
-    uint32_t* pStageTarget;
-    int32_t bTempBufShared;
-    uint32_t dwMethodFlags;
-    uint8_t byCompressionMask;
-    __frame0.nDestSize = *pnDstSize;
-    if (!(!nSrcSizeIn ? 0 : (pDst ? (__frame0.nDestSize < nSrcSizeIn) - 1 : 0) & (pSrc != 0 ? (uint32_t)-1 : 0))) {
-      SErr::SErrSetLastError(0x57);
-      return 0;
-    }
-    if (nSrcSizeIn == __frame0.nDestSize) {
+    uint32_t nDestSize = *pnDstSize;
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pDst);
+    D2_CHECKS_ASSUME_(pDst);
+    D2_CHECK(nDestSize >= nSrcSizeIn);
+    D2_CHECKS_ASSUME_(nDestSize >= nSrcSizeIn);
+    D2_CHECK(pSrc);
+    D2_CHECKS_ASSUME_(pSrc);
+    D2_CHECK(nSrcSizeIn >= sizeof(uint8_t));
+    D2_CHECKS_ASSUME_(nSrcSizeIn >= sizeof(uint8_t));
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+
+    // Stored uncompressed.
+    if (nSrcSizeIn == nDestSize) {
       if (pDst != pSrc) {
         SMem::SMemCopy(pDst, pSrc, nSrcSizeIn);
-        return 1;
       }
-    } else {
-      uint32_t* pStageBuf;
-      byCompressionMask = (uint8_t)*pSrc;
-      dwMethodFlags = (uint32_t)byCompressionMask;
-      pSrcCur = (uint32_t*)((char*)pSrc + 1);
-      nSrcSize = nSrcSizeIn - 1;
-      nSrcSizeIn = (uint32_t)((byCompressionMask & 8) != 0);
-      if (byCompressionMask & 2) {
-        nSrcSizeIn++;
-      }
-      if (byCompressionMask & 1) {
-        nSrcSizeIn++;
-      }
-      if (byCompressionMask & 0x80) {
-        nSrcSizeIn++;
-      }
-      if (byCompressionMask & 0x40) {
-        nSrcSizeIn++;
-      }
-
-      uint32_t* pWorkBuf = nullptr;
-      if (byCompressionMask & 0x34) {
-        return 0;
-      }
-
-      /* Parameter SLOT REUSE - two distinct source variables share each slot:
-                           [EBP+0x10] (param pSrc)      -> from here on it is pWorkBuf, the ping-pong
-                         scratch buffer.
-                                                           Initialised to 0 here via EAX, which is
-                         provably 0 because
-                                                           0041e7ea already returned when (byMethod &
-                         0x34) != 0.
-                                                           Decompiler renders self as "pSrc =
-                         dwMethodFlags & 0xffffff34".
-                           [EBP+0x14] (param nSrcSizeIn)-> from 0041e7a4 on it is nCodecPassCount
-                         (popcount of the
-                                                           supported method bits
-                         0x08,0x02,0x01,0x80,0x40).
-                         Any instrumentation that reads pSrc/nSrcSizeIn after 0041e7a4 reports the
-                         reused value, not
-                         the caller's argument. */ bTempBufShared = 0;
-      if (nSrcSizeIn >= 2 || (uint32_t*)((char*)pDst + nSrcSize) > pSrcCur && (uint32_t*)((char*)pSrcCur + nSrcSize) > pDst && nSrcSizeIn) {
-        pWorkBuf = SCOMP_s_AllocDecompressBuffer(__frame0.nDestSize, &bTempBufShared);
-      }
-
-      /* Codec table walk (verified): ESI starts at 0x6cfee8 =
-                         paSCompDecompressCodecTable + 0x24,
-                         i.e. &table[4].pfnCodec. Each iteration reads mask at [ESI-4] and fn at
-                         [ESI], then
-                         SUB ESI,8 and continues while ESI >= 0x6cfec8 (signed, 0041e88a/0041e890).
-                         Five entries,
-                         walked BACKWARDS: 0x08->0041e000, 0x02->0041e340, 0x01->0041f9e0,
-                         0x80->0041e400,
-                         0x40->0041e3a0. The decompiler's "ppMethodEntry += -2 while 0x6cfec7 <
-                         ppMethodEntry" is
-                         correct (pfnSCompCodec** stride 2 == 8 bytes). */ ppMethodEntry = &paSCompDecompressCodecTable[4].pfnCodec;
-      dwFlagsTmp = dwMethodFlags;
-      do {
-        pStageBuf = pSrcCur;
-        if ((uintptr_t)ppMethodEntry[-1] & dwFlagsTmp) {
-          nSrcSizeIn--;
-          pStageTarget = pWorkBuf;
-          if (!(nSrcSizeIn & 1)) {
-            pStageTarget = pDst;
-          }
-
-          pStageBuf = pStageTarget;
-          if ((uint32_t*)((char*)pStageTarget + nSrcSize) > pSrcCur && (uint32_t*)(nSrcSize + (char*)pSrcCur) > pStageTarget && ((uint32_t*)((char*)pStageTarget + nSrcSize) <= pWorkBuf || (pStageBuf = pDst , (uint32_t*)(nSrcSize + (char*)pWorkBuf) <= pStageTarget))) {
-            pStageBuf = pWorkBuf;
-          }
-
-          __frame0.nSavedSize = __frame0.nDestSize;
-          (**ppMethodEntry)(pStageBuf, &__frame0.nSavedSize, pSrcCur, nSrcSize, pvUserData);
-          dwFlagsTmp = dwMethodFlags;
-          nSrcSize = __frame0.nSavedSize;
-        }
-
-        ppMethodEntry += -2;
-        pSrcCur = pStageBuf;
-      } while ((intptr_t)ppMethodEntry >= (intptr_t)&paSCompDecompressCodecTable[0].pfnCodec);
-
-      if (pStageBuf != pDst) {
-        SMem::SMemCopy(pDst, pStageBuf, nSrcSize);
-      }
-
-      *pnDstSize = nSrcSize;
-      SCOMP_ReleaseTempBuffer(bTempBufShared, pWorkBuf);
+      return 1;
     }
 
+    // The first byte names the methods; count them and refuse any this build lacks.
+    uint32_t dwMethods = *(uint8_t*)pSrc;
+    pSrc = (uint32_t*)((uint8_t*)pSrc + 1);
+    --nSrcSizeIn;
+    uint32_t nOperations = 0;
+    uint32_t dwUnknown = dwMethods;
+    int i;
+    for (i = _countof(paSCompDecompressCodecTable) - 1; i >= 0; --i) {
+      if (dwMethods & paSCompDecompressCodecTable[i].dwMethodMask) {
+        ++nOperations;
+      }
+      dwUnknown &= ~paSCompDecompressCodecTable[i].dwMethodMask;
+    }
+    if (dwUnknown) {
+      return 0;
+    }
+
+    int32_t bTempBufShared = 0;
+    uint32_t* pWorkBuf = nullptr;
+    if (nOperations >= 2 || (SCOMP_RangesOverlap((uint8_t*)pDst, (uint8_t*)pSrc, nSrcSizeIn) && nOperations)) {
+      pWorkBuf = SCOMP_s_AllocDecompressBuffer(nDestSize, &bTempBufShared);
+    }
+
+    // Apply each method, last table entry first, alternating between the destination and the work buffer.
+    uint8_t* pCurrent = (uint8_t*)pSrc;
+    uint32_t nCurrentSize = nSrcSizeIn;
+    for (i = _countof(paSCompDecompressCodecTable) - 1; i >= 0; --i) {
+      if (dwMethods & paSCompDecompressCodecTable[i].dwMethodMask) {
+        --nOperations;
+        uint8_t* pTarget = (nOperations & 1) ? (uint8_t*)pWorkBuf : (uint8_t*)pDst;
+        if (SCOMP_RangesOverlap(pTarget, pCurrent, nCurrentSize)) {
+          pTarget = SCOMP_RangesOverlap(pTarget, (uint8_t*)pWorkBuf, nCurrentSize) ? (uint8_t*)pDst : (uint8_t*)pWorkBuf;
+        }
+
+        uint32_t nTargetSize = nDestSize;
+        paSCompDecompressCodecTable[i].pfnCodec(pTarget, &nTargetSize, pCurrent, nCurrentSize, pvUserData);
+        pCurrent = pTarget;
+        nCurrentSize = nTargetSize;
+      }
+    }
+
+    if (pCurrent != (uint8_t*)pDst) {
+      SMem::SMemCopy(pDst, pCurrent, nCurrentSize);
+    }
+    *pnDstSize = nCurrentSize;
+    SCOMP_ReleaseTempBuffer(bTempBufShared, pWorkBuf);
     return 1;
 }
 
