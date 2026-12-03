@@ -39,15 +39,6 @@ static uint32_t gnAuraDamageScale_ManaAbsorb[3] = { 0xffffffff, 0x0, 0xffffffff 
 
 namespace D2Game { namespace SKILLS { namespace SkillSor {
 
-int32_t __fastcall GetTxtTableParam6(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-    if (!pSkillsTxt) {
-      return 0;
-    }
-
-    return pSkillsTxt->Param[6];
-}
-
 static void SKILLSOR_OnInfernoExpire(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     uint32_t nFrames = 1;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
@@ -1033,7 +1024,7 @@ BOOL __fastcall Skills_SrvDoFunc_029_ThunderStorm(::SGAMEDATA * pGame, D2UnitStr
 
     if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillsTxt->aurastate) && !D2Common::Skills::SKILL_GetParam2(pSkill)) {
       const uint32_t nPrevTargetGUID = D2Common::Skills::SKILL_GetParam1(pSkill);
-      const int32_t nAreaRange = GetTxtTableParam6(eSkill);
+      const int32_t nAreaRange = SkillDruid::GetTxtTableParam6(eSkill);
       D2UnitStrc* pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAreaRange, 3, nPrevTargetGUID, nullptr);
       if (pTarget) {
         D2UnitStrc* pMissile = SKILLSOR_CreateMissileAtTarget(pGame, eMissileId, eSkill, nSkillLvl, pTarget, pUnit);
