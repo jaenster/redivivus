@@ -15905,8 +15905,8 @@ export interface NS_Storm_Source_SLog<T extends Tier> {
 }
 export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "MISC_OperatorDeleteShim": EngineFunction<(this: void, p: P<T, "void"> | undefined) => void>;
-    readonly "SMEM_AllocateHeap": EngineFunction<(this: void, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number, szName: P<T, "char"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
-    readonly "SMEM_AllocateHeapBlock": EngineFunction<(this: void, nSize: number, byFlags: number, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "SMEM_AllocateHeap": EngineFunction<(this: void, szName: P<T, "char"> | undefined, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number) => P<T, "D2FogHeapDescStrc"> | undefined>;
+    readonly "SMEM_AllocateHeapBlock": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, nSize: number, byFlags: number) => P<T, "uint32_t"> | undefined>;
     readonly "SMEM_BlockFromObject": EngineFunction<(this: void, pObject: P<T, "void"> | undefined) => P<T, "D2FogHeapBlockHdrStrc"> | undefined>;
     readonly "SMEM_CheckValidBlock": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, bReportError: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => number>;
     readonly "SMEM_CombineFreeBlocks": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
