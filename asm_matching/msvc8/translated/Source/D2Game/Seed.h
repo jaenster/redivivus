@@ -21,7 +21,7 @@ namespace D2Game { namespace Seed {
 
 // Function declarations
 __declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
-__declspec(noinline) inline int32_t __fastcall SEED_RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
+inline int32_t __fastcall SEED_RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
 __declspec(noinline) inline int32_t __fastcall SEED_RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 
 }} // namespace D2Game::Seed
