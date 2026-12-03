@@ -189,7 +189,7 @@ jobs:
           ccache -z
           ninja -C build-modern d2_modern_objs d2_modern d2_modern_app \
             d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test d2_fogmem_test d2_scomp_test \
-            d2_sockets_test d2_directsound_test d2_uni_test
+            d2_unicode_format_test d2_sockets_test d2_directsound_test d2_uni_test
           ccache -s
 
       # Headless: SDL's dummy audio and video drivers, no window and no sound device.
@@ -200,7 +200,7 @@ jobs:
         run: |
           set -e
           for t in d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test d2_fogmem_test d2_scomp_test \
-                   d2_sockets_test d2_directsound_test d2_uni_test; do
+                   d2_unicode_format_test d2_sockets_test d2_directsound_test d2_uni_test; do
             echo "::group::$t"
             ./build-modern/$t
             echo "::endgroup::"

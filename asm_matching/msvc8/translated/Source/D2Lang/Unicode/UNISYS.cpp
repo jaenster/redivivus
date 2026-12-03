@@ -319,8 +319,10 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
     va_start(__va, wszFmt);
     uint16_t* pFmtSpec;
     uint16_t* pArgCur;
-    int nCopyLen;
-    int nDstOffset;
+    // Distances between the destination and a source string (the copies below reach one from the
+    // other by it): pointer-wide, since on a 64-bit target the two may lie more than 2^31 apart.
+    intptr_t nCopyLen;
+    intptr_t nDstOffset;
     int nCharCount;
     uint16_t** ppArgCur;
     uint16_t* pFmtSpecPos;
@@ -421,7 +423,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
             }
 
             pFmtSpec = wszNumBuf;
-            nCopyLen = (int)((intptr_t)wszDst - (intptr_t)pFmtSpec);
+            nCopyLen = (intptr_t)wszDst - (intptr_t)pFmtSpec;
             do {
               wFmtChar = *pFmtSpec;
               *(uint16_t*)(nCopyLen + (char*)pFmtSpec) = wFmtChar;
@@ -447,25 +449,12 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
               return;
             }
 
-#if !defined(_WIN32) && D2_OS_LINUX
-            // The copy below reaches wszDst from the argument by their distance as an int, which
-            // on a 64-bit Linux stack and heap (2^47 apart) it is not: copied through a cursor.
-            {
-              uint16_t* pOut = wszDst;
-              do {
-                wChar = *pArgSave;
-                *pOut++ = wChar;
-                pArgSave++;
-              } while (wChar);
-            }
-#else
-            nCopyLen = (int)((intptr_t)wszDst - (intptr_t)pArgSave);
+            nCopyLen = (intptr_t)wszDst - (intptr_t)pArgSave;
             do {
               *(uint16_t*)(nCopyLen + (char*)pArgSave) = *pArgSave;
               wChar = *pArgSave;
               pArgSave++;
             } while (wChar);
-#endif
 
             wszDst += nDstOffset;
             nCharCount += nDstOffset;
@@ -477,7 +466,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
             }
 
             pFmtSpec = wszFmtBuf;
-            nDstOffset = (int)((intptr_t)wszDst - (intptr_t)pFmtSpec);
+            nDstOffset = (intptr_t)wszDst - (intptr_t)pFmtSpec;
             do {
               wFmtChar = *pFmtSpec;
               *(uint16_t*)(nDstOffset + (char*)pFmtSpec) = wFmtChar;
