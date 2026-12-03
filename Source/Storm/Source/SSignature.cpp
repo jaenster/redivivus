@@ -187,18 +187,18 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
     CryptRSA_Prepare(rsaPair2, pModulusBytes, nKeySize, pPublicExponent, nPublicExponentLen); // 0041d63a-0041d64a
     CryptRSA_Process(rsaPair2, pSig2, nKeySize);                 // 0041d64f-0041d657
 
-    if (SMem::SMemCmp(pSig2, pHash, nKeySize) == 0) { // 0041d65c-0041d669
-      *(uint32_t*)(pDataBytes + nMarkerOffset) = 0x5349474e;     // 0041d686  'SIGN'
-      SMem::SMemCopy(pDataBytes + nMarkerOffset + 4, pSig1, nKeySize); // 0041d685-0041d693
-      *pnDataLen = (uint32_t)(nMarkerOffset + nKeySize + 4);     // 0041d69b / 0041d69f
-      SSIG_FreeRSAPair(rsaPair2);                        // 0041d6a1 / 0041d6a4
-      SSIG_FreeRSAPair(rsaPair1);                        // 0041d6a9 / 0041d6ac
-      return 1;                                                  // 0041d6b1  MOV EAX,0x1
-    } else {
-      SSIG_FreeRSAPair(rsaPair2);                        // 0041d66b / 0041d66e
-      SSIG_FreeRSAPair(rsaPair1);                        // 0041d673 / 0041d676
+    if (SMem::SMemCmp(pSig2, pHash, nKeySize)) {                // 0041d65c-0041d669
+      SSIG_FreeRSAPair(rsaPair2);                                // 0041d66b / 0041d66e
+      SSIG_FreeRSAPair(rsaPair1);                                // 0041d673 / 0041d676
       return 0;                                                  // 0041d67b  XOR EAX,EAX
     }
+
+    *(uint32_t*)(pDataBytes + nMarkerOffset) = 0x5349474e;       // 0041d686  'SIGN'
+    SMem::SMemCopy(pDataBytes + nMarkerOffset + 4, pSig1, nKeySize); // 0041d685-0041d693
+    *pnDataLen = (uint32_t)(nMarkerOffset + nKeySize + 4);       // 0041d69b / 0041d69f
+    SSIG_FreeRSAPair(rsaPair2);                                  // 0041d6a1 / 0041d6a4
+    SSIG_FreeRSAPair(rsaPair1);                                  // 0041d6a9 / 0041d6ac
+    return 1;                                                    // 0041d6b1  MOV EAX,0x1
 }
 
 // @sourcefile .\SOURCE\SSignature.cpp
