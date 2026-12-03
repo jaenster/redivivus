@@ -1009,7 +1009,7 @@ void __fastcall SUNITINACTIVE_RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) 
                       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
                       exit(-1);
                     }
-                    if (pCurUnitRecord->nGameFrame < (intptr_t)uSlot14.pInactiveItemList + pGame->dwGameFrame) {
+                    if (pCurUnitRecord->nGameFrame < uSlot14.nGrowInterval + pGame->dwGameFrame) {
                       nGrowStepsElapsed = (pGame->dwGameFrame - pCurUnitRecord->nGameFrame) / uSlot14.nGrowInterval;
                       if (nGrowStepsElapsed >= 1) {
                         nGrowStepsElapsed = 1;

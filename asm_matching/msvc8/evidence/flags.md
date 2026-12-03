@@ -415,28 +415,47 @@ Measured with the row on `Source/Fog/`: all 24 Fog TUs rebuilt and checked, thos
 `~TSList` (0040fd90) MATCH, no function of the module loses its MATCH. The other modules keep `/EHsc`
 until a class there is modelled and measured the same way.
 
-## /GL (LTCG) for Fog/Debug - measured, not adoptable by the oracle yet
+## /GL (LTCG) per module - DONE, no module adopted
 
-The Rich header counts 12 `Utc1400_LTCG_CPP` objects. Fog/Debug's symbol
-functions take their arguments in registers from callers in another TU
-(objects.tsv: GetModuleInfoForAddress 00401df0 and GetSourceLineForAddress
-004020d0 in EDI/ESI from Fog/Engine/Application, DEBUG_FormatAddressInfo
-00405250 in EBX). Compiled `/GL` and linked `/LTCG` (Fog/Debug and
-Fog/Engine/Application, `link /LTCG /DLL /NOENTRY /FORCE:UNRESOLVED`), VC8
-gives them exactly that convention; compiled and linked plainly, it reads them
-from the stack:
+The flags table is keyed by original module (flags.tsv): a module's settings apply to every TU
+of it, since before 1.14 each module was its own project. A module with `/GL` compiles to IL
+and the build links all such objects `/LTCG` and cuts the generated code back into objects
+(zig/src/ltcg.zig): the outside world is every other object's references plus the runtime's
+entries, imports bind to the Platform SDK libraries, the rest to stubs. Checked on the plain
+objects first: routed through the same link and cut, the whole tree audits identically
+(13881 of 14901, 2173279 bytes, tree d43961f).
+
+Evidence for /GL in the binary: the Rich header counts 12 `Utc1400_LTCG_CPP` objects against
+512 `Utc1400_CPP`, so at most 12 objects, not a large module. Register-passed arguments between
+our TUs in the crash block 00401000..004067d0 (objects.tsv: crashy 00401540 from
+Fog/Engine/Application and Fog/File; Fog/Debug 00401df0, 004020d0 from Application;
+Fog/File 00404010, 00404150 from crashy; Application 00405250 from Fog/File) and the lock
+constructor taking `this` on the stack and returning it (00401a40) point there. Each module
+that owns TUs in that block, measured whole-tree, `oracle check /`, against 13881:
 
 ```
-                              original   plain   /GL+/LTCG   (instructions incl. padding)
-GetModuleInfoForAddress       80         105     93          args in [esi]/[edi], as the original
-GetSymbolNameForAddress       111        129     116
-GetSourceLineForAddress       77         91      79
-DEBUG_FormatAddressInfo       126        144     131
+module /GL           MATCH   gained                       lost
+crashy               13881   00401000 CRT_LocalTime_Thunk 00401a30 ILT_strrchr
+crashy + Game        13875   00401000                     00401a30; Game::Main 004059a0, 004059d0,
+                                                          00405f00, 004064c0, 004065e0, 004066e0
+Fog (24 TUs)         13636   net -245, in both Fog bands
 ```
 
-Most of the rest of the gap in Fog/Debug is the original's C++ EH frames
-(`push -1; push handler; fs:[0]`, the `__GSHandlerCheck_EH` stubs at
-006ca575..006ca6c5), which the bodies lack. Adopting `/GL` needs the oracle to
-judge those functions from a `/LTCG`-linked image instead of from their
-object (an `/GL` object holds IL, no code); until then the convention of these
-functions cannot be reproduced per TU.
+* **Game**: LTCG gives Main's functions that only Main calls a convention of its own
+  (PreInitApplication 004064c0 takes argc on the stack and argv in ECX;
+  MISC_InitD2IniAndIgnorelist 004059a0 becomes `ret 4`). The original keeps the declared
+  `__fastcall` (`cmp ecx, 1` on entry). So Main.obj was not `/GL`.
+* **crashy**: one for, one against. ILT_strrchr keeps its frame and tail-jumps in the original;
+  LTCG passes its arguments in registers. Net zero: not proven, the row stays without `/GL`.
+* **Fog**: 24 TUs in two bands, more than the 12 objects the Rich header allows, and it loses
+  245: rejected.
+
+A per-TU subset (Fog/File, Fog/Engine/Application, Fog/Debug, linked together) gains nothing
+of the 14 Fog/Debug and Application functions with the register traits and loses 8 more in
+Fog/Debug's own band: their registers are better explained by the functions having shared one
+object with their callers (file-static helpers, a TU-placement question) than by `/GL`. The 12
+LTCG objects remain unlocated; none of the game modules is one.
+
+The reference's /GL list (45 functions, 16 of them not MATCH: the 14 above and
+D2Common's 00633f40, 0064d0d0) is no exclusion for the oracle: the other 29
+(Collision, D2CMP) already MATCH without `/GL`, and the headline never left any of them out.

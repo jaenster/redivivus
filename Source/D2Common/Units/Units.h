@@ -32,15 +32,15 @@ typedef uint32_t eD2UnitType;
 namespace D2Common::Units {
 
 // Function declarations
-__attribute__((noinline)) inline eD2UnitType __fastcall GetType(struct D2UnitStrc * pUnit);
+inline eD2UnitType __fastcall GetType(struct D2UnitStrc * pUnit);
 __attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4);
 __attribute__((noinline)) inline int32_t __fastcall GetGUID(struct D2UnitStrc * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline eD2PlayerAnimMode __fastcall GetAnimMode(struct D2UnitStrc * pUnit);
+inline eD2PlayerAnimMode __fastcall GetAnimMode(struct D2UnitStrc * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(struct D2UnitStrc * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(struct D2UnitStrc * pUnit);
 __attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(struct D2UnitStrc * pUnit, uint32_t dwMask);
-__attribute__((noinline)) inline struct D2PoolManagerStrc * __fastcall GetMemPool(struct D2UnitStrc * pUnit);
+inline struct D2PoolManagerStrc * __fastcall GetMemPool(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetDirection(struct D2UnitStrc * pUnit);
 struct D2SkillStrc * __stdcall GetFirstSkill(struct D2UnitStrc * pUnit);
 struct D2SkillStrc * __stdcall GetLeftSkill(struct D2UnitStrc * pUnit);

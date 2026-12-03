@@ -1701,7 +1701,7 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca575",
+      "name": "_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ",
       "address": "006ca575",
       "lines": [
         {
@@ -1709,39 +1709,10 @@
           "address": "006ca575"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca575",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "7a02f1d7",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca595",
+      "name": "_ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ",
       "address": "006ca595",
       "lines": [
         {
@@ -1749,39 +1720,10 @@
           "address": "006ca595"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca595",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "8ca3dc62",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca5b5",
+      "name": "_ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z",
       "address": "006ca5b5",
       "lines": [
         {
@@ -1789,39 +1731,10 @@
           "address": "006ca5b5"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca5b5",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "7287dad6",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca5d5",
+      "name": "_ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z",
       "address": "006ca5d5",
       "lines": [
         {
@@ -1829,39 +1742,10 @@
           "address": "006ca5d5"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca5d5",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "e58c422f",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca5f5",
+      "name": "_ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z",
       "address": "006ca5f5",
       "lines": [
         {
@@ -1869,39 +1753,10 @@
           "address": "006ca5f5"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca5f5",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "fc17fbcf",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca615",
+      "name": "_ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z",
       "address": "006ca615",
       "lines": [
         {
@@ -1909,39 +1764,10 @@
           "address": "006ca615"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca615",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "f33015a7",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca635",
+      "name": "_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z",
       "address": "006ca635",
       "lines": [
         {
@@ -1949,39 +1775,10 @@
           "address": "006ca635"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca635",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "350668b2",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca655",
+      "name": "_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIXPAD@Z",
       "address": "006ca655",
       "lines": [
         {
@@ -1989,39 +1786,10 @@
           "address": "006ca655"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca655",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "575eb913",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca675",
+      "name": "_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z",
       "address": "006ca675",
       "lines": [
         {
@@ -2029,39 +1797,10 @@
           "address": "006ca675"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca675",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "d454976f",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca695",
+      "name": "_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z",
       "address": "006ca695",
       "lines": [
         {
@@ -2069,39 +1808,10 @@
           "address": "006ca695"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca695",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "00272bc2",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca6c5",
+      "name": "_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z",
       "address": "006ca6c5",
       "lines": [
         {
@@ -2109,36 +1819,7 @@
           "address": "006ca6c5"
         }
       ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca6c5",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "9cf50bf4",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     }
   ]
 }
