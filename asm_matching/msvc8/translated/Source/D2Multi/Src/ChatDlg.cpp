@@ -2674,24 +2674,18 @@ static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t
 
 int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszMessage) {
     char szDateStr[64];
-    _FILETIME localFileTime;
+    FILETIME localFileTime;
     FILETIME utcFileTime;
-    char* pszMsgLocal = pszMessage;
     if (!pszMessage) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca4);
       exit(-1);
     }
     if (nUnixTime) {
-#if !defined(_WIN32)
-      // 1.14d mac: 002d1dc6 builds the 64-bit FILETIME directly
-      utcFileTime = d2_bits_as<FILETIME>((uint64_t)nUnixTime * 10000000 + 0x19db1ded53e8000ULL);
-#else
-      utcFileTime = d2_bits_as<FILETIME>(_allmul(nUnixTime + 0xb6109100, 0x49ef6eff < nUnixTime ? 3 : 2, 10000000, 0));
-#endif
-      /* LPFILETIME lpLocalFileTime for FileTimeToLocalFileTime */ /* FILETIME * lpFileTime for FileTimeToLocalFileTime */ FileTimeToLocalFileTime(&utcFileTime, &localFileTime);
+      utcFileTime = d2_bits_as<FILETIME>(((uint64_t)nUnixTime + 11644473600ULL) * 10000000);
+      FileTimeToLocalFileTime(&utcFileTime, &localFileTime);
       CHATDLG_FormatFileTimeToDate(&localFileTime, 0x40, szDateStr);
       StoreData(0, 0, szDateStr);
-      StoreData(4, 0, pszMsgLocal);
+      StoreData(4, 0, pszMessage);
       StoreData(0, 0, "");
     }
 
