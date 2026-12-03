@@ -1073,73 +1073,40 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Removes all existing pets that share the same PetType group as the incoming pet type nParam. Iterates every PetType entry; for each whose group field matches and whose index differs from nParam, calls SERVER_GetUnitPetByTypeId and then RemovePetByGuidAndNotify in a loop until no more pets of that type remain. Enforces the "only one pet per group" constraint before a new summon is registered.
 static void __stdcall PLAYERPETS_RemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    char* pTxtPetTypeBase;
-    D2UnitStrc* pConflictingPet;
-    D2UnitDataPlayerStrc* pPlayerData;
-    D2PetStrc** pPetListEntry;
-    D2PetStrc* pPetNodeEntry;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && (int)nPetType >= 0)) {
+    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
       return;
     }
 
-    int32_t nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
-    D2PetTypeTxt* pPetTypeTxt = (int)nPetType < nPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetType : nullptr;
+    D2PetTypeTxt* pPetTypeTxt = (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
     if (!pPetTypeTxt) {
       return;
     }
 
-    int wGroup = pPetTypeTxt->group;
-    if (0 >= wGroup) {
+    const int nGroup = pPetTypeTxt->group;
+    if (nGroup <= 0) {
       return;
     }
 
-    ePetType nePetType = PETTYPE_none;
-    if (nPetTypeSize <= 0) {
-      return;
-    }
-
-    int32_t nPetListStride = 0;
-    int32_t nTxtPetTypeStride = 0;
-    do {
-      if (nePetType != nPetType && (int)nePetType >= 0 && (int)nePetType < nPetTypeSize) {
-        pTxtPetTypeBase = (char*)&D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nTxtPetTypeStride].petType;
-        if (pTxtPetTypeBase && *(short int*)(pTxtPetTypeBase + 8) == wGroup) {
-          pConflictingPet = SERVER_GetUnitPetByTypeId(pGame, pUnit, nePetType, 1);
-          if (pConflictingPet) {
-            while (true) {
-              RemovePetByGuidAndNotify(pGame, pUnit, pConflictingPet->nUnitGUID, 1);
-              pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-              if (!pPlayerData || (int)nePetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
-                break;
-              }
-              if (!pPlayerData->pPets) {
-                break;
-              }
-
-              pPetListEntry = &pPlayerData->pPets->pPetList[nPetListStride].pPets;
-              if (!pPetListEntry) {
-                break;
-              }
-
-              pPetNodeEntry = *pPetListEntry;
-              if (!pPetNodeEntry) {
-                break;
-              }
-
-              pConflictingPet = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetNodeEntry->nPetGUID);
-              if (!pConflictingPet) {
-                break;
-              }
+    for (int nOtherPetType = 0; nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; ++nOtherPetType) {
+      if (nOtherPetType != nPetType) {
+        D2PetTypeTxt* pOtherPetTypeTxt = nOtherPetType >= 0 && nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nOtherPetType] : nullptr;
+        if (pOtherPetTypeTxt && pOtherPetTypeTxt->group == nGroup) {
+          D2UnitStrc* pOtherPet = SERVER_GetUnitPetByTypeId(pGame, pUnit, (ePetType)nOtherPetType, 1);
+          while (pOtherPet) {
+            RemovePetByGuidAndNotify(pGame, pUnit, pOtherPet->nUnitGUID, 1);
+            D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+            if (!pPlayerData || nOtherPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize || !pPlayerData->pPets) {
+              break;
             }
+            D2PetListStrc* pPetList = &pPlayerData->pPets->pPetList[nOtherPetType];
+            if (!pPetList || !pPetList->pPets) {
+              break;
+            }
+            pOtherPet = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetList->pPets->nPetGUID);
           }
         }
       }
-
-      nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
-      nTxtPetTypeStride++;
-      nPetListStride++;
-      nePetType += PETTYPE_single;
-    } while ((int)nePetType < nPetTypeSize);
+    }
 }
 
 void __fastcall PETS_SetMaxAndTrimExcess(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nIndex, int32_t nBaseMax) {
@@ -1315,7 +1282,7 @@ void __fastcall PETS_FreeAllPetsByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 // Enforces the per-type pet cap when the player recasts a summoning skill. If pPetList->nMax is 0, recalculates limits first; if still 0, kills the given minion (or all pets if null). If at cap, kills the oldest pet in the list (FIFO). Otherwise allocates a new D2PetStrc node from the game memory pool, fills it from pPetArgs and pMinion's GUID, and appends it to pPetList. Halts with an internal error if the count exceeds nMax after insertion.
 // @sourcefile .\PLAYER\PlayerPets.cpp
 // 1.14d mac: 001f9d3d
-static BOOL __stdcall KillPetOnRecast(D2UnitStrc * pUnit, D2UnitStrc * pMinion, D2PetArguments * pPetArgs, D2PetListStrc * pPetList, ::SGAMEDATA * pGame) {
+static BOOL __stdcall KillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PetListStrc * pPetList, D2UnitStrc * pMinion, D2PetArguments * pPetArgs) {
     D2PetStrc* pNewPetNode;
     int nMax = pPetList->nMax;
     if (!nMax) {
@@ -1390,7 +1357,7 @@ void __fastcall SKILL_ResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Un
     petArgs.nSeed = 0;
     petArgs.nNameId = 0;
     petArgs.nType = 0;
-    BOOL bRecastOk = KillPetOnRecast(pOwner, pPet, &petArgs, pPetList, pGame);
+    BOOL bRecastOk = KillPetOnRecast(pGame, pOwner, pPetList, pPet, &petArgs);
     if (!bRecastOk) {
       return;
     }
@@ -1432,7 +1399,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
     }
 
     sPetData = *pPetArgs;
-    bRecastOk = KillPetOnRecast(pPlayer, pPet, (D2PetArguments*)&sPetData, pPetList, pGame);
+    bRecastOk = KillPetOnRecast(pGame, pPlayer, pPetList, pPet, (D2PetArguments*)&sPetData);
     if (!bRecastOk) {
       return;
     }

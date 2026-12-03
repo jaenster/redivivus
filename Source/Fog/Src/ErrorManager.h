@@ -118,7 +118,6 @@ void __fastcall StubHook1(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall StubHook2(int32_t nReserved);
 void __fastcall StubHook2_Unref_00407fa0(int32_t nReserved);
 void __fastcall StubHook2_Unref_00407fb0(int32_t nReserved);
-void __fastcall LogStringConditional(int32_t nLogLevel, char * szText);
 // @sourcefile .\Src\ErrorManager.cpp
 char * __fastcall StripPathPrefixToRelative(char * szText);
 void __fastcall StubHook2_Unref_00408050(int32_t nReserved);

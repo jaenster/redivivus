@@ -9,6 +9,8 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -308,6 +310,14 @@ void __fastcall Q23_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
 // string ids (0x16c/0x170/0x194/0x1aa/0x1ae) by Lam Esen completion.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 // 1.14d mac: 002331dc
+// [The Guardian (Q23)] Quest-state handler slot[3]: main progression driver for the Cain/Ormus dialog
+// chain that leads to Mephisto. On dialog event 0x4b (1<nStateFlag<4 & quest not done) advances the
+// shared state via QUEST_SetStateAndBroadcast(2) and writes a nStateFlag (4 or 5 depending on whether
+// Lam Esen's Tome quest is done) then re-syncs all players (Q23_PlayerUpdateGuardianSteps). Other event
+// ids: >0x61 arms the slot[2] accept callback; 100/0x66 broadcast states 3/4. Branches pick journal
+// string ids (0x16c/0x170/0x194/0x1aa/0x1ae) by Lam Esen completion.
+// @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
+// 1.14d mac: 002331dc
 void __fastcall Q23_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     const int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x4b) {
@@ -344,7 +354,11 @@ void __fastcall Q23_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 
     if (nNewLevel == 100) {
       BOOL bUpdate = FALSE;
-      if (pQuestData->nStateFlagPrev == 2 || !pQuestData->nStateFlagPrev) {
+      if (pQuestData->nStateFlagPrev == 2) {
+        pQuestData->nQuestPacketFlags = 0;
+        QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerNotifyCompleted, 1);
+        bUpdate = TRUE;
+      } else if (!pQuestData->nStateFlagPrev) {
         pQuestData->nQuestPacketFlags = 0;
         QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerNotifyCompleted, 1);
         bUpdate = TRUE;
@@ -642,38 +656,31 @@ void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // frames later to keep him advancing. Pure scripted-cinematic movement, no quest-state writes.
 // 1.14d mac: 002328a9
 void __fastcall Q23_TimerCallback_MephistoApproach(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    uint32_t nDist;
-    eD2MonsterAnimMode eAnimMode;
-    D2UnitStrc* pRoomUnit;
     D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
     if (pA3Q6Data->nMephistoApproachMode == 2) {
-      D2RoomStrc* pRoom;
-      if (!pUnit) {
-        eAnimMode = Death;
-      } else {
-        eAnimMode = pUnit->eAnimMode.ePlayerMode;
-        if (eAnimMode == Walk) {
-          return;
-        }
+      const uint32_t eAnimMode = D2Common::Units::GetAnimModeInline(pUnit);
+      if (eAnimMode == Walk) {
+        return;
       }
 
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      for (pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
-        if (pRoomUnit->eUnitType == UNIT_PLAYER) {
-          nDist = D2Common::Collision::GetDistanceBetweenUnits(pRoomUnit, pUnit);
-          if (nDist < 0x12) {
-            if (eAnimMode == Death) {
-              pA3Q6Data->nMephistoAnimMode = 2;
-              D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
-            } else if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
-              pA3Q6Data->nMephistoAnimMode = 2;
-              D2Common::Units::ChangeAnimMode(pUnit, Walk);
-              D2Common::Units::RemoveCollision_Vector(pUnit);
-            }
+      for (D2UnitStrc* pRoomUnit = D2Common::Units::UNITS_GetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+        if (D2Common::Units::GetTypeInline(pRoomUnit) != UNIT_PLAYER) {
+          continue;
+        }
 
-            GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x18, 0, 0);
-            return;
+        const uint32_t nDist = D2Common::Collision::GetDistanceBetweenUnits(pRoomUnit, pUnit);
+        if (nDist < 0x12) {
+          if (eAnimMode == Death) {
+            pA3Q6Data->nMephistoAnimMode = 2;
+            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
+          } else if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
+            pA3Q6Data->nMephistoAnimMode = 2;
+            D2Common::Units::ChangeAnimMode(pUnit, Walk);
+            D2Common::Units::RemoveCollision_Vector(pUnit);
           }
+
+          GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x18, 0, 0);
+          return;
         }
       }
     }

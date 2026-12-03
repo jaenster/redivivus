@@ -3389,6 +3389,64 @@ export interface D2DynamicPathCoordsUnion {
     tSubtile: D2DynamicPathCoordsStrc;
     tFixed: CData;
 }
+/** struct D2DynamicPathStrc (Source/D2Common/D2Common.h). */
+export interface D2DynamicPathStrc {
+    Coords: D2DynamicPathCoordsUnion;
+    ScreenPos: CData;
+    nTargetX: number;
+    nTargetY: number;
+    nPrevTargetX: number;
+    nPrevTargetY: number;
+    nSavedTargetX: number;
+    nSavedTargetY: number;
+    pRoom: Pointer<"D2RoomStrc">;
+    pRoomNext: Pointer<"D2RoomStrc">;
+    nPathPointIndex: number;
+    dwPathPoints: number;
+    pServerPath: Pointer<"D2DynamicPathStrc">;
+    pOwner: Pointer<"D2UnitStrc">;
+    nFlags: number;
+    nSavedPathPoints: number;
+    ePathType: number;
+    dwPrevPathType: number;
+    nUnitSize: number;
+    nCollisionPattern: number;
+    nCollisionFlag: number;
+    nMoveTestCollisionMask: number;
+    eCollisionFlag: number;
+    _pad56: number;
+    pTargetUnit: Pointer<"D2UnitStrc">;
+    eTargetType: number;
+    nTargetGUID: number;
+    nDirection: number;
+    nNewDirection: number;
+    nDiffDirection: number;
+    nMissileSubOffset: number;
+    nMissileOffset: number;
+    _pad69: number;
+    nDirectionVectorX: number;
+    nDirectionVectorY: number;
+    nVelocityX: number;
+    nVelocityY: number;
+    _pad7A: number;
+    dwVelocity: number;
+    nCurrentVelocity: number;
+    nMaxVelocity: number;
+    nAcceleration: number;
+    nAccelerationCounter: number;
+    nDist: number;
+    nDistMax: number;
+    nIdaStarVariable: number;
+    nStepNum: number;
+    nDistance: number;
+    _pad95: number;
+    _pad96: number;
+    _pad97: number;
+    nDirOffset: number;
+    PathPoints: CArray<D2PathPointStrc>;
+    nSaveCoordsSize: number;
+    SaveCoords: CArray<D2PathPointStrc>;
+}
 /** struct D2ElemDmgStatTripleStrc (Source/D2Client/D2Client.h). */
 export interface D2ElemDmgStatTripleStrc {
     nMinDamageStat: number;
@@ -23698,25 +23756,6 @@ export interface D2PathPosStrc {
     nXpos: number;
     nYpos: number;
 }
-/** struct D2PathTypeArg (Source/D2Common/D2PathTypeArg.h). */
-export interface D2PathTypeArg {
-    tStartCoord: D2PathPointStrc;
-    tTargetCoord: D2PathPointStrc;
-    pRoom: Pointer<"D2RoomStrc">;
-    pRoomNext: Pointer<"D2RoomStrc">;
-    field_0x10: number;
-    nIdaStarVariable: number;
-    _pad15: number;
-    _pad16: number;
-    _pad17: number;
-    nDistMax: number;
-    nIdaStarInitCopy: number;
-    ePathType: number;
-    nUnitSize: number;
-    nCollisionPattern: number;
-    nCollisionMask: number;
-    pDynamicPath: Pointer<"D2DynamicPathStrc">;
-}
 /** union D2PathUnion (Source/D2Common/D2Common.h). */
 export interface D2PathUnion {
     pStaticPath: Pointer<"D2StaticPathStrc">;
@@ -25006,8 +25045,7 @@ export interface D2QuestDataA3Q7Strc {
     bQuestCompleted: boolean;
     bCoordsAdjusted: boolean;
     field_0x3: number;
-    nDarkWandererX: number;
-    nDarkWandererY: number;
+    tDarkWandererCoords: D2CoordStrc;
     bPortalsSpawned: boolean;
     bTimerStarted: boolean;
     field_0x0E: number;
@@ -30107,6 +30145,7 @@ export interface EngineRecords {
     D2DrlgWallLayerGridsStrc: D2DrlgWallLayerGridsStrc;
     D2DynamicPathCoordsStrc: D2DynamicPathCoordsStrc;
     D2DynamicPathCoordsUnion: D2DynamicPathCoordsUnion;
+    D2DynamicPathStrc: D2DynamicPathStrc;
     D2ElemDmgStatTripleStrc: D2ElemDmgStatTripleStrc;
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;
@@ -30620,7 +30659,6 @@ export interface EngineRecords {
     D2PathExtractFrameStrc: D2PathExtractFrameStrc;
     D2PathPointStrc: D2PathPointStrc;
     D2PathPosStrc: D2PathPosStrc;
-    D2PathTypeArg: D2PathTypeArg;
     D2PathUnion: D2PathUnion;
     D2PcxHeaderStrc: D2PcxHeaderStrc;
     D2PcxRgbStrc: D2PcxRgbStrc;

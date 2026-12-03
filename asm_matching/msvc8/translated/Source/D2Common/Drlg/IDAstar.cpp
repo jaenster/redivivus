@@ -407,26 +407,21 @@ static int32_t DRLGPATH_ExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRo
 
 // Top-level A* pathfinding function for PathTypeFunc_00. Initializes the search grid, computes initial heuristic, then iteratively expands the search with increasing cost limits. Extracts and returns the found path length (0 if no path found).
 int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, int, D2PathTypeArg * pPathTypeArg) {
-    uint32_t nInitCostClamped;
-    D2DrlgRoomAStarNodeStrc* pFoundNode;
-    D2DrlgAStarContextStrc sAStarCtx;
-    D2DrlgRoomAStarNodeStrc sStartNode;
-    int nCostMax;
-    int32_t nErrorLine;
     if (pRoomCoords->dwXSize * pRoomCoords->dwYSize > 50000) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }
 
-    memset(sAStarCtx.aGridCells, 0, (pRoomCoords->dwXSize + 6) * (pRoomCoords->dwYSize + 6) * 4);
-    sAStarCtx.nWidth = (uint16_t)pRoomCoords->dwXSize;
-    sAStarCtx.nMinY = (uint16_t)pRoomCoords->dwYStart;
-    sAStarCtx.nHeight = (uint16_t)pRoomCoords->dwYSize;
+    D2DrlgAStarContextStrc sAStarCtx;
+    memset(sAStarCtx.aGridCells, 0, (pRoomCoords->dwXSize + 6) * (pRoomCoords->dwYSize + 6) * sizeof(int32_t));
     sAStarCtx.nMinX = (uint16_t)pRoomCoords->dwXStart;
-    sAStarCtx.nMaxX = sAStarCtx.nWidth + sAStarCtx.nMinX;
+    sAStarCtx.nMinY = (uint16_t)pRoomCoords->dwYStart;
+    sAStarCtx.nWidth = (uint16_t)pRoomCoords->dwXSize;
+    sAStarCtx.nHeight = (uint16_t)pRoomCoords->dwYSize;
+    sAStarCtx.nMaxX = sAStarCtx.nMinX + sAStarCtx.nWidth;
+    sAStarCtx.nMaxY = sAStarCtx.nMinY + sAStarCtx.nHeight;
     sAStarCtx.nGridStride = sAStarCtx.nWidth + 6;
     sAStarCtx.nGridOffsetX = 3 - sAStarCtx.nMinX;
-    sAStarCtx.nMaxY = sAStarCtx.nHeight + sAStarCtx.nMinY;
     sAStarCtx.nGridOffsetY = 3 - sAStarCtx.nMinY;
     sAStarCtx.bRandomizeDirection = FALSE;
     if (pPathTypeArg->ePathType == 0x10) {
@@ -434,73 +429,68 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
       sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->pOwner->sSeed;
     }
 
-    *(uint32_t*)&sStartNode.tCoord.nX = pPathTypeArg->tStartCoord;
-    D2PathPointStrc nPackedTo = pPathTypeArg->tTargetCoord;
-    int nPathLength = (uint16_t)(uint32_t)d2_bits_of(nPackedTo) - (uint16_t)*(uint32_t*)&sStartNode.tCoord.nX;
-    if (nPathLength < 0) {
-      nPathLength = -nPathLength;
-    }
-
-    int nAbsDX = ((uint32_t)d2_bits_of(nPackedTo) >> 0x10) - ((uint32_t)*(uint32_t*)&sStartNode.tCoord.nX >> 0x10);
-    if (nAbsDX < 0) {
-      nAbsDX = -nAbsDX;
-    }
-
-    int nMinDelta = nPathLength;
-    if (nPathLength < nAbsDX || (nMinDelta = nAbsDX , nPathLength <= nAbsDX)) {
-      nPathLength = nAbsDX;
-    }
-
-    uint16_t wInitialHCost = (short int)nMinDelta + (short int)nPathLength * 2;
+    const uint32_t nStartCoord = pPathTypeArg->tStartCoord;
+    const uint32_t nTargetCoord = pPathTypeArg->tTargetCoord;
+    D2DrlgRoomAStarNodeStrc sStartNode;
     sStartNode.nGCost = 0;
-    sStartNode.nHCost = wInitialHCost;
-    sStartNode.nFCost = wInitialHCost;
+    int nDiffX = -((uint16_t)nStartCoord - (uint16_t)nTargetCoord);
+    if (nDiffX < 0) {
+      nDiffX = -nDiffX;
+    }
+
+    int nDiffY = (nTargetCoord >> 16) - (nStartCoord >> 16);
+    if (nDiffY < 0) {
+      nDiffY = -nDiffY;
+    }
+
+    sStartNode.nHCost = (nDiffX < nDiffY ? nDiffX : nDiffY) + 2 * (nDiffX > nDiffY ? nDiffX : nDiffY);
+    sStartNode.nFCost = sStartNode.nHCost;
+    sStartNode.tCoord = nStartCoord;
     sStartNode.nFlags = -3;
-    uint32_t nCostLimit = DRLGPATH_GetPathDirectionPacked(*(uint32_t*)&sStartNode.tCoord.nX, (uint32_t)d2_bits_of(nPackedTo));
-    sStartNode.nDirection = nCostLimit & 7;
+    sStartNode.nDirection = DRLGPATH_GetPathDirectionPacked(nStartCoord, nTargetCoord) & 7;
     sStartNode.pNext = 0;
     sStartNode.pParent = 0;
     memset(&sAStarCtx.aNodes[0], 0, sizeof(sAStarCtx.aNodes[0]));
-    sAStarCtx.pOpenListHead = sAStarCtx.aNodes;
-    nCostLimit = (uint32_t)(short int)wInitialHCost;
+    sAStarCtx.pOpenListHead = &sAStarCtx.aNodes[0];
     sStartNode.pSeedPtr = gnDrlgLevelSeed;
     sAStarCtx.nNodeCount = 1;
-    if (pPathTypeArg->ePathType) {
-      nCostMax = nCostLimit;
-      if (pPathTypeArg->ePathType == 0x10) {
-        nCostLimit = (uint32_t)(short int)((short int)wInitialHCost / 2 + sStartNode.nHCost);
-        nInitCostClamped = (uint32_t)(uint8_t)pPathTypeArg->nIdaStarInitCopy;
-        if ((int)nCostLimit > (int)nInitCostClamped) {
-          nInitCostClamped = nCostLimit;
-        }
 
-        nCostMax = (int)(short int)nInitCostClamped;
-      }
-    } else {
-      nInitCostClamped = (uint32_t)(uint8_t)pPathTypeArg->nIdaStarInitCopy;
-      if ((int)nCostLimit > (int)nInitCostClamped) {
-        nInitCostClamped = nCostLimit;
-      }
-
-      nCostMax = (int)(short int)nInitCostClamped;
+    int nCostLimit = (short int)sStartNode.nHCost;
+    int nCostMax = nCostLimit;
+    switch (pPathTypeArg->ePathType) {
+      case 0:
+        nCostMax = (short int)(nCostLimit > pPathTypeArg->nIdaStarInitCopy ? nCostLimit : pPathTypeArg->nIdaStarInitCopy);
+        break;
+      case 0x10:
+        nCostLimit = (short int)(nCostLimit / 2 + sStartNode.nHCost);
+        nCostMax = (short int)(nCostLimit > pPathTypeArg->nIdaStarInitCopy ? nCostLimit : pPathTypeArg->nIdaStarInitCopy);
+        break;
     }
 
+    D2DrlgRoomAStarNodeStrc* pFoundNode;
     do {
       *sAStarCtx.pOpenListHead = sStartNode;
-
       pFoundNode = DRLGPATH_AStarExpandNode(nCostLimit, pPathTypeArg, &sAStarCtx);
       nCostLimit += 5;
-    } while ((pFoundNode || true) && !pFoundNode && (int)nCostLimit < nCostMax);
+      if (!pFoundNode && sAStarCtx.nNodeCount == 900) {
+        break;
+      }
 
-    nErrorLine = 0;
+      sAStarCtx.nNodeCount = 1;
+      if (pFoundNode) {
+        break;
+      }
+    } while (nCostLimit < nCostMax);
+
+    int nPathPoints = 0;
     if (pFoundNode) {
-      nErrorLine = DRLGPATH_ExtractPathFromResult(pPathTypeArg, pFoundNode);
-      if (nErrorLine >= 0x4e) {
-        nErrorLine = 0;
+      nPathPoints = DRLGPATH_ExtractPathFromResult(pPathTypeArg, pFoundNode);
+      if (nPathPoints >= 0x4e) {
+        nPathPoints = 0;
       }
     }
 
-    return nErrorLine;
+    return nPathPoints;
 }
 
 }}} // namespace D2Common::Drlg::Path

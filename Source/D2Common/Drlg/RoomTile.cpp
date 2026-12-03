@@ -280,13 +280,20 @@ static D2_INLINE void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc
     pTileData->nFlags |= 0x800;
 }
 
+// Converts a minimap tile position to the screen position of the tile's top corner: one row down,
+// through CoordsMiniMapToScreen, then 40 pixels down. Unreferenced out-of-line copy at 0066d800;
+// DRLGROOMTILE_WorldToTileScreenPos expands it.
+D2_INLINE void __fastcall DRLGROOMTILE_MiniMapToTileScreen(int * pX, int * pY) {
+    ++*pY;
+    Transform::CoordsMiniMapToScreen(pX, pY);
+    *pY += 0x28;
+}
+
 // Converts world tile coordinates to screen position and room-relative offsets. Output: the tile's screen position (screenY+40) and its position relative to the room origin. Calls CoordsMiniMapToScreen for isometric transform.
 static D2_INLINE void __stdcall DRLGROOMTILE_WorldToTileScreenPos(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
     pTileData->nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
     pTileData->nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
-    nWorldY++;
-    Transform::CoordsMiniMapToScreen(&nWorldX, &nWorldY);
-    nWorldY += 0x28;
+    DRLGROOMTILE_MiniMapToTileScreen(&nWorldX, &nWorldY);
     pTileData->nScreenX = nWorldX;
     pTileData->nScreenY = nWorldY;
 }
@@ -1453,6 +1460,7 @@ void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * 
 
 namespace D2Common::Drlg::RoomTile {
 
+static void * keep_0066d800 = (0 ? (DRLGROOMTILE_MiniMapToTileScreen(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_0066dc10 = (0 ? (DRLGROOMTILE_WorldToTileScreenPos(*(D2DrlgTileDataStrc * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0066f180 = (0 ? (DRLGROOMTILE_ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 

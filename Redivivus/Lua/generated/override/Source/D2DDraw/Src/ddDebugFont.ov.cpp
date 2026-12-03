@@ -4,57 +4,57 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7177 = &D2ddDebugFont_Alloc; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7178 = &D2ddDebugFont_Free; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7179 = &RENDERER_DDRAW_DrawDebugFontChar; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7180 = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7181 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int32_t, int32_t)>(&DrawLight); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7182 = &RENDERER_DDRAW_AreBlendedShadowsEnabled; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7183 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, int32_t)>(&DrawSolidRectEx); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7184 = static_cast<void (__fastcall *)(int, int, int, int, DWORD, BYTE)>(&DrawSolidRectAlpha); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7185 = &RENDERER_DDRAW_DrawPixel; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7186 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, BYTE)>(&DrawLine); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7187 = &RENDERER_DDRAW_DrawLine; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7188 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRect); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7189 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRectEx); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7190 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7191 = static_cast<void (__fastcall *)(POINT *, BYTE, BYTE)>(&DrawSolidSquare); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7192 = &ClearScreen; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7180 = &D2ddDebugFont_Alloc; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7181 = &D2ddDebugFont_Free; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7182 = &RENDERER_DDRAW_DrawDebugFontChar; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7183 = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7184 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int32_t, int32_t)>(&DrawLight); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7185 = &RENDERER_DDRAW_AreBlendedShadowsEnabled; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7186 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, int32_t)>(&DrawSolidRectEx); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7187 = static_cast<void (__fastcall *)(int, int, int, int, DWORD, BYTE)>(&DrawSolidRectAlpha); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7188 = &RENDERER_DDRAW_DrawPixel; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7189 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, BYTE)>(&DrawLine); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7190 = &RENDERER_DDRAW_DrawLine; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7191 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRect); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7192 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRectEx); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7193 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7194 = static_cast<void (__fastcall *)(POINT *, BYTE, BYTE)>(&DrawSolidSquare); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7195 = &ClearScreen; }
 
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7177, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7178, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7179, "nnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7180, "vnnpp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7181, "vppnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7182, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7183, "vnnnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7184, "vnnnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7185, "vnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7186, "vnnnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7187, "vppn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7188, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7189, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7190, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7191, "vpnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7192, "vn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7180, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7181, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7182, "nnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7183, "vnnpp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7184, "vppnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7185, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7186, "vnnnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7187, "vnnnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7188, "vnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7189, "vnnnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7190, "vppn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7191, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7192, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7193, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7194, "vpnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7195, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7177, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7177, 4, "v", ""),
-    D2LUA_OV(7178, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7178, 4, "v", ""),
-    D2LUA_OV(7179, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7179, 4, "nnnn", ""),
-    D2LUA_OV(7180, "D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7180, 4, "vnnpp", "char|va_list"),
-    D2LUA_OV(7181, "D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7181, 4, "vppnn", "DWORD|DWORD"),
-    D2LUA_OV(7182, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7182, 4, "n", ""),
-    D2LUA_OV(7183, "D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7183, 4, "vnnnnnn", ""),
-    D2LUA_OV(7184, "D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7184, 4, "vnnnnnn", ""),
-    D2LUA_OV(7185, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7185, 4, "vnnn", ""),
-    D2LUA_OV(7186, "D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7186, 4, "vnnnnnn", ""),
-    D2LUA_OV(7187, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7187, 4, "vppn", "POINT|POINT"),
-    D2LUA_OV(7188, "D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7188, 4, "vpn", "RECT"),
-    D2LUA_OV(7189, "D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7189, 4, "vpn", "RECT"),
-    D2LUA_OV(7190, "D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7190, 4, "vpn", "RECT"),
-    D2LUA_OV(7191, "D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7191, 4, "vpnn", "POINT"),
-    D2LUA_OV(7192, "D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7192, 4, "vn", ""),
+    D2LUA_OV(7180, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7180, 4, "v", ""),
+    D2LUA_OV(7181, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7181, 4, "v", ""),
+    D2LUA_OV(7182, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7182, 4, "nnnn", ""),
+    D2LUA_OV(7183, "D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7183, 4, "vnnpp", "char|va_list"),
+    D2LUA_OV(7184, "D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7184, 4, "vppnn", "DWORD|DWORD"),
+    D2LUA_OV(7185, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7185, 4, "n", ""),
+    D2LUA_OV(7186, "D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7186, 4, "vnnnnnn", ""),
+    D2LUA_OV(7187, "D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7187, 4, "vnnnnnn", ""),
+    D2LUA_OV(7188, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7188, 4, "vnnn", ""),
+    D2LUA_OV(7189, "D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7189, 4, "vnnnnnn", ""),
+    D2LUA_OV(7190, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7190, 4, "vppn", "POINT|POINT"),
+    D2LUA_OV(7191, "D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7191, 4, "vpn", "RECT"),
+    D2LUA_OV(7192, "D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7192, 4, "vpn", "RECT"),
+    D2LUA_OV(7193, "D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7193, 4, "vpn", "RECT"),
+    D2LUA_OV(7194, "D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7194, 4, "vpnn", "POINT"),
+    D2LUA_OV(7195, "D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7195, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2DDraw_Src_ddDebugFont = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

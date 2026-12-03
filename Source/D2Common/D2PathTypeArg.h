@@ -35,7 +35,8 @@ struct D2PathTypeArg {
     /* 0x16 */ uint8_t _pad16; // Alignment padding (see _pad15).
     /* 0x17 */ uint8_t _pad17; // Alignment padding (see _pad15).
     /* 0x18 */ int nDistMax; // Max search distance
-    /* 0x1C */ int nIdaStarInitCopy; // Byte copy of D2DynamicPathStrc::nIdaStarVariable; used as A* minimum heuristic cost lower-bound in DRLGPATH_FindPathAStar
+    /* 0x1C */ uint8_t nIdaStarInitCopy; // Byte copy of D2DynamicPathStrc::nIdaStarVariable; used as A* minimum heuristic cost lower-bound in DRLGPATH_FindPathAStar (read as a byte at 0067ac69)
+    /* 0x1D */ uint8_t _pad1D[3]; // Never read or written: PATH_CalculatePath stores only the byte.
     /* 0x20 */ int ePathType; // eD2PathTypes for this search
     /* 0x24 */ int nUnitSize; // Unit collision size
     /* 0x28 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width

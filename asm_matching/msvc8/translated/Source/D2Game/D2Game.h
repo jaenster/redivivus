@@ -1209,7 +1209,8 @@ struct D2PathTypeArg {
     /* 0x16 */ uint8_t _pad16; // Alignment padding (see _pad15).
     /* 0x17 */ uint8_t _pad17; // Alignment padding (see _pad15).
     /* 0x18 */ int nDistMax; // Max search distance
-    /* 0x1C */ int nIdaStarInitCopy; // Byte copy of D2DynamicPathStrc::nIdaStarVariable; used as A* minimum heuristic cost lower-bound in DRLGPATH_FindPathAStar
+    /* 0x1C */ uint8_t nIdaStarInitCopy; // Byte copy of D2DynamicPathStrc::nIdaStarVariable; used as A* minimum heuristic cost lower-bound in DRLGPATH_FindPathAStar (read as a byte at 0067ac69)
+    /* 0x1D */ uint8_t _pad1D[3]; // Never read or written: PATH_CalculatePath stores only the byte.
     /* 0x20 */ int ePathType; // eD2PathTypes for this search
     /* 0x24 */ int nUnitSize; // Unit collision size
     /* 0x28 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
@@ -1843,8 +1844,7 @@ struct D2QuestDataA3Q7Strc {
     /* 0x01 */ bool bQuestCompleted; // Initialized true in Q24_InitData via pA1Q2 cast (A1Q2::bQuestCompleted offset 1); tracks transition-actor quest completion latch
     /* 0x02 */ bool bCoordsAdjusted; // Set after coords adjusted in GetDarkWandererSpawnCoords
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ int32_t nDarkWandererX; // Dark Wanderer spawn X coordinate
-    /* 0x08 */ int32_t nDarkWandererY; // Dark Wanderer spawn Y coordinate
+    /* 0x04 */ D2CoordStrc tDarkWandererCoords; // Dark Wanderer spawn coordinates, copied to and from Q24_GetDarkWandererSpawnCoords's coord record
     /* 0x0C */ bool bPortalsSpawned; // Set after portals spawned in TimerCallback
     /* 0x0D */ bool bTimerStarted; // Set when portal timer started
     /* 0x0E */ uint8_t field_0x0E;

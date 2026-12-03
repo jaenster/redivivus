@@ -3396,7 +3396,7 @@ void __stdcall SBigPowMod(BigData * pResult, BigData * pBase, BigData * pExponen
 // @renamed-from SBIG_MillerRabinTest (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .IsPrime__FRC9BigBufferR8BigStack @1009dbc0 -- 2 args; callee set {IsZero, Div_Ux, FromUnsigned, Div, IsOne, Sub_Ui, Shr, PowMod, Mul} matches .IsPrime one for one. Miller-Rabin is the algorithm, IsPrime is the name. Was SBIG_MillerRabinTest.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCandidate) {
+static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * pStack) {
     // Static local variables (originally global data)
     static uint32_t gnSBigMillerRabinWitness[1] = { 0x2 }; D2_STATIC_GUARD(gnSBigMillerRabinWitness, "Storm::Source::SBig::BigBuffer_IsPrime::gnSBigMillerRabinWitness");
     static uint32_t gaSBigSmallPrimesTable[171] = {
@@ -3641,7 +3641,7 @@ static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCand
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBuffer_IsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 BOOL __stdcall SBigIsPrime(BigData * pBigNum) {
-    return BigBuffer_IsPrime(&pBigNum->sStack, &pBigNum->sPrimary);
+    return BigBuffer_IsPrime(&pBigNum->sPrimary, &pBigNum->sStack);
 }
 
 // @renamed-from SBIG_GeneratePrime (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3667,7 +3667,7 @@ static void __stdcall BigBuffer_FindPrime(int32_t nBitLength, BigBuffer * pnLowe
     BigBuffer_Sub_Ui(pResult, pResult, 2);
     do {
       int32_t nResult;
-      nResult = BigBuffer_IsPrime(pStack, pnPrime);
+      nResult = BigBuffer_IsPrime(pnPrime, pStack);
       if (nResult) {
         nFlag = BigBuffer_IsOne(pnCoprimeWith);
         if (nFlag) {

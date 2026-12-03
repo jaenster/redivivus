@@ -16,6 +16,7 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
+struct D2CoordStrc;
 struct D2MapAIStrc;
 struct D2ObjectInitFnArg;
 struct D2QuestArgStrc;
@@ -42,14 +43,14 @@ bool __fastcall Q24_StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2U
 bool __fastcall Q24_ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
 // Uses the A3Q7 data of quest slot QUESTINT_UnknownDuplicate1 (D2QuestDataA3Q7Strc).
 // Returns 0 if that quest data is missing or bHasSpawnCoords (+0) is false. Otherwise writes
-// nDarkWandererX/Y (+4/+8) to pnParam[0]/[1]. On the first call (bCoordsAdjusted, +2, false) it sets bCoordsAdjusted and
+// tDarkWandererCoords (+4) to *pCoords. On the first call (bCoordsAdjusted, +2, false) it sets bCoordsAdjusted and
 // probes TestCollisionByCoordinates(mask 0x3C01) at (X, Y-0x14), then (X, Y-0xB), (X+2, Y-0xB),
 // (X-2, Y-0xB), then (X, Y-8); it takes the first free point, and if (X, Y-8) is blocked stores
-// (X, Y-3) without probing it. The chosen point is stored back in nDarkWandererX/Y. Returns 1. Only caller: AITHINK_Fn1_DarkWanderer.
-BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int * pnCoords);
+// (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: AITHINK_Fn1_DarkWanderer.
+BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CoordStrc * pCoords);
 // Object init function that works on the A3Q7 data of quest slot
 // QUESTINT_UnknownDuplicate1. If bQuestCompleted (+1) is set, it stores (nX+7, nY) in
-// nDarkWandererX/Y (+4/+8), picks a room with DRLGROOM_FindBetterNearbyRoom and spawns monster
+// tDarkWandererCoords (+4), picks a room with DRLGROOM_FindBetterNearbyRoom and spawns monster
 // class 0x170 there with SpawnMonsterAtRoomPos. If the spawn succeeds it clears bQuestCompleted.
 // It always sets bHasSpawnCoords (+0) so that Q24_GetDarkWandererSpawnCoords can answer.
 void __fastcall Objects_InitFn43_DarkWanderer(struct D2ObjectInitFnArg * pInitArg);

@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Archive { constexpr auto d2lua_ov_7397 = &RollRandomSeed; }
+namespace D2Game::Archive { constexpr auto d2lua_ov_7400 = &RollRandomSeed; }
 
-D2LUA_OV_CHECK("D2Game.Archive.RollRandomSeed", ::D2Game::Archive::d2lua_ov_7397, "np");
+D2LUA_OV_CHECK("D2Game.Archive.RollRandomSeed", ::D2Game::Archive::d2lua_ov_7400, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7397, "D2Game.Archive.RollRandomSeed", ::D2Game::Archive::d2lua_ov_7397, 2, "np", "D2SeedStrc"),
+    D2LUA_OV(7400, "D2Game.Archive.RollRandomSeed", ::D2Game::Archive::d2lua_ov_7400, 2, "np", "D2SeedStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Archive = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

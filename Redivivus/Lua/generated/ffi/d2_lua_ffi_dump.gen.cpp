@@ -30967,6 +30967,7 @@ static void R820() {
     D2FFI_F(_pad17);
     D2FFI_F(nDistMax);
     D2FFI_F(nIdaStarInitCopy);
+    D2FFI_F(_pad1D);
     D2FFI_F(ePathType);
     D2FFI_F(nUnitSize);
     D2FFI_F(nCollisionPattern);
@@ -31062,7 +31063,7 @@ static void R825() {
 }
 static d2_lua_ffi_dump::Add s_tR825(&R825);
 
-// D2PetDataStrc: Source/D2Game/D2Game.h:1223
+// D2PetDataStrc: Source/D2Game/D2Game.h:1224
 static void R826() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetDataStrc T;
@@ -31075,7 +31076,7 @@ static void R826() {
 }
 static d2_lua_ffi_dump::Add s_tR826(&R826);
 
-// D2PetListStrc: Source/D2Game/D2Game.h:1231
+// D2PetListStrc: Source/D2Game/D2Game.h:1232
 static void R827() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetListStrc T;
@@ -31088,7 +31089,7 @@ static void R827() {
 }
 static d2_lua_ffi_dump::Add s_tR827(&R827);
 
-// D2PetStrc: Source/D2Game/D2Game.h:1239
+// D2PetStrc: Source/D2Game/D2Game.h:1240
 static void R828() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetStrc T;
@@ -32187,7 +32188,7 @@ static void R879() {
 }
 static d2_lua_ffi_dump::Add s_tR879(&R879);
 
-// D2QuestArgStrc: Source/D2Game/D2Game.h:1285
+// D2QuestArgStrc: Source/D2Game/D2Game.h:1286
 static void R880() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrc T;
@@ -32204,7 +32205,7 @@ static void R880() {
 }
 static d2_lua_ffi_dump::Add s_tR880(&R880);
 
-// D2QuestArgStrcUnion1: Source/D2Game/D2Game.h:1248
+// D2QuestArgStrcUnion1: Source/D2Game/D2Game.h:1249
 static void R881() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrcUnion1 T;
@@ -32216,7 +32217,7 @@ static void R881() {
 }
 static d2_lua_ffi_dump::Add s_tR881(&R881);
 
-// D2QuestArgStrcUnion2: Source/D2Game/D2Game.h:1255
+// D2QuestArgStrcUnion2: Source/D2Game/D2Game.h:1256
 static void R882() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrcUnion2 T;
@@ -32232,7 +32233,7 @@ static void R882() {
 }
 static d2_lua_ffi_dump::Add s_tR882(&R882);
 
-// D2QuestArgStrcUnion3: Source/D2Game/D2Game.h:1268
+// D2QuestArgStrcUnion3: Source/D2Game/D2Game.h:1269
 static void R883() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrcUnion3 T;
@@ -32264,7 +32265,7 @@ static void R884() {
 }
 static d2_lua_ffi_dump::Add s_tR884(&R884);
 
-// D2QuestDataA1Q1Strc: Source/D2Game/D2Game.h:1304
+// D2QuestDataA1Q1Strc: Source/D2Game/D2Game.h:1305
 static void R885() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q1Strc T;
@@ -32281,7 +32282,7 @@ static void R885() {
 }
 static d2_lua_ffi_dump::Add s_tR885(&R885);
 
-// D2QuestDataA1Q2Strc: Source/D2Game/D2Game.h:1315
+// D2QuestDataA1Q2Strc: Source/D2Game/D2Game.h:1316
 static void R886() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q2Strc T;
@@ -32297,7 +32298,7 @@ static void R886() {
 }
 static d2_lua_ffi_dump::Add s_tR886(&R886);
 
-// D2QuestDataA1Q3Strc: Source/D2Game/D2Game.h:1326
+// D2QuestDataA1Q3Strc: Source/D2Game/D2Game.h:1327
 static void R887() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q3Strc T;
@@ -32328,7 +32329,7 @@ static void R887() {
 }
 static d2_lua_ffi_dump::Add s_tR887(&R887);
 
-// D2QuestDataA1Q4Strc: Source/D2Game/D2Game.h:1420
+// D2QuestDataA1Q4Strc: Source/D2Game/D2Game.h:1421
 static void R888() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q4Strc T;
@@ -32360,7 +32361,7 @@ static void R888() {
 }
 static d2_lua_ffi_dump::Add s_tR888(&R888);
 
-// D2QuestDataA1Q4SubStrc: Source/D2Game/D2Game.h:1351
+// D2QuestDataA1Q4SubStrc: Source/D2Game/D2Game.h:1352
 static void R889() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q4SubStrc T;
@@ -32434,7 +32435,7 @@ static void R889() {
 }
 static d2_lua_ffi_dump::Add s_tR889(&R889);
 
-// D2QuestDataA1Q5Strc: Source/D2Game/D2Game.h:1444
+// D2QuestDataA1Q5Strc: Source/D2Game/D2Game.h:1445
 static void R890() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q5Strc T;
@@ -32464,7 +32465,7 @@ static void R890() {
 }
 static d2_lua_ffi_dump::Add s_tR890(&R890);
 
-// D2QuestDataA1Q6Strc: Source/D2Game/D2Game.h:1467
+// D2QuestDataA1Q6Strc: Source/D2Game/D2Game.h:1468
 static void R891() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q6Strc T;
@@ -32485,7 +32486,7 @@ static void R891() {
 }
 static d2_lua_ffi_dump::Add s_tR891(&R891);
 
-// D2QuestDataA2Q0Strc: Source/D2Game/D2Game.h:1482
+// D2QuestDataA2Q0Strc: Source/D2Game/D2Game.h:1483
 static void R892() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q0Strc T;
@@ -32497,7 +32498,7 @@ static void R892() {
 }
 static d2_lua_ffi_dump::Add s_tR892(&R892);
 
-// D2QuestDataA2Q1Strc: Source/D2Game/D2Game.h:1488
+// D2QuestDataA2Q1Strc: Source/D2Game/D2Game.h:1489
 static void R893() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q1Strc T;
@@ -32521,7 +32522,7 @@ static void R893() {
 }
 static d2_lua_ffi_dump::Add s_tR893(&R893);
 
-// D2QuestDataA2Q2Strc: Source/D2Game/D2Game.h:1507
+// D2QuestDataA2Q2Strc: Source/D2Game/D2Game.h:1508
 static void R894() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q2Strc T;
@@ -32546,7 +32547,7 @@ static void R894() {
 }
 static d2_lua_ffi_dump::Add s_tR894(&R894);
 
-// D2QuestDataA2Q3Strc: Source/D2Game/D2Game.h:1527
+// D2QuestDataA2Q3Strc: Source/D2Game/D2Game.h:1528
 static void R895() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q3Strc T;
@@ -32571,7 +32572,7 @@ static void R895() {
 }
 static d2_lua_ffi_dump::Add s_tR895(&R895);
 
-// D2QuestDataA2Q4Strc: Source/D2Game/D2Game.h:1546
+// D2QuestDataA2Q4Strc: Source/D2Game/D2Game.h:1547
 static void R896() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q4Strc T;
@@ -32620,7 +32621,7 @@ static void R896() {
 }
 static d2_lua_ffi_dump::Add s_tR896(&R896);
 
-// D2QuestDataA2Q5Strc: Source/D2Game/D2Game.h:1589
+// D2QuestDataA2Q5Strc: Source/D2Game/D2Game.h:1590
 static void R897() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q5Strc T;
@@ -32639,7 +32640,7 @@ static void R897() {
 }
 static d2_lua_ffi_dump::Add s_tR897(&R897);
 
-// D2QuestDataA2Q6Strc: Source/D2Game/D2Game.h:1603
+// D2QuestDataA2Q6Strc: Source/D2Game/D2Game.h:1604
 static void R898() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q6Strc T;
@@ -32693,7 +32694,7 @@ static void R898() {
 }
 static d2_lua_ffi_dump::Add s_tR898(&R898);
 
-// D2QuestDataA2Q7Strc: Source/D2Game/D2Game.h:1652
+// D2QuestDataA2Q7Strc: Source/D2Game/D2Game.h:1653
 static void R899() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q7Strc T;
@@ -32704,7 +32705,7 @@ static void R899() {
 }
 static d2_lua_ffi_dump::Add s_tR899(&R899);
 
-// D2QuestDataA2Q8Strc: Source/D2Game/D2Game.h:1660
+// D2QuestDataA2Q8Strc: Source/D2Game/D2Game.h:1661
 static void R900() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q8Strc T;
@@ -32716,7 +32717,7 @@ static void R900() {
 }
 static d2_lua_ffi_dump::Add s_tR900(&R900);
 
-// D2QuestDataA3Q0Strc: Source/D2Game/D2Game.h:1669
+// D2QuestDataA3Q0Strc: Source/D2Game/D2Game.h:1670
 static void R901() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q0Strc T;
@@ -32739,7 +32740,7 @@ static void R901() {
 }
 static d2_lua_ffi_dump::Add s_tR901(&R901);
 
-// D2QuestDataA3Q1Strc: Source/D2Game/D2Game.h:1687
+// D2QuestDataA3Q1Strc: Source/D2Game/D2Game.h:1688
 static void R902() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q1Strc T;
@@ -32767,7 +32768,7 @@ static void R902() {
 }
 static d2_lua_ffi_dump::Add s_tR902(&R902);
 
-// D2QuestDataA3Q2Strc: Source/D2Game/D2Game.h:1709
+// D2QuestDataA3Q2Strc: Source/D2Game/D2Game.h:1710
 static void R903() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q2Strc T;
@@ -32796,7 +32797,7 @@ static void R903() {
 }
 static d2_lua_ffi_dump::Add s_tR903(&R903);
 
-// D2QuestDataA3Q3Strc: Source/D2Game/D2Game.h:1732
+// D2QuestDataA3Q3Strc: Source/D2Game/D2Game.h:1733
 static void R904() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q3Strc T;
@@ -32830,7 +32831,7 @@ static void R904() {
 }
 static d2_lua_ffi_dump::Add s_tR904(&R904);
 
-// D2QuestDataA3Q4Strc: Source/D2Game/D2Game.h:1761
+// D2QuestDataA3Q4Strc: Source/D2Game/D2Game.h:1762
 static void R905() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q4Strc T;
@@ -32859,7 +32860,7 @@ static void R905() {
 }
 static d2_lua_ffi_dump::Add s_tR905(&R905);
 
-// D2QuestDataA3Q5Strc: Source/D2Game/D2Game.h:1785
+// D2QuestDataA3Q5Strc: Source/D2Game/D2Game.h:1786
 static void R906() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q5Strc T;
@@ -32890,7 +32891,7 @@ static void R906() {
 }
 static d2_lua_ffi_dump::Add s_tR906(&R906);
 
-// D2QuestDataA3Q6Strc: Source/D2Game/D2Game.h:1811
+// D2QuestDataA3Q6Strc: Source/D2Game/D2Game.h:1812
 static void R907() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q6Strc T;
@@ -32925,7 +32926,7 @@ static void R907() {
 }
 static d2_lua_ffi_dump::Add s_tR907(&R907);
 
-// D2QuestDataA3Q7Strc: Source/D2Game/D2Game.h:1841
+// D2QuestDataA3Q7Strc: Source/D2Game/D2Game.h:1842
 static void R908() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q7Strc T;
@@ -32936,13 +32937,13 @@ static void R908() {
     D2FFI_F(bQuestCompleted);
     D2FFI_F(bCoordsAdjusted);
     D2FFI_F(field_0x3);
-    D2FFI_F(nDarkWandererX);
-    D2FFI_F(nDarkWandererY);
+    D2FFI_F(tDarkWandererCoords);
     D2FFI_F(bPortalsSpawned);
     D2FFI_F(bTimerStarted);
     D2FFI_F(field_0x0E);
     D2FFI_F(field_0x0F);
     D2FFI_F(nDarkWandererGUID);
+    D2FFI_S(D2CoordStrc);
 }
 static d2_lua_ffi_dump::Add s_tR908(&R908);
 
@@ -33314,7 +33315,7 @@ static void R919() {
 }
 static d2_lua_ffi_dump::Add s_tR919(&R919);
 
-// D2QuestGUIDStrc: Source/D2Game/D2Game.h:1296
+// D2QuestGUIDStrc: Source/D2Game/D2Game.h:1297
 static void R920() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestGUIDStrc T;
@@ -43747,7 +43748,7 @@ static void R1468() {
 }
 static d2_lua_ffi_dump::Add s_tR1468(&R1468);
 
-// uD2QuestArgStrcUnion: Source/D2Game/D2Game.h:1277
+// uD2QuestArgStrcUnion: Source/D2Game/D2Game.h:1278
 static void R1469() {
     using namespace d2_lua_ffi_dump;
     typedef ::uD2QuestArgStrcUnion T;

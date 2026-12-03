@@ -191,7 +191,7 @@ start	end	name	tu	symbol	method	detail
 00407f90	00407f91	Fog::Src::ErrorManager::StubHook2	Source/Fog/Src/ErrorManager	?StubHook2@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407fa0	00407fa1	Fog::Src::ErrorManager::StubHook2_Unref_00407fa0	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00407fa0@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407fb0	00407fb1	Fog::Src::ErrorManager::StubHook2_Unref_00407fb0	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00407fb0@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407fc0	00407fe8	Fog::Src::ErrorManager::LogStringConditional	Source/Fog/Src/ErrorManager	?LogStringConditional@ErrorManager@Src@Fog@@YIXHPAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407fc0	00407fe8	Fog::Src::ErrorManager::LogStringConditional	Source/Fog/Src/ErrorManager	?LogStringConditional@ErrorManager@Src@Fog@@YGXPAD0H@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407ff0	00407ff6	Fog::Src::ErrorManager::GetErrorState	Source/Fog/Src/ErrorManager	?GetErrorState@ErrorManager@Src@Fog@@YGIXZ	sourcemap	sourcemap ErrorManager.cpp.map
 00408000	0040804f	Fog::Src::ErrorManager::StripPathPrefixToRelative	Source/Fog/Src/ErrorManager	?StripPathPrefixToRelative@ErrorManager@Src@Fog@@YIPADPAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00408050	00408051	Fog::Src::ErrorManager::StubHook2_Unref_00408050	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00408050@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
@@ -434,7 +434,7 @@ start	end	name	tu	symbol	method	detail
 004116e0	004116f3	Storm::Source::SMem::Unreferenced_004116e0	Source/Storm/Source/SMem	?Unreferenced_004116e0@SMem@Source@Storm@@YIPAXPAUD2FogHeapBlockHdrStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
 00411700	0041170b	Storm::Source::SMem::SMemExtractBucketIndex	Source/Storm/Source/SMem	?SMemExtractBucketIndex@SMem@Source@Storm@@YGII@Z	sourcemap	sourcemap SMem.cpp.map
 00411710	0041173e	Storm::Source::SMem::SMEM_LockHeapByBlockPtr	Source/Storm/Source/SMem	?SMEM_LockHeapByBlockPtr@SMem@Source@Storm@@YGPAUD2FogHeapDescStrc@@PAIPAUD2FogHeapBlockHdrStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
-00411740	00411799	Storm::Source::SMem::SMemFindHeapByHash	Source/Storm/Source/SMem	?SMemFindHeapByHash@SMem@Source@Storm@@YGPAIPAIHI@Z	sourcemap	sourcemap SMem.cpp.map
+00411740	00411799	Storm::Source::SMem::SMemFindHeapByHash	Source/Storm/Source/SMem	?SMemFindHeapByHash@SMem@Source@Storm@@YGPAUD2FogHeapDescStrc@@PAHHI@Z	sourcemap	sourcemap SMem.cpp.map
 004117a0	004117ca	Storm::Source::SMem::SMEM_Warning	Source/Storm/Source/SMem	?SMEM_Warning@SMem@Source@Storm@@YGXPADHK@Z	sourcemap	sourcemap SMem.cpp.map
 004117d0	004117ef	Storm::Source::SMem::SMEM_UnlockHeap	Source/Storm/Source/SMem	?SMEM_UnlockHeap@SMem@Source@Storm@@YAXPAH@Z	sourcemap	sourcemap SMem.cpp.map
 004117f0	00411905	Storm::Source::SMem::SMEM_AllocateHeap	Source/Storm/Source/SMem	?SMEM_AllocateHeap@SMem@Source@Storm@@YGPAUD2FogHeapDescStrc@@PADHIHIII@Z	sourcemap	sourcemap SMem.cpp.map
@@ -7001,8 +7001,8 @@ start	end	name	tu	symbol	method	detail
 005262a0	005262ef	D2Lang::UTF8_GetStringLength	Source/D2Lang/D2LangRoot	?UTF8_GetStringLength@D2Lang@@YIHPADH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
 005262f0	0052631f	D2Lang::UTF8_EncodeCodePoint	Source/D2Lang/D2LangRoot	?UTF8_EncodeCodePoint@D2Lang@@YIXPAG@Z	sourcemap	sourcemap D2LangRoot.cpp.map
 00526320	005263d5	D2Lang::UTF8_ConvertToWideChar	Source/D2Lang/D2LangRoot	?UTF8_ConvertToWideChar@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-005263e0	0052642e	D2Lang::WideCharToUTF8	Source/D2Lang/D2LangRoot	?WideCharToUTF8@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526430	00526488	D2Lang::UTF8_GetEncodedLength	Source/D2Lang/D2LangRoot	?UTF8_GetEncodedLength@D2Lang@@YIHPAGH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+005263e0	0052642e	D2Lang::WideCharToUTF8	Source/D2Lang/D2LangRoot	?WideCharToUTF8@D2Lang@@YIPADPADPBUUnicodeChar@@H@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00526430	00526488	D2Lang::UTF8_GetEncodedLength	Source/D2Lang/D2LangRoot	?UTF8_GetEncodedLength@D2Lang@@YIHPBUUnicodeChar@@H@Z	sourcemap	sourcemap D2LangRoot.cpp.map
 00526490	005264e1	D2Lang::UI_CompareCharsUsingLookupTable	Source/D2Lang/D2LangRoot	?UI_CompareCharsUsingLookupTable@D2Lang@@YGHGG@Z	sourcemap	sourcemap D2LangRoot.cpp.map
 005264f0	00526531	D2Lang::Unicode::UNISYS::STRING_CompareWideStrings	Source/D2Lang/Unicode/UNISYS	?STRING_CompareWideStrings@UNISYS@Unicode@D2Lang@@YIHPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
 00526540	0052658d	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN	Source/D2Lang/Unicode/UNISYS	?UNICODE_CompareWideStringsN@UNISYS@Unicode@D2Lang@@YIHPAG0H@Z	sourcemap	sourcemap UNISYS.cpp.map
@@ -7239,6 +7239,7 @@ start	end	name	tu	symbol	method	detail
 0052daf0	0052daf6	D2Game::GAME::Server::SERVER_IsHostedGamesRequestAllowed	Source/D2Game/Game/Server	?SERVER_IsHostedGamesRequestAllowed@Server@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Server.cpp.map
 0052db00	0052db06	D2Game::GAME::Server::Return1_GameSetup_1	Source/D2Game/Game/Server	?Return1_GameSetup_1@Server@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Server.cpp.map
 0052db10	0052db28	D2Game::GAME::Server::CLIENT_ReceiveUploadedSave	Source/D2Game/Game/Server	?CLIENT_ReceiveUploadedSave@Server@GAME@D2Game@@YIHIPAUD2GSMsg6CUploadSaveStrc@@@Z	sourcemap	sourcemap Server.cpp.map
+0052db30	0052db7e	D2Game::GAME::Server::Unreferenced_0052db30	Source/D2Game/Game/Server	?Unreferenced_0052db30@Server@GAME@D2Game@@YAHXZ	sourcemap	sourcemap Server.cpp.map
 0052db80	0052db85	D2Game::thunk_QSERVER_CountClientsWithStatusFlag0x20	Source/D2Game/D2GameRoot	?thunk_QSERVER_CountClientsWithStatusFlag0x20@D2Game@@YGHXZ	sourcemap	sourcemap D2GameRoot.cpp.map
 0052db90	0052db96	D2Game::GAME::Server::GAME_GetCycleLastSecond	Source/D2Game/Game/Server	?GAME_GetCycleLastSecond@Server@GAME@D2Game@@YGIXZ	sourcemap	sourcemap Server.cpp.map
 0052dba0	0052dbc0	D2Game::GAME::Server::QSERVER_GetMemoryUsage	Source/D2Game/Game/Server	?QSERVER_GetMemoryUsage@Server@GAME@D2Game@@YGXPAI0@Z	sourcemap	sourcemap Server.cpp.map
@@ -7802,6 +7803,8 @@ start	end	name	tu	symbol	method	detail
 00540890	005408d9	D2Game::UNIT::Party::GetPartiedUnitsLevelSum	Source/D2Game/Unit/Party	?GetPartiedUnitsLevelSum@Party@UNIT@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 005408e0	00540900	D2Game::UNIT::Party::PARTY_GetLivingPartyMemberCountInSameLevel	Source/D2Game/Unit/Party	?PARTY_GetLivingPartyMemberCountInSameLevel@Party@UNIT@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 00540900	00540b11	D2Game::UNIT::Party::PARTY_SplitGoldToPartyMembers	Source/D2Game/Unit/Party	?PARTY_SplitGoldToPartyMembers@Party@UNIT@D2Game@@YIKPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
+00540b20	00540b27	D2Game::GAME::Event::EVENT_GetTimerQueue	Source/D2Game/Game/Event	?EVENT_GetTimerQueue@Event@GAME@D2Game@@YAPAUD2TimerQueueStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
+00540b30	00540b61	D2Game::GAME::Event::EVENT_GetTimerListBucket	Source/D2Game/Game/Event	?EVENT_GetTimerListBucket@Event@GAME@D2Game@@YAPAPAUD2TimerStrc@@IHPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540b70	00540baa	D2Game::GAME::Event::EVENT_GetDispatchBucketForFrame	Source/D2Game/Game/Event	?EVENT_GetDispatchBucketForFrame@Event@GAME@D2Game@@YGPAPAUD2TimerStrc@@IIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540bb0	00540c04	D2Game::GAME::Event::EVENT_AllocTimerPool	Source/D2Game/Game/Event	?EVENT_AllocTimerPool@Event@GAME@D2Game@@YAPAUD2TimerListStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540c10	00540c26	D2Game::GAME::Event::EVENT_LinkTimerAtHead	Source/D2Game/Game/Event	?EVENT_LinkTimerAtHead@Event@GAME@D2Game@@YAXPAPAUD2TimerStrc@@PAU4@@Z	sourcemap	sourcemap Event.cpp.map
@@ -8495,6 +8498,8 @@ start	end	name	tu	symbol	method	detail
 00563fe0	005641c0	D2Game::ITEMS::ItemMode::Transmorgify	Source/D2Game/Items/ItemMode	?Transmorgify@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641c0	005641c6	D2Game::ITEMS::ItemMode::Unreferenced_005641c0	Source/D2Game/Items/ItemMode	?Unreferenced_005641c0@ItemMode@ITEMS@D2Game@@YIXPAX@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641e0	005641e3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_005641e0	Source/D2Client/Engine/GfxUtil	?GFXUTIL_Identity_Unref_005641e0@GfxUtil@Engine@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap GfxUtil.cpp.map
+005641f0	005641fe	D2Game::GAME::Task::LINKLIST_GetLast	Source/D2Game/Game/Task	?LINKLIST_GetLast@Task@GAME@D2Game@@YIPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
+00564200	0056420b	D2Game::GAME::Task::LINKLIST_GetFirst	Source/D2Game/Game/Task	?LINKLIST_GetFirst@Task@GAME@D2Game@@YIPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
 00564210	00564246	D2Game::GAME::Task::LINKLIST_InsertBefore	Source/D2Game/Game/Task	?LINKLIST_InsertBefore@Task@GAME@D2Game@@YIXPAUD2LinkNodeStrc@@0@Z	sourcemap	sourcemap Task.cpp.map
 00564250	00564286	D2Game::GAME::Task::TASK_LinkTaskToList	Source/D2Game/Game/Task	?TASK_LinkTaskToList@Task@GAME@D2Game@@YIXPAUD2LinkNodeStrc@@0@Z	sourcemap	sourcemap Task.cpp.map
 00564290	005642d3	D2Game::GAME::Task::LINKLIST_AppendToList	Source/D2Game/Game/Task	?LINKLIST_AppendToList@Task@GAME@D2Game@@YIXPAPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
@@ -9709,7 +9714,7 @@ start	end	name	tu	symbol	method	detail
 0059d5b0	0059d692	D2Game::Quests::QUESTS::A2Q6::Q14_InitData	Source/D2Game/Quests/A2Q6	?Q14_InitData@A2Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d6a0	0059d71e	D2Game::Quests::QUESTS::A2Q6::Q14_SendTombLevelInfo	Source/D2Game/Quests/A2Q6	?Q14_SendTombLevelInfo@A2Q6@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d720	0059d7b6	D2Game::Quests::QUESTS::A2Q6::A2Q6_GetNextFalseTombPortalClassId	Source/D2Game/Quests/A2Q6	?A2Q6_GetNextFalseTombPortalClassId@A2Q6@QUESTS@Quests@D2Game@@YIIPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
-0059d7c0	0059d7e0	D2Game::Quests::QUESTS::A2Q7::Q14_IsSevenTombsNotStarted	Source/D2Game/Quests/QUESTS	?Q14_IsSevenTombsNotStarted@A2Q7@QUESTS@Quests@D2Game@@YIEPAUSGAMEDATA@@@Z	sourcemap	sourcemap A2Q7.cpp.map (the copy the link keeps, Source/D2Game/Quests/QUESTS)
+0059d7c0	0059d7e0	D2Game::Quests::QUESTS::A2Q7::Q14_IsSevenTombsNotStarted	Source/D2Game/Quests/A2Q4	?Q14_IsSevenTombsNotStarted@A2Q7@QUESTS@Quests@D2Game@@YIEPAUSGAMEDATA@@@Z	sourcemap	sourcemap A2Q7.cpp.map (the copy the link keeps, Source/D2Game/Quests/A2Q4)
 0059d7e0	0059d800	D2Game::Quests::QUESTS::A2Q7::Q14_IsSevenTombsAtState1	Source/D2Game/Quests/A2Q7	?Q14_IsSevenTombsAtState1@A2Q7@QUESTS@Quests@D2Game@@YIEPAUSGAMEDATA@@@Z	sourcemap	sourcemap A2Q7.cpp.map
 0059d800	0059d825	D2Game::Quests::QUESTS::A2Q7::Q14_IsSevenTombsProgressed	Source/D2Game/Quests/A2Q7	?Q14_IsSevenTombsProgressed@A2Q7@QUESTS@Quests@D2Game@@YI_NPAUSGAMEDATA@@@Z	sourcemap	sourcemap A2Q7.cpp.map
 0059d830	0059d84b	D2Game::Quests::QUESTS::A2Q6::A2Q6_GetNextFalseTombPortalClassIdForGame	Source/D2Game/Quests/A2Q6	?A2Q6_GetNextFalseTombPortalClassIdForGame@A2Q6@QUESTS@Quests@D2Game@@YIIPAUSGAMEDATA@@@Z	sourcemap	sourcemap A2Q6.cpp.map
@@ -10402,7 +10407,7 @@ start	end	name	tu	symbol	method	detail
 005bd040	005bd0a4	D2Game::Quests::QUESTS::A3Q7::Q24_SetupDarkWandererMapAi	Source/D2Game/Quests/A3Q7	?Q24_SetupDarkWandererMapAi@A3Q7@QUESTS@Quests@D2Game@@YIXPAXHPAUD2MapAIStrc@@@Z	sourcemap	sourcemap A3Q7.cpp.map
 005bd0b0	005bd0b5	D2Game::Quests::QUESTS::A3Q7::Q24_StatusFilter	Source/D2Game/Quests/A3Q7	?Q24_StatusFilter@A3Q7@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@PAUD2UnitStrc@@PAUD2BitBufferStrc@@2PAE@Z	sourcemap	sourcemap A3Q7.cpp.map
 005bd0c0	005bd0c5	D2Game::Quests::QUESTS::A3Q7::Q24_ActiveFilter	Source/D2Game/Quests/A3Q7	?Q24_ActiveFilter@A3Q7@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@HPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A3Q7.cpp.map
-005bd0d0	005bd1ee	D2Game::Quests::QUESTS::A3Q7::Q24_GetDarkWandererSpawnCoords	Source/D2Game/Quests/A3Q7	?Q24_GetDarkWandererSpawnCoords@A3Q7@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap A3Q7.cpp.map
+005bd0d0	005bd1ee	D2Game::Quests::QUESTS::A3Q7::Q24_GetDarkWandererSpawnCoords	Source/D2Game/Quests/A3Q7	?Q24_GetDarkWandererSpawnCoords@A3Q7@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2CoordStrc@@@Z	sourcemap	sourcemap A3Q7.cpp.map
 005bd1f0	005bd252	D2Game::Quests::QUESTS::A3Q7::Objects_InitFn43_DarkWanderer	Source/D2Game/Quests/A3Q7	?Objects_InitFn43_DarkWanderer@A3Q7@QUESTS@Quests@D2Game@@YIXPAUD2ObjectInitFnArg@@@Z	sourcemap	sourcemap A3Q7.cpp.map
 005bd260	005bd2b7	D2Game::Q24_PartyMember_SetAbleGoToAct4	Source/D2Game/Quests/A3Q7	?Q24_PartyMember_SetAbleGoToAct4@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A3Q7.cpp.map
 005bd2c0	005bd2fd	D2Game::Quests::QUESTS::A3Q7::Q24_Callback13_PlayerStartedGame	Source/D2Game/Quests/A3Q7	?Q24_Callback13_PlayerStartedGame@A3Q7@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A3Q7.cpp.map
@@ -11544,7 +11549,7 @@ start	end	name	tu	symbol	method	detail
 00608c00	00608d60	D2CMP::SRC::FastCmp::DRAW_DebugFillRect	Source/D2CMP/Src/FastCmp	?DRAW_DebugFillRect@FastCmp@SRC@D2CMP@@YGXPAEH@Z	sourcemap	sourcemap FastCmp.cpp.map
 00608d60	00608ed2	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithAlpha	Source/D2CMP/Src/FastCmp	?FASTCMP_DecompressRLEWithAlpha@FastCmp@SRC@D2CMP@@YIXPAUDC6Block@@PAEHHHIHH1E@Z	sourcemap	sourcemap FastCmp.cpp.map
 00608ee0	0060901a	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithPaletteConversion	Source/D2CMP/Src/FastCmp	?FASTCMP_DecompressRLEWithPaletteConversion@FastCmp@SRC@D2CMP@@YIXPAUCELLIST@@PAUDC6@@@Z	sourcemap	sourcemap FastCmp.cpp.map
-00609020	006090d1	D2CMP::SRC::LRUCache::LRUCACHE_Init	Source/D2CMP/Src/LRUCache	?LRUCACHE_Init@LRUCache@SRC@D2CMP@@YIXPAUD2LRUCacheStrc@@PAUD2PoolManagerStrc@@IP6IXPAX@ZH@Z	sourcemap	sourcemap LRUCache.cpp.map
+00609020	006090d1	D2CMP::SRC::LRUCache::LRUCACHE_Init	Source/D2CMP/Src/LRUCache	?LRUCACHE_Init@LRUCache@SRC@D2CMP@@YIXPAUD2LRUCacheStrc@@PAUD2PoolManagerStrc@@IP6IXPAX@ZI@Z	sourcemap	sourcemap LRUCache.cpp.map
 006090e0	006090fb	D2CMP::SRC::LRUCache::LRUCACHE_AppendToLRUTail	Source/D2CMP/Src/LRUCache	?LRUCACHE_AppendToLRUTail@LRUCache@SRC@D2CMP@@YAXPAUD2LRUCacheStrc@@PAUD2LRUCacheNodeStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
 00609100	0060911b	D2CMP::SRC::LRUCache::LRUCACHE_AppendToFreeTail	Source/D2CMP/Src/LRUCache	?LRUCACHE_AppendToFreeTail@LRUCache@SRC@D2CMP@@YAXPAUD2LRUCacheStrc@@PAUD2LRUCacheNodeStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
 00609120	0060914e	D2CMP::SRC::LRUCache::LRUCACHE_PopOldest	Source/D2CMP/Src/LRUCache	?LRUCACHE_PopOldest@LRUCache@SRC@D2CMP@@YAPAUD2LRUCacheNodeStrc@@PAUD2LRUCacheStrc@@@Z	sourcemap	sourcemap LRUCache.cpp.map
@@ -13222,6 +13227,7 @@ start	end	name	tu	symbol	method	detail
 0064f500	0064f5a8	D2Common::COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform	Source/D2Common/Composit/Composit	?COMPOSIT_GetBodyPartTransform@Composit@COMPOSIT@D2Common@@YGIIPAE@Z	sourcemap	sourcemap Composit.cpp.map
 0064f5b0	0064f9fb	D2Common::COMPOSIT::Composit::COMPOSIT_BuildCofPath	Source/D2Common/Composit/Composit	?COMPOSIT_BuildCofPath@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@IIIPAUD2InventoryStrc@@PADPAHHI@Z	sourcemap	sourcemap Composit.cpp.map
 0064fa00	0064fa92	D2Common::COMPOSIT::Composit::COMPOSIT_GetCofPathWithTransform	Source/D2Common/Composit/Composit	?COMPOSIT_GetCofPathWithTransform@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@PADPAHHIPAUD2InventoryStrc@@I@Z	sourcemap	sourcemap Composit.cpp.map
+0064faa0	0064face	D2Common::PATH::Path::DRLGPATH_MoveUnitToRoom	Source/D2Common/Path/Step	?DRLGPATH_MoveUnitToRoom@Path@PATH@D2Common@@YAXPAUD2DynamicPathStrc@@PAUD2RoomStrc@@@Z	sourcemap	sourcemap Step.cpp.map
 0064fad0	0064fb87	D2Common::PATH::Path::DRLGPATH_UpdateUnitRoom	Source/D2Common/Path/Step	?DRLGPATH_UpdateUnitRoom@Path@PATH@D2Common@@YGXPAUD2RoomStrc@@PAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap Step.cpp.map
 0064fb90	0064fc13	D2Common::PATH::Path::DRLGPATH_SetPathPosition	Source/D2Common/Path/Step	?DRLGPATH_SetPathPosition@Path@PATH@D2Common@@YGXUtagPOINT@@PAUD2RoomStrc@@PAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap Step.cpp.map
 0064fc20	0064fc60	D2Common::PATH::Path::DRLGPATH_ClearPathPosition	Source/D2Common/Path/Step	?DRLGPATH_ClearPathPosition@Path@PATH@D2Common@@YGXPAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap Step.cpp.map
@@ -13564,6 +13570,7 @@ start	end	name	tu	symbol	method	detail
 00665810	00665854	D2Common::Drlg::Preset::DRLGPRESET_PadItemCode	Source/D2Common/Drlg/Preset	?DRLGPRESET_PadItemCode@Preset@Drlg@D2Common@@YAXPADPBD@Z	exact	identical code, 29 insns
 00665860	006658d2	D2Common::DRLGPRESET_GetObjectTableActCount	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectTableActCount@D2Common@@YGHE@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
 006658e0	006658fb	D2Common::DRLGPRESET_GetObjectIdFromActTable	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectIdFromActTable@D2Common@@YGHEH@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
+00665900	00665924	D2Common::Drlg::Preset::DRLGPRESET_MapTileTypes	Source/D2Common/Drlg/Preset	?DRLGPRESET_MapTileTypes@Preset@Drlg@D2Common@@YAXPAHH@Z	sourcemap	sourcemap Preset.cpp.map
 00665930	0066593c	D2Common::Drlg::Preset::PRESET_EnterCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_EnterCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665940	0066594c	D2Common::Drlg::Preset::PRESET_LeaveCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_LeaveCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665950	00665f39	D2Common::Drlg::Preset::ParsePresetsOfDrlgFile	Source/D2Common/Drlg/Preset	?ParsePresetsOfDrlgFile@Preset@Drlg@D2Common@@YIXPAUD2DrlgFileStrc@@PAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap Preset.cpp.map
@@ -13749,6 +13756,7 @@ start	end	name	tu	symbol	method	detail
 0066d750	0066d7db	D2Common::Drlg::DRLGANIM_PropagateAnimationData	Source/D2Common/Drlg/RoomTile	?DRLGANIM_PropagateAnimationData@Drlg@D2Common@@YIXPAUD2RoomExStrc@@0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d7e0	0066d7e8	D2Common::Drlg::DrlgAnim::DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0	Source/D2Common/Drlg/DrlgAnim	?DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d7f0	0066d7f8	D2Common::Drlg::DrlgAnim::DRLGPRESET_MapTileType	Source/D2Common/Drlg/DrlgAnim	?DRLGPRESET_MapTileType@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
+0066d800	0066d812	D2Common::Drlg::RoomTile::DRLGROOMTILE_MiniMapToTileScreen	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_MiniMapToTileScreen@RoomTile@Drlg@D2Common@@YIXPAH0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d820	0066d955	D2Common::Drlg::DRLG_FindHTile	Source/D2Common/Drlg/RoomTile	?DRLG_FindHTile@Drlg@D2Common@@YIPAUD2TileLibraryEntryStrc@@PAUD2RoomExStrc@@HI@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d960	0066d9d8	D2Common::Drlg::Preset::DRLGPRESET_FindPresetTypeIndex	Source/D2Common/Drlg/Preset	?DRLGPRESET_FindPresetTypeIndex@Preset@Drlg@D2Common@@YGHHII@Z	sourcemap	sourcemap Preset.cpp.map
 0066d9e0	0066db13	D2Common::Drlg::RoomTile::CreatesPresets	Source/D2Common/Drlg/RoomTile	?CreatesPresets@RoomTile@Drlg@D2Common@@YGXPAUD2DrlgTileDataStrc@@HHPAUD2RoomExStrc@@IH@Z	sourcemap	sourcemap RoomTile.cpp.map
@@ -14024,7 +14032,7 @@ start	end	name	tu	symbol	method	detail
 0067d710	0067d7a0	D2Common::Drlg::DRLGROOMEX_InitializeOutdoorRoom	Source/D2Common/Drlg/Drlg	?DRLGROOMEX_InitializeOutdoorRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d7a0	0067d7ac	D2Common::Drlg::DRLGOUTROOM_HasOutdoorBorderFlag	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_HasOutdoorBorderFlag@Drlg@D2Common@@YIIPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d7b0	0067d7d8	D2Common::Drlg::DRLGPLACE_SetOrientedSizeInline	Source/D2Common/Drlg/Drlg	?DRLGPLACE_SetOrientedSizeInline@Drlg@D2Common@@YAXPAUD2DrlgCoordsStrc@@H@Z	exact	identical code, 10 insns
-0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_SetupRoomCoordsFromTable@Drlg@D2Common@@YGHPAHH0H@Z	sourcemap	sourcemap Drlg.cpp.map
+0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_SetupRoomCoordsFromTable@Drlg@D2Common@@YGHPAUD2DrlgCoordsStrc@@H0H@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d830	0067d8d3	D2Common::Drlg::DRLGPLACE_OrientedFixedOffset	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedFixedOffset@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d8e0	0067d97f	D2Common::Drlg::DRLGPLACE_OrientedAbsolutePos	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedAbsolutePos@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d980	0067da68	D2Common::Drlg::DRLGPLACE_OrientedTableLookup	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedTableLookup@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map

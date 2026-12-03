@@ -59,139 +59,79 @@ void __fastcall SMemStringToUppercase(char * szText, int32_t nMaxLen) {
 }
 
 uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t nBufSize, uint8_t byQuoteChar) {
-    uint8_t* pbWrite;
-    uint8_t* pbWrite2;
-    uint8_t byHexDigit;
-    int nRemaining2;
-    int nRemaining;
+    uint8_t* pbRead = pbSrc;
     if (!pbDst) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
     }
 
-    {
-      uint8_t bySrcByte;
-      if (!pbSrc) {
-        Storm::Source::SSTR::SStrPrintf((char*)pbDst, nBufSize, "<NULL>");
-        return pbDst;
+    if (!pbSrc) {
+      Storm::Source::SSTR::SStrPrintf((char*)pbDst, nBufSize, "<NULL>");
+      return pbDst;
+    }
+
+    int nRemaining = nBufSize - 1;
+    if (nBufSize) {
+      uint8_t* pbWrite = pbDst;
+      if (byQuoteChar && nRemaining > 0) {
+        *pbWrite++ = byQuoteChar;
+        --nRemaining;
       }
 
-      nRemaining = nBufSize - 1;
-      if (!nBufSize) {
-        return pbDst;
-      }
-
-      pbWrite = pbDst;
-      if (byQuoteChar) {
-        pbWrite2 = pbDst;
-        nRemaining2 = nRemaining;
-        if (nRemaining > 0) {
-          *pbDst = byQuoteChar;
-          pbWrite = pbDst + 1;
-          nRemaining = nBufSize - 2;
-          goto escape_chars;
+      while (nRemaining > 0) {
+        const char chSrc = *pbRead;
+        if (!chSrc) {
+          break;
         }
-      } else {
-        escape_chars:
-        while (true) {
-          while (true) {
-            while (true) {
-              while (true) {
-                while (true) {
-                  pbWrite2 = pbWrite;
-                  nRemaining2 = nRemaining;
-                  if (nRemaining <= 0 || (bySrcByte = *pbSrc , !bySrcByte)) {
-                    goto close_quote_and_terminate;
-                  }
 
-                  pbSrc++;
-                  nRemaining2 = nRemaining - 1;
-                  if ((char)bySrcByte < ' ') {
-                    break;
-                  }
+        ++pbRead;
+        --nRemaining;
+        if (chSrc >= ' ') {
+          *pbWrite++ = chSrc;
+          continue;
+        }
 
-                  *pbWrite = bySrcByte;
-                  pbWrite++;
-                  nRemaining = nRemaining2;
-                }
+        *pbWrite++ = '\\';
+        if (!nRemaining) {
+          break;
+        }
 
-                *pbWrite = 0x5c;
-                pbWrite2 = pbWrite + 1;
-                if (!nRemaining2) {
-                  goto close_quote_and_terminate;
-                }
-
-                nRemaining2 = nRemaining - 2;
-                if (bySrcByte != 0xd) {
-                  break;
-                }
-
-                *pbWrite2 = 0x72;
-                pbWrite += 2;
-                nRemaining = nRemaining2;
-              }
-
-              if (bySrcByte != 10) {
-                break;
-              }
-
-              *pbWrite2 = 0x6e;
-              pbWrite += 2;
-              nRemaining = nRemaining2;
-            }
-
-            if (bySrcByte != 9) {
-              break;
-            }
-
-            *pbWrite2 = 0x74;
-            pbWrite += 2;
-            nRemaining = nRemaining2;
-          }
-
-          if (nRemaining2 < 2) {
+        --nRemaining;
+        if (chSrc == '\r') {
+          *pbWrite++ = 'r';
+        } else if (chSrc == '\n') {
+          *pbWrite++ = 'n';
+        } else if (chSrc == '\t') {
+          *pbWrite++ = 't';
+        } else {
+          if (nRemaining < 2) {
             break;
           }
 
-          *pbWrite2 = 0x78;
-          if ((bySrcByte & 0xf0) < 0xa0) {
-            byHexDigit = (bySrcByte >> 4) + 0x30;
-          } else {
-            byHexDigit = (bySrcByte >> 4) + 0x37;
-          }
-
-          pbWrite[2] = byHexDigit;
-          if ((bySrcByte & 0xf) < 10) {
-            bySrcByte = (bySrcByte & 0xf) + 0x30;
-          } else {
-            bySrcByte = (bySrcByte & 0xf) + 0x37;
-          }
-
-          pbWrite[3] = bySrcByte;
-          pbWrite += 4;
-          nRemaining += -4;
+          *pbWrite++ = 'x';
+          *pbWrite++ = (chSrc & 0xf0) < 0xa0 ? ((uint8_t)chSrc >> 4) + '0' : ((uint8_t)chSrc >> 4) + ('A' - 10);
+          *pbWrite++ = (chSrc & 0x0f) < 0x0a ? (chSrc & 0x0f) + '0' : (chSrc & 0x0f) + ('A' - 10);
+          nRemaining -= 2;
         }
       }
 
-      close_quote_and_terminate:
-      if (byQuoteChar && nRemaining2 > 0) {
-        *pbWrite2 = byQuoteChar;
-        pbWrite2++;
-        nRemaining2--;
+      if (byQuoteChar && nRemaining > 0) {
+        *pbWrite++ = byQuoteChar;
+        --nRemaining;
       }
-      *pbWrite2 = 0;
-      if (nRemaining2 < 0) {
+
+      *pbWrite = 0;
+      if (nRemaining < 0) {
         ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x100);
         exit(-1);
-      } else {
-        if (!((int)(pbWrite2 - pbDst + 1) <= (int)nBufSize)) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
-          exit(-1);
-        }
-
-        return pbDst;
+      }
+      if (pbWrite - pbDst + 1 > (int)nBufSize) {
+        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
+        exit(-1);
       }
     }
+
+    return pbDst;
 }
 
 char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, uint32_t nValueLo, uint32_t nValueHi) {

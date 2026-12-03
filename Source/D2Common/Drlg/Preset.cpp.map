@@ -4,6 +4,30 @@
   "file": "Source/D2Common/Drlg/Preset.cpp",
   "functions": [
     {
+      "name": "DRLGPRESET_MapTileTypes",
+      "address": "00665900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00665900"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Preset",
+      "calledFunctions": [
+        "DRLGPRESET_MapTileTypes"
+      ],
+      "paramStorage": [
+        [
+          "pTileType",
+          "ECX:4"
+        ],
+        [
+          "nCount",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "PRESET_EnterCriticalSection_0096d610",
       "address": "00665930",
       "lines": [

@@ -347,7 +347,8 @@ void __fastcall MONSTERDATA_FreeMonsterMode(::SGAMEDATA * pGame, D2MonsterPathPa
     D2_FREE_POOL_AT(pGame->pMemoryPool, pPathParam, ".\\MONSTER\\MonsterMode.cpp", 0x147);
 }
 
-static BOOL __fastcall MONSTERMODE_IsActionFrame(D2UnitStrc * pUnit) {
+// Inline: the game expands it in MONMODE_ProcessSkillCast; the copy at 005a64f0 has no callers.
+static inline BOOL __fastcall MONSTERMODE_IsActionFrame(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Sequence) {
       return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
     }
@@ -1209,11 +1210,7 @@ BOOL __fastcall MONMODE_ProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         if (UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit) == 2) {
           D2Common::Skills::SKILL_SetFlags(pSkill, dwSkillFlags | 2);
           SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
-          if (D2Common::Units::GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Skill2) {
-            if (pUnit->eUnitFlags >> 6 & 1) {
-              SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
-            }
-          } else if (pUnit->nActionFrame == 1) {
+          if (MONSTERMODE_IsActionFrame(pUnit)) {
             SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
           }
 
@@ -1234,11 +1231,7 @@ BOOL __fastcall MONMODE_ProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       if (D2Common::Units::IsAtEndOfFrameCycle(pUnit)) {
         return 2;
       }
-      if (D2Common::Units::GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Skill2) {
-        if (!(pUnit->eUnitFlags >> 6 & 1)) {
-          return 1;
-        }
-      } else if (pUnit->nActionFrame != 1) {
+      if (!MONSTERMODE_IsActionFrame(pUnit)) {
         return 1;
       }
     }

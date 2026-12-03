@@ -176,6 +176,30 @@
       ]
     },
     {
+      "name": "DRLGROOMTILE_MiniMapToTileScreen",
+      "address": "0066d800",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066d800"
+        }
+      ],
+      "namespace": "D2Common::Drlg::RoomTile",
+      "calledFunctions": [
+        "DRLGROOMTILE_MiniMapToTileScreen"
+      ],
+      "paramStorage": [
+        [
+          "pX",
+          "ECX:4"
+        ],
+        [
+          "pY",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "DRLGROOMTILE_WorldToTileScreenPos",
       "address": "0066dc10",
       "lines": [

@@ -876,28 +876,17 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
 }
 
 static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
-    ::SGAMEDATA* pGame;
-    int pStatListFullPtr;
-    int nHpRegen;
-    int nGameFrame;
-    int nHP = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+    const int nHP = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
     D2StatListExStrc* pHpPotStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_healthpot);
-    if (pHpPotStatList && nMaxHp) {
-      uint8_t byPct;
-      pGame = UNIT::SUnit::GetGamePointer(pUnit);
-      pStatListFullPtr = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pHpPotStatList);
-      nGameFrame = pGame->dwGameFrame;
-      nHpRegen = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pHpPotStatList, UNITSTAT_hpregen, 0);
-      byPct = (uint8_t)((nHpRegen * (pStatListFullPtr - nGameFrame) + nHP >> 8) * 100 / nMaxHp);
-      if (byPct > 100) {
-        return 100;
-      }
-
-      return byPct;
+    if (!pHpPotStatList || !nMaxHp) {
+      return 0;
     }
 
-    return 0;
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    const int nFrames = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pHpPotStatList) - pGame->dwGameFrame;
+    const uint8_t nPercent = (uint8_t)(((D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pHpPotStatList, UNITSTAT_hpregen, 0) * nFrames + nHP) >> 8) * 100 / nMaxHp);
+    return nPercent > 100 ? 100 : nPercent;
 }
 
 using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
@@ -3965,7 +3954,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x45_Unused(::SGAMEDATA * pGame, D2UnitS
 }
 
 // 1.14d mac: 00205629
-static eD2ServerIncomingStatus __stdcall CanInteractWithMerc(int32_t nCmdArg1, int32_t nCmdArg2, int32_t nCmdId, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint32_t nMercGUID) {
+static eD2ServerIncomingStatus __stdcall CanInteractWithMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nMercGUID, int32_t nCmdArg1, int32_t nCmdArg2, int32_t nCmdId) {
     D2MonsterAiCmdStrc sAiCmdArgs;
     D2UnitStrc* pMercUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nMercGUID);
     if (!pMercUnit) {
@@ -4001,7 +3990,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x46_NpcInteractMerc(::SGAMEDATA * pGame
 
     eD2ServerIncomingStatus eStatus = CloseEnoughToInteract(pGame, eUnitType, pUnit, dwMercGUID, 0x32);
     if (eStatus == SERVERSTATUS_OK) {
-      eStatus = CanInteractWithMerc(dwMercGUID, eUnitType, 0xc, pUnit, pGame, dwNpcGUID);
+      eStatus = CanInteractWithMerc(pGame, pUnit, dwNpcGUID, dwMercGUID, eUnitType, 0xc);
     }
 
     return (eD2ServerIncomingStatus)eStatus;
@@ -4022,7 +4011,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x47_CommandMercenary(::SGAMEDATA * pGam
       return nResult;
     }
 
-    CanInteractWithMerc(nX, nY, 0xd, pUnit, pGame, dwMercGUID);
+    CanInteractWithMerc(pGame, pUnit, dwMercGUID, nX, nY, 0xd);
     return SERVERSTATUS_OK;
 }
 
