@@ -501,36 +501,32 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     if (nMode >= pQServer->nModeCount) {
       return -1;
     }
-    if (0x5b4 < nSize) {
+    if (nSize > 0x5b4) {
       nSize = 0x5b4;
     }
 
-    CRITICAL_SECTION* lpCriticalSection = &pQServer->csClientLifecycle;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    D2QServerModePacketNodeStrc* _Src = pQServer->ppModePacketQueueHeads[nMode];
-    if (!_Src) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+    EnterCriticalSection(&pQServer->csClientLifecycle);
+    D2QServerModePacketNodeStrc* pNode = pQServer->ppModePacketQueueHeads[nMode];
+    if (!pNode) {
+      LeaveCriticalSection(&pQServer->csClientLifecycle);
       return -1;
     }
 
-    pQServer->ppModePacketQueueHeads[nMode] = _Src->pNext;
-    if (pQServer->ppModePacketQueueTails[nMode] == _Src) {
+    pQServer->ppModePacketQueueHeads[nMode] = pNode->pNext;
+    if (pQServer->ppModePacketQueueTails[nMode] == pNode) {
       pQServer->ppModePacketQueueTails[nMode] = 0;
     }
+    LeaveCriticalSection(&pQServer->csClientLifecycle);
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-    size_t _Size = _Src->nPacketPayloadSize + 4;
-    if ((int)_Size > (int)nSize) {
-      _Size = nSize;
-    }
+    const int nCopySize = (pNode->nPacketPayloadSize + 4 > (int)nSize) ? nSize : pNode->nPacketPayloadSize + 4;
+    memcpy(pBytes, pNode, nCopySize);
+    int nPayloadSize = pNode->nPacketPayloadSize;
+    memset(pNode, 0, sizeof(*pNode));
 
-    memcpy(pBytes, _Src, _Size);
-    int nPayloadSize = _Src->nPacketPayloadSize;
-    memset(_Src, 0, sizeof(*_Src));
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    _Src->pNext = pQServer->pModePacketFreeList;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pQServer->pModePacketFreeList = _Src;
-    LeaveCriticalSection(lpCriticalSection);
+    EnterCriticalSection(&pQServer->csClientLifecycle);
+    pNode->pNext = pQServer->pModePacketFreeList;
+    pQServer->pModePacketFreeList = pNode;
+    LeaveCriticalSection(&pQServer->csClientLifecycle);
     return nPayloadSize;
 }
 

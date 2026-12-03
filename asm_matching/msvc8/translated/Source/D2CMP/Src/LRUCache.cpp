@@ -31,7 +31,6 @@ namespace D2CMP { namespace SRC { namespace LRUCache {
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131b2c
 void __fastcall LRUCACHE_Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, int32_t nMaxCount) {
-    intptr_t nEntryIndex;
     pCache->dwBufSize = dwBufSize;
     pCache->pfnFreeEntry = pfnFreeEntry;
     pCache->nMaxCount = nMaxCount;
@@ -40,25 +39,17 @@ void __fastcall LRUCACHE_Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemo
     D2LRUCacheNodeStrc* pEntryArray = (D2LRUCacheNodeStrc*)D2_ALLOC_POOL_AT(pMemory, nMaxCount * sizeof(D2LRUCacheNodeStrc), ".\\SRC\\LRUCache.cpp", 0x30);
     pCache->pNodeBuffer = pEntryArray;
     memset(pEntryArray, 0, nMaxCount * sizeof(D2LRUCacheNodeStrc));
-    uint32_t nEntryIdx = 0;
-    if ((uint32_t)pCache->nMaxCount > 0) {
-      D2LRUCacheNodeStrc* pNodeFields;
-      nEntryIndex = 0;
-      do {
-        pNodeFields = (D2LRUCacheNodeStrc*)((intptr_t)&pCache->pNodeBuffer->pBuf + nEntryIndex);
-        if (nEntryIdx < pCache->nMaxCount - 1U) {
-          pNodeFields->pNext = pNodeFields + 1;
-        }
-        if (nEntryIdx > 0) {
-          pNodeFields->pPrev = (D2LRUCacheNodeStrc*)((intptr_t)&pCache->pNodeBuffer[-1].pBuf + nEntryIndex);
-        }
-
-        nEntryIdx++;
-        pNodeFields->pBuf = 0;
-        pNodeFields->nBufSize = 0;
-        pNodeFields->pUserData = 0;
-        nEntryIndex += sizeof(D2LRUCacheNodeStrc);
-      } while (nEntryIdx < (uint32_t)pCache->nMaxCount);
+    for (uint32_t nEntryIdx = 0; nEntryIdx < (uint32_t)pCache->nMaxCount; ++nEntryIdx) {
+      D2LRUCacheNodeStrc* pNode = &pCache->pNodeBuffer[nEntryIdx];
+      if (nEntryIdx < pCache->nMaxCount - 1U) {
+        pNode->pNext = &pCache->pNodeBuffer[nEntryIdx + 1];
+      }
+      if (nEntryIdx > 0) {
+        pNode->pPrev = &pCache->pNodeBuffer[nEntryIdx - 1];
+      }
+      pNode->pBuf = 0;
+      pNode->nBufSize = 0;
+      pNode->pUserData = 0;
     }
 
     pCache->nCount = 0;
@@ -67,7 +58,7 @@ void __fastcall LRUCACHE_Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemo
     pCache->nMissCount = 0;
     pCache->nHitCount = 0;
     pCache->pFreeHead = pCache->pNodeBuffer;
-    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxCount - 1);
+    pCache->pFreeTail = &pCache->pNodeBuffer[pCache->nMaxCount - 1];
 }
 
 // Appends a node to the tail of the LRU list. Unreferenced in 1.14d.

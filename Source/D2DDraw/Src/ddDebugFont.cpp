@@ -422,10 +422,10 @@ void __fastcall DrawRect(RECT * pRect, BYTE nColor) {
     ptBottom.y = nBottom;
     ptLeft.x = pRect->left;
     ptLeft.y = pRect->top + (nHeight >> 1);
-    RENDERER_DDRAW_DrawLine(&ptTop, &ptRight, nColor);
-    RENDERER_DDRAW_DrawLine(&ptRight, &ptBottom, nColor);
-    RENDERER_DDRAW_DrawLine(&ptBottom, &ptLeft, nColor);
-    RENDERER_DDRAW_DrawLine(&ptLeft, &ptTop, nColor);
+    RENDERER_DDRAW_DrawLine(&ptRight, &ptTop, nColor);
+    RENDERER_DDRAW_DrawLine(&ptBottom, &ptRight, nColor);
+    RENDERER_DDRAW_DrawLine(&ptLeft, &ptBottom, nColor);
+    RENDERER_DDRAW_DrawLine(&ptTop, &ptLeft, nColor);
 }
 
 void __fastcall DrawRectEx(RECT * pRect, BYTE nColor) {
@@ -454,10 +454,10 @@ void __fastcall DrawRectEx(RECT * pRect, BYTE nColor) {
     aCorners[2].y = pRect->bottom;
     aCorners[0].x = nLeft;
     aCorners[0].y = pRect->bottom;
-    RENDERER_DDRAW_DrawLine(&aCorners[1], &aCorners[3], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[3], &aCorners[2], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[2], &aCorners[0], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[0], &aCorners[1], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[3], &aCorners[1], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[2], &aCorners[3], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[0], &aCorners[2], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[1], &aCorners[0], nColor);
 }
 
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
