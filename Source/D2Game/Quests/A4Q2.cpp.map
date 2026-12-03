@@ -1193,6 +1193,95 @@
       ]
     },
     {
+      "name": "Q27_SpawnSealBoss",
+      "address": "005b5750",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005b5750"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS::A4Q3",
+      "calledFunctions": [
+        "Q27_SpawnSealBoss",
+        "GetCoords",
+        "GetQuestDataByQuestNoInternal",
+        "QUEST_SpawnSuperUniqueAtPoint",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2QuestDataA4Q2Strc",
+        "D2QuestDataStrc",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA"
+      ],
+      "dh": "10ef3ef8",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Q27_IsClassicGameCompleted",
+      "address": "005b5810",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005b5810"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS::A4Q3",
+      "calledFunctions": [
+        "Q27_IsClassicGameCompleted",
+        "GetQuestDataByQuestNoInternal"
+      ],
+      "usedTypes": [
+        "D2QuestDataStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "b4a8ca0c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Objects_InitFn78_LastLastPortal",
+      "address": "005b5840",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005b5840"
+        }
+      ],
+      "namespace": "D2Game::Quests::QUESTS::A4Q3",
+      "calledFunctions": [
+        "Objects_InitFn78_LastLastPortal",
+        "GetQuestDataByQuestNoInternal",
+        "ChangeAnimMode"
+      ],
+      "usedTypes": [
+        "D2ObjectInitFnArg",
+        "D2QuestDataStrc"
+      ],
+      "dh": "ce3044a2",
+      "paramStorage": [
+        [
+          "pInitArg",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "OBJOP_A4Q2_PandemoniumFortressGate",
       "address": "005b5880",
       "lines": [

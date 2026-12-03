@@ -18,6 +18,7 @@
 #include "Source/D2Game/Player/PlayerMsg.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A4Q1.h"
+#include "Source/D2Game/Quests/A4Q3.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1049,6 +1050,72 @@ uint8_t __fastcall Q27_IsDiabloSpawned(::SGAMEDATA * pGame) {
 
     return '\0';
 }
+
+} // namespace D2Game::Quests::QUESTS::A4Q2
+
+namespace D2Game::Quests::QUESTS::A4Q3 {
+
+// A4Q3 / TerrorsEnd — spawns the Chaos Sanctuary seal boss for whichever of the three seals (Infector of Souls 0x24, Lord De Seis 0x25, Grand Vizier of Chaos 0x26) the triggering unit is standing on, matching the unit's coordinates against the three cached seal-boss spawn points in the TerrorsEnd quest-specific data. On spawn failure schedules a retry event 10 frames later. No quest-state writes.
+// 1.14d mac: 00237909
+void __fastcall Q27_SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    POINT sUnitCoords;
+    D2Common::Units::GetCoords(pUnit, &sUnitCoords);
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
+    if (!pQuestData) {
+      return;
+    }
+
+    D2QuestDataA4Q2Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q2;
+    D2UnitStrc* pBoss;
+    if (sUnitCoords.x == pQuestSpecificData->sInfectorCoords.x && sUnitCoords.y == pQuestSpecificData->sInfectorCoords.y) {
+      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sInfectorCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x24]);
+    } else if (sUnitCoords.x == pQuestSpecificData->sSeisCoords.x && sUnitCoords.y == pQuestSpecificData->sSeisCoords.y) {
+      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x25]);
+    } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
+      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26]);
+    } else {
+      return;
+    }
+
+    if (!pBoss) {
+      GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 10, 0, 0);
+    }
+}
+
+// A4Q3 Hell's Forge — Q27_IsClassicGameCompleted: returns 1 only in a CLASSIC (non-expansion) game once Terror's End (Diablo killed) is done, i.e. the game's victory condition for classic D2. Reads TerrorsEnd quest data field_0x14 (Diablo-killed flag). No quest-state writes; pure predicate.
+// 1.14d mac: 00237a05
+BOOL __fastcall Q27_IsClassicGameCompleted(::SGAMEDATA * pGame) {
+    if (pGame->bExpansion) {
+      return 0;
+    }
+
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
+    if (!(!pQuestData || pQuestData->pQuestSpecificData.pA4Q2->bDiabloKilledBroadcast)) {
+      return 0;
+    }
+
+    return 1;
+}
+
+// A4Q3 Hell's Forge — Objects_InitFn78: object init for an Act4 quest object keyed off TerrorsEnd (Diablo) quest data. First touch sets the object's per-quest marker to 2 and update-flag 1 (un-touched/active visual); subsequent touches set update-flag 2 (completed/depleted visual). State stored in pA4Q3 quest-specific GUID scratch, not in the QuestRecord bitfield.
+// 1.14d mac: 00237a41
+void __fastcall Objects_InitFn78_LastLastPortal(D2ObjectInitFnArg * pInitArg) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TerrorsEnd);
+    if (!pQuestData) {
+      return;
+    }
+    if (pQuestData->pQuestSpecificData.pA4Q2->nLastPortalObjectMode != 2) {
+      pQuestData->pQuestSpecificData.pA4Q2->nLastPortalObjectMode = 2;
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
+      return;
+    }
+
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+}
+
+} // namespace D2Game::Quests::QUESTS::A4Q3
+
+namespace D2Game::Quests::QUESTS::A4Q2 {
 
 // A4Q3 — OBJOP_A4Q2_PandemoniumFortressGate: operate handler for the Act4 Pandemonium Fortress gate to Act5. Gate is locked until Terror's End (QUEST_TerrorsEnd: Diablo dead) is Completed or JustCompleted; else plays the locked "can't" sound and returns. Once unlocked AND player is in Act IV: sets QUEST_AbleGoToAct5 Completed+JustCompleted (first time only), sends the 0x5D quest-state and 0x61 can-go-to-act packets, loads/portals the player to Harrogath (LEVEL_Harrogath, act 5), resyncs quest info, and unlocks the Harrogath waypoint. Expansion-only.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
