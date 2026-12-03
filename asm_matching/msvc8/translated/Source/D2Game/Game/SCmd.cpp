@@ -1358,33 +1358,22 @@ static BOOL __stdcall SCMD_ShouldSendPartyLifeUpdate(D2UnitStrc * pTarget, int32
 }
 
 static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, int32_t nUnitLife, eD2LevelId eLevel, D2UnitStrc * pUnit2) {
-    int32_t nPartyDataChanged;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x712);
       exit(-1);
-    } else {
-      int32_t nResult;
-      if (pUnit2) {
-        switch (pUnit2->eUnitType) {
-          case UNIT_PLAYER:
-            {
-              nPartyDataChanged = SCMD_ShouldSendPartyLifeUpdate(pUnit2, nUnitLife, eLevel, pUnit);
-              return nPartyDataChanged;
-            }
-          case UNIT_MONSTER:
-            {
-              nResult = SCMD_ShouldSendPetLifeUpdate(pUnit, pUnit2, nUnitLife);
-              return nResult;
-            }
-          default:
-            {
-              return 0;
-            }
-        }
-      }
-
+    }
+    if (!pUnit2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x713);
       exit(-1);
+    }
+
+    switch (pUnit2->eUnitType) {
+      case UNIT_PLAYER:
+        return SCMD_ShouldSendPartyLifeUpdate(pUnit2, nUnitLife, eLevel, pUnit);
+      case UNIT_MONSTER:
+        return SCMD_ShouldSendPetLifeUpdate(pUnit, pUnit2, nUnitLife);
+      default:
+        return 0;
     }
 }
 
