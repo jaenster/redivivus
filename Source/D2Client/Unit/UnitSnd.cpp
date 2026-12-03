@@ -3619,6 +3619,7 @@ void __fastcall UNITSND_PlayAttackSound(D2UnitStrc * pUnit, int32_t nAttackMode,
       return;
     }
 
+    // One variable: the original stores the weapon sound into the attack sound's slot [ebp-4]; two locals make VC8 use the dead bPlayDelayed slot and reorder the frame (measured INSN_MATCH).
     eD2Sounds eSound;
     if (nAttackMode == 4) {
       eSound = pMonSoundsLine->Attack1;
