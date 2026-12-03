@@ -3027,12 +3027,12 @@ static uint32_t __stdcall CALC_Experience(::SGAMEDATA * pGame, uint32_t nBaseXp,
 }
 
 // 1.14d mac: 00280d15
-static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel, int32_t nKillerLevel, int32_t baseExperience) {
-    if (baseExperience > 0x7fffff) {
-      baseExperience = 0x7fffff;
+static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel, int32_t nKillerLevel, int32_t nBaseExperience) {
+    if (nBaseExperience > 0x7fffff) {
+      nBaseExperience = 0x7fffff;
     }
 
-    if (baseExperience <= 0) {
+    if (nBaseExperience <= 0) {
       return 1;
     }
 
@@ -3041,7 +3041,7 @@ static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame,
       return 0;
     }
 
-    int nResult = EXPERIENCE_ApplyLevelDiffPenaulty(nPlayerLevel, baseExperience, nKillerLevel);
+    int nResult = EXPERIENCE_ApplyLevelDiffPenaulty(nPlayerLevel, nBaseExperience, nKillerLevel);
     nResult = XP_ApplyLevelExpRatio(nPlayerLevel, nResult);
     int nPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addexperience, 0);
     if (nPercent) {
