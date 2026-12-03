@@ -3027,7 +3027,7 @@ static uint32_t __stdcall CALC_Experience(::SGAMEDATA * pGame, uint32_t nBaseXp,
 }
 
 // 1.14d mac: 00280d15
-static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, int32_t nPlayerLevel, D2UnitStrc * pUnit, int32_t nKillerLevel, int32_t baseExperience) {
+static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel, int32_t nKillerLevel, int32_t baseExperience) {
     if (baseExperience > 0x7fffff) {
       baseExperience = 0x7fffff;
     }
@@ -3052,7 +3052,7 @@ static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame,
 }
 
 // 1.14d mac: 00281222
-static void __stdcall SERVER_PlayerUpdateExperience(::SGAMEDATA * pGame, int32_t nPrevLevel, int32_t nXpGain, D2UnitStrc * pUnit) {
+static void __stdcall SERVER_PlayerUpdateExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPrevLevel, int32_t nXpGain) {
     eD2PlayerClassID ePlayerClass;
     if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
       return;
@@ -3127,7 +3127,7 @@ static void __stdcall SERVER_PartyShareExperience(::SGAMEDATA * pGame, D2UnitStr
     }
 
     if (sParty.nPlayers == 1) {
-      SERVER_PlayerUpdateExperience(pGame, nAttackerLevel, SERVER_CalculateExperienceForUnit(pGame, nAttackerLevel, pUnit, nVictimLevel, nBaseExperience), pUnit);
+      SERVER_PlayerUpdateExperience(pGame, pUnit, nAttackerLevel, SERVER_CalculateExperienceForUnit(pGame, pUnit, nAttackerLevel, nVictimLevel, nBaseExperience));
       return;
     }
 
@@ -3136,8 +3136,8 @@ static void __stdcall SERVER_PartyShareExperience(::SGAMEDATA * pGame, D2UnitStr
     for (int i = 0; i < sParty.nPlayers; ++i) {
       int32_t nPlayerLevel = sParty.nPlayerLevels[i];
       D2UnitStrc* pPartyPlayer = sParty.pPlayers[i];
-      uint32_t nXpForPlayer = SERVER_CalculateExperienceForUnit(pGame, nPlayerLevel, pPartyPlayer, nVictimLevel, (int)((float)nPlayerLevel * fMultiplier));
-      SERVER_PlayerUpdateExperience(pGame, nPlayerLevel, nXpForPlayer, pPartyPlayer);
+      uint32_t nXpForPlayer = SERVER_CalculateExperienceForUnit(pGame, pPartyPlayer, nPlayerLevel, nVictimLevel, (int)((float)nPlayerLevel * fMultiplier));
+      SERVER_PlayerUpdateExperience(pGame, pPartyPlayer, nPlayerLevel, nXpForPlayer);
     }
 }
 
@@ -3263,7 +3263,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     D2UnitStrc* pMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayerOwner, PETTYPE_hireable, 0);
     if (pMerc) {
       const int32_t nMercLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pMerc, UNITSTAT_level, 0);
-      int nExperience = SERVER_CalculateExperienceForUnit(pGame, nMercLevel, pMerc, nVictimLevel, nBaseExperience);
+      int nExperience = SERVER_CalculateExperienceForUnit(pGame, pMerc, nMercLevel, nVictimLevel, nBaseExperience);
       if (pUnit != pMerc) {
         nExperience = 86 * nExperience / 256;
       }
@@ -3275,7 +3275,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     if (SUnit::GetPartyId(pPlayerOwner) != 0xffff) {
       SERVER_PartyShareExperience(pGame, pPlayerOwner, pVictim, nPlayerLevel, nVictimLevel, nBaseExperience);
     } else {
-      SERVER_PlayerUpdateExperience(pGame, nPlayerLevel, SERVER_CalculateExperienceForUnit(pGame, nPlayerLevel, pPlayerOwner, nVictimLevel, nBaseExperience), pPlayerOwner);
+      SERVER_PlayerUpdateExperience(pGame, pPlayerOwner, nPlayerLevel, SERVER_CalculateExperienceForUnit(pGame, pPlayerOwner, nPlayerLevel, nVictimLevel, nBaseExperience));
     }
 }
 
@@ -3287,7 +3287,7 @@ void __fastcall DAMAGE_AwardKillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
     const int32_t nKillerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (pUnit->eUnitType == UNIT_PLAYER) {
-      SERVER_PlayerUpdateExperience(pGame, nKillerLevel, nXpGain, pUnit);
+      SERVER_PlayerUpdateExperience(pGame, pUnit, nKillerLevel, nXpGain);
     } else {
       D2UnitStrc* pMercOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pMercOwner && pMercOwner->eUnitType == UNIT_PLAYER) {
@@ -3313,7 +3313,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       const uint32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
       const uint32_t nTargetXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nTargetLevel);
       if (nTargetXp > nCurrentXp) {
-        SERVER_PlayerUpdateExperience(pGame, nCurrentLevel, nTargetXp - nCurrentXp, pUnit);
+        SERVER_PlayerUpdateExperience(pGame, pUnit, nCurrentLevel, nTargetXp - nCurrentXp);
       }
       return;
     }
