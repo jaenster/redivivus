@@ -39,7 +39,6 @@
 20	Source/D2Client/UI/Automap.cpp
 8	Source/D2Client/UI/Chat.cpp
 23	Source/D2Client/UI/CmdTbl.cpp
-1	Source/D2Client/UI/Dialog.cpp
 4	Source/D2Client/UI/EscMenu.cpp
 2	Source/D2Client/UI/Help.cpp
 2	Source/D2Client/UI/Hireables.cpp
