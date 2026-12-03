@@ -1956,13 +1956,18 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "SGAMEDATA"
+        "SGAMEDATA",
+        "D2UnitStrc"
       ],
       "dh": "e48a25f7",
       "paramStorage": [
         [
           "pGame",
           "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
         ]
       ]
     },
