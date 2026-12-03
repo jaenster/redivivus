@@ -179,32 +179,6 @@ void __stdcall TASK_InitializeClock() {
     /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ gbPerformanceCounterAvailable = QueryPerformanceFrequency(&gnPerformanceFrequency);
 }
 
-// Task queue: calculates time until next scheduled task. Enters critical section for task slot (nParam & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
-int __fastcall TASK_GetTimeUntilNextTask(uint32_t nQueueSlot) {
-    int nTimeDelta = 100;
-    int nSlot = nQueueSlot & 0x1f;
-    EnterCriticalSection(aTaskQueueCriticalSections + nSlot);
-    D2TaskQueueSlotStrc* pTaskSlot = GAME::Task::gaTaskQueueHeadArray[nSlot];
-    if (!pTaskSlot) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + nSlot);
-      return 100;
-    }
-
-    PD2TaskNodeLink pFirstTask = pTaskSlot->sTaskList.pPrev;
-    if (pFirstTask != &pTaskSlot->sTaskList && pFirstTask) {
-      uint32_t uVar1;
-      uVar1 = GAME::Task::TASK_GetTimestamp();
-      nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - uVar1;
-    }
-    if (pTaskSlot->nSlotIndex >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-      exit(-1);
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pTaskSlot->nSlotIndex);
-    return nTimeDelta;
-}
-
 // 1.14d mac: 0023cc89
 void __fastcall Q33_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);

@@ -31,7 +31,7 @@ struct D2DynamicPathCoordsStrc {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
     /* 0x00 */ short nOffsetX;
-    /* 0x02 */ short nPosX;
+    /* 0x02 */ uint16_t nPosX;
     /* 0x04 */ short nOffsetY;
     /* 0x06 */ uint16_t nPosY;
 };

@@ -4018,16 +4018,16 @@ eD2ServerIncomingStatus __fastcall SCMD_0x47_CommandMercenary(::SGAMEDATA * pGam
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    uint32_t dwMercGUID = pPacket->nMercGUID;
-    uint16_t nX = pPacket->nTargetX;
-    uint16_t nY = pPacket->nTargetY;
-    eD2ServerIncomingStatus nResult = CheckIfCoordsAreInRange(pUnit, 0x32, nX, nY);
-    if (nResult == SERVERSTATUS_OK) {
-      CanInteractWithMerc((uint32_t)nX, (uint32_t)nY, 0xd, pUnit, pGame, dwMercGUID);
-      nResult = SERVERSTATUS_OK;
+    const uint32_t dwMercGUID = pPacket->nMercGUID;
+    const uint16_t nX = pPacket->nTargetX;
+    const uint16_t nY = pPacket->nTargetY;
+    const eD2ServerIncomingStatus nResult = CheckIfCoordsAreInRange(pUnit, 0x32, nX, nY);
+    if (nResult != SERVERSTATUS_OK) {
+      return nResult;
     }
 
-    return (eD2ServerIncomingStatus)nResult;
+    CanInteractWithMerc(nX, nY, 0xd, pUnit, pGame, dwMercGUID);
+    return SERVERSTATUS_OK;
 }
 
 // C2S 0x48 (1 byte), sent by the client's ExitGamePlayCutScene 0x00482ef0 when an act cutscene ends; clears the cutscene-pending flag at player data +0x4c that the server set before S2C 0x61.

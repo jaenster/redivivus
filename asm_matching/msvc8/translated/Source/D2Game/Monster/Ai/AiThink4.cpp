@@ -3941,7 +3941,7 @@ void __fastcall AI_Fn1_Npc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
             return;
           }
 
-          Quests::QUESTS::A1Q4::Q04_SetTristramActiveFlag(pGame);
+          Quests::QUESTS::A1Q4::Q04_SetTristramActiveFlag(pGame, pUnit);
         }
         break;
       case MonsterUnitDrehya1:
