@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13020 = &FORMS_DestroyD2WinTimer; }
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13021 = &D2WINTIMER_DisableSpaceKey; }
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13022 = static_cast<BOOL (__fastcall *)(::D2WinTimer *)>(&DrawEx); }
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13023 = &D2WINTIMER_UpdateRepeating; }
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13024 = &Key; }
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13025 = &D2WinTimer; }
-namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13026 = &D2WINTIMER_SetRepeating; }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13028 = &FORMS_DestroyD2WinTimer; }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13029 = &D2WINTIMER_DisableSpaceKey; }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13030 = static_cast<BOOL (__fastcall *)(::D2WinTimer *)>(&DrawEx); }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13031 = &D2WINTIMER_UpdateRepeating; }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13032 = &Key; }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13033 = &D2WinTimer; }
+namespace D2Win::Src::D2WinTimer { constexpr auto d2lua_ov_13034 = &D2WINTIMER_SetRepeating; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.FORMS_DestroyD2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13020, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_DisableSpaceKey", ::D2Win::Src::D2WinTimer::d2lua_ov_13021, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.DrawEx", ::D2Win::Src::D2WinTimer::d2lua_ov_13022, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_UpdateRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13023, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.Key", ::D2Win::Src::D2WinTimer::d2lua_ov_13024, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13025, "pnp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_SetRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13026, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.FORMS_DestroyD2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13028, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_DisableSpaceKey", ::D2Win::Src::D2WinTimer::d2lua_ov_13029, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.DrawEx", ::D2Win::Src::D2WinTimer::d2lua_ov_13030, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_UpdateRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13031, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.Key", ::D2Win::Src::D2WinTimer::d2lua_ov_13032, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13033, "pnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_SetRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13034, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13020, "D2Win.Src.D2WinTimer.FORMS_DestroyD2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13020, 4, "np", "D2WinTimer"),
-    D2LUA_OV(13021, "D2Win.Src.D2WinTimer.D2WINTIMER_DisableSpaceKey", ::D2Win::Src::D2WinTimer::d2lua_ov_13021, 4, "vp", "int"),
-    D2LUA_OV(13022, "D2Win.Src.D2WinTimer.DrawEx", ::D2Win::Src::D2WinTimer::d2lua_ov_13022, 4, "np", "D2WinTimer"),
-    D2LUA_OV(13023, "D2Win.Src.D2WinTimer.D2WINTIMER_UpdateRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13023, 4, "np", "D2WinTimer"),
-    D2LUA_OV(13024, "D2Win.Src.D2WinTimer.Key", ::D2Win::Src::D2WinTimer::d2lua_ov_13024, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(13025, "D2Win.Src.D2WinTimer.D2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13025, 4, "pnp", "D2WinTimer|OnPress"),
-    D2LUA_OV(13026, "D2Win.Src.D2WinTimer.D2WINTIMER_SetRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13026, 4, "vp", "D2WinTimer"),
+    D2LUA_OV(13028, "D2Win.Src.D2WinTimer.FORMS_DestroyD2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13028, 4, "np", "D2WinTimer"),
+    D2LUA_OV(13029, "D2Win.Src.D2WinTimer.D2WINTIMER_DisableSpaceKey", ::D2Win::Src::D2WinTimer::d2lua_ov_13029, 4, "vp", "int"),
+    D2LUA_OV(13030, "D2Win.Src.D2WinTimer.DrawEx", ::D2Win::Src::D2WinTimer::d2lua_ov_13030, 4, "np", "D2WinTimer"),
+    D2LUA_OV(13031, "D2Win.Src.D2WinTimer.D2WINTIMER_UpdateRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13031, 4, "np", "D2WinTimer"),
+    D2LUA_OV(13032, "D2Win.Src.D2WinTimer.Key", ::D2Win::Src::D2WinTimer::d2lua_ov_13032, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(13033, "D2Win.Src.D2WinTimer.D2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_13033, 4, "pnp", "D2WinTimer|OnPress"),
+    D2LUA_OV(13034, "D2Win.Src.D2WinTimer.D2WINTIMER_SetRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_13034, 4, "vp", "D2WinTimer"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinTimer = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

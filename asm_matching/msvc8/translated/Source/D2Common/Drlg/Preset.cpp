@@ -612,6 +612,15 @@ static inline BOOL DRLGPRESET_HasSubstGroups(D2DrlgFileStrc * pFile) {
     return FALSE;
 }
 
+// Maps nCount pre-version-7 tile types in place through DRLGPRESET_MapTileType. Unreferenced
+// out-of-line copy at 00665900; ParsePresetsOfDrlgFile expands it.
+static D2_INLINE void DRLGPRESET_MapTileTypes(int * pTileType, int nCount) {
+    for (int i = 0; i < nCount; ++i) {
+      *pTileType = DrlgAnim::DRLGPRESET_MapTileType(*pTileType);
+      ++pTileType;
+    }
+}
+
 // Parses DS1/preset file into D2DrlgFileStrc: loads DS1 blob, reads header/version, sets layer pointers, converts tile orientation for old versions, builds preset-unit list (monsters/objects/items), optional subst-groups and paths, and populates substitution group data when present.
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015e1f2
@@ -682,11 +691,7 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
 
     if (nVersion < 7) {
       for (int i = 0; i < pFile->nWallLayers; ++i) {
-        int* pTileType = (int*)pFile->pTileTypeLayer[i];
-        for (int j = 0; j < nCells; ++j) {
-          *pTileType = DrlgAnim::DRLGPRESET_MapTileType(*pTileType);
-          ++pTileType;
-        }
+        DRLGPRESET_MapTileTypes((int*)pFile->pTileTypeLayer[i], nCells);
       }
     }
 
@@ -2273,6 +2278,7 @@ void StaticFini_CriticalSection_0096d610() {
     DeleteCriticalSection(&lpCriticalSection_0096d610);
 }
 
+static void * keep_00665900 = (0 ? (DRLGPRESET_MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00666070 = (0 ? (DRLGPRESET_FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
 static void * keep_00666170 = (0 ? (CreatePresetObject_Unused(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
 

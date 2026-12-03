@@ -7239,6 +7239,7 @@ start	end	name	tu	symbol	method	detail
 0052daf0	0052daf6	D2Game::GAME::Server::SERVER_IsHostedGamesRequestAllowed	Source/D2Game/Game/Server	?SERVER_IsHostedGamesRequestAllowed@Server@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Server.cpp.map
 0052db00	0052db06	D2Game::GAME::Server::Return1_GameSetup_1	Source/D2Game/Game/Server	?Return1_GameSetup_1@Server@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Server.cpp.map
 0052db10	0052db28	D2Game::GAME::Server::CLIENT_ReceiveUploadedSave	Source/D2Game/Game/Server	?CLIENT_ReceiveUploadedSave@Server@GAME@D2Game@@YIHIPAUD2GSMsg6CUploadSaveStrc@@@Z	sourcemap	sourcemap Server.cpp.map
+0052db30	0052db7e	D2Game::GAME::Server::Unreferenced_0052db30	Source/D2Game/Game/Server	?Unreferenced_0052db30@Server@GAME@D2Game@@YAHXZ	sourcemap	sourcemap Server.cpp.map
 0052db80	0052db85	D2Game::thunk_QSERVER_CountClientsWithStatusFlag0x20	Source/D2Game/D2GameRoot	?thunk_QSERVER_CountClientsWithStatusFlag0x20@D2Game@@YGHXZ	sourcemap	sourcemap D2GameRoot.cpp.map
 0052db90	0052db96	D2Game::GAME::Server::GAME_GetCycleLastSecond	Source/D2Game/Game/Server	?GAME_GetCycleLastSecond@Server@GAME@D2Game@@YGIXZ	sourcemap	sourcemap Server.cpp.map
 0052dba0	0052dbc0	D2Game::GAME::Server::QSERVER_GetMemoryUsage	Source/D2Game/Game/Server	?QSERVER_GetMemoryUsage@Server@GAME@D2Game@@YGXPAI0@Z	sourcemap	sourcemap Server.cpp.map
@@ -7802,6 +7803,8 @@ start	end	name	tu	symbol	method	detail
 00540890	005408d9	D2Game::UNIT::Party::GetPartiedUnitsLevelSum	Source/D2Game/Unit/Party	?GetPartiedUnitsLevelSum@Party@UNIT@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 005408e0	00540900	D2Game::UNIT::Party::PARTY_GetLivingPartyMemberCountInSameLevel	Source/D2Game/Unit/Party	?PARTY_GetLivingPartyMemberCountInSameLevel@Party@UNIT@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 00540900	00540b11	D2Game::UNIT::Party::PARTY_SplitGoldToPartyMembers	Source/D2Game/Unit/Party	?PARTY_SplitGoldToPartyMembers@Party@UNIT@D2Game@@YIKPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
+00540b20	00540b27	D2Game::GAME::Event::EVENT_GetTimerQueue	Source/D2Game/Game/Event	?EVENT_GetTimerQueue@Event@GAME@D2Game@@YAPAUD2TimerQueueStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
+00540b30	00540b61	D2Game::GAME::Event::EVENT_GetTimerListBucket	Source/D2Game/Game/Event	?EVENT_GetTimerListBucket@Event@GAME@D2Game@@YAPAPAUD2TimerStrc@@IHPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540b70	00540baa	D2Game::GAME::Event::EVENT_GetDispatchBucketForFrame	Source/D2Game/Game/Event	?EVENT_GetDispatchBucketForFrame@Event@GAME@D2Game@@YGPAPAUD2TimerStrc@@IIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540bb0	00540c04	D2Game::GAME::Event::EVENT_AllocTimerPool	Source/D2Game/Game/Event	?EVENT_AllocTimerPool@Event@GAME@D2Game@@YAPAUD2TimerListStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540c10	00540c26	D2Game::GAME::Event::EVENT_LinkTimerAtHead	Source/D2Game/Game/Event	?EVENT_LinkTimerAtHead@Event@GAME@D2Game@@YAXPAPAUD2TimerStrc@@PAU4@@Z	sourcemap	sourcemap Event.cpp.map
@@ -8495,6 +8498,8 @@ start	end	name	tu	symbol	method	detail
 00563fe0	005641c0	D2Game::ITEMS::ItemMode::Transmorgify	Source/D2Game/Items/ItemMode	?Transmorgify@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641c0	005641c6	D2Game::ITEMS::ItemMode::Unreferenced_005641c0	Source/D2Game/Items/ItemMode	?Unreferenced_005641c0@ItemMode@ITEMS@D2Game@@YIXPAX@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641e0	005641e3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_005641e0	Source/D2Client/Engine/GfxUtil	?GFXUTIL_Identity_Unref_005641e0@GfxUtil@Engine@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap GfxUtil.cpp.map
+005641f0	005641fe	D2Game::GAME::Task::LINKLIST_GetLast	Source/D2Game/Game/Task	?LINKLIST_GetLast@Task@GAME@D2Game@@YIPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
+00564200	0056420b	D2Game::GAME::Task::LINKLIST_GetFirst	Source/D2Game/Game/Task	?LINKLIST_GetFirst@Task@GAME@D2Game@@YIPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
 00564210	00564246	D2Game::GAME::Task::LINKLIST_InsertBefore	Source/D2Game/Game/Task	?LINKLIST_InsertBefore@Task@GAME@D2Game@@YIXPAUD2LinkNodeStrc@@0@Z	sourcemap	sourcemap Task.cpp.map
 00564250	00564286	D2Game::GAME::Task::TASK_LinkTaskToList	Source/D2Game/Game/Task	?TASK_LinkTaskToList@Task@GAME@D2Game@@YIXPAUD2LinkNodeStrc@@0@Z	sourcemap	sourcemap Task.cpp.map
 00564290	005642d3	D2Game::GAME::Task::LINKLIST_AppendToList	Source/D2Game/Game/Task	?LINKLIST_AppendToList@Task@GAME@D2Game@@YIXPAPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
@@ -13222,6 +13227,7 @@ start	end	name	tu	symbol	method	detail
 0064f500	0064f5a8	D2Common::COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform	Source/D2Common/Composit/Composit	?COMPOSIT_GetBodyPartTransform@Composit@COMPOSIT@D2Common@@YGIIPAE@Z	sourcemap	sourcemap Composit.cpp.map
 0064f5b0	0064f9fb	D2Common::COMPOSIT::Composit::COMPOSIT_BuildCofPath	Source/D2Common/Composit/Composit	?COMPOSIT_BuildCofPath@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@IIIPAUD2InventoryStrc@@PADPAHHI@Z	sourcemap	sourcemap Composit.cpp.map
 0064fa00	0064fa92	D2Common::COMPOSIT::Composit::COMPOSIT_GetCofPathWithTransform	Source/D2Common/Composit/Composit	?COMPOSIT_GetCofPathWithTransform@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@PADPAHHIPAUD2InventoryStrc@@I@Z	sourcemap	sourcemap Composit.cpp.map
+0064faa0	0064face	D2Common::PATH::Path::DRLGPATH_MoveUnitToRoom	Source/D2Common/Path/Step	?DRLGPATH_MoveUnitToRoom@Path@PATH@D2Common@@YAXPAUD2DynamicPathStrc@@PAUD2RoomStrc@@@Z	sourcemap	sourcemap Step.cpp.map
 0064fad0	0064fb87	D2Common::PATH::Path::DRLGPATH_UpdateUnitRoom	Source/D2Common/Path/Step	?DRLGPATH_UpdateUnitRoom@Path@PATH@D2Common@@YGXPAUD2RoomStrc@@PAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap Step.cpp.map
 0064fb90	0064fc13	D2Common::PATH::Path::DRLGPATH_SetPathPosition	Source/D2Common/Path/Step	?DRLGPATH_SetPathPosition@Path@PATH@D2Common@@YGXUtagPOINT@@PAUD2RoomStrc@@PAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap Step.cpp.map
 0064fc20	0064fc60	D2Common::PATH::Path::DRLGPATH_ClearPathPosition	Source/D2Common/Path/Step	?DRLGPATH_ClearPathPosition@Path@PATH@D2Common@@YGXPAUD2DynamicPathStrc@@@Z	sourcemap	sourcemap Step.cpp.map
@@ -13564,6 +13570,7 @@ start	end	name	tu	symbol	method	detail
 00665810	00665854	D2Common::Drlg::Preset::DRLGPRESET_PadItemCode	Source/D2Common/Drlg/Preset	?DRLGPRESET_PadItemCode@Preset@Drlg@D2Common@@YAXPADPBD@Z	exact	identical code, 29 insns
 00665860	006658d2	D2Common::DRLGPRESET_GetObjectTableActCount	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectTableActCount@D2Common@@YGHE@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
 006658e0	006658fb	D2Common::DRLGPRESET_GetObjectIdFromActTable	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectIdFromActTable@D2Common@@YGHEH@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
+00665900	00665924	D2Common::Drlg::Preset::DRLGPRESET_MapTileTypes	Source/D2Common/Drlg/Preset	?DRLGPRESET_MapTileTypes@Preset@Drlg@D2Common@@YAXPAHH@Z	sourcemap	sourcemap Preset.cpp.map
 00665930	0066593c	D2Common::Drlg::Preset::PRESET_EnterCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_EnterCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665940	0066594c	D2Common::Drlg::Preset::PRESET_LeaveCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_LeaveCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665950	00665f39	D2Common::Drlg::Preset::ParsePresetsOfDrlgFile	Source/D2Common/Drlg/Preset	?ParsePresetsOfDrlgFile@Preset@Drlg@D2Common@@YIXPAUD2DrlgFileStrc@@PAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap Preset.cpp.map
@@ -13749,6 +13756,7 @@ start	end	name	tu	symbol	method	detail
 0066d750	0066d7db	D2Common::Drlg::DRLGANIM_PropagateAnimationData	Source/D2Common/Drlg/RoomTile	?DRLGANIM_PropagateAnimationData@Drlg@D2Common@@YIXPAUD2RoomExStrc@@0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d7e0	0066d7e8	D2Common::Drlg::DrlgAnim::DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0	Source/D2Common/Drlg/DrlgAnim	?DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d7f0	0066d7f8	D2Common::Drlg::DrlgAnim::DRLGPRESET_MapTileType	Source/D2Common/Drlg/DrlgAnim	?DRLGPRESET_MapTileType@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
+0066d800	0066d812	D2Common::Drlg::RoomTile::DRLGROOMTILE_MiniMapToTileScreen	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_MiniMapToTileScreen@RoomTile@Drlg@D2Common@@YIXPAH0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d820	0066d955	D2Common::Drlg::DRLG_FindHTile	Source/D2Common/Drlg/RoomTile	?DRLG_FindHTile@Drlg@D2Common@@YIPAUD2TileLibraryEntryStrc@@PAUD2RoomExStrc@@HI@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d960	0066d9d8	D2Common::Drlg::Preset::DRLGPRESET_FindPresetTypeIndex	Source/D2Common/Drlg/Preset	?DRLGPRESET_FindPresetTypeIndex@Preset@Drlg@D2Common@@YGHHII@Z	sourcemap	sourcemap Preset.cpp.map
 0066d9e0	0066db13	D2Common::Drlg::RoomTile::CreatesPresets	Source/D2Common/Drlg/RoomTile	?CreatesPresets@RoomTile@Drlg@D2Common@@YGXPAUD2DrlgTileDataStrc@@HHPAUD2RoomExStrc@@IH@Z	sourcemap	sourcemap RoomTile.cpp.map

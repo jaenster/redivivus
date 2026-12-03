@@ -114,15 +114,8 @@ namespace D2Common::Environment {
 
 // Per-tick update of the environment's global light intensity (nGlobalLightIntensity). Act 3 (Hell): clamps intensity toward a level-specific cap (Pandemonium=0x80, Outer Steppes=0x40, etc.) by ±1 per tick, resets to cap if it reaches 0. Other acts: during eclipse, ramps down toward 0x20 by 8 per tick; otherwise computes a day/night cosine curve and scales between day and night light values from the environment txt, capped at 0xFF (0xAA in Act 4). Special case: Arreat Summit is fixed at 200.
 static void DRLGENV_UpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironment, eD2LevelId eLevel, int32_t nActNo) {
-    int32_t nLightDay;
-    int32_t nLightNight;
-    int32_t nLightSelected;
-    int nIntensityCap;
-    int32_t nIntensity;
-    long double fVar1;
-    long double fFloatResult;
     if (nActNo == 3) {
-      nIntensityCap = 0x10;
+      int nIntensityCap = 0x10;
       switch (eLevel) {
         case LEVEL_ThePandemoniumFortress:
           nIntensityCap = 0x80;
@@ -135,6 +128,7 @@ static void DRLGENV_UpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironmen
         break;
         case LEVEL_CityOfTheDamned:
           nIntensityCap = 0x30;
+        break;
       }
 
       if (pDrlgEnvironment->nGlobalLightIntensity < nIntensityCap) {
@@ -145,51 +139,36 @@ static void DRLGENV_UpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironmen
       }
       if (!pDrlgEnvironment->nGlobalLightIntensity) {
         pDrlgEnvironment->nGlobalLightIntensity = nIntensityCap;
-        return;
       }
-    } else {
-      uint32_t nComputedIntensity;
-      if (!pDrlgEnvironment->bEclipse) {
-        if (eLevel == LEVEL_ArreatSummit) {
-          pDrlgEnvironment->nGlobalLightIntensity = 200;
-          return;
-        }
-
-        fVar1 = (long double)pDrlgEnvironment->nTicks / (long double)pDrlgEnvironment->nTimeRate / (long double)180.0 * (long double)3.1415927410125732;
+    } else if (!pDrlgEnvironment->bEclipse) {
+      if (eLevel == LEVEL_ArreatSummit) {
+        pDrlgEnvironment->nGlobalLightIntensity = 200;
+      } else {
+        const double fAngle = (double)pDrlgEnvironment->nTicks / (double)pDrlgEnvironment->nTimeRate / 180.0 * 3.1415927410125732;
         if (pDrlgEnvironment->nTicks < pDrlgEnvironment->nTimeRate * 0xb4) {
-          fFloatResult = cos((double)fVar1);
-          pDrlgEnvironment->fCos = (float)-fFloatResult;
-          fVar1 = sin((double)fVar1);
+          pDrlgEnvironment->fCos = (float)-cos(fAngle);
+          pDrlgEnvironment->fSin = (float)sin(fAngle);
         } else {
-          fFloatResult = cos((double)fVar1);
-          pDrlgEnvironment->fCos = (float)-fFloatResult;
-          fVar1 = sin((double)fVar1);
-          fVar1 *= (long double)0.5;
+          pDrlgEnvironment->fCos = (float)-cos(fAngle);
+          pDrlgEnvironment->fSin = (float)(sin(fAngle) * 0.5);
         }
 
-        pDrlgEnvironment->fSin = (float)fVar1;
         pDrlgEnvironment->fLast = 0.0;
-        nComputedIntensity = (uint32_t)(pDrlgEnvironment->fSin * 128.0 + 128.0 + 0.5);
-        pDrlgEnvironment->nGlobalLightIntensity = nComputedIntensity;
-        nIntensityCap = 0xff;
+        pDrlgEnvironment->nGlobalLightIntensity = (int)(pDrlgEnvironment->fSin * 128.0 + 128.0 + 0.5);
+        int nIntensityCap = 0xff;
         if (nActNo == 4) {
           nIntensityCap = 0xaa;
         }
-        if ((int)((int)nComputedIntensity <= 0 ? 0 : nComputedIntensity) < nIntensityCap) {
-          pDrlgEnvironment->nGlobalLightIntensity = (int)nComputedIntensity <= 0 ? 0 : nComputedIntensity;
-          return;
-        }
-      } else {
-        nIntensityCap = 0x20;
-        if (0x20 < pDrlgEnvironment->nGlobalLightIntensity) {
-          pDrlgEnvironment->nGlobalLightIntensity += -8;
-        }
-        if (0x1f < pDrlgEnvironment->nGlobalLightIntensity) {
-          return;
-        }
-      }
 
-      pDrlgEnvironment->nGlobalLightIntensity = nIntensityCap;
+        pDrlgEnvironment->nGlobalLightIntensity = (pDrlgEnvironment->nGlobalLightIntensity <= 0 ? 0 : pDrlgEnvironment->nGlobalLightIntensity) < nIntensityCap ? (pDrlgEnvironment->nGlobalLightIntensity <= 0 ? 0 : pDrlgEnvironment->nGlobalLightIntensity) : nIntensityCap;
+      }
+    } else {
+      if (pDrlgEnvironment->nGlobalLightIntensity > 0x20) {
+        pDrlgEnvironment->nGlobalLightIntensity -= 8;
+      }
+      if (pDrlgEnvironment->nGlobalLightIntensity < 0x20) {
+        pDrlgEnvironment->nGlobalLightIntensity = 0x20;
+      }
     }
 }
 

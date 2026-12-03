@@ -59,6 +59,24 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
     return p->eUnitFlags >> 21 & 1;
 }
 
+// Moves the path's owner from its current room to pRoom: unlinks it from the old room (kept in
+// pRoomNext), flags the room change and links it into pRoom. Unreferenced out-of-line copy at
+// 0064faa0; DRLGPATH_UpdateUnitRoom expands it.
+static D2_INLINE void DRLGPATH_MoveUnitToRoom(D2DynamicPathStrc * pDynamicPath, D2RoomStrc * pRoom) {
+    D2UnitStrc* pUnit = pDynamicPath->pOwner;
+    pDynamicPath->pRoomNext = pDynamicPath->pRoom;
+    if (pDynamicPath->pRoom) {
+      Unit::RemoveUnitFromRoom(pUnit);
+    }
+
+    pDynamicPath->nFlags |= 2;
+    pDynamicPath->pRoom = pRoom;
+    if (pRoom) {
+      Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
+      Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    }
+}
+
 // DRLGPATH_UpdateUnitRoom - Checks if a unit's current position is still within its room's bounds. If not, finds the correct room via DRLGROOM_FindBetterNearbyRoom and transfers the unit to the new room.
 static void __stdcall DRLGPATH_UpdateUnitRoom(D2RoomStrc * pRoom, D2DynamicPathStrc * pDynamicPath) {
     D2RoomStrc* pBetterRoom = pDynamicPath->pRoom;
@@ -81,20 +99,7 @@ static void __stdcall DRLGPATH_UpdateUnitRoom(D2RoomStrc * pRoom, D2DynamicPathS
       return;
     }
 
-    D2UnitStrc* pUnit = pDynamicPath->pOwner;
-    pDynamicPath->pRoomNext = pDynamicPath->pRoom;
-    if (pDynamicPath->pRoom) {
-      Unit::RemoveUnitFromRoom(pUnit);
-    }
-
-    pDynamicPath->nFlags |= 2;
-    pDynamicPath->pRoom = pBetterRoom;
-    if (!pBetterRoom) {
-      return;
-    }
-
-    Unit::DRLGROOM_AddUnitToRoom(pUnit, pBetterRoom);
-    Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    DRLGPATH_MoveUnitToRoom(pDynamicPath, pBetterRoom);
 }
 
 // DRLGPATH_SetPathPosition - Sets the world position of a dynamic path, converts to screen coordinates via DRLG_MapWorldToScreenCoords, and triggers room transfer if the unit has moved to a different room.
@@ -1161,10 +1166,6 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
 
 // Returns non-zero if pDynamicPath has reached its target. For missile-type paths checks step count; for unit targets computes distance vs step size, and if the target (player/monster) has moved more than 5 tiles from the last recorded position triggers PATH_RecalculatePath. Returns 1 if at destination, 0 if in range of target, or recalculate result.
 static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
-    uint32_t bResult;
-    int nDeltaY;
-    D2PathPointStrc sTarget;
-    eD2UnitType eUnitType;
     switch (pDynamicPath->ePathType) {
     case 5:
     case 6:
@@ -1174,52 +1175,53 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
       break;
     }
 
+    D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     D2UnitStrc* pUnit = pDynamicPath->pOwner;
-    if (!pDynamicPath->pTargetUnit) {
-      if (pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints && (pDynamicPath->Coords.tSubtile.nPosX != pDynamicPath->nSavedTargetX || pDynamicPath->Coords.tSubtile.nPosY != pDynamicPath->nSavedTargetY)) {
-        bResult = PATH_RecalculatePath(pUnit, 0);
-        return bResult;
+    if (!pTargetUnit) {
+      if (pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints) {
+        D2PathPointStrc tCoord;
+        tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
+        tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
+        if (tCoord.nX != pDynamicPath->nSavedTargetX || tCoord.nY != pDynamicPath->nSavedTargetY) {
+          return PATH_RecalculatePath(pUnit, 0);
+        }
       }
 
       return 1;
     }
 
-    int32_t nInteractDist = Collision::GetDistanceBetweenUnits(pDynamicPath->pTargetUnit, pUnit);
-    if (nInteractDist <= (int)(uint32_t)pDynamicPath->nStepNum) {
+    if (Collision::GetDistanceBetweenUnits(pTargetUnit, pUnit) <= (int)pDynamicPath->nStepNum) {
       return 0;
     }
 
-    short int nOldY = pDynamicPath->Coords.tSubtile.nPosY;
-    short int nOldX = pDynamicPath->Coords.tSubtile.nPosX;
-    Drlg::Path::DRLGPATH_GetMissileTargetPosition((short int*)&sTarget, pDynamicPath);
-    if (pDynamicPath->pTargetUnit) {
-      int nDeltaX;
-      eUnitType = pDynamicPath->pTargetUnit->eUnitType;
-      if ((int)eUnitType >= 0 && (int)eUnitType <= 1) {
-        nDeltaX = (uint32_t)(uint16_t)pDynamicPath->nPrevTargetX - (uint32_t)sTarget.nX;
-        nDeltaY = (uint32_t)(uint16_t)pDynamicPath->nPrevTargetY - (uint32_t)sTarget.nY;
-        if (nDeltaX < 0) {
-          nDeltaX = -nDeltaX;
-        }
-        if (nDeltaX > 5) {
-          bResult = PATH_RecalculatePath(pUnit, 1);
-          return bResult;
-        }
-        if (nDeltaY < 0) {
-          nDeltaY = -nDeltaY;
-        }
-        if (nDeltaY > 5) {
-          bResult = PATH_RecalculatePath(pUnit, 1);
-          return bResult;
-        }
+    D2PathPointStrc tCoord;
+    tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
+    tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    D2PathPointStrc tTarget;
+    Drlg::Path::DRLGPATH_GetMissileTargetPosition((short int*)&tTarget, pDynamicPath);
+    pTargetUnit = pDynamicPath->pTargetUnit;
+    if (pTargetUnit && (int)pTargetUnit->eUnitType >= 0 && (int)pTargetUnit->eUnitType <= 1) {
+      int nDeltaX = (uint16_t)pDynamicPath->nPrevTargetX - tTarget.nX;
+      int nDeltaY = (uint16_t)pDynamicPath->nPrevTargetY - tTarget.nY;
+      if (nDeltaX < 0) {
+        nDeltaX = -nDeltaX;
+      }
+      if (nDeltaX > 5) {
+        return PATH_RecalculatePath(pUnit, 1);
+      }
+      if (nDeltaY < 0) {
+        nDeltaY = -nDeltaY;
+      }
+      if (nDeltaY > 5) {
+        return PATH_RecalculatePath(pUnit, 1);
       }
     }
-    if (pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints || pDynamicPath->nSavedTargetX == nOldX && pDynamicPath->nSavedTargetY == nOldY) {
+
+    if (pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints || pDynamicPath->nSavedTargetX == tCoord.nX && pDynamicPath->nSavedTargetY == tCoord.nY) {
       return 1;
     }
 
-    bResult = PATH_RecalculatePath(pUnit, 1);
-    return bResult;
+    return PATH_RecalculatePath(pUnit, 1);
 }
 
 BOOL __fastcall PATH_CheckPathCollision(D2UnitStrc * pUnit, D2DynamicPathStrc * pDynamicPath) {
@@ -1612,5 +1614,7 @@ BOOL __stdcall IsAllyOf(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
 
     return 0;
 }
+
+static void * keep_0064faa0 = (0 ? (DRLGPATH_MoveUnitToRoom(*(D2DynamicPathStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::PATH::Path

@@ -4,6 +4,46 @@
   "file": "Source/D2Game/Game/Task.cpp",
   "functions": [
     {
+      "name": "LINKLIST_GetLast",
+      "address": "005641f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005641f0"
+        }
+      ],
+      "namespace": "D2Game::GAME::Task",
+      "calledFunctions": [
+        "LINKLIST_GetLast"
+      ],
+      "paramStorage": [
+        [
+          "pHead",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "LINKLIST_GetFirst",
+      "address": "00564200",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00564200"
+        }
+      ],
+      "namespace": "D2Game::GAME::Task",
+      "calledFunctions": [
+        "LINKLIST_GetFirst"
+      ],
+      "paramStorage": [
+        [
+          "pHead",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "LINKLIST_InsertBefore",
       "address": "00564210",
       "lines": [

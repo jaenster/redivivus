@@ -6510,6 +6510,7 @@ export interface NS_D2Common_Drlg_Preset<T extends Tier> {
     readonly "DRLGPRESET_InitDrlgMapPopLocations": EngineFunction<(this: void, nPopCount: number, pDrlgMap: P<T, "D2DrlgMapStrc"> | undefined) => void>;
     readonly "DRLGPRESET_InitGridsFromDS1File": EngineFunction<(this: void, pRoom: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGPRESET_InitializeRoomEx": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
+    readonly "DRLGPRESET_MapTileTypes": EngineFunction<(this: void, pTileType: P<T, "int"> | undefined, nCount: number) => void>;
     readonly "DRLGPRESET_ReleaseDrlgFile": EngineFunction<(this: void, ppDrlgFile: P<T, "D2DrlgFileStrc"> | undefined) => void>;
     readonly "DRLGPRESET_SetPickedFileInDrlgMap": EngineFunction<(this: void, pDrlgMap: P<T, "D2DrlgMapStrc"> | undefined, nPickedFile: number) => number>;
     readonly "DRLGPRESET_TransferMapAI": EngineFunction<(this: void, ppSrcMapAI: P<T, "D2MapAIStrc"> | undefined, ppDstMapAI: P<T, "D2MapAIStrc"> | undefined) => P<T, "D2MapAIStrc"> | undefined>;
@@ -6554,6 +6555,7 @@ export interface NS_D2Common_Drlg_RoomTile<T extends Tier> {
     readonly "DRLGROOMTILE_GetWarpDirectionByte": EngineFunction<(this: void, nTileType: number) => number>;
     readonly "DRLGROOMTILE_GrowTileDataArray": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pTileGrid: P<T, "D2DrlgTileGridStrc"> | undefined, nAdditionalTiles: number) => void>;
     readonly "DRLGROOMTILE_InitWarpCacheTiles": EngineFunction<(this: void, nPackedTileFlags: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nX: number, nY: number, nTileType: number) => void>;
+    readonly "DRLGROOMTILE_MiniMapToTileScreen": EngineFunction<(this: void, pX: P<T, "int"> | undefined, pY: P<T, "int"> | undefined) => void>;
     readonly "DRLGROOMTILE_ProcessTile": EngineFunction<(this: void, pRoom: P<T, "D2RoomExStrc"> | undefined, nFlags: number, pMemory: P<T, "D2PoolManagerStrc"> | undefined, nX: number, nY: number, bFillBlankFloor: number, nTileType: number) => void>;
     readonly "DRLGROOMTILE_SetWallTileFlags": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, nTileType: number, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nWorldX: number, nRawTileFlags: number, nWorldY: number) => void>;
     readonly "DRLGROOMTILE_SetWarpTileDirection": EngineFunction<(this: void, pTileLink: P<T, "D2DrlgRoomExRoomTileNodeStrc"> | undefined, nTileType: number) => void>;
@@ -7205,6 +7207,7 @@ export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "DRLGPATH_CalcPathDirection": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, nFromX: number, nFromY: number) => void>;
     readonly "DRLGPATH_ClearPathPosition": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "DRLGPATH_GetDirectionFromCoords": EngineFunction<(this: void, nX: number, nY: number, nNewX: number, nNewY: number) => number>;
+    readonly "DRLGPATH_MoveUnitToRoom": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => void>;
     readonly "DRLGPATH_SetPathPosition": EngineFunction<(this: void, tFixed: {
         x: number;
         y: number;
@@ -8492,7 +8495,9 @@ export interface NS_D2Game_GAME_Event<T extends Tier> {
     readonly "EVENT_FreeTimerQueue": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "EVENT_GetDispatchBucketForFrame": EngineFunction<(this: void, eUnitType: number, nUnitGUID: number, pGame: P<T, "SGAMEDATA"> | undefined) => P<T, "D2TimerStrc"> | undefined>;
     readonly "EVENT_GetTimerFrame": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number) => number>;
+    readonly "EVENT_GetTimerListBucket": EngineFunction<(this: void, eUnitType: number, nFrame: number, pGame: P<T, "SGAMEDATA"> | undefined) => P<T, "D2TimerStrc"> | undefined>;
     readonly "EVENT_GetTimerOrAllocNew": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pTimerQueue: P<T, "D2TimerQueueStrc"> | undefined) => P<T, "D2TimerStrc"> | undefined>;
+    readonly "EVENT_GetTimerQueue": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => P<T, "D2TimerQueueStrc"> | undefined>;
     readonly "EVENT_LinkTimerAtHead": EngineFunction<(this: void, ppList: P<T, "D2TimerStrc"> | undefined, pTimer: P<T, "D2TimerStrc"> | undefined) => void>;
     readonly "EVENT_RemoveAndRecycleTimer": EngineFunction<(this: void, pTimer: P<T, "D2TimerStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "EVENT_RemoveCustomTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nfpTimerFunction: P<T, "fpTimerFunctionUnit"> | undefined) => void>;
@@ -8836,6 +8841,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "Unreferenced_0052be10": EngineFunction<(this: void, param_1: number) => number>;
     readonly "Unreferenced_0052bfc0": EngineFunction<(this: void) => P<T, "uint8_t"> | undefined>;
     readonly "Unreferenced_0052bfe0": EngineFunction<(this: void) => number>;
+    readonly "Unreferenced_0052db30": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_0060e250": EngineFunction<(this: void, pLink: P<T, "void"> | undefined) => number>;
     readonly "Unused_GetUnitList": EngineFunction<(this: void, nServerId: number, pStatRoot: P<T, "D2Game_Line0x13af"> | undefined, nUnitId: number) => void>;
     readonly "UpdateActEnvironments": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
@@ -8896,6 +8902,8 @@ export interface NS_D2Game_GAME_Targets<T extends Tier> {
 }
 export interface NS_D2Game_GAME_Task<T extends Tier> {
     readonly "LINKLIST_AppendToList": EngineFunction<(this: void, ppList: P<T, "D2LinkNodeStrc"> | undefined, pNode: P<T, "D2LinkNodeStrc"> | undefined) => void>;
+    readonly "LINKLIST_GetFirst": EngineFunction<(this: void, pHead: P<T, "D2LinkNodeStrc"> | undefined) => P<T, "D2LinkNodeStrc"> | undefined>;
+    readonly "LINKLIST_GetLast": EngineFunction<(this: void, pHead: P<T, "D2LinkNodeStrc"> | undefined) => P<T, "D2LinkNodeStrc"> | undefined>;
     readonly "LINKLIST_InsertBefore": EngineFunction<(this: void, pPrev: P<T, "D2LinkNodeStrc"> | undefined, pNode: P<T, "D2LinkNodeStrc"> | undefined) => void>;
     readonly "StaticFini_CriticalSection_0088caa8": EngineFunction<(this: void) => void>;
     readonly "StaticFini_aTaskQueueCriticalSections": EngineFunction<(this: void) => void>;
