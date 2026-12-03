@@ -4,72 +4,72 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11386 = &SUNITINACTIVE_FreeInactiveMonster; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11387 = &SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11388 = &SUNITINACTIVE_RestoreInactiveItem; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11389 = &SUNITINACTIVE_RestoreInactiveItemList; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11390 = &SUNITINACTIVE_SerializeAndDeactivateItem; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11391 = &SUNITINACTIVE_RemoveInactiveMonsterByClassId; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11392 = &SUNITINACTIVE_FreeInactiveMonsterList; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11393 = &SUNITINACTIVE_AllocOrFindInactiveList; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11394 = &SUNITINACTIVE_AllocInactiveListForRoom; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11395 = &SUNITINACTIVE_RestoreMonsterStateFromInactive; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11396 = &SUNITINACTIVE_SaveMonsterStateToInactive; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11397 = &SUNITINACTIVE_DeactivateMonster; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11398 = &SUNITINACTIVE_RoomInitMonsters; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11399 = &SUNITINACTIVE_CheckDeadMonsterAtCoords; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11400 = &SUNITINACTIVE_FreeUnusedItems; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11401 = &SUNITINACTIVE_RoomInit; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11402 = &SUNITINACTIVE_SaveInactiveUnit; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11403 = &SUNITINACTIVE_FreeAllInactiveLists; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11404 = &SUNITINACTIVE_RemoveInactiveUnitByTypeAndId; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11405 = &UNITS_ProcessDeadOrInactiveMonster; }
-namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11406 = &SUNITINACTIVE_SaveOrFreeUnit; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11394 = &SUNITINACTIVE_FreeInactiveMonster; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11395 = &SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11396 = &SUNITINACTIVE_RestoreInactiveItem; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11397 = &SUNITINACTIVE_RestoreInactiveItemList; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11398 = &SUNITINACTIVE_SerializeAndDeactivateItem; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11399 = &SUNITINACTIVE_RemoveInactiveMonsterByClassId; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11400 = &SUNITINACTIVE_FreeInactiveMonsterList; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11401 = &SUNITINACTIVE_AllocOrFindInactiveList; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11402 = &SUNITINACTIVE_AllocInactiveListForRoom; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11403 = &SUNITINACTIVE_RestoreMonsterStateFromInactive; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11404 = &SUNITINACTIVE_SaveMonsterStateToInactive; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11405 = &SUNITINACTIVE_DeactivateMonster; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11406 = &SUNITINACTIVE_RoomInitMonsters; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11407 = &SUNITINACTIVE_CheckDeadMonsterAtCoords; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11408 = &SUNITINACTIVE_FreeUnusedItems; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11409 = &SUNITINACTIVE_RoomInit; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11410 = &SUNITINACTIVE_SaveInactiveUnit; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11411 = &SUNITINACTIVE_FreeAllInactiveLists; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11412 = &SUNITINACTIVE_RemoveInactiveUnitByTypeAndId; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11413 = &UNITS_ProcessDeadOrInactiveMonster; }
+namespace D2Game::UNIT::SUnitInactive { constexpr auto d2lua_ov_11414 = &SUNITINACTIVE_SaveOrFreeUnit; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11386, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11387, "vpppp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11388, "wppp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItemList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11389, "vppp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SerializeAndDeactivateItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11390, "vpppw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveMonsterByClassId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11391, "vpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonsterList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11392, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocOrFindInactiveList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11393, "ppnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocInactiveListForRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11394, "ppnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreMonsterStateFromInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11395, "vppw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveMonsterStateToInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11396, "vppw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_DeactivateMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11397, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInitMonsters", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11398, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_CheckDeadMonsterAtCoords", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11399, "nppnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeUnusedItems", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11400, "vpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11401, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveInactiveUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11402, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeAllInactiveLists", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11403, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveUnitByTypeAndId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11404, "vpnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.UNITS_ProcessDeadOrInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11405, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveOrFreeUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11406, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11394, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11395, "vpppp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11396, "wppp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItemList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11397, "vppp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SerializeAndDeactivateItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11398, "vpppw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveMonsterByClassId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11399, "vpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonsterList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11400, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocOrFindInactiveList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11401, "ppnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocInactiveListForRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11402, "ppnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreMonsterStateFromInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11403, "vppw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveMonsterStateToInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11404, "vppw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_DeactivateMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11405, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInitMonsters", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11406, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_CheckDeadMonsterAtCoords", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11407, "nppnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeUnusedItems", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11408, "vpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11409, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveInactiveUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11410, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeAllInactiveLists", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11411, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveUnitByTypeAndId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11412, "vpnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.UNITS_ProcessDeadOrInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11413, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveOrFreeUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11414, "vpw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11386, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11386, 2, "vpp", "SGAMEDATA|D2InactiveMonsterRecordStrc"),
-    D2LUA_OV(11387, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11387, 2, "vpppp", "D2InactiveUnitRecordStrc|D2InactiveItemRecordStrc|D2RoomStrc|SGAMEDATA"),
-    D2LUA_OV(11388, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11388, 2, "wppp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2InactiveItemRecordStrc"),
-    D2LUA_OV(11389, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItemList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11389, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2InactiveItemRecordStrc"),
-    D2LUA_OV(11390, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SerializeAndDeactivateItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11390, 2, "vpppw", "D2InactiveUnitListStrc|D2InactiveItemRecordStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11391, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveMonsterByClassId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11391, 2, "vpnn", "SGAMEDATA"),
-    D2LUA_OV(11392, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonsterList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11392, 2, "vpp", "SGAMEDATA|D2InactiveUnitListStrc"),
-    D2LUA_OV(11393, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocOrFindInactiveList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11393, 2, "ppnnnn", "D2InactiveUnitListStrc|SGAMEDATA"),
-    D2LUA_OV(11394, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocInactiveListForRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11394, 2, "ppnp", "D2InactiveUnitListStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11395, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreMonsterStateFromInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11395, 2, "vppw", "SGAMEDATA|D2InactiveMonsterRecordStrc|D2UnitStrc"),
-    D2LUA_OV(11396, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveMonsterStateToInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11396, 2, "vppw", "D2InactiveMonsterRecordStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11397, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_DeactivateMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11397, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11398, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInitMonsters", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11398, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11399, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_CheckDeadMonsterAtCoords", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11399, 2, "nppnnn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11400, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeUnusedItems", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11400, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(11401, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11401, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11402, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveInactiveUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11402, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11403, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeAllInactiveLists", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11403, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(11404, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveUnitByTypeAndId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11404, 2, "vpnnn", "SGAMEDATA"),
-    D2LUA_OV(11405, "D2Game.UNIT.SUnitInactive.UNITS_ProcessDeadOrInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11405, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11406, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveOrFreeUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11406, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11394, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11394, 2, "vpp", "SGAMEDATA|D2InactiveMonsterRecordStrc"),
+    D2LUA_OV(11395, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11395, 2, "vpppp", "D2InactiveUnitRecordStrc|D2InactiveItemRecordStrc|D2RoomStrc|SGAMEDATA"),
+    D2LUA_OV(11396, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11396, 2, "wppp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2InactiveItemRecordStrc"),
+    D2LUA_OV(11397, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreInactiveItemList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11397, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2InactiveItemRecordStrc"),
+    D2LUA_OV(11398, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SerializeAndDeactivateItem", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11398, 2, "vpppw", "D2InactiveUnitListStrc|D2InactiveItemRecordStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11399, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveMonsterByClassId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11399, 2, "vpnn", "SGAMEDATA"),
+    D2LUA_OV(11400, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeInactiveMonsterList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11400, 2, "vpp", "SGAMEDATA|D2InactiveUnitListStrc"),
+    D2LUA_OV(11401, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocOrFindInactiveList", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11401, 2, "ppnnnn", "D2InactiveUnitListStrc|SGAMEDATA"),
+    D2LUA_OV(11402, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_AllocInactiveListForRoom", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11402, 2, "ppnp", "D2InactiveUnitListStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11403, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RestoreMonsterStateFromInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11403, 2, "vppw", "SGAMEDATA|D2InactiveMonsterRecordStrc|D2UnitStrc"),
+    D2LUA_OV(11404, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveMonsterStateToInactive", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11404, 2, "vppw", "D2InactiveMonsterRecordStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11405, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_DeactivateMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11405, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11406, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInitMonsters", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11406, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11407, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_CheckDeadMonsterAtCoords", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11407, 2, "nppnnn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11408, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeUnusedItems", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11408, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(11409, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RoomInit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11409, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11410, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveInactiveUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11410, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11411, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_FreeAllInactiveLists", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11411, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(11412, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_RemoveInactiveUnitByTypeAndId", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11412, 2, "vpnnn", "SGAMEDATA"),
+    D2LUA_OV(11413, "D2Game.UNIT.SUnitInactive.UNITS_ProcessDeadOrInactiveMonster", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11413, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11414, "D2Game.UNIT.SUnitInactive.SUNITINACTIVE_SaveOrFreeUnit", ::D2Game::UNIT::SUnitInactive::d2lua_ov_11414, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_SUnitInactive = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

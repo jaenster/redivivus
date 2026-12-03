@@ -4,48 +4,48 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Merc { constexpr auto d2lua_ov_6372 = &MERC_GetWeaponAnimIndex; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6373 = &GetMonsterSequenceTable; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6374 = &MERC_GetSequenceTxt; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6375 = &GetCounter1; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6376 = &GetCounter2; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6377 = &ANIM_GetSequenceFrameInfo; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6378 = &ANIM_GetEventFrame; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6379 = &MERC_GenerateStatsFromSeed; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6380 = &GetMercTypeString; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6381 = &GetMercAct; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6382 = &GetBaseExperience; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6383 = &GetReviveCost; }
-namespace D2Common::Merc { constexpr auto d2lua_ov_6384 = &RollMercStats; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6374 = &MERC_GetWeaponAnimIndex; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6375 = &GetMonsterSequenceTable; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6376 = &MERC_GetSequenceTxt; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6377 = &GetCounter1; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6378 = &GetCounter2; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6379 = &ANIM_GetSequenceFrameInfo; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6380 = &ANIM_GetEventFrame; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6381 = &MERC_GenerateStatsFromSeed; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6382 = &GetMercTypeString; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6383 = &GetMercAct; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6384 = &GetBaseExperience; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6385 = &GetReviveCost; }
+namespace D2Common::Merc { constexpr auto d2lua_ov_6386 = &RollMercStats; }
 
-D2LUA_OV_CHECK("D2Common.Merc.MERC_GetWeaponAnimIndex", ::D2Common::Merc::d2lua_ov_6372, "nw");
-D2LUA_OV_CHECK("D2Common.Merc.GetMonsterSequenceTable", ::D2Common::Merc::d2lua_ov_6373, "pw");
-D2LUA_OV_CHECK("D2Common.Merc.MERC_GetSequenceTxt", ::D2Common::Merc::d2lua_ov_6374, "pw");
-D2LUA_OV_CHECK("D2Common.Merc.GetCounter1", ::D2Common::Merc::d2lua_ov_6375, "nw");
-D2LUA_OV_CHECK("D2Common.Merc.GetCounter2", ::D2Common::Merc::d2lua_ov_6376, "nw");
-D2LUA_OV_CHECK("D2Common.Merc.ANIM_GetSequenceFrameInfo", ::D2Common::Merc::d2lua_ov_6377, "vpnnpppp");
-D2LUA_OV_CHECK("D2Common.Merc.ANIM_GetEventFrame", ::D2Common::Merc::d2lua_ov_6378, "vpnp");
-D2LUA_OV_CHECK("D2Common.Merc.MERC_GenerateStatsFromSeed", ::D2Common::Merc::d2lua_ov_6379, "nnpn");
-D2LUA_OV_CHECK("D2Common.Merc.GetMercTypeString", ::D2Common::Merc::d2lua_ov_6380, "pn");
-D2LUA_OV_CHECK("D2Common.Merc.GetMercAct", ::D2Common::Merc::d2lua_ov_6381, "nnnn");
-D2LUA_OV_CHECK("D2Common.Merc.GetBaseExperience", ::D2Common::Merc::d2lua_ov_6382, "nnn");
-D2LUA_OV_CHECK("D2Common.Merc.GetReviveCost", ::D2Common::Merc::d2lua_ov_6383, "nw");
-D2LUA_OV_CHECK("D2Common.Merc.RollMercStats", ::D2Common::Merc::d2lua_ov_6384, "nnwnnnp");
+D2LUA_OV_CHECK("D2Common.Merc.MERC_GetWeaponAnimIndex", ::D2Common::Merc::d2lua_ov_6374, "nw");
+D2LUA_OV_CHECK("D2Common.Merc.GetMonsterSequenceTable", ::D2Common::Merc::d2lua_ov_6375, "pw");
+D2LUA_OV_CHECK("D2Common.Merc.MERC_GetSequenceTxt", ::D2Common::Merc::d2lua_ov_6376, "pw");
+D2LUA_OV_CHECK("D2Common.Merc.GetCounter1", ::D2Common::Merc::d2lua_ov_6377, "nw");
+D2LUA_OV_CHECK("D2Common.Merc.GetCounter2", ::D2Common::Merc::d2lua_ov_6378, "nw");
+D2LUA_OV_CHECK("D2Common.Merc.ANIM_GetSequenceFrameInfo", ::D2Common::Merc::d2lua_ov_6379, "vpnnpppp");
+D2LUA_OV_CHECK("D2Common.Merc.ANIM_GetEventFrame", ::D2Common::Merc::d2lua_ov_6380, "vpnp");
+D2LUA_OV_CHECK("D2Common.Merc.MERC_GenerateStatsFromSeed", ::D2Common::Merc::d2lua_ov_6381, "nnpn");
+D2LUA_OV_CHECK("D2Common.Merc.GetMercTypeString", ::D2Common::Merc::d2lua_ov_6382, "pn");
+D2LUA_OV_CHECK("D2Common.Merc.GetMercAct", ::D2Common::Merc::d2lua_ov_6383, "nnnn");
+D2LUA_OV_CHECK("D2Common.Merc.GetBaseExperience", ::D2Common::Merc::d2lua_ov_6384, "nnn");
+D2LUA_OV_CHECK("D2Common.Merc.GetReviveCost", ::D2Common::Merc::d2lua_ov_6385, "nw");
+D2LUA_OV_CHECK("D2Common.Merc.RollMercStats", ::D2Common::Merc::d2lua_ov_6386, "nnwnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6372, "D2Common.Merc.MERC_GetWeaponAnimIndex", ::D2Common::Merc::d2lua_ov_6372, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6373, "D2Common.Merc.GetMonsterSequenceTable", ::D2Common::Merc::d2lua_ov_6373, 6, "pw", "D2MonSeqMonsterTbls|D2UnitStrc"),
-    D2LUA_OV(6374, "D2Common.Merc.MERC_GetSequenceTxt", ::D2Common::Merc::d2lua_ov_6374, 6, "pw", "D2MonSeqTxt|D2UnitStrc"),
-    D2LUA_OV(6375, "D2Common.Merc.GetCounter1", ::D2Common::Merc::d2lua_ov_6375, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6376, "D2Common.Merc.GetCounter2", ::D2Common::Merc::d2lua_ov_6376, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6377, "D2Common.Merc.ANIM_GetSequenceFrameInfo", ::D2Common::Merc::d2lua_ov_6377, 6, "vpnnpppp", "D2MonSeqTxt|uint32_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(6378, "D2Common.Merc.ANIM_GetEventFrame", ::D2Common::Merc::d2lua_ov_6378, 6, "vpnp", "D2MonSeqTxt|int32_t"),
-    D2LUA_OV(6379, "D2Common.Merc.MERC_GenerateStatsFromSeed", ::D2Common::Merc::d2lua_ov_6379, 6, "nnpn", "D2MercRolledStatsStrc"),
-    D2LUA_OV(6380, "D2Common.Merc.GetMercTypeString", ::D2Common::Merc::d2lua_ov_6380, 6, "pn", "uint16_t"),
-    D2LUA_OV(6381, "D2Common.Merc.GetMercAct", ::D2Common::Merc::d2lua_ov_6381, 6, "nnnn", ""),
-    D2LUA_OV(6382, "D2Common.Merc.GetBaseExperience", ::D2Common::Merc::d2lua_ov_6382, 6, "nnn", ""),
-    D2LUA_OV(6383, "D2Common.Merc.GetReviveCost", ::D2Common::Merc::d2lua_ov_6383, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6384, "D2Common.Merc.RollMercStats", ::D2Common::Merc::d2lua_ov_6384, 6, "nnwnnnp", "D2UnitStrc|D2HirelingHireData"),
+    D2LUA_OV(6374, "D2Common.Merc.MERC_GetWeaponAnimIndex", ::D2Common::Merc::d2lua_ov_6374, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6375, "D2Common.Merc.GetMonsterSequenceTable", ::D2Common::Merc::d2lua_ov_6375, 6, "pw", "D2MonSeqMonsterTbls|D2UnitStrc"),
+    D2LUA_OV(6376, "D2Common.Merc.MERC_GetSequenceTxt", ::D2Common::Merc::d2lua_ov_6376, 6, "pw", "D2MonSeqTxt|D2UnitStrc"),
+    D2LUA_OV(6377, "D2Common.Merc.GetCounter1", ::D2Common::Merc::d2lua_ov_6377, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6378, "D2Common.Merc.GetCounter2", ::D2Common::Merc::d2lua_ov_6378, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6379, "D2Common.Merc.ANIM_GetSequenceFrameInfo", ::D2Common::Merc::d2lua_ov_6379, 6, "vpnnpppp", "D2MonSeqTxt|uint32_t|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(6380, "D2Common.Merc.ANIM_GetEventFrame", ::D2Common::Merc::d2lua_ov_6380, 6, "vpnp", "D2MonSeqTxt|int32_t"),
+    D2LUA_OV(6381, "D2Common.Merc.MERC_GenerateStatsFromSeed", ::D2Common::Merc::d2lua_ov_6381, 6, "nnpn", "D2MercRolledStatsStrc"),
+    D2LUA_OV(6382, "D2Common.Merc.GetMercTypeString", ::D2Common::Merc::d2lua_ov_6382, 6, "pn", "uint16_t"),
+    D2LUA_OV(6383, "D2Common.Merc.GetMercAct", ::D2Common::Merc::d2lua_ov_6383, 6, "nnnn", ""),
+    D2LUA_OV(6384, "D2Common.Merc.GetBaseExperience", ::D2Common::Merc::d2lua_ov_6384, 6, "nnn", ""),
+    D2LUA_OV(6385, "D2Common.Merc.GetReviveCost", ::D2Common::Merc::d2lua_ov_6385, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6386, "D2Common.Merc.RollMercStats", ::D2Common::Merc::d2lua_ov_6386, 6, "nnwnnnp", "D2UnitStrc|D2HirelingHireData"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Merc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

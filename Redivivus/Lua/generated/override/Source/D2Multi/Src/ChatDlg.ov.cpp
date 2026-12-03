@@ -4,435 +4,435 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12318 = &AppModeMultiplayerInit; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12319 = &AppModeMultiplayerShutdown; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12320 = &LAUNCHER_StringManipUtility; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12321 = &Unreferenced_0043cc20; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12322 = &IMAGE_LoadPredefinedImagesExEx; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12323 = &LAUNCHER_FreeLauncherImages; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12324 = &LAUNCHER_RestoreFocusToControl; }
-namespace D2Multi::OOG { constexpr auto d2lua_ov_12325 = &OOGUTIL_PrintCallback_SetFlag; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12326 = &LAUNCHER_GenerateJoinGameRequestId; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12327 = &CHATDLG_OnPressUserListPrevPage; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12328 = &CHATDLG_OnPressUserListNextPage; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12329 = &CHATDLG_OnPressUserListPrevLine; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12330 = &CHATDLG_OnPressUserListNextLine; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12326 = &AppModeMultiplayerInit; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12327 = &AppModeMultiplayerShutdown; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12328 = &LAUNCHER_StringManipUtility; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12329 = &Unreferenced_0043cc20; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12330 = &IMAGE_LoadPredefinedImagesExEx; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12331 = &LAUNCHER_FreeLauncherImages; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12332 = &LAUNCHER_RestoreFocusToControl; }
+namespace D2Multi::OOG { constexpr auto d2lua_ov_12333 = &OOGUTIL_PrintCallback_SetFlag; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12334 = &LAUNCHER_GenerateJoinGameRequestId; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12335 = &CHATDLG_OnPressUserListPrevPage; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12336 = &CHATDLG_OnPressUserListNextPage; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12337 = &CHATDLG_OnPressUserListPrevLine; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12338 = &CHATDLG_OnPressUserListNextLine; }
 #if defined(_WIN32)
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12331 = &LAUNCHER_ReadRegistryValue; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12339 = &LAUNCHER_ReadRegistryValue; }
 #endif
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12332 = &LAUNCHER_SetGameListCacheActive; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12333 = &OOG_DisableControlCallback; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12334 = &CHATDLG_IsLobbyInitialized; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12335 = &LAUNCHER_DestroyLauncherForms; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12336 = &EDITBOX_Cb_COMCALLBACK_ClearChannelUserList; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12337 = &EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12338 = &OOG_WaitMCPThreadDonePump; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12339 = &OOG_PollMCPCharLogonPump; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12340 = &isServerDown; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12341 = &LAUNCHER_AllocCharSelectComponent; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12342 = &Unreferenced_0043dce0; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12343 = &LAUNCHER_GetDifficultyNameStringId; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12344 = &UIMENU_CantTestItBeacuseItCrash; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12345 = &CHATDLG_DestroyLobbyChatForms; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12346 = &CHATDLG_AddMultiLineText; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12347 = &CHATDLG_InitializeCriticalSection; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12348 = &CHATDLG_DeleteCriticalSection; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12349 = &StoreChatMsg; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12350 = &CHATDLG_FreeChatMsgNode; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12351 = &StoreData; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12352 = &Unreferenced_0043e370; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12353 = &CHATDLG_ProcessPendingMessages; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12340 = &LAUNCHER_SetGameListCacheActive; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12341 = &OOG_DisableControlCallback; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12342 = &CHATDLG_IsLobbyInitialized; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12343 = &LAUNCHER_DestroyLauncherForms; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12344 = &EDITBOX_Cb_COMCALLBACK_ClearChannelUserList; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12345 = &EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12346 = &OOG_WaitMCPThreadDonePump; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12347 = &OOG_PollMCPCharLogonPump; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12348 = &isServerDown; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12349 = &LAUNCHER_AllocCharSelectComponent; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12350 = &Unreferenced_0043dce0; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12351 = &LAUNCHER_GetDifficultyNameStringId; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12352 = &UIMENU_CantTestItBeacuseItCrash; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12353 = &CHATDLG_DestroyLobbyChatForms; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12354 = &CHATDLG_AddMultiLineText; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12355 = &CHATDLG_InitializeCriticalSection; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12356 = &CHATDLG_DeleteCriticalSection; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12357 = &StoreChatMsg; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12358 = &CHATDLG_FreeChatMsgNode; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12359 = &StoreData; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12360 = &Unreferenced_0043e370; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12361 = &CHATDLG_ProcessPendingMessages; }
 #if D2_MAC_CARBON
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12354 = &CHATDLG_FormatFileTimeToDate; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12362 = &CHATDLG_FormatFileTimeToDate; }
 #endif
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12355 = &CHATDLG_DisplayTimestampedMessage; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12356 = &CHATDLG_EnqueueClearMessage; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12357 = &CHATDLG_AppendTextToTextBox; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12358 = &CHATDLG_AppendTextToTextBox_ForComCallback; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12359 = &FORMS_DisplayBattleNetNews; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12360 = &CHATDLG_UpdateChannelOkButtonState; }
-namespace D2Multi::OOG { constexpr auto d2lua_ov_12361 = &OOGUTIL_DrawCallback_SetModeAndClearMsgLoop; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12362 = &someStrCompare; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12363 = &CHATDLG_HandleNotifyCommand; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12364 = &CHATDLG_FindSubstringMatch; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12365 = &CHATDLG_DetectCDKeyInString; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12366 = &FORMS_CreateAnyFormFromListEx; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12367 = &FORMS_DestroyListEx; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12368 = &UIMENU_DrawTitleAndSubtitleOnCenterScreen; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12369 = &CHATDLG_DestroyListCallback; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12370 = &CHATDLG_InvokeCallbackIfSet; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12371 = &CHATDLG_OpenLadderTypeMenu; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12372 = &CHATDLG_UpdateButtonVisibility; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12373 = &CHATDLG_SetLadderFilterAndRank; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12374 = &CHATDLG_RequestLadderRank; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12375 = &CHATDLG_OnPressLadderPageUp; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12376 = &CHATDLG_OnPressLadderPageDown; }
-namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12377 = &CHATDLG_GameListCallback_Noop; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12378 = &UIMENU_LadderBoard_PrintClassButtonLabels; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12379 = &CHATDLG_DisableAllLadderButtons; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12380 = &CHATDLG_ClearLadderBoard; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12381 = &CHATDLG_GetLadderFilterForTab; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12382 = &CHATDLG_OnPressLadderOverall; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12383 = &CHATDLG_OnPressLadderAmazon; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12384 = &CHATDLG_OnPressLadderSorceress; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12385 = &CHATDLG_OnPressLadderNecromancer; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12386 = &CHATDLG_OnPressLadderPaladin; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12387 = &CHATDLG_OnPressLadderBarbarian; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12388 = &CHATDLG_OnPressLadderDruid; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12389 = &CHATDLG_OnPressLadderAssassin; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12390 = &CHATDLG_ClearChatHistory; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12391 = &CHATDLG_AppendChatToHistory; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12392 = &CHATDLG_SetControlParent; }
-namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12393 = &CHATDLG_PrintCallback_SetFlag; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12394 = &CHATDLG_PollUserProfileReply; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12395 = &CHATDLG_SendProfileData; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12396 = &CHATDLG_ToggleLadderNews; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12397 = &CHATDLG_OnPressChatCommandsOK; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12398 = &CHATDLG_RefreshGameNameDisplay; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12399 = &CHATDLG_FreePlayerNameList; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12400 = &CHATDLG_CancelGameCreate; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12401 = &CHATDLG_ParseCommandArgument; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12402 = &SafeDefaultChannel; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12403 = &CHATDLG_DestroyAllForms; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12404 = &CHATDLG_SetDestroyCallback; }
-namespace D2Multi { constexpr auto d2lua_ov_12405 = &CHATDLG_DestroyFormsAndShowLadder; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12406 = &CHATDLG_HandleTabCompletion; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12407 = &UIMENU_DrawSpecificJoinGameError; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12408 = &CHATDLG_ResetButtonsAndForms; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12409 = &CHATDLG_CreateAllForms; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12410 = &OOGMENU_CreateGame; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12411 = &OOGMENU_JoinGame; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12412 = &EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12413 = &CHATDLG_OnPressChatWarningCancel; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12414 = &UIMENU_DrawTitleOnCenterSmaller; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12415 = &UIMENU_PrintSmallTitleOnCenterScreen; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12416 = &CHATDLG_OnPressCloseDialog; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12417 = &CHATDLG_OnPressCloseLadderBoard; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12418 = &CHATDLG_UpdateChatRoomList; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12419 = &CHATDLG_OnTimerRequestLadderData; }
-namespace D2Multi { constexpr auto d2lua_ov_12420 = &CHATDLG_OnPressDestroyAllForms; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12421 = &CHATDLG_HandleChatListClick; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12422 = &UIMENU_LadderBoard_PrintClassesAndTableHeaders; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12423 = &CHATDLG_OpenLadderClassicSoftcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12424 = &CHATDLG_OpenLadderClassicHardcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12425 = &CHATDLG_OpenLadderExpansionSoftcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12426 = &CHATDLG_OpenLadderExpansionHardcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12427 = &CHATDLG_OnPressLadderClassicSoftcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12428 = &CHATDLG_OnPressLadderExpansionSoftcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12429 = &CHATDLG_OnPressLadderExpansionHardcore; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12430 = &CHATDLG_ReadUserProfile; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12431 = &CHATDLG_StorePlayerName; }
-namespace D2Multi { constexpr auto d2lua_ov_12432 = &CHATDLG_ShowGatewaySelectTitle; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12363 = &CHATDLG_DisplayTimestampedMessage; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12364 = &CHATDLG_EnqueueClearMessage; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12365 = &CHATDLG_AppendTextToTextBox; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12366 = &CHATDLG_AppendTextToTextBox_ForComCallback; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12367 = &FORMS_DisplayBattleNetNews; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12368 = &CHATDLG_UpdateChannelOkButtonState; }
+namespace D2Multi::OOG { constexpr auto d2lua_ov_12369 = &OOGUTIL_DrawCallback_SetModeAndClearMsgLoop; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12370 = &someStrCompare; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12371 = &CHATDLG_HandleNotifyCommand; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12372 = &CHATDLG_FindSubstringMatch; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12373 = &CHATDLG_DetectCDKeyInString; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12374 = &FORMS_CreateAnyFormFromListEx; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12375 = &FORMS_DestroyListEx; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12376 = &UIMENU_DrawTitleAndSubtitleOnCenterScreen; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12377 = &CHATDLG_DestroyListCallback; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12378 = &CHATDLG_InvokeCallbackIfSet; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12379 = &CHATDLG_OpenLadderTypeMenu; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12380 = &CHATDLG_UpdateButtonVisibility; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12381 = &CHATDLG_SetLadderFilterAndRank; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12382 = &CHATDLG_RequestLadderRank; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12383 = &CHATDLG_OnPressLadderPageUp; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12384 = &CHATDLG_OnPressLadderPageDown; }
+namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12385 = &CHATDLG_GameListCallback_Noop; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12386 = &UIMENU_LadderBoard_PrintClassButtonLabels; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12387 = &CHATDLG_DisableAllLadderButtons; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12388 = &CHATDLG_ClearLadderBoard; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12389 = &CHATDLG_GetLadderFilterForTab; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12390 = &CHATDLG_OnPressLadderOverall; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12391 = &CHATDLG_OnPressLadderAmazon; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12392 = &CHATDLG_OnPressLadderSorceress; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12393 = &CHATDLG_OnPressLadderNecromancer; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12394 = &CHATDLG_OnPressLadderPaladin; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12395 = &CHATDLG_OnPressLadderBarbarian; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12396 = &CHATDLG_OnPressLadderDruid; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12397 = &CHATDLG_OnPressLadderAssassin; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12398 = &CHATDLG_ClearChatHistory; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12399 = &CHATDLG_AppendChatToHistory; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12400 = &CHATDLG_SetControlParent; }
+namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12401 = &CHATDLG_PrintCallback_SetFlag; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12402 = &CHATDLG_PollUserProfileReply; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12403 = &CHATDLG_SendProfileData; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12404 = &CHATDLG_ToggleLadderNews; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12405 = &CHATDLG_OnPressChatCommandsOK; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12406 = &CHATDLG_RefreshGameNameDisplay; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12407 = &CHATDLG_FreePlayerNameList; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12408 = &CHATDLG_CancelGameCreate; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12409 = &CHATDLG_ParseCommandArgument; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12410 = &SafeDefaultChannel; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12411 = &CHATDLG_DestroyAllForms; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12412 = &CHATDLG_SetDestroyCallback; }
+namespace D2Multi { constexpr auto d2lua_ov_12413 = &CHATDLG_DestroyFormsAndShowLadder; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12414 = &CHATDLG_HandleTabCompletion; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12415 = &UIMENU_DrawSpecificJoinGameError; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12416 = &CHATDLG_ResetButtonsAndForms; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12417 = &CHATDLG_CreateAllForms; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12418 = &OOGMENU_CreateGame; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12419 = &OOGMENU_JoinGame; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12420 = &EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12421 = &CHATDLG_OnPressChatWarningCancel; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12422 = &UIMENU_DrawTitleOnCenterSmaller; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12423 = &UIMENU_PrintSmallTitleOnCenterScreen; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12424 = &CHATDLG_OnPressCloseDialog; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12425 = &CHATDLG_OnPressCloseLadderBoard; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12426 = &CHATDLG_UpdateChatRoomList; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12427 = &CHATDLG_OnTimerRequestLadderData; }
+namespace D2Multi { constexpr auto d2lua_ov_12428 = &CHATDLG_OnPressDestroyAllForms; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12429 = &CHATDLG_HandleChatListClick; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12430 = &UIMENU_LadderBoard_PrintClassesAndTableHeaders; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12431 = &CHATDLG_OpenLadderClassicSoftcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12432 = &CHATDLG_OpenLadderClassicHardcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12433 = &CHATDLG_OpenLadderExpansionSoftcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12434 = &CHATDLG_OpenLadderExpansionHardcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12435 = &CHATDLG_OnPressLadderClassicSoftcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12436 = &CHATDLG_OnPressLadderExpansionSoftcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12437 = &CHATDLG_OnPressLadderExpansionHardcore; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12438 = &CHATDLG_ReadUserProfile; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12439 = &CHATDLG_StorePlayerName; }
+namespace D2Multi { constexpr auto d2lua_ov_12440 = &CHATDLG_ShowGatewaySelectTitle; }
 #if !defined(_WIN32)
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12433 = &OOGUTIL_OpenBrowserWithURL; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12441 = &OOGUTIL_OpenBrowserWithURL; }
 #endif
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12434 = &OOGUTIL_OpenChannelDialog; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12435 = &OOGUTIL_JoinChannelAndDestroyForms; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12436 = &OOGUTIL_JoinChannelFromInput; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12437 = &OOGUTIL_JoinDefaultChannel; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12438 = &OOGUTIL_HandleChannelListDoubleClick; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12439 = &AbleToJoinGameOrBanned; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12440 = &Unreferenced_004414c0; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12441 = &JoinOrCreateGame; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12442 = &OOGMENU_RestoreMCPConnection; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12443 = &CHATDLG_RunChatLobbyScreen; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12444 = &fAPPMODE_multiplayer_ReturnAppMode_Caller; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12445 = &OOGUTIL_HandleReplyCommand; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12446 = &CHATDLG_OnPressLadderClassicHardcore; }
-namespace D2Multi { constexpr auto d2lua_ov_12447 = &CHATDLG_DestroyFormsAndOpenChannelDialog; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12448 = &OOGUTIL_HandleChatCommands; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12449 = &CHAT_SendOutOfGameMessage; }
-namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12450 = &OOGUTIL_OnPressChatWarningOk; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12451 = &OOGUTIL_SendChatMessage; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12452 = &StaticInit_6ca960; }
-namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12453 = &StaticInit_gbChatLobbyInitialize; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12442 = &OOGUTIL_OpenChannelDialog; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12443 = &OOGUTIL_JoinChannelAndDestroyForms; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12444 = &OOGUTIL_JoinChannelFromInput; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12445 = &OOGUTIL_JoinDefaultChannel; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12446 = &OOGUTIL_HandleChannelListDoubleClick; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12447 = &AbleToJoinGameOrBanned; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12448 = &Unreferenced_004414c0; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12449 = &JoinOrCreateGame; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12450 = &OOGMENU_RestoreMCPConnection; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12451 = &CHATDLG_RunChatLobbyScreen; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12452 = &fAPPMODE_multiplayer_ReturnAppMode_Caller; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12453 = &OOGUTIL_HandleReplyCommand; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12454 = &CHATDLG_OnPressLadderClassicHardcore; }
+namespace D2Multi { constexpr auto d2lua_ov_12455 = &CHATDLG_DestroyFormsAndOpenChannelDialog; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12456 = &OOGUTIL_HandleChatCommands; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12457 = &CHAT_SendOutOfGameMessage; }
+namespace D2Multi::OOGUtilities { constexpr auto d2lua_ov_12458 = &OOGUTIL_OnPressChatWarningOk; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12459 = &OOGUTIL_SendChatMessage; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12460 = &StaticInit_6ca960; }
+namespace D2Multi::ChatDlg { constexpr auto d2lua_ov_12461 = &StaticInit_gbChatLobbyInitialize; }
 
-D2LUA_OV_CHECK("D2Multi.ChatDlg.AppModeMultiplayerInit", ::D2Multi::ChatDlg::d2lua_ov_12318, "pp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.AppModeMultiplayerShutdown", ::D2Multi::ChatDlg::d2lua_ov_12319, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_StringManipUtility", ::D2Multi::ChatDlg::d2lua_ov_12320, "vpnn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043cc20", ::D2Multi::ChatDlg::d2lua_ov_12321, "nn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.IMAGE_LoadPredefinedImagesExEx", ::D2Multi::ChatDlg::d2lua_ov_12322, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_FreeLauncherImages", ::D2Multi::ChatDlg::d2lua_ov_12323, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_RestoreFocusToControl", ::D2Multi::ChatDlg::d2lua_ov_12324, "v");
-D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12325, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_GenerateJoinGameRequestId", ::D2Multi::ChatDlg::d2lua_ov_12326, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevPage", ::D2Multi::ChatDlg::d2lua_ov_12327, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListNextPage", ::D2Multi::ChatDlg::d2lua_ov_12328, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevLine", ::D2Multi::ChatDlg::d2lua_ov_12329, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListNextLine", ::D2Multi::ChatDlg::d2lua_ov_12330, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.AppModeMultiplayerInit", ::D2Multi::ChatDlg::d2lua_ov_12326, "pp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.AppModeMultiplayerShutdown", ::D2Multi::ChatDlg::d2lua_ov_12327, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_StringManipUtility", ::D2Multi::ChatDlg::d2lua_ov_12328, "vpnn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043cc20", ::D2Multi::ChatDlg::d2lua_ov_12329, "nn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.IMAGE_LoadPredefinedImagesExEx", ::D2Multi::ChatDlg::d2lua_ov_12330, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_FreeLauncherImages", ::D2Multi::ChatDlg::d2lua_ov_12331, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_RestoreFocusToControl", ::D2Multi::ChatDlg::d2lua_ov_12332, "v");
+D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12333, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_GenerateJoinGameRequestId", ::D2Multi::ChatDlg::d2lua_ov_12334, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevPage", ::D2Multi::ChatDlg::d2lua_ov_12335, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListNextPage", ::D2Multi::ChatDlg::d2lua_ov_12336, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevLine", ::D2Multi::ChatDlg::d2lua_ov_12337, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressUserListNextLine", ::D2Multi::ChatDlg::d2lua_ov_12338, "np");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.LAUNCHER_ReadRegistryValue", ::D2Multi::OOGUtilities::d2lua_ov_12331, "npppnp");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.LAUNCHER_ReadRegistryValue", ::D2Multi::OOGUtilities::d2lua_ov_12339, "npppnp");
 #endif
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_SetGameListCacheActive", ::D2Multi::ChatDlg::d2lua_ov_12332, "nn");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOG_DisableControlCallback", ::D2Multi::OOGUtilities::d2lua_ov_12333, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_IsLobbyInitialized", ::D2Multi::ChatDlg::d2lua_ov_12334, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_DestroyLauncherForms", ::D2Multi::ChatDlg::d2lua_ov_12335, "v");
-D2LUA_OV_CHECK("D2Multi.ComCallback.EDITBOX_Cb_COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12336, "np");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine", ::D2Multi::OOGUtilities::d2lua_ov_12337, "npnp");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOG_WaitMCPThreadDonePump", ::D2Multi::OOGUtilities::d2lua_ov_12338, "nn");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOG_PollMCPCharLogonPump", ::D2Multi::OOGUtilities::d2lua_ov_12339, "nn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.isServerDown", ::D2Multi::ChatDlg::d2lua_ov_12340, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_AllocCharSelectComponent", ::D2Multi::ChatDlg::d2lua_ov_12341, "vp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043dce0", ::D2Multi::ChatDlg::d2lua_ov_12342, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_GetDifficultyNameStringId", ::D2Multi::ChatDlg::d2lua_ov_12343, "vnp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_CantTestItBeacuseItCrash", ::D2Multi::ChatDlg::d2lua_ov_12344, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyLobbyChatForms", ::D2Multi::ChatDlg::d2lua_ov_12345, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AddMultiLineText", ::D2Multi::ChatDlg::d2lua_ov_12346, "vpnpn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_InitializeCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12347, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DeleteCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12348, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreChatMsg", ::D2Multi::ChatDlg::d2lua_ov_12349, "pnnp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FreeChatMsgNode", ::D2Multi::ChatDlg::d2lua_ov_12350, "vp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12351, "vnnp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043e370", ::D2Multi::ChatDlg::d2lua_ov_12352, "p");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ProcessPendingMessages", ::D2Multi::ChatDlg::d2lua_ov_12353, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_SetGameListCacheActive", ::D2Multi::ChatDlg::d2lua_ov_12340, "nn");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOG_DisableControlCallback", ::D2Multi::OOGUtilities::d2lua_ov_12341, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_IsLobbyInitialized", ::D2Multi::ChatDlg::d2lua_ov_12342, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_DestroyLauncherForms", ::D2Multi::ChatDlg::d2lua_ov_12343, "v");
+D2LUA_OV_CHECK("D2Multi.ComCallback.EDITBOX_Cb_COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12344, "np");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine", ::D2Multi::OOGUtilities::d2lua_ov_12345, "npnp");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOG_WaitMCPThreadDonePump", ::D2Multi::OOGUtilities::d2lua_ov_12346, "nn");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOG_PollMCPCharLogonPump", ::D2Multi::OOGUtilities::d2lua_ov_12347, "nn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.isServerDown", ::D2Multi::ChatDlg::d2lua_ov_12348, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_AllocCharSelectComponent", ::D2Multi::ChatDlg::d2lua_ov_12349, "vp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043dce0", ::D2Multi::ChatDlg::d2lua_ov_12350, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.LAUNCHER_GetDifficultyNameStringId", ::D2Multi::ChatDlg::d2lua_ov_12351, "vnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_CantTestItBeacuseItCrash", ::D2Multi::ChatDlg::d2lua_ov_12352, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyLobbyChatForms", ::D2Multi::ChatDlg::d2lua_ov_12353, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AddMultiLineText", ::D2Multi::ChatDlg::d2lua_ov_12354, "vpnpn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_InitializeCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12355, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DeleteCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12356, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreChatMsg", ::D2Multi::ChatDlg::d2lua_ov_12357, "pnnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FreeChatMsgNode", ::D2Multi::ChatDlg::d2lua_ov_12358, "vp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12359, "vnnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.Unreferenced_0043e370", ::D2Multi::ChatDlg::d2lua_ov_12360, "p");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ProcessPendingMessages", ::D2Multi::ChatDlg::d2lua_ov_12361, "v");
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FormatFileTimeToDate", ::D2Multi::ChatDlg::d2lua_ov_12354, "vpnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FormatFileTimeToDate", ::D2Multi::ChatDlg::d2lua_ov_12362, "vpnp");
 #endif
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DisplayTimestampedMessage", ::D2Multi::ChatDlg::d2lua_ov_12355, "nnp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_EnqueueClearMessage", ::D2Multi::ChatDlg::d2lua_ov_12356, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox", ::D2Multi::ChatDlg::d2lua_ov_12357, "npn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox_ForComCallback", ::D2Multi::ChatDlg::d2lua_ov_12358, "npn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.FORMS_DisplayBattleNetNews", ::D2Multi::ChatDlg::d2lua_ov_12359, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12360, "v");
-D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12361, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.someStrCompare", ::D2Multi::ChatDlg::d2lua_ov_12362, "npp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleNotifyCommand", ::D2Multi::ChatDlg::d2lua_ov_12363, "npp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FindSubstringMatch", ::D2Multi::ChatDlg::d2lua_ov_12364, "npnn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DetectCDKeyInString", ::D2Multi::ChatDlg::d2lua_ov_12365, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.FORMS_CreateAnyFormFromListEx", ::D2Multi::ChatDlg::d2lua_ov_12366, "pn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.FORMS_DestroyListEx", ::D2Multi::ChatDlg::d2lua_ov_12367, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawTitleAndSubtitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12368, "vpp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyListCallback", ::D2Multi::ChatDlg::d2lua_ov_12369, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_InvokeCallbackIfSet", ::D2Multi::ChatDlg::d2lua_ov_12370, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderTypeMenu", ::D2Multi::ChatDlg::d2lua_ov_12371, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_UpdateButtonVisibility", ::D2Multi::ChatDlg::d2lua_ov_12372, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetLadderFilterAndRank", ::D2Multi::ChatDlg::d2lua_ov_12373, "vnn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_RequestLadderRank", ::D2Multi::ChatDlg::d2lua_ov_12374, "vpnn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderPageUp", ::D2Multi::ChatDlg::d2lua_ov_12375, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderPageDown", ::D2Multi::ChatDlg::d2lua_ov_12376, "np");
-D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12377, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassButtonLabels", ::D2Multi::ChatDlg::d2lua_ov_12378, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DisableAllLadderButtons", ::D2Multi::ChatDlg::d2lua_ov_12379, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ClearLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12380, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_GetLadderFilterForTab", ::D2Multi::ChatDlg::d2lua_ov_12381, "nnn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderOverall", ::D2Multi::ChatDlg::d2lua_ov_12382, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderAmazon", ::D2Multi::ChatDlg::d2lua_ov_12383, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderSorceress", ::D2Multi::ChatDlg::d2lua_ov_12384, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderNecromancer", ::D2Multi::ChatDlg::d2lua_ov_12385, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderPaladin", ::D2Multi::ChatDlg::d2lua_ov_12386, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderBarbarian", ::D2Multi::ChatDlg::d2lua_ov_12387, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderDruid", ::D2Multi::ChatDlg::d2lua_ov_12388, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderAssassin", ::D2Multi::ChatDlg::d2lua_ov_12389, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ClearChatHistory", ::D2Multi::ChatDlg::d2lua_ov_12390, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AppendChatToHistory", ::D2Multi::ChatDlg::d2lua_ov_12391, "vp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetControlParent", ::D2Multi::ChatDlg::d2lua_ov_12392, "vp");
-D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12393, "nn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_PollUserProfileReply", ::D2Multi::ChatDlg::d2lua_ov_12394, "nn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SendProfileData", ::D2Multi::ChatDlg::d2lua_ov_12395, "npppp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ToggleLadderNews", ::D2Multi::ChatDlg::d2lua_ov_12396, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressChatCommandsOK", ::D2Multi::ChatDlg::d2lua_ov_12397, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_RefreshGameNameDisplay", ::D2Multi::ChatDlg::d2lua_ov_12398, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FreePlayerNameList", ::D2Multi::ChatDlg::d2lua_ov_12399, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_CancelGameCreate", ::D2Multi::ChatDlg::d2lua_ov_12400, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ParseCommandArgument", ::D2Multi::ChatDlg::d2lua_ov_12401, "vnpp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.SafeDefaultChannel", ::D2Multi::ChatDlg::d2lua_ov_12402, "vp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyAllForms", ::D2Multi::ChatDlg::d2lua_ov_12403, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetDestroyCallback", ::D2Multi::ChatDlg::d2lua_ov_12404, "nnp");
-D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndShowLadder", ::D2Multi::d2lua_ov_12405, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_12406, "nnnp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::ChatDlg::d2lua_ov_12407, "npp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_12408, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_12409, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_CreateGame", ::D2Multi::ChatDlg::d2lua_ov_12410, "npp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12411, "nnppp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12412, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressChatWarningCancel", ::D2Multi::ChatDlg::d2lua_ov_12413, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawTitleOnCenterSmaller", ::D2Multi::ChatDlg::d2lua_ov_12414, "vpp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_PrintSmallTitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12415, "vpp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressCloseDialog", ::D2Multi::ChatDlg::d2lua_ov_12416, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressCloseLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12417, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_UpdateChatRoomList", ::D2Multi::ChatDlg::d2lua_ov_12418, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnTimerRequestLadderData", ::D2Multi::ChatDlg::d2lua_ov_12419, "np");
-D2LUA_OV_CHECK("D2Multi.CHATDLG_OnPressDestroyAllForms", ::D2Multi::d2lua_ov_12420, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleChatListClick", ::D2Multi::ChatDlg::d2lua_ov_12421, "vnnnnp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassesAndTableHeaders", ::D2Multi::ChatDlg::d2lua_ov_12422, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12423, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12424, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12425, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12426, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12427, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12428, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12429, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ReadUserProfile", ::D2Multi::ChatDlg::d2lua_ov_12430, "npppp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_StorePlayerName", ::D2Multi::ChatDlg::d2lua_ov_12431, "vnnp");
-D2LUA_OV_CHECK("D2Multi.CHATDLG_ShowGatewaySelectTitle", ::D2Multi::d2lua_ov_12432, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DisplayTimestampedMessage", ::D2Multi::ChatDlg::d2lua_ov_12363, "nnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_EnqueueClearMessage", ::D2Multi::ChatDlg::d2lua_ov_12364, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox", ::D2Multi::ChatDlg::d2lua_ov_12365, "npn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox_ForComCallback", ::D2Multi::ChatDlg::d2lua_ov_12366, "npn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.FORMS_DisplayBattleNetNews", ::D2Multi::ChatDlg::d2lua_ov_12367, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12368, "v");
+D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12369, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.someStrCompare", ::D2Multi::ChatDlg::d2lua_ov_12370, "npp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleNotifyCommand", ::D2Multi::ChatDlg::d2lua_ov_12371, "npp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FindSubstringMatch", ::D2Multi::ChatDlg::d2lua_ov_12372, "npnn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DetectCDKeyInString", ::D2Multi::ChatDlg::d2lua_ov_12373, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.FORMS_CreateAnyFormFromListEx", ::D2Multi::ChatDlg::d2lua_ov_12374, "pn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.FORMS_DestroyListEx", ::D2Multi::ChatDlg::d2lua_ov_12375, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawTitleAndSubtitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12376, "vpp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyListCallback", ::D2Multi::ChatDlg::d2lua_ov_12377, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_InvokeCallbackIfSet", ::D2Multi::ChatDlg::d2lua_ov_12378, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderTypeMenu", ::D2Multi::ChatDlg::d2lua_ov_12379, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_UpdateButtonVisibility", ::D2Multi::ChatDlg::d2lua_ov_12380, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetLadderFilterAndRank", ::D2Multi::ChatDlg::d2lua_ov_12381, "vnn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_RequestLadderRank", ::D2Multi::ChatDlg::d2lua_ov_12382, "vpnn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderPageUp", ::D2Multi::ChatDlg::d2lua_ov_12383, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderPageDown", ::D2Multi::ChatDlg::d2lua_ov_12384, "np");
+D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12385, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassButtonLabels", ::D2Multi::ChatDlg::d2lua_ov_12386, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DisableAllLadderButtons", ::D2Multi::ChatDlg::d2lua_ov_12387, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ClearLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12388, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_GetLadderFilterForTab", ::D2Multi::ChatDlg::d2lua_ov_12389, "nnn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderOverall", ::D2Multi::ChatDlg::d2lua_ov_12390, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderAmazon", ::D2Multi::ChatDlg::d2lua_ov_12391, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderSorceress", ::D2Multi::ChatDlg::d2lua_ov_12392, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderNecromancer", ::D2Multi::ChatDlg::d2lua_ov_12393, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderPaladin", ::D2Multi::ChatDlg::d2lua_ov_12394, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderBarbarian", ::D2Multi::ChatDlg::d2lua_ov_12395, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderDruid", ::D2Multi::ChatDlg::d2lua_ov_12396, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderAssassin", ::D2Multi::ChatDlg::d2lua_ov_12397, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ClearChatHistory", ::D2Multi::ChatDlg::d2lua_ov_12398, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_AppendChatToHistory", ::D2Multi::ChatDlg::d2lua_ov_12399, "vp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetControlParent", ::D2Multi::ChatDlg::d2lua_ov_12400, "vp");
+D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12401, "nn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_PollUserProfileReply", ::D2Multi::ChatDlg::d2lua_ov_12402, "nn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SendProfileData", ::D2Multi::ChatDlg::d2lua_ov_12403, "npppp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ToggleLadderNews", ::D2Multi::ChatDlg::d2lua_ov_12404, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressChatCommandsOK", ::D2Multi::ChatDlg::d2lua_ov_12405, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_RefreshGameNameDisplay", ::D2Multi::ChatDlg::d2lua_ov_12406, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_FreePlayerNameList", ::D2Multi::ChatDlg::d2lua_ov_12407, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_CancelGameCreate", ::D2Multi::ChatDlg::d2lua_ov_12408, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ParseCommandArgument", ::D2Multi::ChatDlg::d2lua_ov_12409, "vnpp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.SafeDefaultChannel", ::D2Multi::ChatDlg::d2lua_ov_12410, "vp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyAllForms", ::D2Multi::ChatDlg::d2lua_ov_12411, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetDestroyCallback", ::D2Multi::ChatDlg::d2lua_ov_12412, "nnp");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndShowLadder", ::D2Multi::d2lua_ov_12413, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_12414, "nnnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::ChatDlg::d2lua_ov_12415, "npp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_12416, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_12417, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_CreateGame", ::D2Multi::ChatDlg::d2lua_ov_12418, "npp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12419, "nnppp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12420, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressChatWarningCancel", ::D2Multi::ChatDlg::d2lua_ov_12421, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawTitleOnCenterSmaller", ::D2Multi::ChatDlg::d2lua_ov_12422, "vpp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_PrintSmallTitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12423, "vpp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressCloseDialog", ::D2Multi::ChatDlg::d2lua_ov_12424, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressCloseLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12425, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_UpdateChatRoomList", ::D2Multi::ChatDlg::d2lua_ov_12426, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnTimerRequestLadderData", ::D2Multi::ChatDlg::d2lua_ov_12427, "np");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_OnPressDestroyAllForms", ::D2Multi::d2lua_ov_12428, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleChatListClick", ::D2Multi::ChatDlg::d2lua_ov_12429, "vnnnnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassesAndTableHeaders", ::D2Multi::ChatDlg::d2lua_ov_12430, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12431, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12432, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12433, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12434, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12435, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12436, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12437, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ReadUserProfile", ::D2Multi::ChatDlg::d2lua_ov_12438, "npppp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_StorePlayerName", ::D2Multi::ChatDlg::d2lua_ov_12439, "vnnp");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_ShowGatewaySelectTitle", ::D2Multi::d2lua_ov_12440, "np");
 #if !defined(_WIN32)
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_OpenBrowserWithURL", ::D2Multi::OOGUtilities::d2lua_ov_12433, "np");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_OpenBrowserWithURL", ::D2Multi::OOGUtilities::d2lua_ov_12441, "np");
 #endif
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_OpenChannelDialog", ::D2Multi::OOGUtilities::d2lua_ov_12434, "v");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_JoinChannelAndDestroyForms", ::D2Multi::OOGUtilities::d2lua_ov_12435, "vp");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_JoinChannelFromInput", ::D2Multi::OOGUtilities::d2lua_ov_12436, "np");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_JoinDefaultChannel", ::D2Multi::OOGUtilities::d2lua_ov_12437, "np");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_HandleChannelListDoubleClick", ::D2Multi::OOGUtilities::d2lua_ov_12438, "np");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.AbleToJoinGameOrBanned", ::D2Multi::OOGUtilities::d2lua_ov_12439, "vn");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.Unreferenced_004414c0", ::D2Multi::OOGUtilities::d2lua_ov_12440, "v");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.JoinOrCreateGame", ::D2Multi::OOGUtilities::d2lua_ov_12441, "nn");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGMENU_RestoreMCPConnection", ::D2Multi::OOGUtilities::d2lua_ov_12442, "n");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_RunChatLobbyScreen", ::D2Multi::ChatDlg::d2lua_ov_12443, "np");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.fAPPMODE_multiplayer_ReturnAppMode_Caller", ::D2Multi::OOGUtilities::d2lua_ov_12444, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGUTIL_HandleReplyCommand", ::D2Multi::ChatDlg::d2lua_ov_12445, "npp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12446, "np");
-D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndOpenChannelDialog", ::D2Multi::d2lua_ov_12447, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGUTIL_HandleChatCommands", ::D2Multi::ChatDlg::d2lua_ov_12448, "vp");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.CHAT_SendOutOfGameMessage", ::D2Multi::OOGUtilities::d2lua_ov_12449, "n");
-D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_OnPressChatWarningOk", ::D2Multi::OOGUtilities::d2lua_ov_12450, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGUTIL_SendChatMessage", ::D2Multi::ChatDlg::d2lua_ov_12451, "npn");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.StaticInit_6ca960", ::D2Multi::ChatDlg::d2lua_ov_12452, "v");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.StaticInit_gbChatLobbyInitialize", ::D2Multi::ChatDlg::d2lua_ov_12453, "v");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_OpenChannelDialog", ::D2Multi::OOGUtilities::d2lua_ov_12442, "v");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_JoinChannelAndDestroyForms", ::D2Multi::OOGUtilities::d2lua_ov_12443, "vp");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_JoinChannelFromInput", ::D2Multi::OOGUtilities::d2lua_ov_12444, "np");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_JoinDefaultChannel", ::D2Multi::OOGUtilities::d2lua_ov_12445, "np");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_HandleChannelListDoubleClick", ::D2Multi::OOGUtilities::d2lua_ov_12446, "np");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.AbleToJoinGameOrBanned", ::D2Multi::OOGUtilities::d2lua_ov_12447, "vn");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.Unreferenced_004414c0", ::D2Multi::OOGUtilities::d2lua_ov_12448, "v");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.JoinOrCreateGame", ::D2Multi::OOGUtilities::d2lua_ov_12449, "nn");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGMENU_RestoreMCPConnection", ::D2Multi::OOGUtilities::d2lua_ov_12450, "n");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_RunChatLobbyScreen", ::D2Multi::ChatDlg::d2lua_ov_12451, "np");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.fAPPMODE_multiplayer_ReturnAppMode_Caller", ::D2Multi::OOGUtilities::d2lua_ov_12452, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGUTIL_HandleReplyCommand", ::D2Multi::ChatDlg::d2lua_ov_12453, "npp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12454, "np");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndOpenChannelDialog", ::D2Multi::d2lua_ov_12455, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGUTIL_HandleChatCommands", ::D2Multi::ChatDlg::d2lua_ov_12456, "vp");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.CHAT_SendOutOfGameMessage", ::D2Multi::OOGUtilities::d2lua_ov_12457, "n");
+D2LUA_OV_CHECK("D2Multi.OOGUtilities.OOGUTIL_OnPressChatWarningOk", ::D2Multi::OOGUtilities::d2lua_ov_12458, "np");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGUTIL_SendChatMessage", ::D2Multi::ChatDlg::d2lua_ov_12459, "npn");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.StaticInit_6ca960", ::D2Multi::ChatDlg::d2lua_ov_12460, "v");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.StaticInit_gbChatLobbyInitialize", ::D2Multi::ChatDlg::d2lua_ov_12461, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12318, "D2Multi.ChatDlg.AppModeMultiplayerInit", ::D2Multi::ChatDlg::d2lua_ov_12318, 4, "pp", "fnAppModeRun|HMODULE"),
-    D2LUA_OV(12319, "D2Multi.ChatDlg.AppModeMultiplayerShutdown", ::D2Multi::ChatDlg::d2lua_ov_12319, 4, "v", ""),
-    D2LUA_OV(12320, "D2Multi.ChatDlg.LAUNCHER_StringManipUtility", ::D2Multi::ChatDlg::d2lua_ov_12320, 4, "vpnn", "char"),
-    D2LUA_OV(12321, "D2Multi.ChatDlg.Unreferenced_0043cc20", ::D2Multi::ChatDlg::d2lua_ov_12321, 4, "nn", ""),
-    D2LUA_OV(12322, "D2Multi.ChatDlg.IMAGE_LoadPredefinedImagesExEx", ::D2Multi::ChatDlg::d2lua_ov_12322, 4, "v", ""),
-    D2LUA_OV(12323, "D2Multi.ChatDlg.LAUNCHER_FreeLauncherImages", ::D2Multi::ChatDlg::d2lua_ov_12323, 4, "v", ""),
-    D2LUA_OV(12324, "D2Multi.ChatDlg.LAUNCHER_RestoreFocusToControl", ::D2Multi::ChatDlg::d2lua_ov_12324, 4, "v", ""),
-    D2LUA_OV(12325, "D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12325, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12326, "D2Multi.ChatDlg.LAUNCHER_GenerateJoinGameRequestId", ::D2Multi::ChatDlg::d2lua_ov_12326, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12327, "D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevPage", ::D2Multi::ChatDlg::d2lua_ov_12327, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12328, "D2Multi.ChatDlg.CHATDLG_OnPressUserListNextPage", ::D2Multi::ChatDlg::d2lua_ov_12328, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12329, "D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevLine", ::D2Multi::ChatDlg::d2lua_ov_12329, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12330, "D2Multi.ChatDlg.CHATDLG_OnPressUserListNextLine", ::D2Multi::ChatDlg::d2lua_ov_12330, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12326, "D2Multi.ChatDlg.AppModeMultiplayerInit", ::D2Multi::ChatDlg::d2lua_ov_12326, 4, "pp", "fnAppModeRun|HMODULE"),
+    D2LUA_OV(12327, "D2Multi.ChatDlg.AppModeMultiplayerShutdown", ::D2Multi::ChatDlg::d2lua_ov_12327, 4, "v", ""),
+    D2LUA_OV(12328, "D2Multi.ChatDlg.LAUNCHER_StringManipUtility", ::D2Multi::ChatDlg::d2lua_ov_12328, 4, "vpnn", "char"),
+    D2LUA_OV(12329, "D2Multi.ChatDlg.Unreferenced_0043cc20", ::D2Multi::ChatDlg::d2lua_ov_12329, 4, "nn", ""),
+    D2LUA_OV(12330, "D2Multi.ChatDlg.IMAGE_LoadPredefinedImagesExEx", ::D2Multi::ChatDlg::d2lua_ov_12330, 4, "v", ""),
+    D2LUA_OV(12331, "D2Multi.ChatDlg.LAUNCHER_FreeLauncherImages", ::D2Multi::ChatDlg::d2lua_ov_12331, 4, "v", ""),
+    D2LUA_OV(12332, "D2Multi.ChatDlg.LAUNCHER_RestoreFocusToControl", ::D2Multi::ChatDlg::d2lua_ov_12332, 4, "v", ""),
+    D2LUA_OV(12333, "D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12333, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12334, "D2Multi.ChatDlg.LAUNCHER_GenerateJoinGameRequestId", ::D2Multi::ChatDlg::d2lua_ov_12334, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12335, "D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevPage", ::D2Multi::ChatDlg::d2lua_ov_12335, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12336, "D2Multi.ChatDlg.CHATDLG_OnPressUserListNextPage", ::D2Multi::ChatDlg::d2lua_ov_12336, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12337, "D2Multi.ChatDlg.CHATDLG_OnPressUserListPrevLine", ::D2Multi::ChatDlg::d2lua_ov_12337, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12338, "D2Multi.ChatDlg.CHATDLG_OnPressUserListNextLine", ::D2Multi::ChatDlg::d2lua_ov_12338, 4, "np", "D2ControlMsg"),
 #if defined(_WIN32)
-    D2LUA_OV(12331, "D2Multi.OOGUtilities.LAUNCHER_ReadRegistryValue", ::D2Multi::OOGUtilities::d2lua_ov_12331, 4, "npppnp", "LPCSTR|LPCSTR|LPBYTE|LPDWORD"),
+    D2LUA_OV(12339, "D2Multi.OOGUtilities.LAUNCHER_ReadRegistryValue", ::D2Multi::OOGUtilities::d2lua_ov_12339, 4, "npppnp", "LPCSTR|LPCSTR|LPBYTE|LPDWORD"),
 #endif
-    D2LUA_OV(12332, "D2Multi.ChatDlg.LAUNCHER_SetGameListCacheActive", ::D2Multi::ChatDlg::d2lua_ov_12332, 4, "nn", ""),
-    D2LUA_OV(12333, "D2Multi.OOGUtilities.OOG_DisableControlCallback", ::D2Multi::OOGUtilities::d2lua_ov_12333, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12334, "D2Multi.ChatDlg.CHATDLG_IsLobbyInitialized", ::D2Multi::ChatDlg::d2lua_ov_12334, 4, "n", ""),
-    D2LUA_OV(12335, "D2Multi.ChatDlg.LAUNCHER_DestroyLauncherForms", ::D2Multi::ChatDlg::d2lua_ov_12335, 4, "v", ""),
-    D2LUA_OV(12336, "D2Multi.ComCallback.EDITBOX_Cb_COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12336, 4, "np", "void"),
-    D2LUA_OV(12337, "D2Multi.OOGUtilities.EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine", ::D2Multi::OOGUtilities::d2lua_ov_12337, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(12338, "D2Multi.OOGUtilities.OOG_WaitMCPThreadDonePump", ::D2Multi::OOGUtilities::d2lua_ov_12338, 4, "nn", ""),
-    D2LUA_OV(12339, "D2Multi.OOGUtilities.OOG_PollMCPCharLogonPump", ::D2Multi::OOGUtilities::d2lua_ov_12339, 4, "nn", ""),
-    D2LUA_OV(12340, "D2Multi.ChatDlg.isServerDown", ::D2Multi::ChatDlg::d2lua_ov_12340, 4, "n", ""),
-    D2LUA_OV(12341, "D2Multi.ChatDlg.LAUNCHER_AllocCharSelectComponent", ::D2Multi::ChatDlg::d2lua_ov_12341, 4, "vp", "uint8_t"),
-    D2LUA_OV(12342, "D2Multi.ChatDlg.Unreferenced_0043dce0", ::D2Multi::ChatDlg::d2lua_ov_12342, 4, "v", ""),
-    D2LUA_OV(12343, "D2Multi.ChatDlg.LAUNCHER_GetDifficultyNameStringId", ::D2Multi::ChatDlg::d2lua_ov_12343, 4, "vnp", "uint16_t"),
-    D2LUA_OV(12344, "D2Multi.ChatDlg.UIMENU_CantTestItBeacuseItCrash", ::D2Multi::ChatDlg::d2lua_ov_12344, 4, "v", ""),
-    D2LUA_OV(12345, "D2Multi.ChatDlg.CHATDLG_DestroyLobbyChatForms", ::D2Multi::ChatDlg::d2lua_ov_12345, 4, "v", ""),
-    D2LUA_OV(12346, "D2Multi.ChatDlg.CHATDLG_AddMultiLineText", ::D2Multi::ChatDlg::d2lua_ov_12346, 4, "vpnpn", "D2WinTextBox|char"),
-    D2LUA_OV(12347, "D2Multi.ChatDlg.CHATDLG_InitializeCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12347, 4, "v", ""),
-    D2LUA_OV(12348, "D2Multi.ChatDlg.CHATDLG_DeleteCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12348, 4, "v", ""),
-    D2LUA_OV(12349, "D2Multi.ChatDlg.StoreChatMsg", ::D2Multi::ChatDlg::d2lua_ov_12349, 4, "pnnp", "D2ChatDlgUnknown_0x10|char"),
-    D2LUA_OV(12350, "D2Multi.ChatDlg.CHATDLG_FreeChatMsgNode", ::D2Multi::ChatDlg::d2lua_ov_12350, 4, "vp", "void"),
-    D2LUA_OV(12351, "D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12351, 4, "vnnp", "char"),
-    D2LUA_OV(12352, "D2Multi.ChatDlg.Unreferenced_0043e370", ::D2Multi::ChatDlg::d2lua_ov_12352, 4, "p", "D2ChatDlgUnknown_0x10"),
-    D2LUA_OV(12353, "D2Multi.ChatDlg.CHATDLG_ProcessPendingMessages", ::D2Multi::ChatDlg::d2lua_ov_12353, 4, "v", ""),
+    D2LUA_OV(12340, "D2Multi.ChatDlg.LAUNCHER_SetGameListCacheActive", ::D2Multi::ChatDlg::d2lua_ov_12340, 4, "nn", ""),
+    D2LUA_OV(12341, "D2Multi.OOGUtilities.OOG_DisableControlCallback", ::D2Multi::OOGUtilities::d2lua_ov_12341, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12342, "D2Multi.ChatDlg.CHATDLG_IsLobbyInitialized", ::D2Multi::ChatDlg::d2lua_ov_12342, 4, "n", ""),
+    D2LUA_OV(12343, "D2Multi.ChatDlg.LAUNCHER_DestroyLauncherForms", ::D2Multi::ChatDlg::d2lua_ov_12343, 4, "v", ""),
+    D2LUA_OV(12344, "D2Multi.ComCallback.EDITBOX_Cb_COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12344, 4, "np", "void"),
+    D2LUA_OV(12345, "D2Multi.OOGUtilities.EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine", ::D2Multi::OOGUtilities::d2lua_ov_12345, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(12346, "D2Multi.OOGUtilities.OOG_WaitMCPThreadDonePump", ::D2Multi::OOGUtilities::d2lua_ov_12346, 4, "nn", ""),
+    D2LUA_OV(12347, "D2Multi.OOGUtilities.OOG_PollMCPCharLogonPump", ::D2Multi::OOGUtilities::d2lua_ov_12347, 4, "nn", ""),
+    D2LUA_OV(12348, "D2Multi.ChatDlg.isServerDown", ::D2Multi::ChatDlg::d2lua_ov_12348, 4, "n", ""),
+    D2LUA_OV(12349, "D2Multi.ChatDlg.LAUNCHER_AllocCharSelectComponent", ::D2Multi::ChatDlg::d2lua_ov_12349, 4, "vp", "uint8_t"),
+    D2LUA_OV(12350, "D2Multi.ChatDlg.Unreferenced_0043dce0", ::D2Multi::ChatDlg::d2lua_ov_12350, 4, "v", ""),
+    D2LUA_OV(12351, "D2Multi.ChatDlg.LAUNCHER_GetDifficultyNameStringId", ::D2Multi::ChatDlg::d2lua_ov_12351, 4, "vnp", "uint16_t"),
+    D2LUA_OV(12352, "D2Multi.ChatDlg.UIMENU_CantTestItBeacuseItCrash", ::D2Multi::ChatDlg::d2lua_ov_12352, 4, "v", ""),
+    D2LUA_OV(12353, "D2Multi.ChatDlg.CHATDLG_DestroyLobbyChatForms", ::D2Multi::ChatDlg::d2lua_ov_12353, 4, "v", ""),
+    D2LUA_OV(12354, "D2Multi.ChatDlg.CHATDLG_AddMultiLineText", ::D2Multi::ChatDlg::d2lua_ov_12354, 4, "vpnpn", "D2WinTextBox|char"),
+    D2LUA_OV(12355, "D2Multi.ChatDlg.CHATDLG_InitializeCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12355, 4, "v", ""),
+    D2LUA_OV(12356, "D2Multi.ChatDlg.CHATDLG_DeleteCriticalSection", ::D2Multi::ChatDlg::d2lua_ov_12356, 4, "v", ""),
+    D2LUA_OV(12357, "D2Multi.ChatDlg.StoreChatMsg", ::D2Multi::ChatDlg::d2lua_ov_12357, 4, "pnnp", "D2ChatDlgUnknown_0x10|char"),
+    D2LUA_OV(12358, "D2Multi.ChatDlg.CHATDLG_FreeChatMsgNode", ::D2Multi::ChatDlg::d2lua_ov_12358, 4, "vp", "void"),
+    D2LUA_OV(12359, "D2Multi.ChatDlg.StoreData", ::D2Multi::ChatDlg::d2lua_ov_12359, 4, "vnnp", "char"),
+    D2LUA_OV(12360, "D2Multi.ChatDlg.Unreferenced_0043e370", ::D2Multi::ChatDlg::d2lua_ov_12360, 4, "p", "D2ChatDlgUnknown_0x10"),
+    D2LUA_OV(12361, "D2Multi.ChatDlg.CHATDLG_ProcessPendingMessages", ::D2Multi::ChatDlg::d2lua_ov_12361, 4, "v", ""),
 #if D2_MAC_CARBON
-    D2LUA_OV(12354, "D2Multi.ChatDlg.CHATDLG_FormatFileTimeToDate", ::D2Multi::ChatDlg::d2lua_ov_12354, 4, "vpnp", "FILETIME|char"),
+    D2LUA_OV(12362, "D2Multi.ChatDlg.CHATDLG_FormatFileTimeToDate", ::D2Multi::ChatDlg::d2lua_ov_12362, 4, "vpnp", "FILETIME|char"),
 #endif
-    D2LUA_OV(12355, "D2Multi.ChatDlg.CHATDLG_DisplayTimestampedMessage", ::D2Multi::ChatDlg::d2lua_ov_12355, 4, "nnp", "char"),
-    D2LUA_OV(12356, "D2Multi.ChatDlg.CHATDLG_EnqueueClearMessage", ::D2Multi::ChatDlg::d2lua_ov_12356, 4, "n", ""),
-    D2LUA_OV(12357, "D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox", ::D2Multi::ChatDlg::d2lua_ov_12357, 4, "npn", "uint16_t"),
-    D2LUA_OV(12358, "D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox_ForComCallback", ::D2Multi::ChatDlg::d2lua_ov_12358, 4, "npn", "uint16_t"),
-    D2LUA_OV(12359, "D2Multi.ChatDlg.FORMS_DisplayBattleNetNews", ::D2Multi::ChatDlg::d2lua_ov_12359, 4, "np", "uint16_t"),
-    D2LUA_OV(12360, "D2Multi.ChatDlg.CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12360, 4, "v", ""),
-    D2LUA_OV(12361, "D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12361, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12362, "D2Multi.ChatDlg.someStrCompare", ::D2Multi::ChatDlg::d2lua_ov_12362, 4, "npp", "char|char"),
-    D2LUA_OV(12363, "D2Multi.ChatDlg.CHATDLG_HandleNotifyCommand", ::D2Multi::ChatDlg::d2lua_ov_12363, 4, "npp", "char|char"),
-    D2LUA_OV(12364, "D2Multi.ChatDlg.CHATDLG_FindSubstringMatch", ::D2Multi::ChatDlg::d2lua_ov_12364, 4, "npnn", "char"),
-    D2LUA_OV(12365, "D2Multi.ChatDlg.CHATDLG_DetectCDKeyInString", ::D2Multi::ChatDlg::d2lua_ov_12365, 4, "np", "char"),
-    D2LUA_OV(12366, "D2Multi.ChatDlg.FORMS_CreateAnyFormFromListEx", ::D2Multi::ChatDlg::d2lua_ov_12366, 4, "pn", "D2ControlStrc"),
-    D2LUA_OV(12367, "D2Multi.ChatDlg.FORMS_DestroyListEx", ::D2Multi::ChatDlg::d2lua_ov_12367, 4, "v", ""),
-    D2LUA_OV(12368, "D2Multi.ChatDlg.UIMENU_DrawTitleAndSubtitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12368, 4, "vpp", "uint16_t|uint16_t"),
-    D2LUA_OV(12369, "D2Multi.ChatDlg.CHATDLG_DestroyListCallback", ::D2Multi::ChatDlg::d2lua_ov_12369, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12370, "D2Multi.ChatDlg.CHATDLG_InvokeCallbackIfSet", ::D2Multi::ChatDlg::d2lua_ov_12370, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12371, "D2Multi.ChatDlg.CHATDLG_OpenLadderTypeMenu", ::D2Multi::ChatDlg::d2lua_ov_12371, 4, "v", ""),
-    D2LUA_OV(12372, "D2Multi.ChatDlg.CHATDLG_UpdateButtonVisibility", ::D2Multi::ChatDlg::d2lua_ov_12372, 4, "n", ""),
-    D2LUA_OV(12373, "D2Multi.ChatDlg.CHATDLG_SetLadderFilterAndRank", ::D2Multi::ChatDlg::d2lua_ov_12373, 4, "vnn", ""),
-    D2LUA_OV(12374, "D2Multi.ChatDlg.CHATDLG_RequestLadderRank", ::D2Multi::ChatDlg::d2lua_ov_12374, 4, "vpnn", "char"),
-    D2LUA_OV(12375, "D2Multi.ChatDlg.CHATDLG_OnPressLadderPageUp", ::D2Multi::ChatDlg::d2lua_ov_12375, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12376, "D2Multi.ChatDlg.CHATDLG_OnPressLadderPageDown", ::D2Multi::ChatDlg::d2lua_ov_12376, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12377, "D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12377, 4, "v", ""),
-    D2LUA_OV(12378, "D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassButtonLabels", ::D2Multi::ChatDlg::d2lua_ov_12378, 4, "v", ""),
-    D2LUA_OV(12379, "D2Multi.ChatDlg.CHATDLG_DisableAllLadderButtons", ::D2Multi::ChatDlg::d2lua_ov_12379, 4, "v", ""),
-    D2LUA_OV(12380, "D2Multi.ChatDlg.CHATDLG_ClearLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12380, 4, "v", ""),
-    D2LUA_OV(12381, "D2Multi.ChatDlg.CHATDLG_GetLadderFilterForTab", ::D2Multi::ChatDlg::d2lua_ov_12381, 4, "nnn", ""),
-    D2LUA_OV(12382, "D2Multi.ChatDlg.CHATDLG_OnPressLadderOverall", ::D2Multi::ChatDlg::d2lua_ov_12382, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12383, "D2Multi.ChatDlg.CHATDLG_OnPressLadderAmazon", ::D2Multi::ChatDlg::d2lua_ov_12383, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12384, "D2Multi.ChatDlg.CHATDLG_OnPressLadderSorceress", ::D2Multi::ChatDlg::d2lua_ov_12384, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12385, "D2Multi.ChatDlg.CHATDLG_OnPressLadderNecromancer", ::D2Multi::ChatDlg::d2lua_ov_12385, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12386, "D2Multi.ChatDlg.CHATDLG_OnPressLadderPaladin", ::D2Multi::ChatDlg::d2lua_ov_12386, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12387, "D2Multi.ChatDlg.CHATDLG_OnPressLadderBarbarian", ::D2Multi::ChatDlg::d2lua_ov_12387, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12388, "D2Multi.ChatDlg.CHATDLG_OnPressLadderDruid", ::D2Multi::ChatDlg::d2lua_ov_12388, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12389, "D2Multi.ChatDlg.CHATDLG_OnPressLadderAssassin", ::D2Multi::ChatDlg::d2lua_ov_12389, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12390, "D2Multi.ChatDlg.CHATDLG_ClearChatHistory", ::D2Multi::ChatDlg::d2lua_ov_12390, 4, "v", ""),
-    D2LUA_OV(12391, "D2Multi.ChatDlg.CHATDLG_AppendChatToHistory", ::D2Multi::ChatDlg::d2lua_ov_12391, 4, "vp", "char"),
-    D2LUA_OV(12392, "D2Multi.ChatDlg.CHATDLG_SetControlParent", ::D2Multi::ChatDlg::d2lua_ov_12392, 4, "vp", "D2ControlStrc"),
-    D2LUA_OV(12393, "D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12393, 4, "nn", ""),
-    D2LUA_OV(12394, "D2Multi.ChatDlg.CHATDLG_PollUserProfileReply", ::D2Multi::ChatDlg::d2lua_ov_12394, 4, "nn", ""),
-    D2LUA_OV(12395, "D2Multi.ChatDlg.CHATDLG_SendProfileData", ::D2Multi::ChatDlg::d2lua_ov_12395, 4, "npppp", "char|char|char|char"),
-    D2LUA_OV(12396, "D2Multi.ChatDlg.CHATDLG_ToggleLadderNews", ::D2Multi::ChatDlg::d2lua_ov_12396, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12397, "D2Multi.ChatDlg.CHATDLG_OnPressChatCommandsOK", ::D2Multi::ChatDlg::d2lua_ov_12397, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12398, "D2Multi.ChatDlg.CHATDLG_RefreshGameNameDisplay", ::D2Multi::ChatDlg::d2lua_ov_12398, 4, "v", ""),
-    D2LUA_OV(12399, "D2Multi.ChatDlg.CHATDLG_FreePlayerNameList", ::D2Multi::ChatDlg::d2lua_ov_12399, 4, "v", ""),
-    D2LUA_OV(12400, "D2Multi.ChatDlg.CHATDLG_CancelGameCreate", ::D2Multi::ChatDlg::d2lua_ov_12400, 4, "n", ""),
-    D2LUA_OV(12401, "D2Multi.ChatDlg.CHATDLG_ParseCommandArgument", ::D2Multi::ChatDlg::d2lua_ov_12401, 4, "vnpp", "char|char"),
-    D2LUA_OV(12402, "D2Multi.ChatDlg.SafeDefaultChannel", ::D2Multi::ChatDlg::d2lua_ov_12402, 4, "vp", "char"),
-    D2LUA_OV(12403, "D2Multi.ChatDlg.CHATDLG_DestroyAllForms", ::D2Multi::ChatDlg::d2lua_ov_12403, 4, "v", ""),
-    D2LUA_OV(12404, "D2Multi.ChatDlg.CHATDLG_SetDestroyCallback", ::D2Multi::ChatDlg::d2lua_ov_12404, 4, "nnp", "ChatDlgCallback"),
-    D2LUA_OV(12405, "D2Multi.CHATDLG_DestroyFormsAndShowLadder", ::D2Multi::d2lua_ov_12405, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12406, "D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_12406, 4, "nnnp", "char"),
-    D2LUA_OV(12407, "D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::ChatDlg::d2lua_ov_12407, 4, "npp", "uint16_t|ChatDlgCallback"),
-    D2LUA_OV(12408, "D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_12408, 4, "v", ""),
-    D2LUA_OV(12409, "D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_12409, 4, "v", ""),
-    D2LUA_OV(12410, "D2Multi.ChatDlg.OOGMENU_CreateGame", ::D2Multi::ChatDlg::d2lua_ov_12410, 4, "npp", "mcp0x03data|char"),
-    D2LUA_OV(12411, "D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12411, 4, "nnppp", "char|char|char"),
-    D2LUA_OV(12412, "D2Multi.ChatDlg.EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12412, 4, "np", "void"),
-    D2LUA_OV(12413, "D2Multi.ChatDlg.CHATDLG_OnPressChatWarningCancel", ::D2Multi::ChatDlg::d2lua_ov_12413, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12414, "D2Multi.ChatDlg.UIMENU_DrawTitleOnCenterSmaller", ::D2Multi::ChatDlg::d2lua_ov_12414, 4, "vpp", "uint16_t|ChatDlgCallback"),
-    D2LUA_OV(12415, "D2Multi.ChatDlg.UIMENU_PrintSmallTitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12415, 4, "vpp", "uint16_t|ChatDlgCallback"),
-    D2LUA_OV(12416, "D2Multi.ChatDlg.CHATDLG_OnPressCloseDialog", ::D2Multi::ChatDlg::d2lua_ov_12416, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12417, "D2Multi.ChatDlg.CHATDLG_OnPressCloseLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12417, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12418, "D2Multi.ChatDlg.CHATDLG_UpdateChatRoomList", ::D2Multi::ChatDlg::d2lua_ov_12418, 4, "n", ""),
-    D2LUA_OV(12419, "D2Multi.ChatDlg.CHATDLG_OnTimerRequestLadderData", ::D2Multi::ChatDlg::d2lua_ov_12419, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12420, "D2Multi.CHATDLG_OnPressDestroyAllForms", ::D2Multi::d2lua_ov_12420, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12421, "D2Multi.ChatDlg.CHATDLG_HandleChatListClick", ::D2Multi::ChatDlg::d2lua_ov_12421, 4, "vnnnnp", "uint8_t"),
-    D2LUA_OV(12422, "D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassesAndTableHeaders", ::D2Multi::ChatDlg::d2lua_ov_12422, 4, "v", ""),
-    D2LUA_OV(12423, "D2Multi.ChatDlg.CHATDLG_OpenLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12423, 4, "v", ""),
-    D2LUA_OV(12424, "D2Multi.ChatDlg.CHATDLG_OpenLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12424, 4, "v", ""),
-    D2LUA_OV(12425, "D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12425, 4, "v", ""),
-    D2LUA_OV(12426, "D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12426, 4, "v", ""),
-    D2LUA_OV(12427, "D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12427, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12428, "D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12428, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12429, "D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12429, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12430, "D2Multi.ChatDlg.CHATDLG_ReadUserProfile", ::D2Multi::ChatDlg::d2lua_ov_12430, 4, "npppp", "char|char|char|char"),
-    D2LUA_OV(12431, "D2Multi.ChatDlg.CHATDLG_StorePlayerName", ::D2Multi::ChatDlg::d2lua_ov_12431, 4, "vnnp", "void"),
-    D2LUA_OV(12432, "D2Multi.CHATDLG_ShowGatewaySelectTitle", ::D2Multi::d2lua_ov_12432, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12363, "D2Multi.ChatDlg.CHATDLG_DisplayTimestampedMessage", ::D2Multi::ChatDlg::d2lua_ov_12363, 4, "nnp", "char"),
+    D2LUA_OV(12364, "D2Multi.ChatDlg.CHATDLG_EnqueueClearMessage", ::D2Multi::ChatDlg::d2lua_ov_12364, 4, "n", ""),
+    D2LUA_OV(12365, "D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox", ::D2Multi::ChatDlg::d2lua_ov_12365, 4, "npn", "uint16_t"),
+    D2LUA_OV(12366, "D2Multi.ChatDlg.CHATDLG_AppendTextToTextBox_ForComCallback", ::D2Multi::ChatDlg::d2lua_ov_12366, 4, "npn", "uint16_t"),
+    D2LUA_OV(12367, "D2Multi.ChatDlg.FORMS_DisplayBattleNetNews", ::D2Multi::ChatDlg::d2lua_ov_12367, 4, "np", "uint16_t"),
+    D2LUA_OV(12368, "D2Multi.ChatDlg.CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12368, 4, "v", ""),
+    D2LUA_OV(12369, "D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12369, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12370, "D2Multi.ChatDlg.someStrCompare", ::D2Multi::ChatDlg::d2lua_ov_12370, 4, "npp", "char|char"),
+    D2LUA_OV(12371, "D2Multi.ChatDlg.CHATDLG_HandleNotifyCommand", ::D2Multi::ChatDlg::d2lua_ov_12371, 4, "npp", "char|char"),
+    D2LUA_OV(12372, "D2Multi.ChatDlg.CHATDLG_FindSubstringMatch", ::D2Multi::ChatDlg::d2lua_ov_12372, 4, "npnn", "char"),
+    D2LUA_OV(12373, "D2Multi.ChatDlg.CHATDLG_DetectCDKeyInString", ::D2Multi::ChatDlg::d2lua_ov_12373, 4, "np", "char"),
+    D2LUA_OV(12374, "D2Multi.ChatDlg.FORMS_CreateAnyFormFromListEx", ::D2Multi::ChatDlg::d2lua_ov_12374, 4, "pn", "D2ControlStrc"),
+    D2LUA_OV(12375, "D2Multi.ChatDlg.FORMS_DestroyListEx", ::D2Multi::ChatDlg::d2lua_ov_12375, 4, "v", ""),
+    D2LUA_OV(12376, "D2Multi.ChatDlg.UIMENU_DrawTitleAndSubtitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12376, 4, "vpp", "uint16_t|uint16_t"),
+    D2LUA_OV(12377, "D2Multi.ChatDlg.CHATDLG_DestroyListCallback", ::D2Multi::ChatDlg::d2lua_ov_12377, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12378, "D2Multi.ChatDlg.CHATDLG_InvokeCallbackIfSet", ::D2Multi::ChatDlg::d2lua_ov_12378, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12379, "D2Multi.ChatDlg.CHATDLG_OpenLadderTypeMenu", ::D2Multi::ChatDlg::d2lua_ov_12379, 4, "v", ""),
+    D2LUA_OV(12380, "D2Multi.ChatDlg.CHATDLG_UpdateButtonVisibility", ::D2Multi::ChatDlg::d2lua_ov_12380, 4, "n", ""),
+    D2LUA_OV(12381, "D2Multi.ChatDlg.CHATDLG_SetLadderFilterAndRank", ::D2Multi::ChatDlg::d2lua_ov_12381, 4, "vnn", ""),
+    D2LUA_OV(12382, "D2Multi.ChatDlg.CHATDLG_RequestLadderRank", ::D2Multi::ChatDlg::d2lua_ov_12382, 4, "vpnn", "char"),
+    D2LUA_OV(12383, "D2Multi.ChatDlg.CHATDLG_OnPressLadderPageUp", ::D2Multi::ChatDlg::d2lua_ov_12383, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12384, "D2Multi.ChatDlg.CHATDLG_OnPressLadderPageDown", ::D2Multi::ChatDlg::d2lua_ov_12384, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12385, "D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12385, 4, "v", ""),
+    D2LUA_OV(12386, "D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassButtonLabels", ::D2Multi::ChatDlg::d2lua_ov_12386, 4, "v", ""),
+    D2LUA_OV(12387, "D2Multi.ChatDlg.CHATDLG_DisableAllLadderButtons", ::D2Multi::ChatDlg::d2lua_ov_12387, 4, "v", ""),
+    D2LUA_OV(12388, "D2Multi.ChatDlg.CHATDLG_ClearLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12388, 4, "v", ""),
+    D2LUA_OV(12389, "D2Multi.ChatDlg.CHATDLG_GetLadderFilterForTab", ::D2Multi::ChatDlg::d2lua_ov_12389, 4, "nnn", ""),
+    D2LUA_OV(12390, "D2Multi.ChatDlg.CHATDLG_OnPressLadderOverall", ::D2Multi::ChatDlg::d2lua_ov_12390, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12391, "D2Multi.ChatDlg.CHATDLG_OnPressLadderAmazon", ::D2Multi::ChatDlg::d2lua_ov_12391, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12392, "D2Multi.ChatDlg.CHATDLG_OnPressLadderSorceress", ::D2Multi::ChatDlg::d2lua_ov_12392, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12393, "D2Multi.ChatDlg.CHATDLG_OnPressLadderNecromancer", ::D2Multi::ChatDlg::d2lua_ov_12393, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12394, "D2Multi.ChatDlg.CHATDLG_OnPressLadderPaladin", ::D2Multi::ChatDlg::d2lua_ov_12394, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12395, "D2Multi.ChatDlg.CHATDLG_OnPressLadderBarbarian", ::D2Multi::ChatDlg::d2lua_ov_12395, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12396, "D2Multi.ChatDlg.CHATDLG_OnPressLadderDruid", ::D2Multi::ChatDlg::d2lua_ov_12396, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12397, "D2Multi.ChatDlg.CHATDLG_OnPressLadderAssassin", ::D2Multi::ChatDlg::d2lua_ov_12397, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12398, "D2Multi.ChatDlg.CHATDLG_ClearChatHistory", ::D2Multi::ChatDlg::d2lua_ov_12398, 4, "v", ""),
+    D2LUA_OV(12399, "D2Multi.ChatDlg.CHATDLG_AppendChatToHistory", ::D2Multi::ChatDlg::d2lua_ov_12399, 4, "vp", "char"),
+    D2LUA_OV(12400, "D2Multi.ChatDlg.CHATDLG_SetControlParent", ::D2Multi::ChatDlg::d2lua_ov_12400, 4, "vp", "D2ControlStrc"),
+    D2LUA_OV(12401, "D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12401, 4, "nn", ""),
+    D2LUA_OV(12402, "D2Multi.ChatDlg.CHATDLG_PollUserProfileReply", ::D2Multi::ChatDlg::d2lua_ov_12402, 4, "nn", ""),
+    D2LUA_OV(12403, "D2Multi.ChatDlg.CHATDLG_SendProfileData", ::D2Multi::ChatDlg::d2lua_ov_12403, 4, "npppp", "char|char|char|char"),
+    D2LUA_OV(12404, "D2Multi.ChatDlg.CHATDLG_ToggleLadderNews", ::D2Multi::ChatDlg::d2lua_ov_12404, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12405, "D2Multi.ChatDlg.CHATDLG_OnPressChatCommandsOK", ::D2Multi::ChatDlg::d2lua_ov_12405, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12406, "D2Multi.ChatDlg.CHATDLG_RefreshGameNameDisplay", ::D2Multi::ChatDlg::d2lua_ov_12406, 4, "v", ""),
+    D2LUA_OV(12407, "D2Multi.ChatDlg.CHATDLG_FreePlayerNameList", ::D2Multi::ChatDlg::d2lua_ov_12407, 4, "v", ""),
+    D2LUA_OV(12408, "D2Multi.ChatDlg.CHATDLG_CancelGameCreate", ::D2Multi::ChatDlg::d2lua_ov_12408, 4, "n", ""),
+    D2LUA_OV(12409, "D2Multi.ChatDlg.CHATDLG_ParseCommandArgument", ::D2Multi::ChatDlg::d2lua_ov_12409, 4, "vnpp", "char|char"),
+    D2LUA_OV(12410, "D2Multi.ChatDlg.SafeDefaultChannel", ::D2Multi::ChatDlg::d2lua_ov_12410, 4, "vp", "char"),
+    D2LUA_OV(12411, "D2Multi.ChatDlg.CHATDLG_DestroyAllForms", ::D2Multi::ChatDlg::d2lua_ov_12411, 4, "v", ""),
+    D2LUA_OV(12412, "D2Multi.ChatDlg.CHATDLG_SetDestroyCallback", ::D2Multi::ChatDlg::d2lua_ov_12412, 4, "nnp", "ChatDlgCallback"),
+    D2LUA_OV(12413, "D2Multi.CHATDLG_DestroyFormsAndShowLadder", ::D2Multi::d2lua_ov_12413, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12414, "D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_12414, 4, "nnnp", "char"),
+    D2LUA_OV(12415, "D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::ChatDlg::d2lua_ov_12415, 4, "npp", "uint16_t|ChatDlgCallback"),
+    D2LUA_OV(12416, "D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_12416, 4, "v", ""),
+    D2LUA_OV(12417, "D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_12417, 4, "v", ""),
+    D2LUA_OV(12418, "D2Multi.ChatDlg.OOGMENU_CreateGame", ::D2Multi::ChatDlg::d2lua_ov_12418, 4, "npp", "mcp0x03data|char"),
+    D2LUA_OV(12419, "D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12419, 4, "nnppp", "char|char|char"),
+    D2LUA_OV(12420, "D2Multi.ChatDlg.EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12420, 4, "np", "void"),
+    D2LUA_OV(12421, "D2Multi.ChatDlg.CHATDLG_OnPressChatWarningCancel", ::D2Multi::ChatDlg::d2lua_ov_12421, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12422, "D2Multi.ChatDlg.UIMENU_DrawTitleOnCenterSmaller", ::D2Multi::ChatDlg::d2lua_ov_12422, 4, "vpp", "uint16_t|ChatDlgCallback"),
+    D2LUA_OV(12423, "D2Multi.ChatDlg.UIMENU_PrintSmallTitleOnCenterScreen", ::D2Multi::ChatDlg::d2lua_ov_12423, 4, "vpp", "uint16_t|ChatDlgCallback"),
+    D2LUA_OV(12424, "D2Multi.ChatDlg.CHATDLG_OnPressCloseDialog", ::D2Multi::ChatDlg::d2lua_ov_12424, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12425, "D2Multi.ChatDlg.CHATDLG_OnPressCloseLadderBoard", ::D2Multi::ChatDlg::d2lua_ov_12425, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12426, "D2Multi.ChatDlg.CHATDLG_UpdateChatRoomList", ::D2Multi::ChatDlg::d2lua_ov_12426, 4, "n", ""),
+    D2LUA_OV(12427, "D2Multi.ChatDlg.CHATDLG_OnTimerRequestLadderData", ::D2Multi::ChatDlg::d2lua_ov_12427, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12428, "D2Multi.CHATDLG_OnPressDestroyAllForms", ::D2Multi::d2lua_ov_12428, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12429, "D2Multi.ChatDlg.CHATDLG_HandleChatListClick", ::D2Multi::ChatDlg::d2lua_ov_12429, 4, "vnnnnp", "uint8_t"),
+    D2LUA_OV(12430, "D2Multi.ChatDlg.UIMENU_LadderBoard_PrintClassesAndTableHeaders", ::D2Multi::ChatDlg::d2lua_ov_12430, 4, "v", ""),
+    D2LUA_OV(12431, "D2Multi.ChatDlg.CHATDLG_OpenLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12431, 4, "v", ""),
+    D2LUA_OV(12432, "D2Multi.ChatDlg.CHATDLG_OpenLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12432, 4, "v", ""),
+    D2LUA_OV(12433, "D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12433, 4, "v", ""),
+    D2LUA_OV(12434, "D2Multi.ChatDlg.CHATDLG_OpenLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12434, 4, "v", ""),
+    D2LUA_OV(12435, "D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12435, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12436, "D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionSoftcore", ::D2Multi::ChatDlg::d2lua_ov_12436, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12437, "D2Multi.ChatDlg.CHATDLG_OnPressLadderExpansionHardcore", ::D2Multi::ChatDlg::d2lua_ov_12437, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12438, "D2Multi.ChatDlg.CHATDLG_ReadUserProfile", ::D2Multi::ChatDlg::d2lua_ov_12438, 4, "npppp", "char|char|char|char"),
+    D2LUA_OV(12439, "D2Multi.ChatDlg.CHATDLG_StorePlayerName", ::D2Multi::ChatDlg::d2lua_ov_12439, 4, "vnnp", "void"),
+    D2LUA_OV(12440, "D2Multi.CHATDLG_ShowGatewaySelectTitle", ::D2Multi::d2lua_ov_12440, 4, "np", "D2ControlMsg"),
 #if !defined(_WIN32)
-    D2LUA_OV(12433, "D2Multi.OOGUtilities.OOGUTIL_OpenBrowserWithURL", ::D2Multi::OOGUtilities::d2lua_ov_12433, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12441, "D2Multi.OOGUtilities.OOGUTIL_OpenBrowserWithURL", ::D2Multi::OOGUtilities::d2lua_ov_12441, 4, "np", "D2ControlMsg"),
 #endif
-    D2LUA_OV(12434, "D2Multi.OOGUtilities.OOGUTIL_OpenChannelDialog", ::D2Multi::OOGUtilities::d2lua_ov_12434, 4, "v", ""),
-    D2LUA_OV(12435, "D2Multi.OOGUtilities.OOGUTIL_JoinChannelAndDestroyForms", ::D2Multi::OOGUtilities::d2lua_ov_12435, 4, "vp", "char"),
-    D2LUA_OV(12436, "D2Multi.OOGUtilities.OOGUTIL_JoinChannelFromInput", ::D2Multi::OOGUtilities::d2lua_ov_12436, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12437, "D2Multi.OOGUtilities.OOGUTIL_JoinDefaultChannel", ::D2Multi::OOGUtilities::d2lua_ov_12437, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12438, "D2Multi.OOGUtilities.OOGUTIL_HandleChannelListDoubleClick", ::D2Multi::OOGUtilities::d2lua_ov_12438, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12439, "D2Multi.OOGUtilities.AbleToJoinGameOrBanned", ::D2Multi::OOGUtilities::d2lua_ov_12439, 4, "vn", ""),
-    D2LUA_OV(12440, "D2Multi.OOGUtilities.Unreferenced_004414c0", ::D2Multi::OOGUtilities::d2lua_ov_12440, 4, "v", ""),
-    D2LUA_OV(12441, "D2Multi.OOGUtilities.JoinOrCreateGame", ::D2Multi::OOGUtilities::d2lua_ov_12441, 4, "nn", ""),
-    D2LUA_OV(12442, "D2Multi.OOGUtilities.OOGMENU_RestoreMCPConnection", ::D2Multi::OOGUtilities::d2lua_ov_12442, 4, "n", ""),
-    D2LUA_OV(12443, "D2Multi.ChatDlg.CHATDLG_RunChatLobbyScreen", ::D2Multi::ChatDlg::d2lua_ov_12443, 4, "np", "D2IniConfigStrc"),
-    D2LUA_OV(12444, "D2Multi.OOGUtilities.fAPPMODE_multiplayer_ReturnAppMode_Caller", ::D2Multi::OOGUtilities::d2lua_ov_12444, 4, "np", "D2IniConfigStrc"),
-    D2LUA_OV(12445, "D2Multi.ChatDlg.OOGUTIL_HandleReplyCommand", ::D2Multi::ChatDlg::d2lua_ov_12445, 4, "npp", "char|char"),
-    D2LUA_OV(12446, "D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12446, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12447, "D2Multi.CHATDLG_DestroyFormsAndOpenChannelDialog", ::D2Multi::d2lua_ov_12447, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12448, "D2Multi.ChatDlg.OOGUTIL_HandleChatCommands", ::D2Multi::ChatDlg::d2lua_ov_12448, 4, "vp", "char"),
-    D2LUA_OV(12449, "D2Multi.OOGUtilities.CHAT_SendOutOfGameMessage", ::D2Multi::OOGUtilities::d2lua_ov_12449, 4, "n", ""),
-    D2LUA_OV(12450, "D2Multi.OOGUtilities.OOGUTIL_OnPressChatWarningOk", ::D2Multi::OOGUtilities::d2lua_ov_12450, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12451, "D2Multi.ChatDlg.OOGUTIL_SendChatMessage", ::D2Multi::ChatDlg::d2lua_ov_12451, 4, "npn", "char"),
-    D2LUA_OV(12452, "D2Multi.ChatDlg.StaticInit_6ca960", ::D2Multi::ChatDlg::d2lua_ov_12452, 4, "v", ""),
-    D2LUA_OV(12453, "D2Multi.ChatDlg.StaticInit_gbChatLobbyInitialize", ::D2Multi::ChatDlg::d2lua_ov_12453, 4, "v", ""),
+    D2LUA_OV(12442, "D2Multi.OOGUtilities.OOGUTIL_OpenChannelDialog", ::D2Multi::OOGUtilities::d2lua_ov_12442, 4, "v", ""),
+    D2LUA_OV(12443, "D2Multi.OOGUtilities.OOGUTIL_JoinChannelAndDestroyForms", ::D2Multi::OOGUtilities::d2lua_ov_12443, 4, "vp", "char"),
+    D2LUA_OV(12444, "D2Multi.OOGUtilities.OOGUTIL_JoinChannelFromInput", ::D2Multi::OOGUtilities::d2lua_ov_12444, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12445, "D2Multi.OOGUtilities.OOGUTIL_JoinDefaultChannel", ::D2Multi::OOGUtilities::d2lua_ov_12445, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12446, "D2Multi.OOGUtilities.OOGUTIL_HandleChannelListDoubleClick", ::D2Multi::OOGUtilities::d2lua_ov_12446, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12447, "D2Multi.OOGUtilities.AbleToJoinGameOrBanned", ::D2Multi::OOGUtilities::d2lua_ov_12447, 4, "vn", ""),
+    D2LUA_OV(12448, "D2Multi.OOGUtilities.Unreferenced_004414c0", ::D2Multi::OOGUtilities::d2lua_ov_12448, 4, "v", ""),
+    D2LUA_OV(12449, "D2Multi.OOGUtilities.JoinOrCreateGame", ::D2Multi::OOGUtilities::d2lua_ov_12449, 4, "nn", ""),
+    D2LUA_OV(12450, "D2Multi.OOGUtilities.OOGMENU_RestoreMCPConnection", ::D2Multi::OOGUtilities::d2lua_ov_12450, 4, "n", ""),
+    D2LUA_OV(12451, "D2Multi.ChatDlg.CHATDLG_RunChatLobbyScreen", ::D2Multi::ChatDlg::d2lua_ov_12451, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(12452, "D2Multi.OOGUtilities.fAPPMODE_multiplayer_ReturnAppMode_Caller", ::D2Multi::OOGUtilities::d2lua_ov_12452, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(12453, "D2Multi.ChatDlg.OOGUTIL_HandleReplyCommand", ::D2Multi::ChatDlg::d2lua_ov_12453, 4, "npp", "char|char"),
+    D2LUA_OV(12454, "D2Multi.ChatDlg.CHATDLG_OnPressLadderClassicHardcore", ::D2Multi::ChatDlg::d2lua_ov_12454, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12455, "D2Multi.CHATDLG_DestroyFormsAndOpenChannelDialog", ::D2Multi::d2lua_ov_12455, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12456, "D2Multi.ChatDlg.OOGUTIL_HandleChatCommands", ::D2Multi::ChatDlg::d2lua_ov_12456, 4, "vp", "char"),
+    D2LUA_OV(12457, "D2Multi.OOGUtilities.CHAT_SendOutOfGameMessage", ::D2Multi::OOGUtilities::d2lua_ov_12457, 4, "n", ""),
+    D2LUA_OV(12458, "D2Multi.OOGUtilities.OOGUTIL_OnPressChatWarningOk", ::D2Multi::OOGUtilities::d2lua_ov_12458, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12459, "D2Multi.ChatDlg.OOGUTIL_SendChatMessage", ::D2Multi::ChatDlg::d2lua_ov_12459, 4, "npn", "char"),
+    D2LUA_OV(12460, "D2Multi.ChatDlg.StaticInit_6ca960", ::D2Multi::ChatDlg::d2lua_ov_12460, 4, "v", ""),
+    D2LUA_OV(12461, "D2Multi.ChatDlg.StaticInit_gbChatLobbyInitialize", ::D2Multi::ChatDlg::d2lua_ov_12461, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Multi_Src_ChatDlg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
