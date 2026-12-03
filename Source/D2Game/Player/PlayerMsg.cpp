@@ -4048,26 +4048,22 @@ eD2ServerIncomingStatus __fastcall SCMD_0x48_CutsceneOver(::SGAMEDATA * pGame, D
 
 // 1.14d mac: 002035bc
 eD2ServerIncomingStatus __fastcall SCMD_0x49_TakeWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x49_TakeWaypoint * pPacket, uint32_t nSize) {
-    D2UnitStrc* pWaypointUnit;
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    DWORD dwWaypointGUID = pPacket->nWaypointGUID;
-    uint16_t nWaypointId = pPacket->nWaypointId;
-    DWORD dwHostileDelay = UNIT::PlayerList::GetHostileDelay(pUnit, nullptr);
-    DWORD dwTickNow = GetTickCount();
-    if (dwHostileDelay + 10000 > dwTickNow) {
+    const DWORD dwWaypointGUID = pPacket->nWaypointGUID;
+    const int nWaypointId = pPacket->nWaypointId;
+    if (UNIT::PlayerList::GetHostileDelay(pUnit, nullptr) + 10000 > GetTickCount()) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
       UNIT::SUnit::ClearInteractInfo(pUnit);
       return SERVERSTATUS_BAD_TARGET;
     }
 
-    int32_t nCanInteractResult = PlayerCanInteractWithWaypoint(pGame, nWaypointId, dwWaypointGUID, pUnit);
+    const int32_t nCanInteractResult = PlayerCanInteractWithWaypoint(pGame, nWaypointId, dwWaypointGUID, pUnit);
     if (nCanInteractResult) {
-      D2UnitStrc* pInteractedNpc;
-      pInteractedNpc = UNIT::SUnit::GetInteractedNpc(pGame, pUnit);
-      pWaypointUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwWaypointGUID);
+      D2UnitStrc* pInteractedNpc = UNIT::SUnit::GetInteractedNpc(pGame, pUnit);
+      D2UnitStrc* pWaypointUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwWaypointGUID);
       if (pWaypointUnit && pWaypointUnit == pInteractedNpc) {
         UNIT::SUnit::ClearInteractInfo(pUnit);
       }
