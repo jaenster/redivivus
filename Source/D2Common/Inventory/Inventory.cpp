@@ -3999,7 +3999,7 @@ void __stdcall INVENTORY_InitializeItemTypeTable() {
 }
 
 // 1.14d mac: 00169cca
-static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwItemCode, int32_t dwAltGfxCode) {
+static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwItemCode) {
     INVENTORY_InitializeItemTypeTable();
     uint32_t nTableIdx = 1;
     while (true) {
@@ -4054,7 +4054,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
             exit(-1);
           }
 
-          nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwCode, pItemsTxt->dwAlternateGfx);
+          nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
           if ((int)nAltGfxIdx <= 0) {
             pComponentGfx[6] = -1;
             pComponentColors[6] = -1;
@@ -4066,7 +4066,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
         }
       }
     } else if (nAltGfxIdx == 0x20776f62 && bHasComponent == '\x06' && (pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x2074696c, &nLitClassId) , pItemsTxt != 0)) {
-      nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwCode, pItemsTxt->dwAlternateGfx);
+      nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
       if (!nAltGfxIdx) {
         pComponentGfx[5] = -1;
         pComponentColors[5] = -1;
@@ -4102,8 +4102,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
     }
 
     uint8_t byComponent = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem);
-    int t2_c2 = pItemsTxt->dwCode;
-    nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(t2_c2, pItemsTxt->dwAlternateGfx);
+    nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
     if (!nAltGfxIdx) {
       if (byComponent < 0x10) {
         szText1[byComponent] = -1;
