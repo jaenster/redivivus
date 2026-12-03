@@ -1959,7 +1959,7 @@ void __fastcall Q04_InitializeTristramObjects(::SGAMEDATA * pGame, D2UnitStrc * 
 // A1Q4 — Q04_SetTristramActiveFlag: sets the quest sub-struct "Tristram active"
 // byte (field_0x92) to 1. Setter only.
 // 1.14d mac: 0021dd53
-void __fastcall Q04_SetTristramActiveFlag(::SGAMEDATA * pGame) {
+void __fastcall Q04_SetTristramActiveFlag(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
       return;

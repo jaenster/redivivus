@@ -42,7 +42,7 @@ namespace D2Game::Quests::QUESTS::A2Q6 {
 
 // a2q5.cpp - AI callback for The Summoner. When Summoner is killed, advances quest state and notifies players.
 // 1.14d mac: 00227e69
-void __fastcall Q13_AICallback_Summoner(::SGAMEDATA * pGame) {
+void __fastcall Q13_AICallback_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
     if (!(pQuestData && pQuestData->bIsNotIntroduction == '\x01')) {
       return;

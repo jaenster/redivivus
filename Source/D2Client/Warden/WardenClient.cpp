@@ -453,7 +453,6 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
     D2WardenModuleStrc* ppModule;
     uint32_t bDecryptOk;
     pfnWardenCreateInterface pLoadedLib;
-    uint32_t dwUnusedEDX;
     D2RC4StateStrc rc4State;
     uint32_t nDecompressedSize;
     char szModuleName[12];
@@ -527,7 +526,7 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
       return 0;
     }
 
-    bDecryptOk = WARDEN_DecryptModule(ppModule, dwUnusedEDX, pDecompressed, nDecompressedSize);
+    bDecryptOk = WARDEN_DecryptModule(ppModule, pDecompressed, nDecompressedSize);
     if (!(char)bDecryptOk) {
       Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1a0, 0);
       WARDEN_FreeModuleLibraries(ppModule);

@@ -728,8 +728,9 @@ bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserCont
 #endif
 
 #if defined(_WIN32)
-void __fastcall SetSymbolSearchPath(char * szSearchPath) {
+BOOL __fastcall SetSymbolSearchPath(char * szSearchPath) {
     bool bVar1;
+    BOOL bResult;
     uint32_t nSehState;
     nSehState = -1;
     pfnEHHandlerRoutine pSehHandler;
@@ -743,7 +744,7 @@ void __fastcall SetSymbolSearchPath(char * szSearchPath) {
     if (bDebugSymbolsInitialized == '\0') {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
       ExceptionList = pSehFrame;
-      return;
+      return TRUE;
     }
     if (!hDbgHelpDll) {
       bVar1 = DEBUG_LoadDbgHelp64Apis();
@@ -758,15 +759,16 @@ void __fastcall SetSymbolSearchPath(char * szSearchPath) {
       }
     }
     if (pSymSetSearchPath) {
-      (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
+      bResult = (*pSymSetSearchPath)(ghCurrentProcessHandle, szSearchPath);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
       ExceptionList = pSehFrame;
-      return;
+      return bResult;
     }
 
     unlock_and_return:
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
     ExceptionList = pSehFrame;
+    return FALSE;
 }
 #endif
 

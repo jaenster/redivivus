@@ -228,9 +228,8 @@ static void __stdcall DRAW_CalcRoofLightGridPerspective(int32_t nTileX, int32_t 
 
 // Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls D2GFX_AdjustPerspectivePosition (depth != 0) or DRAW_CoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
 // 1.14d mac: 0005ff42
-void __stdcall DRAW_CalcRoofLightPerspective(uint8_t * pLightBuffer, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly) {
+void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightEntry, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly) {
     const uint8_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
-    D2GfxLightExStrc* pLightEntry = (D2GfxLightExStrc*)pLightBuffer;
     int nScreenHalfAdj = 0;
     switch (nSplitSide) {
       case 1:
@@ -328,7 +327,7 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
         if (pTileOther->nFlags & 0x100U) {
           DRAW_CalcRoofLightGridPerspective(nWorldX, nWorldY, 0, *(int32_t*)pFloor, aFloorLightGrid6x6, pFloor->nWindowBorderType);
         } else {
-          DRAW_CalcRoofLightPerspective((uint8_t*)aFloorLightGrid6x6, nWorldX, nWorldY, 0, pFloor->nWindowBorderType, *(int32_t*)pFloor);
+          DRAW_CalcRoofLightPerspective(aFloorLightGrid6x6, nWorldX, nWorldY, 0, pFloor->nWindowBorderType, *(int32_t*)pFloor);
         }
       } else {
         if (pTileOther->nFlags & 0x100U) {
@@ -625,7 +624,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
                     pLight = aRoofLightGrid8x8;
                   } else {
                     if (bIsPerspective) {
-                      DRAW_CalcRoofLightPerspective((uint8_t*)aRoofLightGrid6x6, nWorldXpos, nWorldY, (uint32_t)nRoomIdx->nRoofHeight, nBorderType, bLowQuality);
+                      DRAW_CalcRoofLightPerspective(aRoofLightGrid6x6, nWorldXpos, nWorldY, (uint32_t)nRoomIdx->nRoofHeight, nBorderType, bLowQuality);
                     } else {
                       DRAW_CalcRoofLightOrtho(aRoofLightGrid6x6, nScreenY, nGridTotal, nWorldXpos, nWorldY, (uint32_t)nRoomIdx->nRoofHeight, nBorderType, bLowQuality);
                     }

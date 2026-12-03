@@ -4427,7 +4427,7 @@ void __fastcall AI_Fn1_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (!pAiGeneral->nArgs[0]) {
-      Quests::QUESTS::A2Q6::Q13_AICallback_Summoner(pGame);
+      Quests::QUESTS::A2Q6::Q13_AICallback_Summoner(pGame, pUnit);
       pAiGeneral->nArgs[0] = 1;
     }
 
