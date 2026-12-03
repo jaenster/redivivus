@@ -44,6 +44,23 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_0088caa8 = {0}; D2_STATIC_GUARD(l
 
 namespace D2Game { namespace GAME { namespace Task {
 
+// Returns the node before pHead (the list's last node), or NULL when the list is empty.
+// Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
+D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetLast(D2LinkNodeStrc * pHead) {
+    D2LinkNodeStrc* pLast = pHead->pPrev;
+    return pLast != pHead ? pLast : nullptr;
+}
+
+// Returns the node after pHead (the list's first node), or NULL when the list is empty.
+// Unreferenced out-of-line copy at 00564200.
+D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetFirst(D2LinkNodeStrc * pHead) {
+    if (pHead->pPrev == pHead) {
+      return nullptr;
+    }
+
+    return pHead->pNext;
+}
+
 // Links pNode into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall LINKLIST_InsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * pNode) {
@@ -341,7 +358,7 @@ void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode
     PD2TaskQueueSlotLink pSlotLink = gsTaskQueueListHead.pNext;
     pDVar1 = gaTaskQueueHeadArray[nParam & 0x1f];
     if (pDVar1) {
-      if (gsTaskQueueListHead.pPrev == &gsTaskQueueListHead || !gsTaskQueueListHead.pNext) {
+      if (!LINKLIST_GetFirst(&gsTaskQueueListHead)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
         exit(-1);
       }
@@ -349,7 +366,8 @@ void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode
       pFirstSlot = ((D2TaskQueueSlotStrc*)((char*)gsTaskQueueListHead.pNext - offsetof(D2TaskQueueSlotStrc, sSlotLink)));
       if (((D2TaskQueueSlotStrc*)((char*)gsTaskQueueListHead.pNext - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->nTaskCount == pDVar1->nTaskCount + 1) {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
-        if (((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pPrev == &((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList || (pFreeNode = ((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pNext , !pFreeNode)) {
+        pFreeNode = LINKLIST_GetFirst(&((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList);
+        if (!pFreeNode) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f5);
           exit(-1);
         }
@@ -587,6 +605,8 @@ void StaticFini_aTaskQueueCriticalSections() {
 }
 #endif
 
+static void * keep_005641f0 = (0 ? (LINKLIST_GetLast(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00564200 = (0 ? (LINKLIST_GetFirst(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00564390 = (0 ? (TASK_EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_005643c0 = (0 ? (TASK_LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
 
