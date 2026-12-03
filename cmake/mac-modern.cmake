@@ -402,6 +402,8 @@ if(SDL3_FOUND)
         "${CMAKE_SOURCE_DIR}/Source/D2Uni/Tests/UniSdlTest.cpp"
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/CelCmp.cpp"
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/FastCmp.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMem.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMemOps.cpp"
         $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
     d2_modern_game_setup(d2_uni_test)
     target_link_libraries(d2_uni_test PRIVATE SDL3::SDL3 ${_posix_frameworks})
@@ -452,6 +454,18 @@ add_executable(d2_fogmem_test EXCLUDE_FROM_ALL
 d2_win32posix_setup(d2_fogmem_test)
 target_include_directories(d2_fogmem_test PRIVATE ${D2_MODERN_INCLUDE_DIRS})
 target_compile_options(d2_fogmem_test PRIVATE
+    "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
+
+# d2_unicode_format_test  D2Lang's wide formatter (Source/D2Lang/Unicode/UNISYS.cpp) on the kernel:
+#                         pointer and number arguments formatted between a stack buffer and a page
+#                         more than 2^32 bytes away, both ways.
+add_executable(d2_unicode_format_test EXCLUDE_FROM_ALL
+    "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/UnicodeFormatTest.cpp"
+    "${CMAKE_SOURCE_DIR}/Source/D2Lang/Unicode/UNISYS.cpp"
+    $<TARGET_OBJECTS:d2_win32posix_kernel>)
+d2_win32posix_setup(d2_unicode_format_test)
+target_include_directories(d2_unicode_format_test PRIVATE ${D2_MODERN_INCLUDE_DIRS})
+target_compile_options(d2_unicode_format_test PRIVATE
     "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
 
 # d2_scomp_test  Storm's codecs (Source/Storm/Source/SComp.cpp) with zlib and PKWARE: an MPQ
