@@ -279,6 +279,8 @@ if(SDL3_FOUND AND TARGET OpenGL::GL AND TARGET OpenGL::GLU)
         "${CMAKE_SOURCE_DIR}/Source/D2Uni/Tests/UniSdlTest.cpp"
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/CelCmp.cpp"
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/FastCmp.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMem.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMemOps.cpp"
         $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
     d2_modern_game_setup(d2_uni_test)
     target_link_libraries(d2_uni_test PRIVATE SDL3::SDL3 Threads::Threads ${CMAKE_DL_LIBS})
