@@ -170,6 +170,7 @@
 #include "Source/D2Client/Source/ClientEngine.data.h"
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
@@ -1185,38 +1186,27 @@ static void __stdcall ROOM_FindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
 
 // 1.14d mac: 001162c0
 void __fastcall CLIENT_SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
-    eCollisionFlags eCollision;
-    POINT ptCenter;
-    uint64_t nRngProduct;
-    int nY;
-    int32_t nClassIdSaved = nMonsterClassId;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!(nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return;
-    }
-
-    int nSpawnX = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId].MonStatsEx;
-    D2MonStats2Txt* pMonStats2 = nSpawnX >= 0 && nSpawnX < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nSpawnX : nullptr;
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterClassId);
     if (!pMonStats2) {
       return;
     }
 
+    POINT ptCenter;
     D2Common::Units::GetCoords(pUnit, &ptCenter);
-    int nAttempts = 0;
-    do {
-      D2SeedStrc DVar1;
-      nRngProduct = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-      nSpawnX = (int)((uint32_t)nRngProduct % 5) - 2 + ptCenter.x;
-      DVar1 = D2_SEED_NEXT_VAL(nRngProduct);
-      pUnit->sSeed = DVar1;
-      nY = DVar1.nSeedLow % 5 - 2 + ptCenter.y;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nY);
-      eCollision = D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nSpawnX, nY, (int)pMonStats2->SizeX, 0x3f11);
-      if (eCollision == COLLIDE_NONE) {
-        UNIT::CUnit::CreateMissileOrMonster(nClassIdSaved, nSpawnX, nY, UNIT_MONSTER, 0);
+    for (int nAttempt = 0; nAttempt < 10; nAttempt++) {
+      const int nX = ptCenter.x + D2_SeedRoll(&pUnit->sSeed) % 5 - 2;
+      const int nY = ptCenter.y + D2_SeedRoll(&pUnit->sSeed) % 5 - 2;
+      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+      if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, (eD2CollisionUnitSize)pMonStats2->SizeX, 0x3f11) == COLLIDE_NONE) {
+        UNIT::CUnit::CreateMissileOrMonster(nMonsterClassId, nX, nY, UNIT_MONSTER, 0);
         nSpawnCount--;
       }
-    } while (nSpawnCount > 0 && (nAttempts++ , nAttempts < 10));
+
+      if (nSpawnCount <= 0) {
+        break;
+      }
+    }
 }
 
 // 1.14d mac: 001164b5
