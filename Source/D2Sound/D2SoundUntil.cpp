@@ -39,7 +39,7 @@ void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem) {
 D2_INLINE void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
     D2SoundListNodeStrc* pPrev = nullptr;
     for (D2SoundListNodeStrc* pNode = *ppListHead; pNode; pNode = pNode->pNext) {
-      if (pNode->nItemKey == nSearchValue) {
+      if (pNode && pNode->nItemKey == nSearchValue) {
         if (*ppListHead == pNode) {
           *ppListHead = pNode->pNext;
         }
