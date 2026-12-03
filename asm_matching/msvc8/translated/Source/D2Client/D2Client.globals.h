@@ -172,7 +172,6 @@ extern uint32_t gbCharScreenOkButtonConfirmed;
 extern uint32_t gbCharScreenCancelPressed;
 }} // namespace D2Client::Engine
 namespace D2Client { namespace Engine { namespace Gfx {
-extern D2MonsterCofStatusEntryStrc * g_pMonsterSpriteCofStatusTable;
 extern int gnGfxDirectionCountCache;
 }}} // namespace D2Client::Engine::Gfx
 namespace D2Client { namespace GAME { namespace Game {

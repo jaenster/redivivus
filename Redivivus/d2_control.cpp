@@ -22,6 +22,7 @@
 #include "Source/D2gfx/D2gfx.globals.h"
 #include "Source/D2Win/Src/D2WinMain.h"
 #include "Source/D2Client/Game/View.h"
+#include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Common/Drlg/D2DrlgFileStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/Transform.h"
@@ -1272,9 +1273,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         return;
     }
     if (!strncmp(line, "gaddr", 5)) {
-        wsprintfA(reply, "{\"cofStatusTable\":\"0x%X\",\"value\":\"0x%X\",\"gameView\":\"0x%X\"}",
-                  (unsigned)(uintptr_t)&D2Client::Engine::Gfx::g_pMonsterSpriteCofStatusTable,
-                  (unsigned)(uintptr_t)D2Client::Engine::Gfx::g_pMonsterSpriteCofStatusTable,
+        // The status table pointer is file-static in Gfx.cpp; entry 0 is the table itself.
+        wsprintfA(reply, "{\"value\":\"0x%X\",\"gameView\":\"0x%X\"}",
+                  (unsigned)(uintptr_t)D2Client::Engine::Gfx::GFX_GetModeStatusEntry(0),
                   (unsigned)(uintptr_t)D2Client::GAME::Game::D2GameView);
         return;
     }

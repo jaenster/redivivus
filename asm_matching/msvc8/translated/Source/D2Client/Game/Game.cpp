@@ -183,9 +183,9 @@ static char CLIENT_GameName[20] = {0}; D2_STATIC_GUARD(CLIENT_GameName, "CLIENT_
 static D2BNetClientCallbacksStrc * gpBNetClientCallbacks = 0; D2_STATIC_GUARD(gpBNetClientCallbacks, "gpBNetClientCallbacks");
 static int gConnectShortTimeoutStartTick = 0; D2_STATIC_GUARD(gConnectShortTimeoutStartTick, "gConnectShortTimeoutStartTick");
 static uint32_t gbBloodFlag = 0; D2_STATIC_GUARD(gbBloodFlag, "gbBloodFlag");
-D2EndGameUiState gEndGameUiState = {0}; D2_GLOBAL_GUARD(gEndGameUiState, "gEndGameUiState");
-static D2EndGameUiState gShowEndGameCutscene = {0}; D2_STATIC_GUARD(gShowEndGameCutscene, "gShowEndGameCutscene");
-static D2EndGameUiState gCongratzOkClicked = {0}; D2_STATIC_GUARD(gCongratzOkClicked, "gCongratzOkClicked");
+BOOL gShowEndGameCongrats = 0; D2_GLOBAL_GUARD(gShowEndGameCongrats, "gShowEndGameCongrats");
+static BOOL gShowEndGameCutscene = 0; D2_STATIC_GUARD(gShowEndGameCutscene, "gShowEndGameCutscene");
+static BOOL gCongratzOkClicked = 0; D2_STATIC_GUARD(gCongratzOkClicked, "gCongratzOkClicked");
 static uint8_t CLIENT_nDifficulty = 0; D2_STATIC_GUARD(CLIENT_nDifficulty, "CLIENT_nDifficulty");
 uint8_t gBetaScreenIndex = 0; D2_GLOBAL_GUARD(gBetaScreenIndex, "gBetaScreenIndex");
 static uint8_t gbActInitExpansionFlag = 0; D2_STATIC_GUARD(gbActInitExpansionFlag, "gbActInitExpansionFlag");
@@ -1356,7 +1356,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
 }
 
 // 1.14d mac: 00071eff
-static inline BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t bottomY, int32_t leftX, int32_t width, int32_t height) {
+static inline BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t leftX, int32_t bottomY, int32_t width, int32_t height) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= leftX && nMouseX <= leftX + width && nMouseY >= bottomY - height && nMouseY <= bottomY) {
@@ -1370,7 +1370,7 @@ static inline BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t bottomY, int32_t lef
 // 1.14d mac: 00071e51
 void __stdcall Congratz_SetOkClicked(D2UIMouseMsgStrc * pMsg) {
     if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
-      gEndGameUiState.congratzOkClicked = 1;
+      gCongratzOkClicked = 1;
     }
 
     pMsg->bHandled = 1;
@@ -2171,7 +2171,7 @@ void __stdcall GAME_InitClientSide() {
     gLoadTimerDurationMs.dwDurationMs = 0;
     gExitCutsceneState.cutscenePlayed = 0;
     gExitCutsceneState.pendingCutsceneId = 0;
-    gEndGameUiState.congratzOkClicked = 0;
+    gCongratzOkClicked = 0;
     gLevelLoadInProgress = 0;
     gClickModifierDown = 0;
     memset(&gClientGameData, 0, sizeof(gClientGameData));
@@ -2218,7 +2218,7 @@ void __stdcall GAME_InitClientSide() {
 // 1.14d mac: 0006f148
 void __fastcall CLIENT_ConnectionRefused(int32_t nReason) {
     uint32_t bLoadTimerActive = Timer_IsActiveAndUpdate(&gLoadTimerDurationMs);
-    if (!(!bLoadTimerActive && !gEndGameUiState.showCutscene && !gExitCutsceneState.cutscenePlayed)) {
+    if (!(!bLoadTimerActive && !gShowEndGameCutscene && !gExitCutsceneState.cutscenePlayed)) {
       return;
     }
 
@@ -2279,8 +2279,8 @@ void __stdcall INPUT_HandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
 void __stdcall Congratz_HandleOkButton(D2UIMouseMsgStrc * pMsg) {
     gbMinimapClickValid = 0;
-    if (GAMEDATA_IsMouseInRect(UI::Inv::ScreenSizeY - 0x50, UI::ui::ScreenSizeX / 2 - 0x30, 0x60, 0x20)) {
-      gEndGameUiState.congratzOkClicked = 1;
+    if (GAMEDATA_IsMouseInRect(UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, 0x60, 0x20)) {
+      gCongratzOkClicked = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
@@ -2466,7 +2466,7 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
       Cursor::DrawCursor();
       D2gfx::D2GFX::D2GFX_EndScene();
     }
-    if (gEndGameUiState.congratzOkClicked) {
+    if (gCongratzOkClicked) {
       if (gpCongratsBgDC6) {
         Core::Archive::DC6_FreeAndDelete(gpCongratsBgDC6);
         gpCongratsBgDC6 = 0;
@@ -2484,8 +2484,8 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
 
 // 1.14d mac: 00070e16
 void __stdcall GAMEDATA_ShowEndGameCutscene() {
+    gShowEndGameCutscene = 1;
     ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus = CLIENT_nDifficulty + 1 << 0xa | ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 0xe0ff;
-    gEndGameUiState.showCutscene = 1;
 }
 
 void __fastcall TSIntrusiveList_Clear(StormLinkedListStrc * pListHead) {
@@ -2938,7 +2938,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
     D2Client::Sound::SoundHdr::Cleanup();
     uint32_t bLoadTimerActive = Timer_IsActiveAndUpdate(&gLoadTimerDurationMs);
-    if (bLoadTimerActive && !gEndGameUiState.showCutscene && !gExitCutsceneState.cutscenePlayed) {
+    if (bLoadTimerActive && !gShowEndGameCutscene && !gExitCutsceneState.cutscenePlayed) {
       _Message::MessageGameLoop((::fpGameLoopFunction)LoadingScreen_TickOrCleanup);
     }
 
@@ -2946,7 +2946,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     if (bResult) {
       Record::SaveGameRecordToFile();
     }
-    if (gEndGameUiState.showCongrats) {
+    if (gShowEndGameCongrats) {
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
@@ -2954,7 +2954,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);
       _Message::MessageGameLoop((::fpGameLoopFunction)DrawBetaScreen);
     } else {
-      if (gEndGameUiState.showCutscene) {
+      if (gShowEndGameCutscene) {
         ExitGamePlayCutScene(5);
         _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
         ClearInGameUIFlags();
@@ -3012,13 +3012,13 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     D2Win::D2GFX::thunk_D2GFX_ClearCaches();
 #endif
     ClientModeInGame::ClientAppModeQueue(APPMODE_EXITGAME);
-    if (gEndGameUiState.showCongrats) {
+    if (gShowEndGameCongrats) {
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);
-      gEndGameUiState.showCongrats = 0;
+      gShowEndGameCongrats = 0;
     } else {
-      if (gEndGameUiState.showCutscene) {
+      if (gShowEndGameCutscene) {
         _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
-        gEndGameUiState.showCutscene = 0;
+        gShowEndGameCutscene = 0;
       } else {
         if (bPlayCongrats && gExitCutsceneState.cutscenePlayed) {
           _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);

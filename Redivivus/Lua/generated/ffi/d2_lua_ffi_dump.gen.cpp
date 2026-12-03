@@ -729,7 +729,6 @@
 #include "Source/D2Client/Game/PalShift.data.h"
 #include "Source/D2Client/Game/Record.data.h"
 #include "Source/D2Client/Game/Roster.data.h"
-#include "Source/D2Client/Game/RosterPets.data.h"
 #include "Source/D2Client/Game/SCmd.data.h"
 #include "Source/D2Client/Game/Select.data.h"
 #include "Source/D2Client/Game/Sound.data.h"

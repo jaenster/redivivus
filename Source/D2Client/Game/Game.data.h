@@ -14,7 +14,6 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations (used only by pointer here)
-struct D2EndGameUiState;
 
 extern char string_IpAddressTcpIp[24];
 extern char string_IpaddressGameserverBattlenet[24];
@@ -23,8 +22,8 @@ extern short gnTcpIpJoinId;
 extern eD2PlayerClassID nD2PlayerClassID;
 // Long connection timeout start tick (5 min check in Client_CheckConnectionTimeouts).
 extern int gConnectLongTimeoutStartTick;
-// End-game UI state block (congrats/cutscene flags).
-extern D2EndGameUiState gEndGameUiState;
+// Show the end-game congrats flow (set by TriggerEndGameCongratsExit).
+extern BOOL gShowEndGameCongrats;
 // Beta screen slideshow index (page).
 extern uint8_t gBetaScreenIndex;
 extern eD2GSGameType eD2GSGameType_007a0610;

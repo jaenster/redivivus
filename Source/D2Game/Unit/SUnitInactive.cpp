@@ -1086,139 +1086,98 @@ void __fastcall SUNITINACTIVE_RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) 
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00282b50
 static void __stdcall SUNITINACTIVE_SaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2InactiveUnitListStrc* pDVar1;
-    D2InactiveUnitRecordStrc* _Dst;
-    int iVar5;
-    D2ObjectsTxt* pDVar6;
-    BOOL BVar7;
-    uint32_t uVar8;
-    D2DrlgRoomCoordsStrc DStack_28;
-    eD2UnitType eUnitType;
     if (pUnit->eUnitType == UNIT_MONSTER) {
       SUNITINACTIVE_DeactivateMonster(pGame, pUnit);
       return;
     }
 
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel;
-    eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eVar3;
-    eVar3 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    eD2UnitType eStack_8;
-    eStack_8 = (uint32_t)eVar3;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &DStack_28);
-    D2InactiveUnitListStrc* pDVar4;
-    pDVar4 = pGame->pInactiveUnitList[eVar3];
-    D2InactiveUnitListStrc* pDVar2;
-    pDVar2 = 0;
-    do {
-      pDVar1 = pDVar4;
-      if (!pDVar1) {
-        insert_new_list_node:
-        pDVar4 = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitListStrc, ".\\UNIT\\SUnitInactive.cpp", 0x22e);
-        memset(pDVar4, 0, sizeof(*pDVar4));
-        pDVar4->nX = DStack_28.dwXStart;
-        pDVar4->nY = DStack_28.dwYStart;
-        pDVar4->pNext = pDVar1;
-        if (pDVar2) {
-          pDVar2->pNext = pDVar4;
-        } else {
-          pGame->pInactiveUnitList[eStack_8] = pDVar4;
-        }
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    const int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    D2DrlgRoomCoordsStrc sRoomCoords;
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
 
-        LAB_00542ee9:
-        eStack_8 = pUnit->eUnitType;
-        if (eStack_8 == UNIT_ITEM) {
-          SUNITINACTIVE_SerializeAndDeactivateItem(pDVar4, nullptr, pGame, pUnit);
-          return;
-        }
-
-        _Dst = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitRecordStrc, ".\\UNIT\\SUnitInactive.cpp", 0x244);
-        memset(_Dst, 0, sizeof(*_Dst));
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          iVar5 = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          iVar5 = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          iVar5 = 0;
-        }
-
-        _Dst->nPosX = iVar5;
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          iVar5 = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          iVar5 = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          iVar5 = 0;
-        }
-
-        _Dst->nPosY = iVar5;
-        _Dst->eUnitType = eStack_8;
-        _Dst->nClassId = pUnit->nClassId;
-        switch (eStack_8) {
-          case UNIT_PLAYER:
-            {
-              _Dst->nUnitGUID = pUnit->nUnitGUID;
-              _Dst->eAnimMode = pUnit->eAnimMode;
-              break;
-            }
-          case UNIT_OBJECT:
-            {
-              pDVar6 = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-              if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral && !pDVar6->CycleAnim[1] && pDVar6->Mode[2]) {
-                pUnit->eAnimMode.ePlayerMode = Walk;
-              }
-
-              _Dst->eAnimMode = pUnit->eAnimMode;
-              BVar7 = D2Common::Units::IsShrine(pUnit);
-              if (BVar7) {
-                uVar8 = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE);
-                _Dst->nUnitGUID = uVar8 >> 0x10;
-                uVar8 = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE);
-                _Dst->nDropItemCode = (uint16_t)uVar8;
-              } else {
-                iVar5 = pUnit->nClassId;
-                if (iVar5 == 0x3b || iVar5 == 0x3c || iVar5 == 100) {
-                  _Dst->nUnitGUID = pUnit->nUnitGUID;
-                } else {
-                  _Dst->nDropItemCode = (uint32_t)pUnit->uSideData.pServerSide.bSparkChest;
-                }
-              }
-
-              _Dst->nLevelId = pUnit->dwDropItemCode;
-              _Dst->nShrineId = pUnit->pUnitData.pUnitDataObject->nShrineId;
-              break;
-            }
-          default:
-            {
-              _Dst->eAnimMode = pUnit->eAnimMode;
-            }
-        }
-
-        _Dst->nGameFrame = pGame->dwGameFrame;
-        _Dst->eUnitFlags = pUnit->eUnitFlags;
-        _Dst->eUnitFlagsEx = pUnit->eUnitFlagsEx;
-        _Dst->pNext = pDVar4->pInactiveUnits;
-        pDVar4->pInactiveUnits = _Dst;
-        return;
+    D2InactiveUnitListStrc* pList = pGame->pInactiveUnitList[nAct];
+    D2InactiveUnitListStrc* pPrevious = nullptr;
+    while (pList) {
+      if (sRoomCoords.dwXStart == pList->nX && sRoomCoords.dwYStart == pList->nY) {
+        break;
       }
 
-      iVar5 = pDVar1->nX;
-      if (DStack_28.dwXStart == iVar5 && DStack_28.dwYStart == pDVar1->nY || iVar5 < DStack_28.dwXStart) {
-        pDVar4 = pDVar1;
-        if (DStack_28.dwXStart <= iVar5) {
-          goto LAB_00542ee9;
-        }
-
-        goto insert_new_list_node;
+      if (sRoomCoords.dwXStart > pList->nX) {
+        break;
       }
 
-      pDVar4 = pDVar1->pNext;
-      pDVar2 = pDVar1;
-    } while (true);
+      pPrevious = pList;
+      pList = pList->pNext;
+    }
+
+    if (!pList || sRoomCoords.dwXStart > pList->nX) {
+      D2InactiveUnitListStrc* pNewList = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitListStrc, ".\\UNIT\\SUnitInactive.cpp", 0x22e);
+      memset(pNewList, 0, sizeof(*pNewList));
+      pNewList->nX = sRoomCoords.dwXStart;
+      pNewList->nY = sRoomCoords.dwYStart;
+      pNewList->pNext = pList;
+      if (pPrevious) {
+        pPrevious->pNext = pNewList;
+      } else {
+        pGame->pInactiveUnitList[nAct] = pNewList;
+      }
+
+      pList = pNewList;
+    }
+
+    const eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_ITEM) {
+      SUNITINACTIVE_SerializeAndDeactivateItem(pList, nullptr, pGame, pUnit);
+      return;
+    }
+
+    D2InactiveUnitRecordStrc* pRecord = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitRecordStrc, ".\\UNIT\\SUnitInactive.cpp", 0x244);
+    memset(pRecord, 0, sizeof(*pRecord));
+    pRecord->nPosX = GetXPosFromDynamicPathUnitInline(pUnit);
+    pRecord->nPosY = GetYPosFromDynamicPathUnitInline(pUnit);
+    pRecord->eUnitType = eUnitType;
+    pRecord->nClassId = pUnit->nClassId;
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        pRecord->nUnitGUID = pUnit->nUnitGUID;
+        pRecord->eAnimMode = pUnit->eAnimMode;
+        break;
+
+      case UNIT_OBJECT: {
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral && !pObjectsTxt->CycleAnim[1] && pObjectsTxt->Mode[2]) {
+          pUnit->eAnimMode.ePlayerMode = Walk;
+        }
+
+        pRecord->eAnimMode = pUnit->eAnimMode;
+        if (D2Common::Units::IsShrine(pUnit)) {
+          pRecord->nUnitGUID = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE) >> 16;
+          pRecord->nDropItemCode = (uint16_t)GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE);
+        } else {
+          const int nClassId = pUnit->nClassId;
+          if (nClassId == 0x3b || nClassId == 0x3c || nClassId == 100) {
+            pRecord->nUnitGUID = pUnit->nUnitGUID;
+          } else {
+            pRecord->nDropItemCode = pUnit->uSideData.pServerSide.bSparkChest;
+          }
+        }
+
+        pRecord->nLevelId = pUnit->dwDropItemCode;
+        pRecord->nShrineId = pUnit->pUnitData.pUnitDataObject->nShrineId;
+        break;
+      }
+
+      default:
+        pRecord->eAnimMode = pUnit->eAnimMode;
+        break;
+    }
+
+    pRecord->nGameFrame = pGame->dwGameFrame;
+    pRecord->eUnitFlags = pUnit->eUnitFlags;
+    pRecord->eUnitFlagsEx = pUnit->eUnitFlagsEx;
+    pRecord->pNext = pList->pInactiveUnits;
+    pList->pInactiveUnits = pRecord;
 }
 
 // Iterates all 5 acts in pGame->pInactiveUnitList and frees every D2InactiveUnitListStrc node, along with its linked D2InactiveUnitRecordStrc and D2InactiveItemRecordStrc chains and any inactive monster sub-list, releasing all memory back to the game pool.

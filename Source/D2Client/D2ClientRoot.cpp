@@ -102,7 +102,7 @@ void __stdcall CMD_AutomapCenterOnPlayer_Unref_0040d530() {
 
 // Triggers end-game congrats flow: set gShowEndGameCongrats, reset beta index, send exit packet, set ExitVar3.
 void TriggerEndGameCongratsExit() {
-    gEndGameUiState.showCongrats = 1;
+    gShowEndGameCongrats = 1;
     gBetaScreenIndex = 0;
     GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
     D2CLIENT_ExitVar3 = 1;
