@@ -102,19 +102,20 @@ void __stdcall FreeBeltsTxt() {
 }
 
 // nIndex in EAX: returns &pTxtBelts[nIndex]; halts (BeltTbls.cpp line 121, sgptBeltInitStats) when the table is not loaded and (line 122) when the result is NULL.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static D2BeltsTxt * __stdcall TXT_Belts_GetLine(int nIndex) {
+// No call site in 1.14d: GetInvRectFromBeltsTxt expands it (its halts carry this helper's lines 0x79/0x7a), and this out-of-line copy stays. Lines from docs/data/win-assert-oracle.tsv.
+static inline D2BeltsTxt * __stdcall TXT_Belts_GetLine(int nIndex) {
     if (!pTxtBelts) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
-    } else {
-      if (!(pTxtBelts + nIndex)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
-        exit(-1);
-      }
-
-      return pTxtBelts + nIndex;
     }
+
+    D2BeltsTxt* pRecord = &pTxtBelts[nIndex];
+    if (!pRecord) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
+      exit(-1);
+    }
+
+    return pRecord;
 }
 
 // 1.14d mac: 0013b347
@@ -134,26 +135,16 @@ void __stdcall GetBeltsLine(int32_t nIndex, int32_t bHigherRes, D2BeltsTxt * pRe
 
 // 1.14d mac: 0013b3bb
 void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_t * pInvRect, int32_t nBoxId) {
-    D2BeltsEntryStrc* pBeltEntry;
-    if (!pTxtBelts) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
+    D2BeltsEntryStrc* pBeltEntry = &TXT_Belts_GetLine(bHigherRes * 7 + nIndex)->beltBoxes[nBoxId];
+    if (!pBeltEntry) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
-    } else if (!(pTxtBelts + (bHigherRes * 7 + nIndex))) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
-      exit(-1);
-    } else {
-      pBeltEntry = pTxtBelts[bHigherRes * 7 + nIndex].beltBoxes + nBoxId;
-      if (!pBeltEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
-        exit(-1);
-      }
-
-      *pInvRect = pBeltEntry->nLeft;
-      pInvRect[1] = pBeltEntry->nRight;
-      pInvRect[2] = pBeltEntry->nTop;
-      pInvRect[3] = pBeltEntry->nBottom;
-      return;
     }
+
+    *pInvRect = pBeltEntry->nLeft;
+    pInvRect[1] = pBeltEntry->nRight;
+    pInvRect[2] = pBeltEntry->nTop;
+    pInvRect[3] = pBeltEntry->nBottom;
 }
 
 static void * keep_00660c70 = (0 ? (TXT_Belts_GetLine(*(int *)0), (void *)0) : (void *)0);
