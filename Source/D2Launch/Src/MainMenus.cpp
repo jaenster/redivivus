@@ -4994,8 +4994,10 @@ void __stdcall UIMENU_MainScreenBeforeMenu() {
     D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
 }
 
+// Part of the localized-path probe: the Mac calls it (002cb34c) from MAINMENU_GetLocalizedFilePath,
+// which 1.14d expands it into; 0042fce0 is the out-of-line copy, with no callers.
 // 1.14d mac: 002cb34c
-BOOL __fastcall MAINMENU_CheckFileExists(char * szFileName) {
+static inline BOOL __fastcall MAINMENU_CheckFileExists(char * szFileName) {
     D2MPQFileStrc* pFileHandle;
     if (!Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, 0, (void**)&pFileHandle)) {
       return 0;
@@ -5009,28 +5011,17 @@ static void MAINMENU_GetLocalizedFilePath(char * szOutPath, char * szPathFormat,
     char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
     sprintf(szOutPath, szPathFormat, "DATA\\LOCAL", szLangAbbrev, szResolution);
-    {
-      D2MPQFileStrc* pFileHandle;
-      if (Storm::Source::SFile::SFileOpenFileEx(nullptr, szOutPath, 0, (void**)&pFileHandle)) {
-        Storm::Source::SFile::SFileCloseFile(pFileHandle);
-        return;
-      }
+    if (MAINMENU_CheckFileExists(szOutPath)) {
+      return;
     }
 
     uint32_t nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
     if (nLanguageCode) {
       sprintf(szOutPath, szPathFormat, "DATA\\LOCAL", "ENG", szResolution);
-      D2MPQFileStrc* pFileHandle;
-      if (Storm::Source::SFile::SFileOpenFileEx(nullptr, szOutPath, 0, (void**)&pFileHandle)) {
-        Storm::Source::SFile::SFileCloseFile(pFileHandle);
-        return;
-      }
+      MAINMENU_CheckFileExists(szOutPath);
     } else {
       sprintf(szOutPath, szPathFormat, "DATA\\LOCAL", "CHI", szResolution);
-      D2MPQFileStrc* pFileHandle;
-      if (Storm::Source::SFile::SFileOpenFileEx(nullptr, szOutPath, 0, (void**)&pFileHandle)) {
-        Storm::Source::SFile::SFileCloseFile(pFileHandle);
-      }
+      MAINMENU_CheckFileExists(szOutPath);
     }
 }
 
@@ -9717,6 +9708,7 @@ int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
 
 static void * keep_00430600 = (0 ? (MAINMENU_CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004313a0 = (0 ? (MAINMENU_GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
+static void * keep_0042fce0 = (0 ? (MAINMENU_CheckFileExists(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (MAINMENU_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
