@@ -1246,8 +1246,6 @@ static uint8_t GFX_GetUnitHealthBarColor(D2UnitStrc * pUnit) {
     static uint8_t gbHealthBarColorBlue; D2_STATIC_GUARD_BSS(gbHealthBarColorBlue, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::gbHealthBarColorBlue");
     static BOOL BOOL_007a8924; D2_STATIC_GUARD_BSS(BOOL_007a8924, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::BOOL_007a8924");
 
-    D2MonStatsTxt* pMonStats;
-    int nClassId;
     if (!BOOL_007a8924) {
       gbHealthBarColorGreen = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0xc0, 0);
       gbHealthBarColorYellow = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xe0, 0xe0, 0);
@@ -1256,43 +1254,34 @@ static uint8_t GFX_GetUnitHealthBarColor(D2UnitStrc * pUnit) {
       BOOL_007a8924 = 1;
     }
 
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
+    eD2UnitType eUnitType = GetTypeInline(pUnit);
+    int nClassId = GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x991);
     if (eUnitType != UNIT_MONSTER) {
       return gbHealthBarColorGreen;
     }
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      pMonStats = 0;
-    } else {
-      pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
-    }
-    if (pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    if (pMonStats->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) {
       return gbHealthBarColorBlue;
     }
 
-    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    const int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
     if (!nMaxHp) {
       return gbHealthBarColorGreen;
     }
 
-    int nHpPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    nHpPercent = nHpPercent * 100 / nMaxHp;
-    if (nHpPercent < 0x21) {
+    const int nHpPercent = 100 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / nMaxHp;
+    if (nHpPercent < 33) {
       return gbHealthBarColorRed;
     }
-    if (nHpPercent >= 0x42) {
-      return gbHealthBarColorGreen;
+
+    if (nHpPercent < 66) {
+      return gbHealthBarColorYellow;
     }
 
-    return gbHealthBarColorYellow;
+    return gbHealthBarColorGreen;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
